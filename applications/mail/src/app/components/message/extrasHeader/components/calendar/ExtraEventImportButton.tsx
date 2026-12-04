@@ -6,14 +6,14 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import useAddEvents from '@proton/calendar-settings/hooks/useAddEvents';
+import type { ImportedEvent } from '@proton/calendar/interfaces/Import';
+import { getVeventWithDefaultCalendarAlarms } from '@proton/calendar/mailIntegration/invite';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useLoading from '@proton/hooks/useLoading';
-import { getVeventWithDefaultCalendarAlarms } from '@proton/shared/lib/calendar/mailIntegration/invite';
 import { APPS, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import { postMessageToIframe } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_EVENTS } from '@proton/shared/lib/drawer/interfaces';
 import { omit } from '@proton/shared/lib/helpers/object';
-import type { ImportedEvent } from '@proton/shared/lib/interfaces/calendar/Import';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 import noop from '@proton/utils/noop';
 

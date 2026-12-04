@@ -8,9 +8,9 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { updateMember } from '@proton/shared/lib/api/calendars';
 import { updateOrganizationSettings } from '@proton/shared/lib/api/organization';
 import { CALENDAR_DISPLAY } from '@proton/shared/lib/calendar/constants';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
 import type { OrganizationSettingsBooleanProperties } from '@proton/shared/lib/interfaces/Organization';
 
+import { getMemberAndAddress } from '../members';
 import { type CalendarsState, calendarsActions, calendarsThunk } from './index';
 
 export const changeCalendarVisiblity = ({

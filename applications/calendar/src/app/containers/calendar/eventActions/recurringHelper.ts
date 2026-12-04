@@ -1,10 +1,10 @@
 import { addDays } from 'date-fns';
 
-import { toExdate } from '@proton/shared/lib/calendar/exdate';
-import { getOccurrences } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getDtendProperty } from '@proton/shared/lib/calendar/vcalConverter';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay, getRecurrenceId } from '@proton/shared/lib/calendar/veventHelper';
+import { toExdate } from '@proton/calendar/exdate';
+import { getOccurrences } from '@proton/calendar/recurrence/recurring';
+import { getDtendProperty } from '@proton/calendar/vcalConverter';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay, getRecurrenceId } from '@proton/calendar/veventHelper';
 import { fromUTCDate, toUTCDate } from '@proton/shared/lib/date/timezone';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';

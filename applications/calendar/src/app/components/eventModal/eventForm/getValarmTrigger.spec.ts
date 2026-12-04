@@ -1,6 +1,6 @@
-import { getValarmTrigger } from '@proton/shared/lib/calendar/alarms/getValarmTrigger';
+import { getValarmTrigger } from '@proton/calendar/alarms/getValarmTrigger';
+import { toTriggerString } from '@proton/calendar/vcal';
 import { NOTIFICATION_TYPE_API, NOTIFICATION_UNITS, NOTIFICATION_WHEN } from '@proton/shared/lib/calendar/constants';
-import { toTriggerString } from '@proton/shared/lib/calendar/vcal';
 
 describe('model to properties positive trigger', () => {
     test('0 minutes before', () => {

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { willUserReachCalendarsLimit } from '@proton/shared/lib/calendar/calendarLimits';
+import { willUserReachCalendarsLimit } from '@proton/calendar/calendarLimits';
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

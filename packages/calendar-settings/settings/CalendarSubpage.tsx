@@ -5,7 +5,9 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { getIsOwnedCalendar, getIsPersonalCalendar } from '@proton/calendar/calendar';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
+import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
 import SettingsPageTitle from '@proton/components/containers/account/SettingsPageTitle';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
@@ -13,8 +15,6 @@ import SettingsSectionTitle from '@proton/components/containers/account/Settings
 import PrivateMainArea from '@proton/components/containers/layout/PrivateMainArea';
 import { PrivateMainSettingsAreaBase } from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getAllMembers, getCalendarInvitations } from '@proton/shared/lib/api/calendars';
-import { getIsOwnedCalendar, getIsPersonalCalendar } from '@proton/shared/lib/calendar/calendar';
-import { MEMBER_PERMISSIONS } from '@proton/shared/lib/calendar/permissions';
 import { getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';

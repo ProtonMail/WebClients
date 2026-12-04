@@ -4,8 +4,8 @@ import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useGetCalendarBootstrap } from '@proton/calendar/calendarBootstrap/hooks';
 import { useGetDecryptedPassphraseAndCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
-import type { GetCalendarInfo } from '@proton/shared/lib/interfaces/hooks/GetCalendarInfo';
+import type { GetCalendarInfo } from '@proton/calendar/interfaces/GetCalendarInfo';
+import { getMemberAndAddress } from '@proton/calendar/members';
 
 export const useGetCalendarInfo = (): GetCalendarInfo => {
     const getCalendarBootstrap = useGetCalendarBootstrap();

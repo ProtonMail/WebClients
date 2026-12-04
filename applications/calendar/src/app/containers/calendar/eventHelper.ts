@@ -1,8 +1,8 @@
 import { differenceInHours, fromUnixTime } from 'date-fns';
 
+import { getDtendProperty, propertyToUTCDate } from '@proton/calendar/vcalConverter';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { TMP_UNIQUE_ID } from '@proton/shared/lib/calendar/constants';
-import { getDtendProperty, propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
 import { addDays, max } from '@proton/shared/lib/date-fns-utc';
 import {
     convertUTCDateTimeToZone,

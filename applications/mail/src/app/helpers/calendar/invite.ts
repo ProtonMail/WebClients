@@ -1,37 +1,35 @@
 import { serverTime } from '@protontech/crypto';
 import { getUnixTime } from 'date-fns';
 
-import { hasIcalExtension } from '@proton/mail-message/helpers/attachment/attachment';
-import type { MessageStateWithData, MessageWithOptionalBody } from '@proton/mail-message/store/messages/messagesTypes';
-import { TelemetryIcsSurgeryEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
-import { generateAttendeeToken, getAttendeeEmail } from '@proton/shared/lib/calendar/attendees';
-import { getDoesCalendarNeedUserAction, getIsCalendarDisabled } from '@proton/shared/lib/calendar/calendar';
-import { ICAL_METHOD, ICAL_METHODS_ATTENDEE } from '@proton/shared/lib/calendar/constants';
-import { getSelfAddressData } from '@proton/shared/lib/calendar/deserialize';
-import { generateVeventHashUID, getIsProtonUID, getNaiveDomainFromUID } from '@proton/shared/lib/calendar/helper';
+import { generateAttendeeToken, getAttendeeEmail } from '@proton/calendar/attendees';
+import { getDoesCalendarNeedUserAction, getIsCalendarDisabled } from '@proton/calendar/calendar';
+import { getSelfAddressData } from '@proton/calendar/deserialize';
+import { generateVeventHashUID, getIsProtonUID, getNaiveDomainFromUID } from '@proton/calendar/helper';
 import {
     EventInvitationError,
     cloneEventInvitationErrorWithConfig,
-} from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
+} from '@proton/calendar/icsSurgery/EventInvitationError';
 import {
     EVENT_INVITATION_ERROR_TYPE,
     INVITATION_ERROR_TYPE,
-} from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
-import { getSupportedCalscale } from '@proton/shared/lib/calendar/icsSurgery/vcal';
-import { getSupportedEvent, withSupportedDtstamp } from '@proton/shared/lib/calendar/icsSurgery/vevent';
+} from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import { getSupportedCalscale } from '@proton/calendar/icsSurgery/vcal';
+import { getSupportedEvent, withSupportedDtstamp } from '@proton/calendar/icsSurgery/vevent';
+import type { CalendarEventEncryptionData } from '@proton/calendar/interfaces/Decrypt';
+import type { CalendarWidgetData, Participant, PmInviteData } from '@proton/calendar/interfaces/Invite';
 import {
     buildPartyCrasherParticipantData,
     findAttendee,
     getParticipant,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { parseVcalendarWithRecoveryAndMaybeErrors, serialize } from '@proton/shared/lib/calendar/vcal';
+} from '@proton/calendar/mailIntegration/invite';
+import { getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
+import { parseVcalendarWithRecoveryAndMaybeErrors, serialize } from '@proton/calendar/vcal';
 import {
     buildVcalOrganizer,
     getDtendProperty,
     propertyToLocalDate,
     propertyToUTCDate,
-} from '@proton/shared/lib/calendar/vcalConverter';
+} from '@proton/calendar/vcalConverter';
 import {
     getHasDtStart,
     getHasRecurrenceId,
@@ -43,14 +41,18 @@ import {
     getIsYahooEvent,
     getPmSharedEventID,
     getPmSharedSessionKey,
-} from '@proton/shared/lib/calendar/vcalHelper';
+} from '@proton/calendar/vcalHelper';
 import {
     getIsEventCancelled,
     getIsRecurring,
     getSequence,
     getUidValue,
     withDtstamp,
-} from '@proton/shared/lib/calendar/veventHelper';
+} from '@proton/calendar/veventHelper';
+import { hasIcalExtension } from '@proton/mail-message/helpers/attachment/attachment';
+import type { MessageStateWithData, MessageWithOptionalBody } from '@proton/mail-message/store/messages/messagesTypes';
+import { TelemetryIcsSurgeryEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
+import { ICAL_METHOD, ICAL_METHODS_ATTENDEE } from '@proton/shared/lib/calendar/constants';
 import { SECOND } from '@proton/shared/lib/constants';
 import { getSupportedTimezone } from '@proton/shared/lib/date/timezone';
 import { getIsAddressActive, getIsAddressDisabled } from '@proton/shared/lib/helpers/address';
@@ -61,9 +63,7 @@ import { omit } from '@proton/shared/lib/helpers/object';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
-import type { CalendarEventEncryptionData } from '@proton/shared/lib/interfaces/calendar/Decrypt';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
-import type { CalendarWidgetData, Participant, PmInviteData } from '@proton/shared/lib/interfaces/calendar/Invite';
 import type {
     VcalDateOrDateTimeProperty,
     VcalNumberProperty,

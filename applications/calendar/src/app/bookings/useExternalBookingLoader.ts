@@ -6,20 +6,17 @@ import { c } from 'ttag';
 
 import { useGetUser } from '@proton/account/user/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
+import { getNextAvailableSlot, queryPublicBookingPage } from '@proton/calendar/api/calendarBookings';
 import { decryptBookingContent } from '@proton/calendar/bookings/crypto/bookingDecryption';
 import { deriveBookingUid } from '@proton/calendar/bookings/crypto/bookingEncryption';
 import { bookingCalendarKeySignatureContextValue } from '@proton/calendar/bookings/crypto/cryptoHelpers';
+import type { ExternalBookingPagePayload, ExternalBookingPageSlotsPayload } from '@proton/calendar/interfaces/Bookings';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
-import { getNextAvailableSlot, queryPublicBookingPage } from '@proton/shared/lib/api/calendarBookings';
 import { getWeekStartsOn } from '@proton/shared/lib/date/date';
 import { SentryCalendarInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { User } from '@proton/shared/lib/interfaces/User';
-import type {
-    ExternalBookingPagePayload,
-    ExternalBookingPageSlotsPayload,
-} from '@proton/shared/lib/interfaces/calendar/Bookings';
 import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
 import { shouldCheckSignatureVerificationStatus } from '@proton/shared/lib/keys/verificationPreferencesHelpers';
 

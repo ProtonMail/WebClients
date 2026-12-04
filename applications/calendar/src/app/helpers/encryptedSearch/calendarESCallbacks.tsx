@@ -1,5 +1,6 @@
 import type { History } from 'history';
 
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
 import { ES_MAX_CONCURRENT, ES_MAX_ITEMS_PER_BATCH } from '@proton/encrypted-search/constants';
 import { storeItemsMetadata } from '@proton/encrypted-search/esHelpers/esBuild';
 import { esSentryReport } from '@proton/encrypted-search/esHelpers/esReporting';
@@ -19,7 +20,6 @@ import { getEventsCount, queryLatestModelEventID } from '@proton/shared/lib/api/
 import { getLatestID } from '@proton/shared/lib/api/events';
 import runInQueue from '@proton/shared/lib/helpers/runInQueue';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import chunk from '@proton/utils/chunk';
 
 import type { ESCalendarContent, ESCalendarMetadata, MetadataRecoveryPoint } from '../../interfaces/encryptedSearch';

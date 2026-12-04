@@ -1,24 +1,20 @@
 import type { PublicKeyReference } from '@protontech/crypto';
 
+import { getHasDefaultNotifications, getIsAutoAddedInvite, getIsPersonalSingleEdit } from '@proton/calendar/apiModels';
+import { getAttendeeEmail } from '@proton/calendar/attendees';
 import type { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
-import {
-    getHasDefaultNotifications,
-    getIsAutoAddedInvite,
-    getIsPersonalSingleEdit,
-} from '@proton/shared/lib/calendar/apiModels';
-import { getAttendeeEmail } from '@proton/shared/lib/calendar/attendees';
+import { getBase64SharedSessionKey } from '@proton/calendar/crypto/keys/helpers';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
+import { getHasUpdatedInviteData, getResetPartstatActions } from '@proton/calendar/mailIntegration/invite';
+import { getHasStartChanged } from '@proton/calendar/vcalConverter';
+import { getHasAttendees } from '@proton/calendar/vcalHelper';
+import { getIsAllDay, withDtstamp } from '@proton/calendar/veventHelper';
 import { ICAL_ATTENDEE_STATUS, RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
-import { getBase64SharedSessionKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { getHasUpdatedInviteData, getResetPartstatActions } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getHasStartChanged } from '@proton/shared/lib/calendar/vcalConverter';
-import { getHasAttendees } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay, withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import type { RequireSome, SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import unary from '@proton/utils/unary';
 

@@ -1,9 +1,5 @@
-import {
-    getDateOrDateTimeProperty,
-    getDateProperty,
-    getDateTimeProperty,
-} from '@proton/shared/lib/calendar/vcalConverter';
-import { getIsPropertyAllDay } from '@proton/shared/lib/calendar/vcalHelper';
+import { getDateOrDateTimeProperty, getDateProperty, getDateTimeProperty } from '@proton/calendar/vcalConverter';
+import { getIsPropertyAllDay } from '@proton/calendar/vcalHelper';
 import { toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { VcalDateOrDateTimeProperty } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

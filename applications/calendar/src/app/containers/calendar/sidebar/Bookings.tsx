@@ -4,6 +4,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
 import { useInternalBooking } from '@proton/calendar/bookings/store/hooks';
+import { getVisualCalendars } from '@proton/calendar/calendar';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import SidebarList from '@proton/components/components/sidebar/SidebarList';
 import SimpleSidebarListItemHeader from '@proton/components/components/sidebar/SimpleSidebarListItemHeader';
@@ -11,7 +12,6 @@ import Spotlight from '@proton/components/components/spotlight/Spotlight';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
-import { getVisualCalendars } from '@proton/shared/lib/calendar/calendar';
 
 import { useBookings } from '../../bookings/bookingsProvider/BookingsProvider';
 import {

@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { getCalendarStatusInfo } from '@proton/calendar/subscribe/helpers';
 import useLoading from '@proton/hooks/useLoading';
 import { validateSubscription } from '@proton/shared/lib/api/calendars';
 import type { CALENDAR_SHARE_BUSY_TIME_SLOTS } from '@proton/shared/lib/calendar/constants';
 import { CALENDAR_TYPE, MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
-import { getCalendarStatusInfo } from '@proton/shared/lib/calendar/subscribe/helpers';
 import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
 import { truncateMore } from '@proton/shared/lib/helpers/string';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

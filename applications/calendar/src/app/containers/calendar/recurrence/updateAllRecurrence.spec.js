@@ -1,5 +1,5 @@
-import { parse, serialize } from '@proton/shared/lib/calendar/vcal';
-import { getDateOrDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
+import { parse, serialize } from '@proton/calendar/vcal';
+import { getDateOrDateTimeProperty } from '@proton/calendar/vcalConverter';
 
 import { UpdateAllPossibilities } from '../eventActions/getRecurringUpdateAllPossibilities';
 import updateAllRecurrence from './updateAllRecurrence';

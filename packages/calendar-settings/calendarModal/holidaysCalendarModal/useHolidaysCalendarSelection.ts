@@ -5,7 +5,7 @@ import {
     findHolidaysCalendarByCountryCodeAndLanguageTag,
     getHolidaysCalendarsFromCountryCode,
     getSuggestedHolidaysCalendar,
-} from '@proton/shared/lib/calendar/holidaysCalendar/holidaysCalendar';
+} from '@proton/calendar/holidaysCalendar/holidaysCalendar';
 import { languageCode } from '@proton/shared/lib/i18n';
 import { getBrowserLanguageTags } from '@proton/shared/lib/i18n/helper';
 import type { HolidaysDirectoryCalendar, VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

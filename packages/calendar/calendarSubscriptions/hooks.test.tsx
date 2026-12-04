@@ -9,7 +9,6 @@ import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { CALENDAR_TYPE } from '@proton/shared/lib/calendar/constants';
-import { getCalendarHasSubscriptionParameters } from '@proton/shared/lib/calendar/subscribe/helpers';
 import { EVENT_ACTIONS } from '@proton/shared/lib/constants';
 import type { CalendarWithOwnMembers, VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { CalendarMember } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
@@ -17,6 +16,7 @@ import type { CalendarSubscription, SubscribedCalendar } from '@proton/shared/li
 
 import { calendarServerEvent } from '../calendarServerEvent';
 import { calendarsActions, calendarsReducer } from '../calendars';
+import { getCalendarHasSubscriptionParameters } from '../subscribe/helpers';
 import { useSubscribedCalendars } from './hooks';
 import { calendarSubscriptionThunk, calendarSubscriptionsReducer } from './index';
 

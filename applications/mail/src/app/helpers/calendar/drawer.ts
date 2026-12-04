@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 
+import { getLinkToCalendarEvent } from '@proton/calendar/helper';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
-import { getLinkToCalendarEvent } from '@proton/shared/lib/calendar/helper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { addParentAppToUrl, postMessageToIframe } from '@proton/shared/lib/drawer/helpers';

@@ -5,8 +5,8 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Banner } from '@proton/atoms/Banner/Banner';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
-import type { EventInvitationError } from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
-import { INVITATION_ERROR_TYPE } from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import type { EventInvitationError } from '@proton/calendar/icsSurgery/EventInvitationError';
+import { INVITATION_ERROR_TYPE } from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
 
 import { sendInviteErrorTelemetryReport } from '../../../../../helpers/calendar/invite';
 

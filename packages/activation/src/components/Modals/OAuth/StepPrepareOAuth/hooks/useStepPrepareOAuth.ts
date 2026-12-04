@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
+import { getVisualCalendars } from '@proton/calendar/calendar';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
-import { getVisualCalendars } from '@proton/shared/lib/calendar/calendar';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { ImportProvider, ImportType } from '../../../../../interface';

@@ -1,17 +1,17 @@
 import { utf8StringToUint8Array } from '@protontech/crypto/utils';
 
+import { generateAttendeeToken } from '@proton/calendar/attendees';
+import { generateVeventHashUID } from '@proton/calendar/helper';
+import type { EventInvitationError } from '@proton/calendar/icsSurgery/EventInvitationError';
+import { EVENT_INVITATION_ERROR_TYPE } from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import type { Participant } from '@proton/calendar/interfaces/Invite';
+import { getIsRruleSupported } from '@proton/calendar/recurrence/rrule';
+import { parse } from '@proton/calendar/vcal';
+import { getIsTimezoneComponent } from '@proton/calendar/vcalHelper';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
-import { generateAttendeeToken } from '@proton/shared/lib/calendar/attendees';
 import { ICAL_ATTENDEE_RSVP, ICAL_ATTENDEE_STATUS, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { generateVeventHashUID } from '@proton/shared/lib/calendar/helper';
-import type { EventInvitationError } from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
-import { EVENT_INVITATION_ERROR_TYPE } from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
-import { getIsRruleSupported } from '@proton/shared/lib/calendar/recurrence/rrule';
-import { parse } from '@proton/shared/lib/calendar/vcal';
-import { getIsTimezoneComponent } from '@proton/shared/lib/calendar/vcalHelper';
 import type { Recipient } from '@proton/shared/lib/interfaces/Address';
 import type { Attendee, CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
-import type { Participant } from '@proton/shared/lib/interfaces/calendar/Invite';
 import type { VcalVcalendar, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { Message } from '@proton/shared/lib/interfaces/mail/Message';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';

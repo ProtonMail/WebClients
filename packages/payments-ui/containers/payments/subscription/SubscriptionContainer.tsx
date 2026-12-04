@@ -13,6 +13,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
+import { getShouldCalendarPreventSubscripitionChange } from '@proton/calendar/plans';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import GenericError from '@proton/components/containers/error/GenericError';
@@ -104,7 +105,6 @@ import type { SubscriptionModificationChangeAudienceTelemetry } from '@proton/pa
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { CacheType } from '@proton/redux-utilities/interface';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
-import { getShouldCalendarPreventSubscripitionChange } from '@proton/shared/lib/calendar/plans';
 import { APPS } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';

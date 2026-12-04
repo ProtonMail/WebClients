@@ -5,6 +5,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
+import { getShouldCalendarPreventSubscripitionChange } from '@proton/calendar/plans';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import { changeDefaultPaymentMethodBeforePayment } from '@proton/components/containers/payments/DefaultPaymentMethodMessage';
 import { useCancelSubscriptionFlow } from '@proton/components/containers/payments/subscription/cancelSubscription/useCancelSubscriptionFlow';
@@ -22,7 +23,6 @@ import type { PaymentProcessorType } from '@proton/payments/core/payment-process
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { getAppliedOffer, getCodes } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
-import { getShouldCalendarPreventSubscripitionChange } from '@proton/shared/lib/calendar/plans';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { isLifetimePlanSelected } from '@proton/shared/lib/payments/plan/helpers';
 import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';

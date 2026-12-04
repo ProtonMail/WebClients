@@ -3,14 +3,17 @@ import {
     DEFAULT_FULL_DAY_NOTIFICATIONS,
     DEFAULT_PART_DAY_NOTIFICATION,
     DEFAULT_PART_DAY_NOTIFICATIONS,
-} from '@proton/shared/lib/calendar/alarms/notificationDefaults';
-import { apiNotificationsToModel, notificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
+} from '@proton/calendar/alarms/notificationDefaults';
+import { apiNotificationsToModel, notificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
 import {
     getIsCalendarWritable,
     getIsOwnedCalendar,
     getIsSubscribedCalendar,
     getIsUnknownCalendar,
-} from '@proton/shared/lib/calendar/calendar';
+} from '@proton/calendar/calendar';
+import type { SelfAddressData } from '@proton/calendar/interfaces/Decrypt';
+import { stripAllTags } from '@proton/calendar/sanitize';
+import { getIsAllDay, getRecurrenceId } from '@proton/calendar/veventHelper';
 import {
     DAILY_TYPE,
     DEFAULT_EVENT_DURATION,
@@ -22,8 +25,6 @@ import {
     WEEKLY_TYPE,
     YEARLY_TYPE,
 } from '@proton/shared/lib/calendar/constants';
-import { stripAllTags } from '@proton/shared/lib/calendar/sanitize';
-import { getIsAllDay, getRecurrenceId } from '@proton/shared/lib/calendar/veventHelper';
 import { fromLocalDate, toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { Address, Address as tsAddress } from '@proton/shared/lib/interfaces/Address';
 import type {
@@ -32,7 +33,6 @@ import type {
     CalendarSettings as tsCalendarSettings,
 } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { CalendarMember } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
-import type { SelfAddressData } from '@proton/shared/lib/interfaces/calendar/Decrypt';
 import type {
     AttendeeModel,
     DateTimeModel,

@@ -4,23 +4,23 @@ import { useEffect } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
-import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
-import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
-import { getApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
-import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import type { ImportEventError } from '@proton/shared/lib/calendar/icsSurgery/ImportEventError';
-import { ImportFatalError } from '@proton/shared/lib/calendar/import/ImportFatalError';
-import { processWithJails } from '@proton/shared/lib/calendar/import/encryptAndSubmit';
+import type { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
+import { ImportFatalError } from '@proton/calendar/import/ImportFatalError';
+import { processWithJails } from '@proton/calendar/import/encryptAndSubmit';
 import {
     extractTotals,
     getSupportedEventsWithRecurrenceId,
     splitByRecurrenceId,
     splitErrors,
     splitHiddenErrors,
-} from '@proton/shared/lib/calendar/import/import';
-import { getVeventWithDefaultCalendarAlarms } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import type { EncryptedEvent, ImportCalendarModel, ImportedEvent } from '@proton/shared/lib/interfaces/calendar/Import';
-import { IMPORT_STEPS } from '@proton/shared/lib/interfaces/calendar/Import';
+} from '@proton/calendar/import/import';
+import type { EncryptedEvent, ImportCalendarModel, ImportedEvent } from '@proton/calendar/interfaces/Import';
+import { IMPORT_STEPS } from '@proton/calendar/interfaces/Import';
+import { getVeventWithDefaultCalendarAlarms } from '@proton/calendar/mailIntegration/invite';
+import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
+import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
+import { getApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
+import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import { useGetCalendarInfo } from '../hooks/useGetCalendarInfo';

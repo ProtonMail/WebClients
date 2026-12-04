@@ -1,8 +1,8 @@
 import { fromUnixTime } from 'date-fns';
 
-import { toExdate } from '@proton/shared/lib/calendar/exdate';
-import { fromRruleString } from '@proton/shared/lib/calendar/vcal';
-import { getDateProperty, getDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
+import { toExdate } from '@proton/calendar/exdate';
+import { fromRruleString } from '@proton/calendar/vcal';
+import { getDateProperty, getDateTimeProperty } from '@proton/calendar/vcalConverter';
 import { convertTimestampToTimezone, fromUTCDate } from '@proton/shared/lib/date/timezone';
 import type { CalendarEventWithoutBlob } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalRrulePropertyValue } from '@proton/shared/lib/interfaces/calendar/VcalModel';

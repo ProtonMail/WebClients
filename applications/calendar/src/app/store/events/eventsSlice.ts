@@ -1,8 +1,8 @@
 import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 import cloneDeep from 'lodash/cloneDeep';
 
+import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
 import { ICAL_ATTENDEE_STATUS, RECURRING_TYPES, TMP_UID, TMP_UNIQUE_ID } from '@proton/shared/lib/calendar/constants';
-import { getHasRecurrenceId } from '@proton/shared/lib/calendar/vcalHelper';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 
 import type { CalendarViewEvent } from '../../containers/calendar/interface';

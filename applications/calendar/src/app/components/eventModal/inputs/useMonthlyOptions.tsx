@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
+import { getOnDayString } from '@proton/calendar/recurrence/getFrequencyString';
+import { getNegativeSetpos, getPositiveSetpos } from '@proton/calendar/recurrence/rrule';
 import { MONTHLY_TYPE } from '@proton/shared/lib/calendar/constants';
-import { getOnDayString } from '@proton/shared/lib/calendar/recurrence/getFrequencyString';
-import { getNegativeSetpos, getPositiveSetpos } from '@proton/shared/lib/calendar/recurrence/rrule';
 
 // Filter out strings since TS creates an inverse mapping
 const MONTHLY_TYPE_VALUES = Object.values(MONTHLY_TYPE).filter((type): type is number => typeof type === 'number');

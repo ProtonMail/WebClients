@@ -1,4 +1,4 @@
-import { generateProtonCalendarUID } from '@proton/shared/lib/calendar/helper';
+import { generateProtonCalendarUID } from '@proton/calendar/helper';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { CalendarEvent, CalendarEventWithoutBlob } from '@proton/shared/lib/interfaces/calendar/Event';
 

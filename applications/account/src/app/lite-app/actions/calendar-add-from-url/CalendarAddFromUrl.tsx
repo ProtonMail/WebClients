@@ -7,14 +7,11 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import useSubscribeCalendarForm from '@proton/calendar-settings/calendarModal/subscribedCalendarModal/useSubscribeCalendarForm';
+import { getVisualCalendars } from '@proton/calendar/calendar';
+import { getCalendarsLimitReachedText, getHasUserReachedCalendarsLimit } from '@proton/calendar/calendarLimits';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import { InputField } from '@proton/components/components/v2/field/InputField';
 import GenericError from '@proton/components/containers/error/GenericError';
-import { getVisualCalendars } from '@proton/shared/lib/calendar/calendar';
-import {
-    getCalendarsLimitReachedText,
-    getHasUserReachedCalendarsLimit,
-} from '@proton/shared/lib/calendar/calendarLimits';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 import broadcast, { MessageType } from '../../broadcast';

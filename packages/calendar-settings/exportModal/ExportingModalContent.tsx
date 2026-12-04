@@ -8,14 +8,14 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
+import { processInBatches } from '@proton/calendar/export/export';
+import type { ExportCalendarModel, ExportError } from '@proton/calendar/interfaces/Export';
+import { EXPORT_ERRORS, EXPORT_STEPS } from '@proton/calendar/interfaces/Export';
 import DynamicProgress from '@proton/components/components/progress/DynamicProgress';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
 import { getEventsCount } from '@proton/shared/lib/api/calendars';
 import { getApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
-import { processInBatches } from '@proton/shared/lib/calendar/export/export';
-import type { ExportCalendarModel, ExportError } from '@proton/shared/lib/interfaces/calendar/Export';
-import { EXPORT_ERRORS, EXPORT_STEPS } from '@proton/shared/lib/interfaces/calendar/Export';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import { useGetCalendarInfo } from '../hooks/useGetCalendarInfo';

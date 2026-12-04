@@ -7,6 +7,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
+import { filterOutAcceptedInvitations } from '@proton/calendar/sharing/shareProton/shareProton';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
@@ -16,7 +17,6 @@ import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscr
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { removeInvitation, removeMember } from '@proton/shared/lib/api/calendars';
 import { CALENDAR_SETTINGS_SECTION_ID, MAX_CALENDAR_MEMBERS } from '@proton/shared/lib/calendar/constants';
-import { filterOutAcceptedInvitations } from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
 import {
     APPS,
     APP_UPSELL_REF_PATH,

@@ -9,6 +9,8 @@ import CalendarLimitReachedModal from '@proton/calendar-settings/CalendarLimitRe
 import HolidaysCalendarModal from '@proton/calendar-settings/calendarModal/holidaysCalendarModal/HolidaysCalendarModal';
 import { PersonalCalendarModal } from '@proton/calendar-settings/calendarModal/personalCalendarModal/PersonalCalendarModal';
 import SubscribedCalendarModal from '@proton/calendar-settings/calendarModal/subscribedCalendarModal/SubscribedCalendarModal';
+import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/calendar/calendar';
+import { getHasUserReachedCalendarsLimit } from '@proton/calendar/calendarLimits';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { changeCalendarVisiblity } from '@proton/calendar/calendars/actions';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
@@ -22,8 +24,6 @@ import useLocalState from '@proton/components/hooks/useLocalState';
 import { useLoadingByKey } from '@proton/hooks/useLoading';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
-import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/shared/lib/calendar/calendar';
-import { getHasUserReachedCalendarsLimit } from '@proton/shared/lib/calendar/calendarLimits';
 import { getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';
 import { APPS } from '@proton/shared/lib/constants';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

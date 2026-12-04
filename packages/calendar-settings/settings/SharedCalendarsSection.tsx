@@ -6,6 +6,9 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import { CALENDAR_STATUS_TYPE, getCalendarStatusBadges, getDisabledCalendarBadge } from '@proton/calendar/badges';
+import { ShareCalendarSignatureVerificationError } from '@proton/calendar/sharing/shareProton/ShareCalendarSignatureVerificationError';
+import { getCalendarNameSubline, getCalendarNameWithOwner } from '@proton/calendar/sharing/shareProton/shareProton';
 import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import Info from '@proton/components/components/link/Info';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
@@ -21,18 +24,8 @@ import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import {
-    CALENDAR_STATUS_TYPE,
-    getCalendarStatusBadges,
-    getDisabledCalendarBadge,
-} from '@proton/shared/lib/calendar/badges';
 import { CALENDAR_TYPE } from '@proton/shared/lib/calendar/constants';
 import { getCalendarSubpagePath } from '@proton/shared/lib/calendar/settingsRoutes';
-import { ShareCalendarSignatureVerificationError } from '@proton/shared/lib/calendar/sharing/shareProton/ShareCalendarSignatureVerificationError';
-import {
-    getCalendarNameSubline,
-    getCalendarNameWithOwner,
-} from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
 import { APPS } from '@proton/shared/lib/constants';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { getIsAddressDisabled } from '@proton/shared/lib/helpers/address';

@@ -5,28 +5,28 @@ import { serverTime } from '@protontech/crypto';
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { getHasDefaultNotifications, getHasSharedEventContent } from '@proton/calendar/apiModels';
+import { getAttendeeEmail, withPmAttendees } from '@proton/calendar/attendees';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
-import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
-import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
-import { useGetMailSettings } from '@proton/mail/store/mailSettings/hooks';
-import { syncMultipleEvents as syncMultipleEventsRoute } from '@proton/shared/lib/api/calendars';
-import { getHasDefaultNotifications, getHasSharedEventContent } from '@proton/shared/lib/calendar/apiModels';
-import { getAttendeeEmail, withPmAttendees } from '@proton/shared/lib/calendar/attendees';
-import { DEFAULT_ATTENDEE_PERMISSIONS, ICAL_METHOD, MAX_ATTENDEES } from '@proton/shared/lib/calendar/constants';
-import { getBase64SharedSessionKey, getCreationKeys } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { getInviteLocale } from '@proton/shared/lib/calendar/getSettings';
-import { ADD_EVENT_ERROR_TYPE, AddAttendeeError } from '@proton/shared/lib/calendar/mailIntegration/AddAttendeeError';
+import { getBase64SharedSessionKey, getCreationKeys } from '@proton/calendar/crypto/keys/helpers';
+import { getInviteLocale } from '@proton/calendar/getSettings';
+import { ADD_EVENT_ERROR_TYPE, AddAttendeeError } from '@proton/calendar/mailIntegration/AddAttendeeError';
 import {
     createInviteIcs,
     generateEmailBody,
     generateEmailSubject,
     generateVtimezonesComponents,
     getIcsMessageWithPreferences,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { createCalendarEvent } from '@proton/shared/lib/calendar/serialize';
+} from '@proton/calendar/mailIntegration/invite';
+import { createCalendarEvent } from '@proton/calendar/serialize';
+import { withDtstamp } from '@proton/calendar/veventHelper';
+import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
+import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
+import useRelocalizeText from '@proton/components/hooks/useRelocalizeText';
+import { useGetMailSettings } from '@proton/mail/store/mailSettings/hooks';
+import { syncMultipleEvents as syncMultipleEventsRoute } from '@proton/shared/lib/api/calendars';
+import { DEFAULT_ATTENDEE_PERMISSIONS, ICAL_METHOD, MAX_ATTENDEES } from '@proton/shared/lib/calendar/constants';
 import { prodId } from '@proton/shared/lib/calendar/vcalConfig';
-import { withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { SyncMultipleApiResponse } from '@proton/shared/lib/interfaces/calendar/Api';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';

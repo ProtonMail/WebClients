@@ -1,5 +1,6 @@
 import type { Location } from 'history';
 
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
 import { ES_MAX_CONCURRENT, ES_MAX_ITEMS_PER_BATCH, ES_SYNC_ACTIONS } from '@proton/encrypted-search/constants';
 import { apiHelper } from '@proton/encrypted-search/esHelpers/esAPI';
 import { decryptFromDB } from '@proton/encrypted-search/esHelpers/esDecrypt';
@@ -28,7 +29,6 @@ import type {
     CalendarEventsEventManager,
 } from '@proton/shared/lib/interfaces/calendar/EventManager';
 import type { VcalAttendeeProperty, VcalOrganizerProperty } from '@proton/shared/lib/interfaces/calendar/VcalModel';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import unique from '@proton/utils/unique';
 

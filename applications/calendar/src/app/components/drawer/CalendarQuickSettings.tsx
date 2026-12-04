@@ -8,6 +8,7 @@ import SecondaryTimezoneSelector from '@proton/calendar-settings/settings/Second
 import ShowSecondaryTimezoneToggle from '@proton/calendar-settings/settings/ShowSecondaryTimezoneToggle';
 import ViewPreferenceSelector from '@proton/calendar-settings/settings/ViewPreferenceSelector';
 import CalendarShortcutsModal from '@proton/calendar-settings/shortcutsModal/CalendarShortcutsModal';
+import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/calendar/calendar';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal';
 import DefaultQuickSettings from '@proton/components/components/drawer/views/quickSettings/DefaultQuickSettings';
@@ -27,7 +28,6 @@ import WeekStartSelector from '@proton/components/containers/general/WeekStartSe
 import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
-import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/shared/lib/calendar/calendar';
 import type { CalendarUserSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import NukeSearchIndexButton from '../../containers/calendar/confirmationModals/NukeSearchIndexButton';

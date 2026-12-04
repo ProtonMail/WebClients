@@ -1,6 +1,6 @@
+import setupHolidaysCalendarHelper from '@proton/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import { updateCalendarSettings } from '@proton/shared/lib/api/calendars';
 import type { CALENDAR_SHARE_BUSY_TIME_SLOTS } from '@proton/shared/lib/calendar/constants';
-import setupHolidaysCalendarHelper from '@proton/shared/lib/calendar/crypto/keys/setupHolidaysCalendarHelper';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { JoinHolidayCalendarResponse } from '@proton/shared/lib/interfaces/calendar/Api';

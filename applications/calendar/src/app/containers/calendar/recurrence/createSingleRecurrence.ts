@@ -1,6 +1,6 @@
-import { toExdate } from '@proton/shared/lib/calendar/exdate';
-import { getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
+import { toExdate } from '@proton/calendar/exdate';
+import { getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { fromUTCDate } from '@proton/shared/lib/date/timezone';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';

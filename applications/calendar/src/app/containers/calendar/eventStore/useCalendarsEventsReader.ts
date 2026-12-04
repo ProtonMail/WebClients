@@ -4,20 +4,20 @@ import { useEffect, useRef, useState } from 'react';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { fetchPaginatedAttendeesInfo } from '@proton/calendar/attendeeInfos';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
+import { naiveGetIsDecryptionError } from '@proton/calendar/helper';
+import type { GetCalendarEventRaw } from '@proton/calendar/interfaces/GetCalendarEventRaw';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import { getEvent } from '@proton/shared/lib/api/calendars';
 import { getApiWithAbort } from '@proton/shared/lib/api/helpers/customConfig';
-import { fetchPaginatedAttendeesInfo } from '@proton/shared/lib/calendar/attendeeInfos';
 import { ATTENDEE_MORE_ATTENDEES } from '@proton/shared/lib/calendar/constants';
-import { naiveGetIsDecryptionError } from '@proton/shared/lib/calendar/helper';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { wait } from '@proton/shared/lib/helpers/promise';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
-import type { GetCalendarEventRaw } from '@proton/shared/lib/interfaces/hooks/GetCalendarEventRaw';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 
 import type { OpenedMailEvent } from '../../../hooks/useGetOpenedMailEvents';

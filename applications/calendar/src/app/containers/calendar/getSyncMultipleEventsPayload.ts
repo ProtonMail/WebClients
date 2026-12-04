@@ -1,13 +1,13 @@
 import type { PublicKeyReference, SessionKey } from '@protontech/crypto';
 
 import type { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
+import { getHasSharedEventContent, getHasSharedKeyPacket } from '@proton/calendar/apiModels';
 import type { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
+import { getCreationKeys } from '@proton/calendar/crypto/keys/helpers';
+import { createCalendarEvent } from '@proton/calendar/serialize';
+import { getVeventColorValue, withoutRedundantDtEnd } from '@proton/calendar/veventHelper';
 import { syncMultipleEvents as syncMultipleEventsRoute } from '@proton/shared/lib/api/calendars';
-import { getHasSharedEventContent, getHasSharedKeyPacket } from '@proton/shared/lib/calendar/apiModels';
 import { DEFAULT_ATTENDEE_PERMISSIONS } from '@proton/shared/lib/calendar/constants';
-import { getCreationKeys } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { createCalendarEvent } from '@proton/shared/lib/calendar/serialize';
-import { getVeventColorValue, withoutRedundantDtEnd } from '@proton/shared/lib/calendar/veventHelper';
 import { booleanToNumber } from '@proton/shared/lib/helpers/boolean';
 import type {
     CreateCalendarEventSyncData,

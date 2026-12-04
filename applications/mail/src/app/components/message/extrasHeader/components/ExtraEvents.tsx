@@ -11,8 +11,23 @@ import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useGetCalendarInfo } from '@proton/calendar-settings/hooks/useGetCalendarInfo';
 import useGetOrCreateCalendarAndSettings from '@proton/calendar-settings/hooks/useGetOrCreateCalendarAndSettings';
+import {
+    getCanCreateCalendar,
+    getDefaultCalendar,
+    getIsCalendarDisabled,
+    getOwnedPersonalCalendars,
+} from '@proton/calendar/calendar';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
 import { useGetCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
+import {
+    EventInvitationError,
+    cloneEventInvitationErrorWithConfig,
+} from '@proton/calendar/icsSurgery/EventInvitationError';
+import {
+    EVENT_INVITATION_ERROR_TYPE,
+    INVITATION_ERROR_TYPE,
+} from '@proton/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
+import { getIsVcalErrorComponent, getVcalendarHasNoErrorComponents } from '@proton/calendar/vcalHelper';
 import { useGetCanonicalEmailsMap } from '@proton/components/hooks/useGetCanonicalEmailsMap';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import useLoading from '@proton/hooks/useLoading';
@@ -25,22 +40,7 @@ import { updateAttachment } from '@proton/mail-message/store/attachments/attachm
 import type { DecryptedAttachment } from '@proton/mail-message/store/attachments/attachmentsTypes';
 import type { MessageErrors, MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { errors as errorsAction } from '@proton/mail-message/store/messages/read/messagesReadActions';
-import {
-    getCanCreateCalendar,
-    getDefaultCalendar,
-    getIsCalendarDisabled,
-    getOwnedPersonalCalendars,
-} from '@proton/shared/lib/calendar/calendar';
 import { ICAL_MIME_TYPE } from '@proton/shared/lib/calendar/constants';
-import {
-    EventInvitationError,
-    cloneEventInvitationErrorWithConfig,
-} from '@proton/shared/lib/calendar/icsSurgery/EventInvitationError';
-import {
-    EVENT_INVITATION_ERROR_TYPE,
-    INVITATION_ERROR_TYPE,
-} from '@proton/shared/lib/calendar/icsSurgery/errors/icsSurgeryErrorTypes';
-import { getIsVcalErrorComponent, getVcalendarHasNoErrorComponents } from '@proton/shared/lib/calendar/vcalHelper';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
 import { captureMessage } from '@proton/shared/lib/helpers/sentry';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';

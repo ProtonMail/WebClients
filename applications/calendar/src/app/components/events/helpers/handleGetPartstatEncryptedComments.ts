@@ -1,8 +1,8 @@
+import { getSharedSessionKey } from '@proton/calendar/crypto/keys/helpers';
+import type { GetCalendarKeys } from '@proton/calendar/interfaces/GetCalendarKeys';
 import { getEncryptedRSVPComment } from '@proton/shared/lib/calendar/crypto/helpers';
-import { getSharedSessionKey } from '@proton/shared/lib/calendar/crypto/keys/helpers';
 import type { PartstatData } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys';
-import type { GetCalendarKeys } from '@proton/shared/lib/interfaces/hooks/GetCalendarKeys';
 
 import { getIsCalendarEvent } from '../../../containers/calendar/eventStore/cache/helper';
 import type { CalendarViewEventData } from '../../../containers/calendar/interface';

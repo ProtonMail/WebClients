@@ -5,12 +5,12 @@ import { differenceInMilliseconds, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
+import { getAlarmMessage, getNextEventTime } from '@proton/calendar/alarms';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useHasSuspendedCounter from '@proton/components/hooks/useHasSuspendedCounter';
 import { create, createElectronNotification } from '@proton/desktop/desktopNotification';
 import { getEvent as getEventRoute } from '@proton/shared/lib/api/calendars';
-import { getAlarmMessage, getNextEventTime } from '@proton/shared/lib/calendar/alarms';
 import { MINUTE } from '@proton/shared/lib/constants';
 import { getIsIframe } from '@proton/shared/lib/helpers/browser';
 import { isElectronMail } from '@proton/shared/lib/helpers/desktop';

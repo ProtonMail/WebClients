@@ -6,10 +6,10 @@ import { useHasMeetProductAccess } from '@proton/account/organization/useHasMeet
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
+import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/calendar/calendar';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import useEventManager from '@proton/components/hooks/useEventManager';
 import { updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
-import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/shared/lib/calendar/calendar';
 import { AutoAddVideoConferenceLinkProvider } from '@proton/shared/lib/calendar/constants';
 import { MEET_APP_NAME, MINUTE } from '@proton/shared/lib/constants';
 

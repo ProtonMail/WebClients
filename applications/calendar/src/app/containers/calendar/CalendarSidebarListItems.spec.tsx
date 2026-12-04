@@ -6,14 +6,11 @@ import { createMemoryHistory } from 'history';
 import { vi } from 'vitest';
 import type { Mock } from 'vitest';
 
+import { getIsCalendarDisabled } from '@proton/calendar/calendar';
+import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
+import { getCalendarHasSubscriptionParameters, getCalendarIsNotSyncedInfo } from '@proton/calendar/subscribe/helpers';
 import { mockUseAuthentication } from '@proton/components/testing/mockUseAuthentication';
-import { getIsCalendarDisabled } from '@proton/shared/lib/calendar/calendar';
 import { CALENDAR_FLAGS, CALENDAR_TYPE } from '@proton/shared/lib/calendar/constants';
-import { MEMBER_PERMISSIONS } from '@proton/shared/lib/calendar/permissions';
-import {
-    getCalendarHasSubscriptionParameters,
-    getCalendarIsNotSyncedInfo,
-} from '@proton/shared/lib/calendar/subscribe/helpers';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
@@ -58,14 +55,14 @@ vi.mock('@proton/components/containers/contacts/ContactEmailsProvider', () => ({
     default: ({ children }: any) => <>{children}</>,
 }));
 
-vi.mock('@proton/shared/lib/calendar/subscribe/helpers', async () => ({
-    ...(await vi.importActual('@proton/shared/lib/calendar/subscribe/helpers')),
+vi.mock('@proton/calendar/subscribe/helpers', async () => ({
+    ...(await vi.importActual('@proton/calendar/subscribe/helpers')),
     getCalendarHasSubscriptionParameters: vi.fn(),
     getCalendarIsNotSyncedInfo: vi.fn(),
 }));
 
-vi.mock('@proton/shared/lib/calendar/calendar', async () => ({
-    ...(await vi.importActual('@proton/shared/lib/calendar/calendar')),
+vi.mock('@proton/calendar/calendar', async () => ({
+    ...(await vi.importActual('@proton/calendar/calendar')),
     getIsCalendarDisabled: vi.fn(),
 }));
 

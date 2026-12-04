@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
+import type { ImportEventError } from '@proton/calendar/icsSurgery/ImportEventError';
 import Bordered from '@proton/components/components/container/Bordered';
 import Details from '@proton/components/components/container/Details';
 import Summary from '@proton/components/components/container/Summary';
 import { MAX_UID_CHARS_DISPLAY } from '@proton/shared/lib/calendar/constants';
-import type { ImportEventError } from '@proton/shared/lib/calendar/icsSurgery/ImportEventError';
 import { truncateMore } from '@proton/shared/lib/helpers/string';
 
 const getComponentText = (component: string) => {

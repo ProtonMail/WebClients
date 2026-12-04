@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
+import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
 import Alert from '@proton/components/components/alert/Alert';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getHasRecurrenceId } from '@proton/shared/lib/calendar/vcalHelper';
 import { CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 

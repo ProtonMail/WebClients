@@ -2,10 +2,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useIsMeetVideoConferenceEnabled } from '@proton/calendar-settings/settings/useIsMeetVideoConferenceEnabled';
+import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/calendar/calendar';
 import { calendarSettingsActions } from '@proton/calendar/calendarUserSettings';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
 import { updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
-import { DEFAULT_CALENDAR_USER_SETTINGS } from '@proton/shared/lib/calendar/calendar';
 import type { CalendarUserSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 
 import CalendarSettings from './CalendarSettings';

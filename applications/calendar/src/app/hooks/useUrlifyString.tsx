@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/shared/lib/calendar/sanitize';
-import urlify, { type UrlifyOptions } from '@proton/shared/lib/calendar/urlify';
+import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/calendar/sanitize';
+import urlify, { type UrlifyOptions } from '@proton/calendar/urlify';
 
 interface Props {
     text?: string;

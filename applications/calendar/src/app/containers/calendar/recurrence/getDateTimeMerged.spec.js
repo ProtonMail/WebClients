@@ -1,4 +1,4 @@
-import { getDateProperty, getDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
+import { getDateProperty, getDateTimeProperty } from '@proton/calendar/vcalConverter';
 import { fromUTCDate } from '@proton/shared/lib/date/timezone';
 
 import { getStartDateTimeMerged } from './getDateTimeMerged';

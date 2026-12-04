@@ -1,12 +1,12 @@
 import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
+import { getHasRecurrenceId } from '@proton/calendar/vcalHelper';
+import { getIsEventCancelled } from '@proton/calendar/veventHelper';
 import Alert from '@proton/components/components/alert/Alert';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
 import { getCalendarsSettingsPath } from '@proton/shared/lib/calendar/settingsRoutes';
-import { getHasRecurrenceId } from '@proton/shared/lib/calendar/vcalHelper';
-import { getIsEventCancelled } from '@proton/shared/lib/calendar/veventHelper';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';

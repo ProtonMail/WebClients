@@ -1,6 +1,6 @@
-import { triggerToModel } from '@proton/shared/lib/calendar/alarms/notificationModel';
+import { triggerToModel } from '@proton/calendar/alarms/notificationModel';
+import { fromTriggerString } from '@proton/calendar/vcal';
 import { NOTIFICATION_TYPE_API, NOTIFICATION_UNITS, NOTIFICATION_WHEN } from '@proton/shared/lib/calendar/constants';
-import { fromTriggerString } from '@proton/shared/lib/calendar/vcal';
 
 describe('properties to model positive trigger', () => {
     test('part day 0', () => {

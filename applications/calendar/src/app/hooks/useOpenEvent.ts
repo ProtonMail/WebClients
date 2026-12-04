@@ -4,13 +4,13 @@ import { addMilliseconds, getUnixTime } from 'date-fns';
 
 import { useApi } from '@proton/app-context/useApi';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
+import { getMemberAndAddress } from '@proton/calendar/members';
+import { getOccurrences } from '@proton/calendar/recurrence/recurring';
+import { getIsPropertyAllDay, getPropertyTzid } from '@proton/calendar/vcalHelper';
+import { getRecurrenceIdDate } from '@proton/calendar/veventHelper';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getEvent, updateMember } from '@proton/shared/lib/api/calendars';
 import { MAXIMUM_DATE, MINIMUM_DATE } from '@proton/shared/lib/calendar/constants';
-import { getMemberAndAddress } from '@proton/shared/lib/calendar/members';
-import { getOccurrences } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getIsPropertyAllDay, getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
-import { getRecurrenceIdDate } from '@proton/shared/lib/calendar/veventHelper';
 import { isSameDay } from '@proton/shared/lib/date-fns-utc';
 import { toUTCDate } from '@proton/shared/lib/date/timezone';
 import type { Address } from '@proton/shared/lib/interfaces/Address';

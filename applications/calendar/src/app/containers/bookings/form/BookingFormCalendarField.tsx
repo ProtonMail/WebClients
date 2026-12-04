@@ -2,6 +2,12 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import {
+    getIsCalendarDisabled,
+    getIsHolidaysCalendar,
+    getVisualCalendars,
+    sortCalendars,
+} from '@proton/calendar/calendar';
 import { useCalendars, useWriteableCalendars } from '@proton/calendar/calendars/hooks';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import Checkbox from '@proton/components/components/input/Checkbox';
@@ -9,12 +15,6 @@ import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { InputField } from '@proton/components/components/v2/field/InputField';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
-import {
-    getIsCalendarDisabled,
-    getIsHolidaysCalendar,
-    getVisualCalendars,
-    sortCalendars,
-} from '@proton/shared/lib/calendar/calendar';
 import clsx from '@proton/utils/clsx';
 
 import { useBookings } from '../bookingsProvider/BookingsProvider';

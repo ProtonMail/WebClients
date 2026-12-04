@@ -1,20 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
+import { apiNotificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
+import { toInternalAttendee } from '@proton/calendar/attendees';
 import { useGetCalendarKeys } from '@proton/calendar/calendarBootstrap/keys';
+import { getCalendarEventDecryptionKeys } from '@proton/calendar/crypto/keys/helpers';
+import { readSessionKeys } from '@proton/calendar/deserialize';
+import { getIsAllDay } from '@proton/calendar/veventHelper';
 import { useContactEmailsCache } from '@proton/components/containers/contacts/ContactEmailsProvider';
 import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
-import { apiNotificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
-import { toInternalAttendee } from '@proton/shared/lib/calendar/attendees';
 import {
     EVENT_VERIFICATION_STATUS,
     ICAL_ATTENDEE_ROLE,
     ICAL_ATTENDEE_RSVP,
     ICAL_ATTENDEE_STATUS,
 } from '@proton/shared/lib/calendar/constants';
-import { getCalendarEventDecryptionKeys } from '@proton/shared/lib/calendar/crypto/keys/helpers';
-import { readSessionKeys } from '@proton/shared/lib/calendar/deserialize';
-import { getIsAllDay } from '@proton/shared/lib/calendar/veventHelper';
 import type { CalendarSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { AttendeeModel, CalendarEvent, EventModelReadView } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
@@ -202,6 +202,7 @@ const useReadEvent = (
 
                 await processAttendees();
             } catch (e) {
+                // eslint-disable-next-line no-console
                 console.error('[useReadEvent] Error merging/decrypting backend attendees:', e);
             }
         };

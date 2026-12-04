@@ -1,4 +1,4 @@
-import { getDtendProperty } from '@proton/shared/lib/calendar/vcalConverter';
+import { getDtendProperty } from '@proton/calendar/vcalConverter';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

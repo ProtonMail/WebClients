@@ -14,7 +14,7 @@ vi.mock('@proton/desktop/desktopNotification', () => ({
     create: vi.fn(),
     createElectronNotification: vi.fn(),
 }));
-vi.mock('@proton/shared/lib/calendar/alarms', () => ({
+vi.mock('@proton/calendar/alarms', () => ({
     getAlarmMessage: () => 'Standup starts now',
     getNextEventTime: () => Date.now(),
 }));

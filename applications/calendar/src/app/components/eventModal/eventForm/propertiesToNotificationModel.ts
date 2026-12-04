@@ -1,8 +1,8 @@
-import { filterFutureNotifications, sortNotificationsByAscendingTrigger } from '@proton/shared/lib/calendar/alarms';
-import { triggerToModel } from '@proton/shared/lib/calendar/alarms/notificationModel';
+import { filterFutureNotifications, sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
+import { triggerToModel } from '@proton/calendar/alarms/notificationModel';
+import { getSupportedAlarmAction } from '@proton/calendar/icsSurgery/valarm';
+import { getIsAlarmComponent } from '@proton/calendar/vcalHelper';
 import { ICAL_ALARM_ACTION, NOTIFICATION_TYPE_API } from '@proton/shared/lib/calendar/constants';
-import { getSupportedAlarmAction } from '@proton/shared/lib/calendar/icsSurgery/valarm';
-import { getIsAlarmComponent } from '@proton/shared/lib/calendar/vcalHelper';
 import type { NotificationModel } from '@proton/shared/lib/interfaces/calendar/Notification';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import generateUID from '@proton/utils/generateUID';

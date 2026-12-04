@@ -1,10 +1,10 @@
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
+import { getLinkToCalendarEvent } from '@proton/calendar/helper';
 import AppLink from '@proton/components/components/link/AppLink';
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
-import { getLinkToCalendarEvent } from '@proton/shared/lib/calendar/helper';
 import { APPS } from '@proton/shared/lib/constants';
 
 import { openCalendarEventInDrawer } from '../../../../../helpers/calendar/drawer';

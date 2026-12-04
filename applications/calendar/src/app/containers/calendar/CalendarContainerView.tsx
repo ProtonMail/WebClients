@@ -14,6 +14,8 @@ import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
 import CalendarSelectIcon from '@proton/calendar-settings/calendarSelect/CalendarSelectIcon';
+import { emailToAttendee } from '@proton/calendar/attendees';
+import { getDefaultView } from '@proton/calendar/getSettings';
 import FloatingButton from '@proton/components/components/button/FloatingButton';
 import DrawerApp from '@proton/components/components/drawer/DrawerApp';
 import DrawerSidebar from '@proton/components/components/drawer/DrawerSidebar';
@@ -53,9 +55,7 @@ import { OfferTopBanner } from '@proton/offers-delivery/components/OfferTopBanne
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
 import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
 import PendingInvitationTopBanner from '@proton/settings/containers/pendingInvitations/PendingInvitationTopBanner';
-import { emailToAttendee } from '@proton/shared/lib/calendar/attendees';
 import { MAXIMUM_DATE, MINIMUM_DATE, VIEWS } from '@proton/shared/lib/calendar/constants';
-import { getDefaultView } from '@proton/shared/lib/calendar/getSettings';
 import { APPS, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import type { WeekStartsOn } from '@proton/shared/lib/date-fns-utc/interface';
 import { fromUTCDate, toLocalDate } from '@proton/shared/lib/date/timezone';

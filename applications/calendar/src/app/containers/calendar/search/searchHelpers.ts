@@ -1,11 +1,11 @@
 import { getUnixTime, isAfter, isBefore } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import type { OccurrenceIterationCache } from '@proton/calendar/recurrence/recurring';
+import { getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
+import { propertyToUTCDate } from '@proton/calendar/vcalConverter';
 import type { ESItem } from '@proton/encrypted-search/models/interfaces';
 import { MAXIMUM_DATE_UTC } from '@proton/shared/lib/calendar/constants';
-import type { OccurrenceIterationCache } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { propertyToUTCDate } from '@proton/shared/lib/calendar/vcalConverter';
 import { DAY, SECOND } from '@proton/shared/lib/constants';
 import {
     addDays as addUTCDays,
@@ -180,6 +180,7 @@ export const expandSearchItem = ({
         });
     } catch (e: any) {
         // ignore events that fail to be expanded
+        // eslint-disable-next-line no-console
         console.warn(e);
     }
 };

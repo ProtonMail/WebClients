@@ -1,21 +1,21 @@
 import { vi } from 'vitest';
 
-import { parse } from '@proton/shared/lib/calendar/vcal';
+import { parse } from '@proton/calendar/vcal';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import type { SyncMultipleEventsArguments } from './getSyncMultipleEventsPayload';
 import getSyncMultipleEventsPayload, { SyncOperationTypes } from './getSyncMultipleEventsPayload';
 
-vi.mock('@proton/shared/lib/calendar/serialize', () => ({
+vi.mock('@proton/calendar/serialize', () => ({
     createCalendarEvent: vi.fn(() => ({})),
 }));
 
-vi.mock('@proton/shared/lib/calendar/apiModels', () => ({
+vi.mock('@proton/calendar/apiModels', () => ({
     getHasSharedKeyPacket: vi.fn(() => true),
 }));
 
-vi.mock('@proton/shared/lib/calendar/crypto/keys/helpers', () => ({
+vi.mock('@proton/calendar/crypto/keys/helpers', () => ({
     getCreationKeys: vi.fn(() => ({})),
 }));
 

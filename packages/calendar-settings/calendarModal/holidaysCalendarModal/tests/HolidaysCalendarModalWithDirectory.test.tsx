@@ -2,11 +2,11 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
+import { generateHolidaysCalendars } from '@proton/calendar/testing/calendarBuilders';
 import { mockNotifications } from '@proton/components/testing/mockNotifications';
 import { ACCENT_COLORS_MAP } from '@proton/shared/lib/colors';
 import { localeCode, setLocales } from '@proton/shared/lib/i18n';
 import type { HolidaysDirectoryCalendar, VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
-import { generateHolidaysCalendars } from '@proton/shared/testing/calendarBuilders';
 
 import { CALENDAR_MODAL_TYPE } from '../../interface';
 import HolidaysCalendarModalWithDirectory from '../HolidaysCalendarModalWithDirectory';

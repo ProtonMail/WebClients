@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
+import { getIsVeventCancelled } from '@proton/calendar/vcalHelper';
 import { ICAL_ATTENDEE_STATUS, ICAL_METHOD } from '@proton/shared/lib/calendar/constants';
-import { getIsVeventCancelled } from '@proton/shared/lib/calendar/vcalHelper';
 import type { RequireSome } from '@proton/shared/lib/interfaces/utils';
 
 import type { InvitationModel } from './invite';

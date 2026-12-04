@@ -1,5 +1,5 @@
-import { getDateOrDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
-import { getHasDtend, getIsPropertyAllDay } from '@proton/shared/lib/calendar/vcalHelper';
+import { getDateOrDateTimeProperty } from '@proton/calendar/vcalConverter';
+import { getHasDtend, getIsPropertyAllDay } from '@proton/calendar/vcalHelper';
 import { addDays } from '@proton/shared/lib/date-fns-utc';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 

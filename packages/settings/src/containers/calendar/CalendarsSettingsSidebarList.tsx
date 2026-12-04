@@ -5,6 +5,7 @@ import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import CalendarSelectIcon from '@proton/calendar-settings/calendarSelect/CalendarSelectIcon';
+import { getVisualCalendars, sortCalendars } from '@proton/calendar/calendar';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import SettingsListItem from '@proton/components/components/sidebar/SettingsListItem';
 import SidebarListItem from '@proton/components/components/sidebar/SidebarListItem';
@@ -18,7 +19,6 @@ import { getSectionPath } from '@proton/components/containers/layout/helper';
 import type { SectionConfig } from '@proton/components/containers/layout/interface';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
-import { getVisualCalendars, sortCalendars } from '@proton/shared/lib/calendar/calendar';
 import { getIsCalendarSubpage } from '@proton/shared/lib/calendar/settingsRoutes';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import clsx from '@proton/utils/clsx';

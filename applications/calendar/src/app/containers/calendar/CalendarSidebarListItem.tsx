@@ -4,6 +4,14 @@ import { useUser } from '@proton/account/user/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import {
+    getIsCalendarDisabled,
+    getIsCalendarWritable,
+    getIsOwnedCalendar,
+    getIsPersonalCalendar,
+    getIsSubscribedCalendar,
+} from '@proton/calendar/calendar';
+import { getCalendarHasSubscriptionParameters, getCalendarIsNotSyncedInfo } from '@proton/calendar/subscribe/helpers';
 import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
 import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
 import DropdownMenuLink from '@proton/components/components/dropdown/DropdownMenuLink';
@@ -14,19 +22,8 @@ import SidebarListItem from '@proton/components/components/sidebar/SidebarListIt
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
 import SidebarListItemLabel from '@proton/components/components/sidebar/SidebarListItemLabel';
 import { IcThreeDotsHorizontal } from '@proton/icons/icons/IcThreeDotsHorizontal';
-import {
-    getIsCalendarDisabled,
-    getIsCalendarWritable,
-    getIsOwnedCalendar,
-    getIsPersonalCalendar,
-    getIsSubscribedCalendar,
-} from '@proton/shared/lib/calendar/calendar';
 import { COLORS } from '@proton/shared/lib/calendar/constants';
 import { getCalendarSubpagePath } from '@proton/shared/lib/calendar/settingsRoutes';
-import {
-    getCalendarHasSubscriptionParameters,
-    getCalendarIsNotSyncedInfo,
-} from '@proton/shared/lib/calendar/subscribe/helpers';
 import { APPS } from '@proton/shared/lib/constants';
 import type { VisualCalendar } from '@proton/shared/lib/interfaces/calendar/Calendar';
 import type { SubscribedCalendar } from '@proton/shared/lib/interfaces/calendar/Subscription';

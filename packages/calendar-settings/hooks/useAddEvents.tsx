@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
-import { processInBatches } from '@proton/shared/lib/calendar/import/encryptAndSubmit';
+import { processInBatches } from '@proton/calendar/import/encryptAndSubmit';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
 import { useGetCalendarInfo } from './useGetCalendarInfo';

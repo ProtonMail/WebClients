@@ -12,8 +12,21 @@ import { Banner } from '@proton/atoms/Banner/Banner';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Href } from '@proton/atoms/Href/Href';
 import { useVideoConferencingWidget } from '@proton/calendar-video-conferencing/videoConferencing/widget';
+import { getPaginatedEventsByUID } from '@proton/calendar/api';
+import {
+    getCalendarWithReactivatedKeys,
+    getDoesCalendarNeedUserAction,
+    getVisualCalendars,
+} from '@proton/calendar/calendar';
 import { useGetCalendarEventRaw } from '@proton/calendar/calendarEvent/useGetCalendarEventRaw';
 import { useGetCalendars } from '@proton/calendar/calendars/hooks';
+import { getSelfAddressData } from '@proton/calendar/deserialize';
+import { getDisplayTitle } from '@proton/calendar/helper';
+import { getParticipant } from '@proton/calendar/mailIntegration/invite';
+import { getOccurrencesBetween } from '@proton/calendar/recurrence/recurring';
+import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/calendar/sanitize';
+import urlify from '@proton/calendar/urlify';
+import { getIsEventCancelled } from '@proton/calendar/veventHelper';
 import CalendarEventDateHeader from '@proton/components/components/calendarEventDateHeader/CalendarEventDateHeader';
 import IconRow from '@proton/components/components/iconRow/IconRow';
 import AppLink from '@proton/components/components/link/AppLink';
@@ -28,19 +41,6 @@ import { useContactsMap } from '@proton/mail-message/hooks/contact/useContacts';
 import type { MessageErrors } from '@proton/mail-message/store/messages/messagesTypes';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { getEvent } from '@proton/shared/lib/api/calendars';
-import { getPaginatedEventsByUID } from '@proton/shared/lib/calendar/api';
-import {
-    getCalendarWithReactivatedKeys,
-    getDoesCalendarNeedUserAction,
-    getVisualCalendars,
-} from '@proton/shared/lib/calendar/calendar';
-import { getSelfAddressData } from '@proton/shared/lib/calendar/deserialize';
-import { getDisplayTitle } from '@proton/shared/lib/calendar/helper';
-import { getParticipant } from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { getOccurrencesBetween } from '@proton/shared/lib/calendar/recurrence/recurring';
-import { escapeInvalidHtmlTags, restrictedCalendarSanitize } from '@proton/shared/lib/calendar/sanitize';
-import urlify from '@proton/shared/lib/calendar/urlify';
-import { getIsEventCancelled } from '@proton/shared/lib/calendar/veventHelper';
 import { APPS, CALENDAR_APP_NAME, SECOND } from '@proton/shared/lib/constants';
 import { toUTCDate } from '@proton/shared/lib/date/timezone';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';

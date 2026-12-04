@@ -30,7 +30,7 @@ vi.mock('@proton/payments-ui/client-extensions/usePaymentFacade', () => ({ usePa
 vi.mock('@proton/payments-ui/containers/payments/subscription/modal-components/SubscriptionCheckout', () => ({
     useAvailableCurrenciesForPlan: () => [],
 }));
-vi.mock('@proton/shared/lib/calendar/plans', () => ({
+vi.mock('@proton/calendar/plans', () => ({
     getShouldCalendarPreventSubscripitionChange: () => Promise.resolve(false),
 }));
 

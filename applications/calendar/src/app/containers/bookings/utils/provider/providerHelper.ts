@@ -11,7 +11,7 @@ import {
 import type { InternalBookingPage } from '@proton/calendar/bookings/store/interface';
 import { BookingLocation } from '@proton/calendar/bookings/types';
 import type { BookingPageEditData } from '@proton/calendar/bookings/types';
-import { getIsCalendarDisabled } from '@proton/shared/lib/calendar/calendar';
+import { getIsCalendarDisabled } from '@proton/calendar/calendar';
 import { convertUTCDateTimeToZone, fromUTCDate, getTimezone, toLocalDate } from '@proton/shared/lib/date/timezone';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import type {

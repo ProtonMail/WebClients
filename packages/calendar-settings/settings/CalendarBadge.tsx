@@ -1,6 +1,6 @@
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
+import type { CalendarStatusBadge } from '@proton/calendar/badges';
 import { Badge } from '@proton/components/components/badge/Badge';
-import type { CalendarStatusBadge } from '@proton/shared/lib/calendar/badges';
 
 const CalendarBadge = ({ badgeType, text, tooltipText, className }: Omit<CalendarStatusBadge, 'statusType'>) => {
     return tooltipText ? (

@@ -4,16 +4,16 @@ import {
     addVideoConfInfoToDescription,
     removeVideoConfInfoFromDescription,
 } from '@proton/calendar-video-conferencing/videoConferencing/videoConfHelpers';
-import { dedupeNotifications } from '@proton/shared/lib/calendar/alarms';
-import { modelToValarmComponent } from '@proton/shared/lib/calendar/alarms/modelToValarm';
-import { ICAL_EVENT_STATUS, MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
+import { dedupeNotifications } from '@proton/calendar/alarms';
+import { modelToValarmComponent } from '@proton/calendar/alarms/modelToValarm';
 import {
     buildVcalOrganizer,
     getDateProperty,
     getDateTimeProperty,
     propertyToUTCDate,
-} from '@proton/shared/lib/calendar/vcalConverter';
-import { withRequiredProperties } from '@proton/shared/lib/calendar/veventHelper';
+} from '@proton/calendar/vcalConverter';
+import { withRequiredProperties } from '@proton/calendar/veventHelper';
+import { ICAL_EVENT_STATUS, MAX_CHARS_API } from '@proton/shared/lib/calendar/constants';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { DateTimeModel, EventModel } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';

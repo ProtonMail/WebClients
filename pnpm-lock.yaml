@@ -549,6 +549,9 @@ catalogs:
     ibantools:
       specifier: 4.5.4
       version: 4.5.4
+    ical.js:
+      specifier: ^1.5.0
+      version: 1.5.0
     idb:
       specifier: ^8.0.4
       version: 8.0.4
@@ -3876,6 +3879,9 @@ importers:
       '@proton/atoms':
         specifier: workspace:^
         version: link:../../packages/atoms
+      '@proton/calendar':
+        specifier: workspace:^
+        version: link:../../packages/calendar
       '@proton/components':
         specifier: workspace:^
         version: link:../../packages/components
@@ -6406,16 +6412,34 @@ importers:
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@18.3.32)(react-redux@9.3.1(@types/react@18.3.32)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
+      date-fns:
+        specifier: 'catalog:'
+        version: 4.4.0
+      dompurify:
+        specifier: 'catalog:'
+        version: 3.5.0
+      ical.js:
+        specifier: 'catalog:'
+        version: 1.5.0
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
+      ttag:
+        specifier: 'catalog:'
+        version: 1.8.12
     devDependencies:
+      '@jackfranklin/test-data-bot':
+        specifier: ^2.1.0
+        version: 2.1.0
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
       '@proton/oxlint-config':
         specifier: workspace:^
         version: link:../oxlint-config
+      '@proton/polyfill':
+        specifier: workspace:^
+        version: link:../polyfill
       '@proton/unleash':
         specifier: workspace:^
         version: link:../unleash
@@ -6443,6 +6467,9 @@ importers:
       '@typescript/native':
         specifier: 'catalog:'
         version: typescript@7.0.2
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1(@noble/hashes@2.4.0))(msw@2.12.14(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(playwright@1.65.0)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.97.1)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2)
       jsdom:
         specifier: 'catalog:'
         version: 31.0.1(@noble/hashes@2.4.0)
@@ -6458,6 +6485,9 @@ importers:
       oxlint-tsgolint:
         specifier: 'catalog:'
         version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.0
       react:
         specifier: 'catalog:'
         version: 18.3.1
@@ -11813,9 +11843,6 @@ importers:
       '@proton/colors':
         specifier: workspace:^
         version: link:../colors
-      '@proton/redux-utilities':
-        specifier: workspace:^
-        version: link:../redux-utilities
       '@proton/sanitize':
         specifier: workspace:^
         version: link:../sanitize
@@ -11876,9 +11903,6 @@ importers:
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
-      dompurify:
-        specifier: 'catalog:'
-        version: 3.5.0
       file-saver:
         specifier: ^2.0.5
         version: 2.0.5
@@ -11886,7 +11910,7 @@ importers:
         specifier: 'catalog:'
         version: 4.10.1
       ical.js:
-        specifier: ^1.5.0
+        specifier: 'catalog:'
         version: 1.5.0
       linkify-it:
         specifier: ^5.0.2
@@ -11910,9 +11934,6 @@ importers:
         specifier: ^1.0.41
         version: 1.0.41
     devDependencies:
-      '@jackfranklin/test-data-bot':
-        specifier: ^2.1.0
-        version: 2.1.0
       '@proton/i18n':
         specifier: workspace:^
         version: link:../i18n

@@ -1,12 +1,12 @@
 import ImportModal from '@proton/calendar-settings/importModal/ImportModal';
-import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
-import { useCalendars } from '@proton/calendar/calendars/hooks';
 import {
     DEFAULT_CALENDAR_USER_SETTINGS as DEFAULT_SETTINGS,
     getPreferredActiveWritableCalendar,
     getVisualCalendars,
     sortCalendars,
-} from '@proton/shared/lib/calendar/calendar';
+} from '@proton/calendar/calendar';
+import { useCalendarUserSettings } from '@proton/calendar/calendarUserSettings/hooks';
+import { useCalendars } from '@proton/calendar/calendars/hooks';
 
 interface Props {
     onClose: () => void;

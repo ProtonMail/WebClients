@@ -1,5 +1,5 @@
-import { getUntilProperty } from '@proton/shared/lib/calendar/vcalConverter';
-import { getIsPropertyAllDay, getPropertyTzid } from '@proton/shared/lib/calendar/vcalHelper';
+import { getUntilProperty } from '@proton/calendar/vcalConverter';
+import { getIsPropertyAllDay, getPropertyTzid } from '@proton/calendar/vcalHelper';
 import { addDays } from '@proton/shared/lib/date-fns-utc';
 import { fromUTCDate } from '@proton/shared/lib/date/timezone';
 import { omit } from '@proton/shared/lib/helpers/object';

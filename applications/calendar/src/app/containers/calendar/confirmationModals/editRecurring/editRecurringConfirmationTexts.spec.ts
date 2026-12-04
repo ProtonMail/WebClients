@@ -1,5 +1,5 @@
+import { buildVcalAttendee } from '@proton/calendar/vcalConverter';
 import { ICAL_ATTENDEE_STATUS, RECURRING_TYPES } from '@proton/shared/lib/calendar/constants';
-import { buildVcalAttendee } from '@proton/shared/lib/calendar/vcalConverter';
 
 import { INVITE_ACTION_TYPES } from '../../../../interfaces/Invite';
 import { getRecurringWarningText, getTexts } from './editRecurringConfirmationTexts';

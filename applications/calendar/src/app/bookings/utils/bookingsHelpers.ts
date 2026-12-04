@@ -11,8 +11,8 @@ import {
 } from 'date-fns';
 import type { Day } from 'date-fns';
 
+import type { ExternalBookingPagePayload } from '@proton/calendar/interfaces/Bookings';
 import { dateLocale } from '@proton/shared/lib/i18n';
-import type { ExternalBookingPagePayload } from '@proton/shared/lib/interfaces/calendar/Bookings';
 
 import type { BookingTimeslot } from '../booking.store';
 import { WEEKS_IN_MINI_CALENDAR } from '../constants';

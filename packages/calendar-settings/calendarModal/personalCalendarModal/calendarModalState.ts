@@ -1,15 +1,15 @@
 import { c } from 'ttag';
 
-import { getBusySlotSettingValue } from '@proton/components/helpers/busySlots';
-import { sortNotificationsByAscendingTrigger } from '@proton/shared/lib/calendar/alarms';
-import { modelToNotifications } from '@proton/shared/lib/calendar/alarms/modelToNotifications';
+import { sortNotificationsByAscendingTrigger } from '@proton/calendar/alarms';
+import { modelToNotifications } from '@proton/calendar/alarms/modelToNotifications';
 import {
     DEFAULT_FULL_DAY_NOTIFICATION,
     DEFAULT_FULL_DAY_NOTIFICATIONS,
     DEFAULT_PART_DAY_NOTIFICATION,
     DEFAULT_PART_DAY_NOTIFICATIONS,
-} from '@proton/shared/lib/calendar/alarms/notificationDefaults';
-import { notificationsToModel } from '@proton/shared/lib/calendar/alarms/notificationsToModel';
+} from '@proton/calendar/alarms/notificationDefaults';
+import { notificationsToModel } from '@proton/calendar/alarms/notificationsToModel';
+import { getBusySlotSettingValue } from '@proton/components/helpers/busySlots';
 import { CALENDAR_TYPE, DEFAULT_EVENT_DURATION } from '@proton/shared/lib/calendar/constants';
 import { getRandomAccentColor } from '@proton/shared/lib/colors';
 import type { Address } from '@proton/shared/lib/interfaces/Address';

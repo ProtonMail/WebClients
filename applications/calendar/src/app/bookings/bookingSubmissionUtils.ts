@@ -2,27 +2,28 @@ import { CryptoProxy } from '@protontech/crypto';
 import type { SessionKey } from '@protontech/crypto';
 import { fromUnixTime } from 'date-fns';
 
+import { generateAttendeeToken } from '@proton/calendar/attendees';
+import { generateProtonCalendarUID, getDisplayTitle } from '@proton/calendar/helper';
+import type { GetVTimezonesMap } from '@proton/calendar/interfaces/GetVTimezonesMap';
+import {
+    createInviteIcs,
+    generateEmailBody,
+    generateEmailSubject,
+    generateVtimezonesComponents,
+} from '@proton/calendar/mailIntegration/invite';
+import { serialize } from '@proton/calendar/vcal';
+import { getDateTimeProperty } from '@proton/calendar/vcalConverter';
+import { withDtstamp } from '@proton/calendar/veventHelper';
 import type { SaveMeetingParams } from '@proton/meet/hooks/useSaveMeeting';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
-import { generateAttendeeToken } from '@proton/shared/lib/calendar/attendees';
 import {
     ICAL_ATTENDEE_ROLE,
     ICAL_ATTENDEE_RSVP,
     ICAL_ATTENDEE_STATUS,
     ICAL_METHOD,
 } from '@proton/shared/lib/calendar/constants';
-import { generateProtonCalendarUID, getDisplayTitle } from '@proton/shared/lib/calendar/helper';
-import {
-    createInviteIcs,
-    generateEmailBody,
-    generateEmailSubject,
-    generateVtimezonesComponents,
-} from '@proton/shared/lib/calendar/mailIntegration/invite';
-import { serialize } from '@proton/shared/lib/calendar/vcal';
 import { getProdId } from '@proton/shared/lib/calendar/vcalConfig';
-import { getDateTimeProperty } from '@proton/shared/lib/calendar/vcalConverter';
-import { withDtstamp } from '@proton/shared/lib/calendar/veventHelper';
 import { APPS } from '@proton/shared/lib/constants';
 import { convertTimestampToTimezone } from '@proton/shared/lib/date/timezone';
 import { canonicalizeEmailByGuess } from '@proton/shared/lib/helpers/email';
@@ -30,7 +31,6 @@ import { dateLocale } from '@proton/shared/lib/i18n';
 import { type CreateMeetingResponse, MeetingType } from '@proton/shared/lib/interfaces/Meet';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { GetCanonicalEmailsMap } from '@proton/shared/lib/interfaces/hooks/GetCanonicalEmailsMap';
-import type { GetVTimezonesMap } from '@proton/shared/lib/interfaces/hooks/GetVTimezonesMap';
 
 import {
     modelToAttendeeProperties,

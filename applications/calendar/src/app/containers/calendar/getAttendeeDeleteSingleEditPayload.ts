@@ -1,7 +1,7 @@
 import type { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
+import { getCalendarSignedPartWithExdate } from '@proton/calendar/veventHelper';
 import { CALENDAR_CARD_TYPE } from '@proton/shared/lib/calendar/constants';
 import { signPart } from '@proton/shared/lib/calendar/crypto/encrypt';
-import { getCalendarSignedPartWithExdate } from '@proton/shared/lib/calendar/veventHelper';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import { getPrimaryKey } from '@proton/shared/lib/keys/getPrimaryKey';
 

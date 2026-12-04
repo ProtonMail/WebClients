@@ -1,4 +1,4 @@
-import { toExdate } from '@proton/shared/lib/calendar/exdate';
+import { toExdate } from '@proton/calendar/exdate';
 import { convertTimestampToTimezone } from '@proton/shared/lib/date/timezone';
 
 const getRecurrenceIdValueFromTimestamp = (unixTimestamp: number, isAllDay: boolean, startTimezone: string) => {

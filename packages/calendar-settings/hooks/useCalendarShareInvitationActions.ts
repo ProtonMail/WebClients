@@ -6,13 +6,13 @@ import { useGetAddressKeys } from '@proton/account/addressKeys/hooks';
 import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
-import useEventManager from '@proton/components/hooks/useEventManager';
-import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
-import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import {
     acceptCalendarShareInvitation,
     rejectCalendarShareInvitation,
-} from '@proton/shared/lib/calendar/sharing/shareProton/shareProton';
+} from '@proton/calendar/sharing/shareProton/shareProton';
+import useEventManager from '@proton/components/hooks/useEventManager';
+import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
+import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import type { CalendarMemberInvitation } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
 

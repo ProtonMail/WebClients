@@ -1,10 +1,10 @@
 import { vi } from 'vitest';
 
-import * as attendeeInfosModule from '@proton/shared/lib/calendar/attendeeInfos';
+import * as attendeeInfosModule from '@proton/calendar/attendeeInfos';
 
 import getAllEventsByUID from './getAllEventsByUID';
 
-vi.mock('@proton/shared/lib/calendar/attendeeInfos');
+vi.mock('@proton/calendar/attendeeInfos');
 
 const api = vi.fn();
 

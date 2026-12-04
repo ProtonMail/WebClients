@@ -2,10 +2,10 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { getAddressKeysByUsageThunk } from '@proton/account/addressKeys/getAddressKeysByUsage';
 import { getVerificationPreferencesThunk } from '@proton/account/publicKeys/verificationPreferences';
-import { createBookingPage, getBookingPageDetails, updateBookingPage } from '@proton/shared/lib/api/calendarBookings';
-import { MinimumNoticeMode } from '@proton/shared/lib/interfaces/calendar/Bookings';
 
+import { createBookingPage, getBookingPageDetails, updateBookingPage } from '../../api/calendarBookings';
 import { getDecryptedPassphraseAndCalendarKeysThunk } from '../../calendarBootstrap/keys';
+import { MinimumNoticeMode } from '../../interfaces/Bookings';
 import { decryptAndVerifyBookingPageSecret } from '../crypto/bookingDecryption';
 import { encryptBookingPage, encryptBookingPageEdition } from '../crypto/bookingEncryption';
 import { verifyBookingSlots } from '../crypto/bookingVerification';

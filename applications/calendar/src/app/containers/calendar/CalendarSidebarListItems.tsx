@@ -13,6 +13,8 @@ import ImportModal from '@proton/calendar-settings/importModal/ImportModal';
 import ShareCalendarModal from '@proton/calendar-settings/shareProton/ShareCalendarModal';
 import ShareLinkModal from '@proton/calendar-settings/shareURL/ShareLinkModal';
 import ShareLinkSuccessModal from '@proton/calendar-settings/shareURL/ShareLinkSuccessModal';
+import { getIsHolidaysCalendar, getIsOwnedCalendar } from '@proton/calendar/calendar';
+import { MEMBER_PERMISSIONS } from '@proton/calendar/permissions';
 import useSettingsLink from '@proton/components/components/link/useSettingsLink';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
@@ -20,13 +22,11 @@ import { useModalsMap } from '@proton/components/hooks/useModalsMap';
 import useLoading from '@proton/hooks/useLoading';
 import type { LoadingByKey } from '@proton/hooks/useLoading';
 import { getAllMembers, getCalendarInvitations, getPublicLinks } from '@proton/shared/lib/api/calendars';
-import { getIsHolidaysCalendar, getIsOwnedCalendar } from '@proton/shared/lib/calendar/calendar';
 import {
     CALENDAR_SETTINGS_SECTION_ID,
     MAX_CALENDAR_MEMBERS,
     MAX_LINKS_PER_CALENDAR,
 } from '@proton/shared/lib/calendar/constants';
-import { MEMBER_PERMISSIONS } from '@proton/shared/lib/calendar/permissions';
 import { getCalendarSubpagePath } from '@proton/shared/lib/calendar/settingsRoutes';
 import { APPS, BRAND_NAME } from '@proton/shared/lib/constants';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';

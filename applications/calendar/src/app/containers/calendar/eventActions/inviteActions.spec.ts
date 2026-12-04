@@ -2,16 +2,16 @@ import { vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
 import type { SendIcsParams } from '@proton/calendar-settings/hooks/useSendIcs';
+import type { GetVTimezonesMap } from '@proton/calendar/interfaces/GetVTimezonesMap';
+import { generateTestAddress } from '@proton/calendar/testing/calendarBuilders';
 import { ICAL_ATTENDEE_ROLE, ICAL_ATTENDEE_RSVP, ICAL_ATTENDEE_STATUS } from '@proton/shared/lib/calendar/constants';
 import { buildMailTo } from '@proton/shared/lib/helpers/email';
 import { omit } from '@proton/shared/lib/helpers/object';
 import type { VcalAttendeeProperty, VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact';
-import type { GetVTimezonesMap } from '@proton/shared/lib/interfaces/hooks/GetVTimezonesMap';
 import type { SendPreferences } from '@proton/shared/lib/interfaces/mail/crypto';
 import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { PACKAGE_TYPE } from '@proton/shared/lib/mail/mailSettings';
-import { generateTestAddress } from '@proton/shared/testing/calendarBuilders';
 
 import { INVITE_ACTION_TYPES } from '../../../interfaces/Invite';
 import type { RelocalizeText } from '../../../interfaces/RelocalizeText';

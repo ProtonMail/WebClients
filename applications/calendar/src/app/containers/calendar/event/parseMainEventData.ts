@@ -1,6 +1,6 @@
+import { unwrap } from '@proton/calendar/helper';
+import { parse } from '@proton/calendar/vcal';
 import { CALENDAR_CARD_TYPE } from '@proton/shared/lib/calendar/constants';
-import { unwrap } from '@proton/shared/lib/calendar/helper';
-import { parse } from '@proton/shared/lib/calendar/vcal';
 import type { CalendarEvent } from '@proton/shared/lib/interfaces/calendar/Event';
 import type { VcalVeventComponent } from '@proton/shared/lib/interfaces/calendar/VcalModel';
 
