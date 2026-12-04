@@ -12,6 +12,7 @@ export type DebugMaxModelOverride = Exclude<MaxModelAvailability, 'available'>;
 
 const DEBUG_MAX_AVAILABILITY_KEY = 'lumo_debug_max_availability';
 const DEBUG_MODEL_LIMITS_EXHAUSTED_KEY = 'lumo_debug_weekly_limit_exhausted';
+const DEBUG_IMAGE_LIMIT_EXHAUSTED_KEY = 'lumo_debug_image_limit_exhausted';
 
 const readPersistedMaxOverride = (): DebugMaxModelOverride | null => {
     try {
@@ -30,6 +31,14 @@ const readPersistedModelLimitsExhausted = (): boolean => {
     }
 };
 
+const readPersistedImageLimitExhausted = (): boolean => {
+    try {
+        return localStorage.getItem(DEBUG_IMAGE_LIMIT_EXHAUSTED_KEY) === 'true';
+    } catch {
+        return false;
+    }
+};
+
 let remainingLimits: LumoRemainingLimits | null = null;
 let remainingLimitsRevision = 0;
 export type ExhaustedLimitNotice = {
@@ -39,6 +48,7 @@ export type ExhaustedLimitNotice = {
 let exhaustedLimitNotice: ExhaustedLimitNotice | null = null;
 let debugMaxOverride = readPersistedMaxOverride();
 let debugModelLimitsExhausted = readPersistedModelLimitsExhausted();
+let debugImageLimitExhausted = readPersistedImageLimitExhausted();
 /**
  * What consumers actually observe: the backend limits with any debug override applied.
  * Cached so `useSyncExternalStore` keeps seeing a stable reference between updates.
@@ -48,7 +58,7 @@ const listeners = new Set<Listener>();
 
 export type UsageModelTier = ModelTier;
 
-function computeEffectiveLimits(): LumoRemainingLimits | null {
+function computeModelLimits(): LumoRemainingLimits | null {
     if (debugModelLimitsExhausted) {
         return { ...(remainingLimits ?? {}), lite: 0, max: 0 };
     }
@@ -60,6 +70,11 @@ function computeEffectiveLimits(): LumoRemainingLimits | null {
     }
 
     return remainingLimits;
+}
+
+function computeEffectiveLimits(): LumoRemainingLimits | null {
+    const limits = computeModelLimits();
+    return debugImageLimitExhausted ? { ...(limits ?? {}), images: 0 } : limits;
 }
 
 function publish(): void {
@@ -189,6 +204,32 @@ export function setDebugModelLimitsExhausted(exhausted: boolean): void {
         // Storage unavailable — the override still applies for this session.
     }
     publish();
+}
+
+/**
+ * Debug View only: forces the image pool to zero so the image-limit upsell can be previewed without generating images
+ * until the real quota runs out.
+ */
+export function setDebugImageLimitExhausted(exhausted: boolean): void {
+    debugImageLimitExhausted = exhausted;
+    try {
+        if (exhausted) {
+            localStorage.setItem(DEBUG_IMAGE_LIMIT_EXHAUSTED_KEY, 'true');
+        } else {
+            localStorage.removeItem(DEBUG_IMAGE_LIMIT_EXHAUSTED_KEY);
+        }
+    } catch {
+        // Storage unavailable — the override still applies for this session.
+    }
+    publish();
+}
+
+function getDebugImageLimitExhausted(): boolean {
+    return debugImageLimitExhausted;
+}
+
+export function useDebugImageLimitExhausted(): boolean {
+    return useSyncExternalStore(subscribeRemainingLimits, getDebugImageLimitExhausted, getDebugImageLimitExhausted);
 }
 
 function getDebugModelLimitsExhausted(): boolean {

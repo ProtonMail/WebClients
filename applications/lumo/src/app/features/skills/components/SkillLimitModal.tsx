@@ -35,10 +35,15 @@ export const SkillLimitModal = ({
     isUploadingPlugin = false,
     ...modalProps
 }: SkillLimitModalProps) => {
-    // LumoPlans2026 on: the plan to sell comes from the offer. Skill sets keep their own popup (only users without a
-    // seat lack them, and they are sold Lumo Plus).
-    if (block === 'limit' && upgradePath === 'checkout' && upgradePlan) {
-        return <LumoLimitUpsellModal {...modalProps} feature="skills" plan={upgradePlan} />;
+    // LumoPlans2026 on: the plan to sell comes from the offer, for the skill limit and for skill sets alike.
+    if (upgradePath === 'checkout' && upgradePlan) {
+        return (
+            <LumoLimitUpsellModal
+                {...modalProps}
+                feature={block === 'skill-sets' ? 'skill-sets' : 'skills'}
+                plan={upgradePlan}
+            />
+        );
     }
 
     const plan = PLAN_NAMES[PLANS.LUMO];

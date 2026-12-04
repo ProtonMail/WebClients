@@ -184,6 +184,18 @@ describe('exhausted limit notices', () => {
         setRemainingLimits({ lite: 10, max: 10 });
     });
 
+    it('uses the server image balance when it differs from the cached balance', () => {
+        setRemainingLimits({ lite: 10, max: 10, images: 4 });
+
+        applyUsageFromStreamMessage({
+            type: 'usage',
+            usage: { remaining_limits: { lite: 9, max: 10, images: 0 }, applied_limit_category: 'lite' },
+        });
+
+        expect(getRemainingLimits()).toEqual({ lite: 9, max: 10, images: 0 });
+        expect(getExhaustedLimitNotice()).toBeNull();
+    });
+
     it('records the consumed model before fallback when its pool reaches zero', () => {
         applyUsageFromStreamMessage(
             {

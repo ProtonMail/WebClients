@@ -33,7 +33,9 @@ import type { DebugMaxModelOverride } from '../../services/usageLimitsStore';
 import {
     getRemainingForModelTier,
     setDebugMaxModelOverride,
+    setDebugImageLimitExhausted,
     setDebugModelLimitsExhausted,
+    useDebugImageLimitExhausted,
     useDebugMaxModelOverride,
     useDebugModelLimitsExhausted,
     useRemainingLimits,
@@ -76,6 +78,7 @@ export const NotificationsTab = ({ currentConversationId, currentSpaceId }: Noti
     const { lumoUserType } = useLumoPlan();
     const debugMaxOverride = useDebugMaxModelOverride();
     const debugModelLimitsExhausted = useDebugModelLimitsExhausted();
+    const debugImageLimitExhausted = useDebugImageLimitExhausted();
     const remainingLimits = useRemainingLimits();
     const remainingMax = getRemainingForModelTier('lumo-max', remainingLimits);
     const debugStagedShortfall = useDebugStagedFileAnalysisShortfall();
@@ -326,6 +329,17 @@ export const NotificationsTab = ({ currentConversationId, currentSpaceId }: Noti
                 <div className="debug-view-hint">
                     {c('lumo: Debug View')
                         .t`Forces Lite and Max pools to zero so you can preview the model-limit UpsellCard above the composer. Hidden for Plus accounts. Persists across reloads until switched off.`}
+                </div>
+                <button
+                    className="debug-view-btn debug-view-btn--secondary px-3 py-2 lumo-label-small"
+                    onClick={() => setDebugImageLimitExhausted(!debugImageLimitExhausted)}
+                >
+                    🖼️ {c('lumo: Debug View').t`Image limit upsell`}:{' '}
+                    {debugImageLimitExhausted ? c('lumo: Debug View').t`on` : c('lumo: Debug View').t`off`}
+                </button>
+                <div className="debug-view-hint">
+                    {c('lumo: Debug View')
+                        .t`Forces the image pool to zero so you can preview the image limit notice. Persists across reloads until switched off.`}
                 </div>
             </div>
 

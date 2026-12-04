@@ -17,12 +17,14 @@ import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 import lumoCatIdea from '@proton/styles/assets/img/lumo/lumo-cat-idea.svg';
 
 import { LUMO_UPGRADE_TRIGGER_CLASS } from '../../constants';
+import type { LimitFeature, UpsellFeature } from '../../features/plan/lumoLimitUpsell';
 import {
-    type LimitFeature,
+    getIncludedFeatureUpsellCopy,
     getLimitUpsellCopy,
     getLimitUpsellFeatureIds,
     getLimitUpsellMove,
     getPlanLimit,
+    isIncludedFeature,
 } from '../../features/plan/lumoLimitUpsell';
 import { useLumoEntitlementCatalog } from '../../features/plan/useLumoEntitlementCatalog';
 import { useLumoLimits } from '../../features/plan/useLumoLimits';
@@ -32,16 +34,18 @@ import { sendSubscriptionModalSubscribedEvent } from '../../util/telemetry';
 import { useNativeComposerVisibilityApi } from '../Composer/hooks/useNativeComposerVisibilityApi';
 import { type IconName, LumoIcon } from '../LumoIcon/LumoIcon';
 
-const SEE_ALL_PLANS_PATHS: Record<LimitFeature, LUMO_UPSELL_PATHS> = {
+const SEE_ALL_PLANS_PATHS: Record<UpsellFeature, LUMO_UPSELL_PATHS> = {
     projects: LUMO_UPSELL_PATHS.PROJECT_LIMIT,
     skills: LUMO_UPSELL_PATHS.SKILL_LIMIT,
+    'skill-sets': LUMO_UPSELL_PATHS.SKILL_LIMIT,
     schedules: LUMO_UPSELL_PATHS.SCHEDULE_LIMIT,
 };
 
 /** Figma: calendar-clock for schedules, folder for skills and projects. */
-const LIMIT_ROW_ICONS: Record<LimitFeature, IconName> = {
+const LIMIT_ROW_ICONS: Record<UpsellFeature, IconName> = {
     projects: 'Folder',
     skills: 'Folder',
+    'skill-sets': 'Folder',
     schedules: 'CalendarClock',
 };
 
@@ -55,7 +59,7 @@ const FEATURE_ICONS: Record<string, IconName> = {
     'lumo-api-access': 'KeyRound',
 };
 
-const CURRENT_LIMIT_KEYS = {
+const CURRENT_LIMIT_KEYS: Record<LimitFeature, 'maxProjects' | 'maxActiveSkills' | 'maxSchedules'> = {
     projects: 'maxProjects',
     skills: 'maxActiveSkills',
     schedules: 'maxSchedules',
@@ -76,28 +80,32 @@ const getPlanFeatures = (ids: string[]): { text: string; icon: IconName }[] => {
 };
 
 interface Props extends ModalProps {
-    feature: LimitFeature;
+    feature: UpsellFeature;
     plan: LumoTierPlan;
 }
 
 /**
- * The limit popup with `LumoPlans2026` on, for users who can buy a plan (Figma `Lumo-Product-UI` node 3433:36465):
+ * The limit popup with `LumoPlans2026` on, for users who can buy a plan (Figma `Lumo-Product-UI` node 3433:36465), for
+ * both counted limits and features the user's plan doesn't include (skill sets):
  * "Upgrade to <plan>" opens checkout, "See all plans" the Lumo plans modal.
  */
 export const LumoLimitUpsellModal = ({ feature, plan, ...modalProps }: Props) => {
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const { lumoTier } = useLumoPlan();
     const { limits } = useLumoLimits();
-    const { entitlementCatalog, isLoading: isCatalogLoading } = useLumoEntitlementCatalog(true);
+    const isIncluded = isIncludedFeature(feature);
+    const { entitlementCatalog, isLoading: isCatalogLoading } = useLumoEntitlementCatalog(!isIncluded);
     useNativeComposerVisibilityApi({ hideComposer: Boolean(modalProps.open) });
 
     const move = getLimitUpsellMove(lumoTier, plan);
-    const copy = getLimitUpsellCopy({
-        feature,
-        move,
-        currentLimit: limits[CURRENT_LIMIT_KEYS[feature]],
-        nextLimit: getPlanLimit(entitlementCatalog, plan, feature),
-    });
+    const copy = isIncludedFeature(feature)
+        ? getIncludedFeatureUpsellCopy(feature, move)
+        : getLimitUpsellCopy({
+              feature,
+              move,
+              currentLimit: limits[CURRENT_LIMIT_KEYS[feature]],
+              nextLimit: getPlanLimit(entitlementCatalog, plan, feature),
+          });
     const features = useMemo(() => {
         return [
             { text: copy.limitRow, icon: LIMIT_ROW_ICONS[feature] },

@@ -12,6 +12,16 @@ import type { LumoTier } from './lumoTier';
 /** The app-counted limits that have a limit popup. */
 export type LimitFeature = 'projects' | 'skills' | 'schedules';
 
+/** Features the user's plan doesn't include at all, rather than a number of. */
+export type IncludedFeature = 'skill-sets';
+
+/** Everything a limit popup can sell. */
+export type UpsellFeature = LimitFeature | IncludedFeature;
+
+export const isIncludedFeature = (feature: UpsellFeature): feature is IncludedFeature => {
+    return feature === 'skill-sets';
+};
+
 /** The plan change a limit popup sells (Figma feature upsells). */
 export type LimitUpsellMove = 'free-plus' | 'basic-plus' | 'plus-ultra';
 
@@ -384,6 +394,61 @@ export const getLimitUpsellCopy = ({
         limitRow: getLimitRow(feature, nextLimit),
         upgradeAction: upgradeToPlus,
     };
+};
+
+/** Skill sets: only Free and Basic lack them, so Plus is sold in practice; Ultra is kept for completeness. */
+const getSkillSetsCopy = (move: LimitUpsellMove, upgradeToPlus: string): LimitUpsellCopy => {
+    const plus = PLAN_NAMES[PLANS.LUMO];
+    const ultra = PLAN_NAMES[PLANS.LUMO_ULTRA];
+    const basic = PLAN_NAMES[PLANS.LUMO_BASIC];
+    // translator: Upsell bullet. Skill sets bring several related skills together.
+    const limitRow = c('collider_2025:Feature').t`Skill sets`;
+    const planName = move === 'plus-ultra' ? ultra : plus;
+    // translator: Title of the skill set upsell. ${planName} is the plan sold, e.g. "Lumo Plus".
+    const title = c('collider_2025:Title').t`Add Skill sets with ${planName}`;
+
+    if (move === 'plus-ultra') {
+        return {
+            title,
+            // translator: Skill set upsell for Lumo Plus users. ${ultra} is the plan name (Lumo Ultra).
+            description: c('collider_2025:Info')
+                .t`Upgrade to ${ultra} for Skill sets, 5x Plus usage, maximum image generation and API access.`,
+            limitRow,
+            // translator: Ultra is the Lumo Ultra plan. Do not translate.
+            upgradeAction: c('collider_2025:Action').t`Upgrade to Ultra`,
+        };
+    }
+
+    if (move === 'basic-plus') {
+        return {
+            title,
+            // translator: Skill set upsell for Lumo Basic users. ${basic} is the user's plan (Lumo Basic); ${plus} is the plan sold (Lumo Plus). Skill sets bring several related skills together.
+            description: c('collider_2025:Info')
+                .t`${basic} doesn't include Skill sets. Upgrade to ${plus} for Skill sets, 2x Basic usage and extended image generation.`,
+            limitRow,
+            upgradeAction: upgradeToPlus,
+        };
+    }
+
+    return {
+        title,
+        // translator: Skill set upsell for users without a Lumo plan. ${plus} is the plan sold (Lumo Plus). Skill sets bring several related skills together.
+        description: c('collider_2025:Info')
+            .t`Skill sets aren't included in your plan. Upgrade to ${plus} for Skill sets, more usage and extended image generation.`,
+        limitRow,
+        upgradeAction: upgradeToPlus,
+    };
+};
+
+/** The popup for a feature the user's plan doesn't include, in the same layout as the limit popups. */
+export const getIncludedFeatureUpsellCopy = (feature: IncludedFeature, move: LimitUpsellMove): LimitUpsellCopy => {
+    const upgradeToPlus =
+        // translator: Plus is the Lumo Plus plan. Do not translate.
+        c('collider_2025:Action').t`Upgrade to Plus`;
+    switch (feature) {
+        case 'skill-sets':
+            return getSkillSetsCopy(move, upgradeToPlus);
+    }
 };
 
 /**
