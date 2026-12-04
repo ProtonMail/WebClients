@@ -26,7 +26,7 @@ import type { DeviceManagementState } from '@proton/meet/store/slices/deviceMana
 import { setPreviousMeeting, setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
@@ -53,7 +53,7 @@ vi.mock('@proton/meet/store/hooks', () => ({
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
@@ -435,7 +435,7 @@ describe('useMeetingConnection', () => {
             expect(status).toBe('skipped');
             expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
             expect(mockGetAccessDetails).not.toHaveBeenCalled();
-            expect(sendMeetActionsEvent).not.toHaveBeenCalled();
+            expect(sendMeetConnectionEvent).not.toHaveBeenCalled();
         });
 
         it('no-ops when a reconnection is already in progress', async () => {
@@ -450,7 +450,7 @@ describe('useMeetingConnection', () => {
 
             expect(status).toBe('skipped');
             expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
-            expect(sendMeetActionsEvent).not.toHaveBeenCalled();
+            expect(sendMeetConnectionEvent).not.toHaveBeenCalled();
         });
 
         it('reconnects successfully and restores the joined state', async () => {
@@ -481,9 +481,9 @@ describe('useMeetingConnection', () => {
                 await result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch);
             });
 
-            expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                TelemetryMeetActionsEvents.rejoin_finished,
+            expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+            expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                TelemetryMeetConnectionEvents.rejoin_finished,
                 {
                     rejoinReason: 'EpochMismatch',
                     isManual: false,
@@ -503,8 +503,8 @@ describe('useMeetingConnection', () => {
                 await result.current.performFullReconnection(RejoinReasonInfo.Other, { manual: true });
             });
 
-            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                TelemetryMeetActionsEvents.rejoin_finished,
+            expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                TelemetryMeetConnectionEvents.rejoin_finished,
                 { rejoinReason: 'Other', isManual: true, outcome: 'success', ...noFailure, connectionPath: 'legacy' },
                 { attempts: 1, durationMs: expect.any(Number) }
             );
@@ -600,9 +600,9 @@ describe('useMeetingConnection', () => {
                 });
                 sendMeetingLeft('user');
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -625,8 +625,8 @@ describe('useMeetingConnection', () => {
                 });
                 sendMeetingLeft('user');
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.meeting_left,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.meeting_left,
                     {
                         leaveReason: 'user',
                         hadRejoin: true,
@@ -1150,9 +1150,9 @@ describe('useMeetingConnection', () => {
                     RejoinReasonInfo.Other,
                     false
                 );
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -1177,9 +1177,9 @@ describe('useMeetingConnection', () => {
 
                 await expect(result.current.performFullReconnection(RejoinReasonInfo.Other)).resolves.toBe('failed');
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -1203,8 +1203,8 @@ describe('useMeetingConnection', () => {
                 await expect(run).resolves.toBe('failed');
                 sendMeetingLeft('user');
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.meeting_left,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.meeting_left,
                     {
                         leaveReason: 'user',
                         hadRejoin: true,
@@ -1368,9 +1368,9 @@ describe('useMeetingConnection', () => {
                 result.current.cancelReconnection();
 
                 await expect(run).resolves.toBe('cancelled');
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -1392,15 +1392,15 @@ describe('useMeetingConnection', () => {
                 await act(() => vi.advanceTimersByTimeAsync(OFFLINE_GIVE_UP_MS));
                 await expect(run).resolves.toBe('failed');
                 await act(() => vi.advanceTimersByTimeAsync(MINUTE));
-                expect(sendMeetActionsEvent).not.toHaveBeenCalled();
+                expect(sendMeetConnectionEvent).not.toHaveBeenCalled();
 
                 isOnline = true;
                 window.dispatchEvent(new Event('online'));
                 window.dispatchEvent(new Event('online'));
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -1422,9 +1422,9 @@ describe('useMeetingConnection', () => {
                 await act(() => vi.advanceTimersByTimeAsync(OFFLINE_RECHECK_MS));
 
                 await expect(run).resolves.toBe('joined');
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'EpochMismatch',
                         isManual: false,
@@ -1450,9 +1450,9 @@ describe('useMeetingConnection', () => {
                 await act(() => vi.advanceTimersByTimeAsync(OFFLINE_GIVE_UP_MS));
 
                 await expect(run).resolves.toBe('failed');
-                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'Other',
                         isManual: false,
@@ -1501,8 +1501,8 @@ describe('useMeetingConnection', () => {
                     context: { runs: 3, windowMs: 2 * MINUTE },
                 });
                 expect(mockMeetCoreClient.logUserRejoin).toHaveBeenLastCalledWith(expect.any(BigInt), 0, reason, false);
-                expect(sendMeetActionsEvent).toHaveBeenLastCalledWith(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                expect(sendMeetConnectionEvent).toHaveBeenLastCalledWith(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: 'LivekitConnectionTimeout',
                         isManual: false,
@@ -1614,8 +1614,8 @@ describe('useMeetingConnection', () => {
                 connectionState: string,
                 rejoins: number
             ) =>
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.meeting_left,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.meeting_left,
                     { leaveReason, hadRejoin, connectionState, connectionPath: 'legacy' },
                     { rejoins, durationMs: expect.any(Number) }
                 );
@@ -1823,9 +1823,9 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).not.toHaveBeenCalled();
             expect(mockMeetCoreClient.logUserRejoin).not.toHaveBeenCalled();
             expect(mockRoom.disconnect).not.toHaveBeenCalled();
-            expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                TelemetryMeetActionsEvents.rejoin_finished,
+            expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+            expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                TelemetryMeetConnectionEvents.rejoin_finished,
                 {
                     rejoinReason: 'Other',
                     isManual: false,

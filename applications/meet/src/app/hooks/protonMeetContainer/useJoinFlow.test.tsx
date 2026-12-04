@@ -11,7 +11,7 @@ import {
     selectMeetingInfoModel,
 } from '@proton/meet/store/slices/meetingInfoModel';
 import { setJoinError } from '@proton/meet/store/slices/uiStateSlice';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
@@ -77,7 +77,7 @@ vi.mock('../../telemetry/joinPerformance', async (importOriginal) => ({
 }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 
 const useMeetDispatchMock = useMeetDispatch as unknown as Mock;
@@ -132,9 +132,9 @@ const apiError = (status: number, code: number, serverMessage = 'error') =>
     Object.assign(new Error('api error'), { status, data: { Code: code, Error: serverMessage } });
 
 const expectOneJoinFinished = (dimensions: { isAfterAdmission: boolean; outcome: string; errorKind: string }) => {
-    expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
-    expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-        TelemetryMeetActionsEvents.join_finished,
+    expect(sendMeetConnectionEvent).toHaveBeenCalledTimes(1);
+    expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+        TelemetryMeetConnectionEvents.join_finished,
         { joinSource: 'link', connectionPath: 'legacy', ...dimensions },
         { durationMs: expect.any(Number) }
     );
@@ -1141,8 +1141,8 @@ describe('useJoinFlow join_finished telemetry', () => {
             );
 
             expect(mocks.room.disconnect).toHaveBeenCalled();
-            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                TelemetryMeetActionsEvents.join_finished,
+            expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                TelemetryMeetConnectionEvents.join_finished,
                 {
                     joinSource: 'link',
                     connectionPath: 'legacy',
@@ -1188,8 +1188,8 @@ describe('useJoinFlow join_finished telemetry', () => {
 describe('useJoinFlow meeting_left', () => {
     const getMeetingLeftReasons = () =>
         vi
-            .mocked(sendMeetActionsEvent)
-            .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+            .mocked(sendMeetConnectionEvent)
+            .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.meeting_left)
             .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
 
     beforeEach(mockSuccessfulJoins);
@@ -1249,13 +1249,13 @@ describe('useJoinFlow meeting_left', () => {
 
         firstJoinPage.unmount();
 
-        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-            TelemetryMeetActionsEvents.meeting_left,
+        expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+            TelemetryMeetConnectionEvents.meeting_left,
             { leaveReason: 'user', hadRejoin: true, connectionState: 'reconnecting', connectionPath: 'legacy' },
             { rejoins: 1, durationMs: 60_000 }
         );
         expect(getMeetingLeftReasons()).toEqual(['user']);
-        vi.mocked(sendMeetActionsEvent).mockClear();
+        vi.mocked(sendMeetConnectionEvent).mockClear();
 
         const nextJoinPage = renderJoinFlow();
         await act(async () => {
@@ -1264,8 +1264,8 @@ describe('useJoinFlow meeting_left', () => {
         vi.setSystemTime(1_000_000 + 65_000);
         sendMeetingLeft('removed');
 
-        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-            TelemetryMeetActionsEvents.meeting_left,
+        expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+            TelemetryMeetConnectionEvents.meeting_left,
             { leaveReason: 'removed', hadRejoin: false, connectionState: 'connected', connectionPath: 'legacy' },
             { rejoins: 0, durationMs: 5_000 }
         );

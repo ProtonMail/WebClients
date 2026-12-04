@@ -8,7 +8,7 @@ import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import { setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -45,7 +45,7 @@ vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
 vi.mock('@proton/components/hooks/useBeforeUnload', () => ({ default: () => {} }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => ({ reportMeetError, clearSentryReportErrorCounts: vi.fn() }),
@@ -193,8 +193,8 @@ const getRoomHandler = (event: RoomEvent): ((...args: any[]) => void) =>
 
 const getMeetingLeftReasons = () =>
     vi
-        .mocked(sendMeetActionsEvent)
-        .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.meeting_left)
         .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
 
 const expireMeeting = async () => {
@@ -425,8 +425,8 @@ describe('ProtonMeetContainer meeting_left', () => {
         act(() => onLeave());
 
         expect(getMeetingLeftReasons()).toEqual(['user']);
-        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-            TelemetryMeetActionsEvents.meeting_left,
+        expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+            TelemetryMeetConnectionEvents.meeting_left,
             { leaveReason: 'user', hadRejoin: true, connectionState: 'connection_lost', connectionPath: 'legacy' },
             { rejoins: 1, durationMs: expect.any(Number) }
         );

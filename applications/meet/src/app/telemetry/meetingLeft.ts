@@ -1,6 +1,6 @@
 import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
 import type { LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 interface TrackedCall {
     joinedAtMs: number;
@@ -20,8 +20,8 @@ export const sendMeetingLeft = (leaveReason: LeaveReason) => {
     trackedCall = undefined;
     window.removeEventListener('pagehide', handlePageHide);
 
-    sendMeetActionsEvent(
-        TelemetryMeetActionsEvents.meeting_left,
+    sendMeetConnectionEvent(
+        TelemetryMeetConnectionEvents.meeting_left,
         { leaveReason, hadRejoin: rejoins > 0, connectionState, connectionPath: CONNECTION_PATH },
         { rejoins, durationMs: Date.now() - joinedAtMs }
     );

@@ -3,6 +3,7 @@ import { selectUser } from '@proton/account/user';
 import {
     TelemetryMeasurementGroups,
     TelemetryMeetActionsEvents,
+    TelemetryMeetConnectionEvents,
     TelemetryMeetDashboardEvents,
     TelemetryMeetPerformanceEvents,
 } from '@proton/shared/lib/api/telemetry';
@@ -22,6 +23,8 @@ import {
     MEET_PERFORMANCE_WITH_ROLE,
     type MeetActionsDimensions,
     type MeetActionsValues,
+    type MeetConnectionDimensions,
+    type MeetConnectionValues,
     type MeetDashboardDimensions,
     type MeetPerformanceDimensions,
     type MeetPerformanceValues,
@@ -30,9 +33,18 @@ import {
     type UserType,
 } from './events';
 
-export { TelemetryMeetActionsEvents, TelemetryMeetDashboardEvents, TelemetryMeetPerformanceEvents };
+export {
+    TelemetryMeetActionsEvents,
+    TelemetryMeetConnectionEvents,
+    TelemetryMeetDashboardEvents,
+    TelemetryMeetPerformanceEvents,
+};
 
-type MeetEvent = TelemetryMeetActionsEvents | TelemetryMeetDashboardEvents | TelemetryMeetPerformanceEvents;
+type MeetEvent =
+    | TelemetryMeetActionsEvents
+    | TelemetryMeetDashboardEvents
+    | TelemetryMeetPerformanceEvents
+    | TelemetryMeetConnectionEvents;
 
 interface MeasurementGroupConfig {
     measurementGroup: TelemetryMeasurementGroups;
@@ -56,9 +68,14 @@ const measurementGroups = {
         withSubscription: false,
         eventsWithRole: MEET_PERFORMANCE_WITH_ROLE,
     },
+    connection: {
+        measurementGroup: TelemetryMeasurementGroups.meetConnection,
+        withSubscription: true,
+        eventsWithRole: new Set(),
+    },
 } satisfies Record<string, MeasurementGroupConfig>;
 
-const EVENTS_SENT_AT_ONCE: ReadonlySet<MeetEvent> = new Set([TelemetryMeetActionsEvents.meeting_left]);
+const EVENTS_SENT_AT_ONCE: ReadonlySet<MeetEvent> = new Set([TelemetryMeetConnectionEvents.meeting_left]);
 
 interface MeetTelemetryContext {
     api: Api;
@@ -205,4 +222,12 @@ export const sendMeetPerformanceEvent = <E extends TelemetryMeetPerformanceEvent
     values: MeetPerformanceValues[E]
 ) => {
     send(measurementGroups.performance, event, dimensions, values);
+};
+
+export const sendMeetConnectionEvent = <E extends TelemetryMeetConnectionEvents>(
+    event: E,
+    dimensions: MeetConnectionDimensions[E],
+    values: MeetConnectionValues[E]
+) => {
+    send(measurementGroups.connection, event, dimensions, values);
 };
