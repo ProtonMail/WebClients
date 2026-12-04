@@ -14,7 +14,7 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import clamp from '@proton/utils/clamp';
 import clsx from '@proton/utils/clsx';
 
-import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
+import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 
 /** Undefined while busy. Rounded down, so 100% only shows once the save is done. */
 export const getShownPercentage = (percentage?: number): number | undefined => {
@@ -65,12 +65,12 @@ const EndText = ({ text, linkText, onLinkClick }: EndTextProps) => {
 
 interface Props {
     attachment: Attachment;
+    onRetry: () => void;
 }
 
-const AttachmentDriveSaveRow = ({ attachment }: Props) => {
-    const { states, retry } = useAttachmentDriveSaveStates();
+const AttachmentDriveSaveRow = ({ attachment, onRetry }: Props) => {
+    const state = useAttachmentDriveSaveState(attachment.ID);
     const appLink = useAppLink();
-    const state = states[attachment.ID || ''];
 
     if (!state) {
         return null;
@@ -120,7 +120,7 @@ const AttachmentDriveSaveRow = ({ attachment }: Props) => {
                     <EndText
                         text={c('Info').t`Couldn't save`}
                         linkText={c('Action').t`Try again`}
-                        onLinkClick={() => retry(attachment)}
+                        onLinkClick={onRetry}
                     />
                 </Row>
             );

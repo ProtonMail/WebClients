@@ -1,8 +1,11 @@
+import { useEffect, useRef } from 'react';
+
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
+import useIsMounted from '@proton/hooks/useIsMounted';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { getApiError, getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
@@ -12,6 +15,9 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
+import { attachmentDriveSaveByID } from '../../store/attachmentDriveSaves/attachmentDriveSavesSelectors';
+import { attachmentDriveSavesActions } from '../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
+import { useMailDispatch, useMailStore } from '../../store/hooks';
 import { useDownload } from './useDownload';
 import { useDriveRoomCheck } from './useDriveRoomCheck';
 
@@ -46,6 +52,20 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
     const { prepareForDrive } = useDownload();
     const { createNotification } = useNotifications();
     const [confirmSaveModal, showConfirmSave] = useModalTwo(ConfirmSaveToDrive);
+    const store = useMailStore();
+    const dispatch = useMailDispatch();
+    const isMounted = useIsMounted();
+    const attachmentIDsAwaitingConfirmationRef = useRef(new Set<string>());
+
+    useEffect(() => {
+        const attachmentIDsAwaitingConfirmation = attachmentIDsAwaitingConfirmationRef.current;
+        // The signature warning never answers once its email closes, so its save would stay busy
+        return () => {
+            attachmentIDsAwaitingConfirmation.forEach((attachmentID) =>
+                dispatch(attachmentDriveSavesActions.clear(attachmentID))
+            );
+        };
+    }, [dispatch]);
 
     const showError = (driveMessage?: string) => {
         createNotification({
@@ -54,53 +74,92 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
         });
     };
 
-    const getConfirmation = async () => {
+    const getConfirmation = async (attachmentID: string) => {
+        // The email closed while the attachment was prepared, so its signature warning can't open
+        if (!isMounted()) {
+            return false;
+        }
+        attachmentIDsAwaitingConfirmationRef.current.add(attachmentID);
         try {
             await showConfirmSave({});
             return true;
         } catch {
             // Unlike download, Cancel isn't passed on: the attachment's button doesn't catch it
             return false;
+        } finally {
+            attachmentIDsAwaitingConfirmationRef.current.delete(attachmentID);
         }
     };
 
-    const upload = async (client: ProtonDriveClient, file: DriveFile) => {
+    const upload = async (client: ProtonDriveClient, file: DriveFile, attachmentID: string) => {
         // Drive's code stays out of Mail's main bundle until someone saves
         const { saveToDrive, SaveToDriveError } = await import(
             /* webpackChunkName: "mail-save-to-drive" */ '../../helpers/attachment/saveToDrive'
         );
+
+        let shownPercentage: number | undefined;
+        const onProgress = (uploadedBytes: number) => {
+            // An empty file has no percentage: it stays busy until Drive confirms
+            if (file.size <= 0) {
+                return;
+            }
+            // Held at 99 until Drive confirms: the bytes sent are encrypted, so they reach the size early
+            const percentage = Math.min(99, Math.floor((uploadedBytes / file.size) * 100));
+            // Drive reports every upload event, so only a new whole percentage reaches the store
+            if (percentage === shownPercentage) {
+                return;
+            }
+            shownPercentage = percentage;
+            dispatch(attachmentDriveSavesActions.progress({ attachmentID, percentage }));
+        };
+
         try {
-            const { name } = await saveToDrive(client, file);
+            const { name } = await saveToDrive(client, file, onProgress);
+            dispatch(attachmentDriveSavesActions.saved(attachmentID));
             createNotification({ text: c('Success').t`"${name}" saved to ${DRIVE_APP_NAME}`, type: 'success' });
         } catch (error) {
             if (!(error instanceof SaveToDriveError)) {
                 throw error;
             }
             if (error.reason === 'storageFull') {
+                dispatch(attachmentDriveSavesActions.clear(attachmentID));
                 showDriveFullError();
                 return;
             }
+            dispatch(attachmentDriveSavesActions.failed(attachmentID));
             reportFailure('upload', error.reason, error.cause);
             showError(error.driveMessage);
         }
     };
 
     const save = async (client: ProtonDriveClient, attachment: Attachment) => {
+        const attachmentID = attachment.ID || '';
+        // Read before anything is awaited: a running save carries on, and another click starts nothing
+        if (attachmentDriveSaveByID(store.getState(), { ID: attachmentID })?.status === 'saving') {
+            return;
+        }
+        dispatch(attachmentDriveSavesActions.start(attachmentID));
+        const stop = () => dispatch(attachmentDriveSavesActions.clear(attachmentID));
+
         // Checked before fetching, so an attachment that won't fit is never downloaded or decrypted
         if (!checkDriveRoom(attachment.Size ?? 0)) {
+            stop();
             return;
         }
         try {
             const prepared = await prepareForDrive(message, attachment);
             if (prepared.status === 'cannotSave') {
+                stop();
                 showError();
                 return;
             }
-            if (prepared.status === 'senderNotVerified' && !(await getConfirmation())) {
+            if (prepared.status === 'signatureInvalid' && !(await getConfirmation(attachmentID))) {
+                stop();
                 return;
             }
-            await upload(client, prepared.file);
+            await upload(client, prepared.file, attachmentID);
         } catch (error) {
+            dispatch(attachmentDriveSavesActions.failed(attachmentID));
             // Mail's request for the attachment failed: Mail already shows its usual message for that
             if (getApiError(error).status || getIsConnectionIssue(error)) {
                 return;

@@ -62,11 +62,19 @@ const setup = () => {
 
     const uploaded: number[][] = [];
     const completion = vi.fn().mockResolvedValue({ nodeUid: 'volume~file', nodeRevisionUid: 'volume~file~revision' });
-    // Reads the whole stream before answering, as the SDK does before Drive reports a taken name.
-    const uploadFromStream = vi.fn(async (stream: ReadableStream<Uint8Array<ArrayBuffer>>) => {
-        uploaded.push(await readStream(stream));
-        return { completion };
-    });
+    // Reads the whole stream and reports it sent before answering, as the SDK does before Drive reports a taken name.
+    const uploadFromStream = vi.fn(
+        async (
+            stream: ReadableStream<Uint8Array<ArrayBuffer>>,
+            _thumbnails: unknown,
+            onProgress?: (uploadedBytes: number) => void
+        ) => {
+            const chunks = await readStream(stream);
+            uploaded.push(chunks);
+            onProgress?.(chunks.length);
+            return { completion };
+        }
+    );
     const getFileUploader = vi.fn().mockResolvedValue({ uploadFromStream });
     const getMyFilesRootFolder = vi.fn().mockResolvedValue(root);
     const getAvailableName = vi.fn().mockResolvedValue('invoice (1).pdf');
@@ -94,8 +102,18 @@ describe('saveToDrive', () => {
             mediaType: 'application/pdf',
             expectedSize: 4,
         });
-        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), []);
+        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), [], undefined);
         expect(uploaded).toEqual([[1, 2, 3, 4]]);
+    });
+
+    it("passes each upload's sent bytes to the caller, also for the upload under the free name", async () => {
+        const { drive, completion } = setup();
+        completion.mockRejectedValueOnce(sameNameError());
+        const onProgress = vi.fn();
+
+        await saveToDrive(drive, file, onProgress);
+
+        expect(onProgress.mock.calls).toEqual([[4], [4]]);
     });
 
     it('saves under the free name Drive suggests when the name is taken', async () => {
@@ -202,7 +220,7 @@ describe('saveToDrive', () => {
             expectedSize: 4,
             additionalMetadata: { Media: { Width: 1920, Height: 1080, Duration: 120 } },
         });
-        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), thumbnails);
+        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), thumbnails, undefined);
     });
 
     it('works the type out from the name when Mail only knows it as application/octet-stream, even with no thumbnail', async () => {
@@ -227,7 +245,7 @@ describe('saveToDrive', () => {
         await expect(saveToDrive(drive, image)).resolves.toEqual({ nodeUid: 'volume~file', name: 'photo.png' });
 
         expect(getFileUploader).toHaveBeenCalledWith(root, 'photo.png', { mediaType: 'image/png', expectedSize: 4 });
-        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), []);
+        expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), [], undefined);
     });
 
     it('saves under the free name with the same thumbnails, type and media details, making them once', async () => {
@@ -243,7 +261,7 @@ describe('saveToDrive', () => {
             expectedSize: 4,
             additionalMetadata: { Media: { Width: 1920, Height: 1080, Duration: 120 } },
         });
-        expect(uploadFromStream).toHaveBeenNthCalledWith(2, expect.any(ReadableStream), thumbnails);
+        expect(uploadFromStream).toHaveBeenNthCalledWith(2, expect.any(ReadableStream), thumbnails, undefined);
         expect(generateThumbnail).toHaveBeenCalledTimes(1);
     });
 });
