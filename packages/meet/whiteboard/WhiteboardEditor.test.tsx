@@ -1,10 +1,14 @@
+import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
 import { cleanup, render, screen } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import type { WhiteboardSync } from './types';
 
-const excalidraw = vi.hoisted(() => ({ props: null as ExcalidrawProps | null }));
+const excalidraw = vi.hoisted(() => {
+    Object.defineProperty(document, 'fonts', { value: new EventTarget() });
+    return { props: null as ExcalidrawProps | null };
+});
 
 vi.mock('@excalidraw/excalidraw', () => {
     const MainMenu = () => null;
@@ -18,7 +22,18 @@ vi.mock('@excalidraw/excalidraw', () => {
         excalidraw.props = props;
         return null;
     };
-    return { Excalidraw, MainMenu, languages: [{ code: 'en' }] };
+    return {
+        Excalidraw,
+        MainMenu,
+        languages: [{ code: 'en' }],
+        CaptureUpdateAction: { NEVER: 'NEVER' },
+        restoreElements: (elements: ExcalidrawElement[]) => elements.map((element) => ({ ...element, width: 110 })),
+        newElementWith: (element: ExcalidrawElement, updates: Partial<ExcalidrawElement>) => ({
+            ...element,
+            ...updates,
+            version: element.version + 1,
+        }),
+    };
 });
 
 const EDITOR_STORAGE_KEYS = ['mermaid-to-excalidraw', 'publish-library-data'];
@@ -78,6 +93,41 @@ describe('WhiteboardEditor', () => {
         expect(api.updateScene).toHaveBeenCalledWith({ appState: { openSidebar: null } });
         expect(sync.attachEditor).toHaveBeenCalledWith(api);
         expect(sync.handleEditorChange).toHaveBeenCalledTimes(2);
+    });
+
+    describe('a text committed before its font loaded', () => {
+        const narrowText = { id: 'text', type: 'text', isDeleted: false, version: 1, width: 88, height: 25 };
+
+        const createTextEditorAPI = () =>
+            ({
+                updateScene: vi.fn(),
+                getSceneElementsIncludingDeleted: () => [narrowText],
+                getAppState: () => ({ editingTextElement: null }),
+            }) as unknown as ExcalidrawImperativeAPI;
+
+        it('grows to the loaded font as soon as a font loads, kept out of the undo history', () => {
+            const api = createTextEditorAPI();
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            excalidraw.props?.excalidrawAPI?.(api);
+
+            document.fonts.dispatchEvent(new Event('loadingdone'));
+
+            expect(api.updateScene).toHaveBeenCalledWith({
+                elements: [{ ...narrowText, width: 110, version: 2 }],
+                captureUpdate: 'NEVER',
+            });
+        });
+
+        it('is left alone once the whiteboard closes', () => {
+            const api = createTextEditorAPI();
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            excalidraw.props?.excalidrawAPI?.(api);
+
+            cleanup();
+            document.fonts.dispatchEvent(new Event('loadingdone'));
+
+            expect(api.updateScene).not.toHaveBeenCalled();
+        });
     });
 
     describe('Help dialog focus without its hidden links', () => {
