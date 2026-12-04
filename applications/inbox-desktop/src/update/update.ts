@@ -178,6 +178,24 @@ async function checkForValidUpdates() {
 
     setAutoUpdaterFeed(platformFeed);
     autoUpdater.checkForUpdates();
+
+    if (platform === DESKTOP_PLATFORMS.WINDOWS) {
+        void logWindowsUpdatePackageURL(platformFeed);
+    }
+}
+
+async function logWindowsUpdatePackageURL(feedURL: string) {
+    try {
+        const response = await updateSession().fetch(`${feedURL}/RELEASES`, { cache: "no-cache" });
+        if (!response.ok) {
+            updateLogger.warn("Could not fetch Windows RELEASES, status:", response.status);
+            return;
+        }
+
+        updateLogger.info("Windows RELEASES entry:", (await response.text()).trim());
+    } catch (error) {
+        updateLogger.warn("Could not fetch Windows RELEASES:", error);
+    }
 }
 
 /**
