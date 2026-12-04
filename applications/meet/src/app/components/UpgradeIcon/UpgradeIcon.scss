@@ -1,5 +1,5 @@
 .upgrade-icon {
-	--upgrade-color-stop-1: #ffb477;
-	--upgrade-color-stop-2: #ff8cfc;
-	--upgrade-color-stop-3: #afafff;
+	--upgrade-color-stop-1: var(--gradient-upgrade-start);
+	--upgrade-color-stop-2: var(--gradient-upgrade-middle);
+	--upgrade-color-stop-3: var(--gradient-upgrade-end);
 }

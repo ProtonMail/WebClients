@@ -1,7 +1,7 @@
 .translucent-modal {
 	font-size: 1rem;
 	backdrop-filter: blur(48px);
-	background-color: rgb(0 0 0 / 0.3);
+	background-color: var(--bg-overlay);
 
 	.modal-two-dialog-container,
 	.modal-two-dialog {
@@ -20,7 +20,7 @@
 		z-index: -1;
 		transform: translateZ(0);
 		pointer-events: none;
-		background: rgb(0 0 0 / 0.8);
+		background: color-mix(in srgb, var(--backdrop-norm) 80%, transparent);
 		mask-image: linear-gradient(to bottom, black 60%, transparent);
 	}
 
