@@ -31,6 +31,7 @@ import {
     NoKeysDecryptedUsingPhraseError,
     ResetKeysRejectedError,
     ResetMethodNotAllowedError,
+    ResetNotAllowedError,
     ResetTokenRejectedError,
     SignInAfterResetError,
 } from './forgotPasswordErrors';
@@ -1809,6 +1810,17 @@ describe('UnauthedForgotPasswordStateMachine', () => {
             // Neither the ownership the failed attempt proved nor the data loss it accepted carries over
             expect(snapshot.context.resetResponse).toBeUndefined();
             expect(snapshot.context.resetWithDataLoss).toBe(false);
+        });
+
+        it('starts over, showing why, when the reset refuses the account', async () => {
+            const error = new ResetNotAllowedError(apiError(API_CUSTOM_ERROR_CODES.NOT_ALLOWED));
+            const actor = startActor({ resetPassword: fromPromise(() => Promise.reject(error)) });
+            await verifyByEmail(actor, DeviceRecoveryLevel.FULL);
+            actor.send({ type: 'password.submitted', payload: { password: 'new password' } });
+            await waitUntilSettled(actor);
+
+            expect(actor.getSnapshot().matches({ entry: 'idle' })).toBe(true);
+            expect(errors(actor)).toEqual([error]);
         });
 
         it('only starts over on a `ResetTokenRejectedError`, not on its API code', async () => {

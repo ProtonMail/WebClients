@@ -6,6 +6,7 @@
 import { c } from 'ttag';
 
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { AUTH_ACCOUNT_FAILED_GENERIC } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES, HTTP_ERROR_CODES } from '@proton/shared/lib/errors';
 
 /** Shows the API's message; not traced, like the API error it replaces. */
@@ -40,6 +41,14 @@ export class ResetTokenRejectedError extends Error {
     constructor(cause: unknown) {
         super(c('Error').t`This code or link is no longer valid. Please try again.`, { cause });
     }
+}
+
+/**
+ * The API won't reset this account (it's disabled, or its organization manages it), and says why. Not traced: it's the
+ * account's state, not something that went wrong, and a new attempt is refused the same way.
+ */
+export class ResetNotAllowedError extends ForgotPasswordApiError {
+    name = 'ResetNotAllowedError';
 }
 
 /**
@@ -97,15 +106,22 @@ export const rethrowSendResetCodeError = rethrowCode(API_CUSTOM_ERROR_CODES.NOT_
 export const rethrowValidateResetCodeError = rethrowCode(API_CUSTOM_ERROR_CODES.INVALID_VALUE, InvalidResetCodeError);
 
 /**
- * Resetting the keys with the reset token. Before the API takes the token, it only refuses it (a 422 with this code)
- * or bans the request (a 429); it takes the token before checking anything else, so any other refusal leaves it used
- * up, whatever the reason (Slim-API's `UserKeyService::resetKeys`). A server error or a failed request says nothing
+ * Resetting the keys with the reset token (Slim-API's `UserKeyService::resetKeys`). The API refuses the token (a 422
+ * with `INVALID_VALUE`), bans the request (a 429), or refuses the account: a member its organization manages (a 422
+ * with `NOT_ALLOWED`, the only 422 with that code), or a disabled or deleted one (`AUTH_ACCOUNT_FAILED_GENERIC`). Any
+ * other refusal comes after it took the token, so leaves it used up. A server error or a failed request says nothing
  * about the token: a retry either works or is refused like a used-up token.
  */
 export const rethrowResetKeysError = (error: unknown): never => {
     const { code, status } = getApiError(error);
     if (status === HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY && code === API_CUSTOM_ERROR_CODES.INVALID_VALUE) {
         throw new ResetTokenRejectedError(error);
+    }
+    if (
+        code === AUTH_ACCOUNT_FAILED_GENERIC ||
+        (status === HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY && code === API_CUSTOM_ERROR_CODES.NOT_ALLOWED)
+    ) {
+        throw new ResetNotAllowedError(error);
     }
     if (
         status >= 400 &&

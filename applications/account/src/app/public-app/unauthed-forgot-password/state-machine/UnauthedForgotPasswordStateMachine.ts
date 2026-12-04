@@ -28,6 +28,7 @@ import {
     NoKeysDecryptedUsingPhraseError,
     ResetKeysRejectedError,
     ResetMethodNotAllowedError,
+    ResetNotAllowedError,
     ResetTokenRejectedError,
     SignInAfterResetError,
 } from './forgotPasswordErrors';
@@ -837,9 +838,14 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                         onDone: { target: 'signedIn' },
                         onError: [
                             {
-                                // The token is refused, or used up by a reset that refused the new keys, so the form
-                                // can't be sent again: the user starts over, and the page says why
-                                guard: or([errorOf(ResetTokenRejectedError), errorOf(ResetKeysRejectedError)]),
+                                // The token is refused, or used up by a reset that refused the new keys, or the account
+                                // can't be reset, so the form can't be sent again: the user starts over, and the page
+                                // says why
+                                guard: or([
+                                    errorOf(ResetTokenRejectedError),
+                                    errorOf(ResetKeysRejectedError),
+                                    errorOf(ResetNotAllowedError),
+                                ]),
                                 target: '#forgotPassword.entry',
                                 actions: reportActorError,
                             },
