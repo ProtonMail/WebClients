@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { brandNameSelectors } from './brandNames.ts';
 import { all, base, createOxlintConfig } from './createOxlintConfig.ts';
 import { allGlobs } from './globs.ts';
 
@@ -53,6 +54,23 @@ describe('createOxlintConfig', () => {
                 },
             },
             workspaceOverride,
+        ]);
+    });
+
+    it('adds the brand name selectors to workspace overrides of proton/restricted-syntax', () => {
+        const own = { selector: 'Identifier', message: 'No identifiers' };
+        const config = createOxlintConfig({
+            overrides: [
+                { files: allGlobs, rules: { 'proton/restricted-syntax': ['error', own] } },
+                { files: allGlobs, rules: { 'proton/restricted-syntax': ['error', ...brandNameSelectors, own] } },
+                { files: allGlobs, rules: { 'proton/restricted-syntax': 'off' } },
+            ],
+        });
+
+        expect(config.overrides?.map((override) => override.rules?.['proton/restricted-syntax'])).toEqual([
+            ['error', ...brandNameSelectors, own],
+            ['error', ...brandNameSelectors, own],
+            'off',
         ]);
     });
 });

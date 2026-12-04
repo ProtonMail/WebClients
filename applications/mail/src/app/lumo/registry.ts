@@ -12,6 +12,7 @@ import type {
 import { createLoadGuideDefinition } from '@proton/llm/lib/lumoAgent/engine/loadGuide';
 import type { CardRenderers, LumoAgentConfig } from '@proton/llm/lib/lumoAgent/ui/types';
 import { LumoClientType } from '@proton/lumo-api-client/types-api';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getTimezone } from '@proton/shared/lib/date/timezone';
 
 import { buildStandaloneMailSearchGuide } from './guides/searchGuide';
@@ -301,7 +302,7 @@ export const buildLumoMailConfig = (
         serverTools: ['web_search', 'proton_info'],
         serverToolMeta: {
             web_search: { label: () => c('Info').t`Searched the web`, icon: IcGlobe },
-            proton_info: { label: () => c('Info').t`Checked Proton support`, icon: IcBrandProton },
+            proton_info: { label: () => c('Info').t`Checked ${BRAND_NAME} support`, icon: IcBrandProton },
         },
     };
 };

@@ -274,6 +274,24 @@ export interface WorkspaceConfigOptions {
 }
 
 /**
+ * A workspace override that sets `proton/restricted-syntax` replaces the shared list rather than extending it, which
+ * silently dropped the brand name selectors in every workspace that added its own selectors. Add them back to every
+ * override that keeps the rule on, so no workspace has to remember to spread them.
+ */
+function withBrandNameSelectors(override: OxlintOverride): OxlintOverride {
+    const rule = override.rules?.['proton/restricted-syntax'];
+    if (!Array.isArray(rule) || rule[0] === 'off' || rule[0] === 'allow') {
+        return override;
+    }
+    const [severity, ...selectors] = rule;
+    const missing = brandNameSelectors.filter((selector) => !selectors.includes(selector));
+    return {
+        ...override,
+        rules: { ...override.rules, 'proton/restricted-syntax': [severity, ...missing, ...selectors] },
+    };
+}
+
+/**
  * Builds a workspace's `oxlint.config.mts` on top of a shared preset. Use it instead of `extends`:
  * oxlint's `extends` drops the extended config's `ignorePatterns`, `env` and `settings` (oxlint 1.87), so this
  * copies them over.
@@ -298,7 +316,7 @@ export function createOxlintConfig({
         ignorePatterns: [...(shared.ignorePatterns ?? []), ...ignorePatterns],
         env: shared.env,
         settings: shared.settings,
-        overrides: [...restrictedImportsOverrides, ...overrides],
+        overrides: [...restrictedImportsOverrides, ...overrides.map(withBrandNameSelectors)],
         ...getLocalOverlayConfig(shared),
     });
 }
