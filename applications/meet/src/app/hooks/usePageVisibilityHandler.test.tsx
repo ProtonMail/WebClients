@@ -41,8 +41,48 @@ const setVisibility = (state: 'hidden' | 'visible') => {
     document.dispatchEvent(new Event('visibilitychange'));
 };
 
+const setPictureInPictureElement = (value: Element | null) => {
+    Object.defineProperty(document, 'pictureInPictureElement', { configurable: true, value });
+};
+
+const appendVideo = () => document.body.appendChild(document.createElement('video'));
+
+const openPictureInPicture = (video = appendVideo()) => {
+    setPictureInPictureElement(video);
+    video.dispatchEvent(new Event('enterpictureinpicture', { bubbles: true }));
+    return video;
+};
+
+const closePictureInPicture = (video: HTMLVideoElement) => {
+    setPictureInPictureElement(null);
+    video.dispatchEvent(new Event('leavepictureinpicture', { bubbles: true }));
+};
+
+type HandlerEvent = 'visibilitychange' | 'enterpictureinpicture' | 'leavepictureinpicture';
+
+type VideoState = 'paused' | 'resumed';
+
+type Transition = [
+    visibility: 'visible' | 'hidden',
+    pictureInPicture: 'open' | 'closed',
+    event: HandlerEvent,
+    endVideoState: VideoState,
+];
+
+const transitions: Transition[] = [
+    ['visible', 'closed', 'visibilitychange', 'paused'],
+    ['visible', 'closed', 'enterpictureinpicture', 'resumed'],
+    ['visible', 'open', 'visibilitychange', 'resumed'],
+    ['visible', 'open', 'leavepictureinpicture', 'resumed'],
+    ['hidden', 'closed', 'visibilitychange', 'resumed'],
+    ['hidden', 'closed', 'enterpictureinpicture', 'resumed'],
+    ['hidden', 'open', 'visibilitychange', 'resumed'],
+    ['hidden', 'open', 'leavepictureinpicture', 'paused'],
+];
+
 describe('usePageVisibilityHandler', () => {
     let meetCoreClient: ReturnType<typeof createMeetCoreClientMock>;
+    const videoStates: VideoState[] = [];
     const unsubscribeAllVideos = vi.fn();
     const resubscribeAllVideos = vi.fn();
 
@@ -52,20 +92,26 @@ describe('usePageVisibilityHandler', () => {
         expect(meetCoreClient.setWebsocketMaxPingFailures).not.toHaveBeenCalled();
     };
 
-    const renderHandler = (isPipActive = false) =>
-        renderHook(() => usePageVisibilityHandler({ joinedRoom: true, isPipActive }));
+    const renderHandler = () => renderHook(() => usePageVisibilityHandler({ joinedRoom: true }));
 
     beforeEach(() => {
         vi.useFakeTimers();
         meetCoreClient = createMeetCoreClientMock();
-        unsubscribeAllVideos.mockReset().mockResolvedValue(undefined);
-        resubscribeAllVideos.mockReset().mockResolvedValue(undefined);
+        videoStates.length = 0;
+        unsubscribeAllVideos.mockReset().mockImplementation(async () => {
+            videoStates.push('paused');
+        });
+        resubscribeAllVideos.mockReset().mockImplementation(async () => {
+            videoStates.push('resumed');
+        });
         reportMeetError.mockReset();
         useMeetCoreClientMock.mockReturnValue(meetCoreClient);
         useCameraTrackSubscriptionManagerMock.mockReturnValue({ unsubscribeAllVideos, resubscribeAllVideos });
         isSafariMock.mockReturnValue(false);
         useFlagMock.mockImplementation((name: string) => name === 'MeetCpuOptimizations');
         Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+        setPictureInPictureElement(null);
+        document.body.replaceChildren();
     });
 
     afterEach(() => {
@@ -131,12 +177,80 @@ describe('usePageVisibilityHandler', () => {
         expect(resubscribeAllVideos).not.toHaveBeenCalled();
     });
 
-    it('does not unsubscribe videos when Picture-in-Picture is active', async () => {
-        renderHandler(true);
+    it('resubscribes paused videos 500 ms after a Picture-in-Picture window opens over a hidden page', async () => {
+        renderHandler();
+
+        setVisibility('hidden');
+        await vi.advanceTimersByTimeAsync(500);
+        expect(unsubscribeAllVideos).toHaveBeenCalledTimes(1);
+
+        openPictureInPicture();
+        await vi.advanceTimersByTimeAsync(499);
+        expect(resubscribeAllVideos).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+
+        expect(resubscribeAllVideos).toHaveBeenCalledTimes(1);
+        expect(unsubscribeAllVideos).toHaveBeenCalledTimes(1);
+    });
+
+    it('resubscribes videos when the page becomes visible and its Picture-in-Picture window closes right after', async () => {
+        renderHandler();
+
+        setVisibility('hidden');
+        await vi.advanceTimersByTimeAsync(500);
+        const video = openPictureInPicture();
+        await vi.advanceTimersByTimeAsync(500);
+        unsubscribeAllVideos.mockClear();
+        resubscribeAllVideos.mockClear();
+
+        setVisibility('visible');
+        await vi.advanceTimersByTimeAsync(5);
+        closePictureInPicture(video);
+        await vi.advanceTimersByTimeAsync(500);
+
+        expect(resubscribeAllVideos).toHaveBeenCalledTimes(1);
+        expect(unsubscribeAllVideos).not.toHaveBeenCalled();
+    });
+
+    it('unsubscribes videos 500 ms after a Picture-in-Picture window closes while the page stays hidden', async () => {
+        renderHandler();
+        const video = openPictureInPicture();
 
         setVisibility('hidden');
         await vi.advanceTimersByTimeAsync(1000);
-
         expect(unsubscribeAllVideos).not.toHaveBeenCalled();
+
+        closePictureInPicture(video);
+        await vi.advanceTimersByTimeAsync(499);
+        expect(unsubscribeAllVideos).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(1);
+
+        expect(unsubscribeAllVideos).toHaveBeenCalledTimes(1);
     });
+
+    it.each(transitions)(
+        '%s page with Picture-in-Picture %s, on %s: videos end %s 500 ms later',
+        async (visibility, pictureInPicture, event, endVideoState) => {
+            renderHandler();
+            const video = appendVideo();
+            if (pictureInPicture === 'open') {
+                openPictureInPicture(video);
+            }
+            if (visibility === 'hidden') {
+                setVisibility('hidden');
+            }
+            await vi.advanceTimersByTimeAsync(500);
+            videoStates.length = 0;
+
+            const fireEvent = {
+                visibilitychange: () => setVisibility(visibility === 'visible' ? 'hidden' : 'visible'),
+                enterpictureinpicture: () => openPictureInPicture(video),
+                leavepictureinpicture: () => closePictureInPicture(video),
+            } satisfies Record<HandlerEvent, () => void>;
+            fireEvent[event]();
+            await vi.advanceTimersByTimeAsync(500);
+
+            expect(videoStates.at(-1)).toBe(endVideoState);
+        }
+    );
 });
