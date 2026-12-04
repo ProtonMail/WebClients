@@ -22,6 +22,7 @@ interface LayoutState {
     layoutBeforeScreenShare: ParticipantsLayouts | null;
     layoutBeforeWhiteboard: ParticipantsLayouts | null;
     participantSideBarOpen: boolean;
+    isWhiteboardOpen: boolean;
 }
 
 const initialState: LayoutState = {
@@ -30,6 +31,7 @@ const initialState: LayoutState = {
     layoutBeforeScreenShare: null,
     layoutBeforeWhiteboard: null,
     participantSideBarOpen: true,
+    isWhiteboardOpen: false,
 };
 
 const slice = createSlice({
@@ -42,10 +44,9 @@ const slice = createSlice({
             state.layoutBeforeWhiteboard = null;
         },
         setSpotlightSource: (state, action: PayloadAction<SpotlightSources>) => {
-            state.layoutBeforeWhiteboard =
-                action.payload === SpotlightSources.Whiteboard
-                    ? (state.layoutBeforeWhiteboard ?? state.participantsLayout)
-                    : null;
+            if (action.payload === SpotlightSources.Whiteboard) {
+                state.layoutBeforeWhiteboard ??= state.layoutBeforeScreenShare ?? state.participantsLayout;
+            }
             state.spotlightSource = action.payload;
             state.participantsLayout = ParticipantsLayouts.Speaker;
             state.layoutBeforeScreenShare = null;
@@ -67,23 +68,25 @@ const slice = createSlice({
                 return;
             }
 
-            if (state.spotlightSource === SpotlightSources.Whiteboard) {
-                return;
+            if (state.isWhiteboardOpen) {
+                state.layoutBeforeWhiteboard ??= state.layoutBeforeScreenShare;
+                state.spotlightSource = SpotlightSources.Whiteboard;
+            } else {
+                state.spotlightSource = SpotlightSources.ActiveSpeaker;
+                state.participantsLayout = state.layoutBeforeScreenShare ?? state.participantsLayout;
             }
 
-            state.spotlightSource = SpotlightSources.ActiveSpeaker;
-
-            if (state.layoutBeforeScreenShare) {
-                state.participantsLayout = state.layoutBeforeScreenShare;
-                state.layoutBeforeScreenShare = null;
-            }
+            state.layoutBeforeScreenShare = null;
         });
         builder.addCase(openWhiteboard, (state) => {
-            state.layoutBeforeWhiteboard = state.participantsLayout;
+            state.isWhiteboardOpen = true;
+            state.layoutBeforeWhiteboard = state.layoutBeforeScreenShare ?? state.participantsLayout;
             state.spotlightSource = SpotlightSources.Whiteboard;
             state.participantsLayout = ParticipantsLayouts.Speaker;
         });
         builder.addCase(closeWhiteboard, (state) => {
+            state.isWhiteboardOpen = false;
+
             if (state.spotlightSource === SpotlightSources.Whiteboard) {
                 state.spotlightSource = SpotlightSources.ActiveSpeaker;
 
