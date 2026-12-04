@@ -82,7 +82,7 @@ export const ModelSwitchNotificationCard = ({
     }, [persistDismissal, setModelTier]);
 
     // Stay mounted while eligible so dismiss state survives isGenerating toggles.
-    if (isSmallScreen || !isEligible || answerNowUsed) {
+    if (isSmallScreen || !isEligible || answerNowUsed || !isVisible) {
         return null;
     }
 
@@ -103,7 +103,6 @@ export const ModelSwitchNotificationCard = ({
             }}
             dismissible
             onDismiss={persistDismissal}
-            hidden={!isVisible}
         />
     );
 };

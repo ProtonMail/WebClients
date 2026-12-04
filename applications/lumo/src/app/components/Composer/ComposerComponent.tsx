@@ -45,6 +45,7 @@ import { ModelSwitchNotificationCard } from '../Notifications/ModelSwitchNotific
 import { ComposerAttachmentArea } from './ComposerAttachmentArea';
 import { ComposerEditorArea } from './ComposerEditorArea';
 import { ComposerExpirationBanner } from './ComposerExpirationBanner';
+import { ComposerImageLimitUpsell } from './ComposerImageLimitUpsell';
 import { ComposerLimitBanner } from './ComposerLimitBanner';
 import { ComposerModelLimitUpsell } from './ComposerModelLimitUpsell';
 import { ComposerNativeNotificationPermissionBanner } from './ComposerNativeNotificationPermissionBanner';
@@ -507,6 +508,8 @@ const ComposerComponentInner = ({
 
             <ComposerModelLimitUpsell composerMode={composerMode} />
 
+            {composerMode !== ComposerMode.GALLERY && <ComposerImageLimitUpsell composerMode={composerMode} />}
+
             {stagedFileAnalysisShortfall && (
                 <FileAnalysisLimitCard shortfall={stagedFileAnalysisShortfall} stage="staged" />
             )}
@@ -541,7 +544,7 @@ const ComposerComponentInner = ({
 
     return (
         <>
-            <div className="flex flex-column w-full gap-2">
+            <div className="flex flex-column w-full gap-4">
                 {/*
                  * Banners stay outside the fixed input section so they remain in document
                  * flow on mobile home/gallery (className may include fixed bottom-0).

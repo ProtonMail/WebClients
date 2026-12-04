@@ -2,6 +2,7 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
 import lumoSad from '@proton/styles/assets/img/lumo/lumo-cat-sad.svg';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
@@ -16,16 +17,25 @@ interface WrapperProps {
     showSadCat?: boolean;
     /** In the chat rather than above the composer: no upward nudge over the content above. */
     inChat?: boolean;
+    /** Keep the artwork, copy, and actions in one row at all viewport widths. */
+    inlineLayout?: boolean;
     onDismiss?: () => void;
 }
 
-const UpsellCardWrapper = ({ children, error, showSadCat = true, inChat = false, onDismiss }: WrapperProps) => {
+const UpsellCardWrapper = ({
+    children,
+    error,
+    showSadCat = true,
+    inChat = false,
+    inlineLayout,
+    onDismiss,
+}: WrapperProps) => {
     return (
         <div
             className={clsx(
-                'upsell-card relative flex flex-column flex-nowrap w-full mb-4 radius-16 lg:flex-row',
-                // Without the image, more room around the text and between text and actions, centred on one line.
-                showSadCat ? 'gap-4 lg:gap-2 p-3' : 'gap-3 lg:gap-6 p-4 lg:items-center',
+                'upsell-card relative flex flex-nowrap w-full radius-16',
+                inlineLayout ? 'flex-row items-center gap-2 p-3' : 'flex-column lg:flex-row',
+                !inlineLayout && (showSadCat ? 'gap-4 p-3 lg:gap-2' : 'gap-3 p-4 lg:items-center lg:gap-6'),
                 onDismiss && 'upsell-card--dismissible',
                 inChat && 'upsell-card--in-chat mt-2'
             )}
@@ -40,11 +50,25 @@ const UpsellCardWrapper = ({ children, error, showSadCat = true, inChat = false,
                     />
                 </div>
             )}
-            <div className="flex flex-column flex-nowrap gap-2 lg:flex-1">
+            <div
+                className={clsx(
+                    'flex flex-column flex-nowrap',
+                    inlineLayout ? 'flex-1 gap-1 min-w-0 text-break' : 'gap-1 lg:flex-1'
+                )}
+            >
                 <p className="error-card-title lumo-title-small m-0">{error.errorTitle}</p>
                 <p className="error-card-message m-0">{error.errorMessage}</p>
             </div>
-            <div className={clsx('flex flex-column flex-nowrap gap-2', showSadCat && 'my-auto')}>{children}</div>
+            <div
+                className={clsx(
+                    'flex flex-column flex-nowrap',
+                    inlineLayout && 'shrink-0',
+                    'gap-2',
+                    showSadCat && 'my-auto'
+                )}
+            >
+                {children}
+            </div>
             {onDismiss && (
                 <Button
                     icon
@@ -69,17 +93,15 @@ const UpsellCardWrapper = ({ children, error, showSadCat = true, inChat = false,
 
 UpsellCardWrapper.displayName = 'UpsellCardWrapper';
 
-interface Props {
-    error: Pick<TierError, 'errorTitle' | 'errorMessage'>;
-    showSadCat?: boolean;
-    inChat?: boolean;
-    onDismiss?: () => void;
+interface Props extends Omit<WrapperProps, 'children'> {
+    /** The upsell path the Upgrade button reports; the question limit by default. */
+    feature?: UPSELL_FEATURE;
 }
 
-const UpsellCard = ({ error, showSadCat = true, inChat = false, onDismiss }: Props) => {
+const UpsellCard = ({ feature, ...wrapperProps }: Props) => {
     return (
-        <UpsellCardWrapper error={error} showSadCat={showSadCat} inChat={inChat} onDismiss={onDismiss}>
-            <LumoTierErrorUpsellButtons />
+        <UpsellCardWrapper {...wrapperProps}>
+            <LumoTierErrorUpsellButtons feature={feature} />
         </UpsellCardWrapper>
     );
 };

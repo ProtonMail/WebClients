@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
+import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
 import { useAuthActionProps } from '../../hooks/useAuthActionProps';
@@ -44,9 +45,13 @@ const GuestUpsellButtons = () => {
 
 GuestUpsellButtons.displayName = 'GuestUpsellButtons';
 
-const LumoTierErrorUpsellButtons = () => {
-    // TODO: update to generic question limi feature
-    const config = useLumoPlusUpsellButtonConfig(LUMO_UPSELL_PATHS.QUESTION_LIMIT_FREE);
+interface Props {
+    /** The upsell path the Upgrade button reports. */
+    feature?: UPSELL_FEATURE;
+}
+
+const LumoTierErrorUpsellButtons = ({ feature = LUMO_UPSELL_PATHS.QUESTION_LIMIT_FREE }: Props) => {
+    const config = useLumoPlusUpsellButtonConfig(feature);
     const isGuest = useIsGuest();
     const { canShowTalkToAdminLumoUpsell } = useLumoPlan();
 

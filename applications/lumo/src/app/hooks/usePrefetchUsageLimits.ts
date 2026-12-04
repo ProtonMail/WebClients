@@ -1,31 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 import { useApi } from '@proton/app-context/useApi';
 import { fetchUsageLimits } from '@proton/lumo-api-client/core/network';
 
 import { useLumoPlan } from '../providers/LumoPlanProvider';
-import { setRemainingLimits } from '../services/usageLimitsStore';
+import { getRemainingLimitsRevision, setRemainingLimits } from '../services/usageLimitsStore';
 
 /**
- * Loads remaining usage limits on app init so limit-aware UI works before the first chat request.
- * SSE usage chunks and 429 handling keep the store up to date after that.
+ * Loads remaining usage limits when the app starts and when the resolved Lumo tier changes.
+ * SSE usage chunks and 429 handling keep the store up to date between fetches.
  */
 export const usePrefetchUsageLimits = () => {
     const api = useApi();
-    const { hasLumoPlus, isLumoPlanLoading } = useLumoPlan();
-    const hasFetchedRef = useRef(false);
+    const { isLumoPlanLoading, lumoTier } = useLumoPlan();
+    const resolvedTier = isLumoPlanLoading ? undefined : lumoTier;
 
     useEffect(() => {
-        if (hasLumoPlus || isLumoPlanLoading || hasFetchedRef.current) {
+        if (!resolvedTier) {
             return;
         }
 
-        hasFetchedRef.current = true;
+        let cancelled = false;
+        const revision = getRemainingLimitsRevision();
 
         void fetchUsageLimits(api)
-            .then(setRemainingLimits)
+            .then((limits) => {
+                if (!cancelled && revision === getRemainingLimitsRevision()) {
+                    setRemainingLimits(limits);
+                }
+            })
             .catch(() => {
                 // Fail open — SSE usage and 429 rejection will populate limits later.
             });
-    }, [api, hasLumoPlus, isLumoPlanLoading]);
+
+        return () => {
+            cancelled = true;
+        };
+    }, [api, resolvedTier]);
 };

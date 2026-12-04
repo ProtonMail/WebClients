@@ -8,11 +8,13 @@ import {
 } from '@proton/payments/core/entitlements/interface';
 
 import {
+    getIncludedFeatureUpsellCopy,
     getLimitUpgradePath,
     getLimitUpsellCopy,
     getLimitUpsellFeatureIds,
     getLimitUpsellMove,
     getPlanLimit,
+    isIncludedFeature,
 } from './lumoLimitUpsell';
 
 const UNLIMITED = 2147483647;
@@ -153,5 +155,43 @@ describe('getPlanLimit', () => {
             Addons: [],
         };
         expect(getPlanLimit(catalog, PLANS.LUMO, 'schedules')).toBe(10);
+    });
+});
+
+describe('isIncludedFeature', () => {
+    it('is true only for features a plan includes or not, rather than a number of', () => {
+        expect(isIncludedFeature('skill-sets')).toBe(true);
+        expect(isIncludedFeature('skills')).toBe(false);
+        expect(isIncludedFeature('projects')).toBe(false);
+        expect(isIncludedFeature('schedules')).toBe(false);
+    });
+});
+
+describe('getIncludedFeatureUpsellCopy', () => {
+    it('Free → Plus, skill sets', () => {
+        expect(getIncludedFeatureUpsellCopy('skill-sets', 'free-plus')).toEqual({
+            title: 'Add Skill sets with Lumo Plus',
+            description:
+                "Skill sets aren't included in your plan. Upgrade to Lumo Plus for Skill sets, more usage and extended image generation.",
+            limitRow: 'Skill sets',
+            upgradeAction: 'Upgrade to Plus',
+        });
+    });
+
+    it('Basic → Plus, skill sets', () => {
+        expect(getIncludedFeatureUpsellCopy('skill-sets', 'basic-plus')).toEqual({
+            title: 'Add Skill sets with Lumo Plus',
+            description:
+                "Lumo Basic doesn't include Skill sets. Upgrade to Lumo Plus for Skill sets, 2x Basic usage and extended image generation.",
+            limitRow: 'Skill sets',
+            upgradeAction: 'Upgrade to Plus',
+        });
+    });
+
+    it('Plus → Ultra, skill sets', () => {
+        expect(getIncludedFeatureUpsellCopy('skill-sets', 'plus-ultra')).toMatchObject({
+            title: 'Add Skill sets with Lumo Ultra',
+            upgradeAction: 'Upgrade to Ultra',
+        });
     });
 });
