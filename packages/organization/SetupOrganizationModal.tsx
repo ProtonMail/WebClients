@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useMembers } from '@proton/account/members/hooks';
 import { MAX_CHARS_API } from '@proton/account/organization';
 import { resetSelfVpnConnections, setSelfQuota, updateOrganizationName } from '@proton/account/organization/actions';
@@ -32,7 +33,7 @@ import { InputField as InputFieldTwo } from '@proton/components/components/v2/fi
 import useFormErrors from '@proton/components/components/v2/useFormErrors';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
-import { getHasExternalMemberCapableB2BPlan, hasPassFamily } from '@proton/payments/core/subscription/helpers';
+import { hasPassFamily } from '@proton/payments/core/subscription/helpers';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { sizeUnits } from '@proton/shared/lib/helpers/size';
@@ -63,8 +64,8 @@ const SetupOrganizationModal = ({ onClose, ...rest }: ModalProps) => {
     const [loading, withLoading] = useLoading();
     const [step, setStep] = useState<STEPS>(STEPS.NAME);
     const [subscription] = useSubscription();
+    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
     const [orgKeyCreated, setOrgKeyCreated] = useState(false);
-    const hasExternalMemberCapableB2BPlan = getHasExternalMemberCapableB2BPlan(subscription);
     const hasPassB2BPlan = !!subscription?.Plans?.some(({ Name }) => getIsPassB2BPlan(Name));
     const selfMember = members.find(({ Self }) => !!Self);
     const storageRange = getStorageRange(selfMember, organization);
@@ -108,9 +109,13 @@ const SetupOrganizationModal = ({ onClose, ...rest }: ModalProps) => {
             await setPassB2BAdminStorage();
         }
 
-        // If user setting up organization for VPN B2B or Pass Family plan then the storage step must be skipped.
+        // Organizations with external managed members (e.g. VPN and Pass B2B) or on a Pass Family plan skip the storage step.
         // Additionally, if it is a single user org with max 1 member and all the storage assigned to the user we can skip storage
-        if (hasExternalMemberCapableB2BPlan || hasPassFamily(subscription) || disableStorageSelection(organization)) {
+        if (
+            entitlements.hasExternalManagedMembers ||
+            hasPassFamily(subscription) ||
+            disableStorageSelection(organization)
+        ) {
             return finalizeOrganizationCreation();
         }
         setStep(STEPS.STORAGE);
@@ -264,7 +269,7 @@ const SetupOrganizationModal = ({ onClose, ...rest }: ModalProps) => {
                         {c('Action').t`Close`}
                     </Button>
                 )}
-                <Button disabled={loadingMembers} loading={loading} type="submit" color="norm">
+                <Button disabled={loadingMembers || loadingEntitlements} loading={loading} type="submit" color="norm">
                     {c('Action').t`Submit`}
                 </Button>
             </ModalFooter>
