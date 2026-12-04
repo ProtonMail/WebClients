@@ -49,7 +49,7 @@ export const ParticipantSidebar = () => {
     return (
         <div className="participant-sidebar relative" style={{ '--items-per-page': PARTICIPANTS_SIDE_BAR_PAGE_SIZE }}>
             <Button
-                className="participant-sidebar__toggle absolute bg-weak border-none"
+                className="participant-sidebar__toggle bg-weak border-none"
                 onClick={() => dispatch(toggleParticipantSideBar())}
                 title={participantSideBarOpen ? c('Action').t`Hide participants` : c('Action').t`Show participants`}
             >
