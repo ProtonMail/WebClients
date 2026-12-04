@@ -1,13 +1,17 @@
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { act, cleanup, createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 
 import type { NotificationsManager } from '@proton/app-context/notifications/manager';
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext';
-import { chatAndReactionsReducer } from '@proton/meet/store/slices/chatAndReactionsSlice';
+import {
+    addChatMessages,
+    chatAndReactionsReducer,
+    toggleChatMessageReaction,
+} from '@proton/meet/store/slices/chatAndReactionsSlice';
 import {
     initialState as initialParticipantsState,
     participantsReducer,
@@ -195,9 +199,13 @@ describe('ChatItem', () => {
         emojiMartMocks.latestPickerProps = null;
     });
 
-    const Wrapper = ({ children }: { children: React.ReactNode }) => {
-        const store = createMockStore();
-
+    const Wrapper = ({
+        children,
+        store = createMockStore(),
+    }: {
+        children: React.ReactNode;
+        store?: ReturnType<typeof createMockStore>;
+    }) => {
         return (
             <Provider context={ProtonStoreContext} store={store}>
                 <NotificationsContext.Provider value={notificationsManager}>{children}</NotificationsContext.Provider>
@@ -560,6 +568,39 @@ describe('ChatItem', () => {
             expect(mockSendReaction).toHaveBeenCalledWith(mockChatMessage.id, emoji);
         });
 
+        it('offers the Lumo emojis and reacts with the picked one when Lumo emoji reactions are on', async () => {
+            flagMocks.enabledFlags.add('MeetLumoEmojiQuickReactions');
+            renderMessage();
+
+            await openPicker();
+            expect(emojiMartMocks.latestPickerProps?.categories).toContain('lumo');
+
+            await act(async () => {
+                emojiMartMocks.latestPickerProps?.onEmojiSelect({ id: 'lumo-cash' });
+            });
+
+            expect(mockSendReaction).toHaveBeenCalledWith(mockChatMessage.id, '[lumo_emoji:cash]');
+            expect(getPicker()).not.toBeInTheDocument();
+        });
+
+        it('refuses a Lumo emoji picked from search or frequently used when Lumo emoji reactions are off', async () => {
+            renderMessage();
+
+            await openPicker();
+            await act(async () => {
+                emojiMartMocks.latestPickerProps?.onEmojiSelect({ id: 'lumo-cash' });
+            });
+
+            expect(mockSendReaction).not.toHaveBeenCalled();
+            expect(createNotification).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    type: 'error',
+                    text: 'This emoji can’t be used as a reaction. Pick another one.',
+                })
+            );
+            expect(getPicker()).toBeInTheDocument();
+        });
+
         it('closes the picker on Escape and returns focus to the more reactions button', async () => {
             renderMessage();
 
@@ -613,6 +654,68 @@ describe('ChatItem', () => {
             await user.keyboard('{Enter}');
             expect(getPicker()).toBeInTheDocument();
             expect(emojiMartMocks.latestPickerProps?.autoFocus).toBe(true);
+        });
+    });
+
+    describe('reactions', () => {
+        const renderMessageWithReaction = (emoji: string, identity = '123') => {
+            const store = createMockStore();
+            store.dispatch(addChatMessages([mockChatMessage]));
+            store.dispatch(toggleChatMessageReaction({ messageId: mockChatMessage.id, emoji, identity }));
+
+            render(
+                <Wrapper store={store}>
+                    <ChatItem item={mockChatMessage} />
+                </Wrapper>
+            );
+        };
+
+        it('names a native emoji reaction after its emoji', () => {
+            renderMessageWithReaction('👍');
+
+            expect(screen.getByRole('button', { name: 'React with 👍, 1 reaction' })).toHaveTextContent('👍1');
+        });
+
+        it('shows a Lumo emoji reaction as its image without a native title and names it after the Lumo emoji, with Lumo emoji reactions off', () => {
+            renderMessageWithReaction('[lumo_emoji:cash]');
+
+            const reactionButton = screen.getByRole('button', { name: 'React with Cash, 1 reaction' });
+            const image = within(reactionButton).getByRole('img', { name: 'Cash', hidden: true });
+
+            expect(image).not.toHaveAttribute('title');
+            expect(reactionButton).not.toHaveTextContent('[lumo_emoji:cash]');
+        });
+
+        it('does not join a received Lumo emoji reaction when Lumo emoji reactions are off', async () => {
+            renderMessageWithReaction('[lumo_emoji:cash]');
+
+            const user = userEvent.setup();
+            const reactionButton = screen.getByRole('button', { name: 'React with Cash, 1 reaction' });
+            await user.hover(reactionButton);
+            expect(await screen.findByRole('tooltip', {}, { timeout: 3000 })).toHaveTextContent(
+                'Lumo emoji reactions are not available to you yet'
+            );
+            await user.click(reactionButton);
+
+            expect(reactionButton).toHaveAttribute('aria-disabled', 'true');
+            expect(mockSendReaction).not.toHaveBeenCalled();
+        });
+
+        it('removes its own Lumo emoji reaction when Lumo emoji reactions are off', async () => {
+            renderMessageWithReaction('[lumo_emoji:cash]', 'local-user');
+
+            await userEvent.setup().click(screen.getByRole('button', { name: 'Remove reaction Cash, 1 reaction' }));
+
+            expect(mockSendReaction).toHaveBeenCalledWith(mockChatMessage.id, '[lumo_emoji:cash]');
+        });
+
+        it('joins a received Lumo emoji reaction when Lumo emoji reactions are on', async () => {
+            flagMocks.enabledFlags.add('MeetLumoEmojiQuickReactions');
+            renderMessageWithReaction('[lumo_emoji:cash]');
+
+            await userEvent.setup().click(screen.getByRole('button', { name: 'React with Cash, 1 reaction' }));
+
+            expect(mockSendReaction).toHaveBeenCalledWith(mockChatMessage.id, '[lumo_emoji:cash]');
         });
     });
 });

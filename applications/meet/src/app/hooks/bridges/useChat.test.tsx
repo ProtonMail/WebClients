@@ -381,6 +381,48 @@ describe('useChat', () => {
             expect(message?.reactions ?? {}).toEqual({});
         });
 
+        describe('Lumo emoji reactions', () => {
+            const receiveReaction = async (emoji: string) => {
+                const room = createMockRoom();
+                useRoomContextMock.mockReturnValue(room);
+
+                const event = {
+                    kind: ChatEventKind.Reaction,
+                    id: 'reaction-1',
+                    sender_participant_id: SENDER,
+                    received_at_ms: 2_000n,
+                    target_id: 'msg-1',
+                    emoji,
+                } as ChatIncomingEventInfoData;
+
+                const store = createStore();
+                store.dispatch(addChatMessages([{ id: 'msg-1', identity: 'other', message: 'Hi', timestamp: 1_000 }]));
+                const client = createMeetCoreClient({ decodeChat: vi.fn().mockResolvedValue(event) });
+
+                renderHook(() => useChat(), { wrapper: createWrapper(store, client) });
+
+                await act(async () => {
+                    await getDataReceivedHandler(room)(encode({ type: 'message' }), participant);
+                });
+
+                return getMessages(store).find((m) => m.id === 'msg-1')?.reactions ?? {};
+            };
+
+            it('should add a Lumo emoji reaction', async () => {
+                expect(await receiveReaction('[lumo_emoji:cash]')).toEqual({ '[lumo_emoji:cash]': [SENDER] });
+            });
+
+            it('should add a Lumo emoji reaction when Lumo emoji reactions are off', async () => {
+                useFlagMock.mockImplementation((flag: string) => flag !== 'MeetLumoEmojiQuickReactions');
+
+                expect(await receiveReaction('[lumo_emoji:cash]')).toEqual({ '[lumo_emoji:cash]': [SENDER] });
+            });
+
+            it('should ignore a Lumo emoji reaction with an unknown id', async () => {
+                expect(await receiveReaction('[lumo_emoji:unicorn]')).toEqual({});
+            });
+        });
+
         it('should retry decoding and add the message once decoding succeeds', async () => {
             const room = createMockRoom();
             useRoomContextMock.mockReturnValue(room);

@@ -401,6 +401,7 @@ enum MeetFeatureFlag {
     MeetJoinTelemetry = 'MeetJoinTelemetry',
     MeetLiveCaptions = 'MeetLiveCaptions',
     MeetLogMlsRelatedEvents = 'MeetLogMlsRelatedEvents',
+    MeetLumoEmojiQuickReactions = 'MeetLumoEmojiQuickReactions',
     MeetMeetingTimeout = 'MeetMeetingTimeout',
     MeetNewChatHandling = 'MeetNewChatHandling',
     MeetOpenDesktopAppOnLoad = 'MeetOpenDesktopAppOnLoad',
