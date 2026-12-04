@@ -4,17 +4,46 @@
 	block-size: 100%;
 	min-block-size: rem(240);
 
+	&__layout {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		min-block-size: 100%;
+	}
+
 	&__gutter {
-		overflow: hidden;
+		grid-area: 1 / 1 / 2 / 2;
+		inset-block-start: 0;
+		inset-inline: 0;
 		user-select: none;
 	}
 
+	&__content {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow-x: auto;
+	}
+
+	&__field {
+		inline-size: max-content;
+		min-inline-size: 100%;
+	}
+
+	&__spacer,
+	&__sizer {
+		visibility: hidden;
+	}
+
+	&__sizer,
 	&__textarea {
+		white-space: pre;
+	}
+
+	&__textarea {
+		inset: 0;
+		min-block-size: 0;
 		resize: none;
 		font: inherit;
-		line-height: inherit;
-		white-space: pre;
-		overflow: auto;
+		overflow: hidden;
 		outline: none;
 
 		&::placeholder {
