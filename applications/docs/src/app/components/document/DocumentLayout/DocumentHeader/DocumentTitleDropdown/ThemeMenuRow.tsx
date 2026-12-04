@@ -8,9 +8,10 @@ import { IcChevronRightFilled } from '@proton/icons/icons/IcChevronRightFilled'
 import { IcMoon } from '@proton/icons/icons/IcMoon'
 import { IcSun } from '@proton/icons/icons/IcSun'
 import { IcTv } from '@proton/icons/icons/IcTv'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 import { c } from 'ttag'
 
-import { type ThemeChoice, useThemeChoice } from '~/utils/editorTheme'
+import { useThemeChoice } from '~/utils/editorTheme'
 
 type ThemeOption = {
   choice: ThemeChoice

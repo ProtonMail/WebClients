@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 
 import { ApplicationEvent } from '@proton/docs-core/Application/ApplicationEvent'
 import type { InternalEventBusInterface } from '@proton/docs-shared/Events/InternalEventBusInterface'
+import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
-import { type ThemeChoice, useThemeChoice } from '~/utils/editorTheme'
+import { useThemeChoice } from '~/utils/editorTheme'
 
 type Options = {
   eventBus: InternalEventBusInterface
@@ -11,7 +12,7 @@ type Options = {
   enabled: boolean
 }
 
-/** Remembers a theme picked in Sheets' File menu as the Sheets choice. */
+/** Remembers a theme picked in Sheets' File menu as the Sheets choice, and reports it as `theme.changed`. */
 export function useSheetsThemeChoicePicks({ eventBus, enabled }: Options) {
   const [, setChoice] = useThemeChoice('sheets')
 

@@ -57,7 +57,7 @@ import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocsUrlBar } from '~/utils/docs-url-bar'
 import { getLogsAsJSON } from '~/utils/downloadLogs'
-import { useDocumentTheme } from '~/utils/editorTheme'
+import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import {
   useIsDarkThemeEnabled,
   useIsGatePrivateInviteAccessEnabled,
@@ -240,6 +240,12 @@ export function DocumentViewer({
   })
   const [didLoadTitle, setDidLoadTitle] = useState(false)
   const [didLoadEditorContent, setDidLoadEditorContent] = useState(false)
+  useReportEditorThemeInUse({
+    documentKey: nodeMeta.linkId,
+    shown: didLoadEditorContent,
+    product: themedEditor,
+    editorTheme,
+  })
 
   const isPublicViewer = useMemo(() => documentState?.getProperty('userRole').isPublicViewer(), [documentState])
   /**
