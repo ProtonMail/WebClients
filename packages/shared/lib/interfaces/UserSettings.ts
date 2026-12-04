@@ -196,6 +196,7 @@ export interface UserSettings {
         Allowed: number; // 0 for disabled, 1 for OTP, 2 for FIDO2, 3 for both
         ExpirationTime: number | null; // If set, after this time force add 2FA
         RegisteredKeys: RegisteredKey[];
+        MaxRegisteredKeys: number;
     };
     AIAssistantFlags: AI_ASSISTANT_ACCESS;
     AppWelcome: {

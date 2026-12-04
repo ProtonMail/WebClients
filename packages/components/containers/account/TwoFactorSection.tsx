@@ -41,7 +41,7 @@ import AuthenticatorPromotionBanner from './authenticatorPromotion/Authenticator
 import AddSecurityKeyModal from './fido/AddSecurityKeyModal';
 import EditSecurityKeyModal from './fido/EditSecurityKeyModal';
 import RemoveSecurityKeyModal from './fido/RemoveSecurityKeyModal';
-import { maxSecurityKeyLength } from './fido/constants';
+import { maxReliableSecurityKeyLength } from './fido/constants';
 import { setSecurityKeyRequirePinFlag } from './fido/setSecurityKeyRequirePinFlag';
 import DisableTOTPModal from './totp/DisableTOTPModal';
 import EnableTOTPModal from './totp/EnableTOTPModal';
@@ -71,6 +71,8 @@ const TwoFactorSection = () => {
     const hasFIDO2Enabled = getHasFIDO2SettingEnabled(userSettings);
 
     const registeredKeys = userSettings['2FA']?.RegisteredKeys || [];
+    // shortcut: falls back to the previous limit while the API doesn't return one
+    const maxSecurityKeyLength = userSettings['2FA']?.MaxRegisteredKeys || 4;
 
     const { availableRecoveryMethods, hasRecoveryMethod } = useSelector(selectAvailableRecoveryMethods);
 
@@ -266,6 +268,15 @@ const TwoFactorSection = () => {
                                                 )}
                                             </p>
                                         </div>
+                                    )}
+                                    {registeredKeys.length > maxReliableSecurityKeyLength && (
+                                        <Banner className="mt-4" variant={BannerVariants.WARNING_OUTLINE}>
+                                            {c('fido2: Warning').ngettext(
+                                                msgid`With more than ${maxReliableSecurityKeyLength} security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.`,
+                                                `With more than ${maxReliableSecurityKeyLength} security keys, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.`,
+                                                maxReliableSecurityKeyLength
+                                            )}
+                                        </Banner>
                                     )}
                                 </div>
                                 <div className="mt-4 w-full">
