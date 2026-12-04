@@ -2302,6 +2302,9 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "Use for SSO only": [
+        "Utilizar para SSO apenas "
       ]
     },
     "action": {
@@ -2417,7 +2420,7 @@
         "${ users } utilizadores"
       ],
       "Add-on": [
-        "Suplemento"
+        "Complemento"
       ],
       "Dedicated VPN servers": [
         "Servidores VPN dedicados"
@@ -2674,7 +2677,7 @@
         "Documentos online seguros"
       ],
       "Secure online sheets": [
-        "Folhas de cálculo online seguras"
+        "Folhas de cálculo ''on-line''seguras"
       ]
     },
     "Apps dropdown": {
@@ -3476,7 +3479,7 @@
         "Copiar"
       ],
       "Create label": [
-        "Crie uma etiqueta"
+        "Criar Etiqueta"
       ],
       "Discover and set up features": [
         "Descubra e configure as funcionalidades"
@@ -5526,7 +5529,7 @@
         "Selecione as categorias que deseja adicionar e se deseja receber notificações push para cada categoria."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Configure contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
+        "Configure as contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
       ],
       "Set up auto-forwarding to redirect incoming emails to another email address.": [
         "Configure o encaminhamento automático para redirecionar e-mails recebidos para outro endereço de e-mail."
@@ -8517,10 +8520,10 @@
         "Atingiu o limite de ${ n } convites aceites em 6 meses. O botão tornar-se-á clicável quando puder convidar mais utilizadores."
       ],
       "You have successfully joined the family group": [
-        "Entrou no grupo de família."
+        "Entrou no grupo de família com sucesso"
       ],
       "You have unpaid invoices. Please pay them before joining a family plan.": [
-        "Tem faturas em atraso. Pague-as antes de aderir a um plano de família."
+        "Tem faturas em atraso. Por favor, pague-as antes de aderir a um plano de família."
       ],
       "You need to configure a custom domain before adding multiple users.": [
         "É necessário configurar um domínio personalizado antes de adicionar vários utilizadores."
@@ -10389,7 +10392,7 @@
         "Acede a mais de 6.500 servidores de alta velocidade em até 10 dispositivos para manter os seus dados de navegação seguros. Disponível em ${ ios }, ${ android }, ${ appleTV }e ${ desktop }."
       ],
       "Access your passwords and protect your online identities seamlessly across your devices. Download and install the relevant ${ PASS_APP_NAME } apps and extensions.": [
-        "Aceda às suas palavras-passe e proteja as suas identidades online de forma simples nos seus dispositivos. Transfira e instale as aplicações e extensões do ${ PASS_APP_NAME } relevantes."
+        "Aceda às suas palavras-passe e proteja as suas identidades ''on-line'' de forma simples nos seus dispositivos. Transfira e instale as aplicações e extensões relevantes do ${ PASS_APP_NAME }."
       ],
       "Account monitor": [
         "Monitor de conta"
@@ -10778,7 +10781,7 @@
         "Bloquear os remetentes de verem se e quando abriu a mensagem"
       ],
       "Boost your organization’s brand identity and create a more consistent online experience for your users.": [
-        "Impulsione a identidade da sua organização e crie uma experiência online mais consistente para os seus utilizadores."
+        "Reforce a identidade da marca da sua organização e crie uma experiência ''on-line'' mais consistente para os seus utilizadores."
       ],
       "By adding people you trust as recovery contacts, we'll be able to send them an email to help you if you're having trouble recovering your data after a password reset. You can also be a recovery contact for others.": [
         "Ao adicionar pessoas da sua confiança como contactos de recuperação, poderemos enviar-lhes um e-mail para o ajudar se tiver problemas em recuperar os seus dados após uma reposição de palavra-passe. Também pode ser um contacto de recuperação para outras pessoas."
@@ -13856,6 +13859,12 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua questão, um assistente de IA pode pedir-lhe mais informação ou apresentar-lhe uma solução antes de o transferir para um assessor humano. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Voltar para **${ applicationName }** e iniciar novamente a sessão."
       ]
     },
     "info": {
@@ -16158,7 +16167,7 @@
         "Armazenámos de forma segura as informações de recuperação neste dispositivo."
       ],
       "Weak": [
-        "Fraco"
+        "Fraca"
       ],
       "Weak password": [
         "Palavra-passe fraca"
@@ -18390,10 +18399,10 @@
         "${ DOCS_APP_NAME }: Criar, editar, e colaborar nos documentos encriptados de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "${ DRIVE_APP_NAME }: Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: proteja os seus e-mails com encriptados de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases hide-my-email ilimitados e muito mais."
+        "${ MAIL_APP_NAME }: Proteja as suas mensagens com a encriptação de ponta a ponta. Inclui suporte para domínios de ''e-mail'' personalizados, 15 endereços de ''e-mail'', pseudónimos de \"hide-my-email\" ilimitados, e muito mais."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Criar, editar, e colaborar nas folhas encriptadas de ponta a ponta."
@@ -20303,7 +20312,7 @@
         "Mudar de plano é incompatível pelos seguintes motivos:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Reative primeiro a sua subscrição antes para diminuir o número de complementos."
+        "Por favor, reative primeiro a sua subscrição para diminuir o número de complementos."
       ],
       "Processing payment": [
         "A processar pagamento"
@@ -22987,7 +22996,7 @@
         "Crie uma conta para aproveitar ao máximo tudo o que ${ BRAND_NAME } tem a oferecer."
       ],
       "Sign up, protect your files": [
-        "Registe-se e proteja os seus ficheiros"
+        "Registe-se, e proteja os seus ficheiros"
       ],
       "Something went wrong": [
         "Ocorreu algo de errado"
@@ -23440,7 +23449,7 @@
         "Inclui o suporte para 3 domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados do Hide-my-email, partilha de calendário e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Spotlight": {
@@ -24917,6 +24926,9 @@
       ],
       "User enabled": [
         "Utilizador ativado"
+      ],
+      "Domain is now used for SSO only": [
+        "O domínio agora é utilizado para SSO apenas"
       ]
     },
     "Success message after sorting folders": {
@@ -25011,7 +25023,7 @@
         "Inclui mais de 2950 servidores em mais de 65 países, ligue até 10 dispositivos, aceda a serviços de streaming em todo o mundo, malware e bloqueador de anúncios e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Tab": {
@@ -27342,6 +27354,9 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "This sign-in request is no longer valid": [
+        "Este pedido de autenticação já não é válido"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27811,7 +27826,7 @@
         "${ LUMO_APP_NAME }: Assistente de IA que respeita a sua privacidade"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME } : proteja os seus dados de acesso em todos os seus dispositivos. Inclui aliases ilimitados, partilha, autenticação de dois fatores (A2F) integrada e muitas outras funcionalidades."
+        "${ PASS_APP_NAME } : Proteja as credenciais em todos os seus dispositivos. Inclui pseudónimos ilimitados, partilha, 2FA integrada, e muito mais."
       ],
       "Disables end-to-end email encryption for this group": [
         "Desativa a encriptação de email de ponta a ponta para este grupo"
@@ -29025,6 +29040,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Os endereços dos utilizadores privados não podem ser convertidos. Desative-os antes de continuar."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Todos os endereços em ${ domainName } passarão a ser endereços externos. Eles deixarão de enviar ou receber mensagens e a encriptação de ponta a ponta será desativada para os mesmos. Os utilizadores continuam a poder iniciar a sessão com SSO."
+      ],
+      "Converting addresses": [
+        "A converter os endereços"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "A converter os enderecos no ${ domainName } para os endereços externos."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizar domínio para SSO apenas?"
+      ],
+      "Use for SSO only": [
+        "Utilizar para SSO apenas "
       ]
     }
   }

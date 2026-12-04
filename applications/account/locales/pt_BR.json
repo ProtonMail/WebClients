@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Use for SSO only": [
+        "Usar para SSO apenas"
       ]
     },
     "action": {
@@ -15051,6 +15054,9 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Volte para **${ applicationName }** e inicie sessão novamente."
       ]
     },
     "info": {
@@ -18112,6 +18118,14 @@
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ]
     },
     "lumo_2026: Info": {
@@ -26540,6 +26554,9 @@
       ],
       "User enabled": [
         "Usuário ativado"
+      ],
+      "Domain is now used for SSO only": [
+        "O domínio agora é usado para SSO apenas"
       ]
     },
     "Success message after sorting folders": {
@@ -29133,6 +29150,9 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "This sign-in request is no longer valid": [
+        "Esta solicitação de início de sessão não é mais válida"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30960,6 +30980,17 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Converting addresses": [
+        "Convertendo os endereços"
+      ],
+      "Use domain for SSO only?": [
+        "Usar domínio para SSO apenas?"
+      ],
+      "Use for SSO only": [
+        "Usar para SSO apenas"
       ]
     }
   }

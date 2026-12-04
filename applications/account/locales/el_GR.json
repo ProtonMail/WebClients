@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
       ]
     },
     "action": {
@@ -15054,6 +15057,9 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Επιστρέψτε στο **${ applicationName }** και συνδεθείτε ξανά."
       ]
     },
     "info": {
@@ -26554,6 +26560,9 @@
       ],
       "User enabled": [
         "Ο Χρήστης ενεργοποιήθηκε"
+      ],
+      "Domain is now used for SSO only": [
+        "Ο τομέας χρησιμοποιείται πλέον μόνο για SSO"
       ]
     },
     "Success message after sorting folders": {
@@ -29138,6 +29147,9 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "This sign-in request is no longer valid": [
+        "Αυτό το αίτημα σύνδεσης δεν είναι πλέον έγκυρο"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30965,6 +30977,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Ετησίως, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Οι διευθύνσεις ιδιωτών χρηστών δεν μπορούν να μετατραπούν. Απενεργοποιήστε τις πριν συνεχίσετε."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Όλες οι διευθύνσεις στο ${ domainName } θα καταστούν εξωτερικές διευθύνσεις. Δε θα μπορούν πλέον να στέλνουν ή να λαμβάνουν μηνύματα ηλεκτρονικού ταχυδρομείου, ενώ η διατερματική κρυπτογράφηση θα απενεργοποιηθεί για αυτές. Οι χρήστες θα μπορούν να εξακολουθήσουν να συνδέονται μέσω SSO."
+      ],
+      "Converting addresses": [
+        "Μετατροπή διευθύνσεων"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Μετατροπή των διευθύνσεων στο ${ domainName } σε εξωτερικές διευθύνσεις."
+      ],
+      "Use domain for SSO only?": [
+        "Χρήση του τομέα μόνο για SSO;"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
       ]
     }
   }

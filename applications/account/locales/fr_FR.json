@@ -2485,6 +2485,18 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Add options": [
+        "Ajouter des options"
+      ],
+      "Review options": [
+        "Vérifier les options"
+      ],
+      "Set up recovery": [
+        "Configurer la récupération"
+      ],
+      "Use for SSO only": [
+        "À utiliser uniquement pour l’authentification unique (SSO)"
       ]
     },
     "action": {
@@ -15018,6 +15030,9 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Retournez sur **${ applicationName }** et connectez-vous à nouveau."
       ]
     },
     "info": {
@@ -18037,6 +18052,17 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -22546,6 +22572,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Votre configuration de récupération est solide, mais il reste quelques lacunes à combler. Chaque méthode que vous ajoutez renforce votre filet de sécurité."
+      ],
+      "Complete recovery setup": [
+        "La configuration de récupération est complète"
+      ],
+      "Excellent recovery setup": [
+        "La configuration de récupération est excellente"
+      ],
+      "Incomplete recovery setup": [
+        "La configuration de récupération est incomplète"
+      ],
+      "No recovery options": [
+        "Aucune option de récupération"
+      ],
+      "Solid recovery setup": [
+        "La configuration de récupération est solide"
+      ],
+      "Unsafe recovery setup": [
+        "La configuration de récupération n'est pas sécurisée"
       ]
     },
     "Recovery score item": {
@@ -26423,6 +26467,9 @@
       ],
       "User enabled": [
         "L'utilisateur a été activé"
+      ],
+      "Domain is now used for SSO only": [
+        "Désormais ce domaine n'est utilisé que pour l’authentification unique (SSO)"
       ]
     },
     "Success message after sorting folders": {
@@ -29007,6 +29054,9 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "This sign-in request is no longer valid": [
+        "Cette demande de connexion n'est plus valide"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30172,6 +30222,9 @@
       ],
       "Your plan": [
         "Votre abonnement"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -30816,6 +30869,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Les adresses des utilisateurs privés ne peuvent pas être converties. Désactivez-les avant de poursuivre."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toutes les adresses sur ${ domainName } deviendront des adresses externes. Elles ne pourront plus envoyer ni recevoir de emails, et le chiffrement de bout en bout sera désactivé. Les utilisateurs pourront toujours se connecter par authentification unique (SSO)."
+      ],
+      "Converting addresses": [
+        "Conversion d'adresses"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversion des adresses sur ${ domainName } en adresses externes."
+      ],
+      "Use domain for SSO only?": [
+        "Utiliser seulement avec l'authentification unique (SSO) ?"
+      ],
+      "Use for SSO only": [
+        "Utiliser seulement avec l'authentification unique (SSO)."
       ]
     }
   }

@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Use for SSO only": [
+        "Folosire doar SSO"
       ]
     },
     "action": {
@@ -15206,6 +15209,9 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Reveniți la **${ applicationName }** și reautentificați-vă."
       ]
     },
     "info": {
@@ -26882,6 +26888,9 @@
       ],
       "User enabled": [
         "Utilizatorul a fost activat."
+      ],
+      "Domain is now used for SSO only": [
+        "Domeniul este utilizat acum exclusiv pentru SSO."
       ]
     },
     "Success message after sorting folders": {
@@ -29486,6 +29495,9 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "This sign-in request is no longer valid": [
+        "Această solicitare de autentificare nu mai este valid."
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31363,6 +31375,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Anual, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresele utilizatorilor privați nu pot fi convertite. Dezactivați-le înainte de a continua."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toate adresele de pe ${ domainName } vor deveni adrese externe. Acestea nu vor mai trimite și nici nu vor mai primi e-mailuri, iar criptarea bilaterală va fi dezactivată pentru ele. Utilizatorii se pot autentifica în continuare folosind SSO."
+      ],
+      "Converting addresses": [
+        "Se convertesc adresele"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Se convertesc adresele de pe ${ domainName } în adrese externe."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizați domeniul exclusiv pentru SSO?"
+      ],
+      "Use for SSO only": [
+        "Folosire doar pentru SSO"
       ]
     }
   }

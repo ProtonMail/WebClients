@@ -2485,6 +2485,21 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Add options": [
+        "Seçenek ekle"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Kurtarma puanı ${ score } / ${ maxScore }, ${ scoreLabel }, ayrıntılara bakın"
+      ],
+      "Review options": [
+        "Seçenekleri gözden geçirin"
+      ],
+      "Set up recovery": [
+        "Kurtarmayı kur"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
       ]
     },
     "action": {
@@ -15039,6 +15054,12 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "**${ applicationName }** uygulamasına geri dönün ve tekrar oturum açın."
       ]
     },
     "info": {
@@ -22647,6 +22668,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Kurtarma kurulumunuz sağlam. Ancak tamamlanması gereken birkaç eksik var. Eklediğiniz her seçenek güvenlik ağınızı daha da güçlendirir."
+      ],
+      "Complete recovery setup": [
+        "Kurtarma kurulumunu tamamla"
+      ],
+      "Excellent recovery setup": [
+        "Kurtarma kurulumu mükemmel"
+      ],
+      "Incomplete recovery setup": [
+        "Kurtarma kurulumu tamamlanmamış"
+      ],
+      "No recovery options": [
+        "Herhangi bir kurtarma seçeneği yok"
+      ],
+      "Solid recovery setup": [
+        "Sağlam kurtarma kurulumu"
+      ],
+      "Unsafe recovery setup": [
+        "Güvenli olmayan kurtarma kurulumu"
       ]
     },
     "Recovery score item": {
@@ -26521,6 +26560,9 @@
       ],
       "User enabled": [
         "Kullanıcı etkinleştirildi"
+      ],
+      "Domain is now used for SSO only": [
+        "Etki alanı artık yalnızca tek oturum açma için kullanılıyor"
       ]
     },
     "Success message after sorting folders": {
@@ -29105,6 +29147,9 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "This sign-in request is no longer valid": [
+        "Bu oturum açma isteği artık geçerli değil"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30932,6 +30977,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Yılda bir, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gizli kullanıcıların adresleri dönüştürülemez. Devam etmeden önce bunları devre dışı bırakın."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "${ domainName } üzerindeki tüm adresler dış adreslere dönüştürülecek. Artık e-posta göndermeyecek veya almayacaklar ve bunlar için uçtan uca şifreleme kapatılacak. Kullanıcılar tek oturum açma ile oturum açmayı sürdürebilir."
+      ],
+      "Converting addresses": [
+        "Adresler dönüştürülüyor"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "${ domainName } üzerindeki adresler harici adreslere dönüştürülüyor."
+      ],
+      "Use domain for SSO only?": [
+        "Etki alanı yalnızca tek oturum açma için kullanılsın mı?"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
       ]
     }
   }

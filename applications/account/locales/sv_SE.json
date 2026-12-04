@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
       ]
     },
     "action": {
@@ -12369,7 +12372,7 @@
         "Om e-postadressen du angav användes för att reservera ett barns e-postadress skickar vi aktiveringskupongen igen."
       ],
       "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
-        "\nOm uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
+        "Om uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "Om systemets tidszon inte matchar den nuvarande tidszonen kommer du att bli ombedd att uppdatera den (högst en gång per dag)."
@@ -15054,6 +15057,12 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Gå tillbaka till **${ applicationName }** och logga in igen."
       ]
     },
     "info": {
@@ -19739,7 +19748,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -19748,7 +19757,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -26563,6 +26572,9 @@
       ],
       "User enabled": [
         "Användare aktiverad"
+      ],
+      "Domain is now used for SSO only": [
+        "Domän används nu bara för SSO"
       ]
     },
     "Success message after sorting folders": {
@@ -29156,6 +29168,9 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "This sign-in request is no longer valid": [
+        "Denna inloggningsförfrågan är inte längre giltig"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30983,6 +30998,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligen, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresser för privata användare kan inte konverteras. Inaktivera dem innan du fortsätter."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alla adresser på ${ domainName } kommer att bli externa adresser. De kommer inte längre att kunna skicka eller ta emot e-post, och end-to-end-kryptering kommer att inaktiveras för dem. Användare kan fortfarande logga in med SSO."
+      ],
+      "Converting addresses": [
+        "Konverterar adresser"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Konverterar adresserna på ${ domainName } till externa adresser."
+      ],
+      "Use domain for SSO only?": [
+        "Använd domän för bara SSO?"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
       ]
     }
   }

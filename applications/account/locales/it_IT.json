@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per SSO"
       ]
     },
     "action": {
@@ -15051,6 +15054,12 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Torna a **${ applicationName }** ed effettua nuovamente l'accesso."
       ]
     },
     "info": {
@@ -26551,6 +26560,9 @@
       ],
       "User enabled": [
         "Utente abilitato"
+      ],
+      "Domain is now used for SSO only": [
+        "Il dominio viene ora utilizzato solo per l'SSO"
       ]
     },
     "Success message after sorting folders": {
@@ -29135,6 +29147,9 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "This sign-in request is no longer valid": [
+        "Questa richiesta di accesso non è più valida"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30962,6 +30977,26 @@
       ],
       "Yearly, ${ untilString }": [
         "Ogni anno, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gli indirizzi degli utenti privati ​​non possono essere convertiti. Disabilitali prima di continuare."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Tutti gli indirizzi su ${ domainName } diventeranno indirizzi esterni. Non invieranno né riceveranno più email e la crittografia end-to-end verrà disattivata per questi indirizzi. Gli utenti potranno comunque accedere tramite SSO."
+      ],
+      "Converting addresses": [
+        "Conversione di indirizzi"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversione di indirizzi su ${ domainName } a indirizzi esterni."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizzare il dominio solo per l'SSO?"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per l'SSO"
       ]
     }
   }
