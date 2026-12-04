@@ -17,6 +17,7 @@ import { pullAttachmentRequest } from '../../redux/slices/core/attachments';
 import { injectNativeImageGenerationHelper } from '../../remote/nativeComposerBridgeHelpers';
 import { attachmentDataCache } from '../../services/attachmentDataCache';
 import type { AttachmentId } from '../../types';
+import { resolveImageFile } from '../../util/imageFormat';
 import { base64ToFile } from '../../util/imageHelpers';
 import { triggerFileDownload } from '../../util/triggerFileDownload';
 import { useFileHandling } from '../Composer/hooks/useFileHandling';
@@ -54,7 +55,8 @@ export const InlineImageComponent: React.FC<InlineImageComponentProps> = ({ atta
         if (!attachment) return null;
         const imageData = attachment.data || attachmentDataCache.getData(attachment.id);
         if (!imageData) return null;
-        const mimeType = attachment.mimeType || 'image/png';
+        // Older generated images were stored as PNG while containing JPEG data: trust the bytes.
+        const { mimeType } = resolveImageFile(imageData, attachment.filename, attachment.mimeType || 'image/png');
         const blob = new Blob([imageData], { type: mimeType });
         return URL.createObjectURL(blob);
     }, [attachmentId, attachment, attachment?.data, attachment?.mimeType, attachment?.id, isLoading]);
@@ -69,7 +71,9 @@ export const InlineImageComponent: React.FC<InlineImageComponentProps> = ({ atta
             e?.stopPropagation();
             if (!attachment || !imageDataUrl) return;
             try {
-                await triggerFileDownload(imageDataUrl, attachment.filename, 'image');
+                const imageData = attachment.data || attachmentDataCache.getData(attachment.id);
+                const { filename } = resolveImageFile(imageData, attachment.filename);
+                await triggerFileDownload(imageDataUrl, filename, 'image');
             } catch {
                 createNotification({ type: 'error', text: c('Error').t`Failed to download image. Please try again.` });
             }
