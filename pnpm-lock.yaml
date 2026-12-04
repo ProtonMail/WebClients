@@ -1907,19 +1907,19 @@ importers:
         version: 1.0.0
       '@reduxjs/toolkit':
         specifier: 'catalog:'
-        version: 2.15.0(@types/react@18.3.32)(react-redux@9.3.1(@types/react@18.3.32)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
+        version: 2.15.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
       '@types/react':
-        specifier: 'catalog:'
-        version: 18.3.32
+        specifier: catalog:react19
+        version: 19.3.3
       '@types/react-dom':
-        specifier: 'catalog:'
-        version: 18.3.7(@types/react@18.3.32)
+        specifier: catalog:react19
+        version: 19.3.0(@types/react@19.3.3)
       '@types/react-router-dom':
         specifier: 'catalog:'
-        version: 5.3.3(@types/react@18.3.32)
+        version: 5.3.3(@types/react@19.3.3)
       '@unleash/proxy-client-react':
         specifier: 'catalog:'
-        version: 6.0.1(react@18.3.1)(unleash-proxy-client@3.8.3)
+        version: 6.0.1(react@19.3.1)(unleash-proxy-client@3.8.3)
       date-fns:
         specifier: 'catalog:'
         version: 4.4.0
@@ -1930,20 +1930,20 @@ importers:
         specifier: 'catalog:'
         version: 4.18.1
       react:
-        specifier: 'catalog:'
-        version: 18.3.1
+        specifier: catalog:react19
+        version: 19.3.1
       react-dom:
-        specifier: 'catalog:'
-        version: 18.3.1(react@18.3.1)
+        specifier: catalog:react19
+        version: 19.3.1(react@19.3.1)
       react-redux:
         specifier: 'catalog:'
-        version: 9.3.1(@types/react@18.3.32)(react@18.3.1)(redux@5.0.1)
+        version: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
       react-router:
         specifier: 'catalog:'
-        version: 5.3.4(react@18.3.1)
+        version: 5.3.4(react@19.3.1)
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@18.3.1)
+        version: 5.3.4(react@19.3.1)
       tinycolor2:
         specifier: 'catalog:'
         version: 1.6.0
@@ -1952,7 +1952,7 @@ importers:
         version: 1.8.12
       zustand:
         specifier: 'catalog:'
-        version: 5.1.0(@types/react@18.3.32)(immer@11.2.14)(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))
+        version: 5.1.0(@types/react@19.3.3)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))
     devDependencies:
       '@proton/i18n':
         specifier: workspace:^
@@ -1971,7 +1971,7 @@ importers:
         version: 10.4.2
       '@testing-library/react':
         specifier: 'catalog:'
-        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.13(@testing-library/dom@10.4.2)
@@ -1986,7 +1986,7 @@ importers:
         version: 26.6.11
       '@types/react-router':
         specifier: 'catalog:'
-        version: 5.1.20(@types/react@18.3.32)
+        version: 5.1.20(@types/react@19.3.3)
       '@types/tinycolor2':
         specifier: 'catalog:'
         version: 1.4.6
@@ -51878,5 +51878,12 @@ snapshots:
       immer: 11.2.14
       react: 18.3.1
       use-sync-external-store: 1.6.0(react@18.3.1)
+
+  zustand@5.1.0(@types/react@19.3.3)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1)):
+    optionalDependencies:
+      '@types/react': 19.3.3
+      immer: 11.2.14
+      react: 19.3.1
+      use-sync-external-store: 1.6.0(react@19.3.1)
 
   zwitch@2.0.4: {}
