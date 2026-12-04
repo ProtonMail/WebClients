@@ -1,4 +1,5 @@
 import { Role } from '../../../types';
+import { convertConversationToJson } from './convertConversationToJson';
 import { convertConversationToMarkdown } from './convertConversationToMarkdown';
 import { makeMessage, testBaseConversation, toMessageMap } from './exportConversation.fixtures';
 
@@ -25,6 +26,23 @@ describe('convertConversationToMarkdown', () => {
             **TOOL_CALL:**
             {"tool":"search"}"
         `);
+    });
+
+    it('preserves separate prose paragraphs in Markdown and JSON exports', () => {
+        const reply = makeMessage({
+            role: Role.Assistant,
+            blocks: [
+                { type: 'text', content: 'Now Paris.' },
+                { type: 'text', content: ' It’ll be warmer.' },
+            ],
+            thinkingTimeline: [{ type: 'reasoning', content: 'Compare cities.', timestamp: 1, beforeBlockIndex: 1 }],
+        });
+        const messages = toMessageMap([reply]);
+        const prose = 'Now Paris.\n\n It’ll be warmer.';
+
+        expect(convertConversationToMarkdown(testBaseConversation, messages)).toContain(prose);
+        const json = JSON.parse(convertConversationToJson(testBaseConversation, messages));
+        expect(json.mapping[reply.id].message.content.parts).toEqual([prose]);
     });
 
     it('orders messages chronologically regardless of map iteration order', () => {

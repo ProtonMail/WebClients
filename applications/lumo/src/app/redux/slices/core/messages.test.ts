@@ -2,7 +2,13 @@ import type { Attachment, Message } from '../../../types';
 import { Role } from '../../../types';
 import type { LumoStreamUsage } from '../../../types-api';
 import type { LumoState } from '../../store';
-import messagesReducer, { type MessageMap, recordMessageUsage, setMessageUsage } from './messages';
+import messagesReducer, {
+    type MessageMap,
+    appendChunk,
+    appendReasoning,
+    recordMessageUsage,
+    setMessageUsage,
+} from './messages';
 
 const assistantMessage = (overrides: Partial<Message> = {}): Message => ({
     id: 'm1',
@@ -14,6 +20,29 @@ const assistantMessage = (overrides: Partial<Message> = {}): Message => ({
     status: 'succeeded',
     content: 'answer',
     ...overrides,
+});
+
+describe('streaming text and reasoning', () => {
+    it('records each reasoning stretch and splits only the text that resumes after it', () => {
+        const state = [
+            appendChunk({ messageId: 'm1', content: 'Now Paris.' }),
+            appendReasoning({ messageId: 'm1', content: 'First ' }),
+            appendReasoning({ messageId: 'm1', content: 'check.' }),
+            appendChunk({ messageId: 'm1', content: ' It’ll' }),
+            appendChunk({ messageId: 'm1', content: ' be warmer.' }),
+            appendReasoning({ messageId: 'm1', content: 'Second check.' }),
+        ].reduce(messagesReducer, { m1: assistantMessage({ content: '' }) });
+
+        expect(state.m1.blocks).toEqual([
+            { type: 'text', content: 'Now Paris.' },
+            { type: 'text', content: ' It’ll be warmer.' },
+        ]);
+        expect(state.m1.thinkingTimeline).toEqual([
+            { type: 'reasoning', content: 'First check.', beforeBlockIndex: 1, timestamp: expect.any(Number) },
+            { type: 'reasoning', content: 'Second check.', beforeBlockIndex: 2, timestamp: expect.any(Number) },
+        ]);
+        expect(state.m1.content).toBe('Now Paris. It’ll be warmer.');
+    });
 });
 
 describe('setMessageUsage reducer', () => {

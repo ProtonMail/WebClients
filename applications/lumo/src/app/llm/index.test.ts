@@ -18,6 +18,39 @@ describe('llm encryption configuration', () => {
     });
 });
 
+it('joins only adjacent text split by reasoning before trimming request history', () => {
+    const message: Message = {
+        id: 'm1',
+        conversationId: 'c1',
+        createdAt: '2026-01-01T00:00:00.000Z',
+        role: Role.Assistant,
+        blocks: [
+            { type: 'text', content: 'Now Paris.' },
+            { type: 'text', content: ' It’ll be warmer.' },
+            { type: 'tool_call', content: '{"name":"weather"}' },
+            { type: 'tool_result', content: '{"temperature":15}' },
+            { type: 'text', content: 'Paris is warmer.' },
+            { type: 'text', content: 'Another text block.' },
+        ],
+        thinkingTimeline: [
+            { type: 'reasoning', content: 'Check the forecast.', timestamp: 1, beforeBlockIndex: 1 },
+            { type: 'reasoning', content: 'Check the temperature.', timestamp: 2, beforeBlockIndex: 2 },
+        ],
+    };
+    const { turns } = prepareRequest({ messageChain: [message] });
+    expect(turns.filter((turn) => turn.role !== Role.System)).toEqual([
+        { role: Role.Assistant, content: 'Now Paris.\n It’ll be warmer.' },
+        { role: Role.ToolCall, content: '{"name":"weather"}' },
+        { role: Role.ToolResult, content: '{"temperature":15}' },
+        { role: Role.Assistant, content: 'Paris is warmer.' },
+        { role: Role.Assistant, content: 'Another text block.' },
+    ]);
+    expect(message.blocks?.slice(0, 2)).toEqual([
+        { type: 'text', content: 'Now Paris.' },
+        { type: 'text', content: ' It’ll be warmer.' },
+    ]);
+});
+
 describe('prepareRequest — artifact tool nudge', () => {
     const personalization = {} as PersonalizationSettings;
     const message = {

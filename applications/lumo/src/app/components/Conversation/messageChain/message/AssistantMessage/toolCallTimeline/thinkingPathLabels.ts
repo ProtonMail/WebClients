@@ -1,6 +1,8 @@
-import { c } from 'ttag';
+import { c, msgid } from 'ttag';
 
 import { BRAND_NAME } from '@proton/shared/lib/constants';
+import { languageCode, localeCode } from '@proton/shared/lib/i18n';
+import { getIntlLocale } from '@proton/shared/lib/i18n/helper';
 
 import { ASK_USER_QUESTIONS_TOOL_NAME } from '../../../../../../features/client-tools/askUserQuestionsTool/askUserQuestionsTool';
 import {
@@ -9,11 +11,11 @@ import {
     SEARCH_KNOWLEDGE_TOOL_NAME,
 } from '../../../../../../features/client-tools/retrievalTool/schema';
 import type { ToolCallAnnouncement, ToolCallData } from '../../../../../../lib/toolCall/types';
+import { isWebExtractToolCallData } from '../../../../../../lib/toolCall/types';
 import type { KnowledgeStepDetails } from './knowledgeStepDetails';
 
 export type ThinkingStep =
-    | { type: 'reasoning'; content: string; isActive: boolean; durationMs?: number }
-    | { type: 'preamble'; content: string }
+    | { type: 'reasoning'; content: string; isActive: boolean }
     | {
           type: 'tool_call';
           toolCall: ToolCallData | ToolCallAnnouncement;
@@ -89,13 +91,10 @@ function toolCallToPhase(toolCall: ToolCallData | ToolCallAnnouncement): Thinkin
     }
 }
 
-/** Preambles announce the tool call they precede, so they contribute no phase of their own. */
-function stepToPhase(step: ThinkingStep): ThinkingPhase | null {
+function stepToPhase(step: ThinkingStep): ThinkingPhase {
     switch (step.type) {
         case 'reasoning':
             return 'reasoning';
-        case 'preamble':
-            return null;
         case 'tool_call':
             return toolCallToPhase(step.toolCall);
         default: {
@@ -105,31 +104,44 @@ function stepToPhase(step: ThinkingStep): ThinkingPhase | null {
     }
 }
 
-function getPhases(steps: ThinkingStep[]): ThinkingPhase[] {
-    const phases: ThinkingPhase[] = [];
+const COUNTED_PHASE_LABELS = {
+    weather: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(
+                  msgid`Looking up the forecast`,
+                  `Looking up weather forecasts`,
+                  count
+              )
+            : c('collider_2025:Reasoning').ngettext(msgid`Checked the weather`, `Checked weather forecasts`, count),
+    describe_image: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Looking at your image`, `Looking at your images`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Looked at your image`, `Looked at your images`, count),
+    generate_image: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Creating an image`, `Creating images`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Created an image`, `Created images`, count),
+    edit_image: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Editing an image`, `Editing images`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Edited an image`, `Edited images`, count),
+    web_extract: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Reading a web page`, `Reading web pages`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Read a web page`, `Read web pages`, count),
+    analyze: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Analysing a file`, `Analysing files`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Analysed a file`, `Analysed files`, count),
+    other: (active: boolean, count: number) =>
+        active
+            ? c('collider_2025:Reasoning').ngettext(msgid`Using a tool`, `Using tools`, count)
+            : c('collider_2025:Reasoning').ngettext(msgid`Used a tool`, `Used tools`, count),
+};
 
-    if (steps.some((step) => step.type === 'reasoning')) {
-        phases.push('reasoning');
-    }
+type CountedPhase = keyof typeof COUNTED_PHASE_LABELS;
 
-    const seen = new Set<ThinkingPhase>();
-    for (const step of steps) {
-        const phase = stepToPhase(step);
-        if (phase === null || phase === 'reasoning') continue;
-        if (seen.has(phase)) continue;
-
-        seen.add(phase);
-        phases.push(phase);
-    }
-
-    if (phases.length === 0 && steps.length > 0) {
-        phases.push('reasoning');
-    }
-
-    return phases;
-}
-
-const PHASE_ACTIVE: Record<ThinkingPhase, readonly (() => string)[]> = {
+const PHASE_ACTIVE: Record<Exclude<ThinkingPhase, CountedPhase>, readonly (() => string)[]> = {
     reasoning: [
         () => c('collider_2025:Reasoning').t`Thinking`,
         () => c('collider_2025:Reasoning').t`Working through this`,
@@ -138,43 +150,18 @@ const PHASE_ACTIVE: Record<ThinkingPhase, readonly (() => string)[]> = {
         () => c('collider_2025:Reasoning').t`Searching the web`,
         () => c('collider_2025:Reasoning').t`Looking things up online`,
     ],
-    weather: [
-        () => c('collider_2025:Reasoning').t`Checking the weather`,
-        () => c('collider_2025:Reasoning').t`Looking up the forecast`,
-    ],
     finance: [
         () => c('collider_2025:Reasoning').t`Looking up market data`,
         () => c('collider_2025:Reasoning').t`Checking prices`,
     ],
-    describe_image: [
-        () => c('collider_2025:Reasoning').t`Looking at your image`,
-        () => c('collider_2025:Reasoning').t`Working on an image`,
-    ],
-    generate_image: [
-        () => c('collider_2025:Reasoning').t`Generating image`,
-        () => c('collider_2025:Reasoning').t`Creating an image`,
-    ],
-    edit_image: [
-        () => c('collider_2025:Reasoning').t`Editing image`,
-        () => c('collider_2025:Reasoning').t`Updating your image`,
-    ],
     proton_info: [() => c('collider_2025:Reasoning').t`Checking ${BRAND_NAME} knowledge`],
-    web_extract: [
-        () => c('collider_2025:Reasoning').t`Reading a web page`,
-        () => c('collider_2025:Reasoning').t`Extracting page content`,
-    ],
-    create_artifact: [
-        () => c('collider_2025:Reasoning').t`Working on your creation`,
-        () => c('collider_2025:Reasoning').t`Preparing your canvas`,
-    ],
-    use_skill: [() => c('collider_2025:Reasoning').t`Reading a skill`],
+    create_artifact: [() => c('collider_2025:Reasoning').t`Working in your canvas`],
+    use_skill: [() => c('collider_2025:Reasoning').t`Consulting skill instructions`],
     knowledge: [() => c('collider_2025:Reasoning').t`Searching your files and chats`],
-    analyze: [() => c('collider_2025:Reasoning').t`Analysing a file`],
-    ask_user_questions: [() => c('collider_2025:Reasoning').t`Preparing questions`],
-    other: [() => c('collider_2025:Reasoning').t`Using a tool`],
+    ask_user_questions: [() => c('collider_2025:Reasoning').t`Preparing to ask for your input`],
 };
 
-const PHASE_COMPLETE: Record<ThinkingPhase, readonly (() => string)[]> = {
+const PHASE_COMPLETE: Record<Exclude<ThinkingPhase, CountedPhase>, readonly (() => string)[]> = {
     reasoning: [
         () => c('collider_2025:Reasoning').t`Thought this through`,
         () => c('collider_2025:Reasoning').t`Worked through your question`,
@@ -183,104 +170,93 @@ const PHASE_COMPLETE: Record<ThinkingPhase, readonly (() => string)[]> = {
         () => c('collider_2025:Reasoning').t`Searched the web`,
         () => c('collider_2025:Reasoning').t`Looked things up online`,
     ],
-    weather: [
-        () => c('collider_2025:Reasoning').t`Checked the weather`,
-        () => c('collider_2025:Reasoning').t`Looked up the forecast`,
-    ],
     finance: [
         () => c('collider_2025:Reasoning').t`Looked up market data`,
         () => c('collider_2025:Reasoning').t`Checked prices`,
     ],
-    describe_image: [
-        () => c('collider_2025:Reasoning').t`Looked at your image`,
-        () => c('collider_2025:Reasoning').t`Worked on an image`,
-    ],
-    generate_image: [
-        () => c('collider_2025:Reasoning').t`Generated image`,
-        () => c('collider_2025:Reasoning').t`Created an image`,
-    ],
-    edit_image: [
-        () => c('collider_2025:Reasoning').t`Edited image`,
-        () => c('collider_2025:Reasoning').t`Updated your image`,
-    ],
     proton_info: [() => c('collider_2025:Reasoning').t`Checked ${BRAND_NAME} knowledge`],
-    web_extract: [
-        () => c('collider_2025:Reasoning').t`Read a web page`,
-        () => c('collider_2025:Reasoning').t`Extracted page content`,
-    ],
-    create_artifact: [
-        () => c('collider_2025:Reasoning').t`Finished your creation`,
-        () => c('collider_2025:Reasoning').t`Prepared your canvas`,
-    ],
-    use_skill: [() => c('collider_2025:Reasoning').t`Read a skill`],
+    create_artifact: [() => c('collider_2025:Reasoning').t`Worked in your canvas`],
+    use_skill: [() => c('collider_2025:Reasoning').t`Consulted skill instructions`],
     knowledge: [() => c('collider_2025:Reasoning').t`Searched your files and chats`],
-    analyze: [() => c('collider_2025:Reasoning').t`Analysed a file`],
-    ask_user_questions: [() => c('collider_2025:Reasoning').t`Prepared questions`],
-    other: [() => c('collider_2025:Reasoning').t`Used a tool`],
+    ask_user_questions: [() => c('collider_2025:Reasoning').t`Asked for your input`],
 };
 
-function getPhaseLabel(phase: ThinkingPhase, seed: string, active: boolean): string {
+/** Counts distinct page URLs across this group's extraction calls. */
+function countWebPages(steps: ThinkingStep[]): number {
+    const urls = new Set<string>();
+    for (const step of steps) {
+        if (step.type !== 'tool_call' || !isWebExtractToolCallData(step.toolCall)) continue;
+
+        const requestedUrls = step.toolCall.arguments.urls;
+        if (Array.isArray(requestedUrls)) {
+            for (const url of requestedUrls) {
+                if (typeof url === 'string' && url.length > 0) urls.add(url);
+            }
+        }
+    }
+    return urls.size;
+}
+
+/** Narrows phases to those with a translatable singular and plural label. */
+function isCountedPhase(phase: ThinkingPhase): phase is CountedPhase {
+    return Object.hasOwn(COUNTED_PHASE_LABELS, phase);
+}
+
+function getPhaseLabel(phase: ThinkingPhase, count: number, seed: string, active: boolean): string {
+    if (isCountedPhase(phase)) {
+        return COUNTED_PHASE_LABELS[phase](active, count);
+    }
+
     const options = active ? PHASE_ACTIVE[phase] : PHASE_COMPLETE[phase];
     return pickStable(options, `${seed}:${phase}:${active ? 'active' : 'complete'}`)();
 }
 
-function lowercaseLeadingAction(action: string): string {
-    if (!action) return action;
-    return action.charAt(0).toLowerCase() + action.slice(1);
+/** Formats an English action inside a header while preserving casing chosen by other locales. */
+function formatFollowingAction(action: string): string {
+    return languageCode === 'en' ? action.charAt(0).toLowerCase() + action.slice(1) : action;
 }
 
+/** Joins translated action phrases while preserving their timeline order. */
 function joinActions(actions: string[]): string {
-    if (actions.length === 0) return '';
-    if (actions.length === 1) return actions[0];
+    if (actions.length < 2) return actions[0] ?? '';
 
-    const firstAction = actions[0];
-    const secondAction = lowercaseLeadingAction(actions[1]);
-    if (actions.length === 2) {
-        return `${firstAction} and ${secondAction}`;
-    }
-
-    const middleActions = actions.slice(1, -1).map(lowercaseLeadingAction).join(', ');
-    const lastAction = lowercaseLeadingAction(actions[actions.length - 1]);
-    const leadingActions = middleActions ? `${firstAction}, ${middleActions}` : firstAction;
-    return `${leadingActions} and ${lastAction}`;
-}
-
-function buildCompleteActions(steps: ThinkingStep[], seed: string): string[] {
-    return getPhases(steps).map((phase) => getPhaseLabel(phase, seed, false));
-}
-
-function buildActiveActions(steps: ThinkingStep[], seed: string): string[] {
-    const actions: string[] = [];
-
-    if (steps.some((step) => step.type === 'reasoning' && step.isActive)) {
-        actions.push(getPhaseLabel('reasoning', seed, true));
-    }
-
-    const activeToolStep = steps.find(
-        (step): step is Extract<ThinkingStep, { type: 'tool_call' }> => step.type === 'tool_call' && step.isActive
+    const formattedActions = [actions[0], ...actions.slice(1).map(formatFollowingAction)];
+    const parts = new Intl.ListFormat(getIntlLocale(localeCode), { type: 'conjunction' }).formatToParts(
+        formattedActions
     );
+    // Keep the locale's punctuation between earlier actions and translate the final join separately.
+    const leadingActions = parts
+        .slice(0, -2)
+        .map((part) => part.value)
+        .join('');
+    const lastAction = formattedActions[formattedActions.length - 1];
 
-    if (activeToolStep) {
-        actions.push(getPhaseLabel(toolCallToPhase(activeToolStep.toolCall), seed, true));
-    }
-
-    if (actions.length === 0) {
-        actions.push(getPhaseLabel('reasoning', seed, true));
-    }
-
-    return actions;
+    // translator: Joins the earlier activity or list of activities to the final activity in a timeline header, such as "Read web pages and thought this through". "And" signals what happened next, like "and then". Keep the earlier activities first.
+    return c('collider_2025:Reasoning').t`${leadingActions} and ${lastAction}`;
 }
 
+/** Summarizes each phase once, in the order it first appears in the timeline. */
 export function getThinkingPathHeader(steps: ThinkingStep[], messageId: string, active: boolean): string {
     const seed = `${messageId}:thinking-header`;
-    const actions = active ? buildActiveActions(steps, seed) : buildCompleteActions(steps, seed);
+    const relevantSteps = active ? steps.filter((step) => step.isActive) : steps;
+    const phaseCounts = new Map<ThinkingPhase, number>();
+    for (const step of relevantSteps) {
+        const phase = stepToPhase(step);
+        phaseCounts.set(phase, (phaseCounts.get(phase) ?? 0) + 1);
+    }
+    if (active && !phaseCounts.size) phaseCounts.set('reasoning', 1);
+
+    // Page extraction can read several URLs in a single call.
+    if (phaseCounts.has('web_extract')) {
+        phaseCounts.set('web_extract', Math.max(1, countWebPages(relevantSteps)));
+    }
+
+    const actions = Array.from(phaseCounts, ([phase, count]) => getPhaseLabel(phase, count, seed, active));
     const joined = joinActions(actions);
 
     if (!joined.trim()) {
-        return active
-            ? c('collider_2025:Reasoning').t`Thinking...`
-            : c('collider_2025:Reasoning').t`Thought this through`;
+        return active ? c('collider_2025:Reasoning').t`Thinking` : c('collider_2025:Reasoning').t`Thought this through`;
     }
 
-    return active ? `${joined}...` : joined;
+    return joined;
 }

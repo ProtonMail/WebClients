@@ -21,6 +21,9 @@ const askUserQuestionsTool = {
         name: ASK_USER_QUESTIONS_TOOL_NAME,
         description:
             'Show the user one or more multiple-choice questions in an interactive card and wait for their answers. ' +
+            'Each entry in the questions array is a choice question. Its type defaults to "choice" when omitted. ' +
+            'Example arguments: {"questions":[{"id":"format","type":"choice","title":"Which format would you prefer?",' +
+            '"options":[{"id":"summary","label":"Summary"},{"id":"checklist","label":"Checklist"}],"allowMultiple":false}]}. ' +
             'Use it whenever choosing from options is easier for the user than typing a reply: ' +
             'to clarify missing details or preferences, to let them pick between alternatives, ' +
             'or when they ask to be asked questions (quizzes, games, polls, interviews, checklists). ' +

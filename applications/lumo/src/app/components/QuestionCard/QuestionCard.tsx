@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { clsx } from 'clsx';
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -14,10 +16,12 @@ import './QuestionCard.scss';
 
 interface QuestionCardProps {
     questions: QuestionCardQuestionData[];
+    /** Shown over the expanded card while the reply finishes, using the card's final dimensions. */
+    loadingPlaceholder?: ReactNode;
     onSubmit: (answers: QuestionCardAnswerData[]) => void;
 }
 
-export const QuestionCard = ({ questions, onSubmit }: QuestionCardProps) => {
+export const QuestionCard = ({ questions, loadingPlaceholder, onSubmit }: QuestionCardProps) => {
     const id = useId();
     const titleRef = useRef<HTMLHeadingElement>(null);
     const showQuestionsRef = useRef<HTMLButtonElement>(null);
@@ -25,61 +29,71 @@ export const QuestionCard = ({ questions, onSubmit }: QuestionCardProps) => {
     const [index, setIndex] = useState(0);
     const [drafts, setDrafts] = useState<Record<string, QuestionCardDraftData>>({});
     const question = questions[index];
+    const isLoading = loadingPlaceholder !== undefined;
 
     useEffect(() => {
         // Keep focus in the card when switching questions or minimizing and reopening it.
-        (isMinimized ? showQuestionsRef.current : titleRef.current)?.focus();
-    }, [index, isMinimized]);
+        if (!isLoading) {
+            (isMinimized ? showQuestionsRef.current : titleRef.current)?.focus();
+        }
+    }, [index, isMinimized, isLoading]);
 
     if (!question) return null;
 
     if (isMinimized) {
         return (
-            <section
-                aria-labelledby={`${id}-title`}
-                className="question-card border question-card--minimized flex flex-nowrap items-center w-full p-2 pl-4 rounded-xl bg-norm"
+            <Button
+                ref={showQuestionsRef}
+                // translator: Opens the minimized question card. The label depends on how many questions the card contains.
+                aria-label={c('collider_2025:Action').ngettext(
+                    msgid`Show question`,
+                    `Show questions`,
+                    questions.length
+                )}
+                aria-describedby={`${id}-status ${id}-title`}
+                aria-expanded={false}
+                className="question-card question-card--minimized px-4 py-2.5 radius-16 text-left lumo-bg-panel"
+                fullWidth
+                shape="outline"
+                onClick={() => setIsMinimized(false)}
             >
-                <LumoIcon
-                    aria-hidden="true"
-                    className="shrink-0 mr-2 lumo-color-glyph-brand-text"
-                    name="ClipboardPen"
-                    size={14}
-                    strokeWidth={1.4}
-                />
-                <span className="text-ellipsis">
-                    <span className="mr-2 lumo-body-small">
-                        {
-                            // translator: Status on a minimized card. The wording depends on how many questions the card contains.
-                            c('collider_2025:Status').ngettext(
-                                msgid`Waiting for your answer…`,
-                                `Waiting for your answers…`,
-                                questions.length
-                            )
-                        }
+                <span className="flex flex-nowrap items-center gap-2">
+                    <LumoIcon
+                        aria-hidden="true"
+                        className="shrink-0 lumo-color-glyph-brand-text"
+                        name="ClipboardPen"
+                        size={14}
+                        strokeWidth={1.4}
+                    />
+                    <span className="flex-1 min-w-0 text-ellipsis">
+                        <span id={`${id}-status`} className="mr-2 lumo-body-small">
+                            {
+                                // translator: Status on a minimized card. The wording depends on how many questions the card contains.
+                                c('collider_2025:Status').ngettext(
+                                    msgid`Waiting for your answer…`,
+                                    `Waiting for your answers…`,
+                                    questions.length
+                                )
+                            }
+                        </span>
+                        <span
+                            id={`${id}-title`}
+                            className="lumo-body-medium lumo-color-glyph-mid"
+                            dir="auto"
+                            title={question.title}
+                        >
+                            {question.title}
+                        </span>
                     </span>
-                    <span
-                        id={`${id}-title`}
-                        className="flex-1 min-w-0 mr-3 lumo-body-medium lumo-color-glyph-mid"
-                        dir="auto"
-                        title={question.title}
-                    >
-                        {question.title}
-                    </span>
+                    <LumoIcon
+                        aria-hidden="true"
+                        className="shrink-0 lumo-color-glyph-mid"
+                        name="Maximize2"
+                        size={16}
+                        strokeWidth={1.4}
+                    />
                 </span>
-                <Button
-                    ref={showQuestionsRef}
-                    className="shrink-0 ml-auto"
-                    shape="ghost"
-                    size="tiny"
-                    type="button"
-                    onClick={() => setIsMinimized(false)}
-                >
-                    {
-                        // translator: Button to reopen a minimized card. The label depends on how many questions the card contains.
-                        c('collider_2025:Action').ngettext(msgid`Show question`, `Show questions`, questions.length)
-                    }
-                </Button>
-            </section>
+            </Button>
         );
     }
 
@@ -118,9 +132,17 @@ export const QuestionCard = ({ questions, onSubmit }: QuestionCardProps) => {
 
     return (
         <section
-            aria-labelledby={`${id}-title`}
-            className="question-card border flex flex-column flex-nowrap w-full radius-16 lumo-bg-panel"
+            aria-labelledby={isLoading ? undefined : `${id}-title`}
+            className={clsx(
+                isLoading ? 'question-card question-card--loading relative' : 'question-card',
+                'flex flex-column flex-nowrap w-full border radius-16 lumo-bg-panel'
+            )}
         >
+            {isLoading && (
+                <div className="question-card__loading-placeholder absolute inset-0 overflow-hidden">
+                    {loadingPlaceholder}
+                </div>
+            )}
             {/* Header */}
             <div className="flex flex-nowrap items-start gap-3 p-4 pb-2 pl-5">
                 <h3
@@ -145,14 +167,13 @@ export const QuestionCard = ({ questions, onSubmit }: QuestionCardProps) => {
                     <Button
                         // translator: Button to minimize the question card while keeping draft answers.
                         aria-label={c('collider_2025:Action').t`Minimize questions`}
-                        className="p-0 lumo-color-glyph-mid"
+                        className="question-card__minimize-button p-1 lumo-color-glyph-mid"
                         icon
                         shape="ghost"
-                        size="small"
                         type="button"
                         onClick={() => setIsMinimized(true)}
                     >
-                        <LumoIcon aria-hidden="true" name="X" size={16} strokeWidth={1.4} />
+                        <LumoIcon aria-hidden="true" name="Minimize2" size={16} strokeWidth={1.4} />
                     </Button>
                 </div>
             </div>

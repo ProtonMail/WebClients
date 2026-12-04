@@ -53,6 +53,7 @@ const areEqual = (prevProps: MessageComponentProps, nextProps: MessageComponentP
     const messageChanged =
         prevProps.message.id !== nextProps.message.id ||
         prevProps.message.content !== nextProps.message.content ||
+        prevProps.message.blocks !== nextProps.message.blocks ||
         prevProps.message.placeholder !== nextProps.message.placeholder ||
         prevProps.message.status !== nextProps.message.status ||
         prevProps.message.answerNowPrompt !== nextProps.message.answerNowPrompt ||

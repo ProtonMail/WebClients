@@ -112,7 +112,17 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
 
             // Update blocks
             message.blocks ??= [];
-            message.blocks = appendTextToBlocks(message.blocks, chunk.content);
+            const lastEvent = message.thinkingTimeline?.at(-1);
+            // Preserve a boundary when prose resumes directly after reasoning.
+            if (
+                lastEvent?.type === 'reasoning' &&
+                lastEvent.beforeBlockIndex === message.blocks.length &&
+                message.blocks.at(-1)?.type === 'text'
+            ) {
+                message.blocks.push({ type: 'text', content: chunk.content });
+            } else {
+                message.blocks = appendTextToBlocks(message.blocks, chunk.content);
+            }
         })
         .addCase(appendReasoning, (state, action) => {
             const chunk = action.payload;
@@ -125,14 +135,14 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
             message.thinkingTimeline ??= [];
             message.reasoningChunks ??= [];
 
-            const lastEvent = message.thinkingTimeline[message.thinkingTimeline.length - 1];
-            const isNewReasoningBlock = !lastEvent || lastEvent.type !== 'reasoning';
-
-            if (isNewReasoningBlock) {
+            const lastEvent = message.thinkingTimeline.at(-1);
+            const beforeBlockIndex = message.blocks?.length ?? 0;
+            if (lastEvent?.type !== 'reasoning' || lastEvent.beforeBlockIndex !== beforeBlockIndex) {
                 message.thinkingTimeline.push({
                     type: 'reasoning',
                     timestamp: Date.now(),
                     content: chunk.content,
+                    beforeBlockIndex,
                 });
             } else {
                 lastEvent.content += chunk.content;

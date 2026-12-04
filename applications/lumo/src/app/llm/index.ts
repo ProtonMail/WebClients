@@ -34,6 +34,7 @@ import type { LumoDispatch } from '../redux/store';
 import { attachmentDataCache } from '../services/attachmentDataCache';
 import { createGenerationError, getErrorTypeFromMessage } from '../services/errors/errorHandling';
 import { applyUsageFromStreamMessage } from '../services/usageLimitsStore';
+import type { ContentBlock } from '../types';
 import {
     type Attachment,
     type Base64,
@@ -218,6 +219,34 @@ export function prepareRequest(options: PrepareRequestOptions): PreparedRequest 
     }
 }
 
+/** Rejoins only reasoning-split assistant text for model history, before sanitization trims it. */
+function getRequestBlocks(message: Message): ContentBlock[] {
+    const blocks = getMessageBlocks(message);
+    if (message.role !== Role.Assistant || !message.thinkingTimeline?.length) return blocks;
+
+    const boundaries = new Set<number>();
+    for (const event of message.thinkingTimeline) {
+        if (event.type === 'reasoning' && event.beforeBlockIndex !== undefined) {
+            boundaries.add(event.beforeBlockIndex);
+        }
+    }
+    if (!boundaries.size) return blocks;
+
+    const requestBlocks: ContentBlock[] = [];
+    blocks.forEach((block, index) => {
+        const previous = requestBlocks.at(-1);
+        if (block.type === 'text' && previous?.type === 'text' && boundaries.has(index)) {
+            requestBlocks[requestBlocks.length - 1] = {
+                ...previous,
+                content: `${previous.content}\n${block.content}`,
+            };
+        } else {
+            requestBlocks.push(block);
+        }
+    });
+    return requestBlocks;
+}
+
 function buildPreparedRequest({
     messageChain,
     personalization,
@@ -262,7 +291,7 @@ function buildPreparedRequest({
     const excludedLookupFileIds = collectRetrievalExclusions(effectiveChain, contextFilters).documentIds;
     const history = effectiveChain.map((message) => ({
         message,
-        turns: redactExcludedKnowledge(getMessageBlocks(message), excludedLookupFileIds).map((block): ContextTurn => {
+        turns: redactExcludedKnowledge(getRequestBlocks(message), excludedLookupFileIds).map((block): ContextTurn => {
             if (block.type === 'tool_call') {
                 return { role: Role.ToolCall, content: block.content };
             }

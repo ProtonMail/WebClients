@@ -353,7 +353,7 @@ const AssistantMessage = ({
     // - create_schedule: schedule draft.
     // - create_artifact: artifact chip.
     // - ask_user_questions with invalid arguments: an internal retry, so only the corrected call shows its step.
-    const cleanedBlocks = useMemo(() => {
+    const hiddenToolBlocks = useMemo(() => {
         const hiddenBlocks = new Set<ContentBlock>();
         for (const block of blocks) {
             if (block.type !== 'tool_call') continue;
@@ -372,7 +372,7 @@ const AssistantMessage = ({
             hiddenBlocks.add(block);
             if (result) hiddenBlocks.add(result);
         }
-        return blocks.filter((block) => !hiddenBlocks.has(block));
+        return hiddenBlocks;
     }, [blocks, hasArtifacts, isArtifactsViewFlagEnabled]);
 
     // Extract search results for legacy sources button
@@ -497,7 +497,8 @@ const AssistantMessage = ({
                                     {hasContent || doNotShowEmptyMessage || message.reasoning || hasToolCall ? (
                                         <>
                                             <RenderBlocks
-                                                blocks={cleanedBlocks}
+                                                blocks={blocks}
+                                                hiddenToolBlocks={hiddenToolBlocks}
                                                 message={message}
                                                 isGenerating={isGenerating}
                                                 isLastMessage={isLastMessage}
