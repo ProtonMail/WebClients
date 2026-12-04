@@ -67,7 +67,7 @@ describe('login with fallback', () => {
         });
 
         expect(calls.map(({ url, data }) => [url, data.Username, data.ClaimedAddressID])).toEqual([
-            ['core/v4/auth/info', 'test', 'claimed-id'],
+            ['auth/v4/info', 'test', 'claimed-id'],
             ['core/v4/auth', 'test', 'claimed-id'],
         ]);
     });

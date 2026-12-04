@@ -30,7 +30,7 @@ export const auth = (
 
 export const auth2FA = (data: { TwoFactorCode: string } | { FIDO2: AuthenticationCredentialsPayload }) => ({
     method: 'post',
-    url: 'core/v4/auth/2fa',
+    url: 'auth/v4/2fa',
     data: data,
 });
 
@@ -87,7 +87,7 @@ export const setCookies = ({
     Persistent = false,
 }: CookiesArgs) => ({
     method: 'post',
-    url: 'core/v4/auth/cookies',
+    url: 'auth/v4/cookies',
     data: {
         UID,
         ResponseType: 'token',
@@ -161,7 +161,7 @@ export const getInfo = ({
     reauthScope?: 'password' | 'locked';
 }) => ({
     method: 'post',
-    url: 'core/v4/auth/info',
+    url: 'auth/v4/info',
     data: {
         ...(username ? { Username: username } : undefined),
         ...(claimedAddressID ? { ClaimedAddressID: claimedAddressID } : undefined),
