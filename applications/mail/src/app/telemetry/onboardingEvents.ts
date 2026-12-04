@@ -27,6 +27,11 @@ export enum ONBOARDING_STEPS {
     mobileApp = 'get_mobile_app',
     themeSelection = 'theme',
     viewLayout = 'view_layout',
+    // One step per survey question, so the drop-off of each one can be told apart
+    surveyHeardFrom = 'survey_hear_about',
+    surveyPlannedUse = 'survey_usage',
+    surveyJoinReasons = 'survey_join_reason',
+    surveyPreviousProviders = 'survey_previous_email',
 }
 
 export enum ONBOARDING_ACTIONS {

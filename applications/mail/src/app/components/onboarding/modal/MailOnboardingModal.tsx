@@ -10,6 +10,7 @@ import { isAdmin } from '@proton/shared/lib/user/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import MailB2COnboardingModal from './MailB2COnboardingModal';
+import type { OnboardingDoneResult } from './interface';
 
 const B2BOnboardingModal = lazy(
     () =>
@@ -23,7 +24,7 @@ interface MailOnboardingProps {
     hideDiscoverApps?: boolean;
     showGenericSteps?: boolean;
     onClose?: () => void;
-    onDone?: () => void;
+    onDone?: (result?: OnboardingDoneResult) => void;
     onExit?: () => void;
     open?: boolean;
 }
