@@ -19,7 +19,7 @@ import { PassCoreProvider } from '@proton/pass/components/Core/PassCoreProvider'
 import { PassExtensionLink } from '@proton/pass/components/Core/PassExtensionLink';
 import { createPassThemeManager } from '@proton/pass/components/Layout/Theme/ThemeService';
 import { NavigationProvider } from '@proton/pass/components/Navigation/NavigationProvider';
-import { getLocalPath } from '@proton/pass/components/Navigation/routing';
+import { pushSettingsRoute } from '@proton/pass/components/Navigation/routing';
 import { ClipboardProvider } from '@proton/pass/components/Settings/Clipboard/ClipboardProvider';
 import { exposeApi } from '@proton/pass/lib/api/api';
 import { createApi } from '@proton/pass/lib/api/factory';
@@ -148,12 +148,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
     onTelemetry: pipe(createTelemetryEvent, telemetry.push),
     onB2BEvent: B2BEvents.push,
 
-    openSettings: (page) =>
-        history.push({
-            pathname: getLocalPath('settings'),
-            search: location.search,
-            hash: page,
-        }),
+    openSettings: (page) => pushSettingsRoute(history, page),
 
     writeToClipboard: async (content, clipboardTTL) => {
         await clipboard.write(content);
