@@ -1619,7 +1619,7 @@
         "De confiança"
       ],
       "Trust key": [
-        "Clau de confiança"
+        "Confia en la clau"
       ],
       "Trust public key": [
         "Confia en la clau pública"
@@ -1841,8 +1841,8 @@
     },
     "Action Modal": {
       "Trust key": [
-        "Clau de confiança",
-        "Claus de confiança"
+        "Confia en la clau",
+        "Confia en aquestes claus"
       ]
     },
     "Action: rename folder": {
@@ -4377,7 +4377,7 @@
         "Llegiu, responeu i estigueu al dia de Gmail des de ${ MAIL_APP_NAME }"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
-        "Feu clic amb el botó dret en un correu i seleccioneu «Moure a», o arrossegueu-lo i deixeu-lo anar en una altra categoria. En el futur, els correus similars s'hi classificaran automàticament."
+        "Feu clic amb el botó dret en un correu i seleccioneu «Moure a» o arrossegueu-lo i deixeu-lo anar en una altra categoria. En el futur, els correus similars s'hi classificaran automàticament."
       ],
       "Send and receive Gmail messages directly in ${ MAIL_APP_NAME }. Connect your address in ${ addressesSettingsLink }.": [
         "Envieu i rebeu missatges de Gmail directament a ${ MAIL_APP_NAME }. Connecteu la vostra adreça a ${ addressesSettingsLink }."
@@ -4492,7 +4492,7 @@
         "Amb l'ajornament personalitzat, podeu amagar els correus electrònics i configurar-los perquè tornin a aparèixer en un moment millor."
       ],
       "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
+        "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per a enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
       ],
       "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
         "Ja teniu adreces de Gmail que es reenvien a ${ MAIL_APP_NAME }. Connecteu-ne una a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
@@ -7353,7 +7353,7 @@
         "**Interruptor de bloqueig (kill switch)**: atura les filtracions de dades en bloquejar la connexió a Internet si la VPN es desconnecta sobtadament."
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "**Ells reben ${ refereeRewardAmount }** en crèdits si es subscriuen."
+        "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Rebreu ${ referrerRewardAmount }** en crèdits per cada amistat que se subscrigui."
@@ -10142,7 +10142,7 @@
         "Aquest missatge caducarà demà."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
@@ -10262,7 +10262,7 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "En fer clic a \"Clau de confiança\", s'associarà aquesta clau pública amb aquest remitent i es verificaran els correus electrònics d’aquesta adreça criptogràficament de manera automàtica."
+        "En fer clic a «Confia en la clau», s'associarà aquesta clau pública amb aquest remitent i es verificaran els correus electrònics d’aquesta adreça criptogràficament de manera automàtica."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
         "En fer clic a «Clau de confiança» es crearà un contacte nou i s'associarà aquesta clau pública amb aquest remitent. Els correus electrònics d’aquesta adreça es verificaran criptogràficament de manera automàtica."
@@ -10918,7 +10918,7 @@
         "No s'ha pogut crear la carpeta ${ newFolderName }"
       ],
       "Filter": [
-        "Filtrar"
+        "Filtre"
       ],
       "Filter name": [
         "Nom del filtre"
@@ -15403,7 +15403,7 @@
         "${ count } correus electrònics → ${ wakeTime }"
       ],
       "Snooze ${ emails }": [
-        "Ajorneu ${ emails }"
+        "Ajorna ${ emails }"
       ],
       "Snooze ${ emails } until ${ wakeTime }": [
         "Ajorna ${ emails } fins a les ${ wakeTime }"
@@ -17917,7 +17917,7 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -18115,7 +18115,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."

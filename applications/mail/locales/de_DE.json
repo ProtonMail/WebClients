@@ -1817,6 +1817,15 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "Go to my mailing lists": [
+        "Zu meinen Mailinglisten"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "In ${ DRIVE_SHORT_APP_NAME } öffnen"
+      ],
+      "Trust key": [
+        "Schlüssel vertrauen"
       ]
     },
     "action": {
@@ -10095,6 +10104,22 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du bist nur ein paar Klicks von einem aufgeräumten Posteingang entfernt"
+      ],
+      "Couldn't save": [
+        "Speichern fehlgeschlagen"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } Datei wird verschlüsselt und unter dem Namen ${ DRIVE_SHORT_APP_NAME } gespeichert. Der Vorgang wird auch dann fortgesetzt, wenn die E-Mail verlassen wird.",
+        "${ count } Dateien werden verschlüsselt und unter dem Namen ${ DRIVE_SHORT_APP_NAME } gespeichert. Der Vorgang wird auch dann fortgesetzt, wenn die E-Mail geschlossen wird."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Wird verschlüsselt und in ${ DRIVE_SHORT_APP_NAME } gespeichert. Der Vorgang wird auch dann fortgesetzt, wenn die E-Mail verlassen wird."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "In ${ DRIVE_SHORT_APP_NAME } gespeichert"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name } wird zu ${ DRIVE_SHORT_APP_NAME } hochgeladen"
       ]
     },
     "info": {
@@ -14206,6 +14231,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Etwas ist schiefgelaufen. Die Google Pay-Verifizierung ist fehlgeschlagen."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ein Fehler ist aufgetreten. Die Überprüfung von ${ IDEAL_WERO_BRAND_NAME } ist fehlgeschlagen."
       ]
     },
     "Payments.iDEAL": {
@@ -17735,6 +17763,10 @@
       ],
       "Your shorter address is now ready": [
         "Deine kürzere E-Mail-Adresse ist jetzt fertig"
+      ],
+      "Insert image": [
+        "Bild einfügen",
+        "Bilder einfügen"
       ]
     },
     "Title header for keys table": {
