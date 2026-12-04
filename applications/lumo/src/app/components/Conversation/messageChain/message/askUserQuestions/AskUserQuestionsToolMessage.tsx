@@ -27,16 +27,6 @@ export const AskUserQuestionsToolMessage = ({
     const { handleSendAskUserQuestionsToolResponse } = useConversationActions();
     const { isWebSearchButtonToggled } = useWebSearch();
 
-    if (shouldShowAskUserQuestionsSkeleton(blocks, isGenerating)) {
-        return (
-            <ComposerPreInputPortal>
-                <AskUserQuestionsToolMessageSkeleton />
-            </ComposerPreInputPortal>
-        );
-    }
-
-    if (isGenerating) return null;
-
     const latestQuestionSet = getLastValidatedToolCall(
         blocks,
         ASK_USER_QUESTIONS_TOOL_NAME,
@@ -44,7 +34,13 @@ export const AskUserQuestionsToolMessage = ({
         validateAskUserQuestionsToolArguments
     );
 
-    if (!latestQuestionSet) return null;
+    if (!latestQuestionSet) {
+        return shouldShowAskUserQuestionsSkeleton(blocks, isGenerating) ? (
+            <ComposerPreInputPortal>
+                <AskUserQuestionsToolMessageSkeleton />
+            </ComposerPreInputPortal>
+        ) : null;
+    }
 
     const {
         id,
@@ -69,6 +65,7 @@ export const AskUserQuestionsToolMessage = ({
             <QuestionCard
                 key={id}
                 questions={questions}
+                loadingPlaceholder={isGenerating ? <AskUserQuestionsToolMessageSkeleton embedded /> : undefined}
                 onSubmit={(answers) => {
                     submit(answers).catch(() => console.error('Failed to submit question answers'));
                 }}

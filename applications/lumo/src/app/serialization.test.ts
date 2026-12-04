@@ -313,6 +313,25 @@ describe('serialization', () => {
         expect(deserialized).toEqual(mockMessage);
     });
 
+    it('round-trips positioned reasoning and its text blocks', async () => {
+        const message: Message = {
+            id: 'MessageId',
+            createdAt: 'messageCreationDate',
+            role: Role.Assistant,
+            conversationId: 'ConversationId',
+            blocks: [
+                { type: 'text', content: 'Now Paris.' },
+                { type: 'text', content: ' It’ll be warmer.' },
+            ],
+            thinkingTimeline: [{ type: 'reasoning', content: 'Compare cities.', timestamp: 1, beforeBlockIndex: 1 }],
+        };
+        const key = await getSpaceDek(mockSpace);
+
+        const serialized = await serializeMessage(message, key);
+        expect(serialized).not.toBeNull();
+        expect(await deserializeMessage(serialized!, key)).toMatchObject(message);
+    });
+
     it('saves message content without the active Answer Now prompt', async () => {
         const message: Message = {
             id: 'MessageId',

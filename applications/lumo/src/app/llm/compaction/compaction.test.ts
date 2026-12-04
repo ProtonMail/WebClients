@@ -24,6 +24,27 @@ function textMsg(role: Role, content: string, overrides: Partial<Message> = {}):
     };
 }
 
+it('keeps separate paragraphs when compaction drops tool blocks', () => {
+    const message = textMsg(Role.Assistant, '', {
+        blocks: [
+            { type: 'text', content: 'Before tool.' },
+            { type: 'tool_call', content: '{"name":"weather"}' },
+            { type: 'tool_result', content: '{}' },
+            { type: 'text', content: 'After tool.' },
+            { type: 'text', content: ' Another paragraph.' },
+        ],
+        thinkingTimeline: [
+            { type: 'reasoning', content: 'Check.', timestamp: 1, beforeBlockIndex: 1 },
+            { type: 'reasoning', content: 'Compare.', timestamp: 2, beforeBlockIndex: 4 },
+        ],
+    });
+
+    expect(buildTranscript([message])).toContain('After tool.\nAnother paragraph.');
+    expect(buildTranscript(dropToolPairs([message]).messages)).toBe(
+        'Assistant: Before tool.\nAfter tool.\nAnother paragraph.'
+    );
+});
+
 function toolMsg(content: string): Message {
     seq += 1;
     return {

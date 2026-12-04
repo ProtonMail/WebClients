@@ -16,7 +16,12 @@ export const askUserQuestionsSchema = {
                         pattern: '\\S',
                         description: 'A stable question identifier, such as "sources" or "level-of-detail".',
                     },
-                    type: { type: 'string', enum: ['choice'] },
+                    type: {
+                        type: 'string',
+                        enum: ['choice'],
+                        default: 'choice',
+                        description: 'The question type. Omitted means "choice".',
+                    },
                     title: {
                         type: 'string',
                         minLength: 1,
@@ -60,7 +65,7 @@ export const askUserQuestionsSchema = {
                         description: 'Show an additional custom-answer input. Omitted means false.',
                     },
                 },
-                required: ['id', 'type', 'title', 'options', 'allowMultiple'],
+                required: ['id', 'title', 'options', 'allowMultiple'],
                 additionalProperties: false,
             },
         },

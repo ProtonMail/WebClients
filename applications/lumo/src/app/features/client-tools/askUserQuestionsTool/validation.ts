@@ -10,7 +10,7 @@ export const ASK_USER_QUESTIONS_INVALID_ARGUMENTS_CODE = 'invalid_arguments';
 /**
  * Check decoded arguments before executing a call or rendering persisted questions.
  * Keep these checks aligned with the advertised schema, including unknown fields and unique ids.
- * Return the first invalid field to the model for correction without runtime code generation.
+ * Fill in the default choice type and return the first invalid field to the model for correction.
  */
 export function validateAskUserQuestionsToolArguments(value: unknown): ValidationResult<AskUserQuestionsToolArguments> {
     if (!isRecord(value)) return invalidArguments('arguments: must be an object');
@@ -27,13 +27,16 @@ export function validateAskUserQuestionsToolArguments(value: unknown): Validatio
     }
 
     const questionIds = new Set<string>();
+    const questions: QuestionCardQuestionData[] = [];
     for (const [questionIndex, question] of value.questions.entries()) {
         const path = `questions[${questionIndex}]`;
         if (!isRecord(question)) return invalidArguments(`${path}: must be an object`);
         const unexpectedProperty = getUnexpectedProperty(question, schema.properties.questions.items.properties);
         if (unexpectedProperty !== undefined) return invalidArguments(`${path}.${unexpectedProperty}: unknown field`);
         if (!isNonBlankString(question.id)) return invalidArguments(`${path}.id: must be a non-blank string`);
-        if (question.type !== 'choice') return invalidArguments(`${path}.type: must be "choice"`);
+        const type =
+            question.type === undefined ? schema.properties.questions.items.properties.type.default : question.type;
+        if (type !== 'choice') return invalidArguments(`${path}.type: must be "choice"`);
         if (!isNonBlankString(question.title)) return invalidArguments(`${path}.title: must be a non-blank string`);
         if (typeof question.allowMultiple !== 'boolean') {
             return invalidArguments(`${path}.allowMultiple: must be a boolean`);
@@ -72,9 +75,17 @@ export function validateAskUserQuestionsToolArguments(value: unknown): Validatio
             }
             optionIds.add(option.id);
         }
+
+        questions.push({
+            id: question.id,
+            type,
+            title: question.title,
+            options: question.options,
+            allowMultiple: question.allowMultiple,
+            ...(question.allowCustomAnswer !== undefined && { allowCustomAnswer: question.allowCustomAnswer }),
+        });
     }
-    // Every field has been checked above; expose the validated question type to callers.
-    return { ok: true, value: { questions: value.questions as QuestionCardQuestionData[] } };
+    return { ok: true, value: { questions } };
 }
 
 /** Recognize the successful acknowledgement paired with an ask_user_questions call. */

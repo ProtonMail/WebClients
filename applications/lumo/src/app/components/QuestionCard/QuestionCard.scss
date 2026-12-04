@@ -7,7 +7,15 @@
 		flex-shrink: 0;
 	}
 
+	&--loading > :not(.question-card__loading-placeholder) {
+		visibility: hidden;
+	}
+
 	&__title {
 		outline: none !important;
+	}
+
+	&__minimize-button {
+		margin: calc(-1 * var(--lumo-space-4));
 	}
 }

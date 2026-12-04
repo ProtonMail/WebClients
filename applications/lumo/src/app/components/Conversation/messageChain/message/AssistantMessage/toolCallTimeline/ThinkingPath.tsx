@@ -314,7 +314,7 @@ function buildThinkingTraceLines(steps: ThinkingStep[]): string[] {
     const lines: string[] = [];
 
     for (const step of steps) {
-        if (step.type === 'reasoning' || step.type === 'preamble') {
+        if (step.type === 'reasoning') {
             lines.push(...reasoningContentToLines(step.content));
             continue;
         }
@@ -391,7 +391,6 @@ function mergeConsecutiveReasoningSteps(steps: ThinkingStep[]): ThinkingStep[] {
                 ...previous,
                 content: previous.content + step.content,
                 isActive: step.isActive,
-                durationMs: step.durationMs ?? previous.durationMs,
             };
             continue;
         }
@@ -640,39 +639,6 @@ const ReasoningContent = ({
     );
 };
 
-const PreambleContent = ({
-    content,
-    message,
-    handleLinkClick,
-}: {
-    content: string;
-    message: Message;
-    handleLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
-}) => {
-    if (!content.trim()) {
-        return null;
-    }
-
-    return (
-        <div className="thinking-step">
-            <ThinkingStepTrack>
-                <LumoIcon name="MessageSquare" width={16} height={16} className="thinking-step-icon-badge shrink-0" />
-            </ThinkingStepTrack>
-
-            <div className="thinking-step-content thinking-step-content--reasoning min-w-0 lumo-body-medium lh130">
-                <div className="thinking-step-body min-w-0">
-                    <LazyProgressiveMarkdownRenderer
-                        content={content}
-                        isStreaming={false}
-                        handleLinkClick={handleLinkClick}
-                        message={message}
-                    />
-                </div>
-            </div>
-        </div>
-    );
-};
-
 const DoneStep = () => (
     <div className="thinking-step">
         <ThinkingStepTrack>
@@ -825,12 +791,6 @@ function getToolCallContentLines(toolCall: ToolCallData | ToolCallAnnouncement, 
         const query = toolCall.arguments?.query;
         if (typeof query === 'string' && query.trim()) {
             lines.push(query.trim());
-        }
-        if (result) {
-            const webSearchResults = parseWebSearchResults(result);
-            webSearchResults?.results.forEach((searchResult) => {
-                lines.push(searchResult.url);
-            });
         }
         return lines;
     }
@@ -1007,9 +967,9 @@ const ToolCallStep = ({
                 ) : hasDetails ? (
                     <>
                         <ThinkingStepLabel isActive={isActive}>{stateLabel}</ThinkingStepLabel>
-                        {!isExpanded && <ThinkingStepBodyLines lines={contentLines} />}
+                        {(!isExpanded || webSearchResults) && <ThinkingStepBodyLines lines={contentLines} />}
                         <button
-                            className={clsx(toolStepToggleClassName, 'cursor-pointer', !isExpanded && 'mt-1')}
+                            className={clsx(toolStepToggleClassName, 'cursor-pointer mt-2')}
                             onClick={() => setIsExpanded(!isExpanded)}
                             type="button"
                             aria-expanded={isExpanded}
@@ -1137,14 +1097,14 @@ const ToolCallStep = ({
                                         {webSearchResults.results.map((searchResult, idx) => (
                                             <div
                                                 key={idx}
-                                                className="last:border-0 last:pb-0 pb-2 border-bottom lumo-border"
+                                                className="last:border-0 last:pb-0 pb-2 border-bottom lumo-border w-full"
                                             >
                                                 <a
                                                     dir="auto"
                                                     href={searchResult.url}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="hover:underline block mb-1 lumo-title-small text-no-decoration lumo-color-glyph-brand-text"
+                                                    className="hover:underline block mb-1 lumo-title-small text-ellipsis text-no-decoration lumo-color-glyph-brand-text"
                                                     onClick={(e) => handleLinkClick?.(e, searchResult.url)}
                                                 >
                                                     {searchResult.title}
@@ -1232,7 +1192,7 @@ export const ThinkingPath = ({ steps, message, isThinking, showThinkingTrace, ha
     const showTrace = !isExpanded && showThinkingTrace && traceLines.length > 0;
 
     return (
-        <div className="thinking-path mb-2">
+        <div className="thinking-path my-1">
             <button
                 className={clsx(
                     'thinking-path-header pt-1 pb-1.5 px-0 hover:bg-weak w-full border-none radius-8 lumo-body-medium text-left lh130 lumo-color-glyph-mid bg-transparent cursor-pointer',
@@ -1271,20 +1231,9 @@ export const ThinkingPath = ({ steps, message, isThinking, showThinkingTrace, ha
 
                             return (
                                 <ReasoningContent
-                                    key={`reasoning-${idx}-${step.isActive}`}
+                                    key={`reasoning-${idx}`}
                                     content={step.content}
                                     isActive={step.isActive}
-                                    message={message}
-                                    handleLinkClick={handleLinkClick}
-                                />
-                            );
-                        }
-
-                        if (step.type === 'preamble') {
-                            return (
-                                <PreambleContent
-                                    key={`preamble-${idx}`}
-                                    content={step.content}
                                     message={message}
                                     handleLinkClick={handleLinkClick}
                                 />

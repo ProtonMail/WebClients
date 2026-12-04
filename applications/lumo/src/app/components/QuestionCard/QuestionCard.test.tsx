@@ -263,13 +263,16 @@ describe('QuestionCard', () => {
 
         clickButton('Minimize questions');
         expect(screen.queryByRole('heading', { name: questions[index].title })).not.toBeInTheDocument();
-        expect(screen.getByRole('region', { name: questions[index].title })).toContainElement(
-            screen.getByRole('button', { name: showLabel })
+        const minimizedRow = screen.getByRole('button', { name: showLabel, expanded: false });
+        const questionText = screen.getByText(questions[index].title);
+        expect(minimizedRow).toContainElement(questionText);
+        expect(minimizedRow).toHaveAccessibleDescription(
+            `Waiting for your ${count === 1 ? 'answer' : 'answers'}… ${questions[index].title}`
         );
-        expect(screen.getByRole('button', { name: showLabel })).toHaveFocus();
+        expect(minimizedRow).toHaveFocus();
         expect(onSubmit).not.toHaveBeenCalled();
 
-        clickButton(showLabel);
+        fireEvent.click(questionText);
         expect(screen.getByRole('heading', { name: questions[index].title })).toHaveFocus();
         expect(screen.getByRole(role, { name })).toBeChecked();
         expect(onSubmit).not.toHaveBeenCalled();

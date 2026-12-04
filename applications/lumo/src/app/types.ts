@@ -323,7 +323,7 @@ export type MessagePub = {
 };
 
 export type ThinkingTimelineEvent =
-    | { type: 'reasoning'; timestamp: number; content: string }
+    | { type: 'reasoning'; timestamp: number; content: string; beforeBlockIndex?: number }
     | { type: 'tool_call'; timestamp: number; toolCallIndex: number };
 
 type ReasoningChunk = {
