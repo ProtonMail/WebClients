@@ -2023,7 +2023,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -7584,7 +7584,7 @@
         "Rebreu la recompensa en crèdit un mes després que el vostre amic se subscrigui a un pla anual i dos mesos després que ho faci a un pla mensual."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
@@ -9491,7 +9491,7 @@
         "Què és això?"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Customer Support": [
         "Servei d'atenció al client"
@@ -9651,7 +9651,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -13429,10 +13429,10 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
         "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
@@ -16380,10 +16380,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -16461,7 +16461,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"

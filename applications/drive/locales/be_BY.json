@@ -598,7 +598,7 @@
         "Імпартаваць"
       ],
       "import": [
-        "імпартаванне"
+        "імпартаваць"
       ],
       "Import contacts": [
         "Імпартаваць кантакты"
@@ -1454,6 +1454,18 @@
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "панізіць да ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
+      ],
+      "Resume in settings": [
+        "Узнавіць у наладах"
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
+      ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
       ]
     },
     "Action: Docs": {
@@ -5136,6 +5148,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -5286,6 +5301,12 @@
       ],
       "Username": [
         "Імя карыстальніка"
+      ],
+      "App": [
+        "Праграма"
+      ],
+      "Time": [
+        "Час"
       ]
     },
     "Heading": {
@@ -8443,6 +8464,24 @@
       ],
       "You can close this and keep using ${ DRIVE_APP_NAME }.": [
         "Вы можаце закрыць гэта дыялогавае акно і працягваць карыстацца ${ DRIVE_APP_NAME }."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
+      ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
+      "View request": [
+        "Паглядзець запыт"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Вашы файлы будуць скапіяваны з Google Drive у ${ DRIVE_APP_NAME }."
+      ],
+      "You can open this folder when the import is finished. We'll email you when it's done.": [
+        "Вы можаце адкрыць гэту папку пасля завяршэння імпарту. Вам будзе адпраўлены ліст, калі працэс будзе завершаны."
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Месца ў вашым сховішчы амаль скончылася. Імпарт быў прыпынены, каб пакінуць месца для вашых новых лістоў. Вы можаце прымусова працягнуць імпарт і запоўніць астатнюю дыскавую прастору або палепшыць тарыфны план і атрымаць больш месца ў сховішчы."
       ]
     },
     "info": {
@@ -9389,6 +9428,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Убудаваны аўтэнтыфікатар 2ФА"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ]
     },
     "Label for contact group color": {
@@ -10641,6 +10683,9 @@
         "${ n } прылады",
         "${ n } прылад",
         "${ n } прылад"
+      ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
       ]
     },
     "new_plans: feature highlight": {
@@ -12441,6 +12486,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Нешта пайшло не так. Збой спраўджання Google Pay."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Нешта пайшло не так. Збой спраўджання ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.info": {
@@ -14319,7 +14367,7 @@
         "Імя"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Last name": [
         "Прозвішча"
@@ -15652,6 +15700,12 @@
       ],
       "Your import was interrupted": [
         "Ваша імпартаванне было перарвана"
+      ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
+      ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15767,6 +15821,15 @@
       ],
       "This link has expired. Please extend expiration date": [
         "Гэта спасылка пратэрмінавана. Пашырце тэрмін яе дзеяння"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {
