@@ -43,6 +43,8 @@ export interface WhiteboardSyncOptions {
     onBoardFull: () => void;
     /** Called when the editor holds content too large to send, kept out of the scene. */
     onContentTooLarge: () => void;
+    /** Called when a lost connection makes the open editor read-only. */
+    onEditingPaused: () => void;
 }
 
 export interface WhiteboardDebugState {
@@ -63,6 +65,10 @@ export interface WhiteboardSync {
     }): void;
     /** Trades missing elements with a remote holder, lowest identity first, the next one on a late or empty answer. */
     requestSync(): void;
+    /** Read-only from a lost connection until the reconnect's sync request finishes, so nothing is drawn offline. */
+    setConnectionLost(isLost: boolean): void;
+    isReadOnly(): boolean;
+    subscribeReadOnly(listener: () => void): () => void;
     getDebugState(): WhiteboardDebugState;
     dispose(): void;
 }

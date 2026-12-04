@@ -30,6 +30,8 @@ const createSync = () =>
         detachEditor: vi.fn(),
         handleEditorChange: vi.fn(),
         handlePointerUpdate: vi.fn(),
+        isReadOnly: () => false,
+        subscribeReadOnly: () => () => {},
     }) as unknown as WhiteboardSync;
 
 const createEditorAPI = () => ({ updateScene: vi.fn() }) as unknown as ExcalidrawImperativeAPI;

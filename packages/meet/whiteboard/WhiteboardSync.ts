@@ -1,4 +1,4 @@
-import { CaptureUpdateAction, hashElementsVersion, reconcileElements } from '@excalidraw/excalidraw';
+import { CaptureUpdateAction, hashElementsVersion, newElementWith, reconcileElements } from '@excalidraw/excalidraw';
 import type { RemoteExcalidrawElement } from '@excalidraw/excalidraw/data/reconcile';
 import type { ExcalidrawElement, ExcalidrawFreeDrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, Collaborator, ExcalidrawImperativeAPI, SocketId } from '@excalidraw/excalidraw/types';
@@ -213,6 +213,9 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
     let pendingSyncRequest:
         | { holder: string; askedWithEmptyBoard: boolean; askNext: () => void; timeout: ReturnType<typeof setTimeout> }
         | undefined;
+    let isConnectionLost = false;
+    let isReadOnly = false;
+    const readOnlyListeners = new Set<() => void>();
 
     const getElements = () => [...scene.values()].sort(compareByIndex);
 
@@ -393,6 +396,18 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         pendingSyncRequest = undefined;
     };
 
+    const setReadOnly = (readOnly: boolean) => {
+        isReadOnly = readOnly;
+        readOnlyListeners.forEach((listener) => listener());
+    };
+
+    const finishSyncRequest = () => {
+        stopSyncRequest();
+        if (!isConnectionLost) {
+            setReadOnly(false);
+        }
+    };
+
     const sendSyncRequest = (holder: string) => {
         syncRequestTimes.set(holder, Date.now());
         const versions = getElements().map(({ id, version, versionNonce }): [string, number, number] => [
@@ -407,6 +422,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         stopSyncRequest();
         const holder = holders[position];
         if (holder === undefined) {
+            finishSyncRequest();
             return;
         }
         sendSyncRequest(holder);
@@ -504,7 +520,7 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
                 ) {
                     pendingSyncRequest.askNext();
                 } else if (event.elements.length > 0 || sender === pendingSyncRequest?.holder) {
-                    stopSyncRequest();
+                    finishSyncRequest();
                 }
                 syncRequestTimes.delete(sender);
                 applyRemoteElements(event.elements);
@@ -562,8 +578,9 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
                 changes.push(element);
             }
         }
-        const oversized = findOversizedChanges(scene, changes);
-        const fitting = changes.filter((change) => !oversized.has(change));
+        const admissible = isReadOnly ? changes.filter((change) => change === scene.get(change.id)) : changes;
+        const oversized = findOversizedChanges(scene, admissible);
+        const fitting = admissible.filter((change) => !oversized.has(change));
         const admitted = admitLocalChanges(scene, fitting);
         for (const element of admitted) {
             scene.set(element.id, element);
@@ -599,6 +616,56 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
         }
     };
 
+    const keepInScene = (element: ExcalidrawElement | undefined) => {
+        if (element && scene.has(element.id)) {
+            scene.set(element.id, element);
+            updateThrottle.schedule();
+        }
+    };
+
+    const endInteractionInProgress = (api: ExcalidrawImperativeAPI) => {
+        const { newElement, multiElement, editingTextElement } = api.getAppState();
+        if (editingTextElement) {
+            // Excalidraw has no API to close its text editor; it commits the text on Escape.
+            document
+                .querySelector('.excalidraw-wysiwyg')
+                ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            keepInScene(api.getSceneElementsIncludingDeleted().find(({ id }) => id === editingTextElement.id));
+            return;
+        }
+        const drawing = newElement ?? multiElement;
+        if (!drawing) {
+            return;
+        }
+        const elements = api
+            .getSceneElementsIncludingDeleted()
+            .map((element) => (element.id === drawing.id ? newElementWith(element, { isDeleted: true }) : element));
+        api.updateScene({
+            elements,
+            appState: { newElement: null, multiElement: null },
+            captureUpdate: CaptureUpdateAction.NEVER,
+        });
+        keepInScene(elements.find(({ id }) => id === drawing.id));
+    };
+
+    const setConnectionLost = (isLost: boolean) => {
+        if (isLost === isConnectionLost) {
+            return;
+        }
+        isConnectionLost = isLost;
+        if (!isLost) {
+            requestSync();
+            return;
+        }
+        if (editor) {
+            endInteractionInProgress(editor);
+            if (!isReadOnly) {
+                options.onEditingPaused();
+            }
+        }
+        setReadOnly(true);
+    };
+
     return {
         getElements,
         attachEditor: (api) => {
@@ -613,6 +680,14 @@ export const createWhiteboardSync = (options: WhiteboardSyncOptions): Whiteboard
             pointerThrottle.schedule();
         },
         requestSync,
+        setConnectionLost,
+        isReadOnly: () => isReadOnly,
+        subscribeReadOnly: (listener) => {
+            readOnlyListeners.add(listener);
+            return () => {
+                readOnlyListeners.delete(listener);
+            };
+        },
         getDebugState: () => ({
             elements: getElements().map((element) => ({
                 id: element.id,

@@ -58,6 +58,13 @@ export const useWhiteboardActions = () => {
         });
     };
 
+    const notifyEditingPaused = () => {
+        createNotification({
+            type: 'warning',
+            text: c('Info').t`Connection lost. The whiteboard is read-only until you reconnect.`,
+        });
+    };
+
     const handleOpenWhiteboard = async () => {
         dispatch(openWhiteboard());
         const isOpen = () => selectIsWhiteboardOpen(store.getState());
@@ -85,6 +92,7 @@ export const useWhiteboardActions = () => {
             getCollaboratorInfo,
             onBoardFull: throttle(notifyBoardFull, REFUSAL_NOTICE_INTERVAL_MS, { trailing: false }),
             onContentTooLarge: throttle(notifyContentTooLarge, REFUSAL_NOTICE_INTERVAL_MS, { trailing: false }),
+            onEditingPaused: notifyEditingPaused,
         });
         exposeWhiteboardDebug();
 
