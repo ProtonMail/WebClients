@@ -72,10 +72,15 @@ export const getPromiseValue = <Value, Key>(
     cache: Map<Key, Record<Value>>,
     key: Key,
     miss: (key: Key) => Promise<Value>,
-    lifetime?: number
+    lifetime?: number,
+    /**
+     * Whether a cached record should be dropped.
+     * NB: an in-flight promise is not meant to be dropped as it's assumed to be always fresh enough
+     */
+    shouldRefresh?: (cachedRecord: Record<Value>) => boolean
 ): Promise<Value> => {
     const oldRecord = cache.get(key);
-    if (!oldRecord || getIsRecordInvalid(oldRecord, lifetime)) {
+    if (!oldRecord || getIsRecordInvalid(oldRecord, lifetime) || shouldRefresh?.(oldRecord)) {
         return update(cache, key, miss(key));
     }
     if (oldRecord.promise) {

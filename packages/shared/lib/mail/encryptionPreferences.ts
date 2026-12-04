@@ -40,6 +40,10 @@ export interface EncryptionPreferences {
     isSendKeyPinned?: boolean;
     apiKeys: PublicKeyReference[];
     pinnedKeys: PublicKeyReference[];
+    /**
+     * Pinned keys not marked as compromised, for contact key management.
+     * @dev to verify signatures, use `VerificationPreferences` instead
+     */
     verifyingPinnedKeys: PublicKeyReference[];
     isInternal: boolean;
     hasApiKeys: boolean;
