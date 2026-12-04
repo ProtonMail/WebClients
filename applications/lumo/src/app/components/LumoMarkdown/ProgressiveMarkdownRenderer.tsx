@@ -434,8 +434,8 @@ const MarkdownBlock: React.FC<{
                     remarkPlugins={[
                         remarkGfm,
                         // singleDollarTextMath is intentionally disabled: single `$` is ambiguous with
-                        // currency ($500, $30,000) and shell variables ($HOME, $DEST). Inline math is
-                        // handled by remarkLatexDelimiters via \(...\), and display math via \[...\] or $$...$$
+                        // currency ($500, $30,000) and shell variables ($HOME, $DEST).
+                        // remarkLatexDelimiters handles $...$ and \(...\) inline, and \[...\] for display math.
                         [remarkMath, { singleDollarTextMath: false }],
                         remarkLatexDelimiters,
                         remarkBrToBreak,

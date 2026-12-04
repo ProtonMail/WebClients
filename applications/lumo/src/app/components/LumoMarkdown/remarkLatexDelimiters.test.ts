@@ -71,21 +71,47 @@ describe('splitOnDelimiters', () => {
         expect(splitOnDelimiters('\\[\n  x^2 + y^2\n\\]')).toEqual([makeBlockMath('\n  x^2 + y^2\n')]);
     });
 
-    it('converts $...$ to an inlineMath node when content does not start with a digit', () => {
+    it('converts $...$ to an inlineMath node', () => {
         expect(splitOnDelimiters('$x^2$')).toEqual([makeInlineMath('x^2')]);
     });
 
-    it('does not convert $...$ when content starts with a digit (currency)', () => {
+    it('keeps prose between numeric expressions as text', () => {
+        expect(splitOnDelimiters('slopes $1$ and $2$')).toEqual([
+            makeText('slopes '),
+            makeInlineMath('1'),
+            makeText(' and '),
+            makeInlineMath('2'),
+        ]);
+    });
+
+    it('keeps prices with unpaired dollar signs as text', () => {
         expect(splitOnDelimiters('$500')).toEqual([{ type: 'text', value: '$500' }]);
         expect(splitOnDelimiters('costs $30,000 total')).toEqual([{ type: 'text', value: 'costs $30,000 total' }]);
+    });
+
+    it('distinguishes prices from inline math in the same paragraph', () => {
+        expect(splitOnDelimiters('Pay $500 for $x^2$ or $30,000 for $2x$.')).toEqual([
+            makeText('Pay $500 for '),
+            makeInlineMath('x^2'),
+            makeText(' or $30,000 for '),
+            makeInlineMath('2x'),
+            makeText('.'),
+        ]);
     });
 
     it('does not span $...$ across newlines', () => {
         expect(splitOnDelimiters('$x\ny$')).toEqual([{ type: 'text', value: '$x\ny$' }]);
     });
 
+    it('allows whitespace inside inline math when the delimiters touch the expression', () => {
+        expect(splitOnDelimiters('$x + 1$')).toEqual([makeInlineMath('x + 1')]);
+        expect(splitOnDelimiters('$ x$')).toEqual([makeText('$ x$')]);
+        expect(splitOnDelimiters('$x $')).toEqual([makeText('$x $')]);
+    });
+
     it('does not match two separate currency values as inline math', () => {
         expect(splitOnDelimiters('between $5 and $10')).toEqual([{ type: 'text', value: 'between $5 and $10' }]);
+        expect(splitOnDelimiters('$5–$10')).toEqual([makeText('$5–$10')]);
     });
 });
 

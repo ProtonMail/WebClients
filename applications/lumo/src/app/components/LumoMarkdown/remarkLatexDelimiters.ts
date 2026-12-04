@@ -9,12 +9,15 @@ function normalizeParentheses(value: string): string {
 }
 
 /**
- * Splits a text string on \[...\] and \(...\) LaTeX delimiters into an array
+ * Splits a text string on \[...\], \(...\), and $...$ LaTeX delimiters into an array
  * of text, math, and inlineMath AST nodes.
  */
 export function splitOnDelimiters(text: string): any[] {
     const nodes: any[] = [];
-    const pattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$(?!\d)([^$\n]+)\$/g;
+    // Inline dollar delimiters must touch the math. A dollar followed by a digit
+    // can open math ($1$), but cannot close it (between $5 and $10).
+    // Keep this pattern free of lookbehind for Safari 14.
+    const pattern = /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$([^\s$](?:[^$\n]*[^\s$])?)\$(?!\d)/g;
     let lastIndex = 0;
     let match;
 
@@ -70,7 +73,7 @@ export function splitOnDelimiters(text: string): any[] {
 }
 
 /**
- * Remark plugin that converts \[...\], \(...\), and $...$ (non-digit-leading) LaTeX
+ * Remark plugin that converts \[...\], \(...\), and $...$ LaTeX
  * delimiters into remark-math AST nodes (math and inlineMath respectively), and
  * normalizes \Bigl/\Bigr to \left/\right inside math content.
  *
