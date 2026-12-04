@@ -15,14 +15,14 @@ import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import type { CalendarMemberInvitation } from '@proton/shared/lib/interfaces/calendar/CalendarMember';
 
 import useEventManager from './useEventManager';
-import useGetVerificationPreferences from './useGetVerificationPreferences';
+import useGetEncryptionPreferences from './useGetEncryptionPreferences';
 
 const useCalendarShareInvitationActions = () => {
     const getAddresses = useGetAddresses();
     const api = useApi();
     const { call } = useEventManager();
     const getAddressKeys = useGetAddressKeys();
-    const getVerificationPreferences = useGetVerificationPreferences();
+    const getEncryptionPreferences = useGetEncryptionPreferences();
     const { createNotification } = useNotifications();
 
     const accept = useCallback(
@@ -63,7 +63,7 @@ const useCalendarShareInvitationActions = () => {
                     armoredSignature,
                     senderEmail,
                     getAddressKeys,
-                    getVerificationPreferences,
+                    getEncryptionPreferences,
                     skipSignatureVerification,
                     api: getSilentApi(api),
                 });
