@@ -6,6 +6,7 @@ import {
     getLumoEmojiSrc,
     getLumoEmojiStillSrc,
     getLumoEmojiToken,
+    parseLumoEmojiToken,
     splitTextIntoLumoEmojiSegments,
 } from './lumoEmojis';
 
@@ -45,8 +46,26 @@ describe('splitTextIntoLumoEmojiSegments', () => {
     });
 });
 
+describe('parseLumoEmojiToken', () => {
+    it('gives the id of a token with a known id', () => {
+        expect(parseLumoEmojiToken('[lumo_emoji:cash]')).toBe('cash');
+    });
+
+    it.each([
+        ['an unknown id', '[lumo_emoji:unicorn]'],
+        ['text before the token', 'a[lumo_emoji:cash]'],
+        ['text after the token', '[lumo_emoji:cash] '],
+        ['two tokens', '[lumo_emoji:cash][lumo_emoji:cash]'],
+        ['an Object prototype key', '[lumo_emoji:__proto__]'],
+        ['an Object prototype method', '[lumo_emoji:constructor]'],
+        ['a native emoji', '👍'],
+    ])('refuses %s', (_, value) => {
+        expect(parseLumoEmojiToken(value)).toBeUndefined();
+    });
+});
+
 describe('LUMO_EMOJI_IDS', () => {
-    it('gives every Lumo emoji a token the receiver accepts, that splits back into it, its own GIF and its own still PNG', () => {
+    it('gives every Lumo emoji a token the receiver accepts, that splits and parses back into it, its own GIF and its own still PNG', () => {
         expect(LUMO_EMOJI_IDS).toContain('this-is-fine');
 
         for (const id of LUMO_EMOJI_IDS) {
@@ -54,6 +73,7 @@ describe('LUMO_EMOJI_IDS', () => {
 
             expect(isValidMessageString(token)).toBe(true);
             expect(splitTextIntoLumoEmojiSegments(token)).toEqual([{ type: 'lumoEmoji', id }]);
+            expect(parseLumoEmojiToken(token)).toBe(id);
             expect(getLumoEmojiSrc(id)).toContain(`/lumo-emojis/${id}.gif`);
             expect(getLumoEmojiStillSrc(id)).toContain(`/lumo-emojis/${id}.png`);
         }

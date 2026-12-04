@@ -15,6 +15,15 @@
 			background: var(--interaction-default-hover);
 		}
 
+		&[aria-disabled='true'] {
+			opacity: 0.5;
+			cursor: default;
+
+			&:hover {
+				background: transparent;
+			}
+		}
+
 		&--active {
 			border-color: var(--interaction-norm-minor-2);
 			background: var(--interaction-norm-minor-2);

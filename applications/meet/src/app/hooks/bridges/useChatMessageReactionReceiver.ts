@@ -11,7 +11,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { PublishableDataTypes } from '../../types';
-import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
+import { isValidReactionEmoji } from '../../utils/isValidReactionEmoji';
 
 /**
  * Legacy chat reaction receiver (MeetNewChatHandling disabled). When the new chat
@@ -81,7 +81,7 @@ export const useChatMessageReactionReceiver = () => {
                     !messageId ||
                     typeof emoji !== 'string' ||
                     !emoji ||
-                    !isSingleGrapheme(emoji)
+                    !isValidReactionEmoji(emoji)
                 ) {
                     return;
                 }

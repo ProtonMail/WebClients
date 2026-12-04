@@ -7,9 +7,10 @@ import {
 
 interface Props {
     id: LumoEmojiId;
+    showTitle?: boolean;
 }
 
-export const LumoEmoji = ({ id }: Props) => {
+export const LumoEmoji = ({ id, showTitle = true }: Props) => {
     const name = getLumoEmojiName(id);
 
     return (
@@ -18,7 +19,7 @@ export const LumoEmoji = ({ id }: Props) => {
             <img
                 src={getLumoEmojiSrc(id)}
                 alt={name}
-                title={name}
+                title={showTitle ? name : undefined}
                 className="w-custom h-custom align-text-bottom"
                 style={{ '--w-custom': '1.25em', '--h-custom': '1.25em', imageRendering: 'pixelated' }}
             />

@@ -25,8 +25,8 @@ import { PublishableDataTypes } from '../../types';
 import { isShareUrl } from '../../utils/chatAttachments/attachmentLink';
 import { clampChatMessageLength } from '../../utils/clampChatMessageLength';
 import { decryptMessageWithRetry } from '../../utils/decryptMessageWithRetry';
-import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
 import { isValidMessageString } from '../../utils/isValidMessageString';
+import { isValidReactionEmoji } from '../../utils/isValidReactionEmoji';
 import { retry } from '../../utils/retry';
 import type { ChatIncomingEventInfoData } from '../../wasm/MeetCoreClient';
 
@@ -103,7 +103,7 @@ export const useChat = () => {
                     const messageId = event.target_id;
                     const emoji = event.emoji;
 
-                    if (!messageId || !emoji || !isSingleGrapheme(emoji)) {
+                    if (!messageId || !emoji || !isValidReactionEmoji(emoji)) {
                         return;
                     }
 

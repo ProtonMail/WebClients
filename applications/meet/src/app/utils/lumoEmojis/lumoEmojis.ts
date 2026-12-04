@@ -150,6 +150,10 @@ export const getLumoEmojiName = (id: LumoEmojiId) => LUMO_EMOJI_DEFINITIONS[id].
 
 export const getLumoEmojiToken = (id: LumoEmojiId) => `[lumo_emoji:${id}]`;
 
+const lumoEmojiIdByToken = new Map(LUMO_EMOJI_IDS.map((id) => [getLumoEmojiToken(id), id]));
+
+export const parseLumoEmojiToken = (value: string) => lumoEmojiIdByToken.get(value);
+
 export const splitTextIntoLumoEmojiSegments = (text: string): LumoEmojiSegment[] => {
     const segments: LumoEmojiSegment[] = [];
 

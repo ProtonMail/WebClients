@@ -3865,8 +3865,8 @@ importers:
         specifier: ^0.10.35
         version: 0.10.35
       '@proton-meet/proton-meet-core':
-        specifier: 1.4.0
-        version: 1.4.0
+        specifier: 1.4.2
+        version: 1.4.2
       '@proton/account':
         specifier: workspace:^
         version: link:../../packages/account
@@ -18567,8 +18567,8 @@ packages:
       y-protocols: ^1.0.6
       yjs: ^13.6.15
 
-  '@proton-meet/proton-meet-core@1.4.0':
-    resolution: {integrity: sha256-Oa7VwhT4Lh0n1IQwtxvVFuFiYCia/+0QM8QkEOHEXgM=}
+  '@proton-meet/proton-meet-core@1.4.2':
+    resolution: {integrity: sha256-VhjBqRvaYkOcf9VByGcNSBzhgEMXB2QtaqqU+eF9MwA=}
 
   '@proton/proton-foundation-search@2.0.0':
     resolution: {integrity: sha256-yd6klYqO2wJgz7AnJrSFswIo0WsPOctE5b2VUNIW9zM=}
@@ -36442,7 +36442,7 @@ snapshots:
       - '@types/react'
       - use-sync-external-store
 
-  '@proton-meet/proton-meet-core@1.4.0': {}
+  '@proton-meet/proton-meet-core@1.4.2': {}
 
   '@proton/proton-foundation-search@2.0.0': {}
 

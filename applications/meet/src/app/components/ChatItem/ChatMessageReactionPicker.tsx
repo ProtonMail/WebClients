@@ -10,10 +10,12 @@ import { usePopper } from '@proton/atoms/Popper/usePopper';
 import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { useStableCallback } from '../../hooks/useStableCallback';
 import { isImeComposing } from '../../utils/isImeComposing';
 import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
+import { isValidReactionEmoji } from '../../utils/isValidReactionEmoji';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
 
 import './ChatMessageReactionPicker.scss';
@@ -79,6 +81,7 @@ export const ChatMessageReactionPicker = ({
     onReact,
 }: ChatMessageReactionPickerProps) => {
     const { createNotification } = useNotifications();
+    const isLumoEmojiReactionsEnabled = useFlag('MeetLumoEmojiQuickReactions');
     const popperRef = useRef<HTMLDivElement>(null);
 
     const emojiButtonSize = useMemo(() => (isOpen ? getEmojiButtonSize() : MAX_EMOJI_BUTTON_SIZE), [isOpen]);
@@ -132,9 +135,10 @@ export const ChatMessageReactionPicker = ({
     });
 
     const handleEmojiSelect = useStableCallback((emoji: string) => {
-        // Lumo emojis still show in search and "Frequently used": emoji-mart's `exceptEmojis` edits its shared data,
-        // which would also hide them from the composer's picker.
-        if (!isSingleGrapheme(emoji)) {
+        // With Lumo reactions off, Lumo emojis still show in search and "Frequently used": emoji-mart's `exceptEmojis`
+        // edits its shared data, which would also hide them from the composer's picker.
+        const isAllowed = isLumoEmojiReactionsEnabled ? isValidReactionEmoji(emoji) : isSingleGrapheme(emoji);
+        if (!isAllowed) {
             createNotification({
                 key: 'chat-reaction-emoji-unsupported',
                 type: 'error',
@@ -204,7 +208,7 @@ export const ChatMessageReactionPicker = ({
                 previewPosition="none"
                 perLine={EMOJI_PER_LINE}
                 emojiButtonSize={emojiButtonSize}
-                showLumoSection={false}
+                showLumoSection={isLumoEmojiReactionsEnabled}
             />
         </Popper>
     );
