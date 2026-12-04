@@ -19,6 +19,7 @@ import {
 
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
+import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
 import { getIsLumoApp, getIsPassApp, getIsVPNApp, getToAppName } from '@proton/shared/lib/authentication/apps';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
 import type {
@@ -34,6 +35,8 @@ import { type ProduceForkData, SSOType } from '../actions/forkInterface';
 import type { LoginLocationState, LoginResult } from '../actions/interface';
 import type { AuthSession } from '../authSession';
 import type { ExternalSSOFlow } from '../fork/ExternalSSOConsumer';
+import { getIsSignInForAnotherAppOver } from '../fork/ephemeralSessions';
+import { getIsIndependentFork } from '../fork/getIsIndependentFork';
 import type { SavedFork, SavedInterruptions } from '../fork/persistedForkState';
 import { getLoginUrl, getPaths, getPreAppIntent } from '../helper';
 import { withInterruption } from '../interruptions';
@@ -49,7 +52,7 @@ import {
 } from '../sign-in/state-machine/machineHelpers';
 import { getProductParams } from '../signup/searchParams';
 import type { PublicAppActors, ResolvedSession } from './publicAppActors';
-import { addSession } from './session';
+import { addSession, getSwitcherSessions } from './session';
 
 /** The fork's parameters are missing from the URL. */
 export class InvalidForkError extends Error {}
@@ -104,7 +107,8 @@ const getResumesSavedFork = (
 export interface PublicAppMachineInput {
     /** The location the page opened on, without the locale. */
     location: H.Location & { localePrefix: string };
-    initialSessionsLength: number;
+    /** The sessions stored in the browser when the page opened. */
+    initialSessions: PersistedSession[];
     /**
      * The fork saved before the page reloaded, such as during a signup or an SSO sign-in, and what its session went
      * through.
@@ -121,7 +125,10 @@ export interface PublicAppMachineContext {
     productParam: ProductParam;
     queryAppIntent: APP_NAMES | undefined;
     localRedirect: LocalRedirect | undefined;
-    /** How many sessions the browser had when the page opened. */
+    /**
+     * How many sessions the browser had when the page opened. Without the ephemeral sessions of sign-ins for another
+     * app, unless the page continues the saved sign-in, which may use one.
+     */
     initialSessionsLength: number;
     forkState: ProduceForkData | null;
     /** What the session went through for the fork saved before the page reloaded, until the page load resolves. */
@@ -215,6 +222,12 @@ export const getPublicAppPaths = (context: PublicAppMachineContext, forkState = 
 type PublicAppSnapshot = { context: PublicAppMachineContext };
 
 export const selectPreAppIntent = ({ context }: PublicAppSnapshot) => getPublicAppPreAppIntent(context);
+
+/**
+ * The fork asks for an independent session, for an extension, a desktop app or a deep link: its sign-in only hands a
+ * session to that app, so it asks the API for an ephemeral session.
+ */
+export const selectIsSignInForAnotherApp = ({ context }: PublicAppSnapshot) => getIsIndependentFork(context.forkState);
 
 /** A new object on each call: select it with a deep compare. */
 export const selectPaths = ({ context }: PublicAppSnapshot) => getPublicAppPaths(context);
@@ -432,7 +445,7 @@ export const publicAppStateMachine = setup({
     actions: {
         assignResolved: assign(({ context }, { resolved }: { resolved: ResolvedSession }) => ({
             forkState: resolved.forkState,
-            activeSessions: resolved.sessions ?? context.activeSessions,
+            activeSessions: getSwitcherSessions(resolved.sessions) ?? context.activeSessions,
             // Only for the page load's sign-in
             savedInterruptions: undefined,
         })),
@@ -454,7 +467,7 @@ export const publicAppStateMachine = setup({
             unprovidedAction('replaceLocation'),
         pushLocation: (_, _params: { path: string }) => unprovidedAction('pushLocation'),
         updateSessions: assign(({ context }, { sessions }: { sessions: ActiveSession[] | undefined }) => ({
-            activeSessions: sessions ?? context.activeSessions,
+            activeSessions: getSwitcherSessions(sessions) ?? context.activeSessions,
         })),
         removeSessions: assign(({ context }, { localIDs }: { localIDs: number[] }) => ({
             activeSessions: getRemainingSessions(context.activeSessions, localIDs),
@@ -511,8 +524,7 @@ export const publicAppStateMachine = setup({
          */
         endsFork: (_, { result }: { result: LoginResult }) =>
             result.type === 'done' ||
-            (result.type === 'auth-desktop' && result.payload.result.type !== 'error') ||
-            result.type === 'auth-ext' ||
+            getIsSignInForAnotherAppOver(result) ||
             (result.type === 'app-switcher' && result.payload.error?.type === 'unsupported-app'),
         isConnectionIssue: (_, { error }: { error: unknown }) => getIsConnectionIssue(error),
         /** Only the consent the page shows can be confirmed or cancelled. */
@@ -533,12 +545,13 @@ export const publicAppStateMachine = setup({
 }).createMachine({
     id: 'publicApp',
     type: 'parallel',
-    context: ({ input: { location, initialSessionsLength, savedFork } }) => {
+    context: ({ input: { location, initialSessions, savedFork } }) => {
         const initialSearchParams = new URLSearchParams(location.search);
         const productParams = getProductParams(location.pathname, initialSearchParams);
         const localRedirect = getLocalRedirect(location, productParams);
         const resumedFork =
             savedFork && getResumesSavedFork(savedFork.fork, localRedirect, productParams.product) ? savedFork : null;
+
         return {
             pathname: location.pathname,
             localePrefix: location.localePrefix,
@@ -546,7 +559,10 @@ export const publicAppStateMachine = setup({
             productParam: productParams.productParam,
             queryAppIntent: productParams.product,
             localRedirect,
-            initialSessionsLength,
+            initialSessionsLength: (resumedFork
+                ? initialSessions
+                : initialSessions.filter(({ ephemeral }) => !ephemeral)
+            ).length,
             forkState: resumedFork?.fork ?? null,
             savedInterruptions: resumedFork?.interruptions,
             activeSessions: undefined,

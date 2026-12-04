@@ -96,8 +96,13 @@ const from = (value: string | undefined): PersistedSessionLite[] | undefined => 
 
 export const writeAccountSessions = (persistedSessions = getPersistedSessions()) => {
     const sessions = persistedSessions
-        // Only want Proton and Saml sessions in the account switcher. Ignore Oauth and Msp.
-        .filter((session) => [SessionSource.Proton, SessionSource.Saml].some((source) => source === session.source))
+        // Only want Proton and Saml sessions in the account switcher. Ignore Oauth and Msp, and the ephemeral sessions
+        // of sign-ins for another app, which the browser signs out of after the handover.
+        .filter(
+            (session) =>
+                [SessionSource.Proton, SessionSource.Saml].some((source) => source === session.source) &&
+                !session.ephemeral
+        )
         .map(getMinimalPersistedSession);
     syncToCookie(to(sessions));
 };

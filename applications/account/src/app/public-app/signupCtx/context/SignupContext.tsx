@@ -128,11 +128,13 @@ export interface BaseSignupContextProps {
     onGetActiveSessions?: () => Promise<GetActiveSessionsResult>;
     handleLogin: OnLoginCallback;
     loginUrl: string;
+    /** The signup only hands a session to another app: the API ends the browser's session 30 minutes later. */
+    ephemeral?: boolean;
 }
 
 interface SignupContextProviderProps extends Pick<
     BaseSignupContextProps,
-    'onPreSubmit' | 'onStartAuth' | 'onSessionExpired' | 'loginUrl'
+    'onPreSubmit' | 'onStartAuth' | 'onSessionExpired' | 'loginUrl' | 'ephemeral'
 > {
     children: ReactNode;
 
@@ -224,6 +226,7 @@ export const SignupContextProvider = (props: SignupContextProviderProps) => {
         invite: props.invite,
         visitorId: props.visitorId,
         persistent: props.persistent ?? true,
+        ephemeral: props.ephemeral ?? false,
         deferKeySetup: props.deferKeySetup ?? false,
         payments: paymentsContext,
         // Set with the payments context's own state, so the page renders both together

@@ -94,11 +94,13 @@ export const authMnemonicAndGetKeys = async ({
     username,
     mnemonic,
     persistent,
+    ephemeral,
     api,
 }: {
     username: string;
     mnemonic: string;
     persistent: boolean;
+    ephemeral?: boolean;
     api: Api;
 }): Promise<Omit<MnemonicData, 'api'>> => {
     const randomBytes = await mnemonicToBase64RandomBytes(mnemonic);
@@ -106,7 +108,7 @@ export const authMnemonicAndGetKeys = async ({
     const authResponse = await srpAuth({
         info,
         api,
-        config: authMnemonic(username, persistent),
+        config: authMnemonic(username, persistent, ephemeral),
         credentials: {
             username,
             password: randomBytes,
@@ -151,6 +153,7 @@ export const performPasswordReset = async ({
     ownershipVerificationCode,
     resetResponse,
     persistent,
+    ephemeral,
     productParam,
     ktActivation,
     setupVPN,
@@ -161,6 +164,7 @@ export const performPasswordReset = async ({
     ownershipVerificationCode: string;
     resetResponse: ValidateResetTokenResponse;
     persistent: boolean;
+    ephemeral?: boolean;
     productParam: ProductParam;
     ktActivation: KeyTransparencyActivation;
     setupVPN: boolean;
@@ -200,7 +204,7 @@ export const performPasswordReset = async ({
         const authResponse = await srpAuth({
             api,
             credentials: { username, password: newPassword },
-            config: auth({ Username: username }, persistent),
+            config: auth({ Username: username }, persistent, ephemeral),
         }).then((response): Promise<AuthResponse> => response.json());
         let user = await getUser(api);
         let keyPassword = passphrase;
@@ -242,6 +246,7 @@ export const performPasswordReset = async ({
             clearKeyPassword: newPassword,
             keyPassword,
             persistent,
+            ephemeral,
             trusted,
             User: user,
             api,
@@ -265,11 +270,13 @@ export const performPasswordChangeViaMnemonic = async ({
     newPassword,
     mnemonicData,
     persistent,
+    ephemeral,
     api,
 }: {
     newPassword: string;
     mnemonicData: MnemonicData;
     persistent: boolean;
+    ephemeral?: boolean;
     api: Api;
 }): Promise<AuthSession> => {
     const { decryptedUserKeys, authResponse } = mnemonicData;
@@ -305,6 +312,7 @@ export const performPasswordChangeViaMnemonic = async ({
             clearKeyPassword: newPassword,
             keyPassword,
             persistent,
+            ephemeral,
             trusted,
             User: user,
             api,

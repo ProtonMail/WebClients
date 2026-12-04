@@ -151,6 +151,7 @@ const persistSignupSession = async ({
     user,
     api,
     persistent,
+    ephemeral,
     keyTransparencyActivation,
 }: {
     authResponse: AuthResponse;
@@ -158,6 +159,7 @@ const persistSignupSession = async ({
     user: User;
     api: Api;
     persistent: boolean;
+    ephemeral?: boolean;
     keyTransparencyActivation: KeyTransparencyActivation;
 }) => {
     const preAuthKTVerifier = createPreAuthKTVerifier(keyTransparencyActivation);
@@ -178,6 +180,7 @@ const persistSignupSession = async ({
         User: deviceRecoveryResult.user,
         api,
         persistent,
+        ephemeral,
         trusted: deviceRecoveryResult.trusted,
         source: SessionSource.Proton,
     });
@@ -189,6 +192,7 @@ export const handleSetupUser = async ({
     accountData,
     api,
     persistent,
+    ephemeral,
     subscriptionData,
     productParam,
     keyTransparencyActivation,
@@ -206,6 +210,7 @@ export const handleSetupUser = async ({
     accountData: AccountData;
     api: Api;
     persistent: boolean;
+    ephemeral?: boolean;
     subscriptionData: SignupContextSubscriptionData | undefined;
     productParam: ProductParam;
     keyTransparencyActivation: KeyTransparencyActivation;
@@ -233,7 +238,7 @@ export const handleSetupUser = async ({
             username: userEmail,
             password,
         },
-        config: auth({ Username: userEmail }, persistent),
+        config: auth({ Username: userEmail }, persistent, ephemeral),
     }).then((response): Promise<AuthResponse> => response.json());
 
     const alreadySubscribed = isRetry && isPaid(await getUser(api));
@@ -272,6 +277,7 @@ export const handleSetupUser = async ({
         user: keysResult.user,
         api,
         persistent,
+        ephemeral,
         keyTransparencyActivation,
     });
 

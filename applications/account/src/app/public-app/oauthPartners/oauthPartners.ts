@@ -88,9 +88,11 @@ const handleInitiate = async ({
 const handleCallback = async ({
     state,
     api,
+    ephemeral,
 }: {
     state: OAuthPartnersCallbackState;
     api: Api;
+    ephemeral: boolean;
 }): Promise<
     | { type: 'done'; payload: ResumedSessionResult }
     | {
@@ -111,7 +113,10 @@ const handleCallback = async ({
     let authResponse: AuthResponse;
     try {
         authResponse = await api<AuthResponse>(
-            withUIDHeaders(oauthPersistedState.uid, auth({ SSOResponseToken: state.payload.token }, persistent))
+            withUIDHeaders(
+                oauthPersistedState.uid,
+                auth({ SSOResponseToken: state.payload.token }, persistent, ephemeral)
+            )
         );
     } catch (e) {
         const { code, details } = getApiError(e);
@@ -150,6 +155,7 @@ const handleCallback = async ({
         User: user,
         api,
         persistent,
+        ephemeral,
         trusted,
         source: SessionSource.Oauth,
     });
@@ -166,14 +172,17 @@ const handleCallback = async ({
 export const handleOAuthPartners = async ({
     state,
     unauthenticatedApi,
+    ephemeral,
 }: {
     state: OAuthPartnersInitiateState | OAuthPartnersCallbackState;
     unauthenticatedApi: UnauthenticatedApi;
+    /** The sign-in only hands a session to another app, see `selectIsSignInForAnotherApp`. */
+    ephemeral: boolean;
 }) => {
     if (state.type === 'initiate') {
         await handleInitiate({ state, unauthenticatedApi });
         // The page is leaving for the partner
         return new Promise<never>(() => {});
     }
-    return handleCallback({ state, api: getSilentApi(unauthenticatedApi.apiCallback) });
+    return handleCallback({ state, api: getSilentApi(unauthenticatedApi.apiCallback), ephemeral });
 };

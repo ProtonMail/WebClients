@@ -179,6 +179,7 @@ export interface SignupCacheResult {
     provisioningToken?: string;
     addressGeneration?: AddressGeneration;
     persistent: boolean;
+    ephemeral?: boolean;
     trusted: boolean;
     clientType: CLIENT_TYPES;
     ignoreExplore: boolean;

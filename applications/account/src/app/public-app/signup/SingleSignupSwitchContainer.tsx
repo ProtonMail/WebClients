@@ -22,7 +22,7 @@ import { getBusinessReferralRedirect, isBusinessReferralSignup, isReferralSignup
 import { getSignupMeta } from './signupPagesJson';
 
 const SingleSignupSwitchContainer = () => {
-    const { onPreSubmit, onStartAuth, onSessionExpired } = usePublicAppAuth();
+    const { onPreSubmit, onStartAuth, onSessionExpired, ephemeral } = usePublicAppAuth();
     const location = useLocation();
     const history = useHistory();
     const { api } = usePublicAppServices();
@@ -70,6 +70,7 @@ const SingleSignupSwitchContainer = () => {
                 onGetActiveSessions={onGetActiveSessions}
                 handleLogin={handleLogin}
                 loginUrl={paths.login}
+                ephemeral={ephemeral}
             />
         );
     }
@@ -92,6 +93,7 @@ const SingleSignupSwitchContainer = () => {
             onStartAuth={onStartAuth}
             onSessionExpired={onSessionExpired}
             initialSessionsLength={Boolean(initialSessionsLength)}
+            ephemeral={ephemeral}
         />
     );
 };

@@ -65,6 +65,7 @@ export interface SignupServices {
     invite: SignupInviteParameters | undefined;
     visitorId: string | undefined;
     persistent: boolean;
+    ephemeral: boolean;
     /** The user is set up without keys: the flow sets them up with the password the user then chooses. */
     deferKeySetup: boolean;
     payments: Pick<PaymentsContextOptimisticType, 'initialize' | 'selectedPlan'>;
@@ -296,6 +297,7 @@ export const createSignupActors = (services: SignupServices) => {
                 const setupResult = await handleSetupUser({
                     accountData,
                     persistent: services.persistent,
+                    ephemeral: services.ephemeral,
                     deferKeySetup: services.deferKeySetup,
                     api: silentApi,
                     keyTransparencyActivation: await services.getKtActivation(),

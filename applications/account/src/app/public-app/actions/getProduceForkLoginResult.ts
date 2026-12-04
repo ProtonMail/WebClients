@@ -14,12 +14,14 @@ import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { getRequiresAddressSetup, getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 import { canPay } from '@proton/shared/lib/user/helpers';
+import noop from '@proton/utils/noop';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import { type OAuthLastAccess, getOAuthLastAccess } from '../../api/oauth';
-import type { AuthSession } from '../authSession';
+import type { AuthFlows, AuthSession } from '../authSession';
 import type { AuthDesktopState } from '../fork/AuthDesktop';
 import type { AuthExtensionState } from '../fork/AuthExtension';
+import { getIsSignInForAnotherAppOver, signOutEphemeralSession } from '../fork/ephemeralSessions';
 import { produceOAuthFork } from '../fork/oauth';
 import type { Paths } from '../helper';
 import { hasInterruption } from '../interruptions';
@@ -70,17 +72,29 @@ const getIsInvalidCodeError = (e: unknown) => {
     return status === HTTP_STATUS_CODE.UNPROCESSABLE_ENTITY && code === API_CUSTOM_ERROR_CODES.NOT_FOUND;
 };
 
-export const getProduceForkLoginResult = async ({
-    api: normalApi,
-    data,
-    session,
-    paths,
-}: {
+/** Whether the user authenticated in each flow: with a password, SSO or a new password */
+const userAuthenticatedInFlow: Record<AuthFlows, boolean> = {
+    login: true,
+    signup: true,
+    reset: true,
+    'sign-in-with-another-device': false,
+    switch: false,
+    'auto-resume': false,
+};
+
+interface ProduceForkOptions {
     api: Api;
     data: ProduceForkData;
     session: AuthSession;
     paths: Paths;
-}): Promise<LoginResult> => {
+}
+
+const getForkLoginResult = async ({
+    api: normalApi,
+    data,
+    session,
+    paths,
+}: ProduceForkOptions): Promise<LoginResult> => {
     const api = getUIDApi(session.data.UID, normalApi);
 
     if (data.type === SSOType.Proton) {
@@ -88,10 +102,8 @@ export const getProduceForkLoginResult = async ({
         const { app, redirectUrl } = forkParameters;
 
         if (
-            // Reauth is only triggered when the user hasn't entered their password in this flow
-            (session.flow === 'switch' ||
-                session.flow === 'auto-resume' ||
-                session.flow === 'sign-in-with-another-device') &&
+            // Reauth is only triggered when the user hasn't authenticated in this flow
+            !userAuthenticatedInFlow[session.flow] &&
             // The prompt comes from the fork url and does not change between passes, so without this the
             // session would be sent back to reauth every time it comes back through here
             !hasInterruption(session, 'reauth') &&
@@ -282,4 +294,15 @@ export const getProduceForkLoginResult = async ({
     }
 
     throw new Error('Unknown fork type');
+};
+
+export const getProduceForkLoginResult = async (options: ProduceForkOptions): Promise<LoginResult> => {
+    const result = await getForkLoginResult(options);
+    const { persistedSession } = options.session.data;
+    // A browser session created only to sign in to another app doesn't outlive it, also when it's resumed after a
+    // reload or an upgrade. Right after the push: the app can still pull its session from a signed-out one.
+    if (persistedSession.ephemeral && getIsSignInForAnotherAppOver(result)) {
+        await signOutEphemeralSession(options.api, persistedSession).catch(noop);
+    }
+    return result;
 };

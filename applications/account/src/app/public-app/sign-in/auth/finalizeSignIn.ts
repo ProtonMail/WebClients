@@ -34,7 +34,7 @@ export interface FinalizeSignInOptions {
  * Can be called without a key password for users who have no keys but are in 2-password mode.
  */
 export const finalizeSignIn = async (
-    { authResponse, authVersion, api, persistent, preAuthKTVerifier }: LoginFlowContext,
+    { authResponse, authVersion, api, persistent, ephemeral, preAuthKTVerifier }: LoginFlowContext,
     {
         user: maybeUser,
         addresses,
@@ -86,6 +86,7 @@ export const finalizeSignIn = async (
         keyPassword,
         api,
         persistent,
+        ephemeral,
         User: user,
         trusted: deviceRecoveryResult.trusted,
         source,

@@ -28,11 +28,20 @@ const user = { ID: 'user-id', Name: 'user' };
 const address = { ID: 'address-id', Email: 'user@proton.me', Keys: [] };
 const recoveredUser = { ...user, RecoverySecret: 'set' };
 
-const setup = ({ persistent, deferKeySetup = false }: { persistent: boolean; deferKeySetup?: boolean }) =>
+const setup = ({
+    persistent,
+    deferKeySetup = false,
+    ephemeral,
+}: {
+    persistent: boolean;
+    deferKeySetup?: boolean;
+    ephemeral?: boolean;
+}) =>
     handleSetupUser({
         accountData: { ...accountData, payload: undefined },
         api: apiMock,
         persistent,
+        ephemeral,
         subscriptionData: undefined,
         productParam: 'generic',
         keyTransparencyActivation: 0,
@@ -97,6 +106,11 @@ describe('the session a signup persists', () => {
             expect.objectContaining({ keyPassword: 'key-password', persistent: true })
         );
         expect(persistSession).toHaveBeenLastCalledWith(expect.objectContaining({ trusted: true }));
+    });
+
+    it('saves the ephemeral session it asked for', async () => {
+        await setup({ persistent: true, ephemeral: true });
+        expect(persistSession).toHaveBeenLastCalledWith(expect.objectContaining({ ephemeral: true }));
     });
 });
 

@@ -15,13 +15,18 @@ export interface ExistingAccount {
 export interface OAuthPartnersServices {
     unauthenticatedApi: UnauthenticatedApi;
     login: (session: AuthSession) => Promise<unknown>;
+    ephemeral: boolean;
 }
 
 export const createOAuthPartnersActors = (services: OAuthPartnersServices) => ({
     /** Signs in, or returns the Proton account the partner's account already is. */
     signIn: fromPromise<ExistingAccount | undefined, OAuthPartnersInitiateState | OAuthPartnersCallbackState>(
         async ({ input: state }) => {
-            const result = await handleOAuthPartners({ state, unauthenticatedApi: services.unauthenticatedApi });
+            const result = await handleOAuthPartners({
+                state,
+                unauthenticatedApi: services.unauthenticatedApi,
+                ephemeral: services.ephemeral,
+            });
             if (result.type === 'existing-account') {
                 return result.payload;
             }

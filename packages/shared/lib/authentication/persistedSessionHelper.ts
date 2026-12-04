@@ -24,6 +24,7 @@ import { generateOfflineKey } from './offlineKey';
 import {
     getDecryptedPersistedSessionBlob,
     getPersistedSession,
+    getPersistedSessionByLocalIDAndUID,
     getPersistedSessionData,
     getPersistedSessions,
     removePersistedSessionByLocalIDAndUID,
@@ -166,6 +167,8 @@ interface PersistSessionWithPasswordArgs {
     UID: string;
     LocalID: number;
     persistent: boolean;
+    /** The sign-in asked the API for an ephemeral session; saved with it, see `DefaultPersistedSession.ephemeral`. */
+    ephemeral?: boolean;
     trusted: boolean;
     mode?: 'sso' | 'standalone';
     source: PersistedSession['source'];
@@ -214,6 +217,7 @@ export const persistSession = async ({
     UID,
     LocalID,
     persistent,
+    ephemeral,
     trusted,
     mode = appMode,
     source,
@@ -233,6 +237,8 @@ export const persistSession = async ({
         keyPassword,
         accessTypeMask: getSessionAccessTypeMask(User),
         persistent,
+        // Saved again, such as after a password change, the session keeps the lifetime the API gave it
+        ephemeral: ephemeral || getPersistedSessionByLocalIDAndUID(LocalID, UID)?.ephemeral,
         trusted,
         offlineKey,
         persistedAt,
@@ -570,12 +576,14 @@ const getActiveSessionsResult = async ({
     localID,
     email,
     options,
+    includeEphemeral,
 }: {
     api: Api;
     session: ResumedSessionResult;
     localID?: number;
     email?: string;
     options?: SessionOptions;
+    includeEphemeral?: boolean;
 }): Promise<GetActiveSessionsResult> => {
     // Refetch to have latest since this is called from a loop and it might get refreshed
     const persistedSessions = getPersistedSessions().sort((a, b) => {
@@ -590,9 +598,11 @@ const getActiveSessionsResult = async ({
         activeSessions,
         persistedSessions,
     });
-    const sessions = [...activeSessions, ...missingSessions].sort((a, b) => {
-        return sessionComparator(a.persisted, b.persisted, session.localID);
-    });
+    const sessions = [...activeSessions, ...missingSessions]
+        .filter(({ persisted }) => includeEphemeral || !persisted.ephemeral)
+        .sort((a, b) => {
+            return sessionComparator(a.persisted, b.persisted, session.localID);
+        });
     // Typically oauth sessions should not be visible in the account picker, and it should not do the auto pick logic when only a single
     // oauth account exists.
     // The only time an oauth session needs to be picked is when BEX opens the "manage subscription" view,
@@ -634,20 +644,28 @@ export const getActiveSessions = async ({
     localID,
     email,
     options,
+    includeEphemeral,
 }: {
     api: Api;
     localID?: number;
     email?: string;
     options?: SessionOptions;
+    /**
+     * Also the ephemeral sessions of sign-ins for another app. Only the page that continues such a sign-in uses its
+     * session; the API ends it 30 minutes after the sign-in.
+     */
+    includeEphemeral?: boolean;
 }): Promise<GetActiveSessionsResult> => {
-    const persistedSessions = getPersistedSessions().sort((a, b) => {
-        return sessionComparator(a, b, localID);
-    });
+    const persistedSessions = getPersistedSessions()
+        .filter((persistedSession) => includeEphemeral || !persistedSession.ephemeral)
+        .sort((a, b) => {
+            return sessionComparator(a, b, localID);
+        });
 
     for (const persistedSession of persistedSessions) {
         try {
             const session = await resumeSession({ api, localID: persistedSession.localID, options });
-            return await getActiveSessionsResult({ api, session, localID, email, options });
+            return await getActiveSessionsResult({ api, session, localID, email, options, includeEphemeral });
         } catch (e: any) {
             if (e instanceof InvalidPersistentSessionError || getIs401Error(e)) {
                 // Session expired, try another session

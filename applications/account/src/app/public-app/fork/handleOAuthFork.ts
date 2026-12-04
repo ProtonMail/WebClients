@@ -54,7 +54,7 @@ export const handleOAuthFork = async ({ api, paths }: { api: Api; paths: Paths }
     const { session, type } = activeSessionsResult;
 
     if (type === GetActiveSessionType.AutoPick) {
-        const authSession: AuthSession = { data: session };
+        const authSession: AuthSession = { data: session, flow: 'auto-resume' };
         const fork: OAuthForkData = { type: SSOType.OAuth, payload: { oauthData } };
         const loginResult = await getProduceForkLoginResult({
             api,

@@ -12,6 +12,7 @@ import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 
 import AccountLoaderPage from '../../AccountLoaderPage';
 import type { OnLoginCallback } from '../authSession';
+import { usePublicAppAuth } from '../publicAppAuth';
 import { PublicAppContext } from '../state-machine/PublicAppContext';
 import { usePublicAppServices } from '../state-machine/PublicAppServices';
 import { runLogin } from '../state-machine/runLogin';
@@ -25,6 +26,7 @@ interface Props {
 
 const OAuthPartnersContainer = ({ state }: Props) => {
     const services = usePublicAppServices();
+    const { ephemeral } = usePublicAppAuth();
     const publicApp = PublicAppContext.useActorRef();
     const onLogin: OnLoginCallback = (session) => runLogin(publicApp, session);
     const onCredentials = ({ email, sessions }: { sessions?: GetActiveSessionsResult; email: string }) =>
@@ -35,6 +37,7 @@ const OAuthPartnersContainer = ({ state }: Props) => {
             actors: createOAuthPartnersActors({
                 unauthenticatedApi: services.unauthenticatedApi,
                 login: onLogin,
+                ephemeral,
             }),
             actions: { continueWithCredentials: (_, data) => onCredentials(data) },
         }),

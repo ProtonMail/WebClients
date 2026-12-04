@@ -26,6 +26,8 @@ export interface SignInAuthState {
         authResponse: AuthResponse;
         username: string;
         persistent: boolean;
+        /** The sign-in asked the API for an ephemeral session; saved with the session. */
+        ephemeral: boolean;
         /** Needed until the keys are unlocked or set up; it goes when the account flow ends. */
         loginPassword: string;
         /** Set when the account was reached through the claimed-address recovery flow: it needs a new address. */
@@ -61,6 +63,7 @@ export const toLoginFlowContext = (auth: SignInAuthState, services: SignInServic
     productParam: services.productParam,
     username: auth.credentials.username,
     persistent: auth.credentials.persistent,
+    ephemeral: auth.credentials.ephemeral,
     authResponse: auth.credentials.authResponse,
     authVersion: auth.credentials.authVersion,
     ktActivation: auth.keyTransparency.activation,

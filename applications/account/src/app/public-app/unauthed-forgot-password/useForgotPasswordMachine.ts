@@ -18,6 +18,7 @@ interface Options {
     setupVPN: boolean;
     /** With a username, the sign-in form starts with it. */
     redirectToSignIn: (username?: string) => void;
+    ephemeral: boolean;
 }
 
 /**
@@ -52,6 +53,9 @@ export const useForgotPasswordMachine = (options: Options) => {
             },
             get setupVPN() {
                 return latestRef.current.setupVPN;
+            },
+            get ephemeral() {
+                return latestRef.current.ephemeral;
             },
             onLogin: (session) => latestRef.current.onLogin(session),
             get telemetry() {

@@ -76,6 +76,7 @@ export const getPersistedSession = (localID: number): PersistedSession | undefin
             source: parsedValue.source ?? SessionSource.Proton, // Default to Proton since we can't determine it properly
             accessTypeMask,
             persistent: typeof parsedValue.persistent === 'boolean' ? parsedValue.persistent : true, // Default to true (old behavior)
+            ...(parsedValue.ephemeral === true && { ephemeral: true }),
             trusted: parsedValue.trusted || false,
             payloadVersion: parsedValue.payloadVersion || 1,
             persistedAt: parsedValue.persistedAt || 0,
@@ -230,6 +231,7 @@ export const getPersistedSessionData = async (
         offlineKey: OfflineKey | undefined;
         accessTypeMask: SessionAccessTypeMask;
         persistent: boolean;
+        ephemeral?: boolean;
         trusted: boolean;
         persistedAt: number;
         source: PersistedSession['source'];
@@ -272,6 +274,7 @@ export const getPersistedSessionData = async (
         UID: data.UID,
         accessTypeMask: data.accessTypeMask,
         persistent: data.persistent,
+        ...(data.ephemeral && { ephemeral: true }),
         trusted: data.trusted,
         source: data.source,
         payloadVersion,

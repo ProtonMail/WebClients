@@ -50,11 +50,12 @@ export interface ResolvedSession {
 }
 
 /** The active sessions, narrowed to the account the URL asks for. Pass the app's api, not the unauthenticated one. */
-export const getPublicAppActiveSessions = (api: Api, initialSearchParams: URLSearchParams) =>
+export const getPublicAppActiveSessions = (api: Api, initialSearchParams: URLSearchParams, includeEphemeral = false) =>
     getActiveSessions({
         api: getSilentApi(api),
         localID: getLocalIDForkSearchParameter(initialSearchParams),
         email: getEmailSessionForkSearchParameter(initialSearchParams),
+        includeEphemeral,
     });
 
 /** What working out a login result needs. */
@@ -105,7 +106,12 @@ export const createPublicAppActors = ({
     /** Where opening the page leads: the fork on a fork route, else the active sessions. */
     resolve: fromPromise<ResolvedSession, PublicAppMachineContext>(async ({ input }) => {
         if (!forkPaths.includes(input.pathname)) {
-            const sessionsResult = await getPublicAppActiveSessions(api, input.initialSearchParams);
+            // Outside the fork routes, a fork is the saved sign-in the page continues, which may use its ephemeral session
+            const sessionsResult = await getPublicAppActiveSessions(
+                api,
+                input.initialSearchParams,
+                Boolean(input.forkState)
+            );
             // Only the fork saved before the reload comes with what its session went through
             return resolveActiveSessions({ api }, input, sessionsResult, input.forkState, input.savedInterruptions);
         }

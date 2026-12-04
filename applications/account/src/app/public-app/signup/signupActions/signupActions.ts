@@ -373,6 +373,7 @@ export const handleSetupUser = async ({
         referralData,
         subscriptionData,
         persistent,
+        ephemeral,
         ktActivation,
         productParam,
         provisioningToken,
@@ -394,7 +395,7 @@ export const handleSetupUser = async ({
             username: userEmail,
             password,
         },
-        config: auth({ Username: userEmail }, persistent),
+        config: auth({ Username: userEmail }, persistent, ephemeral),
     }).then((response): Promise<AuthResponse> => response.json());
 
     // Perform the subscription first to prevent "locked user" while setting up keys.
@@ -432,6 +433,7 @@ export const handleSetupUser = async ({
         User: user,
         api,
         persistent,
+        ephemeral,
         trusted,
         source: SessionSource.Proton,
     });

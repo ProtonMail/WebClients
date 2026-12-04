@@ -70,6 +70,8 @@ interface Props {
      * (vpn-settings), which can't open the identity provider window themselves.
      */
     redirectsSSOToAccount?: boolean;
+    /** The sign-in only hands a session to another app: the API ends the browser's session 30 minutes later. */
+    ephemeral?: boolean;
 }
 
 const getDefaultUsername = (searchParams?: URLSearchParams) => {
@@ -107,6 +109,7 @@ const SignInFlow = ({
     onStartAuth,
     onSessionExpired,
     redirectsSSOToAccount = false,
+    ephemeral = false,
 }: Omit<Props, 'layout' | 'compactForm'> & {
     layout: SignInLayout;
     compactForm: boolean;
@@ -125,6 +128,7 @@ const SignInFlow = ({
         onLogin,
         onBack,
         paths,
+        ephemeral,
     });
 
     useMetaTags(metaTags);
@@ -132,6 +136,8 @@ const SignInFlow = ({
     const searchParams = new URLSearchParams(search);
     const rememberMode =
         forcedRemember ??
+        // The browser's session ends 30 minutes after the sign-in anyway, and the app gets a session that stays
+        (ephemeral ? RememberMode.Hidden : undefined) ??
         // The initial search parameters are included to support the parameter being passed to /authorize
         getRememberModeSearchParameter(searchParams, initialSearchParams) ??
         remember;

@@ -35,6 +35,8 @@ interface Props {
     /** Subscribes to the unauthenticated session's expiry, after which an attempt starts over; returns the unsubscribe. */
     onSessionExpired: (listener: () => void) => () => void;
     metaTags: MetaTags;
+    /** The reset only hands a session to another app: the API ends the browser's session 30 minutes later. */
+    ephemeral?: boolean;
 }
 
 /** The page around the steps: its back button and decoration follow the machine's state, and it shows its errors. */
@@ -94,6 +96,7 @@ export const ResetPasswordPage = ({
     setupVPN,
     productParam,
     metaTags,
+    ephemeral = false,
 }: Props) => {
     useMetaTags(metaTags);
     const history = useHistory();
@@ -110,6 +113,7 @@ export const ResetPasswordPage = ({
         productParam,
         setupVPN,
         redirectToSignIn,
+        ephemeral,
     });
 
     useEffect(() => {

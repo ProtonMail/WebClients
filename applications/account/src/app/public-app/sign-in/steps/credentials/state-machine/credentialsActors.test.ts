@@ -139,6 +139,35 @@ describe('createCredentialsActors', () => {
         await expect(run()).rejects.toBe(serverError);
     });
 
+    it('asks the API for an ephemeral session only when the sign-in hands a session to another app', async () => {
+        const ssoInput = { uid: undefined, token: 'token', username: '', persistent: false };
+        const passwordInput = { username: 'eric@domain.com', password: 'secret', persistent: false, payload: {} };
+        mockLoginWithPassword.mockResolvedValue({
+            result: {} as AuthResponse,
+            authVersion: 4,
+            claimedAddressID: undefined,
+        });
+
+        for (const ephemeral of [true, false]) {
+            const services = { ...makeServices(() => Promise.resolve()), ephemeral };
+            const actors = createCredentialsActors(services as unknown as SignInActorServices);
+
+            await toPromise(createActor(actors.authenticateWithSSOToken, { input: ssoInput }).start());
+            expect(services.api).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    url: 'core/v4/auth',
+                    data: ephemeral
+                        ? expect.objectContaining({ Ephemeral: 1 })
+                        : expect.not.objectContaining({ Ephemeral: expect.anything() }),
+                })
+            );
+
+            await toPromise(createActor(actors.authenticateWithPassword, { input: passwordInput }).start());
+            expect(mockLoginWithPassword).toHaveBeenLastCalledWith(expect.objectContaining({ ephemeral }));
+        }
+        mockLoginWithPassword.mockReset();
+    });
+
     it('fails the provider window without the challenge token, rather than open it empty', async () => {
         const actors = createCredentialsActors(makeServices(() => Promise.resolve()) as unknown as SignInActorServices);
         const actor = createActor(actors.authorizeWithSSOProvider, {

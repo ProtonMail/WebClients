@@ -44,7 +44,7 @@ import { selectQrCode, signInWithAnotherDeviceStateMachine } from './signInWithA
 
 const SignInWithAnotherDeviceContainer = () => {
     const services = usePublicAppServices();
-    const { onStartAuth } = usePublicAppAuth();
+    const { onStartAuth, ephemeral } = usePublicAppAuth();
     const publicApp = PublicAppContext.useActorRef();
     const toApp = PublicAppContext.useSelector(selectPreAppIntent);
     const paths = PublicAppContext.useSelector(selectPaths, isDeepEqual);
@@ -60,6 +60,7 @@ const SignInWithAnotherDeviceContainer = () => {
                 getKtActivation,
                 startAuthSession: onStartAuth,
                 login: onLogin,
+                ephemeral,
             }),
         })
     );

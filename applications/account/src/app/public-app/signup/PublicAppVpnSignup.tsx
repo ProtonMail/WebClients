@@ -9,7 +9,7 @@ import { runLogin } from '../state-machine/runLogin';
 import { getSignupMeta } from './signupPagesJson';
 
 const PublicAppVpnSignup = () => {
-    const { onPreSubmit, onStartAuth, onSessionExpired } = usePublicAppAuth();
+    const { onPreSubmit, onStartAuth, onSessionExpired, ephemeral } = usePublicAppAuth();
     const publicApp = PublicAppContext.useActorRef();
     const onLogin: OnLoginCallback = (session) => runLogin(publicApp, session);
 
@@ -22,6 +22,7 @@ const PublicAppVpnSignup = () => {
             onPreSubmit={onPreSubmit}
             onStartAuth={onStartAuth}
             onSessionExpired={onSessionExpired}
+            ephemeral={ephemeral}
         />
     );
 };

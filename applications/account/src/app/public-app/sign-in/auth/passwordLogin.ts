@@ -62,6 +62,7 @@ export const loginWithClaimedAddress = async ({
     password,
     payload,
     persistent,
+    ephemeral,
     api,
     signal,
 }: {
@@ -71,6 +72,7 @@ export const loginWithClaimedAddress = async ({
     password: string;
     payload: ChallengeResult;
     persistent: boolean;
+    ephemeral?: boolean;
     api: Api;
     signal?: AbortSignal;
 }) => {
@@ -103,6 +105,7 @@ export const loginWithClaimedAddress = async ({
                 initialAuthInfo: infoResult,
                 payload,
                 persistent,
+                ephemeral,
             });
             return { id, result, authVersion };
         } catch (error) {
@@ -135,6 +138,7 @@ export const loginWithPassword = async ({
     password,
     payload,
     persistent,
+    ephemeral,
     api,
     signal,
     info,
@@ -143,6 +147,7 @@ export const loginWithPassword = async ({
     password: string;
     payload: ChallengeResult;
     persistent: boolean;
+    ephemeral?: boolean;
     api: Api;
     /** Stops trying the claimed addresses' candidates, aborting the request in flight. */
     signal?: AbortSignal;
@@ -157,6 +162,7 @@ export const loginWithPassword = async ({
             initialAuthInfo: infoResult,
             payload,
             persistent,
+            ephemeral,
         });
         return { result, authVersion, claimedAddressID: undefined };
     } catch (error) {
@@ -171,6 +177,7 @@ export const loginWithPassword = async ({
                 password,
                 payload,
                 persistent,
+                ephemeral,
                 api,
                 signal,
             });

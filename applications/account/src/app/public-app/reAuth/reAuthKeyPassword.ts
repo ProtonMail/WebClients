@@ -44,6 +44,7 @@ export const handleReAuthKeyPassword = async ({
     return {
         // Carried over so that interruptions already cleared before this one are not asked for again
         interruptions: authSession.interruptions,
+        flow: authSession.flow,
         data: sessionResult,
     };
 };

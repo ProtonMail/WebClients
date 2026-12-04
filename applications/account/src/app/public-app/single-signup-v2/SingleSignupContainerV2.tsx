@@ -180,6 +180,8 @@ interface Props {
     /** For the sign-in modal: subscribes to the unauthenticated session's expiry; returns the unsubscribe. */
     onSessionExpired: (listener: () => void) => () => void;
     initialSessionsLength: boolean;
+    /** The signup only hands a session to another app: the API ends the browser's session 30 minutes later. */
+    ephemeral?: boolean;
 }
 
 const SingleSignupContainerV2 = ({
@@ -197,6 +199,7 @@ const SingleSignupContainerV2 = ({
     onStartAuth,
     onSessionExpired,
     initialSessionsLength,
+    ephemeral = false,
 }: Props) => {
     const getKtActivation = useGetAccountKTActivation();
     const { APP_NAME } = useConfig();
@@ -1681,6 +1684,7 @@ const SingleSignupContainerV2 = ({
                                 referralData: model.referralData,
                                 provisioningToken: model.provisionedDeal?.token,
                                 persistent: isElectronApp,
+                                ephemeral,
                                 trusted: isElectronApp,
                                 clientType,
                                 ktActivation: await getKtActivation(),

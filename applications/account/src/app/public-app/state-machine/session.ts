@@ -3,9 +3,16 @@ import { getSessionAccessTypeMask } from '@proton/shared/lib/authentication/sess
 
 import type { OnLoginCallbackArguments } from '../authSession';
 
+/**
+ * The sessions the account switcher offers: not the ephemeral ones of sign-ins for another app, which the browser signs
+ * out of after the handover. Resuming one after a reload reads the stored sessions on its own, without this list.
+ */
+export const getSwitcherSessions = (sessions: ActiveSession[] | undefined) =>
+    sessions?.filter(({ persisted }) => !persisted.ephemeral);
+
 export const addSession = (previousSessions: ActiveSession[] | undefined, session: OnLoginCallbackArguments) => {
-    if (!previousSessions) {
-        return undefined;
+    if (!previousSessions || session.data.persistedSession.ephemeral) {
+        return previousSessions;
     }
     const sessionExists = previousSessions.some((previousSession) => {
         return previousSession.remote.LocalID === session.data.localID;

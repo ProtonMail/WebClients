@@ -1,12 +1,21 @@
 import { createMemoryHistory } from 'history';
 import { type AnyEventObject, createActor, createMachine, toPromise } from 'xstate';
 
+import { getActiveSessions } from '@proton/shared/lib/authentication/persistedSessionHelper';
+import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { UnleashClient } from '@proton/unleash/UnleashClient';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
+import { type ProduceForkData, SSOType } from '../actions/forkInterface';
+import type { SavedFork } from '../fork/persistedForkState';
 import { createPublicAppActors } from './publicAppActors';
 import { InvalidForkError, publicAppStateMachine } from './publicAppStateMachine';
+
+vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', async () => {
+    const actual = await vi.importActual<any>('@proton/shared/lib/authentication/persistedSessionHelper');
+    return { ...actual, getActiveSessions: vi.fn(actual.getActiveSessions) };
+});
 
 vi.mock('../localePrefix', () => ({
     stripLocaleTagPrefix: (pathname: string) => ({ localePrefix: pathname.match(/^\/(de|fr)\//)?.[1] ?? '' }),
@@ -46,10 +55,10 @@ describe('resolve', () => {
         history: createMemoryHistory(),
         unleashClient: {} as UnleashClient,
     });
-    const run = (pathname: string) => {
+    const run = (pathname: string, savedFork: SavedFork | null = null) => {
         const location = { pathname, search: '', hash: '', state: undefined, localePrefix: '' };
         const { context } = createActor(publicAppStateMachine, {
-            input: { location, initialSessionsLength: 0, savedFork: null },
+            input: { location, initialSessions: [], savedFork },
         }).getSnapshot();
         return toPromise(createActor(resolve, { input: context }).start());
     };
@@ -60,6 +69,21 @@ describe('resolve', () => {
             sessions: [],
             loginResult: { type: 'sessions-switcher' },
         });
+    });
+
+    it.each([
+        { name: 'without a saved sign-in', fork: null, includeEphemeral: false },
+        {
+            name: 'for the saved sign-in it continues',
+            fork: {
+                type: SSOType.Proton,
+                payload: { forkParameters: { app: APPS.PROTONPASS } },
+            } as unknown as ProduceForkData,
+            includeEphemeral: true,
+        },
+    ])('reads the ephemeral sessions of sign-ins for another app only $name', async ({ fork, includeEphemeral }) => {
+        await run(ACCOUNT_PATHS.LOGIN, fork && { fork, interruptions: undefined });
+        expect(getActiveSessions).toHaveBeenLastCalledWith(expect.objectContaining({ includeEphemeral }));
     });
 
     // Without the 3 seconds and page reloads that wrapUnloadError gives errors that aren't from the API
