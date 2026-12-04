@@ -29,6 +29,23 @@ describe("isReleaseCategorySatisfied", () => {
     });
 });
 
+describe("shouldCheckRolloutProportion", () => {
+    describe.each([
+        [RELEASE_CATEGORIES.STABLE, RELEASE_CATEGORIES.STABLE, true],
+
+        [RELEASE_CATEGORIES.EARLY_ACCESS, RELEASE_CATEGORIES.STABLE, false],
+        [RELEASE_CATEGORIES.EARLY_ACCESS, RELEASE_CATEGORIES.EARLY_ACCESS, true],
+
+        [RELEASE_CATEGORIES.ALPHA, RELEASE_CATEGORIES.STABLE, false],
+        [RELEASE_CATEGORIES.ALPHA, RELEASE_CATEGORIES.EARLY_ACCESS, false],
+        [RELEASE_CATEGORIES.ALPHA, RELEASE_CATEGORIES.ALPHA, true],
+    ])("local=%s candidate=%s", (local, candidate, expected) => {
+        it(`returns ${expected}`, () => {
+            expect(updateUtils.shouldCheckRolloutProportion(local, candidate)).toBe(expected);
+        });
+    });
+});
+
 describe("getVersionManifestFetchJitterMs", () => {
     it("returns an integer within the expected range", () => {
         for (let i = 0; i < 50; i++) {
@@ -36,23 +53,6 @@ describe("getVersionManifestFetchJitterMs", () => {
             expect(Number.isInteger(jitter)).toBe(true);
             expect(jitter).toBeGreaterThanOrEqual(900_000);
             expect(jitter).toBeLessThanOrEqual(2_700_000);
-        }
-    });
-});
-
-describe("getElectronUpdaterFetchInterval", () => {
-    it("returns a string ending with ' min'", () => {
-        const interval = updateUtils.getElectronUpdaterFetchInterval();
-        expect(interval).toMatch(/^\d+ min$/);
-    });
-
-    it("returns an integer interval between 10 and 30 minutes", () => {
-        for (let i = 0; i < 50; i++) {
-            const interval = updateUtils.getElectronUpdaterFetchInterval();
-            const minutes = parseFloat(interval);
-            expect(Number.isInteger(minutes)).toBe(true);
-            expect(minutes).toBeGreaterThanOrEqual(10);
-            expect(minutes).toBeLessThanOrEqual(30);
         }
     });
 });

@@ -173,14 +173,14 @@ describe("get new update", () => {
         });
     });
 
-    it("finds stable version if rollout is not enough for alpha or beta", () => {
+    it("finds beta version for alpha regardless of beta rollout", () => {
         expectGetNewUpdate(availableVersions, {
             localCategory: RELEASE_CATEGORIES.ALPHA,
-            localVersion: "0.0.9", // really old
-            localRollout: 1, // more than beta, more than alpha
-            expectedCategory: RELEASE_CATEGORIES.STABLE,
-            expectedVersion: "1.0.1",
-            expectedRollout: 1,
+            localVersion: "0.0.9",
+            localRollout: 1,
+            expectedCategory: RELEASE_CATEGORIES.EARLY_ACCESS,
+            expectedVersion: "1.0.2",
+            expectedRollout: 0.5,
         });
     });
 

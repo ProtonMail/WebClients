@@ -15,10 +15,6 @@ const config = mergeConfig(sharedVitestConfig, {
                 find: /^.*\.css$/,
                 replacement: fileURLToPath(new URL("./src/utils/tests/fileMock.ts", import.meta.url)),
             },
-            {
-                find: /^update-electron-app$/,
-                replacement: fileURLToPath(new URL("./src/__mocks__/update-electron-app.ts", import.meta.url)),
-            },
         ],
     },
 });

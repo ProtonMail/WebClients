@@ -2,7 +2,6 @@ import { DESKTOP_PLATFORMS, MAIL_APP_NAME, RELEASE_CATEGORIES } from "@proton/sh
 import { DesktopVersion, VersionFile, VersionFileSchema } from "@proton/desktop/DesktopVersion";
 import { app, autoUpdater, dialog } from "electron";
 import { c } from "ttag";
-import { updateElectronApp, UpdateSourceType } from "update-electron-app";
 import pkg from "../../package.json";
 import { getSettings } from "../store/settingsStore";
 import { semver } from "../utils/external/packages/pass/utils/string/semver";
@@ -16,14 +15,14 @@ import { isNetworkError } from "../utils/netErrors";
 import { sentryReport } from "../utils/sentryReport";
 import { updateSession } from "../utils/electronSession/partitions";
 import * as updateUtils from "./utils";
+import os from "node:os";
+import { getPlatformFeed } from "./platform";
 
 type LocalDesktopVersion = {
     Version: DesktopVersion["Version"];
     RolloutProportion: DesktopVersion["RolloutProportion"];
     CategoryName: DesktopVersion["CategoryName"];
 };
-
-let stopElectronUpdaterPolling: (() => void) | undefined;
 
 export let updateDownloaded = false;
 export let cachedLatestVersion: DesktopVersion | null = null;
@@ -34,6 +33,11 @@ export let cachedLatestVersion: DesktopVersion | null = null;
  * it will trigger the update.
  */
 export function initializeUpdateChecks() {
+    if (!app.isPackaged) {
+        updateLogger.info("Skipping update check initialization. App is not packaged.");
+        return;
+    }
+
     if (isSnap) {
         updateLogger.info("Skipping update check initialization. Running as Snap.");
         return;
@@ -45,6 +49,11 @@ export function initializeUpdateChecks() {
     // Resets on successful download or when no update is available (updater is healthy).
     const AUTO_UPDATER_ERROR_THRESHOLD = 3;
     let nonNetworkAutoUpdaterErrors = 0;
+
+    autoUpdater.on("checking-for-update", () => {
+        updateLogger.log("Checking for new update");
+        updateLogger.log("autoUpdater feedURL: " + autoUpdater.getFeedURL());
+    });
 
     autoUpdater.on("error", (error) => {
         if (isNetworkError(error)) {
@@ -71,11 +80,7 @@ export function initializeUpdateChecks() {
     autoUpdater.on("update-downloaded", async () => {
         nonNetworkAutoUpdaterErrors = 0;
         updateDownloaded = true;
-        stopElectronUpdaterPolling?.();
         updateLogger.info("Update downloaded, showing prompt.");
-
-        // Replaces update-electron-app dialog message with a custom one
-        // https://github.com/electron/update-electron-app/blob/f5e1f6d9944809c75129b74d82fcd76cc9e325b2/src/index.ts#L165-L176
 
         const { t } = c("Update prompt");
         const { response } = await dialog.showMessageBox({
@@ -106,13 +111,35 @@ export function initializeUpdateChecks() {
 
     updateSession().setCertificateVerifyProc(verifyDownloadCertificate);
 
-    checkForValidUpdates();
+    checkForValidUpdates().catch((error) => updateLogger.error("Version check failed:", error));
     scheduleNextCheck();
 }
 
-const validUpdate = {} as DesktopVersion;
+function setAutoUpdaterFeed(feedURL: string): void {
+    const options: Electron.FeedURLOptions = {
+        url: feedURL,
+        serverType: "default",
+    };
+
+    if (getPlatform() === DESKTOP_PLATFORMS.MACOS) {
+        options.url += "/RELEASES.json";
+        options.serverType = "json";
+    }
+
+    const userAgent = `${pkg.name}/${pkg.version} (${os.platform()}:${os.arch()})`;
+
+    const headers = { "User-Agent": userAgent };
+    options.headers = headers;
+
+    autoUpdater.setFeedURL(options);
+}
 
 async function checkForValidUpdates() {
+    if (updateDownloaded) {
+        updateLogger.info("Update already downloaded, skipping check.");
+        return;
+    }
+
     updateLogger.info("Checking for new valid version.");
 
     const platform = getPlatform();
@@ -123,17 +150,13 @@ async function checkForValidUpdates() {
         CategoryName: settings.releaseCategory ?? RELEASE_CATEGORIES.STABLE,
     };
 
-    if (validUpdate.Version) {
-        updateLogger.info("Electron update already initialized, valid update available:", validUpdate, "local:", local);
-        return;
-    }
-
     const availableVersions = await getAvailableVersions(platform);
     if (!availableVersions) {
         return;
     }
 
     const ffManager = getFeatureFlagManager();
+
     const newUpdate = getNewUpdate(
         local,
         availableVersions,
@@ -142,26 +165,28 @@ async function checkForValidUpdates() {
     cachedLatestVersion = newUpdate ?? null;
 
     if (!newUpdate) {
+        updateLogger.info("No updates found!");
         return;
     }
+
     updateLogger.info("New valid update found! new:", newUpdate, "local:", local);
 
-    validUpdate.Version = newUpdate.Version;
-    validUpdate.CategoryName = newUpdate.CategoryName;
-    validUpdate.RolloutProportion = newUpdate.RolloutProportion;
+    const platformFeed = getPlatformFeed(newUpdate.Version, platform);
+    if (!platformFeed) {
+        return;
+    }
 
-    const { stopUpdates } = updateElectronApp({
-        updateSource: {
-            type: UpdateSourceType.StaticStorage,
-            baseUrl: `https://proton.me/download/mail/${platform}/${newUpdate.Version}/`,
-        },
-        updateInterval: updateUtils.getElectronUpdaterFetchInterval(),
-        logger: updateLogger,
-        notifyUser: false,
-    });
-    stopElectronUpdaterPolling = stopUpdates;
+    setAutoUpdaterFeed(platformFeed);
+    autoUpdater.checkForUpdates();
 }
 
+/**
+ * Check whether there is a new update available to install.
+ * @param local {LocalDesktopVersion} current installed version
+ * @param unorderedAvailableVersions {VersionFile} all available versions
+ * @param electronAndOSVersionConstraintsDisabled {boolean} specific electron or OS guards disabled
+ * @returns {DesktopVersion|undefined} the new Desktop Version
+ */
 function getNewUpdate(
     local: LocalDesktopVersion,
     unorderedAvailableVersions: VersionFile,
@@ -218,7 +243,10 @@ function getNewUpdate(
                 }
             }
 
-            if (local.RolloutProportion > candidate.RolloutProportion) {
+            if (
+                updateUtils.shouldCheckRolloutProportion(local.CategoryName, candidate.CategoryName) &&
+                local.RolloutProportion > candidate.RolloutProportion
+            ) {
                 updateLogger.info(
                     "Skipping update: a newer version is available",
                     JSON.stringify(candidate),
@@ -231,7 +259,10 @@ function getNewUpdate(
         }))();
 }
 
-function scheduleNextCheck() {
+/**
+ *  scheduleNextCheck sets a timeout for when to check the next valid update.
+ */
+function scheduleNextCheck(): void {
     const delay = pkg.config.updateInterval + updateUtils.getVersionManifestFetchJitterMs();
     setTimeout(async () => {
         try {
@@ -247,11 +278,11 @@ function getVersionURL(platform: DESKTOP_PLATFORMS) {
     return `https://proton.me/download/mail/${platform}/version.json`;
 }
 
-function isANewerThanB(a: string, b: string) {
+function isANewerThanB(a: string, b: string): boolean {
     return semver(a) > semver(b);
 }
 
-function isANewerOrEqualToB(a: string, b: string) {
+function isANewerOrEqualToB(a: string, b: string): boolean {
     return semver(a) >= semver(b);
 }
 
