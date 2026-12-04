@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import type { ShallowAttachment, SpaceId } from '../types';
+import { detectImageFormat } from '../util/imageFormat';
 
 export { lumoImageMarker } from '@proton/lumo-api-client/utils';
 
@@ -50,7 +51,8 @@ export function resolveFilenameCollision(filename: string, existingFilenames: It
 /**
  * Helper to create an assistant-generated image attachment from base64 data.
  *
- * The filename is derived from the creation time (e.g. "Lumo generated 2026-06-29 17.42.png").
+ * The filename is derived from the creation time (e.g. "Lumo generated 2026-06-29 17.42.jpg"), and its
+ * extension and MIME type from the image bytes.
  * Pass `existingFilenames` (the filenames already present in the space) so colliding names
  * are disambiguated with " (2)", " (3)", … suffixes.
  */
@@ -63,7 +65,11 @@ export function createImageAttachment(
     // Decode base64 to Uint8Array
     const imageData = Uint8Array.fromBase64(base64Data);
 
-    const desiredFilename = `${generatedImageBaseName(new Date())}.png`;
+    // The backend does not say which format it encoded (it currently sends JPEG), so label the
+    // attachment from the bytes themselves instead of assuming PNG.
+    const format = detectImageFormat(imageData) ?? { mimeType: 'image/png', extension: 'png' };
+
+    const desiredFilename = `${generatedImageBaseName(new Date())}.${format.extension}`;
     const filename = resolveFilenameCollision(desiredFilename, existingFilenames);
 
     // Create attachment with role='assistant'
@@ -72,7 +78,7 @@ export function createImageAttachment(
         spaceId,
         filename,
         uploadedAt: new Date().toISOString(),
-        mimeType: 'image/png',
+        mimeType: format.mimeType,
         rawBytes: imageData.length,
         role: 'assistant',
     };

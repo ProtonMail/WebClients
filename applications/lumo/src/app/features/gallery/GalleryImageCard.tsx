@@ -15,6 +15,7 @@ import { useLazyAttachment } from '../../hooks/useLazyAttachment';
 import { useLumoNavigate } from '../../hooks/useLumoNavigate';
 import { attachmentDataCache } from '../../services/attachmentDataCache';
 import type { AttachmentId } from '../../types';
+import { resolveImageFile } from '../../util/imageFormat';
 import { triggerFileDownload } from '../../util/triggerFileDownload';
 
 interface GalleryImageCardProps {
@@ -42,7 +43,8 @@ export const GalleryImageCard = ({ attachmentId, createdAt, onExport, imageSrcOv
         if (!attachment) return null;
         const imageData = attachment.data || attachmentDataCache.getData(attachment.id);
         if (!imageData) return null;
-        const mimeType = attachment.mimeType || 'image/png';
+        // Gallery entries are seeded as PNG before their bytes load: trust the bytes.
+        const { mimeType } = resolveImageFile(imageData, attachment.filename, attachment.mimeType || 'image/png');
         const blob = new Blob([imageData], { type: mimeType });
         return URL.createObjectURL(blob);
     }, [imageSrcOverride, attachmentId, attachment, attachment?.data, attachment?.id, attachment?.mimeType, isLoading]);
@@ -57,11 +59,12 @@ export const GalleryImageCard = ({ attachmentId, createdAt, onExport, imageSrcOv
             e?.stopPropagation();
             if (!imageDataUrl) return;
             try {
-                await triggerFileDownload(
-                    imageDataUrl,
-                    attachment?.filename || `generated-image-${attachmentId}.png`,
-                    'image'
+                const imageData = attachment && (attachment.data || attachmentDataCache.getData(attachment.id));
+                const { filename } = resolveImageFile(
+                    imageData,
+                    attachment?.filename || `generated-image-${attachmentId}.png`
                 );
+                await triggerFileDownload(imageDataUrl, filename, 'image');
             } catch {
                 createNotification({ type: 'error', text: c('Error').t`Failed to download image. Please try again.` });
             }
