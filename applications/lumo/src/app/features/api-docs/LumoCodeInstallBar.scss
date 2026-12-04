@@ -1,0 +1,25 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.lumo-code-install-bar {
+	border-radius: #{rem(12)};
+	background: var(--lumo-artifact-code-bg);
+
+	&__command {
+		overflow-x: auto;
+		white-space: nowrap;
+		scrollbar-width: none;
+	}
+
+	&__program {
+		color: var(--lumo-artifact-syntax-keyword);
+	}
+
+	&__flag {
+		color: var(--lumo-artifact-syntax-number);
+	}
+
+	&__operator,
+	&__shell {
+		color: var(--lumo-artifact-syntax-function);
+	}
+}

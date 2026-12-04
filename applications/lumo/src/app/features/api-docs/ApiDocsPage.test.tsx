@@ -11,6 +11,7 @@ import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useIsGuest } from '../../providers/IsGuestProvider';
 import { ApiDocsPage } from './ApiDocsPage';
 import { fetchApiModels } from './apiModels';
+import { LUMO_CODE_INSTALL_COMMAND_UNIX, LUMO_CODE_INSTALL_COMMAND_WINDOWS } from './lumoApiDocs.config';
 
 vi.mock('@proton/account/entitlementCatalog/hooks');
 vi.mock('../../hooks/useLumoFlags');
@@ -136,20 +137,31 @@ describe('ApiDocsPage tools', () => {
     });
 });
 
+const installCommand = (command: string) => (_: string, element: Element | null) =>
+    element?.tagName === 'CODE' && element.textContent === command;
+
 describe('ApiDocsPage Lumo Code', () => {
     afterEach(() => {
         vi.restoreAllMocks();
     });
 
-    it('shows the finished session, the install command and the website link', () => {
+    it('shows the finished session and the install command', () => {
         vi.spyOn(window, 'matchMedia').mockImplementation(
             (media) => ({ matches: media === '(prefers-reduced-motion: reduce)', media }) as MediaQueryList
         );
         renderTab('', {});
 
         expect(screen.getByText(/subtracted its arguments/)).toBeVisible();
-        expect(screen.getByText(/^curl -fsSL https:\/\/.+\/install\.sh \| sh$/)).toBeVisible();
-        expect(screen.getByRole('link', { name: 'Visit the Lumo Code website' })).toHaveAttribute('target', '_blank');
+        expect(screen.getByText(installCommand(LUMO_CODE_INSTALL_COMMAND_UNIX))).toBeVisible();
+    });
+
+    it('switches the install command to Windows', () => {
+        renderTab('', {});
+
+        fireEvent.click(screen.getByRole('button', { name: /macOS · Linux/ }));
+        fireEvent.click(screen.getByRole('menuitemradio', { name: 'Windows' }));
+
+        expect(screen.getByText(installCommand(LUMO_CODE_INSTALL_COMMAND_WINDOWS))).toBeVisible();
     });
 
     it('does not offer the Workflow Builder', () => {
