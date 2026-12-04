@@ -1,22 +1,27 @@
+import { shallowEqual } from 'react-redux';
+
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
-import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
-import noop from '@proton/utils/noop';
 
-/** `percentage` is undefined until known, while the file is still being prepared. */
-export type AttachmentDriveSaveState =
-    | { status: 'saving'; percentage?: number }
-    | { status: 'saved' }
-    | { status: 'failed' };
+import {
+    attachmentDriveSaveByID,
+    savingAttachmentIDs,
+} from '../../store/attachmentDriveSaves/attachmentDriveSavesSelectors';
+import { useMailSelector } from '../../store/hooks';
 
-interface AttachmentDriveSaveStates {
-    /** By attachment ID. Keep the same object between renders while nothing changes. */
-    states: SimpleMap<AttachmentDriveSaveState>;
-    retry: (attachment: Attachment) => void;
-}
+/** The attachment's save to Drive, undefined when it has none. */
+export const useAttachmentDriveSaveState = (attachmentID?: string) => {
+    return useMailSelector((state) => attachmentDriveSaveByID(state, { ID: attachmentID || '' }));
+};
 
-const noSaveStates: AttachmentDriveSaveStates = { states: {}, retry: noop };
-
-/** Empty until saves are tracked app-wide. */
-export const useAttachmentDriveSaveStates = (): AttachmentDriveSaveStates => {
-    return noSaveStates;
+/** The IDs of the given attachments that are saving to Drive. */
+export const useSavingAttachmentIDs = (attachments: Attachment[]) => {
+    // shallowEqual, unlike Mail's other selectors: the list is new on every percentage, which would re-render each attachment list
+    return useMailSelector(
+        (state) =>
+            savingAttachmentIDs(
+                state,
+                attachments.map((attachment) => attachment.ID || '')
+            ),
+        shallowEqual
+    );
 };

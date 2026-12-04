@@ -7,18 +7,12 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import { clearAll } from '../../../../helpers/tests/helper';
 import { mailTestRender } from '../../../../helpers/tests/render';
-import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
+import type { AttachmentDriveSavesState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import AttachmentItem from './AttachmentItem';
-
-vi.mock('../../../../hooks/attachments/useAttachmentDriveSaveStates');
 
 const archive = { ID: 'ID1', Name: 'archive.zip', MIMEType: 'application/zip', Size: 10 } as Attachment;
 
 describe('AttachmentItem', () => {
-    beforeEach(() => {
-        vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({ states: {}, retry: vi.fn() });
-    });
-
     afterEach(() => clearAll());
 
     it('should download only once when every control of the chip is clicked during a download', async () => {
@@ -179,14 +173,19 @@ describe('AttachmentItem', () => {
             return { promise, resolve: () => resolve() };
         };
 
+        // A preloaded saving entry also stands for coming back to the email mid-save
+        const savingArchive = { ID1: { status: 'saving' as const, percentage: 40 } };
+
         const renderWithSave = async ({
             onPrimary = vi.fn(noop),
             onSecondary = vi.fn(noop),
             onSaveToDrive = vi.fn(noop),
+            saves = {},
         }: {
             onPrimary?: Mock;
             onSecondary?: Mock;
             onSaveToDrive?: Mock;
+            saves?: AttachmentDriveSavesState;
         }) => {
             const view = await mailTestRender(
                 <AttachmentItem
@@ -196,7 +195,8 @@ describe('AttachmentItem', () => {
                     onPrimary={onPrimary}
                     onSecondary={onSecondary}
                     onSaveToDrive={onSaveToDrive}
-                />
+                />,
+                { preloadedState: { attachmentDriveSaves: saves } }
             );
 
             const saveToDrive = view.getByRole('button', { name: saveToDriveName });
@@ -211,47 +211,61 @@ describe('AttachmentItem', () => {
             };
         };
 
-        it('shows the loader in place of the Drive logo, keeps the download arrow and disables download and the name while saving', async () => {
-            const save = deferred();
-            const { saveToDrive, download, primary, zone, chip } = await renderWithSave({
-                onSaveToDrive: vi.fn(() => save.promise),
-            });
-
-            fireEvent.click(saveToDrive);
+        it('shows the loader in place of the Drive logo and disables Save to Drive and download while the attachment is saving', async () => {
+            const { saveToDrive, download, primary, zone, chip } = await renderWithSave({ saves: savingArchive });
 
             expect(within(saveToDrive).getByTestId('circle-loader')).toBeInTheDocument();
+            expect(saveToDrive.querySelector('svg.logo')).not.toBeInTheDocument();
+            expect(saveToDrive).toBeDisabled();
             within(download).getByText('Download archive.zip');
             expect(download).toBeDisabled();
             expect(primary).toHaveAttribute('aria-disabled', 'true');
             expect(zone).toHaveAttribute('aria-busy', 'true');
             expect(chip).toHaveClass('message-attachmentList-item--loading');
-
-            await act(async () => save.resolve());
-            await waitFor(() => expect(download).toBeEnabled());
-            expect(saveToDrive.querySelector('svg.logo')).toBeInTheDocument();
         });
 
-        it('ignores download and preview clicks while saving', async () => {
-            const save = deferred();
+        it.each([
+            { saves: { ID1: { status: 'saved' as const } }, end: 'saved' },
+            { saves: { ID1: { status: 'failed' as const } }, end: 'failed' },
+        ])('shows the Drive logo again once the save has $end', async ({ saves }) => {
+            const { saveToDrive } = await renderWithSave({ saves });
+
+            expect(saveToDrive.querySelector('svg.logo')).toBeInTheDocument();
+            expect(within(saveToDrive).queryByTestId('circle-loader')).toBe(null);
+            expect(saveToDrive).toBeEnabled();
+        });
+
+        it('ignores download and preview clicks while the attachment is saving', async () => {
             const onPrimary = vi.fn(noop);
             const onSecondary = vi.fn(noop);
-            const { saveToDrive, download, primary } = await renderWithSave({
-                onPrimary,
-                onSecondary,
-                onSaveToDrive: vi.fn(() => save.promise),
-            });
+            const { download, primary } = await renderWithSave({ onPrimary, onSecondary, saves: savingArchive });
 
-            fireEvent.click(saveToDrive);
             fireEvent.click(download);
             fireEvent.click(primary);
 
             expect(onSecondary).not.toHaveBeenCalled();
             expect(onPrimary).not.toHaveBeenCalled();
+        });
 
-            await act(async () => save.resolve());
-            await waitFor(() => expect(download).toBeEnabled());
+        it('an attachment without Save to Drive, as in the composer or with the flag off, ignores a saving entry with its ID', async () => {
+            const onPrimary = vi.fn(noop);
+            const onSecondary = vi.fn(noop);
+            const { getByTestId } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={onPrimary}
+                    onSecondary={onSecondary}
+                />,
+                { preloadedState: { attachmentDriveSaves: savingArchive } }
+            );
 
-            fireEvent.click(download);
+            fireEvent.click(getByTestId('attachment-item:archive.zip--primary-action'));
+            expect(onPrimary).toHaveBeenCalledTimes(1);
+
+            await waitFor(() => expect(getByTestId('attachment-item:archive.zip--secondary-action')).toBeEnabled());
+            fireEvent.click(getByTestId('attachment-item:archive.zip--secondary-action'));
             expect(onSecondary).toHaveBeenCalledTimes(1);
         });
 
@@ -277,11 +291,6 @@ describe('AttachmentItem', () => {
         });
 
         it('shows the save row after the attachment while it saves', async () => {
-            vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({
-                states: { ID1: { status: 'saving' } },
-                retry: vi.fn(),
-            });
-
             const { getByTestId } = await mailTestRender(
                 <AttachmentItem
                     attachment={archive}
@@ -290,19 +299,34 @@ describe('AttachmentItem', () => {
                     onPrimary={noop}
                     onSecondary={noop}
                     onSaveToDrive={() => Promise.resolve()}
-                />
+                />,
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saving' } } } }
             );
 
             const container = getByTestId('attachment-item');
             expect(container.lastElementChild).toBe(getByTestId('attachment-drive-save-row'));
         });
 
-        it('shows no save row without a Save to Drive handler, as in the composer', async () => {
-            vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({
-                states: { ID1: { status: 'saving' } },
-                retry: vi.fn(),
-            });
+        it('Try again on a failed attachment calls onSaveToDrive with that attachment', async () => {
+            const onSaveToDrive = vi.fn(noop);
+            const { getByRole } = await mailTestRender(
+                <AttachmentItem
+                    attachment={archive}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    onPrimary={noop}
+                    onSecondary={noop}
+                    onSaveToDrive={onSaveToDrive}
+                />,
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'failed' } } } }
+            );
 
+            fireEvent.click(getByRole('button', { name: 'Try again' }));
+
+            expect(onSaveToDrive).toHaveBeenCalledWith(archive);
+        });
+
+        it('shows no save row without a Save to Drive handler, as in the composer', async () => {
             const { queryByTestId } = await mailTestRender(
                 <AttachmentItem
                     attachment={archive}
@@ -310,7 +334,8 @@ describe('AttachmentItem', () => {
                     secondaryAction={AttachmentAction.Download}
                     onPrimary={noop}
                     onSecondary={noop}
-                />
+                />,
+                { preloadedState: { attachmentDriveSaves: { ID1: { status: 'saving' } } } }
             );
 
             expect(queryByTestId('attachment-drive-save-row')).toBe(null);
@@ -331,18 +356,6 @@ describe('AttachmentItem', () => {
             );
 
             expect(queryByTestId('attachment-drive-save-row')).toBe(null);
-        });
-
-        it('keeps the saving loader visible for fast saves', async () => {
-            const { saveToDrive } = await renderWithSave({});
-
-            fireEvent.click(saveToDrive);
-
-            // The save itself resolved immediately, the loader is still shown
-            await act(async () => {});
-            expect(within(saveToDrive).getByTestId('circle-loader')).toBeInTheDocument();
-
-            await waitFor(() => expect(saveToDrive).toBeEnabled());
         });
     });
 });

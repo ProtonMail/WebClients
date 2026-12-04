@@ -77,12 +77,16 @@ const prepareUpload = async (file: DriveFile): Promise<PreparedUpload> => {
     }
 };
 
+/** Drive's running total of bytes sent for one upload attempt. It can go down when a block is sent again. */
+export type SaveToDriveProgress = (uploadedBytes: number) => void;
+
 const upload = async (
     drive: ProtonDriveClient,
     root: NodeEntity,
     file: DriveFile,
     name: string,
-    prepared: PreparedUpload
+    prepared: PreparedUpload,
+    onProgress?: SaveToDriveProgress
 ) => {
     // A new stream for each attempt: the SDK reads the whole stream before Drive reports a taken name.
     const stream = new ReadableStream<Uint8Array<ArrayBuffer>>({
@@ -92,7 +96,7 @@ const upload = async (
         },
     });
     const uploader = await drive.getFileUploader(root, name, prepared.metadata);
-    const controller = await uploader.uploadFromStream(stream, prepared.thumbnails);
+    const controller = await uploader.uploadFromStream(stream, prepared.thumbnails, onProgress);
     const { nodeUid } = await controller.completion();
 
     return { nodeUid, name };
@@ -102,16 +106,17 @@ const uploadUnderFreeName = async (
     drive: ProtonDriveClient,
     root: NodeEntity,
     file: DriveFile,
-    prepared: PreparedUpload
+    prepared: PreparedUpload,
+    onProgress?: SaveToDriveProgress
 ) => {
     try {
-        return await upload(drive, root, file, file.name, prepared);
+        return await upload(drive, root, file, file.name, prepared, onProgress);
     } catch (error) {
         if (!(error instanceof NodeWithSameNameExistsValidationError)) {
             throw error;
         }
         const freeName = await drive.getAvailableName(root, file.name, NodeType.File);
-        return upload(drive, root, file, freeName, prepared);
+        return upload(drive, root, file, freeName, prepared, onProgress);
     }
 };
 
@@ -121,11 +126,11 @@ const uploadUnderFreeName = async (
  * free name Drive suggests. Failures are thrown as a SaveToDriveError: `storageFull` when Drive is out of space,
  * otherwise `other` with Drive's own message to show.
  */
-export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile) => {
+export const saveToDrive = async (drive: ProtonDriveClient, file: DriveFile, onProgress?: SaveToDriveProgress) => {
     try {
         const root = await drive.getMyFilesRootFolder();
         const prepared = await prepareUpload(file);
-        return await uploadUnderFreeName(drive, root, file, prepared);
+        return await uploadUnderFreeName(drive, root, file, prepared, onProgress);
     } catch (error) {
         throw new SaveToDriveError(isStorageFull(error) ? 'storageFull' : 'other', error);
     }
