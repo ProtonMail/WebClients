@@ -31,6 +31,8 @@ export interface SignInActorServices extends SignInServices {
     /** Calls `listener` when the unauthenticated session expires; returns the unsubscribe. */
     onSessionExpired: (listener: () => void) => () => void;
     onLogin: (session: AuthSession) => Promise<unknown>;
+    /** The sign-in asks the API for an ephemeral session, see `selectIsSignInForAnotherApp`. */
+    ephemeral: boolean;
 }
 
 export const createSignInActors = (services: SignInActorServices) => {
@@ -49,6 +51,7 @@ export const createSignInActors = (services: SignInActorServices) => {
                     authResponse: input.authResponse,
                     username: input.username,
                     persistent: input.persistent,
+                    ephemeral: input.ephemeral,
                     loginPassword: input.password,
                     claimedAddress: input.claimedAddress,
                 },

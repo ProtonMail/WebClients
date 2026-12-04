@@ -122,7 +122,12 @@ const ActivationForm = ({ prefilledParams, onLogin }: ActivationFormProps) => {
                 });
 
                 createNotification({ text: c('Success').t`Your address has been activated` });
-                await onLogin({ data: session, loginPassword: newPassword, appIntent: { app: APPS.PROTONMAIL } });
+                await onLogin({
+                    data: session,
+                    loginPassword: newPassword,
+                    appIntent: { app: APPS.PROTONMAIL },
+                    flow: 'login',
+                });
             } catch (error: any) {
                 const errorMessage =
                     error?.data?.Code === PASSWORD_WRONG_ERROR

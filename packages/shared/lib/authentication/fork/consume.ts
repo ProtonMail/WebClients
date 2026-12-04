@@ -143,13 +143,14 @@ export const persistForkedSession = async ({
     api,
     user,
     pullForkResponse: { UID, RefreshToken, LocalID },
-    payload: { keyPassword, forkedOfflineKey, persistent, trusted, mode, source },
+    payload: { keyPassword, forkedOfflineKey, persistent, ephemeral, trusted, mode, source },
 }: {
     api: Api;
     user: User;
     pullForkResponse: PullForkResponse;
     payload: {
         persistent: boolean;
+        ephemeral?: boolean;
         trusted: boolean;
         keyPassword: string;
         forkedOfflineKey?: OfflineKey;
@@ -164,6 +165,7 @@ export const persistForkedSession = async ({
         LocalID,
         keyPassword,
         persistent,
+        ephemeral,
         trusted,
         clearKeyPassword: '',
         offlineKey: forkedOfflineKey,

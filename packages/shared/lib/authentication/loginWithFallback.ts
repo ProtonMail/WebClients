@@ -14,6 +14,7 @@ interface Arguments {
     initialAuthInfo?: InfoResponse;
     payload?: ChallengePayload;
     persistent: boolean;
+    ephemeral?: boolean;
     /**
      * Signs in to the account a claimed address belonged to instead, with `credentials.username` the email it was
      * returned for; every auth info request and the sign-in carry it.
@@ -27,6 +28,7 @@ const loginWithFallback = async ({
     initialAuthInfo,
     payload,
     persistent,
+    ephemeral,
     claimedAddressID,
 }: Arguments) => {
     let state: { authInfo?: InfoResponse; lastAuthVersion?: AuthVersion } = {
@@ -49,7 +51,7 @@ const loginWithFallback = async ({
             // If it's not the last fallback attempt, suppress the wrong password notification from the API.
             const suppress = done ? undefined : { suppress: [PASSWORD_WRONG_ERROR] };
             const srpConfig = {
-                ...auth(data, persistent),
+                ...auth(data, persistent, ephemeral),
                 ...suppress,
             };
             const result = await srpAuth({

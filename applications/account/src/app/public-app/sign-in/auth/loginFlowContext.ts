@@ -19,6 +19,8 @@ export interface LoginFlowContext {
     productParam: ProductParam;
     username: string;
     persistent: boolean;
+    /** The sign-in asked the API for an ephemeral session; saved with the session. */
+    ephemeral: boolean;
     authResponse: AuthResponse;
     authVersion: AuthVersion;
     ktActivation: KeyTransparencyActivation;

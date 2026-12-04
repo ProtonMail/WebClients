@@ -77,6 +77,7 @@ function makeServices() {
         getKtActivation: vi.fn(async () => ktActivation),
         productParam: 'business' as const,
         setupVPN: true,
+        ephemeral: false,
         onLogin: vi.fn(async () => {
             calls.push('onLogin');
             return { state: 'complete' as const };
@@ -288,6 +289,7 @@ describe('createForgotPasswordActors', () => {
                 username: 'user@example.com',
                 mnemonic: 'recovery phrase',
                 persistent: true,
+                ephemeral: false,
                 api: services.api,
             });
             expect(telemetry.sendResetPasswordMethodValidated).toHaveBeenCalledWith({
@@ -445,6 +447,7 @@ describe('createForgotPasswordActors', () => {
                 username: 'user@example.com',
                 mnemonic: 'recovery phrase',
                 persistent: true,
+                ephemeral: false,
                 api: services.api,
             });
             expect(services.prepareAttempt).not.toHaveBeenCalled();
@@ -463,6 +466,7 @@ describe('createForgotPasswordActors', () => {
                 newPassword: 'new password',
                 mnemonicData: { ...mnemonicData, api: services.api },
                 persistent: true,
+                ephemeral: false,
                 api: services.api,
             });
             expect(performPasswordReset).not.toHaveBeenCalled();
@@ -488,6 +492,7 @@ describe('createForgotPasswordActors', () => {
                 ownershipVerificationCode: 'reset-token',
                 resetResponse,
                 persistent: true,
+                ephemeral: false,
                 productParam: 'business',
                 ktActivation,
                 setupVPN: true,

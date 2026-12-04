@@ -133,7 +133,7 @@ export const getActiveSessionLoginResult = async ({
     }
 
     if (autoSignIn && !skipAutoSignInForTv) {
-        const session: AuthSession = { data: sessionsResult.session };
+        const session: AuthSession = { data: sessionsResult.session, flow: 'auto-resume' };
         return getLoginResult({
             api,
             session,

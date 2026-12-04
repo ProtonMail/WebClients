@@ -51,6 +51,8 @@ export class IncorrectPayloadError extends Error {
 interface ForkConfig {
     appName: APP_NAMES;
     persistent: boolean;
+    /** The pulled session is ephemeral: the API ends it 30 minutes later. */
+    ephemeral?: boolean;
     ktActivation: KeyTransparencyActivation;
 }
 
@@ -156,14 +158,16 @@ const fetchForkResponse = async ({
     api: unAuthApi,
     forkData,
     signal,
+    ephemeral,
 }: {
     api: Api;
     forkData: ForkDataResult;
     signal: AbortSignal;
+    ephemeral?: boolean;
 }): Promise<PullForkResponse> => {
     try {
         return await unAuthApi<PullForkResponse>({
-            ...pullForkSession(forkData.selector),
+            ...pullForkSession(forkData.selector, ephemeral),
             signal,
             silence: true,
         });
@@ -261,6 +265,7 @@ const consumeForkSession = async ({
         pullForkResponse,
         payload: {
             persistent,
+            ephemeral: config.ephemeral,
             trusted,
             keyPassword,
             forkedOfflineKey: undefined,
@@ -297,7 +302,7 @@ const poll = ({ api, forkData, signal, config, onError, onSuccess }: PollArgumen
 
     const run = async () => {
         try {
-            const pullForkResponse = await fetchForkResponse({ api, forkData, signal });
+            const pullForkResponse = await fetchForkResponse({ api, forkData, signal, ephemeral: config.ephemeral });
             const session = await consumeForkSession({ api, forkData, signal, config, pullForkResponse });
             onSuccess({ session, forkData });
         } catch (e: any) {

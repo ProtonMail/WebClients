@@ -26,6 +26,11 @@ export interface DefaultPersistedSession {
     blob?: string;
     accessTypeMask: SessionAccessTypeMask;
     persistent: boolean;
+    /**
+     * Signed in only to hand a session to another app: the API ends it 30 minutes after its sign-in, and the browser
+     * signs out of it after the handover. Until then, only the page that continues its sign-in uses it.
+     */
+    ephemeral?: true;
     trusted: boolean;
     payloadVersion: 3 | 2 | 1;
     payloadType: 'default';

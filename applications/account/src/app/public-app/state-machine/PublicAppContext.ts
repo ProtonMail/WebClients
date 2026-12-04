@@ -2,6 +2,7 @@ import { createActorContext } from '@xstate/react';
 import type * as H from 'history';
 
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
+import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
 
 import { clearForkState, saveForkState, takeSavedFork } from '../fork/persistedForkState';
 import { stripLocaleTagPrefix } from '../localePrefix';
@@ -16,16 +17,16 @@ export const PublicAppContext = createActorContext(publicAppStateMachine);
 export const createPublicAppMachine = ({
     services,
     history,
-    initialSessionsLength,
+    initialSessions,
 }: {
     services: PublicAppServices;
     history: H.History;
-    initialSessionsLength: number;
+    initialSessions: PersistedSession[];
 }) => {
     const { pathname, localePrefix } = stripLocaleTagPrefix(history.location.pathname);
     const input: PublicAppMachineInput = {
         location: { ...history.location, pathname, localePrefix },
-        initialSessionsLength,
+        initialSessions,
         savedFork: takeSavedFork(),
     };
     const logic = publicAppStateMachine.provide({

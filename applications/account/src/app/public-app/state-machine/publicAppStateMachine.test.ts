@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { createActor, fromCallback, fromPromise, waitFor } from 'xstate';
 
+import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
 import { getToAppName } from '@proton/shared/lib/authentication/apps';
 import { InvalidPersistentSessionError } from '@proton/shared/lib/authentication/error';
 import type {
@@ -24,6 +25,7 @@ import {
     publicAppStateMachine,
     selectBlocking,
     selectClientType,
+    selectIsSignInForAnotherApp,
     selectLoggingIn,
     selectSessionsFailed,
     selectSigningInLocalID,
@@ -32,9 +34,13 @@ import {
 } from './publicAppStateMachine';
 import { requireCrypto, runLogin } from './runLogin';
 
+const getActiveSession = (LocalID: number, persisted: Partial<PersistedSession> = {}) =>
+    ({ remote: { LocalID }, persisted }) as unknown as ActiveSession;
+
 const start = ({
     pathname,
     initialSessionsLength = 1,
+    initialSessions = Array.from({ length: initialSessionsLength }, (_, localID) => ({ localID }) as PersistedSession),
     forkState = null,
     resolve = () => Promise.reject(new Error('unexpected resolve')),
     login = () => Promise.reject(new Error('unexpected login')),
@@ -46,6 +52,7 @@ const start = ({
 }: {
     pathname: string;
     initialSessionsLength?: number;
+    initialSessions?: PersistedSession[];
     forkState?: ProduceForkData | null;
     resolve?: () => Promise<ResolvedSession>;
     login?: (input: { session: AuthSession }) => Promise<LoginResult>;
@@ -83,7 +90,7 @@ const start = ({
         {
             input: {
                 location: { pathname, search: '', hash: '', state: undefined, localePrefix: '' },
-                initialSessionsLength,
+                initialSessions,
                 savedFork: forkState && { fork: forkState, interruptions: undefined },
             },
         }
@@ -157,7 +164,7 @@ describe('publicAppStateMachine', () => {
     it('updates the sessions, and signs out of the ones the user picks', () => {
         const signOut = vi.fn(async () => {});
         const { actor, replaceLocation } = start({ pathname: ACCOUNT_PATHS.SIGNUP, initialSessionsLength: 0, signOut });
-        const sessions = [1, 2].map((LocalID) => ({ remote: { LocalID } }) as unknown as ActiveSession);
+        const sessions = [1, 2].map((LocalID) => getActiveSession(LocalID));
         actor.send({ type: 'sessions.updated', sessions });
         expect(actor.getSnapshot().context.activeSessions).toEqual(sessions);
         actor.send({ type: 'sessions.signedOut', sessions: [sessions[0]], clearDeviceRecovery: true });
@@ -166,8 +173,33 @@ describe('publicAppStateMachine', () => {
         expect(replaceLocation).not.toHaveBeenCalled();
     });
 
+    it('never lists the ephemeral session of a sign-in for another app in the account switcher', () => {
+        const { actor } = start({ pathname: ACCOUNT_PATHS.DESKTOP_SIGN_IN, initialSessionsLength: 0 });
+        const sessions = [getActiveSession(1), getActiveSession(2, { ephemeral: true })];
+        actor.send({ type: 'sessions.updated', sessions });
+        expect(actor.getSnapshot().context.activeSessions).toEqual([sessions[0]]);
+
+        // Nor once the desktop consent comes with it
+        const session = {
+            data: {
+                localID: 3,
+                UID: 'uid-3',
+                User: { ID: 'user-3', Name: 'other-app', Email: 'other-app@proton.me' },
+                persistedSession: { ephemeral: true },
+            },
+        } as unknown as AuthSession;
+        const result = {
+            type: 'desktop-fork-consent',
+            location: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
+            payload: { session },
+        } as unknown as LoginResult;
+        actor.send({ type: 'login.resulted', result });
+        expect(actor.getSnapshot().status).toBe('active');
+        expect(actor.getSnapshot().context.activeSessions).toEqual([sessions[0]]);
+    });
+
     it('reads the sessions the account switcher asks for, and lets it retry after a failure', async () => {
-        const sessions = [{ remote: { LocalID: 1 } }] as unknown as ActiveSession[];
+        const sessions = [getActiveSession(1)];
         const fetchSessions = vi
             .fn()
             .mockRejectedValueOnce(new Error('Servers are unreachable'))
@@ -197,7 +229,7 @@ describe('publicAppStateMachine', () => {
     });
 
     describe('an account switcher with nothing to show sends the user to sign in', () => {
-        const sessions = [1].map((LocalID) => ({ remote: { LocalID } }) as unknown as ActiveSession);
+        const sessions = [1].map((LocalID) => getActiveSession(LocalID));
 
         it('when the browser has no sessions', async () => {
             const { actor, replaceLocation } = start({
@@ -327,7 +359,7 @@ describe('publicAppStateMachine', () => {
                             state: undefined,
                             localePrefix: '',
                         },
-                        initialSessionsLength: 0,
+                        initialSessions: [],
                         savedFork: null,
                     },
                 }
@@ -337,7 +369,7 @@ describe('publicAppStateMachine', () => {
 
         it('signs in with the Proton account a partner account already is', () => {
             const { actor, replaceLocation } = startReplacing();
-            const sessions = [{ remote: { LocalID: 1 } }] as unknown as ActiveSession[];
+            const sessions = [getActiveSession(1)];
             actor.send({ type: 'oauthPartners.credentialsRequested', email: 'user@proton.me', sessions });
             expect(actor.getSnapshot().context.activeSessions).toEqual(sessions);
             expect(replaceLocation).toHaveBeenCalledWith({
@@ -512,6 +544,50 @@ describe('publicAppStateMachine', () => {
             actor.send({ type: 'consent.cancelled', consent });
             expect(actor.getSnapshot().context.forkState).toBe(forkState);
             expect(replaceLocation).not.toHaveBeenCalled();
+        });
+    });
+
+    it.each([
+        { name: 'an independent session, whatever the app', independent: true, ephemeral: true },
+        { name: 'a session that shares the browser session', independent: false, ephemeral: false },
+    ])('asks the API for an ephemeral session for a fork that asks for $name', ({ independent, ephemeral }) => {
+        const forkState = {
+            type: SSOType.Proton,
+            payload: { forkParameters: { app: APPS.PROTONMAIL, independent } },
+        } as unknown as ProduceForkData;
+        const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessionsLength: 0, forkState });
+        expect(selectIsSignInForAnotherApp(actor.getSnapshot())).toBe(ephemeral);
+    });
+
+    describe('the ephemeral sessions of sign-ins for another app', () => {
+        const kept = { localID: 1, UID: 'kept' } as PersistedSession;
+        const leftover = { localID: 2, UID: 'leftover', ephemeral: true } as PersistedSession;
+        const passFork = {
+            type: SSOType.Proton,
+            payload: { forkParameters: { app: APPS.PROTONPASS } },
+        } as unknown as ProduceForkData;
+
+        it('are not counted, so a page without other sessions starts right away', () => {
+            const { actor } = start({ pathname: ACCOUNT_PATHS.LOGIN, initialSessions: [leftover] });
+            expect(actor.getSnapshot().matches({ page: 'ready' })).toBe(true);
+            expect(actor.getSnapshot().context.initialSessionsLength).toBe(0);
+        });
+
+        it.each([
+            { name: 'counted for the saved sign-in the page continues', pathname: ACCOUNT_PATHS.LOGIN, length: 2 },
+            {
+                name: 'not counted on a page that does not continue it',
+                pathname: ACCOUNT_PATHS.MAIL_SIGN_IN,
+                length: 1,
+            },
+        ])('are $name', ({ pathname, length }) => {
+            const { actor } = start({
+                pathname,
+                initialSessions: [kept, leftover],
+                forkState: passFork,
+                resolve: () => new Promise(() => {}),
+            });
+            expect(actor.getSnapshot().context.initialSessionsLength).toBe(length);
         });
     });
 
@@ -707,7 +783,12 @@ describe('publicAppStateMachine', () => {
 
         it('adds the session of a finished login to a loaded list, which the page shows if it stays', async () => {
             const newSession = {
-                data: { localID: 1, UID: 'uid-1', User: { ID: 'user-1', Name: 'new', Email: 'new@proton.me' } },
+                data: {
+                    localID: 1,
+                    UID: 'uid-1',
+                    User: { ID: 'user-1', Name: 'new', Email: 'new@proton.me' },
+                    persistedSession: {},
+                },
             } as unknown as AuthSession;
             const { actor } = start({
                 pathname: ACCOUNT_PATHS.LOGIN,
@@ -719,7 +800,7 @@ describe('publicAppStateMachine', () => {
             });
             actor.send({
                 type: 'sessions.updated',
-                sessions: [{ remote: { LocalID: 0 } }] as unknown as ActiveSession[],
+                sessions: [getActiveSession(0)],
             });
             actor.send({ type: 'login.requested', session: newSession });
             await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
@@ -824,7 +905,7 @@ describe('publicAppStateMachine', () => {
         });
 
         it('reads its sessions while the page still waits to leave after another login', async () => {
-            const sessions = [{ remote: { LocalID: 1 } }] as unknown as ActiveSession[];
+            const sessions = [getActiveSession(1)];
             const { actor } = start({
                 pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,
@@ -841,7 +922,7 @@ describe('publicAppStateMachine', () => {
         });
 
         it('removes an expired session and tells the user', async () => {
-            const sessions = [2, 3].map((LocalID) => ({ remote: { LocalID } }) as unknown as ActiveSession);
+            const sessions = [2, 3].map((LocalID) => getActiveSession(LocalID));
             const { actor } = start({
                 pathname: ACCOUNT_PATHS.SWITCH,
                 initialSessionsLength: 0,

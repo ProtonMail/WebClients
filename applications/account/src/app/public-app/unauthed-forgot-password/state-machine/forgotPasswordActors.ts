@@ -79,6 +79,8 @@ export interface ForgotPasswordServices {
     getKtActivation: () => Promise<KeyTransparencyActivation>;
     productParam: ProductParam;
     setupVPN: boolean;
+    /** The sign-in after the reset asks the API for an ephemeral session, see `selectIsSignInForAnotherApp`. */
+    ephemeral: boolean;
     onLogin: OnLoginCallback;
     telemetry: ReturnType<typeof useResetPasswordTelemetry>;
 }
@@ -129,6 +131,7 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
             const mnemonicData = await authMnemonicAndGetKeys({
                 ...input,
                 persistent: services.getPersistent(),
+                ephemeral: services.ephemeral,
                 api: services.api,
             });
             services.telemetry.sendResetPasswordMethodValidated({ step: 'entry', method: 'mnemonic' });
@@ -166,7 +169,12 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
 
     /** The recovery phrase decrypts the account's keys, which the reset re-encrypts. */
     validatePhrase: fromPromise<MnemonicDataWithoutAPI, { username: string; mnemonic: string }>(({ input }) =>
-        authMnemonicAndGetKeys({ ...input, persistent: services.getPersistent(), api: services.api })
+        authMnemonicAndGetKeys({
+            ...input,
+            persistent: services.getPersistent(),
+            ephemeral: services.ephemeral,
+            api: services.api,
+        })
     ),
 
     /**
@@ -184,6 +192,7 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
                     newPassword: input.newPassword,
                     mnemonicData: { ...input.mnemonicData, api },
                     persistent,
+                    ephemeral: services.ephemeral,
                     api,
                 });
                 telemetry.sendResetPasswordSuccess({
@@ -203,6 +212,7 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
                 ownershipVerificationCode: input.ownershipVerificationCode,
                 resetResponse: input.resetResponse,
                 persistent,
+                ephemeral: services.ephemeral,
                 productParam: services.productParam,
                 ktActivation: await services.getKtActivation(),
                 setupVPN: services.setupVPN,

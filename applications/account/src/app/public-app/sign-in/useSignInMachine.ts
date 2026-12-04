@@ -51,6 +51,7 @@ interface Options {
     onLogin: OnLoginCallback;
     onBack: (() => void) | undefined;
     paths: Paths;
+    ephemeral: boolean;
 }
 
 /**
@@ -91,6 +92,9 @@ export const useSignInMachine = (options: Options) => {
             startAuthSession: () => latestRef.current.onStartAuth(),
             onSessionExpired: (listener) => latestRef.current.onSessionExpired(listener),
             onLogin: (session) => latestRef.current.onLogin(session),
+            get ephemeral() {
+                return latestRef.current.ephemeral;
+            },
         };
 
         const leaveTo = (path: string, username: string) =>

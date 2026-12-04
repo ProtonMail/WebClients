@@ -39,7 +39,6 @@ import { PublicAppThemeProvider } from './theme/PublicAppThemeProvider';
 const bootstrapApp = () => {
     const api = createApi({ config, ignoreMissingScopes: true });
     const initialSessions = getPersistedSessions();
-    const initialSessionsLength = initialSessions.length;
     writeAccountSessions(initialSessions);
     registerSessionListener({ type: 'all' });
     handleLogoutFromURL({ api });
@@ -70,7 +69,7 @@ const bootstrapApp = () => {
 
     const history = createBrowserHistory();
     const services = { api, unauthenticatedApi, unleashClient };
-    const publicAppMachine = createPublicAppMachine({ services, history, initialSessionsLength });
+    const publicAppMachine = createPublicAppMachine({ services, history, initialSessions });
 
     if (isElectronMail) {
         void import('./bootstrapPublicAccountInboxDesktop').then((module) => {

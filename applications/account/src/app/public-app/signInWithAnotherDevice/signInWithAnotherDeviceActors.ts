@@ -20,6 +20,8 @@ export interface SignInWithAnotherDeviceServices {
     /** Starts the unauthenticated session the fork is created in. */
     startAuthSession: () => Promise<void>;
     login: (session: AuthSession) => Promise<unknown>;
+    /** The pulled session is ephemeral, see `selectIsSignInForAnotherApp`. */
+    ephemeral: boolean;
 }
 
 export const createSignInWithAnotherDeviceActors = (services: SignInWithAnotherDeviceServices) => ({
@@ -35,6 +37,7 @@ export const createSignInWithAnotherDeviceActors = (services: SignInWithAnotherD
                 config: {
                     appName: services.appName,
                     persistent: true,
+                    ephemeral: services.ephemeral,
                     ktActivation: await services.getKtActivation(),
                 },
                 api: services.api,

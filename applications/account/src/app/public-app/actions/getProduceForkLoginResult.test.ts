@@ -6,6 +6,7 @@ import { SessionSource } from '@proton/shared/lib/authentication/SessionInterfac
 import {
     type ProduceForkParametersFull,
     getForkRedirectUrl,
+    getProduceForkUrl,
     produceFork,
 } from '@proton/shared/lib/authentication/fork/produce';
 import { APPS, type APP_NAMES, SETUP_ADDRESS_PATH } from '@proton/shared/lib/constants';
@@ -16,6 +17,7 @@ import { buildUser } from '@proton/shared/testing/buildUser';
 import { setLocation } from '@proton/vitest-config/setLocation';
 
 import type { AuthSession } from '../authSession';
+import { signOutEphemeralSession } from '../fork/ephemeralSessions';
 import type { Paths } from '../helper';
 import { withInterruption } from '../interruptions';
 import { type ProduceForkData, SSOType } from './forkInterface';
@@ -32,7 +34,11 @@ const mockQueryAvailableAppsWithTiers = queryAvailableAppsWithTiers as MockedFun
 vi.mock('@proton/shared/lib/authentication/fork/produce', async () => ({
     ...(await vi.importActual<any>('@proton/shared/lib/authentication/fork/produce')),
     produceFork: vi.fn(),
-    getProduceForkUrl: () => new URL('https://drive.proton.me/login#selector=fork'),
+    getProduceForkUrl: vi.fn(() => new URL('https://drive.proton.me/login#selector=fork')),
+}));
+vi.mock('../fork/ephemeralSessions', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    signOutEphemeralSession: vi.fn(async () => {}),
 }));
 vi.mock('@proton/shared/lib/authentication/fork/extension', async () => ({
     ...(await vi.importActual<any>('@proton/shared/lib/authentication/fork/extension')),
@@ -366,6 +372,128 @@ describe('getProduceForkLoginResult', () => {
 
         it('does not ask to re-authenticate after the password was just entered', async () => {
             expect((await run('login')).type).toBe('done');
+        });
+    });
+
+    describe('a browser session created only to sign in to another app', () => {
+        const getProtonForkData = ({
+            app,
+            independent = true,
+            redirectUrl,
+        }: {
+            app: APP_NAMES;
+            independent?: boolean;
+            redirectUrl?: string;
+        }): ProduceForkData => ({
+            type: SSOType.Proton,
+            payload: {
+                forkParameters: {
+                    app,
+                    state: 'state',
+                    independent,
+                    redirectUrl: redirectUrl ? getForkRedirectUrl(redirectUrl, app) : null,
+                } as ProduceForkParametersFull,
+            },
+        });
+        /** A session whose sign-in asked the API for an ephemeral session */
+        const getEphemeralSession = (flow: AuthSession['flow'] = 'login'): AuthSession => {
+            const session = getSession(SessionSource.Proton, {});
+            return {
+                ...session,
+                flow,
+                data: { ...session.data, persistedSession: { ...session.data.persistedSession, ephemeral: true } },
+            };
+        };
+        const run = (data: ProduceForkData, session: AuthSession = getEphemeralSession()) =>
+            getProduceForkLoginResult({
+                api: vi.fn(async () => ({ Selector: 'selector', IP: '1.2.3.4', CountryCode: 'CH' })) as unknown as Api,
+                data,
+                session,
+                paths,
+            });
+
+        it('is signed out once the extension has its session', async () => {
+            const session = getEphemeralSession();
+            const result = await run(getProtonForkData({ app: APPS.PROTONPASSBROWSEREXTENSION }), session);
+
+            expect(signOutEphemeralSession).toHaveBeenCalledWith(expect.anything(), session.data.persistedSession);
+            expect(result.type).toBe('auth-ext');
+        });
+
+        const desktopForkData: ProduceForkData = {
+            type: SSOType.Proton,
+            payload: {
+                forkParameters: { app: APPS.PROTONPASS, state: 'state' } as ProduceForkParametersFull,
+                desktopForkParameters: {
+                    app: APPS.PROTONPASS,
+                    redirectUrl: undefined,
+                    qrCodePayload: {
+                        version: 0,
+                        userCode: 'ABCD2345',
+                        encodedBytes: undefined,
+                        childClientId: 'macos-pass',
+                    },
+                },
+            },
+        };
+
+        it('is signed out after the push to a desktop app, not before its consent', async () => {
+            const session = getEphemeralSession();
+
+            expect((await run(desktopForkData, session)).type).toBe('desktop-fork-consent');
+            expect(signOutEphemeralSession).not.toHaveBeenCalled();
+
+            const result = await run(desktopForkData, withInterruption(session, 'desktop-fork-consent'));
+            expect(mockSignInWithAnotherDevicePush).toHaveBeenCalled();
+            expect(signOutEphemeralSession).toHaveBeenCalled();
+            expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'success' } } });
+        });
+
+        it('is kept after a failed push to a desktop app, so a reload can try again', async () => {
+            mockSignInWithAnotherDevicePush.mockRejectedValueOnce(new Error('Network error'));
+
+            const result = await run(desktopForkData, withInterruption(getEphemeralSession(), 'desktop-fork-consent'));
+
+            expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'error' } } });
+            expect(signOutEphemeralSession).not.toHaveBeenCalled();
+        });
+
+        it('is signed out after the push of a deep link', async () => {
+            vi.mocked(getProduceForkUrl).mockReturnValueOnce(new URL('proton-mail://login#selector=fork'));
+            const data = getProtonForkData({ app: APPS.PROTONMAIL, redirectUrl: 'proton-mail://login' });
+            const session = withInterruption(getEphemeralSession(), 'desktop-fork-consent');
+
+            const result = await run(data, session);
+
+            expect(mockProduceFork).toHaveBeenCalled();
+            expect(signOutEphemeralSession).toHaveBeenCalledWith(expect.anything(), session.data.persistedSession);
+            expect(result.type).toBe('auth-desktop');
+        });
+
+        it('is signed out after the handover when the sign-in resumes it, after a reload or an upgrade', async () => {
+            const session = getEphemeralSession('auto-resume');
+
+            const result = await run(getProtonForkData({ app: APPS.PROTONPASSBROWSEREXTENSION }), session);
+
+            expect(signOutEphemeralSession).toHaveBeenCalledWith(expect.anything(), session.data.persistedSession);
+            expect(result.type).toBe('auth-ext');
+        });
+
+        it('still completes the handover when it cannot be signed out, leaving it for the API to end', async () => {
+            vi.mocked(signOutEphemeralSession).mockRejectedValueOnce(new Error('offline'));
+
+            const result = await run(getProtonForkData({ app: APPS.PROTONPASSBROWSEREXTENSION }));
+
+            expect(result).toMatchObject({ type: 'auth-ext', payload: { type: 'success' } });
+        });
+
+        it('is kept when its sign-in did not ask for an ephemeral session', async () => {
+            const session = { ...getSession(SessionSource.Proton, {}), flow: 'switch' as const };
+
+            const result = await run(getProtonForkData({ app: APPS.PROTONPASSBROWSEREXTENSION }), session);
+
+            expect(signOutEphemeralSession).not.toHaveBeenCalled();
+            expect(result.type).toBe('auth-ext');
         });
     });
 

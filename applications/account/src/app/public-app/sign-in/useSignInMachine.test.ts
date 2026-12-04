@@ -23,6 +23,7 @@ const options = {
     onSessionExpired: () => () => {},
     onLogin: vi.fn(),
     paths: {} as Paths,
+    ephemeral: false,
 };
 
 describe('useSignInMachine', () => {

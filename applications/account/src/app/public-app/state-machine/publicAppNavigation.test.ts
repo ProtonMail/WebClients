@@ -25,7 +25,7 @@ describe('createPublicAppNavigation', () => {
                         state: undefined,
                         localePrefix: '',
                     },
-                    initialSessionsLength: 0,
+                    initialSessions: [],
                     savedFork: null,
                 },
             }

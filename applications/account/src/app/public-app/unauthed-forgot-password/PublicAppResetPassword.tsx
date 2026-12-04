@@ -7,7 +7,7 @@ import { runLogin } from '../state-machine/runLogin';
 import { ResetPasswordPage } from './ResetPasswordPage';
 
 const PublicAppResetPassword = () => {
-    const { onPreSubmit, onStartAuth, onSessionExpired } = usePublicAppAuth();
+    const { onPreSubmit, onStartAuth, onSessionExpired, ephemeral } = usePublicAppAuth();
     const publicApp = PublicAppContext.useActorRef();
     const toApp = PublicAppContext.useSelector(selectPreAppIntent);
     const loginPath = PublicAppContext.useSelector((state) => selectPaths(state).login);
@@ -25,6 +25,7 @@ const PublicAppResetPassword = () => {
             onPreSubmit={onPreSubmit}
             onStartAuth={onStartAuth}
             onSessionExpired={onSessionExpired}
+            ephemeral={ephemeral}
         />
     );
 };

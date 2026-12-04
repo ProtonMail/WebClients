@@ -60,6 +60,8 @@ export interface PrimaryAuthResult {
     username: string;
     password: string;
     persistent: boolean;
+    /** The sign-in asked the API for an ephemeral session. */
+    ephemeral: boolean;
     /** Set when the account was reached through the claimed-address recovery flow. */
     claimedAddress?: ClaimedAddressRecovery;
 }
@@ -124,7 +126,9 @@ export const createCredentialsActors = (services: SignInActorServices) => {
          */
         authenticateWithPassword: fromPromise<PrimaryAuthResult, PasswordLoginInput>(async ({ input, signal }) => {
             await beforeRequest();
-            const login = (info: InfoResponse | undefined) => loginWithPassword({ ...input, info, api, signal });
+            const { ephemeral } = services;
+            const login = (info: InfoResponse | undefined) =>
+                loginWithPassword({ ...input, info, api, signal, ephemeral });
             const { result, authVersion, claimedAddressID } = await login(input.info)
                 .catch((error) => {
                     // The session expired under it and the API already made a new one: the login has everything it
@@ -142,6 +146,7 @@ export const createCredentialsActors = (services: SignInActorServices) => {
                 username: input.username,
                 password: input.password,
                 persistent: input.persistent,
+                ephemeral,
                 claimedAddress: claimedAddressID ? { id: claimedAddressID } : undefined,
             };
         }),
@@ -169,7 +174,8 @@ export const createCredentialsActors = (services: SignInActorServices) => {
                     throw new Error('Missing SSO token');
                 }
                 await services.preparePage();
-                const config = auth({ SSOResponseToken: token }, persistent);
+                const { ephemeral } = services;
+                const config = auth({ SSOResponseToken: token }, persistent, ephemeral);
                 const authResponse = await api<AuthResponse>(uid ? withUIDHeaders(uid, config) : config).catch(
                     rethrowSSOTokenError
                 );
@@ -180,6 +186,7 @@ export const createCredentialsActors = (services: SignInActorServices) => {
                     username,
                     password: '',
                     persistent,
+                    ephemeral,
                 };
             }
         ),
@@ -191,12 +198,14 @@ export const createCredentialsActors = (services: SignInActorServices) => {
         authenticateWithClaimedAddress: fromPromise<PrimaryAuthResult, ClaimedAddressAuthInput>(
             async ({ input, signal }) => {
                 await beforeRequest();
+                const { ephemeral } = services;
                 const { id, result, authVersion } = await loginWithClaimedAddress({
                     email: input.email,
                     claimedAddressIDs: input.claimedAddresses,
                     password: input.password,
                     payload: input.payload,
                     persistent: input.persistent,
+                    ephemeral,
                     api,
                     signal,
                 }).catch((error: unknown) =>
@@ -210,6 +219,7 @@ export const createCredentialsActors = (services: SignInActorServices) => {
                     username: input.email,
                     password: input.password,
                     persistent: input.persistent,
+                    ephemeral,
                     claimedAddress: { id },
                 };
             }

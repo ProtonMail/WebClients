@@ -17,13 +17,16 @@ export const auth = (
         | {
               SSOResponseToken: string;
           },
-    persistent: boolean
+    persistent: boolean,
+    /** For a sign-in only made to hand a session to another app: the API ends it 30 minutes later */
+    ephemeral = false
 ) => ({
     method: 'post',
     url: 'core/v4/auth',
     data: {
         ...data,
         PersistentCookies: Number(persistent),
+        ...(ephemeral && { Ephemeral: 1 }),
     },
     ignoreHandler: [HTTP_ERROR_CODES.TOO_MANY_REQUESTS],
 });
@@ -135,9 +138,10 @@ export const getForks = () => ({
     url: `auth/v4/sessions/forks`,
 });
 
-export const pullForkSession = (selector: string) => ({
+export const pullForkSession = (selector: string, ephemeral = false) => ({
     method: 'get',
     url: `auth/v4/sessions/forks/${selector}`,
+    ...(ephemeral && { params: { Ephemeral: 1 } }),
 });
 
 export const getLocalSessions = (params?: { Email: string }) => ({
@@ -208,10 +212,10 @@ export const getMnemonicAuthInfo = (Username?: string) => ({
     data: Username ? { Username } : undefined,
 });
 
-export const authMnemonic = (Username: string, persistent: boolean) => ({
+export const authMnemonic = (Username: string, persistent: boolean, ephemeral = false) => ({
     method: 'post',
     url: 'auth/v4/mnemonic',
-    data: { Username, PersistentCookies: Number(persistent) },
+    data: { Username, PersistentCookies: Number(persistent), ...(ephemeral && { Ephemeral: 1 }) },
     ignoreHandler: [HTTP_ERROR_CODES.TOO_MANY_REQUESTS],
 });
 

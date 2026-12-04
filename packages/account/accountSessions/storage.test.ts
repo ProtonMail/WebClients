@@ -109,6 +109,7 @@ describe('writeAccountSessions', () => {
             getSession({ localID: 2, source: SessionSource.Oauth }),
             getSession({ localID: 3, source: SessionSource.Msp }),
             getSession({ localID: 4, source: SessionSource.Saml }),
+            getSession({ localID: 5, ephemeral: true }),
         ]);
 
         expect(readAccountSessions()).toEqual([{ localID: 1 }, { localID: 4 }]);

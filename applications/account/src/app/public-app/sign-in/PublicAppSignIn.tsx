@@ -18,7 +18,7 @@ import SignInContainer from './SignInContainer';
 import { getLoginMeta } from './loginPagesJson';
 
 const PublicAppSignIn = () => {
-    const { onPreSubmit, onStartAuth, onSessionExpired } = usePublicAppAuth();
+    const { onPreSubmit, onStartAuth, onSessionExpired, ephemeral } = usePublicAppAuth();
     const publicApp = PublicAppContext.useActorRef();
     const initialSearchParams = PublicAppContext.useSelector((state) => state.context.initialSearchParams);
     const productParam = PublicAppContext.useSelector((state) => state.context.productParam);
@@ -43,6 +43,7 @@ const PublicAppSignIn = () => {
         onPreSubmit,
         onStartAuth,
         onSessionExpired,
+        ephemeral,
     };
 
     // The Spaces sign-in is only built in some releases; Spaces uses the normal sign-in without it

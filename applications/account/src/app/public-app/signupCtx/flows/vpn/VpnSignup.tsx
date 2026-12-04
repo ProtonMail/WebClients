@@ -75,6 +75,7 @@ interface Props {
     onPreSubmit?: () => Promise<void>;
     onStartAuth: () => Promise<void>;
     onSessionExpired?: (listener: () => void) => () => void;
+    ephemeral?: boolean;
 }
 
 type SignupParameters = ReturnType<typeof getVpnSignupParameters>;
@@ -545,7 +546,16 @@ const VpnSignupInner = ({
 
 const availableSignupTypes = new Set([SignupType.External]);
 
-const VpnSignup = ({ onLogin, onPreSubmit, onStartAuth, onSessionExpired, toApp, toAppName, metaTags }: Props) => {
+const VpnSignup = ({
+    onLogin,
+    onPreSubmit,
+    onStartAuth,
+    onSessionExpired,
+    ephemeral,
+    toApp,
+    toAppName,
+    metaTags,
+}: Props) => {
     const location = useLocationWithoutLocale();
 
     const [signupParameters] = useState(() => getVpnSignupParameters(location.pathname, getSearchParams()));
@@ -594,6 +604,7 @@ const VpnSignup = ({ onLogin, onPreSubmit, onStartAuth, onSessionExpired, toApp,
                 onPreSubmit={onPreSubmit}
                 onStartAuth={onStartAuth}
                 onSessionExpired={onSessionExpired}
+                ephemeral={ephemeral}
                 loginUrl={ACCOUNT_PATHS.LOGIN}
                 onLogin={(session, loginPassword) =>
                     onLogin({ data: session, loginPassword, flow: 'signup', appIntent: undefined })
