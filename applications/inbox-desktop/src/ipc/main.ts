@@ -220,7 +220,7 @@ export const handleIPCCalls = () => {
                     authStatusPoller.answerIPC(message);
                     break;
                 case "showNotification":
-                    showNotification(payload);
+                    void showNotification(payload);
                     break;
                 case "updateLocale":
                     if (payload === appLocaleCache) {
