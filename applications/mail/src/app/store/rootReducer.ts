@@ -18,6 +18,7 @@ import { filtersReducer } from '@proton/mail/store/filters';
 import { offersDeliveryReducer } from '@proton/offers-delivery/store/slice';
 import { sharedReducers } from '@proton/redux-shared-store/sharedReducers';
 
+import { attachmentDriveSavesReducer } from './attachmentDriveSaves/attachmentDriveSavesSlice';
 import { attachmentsReducer } from './attachments/attachmentsSlice';
 import { contactsReducer } from './contacts/contactsSlice';
 import { conversationsReducer } from './conversations/conversationsSlice';
@@ -40,6 +41,7 @@ export const rootReducer = combineReducers({
     ...calendarSettingsReducer,
     ...holidaysDirectoryReducer,
     ...attachmentsReducer,
+    ...attachmentDriveSavesReducer,
     ...composersReducer,
     ...contactsReducer,
     ...conversationsReducer,

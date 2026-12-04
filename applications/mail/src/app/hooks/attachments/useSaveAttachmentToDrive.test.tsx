@@ -12,6 +12,8 @@ import type { PreparedDriveFile } from '../../helpers/attachment/prepareForDrive
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
 import { SaveToDriveError, saveToDrive } from '../../helpers/attachment/saveToDrive';
 import { mailTestRender } from '../../helpers/tests/render';
+import type { AttachmentDriveSavesState } from '../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
+import type { MailStore } from '../../store/store';
 import { useDownload } from './useDownload';
 import { useDriveRoomCheck } from './useDriveRoomCheck';
 import { useSaveAttachmentToDrive } from './useSaveAttachmentToDrive';
@@ -72,14 +74,20 @@ describe('useSaveAttachmentToDrive', () => {
         isDriveAvailable = true,
         fits = true,
         prepared = { status: 'ready', file },
-    }: { isDriveAvailable?: boolean; fits?: boolean; prepared?: PreparedDriveFile } = {}) => {
+        saves = {},
+    }: {
+        isDriveAvailable?: boolean;
+        fits?: boolean;
+        prepared?: PreparedDriveFile;
+        saves?: AttachmentDriveSavesState;
+    } = {}) => {
         vi.mocked(useMailDrive).mockReturnValue({ drive: isDriveAvailable ? drive : null, isDriveAvailable });
         vi.mocked(useDriveRoomCheck).mockReturnValue({ checkDriveRoom, showDriveFullError });
         vi.mocked(useDownload).mockReturnValue({ prepareForDrive } as unknown as ReturnType<typeof useDownload>);
         mockUseNotifications({ createNotification });
         checkDriveRoom.mockReturnValue(fits);
         prepareForDrive.mockResolvedValue(prepared);
-        return mailTestRender(<Harness />);
+        return mailTestRender(<Harness />, { preloadedState: { attachmentDriveSaves: saves } });
     };
 
     beforeEach(() => {
@@ -101,7 +109,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         expect(checkDriveRoom).toHaveBeenCalledWith(attachment.Size);
         expect(prepareForDrive).toHaveBeenCalledWith(message, attachment);
-        expect(saveToDrive).toHaveBeenCalledWith(drive, file);
+        expect(saveToDrive).toHaveBeenCalledWith(drive, file, expect.any(Function));
         expect(createNotification).toHaveBeenCalledTimes(1);
         expect(createNotification).toHaveBeenCalledWith({
             text: '"invoice (1).pdf" saved to Proton Drive',
@@ -130,15 +138,15 @@ describe('useSaveAttachmentToDrive', () => {
         expect(traceInitiativeError).not.toHaveBeenCalled();
     });
 
-    it('saves an unverified attachment only after Save', async () => {
+    it('saves an attachment with an invalid signature only after Save', async () => {
         vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
-        await setup({ prepared: { status: 'senderNotVerified', file } });
+        await setup({ prepared: { status: 'signatureInvalid', file } });
 
         const saving = onSaveToDrive!(attachment);
         fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
         await saving;
 
-        expect(saveToDrive).toHaveBeenCalledWith(drive, file);
+        expect(saveToDrive).toHaveBeenCalledWith(drive, file, expect.any(Function));
         expect(createNotification).toHaveBeenCalledWith({
             text: '"invoice.pdf" saved to Proton Drive',
             type: 'success',
@@ -146,7 +154,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('after Cancel, uploads nothing, shows nothing, reports nothing and settles', async () => {
-        await setup({ prepared: { status: 'senderNotVerified', file } });
+        await setup({ prepared: { status: 'signatureInvalid', file } });
 
         const saving = onSaveToDrive!(attachment);
         fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
@@ -234,6 +242,240 @@ describe('useSaveAttachmentToDrive', () => {
         expect(createNotification).toHaveBeenCalledWith({
             text: '"invoice.pdf" saved to Proton Drive',
             type: 'success',
+        });
+    });
+
+    describe('save state', () => {
+        const largeFile: DriveFile = { ...file, size: 1000 };
+        const savedFile = { nodeUid: 'volume~file', name: 'invoice.pdf' };
+
+        const saveState = (store: MailStore) => {
+            return store.getState().attachmentDriveSaves[attachment.ID!];
+        };
+
+        // The upload waits until resolved; `report` hands Drive's bytes sent to the save's progress callback
+        const mockUpload = () => {
+            const upload = createDeferred<{ nodeUid: string; name: string }>();
+            let onProgress: ((uploadedBytes: number) => void) | undefined;
+            vi.mocked(saveToDrive).mockImplementation((_client, _file, progress) => {
+                onProgress = progress;
+                return upload.promise;
+            });
+            return { upload, report: (uploadedBytes: number) => onProgress!(uploadedBytes) };
+        };
+
+        const startUpload = async (saves?: AttachmentDriveSavesState) => {
+            const uploading = mockUpload();
+            const view = await setup({ prepared: { status: 'ready', file: largeFile }, saves });
+            const saving = onSaveToDrive!(attachment);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
+            return { ...uploading, ...view, saving };
+        };
+
+        it('is saving with no percentage from the click until the upload reports', async () => {
+            mockUpload();
+            const { store } = await setup({ prepared: { status: 'ready', file: largeFile } });
+
+            void onSaveToDrive!(attachment);
+            expect(saveState(store)).toEqual({ status: 'saving' });
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
+            expect(saveState(store)).toEqual({ status: 'saving' });
+        });
+
+        it("turns the bytes sent into a whole percentage of the file's size, held at 99 until saved", async () => {
+            const { store, report } = await startUpload();
+
+            report(255);
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 25 });
+
+            report(1000);
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 99 });
+
+            report(1300);
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 99 });
+        });
+
+        it('follows a report that goes down', async () => {
+            const { store, report } = await startUpload();
+
+            report(500);
+            report(300);
+
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 30 });
+        });
+
+        it('changes the store only when the whole percentage changes', async () => {
+            const { store, report } = await startUpload();
+            report(250);
+            const listener = vi.fn();
+            store.subscribe(listener);
+
+            report(259);
+            expect(listener).not.toHaveBeenCalled();
+
+            report(260);
+            expect(listener).toHaveBeenCalledTimes(1);
+        });
+
+        it('stays busy with no percentage for an empty file until Drive confirms', async () => {
+            const { report } = mockUpload();
+            const { store } = await setup({ prepared: { status: 'ready', file: { ...file, size: 0 } } });
+            void onSaveToDrive!(attachment);
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
+            const listener = vi.fn();
+            store.subscribe(listener);
+
+            report(0);
+            report(16);
+
+            expect(listener).not.toHaveBeenCalled();
+            expect(saveState(store)).toEqual({ status: 'saving' });
+        });
+
+        it('is saved once Drive confirms, even with no report in between, as for a small file', async () => {
+            const { store, upload, saving } = await startUpload();
+
+            upload.resolve(savedFile);
+            await saving;
+
+            expect(saveState(store)).toEqual({ status: 'saved' });
+        });
+
+        it('a second click while saving starts nothing and leaves the running save as it is, also from the email opened again', async () => {
+            const { store, report, unmount, rerender } = await startUpload();
+            report(400);
+
+            await onSaveToDrive!(attachment);
+            unmount();
+            await rerender(<Harness />);
+            await onSaveToDrive!(attachment);
+
+            expect(checkDriveRoom).toHaveBeenCalledTimes(1);
+            expect(saveToDrive).toHaveBeenCalledTimes(1);
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 40 });
+        });
+
+        it('two quick clicks start one save', async () => {
+            mockUpload();
+            await setup();
+
+            void onSaveToDrive!(attachment);
+            void onSaveToDrive!(attachment);
+
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
+            expect(checkDriveRoom).toHaveBeenCalledTimes(1);
+            expect(prepareForDrive).toHaveBeenCalledTimes(1);
+        });
+
+        it.each<[string, AttachmentDriveSavesState]>([
+            ['failed', { attachment: { status: 'failed' } }],
+            ['saved', { attachment: { status: 'saved' } }],
+        ])("leaves no save state when the attachment doesn't fit, also after an earlier %s save", async (_, saves) => {
+            const { store } = await setup({ fits: false, saves });
+
+            await onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toBeUndefined();
+        });
+
+        it("leaves no save state when the attachment can't be decrypted", async () => {
+            const { store } = await setup({ prepared: { status: 'cannotSave' } });
+
+            await onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toBeUndefined();
+        });
+
+        it('leaves no save state after Cancel on the signature warning', async () => {
+            const { store } = await setup({ prepared: { status: 'signatureInvalid', file } });
+
+            const saving = onSaveToDrive!(attachment);
+            fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+            await saving;
+
+            expect(saveState(store)).toBeUndefined();
+        });
+
+        it('leaves no save state when the email closes while the signature warning is open', async () => {
+            const { store, unmount } = await setup({ prepared: { status: 'signatureInvalid', file } });
+
+            void onSaveToDrive!(attachment);
+            await screen.findByRole('button', { name: 'Cancel' });
+            unmount();
+
+            expect(saveState(store)).toBeUndefined();
+            expect(saveToDrive).not.toHaveBeenCalled();
+        });
+
+        it('leaves no save state and uploads nothing when the email closes before the signature warning opens', async () => {
+            const preparing = createDeferred<PreparedDriveFile>();
+            const { store, unmount } = await setup();
+            prepareForDrive.mockReturnValue(preparing.promise);
+
+            const saving = onSaveToDrive!(attachment);
+            unmount();
+            preparing.resolve({ status: 'signatureInvalid', file });
+            await saving;
+
+            expect(saveState(store)).toBeUndefined();
+            expect(saveToDrive).not.toHaveBeenCalled();
+        });
+
+        it('leaves no save state when Drive is out of storage during the upload, and still shows the storage prompt', async () => {
+            vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('storageFull', new Error('full')));
+            const { store } = await setup();
+
+            await onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toBeUndefined();
+            expect(showDriveFullError).toHaveBeenCalledTimes(1);
+        });
+
+        it.each([
+            ["with Drive's explanation", new ProtonDriveError('invoice.pdf could not be saved')],
+            ["without Drive's explanation", new TypeError('Failed to fetch')],
+        ])('is failed when the upload fails for another reason, %s', async (_, cause) => {
+            vi.mocked(saveToDrive).mockRejectedValue(new SaveToDriveError('other', cause));
+            const { store } = await setup();
+
+            await onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toEqual({ status: 'failed' });
+        });
+
+        it.each([
+            ["Mail's request for the attachment fails", Object.assign(new Error('Server error'), { status: 500 })],
+            ['preparing fails unexpectedly', new Error('Unexpected')],
+        ])('is failed when %s', async (_, error) => {
+            const { store } = await setup();
+            prepareForDrive.mockRejectedValue(error);
+
+            await onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toEqual({ status: 'failed' });
+        });
+
+        it('after failing, a new save starts busy again', async () => {
+            mockUpload();
+            const { store } = await setup({ saves: { attachment: { status: 'failed' } } });
+
+            void onSaveToDrive!(attachment);
+
+            expect(saveState(store)).toEqual({ status: 'saving' });
+            await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
+        });
+
+        it('keeps updating after the email closes mid-upload', async () => {
+            const { store, report, upload, unmount, saving } = await startUpload();
+
+            unmount();
+            report(500);
+            expect(saveState(store)).toEqual({ status: 'saving', percentage: 50 });
+
+            upload.resolve(savedFile);
+            await saving;
+            expect(saveState(store)).toEqual({ status: 'saved' });
         });
     });
 });

@@ -4,7 +4,7 @@ import { DRIVE_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import { useAttachmentDriveSaveAnnouncements } from '../../../../hooks/attachments/useAttachmentDriveSaveAnnouncements';
-import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
+import { useSavingAttachmentIDs } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 
 const getSavingLine = (count: number) => {
     if (count === 1) {
@@ -25,12 +25,8 @@ interface Props {
 
 /** The line under the attachments while any of them saves to Drive, and the screen reader announcement when one starts. */
 const AttachmentListDriveSaveStatus = ({ attachments }: Props) => {
-    const { states } = useAttachmentDriveSaveStates();
+    const savingCount = useSavingAttachmentIDs(attachments).length;
     const announcement = useAttachmentDriveSaveAnnouncements(attachments);
-
-    const savingCount = attachments.filter((attachment) => {
-        return states[attachment.ID || '']?.status === 'saving';
-    }).length;
 
     return (
         <>

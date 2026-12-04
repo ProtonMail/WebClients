@@ -1,19 +1,16 @@
-import { fireEvent, within } from '@testing-library/react';
+import { act, fireEvent, within } from '@testing-library/react';
 
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
-import type { SimpleMap } from '@proton/shared/lib/interfaces/utils';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
 import { clearAll } from '../../../../helpers/tests/helper';
 import { createEmbeddedImage, createMessageImages } from '../../../../helpers/tests/message';
 import { mailTestRender } from '../../../../helpers/tests/render';
-import type { AttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
-import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
+import type { AttachmentDriveSavesState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
+import { attachmentDriveSavesActions } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import AttachmentList from './AttachmentList';
-
-vi.mock('../../../../hooks/attachments/useAttachmentDriveSaveStates');
 
 const localID = 'localID';
 const cid = 'cid';
@@ -36,10 +33,6 @@ const props = {
 };
 
 describe('AttachmentsList', () => {
-    beforeEach(() => {
-        vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({ states: {}, retry: vi.fn() });
-    });
-
     afterEach(() => {
         clearAll();
         vi.restoreAllMocks();
@@ -132,20 +125,20 @@ describe('AttachmentsList', () => {
                 "Encrypting and saving 2 files to Drive. They'll continue even if you leave this email.";
             const statusTestId = 'attachment-list:drive-save-status';
 
-            const list = (driveSaveStates: SimpleMap<AttachmentDriveSaveState>) => {
-                vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({ states: driveSaveStates, retry: vi.fn() });
+            const list = (
+                <AttachmentList
+                    {...props}
+                    message={{ ...props.message, messageImages: createMessageImages([]) }}
+                    attachments={[archive, photo]}
+                    primaryAction={AttachmentAction.Preview}
+                    secondaryAction={AttachmentAction.Download}
+                    collapsable={false}
+                    onSaveToDrive={() => Promise.resolve()}
+                />
+            );
 
-                return (
-                    <AttachmentList
-                        {...props}
-                        message={{ ...props.message, messageImages: createMessageImages([]) }}
-                        attachments={[archive, photo]}
-                        primaryAction={AttachmentAction.Preview}
-                        secondaryAction={AttachmentAction.Download}
-                        collapsable={false}
-                        onSaveToDrive={() => Promise.resolve()}
-                    />
-                );
+            const renderList = (driveSaveStates: AttachmentDriveSavesState) => {
+                return mailTestRender(list, { preloadedState: { attachmentDriveSaves: driveSaveStates } });
             };
 
             beforeEach(() => {
@@ -153,36 +146,33 @@ describe('AttachmentsList', () => {
             });
 
             it("with one attachment saving, the line reads the one-file sentence, ignoring saved and failed attachments and other emails' saves", async () => {
-                const { getByText } = await mailTestRender(
-                    list({
-                        ID3: { status: 'saving', percentage: 25 },
-                        ID4: { status: 'failed' },
-                        otherEmailAttachment: { status: 'saving' },
-                    })
-                );
+                const { getByText } = await renderList({
+                    ID3: { status: 'saving', percentage: 25 },
+                    ID4: { status: 'failed' },
+                    otherEmailAttachment: { status: 'saving' },
+                });
 
                 getByText(oneFileLine);
             });
 
             it('with two attachments saving, the line reads the several-files sentence with 2', async () => {
-                const { getByText } = await mailTestRender(
-                    list({ ID3: { status: 'saving' }, ID4: { status: 'saving', percentage: 10 } })
-                );
+                const { getByText } = await renderList({
+                    ID3: { status: 'saving' },
+                    ID4: { status: 'saving', percentage: 10 },
+                });
 
                 getByText(twoFilesLine);
             });
 
             it("with nothing saving, there's no line", async () => {
-                const { queryByText } = await mailTestRender(list({ ID3: { status: 'saved' } }));
+                const { queryByText } = await renderList({ ID3: { status: 'saved' } });
 
                 expect(queryByText(/Encrypting and saving/)).toBe(null);
             });
 
             it('with the flag off, no row, no line and no status show', async () => {
                 mockUseFlag(false);
-                const { queryByTestId, queryByText } = await mailTestRender(
-                    list({ ID3: { status: 'saving', percentage: 25 } })
-                );
+                const { queryByTestId, queryByText } = await renderList({ ID3: { status: 'saving', percentage: 25 } });
 
                 expect(queryByTestId('attachment-drive-save-row')).toBe(null);
                 expect(queryByText(oneFileLine)).toBe(null);
@@ -190,11 +180,6 @@ describe('AttachmentsList', () => {
             });
 
             it('without a save handler, as in the composer, no row, no line and no status show', async () => {
-                vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({
-                    states: { ID3: { status: 'saving', percentage: 25 } },
-                    retry: vi.fn(),
-                });
-
                 const { queryByTestId, queryByText } = await mailTestRender(
                     <AttachmentList
                         {...props}
@@ -203,7 +188,8 @@ describe('AttachmentsList', () => {
                         primaryAction={AttachmentAction.Preview}
                         secondaryAction={AttachmentAction.Download}
                         collapsable={false}
-                    />
+                    />,
+                    { preloadedState: { attachmentDriveSaves: { ID3: { status: 'saving', percentage: 25 } } } }
                 );
 
                 expect(queryByTestId('attachment-drive-save-row')).toBe(null);
@@ -212,52 +198,67 @@ describe('AttachmentsList', () => {
             });
 
             it('the status is present and empty before anything saves', async () => {
-                const { getByTestId } = await mailTestRender(list({}));
+                const { getByTestId } = await renderList({});
 
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
             });
 
             it('when an attachment starts saving, the status reads Uploading <name> to Drive', async () => {
-                const { getByTestId, rerender } = await mailTestRender(list({}));
+                const { getByTestId, store } = await renderList({});
 
-                await rerender(list({ ID3: { status: 'saving' } }));
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                });
 
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
             });
 
             it('after the save ends, the status is empty, and when the same file starts saving again it reads Uploading <name> to Drive again', async () => {
-                const { getByTestId, rerender } = await mailTestRender(list({}));
-                await rerender(list({ ID3: { status: 'saving' } }));
+                const { getByTestId, store } = await renderList({});
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                });
 
-                await rerender(list({ ID3: { status: 'saved' } }));
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.saved('ID3'));
+                });
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
 
-                await rerender(list({ ID3: { status: 'saving' } }));
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                });
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
             });
 
             it("an attachment already saving on the first render isn't announced", async () => {
-                const { getByTestId } = await mailTestRender(list({ ID3: { status: 'saving', percentage: 40 } }));
+                const { getByTestId } = await renderList({ ID3: { status: 'saving', percentage: 40 } });
 
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
             });
 
             it("a new percentage doesn't change the status", async () => {
-                const { getByTestId, rerender } = await mailTestRender(list({}));
-                await rerender(list({ ID4: { status: 'saving' } }));
-                await rerender(list({ ID3: { status: 'saving' }, ID4: { status: 'saving' } }));
+                const { getByTestId, store } = await renderList({});
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.start('ID4'));
+                });
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.start('ID3'));
+                });
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
 
                 // photo.png comes after archive.zip in the list, so announcing every saving file would end on photo.png
-                await rerender(list({ ID3: { status: 'saving' }, ID4: { status: 'saving', percentage: 30 } }));
+                act(() => {
+                    store.dispatch(attachmentDriveSavesActions.progress({ attachmentID: 'ID4', percentage: 30 }));
+                });
 
                 expect(getByTestId(statusTestId)).toHaveTextContent('Uploading archive.zip to Drive');
             });
 
             it('with the flag on, each attachment shows its own save row', async () => {
-                const { getAllByTestId } = await mailTestRender(
-                    list({ ID3: { status: 'saving', percentage: 25 }, ID4: { status: 'saved' } })
-                );
+                const { getAllByTestId } = await renderList({
+                    ID3: { status: 'saving', percentage: 25 },
+                    ID4: { status: 'saved' },
+                });
 
                 const [archiveItem, photoItem] = getAllByTestId('attachment-item');
                 within(archiveItem).getByText('25%');

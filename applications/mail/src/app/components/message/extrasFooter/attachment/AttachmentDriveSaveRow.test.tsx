@@ -6,23 +6,22 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import { clearAll } from '../../../../helpers/tests/helper';
 import { mailTestRender } from '../../../../helpers/tests/render';
-import type { AttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
-import { useAttachmentDriveSaveStates } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
+import type { AttachmentDriveSaveState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import AttachmentDriveSaveRow, { getShownPercentage } from './AttachmentDriveSaveRow';
 
 vi.mock('@proton/components/components/link/useAppLink');
-vi.mock('../../../../hooks/attachments/useAttachmentDriveSaveStates');
 
 const archive = { ID: 'ID3', Name: 'archive.zip' } as Attachment;
 
 const renderRow = async (state?: AttachmentDriveSaveState) => {
-    const retry = vi.fn();
+    const onRetry = vi.fn();
     const appLink = vi.fn();
-    vi.mocked(useAttachmentDriveSaveStates).mockReturnValue({ states: state ? { ID3: state } : {}, retry });
     vi.mocked(useAppLink).mockReturnValue(appLink);
 
-    const view = await mailTestRender(<AttachmentDriveSaveRow attachment={archive} />);
-    return { ...view, retry, appLink };
+    const view = await mailTestRender(<AttachmentDriveSaveRow attachment={archive} onRetry={onRetry} />, {
+        preloadedState: { attachmentDriveSaves: state ? { ID3: state } : {} },
+    });
+    return { ...view, onRetry, appLink };
 };
 
 describe('AttachmentDriveSaveRow', () => {
@@ -76,12 +75,12 @@ describe('AttachmentDriveSaveRow', () => {
         expect(appLink).toHaveBeenCalledWith('/', APPS.PROTONDRIVE, true);
     });
 
-    it("the couldn't-save row shows Couldn't save, and Try again retries the attachment", async () => {
-        const { getByRole, getByText, retry } = await renderRow({ status: 'failed' });
+    it("the couldn't-save row shows Couldn't save, and Try again calls onRetry", async () => {
+        const { getByRole, getByText, onRetry } = await renderRow({ status: 'failed' });
 
         getByText("Couldn't save");
         fireEvent.click(getByRole('button', { name: 'Try again' }));
 
-        expect(retry).toHaveBeenCalledWith(archive);
+        expect(onRetry).toHaveBeenCalledTimes(1);
     });
 });

@@ -26,6 +26,7 @@ import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 import { MAIL_VERIFICATION_STATUS } from '@proton/shared/lib/mail/constants';
 import clsx from '@proton/utils/clsx';
 
+import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
 
 const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
@@ -47,7 +48,7 @@ const actionIcons = {
     [AttachmentAction.Remove]: IcCross,
 };
 
-/** Keeps the download and save loaders visible long enough to be noticed, even when the file is already in memory. */
+/** Keeps the download loader visible long enough to be noticed, even when the file is already in memory. */
 const MIN_LOADER_DURATION = 400;
 
 const getSenderVerificationString = (verificationStatus?: MAIL_VERIFICATION_STATUS) => {
@@ -86,7 +87,10 @@ const AttachmentItem = ({
     onSaveToDrive,
 }: Props) => {
     const [loading, withLoading] = useLoading();
-    const [saving, withSaving] = useLoading();
+    const canSaveToDrive = !!attachment && !!onSaveToDrive;
+    const driveSave = useAttachmentDriveSaveState(attachment?.ID);
+    // Gated: a forward draft in the composer reuses the original attachments' IDs
+    const saving = canSaveToDrive && driveSave?.status === 'saving';
     const busy = loading || saving;
     // Synchronous lock: every control on the chip (icon, name, secondary and Save to Drive buttons) can trigger an action,
     // and on files that cannot be previewed both primary and secondary actions download.
@@ -141,6 +145,10 @@ const AttachmentItem = ({
     };
 
     const handleAction = (primary: boolean) => () => {
+        // The name button is only aria-disabled, so it still gets clicks while saving
+        if (saving) {
+            return;
+        }
         const actionHandler = primary ? onPrimary : onSecondary;
         const isDownload = (primary ? primaryAction : secondaryAction) === AttachmentAction.Download;
 
@@ -160,16 +168,15 @@ const AttachmentItem = ({
     };
 
     const handleSaveToDrive = () => {
-        if (!attachment || !onSaveToDrive) {
+        if (!attachment || !onSaveToDrive || actionInProgressRef.current) {
             return;
         }
 
-        runActionWithLock(() => onSaveToDrive(attachment), withSaving, true);
+        // The save's own state, kept app-wide, locks it against a second save
+        void onSaveToDrive(attachment);
     };
 
     const AttachmentIcon = getFileIcon(attachment?.MIMEType || 'unknown');
-
-    const canSaveToDrive = !!attachment && !!onSaveToDrive;
 
     const secondaryActionSize = (
         <span
@@ -300,7 +307,7 @@ const AttachmentItem = ({
                     </button>
                 )}
             </div>
-            {canSaveToDrive && <AttachmentDriveSaveRow attachment={attachment} />}
+            {canSaveToDrive && <AttachmentDriveSaveRow attachment={attachment} onRetry={handleSaveToDrive} />}
         </div>
     );
 };

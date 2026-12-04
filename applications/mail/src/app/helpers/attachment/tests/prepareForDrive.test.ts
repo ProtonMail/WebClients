@@ -30,16 +30,16 @@ describe('getDriveFileFromDownload', () => {
         });
     });
 
-    it('a failed sender check comes back as sender not verified with the same contents', () => {
+    it('a failed signature check comes back as signature invalid with the same contents', () => {
         const download = getDownload({ verificationStatus: MAIL_VERIFICATION_STATUS.SIGNED_AND_INVALID });
 
         expect(getDriveFileFromDownload(download)).toEqual({
-            status: 'senderNotVerified',
+            status: 'signatureInvalid',
             file: { data, name: 'invoice.pdf', mediaType: 'application/pdf', size: 5 },
         });
     });
 
-    it("an attachment that couldn't be decrypted can't be saved and carries no contents, even if its sender check also failed", () => {
+    it("an attachment that couldn't be decrypted can't be saved and carries no contents, even if its signature check also failed", () => {
         const download = getDownload({
             attachment: { ID: '1', Name: 'invoice.pdf.pgp', MIMEType: 'application/pgp-encrypted' },
             isError: true,
