@@ -52,6 +52,12 @@ const mockServer = (serverId: string, span: GatewayTimelineSpan): GatewayServerT
     };
 };
 
+/**
+ * How many users each gateway has connected, keyed by its servers: the 1st gateway asked about has 0,
+ * the 2nd 1, and so on. Cards ask as they come into view, so scrolling down follows the list.
+ */
+const connectedUsersByGateway = new Map<string, number>();
+
 export const mockGatewayTimelines = (
     serverIds: readonly string[],
     { Start, End }: GatewayTimelineRange
@@ -78,6 +84,10 @@ export const mockGatewayTimelines = (
         Servers[2] = { ...emptyServer, DataSince: null, Peak: null, Points: [] };
     }
 
+    const gatewayKey = serverIds.join();
+    const connectedUsers = connectedUsersByGateway.get(gatewayKey) ?? connectedUsersByGateway.size;
+    connectedUsersByGateway.set(gatewayKey, connectedUsers);
+
     const timelines: GatewayTimelines = {
         Load: { GatewayID: '', Window: span, CapacityThreshold: null, ServersTotal: Servers.length, Servers },
         ConnectedUsers: {
@@ -85,8 +95,13 @@ export const mockGatewayTimelines = (
             Window: span,
             CapacityThreshold: null,
             MonitoringOn: true,
-            ServersTotal: 0,
-            Servers: [],
+            ServersTotal: Servers.length,
+            // The 1st server reports every user, so the gateway adds up to exactly `connectedUsers`
+            Servers: Servers.slice(0, 1).map((server) => ({
+                ...server,
+                Peak: connectedUsers,
+                Points: server.Points.map(() => ({ Average: connectedUsers, Peak: connectedUsers })),
+            })),
         },
     };
 
