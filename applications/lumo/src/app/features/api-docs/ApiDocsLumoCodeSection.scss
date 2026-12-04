@@ -85,10 +85,6 @@
 		}
 	}
 
-	&__session {
-		min-block-size: #{rem(150)};
-	}
-
 	&__accent {
 		color: var(--lumo-code-accent);
 	}
@@ -108,6 +104,13 @@
 	&__step,
 	&__reply {
 		animation: api-docs-lumo-code-in 200ms ease-out;
+	}
+
+	// Declared after the step rule so `animation: none` wins; the fade-in then starts on reveal.
+	// Unrevealed lines keep their space so the terminal does not grow during the replay.
+	&__pending {
+		visibility: hidden;
+		animation: none;
 	}
 
 	&__target {

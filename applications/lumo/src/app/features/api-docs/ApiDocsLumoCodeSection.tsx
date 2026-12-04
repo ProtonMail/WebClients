@@ -1,16 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
-import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { Href } from '@proton/atoms/Href/Href';
 import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import lumoCat8Bit from '@proton/styles/assets/img/lumo/lumo-cat-8bit.svg';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
-import { ApiBaseUrlBar } from './ApiBaseUrlBar';
 import { ApiDocsSectionHeader } from './ApiDocsElements';
-import { LUMO_CODE_INSTALL_COMMAND, LUMO_CODE_WEBSITE_URL } from './lumoApiDocs.config';
+import { LumoCodeInstallBar } from './LumoCodeInstallBar';
 
 import './ApiDocsLumoCodeSection.scss';
 
@@ -132,11 +130,17 @@ const LumoCodeTerminal = () => {
                         <span className="api-docs-lumo-code__accent">▌</span> <b>{typed}</b>
                         {isTyping && <span className="api-docs-lumo-code__cursor" aria-hidden="true" />}
                     </p>
-                    {stepsShown > 0 && <br />}
-                    {SESSION_STEPS.slice(0, stepsShown).map((step, index) => {
+                    <br />
+                    {SESSION_STEPS.map((step, index) => {
                         const isRunning = !isDone && index === stepsShown - 1;
                         return (
-                            <p key={step.tool} className="api-docs-lumo-code__step m-0">
+                            <p
+                                key={step.tool}
+                                className={clsx(
+                                    'api-docs-lumo-code__step m-0',
+                                    index >= stepsShown && 'api-docs-lumo-code__pending'
+                                )}
+                            >
                                 <span className={isRunning ? 'api-docs-lumo-code__spinner' : 'api-docs-lumo-code__ok'}>
                                     {isRunning ? '◌' : '✓'}
                                 </span>{' '}
@@ -145,12 +149,15 @@ const LumoCodeTerminal = () => {
                             </p>
                         );
                     })}
-                    {isDone && (
-                        <p className="api-docs-lumo-code__reply mt-3 mb-0">
-                            Fixed: <span className="api-docs-lumo-code__icode">add</span> subtracted its arguments
-                            instead of adding them. The test passes now.
-                        </p>
-                    )}
+                    <p
+                        className={clsx(
+                            'mt-3 mb-0',
+                            isDone ? 'api-docs-lumo-code__reply' : 'api-docs-lumo-code__pending'
+                        )}
+                    >
+                        Fixed: <span className="api-docs-lumo-code__icode">add</span> subtracted its arguments instead
+                        of adding them. The test passes now.
+                    </p>
                 </div>
             </div>
 
@@ -190,60 +197,50 @@ export const ApiDocsLumoCodeSection = () => (
             description={c('collider_2025: Info')
                 .t`Use the ${LUMO_SHORT_APP_NAME} API from your terminal with ${LUMO_CODE_NAME}, ${BRAND_NAME}'s coding agent.`}
         />
-        <article className="flex flex-column flex-nowrap gap-4 p-6 border lumo-border radius-16 lumo-bg-panel-elevated">
-            <header className="flex flex-nowrap items-center gap-3">
-                <span className="api-docs-lumo-code__icon flex shrink-0 items-center justify-center radius-8 lumo-color-glyph lumo-bg-control-fill-mid">
-                    <LumoIcon name="SquareTerminal" size={20} strokeWidth={1.4} aria-hidden />
-                </span>
-                <div className="flex flex-column flex-nowrap min-w-0">
-                    <h3 className="m-0 lumo-title-medium lumo-color-glyph">{LUMO_CODE_NAME}</h3>
-                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                        {c('collider_2025: Info')
-                            .t`A coding agent for your terminal, by ${BRAND_NAME} ${LUMO_SHORT_APP_NAME}`}
-                    </p>
-                </div>
-            </header>
-            <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
-                {c('collider_2025: Info')
-                    .t`${LUMO_CODE_NAME} reads your project, makes changes, runs commands and tests, and explains what it did. It asks before it acts, and your prompts are encrypted to ${LUMO_SHORT_APP_NAME}. Sign in with a plan that includes the ${LUMO_SHORT_APP_NAME} API.`}
-            </p>
+        <article className="flex flex-column flex-nowrap gap-6 p-6 border lumo-border radius-16 lumo-bg-panel-elevated">
+            <div className="flex flex-column flex-nowrap gap-4">
+                <header className="flex flex-nowrap items-center gap-3">
+                    <span className="api-docs-lumo-code__icon flex shrink-0 items-center justify-center radius-8 lumo-color-glyph lumo-bg-control-fill-mid">
+                        <LumoIcon name="SquareTerminal" size={20} strokeWidth={1.4} aria-hidden />
+                    </span>
+                    <div className="flex flex-column flex-nowrap min-w-0">
+                        <h3 className="m-0 lumo-title-medium lumo-color-glyph">{LUMO_CODE_NAME}</h3>
+                        <p className="m-0 lumo-body-small lumo-color-glyph-mid">
+                            {c('collider_2025: Info')
+                                .t`A coding agent for your terminal, by ${BRAND_NAME} ${LUMO_SHORT_APP_NAME}`}
+                        </p>
+                    </div>
+                </header>
+                <p className="m-0 lumo-body-medium lumo-color-glyph-mid">
+                    {c('collider_2025: Info')
+                        .t`${LUMO_CODE_NAME} reads your project, makes changes, runs commands and tests, and explains what it did. It asks before it acts, and your prompts are encrypted to ${LUMO_SHORT_APP_NAME}. Sign in with a plan that includes the ${LUMO_SHORT_APP_NAME} API.`}
+                </p>
+            </div>
 
             <LumoCodeTerminal />
 
-            <div className="api-docs-card-row api-docs-card-row--steps">
-                <InstallStep
-                    step={1}
-                    title={c('collider_2025: Title').t`Install`}
-                    body={c('collider_2025: Info').t`macOS, Linux or Windows.`}
-                />
-                <InstallStep
-                    step={2}
-                    title={c('collider_2025: Title').t`Sign in`}
-                    body={c('collider_2025: Info').t`With ${BRAND_NAME}, the first time you run ${LUMO_CODE_COMMAND}.`}
-                />
-                <InstallStep
-                    step={3}
-                    title={c('collider_2025: Title').t`Ask in your project`}
-                    body={c('collider_2025: Info').t`Run ${LUMO_CODE_COMMAND} in a folder and ask in plain words.`}
-                />
+            <div className="flex flex-column flex-nowrap gap-5">
+                <div className="api-docs-card-row api-docs-card-row--steps">
+                    <InstallStep
+                        step={1}
+                        title={c('collider_2025: Title').t`Install`}
+                        body={c('collider_2025: Info').t`macOS, Linux or Windows.`}
+                    />
+                    <InstallStep
+                        step={2}
+                        title={c('collider_2025: Title').t`Sign in`}
+                        body={c('collider_2025: Info')
+                            .t`With ${BRAND_NAME}, the first time you run ${LUMO_CODE_COMMAND}.`}
+                    />
+                    <InstallStep
+                        step={3}
+                        title={c('collider_2025: Title').t`Ask in your project`}
+                        body={c('collider_2025: Info').t`Run ${LUMO_CODE_COMMAND} in a folder and ask in plain words.`}
+                    />
+                </div>
+
+                <LumoCodeInstallBar />
             </div>
-
-            <ApiBaseUrlBar
-                label={c('collider_2025: Label').t`macOS · Linux`}
-                url={LUMO_CODE_INSTALL_COMMAND}
-                fullWidth
-            />
-
-            <ButtonLike
-                as={Href}
-                href={LUMO_CODE_WEBSITE_URL}
-                shape="solid"
-                color="weak"
-                className="inline-flex items-center gap-2 self-start"
-            >
-                <LumoIcon name="ExternalLink" size={16} strokeWidth={1.4} aria-hidden />
-                {c('collider_2025: Action').t`Visit the ${LUMO_CODE_NAME} website`}
-            </ButtonLike>
         </article>
     </section>
 );

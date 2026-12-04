@@ -63,10 +63,11 @@ export interface LumoApiDocsSpec {
     authExamples: Record<CodeLang, string>;
 }
 
-/** Placeholder: replace with the public Lumo Code site before launch. */
-export const LUMO_CODE_WEBSITE_URL = 'https://proton.me/lumo/code/';
+const LUMO_CODE_DOWNLOAD_URL = 'https://lumo.protondownload.com/code/latest/';
 
-export const LUMO_CODE_INSTALL_COMMAND = `curl -fsSL ${LUMO_CODE_WEBSITE_URL}install.sh | sh`;
+export const LUMO_CODE_INSTALL_COMMAND_UNIX = `curl -fsSL ${LUMO_CODE_DOWNLOAD_URL}install.sh | sh`;
+
+export const LUMO_CODE_INSTALL_COMMAND_WINDOWS = `irm ${LUMO_CODE_DOWNLOAD_URL}install.ps1 | iex`;
 
 export const LUMO_API_DOCS_SPEC: LumoApiDocsSpec = {
     apiBaseUrl: 'https://lumo-api.proton.me/v1',
