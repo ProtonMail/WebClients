@@ -1,17 +1,24 @@
-import type { Variant } from '../../../api/onboardingSurvey';
+import type { OnboardingSurveyAnswers, Variant } from '../../../api/onboardingSurvey';
 import { validateSurveyAnswers } from './validateSurveyAnswers';
 
-const variants: Variant[] = ['T1', 'T2', 'T3', 'T4'];
+const full: OnboardingSurveyAnswers = {
+    HeardFrom: 'ai_tools',
+    PlannedUse: 'main_email',
+    JoinReasons: ['private_secure'],
+    PreviousProviders: ['gmail'],
+};
 
 describe('validateSurveyAnswers', () => {
-    it.each(variants)('returns the payload with the %s variant when the answers are complete', (variant) => {
-        const answers = {
-            JoinReasons: ['private_secure' as const],
-            PreviousProviders: ['gmail' as const],
-            HeardFrom: 'ai_tools' as const,
-        };
-
-        expect(validateSurveyAnswers(variant, answers)).toEqual({ ...answers, Variant: variant });
+    it.each<[Variant, OnboardingSurveyAnswers]>([
+        ['T1', full],
+        ['T2', { HeardFrom: 'ai_tools', PlannedUse: 'main_email' }],
+        ['T3', { HeardFrom: 'ai_tools', JoinReasons: ['private_secure'] }],
+        ['T4', { HeardFrom: 'ai_tools', PreviousProviders: ['gmail'] }],
+    ])('accepts the complete answers of %s', (variant, answers) => {
+        expect(validateSurveyAnswers(variant, answers)).toEqual({
+            ...answers,
+            Variant: variant,
+        });
     });
 
     it('is invalid without answers', () => {
@@ -19,13 +26,46 @@ describe('validateSurveyAnswers', () => {
         expect(validateSurveyAnswers('T1', {})).toBeUndefined();
     });
 
-    it('is invalid without a join reason', () => {
-        expect(validateSurveyAnswers('T1', { PreviousProviders: ['gmail'] })).toBeUndefined();
-        expect(validateSurveyAnswers('T1', { JoinReasons: [], PreviousProviders: ['gmail'] })).toBeUndefined();
+    it.each<Variant>(['T1', 'T2', 'T3', 'T4'])('requires Q1 for %s', (variant) => {
+        const { HeardFrom, ...rest } = full;
+        expect(validateSurveyAnswers(variant, rest)).toBeUndefined();
     });
 
-    it('is invalid without a previous provider', () => {
-        expect(validateSurveyAnswers('T1', { JoinReasons: ['other'] })).toBeUndefined();
-        expect(validateSurveyAnswers('T1', { JoinReasons: ['other'], PreviousProviders: [] })).toBeUndefined();
+    it.each<Variant>(['T1', 'T2'])('requires Q2 for %s', (variant) => {
+        const { PlannedUse, ...rest } = full;
+        expect(validateSurveyAnswers(variant, rest)).toBeUndefined();
+    });
+
+    it.each<Variant>(['T1', 'T3'])('requires Q3 for %s', (variant) => {
+        expect(validateSurveyAnswers(variant, { ...full, JoinReasons: [] })).toBeUndefined();
+        expect(validateSurveyAnswers(variant, { ...full, JoinReasons: undefined })).toBeUndefined();
+    });
+
+    it.each<Variant>(['T1', 'T4'])('requires Q4 for %s', (variant) => {
+        expect(validateSurveyAnswers(variant, { ...full, PreviousProviders: [] })).toBeUndefined();
+        expect(
+            validateSurveyAnswers(variant, {
+                ...full,
+                PreviousProviders: undefined,
+            })
+        ).toBeUndefined();
+    });
+
+    it('drops answers of questions the arm does not show', () => {
+        expect(validateSurveyAnswers('T2', full)).toEqual({
+            Variant: 'T2',
+            HeardFrom: 'ai_tools',
+            PlannedUse: 'main_email',
+        });
+        expect(validateSurveyAnswers('T3', full)).toEqual({
+            Variant: 'T3',
+            HeardFrom: 'ai_tools',
+            JoinReasons: ['private_secure'],
+        });
+        expect(validateSurveyAnswers('T4', full)).toEqual({
+            Variant: 'T4',
+            HeardFrom: 'ai_tools',
+            PreviousProviders: ['gmail'],
+        });
     });
 });

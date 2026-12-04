@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useFlagsStatus } from '@unleash/proxy-client-react';
 
@@ -7,12 +7,17 @@ import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import OnboardingModal from '@proton/components/containers/onboarding/OnboardingModal';
 import type { OnboardingStepComponent } from '@proton/components/containers/onboarding/interface';
 import useEventManager from '@proton/components/hooks/useEventManager';
+import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useMailDispatch } from '../../../store/hooks';
 import { useOnboardingTracking } from '../../../telemetry/onboardingEvents';
-import type { OnboardingStepEligibleCallback } from './interface';
+import { usePostSignupSurvey } from '../../postSignupSurvey/hooks/usePostSignupSurvey';
+import { getSurveyOnboardingSteps } from '../../postSignupSurvey/onboarding/PostSignupSurveyStep';
+import { getSurveyOnboardingPlan } from '../../postSignupSurvey/onboarding/getSurveyOnboardingPlan';
+import type { SurveyQuestion } from '../../postSignupSurvey/survey/questions';
+import type { OnboardingDoneResult, OnboardingStepEligibleCallback } from './interface';
 import { isRegularB2COnboarding } from './isRegularB2COnboarding';
 import ActivatePremiumFeaturesStep, {
     isActivatePremiumFeaturesStepEligible,
@@ -33,7 +38,7 @@ interface MailOnboardingProps {
     hideDiscoverApps?: boolean;
     showGenericSteps?: boolean;
     onClose?: () => void;
-    onDone?: () => void;
+    onDone?: (result?: OnboardingDoneResult) => void;
     onExit?: () => void;
     open?: boolean;
 }
@@ -121,6 +126,8 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
     const { call } = useEventManager();
     const { endReplay, welcomeFlags } = useWelcomeFlags();
     const variant = useVariant('OnboardingStepsExperiment');
+    const isSurveyEnabled = useFlag('PostSignupSurvey');
+    const survey = usePostSignupSurvey();
     const { flagsReady, flagsError } = useFlagsStatus();
     // The variant is only final once the flags are loaded, or failed to load (the user then stays on the control layout)
     const variantFinal = flagsReady || !!flagsError;
@@ -129,6 +136,10 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
     const [loading, setLoading] = useState(true);
     const [imgsToPreload, setImgsToPreload] = useState<string[]>([]);
     const [steps, setSteps] = useState<Set<StepId>>(new Set());
+    // Survey questions asked in place of the app download cards
+    // Same audience for every arm of the survey: the users who see the four regular cards, outside the steps experiment
+    const isSurveyAudienceRef = useRef(false);
+    const [surveyQuestions, setSurveyQuestions] = useState<SurveyQuestion[]>([]);
 
     const getStepComponent = (id: StepId) => {
         const step = steps.has(id);
@@ -136,8 +147,9 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
     };
 
     const handleDone = () => {
+        survey.submit();
         trackFlowFinished();
-        props.onDone?.();
+        props.onDone?.({ isSurveyAudience: isSurveyAudienceRef.current });
     };
 
     useEffect(() => {
@@ -169,12 +181,23 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
                 organization,
             });
 
-            if (isRegularB2C) {
-                const removedStep = getStepRemovedByVariant(variant.name);
-                if (removedStep) {
-                    stepsToDisplay.delete(removedStep);
-                }
+            const removedStep = isRegularB2C ? getStepRemovedByVariant(variant.name) : undefined;
+            if (removedStep) {
+                stepsToDisplay.delete(removedStep);
             }
+
+            const surveyPlan = getSurveyOnboardingPlan({
+                isRegularB2C,
+                isSurveyEnabled,
+                isInStepsExperiment: !!removedStep,
+                variant: survey.variant,
+            });
+            isSurveyAudienceRef.current = surveyPlan.isSurveyAudience;
+            if (surveyPlan.replacesAppCards) {
+                stepsToDisplay.delete('get-desktop-app');
+                stepsToDisplay.delete('get-mobile-app');
+            }
+            setSurveyQuestions(surveyPlan.questions);
 
             setImgsToPreload(Array.from(toPreload));
             setSteps(stepsToDisplay);
@@ -227,6 +250,7 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
                     getStepComponent('choose-view-layout'),
                     getStepComponent('get-desktop-app'),
                     getStepComponent('get-mobile-app'),
+                    ...getSurveyOnboardingSteps(surveyQuestions, survey),
                 ].filter(isTruthy)}
             </OnboardingModal>
             {imgsToPreload.map((imgUrl) => (

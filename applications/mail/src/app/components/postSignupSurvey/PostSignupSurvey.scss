@@ -1,7 +1,28 @@
 .post-signup-survey {
 	position: fixed;
-	inset-block-end: 1rem;
-	inset-inline-end: 4rem;
-	inline-size: 21.5rem;
 	z-index: 900;
+
+	// Teaser, in the corner so it never covers the Easy Switch buttons of the empty inbox
+	&--teaser {
+		inset-block-end: 1rem;
+		inset-inline-end: 4rem;
+		inline-size: 21.5rem;
+	}
+
+	// Questions, centered over the page
+	&--question {
+		inset: 0;
+		margin: auto;
+		inline-size: min(30rem, 100vw - 2rem);
+		block-size: fit-content;
+		max-block-size: calc(100vh - 2rem);
+		overflow-y: auto;
+	}
+}
+
+// Always visible: the next button must never be below the fold, in the onboarding as in the standalone survey
+.post-signup-survey-footer {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 1;
 }

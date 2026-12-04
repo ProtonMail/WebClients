@@ -53,6 +53,13 @@ describe('usePostSignupSurveyEligibility', () => {
         expect(setup({ enabled: false })).toBe(false);
     });
 
+    it.each<PostSignupSurveyExperimentVariant>(['Treatment2', 'Treatment3', 'Treatment4'])(
+        'is not eligible in %s, its questions are in the onboarding',
+        (variant) => {
+            expect(setup({ variant })).toBe(false);
+        }
+    );
+
     it('is not eligible in the Control group', () => {
         expect(setup({ variant: 'Control' })).toBe(false);
     });

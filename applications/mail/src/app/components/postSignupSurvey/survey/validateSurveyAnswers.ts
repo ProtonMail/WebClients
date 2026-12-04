@@ -1,29 +1,23 @@
-import type { OnboardingSurveyPayload, Variant } from '../../../api/onboardingSurvey';
-
-export type OnboardingSurveyAnswers = Partial<Omit<OnboardingSurveyPayload, 'Variant'>>;
+import type { OnboardingSurveyAnswers, OnboardingSurveyPayload, Variant } from '../../../api/onboardingSurvey';
+import { getSurveyQuestions } from './questions';
 
 /**
- * Checks the answers collected for the arm of the user and returns the payload to submit,
- * or undefined when the answers are not valid for this arm.
+ * Returns the payload to submit for the arm of the user, only with the answers of its questions,
+ * or undefined when one of them is not answered.
  */
 export const validateSurveyAnswers = (
     variant: Variant,
     answers: OnboardingSurveyAnswers | undefined
 ): OnboardingSurveyPayload | undefined => {
-    if (!answers) {
-        return undefined;
-    }
+    const payload: OnboardingSurveyPayload = { Variant: variant };
 
-    switch (variant) {
-        case 'T1':
-        case 'T2':
-        case 'T3':
-        case 'T4': {
-            if (!answers.JoinReasons?.length || !answers.PreviousProviders?.length) {
-                return undefined;
-            }
-
-            return { ...answers, Variant: variant };
+    for (const question of getSurveyQuestions(variant)) {
+        const { values, detail } = question.get(answers);
+        if (!values.length) {
+            return undefined;
         }
+        Object.assign(payload, question.set(values, detail.trim() || undefined));
     }
+
+    return payload;
 };

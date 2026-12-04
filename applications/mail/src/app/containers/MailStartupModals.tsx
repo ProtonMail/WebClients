@@ -38,9 +38,10 @@ const useMailOnboardingModal: () => StartupModal = () => {
                 {renderModal ? (
                     <EasySwitchProvider>
                         <MailOnboardingModal
-                            onDone={() => {
-                                // Users in the rollout finish with the survey, they are welcomed once it is closed
-                                if (isSurveyEligible) {
+                            onDone={(result) => {
+                                // Users of the first treatment finish with the survey, they are welcomed once it is closed.
+                                // The onboarding tells if the user is in the audience, the same as for the other treatments
+                                if (isSurveyEligible && result?.isSurveyAudience) {
                                     setSurveyOpen(true);
                                 } else {
                                     setWelcomeFlagsDone();
