@@ -3,7 +3,7 @@ import type { Mock, MockInstance } from 'vitest';
 import { getNodeName } from '@proton/drive/modules/nodes';
 import { createMockNodeEntity } from '@proton/drive/modules/testing';
 import type { NodeEntity, ProtonDrivePhotosClient } from '@proton/drive/sdk';
-import { AbortError, NodeType } from '@proton/drive/sdk';
+import { AbortError, ConnectionError, NodeType } from '@proton/drive/sdk';
 
 import type * as DownloadManagerModule from './DownloadManager';
 import type * as DownloadStoreModule from './downloadManager.store';
@@ -47,6 +47,8 @@ const archiveGeneratorTracker = trackInstances(() => ({
 }));
 
 const fileSaverSaveAsFileMock = vi.fn();
+// Hoisted: modules imported above load the error handling before this file's top level runs
+const { sendErrorReportMock } = vi.hoisted(() => ({ sendErrorReportMock: vi.fn() }));
 const loadCreateReadableStreamWrapperMock = vi.fn();
 const traverseNodeStructureMock = vi.fn();
 const traverseAlbumMock = vi.fn();
@@ -59,6 +61,11 @@ vi.mock('../../modules/fileSaver/fileSaver', () => ({
     fileSaver: {
         saveAsFile: fileSaverSaveAsFileMock,
     },
+}));
+
+vi.mock('@proton/drive/legacy/errorHandling', async () => ({
+    ...(await vi.importActual('@proton/drive/legacy/errorHandling')),
+    sendErrorReport: sendErrorReportMock,
 }));
 
 vi.mock('../../utils/webStreamsPolyfill', () => ({
@@ -235,6 +242,18 @@ const getArchiveGeneratorInstance = () => {
         throw new Error('Expected archive generator to be initialised');
     }
     return instance;
+};
+
+const { EnrichedError } = await import('@proton/drive/legacy/errorHandling');
+
+// Like saveViaBuffer: reads the whole stream and wraps its error
+const saveViaBufferMock = async (stream: ReadableStream<Uint8Array<ArrayBuffer>>) => {
+    try {
+        const reader = stream.getReader();
+        while (!(await reader.read()).done) {}
+    } catch (error) {
+        throw new EnrichedError(`Download failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
 };
 
 const resetSingleton = () => {
@@ -514,6 +533,388 @@ describe('DownloadManager', () => {
         await expect(completionPromise).rejects.toBeInstanceOf(AbortError);
     });
 
+    it('should report a single file save failure once and not mark it finished', async () => {
+        const manager = DownloadManager.getInstance();
+        const schedulerInstance = getSchedulerInstance();
+
+        type Status = (typeof DownloadStatus)[keyof typeof DownloadStatus];
+        let status: Status = DownloadStatus.InProgress;
+        storeMockState.addDownloadItem.mockReturnValue('download-save-fail');
+        storeMockState.updateDownloadItem.mockImplementation((_id: string, item: { status?: Status }) => {
+            status = item.status ?? status;
+        });
+        storeMockState.getQueueItem.mockImplementation(() => ({ status }));
+
+        const node: NodeEntity = createMockNodeEntity({
+            uid: 'file-save-fail',
+            name: { ok: true as const, value: 'big.bin' },
+        });
+        hydrateAndCheckNodesMock.mockResolvedValue({ nodes: [node], containsSheetOrDoc: false });
+
+        const controllerCompletion = createDeferred<void>();
+        sdkMock.driveMock.getFileDownloader.mockResolvedValue({
+            getClaimedSizeInBytes: vi.fn(() => 0),
+            downloadToStream: vi.fn(() => ({
+                pause: vi.fn(),
+                resume: vi.fn(),
+                completion: vi.fn(() => controllerCompletion.promise),
+                isDownloadCompleteWithSignatureIssues: vi.fn(() => false),
+            })),
+        });
+        const saveDeferred = createDeferred<void>();
+        fileSaverSaveAsFileMock.mockReturnValue(saveDeferred.promise);
+
+        await manager.download([node.uid]);
+        const completionPromise = schedulerInstance.scheduleDownload.mock.calls[0][0].start();
+        await flushAsync();
+
+        // The transfer is done, the save fails on its last write
+        controllerCompletion.resolve();
+        saveDeferred.reject(new DOMException('Quota exceeded', 'QuotaExceededError'));
+        await completionPromise;
+        await flushAsync(2);
+
+        const statusUpdates = storeMockState.updateDownloadItem.mock.calls
+            .map(([, item]: [string, { status?: Status }]) => item.status)
+            .filter(Boolean);
+        expect(statusUpdates.filter((s: Status) => s === DownloadStatus.Failed)).toHaveLength(1);
+        expect(statusUpdates).not.toContain(DownloadStatus.Finished);
+        expect(status).toBe(DownloadStatus.Failed);
+    });
+
+    describe('when a single file save fails while the transfer runs', () => {
+        type Status = (typeof DownloadStatus)[keyof typeof DownloadStatus];
+
+        const startFailingSave = async () => {
+            const manager = DownloadManager.getInstance();
+            const schedulerInstance = getSchedulerInstance();
+            const state: { status: Status; error?: Error } = { status: DownloadStatus.InProgress };
+            storeMockState.addDownloadItem.mockReturnValue('download-save-fail');
+            storeMockState.updateDownloadItem.mockImplementation(
+                (_id: string, item: { status?: Status; error?: Error }) => {
+                    state.status = item.status ?? state.status;
+                    state.error = 'error' in item ? item.error : state.error;
+                }
+            );
+            storeMockState.getQueueItem.mockImplementation(() => ({ status: state.status }));
+
+            const node: NodeEntity = createMockNodeEntity({
+                uid: 'file-save-fail',
+                name: { ok: true as const, value: 'big.bin' },
+            });
+            hydrateAndCheckNodesMock.mockResolvedValue({ nodes: [node], containsSheetOrDoc: false });
+
+            const failedRunCompletion = createDeferred<void>();
+            const completions = [failedRunCompletion.promise, createDeferred<void>().promise];
+            sdkMock.driveMock.getFileDownloader.mockResolvedValue({
+                getClaimedSizeInBytes: vi.fn(() => 0),
+                downloadToStream: vi.fn(() => {
+                    const completion = completions.shift();
+                    return {
+                        pause: vi.fn(),
+                        resume: vi.fn(),
+                        completion: vi.fn(() => completion),
+                        isDownloadCompleteWithSignatureIssues: vi.fn(() => false),
+                    };
+                }),
+            });
+            const failedSave = createDeferred<void>();
+            fileSaverSaveAsFileMock
+                .mockReturnValueOnce(failedSave.promise)
+                .mockReturnValue(createDeferred<void>().promise);
+
+            await manager.download([node.uid]);
+            const failedRunPromise = schedulerInstance.scheduleDownload.mock.calls[0][0].start();
+            await flushAsync();
+
+            failedSave.reject(new DOMException('Quota exceeded', 'QuotaExceededError'));
+            await flushAsync(2);
+
+            return { manager, schedulerInstance, state, failedRunCompletion, failedRunPromise };
+        };
+
+        it('should stop the transfer and release its scheduler slots', async () => {
+            const { schedulerInstance, state } = await startFailingSave();
+
+            const transferSignal: AbortSignal = sdkMock.driveMock.getFileDownloader.mock.calls[0][1];
+            expect(transferSignal.aborted).toBe(true);
+            expect(schedulerInstance.cancelDownloadsById).toHaveBeenCalledWith('download-save-fail');
+            expect(state.status).toBe(DownloadStatus.Failed);
+            expect(state.error?.message).toBe('Not enough browser storage');
+        });
+
+        it('should keep a retry started before the failed run settles cancellable', async () => {
+            const { manager, schedulerInstance, failedRunCompletion, failedRunPromise } = await startFailingSave();
+
+            manager.retry(['download-save-fail']);
+            void schedulerInstance.scheduleDownload.mock.calls[1][0].start();
+            await flushAsync();
+            const onFileEnded = vi.spyOn(Reflect.get(manager, 'downloadSpeedMetrics'), 'onFileEnded');
+            failedRunCompletion.reject(new AbortError('Transfer download-save-fail stopped after a save error'));
+            await failedRunPromise.catch(() => undefined);
+            await flushAsync(2);
+
+            // The retried run keeps its speed tracking
+            expect(onFileEnded).not.toHaveBeenCalled();
+            await manager.cancel(['download-save-fail']);
+
+            const retriedRunSignal: AbortSignal = sdkMock.driveMock.getFileDownloader.mock.calls[1][1];
+            expect(retriedRunSignal.aborted).toBe(true);
+        });
+
+        it('should keep a retry that has not started transferring yet cancellable', async () => {
+            const { manager, schedulerInstance, failedRunCompletion, failedRunPromise } = await startFailingSave();
+            sdkMock.driveMock.getFileDownloader.mockReturnValue(createDeferred().promise);
+
+            manager.retry(['download-save-fail']);
+            void schedulerInstance.scheduleDownload.mock.calls[1][0].start();
+            await flushAsync();
+            failedRunCompletion.reject(new AbortError('Transfer download-save-fail stopped after a save error'));
+            await failedRunPromise.catch(() => undefined);
+            await flushAsync(2);
+
+            await manager.cancel(['download-save-fail']);
+
+            const retriedRunSignal: AbortSignal = sdkMock.driveMock.getFileDownloader.mock.calls[1][1];
+            expect(retriedRunSignal.aborted).toBe(true);
+        });
+    });
+
+    it('should stop an archive transfer and release its scheduler slots when saving fails', async () => {
+        const manager = DownloadManager.getInstance();
+        const schedulerInstance = getSchedulerInstance();
+
+        type Status = (typeof DownloadStatus)[keyof typeof DownloadStatus];
+        let status: Status = DownloadStatus.InProgress;
+        storeMockState.addDownloadItem.mockReturnValue('archive-quota');
+        storeMockState.updateDownloadItem.mockImplementation((_id: string, item: { status?: Status }) => {
+            status = item.status ?? status;
+        });
+        storeMockState.getQueueItem.mockImplementation(() => ({ status }));
+
+        const nodes: NodeEntity[] = [
+            createMockNodeEntity({ uid: 'file-a', name: { ok: true as const, value: 'a.bin' } }),
+            createMockNodeEntity({ uid: 'file-b', name: { ok: true as const, value: 'b.bin' } }),
+        ];
+        hydrateAndCheckNodesMock.mockResolvedValue({ nodes, containsSheetOrDoc: false });
+        traverseNodeStructureMock.mockReturnValue({
+            nodesQueue: { iterator: vi.fn().mockReturnValue(createEmptyAsyncGenerator<unknown>()) },
+            traversalCompletedPromise: createDeferred().promise,
+            parentPathByUid: new Map(),
+        });
+        // Entries stay blocked writing to the archive nobody reads anymore
+        archiveGeneratorTracker.setFactory(() => ({
+            stream: createClosedReadableStream(),
+            writeLinks: vi.fn().mockReturnValue(createDeferred<void>().promise),
+            cancel: vi.fn(),
+        }));
+        const quotaError = new DOMException('Quota exceeded', 'QuotaExceededError');
+        fileSaverSaveAsFileMock.mockRejectedValue(quotaError);
+
+        await manager.download(nodes.map((node) => node.uid));
+        await waitForCondition(() => schedulerInstance.cancelDownloadsById.mock.calls.length > 0);
+        await flushAsync(2);
+
+        const transferSignal: AbortSignal = traverseNodeStructureMock.mock.calls[0][1];
+        expect(transferSignal.aborted).toBe(true);
+        expect(getArchiveGeneratorInstance().cancel).toHaveBeenCalled();
+        expect(schedulerInstance.cancelDownloadsById).toHaveBeenCalledWith('archive-quota');
+        expect(status).toBe(DownloadStatus.Failed);
+        expect(storeMockState.updateDownloadItem).toHaveBeenCalledWith('archive-quota', {
+            status: DownloadStatus.Failed,
+            error: expect.objectContaining({ message: 'Not enough browser storage' }),
+        });
+        expect(storeMockState.updateDownloadItem).not.toHaveBeenCalledWith(
+            'archive-quota',
+            expect.objectContaining({ status: DownloadStatus.Cancelled })
+        );
+
+        archiveGeneratorTracker.restoreFactory();
+    });
+
+    describe('when the transfer fails and fails the save with it', () => {
+        type Status = (typeof DownloadStatus)[keyof typeof DownloadStatus];
+
+        const trackStatus = (downloadId: string) => {
+            const state: { status: Status; error?: Error } = { status: DownloadStatus.InProgress };
+            storeMockState.addDownloadItem.mockReturnValue(downloadId);
+            storeMockState.updateDownloadItem.mockImplementation(
+                (_id: string, item: { status?: Status; error?: Error }) => {
+                    state.status = item.status ?? state.status;
+                    state.error = 'error' in item ? item.error : state.error;
+                }
+            );
+            storeMockState.getQueueItem.mockImplementation(() => ({ status: state.status }));
+            return state;
+        };
+
+        const downloadSingleFileFailingWith = async (transferError: Error) => {
+            const manager = DownloadManager.getInstance();
+            const schedulerInstance = getSchedulerInstance();
+            const state = trackStatus('download-transfer-fail');
+
+            const node: NodeEntity = createMockNodeEntity({
+                uid: 'file-transfer-fail',
+                name: { ok: true as const, value: 'big.bin' },
+            });
+            hydrateAndCheckNodesMock.mockResolvedValue({ nodes: [node], containsSheetOrDoc: false });
+
+            const controllerCompletion = createDeferred<void>();
+            sdkMock.driveMock.getFileDownloader.mockResolvedValue({
+                getClaimedSizeInBytes: vi.fn(() => 0),
+                // The SDK holds the writer and rejects completion() without aborting it
+                downloadToStream: vi.fn((writable: WritableStream) => {
+                    writable.getWriter();
+                    return {
+                        pause: vi.fn(),
+                        resume: vi.fn(),
+                        completion: vi.fn(() => controllerCompletion.promise),
+                        isDownloadCompleteWithSignatureIssues: vi.fn(() => false),
+                    };
+                }),
+            });
+            loadCreateReadableStreamWrapperMock.mockImplementation(async (stream: ReadableStream) => stream);
+            fileSaverSaveAsFileMock.mockImplementation(saveViaBufferMock);
+
+            await manager.download([node.uid]);
+            const completionPromise = schedulerInstance.scheduleDownload.mock.calls[0][0].start();
+            await flushAsync();
+
+            controllerCompletion.reject(transferError);
+            await completionPromise.catch(() => undefined);
+            await flushAsync(2);
+
+            return state;
+        };
+
+        it('should not report a single file connection error through the failed save', async () => {
+            const transferError = new ConnectionError('net down');
+
+            const state = await downloadSingleFileFailingWith(transferError);
+
+            expect(fileSaverSaveAsFileMock).toHaveBeenCalled();
+            expect(sendErrorReportMock).not.toHaveBeenCalled();
+            expect(state.status).toBe(DownloadStatus.Failed);
+            expect(state.error).toBe(transferError);
+        });
+
+        it('should report a single file transfer error with its own message only', async () => {
+            const transferError = new Error('server down');
+
+            const state = await downloadSingleFileFailingWith(transferError);
+
+            expect(sendErrorReportMock).toHaveBeenCalled();
+            sendErrorReportMock.mock.calls.forEach(([report]) => {
+                expect(report.message).toBe('server down');
+            });
+            expect(state.status).toBe(DownloadStatus.Failed);
+            expect(state.error).toBe(transferError);
+        });
+
+        const downloadArchiveFailingWith = async (entryError: Error, { beforeSaveFails = () => {} } = {}) => {
+            const manager = DownloadManager.getInstance();
+            const state = trackStatus('archive-entry-fail');
+
+            const nodes: NodeEntity[] = [
+                createMockNodeEntity({ uid: 'file-a', name: { ok: true as const, value: 'a.bin' } }),
+                createMockNodeEntity({ uid: 'file-b', name: { ok: true as const, value: 'b.bin' } }),
+            ];
+            hydrateAndCheckNodesMock.mockResolvedValue({ nodes, containsSheetOrDoc: false });
+            traverseNodeStructureMock.mockReturnValue({
+                nodesQueue: { iterator: vi.fn().mockReturnValue(createEmptyAsyncGenerator<unknown>()) },
+                traversalCompletedPromise: createDeferred().promise,
+                parentPathByUid: new Map(),
+            });
+            let lastError: unknown;
+            archiveStreamGeneratorTracker.setFactory((...args: unknown[]) => ({
+                constructorArgs: args,
+                controller: { pause: vi.fn(), resume: vi.fn(), completion: vi.fn() },
+                generator: createEmptyAsyncGenerator<unknown>(),
+                waitForFirstItem: vi.fn().mockResolvedValue(undefined),
+                get lastError() {
+                    return lastError;
+                },
+            }));
+            const writeLinks = createDeferred<void>();
+            archiveGeneratorTracker.setFactory(() => ({
+                stream: createClosedReadableStream(),
+                writeLinks: vi.fn().mockReturnValue(writeLinks.promise),
+                cancel: vi.fn(),
+            }));
+            const save = createDeferred<void>();
+            fileSaverSaveAsFileMock.mockReturnValueOnce(save.promise).mockReturnValue(createDeferred<void>().promise);
+
+            await manager.download(nodes.map((node) => node.uid));
+            await waitForCondition(() => fileSaverSaveAsFileMock.mock.calls.length > 0);
+
+            // An entry fails: it is recorded, the zip fails with it, then the save fails with the zip
+            lastError = entryError;
+            storeMockState.updateDownloadItem('archive-entry-fail', {
+                status: DownloadStatus.Failed,
+                error: entryError,
+            });
+            writeLinks.reject(entryError);
+            await flushAsync(2);
+            beforeSaveFails();
+            save.reject(new EnrichedError(`Download failed: ${entryError.message}`));
+            await flushAsync(2);
+
+            return state;
+        };
+
+        afterEach(() => {
+            archiveStreamGeneratorTracker.restoreFactory();
+            archiveGeneratorTracker.restoreFactory();
+        });
+
+        it('should keep the entry error on an archive row', async () => {
+            const entryError = new Error('entry broke');
+
+            const state = await downloadArchiveFailingWith(entryError);
+
+            expect(state.status).toBe(DownloadStatus.Failed);
+            expect(state.error).toBe(entryError);
+            expect(storeMockState.updateDownloadItem).not.toHaveBeenCalledWith(
+                'archive-entry-fail',
+                expect.objectContaining({ error: expect.objectContaining({ message: 'Download failed: entry broke' }) })
+            );
+        });
+
+        it('should stop an archive transfer and release its scheduler slots without reporting the save', async () => {
+            const entryError = new Error('entry broke');
+
+            const state = await downloadArchiveFailingWith(entryError);
+
+            const schedulerInstance = getSchedulerInstance();
+            const transferSignal: AbortSignal = traverseNodeStructureMock.mock.calls[0][1];
+            expect(transferSignal.aborted).toBe(true);
+            expect(getArchiveGeneratorInstance().cancel).toHaveBeenCalled();
+            expect(schedulerInstance.cancelDownloadsById).toHaveBeenCalledWith('archive-entry-fail');
+            expect(state.status).toBe(DownloadStatus.Failed);
+            expect(state.error).toBe(entryError);
+            sendErrorReportMock.mock.calls.forEach(([report]) => {
+                expect(report.message).not.toBe('Download failed: entry broke');
+            });
+        });
+
+        it('should not release the scheduler slots of a retry started before the failed save settles', async () => {
+            await downloadArchiveFailingWith(new Error('entry broke'), {
+                beforeSaveFails: () => {
+                    DownloadManager.getInstance().retry(['archive-entry-fail']);
+                    // The retry freed the failed run's slots, the retried run's tasks queue from here
+                    getSchedulerInstance().cancelDownloadsById.mockClear();
+                },
+            });
+
+            const schedulerInstance = getSchedulerInstance();
+            const failedRunSignal: AbortSignal = traverseNodeStructureMock.mock.calls[0][1];
+            const retriedRunSignal: AbortSignal = traverseNodeStructureMock.mock.calls[1][1];
+            expect(failedRunSignal.aborted).toBe(true);
+            expect(retriedRunSignal.aborted).toBe(false);
+            expect(schedulerInstance.cancelDownloadsById).not.toHaveBeenCalled();
+        });
+    });
+
     it('should mark a single file download as failed when the SDK throws', async () => {
         const manager = DownloadManager.getInstance();
         const schedulerInstance = getSchedulerInstance();
@@ -612,6 +1013,7 @@ describe('DownloadManager', () => {
         manager.retry(['archive-retry']);
         await flushAsync();
 
+        expect(getSchedulerInstance().cancelDownloadsById).toHaveBeenCalledWith('archive-retry');
         expect(storeMockState.addDownloadItem).toHaveBeenCalledTimes(1);
         expect(traverseNodeStructureMock).toHaveBeenCalledTimes(2);
         expect(traverseNodeStructureMock.mock.calls[1][0]).toEqual(nodes);
