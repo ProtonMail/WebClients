@@ -34,10 +34,21 @@ function getGeneratingPhrases(): string[] {
     ];
 }
 
-function scrambleToTarget(targetText: string, onUpdate: (value: string) => void, onComplete: () => void): () => void {
+interface ScrambleOptions {
+    durationMs?: number;
+    steps?: number;
+}
+
+/** Reveals `targetText` left to right out of random hex characters. Returns a cancel function. */
+export function scrambleToTarget(
+    targetText: string,
+    onUpdate: (value: string) => void,
+    onComplete: () => void,
+    { durationMs = SCRAMBLE_DURATION_MS, steps = SCRAMBLE_STEPS }: ScrambleOptions = {}
+): () => void {
     const totalChars = targetText.length;
     const revealedChars = new Set<number>();
-    const stepDelay = SCRAMBLE_DURATION_MS / SCRAMBLE_STEPS;
+    const stepDelay = durationMs / steps;
     let step = 0;
     let cancelled = false;
     let timeoutId: ReturnType<typeof setTimeout>;
@@ -45,13 +56,13 @@ function scrambleToTarget(targetText: string, onUpdate: (value: string) => void,
     const animate = () => {
         if (cancelled) return;
 
-        if (step >= SCRAMBLE_STEPS) {
+        if (step >= steps) {
             onUpdate(targetText);
             onComplete();
             return;
         }
 
-        const progress = step / SCRAMBLE_STEPS;
+        const progress = step / steps;
         const charsToReveal = Math.floor(progress * totalChars);
 
         while (revealedChars.size < charsToReveal && revealedChars.size < totalChars) {

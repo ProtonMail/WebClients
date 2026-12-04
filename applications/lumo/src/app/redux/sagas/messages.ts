@@ -42,6 +42,7 @@ import {
     pushMessageNoop,
     pushMessageSuccess,
 } from '../slices/core/messages';
+import { messageDecryptionFailed } from '../slices/messageLoadFailures';
 import { addResourceLimitError } from '../slices/meta/errors';
 import type { LumoState } from '../store';
 import { considerRequestingFullAttachment } from './attachments';
@@ -390,6 +391,9 @@ export function* refreshMessageFromRemote(
     const deserializedRemoteMessage: Message | null = yield call(deserializeMessage, remoteMessage, spaceDek);
     if (!deserializedRemoteMessage) {
         console.error(`refreshMessageFromRemote: cannot deserialize message ${localId} from remote`);
+        if (!snapshotSpaceId) {
+            yield put(messageDecryptionFailed(remoteMessage));
+        }
         return;
     }
     const cleanRemote = cleanMessage(deserializedRemoteMessage);

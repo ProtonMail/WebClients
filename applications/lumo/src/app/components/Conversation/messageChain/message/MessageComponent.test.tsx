@@ -1,13 +1,19 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import type { AnswerNowPrompt } from '@proton/lumo-api-client/types-api';
 
-import messagesReducer, { setAnswerNowPrompt } from '../../../../redux/slices/core/messages';
+import messagesReducer, { pullMessageRequest, setAnswerNowPrompt } from '../../../../redux/slices/core/messages';
 import { type ContentBlock, type Message, Role } from '../../../../types';
 import { MessageComponent, type MessageComponentProps } from './MessageComponent';
 
 vi.mock('../../../../hooks/useLumoFlags', () => ({ useLumoFlags: () => ({ artifactsView: false }) }));
-vi.mock('../../../../redux/hooks', () => ({ useLumoDispatch: () => vi.fn() }));
+const mockDispatch = vi.fn();
+let mockMessageLoadFailures: Record<string, unknown> = {};
+vi.mock('../../../../redux/hooks', () => ({
+    useLumoDispatch: () => mockDispatch,
+    useLumoSelector: (selector: (state: unknown) => unknown) =>
+        selector({ messageLoadFailures: mockMessageLoadFailures }),
+}));
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }));
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: vi.fn() }),
@@ -25,6 +31,7 @@ vi.mock('../../../../hooks/useCopyNotification', () => ({
     useCopyNotification: () => ({ showCopyNotification: vi.fn() }),
 }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
+vi.mock('@proton/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 vi.mock('@proton/components/components/modalTwo/useModalState', () => ({
     useModalStateWithData: () => [{ data: undefined }, vi.fn(), false],
 }));
@@ -123,3 +130,76 @@ it.each([false, true])(
         expectExistingContent();
     }
 );
+
+it('shows a decrypting state until the message body is loaded', () => {
+    const shallowMessage: Message = {
+        id: 'message-2',
+        conversationId: 'conversation-1',
+        createdAt: '2026-10-20',
+        role: Role.Assistant,
+        status: 'succeeded',
+    };
+    const props: MessageComponentProps = {
+        message: shallowMessage,
+        handleRegenerateMessage: vi.fn(),
+        handleEditMessage: vi.fn(),
+        siblingInfo: { idx: 0, count: 1, onPrev: vi.fn(), onNext: vi.fn() },
+        messageChainRef: { current: null },
+        sourcesContainerRef: { current: null },
+        handleOpenSources: vi.fn(),
+        handleOpenFiles: vi.fn(),
+        handleOpenFilePreview: vi.fn(),
+        messageChain: [shallowMessage],
+        isLastMessage: true,
+        isGenerating: false,
+    };
+    const { rerender } = render(<MessageComponent {...props} />);
+    expect(screen.getByRole('status', { name: 'Decrypting message' })).toBeInTheDocument();
+
+    const decryptedMessage: Message = {
+        ...shallowMessage,
+        blocks: [{ type: 'text', content: 'Decrypted answer' }],
+    };
+    rerender(<MessageComponent {...props} message={decryptedMessage} messageChain={[decryptedMessage]} />);
+    expect(screen.queryByRole('status', { name: 'Decrypting message' })).not.toBeInTheDocument();
+    expect(screen.getByText('Decrypted answer')).toBeInTheDocument();
+});
+
+it('offers a retry when the message body failed to load', () => {
+    const shallowMessage: Message = {
+        id: 'message-3',
+        conversationId: 'conversation-1',
+        createdAt: '2026-10-20',
+        role: Role.Assistant,
+        status: 'succeeded',
+    };
+    const failure = {
+        ...shallowMessage,
+        remoteId: 'remote-3',
+        remoteConversationId: 'remote-c',
+        remoteParentId: undefined,
+    };
+    mockMessageLoadFailures = { [shallowMessage.id]: failure };
+    render(
+        <MessageComponent
+            message={shallowMessage}
+            handleRegenerateMessage={vi.fn()}
+            handleEditMessage={vi.fn()}
+            siblingInfo={{ idx: 0, count: 1, onPrev: vi.fn(), onNext: vi.fn() }}
+            messageChainRef={{ current: null }}
+            sourcesContainerRef={{ current: null }}
+            handleOpenSources={vi.fn()}
+            handleOpenFiles={vi.fn()}
+            handleOpenFilePreview={vi.fn()}
+            messageChain={[shallowMessage]}
+            isLastMessage
+            isGenerating={false}
+        />
+    );
+    expect(screen.queryByRole('status', { name: 'Decrypting message' })).not.toBeInTheDocument();
+    expect(screen.getByText("This message couldn't be loaded.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(mockDispatch).toHaveBeenCalledWith(pullMessageRequest(failure));
+    mockMessageLoadFailures = {};
+});

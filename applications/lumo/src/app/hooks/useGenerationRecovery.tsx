@@ -35,7 +35,7 @@ import {
 } from '../services/generation/recovery';
 import type { RecoveryRecord } from '../services/generation/recovery';
 import { restoreRecoveryAttachment } from '../services/generation/recoveryAttachments';
-import { ConversationStatus, SpaceType } from '../types';
+import { ConversationStatus, type Message, SpaceType } from '../types';
 import { useLumoFlags } from './useLumoFlags';
 
 type RecoveryStore = ReturnType<typeof useLumoStore>;
@@ -95,7 +95,14 @@ async function restoreCheckpoint(store: RecoveryStore, record: RecoveryRecord): 
 }
 
 async function saveRecoveredCompletion(api: Api, store: RecoveryStore, record: RecoveryRecord): Promise<void> {
-    store.dispatch(addMessage({ ...record.message, placeholder: false, status: record.message.status ?? 'succeeded' }));
+    // Like finishMessage, give a finished reply at least empty content, so it isn't mistaken for an encrypted shell.
+    const finished: Message = {
+        ...record.message,
+        content: record.message.content ?? '',
+        placeholder: false,
+        status: record.message.status ?? 'succeeded',
+    };
+    store.dispatch(addMessage(finished));
     if (record.message.placeholder || !extraThunkArguments.dbApi) {
         await finalizeGenerationRecovery(record.conversation.id, store.getState(), api);
     }
