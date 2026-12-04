@@ -14,6 +14,10 @@ export interface MeetCoreInitParams {
     useCachedServerTime: boolean;
     useMessageQueues: boolean;
     logMlsRelatedEvents: boolean;
+    /** Host-controlled room policy (V2), from the `MeetRoomPolicyV2` flag. */
+    roomPolicyV2: boolean;
+    /** Switch to host absent mode when the last host leaves, from the `MeetHostAbsentOnLeave` flag. */
+    hostAbsentOnLeave: boolean;
     wasmModule: WebAssembly.Module;
 }
 

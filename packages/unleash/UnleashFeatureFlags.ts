@@ -412,6 +412,7 @@ enum MeetFeatureFlag {
     MeetRecordingEncryption = 'MeetRecordingEncryption',
     MeetRecordingShowAllRecordings = 'MeetRecordingShowAllRecordings',
     MeetRemoveSentryEventLimit = 'MeetRemoveSentryEventLimit',
+    MeetRoomPolicyV2 = 'MeetRoomPolicyV2',
     MeetSaveCaptionLanguagePreference = 'MeetSaveCaptionLanguagePreference',
     MeetScheduleInAdvance = 'MeetScheduleInAdvance',
     MeetScreenShareAudioSupportedElectronVersion = 'MeetScreenShareAudioSupportedElectronVersion',
@@ -432,6 +433,7 @@ enum MeetFeatureFlag {
     MeetParticipantCountMismatch = 'MeetParticipantCountMismatch',
     MeetTranscription = 'MeetTranscription',
     MeetExtendedTelemetry = 'MeetExtendedTelemetry',
+    MeetHostAbsentOnLeave = 'MeetHostAbsentOnLeave',
     MeetJoinLeaveSoundsNotifications = 'MeetJoinLeaveSoundsNotifications',
 }
 

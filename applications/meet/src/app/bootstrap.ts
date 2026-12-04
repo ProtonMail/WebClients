@@ -86,12 +86,22 @@ const MEET_CORE_WORKER_FLAG = 'MeetCoreWorker';
 const MEET_USE_CACHED_SERVER_TIME_FLAG = 'MeetUseCachedServerTime';
 const MEET_USE_MESSAGE_QUEUES_FLAG = 'MeetUseMessageQueues';
 const MEET_LOG_MLS_RELATED_EVENTS_FLAG = 'MeetLogMlsRelatedEvents';
+const MEET_ROOM_POLICY_V2_FLAG = 'MeetRoomPolicyV2';
+const MEET_HOST_ABSENT_ON_LEAVE_FLAG = 'MeetHostAbsentOnLeave';
 const MEET_EXTENDED_TELEMETRY_FLAG = 'MeetExtendedTelemetry';
 
 const getMeetCoreInitParams = (
     authentication: MeetExtraThunkArguments['authentication'],
     appVersion: string
-): Omit<MeetCoreInitParams, 'useCachedServerTime' | 'useMessageQueues' | 'logMlsRelatedEvents' | 'wasmModule'> => {
+): Omit<
+    MeetCoreInitParams,
+    | 'useCachedServerTime'
+    | 'useMessageQueues'
+    | 'logMlsRelatedEvents'
+    | 'roomPolicyV2'
+    | 'hostAbsentOnLeave'
+    | 'wasmModule'
+> => {
     const persistedSession = getPersistedSession(authentication.localID);
     const userId = persistedSession?.UserID ?? '';
     const uid = authentication.UID ?? '';
@@ -124,6 +134,8 @@ const createDirectMeetCoreClient = async (params: MeetCoreInitParams): Promise<D
     app.setUseCachedServerTime(params.useCachedServerTime);
     app.setUseMessageQueues(params.useMessageQueues);
     meetingLogger.info(`setUseMessageQueues(${params.useMessageQueues}) [direct]`);
+    app.setRoomPolicyV2(params.roomPolicyV2);
+    app.setHostAbsentOnLeave(params.hostAbsentOnLeave);
 
     // The worker client installs them in its own global scope on init, this is the direct equivalent.
     installWaitingRoomCallbackNamespaces();
@@ -153,6 +165,8 @@ const initializeMeetCoreClient = async ({
     useCachedServerTime,
     useMessageQueues,
     logMlsRelatedEvents,
+    roomPolicyV2,
+    hostAbsentOnLeave,
     meetCoreWasm,
 }: {
     authentication: MeetExtraThunkArguments['authentication'];
@@ -161,6 +175,8 @@ const initializeMeetCoreClient = async ({
     useCachedServerTime: boolean;
     useMessageQueues: boolean;
     logMlsRelatedEvents: boolean;
+    roomPolicyV2: boolean;
+    hostAbsentOnLeave: boolean;
     meetCoreWasm: Promise<WebAssembly.Module>;
 }): Promise<MeetCoreClient> => {
     const params = {
@@ -168,6 +184,8 @@ const initializeMeetCoreClient = async ({
         useCachedServerTime,
         useMessageQueues,
         logMlsRelatedEvents,
+        roomPolicyV2,
+        hostAbsentOnLeave,
         wasmModule: await meetCoreWasm,
     };
 
@@ -398,6 +416,8 @@ const completeAppBootstrap = async ({
     const useCachedServerTime = unleashClient.isEnabled(MEET_USE_CACHED_SERVER_TIME_FLAG);
     const useMessageQueues = unleashClient.isEnabled(MEET_USE_MESSAGE_QUEUES_FLAG);
     const logMlsRelatedEvents = unleashClient.isEnabled(MEET_LOG_MLS_RELATED_EVENTS_FLAG);
+    const roomPolicyV2 = unleashClient.isEnabled(MEET_ROOM_POLICY_V2_FLAG);
+    const hostAbsentOnLeave = unleashClient.isEnabled(MEET_HOST_ABSENT_ON_LEAVE_FLAG);
     const meetCoreClient = createDeferredMeetCoreClient(
         () =>
             initializeMeetCoreClient({
@@ -407,6 +427,8 @@ const completeAppBootstrap = async ({
                 useCachedServerTime,
                 useMessageQueues,
                 logMlsRelatedEvents,
+                roomPolicyV2,
+                hostAbsentOnLeave,
                 meetCoreWasm,
             }),
         signal
@@ -630,6 +652,8 @@ export const bootstrapGuestApp = async (
             const useCachedServerTime = unleashClient.isEnabled(MEET_USE_CACHED_SERVER_TIME_FLAG);
             const useMessageQueues = unleashClient.isEnabled(MEET_USE_MESSAGE_QUEUES_FLAG);
             const logMlsRelatedEvents = unleashClient.isEnabled(MEET_LOG_MLS_RELATED_EVENTS_FLAG);
+            const roomPolicyV2 = unleashClient.isEnabled(MEET_ROOM_POLICY_V2_FLAG);
+            const hostAbsentOnLeave = unleashClient.isEnabled(MEET_HOST_ABSENT_ON_LEAVE_FLAG);
             return createDeferredMeetCoreClient(
                 () =>
                     initializeMeetCoreClient({
@@ -639,6 +663,8 @@ export const bootstrapGuestApp = async (
                         useCachedServerTime,
                         useMessageQueues,
                         logMlsRelatedEvents,
+                        roomPolicyV2,
+                        hostAbsentOnLeave,
                         meetCoreWasm,
                     }),
                 signal

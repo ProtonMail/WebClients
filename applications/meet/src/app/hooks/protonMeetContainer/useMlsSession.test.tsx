@@ -165,7 +165,7 @@ describe('useMlsSession', () => {
 
         it.each([
             { error: MeetCoreErrorEnum.CheckDeviceClock, hint: 'clock' },
-            { error: MeetCoreErrorEnum.MlsServerVersionNotSupported, hint: 'older version' },
+            { error: MeetCoreErrorEnum.MlsServerVersionNotSupported, hint: 'latest version' },
         ])(
             'still tells the user how to fix $hint errors when asked to notify only actionable errors',
             async ({ error, hint }) => {
