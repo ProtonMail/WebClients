@@ -1,4 +1,4 @@
-import { useContext, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
@@ -21,6 +21,8 @@ import type { BYOEInboxCleanupSection } from '../../../helpers/byoeInboxCleanup'
 import { clearBYOEFeature, groupBYOEInboxCleanupSenders } from '../../../helpers/byoeInboxCleanup';
 import useBYOEInboxCleanupConfirm from '../../../hooks/useBYOEInboxCleanupConfirm';
 import { useMailDispatch } from '../../../store/hooks';
+import type { BYOEInboxCleanupClosedHow, BYOEInboxCleanupSelection } from '../../../telemetry/byoeInboxCleanupEvents';
+import { trackCleanupClosed, trackCleanupShown } from '../../../telemetry/byoeInboxCleanupEvents';
 import { ModalCheckboxWithLabel } from './SubscriptionsList/ModalBlockSender/ModalSharedComponents';
 import { getReceivedMessagesCount } from './helper';
 import type { BYOEInboxCleanupChoice, BYOEInboxCleanupOutcome } from './interface';
@@ -147,13 +149,20 @@ const SenderRow = ({ subscription, section, checked, disabled, onToggle }: Sende
     );
 };
 
+interface InboxCleanupClose {
+    how: BYOEInboxCleanupClosedHow;
+    /** Whether "Move their past emails to Archive" is ticked as it closes */
+    archive: boolean;
+}
+
 interface InboxCleanupModalProps {
     modalProps: ModalStateProps;
     subscriptions: NewsletterSubscription[];
     onConfirm: (choice: BYOEInboxCleanupChoice) => Promise<BYOEInboxCleanupOutcome>;
+    onClose: (close: InboxCleanupClose) => void;
 }
 
-const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm }: InboxCleanupModalProps) => {
+const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm, onClose }: InboxCleanupModalProps) => {
     const [selectedIDs, setSelectedIDs] = useState<string[]>([]);
     const [archive, setArchive] = useState(true);
     const [loading, withLoading] = useLoading();
@@ -165,6 +174,11 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm }: InboxCleanu
     const allSelected = count > 0 && selectedIDs.length === count;
     const someSelected = selectedIDs.length > 0 && !allSelected;
     const selectedCount = selectedIDs.length;
+
+    useEffect(() => {
+        trackCleanupShown(count);
+        // The senders are set once per opening, so this records each opening once
+    }, [count]);
 
     const handleToggleSender = (id: string) => {
         setSelectedIDs((previous) =>
@@ -179,13 +193,29 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm }: InboxCleanu
     const handleUnsubscribe = () => {
         const selectedSubscriptions = subscriptions.filter(({ ID }) => selectedIDs.includes(ID));
         void withLoading(onConfirm({ subscriptions: selectedSubscriptions, archive }))
-            .then(modalProps.onClose)
+            .then(() => {
+                onClose({ how: 'completed', archive });
+            })
             // The caller shows its own error; the window stays open so the person can try again or skip
             .catch(noop);
     };
 
+    const handleSkip = () => {
+        onClose({ how: 'skip', archive });
+    };
+
+    const handleDismiss = () => {
+        onClose({ how: 'close', archive });
+    };
+
     return (
-        <ModalTwo {...modalProps} size="large" fullscreenOnMobile disableCloseOnEscape={loading}>
+        <ModalTwo
+            {...modalProps}
+            onClose={handleDismiss}
+            size="large"
+            fullscreenOnMobile
+            disableCloseOnEscape={loading}
+        >
             <InboxCleanupHeader count={count} closeDisabled={loading} />
             <ModalTwoContent>
                 <div className="border border-weak rounded-lg overflow-hidden">
@@ -248,7 +278,7 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm }: InboxCleanu
                     <p className="m-0 mb-3 text-sm color-weak">{c('Info')
                         .t`Based only on which emails you've opened.`}</p>
                     <div className="flex flex-nowrap items-center justify-end gap-2">
-                        <Button onClick={modalProps.onClose} disabled={loading}>
+                        <Button onClick={handleSkip} disabled={loading}>
                             {c('Action').t`Skip`}
                         </Button>
                         <Button color="norm" loading={loading} disabled={!selectedCount} onClick={handleUnsubscribe}>
@@ -263,6 +293,16 @@ const InboxCleanupModal = ({ modalProps, subscriptions, onConfirm }: InboxCleanu
             </ModalTwoFooter>
         </ModalTwo>
     );
+};
+
+const getSelection = (
+    lastUnsubscribePress: BYOEInboxCleanupChoice | undefined,
+    offered: number
+): BYOEInboxCleanupSelection => {
+    if (!lastUnsubscribePress) {
+        return 'none';
+    }
+    return lastUnsubscribePress.subscriptions.length === offered ? 'all' : 'some';
 };
 
 interface BYOEInboxCleanupModalProps {
@@ -281,23 +321,37 @@ export const BYOEInboxCleanupModal = ({
     // A ref, not state: Unsubscribe closes the window with the `onClose` from the render it was pressed in,
     // which would still hold the outcome from before that run
     const outcomeRef = useRef<BYOEInboxCleanupOutcome>({ allDone: false, unsubscribed: [] });
+    // What was ticked at the last press of Unsubscribe, undefined until it's pressed
+    const lastUnsubscribePressRef = useRef<BYOEInboxCleanupChoice | undefined>(undefined);
 
     // However it's closed, it doesn't open again; a reload while it's open leaves it due for the next visit.
     // Whether it closes itself after a full success or the person closes it after some failed, it hands over
     // the last outcome (the senders it unsubscribed, and whether every ticked one is done) so the success window can open.
-    const handleClose = () => {
+    const handleClose = ({ how, archive }: InboxCleanupClose) => {
         // Its buttons and Escape still work while it fades out, which would clear it and hand the senders over twice
         if (!modalProps.open) {
             return;
         }
         clearBYOEFeature(dispatch, FeatureCode.BYOEInboxCleanupModal);
         modalProps.onClose();
-        if (outcomeRef.current.unsubscribed.length > 0) {
+
+        const lastUnsubscribePress = lastUnsubscribePressRef.current;
+        const { unsubscribed } = outcomeRef.current;
+        trackCleanupClosed({
+            how,
+            selection: getSelection(lastUnsubscribePress, subscriptions.length),
+            archive: lastUnsubscribePress?.archive ?? archive,
+            offered: subscriptions.length,
+            unsubscribed: unsubscribed.length,
+        });
+
+        if (unsubscribed.length > 0) {
             onClosedWithUnsubscribed(outcomeRef.current);
         }
     };
 
     const handleConfirm = async (choice: BYOEInboxCleanupChoice) => {
+        lastUnsubscribePressRef.current = choice;
         const outcome = await onConfirm(choice);
         outcomeRef.current = outcome;
         if (!outcome.allDone) {
@@ -309,9 +363,10 @@ export const BYOEInboxCleanupModal = ({
 
     return (
         <InboxCleanupModal
-            modalProps={{ ...modalProps, onClose: handleClose }}
+            modalProps={modalProps}
             subscriptions={subscriptions}
             onConfirm={handleConfirm}
+            onClose={handleClose}
         />
     );
 };

@@ -7,6 +7,7 @@ import { mockDefaultBreakpoints } from '@proton/components/testing/mockUseActive
 import { FeatureCode } from '@proton/features/interface';
 import { getFeatureFlagsState } from '@proton/features/testing/features';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
+import { mockTracker } from '@proton/telemetry-tracker/testing';
 
 import { mailTestRender } from '../../../helpers/tests/render';
 import useBYOEInboxCleanupConfirm from '../../../hooks/useBYOEInboxCleanupConfirm';
@@ -331,5 +332,41 @@ describe('BYOEInboxCleanup', () => {
         expect(screen.getByText('Mailing lists')).toBeInTheDocument();
         expect(screen.queryByRole('heading', { name: TITLE })).not.toBeInTheDocument();
         consoleError.mockRestore();
+    });
+
+    describe('usage telemetry for the success window', () => {
+        let tracked: ReturnType<typeof mockTracker>;
+
+        const reportsOf = (event: string) => {
+            return tracked.reports.filter((report) => {
+                return report.event === event;
+            });
+        };
+
+        beforeEach(() => {
+            tracked = mockTracker();
+            vi.mocked(useFinishedBYOEImportSenders).mockReturnValue(senders);
+        });
+
+        afterEach(() => {
+            tracked.restore();
+        });
+
+        it('records it being shown once, with every sender unsubscribed in the window across presses', async () => {
+            mockConfirm(
+                { allDone: false, unsubscribed: senders.slice(0, 1) },
+                { allDone: true, unsubscribed: senders }
+            );
+            await render(undefined, { introductionSeen: true });
+            await screen.findByRole('heading', { name: TITLE });
+            fireEvent.click(screen.getByRole('checkbox', { name: 'Select all' }));
+
+            await pressUnsubscribe();
+            await pressUnsubscribe();
+            finishClosing();
+            await screen.findByRole('heading', { name: SUCCESS_TITLE });
+
+            expect(reportsOf('success_shown').map(({ values }) => values)).toEqual([{ unsubscribed: senders.length }]);
+        });
     });
 });

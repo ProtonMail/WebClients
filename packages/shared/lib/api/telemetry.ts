@@ -60,6 +60,8 @@ export enum TelemetryMeasurementGroups {
     contentSearchIndex = 'mail.any.search_index',
     mailNewsletterSubscriptions = 'mail.web.newsletter_subscriptions',
     mailComposerBookings = 'mail.web.composer_bookings',
+    /** Inbox cleanup offered once the import into a newly connected BYOE address has finished */
+    mailBYOEInboxCleanup = 'mail.web.byoe_inbox_cleanup',
     unlimitedOffer2025 = 'any.web.unlimited_offer_2025',
     unlimitedToDuoOffer = 'any.web.unlimited_to_duo_offer',
     unlimitedToDuoDiscountedOffer = 'any.web.unlimited_to_duo_discounted_offer',
@@ -646,6 +648,12 @@ export enum TelemetryComposerBookingsEvents {
     booking_limit_displayed = 'booking_limit_displayed',
 }
 
+export enum TelemetryMailBYOEInboxCleanupEvents {
+    cleanupShown = 'cleanup_shown',
+    cleanupClosed = 'cleanup_closed',
+    successShown = 'success_shown',
+}
+
 export enum TelemetryPassExtensionEvents {
     pass_extension_installed = 'fe.pass_extension_installed',
 }
@@ -801,7 +809,8 @@ export type TelemetryEvents =
     | TelemetryMeetDashboardEvents
     | TelemetryMeetPerformanceEvents
     | TelemetryMailOnboardingEvents
-    | TelemetryComposerBookingsEvents;
+    | TelemetryComposerBookingsEvents
+    | TelemetryMailBYOEInboxCleanupEvents;
 
 export interface TelemetryReport {
     measurementGroup: TelemetryMeasurementGroups;

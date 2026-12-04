@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import { FeatureCode } from '@proton/features/interface';
 import type { NewsletterSubscription } from '@proton/shared/lib/interfaces/NewsletterSubscription';
+import { mockTracker } from '@proton/telemetry-tracker/testing';
 
 import { clearBYOEFeature } from '../../../helpers/byoeInboxCleanup';
 import { mailTestRender } from '../../../helpers/tests/render';
@@ -646,6 +647,122 @@ describe('BYOEInboxCleanupModal', () => {
 
             expect(isClosing()).toBe(true);
             expect(onClosedWithUnsubscribed).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('usage telemetry', () => {
+        let tracked: ReturnType<typeof mockTracker>;
+
+        const reportsOf = (event: string) => {
+            return tracked.reports.filter((report) => {
+                return report.event === event;
+            });
+        };
+
+        const closedReports = () => {
+            return reportsOf('cleanup_closed').map(({ dimensions, values }) => {
+                const { plan, ...ownDimensions } = dimensions ?? {};
+                return { ...ownDimensions, ...values };
+            });
+        };
+
+        beforeEach(() => {
+            tracked = mockTracker();
+        });
+
+        afterEach(() => {
+            tracked.restore();
+        });
+
+        it('records the window being shown once, with the number of senders offered', async () => {
+            await renderModal();
+
+            expect(reportsOf('cleanup_shown').map(({ values }) => values)).toEqual([
+                { offered: defaultSubscriptions.length },
+            ]);
+        });
+
+        it('records it closing itself after every ticked sender is done, with the totals the cleanup returned', async () => {
+            await renderModal({
+                onConfirm: vi.fn((choice: BYOEInboxCleanupChoice) => {
+                    return Promise.resolve({
+                        allDone: true,
+                        unsubscribed: choice.subscriptions,
+                    });
+                }),
+            });
+
+            await tickAllAndUnsubscribe();
+
+            expect(closedReports()).toEqual([
+                {
+                    how: 'completed',
+                    selection: 'all',
+                    archive: 'yes',
+                    offered: 3,
+                    unsubscribed: 3,
+                },
+            ]);
+        });
+
+        it.each([
+            { closeMethod: 'Skip', how: 'skip' },
+            { closeMethod: 'the close button', how: 'close' },
+            { closeMethod: 'Escape', how: 'close' },
+        ])('records closing with $closeMethod as $how, with nothing pressed', async ({ closeMethod, how }) => {
+            await renderModal();
+
+            fireEvent.click(getArchiveCheckbox());
+            closeWith[closeMethod]();
+
+            expect(closedReports()).toEqual([
+                {
+                    how,
+                    selection: 'none',
+                    archive: 'no',
+                    offered: 3,
+                    unsubscribed: 0,
+                },
+            ]);
+        });
+
+        it('records what was ticked at the last press when skipped after a failure, not what changed since', async () => {
+            await renderModal({
+                onConfirm: vi.fn(() => {
+                    return Promise.resolve({
+                        allDone: false,
+                        unsubscribed: defaultSubscriptions.slice(0, 1),
+                    });
+                }),
+            });
+
+            fireEvent.click(getSenderCheckbox(defaultSubscriptions[0]));
+            fireEvent.click(getSenderCheckbox(defaultSubscriptions[1]));
+            await act(async () => {
+                fireEvent.click(getUnsubscribeButton());
+            });
+            fireEvent.click(getArchiveCheckbox());
+            closeWith.Skip();
+
+            expect(closedReports()).toEqual([
+                {
+                    how: 'skip',
+                    selection: 'some',
+                    archive: 'yes',
+                    offered: 3,
+                    unsubscribed: 1,
+                },
+            ]);
+        });
+
+        it('records the close once when Skip is pressed again while the window fades out', async () => {
+            await renderModal();
+
+            closeWith.Skip();
+            expect(isClosing()).toBe(true);
+            closeWith.Skip();
+
+            expect(reportsOf('cleanup_closed')).toHaveLength(1);
         });
     });
 });

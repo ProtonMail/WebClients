@@ -16,6 +16,7 @@ import {
     allSubscriptionCount,
     selectTabLoadingState,
 } from '../../../store/newsletterSubscriptions/newsletterSubscriptionsSelector';
+import { trackSuccessShown } from '../../../telemetry/byoeInboxCleanupEvents';
 import { BYOEInboxCleanupModal } from './BYOEInboxCleanupModal';
 import { BYOEInboxCleanupSuccessModal } from './BYOEInboxCleanupSuccessModal';
 import type { BYOEInboxCleanupOutcome } from './interface';
@@ -56,6 +57,7 @@ export const BYOEInboxCleanup = () => {
     const handleClosedWithUnsubscribed = (closedWithOutcome: BYOEInboxCleanupOutcome) => {
         setOutcome(closedWithOutcome);
         successModal.openModal(true);
+        trackSuccessShown(closedWithOutcome.unsubscribed.length);
     };
 
     const handleSuccessClose = () => {
