@@ -11,11 +11,13 @@ import {
     selectMeetingInfoModel,
 } from '@proton/meet/store/slices/meetingInfoModel';
 import { setJoinError } from '@proton/meet/store/slices/uiStateSlice';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { CacheType } from '@proton/redux-utilities/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { createTimeoutError } from '@proton/shared/lib/fetch/ApiError';
 
+import { sendMeetingLeft, trackCallJoined, trackRejoinRun } from '../../telemetry/meetingLeft';
 import { markAccessTokenError } from '../../utils/accessTokenError';
 import { MEET_CORE_STALL_TIMEOUT_MS, MeetCoreStalledError } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
@@ -42,7 +44,7 @@ const mocks = vi.hoisted(() => ({
     },
 }));
 
-vi.mock('react-router-dom', () => ({ useHistory: () => ({ push: mocks.historyPush }) }));
+vi.mock('react-router-dom', () => ({ useHistory: () => ({ push: mocks.historyPush }), useLocation: () => ({}) }));
 vi.mock('@livekit/components-react', () => ({ useRoomContext: () => mocks.room }));
 vi.mock('@proton/components/hooks/useAuthentication', () => ({
     default: () => ({ hasSession: () => false, getUID: () => undefined }),
@@ -65,7 +67,6 @@ vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (name: string) => mocks.ena
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: () => mocks.meetCoreClient }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 vi.mock('../useNotifyError', () => ({ useNotifyError: () => mocks.notifyError }));
-vi.mock('./useInvalidMeetingLink', () => ({ useInvalidMeetingLink: () => ({ handleInvalidMeetingLink: vi.fn() }) }));
 vi.mock('./useSessionKey', () => ({
     useSessionKey: () => ({ getSessionKey: mocks.getSessionKey, getSessionKeyBase64: vi.fn() }),
 }));
@@ -73,6 +74,10 @@ vi.mock('./waitingRoom/useWaitingRoom', () => ({ useWaitingRoom: mocks.useWaitin
 vi.mock('../../telemetry/joinPerformance', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     trackJoinSucceeded: vi.fn(),
+}));
+vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    sendMeetActionsEvent: vi.fn(),
 }));
 
 const useMeetDispatchMock = useMeetDispatch as unknown as Mock;
@@ -107,7 +112,7 @@ const createParams = (): any => ({
     displayName: 'Alice',
     cleanupMlsState: vi.fn(),
     disallowHealthCheck: vi.fn(),
-    joinTelemetryDimensions: {},
+    joinTelemetryDimensions: { joinSource: 'link', meetingType: 'scheduled' },
 });
 
 const renderJoinFlow = (prejoinMeetingLinkName?: string) => {
@@ -125,6 +130,15 @@ const guestSentToWaitingRoom = { handled: true };
 
 const apiError = (status: number, code: number, serverMessage = 'error') =>
     Object.assign(new Error('api error'), { status, data: { Code: code, Error: serverMessage } });
+
+const expectOneJoinFinished = (dimensions: { isAfterAdmission: boolean; outcome: string; errorKind: string }) => {
+    expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+    expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+        TelemetryMeetActionsEvents.join_finished,
+        { joinSource: 'link', connectionPath: 'legacy', ...dimensions },
+        { durationMs: expect.any(Number) }
+    );
+};
 
 beforeEach(() => {
     vi.clearAllMocks();
@@ -158,6 +172,10 @@ beforeEach(() => {
         return action;
     });
     useMeetDispatchMock.mockReturnValue(dispatch);
+});
+
+afterEach(() => {
+    sendMeetingLeft('user');
 });
 
 describe('useJoinFlow joinMeeting meeting session', () => {
@@ -280,6 +298,19 @@ describe('useJoinFlow with a meet-core call that never settles', () => {
         expect(dispatch).toHaveBeenCalledWith(setJoinError('connectionServiceUnreachable'));
         expect(mocks.beginWaitingRoomJoin).not.toHaveBeenCalled();
     });
+
+    it.each(['joinMeeting', 'joinInstantMeeting'] as const)(
+        'sends join_finished as failed with callServiceUnreachable when %s finds meet-core stuck',
+        async (join) => {
+            mocks.meetCoreClient.restart.mockResolvedValue(false);
+            const { result } = renderJoinFlow('meeting-abc');
+
+            void result.current[join]('Alice');
+            await act(() => vi.advanceTimersByTimeAsync(MEET_CORE_STALL_TIMEOUT_MS));
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'callServiceUnreachable' });
+        }
+    );
 });
 
 describe('useJoinFlow joining a locked meeting', () => {
@@ -943,5 +974,314 @@ describe('useJoinFlow leaving the join page while an instant meeting starts', ()
 
         expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: setJoinError.type }));
         expect(mocks.notifyError).not.toHaveBeenCalled();
+    });
+});
+
+const instantMeeting = { meetingLinkName: 'instant-abc', passwordBase: 'instant-pw' };
+const joinAfterAdmission = () => mocks.useWaitingRoom.mock.lastCall![0].joinAfterAdmission('meeting-abc');
+
+const leaveWhilePending = async (
+    step: Mock,
+    settle: (pending: PromiseWithResolvers<unknown>) => void,
+    join: (result: { current: ReturnType<typeof useJoinFlow> }) => Promise<void>
+) => {
+    const pending = Promise.withResolvers<unknown>();
+    step.mockReturnValue(pending.promise);
+    const { result, unmount } = renderJoinFlow();
+
+    const joining = join(result);
+    await waitFor(() => expect(step).toHaveBeenCalled());
+    unmount();
+    settle(pending);
+    await joining;
+};
+
+const mockSuccessfulJoins = () => {
+    mocks.beginWaitingRoomJoin.mockResolvedValue({ handled: false, isWaitingRoomHostJoin: false });
+    mocks.createInstantMeeting.mockResolvedValue(instantMeeting);
+    mockConnectWithMls.mockResolvedValue({});
+};
+
+describe('useJoinFlow join_finished telemetry', () => {
+    beforeEach(mockSuccessfulJoins);
+
+    describe('for joinMeeting', () => {
+        it('sends success once the person joined', async () => {
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'success', errorKind: 'n/a' });
+        });
+
+        it('sends failed with the kind of the error when reading the meeting fails', async () => {
+            mockMeetingInfo.mockRejectedValue(apiError(422, 2026));
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'wrongPassword' });
+        });
+
+        it('sends failed with the kind of the error when connecting fails', async () => {
+            mockConnectWithMls.mockRejectedValue(apiError(422, 2502));
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'meetingLocked' });
+        });
+
+        it('sends waiting_room when the guest is sent to the waiting room', async () => {
+            mocks.beginWaitingRoomJoin.mockResolvedValue(guestSentToWaitingRoom);
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'waiting_room', errorKind: 'n/a' });
+        });
+
+        it.each([
+            ['connected', ({ resolve }: PromiseWithResolvers<unknown>) => resolve({})],
+            ['failed to connect', ({ reject }: PromiseWithResolvers<unknown>) => reject(new Error('connect failed'))],
+        ])('sends cancelled when the person left the join page and the connection then %s', async (_, settle) => {
+            await leaveWhilePending(mockConnectWithMls, settle, (result) => result.current.joinMeeting('Alice'));
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'cancelled', errorKind: 'n/a' });
+        });
+
+        it('sends nothing for a second join while the first one is still connecting', async () => {
+            const connecting = Promise.withResolvers<unknown>();
+            mockConnectWithMls.mockReturnValue(connecting.promise);
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                const first = result.current.joinMeeting('Alice');
+                await result.current.joinMeeting('Alice');
+                connecting.resolve({});
+                await first;
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'success', errorKind: 'n/a' });
+        });
+    });
+
+    describe('for joinInstantMeeting', () => {
+        it('sends success once the host joined the meeting it started', async () => {
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinInstantMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'success', errorKind: 'n/a' });
+        });
+
+        it('sends failed with unknown when meet-core failed to initialize', async () => {
+            mocks.meetCoreClient.whenReady.mockRejectedValue(new Error('init failed'));
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinInstantMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'unknown' });
+        });
+
+        it('sends failed with the kind of the error when creating the meeting fails', async () => {
+            vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+            mocks.createInstantMeeting.mockRejectedValue(new Error('Failed to fetch'));
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinInstantMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'offline' });
+        });
+
+        it('sends failed with the kind of the error when connecting fails', async () => {
+            mockConnectWithMls.mockRejectedValue(ConnectionError.serverUnreachable('could not establish signal'));
+            const { result } = renderJoinFlow();
+
+            await act(async () => {
+                await result.current.joinInstantMeeting('Alice');
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'failed', errorKind: 'callServiceUnreachable' });
+        });
+
+        it.each([
+            ['meet-core got ready', mocks.meetCoreClient.whenReady, undefined],
+            ['the meeting was created', mocks.createInstantMeeting, instantMeeting],
+            ['connecting to the meeting', mockConnectWithMls, {}],
+        ])('sends cancelled when the host left while %s', async (_, step, value) => {
+            await leaveWhilePending(
+                step,
+                ({ resolve }) => resolve(value),
+                (result) => result.current.joinInstantMeeting('Alice')
+            );
+
+            expectOneJoinFinished({ isAfterAdmission: false, outcome: 'cancelled', errorKind: 'n/a' });
+        });
+
+        it('sends success when the host left once joined, while the meeting was read again', async () => {
+            await leaveWhilePending(
+                mockRefresh,
+                ({ resolve }) => resolve({ meetingInfo }),
+                (result) => result.current.joinInstantMeeting('Alice')
+            );
+
+            expect(mocks.room.disconnect).toHaveBeenCalled();
+            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                TelemetryMeetActionsEvents.join_finished,
+                {
+                    joinSource: 'link',
+                    connectionPath: 'legacy',
+                    isAfterAdmission: false,
+                    outcome: 'success',
+                    errorKind: 'n/a',
+                },
+                { durationMs: expect.any(Number) }
+            );
+        });
+    });
+
+    describe('for joinAfterAdmission', () => {
+        it('sends success with isAfterAdmission once the admitted guest joined', async () => {
+            renderJoinFlow();
+
+            await act(async () => {
+                await joinAfterAdmission();
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: true, outcome: 'success', errorKind: 'n/a' });
+        });
+
+        it('sends failed with the kind of the error and isAfterAdmission when connecting fails', async () => {
+            mockConnectWithMls.mockRejectedValue(apiError(422, 2502));
+            renderJoinFlow();
+
+            await act(async () => {
+                await joinAfterAdmission();
+            });
+
+            expectOneJoinFinished({ isAfterAdmission: true, outcome: 'failed', errorKind: 'meetingLocked' });
+        });
+
+        it('sends cancelled with isAfterAdmission when the guest left the join page while connecting', async () => {
+            await leaveWhilePending(mockConnectWithMls, ({ resolve }) => resolve({}), joinAfterAdmission);
+
+            expectOneJoinFinished({ isAfterAdmission: true, outcome: 'cancelled', errorKind: 'n/a' });
+        });
+    });
+});
+
+describe('useJoinFlow meeting_left', () => {
+    const getMeetingLeftReasons = () =>
+        vi
+            .mocked(sendMeetActionsEvent)
+            .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+            .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
+
+    beforeEach(mockSuccessfulJoins);
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it.each([
+        ['joinMeeting', (result: { current: ReturnType<typeof useJoinFlow> }) => result.current.joinMeeting('Alice')],
+        [
+            'joinInstantMeeting',
+            (result: { current: ReturnType<typeof useJoinFlow> }) => result.current.joinInstantMeeting('Alice'),
+        ],
+        ['joinAfterAdmission', () => joinAfterAdmission()],
+    ])('starts the call once %s joined', async (_name, join) => {
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await join(result);
+        });
+        sendMeetingLeft('user');
+
+        expect(getMeetingLeftReasons()).toEqual(['user']);
+    });
+
+    it('does not start a call when the join fails', async () => {
+        mockConnectWithMls.mockRejectedValue(apiError(422, 2502));
+        const { result } = renderJoinFlow();
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+        sendMeetingLeft('user');
+
+        expect(getMeetingLeftReasons()).toEqual([]);
+    });
+
+    it('is sent as user when the host left the join page once joined, while the meeting was read again', async () => {
+        await leaveWhilePending(
+            mockRefresh,
+            ({ resolve }) => resolve({ meetingInfo }),
+            (result) => result.current.joinInstantMeeting('Alice')
+        );
+
+        expect(getMeetingLeftReasons()).toEqual(['user']);
+    });
+
+    it('is sent as user once when the join page goes away during a call, and the next call starts fresh', async () => {
+        vi.useFakeTimers({ now: 1_000_000, toFake: ['Date'] });
+        const firstJoinPage = renderJoinFlow();
+        await act(async () => {
+            await firstJoinPage.result.current.joinMeeting('Alice');
+        });
+        trackRejoinRun();
+        vi.setSystemTime(1_000_000 + 60_000);
+
+        firstJoinPage.unmount();
+
+        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+            TelemetryMeetActionsEvents.meeting_left,
+            { leaveReason: 'user', hadRejoin: true, connectionState: 'reconnecting', connectionPath: 'legacy' },
+            { rejoins: 1, durationMs: 60_000 }
+        );
+        expect(getMeetingLeftReasons()).toEqual(['user']);
+        vi.mocked(sendMeetActionsEvent).mockClear();
+
+        const nextJoinPage = renderJoinFlow();
+        await act(async () => {
+            await nextJoinPage.result.current.joinMeeting('Alice');
+        });
+        vi.setSystemTime(1_000_000 + 65_000);
+        sendMeetingLeft('removed');
+
+        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+            TelemetryMeetActionsEvents.meeting_left,
+            { leaveReason: 'removed', hadRejoin: false, connectionState: 'connected', connectionPath: 'legacy' },
+            { rejoins: 0, durationMs: 5_000 }
+        );
+    });
+
+    it('is sent as meeting_ended when a join from the readmission prejoin finds the meeting gone', async () => {
+        trackCallJoined();
+        mockMeetingInfo.mockRejectedValue(apiError(422, 2501, 'Meeting does not exist'));
+        const joinPage = renderJoinFlow();
+
+        await act(async () => {
+            await joinPage.result.current.joinMeeting('Alice');
+        });
+        expect(mocks.historyPush).toHaveBeenCalledWith('/dashboard');
+        joinPage.unmount();
+
+        expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
     });
 });

@@ -27,6 +27,17 @@ export type PictureInPictureTrigger =
 type LayoutTrigger = 'manual' | 'auto_screen_share';
 type SuccessOutcome = 'success' | 'failed';
 export type PermissionOutcome = 'granted' | 'denied' | 'dismissed';
+export type RejoinOutcomeDimension = SuccessOutcome | 'cancelled' | 'readmission' | 'meeting_ended';
+export type RejoinFailureReasonDimension =
+    | 'offline'
+    | 'retries_exhausted'
+    | 'not_retryable'
+    | 'automatic_limit'
+    | 'n/a';
+type JoinOutcomeDimension = SuccessOutcome | 'cancelled' | 'waiting_room';
+export type LeaveReason = 'user' | 'meeting_ended' | 'removed' | 'joined_elsewhere' | 'page_exit';
+export type MeetingConnectionState = 'connected' | 'reconnecting' | 'connection_lost' | 'awaiting_readmission';
+export type ConnectionPath = 'legacy';
 type CaptionsFailureReason = 'agent_start_timeout' | 'agent_stopped' | 'request_failed' | 'transcription_failed';
 export type BackgroundSizeBucket = '0-1MB' | '1-5MB' | '5-10MB';
 export type WaitTimeBucket = '0-30s' | '30s-2m' | '2-5m' | '5m+';
@@ -113,11 +124,35 @@ export interface MeetActionsDimensions {
     [Actions.meeting_details_opened]: NoDimensions;
     [Actions.connection_lost_modal_shown]: NoDimensions;
     [Actions.connection_lost_modal_answered]: { action: 'rejoin' | 'leave'; outcome: SuccessOutcome };
+    [Actions.rejoin_finished]: {
+        rejoinReason: string;
+        isManual: boolean;
+        outcome: RejoinOutcomeDimension;
+        failureReason: RejoinFailureReasonDimension;
+        errorKind: string;
+        connectionPath: ConnectionPath;
+    };
+    [Actions.join_finished]: {
+        joinSource: JoinSource;
+        isAfterAdmission: boolean;
+        outcome: JoinOutcomeDimension;
+        errorKind: string;
+        connectionPath: ConnectionPath;
+    };
+    [Actions.meeting_left]: {
+        leaveReason: LeaveReason;
+        hadRejoin: boolean;
+        connectionState: MeetingConnectionState;
+        connectionPath: ConnectionPath;
+    };
     [Actions.audio_playback_recovered]: { trigger: 'retry' | 'user_tap'; fromState: AudioContextState };
 }
 
 export interface MeetActionsValues {
     [Actions.waiting_room_retry_clicked]: { attemptNumber: number };
+    [Actions.rejoin_finished]: { attempts: number; durationMs: number };
+    [Actions.join_finished]: { durationMs: number };
+    [Actions.meeting_left]: { rejoins: number; durationMs: number };
 }
 
 /** Events of meet.web.actions that carry the role of the user in the meeting. */

@@ -15,12 +15,14 @@ import {
     setPreviousMeeting,
     setUpsellModalType,
 } from '@proton/meet/store/slices/meetAppStateSlice';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { sendMeetingLeft, trackCallJoined, trackRejoinRun } from '../../telemetry/meetingLeft';
 import { LIVEKIT_RECONNECT_STALL_TIMEOUT_MS, ROOM_DELETED_TOPIC, useRoomEventHandlers } from './useRoomEventHandlers';
 
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
@@ -30,6 +32,10 @@ vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.f
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
 vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }));
 vi.mock('@proton/meet/api/meetSrpRequests', () => ({ requestMeetingInfo: vi.fn() }));
+vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    sendMeetActionsEvent: vi.fn(),
+}));
 
 const useRoomContextMock = useRoomContext as unknown as Mock;
 const useHistoryMock = useHistory as unknown as Mock;
@@ -78,6 +84,12 @@ const getHandler = (event: RoomEvent): ((...args: any[]) => void) => {
     return call?.[1];
 };
 
+const getMeetingLeftReasons = () =>
+    vi
+        .mocked(sendMeetActionsEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+        .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
+
 describe('useRoomEventHandlers', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -90,6 +102,10 @@ describe('useRoomEventHandlers', () => {
         useFlagMock.mockReturnValue(false);
         useApiMock.mockReturnValue(mockApi);
         mockRoom.disconnect.mockResolvedValue(undefined);
+    });
+
+    afterEach(() => {
+        sendMeetingLeft('user');
     });
 
     it('does not register listeners while not joined', () => {
@@ -361,6 +377,75 @@ describe('useRoomEventHandlers', () => {
                 expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             });
         });
+
+        const meetingEndingDisconnects = [
+            [DisconnectReason.ROOM_DELETED, 'meeting_ended'],
+            [DisconnectReason.PARTICIPANT_REMOVED, 'removed'],
+            [DisconnectReason.ROOM_CLOSED, 'meeting_ended'],
+            [DisconnectReason.DUPLICATE_IDENTITY, 'joined_elsewhere'],
+        ].map(([reason, leaveReason]) => [DisconnectReason[reason as DisconnectReason], leaveReason, reason]);
+
+        it.each(meetingEndingDisconnects)(
+            'sends meeting_left once for a %s disconnect in the call as %s, connected',
+            (_name, leaveReason, reason) => {
+                trackCallJoined();
+                renderHook(() => useRoomEventHandlers(createParams()));
+
+                act(() => getHandler(RoomEvent.Disconnected)(reason));
+
+                expect(getMeetingLeftReasons()).toEqual([leaveReason]);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.meeting_left,
+                    { leaveReason, hadRejoin: false, connectionState: 'connected', connectionPath: 'legacy' },
+                    { rejoins: 0, durationMs: expect.any(Number) }
+                );
+            }
+        );
+
+        it.each(meetingEndingDisconnects)(
+            'sends meeting_left for a %s disconnect during a rejoin run as %s, reconnecting',
+            (_name, leaveReason, reason) => {
+                trackCallJoined();
+                trackRejoinRun();
+                const isReconnectingRef = { current: true };
+                const params = createParams({
+                    isReconnectingRef,
+                    cancelReconnection: vi.fn(() => {
+                        isReconnectingRef.current = false;
+                    }),
+                });
+                renderHook(() => useRoomEventHandlers(params));
+
+                act(() => getHandler(RoomEvent.Disconnected)(reason));
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.meeting_left,
+                    { leaveReason, hadRejoin: true, connectionState: 'reconnecting', connectionPath: 'legacy' },
+                    { rejoins: 1, durationMs: expect.any(Number) }
+                );
+            }
+        );
+
+        it('does not send meeting_left for a CLIENT_INITIATED disconnect, as the leave that caused it sends it', () => {
+            trackCallJoined();
+            renderHook(() => useRoomEventHandlers(createParams()));
+
+            act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.CLIENT_INITIATED));
+
+            expect(getMeetingLeftReasons()).toEqual([]);
+        });
+
+        it.each<[string, DisconnectReason | undefined]>([
+            ['none', undefined],
+            ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],
+        ])('does not send meeting_left for a %s disconnect, which rejoins', (_name, reason) => {
+            trackCallJoined();
+            renderHook(() => useRoomEventHandlers(createParams()));
+
+            act(() => getHandler(RoomEvent.Disconnected)(reason));
+
+            expect(getMeetingLeftReasons()).toEqual([]);
+        });
     });
 
     describe('Reconnected handler', () => {
@@ -401,6 +486,16 @@ describe('useRoomEventHandlers', () => {
             expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
             expect(params.meetingLinkNameRef.current).toBe('');
             expect(params.reportMeetError).not.toHaveBeenCalled();
+        });
+
+        it('sends meeting_left once as meeting_ended when the meeting no longer exists', async () => {
+            requestMeetingInfoMock.mockRejectedValue(meetingGoneError);
+            trackCallJoined();
+            renderHook(() => useRoomEventHandlers(createParams()));
+
+            await act(() => getHandler(RoomEvent.Reconnected)());
+
+            expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
         });
 
         it.each([

@@ -210,6 +210,9 @@ export enum TelemetryMeetActionsEvents {
     meeting_details_opened = 'meeting_details_opened',
     connection_lost_modal_shown = 'connection_lost_modal_shown',
     connection_lost_modal_answered = 'connection_lost_modal_answered',
+    rejoin_finished = 'rejoin_finished',
+    join_finished = 'join_finished',
+    meeting_left = 'meeting_left',
     audio_playback_recovered = 'audio_playback_recovered',
 }
 

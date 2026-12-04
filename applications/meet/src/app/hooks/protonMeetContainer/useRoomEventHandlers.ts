@@ -27,6 +27,7 @@ import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiErr
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { sendMeetingLeft } from '../../telemetry/meetingLeft';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors';
 import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
@@ -221,6 +222,7 @@ export const useRoomEventHandlers = ({
         }
 
         if (reason === DisconnectReason.ROOM_DELETED) {
+            sendMeetingLeft('meeting_ended');
             if (isExpiringRef.current) {
                 history.push('/dashboard');
             } else {
@@ -238,8 +240,10 @@ export const useRoomEventHandlers = ({
             }
             isExpiringRef.current = false;
         } else if (reason === DisconnectReason.PARTICIPANT_REMOVED) {
+            sendMeetingLeft('removed');
             showMeetingEnded(UpsellModalTypes.RemovedFromMeeting);
-        } else if (reason !== undefined && reason !== DisconnectReason.CLIENT_INITIATED) {
+        } else if (reason === DisconnectReason.DUPLICATE_IDENTITY || reason === DisconnectReason.ROOM_CLOSED) {
+            sendMeetingLeft(reason === DisconnectReason.DUPLICATE_IDENTITY ? 'joined_elsewhere' : 'meeting_ended');
             reportMeetError('Room disconnected unexpectedly', { context: { error: DisconnectReason[reason] } });
         }
     });

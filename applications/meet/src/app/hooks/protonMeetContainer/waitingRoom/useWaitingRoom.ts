@@ -13,6 +13,7 @@ import {
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 import type { WaitingRoomContextValues } from '../../../contexts/WaitingRoomContext';
+import { sendMeetingLeft } from '../../../telemetry/meetingLeft';
 import { useNotifyError } from '../../useNotifyError';
 import type { GetSessionKeyBase64 } from '../useSessionKey';
 import { useHostWaitingRoom } from './useHostWaitingRoom';
@@ -83,6 +84,7 @@ export const useWaitingRoom = ({
     }, [admissionStatus]);
 
     const handleGuestWaitingRoomLeave = useCallback(async () => {
+        sendMeetingLeft('user');
         dispatch(setJoiningInProgress(false));
         await leave(waitingRoomMeetingLinkNameRef.current ?? undefined);
         cleanupJoin();

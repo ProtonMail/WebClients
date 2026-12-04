@@ -8,12 +8,20 @@ import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import { setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
 import { ProtonMeetContainer } from './ProtonMeetContainer';
+
+interface MeetContainerProps {
+    handleLeave: () => void;
+    handleEndMeeting: () => Promise<void>;
+    handleMeetingExpired: () => Promise<void>;
+}
 
 const { Passthrough, Nothing, PrejoinContainer, ConnectionLostModal, meetContainerProps, reportMeetError } = vi.hoisted(
     () => ({
@@ -21,7 +29,7 @@ const { Passthrough, Nothing, PrejoinContainer, ConnectionLostModal, meetContain
         Nothing: () => null,
         PrejoinContainer: vi.fn(() => null),
         ConnectionLostModal: vi.fn(() => null),
-        meetContainerProps: { current: null as null | { handleMeetingExpired: () => Promise<void> } },
+        meetContainerProps: { current: null as null | MeetContainerProps },
         reportMeetError: vi.fn(),
     })
 );
@@ -35,6 +43,10 @@ vi.mock('@proton/meet/store/hooks', () => ({
 }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
 vi.mock('@proton/components/hooks/useBeforeUnload', () => ({ default: () => {} }));
+vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    sendMeetActionsEvent: vi.fn(),
+}));
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
     useMeetErrorReporting: () => ({ reportMeetError, clearSentryReportErrorCounts: vi.fn() }),
 }));
@@ -45,7 +57,7 @@ vi.mock('../../contexts/MediaManagementProvider/MediaManagementContext', () => (
 vi.mock('../../contexts/MeetingRecorderContext', () => ({ MeetingRecorderProvider: Passthrough }));
 vi.mock('../../contexts/WaitingRoomContext', () => ({ WaitingRoomProvider: Passthrough }));
 vi.mock('../MeetContainer', () => ({
-    MeetContainer: (props: { handleMeetingExpired: () => Promise<void> }) => {
+    MeetContainer: (props: MeetContainerProps) => {
         meetContainerProps.current = props;
         return null;
     },
@@ -179,6 +191,12 @@ const mockDispatch = vi.fn();
 const getRoomHandler = (event: RoomEvent): ((...args: any[]) => void) =>
     mockRoom.on.mock.calls.find(([registeredEvent]) => registeredEvent === event)?.[1];
 
+const getMeetingLeftReasons = () =>
+    vi
+        .mocked(sendMeetActionsEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+        .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
+
 const expireMeeting = async () => {
     render(<ProtonMeetContainer keyProvider={keyProvider} />);
     await act(() => meetContainerProps.current!.handleMeetingExpired());
@@ -194,6 +212,10 @@ beforeEach(() => {
     (useMeetSelector as Mock).mockImplementation((selector: (state: unknown) => unknown) => selector(mockState));
     (useMeetStore as Mock).mockReturnValue({ getState: () => mockState });
     (useMeetCoreClient as Mock).mockReturnValue(mockMeetCoreClient);
+});
+
+afterEach(() => {
+    sendMeetingLeft('user');
 });
 
 describe('ProtonMeetContainer connection states', () => {
@@ -329,5 +351,84 @@ describe('ProtonMeetContainer page exit', () => {
         await hidePage();
 
         expect(reportMeetError).toHaveBeenCalledWith('Error leaving meeting', { context: { error } });
+    });
+});
+
+describe('ProtonMeetContainer meeting_left', () => {
+    const renderJoinedCall = (participants: object, user?: object) => {
+        setState(participants, user);
+        trackCallJoined();
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+    };
+
+    it('is sent as user when the person leaves', () => {
+        renderJoinedCall(participant, { value: {} });
+
+        act(() => meetContainerProps.current!.handleLeave());
+
+        expect(getMeetingLeftReasons()).toEqual(['user']);
+    });
+
+    it('is sent as meeting_ended once the host ended the meeting for all', async () => {
+        renderJoinedCall(signedInHost, { value: {} });
+
+        await act(() => meetContainerProps.current!.handleEndMeeting());
+
+        expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
+    });
+
+    it('is not sent when ending the meeting for all fails, as the host stays in the call', async () => {
+        renderJoinedCall(signedInHost, { value: {} });
+        mockMeetCoreClient.endMeeting.mockRejectedValueOnce(new Error('end failed'));
+
+        await act(() => expect(meetContainerProps.current!.handleEndMeeting()).rejects.toThrow('end failed'));
+
+        expect(getMeetingLeftReasons()).toEqual([]);
+    });
+
+    it('is sent as meeting_ended when the meeting expires for the host', async () => {
+        renderJoinedCall(guestHost);
+
+        await act(() => meetContainerProps.current!.handleMeetingExpired());
+
+        expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
+    });
+
+    it('is sent once as meeting_ended when the server deletes the room while the host ends it', async () => {
+        renderJoinedCall(signedInHost, { value: { hasPaidMeet: true } });
+        mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
+            getRoomHandler(RoomEvent.Disconnected)(DisconnectReason.ROOM_DELETED);
+        });
+
+        await act(() => meetContainerProps.current!.handleMeetingExpired());
+
+        expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
+    });
+
+    it('is sent as meeting_ended, not user, when the meeting expires for a participant', async () => {
+        renderJoinedCall(participant, { value: {} });
+
+        await act(() => meetContainerProps.current!.handleMeetingExpired());
+
+        expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
+    });
+
+    it('is sent as user, with the connection lost, when the person leaves from the Connection lost modal', () => {
+        setState(participant, { value: {} });
+        mockState.connection = { ...(mockState.connection as object), joinedRoom: false, reconnectionFailed: true };
+        trackCallJoined();
+        trackRejoinRun();
+        trackConnectionState('connection_lost');
+        render(<ProtonMeetContainer keyProvider={keyProvider} />);
+        const [[{ onLeave }]] = ConnectionLostModal.mock.calls as unknown as [[{ onLeave: () => void }]];
+
+        act(() => onLeave());
+
+        expect(getMeetingLeftReasons()).toEqual(['user']);
+        expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+            TelemetryMeetActionsEvents.meeting_left,
+            { leaveReason: 'user', hadRejoin: true, connectionState: 'connection_lost', connectionPath: 'legacy' },
+            { rejoins: 1, durationMs: expect.any(Number) }
+        );
     });
 });

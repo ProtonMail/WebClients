@@ -7,6 +7,7 @@ import { meetingsThunk } from '@proton/meet/store/slices/meetings';
 import { selectIsGuest } from '@proton/meet/store/slices/userSlice';
 import { CacheType } from '@proton/redux-utilities/interface';
 
+import { sendMeetingLeft } from '../../telemetry/meetingLeft';
 import type { JoinLocationState } from '../../types';
 
 export const useInvalidMeetingLink = () => {
@@ -25,6 +26,7 @@ export const useInvalidMeetingLink = () => {
             void dispatch(meetingsThunk({ cache: CacheType.None }));
         }
 
+        sendMeetingLeft('meeting_ended');
         history.push('/dashboard');
     }, [dispatch, history, isGuest, hasMeetingDetails]);
 
