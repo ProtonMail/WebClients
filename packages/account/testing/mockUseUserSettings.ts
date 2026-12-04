@@ -8,7 +8,7 @@ import {
 import * as useUserSettingsModule from '../userSettings/hooks';
 
 const defaultUserSettings: UserSettings = {
-    '2FA': { Enabled: 0, Allowed: 0, ExpirationTime: null, RegisteredKeys: [] },
+    '2FA': { Enabled: 0, Allowed: 0, ExpirationTime: null, RegisteredKeys: [], MaxRegisteredKeys: 4 },
     AIAssistantFlags: 0,
     AppWelcome: {},
     BreachAlerts: { Eligible: 0, Value: 0, EmailNotifications: 0 },
