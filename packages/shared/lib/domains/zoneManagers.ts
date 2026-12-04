@@ -32,7 +32,7 @@ const zoneManagerOverrides: Partial<Record<ZoneManager, ZoneManagerOverrides>> =
     [ZoneManager.WIX]: blankApexHostnameOverrides,
     [ZoneManager.PORKBUN]: blankApexHostnameOverrides,
     [ZoneManager.AMAZON_ROUTE_53]: blankApexHostnameOverrides,
-    [ZoneManager.HOSTPOINT]: blankApexHostnameOverrides,
+    [ZoneManager.INFOMANIAK]: blankApexHostnameOverrides,
     [ZoneManager.OVH]: blankApexHostnameOverrides,
 };
 

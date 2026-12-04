@@ -27,7 +27,7 @@ export type DNSGroup = {
 const DNSGroupRecords: FC<{ group: DNSGroup; onRefresh?: () => Promise<void> }> = ({ group, onRefresh }) => {
     const { createNotification } = useNotifications();
     const handleCopy = () => createNotification({ text: c('Success').t`Value copied to clipboard` });
-    const hostDefaultValue = c('Label for domain setup').t`Use default value (e.g. “@”)`;
+    const hostDefaultValue = c('Label for domain setup').t`Use default value (e.g. “@” or leave it empty)`;
     const capitalizedGroup = capitalize(group.name);
     const [{ state }] = group.records;
     const [loading, withLoading] = useLoading();
