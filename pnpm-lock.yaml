@@ -2089,6 +2089,9 @@ importers:
       '@proton/redux-shared-store-types':
         specifier: workspace:^
         version: link:../../packages/redux-shared-store-types
+      '@proton/redux-utilities':
+        specifier: workspace:^
+        version: link:../../packages/redux-utilities
       '@proton/settings':
         specifier: workspace:^
         version: link:../../packages/settings
