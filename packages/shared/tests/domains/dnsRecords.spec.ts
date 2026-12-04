@@ -14,7 +14,7 @@ const BLANK_APEX_ZONE_MANAGERS = [
     ZoneManager.WIX,
     ZoneManager.PORKBUN,
     ZoneManager.AMAZON_ROUTE_53,
-    ZoneManager.HOSTPOINT,
+    ZoneManager.INFOMANIAK,
     ZoneManager.OVH,
 ];
 
@@ -208,6 +208,15 @@ describe('getDomainDnsRecords', () => {
             dmarc: defaults.dmarc,
         });
     });
+
+    it.each(Object.values(ZoneManager).filter((zoneManager) => !BLANK_APEX_ZONE_MANAGERS.includes(zoneManager)))(
+        'keeps the zone apex hostname for %s',
+        (zoneManager) => {
+            const domain = buildDomain('example.com');
+
+            expect(getDomainDnsRecords(domain, { zoneManager })).toEqual(getDefaultDnsRecords(domain));
+        }
+    );
 
     it.each(Object.values(ZoneManager))('keeps every subdomain hostname for %s', (zoneManager) => {
         const domain = buildDomain('mail.example.com');
