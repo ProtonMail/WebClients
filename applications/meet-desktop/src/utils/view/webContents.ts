@@ -19,6 +19,7 @@ import { resetHiddenViews, showView, showNetworkErrorPage } from "./viewManageme
 import {
     getAccountView,
     getCurrentView,
+    getMeetView,
     getWebContentsViewName,
     getCurrentViewID,
     getViewURL,
@@ -183,7 +184,7 @@ export function handleWebContents(contents: WebContents) {
                 return details.preventDefault();
             }
 
-            if (isMeet(details.url)) {
+            if (isMeet(details.url) && getCurrentView() !== getMeetView()) {
                 showView("meet", details.url);
                 return details.preventDefault();
             }
