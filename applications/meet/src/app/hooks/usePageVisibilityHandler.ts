@@ -9,18 +9,19 @@ import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
 
 interface UsePageVisibilityHandlerParams {
     joinedRoom: boolean;
-    isPipActive: boolean;
 }
 
 /**
- * Hook to handle Safari websocket ping/pong settings, media playback, and video subscriptions when page visibility changes.
+ * Hook to handle Safari websocket ping/pong settings, media playback, and video subscriptions when page visibility
+ * or Picture-in-Picture changes.
  * When in background:
  *   - Safari only: sets websocket parameters to 60 seconds to prevent disconnection
- *   - Unsubscribes all video tracks to save bandwidth and resources (with debounce)
  * When returning to foreground:
  *   - Safari only: resets websocket parameters to null (default)
  *   - Resumes paused audio and video elements that were created while in background
- *   - Resubscribes all video tracks (with debounce)
+ * After either change, and when a Picture-in-Picture window opens or closes (with debounce):
+ *   - Unsubscribes all video tracks while the page is hidden and no Picture-in-Picture window shows them,
+ *     resubscribes them otherwise
  *
  * Only the websocket settings are Safari only: elsewhere the defaults let a background tab notice a
  * lost connection quickly. Chrome throttles a hidden page with a live WebRTC connection to one timer
@@ -29,7 +30,7 @@ interface UsePageVisibilityHandlerParams {
  * based and does not re-fire on a backgrounded tab. It stays in this handler so the setEnabled
  * burst cannot reach the socket while Safari is still reconfiguring the websocket.
  */
-export const usePageVisibilityHandler = ({ joinedRoom, isPipActive }: UsePageVisibilityHandlerParams) => {
+export const usePageVisibilityHandler = ({ joinedRoom }: UsePageVisibilityHandlerParams) => {
     const meetCoreClient = useMeetCoreClient();
 
     const { reportMeetError } = useMeetErrorReporting();
@@ -47,14 +48,40 @@ export const usePageVisibilityHandler = ({ joinedRoom, isPipActive }: UsePageVis
             return;
         }
 
-        const handleVisibilityChange = async () => {
-            // Clear any pending debounce timeout
+        const pauseOrResumeVideos = async () => {
+            const areVideosOutOfSight = document.visibilityState === 'hidden' && !document.pictureInPictureElement;
+
+            if (areVideosOutOfSight) {
+                try {
+                    await unsubscribeAllVideos();
+                } catch (error) {
+                    reportMeetError('Failed to unsubscribe all videos for background', error);
+                }
+                return;
+            }
+
+            try {
+                await resubscribeAllVideos();
+            } catch (error) {
+                reportMeetError('Failed to resubscribe all videos for foreground', error);
+            }
+        };
+
+        const cancelScheduledPauseOrResumeVideos = () => {
             if (debounceTimeoutRef.current) {
                 clearTimeout(debounceTimeoutRef.current);
                 debounceTimeoutRef.current = null;
             }
+        };
 
-            // Immediate actions (no debounce needed)
+        const schedulePauseOrResumeVideos = () => {
+            cancelScheduledPauseOrResumeVideos();
+            debounceTimeoutRef.current = setTimeout(pauseOrResumeVideos, DEBOUNCE_DELAY);
+        };
+
+        const handleVisibilityChange = async () => {
+            cancelScheduledPauseOrResumeVideos();
+
             if (document.visibilityState === 'hidden') {
                 // Page is in background, set websocket parameters to 60 and max ping failures to 3
                 // This is to prevent the websocket from being closed due to inactivity
@@ -67,22 +94,6 @@ export const usePageVisibilityHandler = ({ joinedRoom, isPipActive }: UsePageVis
                         reportMeetError('Failed to set websocket parameters for background', error);
                     }
                 }
-
-                // Picture-in-Picture keeps rendering remote cameras from a hidden tab,
-                // so pausing freezes the thumbnails in a window the user is watching.
-                if (isPipActive || document.pictureInPictureElement) {
-                    return;
-                }
-
-                // Debounce video unsubscription to avoid rapid toggle
-                debounceTimeoutRef.current = setTimeout(async () => {
-                    try {
-                        await unsubscribeAllVideos();
-                    } catch (error) {
-                        reportMeetError('Failed to unsubscribe all videos for background', error);
-                    }
-                    debounceTimeoutRef.current = null;
-                }, DEBOUNCE_DELAY);
             } else if (document.visibilityState === 'visible') {
                 // Page is in foreground, reset websocket parameters to null to use the default values
                 if (isSafari()) {
@@ -123,28 +134,20 @@ export const usePageVisibilityHandler = ({ joinedRoom, isPipActive }: UsePageVis
                         }
                     }
                 }
-
-                // Debounce video resubscription to avoid rapid toggle
-                debounceTimeoutRef.current = setTimeout(async () => {
-                    try {
-                        await resubscribeAllVideos();
-                    } catch (error) {
-                        reportMeetError('Failed to resubscribe all videos for foreground', error);
-                    }
-                    debounceTimeoutRef.current = null;
-                }, DEBOUNCE_DELAY);
             }
+
+            schedulePauseOrResumeVideos();
         };
 
         document.addEventListener('visibilitychange', handleVisibilityChange);
+        document.addEventListener('enterpictureinpicture', schedulePauseOrResumeVideos);
+        document.addEventListener('leavepictureinpicture', schedulePauseOrResumeVideos);
 
         return () => {
             document.removeEventListener('visibilitychange', handleVisibilityChange);
-            // Clear any pending timeout on cleanup
-            if (debounceTimeoutRef.current) {
-                clearTimeout(debounceTimeoutRef.current);
-                debounceTimeoutRef.current = null;
-            }
+            document.removeEventListener('enterpictureinpicture', schedulePauseOrResumeVideos);
+            document.removeEventListener('leavepictureinpicture', schedulePauseOrResumeVideos);
+            cancelScheduledPauseOrResumeVideos();
         };
     }, [
         meetCoreClient,
@@ -153,6 +156,5 @@ export const usePageVisibilityHandler = ({ joinedRoom, isPipActive }: UsePageVis
         unsubscribeAllVideos,
         resubscribeAllVideos,
         handlesVideoSubscriptions,
-        isPipActive,
     ]);
 };

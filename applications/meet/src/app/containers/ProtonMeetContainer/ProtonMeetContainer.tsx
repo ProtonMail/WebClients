@@ -263,10 +263,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         cancelReconnection,
     });
 
-    usePageVisibilityHandler({
-        joinedRoom,
-        isPipActive,
-    });
+    usePageVisibilityHandler({ joinedRoom });
 
     const assignHost = useAssignHost(accessTokenRef.current as string, urlMeetingLinkName);
 
