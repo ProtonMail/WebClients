@@ -17,7 +17,7 @@ import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 import { EditorFrame } from '~/components/document/EditorFrame'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
-import { useDocumentTheme } from '~/utils/editorTheme'
+import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
@@ -166,6 +166,12 @@ export function DocumentViewerV2({
   const session = 'session' in status ? status.session : undefined
   const editorInvoker = 'editorInvoker' in status ? status.editorInvoker : undefined
   const revealed = status.name === 'revealed'
+  useReportEditorThemeInUse({
+    documentKey: nodeMeta.linkId,
+    shown: revealed,
+    product: 'docs',
+    editorTheme: theme,
+  })
   const openedTrashed = status.name === 'trashed'
   const role = ('role' in status && status.role) || 'Viewer'
   const node = useLiveDocumentNode('node' in status ? status.node : undefined)

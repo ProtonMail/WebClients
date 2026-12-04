@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event'
 import { readThemeChoice, writeThemeChoice } from '~/utils/editorTheme'
 import { ThemeMenuRow } from './ThemeMenuRow'
 
+vi.mock('@proton/shared/lib/helpers/metrics')
+vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }))
+
 afterEach(() => {
   window.localStorage.clear()
 })

@@ -26,7 +26,7 @@ import { useGetFlag } from '@proton/unleash/useGetFlag'
 import { EditorFrame } from '~/components/document/EditorFrame'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
-import { useDocumentTheme } from '~/utils/editorTheme'
+import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
 
@@ -216,6 +216,12 @@ export function PublicDocumentViewer({
   const liveSession = publicEditing ? session : undefined
   const editorInvoker = 'editorInvoker' in status ? status.editorInvoker : undefined
   const revealed = status.name === 'revealed'
+  useReportEditorThemeInUse({
+    documentKey: handoff.linkInfo.linkId,
+    shown: revealed,
+    product: 'docs',
+    editorTheme: theme,
+  })
   const role = ('role' in status && status.role) || linkRole
   const node = 'node' in status ? status.node : undefined
   useEffect(() => {

@@ -35,6 +35,11 @@ vi.mock('../__utils/downloadExport', () => ({
 }))
 const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
+// Its theme.in_use is editorTheme.telemetry.test.tsx's: these tests count the download events
+vi.mock('~/utils/editorTheme', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useReportEditorThemeInUse: () => undefined,
+}))
 const mockSendTelemetryReport = vi.fn()
 vi.mock('@proton/shared/lib/helpers/metrics', async (importOriginal) => ({
   ...(await importOriginal<typeof Metrics>()),
