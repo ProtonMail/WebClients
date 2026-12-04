@@ -42,7 +42,7 @@ import { useLeaveWarning } from '../__utils/useLeaveWarning'
 import { usePauseWhileAway } from '../__utils/usePauseWhileAway'
 import { usePresenceBridge } from '../__utils/usePresenceBridge'
 import { useRealtimeClient } from '../__utils/useRealtimeClient'
-import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
+import { useAutoRetry } from '../__utils/useAutoRetry'
 import { useSessionNotices } from '../__utils/useSessionNotices'
 import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
@@ -54,7 +54,7 @@ import { DocumentHeaderV2 } from './DocumentHeaderV2'
 import { DocumentShell } from './DocumentShell'
 import { DocumentSizeLimitModal } from './DocumentSizeLimitModal'
 import { useHistoryViewerModal } from './HistoryViewerModal'
-import { IdleActivityCatcher } from './IdleActivityCatcher'
+import { ActivityCatcher } from './ActivityCatcher'
 import { LoadingScreen } from './LoadingScreen'
 import { SheetRedirect } from './SheetRedirect'
 import { OpenActionError } from './OpenActionError'
@@ -186,7 +186,7 @@ export function DocumentViewerV2({
   const removeOlderRevisions = privateSession && role !== 'Viewer' && snapshot?.baseCommitId ? collapse : undefined
 
   const retryConnection = () => {
-    // A second click, or a retry on activity after an idle eviction, may have left `stopped` already
+    // A second click, or doc2's own retry (`useAutoRetry`), may have left `stopped` already
     if (session?.getSnapshot().status.name !== 'stopped') {
       return
     }
@@ -243,7 +243,7 @@ export function DocumentViewerV2({
 
   useSessionNotices(session)
   usePauseWhileAway(session)
-  const waitingForActivity = useRetryOnActivity(session)
+  const waitingForActivity = useAutoRetry(session)
   useStopFollowUps(session, showModal)
   useSessionTelemetry(session, 'private')
   const fallingBack = useEngineFallback({
@@ -332,7 +332,7 @@ export function DocumentViewerV2({
       <div className="flex-column flex h-full w-full flex-nowrap">
         <div className="relative w-full flex-1">
           <EditorFrame onFrameReady={onFrameReady} systemMode={EditorSystemMode.Edit} logger={logger} theme={theme} />
-          {waitingForActivity && <IdleActivityCatcher />}
+          {waitingForActivity && <ActivityCatcher />}
         </div>
         {isDebugMode && session && 'squash' in session && snapshot && exportInvoker && (
           <DocumentDebugMenu session={session} snapshot={snapshot} editorInvoker={exportInvoker} />

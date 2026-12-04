@@ -55,7 +55,7 @@ import { useLeaveWarning } from '../__utils/useLeaveWarning'
 import { usePauseWhileAway } from '../__utils/usePauseWhileAway'
 import { usePresenceBridge } from '../__utils/usePresenceBridge'
 import { usePublicRealtimeClient } from '../__utils/usePublicRealtimeClient'
-import { useRetryOnActivity } from '../__utils/useRetryOnActivity'
+import { useAutoRetry } from '../__utils/useAutoRetry'
 import { useSessionNotices } from '../__utils/useSessionNotices'
 import { useSessionTelemetry } from '../__utils/useSessionTelemetry'
 import { useStopFollowUps } from '../__utils/useStopFollowUps'
@@ -65,7 +65,7 @@ import { BootstrapErrorPage } from './BootstrapErrorPage'
 import { DocumentHeaderV2 } from './DocumentHeaderV2'
 import { DocumentShell } from './DocumentShell'
 import { DocumentSizeLimitModal } from './DocumentSizeLimitModal'
-import { IdleActivityCatcher } from './IdleActivityCatcher'
+import { ActivityCatcher } from './ActivityCatcher'
 import { LoadingScreen } from './LoadingScreen'
 import { SheetRedirect } from './SheetRedirect'
 import { OpenActionError } from './OpenActionError'
@@ -304,7 +304,7 @@ export function PublicDocumentViewer({
 
   useSessionNotices(liveSession)
   usePauseWhileAway(liveSession)
-  const waitingForActivity = useRetryOnActivity(liveSession)
+  const waitingForActivity = useAutoRetry(liveSession)
   useStopFollowUps(liveSession, showModal)
   useSessionTelemetry(liveSession, 'public')
   const fallingBack = useEngineFallback({ status, visibility: 'public', appVersion: APP_VERSION, showAlert: showModal })
@@ -413,7 +413,7 @@ export function PublicDocumentViewer({
             logger={logger}
             theme={theme}
           />
-          {waitingForActivity && <IdleActivityCatcher />}
+          {waitingForActivity && <ActivityCatcher />}
         </div>
         {modal}
         {splashModal}
