@@ -7,6 +7,7 @@ import { ProvidePlugin } from 'webpack';
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config';
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config';
 import { getIndexChunks, getSupportedEntry, mergeEntry } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 
@@ -34,7 +35,9 @@ const result = (opts: WebpackEnvArguments): Configuration => {
             })
         );
 
+        // Mail is on the `react19` catalog
         config.resolve.alias = {
+            ...getReactResolve(__dirname).alias,
             'proton-mail': path.resolve(__dirname, 'src/app/'),
             perf_hooks: path.resolve(__dirname, './perf_hooks_polyfill.ts'),
         };
