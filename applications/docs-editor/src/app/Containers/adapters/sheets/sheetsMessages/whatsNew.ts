@@ -16,7 +16,7 @@ export function createWhatsNewMessages(): Pick<SheetsMessages, 'whatsNew'> {
         .t`Select cells to see their sum, average, and count at the bottom of the sheet.`,
       tablesTitle: c('sheets_2025:Spreadsheet whats new').t`Turn your data into a table`,
       tablesDescription: c('sheets_2025:Spreadsheet whats new')
-        .t`Add headers, filters and banded rows. Right-click cells › Convert to table.`,
+        .t`Add headers, filters, and banded rows. Right-click cells › Convert to table.`,
       darkModeTitle: c('sheets_2025:Spreadsheet whats new').t`Sheets now has dark mode`,
       darkModeDescription: c('sheets_2025:Spreadsheet whats new')
         .t`Easier on your eyes at night. Turn it on in the File menu, under Theme.`,
