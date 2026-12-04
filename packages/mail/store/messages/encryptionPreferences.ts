@@ -7,7 +7,7 @@ import { getPublicKeysForInboxThunk } from '@proton/account/publicKeys/publicKey
 import { type UserKeysState, userKeysThunk } from '@proton/account/userKeys';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import getPublicKeysVcardHelper from '@proton/shared/lib/api/helpers/getPublicKeysVcardHelper';
-import { MINUTE, RECIPIENT_TYPES } from '@proton/shared/lib/constants';
+import { RECIPIENT_TYPES } from '@proton/shared/lib/constants';
 import { getSelfSendAddresses } from '@proton/shared/lib/helpers/address';
 import { canonicalizeEmail, canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email';
 import type { ApiKeysConfig, PinnedKeysConfig, SelfSend } from '@proton/shared/lib/interfaces/EncryptionPreferences';
@@ -28,7 +28,9 @@ import { type Record, getPromiseValue } from '@proton/shared/lib/models/cache';
 
 import { type MailSettingState, mailSettingsThunk } from '../mailSettings';
 
-const DEFAULT_LIFETIME = 5 * MINUTE;
+// Encryption preferences need to be fresh to e.g. apply the latest contact
+// or address changes
+const DEFAULT_LIFETIME = 0;
 
 const cache = new Map<string, Record<EncryptionPreferences>>();
 

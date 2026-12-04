@@ -4,7 +4,6 @@ import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto';
 import { endOfDay, getUnixTime, isAfter } from 'date-fns';
 import { c } from 'ttag';
 
-import { shouldCheckSignatureVerificationStatus } from '@proton/account/publicKeys/verificationPreferences';
 import { useGetUser } from '@proton/account/user/hooks';
 import { useSilentApi } from '@proton/app-context/useSilentApi';
 import { decryptBookingContent } from '@proton/calendar/bookings/crypto/bookingDecryption';
@@ -22,6 +21,7 @@ import type {
     ExternalBookingPageSlotsPayload,
 } from '@proton/shared/lib/interfaces/calendar/Bookings';
 import type { GetVerificationPreferences } from '@proton/shared/lib/interfaces/hooks/GetVerificationPreferences';
+import { shouldCheckSignatureVerificationStatus } from '@proton/shared/lib/keys/verificationPreferencesHelpers';
 
 import { type BookingTimeslot, useBookingStore } from './booking.store';
 import { generateWeeklyRangeSimple, transformAvailableSlotToTimeslot } from './utils/bookingsHelpers';
