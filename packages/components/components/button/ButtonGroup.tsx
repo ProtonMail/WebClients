@@ -49,7 +49,8 @@ export const ButtonGroup = forwardRef<HTMLDivElement, Props>(
         const childrenWithSeparators = Children.toArray(children)
             .filter((element): element is ReactElement => element !== null && isValidElement(element))
             .map((child, index, array) => {
-                const clonedChild = cloneElement(child, buttonChildProps);
+                // A fragment can't take props: React 19 warns about every one cloned onto it
+                const clonedChild = child.type === Fragment ? child : cloneElement(child, buttonChildProps);
                 if (index === array.length - 1) {
                     return clonedChild;
                 }
