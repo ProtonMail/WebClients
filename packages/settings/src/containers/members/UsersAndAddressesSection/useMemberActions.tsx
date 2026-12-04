@@ -52,6 +52,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useAddAddressModal } from '../../addresses/useAddAddressModal';
 import AttachSSOMemberPrompt from '../AttachSSOMemberPrompt';
 import ChangeMemberPasswordModal from '../ChangeMemberPasswordModal';
+import ChangeSSOEmailModal from '../ChangeSSOEmailModal';
 import InviteUserCreateSubUserModal from '../InviteUserCreateSubUserModal';
 import LoginMemberModal from '../LoginMemberModal';
 import ResendInvitePrompt from '../ResendInvitePrompt';
@@ -183,6 +184,8 @@ export const useMemberActions = ({
     } = useAddAddressModal(members);
     const [subUserCreateModalProps, setSubUserCreateModalOpen, renderSubUserCreateModal] = useModalState();
     const [attachSSOPromptProps, setAttachSSOPrompt, renderAttachSSOPrompt] = useModalState(cleanOption);
+    const [changeSSOEmailModalProps, setChangeSSOEmailModalOpen, renderChangeSSOEmailModal] =
+        useModalState(cleanOption);
     const [resendInviteProps, setResendInviteModalOpen, renderResendInviteModal] = useModalState(cleanOption);
     const [subUserEditModalProps, setSubUserEditModalOpen, renderSubUserEditModal] = useModalState(cleanOption);
     const [loginMemberModalProps, setLoginMemberModalOpen, renderLoginMemberModal] = useModalState(cleanOption);
@@ -242,6 +245,11 @@ export const useMemberActions = ({
             text: c('sso').ngettext(msgid`${n} user detached from SSO`, `${n} users detached from SSO`, n),
         });
     });
+
+    const handleChangeSSOEmail = (member: EnhancedMember) => {
+        setTmpMemberID(member.ID);
+        setChangeSSOEmailModalOpen(true);
+    };
 
     const handleRevokeUserSessions = wrapError(async (member: EnhancedMember) => {
         await api(revokeSessions(member.ID));
@@ -405,6 +413,14 @@ export const useMemberActions = ({
             {renderAttachSSOPrompt && tmpMember && (
                 <AttachSSOMemberPrompt member={tmpMember} {...attachSSOPromptProps} />
             )}
+            {renderChangeSSOEmailModal && tmpMember && (
+                <ChangeSSOEmailModal
+                    member={tmpMember}
+                    addresses={memberAddressesMap[tmpMember.ID]}
+                    ssoDomainsSet={ssoDomainsSet}
+                    {...changeSSOEmailModalProps}
+                />
+            )}
             {renderInviteOrCreateUserModal && (
                 <InviteUserCreateSubUserModal
                     members={members}
@@ -428,6 +444,7 @@ export const useMemberActions = ({
         handleAddAddress,
         handleAttachSSO,
         handleDetachSSO,
+        handleChangeSSOEmail,
         handleLoginUser,
         handleSetupUser,
         handleDeleteUser,
@@ -477,6 +494,7 @@ export const useMemberActions = ({
             renderLoginMemberModal ||
             renderChangeMemberPasswordModal ||
             renderAttachSSOPrompt ||
+            renderChangeSSOEmailModal ||
             renderInviteOrCreateUserModal,
     };
 

@@ -416,6 +416,7 @@ export const MembersTable = ({
                                 onRevoke={actions.handleRevokeUserSessions}
                                 onAttachSSO={actions.handleAttachSSO}
                                 onDetachSSO={actions.handleDetachSSO}
+                                onChangeSSOEmail={actions.handleChangeSSOEmail}
                                 onLogin={actions.handleLoginUser}
                                 onChangePassword={actions.handleChangeMemberPassword}
                                 onRetryRoleAssignment={actions.handleRetryMemberRoleAssignment}

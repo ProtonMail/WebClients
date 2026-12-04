@@ -178,6 +178,8 @@ export const getMemberPermissions = ({
     );
 
     const canDetachSSO = isMemberSSO && isMemberSetup && !!permissions?.['account.user.update'];
+    // The backend refuses manual changes with SCIM (the identity provider owns the email) and for the admin's own account
+    const canChangeSSOEmail = isMemberSSO && !organization?.IsScimEnabled && !isSelf && hasUpdatePermission;
     const canAttachSSO = Boolean(
         !isMemberSSO &&
         isMemberSetup &&
@@ -199,6 +201,7 @@ export const getMemberPermissions = ({
         isOrganizationDelinquent,
         canDetachSSO,
         canAttachSSO,
+        canChangeSSOEmail,
         canRetryRoleAssignment,
     };
 };
@@ -215,6 +218,7 @@ interface Props {
     onSetup: (member: EnhancedMember) => void;
     onAttachSSO: (member: EnhancedMember) => Promise<void>;
     onDetachSSO: (member: EnhancedMember) => Promise<void>;
+    onChangeSSOEmail: (member: EnhancedMember) => void;
     onRetryRoleAssignment: (member: EnhancedMember) => Promise<void>;
     permissions: ReturnType<typeof getMemberPermissions>;
     disableEdit: boolean;
@@ -234,6 +238,7 @@ const MemberActions = ({
     onRevoke,
     onAttachSSO,
     onDetachSSO,
+    onChangeSSOEmail,
     onRetryRoleAssignment,
     disableEdit,
     hasPausedRoleAssignment,
@@ -249,12 +254,14 @@ const MemberActions = ({
         canDelete,
         canDetachSSO,
         canAttachSSO,
+        canChangeSSOEmail,
         canRetryRoleAssignment,
         isOrganizationDelinquent,
     },
 }: Props) => {
     const [loading, withLoading] = useLoading();
     const isAccountSettingsUserDisableEnabled = useFlag('AccountSettingsUserDisableFE');
+    const isSSOEmailChangeEnabled = useFlag('SsoMemberEmailChange');
     const isUserDisabled = getIsMemberDisabled(member);
 
     const list = [
@@ -337,6 +344,15 @@ const MemberActions = ({
                 void withLoading(onAttachSSO(member));
             },
         },
+        isSSOEmailChangeEnabled &&
+            canChangeSSOEmail && {
+                key: 'changeSSOEmail',
+                text: c('Member action').t`Change SSO email`,
+                disabled: isOrganizationDelinquent,
+                onClick: () => {
+                    onChangeSSOEmail(member);
+                },
+            },
         canDetachSSO && {
             key: 'detachSSO',
             text: c('Member action').t`Detach from SSO`,

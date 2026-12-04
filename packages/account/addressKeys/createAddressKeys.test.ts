@@ -443,6 +443,18 @@ describe('createAddressKeysThunk', () => {
             });
             expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
         });
+
+        it('an SSO member without keys gets no address keys, which come with their own keys later', async () => {
+            const { store } = setup({
+                user: getUser({ Private: MEMBER_PRIVATE.UNREADABLE, isAdmin: true }),
+                organizationKey: organizationKeyWithoutAccess,
+            });
+
+            await dispatchCreate(store, { member: ssoTargetMemberWithoutKeys });
+
+            expect(mockedMissingKeysMemberProcess).not.toHaveBeenCalled();
+            expect(mockedSetupMemberKeys).not.toHaveBeenCalled();
+        });
     });
 
     describe('passing the self member explicitly', () => {

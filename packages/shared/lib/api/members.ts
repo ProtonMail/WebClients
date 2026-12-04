@@ -349,6 +349,12 @@ export const addSSOSamlMember = (memberID: string) => ({
     method: 'post',
 });
 
+export const updateMemberAddressesOrder = (memberID: string, AddressIDs: string[]) => ({
+    url: `core/v4/members/${memberID}/addresses/order`,
+    method: 'put',
+    data: { AddressIDs },
+});
+
 export const editMemberInvitation = (memberID: string, maxSpace: number, maxVPN?: number) => ({
     method: 'put',
     url: `core/v4/members/invitations/${memberID}`,
