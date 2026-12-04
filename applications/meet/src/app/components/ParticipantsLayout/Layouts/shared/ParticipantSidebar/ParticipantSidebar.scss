@@ -61,6 +61,7 @@
 	}
 
 	&__toggle {
+		position: absolute;
 		inset-inline-start: 4rem;
 		inset-block-start: -4rem;
 		block-size: 4rem;
