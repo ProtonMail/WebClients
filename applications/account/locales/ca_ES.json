@@ -2499,7 +2499,10 @@
         "Allunyar"
       ],
       "Use for SSO only": [
-        "Feu-ho servir només per al SSO"
+        "Fes-lo servir només per a l'SSO"
+      ],
+      "Change email": [
+        "Canvia el correu electrònic"
       ]
     },
     "action": {
@@ -4059,8 +4062,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Summary": [
         "Resum"
@@ -8573,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Feu servir un correu electrònic en un domini configurat per a l'SSO"
       ]
     },
     "error": {
@@ -11164,8 +11170,8 @@
         "Tots els vostres canvis es perdran."
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "S'importaran tots els vostres contactes, fins a un límit d'${ maxContact }",
-        "S'importaran tots els vostres contactes, fins a un límit de ${ maxContact }"
+        "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
+        "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
       "Allocated": [
         "Assignat"
@@ -15059,7 +15065,28 @@
         "reunió de Zoom"
       ],
       "Go back to **${ applicationName }** and sign in again.": [
-        "Torneu a **${ applicationName }** i inicieu sessió de nou."
+        "Torneu a **${ applicationName }** i inicieu la sessió de nou."
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grups"
+      ],
+      "${ count } user": [
+        "${ count } usuari",
+        "${ count } usuaris"
+      ],
+      "${ count } user connected": [
+        "${ count } usuari connectat",
+        "${ count } usuaris connectats"
+      ],
+      "Reading connections…": [
+        "S'estan llegint les connexions…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualitzeu el correu electrònic que utilitza ${ userName } per a iniciar la sessió amb l'SSO, per exemple després que hagi canviat al vostre proveïdor d'identitat. El correu electrònic nou també s'afegeix a les seves adreces."
+      ],
+      "You can safely close this tab.": [
+        "Podeu tancar aquesta pestanya amb seguretat."
       ]
     },
     "info": {
@@ -17491,6 +17518,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Access:": [
+        "Accés:"
       ]
     },
     "label": {
@@ -17570,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "S'ha trobat un registre vàlid de ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Feu servir el valor per defecte (p. ex., \"@\" o deixeu-ho en blanc)"
       ]
     },
     "Label for new member": {
@@ -18478,6 +18511,9 @@
       ],
       "Sign in": [
         "Inicia la sessió"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
       ]
     },
     "member_password_reset": {
@@ -25357,6 +25393,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "S'eliminarà la vostra configuració de SSO."
+      ],
+      "If you closed it, start again from the app.": [
+        "Si l'heu tancada, torneu a començar des de l'aplicació."
+      ],
+      "Verification didn't finish": [
+        "La verificació no s'ha completat."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "No s'ha pogut tornar a enviar l'inici de sessió de la vostra organització a la finestra de ${ BRAND_NAME } que el demanava. Torneu a aquesta finestra i proveu-ho de nou."
       ]
     },
     "sso: auth device state": {
@@ -25820,7 +25865,7 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -26566,6 +26611,9 @@
       ],
       "Domain is now used for SSO only": [
         "El domini ara es fa servir només per al SSO"
+      ],
+      "SSO email updated": [
+        "S'ha actualitzat el correu electrònic de l'SSO"
       ]
     },
     "Success message after sorting folders": {
@@ -29095,7 +29143,7 @@
         "La prova gratuïta de ${ planName } acaba el ${ textDate }"
       ],
       "Your ${ planTitle } subscription has started": [
-        "La vostra subscripció a ${ planTitle } ha començat"
+        "La subscripció a ${ planTitle } ha començat"
       ],
       "Your admin at ${ orgName } is inviting you to activate your new secure ${ BRAND_NAME } account and update your password.": [
         "El vostre administrador a ${ orgName } us convida a activar el nou compte segur de ${ BRAND_NAME } i a actualitzar-ne la contrasenya."
@@ -29153,6 +29201,9 @@
       ],
       "This sign-in request is no longer valid": [
         "Aquesta sol·licitud d'inici de sessió ja no és vàlida"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30999,7 +31050,7 @@
         "Voleu utilitzar el domini només per al SSO?"
       ],
       "Use for SSO only": [
-        "Feu-ho servir només per al SSO"
+        "Fes-lo servir només per a l'SSO"
       ]
     }
   }
