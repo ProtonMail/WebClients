@@ -18,7 +18,8 @@ export type AlertProps = { title: string; translatedMessage: string }
  *   budget runs out first, which stops it as `authExpired` too. The snapshot doesn't tell the two apart, so the retry
  *   also follows the usual stop, where it is expected to fail again; it can go once the SDK reports a budget stop
  *   otherwise, as it does for `permissionsChanged`. Once per session, so a server that keeps refusing the credentials
- *   leaves the session stopped.
+ *   leaves the session stopped. doc2's own retry of a stop once the user is back (`useAutoRetry`) doesn't take it, as
+ *   the SDK calls it not retryable, so this one stays.
  */
 export function useStopFollowUps(session: DocumentSession | undefined, showAlert: (props: AlertProps) => void): void {
   const { logger } = useApplication()

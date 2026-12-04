@@ -946,6 +946,9 @@ describe('DocumentViewerV2', () => {
 
     test("says it can't connect when the session stops before the reveal, and Try again retries the session", async () => {
       const fake = createSession()
+      // As the SDK, retry() leaves `stopped` at once: the click's own pointer press retries it (useAutoRetry), and the
+      // click then finds it retried
+      fake.mocks.retry.mockImplementation(async () => fake.setSnapshot({ status: { name: 'connecting' } }))
       renderViewer(fake)
       await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
 
@@ -1246,17 +1249,31 @@ describe('DocumentViewerV2', () => {
     const fake = createSession()
     fake.mocks.retry.mockImplementation(async () => fake.setSnapshot({ status: { name: 'connecting' } }))
     await renderShown(fake)
-    expect(screen.queryByTestId('idle-activity-catcher')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('activity-catcher')).not.toBeInTheDocument()
 
     act(() => fake.setSnapshot({ status: { name: 'stopped', condition: 'idleEvicted', retryable: true } }))
 
-    const catcher = screen.getByTestId('idle-activity-catcher')
+    const catcher = screen.getByTestId('activity-catcher')
     expect(catcher).toHaveFocus()
 
     fireEvent.wheel(catcher)
 
     expect(fake.mocks.retry).toHaveBeenCalledTimes(1)
-    expect(screen.queryByTestId('idle-activity-catcher')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('activity-catcher')).not.toBeInTheDocument()
+  })
+
+  test('a session stopped after its reconnect budget retries by itself on the next activity, its Try again still shown until then', async () => {
+    const fake = createSession()
+    fake.mocks.retry.mockImplementation(async () => fake.setSnapshot({ status: { name: 'connecting' } }))
+    await renderShown(fake)
+
+    act(() => fake.setSnapshot({ status: { name: 'stopped', condition: 'transient', retryable: true } }))
+
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+    fireEvent.pointerDown(screen.getByTestId('activity-catcher'))
+
+    expect(fake.mocks.retry).toHaveBeenCalledTimes(1)
+    expect(screen.queryByTestId('activity-catcher')).not.toBeInTheDocument()
   })
 
   test.each<RecoveryCondition>(['permissionsChanged', 'authExpired', 'clientRejected', 'clientOutdated'])(
