@@ -30,6 +30,13 @@ export const setRequestPermission = () => {
     });
 };
 
+// Electron never applies the tags chosen in the macOS save panel, so don't offer them.
+export const hideSaveDialogTagField = () => {
+    appSession().on("will-download", (_event, item) => {
+        item.setSaveDialogOptions({ showsTagField: false });
+    });
+};
+
 export const extendAppVersionHeader = () => {
     const ffManager = getFeatureFlagManager();
     appSession().webRequest.onBeforeSendHeaders((details, change) => {

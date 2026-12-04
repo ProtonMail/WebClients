@@ -22,7 +22,7 @@ import { handleStartupMailto, handleAppReadyMailto } from "./utils/protocol/mail
 import { handleDeepLink, handleStartupDeepLink } from "./utils/protocol/deep_links";
 import { checkDefaultProtocols } from "./utils/protocol/default";
 import { initializeSentry } from "./utils/sentry";
-import { setRequestPermission, extendAppVersionHeader } from "./utils/electronSession/session";
+import { setRequestPermission, extendAppVersionHeader, hideSaveDialogTagField } from "./utils/electronSession/session";
 import { captureTopLevelRejection, captureUncaughtErrors } from "./utils/log/captureUncaughtErrors";
 import { logInitialAppInfo, logPostReadyInfo } from "./utils/log/logInitialAppInfo";
 import { registerSystemEventLog } from "./utils/log/appEventLog";
@@ -224,6 +224,7 @@ import { enableNotInAccountMenuItems } from "./utils/menus/menuApplication";
     initializeFeatureFlagManager();
     setRequestPermission();
     extendAppVersionHeader();
+    hideSaveDialogTagField();
     authStatusPoller.registerCallback(enableNotInAccountMenuItems);
     authStatusPoller.start();
 
