@@ -425,6 +425,7 @@ enum MeetFeatureFlag {
     MeetUpsell = 'MeetUpsell',
     MeetUseCachedServerTime = 'MeetUseCachedServerTime',
     MeetUseMessageQueues = 'MeetUseMessageQueues',
+    MeetVersionCheckBeforeJoin = 'MeetVersionCheckBeforeJoin',
     MeetVirtualBackground = 'MeetVirtualBackground',
     MeetVp9 = 'MeetVp9',
     MeetWaitingRoom = 'MeetWaitingRoom',
