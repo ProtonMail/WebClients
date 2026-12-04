@@ -95,7 +95,7 @@ const ConfigureSamlContent = ({
             {renderTestSamlConfiguration && <TestSamlModal domain={domain} {...testSamlConfigurationProps} />}
             <SettingsLayout>
                 <SettingsLayoutLeft>
-                    <label htmlFor="domainName" className="text-semibold flex items-center gap-2">
+                    <label htmlFor="domainName" id="domainNameLabel" className="text-semibold flex items-center gap-2">
                         <span>{c('Label').t`Allowed Domain`}</span>
                         <Info
                             title={c('Tooltip').t`Specify the domain which is allowed to authenticate with SAML SSO`}
@@ -160,6 +160,9 @@ const ConfigureSamlContent = ({
                             <InputFieldTwo
                                 as={SelectTwo<Domain | typeof addDomainKey>}
                                 id="domainName"
+                                // The label sits outside the field, so pass it explicitly: the select is then named
+                                // "Allowed Domain <selected domain>" instead of by the label alone.
+                                aria-labelledby="domainNameLabel"
                                 value={domain}
                                 assistiveText={<DomainVerificationState domain={domain} ssoAppInfo={ssoAppInfo} />}
                                 renderSelected={(domain) => {
