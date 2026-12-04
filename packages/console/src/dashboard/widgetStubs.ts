@@ -18,39 +18,70 @@ const DAY = 24 * 60 * 60 * 1000;
 
 const DEFAULT_RANGE_IN_DAYS = 30;
 
+const SUCCESS_CODE = 1000;
+
 const startOfUTCDay = (date: Date) => Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+
+/** How Slim-API writes dates: second precision, with an offset rather than `Z`. */
+const toWireDate = (time: number | string) => new Date(time).toISOString().replace(/\.\d{3}Z$/, '+00:00');
 
 /** The last 30 days, today included, on day buckets: the range the dashboard opens with. */
 export const getDefaultWidgetQuery = (now: Date): WidgetQueryParameters => {
     const to = startOfUTCDay(now) + DAY;
     return {
-        from: new Date(to - DEFAULT_RANGE_IN_DAYS * DAY).toISOString(),
-        to: new Date(to).toISOString(),
-        resolution: 'day',
-        compare: true,
+        From: new Date(to - DEFAULT_RANGE_IN_DAYS * DAY).toISOString(),
+        To: new Date(to).toISOString(),
+        Resolution: 'day',
+        Compare: true,
     };
 };
 
-const getDays = ({ from, to }: WidgetQueryParameters) => {
+const getDays = ({ From, To }: WidgetQueryParameters) => {
     const days: string[] = [];
-    for (let time = Date.parse(from); time < Date.parse(to); time += DAY) {
-        days.push(new Date(time).toISOString());
+    for (let time = Date.parse(From); time < Date.parse(To); time += DAY) {
+        days.push(toWireDate(time));
     }
     return days;
 };
 
-const withPercentages = (segments: Omit<Segment, 'percentage'>[]): Segment[] => {
-    const total = segments.reduce((sum, { value }) => sum + value, 0);
-    return segments.map((segment) => ({
-        ...segment,
-        percentage: total === 0 ? 0 : Math.round((segment.value / total) * 1000) / 10,
-    }));
+type StubSegment = Pick<Segment, 'Key' | 'Label' | 'Value'> & Partial<Pick<Segment, 'Meta'>>;
+
+const toSegment = ({ Meta = [], ...segment }: StubSegment, percentage: number | null): Segment => ({
+    ...segment,
+    Percentage: percentage,
+    Meta,
+});
+
+const withPercentages = (segments: StubSegment[]): Segment[] => {
+    const total = segments.reduce((sum, { Value }) => sum + Value, 0);
+    return segments.map((segment) =>
+        toSegment(segment, total === 0 ? 0 : Math.round((segment.Value / total) * 1000) / 10)
+    );
 };
 
 const getComparison = (value: number, previousValue: number): Comparison => ({
-    previousValue,
-    delta: value - previousValue,
-    deltaPct: previousValue === 0 ? null : Math.round(((value - previousValue) / previousValue) * 1000) / 10,
+    PreviousValue: previousValue,
+    Delta: value - previousValue,
+    DeltaPct: previousValue === 0 ? null : Math.round(((value - previousValue) / previousValue) * 1000) / 10,
+});
+
+const hero = (value: number, label: string): Hero => ({ Value: value, Label: label, Unit: null });
+
+const timeSeries = (...series: [name: string, points: SeriesPoint[]][]): WidgetBody => ({
+    Type: 'timeSeries',
+    Series: series.map(([name, points]) => ({ Name: name, Points: points })),
+});
+
+const breakdown = (segments: Segment[], total: number | null = null): WidgetBody => ({
+    Type: 'breakdown',
+    Segments: segments,
+    Total: total,
+});
+
+const alert = (level: Alert['Level'], code: string, message: string): Alert => ({
+    Level: level,
+    Code: code,
+    Message: message,
 });
 
 interface StubResult {
@@ -82,159 +113,171 @@ const MAIL_SENT = [
 const ACTIVE_VPN_USERS = [
     46, 48, 47, 45, 8, 6, 47, 49, 48, 46, 44, 7, 5, 46, 48, 47, 49, 45, 9, 6, 47, 48, 46, 44, 43, 8, 7, 46, 48, 12,
 ];
+const THREATS_BLOCKED = [
+    12, 15, 9, 14, 11, 4, 3, 13, 16, 12, 10, 5, 4, 14, 15, 13, 17, 12, 6, 3, 14, 13, 12, 11, 15, 5, 4, 13, 16, 14,
+];
 
 const PRODUCTS: Record<ProductWidgetId, ProductGroup> = {
-    'phishing-blocked': 'mail',
-    'mail-volume': 'mail',
-    'users-at-risk': 'pass',
-    'active-vpn-users': 'vpn',
+    phishing_attempts: 'inbox',
+    phishing_blocked: 'inbox',
+    mail_volume: 'inbox',
+    users_at_risk: 'pass',
+    threats_blocked: 'vpn',
+    active_vpn_users: 'vpn',
 };
 
 const getProduct = (widget: WidgetId): ProductGroup | null =>
     widget in PRODUCTS ? PRODUCTS[widget as ProductWidgetId] : null;
 
 /** Cycles a sample over the range so a stub fills any number of days, ending on `last`. */
-const fill = (days: string[], sample: number[], last: number) =>
+const fill = (days: string[], sample: number[], last: number): SeriesPoint[] =>
     days.map((time, index) => ({
-        time,
-        value: index === days.length - 1 ? last : sample[index % sample.length],
+        Time: time,
+        Value: index === days.length - 1 ? last : sample[index % sample.length],
     }));
 
 const formatDay = (time: string) =>
     new Date(time).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-const sumOf = (points: SeriesPoint[]) => points.reduce((sum, { value }) => sum + value, 0);
+const sumOf = (points: SeriesPoint[]) => points.reduce((sum, { Value }) => sum + Value, 0);
 
 const highestOf = (points: SeriesPoint[]) =>
-    points.reduce((highest, point) => (point.value > highest.value ? point : highest));
+    points.reduce((highest, point) => (point.Value > highest.Value ? point : highest));
 
 const stubs: Record<WidgetId, (query: WidgetQueryParameters) => StubResult> = {
-    'active-users': (query) => {
+    active_users: (query) => {
         const points = fill(getDays(query), ACTIVE_USERS, 95);
         return {
-            hero: { value: 95, label: 'As of today' },
-            body: { type: 'timeSeries', series: [{ name: 'Active users', points }] },
-            comparison: getComparison(95, points[0].value),
+            hero: hero(95, 'As of today'),
+            body: timeSeries(['Active users', points]),
+            comparison: getComparison(95, points[0].Value),
         };
     },
-    'inactive-users': () => ({
-        hero: { value: 10, label: 'Today' },
-        body: {
-            type: 'breakdown',
-            segments: withPercentages([
-                { key: '30-59-days', label: '30 to 59 days', value: 5, meta: { admins: 1 } },
-                { key: '60-89-days', label: '60 to 89 days', value: 3, meta: { admins: 1 } },
-                { key: '90-days-or-more', label: '90 or more days', value: 2, meta: { admins: 0 } },
+    seat_utilisation: () => ({
+        hero: hero(42, 'Seats used'),
+        body: breakdown(
+            withPercentages([
+                { Key: 'used', Label: 'Used', Value: 42 },
+                { Key: 'available', Label: 'Available', Value: 18 },
             ]),
-        },
-        alerts: [{ level: 'warning', code: 'inactive-90-days', message: '2 users inactive for more than 90 days' }],
+            60
+        ),
+        comparison: getComparison(42, 40),
     }),
-    'invited-users': () => ({
-        hero: { value: 14, label: 'Today' },
-        body: {
-            type: 'breakdown',
-            segments: withPercentages([
-                { key: 'under-3-days', label: 'Under 3 days', value: 7, meta: { admins: 1 } },
-                { key: '3-7-days', label: '3 to 7 days', value: 4, meta: { admins: 0 } },
-                { key: '7-30-days', label: '7 to 30 days', value: 2, meta: { admins: 0 } },
-                { key: '30-days-or-more', label: '30+ days', value: 1, meta: { admins: 0 } },
-            ]),
-        },
+    inactive_users: () => ({
+        hero: hero(10, 'Today'),
+        body: breakdown(
+            withPercentages([
+                { Key: '30-59-days', Label: '30 to 59 days', Value: 5, Meta: { admins: 1 } },
+                { Key: '60-89-days', Label: '60 to 89 days', Value: 3, Meta: { admins: 1 } },
+                { Key: '90-days-or-more', Label: '90 or more days', Value: 2, Meta: { admins: 0 } },
+            ])
+        ),
+        alerts: [alert('warning', 'inactive-90-days', '2 users inactive for more than 90 days')],
+    }),
+    invited_users: () => ({
+        hero: hero(14, 'Today'),
+        body: breakdown(
+            withPercentages([
+                { Key: 'under-3-days', Label: 'Under 3 days', Value: 7, Meta: { admins: 1 } },
+                { Key: '3-7-days', Label: '3 to 7 days', Value: 4, Meta: { admins: 0 } },
+                { Key: '7-30-days', Label: '7 to 30 days', Value: 2, Meta: { admins: 0 } },
+                { Key: '30-days-or-more', Label: '30+ days', Value: 1, Meta: { admins: 0 } },
+            ])
+        ),
         comparison: getComparison(14, 12),
     }),
-    'available-seats': (query) => {
+    available_seats: (query) => {
         const points = fill(getDays(query), AVAILABLE_SEATS, 2);
         return {
-            hero: { value: 2, label: 'Today' },
-            body: { type: 'timeSeries', series: [{ name: 'Available seats', points }] },
-            comparison: getComparison(2, points[0].value),
+            hero: hero(2, 'Today'),
+            body: timeSeries(['Available seats', points]),
+            comparison: getComparison(2, points[0].Value),
         };
     },
-    'users-without-2fa': () => ({
-        hero: { value: 22, label: 'Today' },
-        body: {
-            type: 'breakdown',
-            segments: withPercentages([
-                { key: 'users', label: 'Users', value: 18 },
-                { key: 'admins', label: 'Admins', value: 3 },
-                { key: 'organization-admins', label: 'Organization admins', value: 1 },
-            ]),
-        },
+    users_without_2fa: () => ({
+        hero: hero(22, 'Today'),
+        body: breakdown(
+            withPercentages([
+                { Key: 'users', Label: 'Users', Value: 18 },
+                { Key: 'admins', Label: 'Admins', Value: 3 },
+                { Key: 'organization-admins', Label: 'Organization admins', Value: 1 },
+            ])
+        ),
         comparison: getComparison(22, 19),
     }),
-    'failed-sign-ins': (query) => {
+    failed_sign_ins: (query) => {
         const points = fill(getDays(query), FAILED_SIGN_INS, 5);
         const total = sumOf(points);
         const spike = highestOf(points);
         return {
-            hero: { value: total, label: `Last ${points.length} days` },
-            body: { type: 'timeSeries', series: [{ name: 'Failed sign-ins', points }] },
-            alerts: [
-                {
-                    level: 'warning',
-                    code: 'failed-sign-ins-spike',
-                    message: `Unusual activity, ${formatDay(spike.time)}`,
-                },
-            ],
+            hero: hero(total, `Last ${points.length} days`),
+            body: timeSeries(['Failed sign-ins', points]),
+            alerts: [alert('warning', 'failed-sign-ins-spike', `Unusual activity, ${formatDay(spike.Time)}`)],
             comparison: getComparison(total, 112),
-            threshold: { value: 15, higherIsBetter: false },
+            threshold: { Value: 15, HigherIsBetter: false },
         };
     },
-    'phishing-blocked': (query) => {
+    phishing_attempts: () => ({
+        hero: hero(267, 'Phishing attempts'),
+        body: breakdown(
+            withPercentages([
+                { Key: 'credential', Label: 'Credential theft', Value: 120 },
+                { Key: 'malware', Label: 'Malware', Value: 80 },
+                { Key: 'other', Label: 'Other', Value: 67 },
+            ]),
+            267
+        ),
+        comparison: getComparison(267, 240),
+    }),
+    phishing_blocked: (query) => {
         const points = fill(getDays(query), PHISHING_BLOCKED, 42);
         const spike = highestOf(points);
         return {
-            hero: { value: sumOf(points), label: `Last ${points.length} days` },
-            body: { type: 'timeSeries', series: [{ name: 'Phishing', points }] },
-            alerts: [
-                { level: 'warning', code: 'phishing-campaign', message: `Phishing campaign, ${formatDay(spike.time)}` },
-            ],
-            threshold: { value: 120, higherIsBetter: false },
+            hero: hero(sumOf(points), `Last ${points.length} days`),
+            body: timeSeries(['Phishing', points]),
+            alerts: [alert('warning', 'phishing-campaign', `Phishing campaign, ${formatDay(spike.Time)}`)],
+            threshold: { Value: 120, HigherIsBetter: false },
         };
     },
-    'mail-volume': (query) => {
+    mail_volume: (query) => {
         const days = getDays(query);
         const received = fill(days, MAIL_RECEIVED, 3000);
         const sent = fill(days, MAIL_SENT, 640);
         const spike = highestOf(sent);
         return {
-            hero: { value: sumOf(received) + sumOf(sent), label: `Last ${days.length} days` },
-            body: {
-                type: 'timeSeries',
-                series: [
-                    { name: 'Received', points: received },
-                    { name: 'Sent', points: sent },
-                ],
-            },
-            alerts: [
-                {
-                    level: 'warning',
-                    code: 'unusual-sent-volume',
-                    message: `Unusual sent volume, ${formatDay(spike.time)}`,
-                },
-            ],
-            threshold: { value: 9000, higherIsBetter: false },
+            hero: hero(sumOf(received) + sumOf(sent), `Last ${days.length} days`),
+            body: timeSeries(['Received', received], ['Sent', sent]),
+            alerts: [alert('warning', 'unusual-sent-volume', `Unusual sent volume, ${formatDay(spike.Time)}`)],
+            threshold: { Value: 9000, HigherIsBetter: false },
         };
     },
-    'users-at-risk': () => ({
-        hero: { value: 33, label: 'Today' },
-        body: {
-            type: 'breakdown',
-            // A user can have several issues, so the segments overlap and carry no percentage.
-            segments: [
-                { key: 'compromised', label: 'Compromised passwords', value: 12 },
-                { key: 'reused', label: 'Reused passwords', value: 10 },
-                { key: 'weak', label: 'Weak passwords', value: 14 },
-                { key: 'missing-2fa', label: 'Missing 2FA for login', value: 17 },
-            ],
-        },
-        alerts: [{ level: 'critical', code: 'passwords-compromised', message: '12 passwords compromised' }],
+    users_at_risk: () => ({
+        hero: hero(33, 'Today'),
+        // A user can have several issues, so the segments overlap and carry no percentage.
+        body: breakdown(
+            [
+                { Key: 'compromised', Label: 'Compromised passwords', Value: 12 },
+                { Key: 'reused', Label: 'Reused passwords', Value: 10 },
+                { Key: 'weak', Label: 'Weak passwords', Value: 14 },
+                { Key: 'missing-2fa', Label: 'Missing 2FA for login', Value: 17 },
+            ].map((segment) => toSegment(segment, null))
+        ),
+        alerts: [alert('critical', 'passwords-compromised', '12 passwords compromised')],
     }),
-    'active-vpn-users': (query) => {
+    threats_blocked: (query) => {
+        const points = fill(getDays(query), THREATS_BLOCKED, 14);
+        return {
+            hero: hero(14, 'Threats blocked'),
+            body: timeSeries(['Threats blocked', points]),
+            comparison: getComparison(14, points[0].Value),
+        };
+    },
+    active_vpn_users: (query) => {
         const points = fill(getDays(query), ACTIVE_VPN_USERS, 12);
         return {
-            hero: { value: 12, label: 'Now' },
-            body: { type: 'timeSeries', series: [{ name: 'Peak connected', points }] },
+            hero: hero(12, 'Now'),
+            body: timeSeries(['Peak connected', points]),
             comparison: getComparison(12, 13),
         };
     },
@@ -242,7 +285,7 @@ const stubs: Record<WidgetId, (query: WidgetQueryParameters) => StubResult> = {
 
 /**
  * What the backend would answer for `widget` and `query`, until the endpoint exists. `state` forces the
- * degraded results the ADR allows, so each card state can be rendered.
+ * degraded results Slim-API can send, so each card state can be rendered.
  */
 export const getWidgetStub = (
     widget: WidgetId,
@@ -250,34 +293,34 @@ export const getWidgetStub = (
     state: WidgetState = 'ok'
 ): WidgetResponse => {
     const envelope = {
-        widget,
-        product: getProduct(widget),
-        resolution: query.resolution,
-        period: { from: query.from, to: query.to },
+        Code: SUCCESS_CODE,
+        Widget: widget,
+        Source: getProduct(widget),
+        Resolution: query.Resolution,
+        Period: { From: toWireDate(query.From), To: toWireDate(query.To) },
     };
 
     if (state === 'empty' || state === 'error') {
         return {
             ...envelope,
-            state,
-            updatedAt: state === 'empty' ? new Date().toISOString() : null,
-            data: { hero: null, body: null },
-            alerts: [],
-            comparison: null,
-            threshold: null,
+            State: state,
+            UpdatedAt: null,
+            Data: null,
+            Comparison: null,
+            Threshold: null,
         };
     }
 
-    const { hero, body, alerts = [], comparison, threshold } = stubs[widget](query);
-    const updatedAt = state === 'stale' ? new Date(Date.parse(query.to) - 2 * DAY) : new Date();
+    const { hero, body, alerts, comparison, threshold } = stubs[widget](query);
+    const updatedAt = state === 'stale' ? Date.parse(query.To) - 2 * DAY : Date.now();
 
     return {
         ...envelope,
-        state,
-        updatedAt: updatedAt.toISOString(),
-        data: { hero, body },
-        alerts,
-        comparison: query.compare ? (comparison ?? null) : null,
-        threshold: threshold ?? null,
+        State: state,
+        UpdatedAt: toWireDate(updatedAt),
+        Data: { Hero: hero, Body: body },
+        ...(alerts && { Alerts: alerts }),
+        Comparison: query.Compare && hero ? (comparison ?? null) : null,
+        Threshold: threshold ?? null,
     };
 };
