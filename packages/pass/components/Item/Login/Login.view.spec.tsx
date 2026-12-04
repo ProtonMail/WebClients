@@ -1,3 +1,5 @@
+import { createEvent, fireEvent, screen } from '@testing-library/react';
+
 import noop from '@proton/utils/noop';
 
 import { itemBuilder } from '../../../lib/items/item.builder';
@@ -94,5 +96,28 @@ describe('Login.view', () => {
 
         expect(getByTitle('Show')).toBeDefined();
         expect(queryByText('Password hidden. You can still autofill it.')).toBeNull();
+    });
+
+    describe('in the extension', () => {
+        beforeEach(() => vi.stubGlobal('EXTENSION_BUILD', true));
+        afterEach(() => vi.unstubAllGlobals());
+
+        test('opens the website through the extension, not the native link', () => {
+            const facebook = 'https://www.facebook.com/';
+            const login = {
+                ...createTestLogin({ shareId: mockShare.shareId, name: 'Facebook', urls: [facebook] }),
+                optimistic: false,
+                failed: false,
+            };
+            const onLink = vi.fn();
+            render(<LoginView revision={login} share={mockShare} {...itemActions} />, { core: { onLink } });
+
+            const link = screen.getByRole('link', { name: facebook });
+            const click = createEvent.click(link);
+            fireEvent(link, click);
+
+            expect(onLink).toHaveBeenCalledWith(facebook);
+            expect(click.defaultPrevented).toBe(true);
+        });
     });
 });

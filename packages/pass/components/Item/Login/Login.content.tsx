@@ -1,4 +1,4 @@
-import { type FC, useMemo, useState } from 'react';
+import { type FC, type MouseEvent, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
@@ -31,6 +31,7 @@ import { selectCanRevealSensitiveContent } from '../../../store/selectors/user';
 import { TelemetryFieldType } from '../../../types/data/telemetry';
 import { AutofillMode } from '../../../types/protobuf';
 import type { MaybeNull } from '../../../types/utils';
+import { usePassCore } from '../../Core/PassCoreProvider';
 import { ExtraFieldsControl } from '../../Form/Field/Control/ExtraFieldsControl';
 import { OTPValueControl } from '../../Form/Field/Control/OTPValueControl';
 import { ValueControl } from '../../Form/Field/Control/ValueControl';
@@ -73,6 +74,14 @@ export const LoginContent: FC<ItemContentProps<'login'>> = ({ revision, secureLi
     );
 
     const sendClipboardTelemetry = useLoginClipboardTelemetry(item);
+
+    const { onLink } = usePassCore();
+
+    /** Workaround to avoid native links from an incognito popup opening in a normal window */
+    const openUrl = (url: string) => (evt: MouseEvent) => {
+        evt.preventDefault();
+        onLink(url);
+    };
 
     return (
         <>
@@ -192,6 +201,7 @@ export const LoginContent: FC<ItemContentProps<'login'>> = ({ revision, secureLi
                                             href={url.url}
                                             key={url.url}
                                             title={url.url}
+                                            onClick={EXTENSION_BUILD ? openUrl(url.url) : undefined}
                                         >
                                             {url.url}
                                         </Href>
