@@ -1,5 +1,5 @@
 import { uint8ArrayToUtf8String, utf8StringToUint8Array } from '@protontech/crypto/utils';
-import { type Location, createBrowserHistory } from 'history';
+import { type History, type Location, createBrowserHistory } from 'history';
 
 import { getLocalIDPath, stripLocalBasenameFromPathname } from '@proton/shared/lib/authentication/pathnameHelper';
 import { APPS } from '@proton/shared/lib/constants';
@@ -84,6 +84,10 @@ export const getNewItemRoute = (type?: ItemType, scope: ItemScope = 'share'): st
 };
 
 export const getTrashRoute = () => getLocalPath('trash');
+
+/** Reads the router search: `window.location.search` is always empty under the desktop hash history */
+export const pushSettingsRoute = (history: History, page?: string) =>
+    history.push({ pathname: getLocalPath('settings'), search: history.location.search, hash: page });
 
 export const getMonitorRoute = () => getLocalPath('monitor');
 

@@ -34,7 +34,7 @@ import { ThemeConnect } from '@proton/pass/components/Layout/Theme/ThemeConnect'
 import { createPassThemeManager } from '@proton/pass/components/Layout/Theme/ThemeService';
 import { PassThemeOption } from '@proton/pass/components/Layout/Theme/types';
 import { NavigationProvider } from '@proton/pass/components/Navigation/NavigationProvider';
-import { PublicRoutes, getLocalPath, history } from '@proton/pass/components/Navigation/routing';
+import { PublicRoutes, history, pushSettingsRoute } from '@proton/pass/components/Navigation/routing';
 import { ClipboardProvider } from '@proton/pass/components/Settings/Clipboard/ClipboardProvider';
 import { API_CONCURRENCY_TRESHOLD } from '@proton/pass/constants';
 import { exposeApi } from '@proton/pass/lib/api/api';
@@ -138,12 +138,7 @@ const getPassCoreProps = (sw: Maybe<ServiceWorkerClient>): PassCoreProviderProps
         onTelemetry: pipe(createTelemetryEvent, telemetry.push),
         onB2BEvent: B2BEvents.push,
 
-        openSettings: (page) =>
-            history.push({
-                pathname: getLocalPath('settings'),
-                search: location.search,
-                hash: page,
-            }),
+        openSettings: (page) => pushSettingsRoute(history, page),
 
         writeToClipboard: async (content, clipboardTTL) => {
             await clipboard.write(content);
