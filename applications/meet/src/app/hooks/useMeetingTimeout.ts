@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectExpirationTime } from '@proton/meet/store/slices/currentMeeting';
+import { getServerNow } from '@proton/meet/utils/serverNow';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetContext } from '../contexts/MeetContext';
@@ -19,7 +20,7 @@ export const useMeetingTimeout = () => {
         }
 
         const expirationTimestamp = new Date(expirationTime).getTime();
-        const timeUntilExpiration = expirationTimestamp - Date.now();
+        const timeUntilExpiration = expirationTimestamp - getServerNow();
 
         const handleTimeout = async () => {
             await handleMeetingExpired();

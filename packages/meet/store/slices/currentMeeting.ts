@@ -6,6 +6,7 @@ import { MINUTE } from '@proton/shared/lib/constants';
 
 import type { KeyRotationLog, MLSGroupState } from '../../types/types';
 import { getMeetingLink } from '../../utils/getMeetingLink';
+import { getServerNow } from '../../utils/serverNow';
 import type { MeetState } from '../rootReducer';
 import { selectExpirationTime, selectMaxDuration, selectMeetingInfoModel } from './meetingInfoModel';
 
@@ -105,7 +106,7 @@ export const startMeetingDurationTimer =
                 return;
             }
             const startTime = expirationTime - maxDuration * 1000;
-            const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+            const elapsedSeconds = Math.max(0, Math.floor((getServerNow() - startTime) / 1000));
             const remainingSeconds = Math.max(0, maxDuration - elapsedSeconds);
             dispatch(
                 slice.actions.tickMeetingDuration({
