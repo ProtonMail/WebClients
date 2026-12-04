@@ -49,7 +49,9 @@ export const setRecoveryPhrase = (
                 updateMnemonicPhrase({ ...recoveryPhraseData.payload, PersistPasswordScope: persistPasswordScope })
             );
         } else {
-            await api(reactivateMnemonicPhrase(recoveryPhraseData.payload));
+            await api(
+                reactivateMnemonicPhrase({ ...recoveryPhraseData.payload, PersistPasswordScope: persistPasswordScope })
+            );
         }
 
         // Update the user's mnemnonic state to the latest

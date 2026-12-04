@@ -46,11 +46,12 @@ const ApiProvider = ({ api }: { api: ApiWithListener }) => {
                 if (scopes.includes('delinquent')) {
                     setDelinquentModals((prev) => [...prev, { open: true, payload }]);
                     return true;
+                } else if (scopes.includes('password')) {
+                    // Re-authenticating for the password scope also grants the locked scope
+                    setReauthModals((prev) => [...prev, { open: true, payload }]);
+                    return true;
                 } else if (scopes.includes('locked')) {
                     setUnlockModals((prev) => [...prev, { open: true, payload }]);
-                    return true;
-                } else if (scopes.includes('password')) {
-                    setReauthModals((prev) => [...prev, { open: true, payload }]);
                     return true;
                 }
                 return false;

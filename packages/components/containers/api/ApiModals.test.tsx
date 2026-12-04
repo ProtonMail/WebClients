@@ -76,6 +76,7 @@ vi.mock('../password/AuthModal', () => {
         default: (props: AuthModalProps) => {
             return (
                 <MockedModal {...props}>
+                    <h1>{props.scope}</h1>
                     <button
                         type="button"
                         onClick={() => {
@@ -179,6 +180,36 @@ describe('ApiModals', () => {
         await Promise.all([userEvent.click(await screen.findByText('cancel')), expect(promise).rejects.toThrow(error)]);
 
         expect(screen.queryByText('reauth')).not.toBeInTheDocument();
+    });
+
+    test('should display the password modal when both the locked and password scopes are missing', async () => {
+        const { api, notify } = createApi();
+
+        render(
+            <Wrap>
+                <ApiModals api={api} />
+            </Wrap>
+        );
+
+        const promise = new Promise((resolve, reject) => {
+            notify({
+                type: 'missing-scopes',
+                payload: {
+                    scopes: ['locked', 'password'],
+                    error: new Error('test'),
+                    options: {},
+                    resolve,
+                    reject,
+                },
+            });
+        });
+
+        expect(await screen.findByText('password')).toBeInTheDocument();
+        expect(screen.queryByText('locked')).not.toBeInTheDocument();
+        await Promise.all([
+            userEvent.click(screen.getByText('reauth')),
+            expect(promise).resolves.toBe('success-test-result'),
+        ]);
     });
 
     test('should sequentially display missing scopes modals and resolve them after each other', async () => {
