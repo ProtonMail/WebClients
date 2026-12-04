@@ -1,6 +1,7 @@
 import { attachmentLoadingStateReducer } from './attachmentLoadingState';
 import composerActionsReducer from './composerActions';
 import contextFiltersReducer from './contextFilters';
+import { conversationPullStateReducer } from './conversationPullState';
 import attachmentsReducer from './core/attachments';
 import conversationsReducer from './core/conversations';
 import credentialsReducer from './core/credentials';
@@ -11,6 +12,7 @@ import featureFlagsReducer from './featureFlags';
 import ghostChatReducer from './ghostChat';
 import guestMigrationReducer from './guestMigration';
 import lumoUserSettingsReducer from './lumoUserSettings';
+import { messageLoadFailuresReducer } from './messageLoadFailures';
 import eligibilityStatusReducer from './meta/eligibilityStatus';
 import errorsReducer from './meta/errors';
 import initializationReducer from './meta/initialization';
@@ -25,6 +27,8 @@ export const lumoReducers = {
     messages: messagesReducer,
     attachments: attachmentsReducer,
     attachmentLoadingState: attachmentLoadingStateReducer,
+    conversationPullState: conversationPullStateReducer,
+    messageLoadFailures: messageLoadFailuresReducer,
     credentials: credentialsReducer,
     idmap: idMapReducer,
     eligibilityStatus: eligibilityStatusReducer,

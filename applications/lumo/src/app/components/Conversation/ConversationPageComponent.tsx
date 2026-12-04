@@ -34,7 +34,9 @@ import { EMPTY_CONVERSATION_MAP, pullConversationRequest } from '../../redux/sli
 import { type ConversationId, ConversationStatus } from '../../types';
 import ConversationSkeleton from '../ConversationSkeleton';
 import ConversationComponent from './ConversationComponent';
+import { ConversationDecrypting } from './ConversationDecrypting';
 import MainContainer from './MainContainer';
+import { useConversationDecryptionGate } from './useConversationDecryptionGate';
 
 import './Conversation.scss';
 
@@ -101,8 +103,13 @@ const ConversationPageComponentInner = () => {
     const pulledConversationIdRef = useRef<ConversationId | undefined>(undefined);
     const pulledAfterGenerationRef = useRef(false);
 
-    // FIXME: `isLoading` is always false because `messageMap` is never falsy (it can be `{}`, but that's not falsy)
-    const isLoading = !isGuest && (!remoteWasSynced || (curConversationId && !messageMap));
+    const isPulling = useLumoSelector(
+        (state) => curConversationId !== undefined && !!state.conversationPullState.pulling[curConversationId]
+    );
+    const listedMessageCount = useLumoSelector((state) =>
+        curConversationId === undefined ? undefined : state.conversationPullState.listedMessageCount[curConversationId]
+    );
+    const messageLoadFailures = useLumoSelector((state) => state.messageLoadFailures);
 
     const navigateCallback = useCallback((conversationId: ConversationId) => {
         navigate(`/c/${conversationId}`);
@@ -128,6 +135,16 @@ const ConversationPageComponentInner = () => {
         messageMap,
         provisionalAttachments,
         navigateCallback,
+    });
+
+    const isDecrypting = useConversationDecryptionGate({
+        conversationId: curConversationId,
+        messageChain,
+        isSynced: isGuest || remoteWasSynced,
+        isPulling,
+        listedMessageCount,
+        messageLoadFailures,
+        isGenerating,
     });
 
     // ** Effects & related **
@@ -271,8 +288,8 @@ const ConversationPageComponentInner = () => {
                             prefillQuery={prefillQuery || undefined}
                         />
                     )}
-                    {curConversationId && isLoading && <ConversationSkeleton />}
-                    {curConversationId && !isLoading && (
+                    {curConversationId && isDecrypting && <ConversationDecrypting />}
+                    {curConversationId && !isDecrypting && (
                         <ConversationComponent
                             key={curConversationId}
                             conversation={conversation}

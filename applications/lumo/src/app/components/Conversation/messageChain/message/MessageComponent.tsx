@@ -15,6 +15,7 @@ import ChatContainerItem from '../../../ChatContainerItem';
 import { ArtifactEditMarker } from './ArtifactEditMarker/ArtifactEditMarker';
 import AssistantMessage from './AssistantMessage/AssistantMessage';
 import { CompactionMarker } from './CompactionMarker/CompactionMarker';
+import { DecryptingMessage, isAwaitingDecryption } from './DecryptingMessage/DecryptingMessage';
 import UserMessage from './UserMessage/UserMessage';
 import { AskUserQuestionsResponseMessage } from './askUserQuestions/AskUserQuestionsResponseMessage';
 import { CreateScheduleResponseMessage } from './createSchedule/CreateScheduleResponseMessage';
@@ -63,7 +64,8 @@ const areEqual = (prevProps: MessageComponentProps, nextProps: MessageComponentP
         prevProps.message.suggestedQuestions?.length !== nextProps.message.suggestedQuestions?.length ||
         prevProps.message.artifactAction !== nextProps.message.artifactAction ||
         prevProps.message.askUserQuestionsToolResponse !== nextProps.message.askUserQuestionsToolResponse ||
-        prevProps.message.createScheduleToolResponse !== nextProps.message.createScheduleToolResponse;
+        prevProps.message.createScheduleToolResponse !== nextProps.message.createScheduleToolResponse ||
+        isAwaitingDecryption(prevProps.message) !== isAwaitingDecryption(nextProps.message);
 
     // Compare siblingInfo by its key properties
     const siblingInfoChanged =
@@ -99,6 +101,19 @@ const MessageComponentPure = ({
     const isUser = message.role === Role.User;
     const isRunning = message.placeholder || false;
     const isLoading = message.placeholder && !messageContent && !message.reasoning;
+
+    // The message is listed but its body is still being fetched or decrypted.
+    if (isAwaitingDecryption(message)) {
+        return (
+            <ChatContainerItem
+                className={isUser ? 'user-msg mb-6 justify-end' : 'assistant-msg justify-start mb-6'}
+                data-message-role={message.role}
+                data-message-id={message.id}
+            >
+                <DecryptingMessage messageId={message.id} />
+            </ChatContainerItem>
+        );
+    }
 
     // A compaction boundary is rendered as an inline divider rather than a chat bubble.
     if (isCompactionMessage(message)) {
