@@ -1,0 +1,77 @@
+/**
+ * The dot on the connected users pill. A gateway nobody is on gets a still grey dot rather than a
+ * beating green one: "none" and "live and empty" are different things.
+ */
+.connected-users-pill-dot {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	inline-size: 0.75rem;
+	block-size: 0.75rem;
+	color: var(--signal-success);
+}
+
+.connected-users-pill-dot-core {
+	position: relative;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+	border-radius: 50%;
+	background-color: currentcolor;
+}
+
+/**
+ * The faded ring around the dot, breathing out and back.
+ *
+ * Cut to the same size as the dot and centred on it, so the scale it is given reads as how far
+ * past the dot it reaches. The dot is 6px across, so a ring standing 3px clear of it is 12px
+ * (x2) and one standing 4px clear is 14px (x2.33).
+ *
+ * The cycle is 2.4s: a second out, 200ms held open, a second back, 200ms held closed. The holds
+ * are what make it read as breathing rather than as a throb.
+ */
+.connected-users-pill-dot-halo {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+	border-radius: 50%;
+	background-color: currentcolor;
+	opacity: 0.35;
+	animation: anime-connected-users-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes anime-connected-users-pulse {
+	0% {
+		transform: scale(2);
+	}
+
+	41.67%,
+	50% {
+		transform: scale(2.33);
+	}
+
+	91.67%,
+	100% {
+		transform: scale(2);
+	}
+}
+
+/** Idle: the same dot, grey and still. */
+.connected-users-pill-dot--idle {
+	color: var(--text-hint);
+
+	.connected-users-pill-dot-halo {
+		animation: none;
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.connected-users-pill-dot-halo {
+		animation: none;
+		transform: scale(2);
+	}
+}

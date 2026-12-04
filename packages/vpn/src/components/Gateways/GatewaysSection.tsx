@@ -688,7 +688,15 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                     )}
 
                     {isChartViewEnabled ? (
-                        <GatewaysChartViewProvider value={{ countryOptions }}>
+                        <GatewaysChartViewProvider
+                            value={{
+                                countryOptions,
+                                canViewGateways,
+                                users: users ?? [],
+                                groups: groups ?? [],
+                                provisioningDuration,
+                            }}
+                        >
                             <GatewaysChartView gateways={sortedList} />
                         </GatewaysChartViewProvider>
                     ) : (

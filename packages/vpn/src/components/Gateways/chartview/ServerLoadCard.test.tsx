@@ -44,7 +44,15 @@ const logical: GatewayLogical = {
 
 const renderCard = (timelinesState: GatewayTimelinesState) =>
     render(
-        <GatewaysChartViewProvider value={{ countryOptions: getCountryOptions() }}>
+        <GatewaysChartViewProvider
+            value={{
+                countryOptions: getCountryOptions(),
+                canViewGateways: true,
+                users: [],
+                groups: [],
+                provisioningDuration: '',
+            }}
+        >
             <ServerLoadCard logical={logical} server={server} timelinesState={timelinesState} />
         </GatewaysChartViewProvider>
     );
