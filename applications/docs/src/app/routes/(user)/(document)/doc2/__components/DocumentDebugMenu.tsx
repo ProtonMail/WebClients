@@ -20,7 +20,10 @@ import { downloadLogs, getAllUpdatesZip, getBaseCommitZip } from '../__utils/deb
 const UpdateReplayTool = lazy(() => import('./UpdateReplayTool'))
 
 export type DocumentDebugMenuProps = {
-  session: Pick<Session, 'config' | 'squash' | 'exportDebugArtifacts' | 'getBaseState' | 'getHistory' | 'sendUpdate'>
+  session: Pick<
+    Session,
+    'config' | 'squash' | 'collapseBaseCommit' | 'exportDebugArtifacts' | 'getBaseState' | 'getHistory' | 'sendUpdate'
+  >
   snapshot: SessionSnapshot
   editorInvoker: Pick<
     EditorInvoker,
@@ -29,6 +32,7 @@ export type DocumentDebugMenuProps = {
 }
 
 type SquashState = 'squashing' | 'squashed' | { nothingToMerge: number } | { failed: string }
+type CollapseState = 'collapsing' | 'collapsed' | 'unchanged' | { failed: string }
 
 /** As `Session.squash` documents it: it keeps the oldest half, rounded down, merges the rest, and skips merging one */
 function isWorthSquashing(updateCount: number) {
@@ -46,6 +50,7 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
   const [isOpen, setIsOpen] = useState(false)
   const [editorClientId, setEditorClientId] = useState<number>()
   const [squashState, setSquashState] = useState<SquashState>()
+  const [collapseState, setCollapseState] = useState<CollapseState>()
   const [showUpdateReplayTool, setShowUpdateReplayTool] = useState(false)
 
   useEffect(() => {
@@ -75,6 +80,24 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
       }
       logger.error('Debug menu squash failed', error as Error)
       setSquashState({ failed: 'unexpected error, see the logs' })
+    }
+  }
+
+  // Delete older revisions without its lock, its confirmation or its reload: the page goes on with the session it has
+  const collapse = async () => {
+    setCollapseState('collapsing')
+    try {
+      const result = await session.collapseBaseCommit()
+      logger.info('Debug menu collapse done', { result })
+      setCollapseState(result)
+    } catch (error) {
+      if (error instanceof SquashError) {
+        logger.warn('Debug menu collapse failed', { reason: error.reason })
+        setCollapseState({ failed: error.reason })
+        return
+      }
+      logger.error('Debug menu collapse failed', error as Error)
+      setCollapseState({ failed: 'unexpected error, see the logs' })
     }
   }
 
@@ -197,6 +220,17 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
                     ('failed' in squashState
                       ? `Squash failed: ${squashState.failed}`
                       : `Nothing to squash: the base commit has ${squashState.nothingToMerge} updates`)}
+                </div>
+              )}
+              <Button size="small" color="danger" onClick={collapse} disabled={collapseState === 'collapsing'}>
+                Collapse base commit
+              </Button>
+              {collapseState && (
+                <div className="px-1 text-sm" data-testid="collapse-result">
+                  {collapseState === 'collapsing' && 'Collapsing…'}
+                  {collapseState === 'collapsed' && 'Collapsed: reload to open the collapsed commit'}
+                  {collapseState === 'unchanged' && 'Unchanged: the collapsed commit would be no smaller'}
+                  {typeof collapseState === 'object' && `Collapse failed: ${collapseState.failed}`}
                 </div>
               )}
               <Button size="small" color="danger" onClick={() => setShowUpdateReplayTool(true)}>

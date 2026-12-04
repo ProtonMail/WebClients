@@ -419,8 +419,11 @@ export function PublicDocumentViewer({
         {splashModal}
         {signupFlowModal}
         <DocumentSizeLimitModal
-          session={liveSession}
+          session={revealed ? liveSession : undefined}
+          canEdit={role !== 'Viewer'}
           onDownloadCopy={exportInvoker && (() => onFileMenuAction({ type: 'download', format: 'docx' }))}
+          // A public session can't collapse (ADR-0017): the modal is /doc's for a share link
+          removeOlderRevisions={undefined}
         />
       </div>
     </DocumentShell>

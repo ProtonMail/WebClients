@@ -70,10 +70,13 @@ export function getLockCauses({
   snapshot,
   role,
   editRefused,
+  collapsing = false,
 }: {
   snapshot: Pick<SessionSnapshot, 'status' | 'delivery' | 'editing' | 'participants'>
   role: DocumentRole
   editRefused: boolean
+  /** Delete older revisions runs, or waits for the reload after it */
+  collapsing?: boolean
 }) {
   return {
     stopped: snapshot.status.name === 'stopped',
@@ -85,6 +88,9 @@ export function getLockCauses({
     viewer: role === 'Viewer',
     // As /doc's EditorController: admins keep editing at the limit
     participantLimitReached: isParticipantLimitReached(snapshot.participants) && role !== 'Admin',
+    // From the user's confirmation until the reload, so no edit is made that the reload could lose (the realtime SDK's
+    // escape-size-locked spec, E3)
+    collapsing,
   }
 }
 

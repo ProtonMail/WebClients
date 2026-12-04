@@ -270,6 +270,59 @@ describe('DocumentDebugMenu', () => {
     expect(logger.error).toHaveBeenCalledWith('Debug menu squash failed', error)
   })
 
+  test.each(['collapsed', 'unchanged'] as const)(
+    'Collapse base commit collapses, logs it, says %s once done, and reloads nothing',
+    async (result) => {
+      const { session, logger } = renderMenu()
+      let finish = () => {}
+      vi.mocked(session.collapseBaseCommit).mockReturnValue(
+        new Promise<'collapsed' | 'unchanged'>((resolve) => (finish = () => resolve(result))),
+      )
+      await open()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Collapse base commit' }))
+
+      expect(screen.getByRole('button', { name: 'Collapse base commit' })).toBeDisabled()
+      expect(screen.getByTestId('collapse-result')).toHaveTextContent('Collapsing…')
+      await act(async () => finish())
+      expect(screen.getByTestId('collapse-result')).toHaveTextContent(
+        result === 'collapsed'
+          ? 'Collapsed: reload to open the collapsed commit'
+          : 'Unchanged: the collapsed commit would be no smaller',
+      )
+      expect(session.collapseBaseCommit).toHaveBeenCalledTimes(1)
+      expect(logger.info).toHaveBeenCalledWith('Debug menu collapse done', { result })
+    },
+  )
+
+  test.each<SquashErrorReason>(['wouldStayOverLimit', 'lockUnavailable', 'signatureCheckDeclined'])(
+    'Collapse base commit shows and logs the SquashError reason %s',
+    async (reason) => {
+      const { session, logger } = renderMenu()
+      vi.mocked(session.collapseBaseCommit).mockRejectedValue(new SquashError(reason))
+      await open()
+
+      await userEvent.click(screen.getByRole('button', { name: 'Collapse base commit' }))
+
+      await waitFor(() => expect(screen.getByTestId('collapse-result')).toHaveTextContent(`Collapse failed: ${reason}`))
+      expect(logger.warn).toHaveBeenCalledWith('Debug menu collapse failed', { reason })
+      expect(screen.getByRole('button', { name: 'Collapse base commit' })).toBeEnabled()
+    },
+  )
+
+  test('Collapse base commit says it failed, and logs why, for any other error', async () => {
+    const { session, logger } = renderMenu()
+    const error = new Error('No verifySignature')
+    vi.mocked(session.collapseBaseCommit).mockRejectedValue(error)
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse base commit' }))
+
+    await waitFor(() => expect(screen.getByTestId('collapse-result')).toHaveTextContent('Collapse failed'))
+    expect(logger.error).toHaveBeenCalledWith('Debug menu collapse failed', error)
+    expect(session.collapseBaseCommit).toHaveBeenCalledTimes(1)
+  })
+
   test('the Update Replay Tool applies the updates of a downloaded zip to the editor, and sends them through the session when asked', async () => {
     const { editorInvoker, mocks } = renderMenu()
     await open()

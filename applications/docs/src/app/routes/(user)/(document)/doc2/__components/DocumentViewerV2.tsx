@@ -33,6 +33,7 @@ import { type LoaderDeps, commentsOf } from '../__utils/loadDocument'
 import { LOADER_DOCUMENT_TYPE } from '../__utils/loaderDocumentType'
 import { getLoadingScreenStatus, isLocked } from '../__utils/loadingScreen'
 import { createVersionHistory } from '../__utils/NativeVersionHistory'
+import { useCollapseBaseCommit } from '../__utils/useCollapseBaseCommit'
 import { useDocumentFileActions } from '../__utils/useDocumentFileActions'
 import { useDocumentLoader } from '../__utils/useDocumentLoader'
 import { sendEditorBasics, useEditorBasicsInSync, useUserName } from '../__utils/useEditorBasics'
@@ -160,7 +161,7 @@ export function DocumentViewerV2({
       logger,
     },
   }))
-  const { status, onFrameReady } = useDocumentLoader(loaderDeps)
+  const { status, onFrameReady, holdCollapseLock } = useDocumentLoader(loaderDeps)
 
   const session = 'session' in status ? status.session : undefined
   const editorInvoker = 'editorInvoker' in status ? status.editorInvoker : undefined
@@ -177,7 +178,12 @@ export function DocumentViewerV2({
   )
   // The editor's lock, as the Loader computes it, for what edits the document outside the editor: the history's restore
   const editRefused = status.name === 'revealed' && status.editRefused
-  const isEditorLocked = !snapshot || isLocked({ snapshot, role, editRefused })
+  const privateSession = session && 'collapseBaseCommit' in session ? session : undefined
+  const collapse = useCollapseBaseCommit({ session: privateSession, holdLock: holdCollapseLock, logger })
+  const isEditorLocked = !snapshot || isLocked({ snapshot, role, editRefused, collapsing: collapse.collapsing })
+  // Delete older revisions, for the users /doc offers it to: signed in, able to edit, on a document with a base commit
+  // (the realtime SDK's escape-size-locked spec, E2)
+  const removeOlderRevisions = privateSession && role !== 'Viewer' && snapshot?.baseCommitId ? collapse : undefined
 
   const retryConnection = () => {
     // A second click, or a retry on activity after an idle eviction, may have left `stopped` already
@@ -195,6 +201,7 @@ export function DocumentViewerV2({
     locked: isEditorLocked,
     makeACopyOfRevision: fileActions.makeACopyOfRevision,
     isMakingACopy: fileActions.isMakingACopy,
+    removeOlderRevisions,
   })
   // Out of the trash, restored here or elsewhere: a document opened trashed opens now, and a session that stopped
   // while RTS refused the trashed document reconnects (one still trying reconnects by itself)
@@ -334,8 +341,11 @@ export function DocumentViewerV2({
         {historyModal}
         {fileActions.modals}
         <DocumentSizeLimitModal
-          session={session}
+          // From the Reveal Point: a document size-locked as it opens gets the modal once the editor shows it
+          session={revealed ? session : undefined}
+          canEdit={role !== 'Viewer'}
           onDownloadCopy={exportInvoker && (() => onFileMenuAction({ type: 'download', format: 'docx' }))}
+          removeOlderRevisions={removeOlderRevisions}
         />
         {session && 'answerSquashSignatureCheck' in session && (
           <SquashSignatureCheckModal

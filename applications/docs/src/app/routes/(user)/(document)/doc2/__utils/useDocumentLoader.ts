@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from 'react'
 
-import { type LoaderDeps, type LoaderStatus, loadDocument } from './loadDocument'
+import { type LockHold, type LoaderDeps, type LoaderStatus, loadDocument } from './loadDocument'
 import { DocsLoadMark, markDocsLoad } from './loadMarks'
 
 const nextStatus = (_previous: LoaderStatus, next: LoaderStatus) => next
@@ -12,22 +12,43 @@ export function createFramePromise() {
   return { promise, resolve }
 }
 
+export function createLockHold(): LockHold & { set: (held: boolean) => void } {
+  let held = false
+  const listeners = new Set<() => void>()
+  return {
+    held: () => held,
+    subscribe: (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    set: (next) => {
+      if (next !== held) {
+        held = next
+        listeners.forEach((listener) => listener())
+      }
+    },
+  }
+}
+
 /**
  * Runs `loadDocument` once per mount, aborted on unmount, and holds its status. `deps` must keep their identity, as
  * a new one opens the document again. `onFrameReady` hands the editor frame to the run, whenever it arrives.
+ * `holdCollapseLock` locks the editor for Delete older revisions, whatever the session says, until released.
  */
 export function useDocumentLoader(deps: LoaderDeps): {
   status: LoaderStatus
   onFrameReady: (frame: HTMLIFrameElement) => void
+  holdCollapseLock: (held: boolean) => void
 } {
   const [status, dispatch] = useReducer(nextStatus, deps, firstStatus)
   const [frame] = useState(createFramePromise)
+  const [collapseLock] = useState(createLockHold)
 
   useEffect(() => {
     const controller = new AbortController()
-    void loadDocument(deps, { frame: frame.promise, dispatch, signal: controller.signal })
+    void loadDocument(deps, { frame: frame.promise, dispatch, signal: controller.signal, collapseLock })
     return () => controller.abort()
-  }, [deps, frame])
+  }, [deps, frame, collapseLock])
 
   const onFrameReady = useCallback(
     (editorFrame: HTMLIFrameElement) => {
@@ -37,7 +58,7 @@ export function useDocumentLoader(deps: LoaderDeps): {
     [frame],
   )
 
-  return { status, onFrameReady }
+  return { status, onFrameReady, holdCollapseLock: collapseLock.set }
 }
 
 /**

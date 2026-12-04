@@ -81,8 +81,8 @@
     "kind": "adaptation",
     "source": "applications/docs/src/app/components/document/DocumentSizeLimitModal.tsx",
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
-    "copiedIn": "6df02b0f3f5cd088f66796bec0934c9f96003100",
-    "notes": "Opens the first time the SDK refuses an edit for the size limit, in place of a toast. No \"remove older revisions\": the SDK has no squashEverything until Phase 3 (ADR-0011)."
+    "copiedIn": "b0496f0ae9a1f6242005f1171343991029dc2520",
+    "notes": "The Reached and Exceeded titles and texts, Delete older revisions, View only, Download a copy (as docx) and Okay. Opens the first time per session that the session size-locks, from the Reveal Point, Exceeded after a refused edit. Delete older revisions runs the SDK's collapseBaseCommit, offered Exceeded too, with doc2's own line on who becomes the author and its own row for a collapse that would leave the document too large (escape-size-locked spec, E5 to E7)."
   },
   {
     "doc2": "__components/DocumentTitleMenu.tsx",
@@ -288,7 +288,7 @@
     "sourceSymbol": "MINIMUM_DURATION_SAVING_MUST_BE_SHOWN",
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "710e9cb2cecc1707b39748e4270ddb38ee32d364",
-    "notes": "The 1 s Saving\u2026 stays shown at least, so the pill doesn't flicker."
+    "notes": "The 1 s Saving… stays shown at least, so the pill doesn't flicker."
   },
   {
     "doc2": "__components/SessionStatus.tsx",
@@ -418,6 +418,16 @@
     "sourceCommit": "313564b7b0f4f61765d39b192d03168ad65f3d2d",
     "copiedIn": "507f49acd9912aecce8e172e5d3e0889878d9366",
     "notes": "The types only, over the SDK's HistoryEntry; no getVersionHistoryUpdatesFromCommit, as the SDK hands decompressed updates."
+  },
+  {
+    "doc2": "__utils/collapseTexts.ts",
+    "doc2Symbol": "notifyCollapseFailed",
+    "kind": "copy",
+    "source": "applications/docs/src/app/components/document/DocumentSizeLimitModal.tsx",
+    "sourceSymbol": "onFail",
+    "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
+    "copiedIn": "b0496f0ae9a1f6242005f1171343991029dc2520",
+    "notes": "The toast \"Failed to remove older revisions\", for a failed Delete older revisions in the size-limit modal and in version history."
   },
   {
     "doc2": "__utils/invitations.ts",

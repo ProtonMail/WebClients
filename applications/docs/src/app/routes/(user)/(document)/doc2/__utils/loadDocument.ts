@@ -159,6 +159,15 @@ export type LoaderIO = {
   frame: Promise<HTMLIFrameElement>
   dispatch: (status: LoaderStatus) => void
   signal: AbortSignal
+  /** Whether the page holds the editor locked for Delete older revisions, a lock cause the session doesn't hold */
+  collapseLock?: LockHold
+}
+
+/** A lock the page holds on the editor, which the Loader follows from `settle` on */
+export type LockHold = {
+  held: () => boolean
+  /** Calls `listener` whenever `held` changes; returns its removal */
+  subscribe: (listener: () => void) => () => void
 }
 
 /**
@@ -234,6 +243,9 @@ class LoaderRun {
   ) {
     this.ended = new Promise<never>((_, reject) => (this.endRun = reject))
     this.ended.catch(() => {})
+    if (io.collapseLock) {
+      this.listen(io.collapseLock.subscribe(() => this.syncLock()))
+    }
     this.whenAborted(() => {
       this.endRun(io.signal.reason)
       this.removeListeners()
@@ -665,7 +677,12 @@ class LoaderRun {
     if (!this.lockStarted || this.failed || !editorInvoker || !session || !role) {
       return
     }
-    const locked = isLocked({ snapshot: session.getSnapshot(), role, editRefused: this.editRefused })
+    const locked = isLocked({
+      snapshot: session.getSnapshot(),
+      role,
+      editRefused: this.editRefused,
+      collapsing: this.io.collapseLock?.held() ?? false,
+    })
     if (!force && this.lockCall?.locked === locked) {
       return
     }

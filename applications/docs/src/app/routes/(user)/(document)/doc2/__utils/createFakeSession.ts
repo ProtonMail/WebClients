@@ -70,10 +70,14 @@ export function createFakeSession(
     pause: vi.fn(async () => {}),
     resume: vi.fn(async () => {}),
     retry: vi.fn(async () => {}),
-    // A public session never squashes, so it has no squash to call, nor a squash's question to answer
+    // A public session never squashes, so it has no squash or collapse to call, nor a squash's question to answer
     ...(options.publicLink
       ? {}
-      : { squash: vi.fn(async () => {}), answerSquashSignatureCheck: vi.fn((_answer: 'continue' | 'abort') => {}) }),
+      : {
+          squash: vi.fn(async () => {}),
+          collapseBaseCommit: vi.fn(async (): Promise<'collapsed' | 'unchanged'> => 'collapsed'),
+          answerSquashSignatureCheck: vi.fn((_answer: 'continue' | 'abort') => {}),
+        }),
     sendUpdate: vi.fn(),
     setPresence: vi.fn(),
     comments: comments.comments,
