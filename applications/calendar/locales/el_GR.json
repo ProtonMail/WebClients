@@ -6696,6 +6696,9 @@
       ],
       "View request": [
         "Προβολή αίτησης"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -7777,6 +7780,14 @@
       ],
       "More usage": [
         "Περισσότερη χρήση"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις τον μήνα"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Πρόσβαση σε API, με ${ credits } πίστωση ανά χρήστη τον μήνα",
+        "Πρόσβαση σε API, με ${ credits } πιστώσεις ανά χρήστη τον μήνα"
       ]
     },
     "lumo_2026: Info": {
@@ -8639,6 +8650,9 @@
       "${ n } device": [
         "${ n } συσκευή",
         "${ n } συσκευές"
+      ],
+      "Unlimited items": [
+        "Απεριόριστα στοιχεία"
       ]
     },
     "new_plans: feature highlight": {
@@ -9882,6 +9896,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Κάτι πήγε στραβά. Η επαλήθευση του Google Pay απέτυχε."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Κάτι πήγε στραβά. Η επαλήθευση του ${ IDEAL_WERO_BRAND_NAME } απέτυχε."
       ]
     },
     "Payments.iDEAL": {
@@ -11063,6 +11080,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Το πλάνο σας αγοράστηκε χρησιμοποιώντας μια εφαρμογή iOS. Επομένως, για να κάνετε αλλαγές στο πλάνο σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Για το Apple App Store: συνδεθείτε στον λογαριασμό σας στο Apple App Store και, στη συνέχεια, επιλέξτε ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Για το Google Play: συνδεθείτε στον λογαριασμό σας στο Play Store και, στη συνέχεια, πατήστε ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Διαχειριστείτε τις συνδρομές σας στο Google Play και στο Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Τα πλάνα σας αγοράστηκαν μέσω των εφαρμογών για Android και iOS. Επομένως, για να κάνετε αλλαγές στα πλάνα σας ή να ενημερώσετε τα στοιχεία πληρωμής σας, θα πρέπει να μεταβείτε στο κατάστημα που χρησιμοποιήσατε για το κάθε πλάνο."
       ]
     },
     "subscription downgrading info": {

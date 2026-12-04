@@ -6681,6 +6681,21 @@
       ],
       "View request": [
         "Visa förfrågan"
+      ],
+      "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "Be din administratör att uppgradera paket eller ta bort en sida från sidofältet för bokningssidor i ${ CALENDAR_APP_NAME }."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Det finns inga uppgifter om enhet eller plats för denna inloggning. Bekräfta endast om det är du som loggar in just nu."
+      ],
+      "This sign-in request is no longer pending": [
+        "Denna inloggningsförfrågan är inte längre väntande"
+      ],
+      "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
+        "För att lägga till en ny bokningssida, ta bort en befintlig från sidofältet Bokningssidor i ${ CALENDAR_APP_NAME }."
       ]
     },
     "info": {
@@ -7762,6 +7777,14 @@
       ],
       "More usage": [
         "Mer användning"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-åtkomst, med ${ credits } kredit i månaden",
+        "API-åtkomst, med ${ credits } krediter i månaden"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-åtkomst, med ${ credits } krediter per månad och användare",
+        "API-åtkomst, med ${ credits } krediter per månad och användare"
       ]
     },
     "lumo_2026: Info": {
@@ -8624,6 +8647,9 @@
       "${ n } device": [
         "${ n } enhet",
         "${ n } enheter"
+      ],
+      "Unlimited items": [
+        "Obegränsade objekt"
       ]
     },
     "new_plans: feature highlight": {
@@ -8755,7 +8781,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -8764,7 +8790,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -9873,6 +9899,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Något gick fel. Google Pay-verifiering misslyckades."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Något gick fel. Verifiering av ${ IDEAL_WERO_BRAND_NAME } misslyckandes."
       ]
     },
     "Payments.iDEAL": {
@@ -11054,6 +11083,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Ditt paket köptes med en iOS-app. Så för att göra ändringar i ditt paket eller uppdatera dina betalningsuppgifter måste du gå till Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "För Apple App Store: logga in på ditt Apple App Store-konto och välj sedan ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "För Google Play: logga in på ditt Play Store-konto och tryck sedan på ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Hantera dina prenumerationer på Google Play och Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Dina paket köptes via apparna för Android och iOS. För att göra ändringar i dina paket eller uppdatera dina betalningsuppgifter behöver du därför gå till den butik som användes för respektive paket."
       ]
     },
     "subscription downgrading info": {

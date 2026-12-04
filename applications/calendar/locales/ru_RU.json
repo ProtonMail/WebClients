@@ -1030,6 +1030,9 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Бесплатная пробная версия вашего приложения заканчивается на ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Yes, it was me": [
+        "Да, это я"
       ]
     },
     "action": {
@@ -1879,6 +1882,12 @@
       ],
       "Total": [
         "Итого"
+      ],
+      "Total for ${ cycle } month": [
+        "Итого за ${ cycle } месяц",
+        "Итого за ${ cycle } месяца",
+        "Итого за ${ cycle } месяцев",
+        "Итого за ${ cycle } месяца"
       ]
     },
     "Collapsible tooltip": {
@@ -4713,6 +4722,9 @@
       ],
       "Username": [
         "Имя пользователя"
+      ],
+      "Time": [
+        "Время"
       ]
     },
     "Hint": {
@@ -6624,6 +6636,12 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Вы достигли лимита слотов бронирования (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Do you remember your password?": [
+        "Вы помните свой пароль?"
+      ],
+      "Sign-in approved": [
+        "Вход подтверждён"
       ]
     },
     "info": {
@@ -8542,6 +8560,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Мы сканируем Темную паутину на предмет утечки ваших адресов или псевдонимов ${ BRAND_NAME } и немедленно оповещаем вас, если что-то находим."
+      ],
+      "Unlimited items": [
+        "Неограниченное количество элементов"
       ]
     },
     "new_plans: feature highlight": {
@@ -12468,6 +12489,9 @@
       ],
       "Your shorter address is now ready": [
         "Ваш укороченный адрес готов"
+      ],
+      "Sign-in blocked": [
+        "Вход заблокирован"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12594,6 +12618,9 @@
       ],
       "Version 6 OpenPGP key": [
         "Ключ OpenPGP версии 6"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Добавьте резервный адрес электронной почты или номер телефона, чтобы иметь возможность сбросить пароль, если забудете его."
       ]
     },
     "tooltip": {
@@ -13224,6 +13251,11 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Эта версия браузера Tor не поддерживается. Пожалуйста, обновите до последней ${ stableRelease }"
+      ]
+    },
+    "Payments.Saved payment method details": {
+      "Google Pay - card ending in ${ Last4 }": [
+        "Google Pay — карта, заканчивающаяся на ${ Last4 }"
       ]
     }
   }

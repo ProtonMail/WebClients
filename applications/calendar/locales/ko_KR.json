@@ -6442,6 +6442,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "예약 슬롯 한도에 도달했습니다 (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
       ]
     },
     "info": {

@@ -6665,28 +6665,28 @@
         "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "Um novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação."
+        "Um novo início de sessão na sua conta da ${ BRAND_NAME } precisa da sua aprovação."
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
-        "Uma tentativa de login na sua conta ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
+        "Uma tentativa de início de sessão na sua conta da ${ BRAND_NAME } foi feita usando sua senha. Confirme que foi você para continuar."
       ],
       "Importing your data from ${ fromEmail }.": [
         "Importando seus dados de ${ fromEmail }."
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
-        "Não há detalhes de dispositivo ou localização disponíveis para este login. Só confirme se você estiver fazendo login agora."
+        "Não há detalhes de dispositivo ou localização disponíveis para este início de sessão. Só confirme se você estiver iniciado a sessão agora."
       ],
       "Our AI assistant may collect information from you and offer quick solutions where possible before handing your request over to a human advisor. ${ learnMoreLink }": [
         "Nosso assistente de IA pode coletar informações suas e oferecer soluções rápidas, quando possível, antes de encaminhar sua solicitação a um atendente humano. ${ learnMoreLink }"
       ],
       "Sign-in approved": [
-        "Login aprovado"
+        "Início de sessão aprovado"
       ],
       "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
         "Como outra pessoa pode saber sua senha, altere-a agora e ${ reviewSessions } para garantir que ninguém mais tenha acesso."
       ],
       "This sign-in request is no longer pending": [
-        "Esta solicitação de login não está mais pendente"
+        "Esta solicitação de início de sessão não está mais pendente"
       ],
       "Unknown app": [
         "Aplicativo desconhecido"
@@ -7728,10 +7728,10 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "2x Basic usage": [
-        "2x o uso Basic"
+        "2x o uso do plano Basic"
       ],
       "5x Plus usage": [
-        "5x uso do Plus"
+        "5x o uso do plano Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Acesso à API com um crédito ${ credit } ao mês"
@@ -7777,6 +7777,14 @@
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ]
     },
     "lumo_2026: Info": {
@@ -9891,6 +9899,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Ocorreu um erro. A verificação do Google Pay falhou."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo deu errado. A verificação pelo ${ IDEAL_WERO_BRAND_NAME } falhou."
       ]
     },
     "Payments.iDEAL": {
@@ -11072,6 +11083,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
       ]
     },
     "subscription downgrading info": {
@@ -12538,10 +12552,10 @@
         "Seu endereço mais curto já está pronto"
       ],
       "Are you trying to sign in?": [
-        "Você está tentando fazer login?"
+        "Você está tentando iniciar sessão?"
       ],
       "Sign-in blocked": [
-        "Login bloqueado"
+        "Início de sessão bloqueado"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

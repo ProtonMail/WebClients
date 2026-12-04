@@ -1070,6 +1070,9 @@
       ],
       "Yes, it was me": [
         "Sí, fui yo."
+      ],
+      "review your active sessions": [
+        "Revise sus sesiones activas"
       ]
     },
     "action": {
@@ -4739,6 +4742,9 @@
       ],
       "App": [
         "Aplicación"
+      ],
+      "Time": [
+        "Hora"
       ]
     },
     "Hint": {
@@ -4765,6 +4771,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } aplicaciones"
       ]
     },
     "ICS event error": {
@@ -6662,6 +6671,24 @@
       ],
       "View request": [
         "Ver solicitud"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Un nuevo acceso en su ${ BRAND_NAME } cuenta necesita su aprobación."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Un intento de inicio de sesión en su cuenta ${ BRAND_NAME } fue hecho usando su password. Confirme que fue usted par continuar."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Detalles de su dispositivo o ubicación no están disponibles para este inicio de sesión. Solo confirme si usted está iniciando sesión ahora."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Como alguien más podría conocer su contraseña, cámbiela ahora y ${ reviewSessions } para estar seguro de que nadie más tenga acceso."
+      ],
+      "This sign-in request is no longer pending": [
+        "Esta solicitud de inicio de sesión ya no está pendiente"
       ]
     },
     "info": {
@@ -7426,6 +7453,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Autenticador de 2FA integrado"
+      ],
+      "Let our AI help with this request": [
+        "Deja que nuestra AI ayude con esta solicitud"
       ]
     },
     "label": {
@@ -9845,6 +9875,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Se ha producido un error. Falló la verificación de Google Pay."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. ${ IDEAL_WERO_BRAND_NAME } falló verificación."
       ]
     },
     "Payments.iDEAL": {
@@ -12493,6 +12526,9 @@
       ],
       "Are you trying to sign in?": [
         "¿Estás intentando iniciar sesión?"
+      ],
+      "Sign-in blocked": [
+        "Inicio de sesión bloqueada"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
