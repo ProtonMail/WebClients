@@ -6,6 +6,7 @@ import { useNotifications } from '@proton/app-context/useNotifications'
 import { useGetUserSettings } from '@proton/account/userSettings/hooks'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
+import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
@@ -173,6 +174,14 @@ export function DocumentViewerV2({
     editorTheme: theme,
   })
   const openedTrashed = status.name === 'trashed'
+  // Left open, the open tracer's attempt counts every later load in the tab as a redirect, and the third shows /doc's
+  // Problems Detected alert
+  const opened = revealed || openedTrashed
+  useEffect(() => {
+    if (opened) {
+      void OpenTracer.resolveAttempt()
+    }
+  }, [opened])
   const role = ('role' in status && status.role) || 'Viewer'
   const node = useLiveDocumentNode('node' in status ? status.node : undefined)
   const snapshot = useSyncExternalStore(session?.subscribe ?? subscribeToNothing, session?.getSnapshot ?? getNothing)
