@@ -15,7 +15,9 @@ import { c } from 'ttag';
 import { Input } from '@proton/atoms/Input/Input';
 import useElementRect from '@proton/hooks/useElementRect';
 
-const getIsValidValue = (value: string, type: TotpInputProps['type']) => {
+// Japanese input methods type full-width digits and letters by default: NFKC turns １ into 1
+const getIsValidValue = (rawValue: string, type: TotpInputProps['type']) => {
+    const value = rawValue.normalize('NFKC');
     if (type === 'number') {
         return /[0-9]/.test(value);
     }
@@ -23,10 +25,10 @@ const getIsValidValue = (value: string, type: TotpInputProps['type']) => {
 };
 
 // Input methods (e.g. ibus or fcitx on Linux) send composition input events, also empty ones on focus.
-// They're applied on compositionend instead, so they can't clear a digit or move the focus.
+// Invalid ones, like pinyin, are applied on compositionend instead, so they can't clear a digit or move the focus.
 const getIsComposing = (event: SyntheticEvent) => (event.nativeEvent as InputEvent).isComposing;
 
-// Android keyboards compose every letter typed in a text field and only end the composition on space or blur,
+// Android keyboards and input methods like Japanese or Vietnamese Telex keep composing until space, Enter or blur,
 // so a composed valid value is applied right away instead of being reset by the controlled input.
 const getIsPendingComposition = (event: ChangeEvent<HTMLInputElement>, type: TotpInputProps['type']) =>
     getIsComposing(event) && !getIsValidValue(event.target.value, type);
@@ -113,6 +115,7 @@ const TotpInput: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
 
     const handleMultipleValues = (multipleValues: string, i: number) => {
         const result = multipleValues
+            .normalize('NFKC')
             .replaceAll(/\s+/g, '')
             .slice(0, list.length - i)
             .split('')
@@ -275,11 +278,12 @@ const TotpInput: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
                                 if (disableChange || getIsPendingComposition(event, type)) {
                                     return;
                                 }
-                                if (event.target.value.length > 1) {
-                                    handleMultipleValues(event.target.value, i);
+                                const targetValue = event.target.value.normalize('NFKC');
+                                if (targetValue.length > 1) {
+                                    handleMultipleValues(targetValue, i);
                                     return;
                                 }
-                                const newValue = event.target.value.length === 1 ? event.target.value[0] : space;
+                                const newValue = targetValue.length === 1 ? targetValue[0] : space;
                                 const isNewValueValid = getIsValidValue(newValue, type);
                                 if (!isNewValueValid && newValue !== space) {
                                     return;
