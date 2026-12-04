@@ -84,6 +84,14 @@ describe('useEngineFallback', () => {
     },
   )
 
+  test("an editorFailed of the frame step keeps how the step waited in the pin, for the v0 load's report", () => {
+    const frameWait = { rule: 'loaded', sinceLoadMs: 5_012, hidden: true } as const
+    renderFallback({ name: 'failed', reason: 'editorFailed', frameWait })
+
+    expect(reload).toHaveBeenCalledTimes(1)
+    expect(storedPin()).toMatchObject({ cause: 'editorFailed', frameWait })
+  })
+
   test.each([
     'noAccess',
     'notFound',

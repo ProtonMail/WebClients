@@ -8,9 +8,12 @@ import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimety
 import { DocsApiError, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 import type { Participant, SessionSnapshot } from '@proton-docs/realtime-sdk'
 
+import type { FallbackFrameWait } from '~/utils/engineFallback'
+
 import type { ClientHandler } from './createClientHandler'
 import { createFakePublicSession, createFakeSession, fakeThread } from './createFakeSession'
 import {
+  EDITOR_FRAME_LOADED_READY_TIMEOUT_MS,
   EDITOR_FRAME_READY_TIMEOUT_MS,
   type LoaderDeps,
   type LoaderStatus,
@@ -20,6 +23,7 @@ import {
 } from './loadDocument'
 import { DocsLoadMark } from './loadMarks'
 import { docsLoadMarks, withNodePerformance } from './loadMarksTesting'
+import { createFrameLoads } from './useDocumentLoader'
 
 vi.mock('@proton/shared/lib/env', async () => ({
   ...(await vi.importActual('@proton/shared/lib/env')),
@@ -169,9 +173,15 @@ function startLoad({
   if (frameReady) {
     giveFrame()
   }
+  const frameLoads = createFrameLoads()
   const statuses: LoaderStatus[] = []
   const controller = new AbortController()
-  const done = loadDocument(deps, { frame, dispatch: (status) => statuses.push(status), signal: controller.signal })
+  const done = loadDocument(deps, {
+    frame,
+    frameLoads,
+    dispatch: (status) => statuses.push(status),
+    signal: controller.signal,
+  })
 
   return {
     fake,
@@ -184,6 +194,7 @@ function startLoad({
     controller,
     done,
     giveFrame,
+    loadFrame: frameLoads.loaded,
     latest: () => statuses.at(-1)!,
     steps: () => statuses.flatMap((status) => ('step' in status ? [status.step] : [])),
     catchUp: () => fake.setSnapshot({ status: { name: 'connected' }, caughtUp: true }),
@@ -436,12 +447,217 @@ describe('loadDocument', () => {
 
       await vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS)
 
-      expect(load.latest()).toEqual({ name: 'failed', reason: 'editorFailed', session: load.fake.session })
+      expect(load.latest()).toEqual({
+        name: 'failed',
+        reason: 'editorFailed',
+        session: load.fake.session,
+        frameWait: { rule: 'cap', hidden: false },
+      })
       expect(load.logger.error).toHaveBeenCalledWith(
         'Document load step failed',
         expect.objectContaining({ step: 'frame' }),
         expect.any(Error),
       )
+    })
+
+    describe(`once the frame loaded, gives it ${EDITOR_FRAME_LOADED_READY_TIMEOUT_MS} ms to be ready`, () => {
+      const SILENT_AFTER_LOAD = `Editor frame was not ready within ${EDITOR_FRAME_LOADED_READY_TIMEOUT_MS} ms of loading`
+
+      /** Starts a load whose frame isn't ready, and takes it into the frame step */
+      async function inFrameStep() {
+        vi.useFakeTimers()
+        const load = startLoad({ frameReady: false })
+        await vi.advanceTimersByTimeAsync(0)
+        expect(load.steps()).toContain('frame')
+        return load
+      }
+
+      function expectFrameFailed(
+        load: ReturnType<typeof startLoad>,
+        message: string,
+        frameWait: FallbackFrameWait = {
+          rule: 'loaded',
+          sinceLoadMs: EDITOR_FRAME_LOADED_READY_TIMEOUT_MS,
+          hidden: false,
+        },
+      ) {
+        expect(load.latest()).toEqual({ name: 'failed', reason: 'editorFailed', session: load.fake.session, frameWait })
+        expect(load.logger.error).toHaveBeenCalledWith(
+          'Document load step failed',
+          expect.objectContaining({ step: 'frame' }),
+          expect.objectContaining({ message }),
+        )
+      }
+
+      test('fails the editor when a frame that loaded during the step says nothing', async () => {
+        const load = await inFrameStep()
+        await vi.advanceTimersByTimeAsync(1_000)
+        load.loadFrame()
+
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - 1)
+        expect(load.latest()).toMatchObject({ name: 'loading', step: 'frame' })
+
+        await vi.advanceTimersByTimeAsync(1)
+        expectFrameFailed(load, SILENT_AFTER_LOAD)
+      })
+
+      test('counts from a load before the step, not from the step', async () => {
+        vi.useFakeTimers()
+        let bootstrap: () => void = () => {}
+        const load = startLoad({ frameReady: false })
+        load.fake.mocks.bootstrap.mockReturnValueOnce(
+          new Promise((resolve) => (bootstrap = () => resolve(load.fake.session))),
+        )
+        await vi.advanceTimersByTimeAsync(0)
+        expect(load.steps()).toContain('bootstrap')
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - 1_000)
+
+        bootstrap()
+        await vi.advanceTimersByTimeAsync(999)
+        expect(load.latest()).toMatchObject({ name: 'loading', step: 'frame' })
+
+        await vi.advanceTimersByTimeAsync(1)
+        expectFrameFailed(load, SILENT_AFTER_LOAD)
+      })
+
+      test('waits again from each new load, as when the frame reloads itself', async () => {
+        const load = await inFrameStep()
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - 1)
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - 1)
+        expect(load.latest()).toMatchObject({ name: 'loading', step: 'frame' })
+
+        await vi.advanceTimersByTimeAsync(1)
+        expect(load.latest()).toMatchObject({ name: 'failed', reason: 'editorFailed' })
+      })
+
+      test('builds the bridge on a frame ready in time, and fails nothing afterwards', async () => {
+        const load = await inFrameStep()
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - 1)
+        load.giveFrame()
+        await vi.advanceTimersByTimeAsync(0)
+        expect(mockBridgeBuilt).toHaveBeenCalledTimes(1)
+
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS)
+        expect(load.statuses.some((status) => status.name === 'failed')).toBe(false)
+      })
+
+      test('aborted while waiting, fails nothing on a load that comes afterwards', async () => {
+        const load = await inFrameStep()
+        load.loadFrame()
+        load.controller.abort()
+        await load.done
+        const dispatched = load.statuses.length
+
+        load.loadFrame()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS)
+        expect(load.statuses).toHaveLength(dispatched)
+        expect(load.logger.error).not.toHaveBeenCalled()
+      })
+
+      test(`waits ${EDITOR_FRAME_READY_TIMEOUT_MS} ms for a frame that hasn't loaded, as on a slow network`, async () => {
+        const load = await inFrameStep()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS - 1)
+        expect(load.latest()).toMatchObject({ name: 'loading', step: 'frame' })
+
+        await vi.advanceTimersByTimeAsync(1)
+        expectFrameFailed(load, `Editor frame was not ready within ${EDITOR_FRAME_READY_TIMEOUT_MS} ms`, {
+          rule: 'cap',
+          hidden: false,
+        })
+      })
+
+      test('the cap says how long ago a frame that loaded late loaded', async () => {
+        const load = await inFrameStep()
+        await vi.advanceTimersByTimeAsync(EDITOR_FRAME_READY_TIMEOUT_MS - 2_000)
+        load.loadFrame()
+
+        await vi.advanceTimersByTimeAsync(2_000)
+        expectFrameFailed(load, `Editor frame was not ready within ${EDITOR_FRAME_READY_TIMEOUT_MS} ms`, {
+          rule: 'cap',
+          sinceLoadMs: 2_000,
+          hidden: false,
+        })
+      })
+
+      describe('whether the page was hidden while it waited, where timers are throttled', () => {
+        let visibility: DocumentVisibilityState
+        let visibilityState: ReturnType<typeof vi.spyOn>
+        beforeEach(() => {
+          visibility = 'visible'
+          visibilityState = vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility)
+        })
+        afterEach(() => {
+          visibilityState.mockRestore()
+        })
+
+        function setVisibility(next: DocumentVisibilityState) {
+          visibility = next
+          document.dispatchEvent(new Event('visibilitychange'))
+        }
+
+        test('hidden for a while, then shown again', async () => {
+          const load = await inFrameStep()
+          setVisibility('hidden')
+          setVisibility('visible')
+          load.loadFrame()
+
+          await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS)
+          expectFrameFailed(load, SILENT_AFTER_LOAD, {
+            rule: 'loaded',
+            sinceLoadMs: EDITOR_FRAME_LOADED_READY_TIMEOUT_MS,
+            hidden: true,
+          })
+        })
+
+        test('hidden from the start', async () => {
+          visibility = 'hidden'
+          const load = await inFrameStep()
+          load.loadFrame()
+
+          await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS)
+          expect(load.latest()).toMatchObject({ name: 'failed', frameWait: { hidden: true } })
+        })
+
+        test('a frame that loaded while hidden, before the step, counts as hidden', async () => {
+          vi.useFakeTimers()
+          let bootstrap: () => void = () => {}
+          const load = startLoad({ frameReady: false })
+          load.fake.mocks.bootstrap.mockReturnValueOnce(
+            new Promise((resolve) => (bootstrap = () => resolve(load.fake.session))),
+          )
+          await vi.advanceTimersByTimeAsync(0)
+          setVisibility('hidden')
+          load.loadFrame()
+          setVisibility('visible')
+          bootstrap()
+
+          await vi.advanceTimersByTimeAsync(EDITOR_FRAME_LOADED_READY_TIMEOUT_MS)
+          expect(load.latest()).toMatchObject({ name: 'failed', frameWait: { rule: 'loaded', hidden: true } })
+        })
+
+        test('stops watching once the frame step is over', async () => {
+          const added = vi.spyOn(document, 'addEventListener')
+          const removed = vi.spyOn(document, 'removeEventListener')
+          try {
+            const load = await inFrameStep()
+            const listener = added.mock.calls.find(([type]) => type === 'visibilitychange')?.[1]
+            expect(listener).toEqual(expect.any(Function))
+            load.loadFrame()
+            load.giveFrame()
+            await vi.advanceTimersByTimeAsync(0)
+
+            expect(removed).toHaveBeenCalledWith('visibilitychange', listener)
+          } finally {
+            added.mockRestore()
+            removed.mockRestore()
+          }
+        })
+      })
     })
   })
 
@@ -1208,7 +1424,12 @@ function startPublicLoad({
   const frame = Promise.resolve(document.createElement('iframe'))
   const statuses: LoaderStatus[] = []
   const controller = new AbortController()
-  const done = loadDocument(deps, { frame, dispatch: (status) => statuses.push(status), signal: controller.signal })
+  const done = loadDocument(deps, {
+    frame,
+    frameLoads: createFrameLoads(),
+    dispatch: (status) => statuses.push(status),
+    signal: controller.signal,
+  })
 
   return {
     fake,

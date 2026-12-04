@@ -270,6 +270,48 @@ describe('useEngine', () => {
       expect(JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY)!)).toMatchObject({ reported: true })
     })
 
+    test("an editor frame that didn't answer: its wait in the tags, and the time since its load as extra", () => {
+      storePin({ frameWait: { rule: 'loaded', sinceLoadMs: 5_012, hidden: true } })
+      render()
+
+      expect(captureInitiativeMessage).toHaveBeenCalledWith('realtime-sdk-switch', 'Document fell back to v0', {
+        level: 'error',
+        tags: {
+          feature: 'Doc2Fallback',
+          engine: 'v1',
+          cause: 'editorFailed',
+          phase: 'boot',
+          visibility: 'private',
+          frameRule: 'loaded',
+          frameHidden: 'yes',
+        },
+        extra: { frameSinceLoadMs: 5_012 },
+        fingerprint: ['doc2-fallback', 'editorFailed'],
+      })
+    })
+
+    test('a frame that never loaded: the cap, and no time since a load', () => {
+      storePin({ frameWait: { rule: 'cap', hidden: false } })
+      render()
+
+      expect(captureInitiativeMessage).toHaveBeenCalledWith(
+        'realtime-sdk-switch',
+        'Document fell back to v0',
+        expect.not.objectContaining({ extra: expect.anything() }),
+      )
+      expect(vi.mocked(captureInitiativeMessage).mock.calls[0][2]?.tags).toMatchObject({
+        frameRule: 'cap',
+        frameHidden: 'no',
+      })
+    })
+
+    test("a frame wait that doesn't read as one is left out, and the pin still holds", () => {
+      storePin({ frameWait: { rule: 'soon', hidden: 'maybe' } as never })
+
+      expect(render().result.current).toEqual({ engine: 'v0', reason: 'fallback' })
+      expect(vi.mocked(captureInitiativeMessage).mock.calls[0][2]?.tags).not.toHaveProperty('frameRule')
+    })
+
     test.each([
       ['another app version', { appVersion: '4.9.9+0000000' }],
       ['more than 7 days ago', { at: Date.now() - 8 * 24 * 60 * 60 * 1000 }],

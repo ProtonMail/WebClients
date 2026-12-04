@@ -16,6 +16,8 @@ import type {
   Session,
 } from '@proton-docs/realtime-sdk'
 
+import type { FallbackFrameWait } from '~/utils/engineFallback'
+
 import { ClientEditorBridge } from './ClientEditorBridge'
 import type { EditorInvoker } from './EditorInvoker'
 import { type BootstrapFailure, classifyBootstrapError } from './classifyBootstrapError'
@@ -28,7 +30,18 @@ import { LOADER_DOCUMENT_TYPE } from './loaderDocumentType'
 import { getPublicDocumentRole } from './publicLink'
 import type { useRealtimeClient } from './useRealtimeClient'
 
+/** How long the frame step waits for the editor frame to say it's ready, whatever the frame does */
 export const EDITOR_FRAME_READY_TIMEOUT_MS = 30_000
+
+/**
+ * How long the editor frame gets to say it's ready after its page loaded (its iframe's `load`). By then its scripts ran,
+ * and nothing it awaits before saying it goes over the network, so a working frame says it within milliseconds (6 ms to
+ * 0.73 s measured, with a CPU up to 20x slower, hidden or frozen tabs and Slow 3G, R-647), and one whose HTML or a
+ * script failed, or that crashed, never does. Only the page's main thread, which the frame shares, blocked from its
+ * `load` past this limit could make a working frame miss it. A frame that hasn't loaded yet, on a slow network, gets
+ * EDITOR_FRAME_READY_TIMEOUT_MS.
+ */
+export const EDITOR_FRAME_LOADED_READY_TIMEOUT_MS = 5_000
 
 /** The prefix of each step's measure on the page's time line, `docs-loader:<step>` */
 const LOADER_MEASURE_PREFIX = 'docs-loader:'
@@ -87,8 +100,11 @@ export type LoaderStatus =
   | { name: 'trashed'; node: NodeEntity; role: DocumentRole }
   /** A visitor with access of their own, sent to the document's private URL: no session opens */
   | { name: 'redirecting' }
-  /** A failed editor leaves its session open, so the edits it sent are still delivered */
-  | { name: 'failed'; reason: LoaderFailure; session?: DocumentSession }
+  /**
+   * A failed editor leaves its session open, so the edits it sent are still delivered. `frameWait` says how the frame
+   * step gave up on the editor frame, when it did.
+   */
+  | { name: 'failed'; reason: LoaderFailure; session?: DocumentSession; frameWait?: FallbackFrameWait }
 
 /** A document the user reaches as a member */
 export type PrivateLoaderDeps = LoaderCommonDeps & {
@@ -154,9 +170,17 @@ type LoaderCommonDeps = {
   >
 }
 
+/** The editor frame's `load` events: its iframe fires one for each page the frame loads */
+export type FrameLoads = {
+  /** `performance.now()` at the latest, or undefined before the first */
+  latestAt: () => number | undefined
+  subscribe: (listener: () => void) => () => void
+}
+
 export type LoaderIO = {
   /** The editor frame, booting since the route mounted */
   frame: Promise<HTMLIFrameElement>
+  frameLoads: FrameLoads
   dispatch: (status: LoaderStatus) => void
   signal: AbortSignal
   /** Whether the page holds the editor locked for Delete older revisions, a lock cause the session doesn't hold */
@@ -178,12 +202,15 @@ export type LockHold = {
 export async function loadDocument(deps: LoaderDeps, io: LoaderIO): Promise<void> {
   clearLoaderMeasures()
   const run = new LoaderRun(deps, io)
+  // From the run's start, as the frame boots from the route's mount: its `load` may come before the frame step
+  const hidden = watchHidden()
   try {
     const opened = await run.open()
     if (!opened) {
       return
     }
-    const editorInvoker = await run.step('frame', () => run.buildBridge(io.frame))
+    const editorInvoker = await run.step('frame', () => run.buildBridge(hidden))
+    hidden.stop()
     await run.step('baseState', () => run.sendBaseState(editorInvoker))
     await run.step('catchUp', () => run.catchUp())
     await run.step('initialize', () => run.initializeEditor())
@@ -193,6 +220,8 @@ export async function loadDocument(deps: LoaderDeps, io: LoaderIO): Promise<void
     await run.keepInSync()
   } catch (error) {
     run.fail(error)
+  } finally {
+    hidden.stop()
   }
 }
 
@@ -496,9 +525,8 @@ class LoaderRun {
     }
   }
 
-  /** Builds the bridge once the frame is there, within EDITOR_FRAME_READY_TIMEOUT_MS of this step's start */
-  async buildBridge(frame: Promise<HTMLIFrameElement>): Promise<EditorInvoker> {
-    const editorFrame = await within(frame, EDITOR_FRAME_READY_TIMEOUT_MS, this.io.signal)
+  async buildBridge(hidden: HiddenWatch): Promise<EditorInvoker> {
+    const editorFrame = await frameReadyInTime(this.io, hidden)
     const session = this.requireSession()
     const bridge = new ClientEditorBridge(
       editorFrame,
@@ -648,7 +676,8 @@ class LoaderRun {
     }
     // A failed editor is gone, so peers must stop seeing its last cursor, which the session would keep broadcasting
     session?.setPresence(null)
-    this.dispatch({ name: 'failed', reason, session })
+    const frameWait = error instanceof EditorFrameNotReadyError ? error.frameWait : undefined
+    this.dispatch({ name: 'failed', reason, session, ...(frameWait && { frameWait }) })
   }
 
   private failureReason(error: unknown): LoaderFailure {
@@ -861,11 +890,107 @@ function nodeUid({ volumeId, linkId }: PrivateNodeMeta) {
   return generateNodeUid(volumeId, linkId)
 }
 
-/** Resolves with `promise`, or rejects once `ms` pass first, or at once on abort, so nothing builds on a late frame */
-export function within<T>(promise: Promise<T>, ms: number, signal: AbortSignal): Promise<T> {
+/**
+ * Resolves with the editor frame once it's ready, or rejects first: EDITOR_FRAME_LOADED_READY_TIMEOUT_MS after its
+ * latest `load` (one before the call counts from when it came), EDITOR_FRAME_READY_TIMEOUT_MS after the call, or at
+ * once on abort
+ */
+async function frameReadyInTime(
+  { frame, frameLoads, signal }: LoaderIO,
+  hidden: HiddenWatch,
+): Promise<HTMLIFrameElement> {
+  const notReady = (message: string, rule: FallbackFrameWait['rule']) => {
+    const loadedAt = frameLoads.latestAt()
+    return new EditorFrameNotReadyError(message, {
+      rule,
+      ...(loadedAt !== undefined && { sinceLoadMs: Math.round(performance.now() - loadedAt) }),
+      hidden: hidden.seen(),
+    })
+  }
+  const silent = silentAfterLoad(frameLoads, notReady)
+  try {
+    return await within(Promise.race([frame, silent.promise]), EDITOR_FRAME_READY_TIMEOUT_MS, signal, (message) =>
+      notReady(message, 'cap'),
+    )
+  } finally {
+    silent.stop()
+  }
+}
+
+/** The frame step's failure: the editor frame wasn't ready in time, and how the step waited for it */
+export class EditorFrameNotReadyError extends Error {
+  constructor(
+    message: string,
+    readonly frameWait: FallbackFrameWait,
+  ) {
+    super(message)
+    this.name = 'EditorFrameNotReadyError'
+  }
+}
+
+type HiddenWatch = { seen: () => boolean; stop: () => void }
+
+/** Whether the page has been hidden since the call, where the browser throttles its timers and the frame's */
+function watchHidden(): HiddenWatch {
+  let hidden = document.visibilityState === 'hidden'
+  const onChange = () => {
+    hidden ||= document.visibilityState === 'hidden'
+  }
+  document.addEventListener('visibilitychange', onChange)
+  return { seen: () => hidden, stop: () => document.removeEventListener('visibilitychange', onChange) }
+}
+
+/** Rejects EDITOR_FRAME_LOADED_READY_TIMEOUT_MS after the frame's latest `load`, until stopped */
+function silentAfterLoad(
+  frameLoads: FrameLoads,
+  notReady: (message: string, rule: 'loaded') => Error,
+): { promise: Promise<never>; stop: () => void } {
+  let timeout: ReturnType<typeof setTimeout> | undefined
+  let unsubscribe = () => {}
+  const promise = new Promise<never>((_, reject) => {
+    // The page the frame loaded last is the one that must answer
+    const waitFromLatestLoad = () => {
+      const loadedAt = frameLoads.latestAt()
+      if (loadedAt === undefined) {
+        return
+      }
+      clearTimeout(timeout)
+      timeout = setTimeout(
+        () =>
+          reject(
+            notReady(
+              `Editor frame was not ready within ${EDITOR_FRAME_LOADED_READY_TIMEOUT_MS} ms of loading`,
+              'loaded',
+            ),
+          ),
+        Math.max(0, loadedAt + EDITOR_FRAME_LOADED_READY_TIMEOUT_MS - performance.now()),
+      )
+    }
+    unsubscribe = frameLoads.subscribe(waitFromLatestLoad)
+    waitFromLatestLoad()
+  })
+  return {
+    promise,
+    stop: () => {
+      clearTimeout(timeout)
+      unsubscribe()
+    },
+  }
+}
+
+/**
+ * Resolves with `promise`, or rejects once `ms` pass first (with `timeoutError`'s error, if given), or at once on abort,
+ * so nothing builds on a late frame
+ */
+export function within<T>(
+  promise: Promise<T>,
+  ms: number,
+  signal: AbortSignal,
+  timeoutError: (message: string) => Error = (message) => new Error(message),
+): Promise<T> {
   return new Promise((resolve, reject) => {
     signal.throwIfAborted()
-    const timeout = setTimeout(() => reject(new Error(`Editor frame was not ready within ${ms} ms`)), ms)
+    const timeout = setTimeout(() => reject(timeoutError(`Editor frame was not ready within ${ms} ms`)), ms)
     signal.addEventListener(
       'abort',
       () => {

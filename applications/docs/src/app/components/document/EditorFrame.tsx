@@ -49,6 +49,8 @@ const SANDBOX_OPTIONS = 'allow-scripts allow-same-origin allow-forms allow-downl
 
 export type EditorFrameProps = {
   onFrameReady: (frame: HTMLIFrameElement) => void
+  /** Each `load` event of the iframe, one per page the frame loads, before or without its ready message */
+  onFrameLoad?: () => void
   documentType?: DocumentType
   systemMode: EditorSystemMode
   logger: LoggerInterface
@@ -56,7 +58,14 @@ export type EditorFrameProps = {
   theme: ThemeChoice
 }
 
-export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, logger, theme }: EditorFrameProps) {
+export function EditorFrame({
+  onFrameReady,
+  onFrameLoad,
+  documentType = 'doc',
+  systemMode,
+  logger,
+  theme,
+}: EditorFrameProps) {
   const [iframe, setIframe] = useState<HTMLIFrameElement | null>(null)
   /**
    * The URL cannot change once initially set, since reloading just the editor iframe is disallowed,
@@ -199,6 +208,7 @@ export function EditorFrame({ onFrameReady, documentType = 'doc', systemMode, lo
         src={url}
         style={{ width: '100%', height: '100%' }}
         ref={setIframe}
+        onLoad={onFrameLoad}
         sandbox={SANDBOX_OPTIONS}
         allow="clipboard-write; clipboard-read"
         data-testid={`editor-frame-${systemMode}`}

@@ -209,7 +209,7 @@ export function PublicDocumentViewer({
       logger,
     },
   }))
-  const { status, onFrameReady } = useDocumentLoader(loaderDeps)
+  const { status, onFrameReady, onFrameLoad } = useDocumentLoader(loaderDeps)
 
   const session = 'session' in status ? status.session : undefined
   // With public editing off, the session never connects, so nothing follows its connection
@@ -415,6 +415,7 @@ export function PublicDocumentViewer({
         <div className="relative w-full flex-1">
           <EditorFrame
             onFrameReady={onFrameReady}
+            onFrameLoad={onFrameLoad}
             systemMode={linkRole === 'Viewer' ? EditorSystemMode.PublicView : EditorSystemMode.Edit}
             logger={logger}
             theme={theme}

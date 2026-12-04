@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react'
 
-import type { LoaderDeps } from './loadDocument'
-import { useDocumentLoader } from './useDocumentLoader'
+import { type LoaderDeps, loadDocument } from './loadDocument'
+import { createFrameLoads, useDocumentLoader } from './useDocumentLoader'
 
 vi.mock('./loadDocument', async () => ({
   ...(await vi.importActual('./loadDocument')),
@@ -32,5 +32,42 @@ describe('useDocumentLoader', () => {
     rerender()
 
     expect(inviteJustAccepted).toHaveBeenCalledTimes(1)
+  })
+
+  test("hands the run the frame's load events, as they come", () => {
+    const { result } = renderHook(() => useDocumentLoader({} as unknown as LoaderDeps))
+    const [, { frameLoads }] = vi.mocked(loadDocument).mock.calls.at(-1)!
+    const listener = vi.fn()
+    frameLoads.subscribe(listener)
+    expect(frameLoads.latestAt()).toBeUndefined()
+
+    result.current.onFrameLoad()
+
+    expect(listener).toHaveBeenCalledTimes(1)
+    expect(frameLoads.latestAt()).toEqual(expect.any(Number))
+  })
+})
+
+describe('createFrameLoads', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  test('tells each listener of each load until it unsubscribes, and keeps when the latest came', () => {
+    vi.useFakeTimers()
+    const loads = createFrameLoads()
+    const listener = vi.fn()
+    const unsubscribe = loads.subscribe(listener)
+
+    loads.loaded()
+    const firstAt = loads.latestAt()!
+    vi.advanceTimersByTime(500)
+    loads.loaded()
+    expect(listener).toHaveBeenCalledTimes(2)
+    expect(loads.latestAt()).toBe(firstAt + 500)
+
+    unsubscribe()
+    loads.loaded()
+    expect(listener).toHaveBeenCalledTimes(2)
   })
 })
