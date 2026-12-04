@@ -1,8 +1,8 @@
 diff --git a/dist/LexicalCodePrism.dev.js b/dist/LexicalCodePrism.dev.js
-index ba1a8082a1f224141562905e60ae7f792c6e4b25..20b26e95d08057d54465a5a9c68f103284f36115 100644
+index 7058b119d7cd63d8246d9659a18af4550f8e3b18..e4ca9bb7699e2483fc874602afce594d401187b0 100644
 --- a/dist/LexicalCodePrism.dev.js
 +++ b/dist/LexicalCodePrism.dev.js
-@@ -404,7 +404,8 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
+@@ -406,7 +406,8 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
          node.setIsSyntaxHighlightSupported(false);
        }
        loadCodeLanguage(language, editor, nodeKey);
@@ -12,7 +12,7 @@ index ba1a8082a1f224141562905e60ae7f792c6e4b25..20b26e95d08057d54465a5a9c68f1032
      }
    } else if (node.getIsSyntaxHighlightSupported()) {
      node.setIsSyntaxHighlightSupported(false);
-@@ -426,7 +427,9 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
+@@ -428,7 +429,9 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
        return false;
      }
      //const DIFF_LANGUAGE_REGEX = /^diff-([\w-]+)/i;
@@ -24,10 +24,10 @@ index ba1a8082a1f224141562905e60ae7f792c6e4b25..20b26e95d08057d54465a5a9c68f1032
  
      const highlightNodes = tokenizer.$tokenize(currentNode, currentLanguage ?? undefined);
 diff --git a/dist/LexicalCodePrism.dev.mjs b/dist/LexicalCodePrism.dev.mjs
-index cdfddb80f4d07176f64f7f453689e57cf82c7120..1c1bf4318b7bea378cb9357b054615beb57ee914 100644
+index 68c04e969acebc9b0e251720b0c58fbd726607f1..af6cac4c525325d978097314c5420a2921c125de 100644
 --- a/dist/LexicalCodePrism.dev.mjs
 +++ b/dist/LexicalCodePrism.dev.mjs
-@@ -402,7 +402,8 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
+@@ -404,7 +404,8 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
          node.setIsSyntaxHighlightSupported(false);
        }
        loadCodeLanguage(language, editor, nodeKey);
@@ -37,7 +37,7 @@ index cdfddb80f4d07176f64f7f453689e57cf82c7120..1c1bf4318b7bea378cb9357b054615be
      }
    } else if (node.getIsSyntaxHighlightSupported()) {
      node.setIsSyntaxHighlightSupported(false);
-@@ -424,7 +425,9 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
+@@ -426,7 +427,9 @@ function $codeNodeTransform(editor, tokenizer, transformState, node) {
        return false;
      }
      //const DIFF_LANGUAGE_REGEX = /^diff-([\w-]+)/i;
