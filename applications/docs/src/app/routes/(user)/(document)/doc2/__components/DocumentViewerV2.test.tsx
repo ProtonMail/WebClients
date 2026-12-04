@@ -9,6 +9,7 @@ import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { RtsMessagePayload } from '@proton/docs-shared/Doc/RtsMessagePayload'
 import { MemberRole, generateInvitationUid, getDrive } from '@proton/drive/sdk'
+import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
@@ -929,6 +930,25 @@ describe('DocumentViewerV2', () => {
       expect(docsLoadMarks().slice(-2)).toEqual([DocsLoadMark.EditorEditable, DocsLoadMark.Revealed])
     })
 
+    test("ends the load's open tracer attempt at the Reveal Point, as /doc does once its content loaded", async () => {
+      const resolveAttempt = vi.spyOn(OpenTracer, 'resolveAttempt')
+      const fake = createSession()
+      let answerUnlock = () => {}
+      mockChangeLockedState.mockImplementationOnce(() => new Promise<void>((resolve) => (answerUnlock = resolve)))
+      renderViewer(fake, { role: 'Editor' })
+      await waitFor(() => expect(fake.mocks.connect).toHaveBeenCalled())
+      act(() => fake.setSnapshot({ status: { name: 'connected' }, caughtUp: true }))
+      await waitFor(() => expect(mockEditorCalls).toContain('showEditor'))
+      await act(async () => mockClientHandler.updateFrameSize(480))
+      expect(resolveAttempt).not.toHaveBeenCalled()
+
+      await act(async () => answerUnlock())
+
+      expect(screen.queryByTestId('loading-screen')).not.toBeInTheDocument()
+      expect(resolveAttempt).toHaveBeenCalledTimes(1)
+      resolveAttempt.mockRestore()
+    })
+
     test.each<[string, DocumentRole, (fake: ReturnType<typeof createSession>) => void]>([
       ['a viewer', 'Viewer', () => {}],
       [
@@ -1100,6 +1120,15 @@ describe('DocumentViewerV2', () => {
       expect(mockUseDocumentFileActions).toHaveBeenLastCalledWith(
         expect.objectContaining({ node: expect.objectContaining({ uid: 'VOLUME~LINK' }), role: 'Admin' }),
       )
+    })
+
+    test("ends the load's open tracer attempt, the document being open", async () => {
+      const resolveAttempt = vi.spyOn(OpenTracer, 'resolveAttempt')
+      renderViewer(createSession(), { readHierarchy: trashed })
+
+      expect(await screen.findByText('Header for VOLUME~LINK as Admin, without the editor')).toBeInTheDocument()
+      expect(resolveAttempt).toHaveBeenCalledTimes(1)
+      resolveAttempt.mockRestore()
     })
 
     test('opens once out of the trash, restored here or elsewhere', async () => {
