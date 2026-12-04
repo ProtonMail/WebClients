@@ -17,7 +17,7 @@ interface JoinErrorContent {
     getTitle: () => string;
     getMessage: () => ReactNode;
     getTips?: () => string[];
-    actions: 'retryOrClose' | 'close';
+    actions: 'retryOrClose' | 'reloadOrClose' | 'close';
     /** 5rem when not given. */
     getImageSize?: () => string;
 }
@@ -57,11 +57,14 @@ const joinErrorContents: Record<JoinError, JoinErrorContent> = {
         getMessage: getSomethingWentWrongMessage,
         actions: 'retryOrClose',
     },
+    // meet-core reports both an outdated meeting and an outdated client (HTTP 426) with the same error
     meetingOutdated: {
         illustration: warningImg,
-        getTitle: () => c('Title').t`Meeting out of date`,
-        getMessage: () => c('Info').t`Ask the host to end the meeting, refresh ${MEET_APP_NAME} and start it again.`,
-        actions: 'close',
+        getTitle: () => c('Title').t`Update required`,
+        getMessage: () =>
+            c('Info')
+                .t`This meeting needs the latest version of ${MEET_APP_NAME}. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.`,
+        actions: 'reloadOrClose',
     },
     deviceClock: {
         illustration: warningImg,
@@ -175,6 +178,24 @@ export const JoinErrorModal = ({ joinError, onRetry, onClose }: JoinErrorModalPr
                 primaryText={closeText}
                 primaryButtonClass="secondary"
                 onPrimaryAction={onClose}
+                showCloseButton={false}
+                onClose={onClose}
+            />
+        );
+    }
+
+    if (actions === 'reloadOrClose') {
+        return (
+            <ConfirmationModal
+                icon={icon}
+                title={getTitle()}
+                message={message}
+                primaryText={c('Action').t`Reload`}
+                primaryButtonClass="secondary"
+                onPrimaryAction={() => window.location.reload()}
+                secondaryText={closeText}
+                secondaryButtonClass="tertiary"
+                onSecondaryAction={onClose}
                 showCloseButton={false}
                 onClose={onClose}
             />

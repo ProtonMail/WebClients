@@ -9,6 +9,7 @@ import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { setMlsRetrying } from '@proton/meet/store/slices/connectionSlice';
 import { selectCaptionsAgentPresent } from '@proton/meet/store/slices/participants/agentParticipantsSlice';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
+import { MEET_APP_NAME } from '@proton/shared/lib/constants';
 
 import { CAPTIONS_AGENT_RETRY_DELAYS_MS } from '../../constants';
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -257,8 +258,9 @@ export const useMlsSession = ({
             let message: string | undefined;
             switch (error) {
                 case MeetCoreErrorEnum.MlsServerVersionNotSupported:
+                    // Also returned when meet-server rejects the room policy of a new group (HTTP 426)
                     message = c('Error')
-                        .t`This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.`;
+                        .t`This meeting needs the latest version of ${MEET_APP_NAME}. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.`;
                     break;
                 case MeetCoreErrorEnum.CheckDeviceClock:
                     message = c('Error')

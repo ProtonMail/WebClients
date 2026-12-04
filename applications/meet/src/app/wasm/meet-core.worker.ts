@@ -214,6 +214,8 @@ const handleInit = async (request: MeetCoreInitRequestMessage) => {
     app.setUseCachedServerTime(request.params.useCachedServerTime);
     app.setUseMessageQueues(request.params.useMessageQueues);
     logger.info(`setUseMessageQueues(${request.params.useMessageQueues}) [worker]`);
+    app.setRoomPolicyV2(request.params.roomPolicyV2);
+    app.setHostAbsentOnLeave(request.params.hostAbsentOnLeave);
 };
 
 const handleRpcRequest = async (request: MeetCoreRpcRequestMessage): Promise<MeetCoreRpcResult> => {

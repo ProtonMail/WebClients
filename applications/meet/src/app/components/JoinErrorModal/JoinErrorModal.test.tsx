@@ -120,11 +120,6 @@ describe('JoinErrorModal', () => {
 
     describe.each([
         {
-            joinError: 'meetingOutdated' as const,
-            title: 'Meeting out of date',
-            message: 'Ask the host to end the meeting, refresh Proton Meet and start it again.',
-        },
-        {
             joinError: 'deviceClock' as const,
             title: 'Incorrect date and time',
             message: 'Set your device’s date and time to update automatically, then try again.',
@@ -166,6 +161,42 @@ describe('JoinErrorModal', () => {
 
             expect(onClose).toHaveBeenCalledTimes(1);
             expect(onRetry).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('when the meeting or the app is out of date', () => {
+        it('shows its title and next step', () => {
+            const { dialog } = renderModal('meetingOutdated');
+
+            expect(dialog).toHaveAccessibleName('Update required');
+            expect(dialog).toHaveAccessibleDescription(
+                'This meeting needs the latest version of Proton Meet. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.'
+            );
+        });
+
+        it('offers Reload then Close', () => {
+            expect(renderModal('meetingOutdated').buttonNames).toEqual(['Reload', 'Close']);
+        });
+
+        it('reloads the page from Reload', async () => {
+            const reload = vi.fn();
+            vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload });
+            const { dialog, onRetry, onClose } = renderModal('meetingOutdated');
+
+            await userEvent.click(within(dialog).getByRole('button', { name: 'Reload' }));
+
+            expect(reload).toHaveBeenCalledTimes(1);
+            expect(onRetry).not.toHaveBeenCalled();
+            expect(onClose).not.toHaveBeenCalled();
+            vi.restoreAllMocks();
+        });
+
+        it('calls onClose from Close', async () => {
+            const { dialog, onClose } = renderModal('meetingOutdated');
+
+            await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+
+            expect(onClose).toHaveBeenCalledTimes(1);
         });
     });
 
