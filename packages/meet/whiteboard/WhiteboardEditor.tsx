@@ -1,11 +1,12 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 
-import { Excalidraw, MainMenu, languages } from '@excalidraw/excalidraw';
+import { CaptureUpdateAction, Excalidraw, MainMenu, languages } from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
 
 import { removeItem } from '@proton/shared/lib/helpers/storage';
 
+import { growTextToLoadedFonts } from './growTextToLoadedFonts';
 import type { WhiteboardSync } from './types';
 
 import './WhiteboardEditor.scss';
@@ -83,10 +84,21 @@ export const WhiteboardEditor = ({ sync, theme, langCode }: WhiteboardEditorProp
     useEffect(() => {
         // A crash or reload skips the unmount cleanup and leaves the drafts behind.
         removeEditorDrafts();
+        const growTextOnFontLoad = () => {
+            const api = editorRef.current;
+            const elements =
+                api &&
+                growTextToLoadedFonts(api.getSceneElementsIncludingDeleted(), api.getAppState().editingTextElement?.id);
+            if (elements) {
+                api.updateScene({ elements, captureUpdate: CaptureUpdateAction.NEVER });
+            }
+        };
+        document.fonts.addEventListener('loadingdone', growTextOnFontLoad);
         return () => {
             sync.detachEditor();
             removeEditorDrafts();
             document.removeEventListener('keydown', keepTabInHelp, true);
+            document.fonts.removeEventListener('loadingdone', growTextOnFontLoad);
         };
     }, [sync]);
 
