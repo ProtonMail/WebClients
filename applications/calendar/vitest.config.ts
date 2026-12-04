@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { configDefaults, mergeConfig } from 'vitest/config';
 
+import { getReactTestResolve } from '@proton/vitest-config/react';
 import { sharedVitestConfig } from '@proton/vitest-config/shared';
 
 // Isolating every file re-imports the whole component tree each time, which dominates the run time.
@@ -33,6 +34,8 @@ const baseConfig = {
 };
 
 export default mergeConfig(sharedVitestConfig, {
+    // Calendar is on the `react19` catalog
+    resolve: getReactTestResolve(__dirname),
     test: {
         projects: [
             {

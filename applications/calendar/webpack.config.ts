@@ -5,6 +5,7 @@ import type { Configuration } from 'webpack';
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config';
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config';
 import { getIndexChunks, getSupportedEntry, mergeEntry } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 
@@ -57,6 +58,9 @@ const result = (opts: WebpackEnvArguments): Configuration => {
             inject: 'body',
         })
     );
+
+    // Calendar is on the `react19` catalog
+    config.resolve = { ...config.resolve, alias: { ...getReactResolve(__dirname).alias, ...config.resolve?.alias } };
 
     if (config.devServer) {
         // @ts-ignore
