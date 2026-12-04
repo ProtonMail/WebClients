@@ -2,7 +2,7 @@ import { ApiRateLimiter } from './api/apiRateLimiter';
 import { getAppVersionHeaders, getUIDHeaders } from './fetch/headers';
 import type { FetchConfig } from './fetch/interface';
 
-const addClientSecret = ['core/v4/auth', 'core/v4/auth/info', 'auth/v4/sessions'];
+const addClientSecret = ['core/v4/auth', 'auth/v4/info', 'auth/v4/sessions'];
 
 /**
  * Create a function that can call the API with the correct parameters.
