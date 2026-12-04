@@ -23,6 +23,7 @@ export enum TelemetryMeasurementGroups {
     meetActions = 'meet.web.actions',
     meetDashboard = 'meet.web.dashboard',
     meetPerformance = 'meet.web.performance',
+    meetConnection = 'meet.web.connection',
     accountCancellation = 'account.web.cancellation',
     accountCancellationFeedbackFirst = 'account.web.cancellation_feedback_first',
     settingsHeartBeat = 'any.web.settings_heart_beat',
@@ -210,9 +211,6 @@ export enum TelemetryMeetActionsEvents {
     meeting_details_opened = 'meeting_details_opened',
     connection_lost_modal_shown = 'connection_lost_modal_shown',
     connection_lost_modal_answered = 'connection_lost_modal_answered',
-    rejoin_finished = 'rejoin_finished',
-    join_finished = 'join_finished',
-    meeting_left = 'meeting_left',
     audio_playback_recovered = 'audio_playback_recovered',
 }
 
@@ -240,6 +238,12 @@ export enum TelemetryMeetDashboardEvents {
 export enum TelemetryMeetPerformanceEvents {
     app_loaded = 'app_loaded',
     join_succeeded = 'join_succeeded',
+}
+
+export enum TelemetryMeetConnectionEvents {
+    join_finished = 'join_finished',
+    rejoin_finished = 'rejoin_finished',
+    meeting_left = 'meeting_left',
 }
 
 export enum TelemetryMailNewsletterSubscriptions {
@@ -813,6 +817,7 @@ export type TelemetryEvents =
     | TelemetryMeetActionsEvents
     | TelemetryMeetDashboardEvents
     | TelemetryMeetPerformanceEvents
+    | TelemetryMeetConnectionEvents
     | TelemetryMailOnboardingEvents
     | TelemetryComposerBookingsEvents
     | TelemetryMailBYOEInboxCleanupEvents;

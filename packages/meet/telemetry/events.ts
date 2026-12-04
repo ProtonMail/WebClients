@@ -1,5 +1,6 @@
 import {
     TelemetryMeetActionsEvents as Actions,
+    type TelemetryMeetConnectionEvents as Connection,
     type TelemetryMeetDashboardEvents as Dashboard,
     TelemetryMeetPerformanceEvents as Performance,
 } from '@proton/shared/lib/api/telemetry';
@@ -124,35 +125,11 @@ export interface MeetActionsDimensions {
     [Actions.meeting_details_opened]: NoDimensions;
     [Actions.connection_lost_modal_shown]: NoDimensions;
     [Actions.connection_lost_modal_answered]: { action: 'rejoin' | 'leave'; outcome: SuccessOutcome };
-    [Actions.rejoin_finished]: {
-        rejoinReason: string;
-        isManual: boolean;
-        outcome: RejoinOutcomeDimension;
-        failureReason: RejoinFailureReasonDimension;
-        errorKind: string;
-        connectionPath: ConnectionPath;
-    };
-    [Actions.join_finished]: {
-        joinSource: JoinSource;
-        isAfterAdmission: boolean;
-        outcome: JoinOutcomeDimension;
-        errorKind: string;
-        connectionPath: ConnectionPath;
-    };
-    [Actions.meeting_left]: {
-        leaveReason: LeaveReason;
-        hadRejoin: boolean;
-        connectionState: MeetingConnectionState;
-        connectionPath: ConnectionPath;
-    };
     [Actions.audio_playback_recovered]: { trigger: 'retry' | 'user_tap'; fromState: AudioContextState };
 }
 
 export interface MeetActionsValues {
     [Actions.waiting_room_retry_clicked]: { attemptNumber: number };
-    [Actions.rejoin_finished]: { attempts: number; durationMs: number };
-    [Actions.join_finished]: { durationMs: number };
-    [Actions.meeting_left]: { rejoins: number; durationMs: number };
 }
 
 /** Events of meet.web.actions that carry the role of the user in the meeting. */
@@ -225,6 +202,36 @@ export interface MeetPerformanceDimensions {
 
 /** Events of meet.web.performance that carry the role of the user in the meeting. */
 export const MEET_PERFORMANCE_WITH_ROLE = new Set<Performance>([Performance.join_succeeded]);
+
+export interface MeetConnectionDimensions {
+    [Connection.join_finished]: {
+        joinSource: JoinSource;
+        isAfterAdmission: boolean;
+        outcome: JoinOutcomeDimension;
+        errorKind: string;
+        connectionPath: ConnectionPath;
+    };
+    [Connection.rejoin_finished]: {
+        rejoinReason: string;
+        isManual: boolean;
+        outcome: RejoinOutcomeDimension;
+        failureReason: RejoinFailureReasonDimension;
+        errorKind: string;
+        connectionPath: ConnectionPath;
+    };
+    [Connection.meeting_left]: {
+        leaveReason: LeaveReason;
+        hadRejoin: boolean;
+        connectionState: MeetingConnectionState;
+        connectionPath: ConnectionPath;
+    };
+}
+
+export interface MeetConnectionValues {
+    [Connection.join_finished]: { durationMs: number };
+    [Connection.rejoin_finished]: { attempts: number; durationMs: number };
+    [Connection.meeting_left]: { rejoins: number; durationMs: number };
+}
 
 export interface MeetPerformanceValues {
     [Performance.app_loaded]: {

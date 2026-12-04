@@ -15,7 +15,7 @@ import {
     setPreviousMeeting,
     setUpsellModalType,
 } from '@proton/meet/store/slices/meetAppStateSlice';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { SECOND } from '@proton/shared/lib/constants';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
@@ -34,7 +34,7 @@ vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }));
 vi.mock('@proton/meet/api/meetSrpRequests', () => ({ requestMeetingInfo: vi.fn() }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 
 const useRoomContextMock = useRoomContext as unknown as Mock;
@@ -86,8 +86,8 @@ const getHandler = (event: RoomEvent): ((...args: any[]) => void) => {
 
 const getMeetingLeftReasons = () =>
     vi
-        .mocked(sendMeetActionsEvent)
-        .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.meeting_left)
         .map(([, dimensions]) => (dimensions as { leaveReason: string }).leaveReason);
 
 describe('useRoomEventHandlers', () => {
@@ -394,8 +394,8 @@ describe('useRoomEventHandlers', () => {
                 act(() => getHandler(RoomEvent.Disconnected)(reason));
 
                 expect(getMeetingLeftReasons()).toEqual([leaveReason]);
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.meeting_left,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.meeting_left,
                     { leaveReason, hadRejoin: false, connectionState: 'connected', connectionPath: 'legacy' },
                     { rejoins: 0, durationMs: expect.any(Number) }
                 );
@@ -418,8 +418,8 @@ describe('useRoomEventHandlers', () => {
 
                 act(() => getHandler(RoomEvent.Disconnected)(reason));
 
-                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
-                    TelemetryMeetActionsEvents.meeting_left,
+                expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                    TelemetryMeetConnectionEvents.meeting_left,
                     { leaveReason, hadRejoin: true, connectionState: 'reconnecting', connectionPath: 'legacy' },
                     { rejoins: 1, durationMs: expect.any(Number) }
                 );

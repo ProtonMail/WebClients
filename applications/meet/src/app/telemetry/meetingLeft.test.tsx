@@ -1,11 +1,11 @@
 import type { LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from './meetingLeft';
 
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 
 const JOINED_AT_MS = 1_000_000;
@@ -23,8 +23,8 @@ interface MeetingLeft {
 
 const getMeetingLeftSent = (): MeetingLeft[] =>
     vi
-        .mocked(sendMeetActionsEvent)
-        .mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left)
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.meeting_left)
         .map(([, dimensions, values]) => ({ ...(dimensions as object), ...(values as object) }) as MeetingLeft);
 
 const meetingLeft = (
@@ -119,7 +119,7 @@ describe('meeting_left', () => {
 
     afterEach(() => {
         sendMeetingLeft('user');
-        vi.mocked(sendMeetActionsEvent).mockClear();
+        vi.mocked(sendMeetConnectionEvent).mockClear();
         vi.useRealTimers();
         vi.restoreAllMocks();
     });
@@ -134,7 +134,7 @@ describe('meeting_left', () => {
         events[event]();
 
         expect(getMeetingLeftSent()).toEqual(sent ? [sent] : []);
-        vi.mocked(sendMeetActionsEvent).mockClear();
+        vi.mocked(sendMeetConnectionEvent).mockClear();
         vi.setSystemTime(NEXT_LEAVE_AT_MS);
         sendMeetingLeft('user');
         expect(getMeetingLeftSent()).toEqual(nextLeaveSends ? [nextLeaveSends] : []);

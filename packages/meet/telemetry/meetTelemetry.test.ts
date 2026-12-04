@@ -1,8 +1,9 @@
+import { TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import type { MeetState } from '../store/store';
-import { TelemetryMeetActionsEvents, initMeetTelemetry, sendMeetActionsEvent } from './meetTelemetry';
+import { TelemetryMeetConnectionEvents, initMeetTelemetry, sendMeetConnectionEvent } from './meetTelemetry';
 
 vi.mock('@proton/shared/lib/helpers/metrics', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -11,7 +12,7 @@ vi.mock('@proton/shared/lib/helpers/metrics', async (importOriginal) => ({
 
 const guestState = { meetUser: { isGuest: true } } as unknown as MeetState;
 
-describe('sendMeetActionsEvent', () => {
+describe('sendMeetConnectionEvent', () => {
     beforeEach(() => {
         initMeetTelemetry({ api: vi.fn() as unknown as Api, getState: () => guestState, isEnabled: () => true });
     });
@@ -21,9 +22,27 @@ describe('sendMeetActionsEvent', () => {
         vi.mocked(sendTelemetryReport).mockClear();
     });
 
+    it('sends to the meet.web.connection measurement group', () => {
+        sendMeetConnectionEvent(
+            TelemetryMeetConnectionEvents.join_finished,
+            {
+                joinSource: 'link',
+                isAfterAdmission: false,
+                outcome: 'success',
+                errorKind: 'n/a',
+                connectionPath: 'legacy',
+            },
+            { durationMs: 1000 }
+        );
+
+        expect(sendTelemetryReport).toHaveBeenCalledWith(
+            expect.objectContaining({ measurementGroup: TelemetryMeasurementGroups.meetConnection })
+        );
+    });
+
     it('sends meeting_left out of the batch queue at once, since the page may be closing', () => {
-        sendMeetActionsEvent(
-            TelemetryMeetActionsEvents.meeting_left,
+        sendMeetConnectionEvent(
+            TelemetryMeetConnectionEvents.meeting_left,
             { leaveReason: 'page_exit', hadRejoin: false, connectionState: 'connected', connectionPath: 'legacy' },
             { rejoins: 0, durationMs: 1000 }
         );
@@ -32,8 +51,8 @@ describe('sendMeetActionsEvent', () => {
     });
 
     it('leaves other events in the batch queue', () => {
-        sendMeetActionsEvent(
-            TelemetryMeetActionsEvents.rejoin_finished,
+        sendMeetConnectionEvent(
+            TelemetryMeetConnectionEvents.rejoin_finished,
             {
                 rejoinReason: 'Other',
                 isManual: false,

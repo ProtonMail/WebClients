@@ -21,7 +21,7 @@ import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/s
 import { type JoinError, setJoinError, setMeetingReadyPopupOpen } from '@proton/meet/store/slices/uiStateSlice';
 import { selectIsGuest, selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
 import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { deriveEncryptionKeyFromSessionKey, encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
@@ -485,8 +485,8 @@ export const useJoinFlow = ({
     const runJoinAttempt = async (isAfterAdmission: boolean, attempt: () => Promise<JoinAttemptOutcome>) => {
         const startMs = Date.now();
         const result = await attempt();
-        sendMeetActionsEvent(
-            TelemetryMeetActionsEvents.join_finished,
+        sendMeetConnectionEvent(
+            TelemetryMeetConnectionEvents.join_finished,
             {
                 joinSource: joinTelemetryDimensions.joinSource,
                 isAfterAdmission,

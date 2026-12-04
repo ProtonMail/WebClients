@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../../telemetry/meetingLeft';
 import { useWaitingRoom } from './useWaitingRoom';
@@ -11,7 +11,7 @@ vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
 }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
-    sendMeetActionsEvent: vi.fn(),
+    sendMeetConnectionEvent: vi.fn(),
 }));
 vi.mock('../../useNotifyError', () => ({ useNotifyError: () => vi.fn() }));
 vi.mock('./useHostWaitingRoom', () => ({ useHostWaitingRoom: () => ({}) }));
@@ -37,12 +37,14 @@ const renderWaitingRoom = () =>
     );
 
 const getMeetingLeftCalls = () =>
-    vi.mocked(sendMeetActionsEvent).mock.calls.filter(([event]) => event === TelemetryMeetActionsEvents.meeting_left);
+    vi
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.meeting_left);
 
 describe('useWaitingRoom leaving the waiting room', () => {
     afterEach(() => {
         sendMeetingLeft('user');
-        vi.mocked(sendMeetActionsEvent).mockClear();
+        vi.mocked(sendMeetConnectionEvent).mockClear();
     });
 
     it('ends the call as user, awaiting readmission, for a participant a rejoin sent back to ask for admission', async () => {
@@ -55,7 +57,7 @@ describe('useWaitingRoom leaving the waiting room', () => {
 
         expect(getMeetingLeftCalls()).toEqual([
             [
-                TelemetryMeetActionsEvents.meeting_left,
+                TelemetryMeetConnectionEvents.meeting_left,
                 {
                     leaveReason: 'user',
                     hadRejoin: true,

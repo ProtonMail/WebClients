@@ -24,7 +24,7 @@ import { resetParticipantMaps } from '@proton/meet/store/slices/participants/par
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
 import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
 import type { RejoinFailureReasonDimension, RejoinOutcomeDimension } from '@proton/meet/telemetry/events';
-import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { sanitizeMessage } from '@proton/sanitize/purify';
@@ -386,8 +386,8 @@ export const useMeetingConnection = ({
         ) => {
             const durationMs = Date.now() - nowMs;
             const send = () =>
-                sendMeetActionsEvent(
-                    TelemetryMeetActionsEvents.rejoin_finished,
+                sendMeetConnectionEvent(
+                    TelemetryMeetConnectionEvents.rejoin_finished,
                     {
                         rejoinReason: RejoinReasonInfo[reason],
                         isManual: !!manual,
