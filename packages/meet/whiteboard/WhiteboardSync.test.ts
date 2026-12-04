@@ -615,6 +615,45 @@ describe('createWhiteboardSync', () => {
             ]);
         });
 
+        it('keeps a longer previewed stroke over an older copy from another receiver and appends the next points', () => {
+            fake.receive({
+                kind: 'update',
+                elements: [
+                    makeStroke(
+                        [
+                            [0, 0],
+                            [1, 1],
+                        ],
+                        2
+                    ),
+                ],
+            });
+            fake.receive({ kind: 'stroke', id: 'stroke', version: 3, fromIndex: 2, points: [[2, 2]] });
+            fake.receive({ kind: 'stroke', id: 'stroke', version: 4, fromIndex: 3, points: [[3, 3]] });
+            const carolPreview = makeStroke(
+                [
+                    [0, 0],
+                    [1, 1],
+                    [2, 2],
+                ],
+                3,
+                5
+            );
+            fake.receive({ kind: 'snapshot', elements: [carolPreview], wanted: [] }, 'carol');
+            fake.receive({ kind: 'stroke', id: 'stroke', version: 5, fromIndex: 4, points: [[4, 4]] });
+
+            expect(sync.getElements()[0]).toMatchObject({
+                version: 5,
+                points: [
+                    [0, 0],
+                    [1, 1],
+                    [2, 2],
+                    [3, 3],
+                    [4, 4],
+                ],
+            });
+        });
+
         it('drops stroke chunks that skip points and appends only the tail of overlapping ones', () => {
             fake.receive({
                 kind: 'update',

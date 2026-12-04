@@ -1,13 +1,18 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import type { WhiteboardSync } from './types';
 
 const excalidraw = vi.hoisted(() => {
     Object.defineProperty(document, 'fonts', { value: new EventTarget() });
-    return { props: null as ExcalidrawProps | null };
+    const receivedKeys: string[] = [];
+    return {
+        props: null as ExcalidrawProps | null,
+        receivedKeys,
+        receiveKey: (event: KeyboardEvent) => receivedKeys.push(event.key),
+    };
 });
 
 vi.mock('@excalidraw/excalidraw', () => {
@@ -20,7 +25,9 @@ vi.mock('@excalidraw/excalidraw', () => {
     };
     const Excalidraw = (props: ExcalidrawProps) => {
         excalidraw.props = props;
-        return null;
+        return (
+            <div data-testid="excalidraw" ref={(node) => node?.addEventListener('keydown', excalidraw.receiveKey)} />
+        );
     };
     return {
         Excalidraw,
@@ -59,19 +66,55 @@ describe('WhiteboardEditor', () => {
     afterEach(() => {
         window.localStorage.clear();
         excalidraw.props = null;
+        excalidraw.receivedKeys.length = 0;
+    });
+
+    describe('canvas reset', () => {
+        const renderEditor = (canResetCanvas: boolean) =>
+            render(
+                <WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas={canResetCanvas} />
+            );
+
+        const pressResetShortcuts = (target: Element) => {
+            fireEvent.keyDown(target, { key: 'Delete', ctrlKey: true });
+            fireEvent.keyDown(target, { key: 'Backspace', ctrlKey: true });
+            fireEvent.keyDown(target, { key: 'Delete', metaKey: true });
+            fireEvent.keyDown(target, { key: 'Backspace', metaKey: true });
+        };
+
+        it('is in the menu for hosts only, following a role change mid-meeting', () => {
+            const { rerender } = renderEditor(false);
+            expect(excalidraw.props?.UIOptions?.canvasActions?.clearCanvas).toBe(false);
+
+            rerender(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
+            expect(excalidraw.props?.UIOptions?.canvasActions?.clearCanvas).toBe(true);
+        });
+
+        it('keeps its shortcut from Excalidraw for a participant who is not host, until they become host', () => {
+            const { rerender } = renderEditor(false);
+
+            pressResetShortcuts(screen.getByTestId('excalidraw'));
+            fireEvent.keyDown(screen.getByTestId('excalidraw'), { key: 'Delete' });
+            expect(excalidraw.receivedKeys).toEqual(['Delete']);
+
+            rerender(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
+            excalidraw.receivedKeys.length = 0;
+            pressResetShortcuts(screen.getByTestId('excalidraw'));
+            expect(excalidraw.receivedKeys).toEqual(['Delete', 'Backspace', 'Delete', 'Backspace']);
+        });
     });
 
     it('removes Mermaid and library publish drafts left over from a previous session when the board opens', () => {
         EDITOR_STORAGE_KEYS.forEach((key) => window.localStorage.setItem(key, 'draft'));
 
-        render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+        render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
 
         EDITOR_STORAGE_KEYS.forEach((key) => expect(window.localStorage.getItem(key)).toBeNull());
     });
 
     it('removes the drafts and detaches the editor when the board closes', () => {
         const sync = createSync();
-        const { unmount } = render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" />);
+        const { unmount } = render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" canResetCanvas />);
         EDITOR_STORAGE_KEYS.forEach((key) => window.localStorage.setItem(key, 'draft'));
 
         unmount();
@@ -83,7 +126,7 @@ describe('WhiteboardEditor', () => {
     it('closes the sidebar as soon as it switches to the shape library', () => {
         const sync = createSync();
         const api = createEditorAPI();
-        render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" />);
+        render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" canResetCanvas />);
         excalidraw.props?.excalidrawAPI?.(api);
 
         changeAppState({ openSidebar: { name: 'default', tab: 'search' } });
@@ -107,7 +150,7 @@ describe('WhiteboardEditor', () => {
 
         it('grows to the loaded font as soon as a font loads, kept out of the undo history', () => {
             const api = createTextEditorAPI();
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
             excalidraw.props?.excalidrawAPI?.(api);
 
             document.fonts.dispatchEvent(new Event('loadingdone'));
@@ -120,7 +163,7 @@ describe('WhiteboardEditor', () => {
 
         it('is left alone once the whiteboard closes', () => {
             const api = createTextEditorAPI();
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
             excalidraw.props?.excalidrawAPI?.(api);
 
             cleanup();
@@ -145,7 +188,7 @@ describe('WhiteboardEditor', () => {
                 element('div', { class: 'Modal__content', tabindex: '0' }, ...content)
             );
             document.body.appendChild(dialog);
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" />);
+            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
             changeAppState({ openDialog: { name: 'help' } });
             vi.runAllTimers();
             return dialog;
