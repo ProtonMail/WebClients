@@ -7,7 +7,7 @@ import { useGetAddresses } from '@proton/account/addresses/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import useEventManager from '@proton/components/hooks/useEventManager';
-import useGetEncryptionPreferences from '@proton/components/hooks/useGetEncryptionPreferences';
+import useGetVerificationPreferences from '@proton/components/hooks/useGetVerificationPreferences';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import {
     acceptCalendarShareInvitation,
@@ -21,7 +21,7 @@ const useCalendarShareInvitationActions = () => {
     const api = useApi();
     const { call } = useEventManager();
     const getAddressKeys = useGetAddressKeys();
-    const getEncryptionPreferences = useGetEncryptionPreferences();
+    const getVerificationPreferences = useGetVerificationPreferences();
     const { createNotification } = useNotifications();
 
     const accept = useCallback(
@@ -62,7 +62,7 @@ const useCalendarShareInvitationActions = () => {
                     armoredSignature,
                     senderEmail,
                     getAddressKeys,
-                    getEncryptionPreferences,
+                    getVerificationPreferences,
                     skipSignatureVerification,
                     api: getSilentApi(api),
                 });
