@@ -1775,6 +1775,18 @@
       ],
       "Zoom out": [
         "Zoom uit"
+      ],
+      "review your active sessions": [
+        "bekijk uw actieve sessies"
+      ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
+      "Switch to ${ planName }": [
+        "Overstappen naar ${ planName }"
+      ],
+      "Trust key": [
+        "Vertrouwde sleutel"
       ]
     },
     "action": {
@@ -4446,6 +4458,9 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "U heeft al 10 aliassen aangemaakt. Krijg onbeperkte aliassen en 500 GB opslag met ${ BRAND_NAME } Unlimited."
+      ],
+      "Lightweight model for everyday tasks": [
+        "Lichtgewicht model voor alledaagse taken"
       ]
     },
     "description": {
@@ -5657,6 +5672,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Uw zoekopdracht leverde te veel resultaten op. Verfijn uw zoekopdracht en probeer het opnieuw."
+      ],
+      "A contact with this email address already exists": [
+        "Er bestaat al een contactpersoon met dit e-mailadres"
       ]
     },
     "error": {
@@ -6500,6 +6518,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Wat is de belangrijkste reden dat je ${ MAIL_APP_NAME } gebruikt?"
+      ],
+      "Time": [
+        "Tijd"
       ]
     },
     "Hint": {
@@ -9760,6 +9781,58 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "U bent slechts een paar klikken verwijderd van een overzichtelijke inbox"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ domainName }. ${ activateLink }"
+      ],
+      "Couldn't save": [
+        "Kon niet opslaan"
+      ],
+      "Create filter": [
+        "Filter aanmaken"
+      ],
+      "Draft an ${ kind }": [
+        "Stel een ${ kind } op"
+      ],
+      "Draft an ${ kind } to ${ recipient }": [
+        "Stel een ${ kind } op aan ${ recipient }"
+      ],
+      "Edit ${ contact }": [
+        "Bewerk ${ contact }"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } bestand wordt versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat.",
+        "${ count } bestanden worden versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat."
+      ],
+      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hé Lumo, zoek mijn e-mails van de afgelopen 7 dagen op en laat me weten welke daar daadwerkelijk een antwoord van mij op nodig hebben. Geef me kort aan wat er in elke e-mail wordt gevraagd, en laat alles weg wat ik kan negeren."
+      ],
+      "Move ${ emails } to ${ destination }": [
+        "Verplaats ${ emails } naar ${ destination }"
+      ],
+      "No payment is required.": [
+        "Er hoeft niet te worden betaald."
+      ],
+      "reply": [
+        "antwoord"
+      ],
+      "Revise the ${ draft }": [
+        "Bewerk het ${ draft }"
+      ],
+      "Rewrote and readdressed": [
+        "Herschreven en opnieuw geadresseerd"
+      ],
+      "Tidy up my inbox": [
+        "Mijn inbox opruimen"
+      ],
+      "What needs handling?": [
+        "Wat moet er worden geregeld?"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "U heeft zich afgemeld voor ${ name }, en eerdere e-mails blijven hier staan."
       ]
     },
     "info": {
@@ -11087,6 +11160,9 @@
       ],
       "ZIP code": [
         "Postcode"
+      ],
+      "Until time": [
+        "Tot die tijd"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11448,6 +11524,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "U moet uw sleutels opnieuw activeren om de bijgewerkte uitnodiging te zien"
+      ],
+      "Activate": [
+        "Activeer"
       ]
     },
     "Link to calendar event": {
@@ -11763,6 +11842,10 @@
       ],
       "How to import emails from Yahoo": [
         "Hoe u e-mails importeert uit Yahoo"
+      ],
+      "Re-sign contact": [
+        "Contact opnieuw ondertekenen",
+        "Contacten opnieuw ondertekenen"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12403,6 +12486,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "We scannen het dark web om te controleren of uw ${ BRAND_NAME } adressen of aliassen zijn gelekt en waarschuwen u onmiddellijk wanneer we iets vinden."
+      ],
+      "Unlimited items": [
+        "Onbeperkt aantal items"
       ]
     },
     "new_plans: feature highlight": {
@@ -13152,6 +13238,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Uw domein en abonnement zijn klaar voor gebruik."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Een andere privé e-maildienst (bijv. Tuta)"
       ]
     },
     "Onboarding Proton": {
@@ -13225,6 +13314,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Uw volledige ${ planTitle } abonnement begint op ${ boldEndDate }."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ]
     },
     "Option": {
@@ -14963,6 +15055,9 @@
       ],
       "Your pm.me email is active": [
         "Uw pm.me e-mail is actief"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Schrijf u in voor nieuwsbrieven met een alias in plaats van uw echte e-mailadres. Als de e-mails zich opstapelen, schakel de alias dan uit."
       ]
     },
     "sso": {
@@ -15824,6 +15919,15 @@
       ],
       "You have successfully canceled your subscription.": [
         "U heeft uw abonnement succesvol geannuleerd."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "“${ name }” opgeslagen in ${ DRIVE_APP_NAME }"
+      ],
+      "One-time codes disabled": [
+        "Eenmalige codes uitgeschakeld"
+      ],
+      "One-time codes enabled": [
+        "Eenmalige codes ingeschakeld"
       ]
     },
     "Success notification": {
@@ -17129,6 +17233,25 @@
       ],
       "Your shorter address is now ready": [
         "Uw kortere adres is nu klaar"
+      ],
+      "Insert image": [
+        "Afbeelding invoegen",
+        "Afbeeldingen invoegen"
+      ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Abonneren op ${ planTitle }"
+      ],
+      "You open these sometimes": [
+        "U opent deze soms"
+      ],
+      "You read these often": [
+        "U leest deze vaak"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Uw Gmail-nieuwsbrieven zijn nu eenvoudiger te beheren"
       ]
     },
     "Title header for keys table": {
@@ -17840,6 +17963,12 @@
       ],
       "Passcode:": [
         "Toegangscode:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Vertrouwde sleutel",
+        "Vertrouwde sleutels"
       ]
     }
   }

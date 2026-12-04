@@ -1835,6 +1835,15 @@
       ],
       "Zoom out": [
         "Oddialiť"
+      ],
+      "Go to my mailing lists": [
+        "Prejsť na moje distribučné zoznamy"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Otvoriť v ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Trust key": [
+        "Dôverovať kľúču"
       ]
     },
     "action": {
@@ -10514,6 +10523,27 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Ste len pár kliknutí od prehľadnej doručenej pošty."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
+      "Couldn't save": [
+        "Nepodarilo sa uložiť"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Prebieha šifrovanie a ukladanie ${ count } súboru do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súborov do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súboru do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súborov do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Prebieha šifrovanie a ukladanie do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte."
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Uložené do ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Nahráva sa súbor „${ announced.name }“ do ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -12404,6 +12434,18 @@
       ],
       "More usage": [
         "Ďalšie možnosti použitia"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Prístup k API s ${ credits } kreditom mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne",
+        "Prístup k API s ${ credits } kreditu mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Prístup k API s ${ credits } kreditom mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditu mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa"
       ]
     },
     "lumo_2026: Info": {
@@ -12661,6 +12703,12 @@
       ],
       "How to import emails from Yahoo": [
         "Ako importovať e-maily z Yahoo"
+      ],
+      "Re-sign contact": [
+        "Znova podpísať kontakt",
+        "Znova podpísať kontakty",
+        "Znova podpísať kontakty",
+        "Znova podpísať kontakty"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14786,6 +14834,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Niečo sa pokazilo. Overenie Google Pay zlyhalo."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Niečo sa pokazilo. Overenie pomocou ${ IDEAL_WERO_BRAND_NAME } zlyhalo."
       ]
     },
     "Payments.iDEAL": {
@@ -16366,6 +16417,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Váš plán bol zakúpený pomocou aplikácie pre iOS. Ak chcete vykonať zmeny vo svojom pláne alebo aktualizovať podrobnosti o platbe, budete musieť prejsť do obchodu Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Správa predplatného v Google Play a Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaše plány boli zakúpené v aplikáciách pre Android a iOS. Ak chcete plány zmeniť alebo aktualizovať platobné údaje, musíte prejsť do obchodu, v ktorom ste jednotlivé plány kúpili."
       ]
     },
     "subscription downgrading info": {
@@ -18501,6 +18564,12 @@
       ],
       "Your shorter address is now ready": [
         "Vaša skrátená adresa je pripravená"
+      ],
+      "Insert image": [
+        "Vložiť obrázok",
+        "Vložiť obrázky",
+        "Vložiť obrázky",
+        "Vložiť obrázky"
       ]
     },
     "Title header for keys table": {
@@ -19353,6 +19422,14 @@
       ],
       "Passcode:": [
         "Prístupový kód:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Dôverovať kľúču",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom"
       ]
     }
   }
