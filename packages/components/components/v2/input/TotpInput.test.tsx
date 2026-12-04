@@ -197,7 +197,7 @@ describe('TotpInput component', () => {
             expectValues('1   ', inputNodes);
             expect(inputNodes[0]).toHaveFocus();
 
-            fireEvent.input(inputNodes[0], { target: { value: '２' }, isComposing: true });
+            fireEvent.input(inputNodes[0], { target: { value: 'er' }, isComposing: true });
 
             expectValues('1   ', inputNodes);
             expect(inputNodes[0]).toHaveFocus();
@@ -206,6 +206,28 @@ describe('TotpInput component', () => {
 
             expectValues('2   ', inputNodes);
             expect(inputNodes[1]).toHaveFocus();
+        });
+
+        it('should accept the full-width digits Japanese input methods type', () => {
+            const EmptyTest = () => {
+                const [value, setValue] = useState('');
+                return <TotpInput value={value} onValue={setValue} length={4} />;
+            };
+            const { container } = render(<EmptyTest />);
+            const inputNodes = container.querySelectorAll('input');
+            inputNodes[0].focus();
+
+            fireEvent.compositionStart(inputNodes[0]);
+            fireEvent.input(inputNodes[0], { target: { value: '１' }, isComposing: true });
+
+            expectValues('1   ', inputNodes);
+            expect(inputNodes[1]).toHaveFocus();
+
+            fireEvent.compositionEnd(inputNodes[0], { data: '１' });
+            fireEvent.compositionEnd(inputNodes[1], { data: '２３' });
+
+            expectValues('123 ', inputNodes);
+            expect(inputNodes[3]).toHaveFocus();
         });
 
         it('should apply a composed letter right away, like Android keyboards send', () => {
