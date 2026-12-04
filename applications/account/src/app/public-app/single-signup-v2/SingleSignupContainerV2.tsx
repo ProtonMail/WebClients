@@ -779,6 +779,7 @@ const SingleSignupContainerV2 = ({
                 selectedPlanIDs: planParameters.planIDs,
                 selectedCycle: cycle,
                 selectedCoupon: coupon,
+                selectedOffer: offer,
                 selectedStep: null,
                 build: APP_NAME,
                 product: toApp,

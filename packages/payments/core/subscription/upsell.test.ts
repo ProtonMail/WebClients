@@ -46,7 +46,7 @@ describe('getUpgradePath', () => {
         expect(params.get('target')).toBeNull();
     });
 
-    it('emits the offer and drops the coupon', () => {
+    it('emits the offer next to the coupon', () => {
         const path = getUpgradePath({
             user: freeUser,
             app: APPS.PROTONMAIL,
@@ -57,7 +57,7 @@ describe('getUpgradePath', () => {
         const params = new URLSearchParams(path.split('?')[1]);
 
         expect(params.get('offer')).toBe('SUMMITDEAL');
-        expect(params.get('coupon')).toBeNull();
+        expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
     });
 
     it.each(['checkout', 'compare'] as const)('drops target=%s for free users', (target) => {

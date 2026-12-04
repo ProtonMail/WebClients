@@ -246,6 +246,9 @@ export const getInitialState = ({
 
 /** The telemetry action of a selection change, null when nothing changed */
 export const getEstimationChangeAction = (current: PlanToCheck, next: PlanToCheck): EstimationChangeAction | null => {
+    if (next.offer && next.offer !== current.offer) {
+        return 'offer_applied';
+    }
     if (next.cycle !== current.cycle) {
         return 'cycle_changed';
     }

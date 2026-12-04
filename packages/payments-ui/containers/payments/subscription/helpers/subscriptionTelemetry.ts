@@ -38,6 +38,7 @@ export const getCommonTelemetryPayload = (
     selectedPlanIDs: PlanIDs;
     selectedCurrency: Currency;
     selectedCoupon: string | null | undefined;
+    selectedOffer: string | undefined;
     selectedStep: SubscriptionModificationStepTelemetry;
     build: APP_NAMES;
     product: ProductParam;
@@ -51,6 +52,7 @@ export const getCommonTelemetryPayload = (
         selectedPlanIDs: model.planIDs,
         selectedCurrency: model.currency,
         selectedCoupon: model.coupon,
+        selectedOffer: model.offer,
         selectedStep: model.step === SUBSCRIPTION_STEPS.PLAN_SELECTION ? 'plan_selection' : 'checkout',
         build: appName,
         product: app,

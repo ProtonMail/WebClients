@@ -396,6 +396,7 @@ export const PaymentsContextProvider = ({
                 selectedCurrency: newPlanToCheck.currency,
                 selectedCycle: newPlanToCheck.cycle,
                 selectedCoupon: newPlanToCheck.coupon,
+                selectedOffer: newPlanToCheck.offer,
                 paymentMethodType: undefined,
                 paymentMethodValue: undefined,
                 build: APP_NAME,

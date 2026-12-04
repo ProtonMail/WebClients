@@ -320,6 +320,7 @@ export const createPaymentSubscription = async (
         selectedPlanIDs: data.Plans,
         selectedCycle: data.Cycle,
         selectedCoupon: data.Codes?.[0] ?? null,
+        selectedOffer: data.Offer,
         build,
         product,
         context: telemetryContext,

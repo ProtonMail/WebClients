@@ -91,6 +91,17 @@ describe('event payloads sent to Proton Analytics', () => {
         expect(sentEvent()).toMatchSnapshot();
     });
 
+    it('init, with an offer', () => {
+        checkoutTelemetry.reportInitialization({
+            ...checkoutState,
+            selectedOffer: 'OFFER_NAME',
+            selectedStep: 'checkout',
+            initialBillingAddress: billingAddressWithPersonalData,
+        });
+
+        expect(sentEvent().payload).toMatchObject({ selectedOffer: 'OFFER_NAME', selectedCoupon: 'SELECTED_COUPON' });
+    });
+
     it('estimation_change', () => {
         checkoutTelemetry.reportSubscriptionEstimationChange({
             ...checkoutState,
@@ -133,6 +144,33 @@ describe('event payloads sent to Proton Analytics', () => {
         });
 
         expect(sentEvent()).toMatchSnapshot();
+    });
+
+    it('payment, with an offer', () => {
+        checkoutTelemetry.reportPayment({
+            ...checkoutState,
+            selectedOffer: 'OFFER_NAME',
+            stage: 'payment_success',
+            amount: 23976,
+            ...savedCard,
+        });
+
+        expect(sentEvent().payload).toMatchObject({ selectedOffer: 'OFFER_NAME', selectedCoupon: 'SELECTED_COUPON' });
+    });
+
+    it('estimation_change, with an offer', () => {
+        checkoutTelemetry.reportSubscriptionEstimationChange({
+            ...checkoutState,
+            selectedOffer: 'OFFER_NAME',
+            action: 'offer_applied',
+            ...savedCard,
+        });
+
+        expect(sentEvent().payload).toMatchObject({
+            action: 'offer_applied',
+            selectedOffer: 'OFFER_NAME',
+            selectedCoupon: 'SELECTED_COUPON',
+        });
     });
 
     it('change_billing_country', () => {

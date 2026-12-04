@@ -136,6 +136,36 @@ describe('getEstimationChangeAction', () => {
         expect(getEstimationChangeAction(current, { ...current, ...change })).toBe(action);
     });
 
+    it('reports a new offer as offer_applied, not as a coupon change', () => {
+        expect(getEstimationChangeAction(current, { ...current, offer: 'OFFER_NAME', coupon: 'COUPON' })).toBe(
+            'offer_applied'
+        );
+    });
+
+    it('reports nothing when the offer stays the same', () => {
+        const withOffer = { ...current, offer: 'OFFER_NAME' };
+
+        expect(getEstimationChangeAction(withOffer, { ...withOffer })).toBeNull();
+    });
+
+    it('reports an offer arriving with a cycle change as offer_applied', () => {
+        expect(getEstimationChangeAction(current, { ...current, offer: 'OFFER_NAME', cycle: CYCLE.YEARLY })).toBe(
+            'offer_applied'
+        );
+    });
+
+    it('reports nothing when only the offer is removed', () => {
+        const withOffer = { ...current, offer: 'OFFER_NAME' };
+
+        expect(getEstimationChangeAction(withOffer, { ...current })).toBeNull();
+    });
+
+    it('reports a coupon change under the same offer as coupon_changed', () => {
+        const withOffer = { ...current, offer: 'OFFER_NAME' };
+
+        expect(getEstimationChangeAction(withOffer, { ...withOffer, coupon: 'COUPON' })).toBe('coupon_changed');
+    });
+
     it('reports the cycle first when several things change', () => {
         expect(
             getEstimationChangeAction(current, {

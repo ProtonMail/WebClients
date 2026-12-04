@@ -27,7 +27,7 @@ type SubscriptionSearchParamsBase = {
      * disallow the user to change the plan via UI
      */
     fixedPlan?: true;
-    /** Name of a private offer, e.g. SUMMITDEAL. The builder drops `coupon` when an offer is present. */
+    /** Name of a private offer, e.g. SUMMITDEAL. */
     offer?: string;
     /**
      * @deprecated use fixedPlan=true
@@ -265,7 +265,7 @@ export const getSubscriptionSearchParamsString = (
     }
 
     const polishedParams = {
-        coupon: offer ? undefined : coupon,
+        coupon,
         offer: offer || undefined,
         fixedPlan: fixedPlan || type === 'offer' || edit === 'disable' || undefined,
         fixedCycle: fixedCycle || (edit !== 'enable' && type === 'offer') || undefined,

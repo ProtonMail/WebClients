@@ -182,6 +182,7 @@ const SubscriptionCheckoutPaymentSection = ({
                 selectedCurrency: checkResult.Currency,
                 selectedCycle: checkResult.Cycle,
                 selectedCoupon: checkResult.Coupon?.Code,
+                selectedOffer: checkResult.OfferName,
                 paymentMethodValue: newAvailablePaymentMethod.value,
                 paymentMethodType: newAvailablePaymentMethod.type,
                 context: telemetryContext,

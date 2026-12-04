@@ -280,6 +280,7 @@ export const SignupContextProvider = (props: SignupContextProviderProps) => {
             selectedPlanIDs: paymentsContext.selectedPlan.planIDs,
             selectedCycle: paymentsContext.selectedPlan.cycle,
             selectedCoupon: paymentsContext.checkResult.Coupon?.Code,
+            selectedOffer: paymentsContext.checkResult.OfferName,
             selectedStep: null,
             build: APP_NAME,
             product: app,
