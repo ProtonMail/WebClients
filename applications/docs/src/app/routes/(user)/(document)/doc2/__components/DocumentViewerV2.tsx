@@ -161,7 +161,7 @@ export function DocumentViewerV2({
       logger,
     },
   }))
-  const { status, onFrameReady, holdCollapseLock } = useDocumentLoader(loaderDeps)
+  const { status, onFrameReady, onFrameLoad, holdCollapseLock } = useDocumentLoader(loaderDeps)
 
   const session = 'session' in status ? status.session : undefined
   const editorInvoker = 'editorInvoker' in status ? status.editorInvoker : undefined
@@ -337,7 +337,13 @@ export function DocumentViewerV2({
     >
       <div className="flex-column flex h-full w-full flex-nowrap">
         <div className="relative w-full flex-1">
-          <EditorFrame onFrameReady={onFrameReady} systemMode={EditorSystemMode.Edit} logger={logger} theme={theme} />
+          <EditorFrame
+            onFrameReady={onFrameReady}
+            onFrameLoad={onFrameLoad}
+            systemMode={EditorSystemMode.Edit}
+            logger={logger}
+            theme={theme}
+          />
           {waitingForActivity && <ActivityCatcher />}
         </div>
         {isDebugMode && session && 'squash' in session && snapshot && exportInvoker && (

@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 
 import { BridgeOriginProvider } from '@proton/docs-shared/Bridge/BridgeOriginProvider'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
@@ -42,4 +42,22 @@ it("dims the client's page while the editor's modal is open, and stops as soon a
 
   fromEditor(false)
   expect(screen.queryByTestId('editor-modal-backdrop')).not.toBeInTheDocument()
+})
+
+it("reports each of the iframe's load events", () => {
+  const onFrameLoad = vi.fn()
+  render(
+    <EditorFrame
+      onFrameReady={() => {}}
+      onFrameLoad={onFrameLoad}
+      systemMode={EditorSystemMode.Edit}
+      logger={{} as LoggerInterface}
+      theme="light"
+    />,
+  )
+
+  fireEvent.load(document.querySelector('iframe')!)
+  fireEvent.load(document.querySelector('iframe')!)
+
+  expect(onFrameLoad).toHaveBeenCalledTimes(2)
 })

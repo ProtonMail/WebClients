@@ -8,6 +8,7 @@ import { useEvent } from '~/utils/misc'
 import {
   type FallbackCause,
   type FallbackCrash,
+  type FallbackFrameWait,
   type FallbackPhase,
   type FallbackVisibility,
   isFallbackAllowedByGuard,
@@ -125,29 +126,32 @@ export function useEngineFallback({
   }
   const session = 'session' in status ? status.session : undefined
   const failure = status.name === 'failed' ? status.reason : undefined
+  const frameWait = status.name === 'failed' ? status.frameWait : undefined
 
-  const onCrash = useEvent((cause: FallbackCause, crashedSession: DocumentSession | undefined) => {
-    const phase: FallbackPhase = revealedRef.current ? 'live' : 'boot'
-    const outcome = fallBackToV0(
-      { cause, phase, visibility },
-      { hasUnsentEdits: phase === 'live' && hasUnsentEdits(crashedSession), appVersion },
-    )
-    if (outcome === 'reloading') {
-      setReloading(true)
-    } else if (outcome === 'pinned' && cause !== 'encryptionFailed') {
-      showAlert({
-        title: c('Title').t`Something went wrong`,
-        translatedMessage: c('Error')
-          .t`This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.`,
-      })
-    }
-  })
+  const onCrash = useEvent(
+    (cause: FallbackCause, crashedSession: DocumentSession | undefined, crashFrameWait?: FallbackFrameWait) => {
+      const phase: FallbackPhase = revealedRef.current ? 'live' : 'boot'
+      const outcome = fallBackToV0(
+        { cause, phase, visibility, ...(crashFrameWait && { frameWait: crashFrameWait }) },
+        { hasUnsentEdits: phase === 'live' && hasUnsentEdits(crashedSession), appVersion },
+      )
+      if (outcome === 'reloading') {
+        setReloading(true)
+      } else if (outcome === 'pinned' && cause !== 'encryptionFailed') {
+        showAlert({
+          title: c('Title').t`Something went wrong`,
+          translatedMessage: c('Error')
+            .t`This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.`,
+        })
+      }
+    },
+  )
 
   useEffect(() => {
     if (failure && CRASH_FAILURES.has(failure)) {
-      onCrash(failure as FallbackCause, session)
+      onCrash(failure as FallbackCause, session, frameWait)
     }
-  }, [failure, session, onCrash])
+  }, [failure, session, frameWait, onCrash])
 
   useEffect(() => {
     if (!session) {

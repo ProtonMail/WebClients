@@ -20,7 +20,27 @@ export type FallbackPhase = 'boot' | 'live'
 
 export type FallbackVisibility = 'private' | 'public'
 
-export type FallbackCrash = { cause: FallbackCause; phase: FallbackPhase; visibility: FallbackVisibility }
+/**
+ * How the Loader's frame step gave up on the editor frame, for an `editorFailed` fallback (R-647): which of its two
+ * limits fired, how long after the frame's latest `load`, and whether the page was hidden at any point of the wait,
+ * where the browser throttles timers. Tells a frame that loaded and never answered from a slow network, and shows
+ * whether background tabs fall back more.
+ */
+export type FallbackFrameWait = {
+  /** `loaded`: the frame loaded and stayed silent (`EDITOR_FRAME_LOADED_READY_TIMEOUT_MS`); `cap`: the step's cap */
+  rule: 'loaded' | 'cap'
+  /** From the frame's latest `load` to the failure; absent when it never loaded */
+  sinceLoadMs?: number
+  hidden: boolean
+}
+
+export type FallbackCrash = {
+  cause: FallbackCause
+  phase: FallbackPhase
+  visibility: FallbackVisibility
+  /** Only for an `editorFailed` of the frame step */
+  frameWait?: FallbackFrameWait
+}
 
 /** The browser's pin, in localStorage under `FALLBACK_STORAGE_KEY`. Never a document id. */
 export type FallbackPin = FallbackCrash & {
@@ -95,10 +115,25 @@ export function readFallbackPin(): FallbackPin | undefined {
     ) {
       return undefined
     }
-    return { ...(pin as FallbackPin), reported: pin.reported === true }
+    const { frameWait, ...rest } = pin as FallbackPin
+    return {
+      ...rest,
+      reported: pin.reported === true,
+      // A frame wait that doesn't read as one is left out: the pin still holds
+      ...(isFrameWait(frameWait) && { frameWait }),
+    }
   } catch {
     return undefined
   }
+}
+
+function isFrameWait(value: unknown): value is FallbackFrameWait {
+  const wait = value as Partial<FallbackFrameWait> | null | undefined
+  return (
+    (wait?.rule === 'loaded' || wait?.rule === 'cap') &&
+    typeof wait.hidden === 'boolean' &&
+    (wait.sinceLoadMs === undefined || typeof wait.sinceLoadMs === 'number')
+  )
 }
 
 /** Whether `pin` still keeps this load on v0: the same app version, and younger than `PIN_MAX_AGE_MS` */
@@ -123,12 +158,21 @@ export function writeFallbackPin(pin: FallbackPin): boolean {
 
 /**
  * Tells Sentry that v1 fell back, through the path doc2's session stops take (`useSessionTelemetry`): one issue per
- * cause, only enums, no id and no content. `engine` is the one that crashed, v1, over the load's own tag.
+ * cause, only enums, no id and no content. `engine` is the one that crashed, v1, over the load's own tag. A frame step's
+ * failure adds its wait: the rule and the page's visibility as tags, to search by, and the time since `load` as extra.
  */
-export function reportFallback({ cause, phase, visibility }: FallbackCrash) {
+export function reportFallback({ cause, phase, visibility, frameWait }: FallbackCrash) {
   captureInitiativeMessage(SentryRealtimeInitiatives.SDK_SWITCH, 'Document fell back to v0', {
     level: 'error',
-    tags: { feature: 'Doc2Fallback', engine: 'v1', cause, phase, visibility },
+    tags: {
+      feature: 'Doc2Fallback',
+      engine: 'v1',
+      cause,
+      phase,
+      visibility,
+      ...(frameWait && { frameRule: frameWait.rule, frameHidden: frameWait.hidden ? 'yes' : 'no' }),
+    },
+    ...(frameWait?.sinceLoadMs !== undefined && { extra: { frameSinceLoadMs: frameWait.sinceLoadMs } }),
     fingerprint: ['doc2-fallback', cause],
   })
 }
