@@ -40,6 +40,17 @@ describe('handleDownloadError', () => {
         expect(getError(downloadId)?.message).toBe('Not enough browser storage');
     });
 
+    it('should keep the error of a failed download stopped afterwards', () => {
+        const downloadId = addItem();
+        handleDownloadError(downloadId, [], new DOMException('Quota exceeded', 'QuotaExceededError'));
+
+        handleDownloadError(downloadId, [], new Error('Transfer stopped'), true);
+
+        const item = useDownloadManagerStore.getState().getQueueItem(downloadId);
+        expect(item?.status).toBe(DownloadStatus.Failed);
+        expect(item?.error?.message).toBe('Not enough browser storage');
+    });
+
     it('should report unexpected errors', () => {
         handleDownloadError(addItem(), [], new Error('Unexpected'));
 

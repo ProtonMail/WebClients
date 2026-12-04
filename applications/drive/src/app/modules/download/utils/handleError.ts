@@ -44,13 +44,13 @@ export function handleDownloadError(downloadId: string, nodes: NodeEntity[], err
 
     if (isCancelled) {
         const currentItem = getQueueItem(downloadId);
+        // A failed download is stopped after its failure is reported --> it keeps its error.
+        if (currentItem?.status === DownloadStatus.Failed) {
+            return;
+        }
         // If retry() was called before this async callback fired, the download will have
         // isRetried:true and a non-terminal status. Don't overwrite it with Cancelled.
-        if (
-            currentItem?.isRetried &&
-            currentItem.status !== DownloadStatus.Cancelled &&
-            currentItem.status !== DownloadStatus.Failed
-        ) {
+        if (currentItem?.isRetried && currentItem.status !== DownloadStatus.Cancelled) {
             return;
         }
         updateDownloadItem(downloadId, { status: DownloadStatus.Cancelled, error: undefined });

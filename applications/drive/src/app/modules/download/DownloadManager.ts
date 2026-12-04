@@ -55,15 +55,6 @@ type ActiveDownload = {
     completionPromise?: Promise<void>;
 };
 
-// The browser can cancel the save on its own (e.g. the user dismisses the Save As dialog);
-// the transfer must stop too, or it keeps fetching blocks nobody saves
-const abortOnSaveCancel = (abortController: AbortController, error: unknown): never => {
-    if (isTransferCancelError(error)) {
-        abortController.abort(error);
-    }
-    throw error;
-};
-
 export class DownloadManager {
     private static instance: DownloadManager | undefined;
     private hasListeners;
@@ -71,6 +62,9 @@ export class DownloadManager {
     private scheduler: DownloadScheduler;
     private readonly activeDownloads = new Map<string, ActiveDownload>();
     private readonly pendingAbortControllers = new Map<string, AbortController>();
+    // Kept after a run ends, unlike pendingAbortControllers, so a late failure of an old run can tell it was retried.
+    // A token, not the controller: the controller's abort listeners hold the whole run.
+    private readonly latestRuns = new Map<string, symbol>();
     private requestedDownloads = new Map<string, RequestedDownload>();
     private readonly malwareDetection: MalwareDetection;
 
@@ -303,6 +297,8 @@ export class DownloadManager {
 
         const abortController = new AbortController();
         this.pendingAbortControllers.set(downloadId, abortController);
+        const run = Symbol(downloadId);
+        this.latestRuns.set(downloadId, run);
         let completionPromise: Promise<void>;
         let currentDownloadedBytes = 0;
 
@@ -328,6 +324,7 @@ export class DownloadManager {
             });
 
             const streamWrapperPromise = loadCreateReadableStreamWrapper(stream);
+            let isSavingAborted = false;
 
             const savePromise = streamWrapperPromise
                 .then((streamForSaver) =>
@@ -338,15 +335,30 @@ export class DownloadManager {
                         size: storageSize,
                     })
                 )
-                .catch((error) => abortOnSaveCancel(abortController, error));
+                .catch((error) => {
+                    // The save failed because we aborted it (cancel or transfer failure) --> whoever aborted it reports
+                    if (isSavingAborted) {
+                        throw error;
+                    }
+                    return this.stopTransferOnSaveError(downloadId, run, [node], abortController, error);
+                });
 
             const abortSaving = async (reason?: unknown) => {
+                isSavingAborted = true;
                 abortWriter(reason);
                 const streamForSaver = await streamWrapperPromise;
                 if (!streamForSaver.locked) {
                     await streamForSaver.cancel(reason);
                 }
                 await savePromise.catch(() => undefined);
+            };
+
+            // stopTransferOnSaveError already reported a failed save --> only report what it didn't (e.g. a cancel)
+            const handleSaveError = async (error: unknown) => {
+                await abortSaving(error);
+                if (getQueueItem(downloadId)?.status !== DownloadStatus.Failed) {
+                    handleDownloadError(downloadId, [node], error);
+                }
             };
 
             // SDK may not honor abortSignal mid-block so cancel must tear the writer down here too.
@@ -362,8 +374,8 @@ export class DownloadManager {
                     try {
                         await savePromise;
                     } catch (error) {
-                        await abortSaving(error);
-                        handleDownloadError(downloadId, [node], error);
+                        await handleSaveError(error);
+                        return;
                     }
                     // At the moment images storageSize mistakenly includes the thumbnail, to avoid progress showing <100%
                     // we force the downloaded size to match the storage size until this is fixed
@@ -396,8 +408,7 @@ export class DownloadManager {
                         try {
                             await savePromise;
                         } catch (error) {
-                            await abortSaving(error);
-                            handleDownloadError(downloadId, [node], error);
+                            await handleSaveError(error);
                             return;
                         }
                         updateDownloadItem(downloadId, {
@@ -418,7 +429,9 @@ export class DownloadManager {
                 onError: abortSaving,
             });
         } catch (error) {
-            this.downloadSpeedMetrics.onFileEnded(downloadId);
+            if (this.latestRuns.get(downloadId) === run) {
+                this.downloadSpeedMetrics.onFileEnded(downloadId);
+            }
             handleDownloadError(downloadId, [node], error);
             completionPromise = Promise.reject(error);
         }
@@ -438,6 +451,8 @@ export class DownloadManager {
         let totalEncryptedSize = 0;
         const abortController = new AbortController();
         this.pendingAbortControllers.set(downloadId, abortController);
+        const run = Symbol(downloadId);
+        this.latestRuns.set(downloadId, run);
 
         try {
             const traversalStart = Date.now();
@@ -539,7 +554,14 @@ export class DownloadManager {
                         mimeType: 'application/zip',
                         size: getArchiveSaveSize({ archiveLength, totalEncryptedSize, isIos: isIosDevice }),
                     })
-                    .catch((error) => abortOnSaveCancel(abortController, error));
+                    .catch((error) => {
+                        // An entry failure or a cancel also fails the zip stream --> it's already reported,
+                        // but the other entries still hold their scheduler slots --> stop them
+                        if (archiveStreamGenerator.lastError) {
+                            return this.stopTransfer(downloadId, run, abortController, error);
+                        }
+                        return this.stopTransferOnSaveError(downloadId, run, nodes, abortController, error);
+                    });
 
                 if (abortController.signal.aborted || archiveStreamGenerator.lastError) {
                     return;
@@ -589,7 +611,9 @@ export class DownloadManager {
                 },
             });
         } catch (error) {
-            this.downloadSpeedMetrics.onFileEnded(downloadId);
+            if (this.latestRuns.get(downloadId) === run) {
+                this.downloadSpeedMetrics.onFileEnded(downloadId);
+            }
             handleDownloadError(downloadId, nodes, error, abortController.signal.aborted);
         }
     }
@@ -600,6 +624,33 @@ export class DownloadManager {
 
     private async scheduleArchiveDownloadForAlbum(downloadId: string, albumUid: string): Promise<void> {
         return this.runArchiveDownload(downloadId, (signal) => traverseAlbum(albumUid, signal), []);
+    }
+
+    // The save can fail or be cancelled by the browser (e.g. Save As dismissed, browser storage full). The transfer
+    // must stop too, or it keeps fetching blocks nobody saves and holds its scheduler slots, so a retry can't start.
+    // A failure is reported before stopping --> the row keeps its message instead of becoming Cancelled.
+    private stopTransferOnSaveError(
+        downloadId: string,
+        run: symbol,
+        nodes: NodeEntity[],
+        abortController: AbortController,
+        error: unknown
+    ): never {
+        if (!isTransferCancelError(error)) {
+            handleDownloadError(downloadId, nodes, error);
+        }
+        return this.stopTransfer(downloadId, run, abortController, error);
+    }
+
+    private stopTransfer(downloadId: string, run: symbol, abortController: AbortController, error: unknown): never {
+        abortController.abort(
+            isTransferCancelError(error) ? error : new AbortError(`Transfer ${downloadId} stopped after a save error`)
+        );
+        // The scheduler only knows the download id --> a retried run's tasks are left alone (retry() freed ours)
+        if (this.latestRuns.get(downloadId) === run) {
+            this.scheduler.cancelDownloadsById(downloadId);
+        }
+        throw error;
     }
 
     private attachActiveDownload({
@@ -630,10 +681,11 @@ export class DownloadManager {
                 // A retry() may have already replaced it with a new one before this promise settled.
                 if (this.activeDownloads.get(downloadId) === activeDownload) {
                     this.activeDownloads.delete(downloadId);
+                    this.downloadSpeedMetrics.onFileEnded(downloadId);
                 }
-                this.activeDownloads.delete(downloadId);
-                this.pendingAbortControllers.delete(downloadId);
-                this.downloadSpeedMetrics.onFileEnded(downloadId);
+                if (this.pendingAbortControllers.get(downloadId) === abortController) {
+                    this.pendingAbortControllers.delete(downloadId);
+                }
             });
 
         activeDownload.completionPromise = completionPromise;
@@ -699,6 +751,8 @@ export class DownloadManager {
             const requestedDownload = this.requestedDownloads.get(id);
             if (storeItem && requestedDownload) {
                 downloadLogDebug('Retry download', { downloadId: id });
+                // The failed run's tasks may still hold scheduler slots --> free them before the retry queues
+                this.scheduler.cancelDownloadsById(id);
                 updateDownloadItem(id, { isRetried: true, downloadedBytes: 0, status: DownloadStatus.Pending });
                 if (Array.isArray(requestedDownload)) {
                     if (requestedDownload.length === 1 && requestedDownload[0].type !== NodeType.Folder) {
@@ -718,6 +772,7 @@ export class DownloadManager {
         await this.stopDownload(Array.from(queue.keys()));
         this.scheduler.clearDownloads();
         this.activeDownloads.clear();
+        this.latestRuns.clear();
         this.requestedDownloads.clear();
         clearQueue();
     }
