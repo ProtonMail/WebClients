@@ -1,5 +1,7 @@
 import { c } from 'ttag';
 
+import { BRAND_NAME } from '@proton/shared/lib/constants';
+
 import type { JoinReason, PreviousProvider } from '../../../api/onboardingSurvey';
 
 export interface PostSignupChoice {
@@ -11,7 +13,9 @@ export const getJoinReasonChoices = (): Record<JoinReason, PostSignupChoice> => 
     leave_big_tech: { title: c('Onboarding modal').t`I don't want to use Big Tech anymore` },
     private_secure: { title: c('Onboarding modal').t`I want my emails private and secure` },
     no_ads_or_spam: { title: c('Onboarding modal').t`I want an inbox without ads or spam` },
-    other_proton_products: { title: c('Onboarding modal').t`I use other Proton apps, or want them all in one place` },
+    other_proton_products: {
+        title: c('Onboarding modal').t`I use other ${BRAND_NAME} apps, or want them all in one place`,
+    },
     new_address: { title: c('Onboarding modal').t`I need a new email address` },
     other: {
         title: c('Onboarding modal').t`Others (tell us)`,
