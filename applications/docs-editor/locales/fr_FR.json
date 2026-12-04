@@ -259,6 +259,12 @@
       ],
       "words out of": [
         "mots sur"
+      ],
+      "Back": [
+        "Précédent"
+      ],
+      "Next": [
+        "Suivant"
       ]
     },
     "color": {
@@ -291,6 +297,9 @@
       ],
       "slateblue": [
         "bleu ardoise"
+      ],
+      "default": [
+        "par défaut"
       ]
     },
     "Confirm": {
@@ -734,6 +743,9 @@
       ],
       "Sheet names can't start or end with an apostrophe": [
         "Les noms de feuilles ne peuvent pas commencer ni se terminer par une apostrophe"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Les noms de feuilles ne peuvent pas contenir les caractères \\ / ? * [ ] ou :"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -2832,6 +2844,9 @@
       ],
       "Superscript, subscript and page breaks": [
         "Exposants, indices et sauts de page"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Exposants, indices et sauts de page"
       ]
     },
     "Warning": {
@@ -2840,6 +2855,58 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Sombre"
+      ],
+      "Light": [
+        "Clair"
+      ],
+      "Sync with system": [
+        "Synchroniser avec le système"
+      ],
+      "System": [
+        "Système"
+      ],
+      "Theme": [
+        "Thème"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } sur ${ pages }"
+      ],
+      "Back": [
+        "Précédent"
+      ],
+      "Close": [
+        "Fermer"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Reposant pour vos yeux la nuit. Activez-le dans le menu Fichier, dans Thème"
+      ],
+      "Got it": [
+        "J'ai compris"
+      ],
+      "New in Sheets": [
+        "Nouveautés dans Sheets"
+      ],
+      "Next": [
+        "Suivant"
+      ],
+      "Quick stats for your selection": [
+        "Statistiques rapides sur votre sélection"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Sélectionnez des cellules pour afficher leur somme, leur moyenne et leur nombre au bas de la feuille."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets a enfin d'un thème sombre"
+      ],
+      "Turn your data into a table": [
+        "Transformez vos données en tableau"
       ]
     }
   }

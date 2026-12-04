@@ -253,6 +253,12 @@
       ],
       "words out of": [
         "개의 단어들 다음 중에서:"
+      ],
+      "Back": [
+        "이전"
+      ],
+      "Next": [
+        "다음"
       ]
     },
     "color": {
@@ -452,6 +458,12 @@
       ],
       "You cannot undo this action.": [
         "이 동작은 실행취소할 수 없습니다."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "밤에 눈이 더 편안합니다. 문서 메뉴의 테마에서 켜세요."
       ]
     },
     "Label": {
@@ -2168,6 +2180,9 @@
       ],
       "Outline": [
         "개요"
+      ],
+      "Docs now has dark mode": [
+        "문서에 다크 모드가 생겼습니다"
       ]
     },
     "Warning": {
@@ -2176,6 +2191,37 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "원격 이미지 복사는 지원하지 않습니다. 이미지 다운로드 후 \"이미지 삽입\"을 대신 사용합니다."
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "다크"
+      ],
+      "Light": [
+        "라이트"
+      ],
+      "System": [
+        "시스템"
+      ],
+      "Theme": [
+        "테마"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Add headers, filters and banded rows. Right-click cells › Convert to table.": [
+        "머리글, 필터, 줄무늬 행을 추가합니다. 셀을 우클릭 › 표로 변환을 선택하세요."
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "밤에 눈이 더 편안합니다. 파일 메뉴의 테마에서 켜세요."
+      ],
+      "Sheets now has dark mode": [
+        "시트에 다크 모드가 생겼습니다"
+      ],
+      "Turn your data into a table": [
+        "데이터를 표로 만들기"
       ]
     }
   }
