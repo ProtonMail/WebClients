@@ -1621,7 +1621,7 @@
         "Continue a sua subscrição"
       ],
       "Create label": [
-        "Crie uma etiqueta"
+        "Criar Etiqueta"
       ],
       "Discover and set up features": [
         "Descubra e configure as funcionalidades"
@@ -3201,7 +3201,7 @@
         "Defina um método de recuperação para evitar a perda de acesso à sua conta."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Configure contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
+        "Configure as contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplifique a sincronização e o agendamento com calendários partilhados."
@@ -4486,10 +4486,10 @@
         "Foi convidado a juntar-se a ${ bannerOrganization }. ${ viewInviteButton }"
       ],
       "You have successfully joined the family group": [
-        "Entrou no grupo de família."
+        "Entrou no grupo de família com sucesso"
       ],
       "You have unpaid invoices. Please pay them before joining a family plan.": [
-        "Tem faturas em atraso. Pague-as antes de aderir a um plano de família."
+        "Tem faturas em atraso. Por favor, pague-as antes de aderir a um plano de família."
       ],
       "Your account has more email addresses than what's available to you in this plan. ${ addressSettingsLink }": [
         "A sua conta tem mais endereços de e-mail do que os que estão disponíveis neste plano. ${ addressSettingsLink }"
@@ -4644,10 +4644,10 @@
     },
     "Google Meet": {
       "Join Google Meet": [
-        "Juntar-se ao Google Meet"
+        "Participar no Google Meet"
       ],
       "Joining instructions": [
-        "Instruções de acesso"
+        "Instruções de adesão"
       ],
       "Less details": [
         "Menos detalhes"
@@ -5370,7 +5370,7 @@
         "Agendamento atualizado com sucesso"
       ],
       "Boost your organization’s brand identity and create a more consistent online experience for your users.": [
-        "Impulsione a identidade da sua organização e crie uma experiência online mais consistente para os seus utilizadores."
+        "Reforce a identidade da marca da sua organização e crie uma experiência ''on-line'' mais consistente para os seus utilizadores."
       ],
       "By sharing the full event details of this calendar, you accept to grant ${ BRAND_NAME } access to this calendar's encrypted information.": [
         "Ao partilhar todos os detalhes de evento deste calendário, aceita conceder acesso ao ${ BRAND_NAME } à informação encriptada neste calendário."
@@ -6625,6 +6625,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Atingiu o limite de vagas de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua questão, um assistente de IA pode pedir-lhe mais informação ou apresentar-lhe uma solução antes de o transferir para um assessor humano. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -7346,7 +7349,7 @@
         "Palavra-passe vulnerável"
       ],
       "Weak": [
-        "Fraco"
+        "Fraca"
       ],
       "Weak password": [
         "Palavra-passe fraca"
@@ -8654,10 +8657,10 @@
         "${ DOCS_APP_NAME }: Criar, editar, e colaborar nos documentos encriptados de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "${ DRIVE_APP_NAME }: Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: proteja os seus e-mails com encriptados de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases hide-my-email ilimitados e muito mais."
+        "${ MAIL_APP_NAME }: Proteja as suas mensagens com a encriptação de ponta a ponta. Inclui suporte para domínios de ''e-mail'' personalizados, 15 endereços de ''e-mail'', pseudónimos de \"hide-my-email\" ilimitados, e muito mais."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Criar, editar, e colaborar nas folhas encriptadas de ponta a ponta."
@@ -9644,7 +9647,7 @@
         "Mudar de plano é incompatível pelos seguintes motivos:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Reative primeiro a sua subscrição antes para diminuir o número de complementos."
+        "Por favor, reative primeiro a sua subscrição para diminuir o número de complementos."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "O preço da renovação está sujeito a alterações de acordo com ${ termsAndConditionsLink }."
@@ -10747,7 +10750,7 @@
         "Inclui o suporte para 3 domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados do Hide-my-email, partilha de calendário e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Spotlight": {
@@ -11499,7 +11502,7 @@
         "Inclui mais de 2950 servidores em mais de 65 países, ligue até 10 dispositivos, aceda a serviços de streaming em todo o mundo, malware e bloqueador de anúncios e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Tab subscription modal": {
@@ -12568,7 +12571,7 @@
         "${ LUMO_APP_NAME }: Assistente de IA que respeita a sua privacidade"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME } : proteja os seus dados de acesso em todos os seus dispositivos. Inclui aliases ilimitados, partilha, autenticação de dois fatores (A2F) integrada e muitas outras funcionalidades."
+        "${ PASS_APP_NAME } : Proteja as credenciais em todos os seus dispositivos. Inclui pseudónimos ilimitados, partilha, 2FA integrada, e muito mais."
       ]
     },
     "Tooltip; share calendar modal ": {
