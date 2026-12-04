@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import type { ElementsStructure } from '../../hooks/mailbox/useElements';
 import type { MailboxActions } from '../../router/interface';
 import { MailToolbarHeader } from './MailToolbarHeader';
@@ -9,10 +11,12 @@ interface Props {
     actions: MailboxActions;
 }
 
-export const MailToolbar = ({ placement, elementsData, actions }: Props) => {
+const MailToolbarComponent = ({ placement, elementsData, actions }: Props) => {
     if (placement === 'list') {
         return <MailToolbarList elementsData={elementsData} actions={actions} />;
     }
 
     return <MailToolbarHeader elementsData={elementsData} actions={actions} />;
 };
+
+export const MailToolbar = memo(MailToolbarComponent);

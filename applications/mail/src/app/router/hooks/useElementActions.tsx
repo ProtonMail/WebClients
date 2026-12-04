@@ -2,9 +2,9 @@ import { useCallback, useMemo, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
 import useItemsSelection from '@proton/components/containers/items/useItemsSelection';
+import { useHandler } from '@proton/hooks/useHandler';
 import { useOnCompose } from '@proton/mail-composer/containers/ComposeProvider';
 import { ComposeTypes } from '@proton/mail-composer/hooks/composer/useCompose';
-import { useFolders } from '@proton/mail/store/labels/hooks';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import { MARK_AS_STATUS } from '@proton/shared/lib/mail/constants';
 import { isDraft } from '@proton/shared/lib/mail/messages';
@@ -57,22 +57,18 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
     const onCompose = useOnCompose();
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');
 
-    const [folders] = useFolders();
-
     const { startECRTMetric } = useMailECRTMetric();
 
     const onMessageLoad = useCallback(() => setIsMessageOpening(true), []);
     const onMessageReady = useCallback(() => setIsMessageOpening(false), [setIsMessageOpening]);
 
-    const onCheck = useCallback(
-        (checked: boolean) => {
-            // Reset select all state when interacting with checkboxes in the list
-            if (selectAll && !checked) {
-                setSelectAll(false);
-            }
-        },
-        [selectAll, setSelectAll]
-    );
+    // `useHandler` keeps the reference stable and always runs the latest closure, so `actions` does not change on every render
+    const onCheck = useHandler((checked: boolean) => {
+        // Reset select all state when interacting with checkboxes in the list
+        if (selectAll && !checked) {
+            setSelectAll(false);
+        }
+    });
 
     const selectionConfig = {
         conversationMode,
@@ -136,7 +132,7 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
         [onCompose, isConversationGroupingEnabled, labelID, history]
     );
 
-    const handleMarkAs = useCallback(
+    const handleMarkAs = useHandler(
         async (
             status: MARK_AS_STATUS,
             sourceAction: SOURCE_ACTION,
@@ -158,45 +154,35 @@ export const useElementActions = ({ navigation, elementsData }: Params) => {
                 sourceAction,
                 silent: true,
             });
-        },
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-6ECBC5
-        [selectedIDs, labelID, handleBack, selectAll]
+        }
     );
 
-    const handleMove = useCallback(
-        async (newLabelID: string): Promise<void> => {
-            if (selectAll) {
-                await moveAllToFolder({
-                    type: MoveAllType.selectAll,
-                    elements: getElementsFromIDs(selectedIDs),
-                    sourceLabelID: labelID,
-                    destinationLabelID: newLabelID,
-                });
+    const handleMove = useHandler(async (newLabelID: string): Promise<void> => {
+        if (selectAll) {
+            await moveAllToFolder({
+                type: MoveAllType.selectAll,
+                elements: getElementsFromIDs(selectedIDs),
+                sourceLabelID: labelID,
+                destinationLabelID: newLabelID,
+            });
 
-                if (selectedIDs.includes(elementID || '')) {
-                    handleBack();
-                }
-            } else {
-                await applyLocation({
-                    type: APPLY_LOCATION_TYPES.MOVE,
-                    elements: getElementsFromIDs(selectedIDs),
-                    destinationLabelID: newLabelID,
-                });
+            if (selectedIDs.includes(elementID || '')) {
+                handleBack();
             }
-        },
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-1485DD
-        [selectedIDs, elementID, labelID, folders, handleBack, selectAll]
-    );
+        } else {
+            await applyLocation({
+                type: APPLY_LOCATION_TYPES.MOVE,
+                elements: getElementsFromIDs(selectedIDs),
+                destinationLabelID: newLabelID,
+            });
+        }
+    });
 
-    const handleDelete = useCallback(
-        async (sourceAction: SOURCE_ACTION) => {
-            await permanentDelete(selectedIDs, sourceAction, selectAll);
-        },
-        [selectedIDs, permanentDelete, selectAll]
-    );
+    const handleDelete = useHandler(async (sourceAction: SOURCE_ACTION) => {
+        await permanentDelete(selectedIDs, sourceAction, selectAll);
+    });
 
     const modals = { deleteSelectionModal, deleteAllModal, selectAllMarkModal, selectAllMoveModal };
-
     const actions = useMemo(() => {
         return {
             handleElement,

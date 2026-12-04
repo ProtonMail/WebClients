@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 import { Route, Switch, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
@@ -36,7 +36,7 @@ interface Props {
     onResizingChange?: (isResizing: boolean) => void;
 }
 
-export const RouterLabelContainer = ({
+const RouterLabelContainerComponent = ({
     navigation,
     elementsData,
     actions,
@@ -199,3 +199,5 @@ export const RouterLabelContainer = ({
         </div>
     );
 };
+
+export const RouterLabelContainer = memo(RouterLabelContainerComponent);
