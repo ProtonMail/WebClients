@@ -2892,6 +2892,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Este documento encontrou um problema e suas alterações mais recentes podem não ter sido salvas. Atualize a página para continuar a editar."
       ]
     },
     "Error message": {
@@ -4615,6 +4618,14 @@
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ]
     },
     "lumo_2026: Info": {
@@ -7757,6 +7768,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Seu período de teste terminará em ${ textDate }. Você não será cobrado se cancelar antes de ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Escuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizar com o sistema"
+      ],
+      "System": [
+        "Sistema"
       ]
     }
   }

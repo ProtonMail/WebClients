@@ -2889,6 +2889,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Bu belgede bir sorun çıktı ve son değişiklikleriniz kaydedilmemiş olabilir. Düzenlemeyi sürdürmek için lütfen sayfayı yenileyin."
       ]
     },
     "Error message": {
@@ -4135,6 +4138,9 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Kendi hesap bilgilerinizi görmeyi sürdürebileceksiniz. Ancak kuruluşunuzun tüm kullanıcı hesapları silinecek."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
       ]
     },
     "Label": {
@@ -7771,6 +7777,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Koyu"
+      ],
+      "Light": [
+        "Açık"
+      ],
+      "Sync with system": [
+        "Sistemle eşitle"
+      ],
+      "System": [
+        "Sistem"
       ]
     }
   }

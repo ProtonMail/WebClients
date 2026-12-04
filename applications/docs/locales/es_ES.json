@@ -7733,6 +7733,20 @@
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Tu prueba terminará el ${ textDate }. No se te cobrará si cancelas antes del ${ textDate }. ${ action }"
       ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Oscuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizado con el sistema"
+      ],
+      "System": [
+        "Sistema"
+      ]
     }
   }
 }

@@ -2874,6 +2874,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Un problème est survenu avec ce document ; il est possible que vos dernières modifications n’aient pas été enregistrées. Veuillez actualiser la page pour continuer à travailler sur le document."
       ]
     },
     "Error message": {
@@ -4555,6 +4558,17 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
       ]
     },
     "mail_signup_2024: Info": {
@@ -7682,6 +7696,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Sombre"
+      ],
+      "Light": [
+        "Clair"
+      ],
+      "Sync with system": [
+        "Synchroniser avec le système"
+      ],
+      "System": [
+        "Système"
       ]
     }
   }
