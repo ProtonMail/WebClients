@@ -2482,8 +2482,8 @@ importers:
         specifier: catalog:docs
         version: 0.46.0(patch_hash=f47c45e38cec4c95a5f446df2235329c2873d002f9f4a4b0f428047cccf874e6)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton-docs/docs-editor':
-        specifier: 0.32.1
-        version: 0.32.1(6e8234d79f40ecf9912b2c5e0242b9e4)
+        specifier: 0.32.3
+        version: 0.32.3(6e8234d79f40ecf9912b2c5e0242b9e4)
       '@proton-docs/sheets-editor':
         specifier: 0.12.0
         version: 0.12.0(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
@@ -18490,8 +18490,8 @@ packages:
   '@protobufjs/utf8@1.1.1':
     resolution: {integrity: sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==}
 
-  '@proton-docs/docs-editor@0.32.1':
-    resolution: {integrity: sha256-M+lJGuNPtSHw9s0HwzL2wg6Hhs897xI6Tp2y7QUvc/Q=}
+  '@proton-docs/docs-editor@0.32.3':
+    resolution: {integrity: sha256-4a0BIrBI2wOnhDMpTZ90K3SjeOymvlsPdNL/EH5BPVQ=}
     peerDependencies:
       '@lexical/clipboard': 0.46.0
       '@lexical/code': 0.46.0
@@ -19517,6 +19517,7 @@ packages:
   '@sentry/cli@1.77.3':
     resolution: {integrity: sha512-c3eDqcDRmy4TFz2bFU5Y6QatlpoBPPa8cxBooaS4aMQpnIdLYPF1xhyyiW0LQlDUNc3rRjNF7oN5qKoaRoMTQQ==}
     engines: {node: '>= 8'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/conventions@0.16.0':
@@ -26694,8 +26695,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  odf-kit@0.14.5:
-    resolution: {integrity: sha512-oc2+fr0ox6xm+ayZC13lAxX4R5rU1qUkacsy0xQASSO7CRg2PMCY77TkluIFYsAmct18lvcJH1KJRqUpFaF0cQ==}
+  odf-kit@0.14.6:
+    resolution: {integrity: sha512-3ErRFWKvN1tF/KeATZmxAvTTs3xa4VeZOW71xVIgyjG9ForapkOkkwdRbA9iDAlXjp/ZKW4HCmN/jkzkEgFu+A==}
     engines: {node: '>=22.0.0'}
 
   ofetch@1.5.1:
@@ -36302,7 +36303,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.1': {}
 
-  '@proton-docs/docs-editor@0.32.1(6e8234d79f40ecf9912b2c5e0242b9e4)':
+  '@proton-docs/docs-editor@0.32.3(6e8234d79f40ecf9912b2c5e0242b9e4)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@emoji-mart/data': 1.2.1
@@ -36333,7 +36334,7 @@ snapshots:
       fflate: 0.8.3
       lexical: 0.46.0(patch_hash=91d8e530a9d81c45c8754cb41d03bbb39c98d943ed6d39380deca63bbe509348)(@typescript/typescript6@6.0.2)
       lodash: 4.18.1
-      odf-kit: 0.14.5
+      odf-kit: 0.14.6
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       tinycolor2: 1.6.0
@@ -46539,7 +46540,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  odf-kit@0.14.5:
+  odf-kit@0.14.6:
     dependencies:
       fflate: 0.8.3
       marked: 18.0.11
