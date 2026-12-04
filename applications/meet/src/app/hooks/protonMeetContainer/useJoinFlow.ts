@@ -20,6 +20,8 @@ import { setIsGuestAdmin } from '@proton/meet/store/slices/participants/particip
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
 import { type JoinError, setJoinError, setMeetingReadyPopupOpen } from '@proton/meet/store/slices/uiStateSlice';
 import { selectIsGuest, selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
+import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { deriveEncryptionKeyFromSessionKey, encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
@@ -40,6 +42,7 @@ import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { type JoinTimer, createJoinTimer, trackJoinSucceeded } from '../../telemetry/joinPerformance';
+import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
 import type { JoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
 import { getIceCandidateInfo } from '../../utils/checkIfUsingTurnRelay';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
@@ -112,6 +115,13 @@ const joinErrorByMeetingErrorKind: Partial<Record<MeetingErrorKind, JoinError>> 
 };
 
 const unreportedJoinFailures = new Set([MeetingErrorKind.MeetingGone, MeetingErrorKind.Offline]);
+
+type JoinOutcome =
+    | { outcome: 'success' }
+    | { outcome: 'cancelled' }
+    | { outcome: 'failed'; errorKind: MeetingErrorKind };
+
+type JoinAttemptOutcome = JoinOutcome | { outcome: 'waiting_room' };
 
 const getNetworkHints = () => {
     const connection = (navigator as any).connection;
@@ -232,6 +242,7 @@ export const useJoinFlow = ({
         leftJoinPageRef.current = false;
         return () => {
             leftJoinPageRef.current = true;
+            sendMeetingLeft('user');
         };
     }, []);
 
@@ -318,7 +329,6 @@ export const useJoinFlow = ({
         }
     };
 
-    /** Resolves to whether the person joined; a failure is already shown to them. */
     const handleJoin = async ({
         displayName,
         meetingLinkName,
@@ -337,7 +347,7 @@ export const useJoinFlow = ({
         fallbackJoinError?: JoinError;
         failureFeedback?: 'modal' | 'notification';
         connectionWatch: JoinConnectionWatch;
-    }): Promise<boolean> => {
+    }): Promise<JoinOutcome> => {
         setDisplayName(displayName);
         // Set before connecting: a failed join can still complete through the rejoin, and leaving reads it
         meetingLinkRef.current = getMeetingLink(meetingLinkName, meetingPassword);
@@ -361,7 +371,7 @@ export const useJoinFlow = ({
                 silencedAccessTokenErrors: true,
             });
             if (leaveIfLeftJoinPage()) {
-                return false;
+                return { outcome: 'cancelled' };
             }
 
             trackJoinSucceeded({
@@ -398,6 +408,8 @@ export const useJoinFlow = ({
                 }
             }
 
+            trackCallJoined();
+
             // In case of mobile devices we need to set these states early, as the camera preview being active while initializing the devices for LiveKit causes issues.
             if (isMobile()) {
                 dispatch(roomJoined());
@@ -425,10 +437,10 @@ export const useJoinFlow = ({
                 }
             }
 
-            return true;
+            return { outcome: 'success' };
         } catch (error: any) {
             if (leftJoinPageRef.current) {
-                return false;
+                return { outcome: 'cancelled' };
             }
 
             if (meetJoinTelemetryEnabled) {
@@ -466,8 +478,24 @@ export const useJoinFlow = ({
                 void logJoinedRoomFailed(code ? String(code) : undefined);
             }
 
-            return false;
+            return { outcome: 'failed', errorKind };
         }
+    };
+
+    const runJoinAttempt = async (isAfterAdmission: boolean, attempt: () => Promise<JoinAttemptOutcome>) => {
+        const startMs = Date.now();
+        const result = await attempt();
+        sendMeetActionsEvent(
+            TelemetryMeetActionsEvents.join_finished,
+            {
+                joinSource: joinTelemetryDimensions.joinSource,
+                isAfterAdmission,
+                outcome: result.outcome,
+                errorKind: result.outcome === 'failed' ? result.errorKind : 'n/a',
+                connectionPath: CONNECTION_PATH,
+            },
+            { durationMs: Date.now() - startMs }
+        );
     };
 
     // The first meet-core call of a join: after a long connection loss a request that never fails can still hold
@@ -486,12 +514,7 @@ export const useJoinFlow = ({
         return true;
     };
 
-    const joinInstantMeeting = async (displayName: string) => {
-        handleWebRtcUnsupported();
-
-        if (joinBlockedRef.current) {
-            return;
-        }
+    const attemptJoinInstantMeeting = async (displayName: string): Promise<JoinAttemptOutcome> => {
         const connectionWatch = watchJoinConnection(room);
         dispatch(setJoiningInProgress(true));
 
@@ -507,10 +530,10 @@ export const useJoinFlow = ({
             dispatch(setJoiningInProgress(false));
             joinBlockedRef.current = false;
             dispatch(setJoinError('startFailed'));
-            return;
+            return { outcome: 'failed', errorKind: MeetingErrorKind.Unknown };
         }
         if (leftJoinPageRef.current) {
-            return;
+            return { outcome: 'cancelled' };
         }
 
         if (!(await logStartToJoinRoom())) {
@@ -518,9 +541,10 @@ export const useJoinFlow = ({
             dispatch(setJoiningInProgress(false));
             joinBlockedRef.current = false;
             showJoinFailure(MeetingErrorKind.CallServiceUnreachable, 'joinFailed');
-            return;
+            return { outcome: 'failed', errorKind: MeetingErrorKind.CallServiceUnreachable };
         }
 
+        let result: JoinOutcome;
         try {
             const { meetingLinkName, passwordBase } = await createInstantMeeting({
                 params: {},
@@ -529,7 +553,7 @@ export const useJoinFlow = ({
                 waitingRoom: waitingRoomSetting,
             });
             if (leftJoinPageRef.current) {
-                return;
+                return { outcome: 'cancelled' };
             }
             meetingLinkNameRef.current = meetingLinkName;
 
@@ -553,7 +577,7 @@ export const useJoinFlow = ({
             dispatch(hydrateMeetingPolicies(meetingInfo));
             dispatch(setMeetingReadyPopupOpen(true));
 
-            const joined = await handleJoin({
+            result = await handleJoin({
                 displayName,
                 meetingLinkName,
                 meetingPassword: passwordBase,
@@ -562,10 +586,10 @@ export const useJoinFlow = ({
                 connectionWatch,
             });
 
-            if (joined) {
+            if (result.outcome === 'success') {
                 await refreshMeetingInfoAfterJoin(meetingLinkName, passwordBase);
                 if (leaveIfLeftJoinPage()) {
-                    return;
+                    return result;
                 }
 
                 dispatch(setIsGuestAdmin(isGuest));
@@ -582,11 +606,22 @@ export const useJoinFlow = ({
             dispatch(setJoiningInProgress(false));
 
             showJoinFailure(errorKind, 'startFailed');
+            result = { outcome: 'failed', errorKind };
         } finally {
             connectionWatch.stop();
         }
 
         joinBlockedRef.current = false;
+        return result;
+    };
+
+    const joinInstantMeeting = async (displayName: string) => {
+        handleWebRtcUnsupported();
+
+        if (joinBlockedRef.current) {
+            return;
+        }
+        await runJoinAttempt(false, () => attemptJoinInstantMeeting(displayName));
     };
 
     const cleanupWaitingRoomJoin = useCallback(() => {
@@ -666,12 +701,12 @@ export const useJoinFlow = ({
         }
     });
 
-    const joinAfterAdmission = useStableCallback(async (meetingLinkName: string) => {
+    const attemptJoinAfterAdmission = async (meetingLinkName: string): Promise<JoinAttemptOutcome> => {
         dispatch(setJoiningInProgress(true));
         const connectionWatch = watchJoinConnection(room);
-        let joined = false;
+        let result: JoinOutcome;
         try {
-            joined = await handleJoin({
+            result = await handleJoin({
                 displayName,
                 meetingLinkName,
                 meetingPassword: urlMeetingPassword,
@@ -684,9 +719,14 @@ export const useJoinFlow = ({
             connectionWatch.stop();
         }
 
-        if (joined) {
+        if (result.outcome === 'success') {
             await refreshMeetingInfoAfterJoin(meetingLinkName, urlMeetingPassword);
         }
+        return result;
+    };
+
+    const joinAfterAdmission = useStableCallback(async (meetingLinkName: string) => {
+        await runJoinAttempt(true, () => attemptJoinAfterAdmission(meetingLinkName));
     });
 
     const { beginJoin: beginWaitingRoomJoin, providerProps: waitingRoomProviderProps } = useWaitingRoom({
@@ -736,15 +776,7 @@ export const useJoinFlow = ({
         return meetingInfo;
     };
 
-    const joinMeeting = async (displayName: string, meetingLinkName: string = urlMeetingLinkName) => {
-        isExpiringRef.current = false;
-        meetingLinkNameRef.current = meetingLinkName;
-        handleWebRtcUnsupported();
-
-        if (joinBlockedRef.current) {
-            return;
-        }
-
+    const attemptJoinMeeting = async (displayName: string, meetingLinkName: string): Promise<JoinAttemptOutcome> => {
         const connectionWatch = watchJoinConnection(room);
         dispatch(setJoiningInProgress(true));
 
@@ -758,9 +790,10 @@ export const useJoinFlow = ({
             dispatch(setJoiningInProgress(false));
             joinBlockedRef.current = false;
             showJoinFailure(MeetingErrorKind.CallServiceUnreachable, 'joinFailed');
-            return;
+            return { outcome: 'failed', errorKind: MeetingErrorKind.CallServiceUnreachable };
         }
 
+        let result: JoinOutcome;
         try {
             let meetingInfo;
 
@@ -770,9 +803,10 @@ export const useJoinFlow = ({
                 dispatch(setJoiningInProgress(false));
                 joinBlockedRef.current = false;
 
-                showJoinFailure(classifyMeetingError(error, connectionWatch.read()), 'joinFailed');
+                const errorKind = classifyMeetingError(error, connectionWatch.read());
+                showJoinFailure(errorKind, 'joinFailed');
 
-                return;
+                return { outcome: 'failed', errorKind };
             }
 
             dispatch(hydrateMeetingPolicies(meetingInfo));
@@ -785,10 +819,10 @@ export const useJoinFlow = ({
                 // Guest is now in the waiting room; the real join happens after the host admits them.
                 dispatch(setJoiningInProgress(false));
                 joinBlockedRef.current = false;
-                return;
+                return { outcome: 'waiting_room' };
             }
 
-            const joined = await handleJoin({
+            result = await handleJoin({
                 displayName,
                 meetingLinkName,
                 meetingPassword: urlMeetingPassword,
@@ -796,7 +830,7 @@ export const useJoinFlow = ({
                 connectionWatch,
             });
 
-            if (joined) {
+            if (result.outcome === 'success') {
                 await refreshMeetingInfoAfterJoin(meetingLinkName, urlMeetingPassword);
             }
         } catch (error: any) {
@@ -809,11 +843,25 @@ export const useJoinFlow = ({
             dispatch(setJoiningInProgress(false));
 
             showJoinFailure(errorKind, 'joinFailed');
+            result = { outcome: 'failed', errorKind };
         } finally {
             connectionWatch.stop();
         }
 
         joinBlockedRef.current = false;
+        return result;
+    };
+
+    const joinMeeting = async (displayName: string, meetingLinkName: string = urlMeetingLinkName) => {
+        isExpiringRef.current = false;
+        meetingLinkNameRef.current = meetingLinkName;
+        handleWebRtcUnsupported();
+
+        if (joinBlockedRef.current) {
+            return;
+        }
+
+        await runJoinAttempt(false, () => attemptJoinMeeting(displayName, meetingLinkName));
     };
 
     return {

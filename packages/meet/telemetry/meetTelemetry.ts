@@ -58,6 +58,8 @@ const measurementGroups = {
     },
 } satisfies Record<string, MeasurementGroupConfig>;
 
+const EVENTS_SENT_AT_ONCE: ReadonlySet<MeetEvent> = new Set([TelemetryMeetActionsEvents.meeting_left]);
+
 interface MeetTelemetryContext {
     api: Api;
     getState: () => MeetState;
@@ -167,6 +169,7 @@ const send = (
         },
         values: roundValues(values),
         delay: false,
+        flushImmediately: EVENTS_SENT_AT_ONCE.has(event),
     });
 };
 

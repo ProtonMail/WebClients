@@ -22,6 +22,9 @@ import {
 import { refreshMeetingInfoThunk } from '@proton/meet/store/slices/meetingInfoModel';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
+import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
+import type { RejoinFailureReasonDimension, RejoinOutcomeDimension } from '@proton/meet/telemetry/events';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { sanitizeMessage } from '@proton/sanitize/purify';
@@ -32,6 +35,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
 import type { InitializeDevices } from '../../types';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import type { KeyRotationScheduler } from '../../utils/SeamlessKeyRotationScheduler';
@@ -329,6 +333,7 @@ export const useMeetingConnection = ({
         if (isReconnectingRef.current || !meetingLinkNameRef.current) {
             return 'skipped';
         }
+        trackRejoinRun();
 
         const nowMs = Date.now();
         const isOverAutomaticRunLimit =
@@ -369,6 +374,36 @@ export const useMeetingConnection = ({
                         { context: { error } }
                     )
                 );
+        };
+
+        const sendRejoinFinished = (
+            outcome: RejoinOutcomeDimension,
+            attempts: number,
+            failure: { failureReason: RejoinFailureReasonDimension; errorKind: string } = {
+                failureReason: 'n/a',
+                errorKind: 'n/a',
+            }
+        ) => {
+            const durationMs = Date.now() - nowMs;
+            const send = () =>
+                sendMeetActionsEvent(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: RejoinReasonInfo[reason],
+                        isManual: !!manual,
+                        outcome,
+                        ...failure,
+                        connectionPath: CONNECTION_PATH,
+                    },
+                    { attempts, durationMs }
+                );
+            const hasJustReachedTheNetwork =
+                outcome === 'success' || outcome === 'readmission' || outcome === 'meeting_ended';
+            if (hasJustReachedTheNetwork || navigator.onLine) {
+                send();
+            } else {
+                window.addEventListener('online', send, { once: true });
+            }
         };
 
         dispatch(setIsReconnecting(true));
@@ -458,7 +493,7 @@ export const useMeetingConnection = ({
             await leaveRoomAndMeetCore().catch(noop);
             return signal.aborted
                 ? { status: 'cancelled', attempts: 0 }
-                : { status: 'failed', attempts: 0, error: undefined };
+                : { status: 'failed', attempts: 0, error: undefined, reason: 'automatic_limit' };
         };
 
         const outcome = isOverAutomaticRunLimit
@@ -466,17 +501,22 @@ export const useMeetingConnection = ({
             : await runRejoinAttempts(rejoin, signal);
 
         if (outcome.status === 'cancelled') {
+            sendRejoinFinished('cancelled', outcome.attempts);
             return 'cancelled';
         }
 
         if (outcome.status === 'joined') {
             // Without roomJoined() the container shows the prejoin
-            if (!mustAskForReadmission) {
+            if (mustAskForReadmission) {
+                trackConnectionState('awaiting_readmission');
+            } else {
+                trackCallJoined();
                 dispatch(roomJoined());
                 allowHealthCheck();
             }
             dispatch(setIsReconnecting(false));
             endRun();
+            sendRejoinFinished(mustAskForReadmission ? 'readmission' : 'success', outcome.attempts);
         } else {
             const isMeetingGone = classifyMeetingError(outcome.error) === MeetingErrorKind.MeetingGone;
             if (isOverAutomaticRunLimit) {
@@ -498,6 +538,7 @@ export const useMeetingConnection = ({
                     // best effort
                 }
                 if (signal.aborted) {
+                    sendRejoinFinished('cancelled', outcome.attempts);
                     return 'cancelled';
                 }
             }
@@ -508,9 +549,22 @@ export const useMeetingConnection = ({
             endRun();
             if (isMeetingGone) {
                 meetingLinkNameRef.current = '';
+                sendMeetingLeft('meeting_ended');
                 showMeetingEnded();
+                sendRejoinFinished('meeting_ended', outcome.attempts);
             } else {
+                trackConnectionState('connection_lost');
                 dispatch(setReconnectionFailed(true));
+                sendRejoinFinished('failed', outcome.attempts, {
+                    failureReason: outcome.reason,
+                    errorKind:
+                        outcome.error === undefined
+                            ? 'n/a'
+                            : classifyMeetingError(outcome.error, {
+                                  wentOffline: outcome.reason === 'offline',
+                                  signalConnected: false,
+                              }),
+                });
             }
             // Clear stored credentials so the next attempt (manual rejoin) fetches fresh ones
             accessTokenRef.current = null;

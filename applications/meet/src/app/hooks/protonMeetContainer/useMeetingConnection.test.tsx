@@ -26,15 +26,17 @@ import type { DeviceManagementState } from '@proton/meet/store/slices/deviceMana
 import { setPreviousMeeting, setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
+import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
 import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../../wasm/meetCoreStallRecovery';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
-import { OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
+import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
 import {
     type MeetingAccessDetails,
     type UseMeetingConnectionResult,
@@ -49,6 +51,10 @@ vi.mock('@proton/meet/store/hooks', () => ({
     useMeetStore: vi.fn(),
 }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
+vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    sendMeetActionsEvent: vi.fn(),
+}));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
@@ -62,6 +68,8 @@ const useMeetingAuthenticationMock = useMeetingAuthentication as unknown as Mock
 const useHistoryMock = useHistory as unknown as Mock;
 
 const mockGetAccessDetails = vi.fn();
+
+const noFailure = { failureReason: 'n/a', errorKind: 'n/a' };
 
 const reduceDeviceManagement = deviceManagementReducer.deviceManagement;
 const waitingRoomState = (waitingRoom: boolean, canManageWaitingRoom: boolean) => ({
@@ -172,6 +180,10 @@ describe('useMeetingConnection', () => {
         mockRoom.disconnect.mockResolvedValue(undefined);
         mockMeetCoreClient.restart.mockResolvedValue(true);
         mockMeetCoreClient.whenReady.mockResolvedValue(undefined);
+    });
+
+    afterEach(() => {
+        sendMeetingLeft('user');
     });
 
     describe('connectWithMls', () => {
@@ -423,6 +435,7 @@ describe('useMeetingConnection', () => {
             expect(status).toBe('skipped');
             expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
             expect(mockGetAccessDetails).not.toHaveBeenCalled();
+            expect(sendMeetActionsEvent).not.toHaveBeenCalled();
         });
 
         it('no-ops when a reconnection is already in progress', async () => {
@@ -437,6 +450,7 @@ describe('useMeetingConnection', () => {
 
             expect(status).toBe('skipped');
             expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(true));
+            expect(sendMeetActionsEvent).not.toHaveBeenCalled();
         });
 
         it('reconnects successfully and restores the joined state', async () => {
@@ -457,6 +471,43 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
             expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
             expect(result.current.isReconnectingRef.current).toBe(false);
+        });
+
+        it('sends rejoin_finished once with the reason, attempts and duration of an automatic rejoin', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                await result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch);
+            });
+
+            expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                TelemetryMeetActionsEvents.rejoin_finished,
+                {
+                    rejoinReason: 'EpochMismatch',
+                    isManual: false,
+                    outcome: 'success',
+                    ...noFailure,
+                    connectionPath: 'legacy',
+                },
+                { attempts: 1, durationMs: expect.any(Number) }
+            );
+        });
+
+        it('sends rejoin_finished as manual for a rejoin from the Connection lost modal', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                await result.current.performFullReconnection(RejoinReasonInfo.Other, { manual: true });
+            });
+
+            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                TelemetryMeetActionsEvents.rejoin_finished,
+                { rejoinReason: 'Other', isManual: true, outcome: 'success', ...noFailure, connectionPath: 'legacy' },
+                { attempts: 1, durationMs: expect.any(Number) }
+            );
         });
 
         describe('in a meeting with the waiting room on', () => {
@@ -536,6 +587,53 @@ describe('useMeetingConnection', () => {
                     1,
                     RejoinReasonInfo.Other,
                     true
+                );
+            });
+
+            it('sends rejoin_finished as a readmission and starts no call when it sends the participant back to the prejoin', async () => {
+                answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(async () => {
+                    await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+                sendMeetingLeft('user');
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'readmission',
+                        ...noFailure,
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: 1, durationMs: expect.any(Number) }
+                );
+            });
+
+            it('ends the call as awaiting readmission when the participant leaves the prejoin it sent them back to', async () => {
+                answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
+                trackCallJoined();
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(async () => {
+                    await result.current.performFullReconnection(RejoinReasonInfo.Other);
+                });
+                sendMeetingLeft('user');
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.meeting_left,
+                    {
+                        leaveReason: 'user',
+                        hadRejoin: true,
+                        connectionState: 'awaiting_readmission',
+                        connectionPath: 'legacy',
+                    },
+                    { rejoins: 1, durationMs: expect.any(Number) }
                 );
             });
 
@@ -1052,6 +1150,69 @@ describe('useMeetingConnection', () => {
                     RejoinReasonInfo.Other,
                     false
                 );
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'failed',
+                        failureReason: 'retries_exhausted',
+                        errorKind: 'callServiceUnreachable',
+                        connectionPath: 'legacy',
+                    },
+                    { attempts, durationMs: allRetryDelaysMs }
+                );
+            });
+
+            it('sends rejoin_finished as not retryable, with the kind of error, when an attempt fails with an error not worth retrying', async () => {
+                const params = createParams({
+                    handleMlsSetup: vi.fn().mockRejectedValue(
+                        Object.assign(new Error('MLS setup failed: CheckDeviceClock'), {
+                            coreError: MeetCoreErrorEnum.CheckDeviceClock,
+                        })
+                    ),
+                });
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await expect(result.current.performFullReconnection(RejoinReasonInfo.Other)).resolves.toBe('failed');
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'failed',
+                        failureReason: 'not_retryable',
+                        errorKind: 'deviceClock',
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: 1, durationMs: 0 }
+                );
+            });
+
+            it('ends the call with the connection lost when the person leaves after the rejoin gave up', async () => {
+                mockGetAccessDetails.mockRejectedValue(networkError);
+                trackCallJoined();
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                await act(() => vi.advanceTimersByTimeAsync(allRetryDelaysMs));
+                await expect(run).resolves.toBe('failed');
+                sendMeetingLeft('user');
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.meeting_left,
+                    {
+                        leaveReason: 'user',
+                        hadRejoin: true,
+                        connectionState: 'connection_lost',
+                        connectionPath: 'legacy',
+                    },
+                    { rejoins: 1, durationMs: allRetryDelaysMs }
+                );
             });
 
             it('shows the Meeting ended screen, without retrying or the Connection lost modal, when the meeting no longer exists', async () => {
@@ -1196,6 +1357,112 @@ describe('useMeetingConnection', () => {
                 expect(params.reportMeetError).not.toHaveBeenCalled();
                 expect(mockMeetCoreClient.logUserRejoin).not.toHaveBeenCalled();
             });
+
+            it('sends rejoin_finished as cancelled for a rejoin cancelled while waiting to retry', async () => {
+                mockGetAccessDetails.mockRejectedValueOnce(networkError);
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                await act(() => vi.advanceTimersByTimeAsync(1));
+                result.current.cancelReconnection();
+
+                await expect(run).resolves.toBe('cancelled');
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'cancelled',
+                        ...noFailure,
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: 1, durationMs: 1 }
+                );
+            });
+
+            it('sends rejoin_finished only once back online, with the duration the run took', async () => {
+                isOnline = false;
+                mockGetAccessDetails.mockRejectedValue(offlineError);
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                await act(() => vi.advanceTimersByTimeAsync(OFFLINE_GIVE_UP_MS));
+                await expect(run).resolves.toBe('failed');
+                await act(() => vi.advanceTimersByTimeAsync(MINUTE));
+                expect(sendMeetActionsEvent).not.toHaveBeenCalled();
+
+                isOnline = true;
+                window.dispatchEvent(new Event('online'));
+                window.dispatchEvent(new Event('online'));
+
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'failed',
+                        failureReason: 'offline',
+                        errorKind: 'offline',
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: OFFLINE_GIVE_UP_MS / OFFLINE_RECHECK_MS, durationMs: OFFLINE_GIVE_UP_MS }
+                );
+            });
+
+            it('sends rejoin_finished at once for a rejoin that joined while navigator.onLine still reads false', async () => {
+                isOnline = false;
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch);
+                await act(() => vi.advanceTimersByTimeAsync(OFFLINE_RECHECK_MS));
+
+                await expect(run).resolves.toBe('joined');
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'EpochMismatch',
+                        isManual: false,
+                        outcome: 'success',
+                        ...noFailure,
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: 1, durationMs: expect.any(Number) }
+                );
+            });
+
+            it('sends rejoin_finished as meeting_ended at once, even while navigator.onLine reads false, when the meeting no longer exists', async () => {
+                isOnline = false;
+                mockGetAccessDetails.mockRejectedValue({
+                    name: 'StatusCodeError',
+                    status: 422,
+                    data: { Code: 2501, Error: 'Meeting does not exist' },
+                });
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
+                await act(() => vi.advanceTimersByTimeAsync(OFFLINE_GIVE_UP_MS));
+
+                await expect(run).resolves.toBe('failed');
+                expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'Other',
+                        isManual: false,
+                        outcome: 'meeting_ended',
+                        ...noFailure,
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: OFFLINE_GIVE_UP_MS / OFFLINE_RECHECK_MS, durationMs: OFFLINE_GIVE_UP_MS }
+                );
+            });
         });
 
         describe('when the server keeps disconnecting right after each rejoin', () => {
@@ -1234,6 +1501,18 @@ describe('useMeetingConnection', () => {
                     context: { runs: 3, windowMs: 2 * MINUTE },
                 });
                 expect(mockMeetCoreClient.logUserRejoin).toHaveBeenLastCalledWith(expect.any(BigInt), 0, reason, false);
+                expect(sendMeetActionsEvent).toHaveBeenLastCalledWith(
+                    TelemetryMeetActionsEvents.rejoin_finished,
+                    {
+                        rejoinReason: 'LivekitConnectionTimeout',
+                        isManual: false,
+                        outcome: 'failed',
+                        failureReason: 'automatic_limit',
+                        errorKind: 'n/a',
+                        connectionPath: 'legacy',
+                    },
+                    { attempts: 0, durationMs: 0 }
+                );
             });
 
             it('a capped rejoin disconnects the room and leaves meet-core', async () => {
@@ -1325,6 +1604,70 @@ describe('useMeetingConnection', () => {
                 result.current.isReconnectingRef.current = false;
 
                 await rejoinThreeTimesThirtySecondsApart(result);
+            });
+        });
+
+        describe('meeting_left', () => {
+            const expectMeetingLeft = (
+                leaveReason: string,
+                hadRejoin: boolean,
+                connectionState: string,
+                rejoins: number
+            ) =>
+                expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.meeting_left,
+                    { leaveReason, hadRejoin, connectionState, connectionPath: 'legacy' },
+                    { rejoins, durationMs: expect.any(Number) }
+                );
+
+            it('counts each rejoin run of the call, including one still going when the call ends, but not a skipped one', async () => {
+                trackCallJoined();
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+                const run = result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch);
+                await expect(result.current.performFullReconnection(RejoinReasonInfo.Other)).resolves.toBe('skipped');
+                sendMeetingLeft('user');
+                await act(() => run);
+
+                expectMeetingLeft('user', true, 'reconnecting', 2);
+            });
+
+            it('is sent as connected when the person leaves after a rejoin that joined', async () => {
+                trackCallJoined();
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(() => result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch));
+                sendMeetingLeft('user');
+
+                expectMeetingLeft('user', true, 'connected', 1);
+            });
+
+            it('starts the call when a rejoin joins it before any join did, so leaving sends meeting_left', async () => {
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(() => result.current.performFullReconnection(RejoinReasonInfo.EpochMismatch));
+                sendMeetingLeft('user');
+
+                expectMeetingLeft('user', false, 'connected', 0);
+            });
+
+            it('is sent as meeting_ended, reconnecting, when a rejoin finds the meeting gone', async () => {
+                mockGetAccessDetails.mockRejectedValue({
+                    name: 'StatusCodeError',
+                    status: 422,
+                    data: { Code: 2501, Error: 'Meeting does not exist' },
+                });
+                trackCallJoined();
+                const params = createParams();
+                const { result } = renderHook(() => useMeetingConnection(params));
+
+                await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+
+                expectMeetingLeft('meeting_ended', true, 'reconnecting', 1);
             });
         });
     });
@@ -1457,7 +1800,7 @@ describe('useMeetingConnection', () => {
             expect(mockRoom.disconnect).not.toHaveBeenCalled();
         });
 
-        it('a rejoin cancelled during the teardown after a failure does not show the Connection lost modal', async () => {
+        it('a rejoin cancelled during the teardown after a failure does not show the Connection lost modal and sends rejoin_finished as cancelled', async () => {
             const teardownLeave = createDeferred<void>();
             mockMeetCoreClient.leaveMeeting.mockReturnValueOnce(teardownLeave.promise);
             const params = createParams({ getParticipants: vi.fn().mockRejectedValue(new Error('unavailable')) });
@@ -1480,6 +1823,18 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).not.toHaveBeenCalled();
             expect(mockMeetCoreClient.logUserRejoin).not.toHaveBeenCalled();
             expect(mockRoom.disconnect).not.toHaveBeenCalled();
+            expect(sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+            expect(sendMeetActionsEvent).toHaveBeenCalledWith(
+                TelemetryMeetActionsEvents.rejoin_finished,
+                {
+                    rejoinReason: 'Other',
+                    isManual: false,
+                    outcome: 'cancelled',
+                    ...noFailure,
+                    connectionPath: 'legacy',
+                },
+                { attempts: 1, durationMs: expect.any(Number) }
+            );
         });
 
         it('ends the rejoin synchronously, and does nothing again or when no rejoin runs', async () => {

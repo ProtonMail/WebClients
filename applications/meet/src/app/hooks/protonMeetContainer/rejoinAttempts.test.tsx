@@ -88,8 +88,26 @@ describe('runRejoinAttempts', () => {
             status: 'failed',
             attempts: REJOIN_RETRY_DELAYS_MS.length + 1,
             error: lastError,
+            reason: 'retries_exhausted',
         });
         expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it('fails as not retryable when the last attempt the retries allow fails with an error not worth retrying', async () => {
+        const lastError = Object.assign(new Error('Unprocessable'), { status: 422 });
+        const attempt = vi.fn();
+        REJOIN_RETRY_DELAYS_MS.forEach(() => attempt.mockRejectedValueOnce(networkError));
+        attempt.mockRejectedValueOnce(lastError);
+        const { outcome } = startRun(attempt);
+
+        await vi.advanceTimersByTimeAsync(allRetryDelaysMs);
+
+        await expect(outcome).resolves.toEqual({
+            status: 'failed',
+            attempts: REJOIN_RETRY_DELAYS_MS.length + 1,
+            error: lastError,
+            reason: 'not_retryable',
+        });
     });
 
     it.each([
@@ -131,7 +149,12 @@ describe('runRejoinAttempts', () => {
     ])('fails at once on $name', async ({ error }) => {
         const attempt = vi.fn().mockRejectedValue(error);
 
-        await expect(startRun(attempt).outcome).resolves.toEqual({ status: 'failed', attempts: 1, error });
+        await expect(startRun(attempt).outcome).resolves.toEqual({
+            status: 'failed',
+            attempts: 1,
+            error,
+            reason: 'not_retryable',
+        });
         expect(vi.getTimerCount()).toBe(0);
     });
 
@@ -199,6 +222,7 @@ describe('runRejoinAttempts', () => {
             status: 'failed',
             attempts: OFFLINE_GIVE_UP_MS / OFFLINE_RECHECK_MS,
             error: offlineError,
+            reason: 'offline',
         });
         expect(vi.getTimerCount()).toBe(0);
     });
@@ -217,7 +241,12 @@ describe('runRejoinAttempts', () => {
 
         await vi.advanceTimersByTimeAsync(1);
         expect(isSettled()).toBe(true);
-        await expect(outcome).resolves.toEqual({ status: 'failed', attempts: 5, error: connectTimeout });
+        await expect(outcome).resolves.toEqual({
+            status: 'failed',
+            attempts: 5,
+            error: connectTimeout,
+            reason: 'offline',
+        });
         expect(vi.getTimerCount()).toBe(0);
     });
 

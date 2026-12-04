@@ -74,6 +74,7 @@ import { useStableCallback } from '../../hooks/useStableCallback';
 import { useWakeLock } from '../../hooks/useWakeLock';
 import { TrackedLoaderPage } from '../../telemetry/TrackedLoaderPage';
 import { markPrejoinLoaderUnmount } from '../../telemetry/loadPerformance';
+import { sendMeetingLeft } from '../../telemetry/meetingLeft';
 import { useJoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
 import type { JoinLocationState } from '../../types';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
@@ -331,6 +332,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     };
 
     const handleLeave = () => {
+        sendMeetingLeft('user');
         cleanupMeeting();
         clearLoaderState();
         clearSentryReportErrorCounts();
@@ -348,6 +350,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const handleEndMeeting = async () => {
         await endMeetingForAll();
+        sendMeetingLeft('meeting_ended');
         cleanupMeeting({ meetingEnded: true });
     };
 
@@ -360,6 +363,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                 () => false
             );
             if (isExpiringRef.current) {
+                sendMeetingLeft('meeting_ended');
                 cleanupMeeting({ meetingEnded });
                 history.push('/dashboard');
             }
@@ -368,6 +372,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
             dispatch(
                 setMeetingEndedReason({ reason: MeetingEndedReasons.TimeLimitExceeded, isLocalParticipantHost: false })
             );
+            sendMeetingLeft('meeting_ended');
             handleLeave();
             setMeetingEndedModal();
         }
@@ -535,6 +540,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
                             action: 'leave',
                             outcome: 'success',
                         });
+                        sendMeetingLeft('user');
                         dispatch(setReconnectionFailed(false));
                         cleanupMeeting();
                     }}

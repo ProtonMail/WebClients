@@ -1,6 +1,7 @@
 import { MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
 import { ConnectionError, ConnectionErrorReason } from 'livekit-client';
 
+import type { RejoinFailureReasonDimension } from '@proton/meet/telemetry/events';
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 
@@ -15,9 +16,11 @@ export const OFFLINE_RECHECK_MS = 15 * SECOND;
 
 export const OFFLINE_GIVE_UP_MS = 2.5 * MINUTE;
 
+type RejoinFailureReason = Exclude<RejoinFailureReasonDimension, 'n/a'>;
+
 export type RejoinOutcome =
     | { status: 'joined'; attempts: number }
-    | { status: 'failed'; attempts: number; error: unknown }
+    | { status: 'failed'; attempts: number; error: unknown; reason: RejoinFailureReason }
     | { status: 'cancelled'; attempts: number };
 
 const RETRYABLE_MEET_CORE_ERRORS: ReadonlySet<MeetCoreErrorEnum> = new Set([
@@ -79,7 +82,7 @@ export const runRejoinAttempts = async (attempt: () => Promise<void>, signal: Ab
     for (;;) {
         if (!navigator.onLine) {
             if (offlineMs >= OFFLINE_GIVE_UP_MS) {
-                return { status: 'failed', attempts, error: lastError };
+                return { status: 'failed', attempts, error: lastError, reason: 'offline' };
             }
             const waitStartedAtMs = Date.now();
             await waitForOnlineOrDelay(Math.min(OFFLINE_RECHECK_MS, OFFLINE_GIVE_UP_MS - offlineMs), signal);
@@ -108,8 +111,11 @@ export const runRejoinAttempts = async (attempt: () => Promise<void>, signal: Ab
         if (!navigator.onLine) {
             continue;
         }
-        if (onlineFailures === REJOIN_RETRY_DELAYS_MS.length || !isRetryableRejoinError(lastError)) {
-            return { status: 'failed', attempts, error: lastError };
+        if (!isRetryableRejoinError(lastError)) {
+            return { status: 'failed', attempts, error: lastError, reason: 'not_retryable' };
+        }
+        if (onlineFailures === REJOIN_RETRY_DELAYS_MS.length) {
+            return { status: 'failed', attempts, error: lastError, reason: 'retries_exhausted' };
         }
         await waitForOnlineOrDelay(withJitter(REJOIN_RETRY_DELAYS_MS[onlineFailures]), signal);
         onlineFailures += 1;
