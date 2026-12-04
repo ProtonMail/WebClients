@@ -1,7 +1,5 @@
 .dropdown.more-menu-popup,
 .dropdown.more-menu-layout-submenu {
-	// `!important` to beat `.dropdown { box-shadow: none !important; }` in PageHeader.scss.
-	box-shadow: var(--shadow-sm) !important;
 	backdrop-filter: blur(2rem);
 }
 
