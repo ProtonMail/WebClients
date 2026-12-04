@@ -49,6 +49,7 @@ export const VaultNew: FC<Props> = ({ onSuccess, ...modalProps }) => {
             icon: VaultIcon.ICON1,
         },
         validateOnChange: true,
+        validateOnMount: true,
         validate: validateVaultValues,
         onSubmit: ({ name, description, color, icon }) => {
             createVault.dispatch({
