@@ -3,9 +3,12 @@ import { useEffect, useState } from 'react';
 
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage';
 import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { sendExternalSSOResult } from '@proton/shared/lib/authentication/ssoExternalLogin';
+import { SSO_PATHS } from '@proton/shared/lib/constants';
 import { wait } from '@proton/shared/lib/helpers/promise';
 
 import { consumeSSOPersistent } from '../sign-in/ssoPersistedState';
+import ExternalSSOReauthUndelivered from './ExternalSSOReauthUndelivered';
 
 /** How the identity provider sent the user back: SP- or IdP-initiated, or the redirect from another app. */
 export enum ExternalSSOFlow {
@@ -22,6 +25,7 @@ interface Props {
 
 const ExternalSSOConsumer = ({ children, onLogin, onOAuthLogin }: Props) => {
     const [error, setError] = useState<{ message?: string } | null>(null);
+    const [reauthUndelivered, setReauthUndelivered] = useState(false);
 
     useEffect(() => {
         const run = async () => {
@@ -56,6 +60,17 @@ const ExternalSSOConsumer = ({ children, onLogin, onOAuthLogin }: Props) => {
                 flow = ExternalSSOFlow.Sp;
                 window.opener.postMessage({ action: 'sso', payload: { token, uid } }, window.location.origin);
                 await wait(5000);
+            } else if (uid && token) {
+                if (await sendExternalSSOResult({ uid, token })) {
+                    // The opener was cut off (Cross-Origin-Opener-Policy on the provider) but got the result
+                    window.close();
+                    return;
+                }
+                // A re-auth token is for the request of the tab that asked, signing in with it here can only fail
+                if (window.location.pathname.endsWith(SSO_PATHS.EXTERNAL_SSO_REAUTH)) {
+                    setReauthUndelivered(true);
+                    return;
+                }
             }
             // Signing in from this tab: "Keep me signed in" as the opener saved it for the provider tab, if it did
             const persistent = consumeSSOPersistent();
@@ -71,6 +86,10 @@ const ExternalSSOConsumer = ({ children, onLogin, onOAuthLogin }: Props) => {
 
     if (error) {
         return <StandardLoadErrorPage errorMessage={error.message} />;
+    }
+
+    if (reauthUndelivered) {
+        return <ExternalSSOReauthUndelivered />;
     }
 
     return children;
