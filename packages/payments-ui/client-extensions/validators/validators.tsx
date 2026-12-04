@@ -84,6 +84,7 @@ export const useChargebeeCardVerifyPayment = (
                         selectedPlanIDs: checkResult.requestData.Plans,
                         selectedCurrency: checkResult.Currency,
                         selectedCoupon: checkResult.Coupon?.Code,
+                        selectedOffer: checkResult.OfferName,
                         build: APP_NAME,
                         product,
                         context: telemetryContext,

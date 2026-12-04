@@ -202,6 +202,8 @@ export type PaymentTelemetryPayload = {
     selectedCycle: Cycle;
     /** Applied coupon code */
     selectedCoupon: string | null | undefined;
+    /** Private offer name the check applied */
+    selectedOffer?: string | null;
     /** Application build name (e.g., 'proton-account') */
     build: APP_NAMES;
     /** Product context within the app */
@@ -239,6 +241,7 @@ export function reportPayment({
     userCurrency,
     subscription,
     selectedCoupon,
+    selectedOffer,
     paymentMethodType,
     paymentMethodValue,
     selectedPlanIDs,
@@ -249,6 +252,7 @@ export function reportPayment({
     const eventName = PAYMENT_CONTEXT_MAPPING[context] ?? 'unknown_context_payment';
     telemetry.sendCustomEvent(eventName, {
         selectedCoupon: selectedCoupon ? selectedCoupon : null,
+        selectedOffer: selectedOffer ? selectedOffer : null,
         method,
         methodVariant,
         ...formatPaymentTelemetryPayload(userCurrency, subscription, selectedPlanIDs),
@@ -321,6 +325,7 @@ export function reportBillingCountryChange({ context, ...rest }: ChangeBillingCo
  * - `addon_changed` - User added/removed addon
  * - `cycle_changed` - User changed billing cycle
  * - `coupon_changed` - User applied/removed coupon
+ * - `offer_applied` - A private offer was applied
  * - `payment_method_changed` - User selected different payment method
  */
 export type EstimationChangeAction =
@@ -329,6 +334,7 @@ export type EstimationChangeAction =
     | 'addon_changed'
     | 'cycle_changed'
     | 'coupon_changed'
+    | 'offer_applied'
     | 'payment_method_changed';
 
 /**
@@ -349,6 +355,8 @@ export type EstimationChangePayload = {
     selectedCycle: Cycle;
     /** Coupon after change */
     selectedCoupon: string | null | undefined;
+    /** Private offer after change, as requested, next to the coupon */
+    selectedOffer?: string | null;
     /** Internal payment method type */
     paymentMethodType: PlainPaymentMethodType | undefined;
     /** Full payment method value */
@@ -397,6 +405,7 @@ export function reportSubscriptionEstimationChange({
     subscription,
     userCurrency,
     selectedCoupon,
+    selectedOffer,
     paymentMethodType,
     paymentMethodValue,
     selectedPlanIDs,
@@ -409,6 +418,7 @@ export function reportSubscriptionEstimationChange({
         method,
         methodVariant,
         selectedCoupon: selectedCoupon ? selectedCoupon : null,
+        selectedOffer: selectedOffer ? selectedOffer : null,
         ...formatPaymentTelemetryPayload(userCurrency, subscription, selectedPlanIDs),
         ...rest,
     };
@@ -437,6 +447,8 @@ type PaymentInitTelemetryPayload = {
     selectedCycle: Cycle;
     /** Pre-applied coupon */
     selectedCoupon: string | null | undefined;
+    /** Private offer the checkout opened with */
+    selectedOffer?: string | null;
     /** Current checkout step (for multi-step flows) */
     selectedStep: SubscriptionModificationStepTelemetry | null;
     /** Application build name */
@@ -479,6 +491,7 @@ export function reportInitialization({
     userCurrency,
     subscription,
     selectedPlanIDs,
+    selectedOffer,
     initialBillingAddress,
     context,
     ...rest
@@ -487,6 +500,7 @@ export function reportInitialization({
     telemetry.sendCustomEvent(eventName, {
         ...formatPaymentTelemetryPayload(userCurrency, subscription, selectedPlanIDs),
         ...getInitialBillingAddressProperties(initialBillingAddress),
+        selectedOffer: selectedOffer ? selectedOffer : null,
         ...rest,
     });
 }

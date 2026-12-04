@@ -57,6 +57,7 @@ const PaymentWrapper = ({ methods, isAuthenticated: isAuthenticatedProp, onMetho
                         selectedCurrency: rest.checkResult.Currency,
                         selectedCycle: rest.checkResult.Cycle,
                         selectedCoupon: rest.checkResult.Coupon?.Code,
+                        selectedOffer: rest.checkResult.OfferName,
                         paymentMethodValue: newAvailablePaymentMethod.value,
                         paymentMethodType: newAvailablePaymentMethod.type,
                         context: rest.telemetryContext,

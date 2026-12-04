@@ -238,6 +238,25 @@ describe('PayButton', () => {
             expect(mockReportPayment).toHaveBeenCalled();
             expect(onClick).toHaveBeenCalledWith({ type: 'card', source: 'real-button' });
         });
+
+        it('reports the offer and the coupon the check applied, not the ones requested', () => {
+            const paymentFacade = createPaymentFacade({
+                checkResult: {
+                    Cycle: 12,
+                    requestData: { Plans: {}, Currency: 'USD', Cycle: 12, Offer: 'SPRING', Codes: ['COUPON'] },
+                    OfferName: null,
+                    Coupon: { Code: 'COUPON' },
+                    AmountDue: 1000,
+                },
+            });
+            renderPayButton({ paymentFacade });
+
+            fireEvent.click(screen.getByRole('button', { name: 'Pay now' }));
+
+            expect(mockReportPayment).toHaveBeenCalledWith(
+                expect.objectContaining({ selectedOffer: null, selectedCoupon: 'COUPON' })
+            );
+        });
     });
 
     describe('payment method branches', () => {

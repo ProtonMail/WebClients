@@ -116,6 +116,7 @@ exports[`event payloads sent to Proton Analytics > estimation_change 1`] = `
     "selectedCoupon": "SELECTED_COUPON",
     "selectedCurrency": "EUR",
     "selectedCycle": 24,
+    "selectedOffer": null,
     "selectedPlanIDs": {
       "1member-bundlepro2024": 5,
       "bundlepro2024": 1,
@@ -179,6 +180,7 @@ exports[`event payloads sent to Proton Analytics > init 1`] = `
     "selectedCoupon": "SELECTED_COUPON",
     "selectedCurrency": "EUR",
     "selectedCycle": 24,
+    "selectedOffer": null,
     "selectedPlanIDs": {
       "1member-bundlepro2024": 5,
       "bundlepro2024": 1,
@@ -230,6 +232,7 @@ exports[`event payloads sent to Proton Analytics > payment 1`] = `
     "selectedCoupon": "SELECTED_COUPON",
     "selectedCurrency": "EUR",
     "selectedCycle": 24,
+    "selectedOffer": null,
     "selectedPlanIDs": {
       "1member-bundlepro2024": 5,
       "bundlepro2024": 1,
@@ -260,6 +263,7 @@ exports[`event payloads sent to Proton Analytics > payment, with the Apple Pay f
     "selectedCoupon": "SELECTED_COUPON",
     "selectedCurrency": "EUR",
     "selectedCycle": 24,
+    "selectedOffer": null,
     "selectedPlanIDs": {
       "1member-bundlepro2024": 5,
       "bundlepro2024": 1,
@@ -293,6 +297,7 @@ exports[`event payloads sent to Proton Analytics > payment, with the extra prope
     "selectedCoupon": "SELECTED_COUPON",
     "selectedCurrency": "EUR",
     "selectedCycle": 24,
+    "selectedOffer": null,
     "selectedPlanIDs": {
       "1member-bundlepro2024": 5,
       "bundlepro2024": 1,

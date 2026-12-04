@@ -375,6 +375,7 @@ const Step1 = ({
             selectedCurrency: options.currency,
             selectedCycle: options.cycle,
             selectedCoupon: options.checkResult.Coupon?.Code,
+            selectedOffer: options.checkResult.OfferName,
             paymentMethodType: selectedMethodRef.current?.type,
             paymentMethodValue: selectedMethodRef.current?.value,
             build: APP_NAME,

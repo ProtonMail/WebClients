@@ -105,6 +105,7 @@ export const PayButton = ({
                 selectedPlanIDs: paymentFacade.checkResult.requestData.Plans,
                 selectedCurrency: paymentFacade.currency,
                 selectedCoupon: paymentFacade.checkResult.Coupon?.Code,
+                selectedOffer: paymentFacade.checkResult.OfferName,
                 build: APP_NAME,
                 product,
                 context: telemetryContext,

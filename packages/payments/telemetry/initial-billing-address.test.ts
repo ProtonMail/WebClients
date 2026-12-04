@@ -155,6 +155,7 @@ describe('reportInitialization', () => {
             'selectedCoupon',
             'selectedCurrency',
             'selectedCycle',
+            'selectedOffer',
             'selectedPlanIDs',
             'selectedPlanName',
             'selectedStep',

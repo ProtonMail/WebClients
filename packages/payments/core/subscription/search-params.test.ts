@@ -238,10 +238,9 @@ describe('offer search param', () => {
         });
     });
 
-    it('round-trips the offer name and drops the coupon when building', () => {
+    it('round-trips the offer name next to the coupon when building', () => {
         const search = getSubscriptionSearchParamsString({ plan: PLANS.MAIL, offer: 'SUMMITDEAL', coupon: 'X' });
 
-        expect(new URLSearchParams(search).get('coupon')).toBeNull();
-        expect(extractSubscriptionSearchParams(search)).toMatchObject({ offer: 'SUMMITDEAL' });
+        expect(extractSubscriptionSearchParams(search)).toMatchObject({ offer: 'SUMMITDEAL', coupon: 'X' });
     });
 });

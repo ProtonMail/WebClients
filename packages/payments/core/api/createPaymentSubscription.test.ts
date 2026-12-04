@@ -2,6 +2,7 @@ import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import { capturePaymentMessage } from '../../sentry/capture';
+import { checkoutTelemetry } from '../../telemetry/telemetry';
 import { PLANS } from '../constants';
 import type { Cycle, PlanIDs } from '../interface';
 import type { SubscribeData } from './createPaymentSubscription';
@@ -96,6 +97,28 @@ describe('createPaymentSubscription', () => {
 
         expect(response?.GuardResult).toEqual([{ Code: 801005005, Message: 'refusal' }]);
         expect(response).not.toHaveProperty('GuardResultCode');
+    });
+
+    it('should report the offer of the subscription in the payment telemetry', async () => {
+        const api = vi.fn().mockResolvedValue({ Subscription: {} });
+
+        await createPaymentSubscription(
+            api as unknown as Api,
+            { ...buildData({ [PLANS.BUNDLE]: 1 }), Offer: 'OFFER_NAME' },
+            {
+                build: 'proton-account' as APP_NAMES,
+                telemetryContext: undefined,
+                userCurrency: 'USD',
+                subscription: undefined,
+                product: 'generic',
+                paymentMethodType: undefined,
+                paymentMethodValue: undefined,
+            } as any
+        );
+
+        expect(vi.mocked(checkoutTelemetry.reportPayment)).toHaveBeenCalledWith(
+            expect.objectContaining({ selectedOffer: 'OFFER_NAME', selectedCoupon: null })
+        );
     });
 
     it('should pass the provisioning token through to the backend', async () => {

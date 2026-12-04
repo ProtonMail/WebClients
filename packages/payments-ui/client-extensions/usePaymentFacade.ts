@@ -165,6 +165,7 @@ export const usePaymentFacade = ({
                 selectedPlanIDs: checkResult.requestData.Plans,
                 selectedCycle: checkResult.Cycle,
                 selectedCoupon: checkResult.Coupon?.Code,
+                selectedOffer: checkResult.OfferName,
                 build: APP_NAME,
                 product,
                 context: telemetryContext,

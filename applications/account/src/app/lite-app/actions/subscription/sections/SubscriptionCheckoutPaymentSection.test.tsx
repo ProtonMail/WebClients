@@ -5,6 +5,7 @@ import { CYCLE, PLANS } from '@proton/payments/core/constants';
 import { GUARD_ERROR_CODES, type GuardError } from '@proton/payments/core/subscription/guard';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import {
     buildLumoSubscription,
     buildMultiSubscriptionContext,
@@ -39,7 +40,14 @@ vi.mock('./payment-section/PaymentMethodForm', () => ({
     __esModule: true,
     default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
-vi.mock('./payment-section/PaymentMethodSelector', () => ({ __esModule: true, default: () => null }));
+vi.mock('./payment-section/PaymentMethodSelector', () => ({
+    __esModule: true,
+    default: ({ onPaymentMethodChange }: { onPaymentMethodChange: (method: string) => void }) => (
+        <button type="button" onClick={() => onPaymentMethodChange('card')}>
+            Select card
+        </button>
+    ),
+}));
 
 const paymentFacade = {
     amount: 1200,
@@ -81,6 +89,31 @@ const section = () => (
         renderVisionaryDowngradeWarningText={false}
     />
 );
+
+describe('SubscriptionCheckoutPaymentSection payment method telemetry', () => {
+    it('reports the offer the check applied, not the one requested, when the payment method changes', () => {
+        mockPayments();
+        const value = usePayments();
+        vi.mocked(usePayments).mockReturnValue({
+            ...value,
+            checkResult: {
+                ...value.checkResult,
+                OfferName: null,
+                Coupon: { Code: 'COUPON' },
+                requestData: { Offer: 'SPRING', Codes: ['COUPON'] },
+            },
+        } as unknown as PaymentsValue);
+        paymentFacade.methods.selectMethod.mockReturnValue({ type: 'card', value: 'card' });
+        const report = vi.spyOn(checkoutTelemetry, 'reportSubscriptionEstimationChange').mockImplementation(() => {});
+
+        render(section());
+        fireEvent.click(screen.getByRole('button', { name: 'Select card' }));
+
+        expect(report).toHaveBeenCalledWith(
+            expect.objectContaining({ action: 'payment_method_changed', selectedOffer: null, selectedCoupon: 'COUPON' })
+        );
+    });
+});
 
 describe('SubscriptionCheckoutPaymentSection guards', () => {
     it('shows the guard reason right before the confirm button and disables it', () => {
