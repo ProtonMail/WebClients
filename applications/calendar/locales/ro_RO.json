@@ -6793,6 +6793,9 @@
       ],
       "View request": [
         "Vizualizare solicitare"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -8714,6 +8717,9 @@
         "Dispozitive: ${ n }",
         "Dispozitive: ${ n }",
         "Dispozitive: ${ n }"
+      ],
+      "Unlimited items": [
+        "Articole nelimitate"
       ]
     },
     "new_plans: feature highlight": {
@@ -9997,6 +10003,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "A apărut o problemă. Verificarea Google Pay a eșuat."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ceva nu a mers bine. Verificarea lui ${ IDEAL_WERO_BRAND_NAME } a eșuat."
       ]
     },
     "Payments.iDEAL": {
@@ -11208,6 +11217,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Abonamentul a fost achiziționat din aplicația iOS. Pentru a face modificări la acesta sau a actualiza detaliile de plată, va trebui să o faceți din App Store de la Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Pentru Apple App Store: conectați-vă la contul Apple App Store, apoi selectați ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Pentru Google Play: conectați-vă la contul din Magazin Play, apoi apăsați pe ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestionați-vă abonamentele pe Magazin Play și Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonamentele au fost achiziționate folosind aplicațiile Android și iOS. Așadar, pentru a modifica abonamentele sau a actualiza detaliile de plată, va trebui să accesați magazinul pe care l-ați folosit pentru fiecare abonament."
       ]
     },
     "subscription downgrading info": {
@@ -13506,6 +13527,16 @@
       ],
       "More usage": [
         "Mai multă utilizare"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acces la API, cu ${ credits } credit pe lună",
+        "Acces la API, cu ${ credits } credite pe lună",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acces la API, cu ${ credits } credit pe lună per utilizator",
+        "Acces la API, cu ${ credits } credite pe lună per utilizator",
+        "Acces la API, cu ${ credits } de credite pe lună per utilizator"
       ]
     },
     "lumo_2026: Info": {

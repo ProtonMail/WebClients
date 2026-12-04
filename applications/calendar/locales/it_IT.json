@@ -6698,6 +6698,9 @@
       ],
       "View request": [
         "Visualizza richiesta"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -7779,6 +7782,14 @@
       ],
       "More usage": [
         "Ulteriori utilizzi"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accesso all'API, con ${ credits } credito al mese",
+        "Accesso all'API, con ${ credits } crediti al mese"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accesso all'API, con ${ credits } credito al mese per utente",
+        "Accesso all'API, con ${ credits } crediti al mese per utente"
       ]
     },
     "lumo_2026: Info": {
@@ -9887,6 +9898,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Qualcosa è andato storto. La verifica di Google Pay non è riuscita."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Si è verificato un errore. Verifica di ${ IDEAL_WERO_BRAND_NAME } non riuscita."
       ]
     },
     "Payments.iDEAL": {
@@ -11068,6 +11082,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Il piano è stato acquistato dall'app per iOS. Per modificare il piano o aggiornare le informazioni di pagamento devi farlo attraverso l'Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Per l'App Store di Apple: accedi al tuo account App Store di Apple, quindi seleziona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Per Google Play: accedi al tuo account Play Store, quindi premi ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestisci i tuoi abbonamenti su Google Play e sull'App Store di Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "I tuoi piani sono stati acquistati tramite le app per Android e iOS. Pertanto, per modificare i tuoi piani o aggiornare i dati di pagamento, dovrai accedere allo store che hai utilizzato per ciascun piano."
       ]
     },
     "subscription downgrading info": {

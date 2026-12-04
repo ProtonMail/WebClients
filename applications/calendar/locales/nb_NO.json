@@ -8564,6 +8564,9 @@
       "${ n } device": [
         "${ n } enhet",
         "${ n } enheter"
+      ],
+      "Unlimited items": [
+        "Ubegrenset antall elementer"
       ]
     },
     "new_plans: feature highlight": {
@@ -9807,6 +9810,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Noe gikk galt. Google Pay-verifiseringen mislyktes."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Noe gikk galt. Verifiseringen med ${ IDEAL_WERO_BRAND_NAME } mislyktes."
       ]
     },
     "Payments.iDEAL": {

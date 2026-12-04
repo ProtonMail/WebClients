@@ -1054,6 +1054,12 @@
       ],
       "Yes, it was me": [
         "はい、自分です"
+      ],
+      "Add payment method": [
+        "お支払い方法を追加"
+      ],
+      "Cancel trial": [
+        "試用をキャンセル"
       ]
     },
     "action": {
@@ -6570,6 +6576,9 @@
       ],
       "View request": [
         "リクエストを表示"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "お問い合わせ内容に応じて、AIアシスタントが追加情報の確認や解決策の提案を行ってから、担当者におつなぎすることがあります。${ learnMoreLink }"
       ]
     },
     "info": {
@@ -8401,6 +8410,9 @@
       ],
       "${ n } device": [
         "${ n } 台のデバイス"
+      ],
+      "Unlimited items": [
+        "無限のアイテム"
       ]
     },
     "new_plans: feature highlight": {
@@ -9188,6 +9200,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "あなたのフル ${ planTitle } サブスクリプションは ${ boldEndDate } に開始します。"
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**試用後に気が変わりましたか？**初回のお支払いから30日以内にキャンセルしていただくと、使用しなかった期間分の料金が返金されます。"
       ]
     },
     "Option": {
@@ -9596,6 +9611,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "何か問題が発生しました。Google Payの認証に失敗しました。"
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "${ IDEAL_WERO_BRAND_NAME }の確認中に問題が発生しました。"
       ]
     },
     "Payments.iDEAL": {
@@ -10747,6 +10765,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "お客様のプランはiOSアプリを使用して購入されました。そのため、プランの変更やお支払いの詳細を更新するには、Apple App Storeにアクセスする必要があります。"
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Storeの場合: Apple App Storeのアカウントにサインインしてから、${ subscriptions }を選択してください。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Playの場合: Play Storeのアカウントにサインインしてから、${ subscriptions }を押してください。"
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google PlayとApple App Storeでサブスクリプションを管理"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "プランはAndroidアプリとiOSアプリで購入されています。そのため、プランの変更や支払い情報の更新を行うには、それぞれのプランの購入に使用したストアにアクセスする必要があります。"
       ]
     },
     "subscription downgrading info": {
@@ -12331,6 +12361,27 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGPキー バージョン6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、データ回復オプションを追加しましょう。"
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "パスワードを忘れたときリセットできるよう、回復用メールアドレスまたは回復用電話番号を設定しましょう。"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "パスワードを忘れた場合にデータを復元できるよう、回復フレーズを生成しておきましょう。"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "アカウントをデータの喪失から守るため、回復フレーズを生成しましょう。"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "データの一部にアクセスできません。回復オプションを使用して復元しましょう。"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "回復ファイルの期限が切れました。万が一の場合データを回復できるよう、新しいファイルをダウンロードしましょう。"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "回復フレーズの期限が切れました。万が一の場合データを回復できるよう、新しいフレーズを設定しましょう。"
       ]
     },
     "tooltip": {
@@ -12863,6 +12914,14 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Torブラウザのこのバージョンはサポートされていません。最新の${ stableRelease }へアップグレードしてください。"
+      ]
+    },
+    "lumo_2026: feature": {
+      "API access, with ${ credits } credit a month": [
+        "APIアクセス、月${ credits }クレジット"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API アクセス、1ユーザーあたり月${ credits }クレジット"
       ]
     }
   }
