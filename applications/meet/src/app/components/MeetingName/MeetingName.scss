@@ -53,12 +53,22 @@ im.$media-expressions: $media-expressions;
 	}
 
 	.create-account-button {
-		background: linear-gradient(72.02deg, #ffb477 6.88%, #ff8cfc 50.55%, #afafff 105.07%);
+		background: linear-gradient(
+			72.02deg,
+			var(--gradient-upgrade-start) 6.88%,
+			var(--gradient-upgrade-middle) 50.55%,
+			var(--gradient-upgrade-end) 105.07%
+		);
 		font-weight: 500;
 
 		&:hover,
 		&:focus {
-			background: linear-gradient(72.02deg, #ffb477 6.88%, #ff8cfc 50.55%, #afafff 105.07%);
+			background: linear-gradient(
+				72.02deg,
+				var(--gradient-upgrade-start) 6.88%,
+				var(--gradient-upgrade-middle) 50.55%,
+				var(--gradient-upgrade-end) 105.07%
+			);
 			color: var(--text-invert);
 		}
 	}
@@ -68,7 +78,7 @@ im.$media-expressions: $media-expressions;
 
 		&:hover,
 		&:focus {
-			background: rgb(255 255 255 / 0.1);
+			background: var(--interaction-default-hover);
 		}
 	}
 }
