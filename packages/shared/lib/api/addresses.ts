@@ -29,12 +29,21 @@ interface CreateAddressArgs {
     Domain: string;
     DisplayName?: string;
     Signature?: string;
+    /** For another SSO member without SCIM, changes their SSO email (login name, NameID and address) instead */
+    UpdateSsoLogin?: boolean;
 }
 
-export const createAddress = ({ MemberID, Local, Domain, DisplayName, Signature }: CreateAddressArgs) => ({
+export const createAddress = ({
+    MemberID,
+    Local,
+    Domain,
+    DisplayName,
+    Signature,
+    UpdateSsoLogin,
+}: CreateAddressArgs) => ({
     url: 'core/v4/addresses',
     method: 'post',
-    data: { MemberID, Local, Domain, DisplayName, Signature },
+    data: { MemberID, Local, Domain, DisplayName, Signature, UpdateSsoLogin },
 });
 
 export const updateAddressesOrder = (AddressIDs: string[]) => ({

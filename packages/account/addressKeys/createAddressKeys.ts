@@ -164,6 +164,11 @@ export const createAddressKeysThunk = ({
         ) => {
             const member = addressKeyCreationPayload.payload.member;
 
+            // An SSO member without keys the organization can read gets them when setting up their own keys
+            if (!getCanGenerateMemberKeys(member)) {
+                return dispatch(getMemberAddresses({ member, cache: CacheType.None, retry: true }));
+            }
+
             const [user, organizationKey, memberAddresses, addresses, userKeys] = await Promise.all([
                 dispatch(userThunk()),
                 dispatch(organizationKeyThunk()),

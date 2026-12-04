@@ -108,3 +108,52 @@ describe('getMemberPermissions', () => {
         expect(canAddAddress).toBeFalsy();
     });
 });
+
+describe('getMemberPermissions canChangeSSOEmail', () => {
+    const getCanChangeSSOEmail = ({
+        sso,
+        scim,
+        canUpdate,
+        self = false,
+    }: {
+        sso: boolean;
+        scim: boolean;
+        canUpdate: boolean;
+        self?: boolean;
+    }) =>
+        getMemberPermissions({
+            permissions: { 'account.user.update': canUpdate } as OrgPermissions,
+            appName: APPS.PROTONACCOUNT,
+            user: { isSelf: true } as UserModel,
+            member: { SSO: sso ? 1 : 0, Self: self ? 1 : 0 } as Member,
+            addresses: [],
+            organization: { IsScimEnabled: scim } as Organization,
+            organizationKeyInfo: { state: OrganizationKeyState.Active } as OrganizationKeyInfo,
+            disableMemberSignIn: false,
+            impersonationDisabled: false,
+            backupPasswordDisabled: false,
+            ssoDomainsSet: new Set(),
+            isOwner: true,
+            allowAdditionalAddresses: true,
+        }).canChangeSSOEmail;
+
+    it('allows changing the email of an SSO member', () => {
+        expect(getCanChangeSSOEmail({ sso: true, scim: false, canUpdate: true })).toBe(true);
+    });
+
+    it('hides the action for a member who is not SSO', () => {
+        expect(getCanChangeSSOEmail({ sso: false, scim: false, canUpdate: true })).toBe(false);
+    });
+
+    it('hides the action when SCIM manages the users', () => {
+        expect(getCanChangeSSOEmail({ sso: true, scim: true, canUpdate: true })).toBe(false);
+    });
+
+    it('hides the action without permission to update users', () => {
+        expect(getCanChangeSSOEmail({ sso: true, scim: false, canUpdate: false })).toBe(false);
+    });
+
+    it("hides the action on the admin's own account", () => {
+        expect(getCanChangeSSOEmail({ sso: true, scim: false, canUpdate: true, self: true })).toBe(false);
+    });
+});

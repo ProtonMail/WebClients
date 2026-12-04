@@ -14,6 +14,7 @@ import {
 } from '@proton/shared/lib/api/addresses';
 import { queryAvailableDomains } from '@proton/shared/lib/api/domains';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
+import { updateMemberAddressesOrder } from '@proton/shared/lib/api/members';
 import mutatePassword from '@proton/shared/lib/authentication/mutate';
 import { ADDRESS_STATUS, ADDRESS_TYPE, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
@@ -30,7 +31,8 @@ import { createAddressKeysThunk, getCreateAddressKeysPayload } from '../addressK
 import type { KtState } from '../kt';
 import { getKTActivation } from '../kt/actions';
 import type { MemberState } from '../member';
-import { type MembersState, getMemberAddresses } from '../members';
+import { type MembersState, getMemberAddresses, upsertMember } from '../members';
+import { getMember } from '../members/getMember';
 import { type OrganizationState, organizationThunk } from '../organization';
 import type { OrganizationKeyState } from '../organizationKey';
 import { removePersistedStateEvent } from '../persist/event';
@@ -53,6 +55,14 @@ type RequiredState = KtState &
     ProtonDomainsState &
     UserSettingsState;
 
+/**
+ * Clients set up new devices with the default address key, and the API keeps an external address from being default
+ * while there is another kind of address.
+ */
+const getCanBeDefaultAddress = (address: Address, addresses: Address[]) =>
+    Boolean(address.Keys?.length) &&
+    (address.Type !== ADDRESS_TYPE.TYPE_EXTERNAL || addresses.every(({ Type }) => Type === ADDRESS_TYPE.TYPE_EXTERNAL));
+
 /** The user tried to create their own username at the premium domain (pm.me) here; they are told where to do it instead. */
 class PremiumAddressError extends Error {
     name = 'PremiumAddressError';
@@ -73,11 +83,19 @@ export const orderAddresses = ({
     addresses: Address[];
 }): ThunkAction<Promise<void>, RequiredState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch, getState, extra) => {
-        await extra.api(updateAddressesOrder(addresses.map(({ ID }) => ID)));
+        const addressIDs = addresses.map(({ ID }) => ID);
+        // The self route only orders the signed-in user's own addresses
+        await extra.api(
+            member && !member.Self
+                ? updateMemberAddressesOrder(member.ID, addressIDs)
+                : updateAddressesOrder(addressIDs)
+        );
         if (!member || member.Self) {
             // If the address is getting set as default it affects the user.Email value
             dispatch(addressesThunk({ cache: CacheType.None })).catch(noop);
             dispatch(userThunk({ cache: CacheType.None })).catch(noop);
+        } else {
+            dispatch(getMemberAddresses({ member, cache: CacheType.None, retry: true })).catch(noop);
         }
     };
 };
@@ -89,6 +107,7 @@ export const createAddress = ({
     emailAddressParts,
     password: memberPassword,
     setDefault,
+    updateSsoLogin,
 }: {
     member: Member;
     displayName?: string;
@@ -96,6 +115,8 @@ export const createAddress = ({
     emailAddressParts: { Local: string; Domain: string };
     password?: string;
     setDefault?: boolean;
+    /** For another SSO member, changes their SSO email (login name, NameID and address) instead */
+    updateSsoLogin?: boolean;
 }): ThunkAction<Promise<Address>, RequiredState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch, _, extra) => {
         const api = getSilentApi(extra.api);
@@ -131,25 +152,34 @@ export const createAddress = ({
                 Domain: emailAddressParts.Domain,
                 DisplayName: displayName,
                 Signature: signature,
+                UpdateSsoLogin: updateSsoLogin,
             })
         );
+
+        if (updateSsoLogin) {
+            // The member can be renamed and lose their old address
+            dispatch(upsertMember({ member: await getMember(api, selectedMember.ID), invalidateAddresses: true }));
+        }
 
         const updatedAddresses = await dispatch(
             createAddressKeysThunk({
                 addressKeyCreationPayload,
-                addressesToGenerate: [Address],
+                // An SSO email change can reuse an address of the member that has keys already
+                addressesToGenerate: Address.HasKeys ? [] : [Address],
             })
         );
+        const newAddress = updatedAddresses.find(({ ID }) => ID === Address.ID) || Address;
 
-        if (setDefault) {
+        if (setDefault && getCanBeDefaultAddress(newAddress, updatedAddresses)) {
             // Default address is the first one in the list so we need to reorder the addresses
-            await dispatch(orderAddresses({ member: selectedMember, addresses: [Address, ...addresses] }));
+            const otherAddresses = updatedAddresses.filter(({ ID }) => ID !== newAddress.ID);
+            await dispatch(orderAddresses({ member: selectedMember, addresses: [newAddress, ...otherAddresses] }));
         }
 
         // Creating an address affects the `UsedAddresses` in organization
         dispatch(organizationThunk({ cache: CacheType.None })).catch(noop);
 
-        return updatedAddresses.find(({ ID }) => ID === Address.ID) || Address;
+        return newAddress;
     };
 };
 
