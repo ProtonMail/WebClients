@@ -49,10 +49,23 @@ export enum EntitlementName {
     /** Loyalty Bonus Space for every year of loyalty */
     LoyaltyBonusSpace = 'loyalty-bonus-space',
     LumoApi = 'lumo-api',
+    /** Access to Lumo Code */
+    LumoCode = 'lumo-code',
     LumoCredits = 'lumo-credits',
+    /** Messages per day on the Lite model */
+    LumoLiteModelDailyMessages = 'lumo-lite-model-daily-messages',
+    /** Maximum context size, in tokens */
+    LumoMaxContextTokens = 'lumo-max-context-tokens',
+    /** Messages per day on the Max model */
+    LumoMaxModelDailyMessages = 'lumo-max-model-daily-messages',
+    /** Maximum number of projects */
     LumoMaxProjects = 'lumo-max-projects',
+    /** Maximum number of schedules */
     LumoMaxSchedules = 'lumo-max-schedules',
+    /** Maximum number of skills */
     LumoMaxSkills = 'lumo-max-skills',
+    /** Images generated or edited per week */
+    LumoWeeklyImages = 'lumo-weekly-images',
     /** Indicates whether this plan supports managed members. */
     ManagedMembers = 'managed-members',
     /** The maximum amount of active meetings */
@@ -96,6 +109,8 @@ export enum EntitlementName {
     MaxSubWallets = 'max-sub-wallets',
     /** Max Subsidiaries */
     MaxSubsidiaries = 'max-subsidiaries',
+    /** Max members during a trial */
+    MaxTrialMembers = 'max-trial-members',
     MaxVaultFolderShares = 'max-vault-folder-shares',
     /** Max Vault Item Shares */
     MaxVaultItemShares = 'max-vault-item-shares',
