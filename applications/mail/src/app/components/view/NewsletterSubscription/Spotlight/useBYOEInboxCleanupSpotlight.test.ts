@@ -6,6 +6,7 @@ import type { Feature } from '@proton/features/interface';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import type { NewsletterSubscription } from '@proton/shared/lib/interfaces/NewsletterSubscription';
+import { mockTracker } from '@proton/telemetry-tracker/testing';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import useFinishedBYOEImportSenders from '../../../../hooks/useFinishedBYOEImportSenders';
@@ -183,6 +184,52 @@ describe('useBYOEInboxCleanupSpotlight', () => {
 
             expect(getInitialShow()).toBe(true);
             expect(result.current.isNewToMailingLists).toBe(false);
+        });
+    });
+
+    describe('usage telemetry', () => {
+        let tracked: ReturnType<typeof mockTracker>;
+
+        const events = () => {
+            return tracked.reports.map(({ event }) => event);
+        };
+
+        beforeEach(() => {
+            tracked = mockTracker();
+        });
+
+        afterEach(() => {
+            tracked.restore();
+        });
+
+        it('records the spotlight being shown, then Mailing lists opened from it once, and closes it', async () => {
+            const { result } = setup();
+            await settle();
+
+            act(() => {
+                result.current.onDisplayed();
+            });
+            act(() => {
+                result.current.onOpenMailingLists();
+            });
+            act(() => {
+                result.current.onOpenMailingLists();
+            });
+
+            expect(events()).toEqual(['mailing_lists_spotlight_shown', 'mailing_lists_spotlight_clicked']);
+            expect(mockOnClose).toHaveBeenCalledTimes(2);
+        });
+
+        it("doesn't record Mailing lists opened from the spotlight before it was on screen", async () => {
+            const { result } = setup();
+            await settle();
+
+            act(() => {
+                result.current.onOpenMailingLists();
+            });
+
+            expect(events()).toEqual([]);
+            expect(mockOnClose).toHaveBeenCalledTimes(1);
         });
     });
 });

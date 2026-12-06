@@ -43,12 +43,14 @@ vi.mock('../view/NewsletterSubscription/Spotlight/useBYOEInboxCleanupSpotlight',
 const mockedUseBYOEInboxCleanupSpotlight = vi.mocked(useBYOEInboxCleanupSpotlight);
 const mockOnBYOESpotlightDisplayed = vi.fn();
 const mockOnBYOESpotlightClose = vi.fn();
+const mockOnBYOESpotlightOpenMailingLists = vi.fn();
 const mockBYOESpotlight = (shouldShowSpotlight: boolean, isNewToMailingLists = true) => {
     mockedUseBYOEInboxCleanupSpotlight.mockReturnValue({
         shouldShowSpotlight,
         isNewToMailingLists,
         onDisplayed: mockOnBYOESpotlightDisplayed,
         onClose: mockOnBYOESpotlightClose,
+        onOpenMailingLists: mockOnBYOESpotlightOpenMailingLists,
     });
 };
 
@@ -634,23 +636,23 @@ describe('MailSidebar', () => {
             }
         });
 
-        it('Open Mailing lists opens Mailing lists and closes the spotlight', async () => {
+        it('Open Mailing lists opens Mailing lists and tells the BYOE hook, which closes the spotlight', async () => {
             mockBYOESpotlight(true);
             const { history } = await setup();
 
             fireEvent.click(screen.getByRole('button', { name: 'Open Mailing lists' }));
 
             expect(history.location.pathname).toBe('/views/newsletters');
-            expect(mockOnBYOESpotlightClose).toHaveBeenCalledTimes(1);
+            expect(mockOnBYOESpotlightOpenMailingLists).toHaveBeenCalledTimes(1);
         });
 
-        it('clicking the item closes the spotlight', async () => {
+        it('clicking the item tells the BYOE hook Mailing lists was opened, which closes the spotlight', async () => {
             mockBYOESpotlight(true);
             await setup();
 
             fireEvent.click(getMailingListsItem());
 
-            expect(mockOnBYOESpotlightClose).toHaveBeenCalledTimes(1);
+            expect(mockOnBYOESpotlightOpenMailingLists).toHaveBeenCalledTimes(1);
         });
 
         it('showing the spotlight tells the BYOE hook it was displayed', async () => {
@@ -681,6 +683,7 @@ describe('MailSidebar', () => {
             fireEvent.click(getMailingListsItem());
 
             expect(mockOnBYOESpotlightClose).not.toHaveBeenCalled();
+            expect(mockOnBYOESpotlightOpenMailingLists).not.toHaveBeenCalled();
         });
     });
 });
