@@ -20,7 +20,7 @@ const SPOTLIGHT_FEATURE = FeatureCode.BYOEInboxCleanupSpotlight;
 export const useBYOEInboxCleanupSpotlight = () => {
     const isCleanupEnabled = useFlag('InboxBringYourOwnEmailCleanup');
     const senders = useFinishedBYOEImportSenders(SPOTLIGHT_FEATURE, true);
-    // Set once someone has opened Mailing lists and closed its welcome window
+    // Set once someone has closed the Mailing lists welcome window, or the inbox cleanup has opened there instead
     const { feature: mailingListsOnboarding, loading: loadingMailingListsOnboarding } = useFeature<boolean>(
         FeatureCode.NewsletterSubscriptionViewOnboarding,
         isCleanupEnabled

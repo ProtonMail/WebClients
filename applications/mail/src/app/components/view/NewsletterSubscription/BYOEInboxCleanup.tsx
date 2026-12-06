@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
@@ -8,37 +8,33 @@ import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { isAppInView } from '@proton/shared/lib/drawer/helpers';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
+import noop from '@proton/utils/noop';
 
 import useFinishedBYOEImportSenders from '../../../hooks/useFinishedBYOEImportSenders';
-import { useMailDispatch, useMailSelector } from '../../../store/hooks';
+import { useMailDispatch } from '../../../store/hooks';
 import { layoutActions } from '../../../store/layout/layoutSlice';
-import {
-    allSubscriptionCount,
-    selectTabLoadingState,
-} from '../../../store/newsletterSubscriptions/newsletterSubscriptionsSelector';
 import { trackSuccessShown } from '../../../telemetry/byoeInboxCleanupEvents';
 import { BYOEInboxCleanupModal } from './BYOEInboxCleanupModal';
 import { BYOEInboxCleanupSuccessModal } from './BYOEInboxCleanupSuccessModal';
 import type { BYOEInboxCleanupOutcome } from './interface';
 
 /**
- * Opens the BYOE inbox cleanup window on the Mailing lists view once its senders are ready. The view is ready for it once
- * its introduction window has been seen, or the list has loaded empty (the introduction only shows with newsletters),
- * so the two windows never stack. When the cleanup window closes having unsubscribed some senders, the success window
- * opens for them. When the success window closes after every ticked sender was unsubscribed, the alias spotlight shows on
- * the Security center button. It's dropped for this cleanup when the side panel is hidden, when Security center is
- * already open (they're already looking at aliases, and on narrower screens the drawer covers the button the spotlight
- * points at) or on a small screen (where it can't render). It shows once ever: only while `BYOEInboxCleanupAliasSpotlight`
- * is still true, and Mail sets that to false once the spotlight has shown.
+ * Opens the BYOE inbox cleanup window on the Mailing lists view as soon as its senders are ready. The view holds its
+ * introduction window back while the cleanup can still open, and opening the cleanup marks the introduction as seen, so the two
+ * windows never stack and the introduction doesn't follow the cleanup. When the cleanup window closes having
+ * unsubscribed some senders, the success window opens for them. When the success window closes after every ticked
+ * sender was unsubscribed, the alias spotlight shows on the Security center button. It's dropped for this cleanup when
+ * the side panel is hidden, when Security center is already open (they're already looking at aliases, and on narrower
+ * screens the drawer covers the button the spotlight points at) or on a small screen (where it can't render). It shows
+ * once ever: only while `BYOEInboxCleanupAliasSpotlight` is still true, and Mail sets that to false once the spotlight
+ * has shown.
  */
 export const BYOEInboxCleanup = () => {
-    const { feature: introduction } = useFeature(FeatureCode.NewsletterSubscriptionViewOnboarding);
-    const loadingSubscriptions = useMailSelector(selectTabLoadingState);
-    const subscriptionCount = useMailSelector(allSubscriptionCount);
-
-    const isListLoadedEmpty = !loadingSubscriptions && subscriptionCount === 0;
-    const isViewReady = introduction?.Value === true || isListLoadedEmpty;
-    const senders = useFinishedBYOEImportSenders(FeatureCode.BYOEInboxCleanupModal, isViewReady);
+    const introduction = useFeature<boolean>(FeatureCode.NewsletterSubscriptionViewOnboarding);
+    // Read the latest value without re-running the effect: `update` is new each render, and re-running reopens the window
+    const introductionRef = useRef(introduction);
+    introductionRef.current = introduction;
+    const senders = useFinishedBYOEImportSenders(FeatureCode.BYOEInboxCleanupModal, true);
     const { feature: aliasSpotlight } = useFeature(FeatureCode.BYOEInboxCleanupAliasSpotlight);
 
     const { modalProps, openModal, render } = useModalStateObject();
@@ -51,6 +47,10 @@ export const BYOEInboxCleanup = () => {
     useEffect(() => {
         if (senders) {
             openModal(true);
+            const { feature: introductionFeature, update: markIntroductionSeen } = introductionRef.current;
+            if (introductionFeature?.Value !== true) {
+                markIntroductionSeen(true).catch(noop);
+            }
         }
     }, [senders, openModal]);
 

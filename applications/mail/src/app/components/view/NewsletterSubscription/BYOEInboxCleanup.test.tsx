@@ -1,19 +1,19 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import type { Mock } from 'vitest';
 
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import { mockDefaultBreakpoints } from '@proton/components/testing/mockUseActiveBreakpoint';
 import { FeatureCode } from '@proton/features/interface';
+import { featuresReducer } from '@proton/features/reducer';
 import { getFeatureFlagsState } from '@proton/features/testing/features';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 import { mockTracker } from '@proton/telemetry-tracker/testing';
 
+import { addApiMock } from '../../../helpers/tests/api';
 import { mailTestRender } from '../../../helpers/tests/render';
 import useBYOEInboxCleanupConfirm from '../../../hooks/useBYOEInboxCleanupConfirm';
 import useFinishedBYOEImportSenders from '../../../hooks/useFinishedBYOEImportSenders';
 import { selectAliasSpotlightDue } from '../../../store/layout/layoutSliceSelectors';
-import * as newsletterSelectors from '../../../store/newsletterSubscriptions/newsletterSubscriptionsSelector';
 import { BYOEInboxCleanup } from './BYOEInboxCleanup';
 import type { BYOEInboxCleanupOutcome } from './interface';
 import { generateSubscriptionList } from './testData';
@@ -24,15 +24,7 @@ vi.mock('@proton/components/hooks/drawer/useDrawer', async (importOriginal) => (
     ...(await importOriginal<Record<string, unknown>>()),
     default: vi.fn(),
 }));
-vi.mock('../../../store/newsletterSubscriptions/newsletterSubscriptionsSelector', async () => ({
-    ...(await vi.importActual('../../../store/newsletterSubscriptions/newsletterSubscriptionsSelector')),
-    allSubscriptionCount: vi.fn(),
-    selectTabLoadingState: vi.fn(),
-}));
-
-const mockedSubscriptionCount = newsletterSelectors.allSubscriptionCount as unknown as Mock;
-const mockedTabLoading = newsletterSelectors.selectTabLoadingState as unknown as Mock;
-
+const INTRODUCTION_VALUE_URL = `core/v4/features/${FeatureCode.NewsletterSubscriptionViewOnboarding}/value`;
 const TITLE = 'Your Gmail newsletters, now easier to manage';
 const SUCCESS_TITLE = 'Your inbox just got lighter';
 
@@ -102,8 +94,6 @@ const closeSuccessWindow = () => {
 describe('BYOEInboxCleanup', () => {
     beforeEach(() => {
         vi.mocked(useFinishedBYOEImportSenders).mockReset();
-        mockedSubscriptionCount.mockReturnValue(3);
-        mockedTabLoading.mockReturnValue(false);
         mockDrawer();
         mockScreen(false);
     });
@@ -274,45 +264,73 @@ describe('BYOEInboxCleanup', () => {
         });
     });
 
-    describe('whether the view is ready to show it', () => {
-        it("is not ready while the introduction feature hasn't loaded", async () => {
-            await render();
+    describe('in place of the introduction window', () => {
+        const getIntroductionSeen = (store: Awaited<ReturnType<typeof render>>['store']) => {
+            return store.getState().features[FeatureCode.NewsletterSubscriptionViewOnboarding]?.value.Value;
+        };
 
-            expect(useFinishedBYOEImportSenders).toHaveBeenCalledWith(FeatureCode.BYOEInboxCleanupModal, false);
-            expect(useFinishedBYOEImportSenders).not.toHaveBeenCalledWith(FeatureCode.BYOEInboxCleanupModal, true);
-        });
+        const mockIntroductionWrite = () => {
+            const put = vi.fn(() => {
+                return {};
+            });
+            addApiMock(INTRODUCTION_VALUE_URL, put, 'put');
+            return put;
+        };
 
-        it("is not ready while the introduction hasn't been seen and the list has newsletters", async () => {
+        it('asks for the senders straight away, before the introduction has been seen', async () => {
             await render(undefined, { introductionSeen: false });
 
-            expect(useFinishedBYOEImportSenders).not.toHaveBeenCalledWith(FeatureCode.BYOEInboxCleanupModal, true);
+            expect(vi.mocked(useFinishedBYOEImportSenders).mock.lastCall).toEqual([
+                FeatureCode.BYOEInboxCleanupModal,
+                true,
+            ]);
         });
 
-        it('is ready once the introduction has been seen', async () => {
+        it('marks the introduction seen when the window opens', async () => {
+            vi.mocked(useFinishedBYOEImportSenders).mockReturnValue(senders);
+            const { store } = await render(undefined, { introductionSeen: false });
+            await screen.findByRole('heading', { name: TITLE });
+
+            expect(getIntroductionSeen(store)).toBe(true);
+        });
+
+        it("doesn't mark the introduction seen while there are no senders", async () => {
+            vi.mocked(useFinishedBYOEImportSenders).mockReturnValue(undefined);
+            const { store } = await render(undefined, { introductionSeen: false });
+
+            expect(getIntroductionSeen(store)).toBe(false);
+        });
+
+        it("doesn't write the introduction when it's already been seen", async () => {
+            const put = mockIntroductionWrite();
+            vi.mocked(useFinishedBYOEImportSenders).mockReturnValue(senders);
             await render(undefined, { introductionSeen: true });
+            await screen.findByRole('heading', { name: TITLE });
 
-            expect(vi.mocked(useFinishedBYOEImportSenders).mock.lastCall).toEqual([
-                FeatureCode.BYOEInboxCleanupModal,
-                true,
-            ]);
+            expect(put).not.toHaveBeenCalled();
         });
 
-        it('is ready when the list has loaded empty, as the introduction only shows with newsletters', async () => {
-            mockedSubscriptionCount.mockReturnValue(0);
-            await render(undefined, { introductionSeen: false });
+        it("opens and writes once, even if the introduction's value changes afterwards", async () => {
+            const put = mockIntroductionWrite();
+            vi.mocked(useFinishedBYOEImportSenders).mockReturnValue(senders);
+            const { store, rerender } = await render(undefined, { introductionSeen: false });
+            await screen.findByRole('heading', { name: TITLE });
+            fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
+            finishClosing();
 
-            expect(vi.mocked(useFinishedBYOEImportSenders).mock.lastCall).toEqual([
-                FeatureCode.BYOEInboxCleanupModal,
-                true,
-            ]);
-        });
+            // As a failed write's rollback does
+            act(() => {
+                store.dispatch(
+                    featuresReducer.actions['update/pending']({
+                        code: FeatureCode.NewsletterSubscriptionViewOnboarding,
+                        featureValue: false,
+                    })
+                );
+            });
+            await rerender(<BYOEInboxCleanup />);
 
-        it('is not ready while the list is still loading', async () => {
-            mockedSubscriptionCount.mockReturnValue(0);
-            mockedTabLoading.mockReturnValue(true);
-            await render(undefined, { introductionSeen: false });
-
-            expect(useFinishedBYOEImportSenders).not.toHaveBeenCalledWith(FeatureCode.BYOEInboxCleanupModal, true);
+            expect(put).toHaveBeenCalledTimes(1);
+            expect(screen.queryByRole('heading', { name: TITLE })).not.toBeInTheDocument();
         });
     });
 
