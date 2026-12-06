@@ -658,6 +658,8 @@ export enum TelemetryComposerBookingsEvents {
 }
 
 export enum TelemetryMailBYOEInboxCleanupEvents {
+    mailingListsSpotlightShown = 'mailing_lists_spotlight_shown',
+    mailingListsSpotlightClicked = 'mailing_lists_spotlight_clicked',
     cleanupShown = 'cleanup_shown',
     cleanupClosed = 'cleanup_closed',
     successShown = 'success_shown',

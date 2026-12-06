@@ -28,6 +28,18 @@ const baseEvent = {
 /** Filled by the tracker from `mailContext`, see there */
 const plan = mailContext.dimension('plan');
 
+const mailingListsSpotlightShown = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailBYOEInboxCleanupEvents.mailingListsSpotlightShown,
+    dimensions: { plan },
+});
+
+const mailingListsSpotlightClicked = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailBYOEInboxCleanupEvents.mailingListsSpotlightClicked,
+    dimensions: { plan },
+});
+
 const cleanupShown = defineEvent({
     ...baseEvent,
     event: TelemetryMailBYOEInboxCleanupEvents.cleanupShown,
@@ -56,6 +68,15 @@ const successShown = defineEvent({
     dimensions: { plan },
     values: { unsubscribed: number() },
 });
+
+export const trackMailingListsSpotlightShown = () => {
+    tracker.emit(mailingListsSpotlightShown);
+};
+
+/** The person opened Mailing lists while the spotlight showed, from its link or the Mailing lists item */
+export const trackMailingListsSpotlightClicked = () => {
+    tracker.emit(mailingListsSpotlightClicked);
+};
 
 export const trackCleanupShown = (offered: number) => {
     tracker.emit(cleanupShown, { values: { offered } });

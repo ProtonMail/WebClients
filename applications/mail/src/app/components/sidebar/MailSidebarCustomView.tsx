@@ -43,7 +43,7 @@ const NewsletterSubscriptionButton = ({ hideNotificationDot, collapsed }: Sideba
     const activeSpotlight = isBYOESpotlightShown ? byoeSpotlight : newsletterSpotlight;
 
     const openMailingLists = () => {
-        byoeSpotlight.onClose();
+        byoeSpotlight.onOpenMailingLists();
         history.push(CUSTOM_VIEWS[CUSTOM_VIEWS_LABELS.NEWSLETTER_SUBSCRIPTIONS].route);
     };
 
@@ -51,7 +51,7 @@ const NewsletterSubscriptionButton = ({ hideNotificationDot, collapsed }: Sideba
         newsletterSpotlight.onClose();
         // Closing it before it shows would hide it for the rest of this visit
         if (isBYOESpotlightShown) {
-            byoeSpotlight.onClose();
+            byoeSpotlight.onOpenMailingLists();
         }
     };
 

@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+
 import useSpotlightShow from '@proton/components/components/spotlight/useSpotlightShow';
 import useSpotlightOnFeature from '@proton/components/hooks/useSpotlightOnFeature';
 import { FeatureCode } from '@proton/features/interface';
@@ -6,6 +8,10 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import useFinishedBYOEImportSenders from '../../../../hooks/useFinishedBYOEImportSenders';
+import {
+    trackMailingListsSpotlightClicked,
+    trackMailingListsSpotlightShown,
+} from '../../../../telemetry/byoeInboxCleanupEvents';
 
 const SPOTLIGHT_FEATURE = FeatureCode.BYOEInboxCleanupSpotlight;
 
@@ -37,12 +43,30 @@ export const useBYOEInboxCleanupSpotlight = () => {
     );
     const shouldShowSpotlight = useSpotlightShow(show, 0);
     const isNewToMailingLists = mailingListsOnboarding?.Value !== true;
+    const isDisplayedRef = useRef(false);
 
     // It doubles as the introduction to Mailing lists, so Mail's own Mailing lists spotlight never shows after it
     const handleDisplayed = () => {
+        isDisplayedRef.current = true;
         onDisplayed();
         updateNewsletterSpotlight(false).catch(noop);
+        trackMailingListsSpotlightShown();
     };
 
-    return { shouldShowSpotlight, isNewToMailingLists, onDisplayed: handleDisplayed, onClose };
+    // Opening Mailing lists closes it; it only counts as opened from the spotlight once the spotlight was on screen
+    const handleOpenMailingLists = () => {
+        if (isDisplayedRef.current) {
+            isDisplayedRef.current = false;
+            trackMailingListsSpotlightClicked();
+        }
+        onClose();
+    };
+
+    return {
+        shouldShowSpotlight,
+        isNewToMailingLists,
+        onDisplayed: handleDisplayed,
+        onClose,
+        onOpenMailingLists: handleOpenMailingLists,
+    };
 };

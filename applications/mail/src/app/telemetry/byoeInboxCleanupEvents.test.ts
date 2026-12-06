@@ -2,7 +2,13 @@ import { setMetricsEnabled } from '@proton/shared/lib/helpers/metrics';
 import { initTracker, setTrackerInstance } from '@proton/telemetry-tracker/lib/tracker';
 import { mockTracker } from '@proton/telemetry-tracker/testing';
 
-import { trackCleanupClosed, trackCleanupShown, trackSuccessShown } from './byoeInboxCleanupEvents';
+import {
+    trackCleanupClosed,
+    trackCleanupShown,
+    trackMailingListsSpotlightClicked,
+    trackMailingListsSpotlightShown,
+    trackSuccessShown,
+} from './byoeInboxCleanupEvents';
 import { mailContext } from './context';
 
 /**
@@ -30,6 +36,15 @@ describe('byoeInboxCleanupEvents', () => {
     afterEach(() => {
         tracked.restore();
         mailContext.reset();
+    });
+
+    it.each([
+        { event: 'mailing_lists_spotlight_shown', track: trackMailingListsSpotlightShown },
+        { event: 'mailing_lists_spotlight_clicked', track: trackMailingListsSpotlightClicked },
+    ])('sends $event with only the plan', ({ event, track }) => {
+        track();
+
+        expect(sentReports()).toEqual([wireReport(event, { plan: 'mail2022' })]);
     });
 
     it('sends cleanup_shown with the number of senders offered', () => {
