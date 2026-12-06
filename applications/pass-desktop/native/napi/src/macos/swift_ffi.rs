@@ -54,21 +54,4 @@ extern "C" {
         >,
     );
     pub fn swift_deliver_passkey_creation_result(request_id: *const c_char, handled: bool);
-    pub fn swift_register_http_dispatch_fn(
-        fn_ptr: Option<
-            unsafe extern "C" fn(
-                request_id: *const c_char,
-                method: *const c_char,
-                endpoint: *const c_char,
-                body: *const c_char,
-            ),
-        >,
-    );
-    pub fn swift_deliver_http_response(request_id: *const c_char, response_json: *const c_char);
-    pub fn swift_fetch_iap_plans() -> *mut c_char;
-    pub fn swift_purchase_iap_plan(product_id: *const c_char) -> *mut c_char;
-    pub fn swift_register_payment_session_state_dispatch_fn(
-        fn_ptr: Option<unsafe extern "C" fn(active: bool)>,
-    );
-    pub fn swift_set_payment_session_state_streaming(enabled: bool);
 }

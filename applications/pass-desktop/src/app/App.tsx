@@ -1,4 +1,3 @@
-import { useCallback, useState } from 'react';
 import { Router } from 'react-router-dom';
 
 import { createHashHistory } from 'history';
@@ -67,7 +66,6 @@ import { PASS_CONFIG, SENTRY_CONFIG } from '../lib/env';
 import { useDesktopContextMenu } from '../lib/hooks/useDesktopContextMenu';
 import { reportNativeMessagingInstallOnBoot } from '../lib/native-messaging/report-install';
 import { installStorageFlush } from '../lib/storage/storage.view';
-import { IAPModal } from './Views/IAPModal/IAPModal';
 import { WelcomeScreen } from './Views/WelcomeScreen/WelcomeScreen';
 import { isFirstLaunch } from './firstLaunch';
 import locales from './locales';
@@ -192,38 +190,11 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
 
 const passCoreProps = getPassCoreProps();
 
-const isMASPromise = window.ctxBridge?.macos?.isMAS().catch(() => false) ?? Promise.resolve(false);
-
-const isUpgradeUrl = (url: string): boolean => {
-    try {
-        const u = new URL(url);
-        const sso = new URL(PASS_CONFIG.SSO_URL);
-        return (
-            u.origin === sso.origin &&
-            (u.pathname.includes('/pass/signup') ||
-                u.pathname.includes('/pass/upgrade') ||
-                u.pathname.includes('/pass/dashboard'))
-        );
-    } catch {
-        return false;
-    }
-};
-
 export const App = () => {
     useDesktopContextMenu();
 
-    const [showIAPModal, setShowIAPModal] = useState(false);
-
-    const onLink = useCallback(async (url: string) => {
-        if ((await isMASPromise) && isUpgradeUrl(url)) {
-            setShowIAPModal(true);
-            return;
-        }
-        passCoreProps.onLink(url);
-    }, []);
-
     return (
-        <PassCoreProvider {...passCoreProps} onLink={onLink} wasm bridge={window.ctxBridge}>
+        <PassCoreProvider {...passCoreProps} wasm bridge={window.ctxBridge}>
             <ErrorBoundary component={<StandardErrorPage big />}>
                 <NotificationsProvider>
                     <ModalsProvider>
@@ -240,10 +211,6 @@ export const App = () => {
                                                                 <ClipboardProvider>
                                                                     {showWelcome ? <WelcomeScreen /> : <AppGuard />}
                                                                 </ClipboardProvider>
-                                                                <IAPModal
-                                                                    open={showIAPModal}
-                                                                    onClose={() => setShowIAPModal(false)}
-                                                                />
                                                             </Localized>
                                                             <Portal>
                                                                 <ModalsChildren />

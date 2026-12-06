@@ -1,11 +1,12 @@
 import { type BrowserWindow, shell } from 'electron';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 import type { MaybeNull } from '@proton/pass/types/utils';
 import noop from '@proton/utils/noop';
 
 import {
     type CredentialsRequest,
-    type HttpRequest,
     type ItemAutofilledRequest,
     type ItemIconRequest,
     type ItemsRequest,
@@ -14,7 +15,6 @@ import {
 } from 'proton-pass-desktop-native';
 
 import logger from '../utils/logger';
-import { isMAS } from '../utils/platform';
 import { type IPCChannels, setupIpcHandler } from './ipc';
 
 /** Each AutoFill request channel (main → renderer) paired with its response
@@ -26,23 +26,18 @@ export const XPC_RESPONSE = {
     'native-macos:requestItemIcon': 'native-macos:deliverItemIcon',
     'native-macos:itemAutofilled': undefined,
     'native-macos:passkeyCreated': 'native-macos:deliverPasskeyCreationResult',
-    'native-macos:requestHttp': 'native-macos:deliverHttpResponse',
 } satisfies Partial<Record<keyof IPCChannels, keyof IPCChannels>>;
 
 declare module './ipc' {
     interface IPCChannels {
         /** One-shot: renderer → native */
         'native-macos:canEnableAutofillInApp': IPCChannel<[], boolean>;
-        'native-macos:fetchPlans': IPCChannel<[], string>;
-        'native-macos:purchasePlan': IPCChannel<[string], string>;
         'native-macos:enableAutofill': IPCChannel<[], void>;
         'native-macos:indexLogins': IPCChannel<[string], void>;
         'native-macos:isAutofillEnabled': IPCChannel<[], boolean>;
         'native-macos:isAutofillSupported': IPCChannel<[], boolean>;
-        'native-macos:isMAS': IPCChannel<[], boolean>;
         'native-macos:notifyHostUnlocked': IPCChannel<[boolean], void>;
         'native-macos:openSystemSettings': IPCChannel<[], void>;
-        'native-macos:setPaymentSessionStateStreaming': IPCChannel<[boolean], void>;
 
         /** Request: main → renderer (forward an inbound XPC request) */
         'native-macos:requestCredentials': IPCChannel<[CredentialsRequest], void>;
@@ -50,15 +45,12 @@ declare module './ipc' {
         'native-macos:requestItems': IPCChannel<[ItemsRequest], void>;
         'native-macos:itemAutofilled': IPCChannel<[ItemAutofilledRequest], void>;
         'native-macos:passkeyCreated': IPCChannel<[PasskeyCreationRequest], void>;
-        'native-macos:requestHttp': IPCChannel<[HttpRequest], void>;
-        'native-macos:paymentSessionState': IPCChannel<[boolean], void>;
 
         /** Response: renderer → main → XPC (null payload = empty/fallback) */
         'native-macos:deliverCredentials': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverItemIcon': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverItems': IPCChannel<[string, MaybeNull<string>], void>;
         'native-macos:deliverPasskeyCreationResult': IPCChannel<[string, boolean], void>;
-        'native-macos:deliverHttpResponse': IPCChannel<[string, MaybeNull<string>], void>;
     }
 }
 
@@ -110,42 +102,35 @@ const createXPCBinder =
         });
     };
 
+/** AutoFill needs its extension and XPC service in the app, which only signed CI builds bundle (in dev or
+ * an unsigned package, the bridge would keep reconnecting to the missing service), and macOS 14.4, which
+ * the bridge checks. Otherwise the bridge is left untouched: the app itself still runs on macOS 13. */
+export const isNativeAutofillSupported = () =>
+    existsSync(join(process.resourcesPath, '../XPCServices/Proton Pass XPC Service.xpc')) &&
+    nativeMacOS.isAutofillSupported();
+
 export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
-    /** Registered on every macOS build: the renderer asks it to decide whether to use the native bridge */
-    setupIpcHandler('native-macos:isMAS', isMAS);
+    const AUTOFILL_SUPPORTED = process.env.AUTOFILL_SUPPORTED !== 'false';
+    const supported = isNativeAutofillSupported();
 
-    /** The napi Swift bridge is only linked in Mac App Store builds */
-    if (!isMAS()) return;
+    /** Registered on every macOS build: the renderer asks it whether to use the native bridge */
+    setupIpcHandler('native-macos:isAutofillSupported', () => supported && AUTOFILL_SUPPORTED);
 
-    const MAS_CAN_ENABLE_AUTOFILL_IN_APP = process.env.MAS_CAN_ENABLE_AUTOFILL_IN_APP !== 'false';
-    const MAS_AUTOFILL_SUPPORTED = process.env.MAS_AUTOFILL_SUPPORTED !== 'false';
+    if (!supported) return;
+
+    const CAN_ENABLE_AUTOFILL_IN_APP = process.env.CAN_ENABLE_AUTOFILL_IN_APP !== 'false';
     const MAX_AUTOFILL_EXTENSION_URI = 'x-apple.systempreferences:com.apple.Passwords-Settings.extension';
 
-    const onCheckAutofillEnabled = () => MAS_CAN_ENABLE_AUTOFILL_IN_APP && nativeMacOS.canEnableAutofillInApp();
-    const onCheckAutofillSupported = () => MAS_AUTOFILL_SUPPORTED && nativeMacOS.isAutofillSupported();
+    const onCheckAutofillEnabled = () => CAN_ENABLE_AUTOFILL_IN_APP && nativeMacOS.canEnableAutofillInApp();
     const onOpenSystemSettings = () => shell.openExternal(MAX_AUTOFILL_EXTENSION_URI);
 
     /** renderer → native */
     setupIpcHandler('native-macos:canEnableAutofillInApp', onCheckAutofillEnabled);
-    setupIpcHandler('native-macos:fetchPlans', () => nativeMacOS.fetchIapPlans());
-    setupIpcHandler('native-macos:purchasePlan', (productId) => nativeMacOS.purchaseIapPlan(productId));
     setupIpcHandler('native-macos:enableAutofill', nativeMacOS.enableAutofill);
     setupIpcHandler('native-macos:indexLogins', nativeMacOS.indexLogins);
     setupIpcHandler('native-macos:isAutofillEnabled', nativeMacOS.isAutofillEnabled);
     setupIpcHandler('native-macos:notifyHostUnlocked', nativeMacOS.notifyHostUnlocked);
-    setupIpcHandler('native-macos:isAutofillSupported', onCheckAutofillSupported);
     setupIpcHandler('native-macos:openSystemSettings', onOpenSystemSettings);
-    setupIpcHandler('native-macos:setPaymentSessionStateStreaming', (on) =>
-        nativeMacOS.setPaymentSessionStateStreaming(on)
-    );
-
-    nativeMacOS.onPaymentSessionStateChanged((err, active) => {
-        if (err) {
-            logger.error('[NativeMacOS] payment session state update failed', err);
-            return;
-        }
-        getWindow()?.webContents.send('native-macos:paymentSessionState', active);
-    });
 
     const bindXPC = createXPCBinder(getWindow);
 
@@ -173,11 +158,5 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
         request: 'native-macos:passkeyCreated',
         deliver: (requestId: string, handled: MaybeNull<boolean>) =>
             nativeMacOS.deliverPasskeyCreationResult(requestId, handled ?? false),
-    });
-
-    bindXPC(nativeMacOS.onHttpRequested, {
-        request: 'native-macos:requestHttp',
-        deliver: (requestId: string, response: MaybeNull<string>) =>
-            nativeMacOS.deliverHttpResponse(requestId, response ?? JSON.stringify({ error: 'No renderer available' })),
     });
 };

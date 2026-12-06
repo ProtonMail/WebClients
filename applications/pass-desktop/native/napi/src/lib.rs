@@ -117,24 +117,24 @@ pub mod native_macos {
 
     #[napi]
     pub fn is_autofill_supported() -> napi::Result<bool> {
-        run_if_mas(|| Ok(activation::is_autofill_supported()))
+        run_if_macos(|| Ok(activation::is_autofill_supported()))
     }
 
     #[napi]
     pub fn is_autofill_enabled() -> napi::Result<bool> {
-        run_if_mas(|| Ok(activation::is_autofill_enabled()))
+        run_if_macos(|| Ok(activation::is_autofill_enabled()))
     }
 
     #[napi]
     pub fn can_enable_autofill_in_app() -> napi::Result<bool> {
-        run_if_mas(|| Ok(activation::can_enable_autofill_in_app()))
+        run_if_macos(|| Ok(activation::can_enable_autofill_in_app()))
     }
 
     // Runs off the Electron main thread: the system enable-AutoFill prompt needs the app's
     // main thread free, and the Swift side blocks until the user answers it.
     #[napi]
     pub async fn enable_autofill() -> napi::Result<()> {
-        run_if_mas_async(|| async {
+        run_if_macos_async(|| async {
             let result = tokio::task::spawn_blocking(activation::enable_autofill)
                 .await
                 .map_err(|e| napi::Error::from_reason(e.to_string()))?;
@@ -145,13 +145,13 @@ pub mod native_macos {
 
     #[napi]
     pub fn index_logins(logins_json: String) -> napi::Result<()> {
-        run_if_mas(|| napi_res!(indexation::index_logins(&logins_json)))
+        run_if_macos(|| napi_res!(indexation::index_logins(&logins_json)))
     }
 
     // Call when the host app starts (true) or is about to quit (false).
     #[napi]
     pub fn notify_host_running(is_running: bool) -> napi::Result<()> {
-        run_if_mas(|| {
+        run_if_macos(|| {
             xpc::host_state::notify_host_running(is_running);
             Ok(())
         })
@@ -160,7 +160,7 @@ pub mod native_macos {
     // Call when the vault is unlocked (true) or locked (false).
     #[napi]
     pub fn notify_host_unlocked(is_unlocked: bool) -> napi::Result<()> {
-        run_if_mas(|| {
+        run_if_macos(|| {
             xpc::host_state::notify_host_unlocked(is_unlocked);
             Ok(())
         })
@@ -173,7 +173,7 @@ pub mod native_macos {
     pub fn on_items_requested(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::items::ItemsRequest>,
     ) -> napi::Result<()> {
-        run_if_mas(|| xpc::items::register_items_callback(callback))
+        run_if_macos(|| xpc::items::register_items_callback(callback))
     }
 
     // Deliver items back to a pending extension request.
@@ -181,7 +181,7 @@ pub mod native_macos {
     // Pass None/null to deliver an empty result (the extension receives no items).
     #[napi]
     pub fn deliver_items(request_id: String, items_json: Option<String>) -> napi::Result<()> {
-        run_if_mas(|| napi_res!(xpc::host_state::deliver_items(&request_id, items_json.as_deref())))
+        run_if_macos(|| napi_res!(xpc::host_state::deliver_items(&request_id, items_json.as_deref())))
     }
 
     // Register a callback fired when the AutoFill extension asks for the secret
@@ -191,7 +191,7 @@ pub mod native_macos {
     pub fn on_credentials_requested(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::credentials::CredentialsRequest>,
     ) -> napi::Result<()> {
-        run_if_mas(|| xpc::credentials::register_credentials_callback(callback))
+        run_if_macos(|| xpc::credentials::register_credentials_callback(callback))
     }
 
     // Deliver credentials back to a pending extension request.
@@ -199,7 +199,7 @@ pub mod native_macos {
     // Pass None/null to deliver an empty result (the extension receives no credentials).
     #[napi]
     pub fn deliver_credentials(request_id: String, credentials_json: Option<String>) -> napi::Result<()> {
-        run_if_mas(|| {
+        run_if_macos(|| {
             napi_res!(xpc::host_state::deliver_credentials(
                 &request_id,
                 credentials_json.as_deref()
@@ -213,7 +213,7 @@ pub mod native_macos {
     pub fn on_item_icon_requested(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::icon::ItemIconRequest>,
     ) -> napi::Result<()> {
-        run_if_mas(|| xpc::icon::register_icon_callback(callback))
+        run_if_macos(|| xpc::icon::register_icon_callback(callback))
     }
 
     // Register a callback fired when the AutoFill extension successfully autofills an item.
@@ -221,7 +221,7 @@ pub mod native_macos {
     pub fn on_item_autofilled(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::autofilled::ItemAutofilledRequest>,
     ) -> napi::Result<()> {
-        run_if_mas(|| xpc::autofilled::register_autofilled_callback(callback))
+        run_if_macos(|| xpc::autofilled::register_autofilled_callback(callback))
     }
 
     // Register a callback fired when the AutoFill extension creates a new passkey.
@@ -231,7 +231,7 @@ pub mod native_macos {
     pub fn on_passkey_created(
         callback: napi::threadsafe_function::ThreadsafeFunction<xpc::passkey_creation::PasskeyCreationRequest>,
     ) -> napi::Result<()> {
-        run_if_mas(|| xpc::passkey_creation::register_passkey_creation_callback(callback))
+        run_if_macos(|| xpc::passkey_creation::register_passkey_creation_callback(callback))
     }
 
     // Deliver the passkey creation result back to the waiting Swift caller.
@@ -239,7 +239,7 @@ pub mod native_macos {
     // Pass `true` if the passkey was stored successfully, `false` otherwise.
     #[napi]
     pub fn deliver_passkey_creation_result(request_id: String, handled: bool) -> napi::Result<()> {
-        run_if_mas(|| {
+        run_if_macos(|| {
             xpc::passkey_creation::deliver_passkey_creation_result(&request_id, handled);
             Ok(())
         })
@@ -249,7 +249,7 @@ pub mod native_macos {
     // Pass None/null to signal that no icon is available and unblock the Swift caller.
     #[napi]
     pub fn deliver_item_icon(request_id: String, icon_data_url: Option<String>) -> napi::Result<()> {
-        run_if_mas(|| {
+        run_if_macos(|| {
             napi_res!(xpc::host_state::deliver_item_icon(
                 &request_id,
                 icon_data_url.as_deref()
@@ -257,88 +257,36 @@ pub mod native_macos {
         })
     }
 
-    // Register a callback fired when the Payment SDK needs an authenticated HTTP request
-    // performed. The callback receives an `HttpRequest`; reply via `deliver_http_response`
-    // with the same requestId.
-    #[napi]
-    pub fn on_http_requested(
-        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::http::HttpRequest>,
-    ) -> napi::Result<()> {
-        run_if_mas(|| xpc::http::register_http_callback(callback))
-    }
-
-    // Deliver the HTTP response back to the waiting Swift caller. Must be called inside the
-    // `onHttpRequested` callback with the same requestId. `response_json` is
-    // `{"status":<int>,"body":{...}}` (any status) or `{"error":"..."}` on transport failure.
-    #[napi]
-    pub fn deliver_http_response(request_id: String, response_json: String) -> napi::Result<()> {
-        run_if_mas(|| napi_res!(xpc::http::deliver_http_response(&request_id, &response_json)))
-    }
-
-    #[napi]
-    pub async fn fetch_iap_plans() -> napi::Result<String> {
-        run_if_mas_async(|| async {
-            tokio::task::spawn_blocking(iap::fetch_iap_plans)
-                .await
-                .map_err(|e| napi::Error::from_reason(e.to_string()))
-        })
-        .await
-    }
-
-    #[napi]
-    pub async fn purchase_iap_plan(product_id: String) -> napi::Result<String> {
-        run_if_mas_async(|| async move {
-            tokio::task::spawn_blocking(move || iap::purchase_iap_plan(&product_id))
-                .await
-                .map_err(|e| napi::Error::from_reason(e.to_string()))
-        })
-        .await
-    }
-
-    #[napi]
-    pub fn on_payment_session_state_changed(
-        callback: napi::threadsafe_function::ThreadsafeFunction<bool>,
-    ) -> napi::Result<()> {
-        run_if_mas(|| payment_session_state::register_payment_session_state_callback(callback))
-    }
-
-    // Start (true) or stop (false) streaming Payment SDK session states to the renderer.
-    #[napi]
-    pub fn set_payment_session_state_streaming(enabled: bool) -> napi::Result<()> {
-        run_if_mas(|| {
-            payment_session_state::set_payment_session_state_streaming(enabled);
-            Ok(())
-        })
-    }
-
+    // The Swift bridge is only linked on macOS: the closure must not be compiled in
+    // elsewhere, as its `extern` symbols are missing.
     #[allow(unused_variables)]
-    fn run_if_mas<R, F>(f: F) -> napi::Result<R>
+    fn run_if_macos<R, F>(f: F) -> napi::Result<R>
     where
         F: FnOnce() -> napi::Result<R>,
     {
-        #[cfg(all(target_os = "macos", feature = "mas"))]
+        #[cfg(target_os = "macos")]
         {
             f()
         }
-        #[cfg(not(all(target_os = "macos", feature = "mas")))]
+        #[cfg(not(target_os = "macos"))]
         {
-            Err(napi::Error::from_reason("Unsupported build (Mac App Store expected)"))
+            Err(napi::Error::from_reason("Unsupported platform (macOS expected)"))
         }
     }
 
     #[allow(unused_variables)]
-    async fn run_if_mas_async<R, F, Fut>(f: F) -> napi::Result<R>
+    async fn run_if_macos_async<R, F, Fut>(f: F) -> napi::Result<R>
     where
         F: FnOnce() -> Fut,
         Fut: std::future::Future<Output = napi::Result<R>>,
     {
-        #[cfg(all(target_os = "macos", feature = "mas"))]
+        #[cfg(target_os = "macos")]
         {
             f().await
         }
-        #[cfg(not(all(target_os = "macos", feature = "mas")))]
+        #[cfg(not(target_os = "macos"))]
         {
-            Err(napi::Error::from_reason("Unsupported build (Mac App Store expected)"))
+            Err(napi::Error::from_reason("Unsupported platform (macOS expected)"))
         }
     }
 }

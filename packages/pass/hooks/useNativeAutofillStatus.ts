@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type NativeAutofillStatus = {
     loading: boolean;
-    /** MAS build on macOS 14.4+ */
+    /** macOS 14.4+ */
     supported: boolean;
     /** macOS 15+: AutoFill can be turned on from a system prompt */
     canEnableInApp: boolean;
@@ -19,7 +19,7 @@ export const useNativeAutofillStatus = () => {
     const refresh = useCallback(async () => {
         const macos = window.ctxBridge?.macos;
         try {
-            if (!(macos && (await macos.isMAS()) && (await macos.isAutofillSupported()))) {
+            if (!(macos && (await macos.isAutofillSupported()))) {
                 return setStatus({ ...INITIAL_STATUS, loading: false });
             }
 

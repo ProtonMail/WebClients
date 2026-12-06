@@ -229,8 +229,12 @@ private final class HostConnectionManager {
         conn.exportedObject = ElectronCallbackHandler.shared
         conn.interruptionHandler = { [weak self, weak conn] in
             os_log("XPC connection interrupted — re-registering host", log: log, type: .error)
-            guard let self, let conn, lock.withLock({ self.shouldReconnect }) else { return }
-            registerHost(on: conn)
+            // Delayed like reconnects: a service that keeps rejecting the host would otherwise
+            // interrupt every attempt and spin this handler in a tight loop.
+            DispatchQueue.global().asyncAfter(deadline: .now() + 1) { [weak self, weak conn] in
+                guard let self, let conn, lock.withLock({ self.shouldReconnect }) else { return }
+                registerHost(on: conn)
+            }
         }
         conn.invalidationHandler = { [weak self] in
             os_log("XPC connection invalidated", log: log, type: .error)

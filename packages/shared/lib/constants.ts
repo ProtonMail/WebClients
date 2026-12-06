@@ -96,7 +96,6 @@ interface AppConfiguration {
     clientID: string;
     windowsClientID?: string;
     macosClientID?: string;
-    macosMASClientID?: string;
     linuxClientID?: string;
     icon: string;
     settingsSlug: string;
@@ -195,7 +194,6 @@ export const APPS_CONFIGURATION: { [key in APP_NAMES]: AppConfiguration } = {
         clientID: 'web-pass',
         windowsClientID: 'windows-pass',
         macosClientID: 'macos-pass',
-        macosMASClientID: 'macos-pass-mas',
         linuxClientID: 'linux-pass',
         icon: 'brand-proton-pass',
         settingsSlug: 'pass',

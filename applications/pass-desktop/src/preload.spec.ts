@@ -14,7 +14,6 @@ vi.mock('electron', () => ({
 vi.mock('@proton/desktop/disableMouseNavigation', () => ({ disableMouseNavigation: vi.fn() }));
 vi.mock('proton-pass-desktop-native', () => ({ native_macos: {} }));
 vi.mock('./utils/logger', () => ({ __esModule: true, default: {} }));
-vi.mock('./utils/platform', () => ({ isMAS: vi.fn() }));
 vi.mock('./lib/account-back-button', () => ({ setupAccountBackButton: vi.fn() }));
 
 const ipcOn = ipcRenderer.on as Mock;

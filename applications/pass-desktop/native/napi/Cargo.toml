@@ -6,10 +6,6 @@ version = "0.0.0"
 [lib]
 crate-type = ["cdylib"]
 
-[features]
-# Mac App Store only: links the Swift bridge (AutoFill, IAP), which needs macOS 14 and the Payment SDK.
-mas = []
-
 [dependencies]
 anyhow = "1.0.80"
 arboard = { version = "3.6.1", features = ["wayland-data-control"] }

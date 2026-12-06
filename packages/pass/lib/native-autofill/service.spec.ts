@@ -64,7 +64,7 @@ describe('createNativeAutofillService', () => {
     };
 
     const initTestService = async (options: {
-        isMas: boolean;
+        supported: boolean;
     }): Promise<{
         service: NativeAutofillService;
         onItemsRequested: Parameters<MacOSBridge['onItemsRequested']>[0];
@@ -73,7 +73,7 @@ describe('createNativeAutofillService', () => {
         onItemAutofilled: Parameters<MacOSBridge['onItemAutofilled']>[0];
         onPasskeyCreated: Parameters<MacOSBridge['onPasskeyCreated']>[0];
     }> => {
-        macos.isMAS.mockResolvedValue(options.isMas);
+        macos.isAutofillSupported.mockResolvedValue(options.supported);
         const service = createNativeAutofillService({ bridge, config, datasource });
         await service.init();
 
@@ -91,14 +91,13 @@ describe('createNativeAutofillService', () => {
         AppStateManager.reset();
 
         macos = {
-            isMAS: vi.fn(),
+            isAutofillSupported: vi.fn(),
             notifyHostUnlocked: vi.fn(),
             onItemsRequested: vi.fn(),
             onCredentialsRequested: vi.fn(),
             onItemIconRequested: vi.fn(),
             onItemAutofilled: vi.fn(),
             onPasskeyCreated: vi.fn(),
-            onHttpRequested: vi.fn(),
             indexLogins: vi.fn(),
             isAutofillEnabled: vi.fn().mockResolvedValue(false),
         } as unknown as Mocked<MacOSBridge>;
@@ -120,8 +119,8 @@ describe('createNativeAutofillService', () => {
     });
 
     describe('`NativeAutofillService::init`', () => {
-        test('noops when not on MAS', async () => {
-            await initTestService({ isMas: false });
+        test('noops when native AutoFill is unsupported', async () => {
+            await initTestService({ supported: false });
             expect(macos.onItemsRequested).not.toHaveBeenCalled();
             expect(macos.onCredentialsRequested).not.toHaveBeenCalled();
             expect(macos.onItemIconRequested).not.toHaveBeenCalled();
@@ -139,8 +138,8 @@ describe('createNativeAutofillService', () => {
             expect(macos.notifyHostUnlocked).not.toHaveBeenCalled();
         });
 
-        test('registers bridge listeners on MAS', async () => {
-            await initTestService({ isMas: true });
+        test('registers bridge listeners when native AutoFill is supported', async () => {
+            await initTestService({ supported: true });
             expect(macos.onItemsRequested).toHaveBeenCalledTimes(1);
             expect(macos.onCredentialsRequested).toHaveBeenCalledTimes(1);
             expect(macos.onItemIconRequested).toHaveBeenCalledTimes(1);
@@ -157,9 +156,9 @@ describe('createNativeAutofillService', () => {
             expect(macos.indexLogins).not.toHaveBeenCalled();
         });
 
-        test('noops when init ran but not on MAS', async () => {
+        test('noops when init ran but native AutoFill is unsupported', async () => {
             datasource.getItems.mockReturnValue([createLogin()]);
-            const { service } = await initTestService({ isMas: false });
+            const { service } = await initTestService({ supported: false });
             service.sync();
             expect(datasource.getItems).not.toHaveBeenCalled();
             expect(macos.indexLogins).not.toHaveBeenCalled();
@@ -168,7 +167,7 @@ describe('createNativeAutofillService', () => {
         test('indexes transformed logins after init', async () => {
             const items = [createLogin({ name: 'A', totpUri: 'otpauth://totp/A' })];
             datasource.getItems.mockReturnValue(items);
-            const { service } = await initTestService({ isMas: true });
+            const { service } = await initTestService({ supported: true });
 
             service.sync();
 
@@ -180,13 +179,13 @@ describe('createNativeAutofillService', () => {
 
     describe('`AppStatus` subscriber', () => {
         test('notifies host `true` on READY status', async () => {
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.READY);
             expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(true);
         });
 
         test('notifies host `false` on non-READY status', async () => {
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.SESSION_LOCKED);
             expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(false);
 
@@ -195,7 +194,7 @@ describe('createNativeAutofillService', () => {
         });
 
         test('wipes indexed logins once when signed out', async () => {
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.UNAUTHORIZED);
             AppStateManager.setLocalID(1);
             expect(macos.indexLogins).toHaveBeenCalledTimes(1);
@@ -203,7 +202,7 @@ describe('createNativeAutofillService', () => {
         });
 
         test('keeps indexed logins when locked', async () => {
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.DESKTOP_LOCKED);
             AppStateManager.setStatus(AppStatus.SESSION_LOCKED);
             expect(macos.indexLogins).not.toHaveBeenCalled();
@@ -219,7 +218,7 @@ describe('createNativeAutofillService', () => {
         test('indexes logins when AutoFill becomes enabled', async () => {
             const items = [createLogin()];
             datasource.getItems.mockReturnValue(items);
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
 
             macos.isAutofillEnabled.mockResolvedValue(true);
             await focus();
@@ -231,7 +230,7 @@ describe('createNativeAutofillService', () => {
         });
 
         test('does not index when AutoFill stays disabled', async () => {
-            await initTestService({ isMas: true });
+            await initTestService({ supported: true });
             await focus();
             expect(macos.indexLogins).not.toHaveBeenCalled();
         });
@@ -242,13 +241,13 @@ describe('createNativeAutofillService', () => {
             const itemA = createLogin({ name: 'A', totpUri: '' });
             const itemB = createLogin({ name: 'B', totpUri: 'otpauth://totp/B' });
             datasource.getItems.mockReturnValue([itemA, itemB]);
-            const { onItemsRequested } = await initTestService({ isMas: true });
+            const { onItemsRequested } = await initTestService({ supported: true });
             expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB]));
         });
 
         test('returns empty list when no items', async () => {
             datasource.getItems.mockReturnValue([]);
-            const { onItemsRequested } = await initTestService({ isMas: true });
+            const { onItemsRequested } = await initTestService({ supported: true });
             expect(onItemsRequested()).toEqual([]);
         });
 
@@ -256,7 +255,7 @@ describe('createNativeAutofillService', () => {
             const active = createLogin({ name: 'active' });
             const trashed: LoginItem = { ...createLogin({ name: 'trashed' }), state: ItemState.Trashed };
             datasource.getItems.mockReturnValue([active, trashed]);
-            const { onItemsRequested } = await initTestService({ isMas: true });
+            const { onItemsRequested } = await initTestService({ supported: true });
             expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active]));
         });
     });
@@ -265,7 +264,7 @@ describe('createNativeAutofillService', () => {
         test('returns deobfuscated credentials when found', async () => {
             const item = createLogin({ password: 'pw', totpUri: 'otpauth://totp/X' });
             datasource.getItem.mockReturnValue(item);
-            const { onCredsRequested } = await initTestService({ isMas: true });
+            const { onCredsRequested } = await initTestService({ supported: true });
 
             expect(onCredsRequested(item.shareId, item.itemId)).toEqual(intoNativeAutofillCredentials(item));
             expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
@@ -273,7 +272,7 @@ describe('createNativeAutofillService', () => {
 
         test('returns empty credentials when not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
-            const { onCredsRequested } = await initTestService({ isMas: true });
+            const { onCredsRequested } = await initTestService({ supported: true });
 
             expect(onCredsRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toEqual(EMPTY_CREDENTIALS);
         });
@@ -285,7 +284,7 @@ describe('createNativeAutofillService', () => {
             const dataURL = 'data:image/png;base64,iVBORw0KGgo';
             datasource.getItem.mockReturnValue(item);
             datasource.getItemIcon.mockResolvedValue(dataURL);
-            const { onItemIconRequested } = await initTestService({ isMas: true });
+            const { onItemIconRequested } = await initTestService({ supported: true });
 
             expect(await onItemIconRequested(item.shareId, item.itemId)).toBe(dataURL);
             expect(datasource.getItemIcon).toHaveBeenCalledWith(item);
@@ -293,7 +292,7 @@ describe('createNativeAutofillService', () => {
 
         test('returns null when item not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
-            const { onItemIconRequested } = await initTestService({ isMas: true });
+            const { onItemIconRequested } = await initTestService({ supported: true });
 
             expect(await onItemIconRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toBeNull();
             expect(datasource.getItemIcon).not.toHaveBeenCalled();
@@ -303,7 +302,7 @@ describe('createNativeAutofillService', () => {
             const item = createLogin();
             datasource.getItem.mockReturnValue(item);
             datasource.getItemIcon.mockResolvedValue(undefined);
-            const { onItemIconRequested } = await initTestService({ isMas: true });
+            const { onItemIconRequested } = await initTestService({ supported: true });
 
             expect(await onItemIconRequested(item.shareId, item.itemId)).toBeNull();
         });
@@ -315,7 +314,7 @@ describe('createNativeAutofillService', () => {
             const update = intoUpdate(item, ['https://proton.me/']);
 
             datasource.getItem.mockReturnValue(item);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
 
             expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
@@ -327,7 +326,7 @@ describe('createNativeAutofillService', () => {
             const update = intoUpdate(item, ['https://existing.com/', 'https://proton.me/']);
 
             datasource.getItem.mockReturnValue(item);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
 
             expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, update);
@@ -336,7 +335,7 @@ describe('createNativeAutofillService', () => {
         test('forwards no edit intent when no url is supplied', async () => {
             const item = createLogin();
             datasource.getItem.mockReturnValue(item);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(item.shareId, item.itemId);
 
             expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
@@ -345,7 +344,7 @@ describe('createNativeAutofillService', () => {
         test('forwards no edit intent when the url is invalid', async () => {
             const item = createLogin();
             datasource.getItem.mockReturnValue(item);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(item.shareId, item.itemId, 'not a url');
 
             expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
@@ -355,7 +354,7 @@ describe('createNativeAutofillService', () => {
             const { url } = sanitizeURL('https://proton.me');
             const item = createLogin({ urls: [url] });
             datasource.getItem.mockReturnValue(item);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(item.shareId, item.itemId, 'https://proton.me');
 
             expect(datasource.onItemAutofilled).toHaveBeenCalledWith(item, undefined);
@@ -363,7 +362,7 @@ describe('createNativeAutofillService', () => {
 
         test('noops when item not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
-            const { onItemAutofilled } = await initTestService({ isMas: true });
+            const { onItemAutofilled } = await initTestService({ supported: true });
             onItemAutofilled(uniqueId(), uniqueId(), 'https://proton.me');
 
             expect(datasource.onItemAutofilled).not.toHaveBeenCalled();
@@ -400,7 +399,7 @@ describe('createNativeAutofillService', () => {
 
             datasource.getItem.mockReturnValue(item);
             datasource.savePasskey.mockResolvedValue(true);
-            const { onPasskeyCreated } = await initTestService({ isMas: true });
+            const { onPasskeyCreated } = await initTestService({ supported: true });
 
             await expect(onPasskeyCreated(item.shareId, item.itemId, nativePasskey)).resolves.toBe(true);
             expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
@@ -414,7 +413,7 @@ describe('createNativeAutofillService', () => {
 
             datasource.getItem.mockReturnValue(item);
             datasource.savePasskey.mockResolvedValue(true);
-            const { onPasskeyCreated } = await initTestService({ isMas: true });
+            const { onPasskeyCreated } = await initTestService({ supported: true });
 
             await onPasskeyCreated(item.shareId, item.itemId, nativePasskey);
             expect(datasource.savePasskey).toHaveBeenCalledWith(update);
@@ -424,14 +423,14 @@ describe('createNativeAutofillService', () => {
             const item = createLogin({ passkeys: [] });
             datasource.getItem.mockReturnValue(item);
             datasource.savePasskey.mockResolvedValue(false);
-            const { onPasskeyCreated } = await initTestService({ isMas: true });
+            const { onPasskeyCreated } = await initTestService({ supported: true });
 
             await expect(onPasskeyCreated(item.shareId, item.itemId, nativePasskey)).resolves.toBe(false);
         });
 
         test('returns false and skips save when item not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
-            const { onPasskeyCreated } = await initTestService({ isMas: true });
+            const { onPasskeyCreated } = await initTestService({ supported: true });
 
             await expect(onPasskeyCreated(uniqueId() as ShareId, uniqueId() as ItemId, nativePasskey)).resolves.toBe(
                 false

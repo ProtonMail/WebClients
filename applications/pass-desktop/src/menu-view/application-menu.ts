@@ -8,7 +8,7 @@ import config from '../app/config';
 import { getBackLabel, goBackFromAccount } from '../lib/navigation';
 import type { PassElectronContext } from '../types';
 import { uninstallProton } from '../uninstallers/macos/uninstall';
-import { isMAS, isMac, isProdEnv } from '../utils/platform';
+import { isMac, isProdEnv } from '../utils/platform';
 
 type MenuKey = 'app' | 'file' | 'edit' | 'view' | 'window';
 type MenuProps = MenuItemConstructorOptions & { key: MenuKey };
@@ -126,15 +126,11 @@ export const setApplicationMenu = (mainWindow: BrowserWindow, ctx: PassElectronC
                         app.setLoginItemSettings({ openAtLogin: !app.getLoginItemSettings().openAtLogin });
                     },
                 },
-                ...(!isMAS()
-                    ? [
-                          {
-                              label: c('App menu').t`Uninstall ${PASS_APP_NAME}`,
-                              type: 'normal' as const,
-                              click: () => uninstallProton(),
-                          },
-                      ]
-                    : []),
+                {
+                    label: c('App menu').t`Uninstall ${PASS_APP_NAME}`,
+                    type: 'normal',
+                    click: () => uninstallProton(),
+                },
                 { type: 'separator' },
                 { role: 'quit' },
             ],

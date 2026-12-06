@@ -14,7 +14,6 @@ import type { Maybe, MaybeNull } from '../../types/utils';
 import { AppStatus } from '../../types/worker/state';
 import { asyncLock } from '../../utils/fp/promises';
 import { logId, logger } from '../../utils/logger';
-import { api } from '../api/api';
 import { clientReady } from '../client';
 import { fileAttachmentBuilder } from '../file-attachments/helpers';
 import { sanitizeURL } from '../urls/utils/sanitize';
@@ -121,38 +120,9 @@ export const createNativeAutofillService = ({
         return datasource.savePasskey(update);
     };
 
-    // Performs a payment-SDK HTTP request raised from Swift
-    const onHttpRequested = async ({
-        method,
-        endpoint,
-        body,
-    }: {
-        method: string;
-        endpoint: string;
-        body?: string;
-    }): Promise<{ status: number; body: Record<string, any> }> => {
-        /** SDK endpoints are absolute paths relative to `API_URL` (e.g. `/payments/v5/...`); the
-         * api client already targets the `/api` base, so drop the leading slash. */
-        if (!endpoint.startsWith('/')) throw new Error('Invalid SDK endpoint');
-        const url = endpoint.slice(1);
-        try {
-            const res = (await api({
-                url,
-                method: method.toLowerCase() as 'get' | 'post',
-                data: body ? JSON.parse(body) : undefined,
-                output: 'raw',
-            })) as Response;
-
-            return { status: res.status, body: await res.json().catch(() => ({})) };
-        } catch (err: any) {
-            if (typeof err?.status === 'number') return { status: err.status, body: err.data ?? {} };
-            throw err;
-        }
-    };
-
     const service: NativeAutofillService = {
         init: asyncLock(async () => {
-            if (!enabled && (await bridge.macos?.isMAS())) {
+            if (!enabled && (await bridge.macos?.isAutofillSupported())) {
                 enabled = true;
                 autofillEnabled = (await bridge.macos?.isAutofillEnabled().catch(() => false)) ?? false;
 
@@ -180,7 +150,6 @@ export const createNativeAutofillService = ({
                 bridge.macos?.onItemIconRequested(onItemIconRequested);
                 bridge.macos?.onItemAutofilled(onItemAutofilled);
                 bridge.macos?.onPasskeyCreated(onPasskeyCreated);
-                bridge.macos?.onHttpRequested(onHttpRequested);
             }
         }),
 

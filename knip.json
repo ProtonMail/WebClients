@@ -129,7 +129,6 @@
         },
         "applications/pass-desktop": {
             "entry": [
-                "electron-builder.config.js",
                 "webpack.main.config.ts",
                 "webpack.renderer.config.ts",
                 "webpack.options.ts",
@@ -138,7 +137,7 @@
             ],
             "project": ["src/**/*.{ts,tsx,scss}"],
             "ignore": ["src/uninstallers/macos/daemon/launcher.ts"],
-            "ignoreDependencies": ["electron-builder", "ts-node"]
+            "ignoreDependencies": ["ts-node"]
         },
         "applications/pass-extension": {
             "entry": [

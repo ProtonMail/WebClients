@@ -36,8 +36,8 @@ enum PeerRole: String {
 
     /// `identifier` is chosen by whoever signs the binary, so it is bound to the team through
     /// `com.apple.application-identifier`: a restricted entitlement AMFI only honours when a
-    /// provisioning profile of that team backs it. Leaf certificates can't be used for this,
-    /// Mac App Store and TestFlight leaves carry no team.
+    /// provisioning profile of that team backs it. This is why the app and its extension embed
+    /// Developer ID provisioning profiles (`signing/` and fastlane `build_developer_id`).
     var requirement: String {
         let req = "anchor apple generic"
             + " and identifier \"\(rawValue)\""

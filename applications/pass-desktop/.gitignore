@@ -101,3 +101,6 @@ macOS/Packages/PassRustCore
 # Swift bridge package build artifacts
 native/swift/.build/
 native/swift/.swiftpm/
+
+# Signing material copied in by CI (tools/install_macos_signing_cert.sh)
+signing/*.provisionprofile

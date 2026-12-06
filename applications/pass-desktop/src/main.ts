@@ -12,6 +12,7 @@ import { handleDeepLink, pickDeepLinkFromArgv } from './lib/auth/deep-link';
 import { authInterceptors } from './lib/auth/interceptors';
 import { migrateSameSiteCookies, upgradeSameSiteCookies } from './lib/cookies';
 import { PLATFORM_CLIENT_ID } from './lib/env';
+import { isNativeAutofillSupported } from './lib/native-macos';
 import { fixSSOUrl } from './lib/sso';
 import { flushAll, installCookieFlush } from './lib/storage/storage.flush';
 import { getTheme } from './lib/theming';
@@ -26,7 +27,7 @@ import { startup } from './startup';
 import { certificateVerifyProc } from './tls';
 import type { PassElectronContext } from './types';
 import logger from './utils/logger';
-import { isE2E, isMAS, isMac, isProdEnv, isWindows } from './utils/platform';
+import { isE2E, isMac, isProdEnv, isWindows } from './utils/platform';
 
 const ctx: PassElectronContext = { session: null, window: null, quitting: false, originHref: '/' };
 
@@ -214,7 +215,7 @@ await app.whenReady();
 
 // Register with the XPC service as early as possible so the AutoFill extension
 // sees isRunning=true before it polls for the first time.
-if (isMAS()) nativeMacOS.notifyHostRunning(true);
+if (isNativeAutofillSupported()) nativeMacOS.notifyHostRunning(true);
 app.configureHostResolver({
     enableAdditionalDnsQueryTypes: false,
     enableBuiltInResolver: true,
@@ -260,7 +261,7 @@ await createWindow(ctx.session);
 const coldLaunchDeepLink = pickDeepLinkFromArgv(process.argv);
 if (coldLaunchDeepLink) handleDeepLink(coldLaunchDeepLink, ctx);
 
-if (!isE2E() && !isMAS()) startUpdater(ctx.session);
+if (!isE2E()) startUpdater(ctx.session);
 
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
@@ -274,7 +275,7 @@ app.addListener('will-quit', async (event) => {
     if (exiting) return;
     event.preventDefault();
     exiting = true;
-    if (isMAS()) nativeMacOS.notifyHostRunning(false);
+    if (isNativeAutofillSupported()) nativeMacOS.notifyHostRunning(false);
     await cleanup();
     await flushAll(ctx.session);
     app.exit(0);

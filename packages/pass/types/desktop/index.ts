@@ -24,9 +24,6 @@ export interface MacOSBridge {
     indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
     isAutofillEnabled: () => Promise<boolean>;
     isAutofillSupported: () => Promise<boolean>;
-    isMAS: () => Promise<boolean>;
-    fetchIAPPlans: () => Promise<string>;
-    purchaseIAPPlan: (productId: string) => Promise<string>;
     notifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
     openSystemSettings: () => Promise<void>;
 
@@ -40,20 +37,6 @@ export interface MacOSBridge {
     onPasskeyCreated: (
         resolve: (shareId: ShareId, itemId: ItemId, passkey: NativePasskeyCreation) => Promise<boolean>
     ) => () => void;
-
-    /** Payment SDK (Swift) delegates its HTTP calls to the renderer's authenticated api client.
-     * `resolve` performs the request and returns the raw `{ status, body }` (the SDK core needs
-     * the status for non-2xx). `preload.ts` owns the `requestId` and replies back to Swift. */
-    onHttpRequested: (
-        resolve: (req: {
-            method: string;
-            endpoint: string;
-            body?: string;
-        }) => Promise<{ status: number; body: Record<string, any> }>
-    ) => () => void;
-
-    setPaymentSessionStateStreaming: (on: boolean) => Promise<void>;
-    onPaymentSessionStateChanged: (effect: (active: boolean) => void) => () => void;
 }
 
 export type ContextBridgeApi = {

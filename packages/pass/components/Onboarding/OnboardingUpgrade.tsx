@@ -1,4 +1,4 @@
-import { type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type FC, type ReactNode, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 import { c } from 'ttag';
@@ -49,10 +49,6 @@ import { useOnboarding } from './Provider/OnboardingContext';
 
 import './OnboardingUpgrade.scss';
 
-export type IapPlanOverride = {
-    value: AvailablePlans;
-    displayPrice: string;
-};
 type FeaturesTable = {
     comparisons: { label: string; badge?: 'light' | 'dark' }[];
     included: {
@@ -123,9 +119,9 @@ export const Content: FC = () => {
     const userID = authStore?.getUserID();
 
     const plusLifetimePrice = getSimplePriceString(getUserCurrency(user?.Currency), PASS_PLUS_LIFETIME_PRICE);
+    const displayLifetimeCard = passLifetimeFlag && supportedCurrencies.includes(user?.Currency ?? '');
     const plusTitle = PLAN_NAMES[PLANS.PASS];
     const welcomeUnlimitedVariant = useFeatureFlagVariant(PassFeature.PassOnboardingUpgrade);
-    const [isMas, setIsMas] = useState(false);
 
     /* Set cookie for A/B test when upgrade screen is shown (web/desktop only).
      * It will send a single API request (can be any) with the Unleash cookie for telemetry then delete the cookie */
@@ -135,12 +131,6 @@ export const Content: FC = () => {
             if (userID) revalidate(userID);
         }
     }, []);
-
-    useEffect(() => {
-        if (DESKTOP_BUILD) void window.ctxBridge?.macos?.isMAS().then(setIsMas);
-    }, []);
-
-    const displayLifetimeCard = passLifetimeFlag && supportedCurrencies.includes(user?.Currency ?? '') && !isMas;
 
     return (
         <section className="pass-onboarding-upgrade">
@@ -221,7 +211,7 @@ type PassPlanOption = {
     label: ReactNode;
 };
 
-export const Description: FC<{ iapPlans?: IapPlanOverride[] }> = ({ iapPlans }) => {
+export const Description: FC = () => {
     const { selected = PLANS.PASS, setSelected } = useOnboarding<AvailablePlans>();
     const online = useOnline();
     const user = useSelector(selectUser);
@@ -230,20 +220,12 @@ export const Description: FC<{ iapPlans?: IapPlanOverride[] }> = ({ iapPlans }) 
 
     const currency = getUserCurrency(user?.Currency);
     const plansOptions = useMemo<PassPlanOption[]>(() => {
-        const getPriceLabel = (price: string) => c('PassOnboardingOffer').t`${price}/month`;
-        const getIapPriceLabel = (price: string) => c('PassOnboardingOffer').t`${price}/year`;
-
-        if (iapPlans?.length) {
-            return iapPlans.map(({ value, displayPrice }) => ({
-                value,
-                title: PLAN_NAMES[value],
-                label: getIapPriceLabel(displayPrice),
-            }));
-        }
-
         const [passPlusPrice, protonUnlimitedPrice] = [PASS_PLUS_PRICE, PROTON_UNLIMITED_PRICE].map((price) =>
             getSimplePriceString(currency, price)
         );
+
+        // Moved into a function since the label is the same, but the variable changes (preventing lint error)
+        const getPriceLabel = (price: string) => c('PassOnboardingOffer').t`${price}/month`;
 
         return [
             {
@@ -257,7 +239,7 @@ export const Description: FC<{ iapPlans?: IapPlanOverride[] }> = ({ iapPlans }) 
                 label: getPriceLabel(protonUnlimitedPrice),
             },
         ];
-    }, [currency, iapPlans]);
+    }, [currency]);
 
     return (
         <>
