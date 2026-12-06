@@ -47,6 +47,7 @@ import {
 } from './SubscriptionsList/NewsletterSubscriptionMailComponents';
 import { NewsletterSubscriptionViewPlaceholder } from './SubscriptionsList/NewsletterSubscriptionViewPlaceholder';
 import { useNewsletterSubscriptionTelemetry } from './useNewsletterSubscriptionTelemetry';
+import { useShouldHoldBackIntroduction } from './useShouldHoldBackIntroduction';
 
 import './NewsletterSubscriptionView.scss';
 
@@ -67,6 +68,8 @@ const emptyElementsData: ElementsStructure = {
 
 export const NewsletterSubscriptionView = ({ elementsData, actions }: NewsletterSubscriptionViewProps) => {
     const { feature } = useFeature(FeatureCode.NewsletterSubscriptionViewOnboarding);
+    // The cleanup opens instead of the introduction and marks it seen
+    const shouldHoldBackIntroduction = useShouldHoldBackIntroduction();
     const newsletterSubscriptionID = useMailSelector(selectNewsletterSubscriptionID);
 
     const { resizeAreaRef } = useMailboxLayoutProvider();
@@ -103,7 +106,7 @@ export const NewsletterSubscriptionView = ({ elementsData, actions }: Newsletter
     };
 
     useEffect(() => {
-        if (feature && !feature?.Value && !isDomBusy) {
+        if (feature && !feature?.Value && !isDomBusy && !shouldHoldBackIntroduction) {
             onboardingModal.openModal(true);
         }
 
@@ -112,7 +115,7 @@ export const NewsletterSubscriptionView = ({ elementsData, actions }: Newsletter
             hasSentPageView.current = true;
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-FE8E1A
-    }, [feature?.Value, isDomBusy]);
+    }, [feature?.Value, isDomBusy, shouldHoldBackIntroduction]);
 
     useEffect(() => {
         if (activeSubscription && activeSubscription.ID) {
