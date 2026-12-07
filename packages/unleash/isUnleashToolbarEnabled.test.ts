@@ -33,10 +33,17 @@ describe('isUnleashToolbarEnabled', () => {
         vi.clearAllMocks();
     });
 
-    it('returns true in a development build without opting in', () => {
+    it('returns false in a development build without opting in', () => {
         setNodeEnv('development');
 
-        expect(isUnleashToolbarEnabled()).toBe(true);
+        expect(isUnleashToolbarEnabled()).toBe(false);
+    });
+
+    it('returns false in a development build on a dev or black host without opting in', () => {
+        setNodeEnv('development');
+        mockIsDevOrBlackHost.mockReturnValue(true);
+
+        expect(isUnleashToolbarEnabled()).toBe(false);
     });
 
     it('returns false on a dev or black host by default', () => {
@@ -45,7 +52,8 @@ describe('isUnleashToolbarEnabled', () => {
         expect(isUnleashToolbarEnabled()).toBe(false);
     });
 
-    it('returns true on a dev or black host when the opt-in key is set', () => {
+    it('returns true in a development build on a dev or black host when the opt-in key is set', () => {
+        setNodeEnv('development');
         mockIsDevOrBlackHost.mockReturnValue(true);
         window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, 'true');
 
@@ -53,7 +61,15 @@ describe('isUnleashToolbarEnabled', () => {
         expect(mockIsDevOrBlackHost).toHaveBeenCalledWith(window.location.host);
     });
 
+    it('returns false in a production build on a dev or black host even when the opt-in key is set', () => {
+        mockIsDevOrBlackHost.mockReturnValue(true);
+        window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, 'true');
+
+        expect(isUnleashToolbarEnabled()).toBe(false);
+    });
+
     it.each(['false', '1', 'yes', ''])('ignores the opt-in key set to %p', (value) => {
+        setNodeEnv('development');
         mockIsDevOrBlackHost.mockReturnValue(true);
         window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, value);
 
@@ -61,19 +77,14 @@ describe('isUnleashToolbarEnabled', () => {
     });
 
     it('stays disabled on any other host even when the opt-in key is set', () => {
+        setNodeEnv('development');
         window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, 'true');
 
         expect(isUnleashToolbarEnabled()).toBe(false);
     });
 
-    it('returns false under WebDriver in a development build', () => {
+    it('returns false under WebDriver in an opted-in development build', () => {
         setNodeEnv('development');
-        setWebDriver(true);
-
-        expect(isUnleashToolbarEnabled()).toBe(false);
-    });
-
-    it('returns false under WebDriver on an opted-in dev or black host', () => {
         mockIsDevOrBlackHost.mockReturnValue(true);
         window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, 'true');
         setWebDriver(true);
