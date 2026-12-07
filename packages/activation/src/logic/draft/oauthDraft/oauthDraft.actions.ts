@@ -27,5 +27,7 @@ export const submitProducts = createAction<ImportType[]>(`${OAUTH_ACTION_PREFIX}
 
 export const changeOAuthStep = createAction<MailImportState['step']>(`${OAUTH_ACTION_PREFIX}/changeOAuthStep`);
 
+export const setOAuthError = createAction<boolean>(`${OAUTH_ACTION_PREFIX}/setOAuthError`);
+
 export const updateCalendarData = createAction<ImporterCalendar[]>(`${OAUTH_ACTION_PREFIX}/updateCalendarData`);
 export const updateEmailsData = createAction<MailImportFields>(`${OAUTH_ACTION_PREFIX}/updateEmailsData`);

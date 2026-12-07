@@ -2,7 +2,7 @@ import { fireEvent, screen } from '@testing-library/dom';
 import { vi } from 'vitest';
 
 import { EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '../../../../interface';
-import { changeOAuthStep, startOauthDraft } from '../../../../logic/draft/oauthDraft/oauthDraft.actions';
+import { changeOAuthStep, setOAuthError, startOauthDraft } from '../../../../logic/draft/oauthDraft/oauthDraft.actions';
 import { selectOauthImportStateStep } from '../../../../logic/draft/oauthDraft/oauthDraft.selector';
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../../logic/store';
 import { easySwitchRender } from '../../../../tests/render';
@@ -37,6 +37,7 @@ const Harness = () => {
         <>
             {step && <DriveImportFlow triggerOAuth={step === 'instructions' ? () => {} : undefined} />}
             <button onClick={start}>start</button>
+            <button onClick={() => dispatch(setOAuthError(true))}>fail</button>
             <button onClick={() => dispatch(changeOAuthStep('prepare-import'))}>to prepare</button>
             <button onClick={() => dispatch(changeOAuthStep('success'))}>to success</button>
         </>
@@ -68,5 +69,19 @@ describe('DriveImportFlow', () => {
         screen.getByText('Import started');
         expect(screen.getByTestId('modal:close')).toBeEnabled();
         expectSameDialog();
+    });
+
+    it('shows the error step in the same dialog when the OAuth fails, and resets the draft on "Got it"', () => {
+        easySwitchRender(<Harness />);
+        fireEvent.click(screen.getByText('start'));
+        const dialog = document.querySelector('dialog');
+
+        fireEvent.click(screen.getByText('fail'));
+        screen.getByText('Something went wrong');
+        expect(document.querySelector('dialog')).toBe(dialog);
+
+        fireEvent.click(screen.getByText('Got it'));
+        expect(screen.queryByText('Something went wrong')).toBeNull();
+        expect(screen.queryByText('Easy Switch from Google Drive')).toBeNull();
     });
 });

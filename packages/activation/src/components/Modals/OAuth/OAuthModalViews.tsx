@@ -43,6 +43,8 @@ export interface OAuthDraftSummary {
  */
 export interface OAuthModalViewsOverride {
     matches: (draft: OAuthDraftSummary) => boolean;
+    /** The overriding views render the OAuth error flag themselves, so OAuth failures are reported through it instead of a notification */
+    handlesOAuthError?: boolean;
     views: Partial<OAuthModalViews>;
 }
 

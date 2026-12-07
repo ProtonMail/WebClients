@@ -34,6 +34,8 @@ export type MailImportState = {
     products?: ImportType[];
     hasReadInstructions?: boolean;
     isCreatingImporter?: boolean;
+    /** Set when the Google sign-in or the importer creation failed on a flow that shows its own error step */
+    hasOAuthError?: boolean;
     scopes?: string[];
     importerData?: ImporterData;
 };

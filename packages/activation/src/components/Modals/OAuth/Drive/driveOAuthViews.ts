@@ -10,6 +10,7 @@ import { isDriveOnlyDraft } from './isDriveOnlyDraft';
  */
 export const driveOAuthViewsOverride: OAuthModalViewsOverride = {
     matches: isDriveOnlyDraft,
+    handlesOAuthError: true,
     views: {
         Instructions: DriveImportFlow,
         LoadingImporter: DriveImportFlow,

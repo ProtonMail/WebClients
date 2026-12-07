@@ -1,9 +1,9 @@
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
 import { ImportType } from '../../../interface';
-import { getIsImportAddressMissing } from './importAddress.helpers';
+import { hasValidAddressForImport } from './importAddress.helpers';
 
-describe('getIsImportAddressMissing', () => {
+describe('hasValidAddressForImport', () => {
     const address = { ID: 'address-id' } as Address;
 
     it.each([
@@ -13,20 +13,20 @@ describe('getIsImportAddressMissing', () => {
         [undefined],
         [[]],
         [[ImportType.DRIVE, ImportType.MAIL]],
-    ])('is true without an available address for products %j', (products) => {
-        expect(getIsImportAddressMissing(products, [])).toBe(true);
-        expect(getIsImportAddressMissing(products, undefined)).toBe(true);
+    ])('is false without an available address for products %j', (products) => {
+        expect(hasValidAddressForImport(products, [])).toBe(false);
+        expect(hasValidAddressForImport(products, undefined)).toBe(false);
     });
 
-    it('is false for a Drive-only import without an available address', () => {
-        expect(getIsImportAddressMissing([ImportType.DRIVE], [])).toBe(false);
-        expect(getIsImportAddressMissing([ImportType.DRIVE], undefined)).toBe(false);
+    it('is true for a Drive-only import without an available address', () => {
+        expect(hasValidAddressForImport([ImportType.DRIVE], [])).toBe(true);
+        expect(hasValidAddressForImport([ImportType.DRIVE], undefined)).toBe(true);
     });
 
     it.each([[[ImportType.MAIL]], [[ImportType.CALENDAR]], [undefined], [[ImportType.DRIVE]]])(
-        'is false with an available address for products %j',
+        'is true with an available address for products %j',
         (products) => {
-            expect(getIsImportAddressMissing(products, [address])).toBe(false);
+            expect(hasValidAddressForImport(products, [address])).toBe(true);
         }
     );
 });

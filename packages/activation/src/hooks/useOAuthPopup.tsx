@@ -1,9 +1,12 @@
+import { c } from 'ttag';
+
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { useApiEnvironmentConfig } from '@proton/mail/store/importerConfig/hooks';
 import { GSUITE_OAUTH_PATH, MICROSOFT_BUSINESS_OAUTH_PATH } from '@proton/shared/lib/api/activation';
 import { createUrl } from '@proton/shared/lib/fetch/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { openOAuthPopup } from '../helpers/oAuthPopup';
+import { type OAuthPopupErrorReason, openOAuthPopup } from '../helpers/oAuthPopup';
 import { type EASY_SWITCH_FEATURES, ImportProvider, OAUTH_PROVIDER, type OAuthProps } from '../interface';
 import {
     generateGoogleOAuthParams,
@@ -36,14 +39,32 @@ interface GenericOAuth {
 
 type OAuthArgs = (OlesOAuth | GoogleOAuth | GenericOAuth) & {
     callback: (oauthProps: OAuthProps) => void | Promise<void>;
+    /** Replaces the default error notification */
+    onError?: (reason: OAuthPopupErrorReason) => void;
 };
 
 const useOAuthPopup = ({ errorMessage }: Props) => {
     const [config, loadingConfig] = useApiEnvironmentConfig();
     const selectAccountDisabled = useFlag('EasySwitchOutlookSelectAccountDisabled');
+    const { createNotification } = useNotifications();
+
+    const notifyError = (reason: OAuthPopupErrorReason) => {
+        const title =
+            reason === 'cancelled' ? c('Error').t`Authentication canceled.` : c('Error').t`Authentication error.`;
+        createNotification({
+            text: (
+                <div className="text-center">
+                    {title}
+                    <br />
+                    {errorMessage}
+                </div>
+            ),
+            type: 'error',
+        });
+    };
 
     const triggerOAuthPopup = async (args: OAuthArgs) => {
-        const { provider, callback } = args;
+        const { provider, callback, onError } = args;
         let authorizationUrl;
         const redirectUri = getOAuthRedirectURL(provider);
 
@@ -83,7 +104,7 @@ const useOAuthPopup = ({ errorMessage }: Props) => {
             }
         }
 
-        void openOAuthPopup({ authorizationUrl, redirectUri, provider, callback, errorMessage });
+        void openOAuthPopup({ authorizationUrl, redirectUri, provider, callback, onError: onError ?? notifyError });
     };
 
     return { triggerOAuthPopup, loadingConfig };

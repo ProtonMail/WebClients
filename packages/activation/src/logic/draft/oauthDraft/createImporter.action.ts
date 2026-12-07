@@ -40,7 +40,7 @@ import {
     ImportType,
 } from '../../../interface';
 import type { EasySwitchThunkExtra } from '../../store';
-import { MISSING_ADDRESS_ERROR_MESSAGE, getIsImportAddressMissing } from './importAddress.helpers';
+import { MISSING_ADDRESS_ERROR_MESSAGE, hasValidAddressForImport } from './importAddress.helpers';
 import { OAUTH_ACTION_PREFIX } from './oauthDraft.actions';
 import type { ImporterCalendar, ImporterData } from './oauthDraft.interface';
 
@@ -49,6 +49,8 @@ type Props = {
     source: EASY_SWITCH_SOURCES;
     availableAddresses: Address[];
     user: UserModel;
+    /** The active views show their own error step, so a failure keeps the draft open instead of resetting it */
+    handlesOAuthError?: boolean;
 };
 
 interface ImportRawData {
@@ -74,7 +76,7 @@ export const createImporterThunk = createAsyncThunk<ImporterData, Props, EasySwi
         const provider = state.oauthDraft.provider;
 
         // Checked before any API call, against the products of the store: no importer is left orphaned
-        if (getIsImportAddressMissing(products, availableAddresses)) {
+        if (!hasValidAddressForImport(products, availableAddresses)) {
             throw new Error(MISSING_ADDRESS_ERROR_MESSAGE);
         }
 

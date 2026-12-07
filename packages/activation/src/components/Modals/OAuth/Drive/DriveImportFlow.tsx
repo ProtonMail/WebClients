@@ -1,6 +1,11 @@
-import { selectOauthImportStateStep } from '../../../../logic/draft/oauthDraft/oauthDraft.selector';
-import { useEasySwitchSelector } from '../../../../logic/store';
+import { resetOauthDraft } from '../../../../logic/draft/oauthDraft/oauthDraft.actions';
+import {
+    selectOauthImportStateHasOAuthError,
+    selectOauthImportStateStep,
+} from '../../../../logic/draft/oauthDraft/oauthDraft.selector';
+import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../../logic/store';
 import { EasySwitchStepModalHost } from '../../EasySwitchStepModal/EasySwitchStepModalHost';
+import { DriveImportGenericErrorStep } from './DriveImportGenericErrorStep';
 import { DriveImportProcessModal } from './DriveImportProcessModal';
 import { DriveInstructionsStep } from './DriveInstructionsStep';
 
@@ -17,15 +22,18 @@ interface Props {
  * started" instead of closing and reopening (with its animation) at each step.
  */
 export const DriveImportFlow = ({ triggerOAuth }: Props) => {
+    const dispatch = useEasySwitchDispatch();
     const step = useEasySwitchSelector(selectOauthImportStateStep);
+    const hasOAuthError = useEasySwitchSelector(selectOauthImportStateHasOAuthError);
 
-    return (
-        <EasySwitchStepModalHost>
-            {step === 'instructions' && triggerOAuth ? (
-                <DriveInstructionsStep triggerOAuth={triggerOAuth} />
-            ) : (
-                <DriveImportProcessModal />
-            )}
-        </EasySwitchStepModalHost>
-    );
+    let content;
+    if (hasOAuthError) {
+        content = <DriveImportGenericErrorStep onClose={() => dispatch(resetOauthDraft())} />;
+    } else if (step === 'instructions' && triggerOAuth) {
+        content = <DriveInstructionsStep triggerOAuth={triggerOAuth} />;
+    } else {
+        content = <DriveImportProcessModal />;
+    }
+
+    return <EasySwitchStepModalHost>{content}</EasySwitchStepModalHost>;
 };

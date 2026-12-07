@@ -81,7 +81,20 @@ const oauthDraftSlice = createSlice({
             }
         });
 
-        builder.addCase(createImporterThunk.rejected, (state) => {
+        builder.addCase(actions.setOAuthError, (state, action) => {
+            // A Google popup can finish after the dialog closed and reset the draft: nothing to flag then
+            if (state.mailImport) {
+                state.mailImport.hasOAuthError = action.payload;
+            }
+        });
+
+        builder.addCase(createImporterThunk.rejected, (state, action) => {
+            // Views with their own error step keep the modal open to show it
+            if (action.meta.arg.handlesOAuthError && state.mailImport) {
+                state.mailImport.isCreatingImporter = false;
+                state.mailImport.hasOAuthError = true;
+                return;
+            }
             state.step = 'idle';
             delete state.provider;
             delete state.mailImport;
