@@ -968,8 +968,8 @@ overrides:
   webpack-dev-middleware@^6.1.2: 8.6.3
   webpack-dev-middleware@^8.0.3: 8.6.3
   webpack-dev-server@^4.0.0: 6.1.0
-  websocket-driver@>=0.5.1: 0.8.2
-  websocket-driver@^0.7.4: 0.8.2
+  websocket-driver@>=0.5.1: 0.8.3
+  websocket-driver@^0.7.4: 0.8.3
   whatwg-url: ^14.2.0
   ws@8.18.0: 8.23.1
   ws@^5.2.0: 5.2.8
@@ -30620,8 +30620,8 @@ packages:
     resolution: {integrity: sha512-CHbl2ZQbxx164IgWRgzJno4hWtM4tFbRam1QfI3Yxhs3w/DvqluVxVWeXs3oL5/fbGkSNLKo0Ty5MgUWceNhog==}
     engines: {node: '>=6.0.0', npm: '>=3.10.0'}
 
-  websocket-driver@0.8.2:
-    resolution: {integrity: sha512-ibgpDbtuNYeh1AAm5iJvtGDMKMFGytmQ5wT7Ti6idUI/qbuITYxkyrHVEYNpl58VBbjvlGz3eNFKStiuZGuLNg==}
+  websocket-driver@0.8.3:
+    resolution: {integrity: sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==}
     engines: {node: '>=0.10.0'}
 
   websocket-extensions@0.2.0:
@@ -43139,7 +43139,7 @@ snapshots:
 
   faye-websocket@0.11.4:
     dependencies:
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   fd-package-json@2.0.0:
     dependencies:
@@ -49366,7 +49366,7 @@ snapshots:
     dependencies:
       faye-websocket: 0.11.4
       uuid: 8.3.2
-      websocket-driver: 0.8.2
+      websocket-driver: 0.8.3
 
   socks-proxy-agent@10.1.0(supports-color@11.0.0):
     dependencies:
@@ -51531,7 +51531,7 @@ snapshots:
     dependencies:
       sdp: 3.2.0
 
-  websocket-driver@0.8.2:
+  websocket-driver@0.8.3:
     dependencies:
       http-parser-js: 0.5.10
       safe-buffer: 5.2.1

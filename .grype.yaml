@@ -205,6 +205,17 @@ ignore:
           type: npm
           version: 13.0.6
 
+    # GHSA-c6wh-w8c3-cv3g (absolute ignore pattern bypassed when root/cwd contains braces) is patched
+    # only in 14.0.6. 10.5.0 comes from cacache, test-exclude, rimraf and sucrase, which still require
+    # ^10. Build and test tooling walking repository paths, never a path containing braces.
+    - vulnerability: GHSA-c6wh-w8c3-cv3g
+      reason: >-
+          Accepted: build and test tooling walking repository paths; patched only in 14.0.6, which no parent release accepts yet.
+      package:
+          name: glob
+          type: npm
+          version: 10.5.0
+
     ## minimatch@3.1.5 / 5.1.9 / 9.0.9 / 10.2.6 (via eslint 9/10 and its plugins, typescript-eslint,
     ## glob, test-exclude, electron-builder and @electron/asar, netlify-cli, ts-morph, serve)
     # Accepted risk: patched only in 11.0.1, a major that removes makeRe(), Minimatch#regexp and the
@@ -338,6 +349,13 @@ ignore:
     - vulnerability: GHSA-72fp-85cc-g945
       reason: >-
           Accepted: zstd magic header crash without native zstd; needs a crafted archive, and build and dev tooling only extracts upstream release archives; patched only in 8.0.0, which no parent release accepts yet.
+      package:
+          name: tar
+          type: npm
+          version: 7.5.24
+    - vulnerability: GHSA-9239-v992-p74f
+      reason: >-
+          Accepted: decompression ratio limit bypass leading to unbounded memory use; needs a crafted archive, and build and dev tooling only extracts upstream release archives; patched only in 8.0.0, which no parent release accepts yet.
       package:
           name: tar
           type: npm
