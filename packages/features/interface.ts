@@ -87,6 +87,9 @@ export enum FeatureCode {
     NewsletterSubscriptionViewOnboarding = 'NewsletterSubscriptionViewOnboarding',
     NewsletterSubscriptionSpotlight = 'NewsletterSubscriptionSpotlight',
 
+    // Flags for saving attachments to Drive
+    MailSaveToDriveSpotlight = 'MailSaveToDriveSpotlight',
+
     // Flags for the category views
     CategoryViewB2COnboardingViewFlags = 'CategoryViewB2COnboardingViewFlags',
     CategoryViewB2BOnboardingViewFlags = 'CategoryViewB2BOnboardingViewFlags',
