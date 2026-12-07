@@ -2364,6 +2364,16 @@ describe('DocumentViewerV2', () => {
         await waitFor(() => expect(restoreButton()).toBeEnabled())
       })
 
+      test("asks with /doc's words, which say what happens to comments and suggestions", async () => {
+        await openOlderRevision()
+
+        await userEvent.click(restoreButton()!)
+
+        expect(confirmation()).toHaveTextContent(
+          'Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.',
+        )
+      })
+
       test("confirmed, replaces the live editor's state with the view's, closes the history and offers Undo", async () => {
         await openOlderRevision()
 
