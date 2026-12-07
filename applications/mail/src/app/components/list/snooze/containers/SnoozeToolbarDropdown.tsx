@@ -8,6 +8,8 @@ import { TelemetryMailEvents } from '@proton/shared/lib/api/telemetry';
 
 import useSnooze from '../../../../hooks/actions/useSnooze';
 import { useSelectAll } from '../../../../hooks/useSelectAll';
+import { selectLabelID } from '../../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../../store/hooks';
 import type { DropdownRenderProps } from '../../../toolbar/ToolbarDropdown';
 import ToolbarDropdown from '../../../toolbar/ToolbarDropdown';
 import SnoozeUpsellModal from '../components/SnoozeUpsellModal';
@@ -17,12 +19,12 @@ import SnoozeToolbarDropdownStepWrapper, {
 } from './SnoozeToolbarDropdownStepWrapper';
 
 interface Props {
-    labelID: string;
     selectedIDs: string[];
 }
 
-const SnoozeToolbarDropdown = ({ selectedIDs, labelID }: Props) => {
+const SnoozeToolbarDropdown = ({ selectedIDs }: Props) => {
     const api = useApi();
+    const labelID = useMailSelector(selectLabelID);
 
     const { canSnooze, canUnsnooze } = useSnooze();
     const { selectAll } = useSelectAll({ labelID });

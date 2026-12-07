@@ -22,9 +22,8 @@ vi.mocked(useLabels).mockReturnValue([[], false]);
 vi.mock('../../../store/hooks');
 const mockUseMailSelector = vi.mocked(useMailSelector);
 
-const getProps = (labelID: string) => {
+const getProps = () => {
     return {
-        labelID,
         isExtraTiny: false,
         isNarrow: false,
         isTiny: false,
@@ -32,6 +31,11 @@ const getProps = (labelID: string) => {
         onMove: vi.fn(),
         onDelete: vi.fn(),
     };
+};
+
+const renderMoveButtons = (labelID: string) => {
+    mockUseMailSelector.mockReturnValue(labelID);
+    return render(<MoveButtons {...getProps()} />);
 };
 
 describe('MoveButtons', () => {
@@ -50,22 +54,19 @@ describe('MoveButtons', () => {
     };
 
     it('should display trash, archive and spam actions in Inbox', () => {
-        mockUseMailSelector.mockReturnValue(MAILBOX_LABEL_IDS.INBOX);
-        render(<MoveButtons {...getProps(MAILBOX_LABEL_IDS.INBOX)} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.INBOX);
 
         assertTrashArchiveSpam();
     });
 
     it('should display trash, archive and spam actions in Starred', () => {
-        mockUseMailSelector.mockReturnValue(MAILBOX_LABEL_IDS.STARRED);
-        render(<MoveButtons {...getProps(MAILBOX_LABEL_IDS.STARRED)} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.STARRED);
 
         assertTrashArchiveSpam();
     });
 
     it('should display trash, inbox, archive and spam actions in All Mail', () => {
-        mockUseMailSelector.mockReturnValue(MAILBOX_LABEL_IDS.ALL_MAIL);
-        render(<MoveButtons {...getProps(MAILBOX_LABEL_IDS.ALL_MAIL)} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.ALL_MAIL);
 
         screen.getByText('Move to trash');
         screen.getByText('Move to inbox');
@@ -75,24 +76,21 @@ describe('MoveButtons', () => {
     });
 
     it('should display trash, archive and spam actions in a custom folder', () => {
-        mockUseMailSelector.mockReturnValue(folderID);
         vi.mocked(useLabels).mockReturnValue([[{ ID: folderID, Type: LABEL_TYPE.MESSAGE_FOLDER } as Label], false]);
-        render(<MoveButtons {...getProps(folderID)} />);
+        renderMoveButtons(folderID);
 
         assertTrashArchiveSpam();
     });
 
     it('should display trash, archive and spam actions in a custom label', () => {
-        mockUseMailSelector.mockReturnValue(labelID);
         vi.mocked(useLabels).mockReturnValue([[{ ID: labelID, Type: LABEL_TYPE.MESSAGE_LABEL } as Label], false]);
-        render(<MoveButtons {...getProps(labelID)} />);
+        renderMoveButtons(labelID);
 
         assertTrashArchiveSpam();
     });
 
     const assertTrashArchiveDelete = (labelID: string) => {
-        mockUseMailSelector.mockReturnValue(labelID);
-        render(<MoveButtons {...getProps(labelID)} />);
+        renderMoveButtons(labelID);
 
         screen.getByText('Move to trash');
         screen.getByText('Move to archive');
@@ -120,8 +118,7 @@ describe('MoveButtons', () => {
     });
 
     it('should display trash and archive actions in Scheduled', async () => {
-        const props = getProps(MAILBOX_LABEL_IDS.SCHEDULED);
-        render(<MoveButtons {...props} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.SCHEDULED);
 
         // Actions displayed
         screen.getByText('Move to trash');
@@ -135,8 +132,7 @@ describe('MoveButtons', () => {
     });
 
     it('should display trash, inbox and spam actions in Archive', async () => {
-        const props = getProps(MAILBOX_LABEL_IDS.ARCHIVE);
-        render(<MoveButtons {...props} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.ARCHIVE);
 
         // Actions displayed
         screen.getByText('Move to trash');
@@ -150,8 +146,7 @@ describe('MoveButtons', () => {
     });
 
     it('should display trash, nospam and delete actions in Spam', async () => {
-        const props = getProps(MAILBOX_LABEL_IDS.SPAM);
-        render(<MoveButtons {...props} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.SPAM);
 
         // Actions displayed
         screen.getByText('Move to trash');
@@ -165,8 +160,7 @@ describe('MoveButtons', () => {
     });
 
     it('should display inbox, archive and delete actions in Trash', async () => {
-        const props = getProps(MAILBOX_LABEL_IDS.TRASH);
-        render(<MoveButtons {...props} />);
+        renderMoveButtons(MAILBOX_LABEL_IDS.TRASH);
 
         // Actions displayed
         screen.getByText('Move to inbox');

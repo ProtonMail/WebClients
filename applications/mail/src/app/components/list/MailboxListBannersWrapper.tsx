@@ -40,12 +40,11 @@ const MailboxListBannersWrapper = ({ columnLayout, checkedIDs, onCheckAll }: Mai
         <>
             {canShowSelectAllBanner && (
                 <div className="shrink-0">
-                    <SelectAllBanner labelID={labelID} onCheckAll={onCheckAll} />
+                    <SelectAllBanner onCheckAll={onCheckAll} />
                 </div>
             )}
 
             <ListBanners
-                labelID={labelID}
                 columnLayout={columnLayout}
                 esState={{ isESLoading, isSearch, showESSlowToolbar }}
                 canDisplayTaskRunningBanner={!!taskIsRunningInLabel}

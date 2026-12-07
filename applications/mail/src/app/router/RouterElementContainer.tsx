@@ -9,7 +9,7 @@ import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
 import ConversationView from '../components/conversation/ConversationView';
 import MessageOnlyView from '../components/message/MessageOnlyView';
-import { selectElementID, selectLabelID, selectMessageID } from '../store/elements/elementsSelectors';
+import { selectElementID, selectMessageID } from '../store/elements/elementsSelectors';
 import { useMailSelector } from '../store/hooks';
 import { useMailboxLayoutProvider } from './components/MailboxLayoutContext';
 import { useMailSettingsViewModeEvent } from './hooks/useMailSettingsViewModeEvent';
@@ -22,7 +22,6 @@ interface Props {
 
 export const RouterElementContainer = ({ navigation, actions }: Props) => {
     const elementID = useMailSelector(selectElementID);
-    const labelID = useMailSelector(selectLabelID);
     const messageID = useMailSelector(selectMessageID);
     const { handleBack } = navigation;
     const { checkedIDs, onMessageReady } = actions;
@@ -55,7 +54,6 @@ export const RouterElementContainer = ({ navigation, actions }: Props) => {
                 (isConversationContentView ? (
                     <ConversationView
                         hidden={showPlaceholder}
-                        labelID={labelID}
                         messageID={messageID}
                         mailSettings={mailSettings!}
                         conversationID={elementID as string}
@@ -68,7 +66,6 @@ export const RouterElementContainer = ({ navigation, actions }: Props) => {
                 ) : (
                     <MessageOnlyView
                         hidden={showPlaceholder}
-                        labelID={labelID}
                         mailSettings={mailSettings!}
                         messageID={elementID as string}
                         onBack={handleBack}

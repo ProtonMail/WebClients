@@ -60,7 +60,7 @@ describe('EmptyListPlaceholder', () => {
             itemsToComplete: ['Import'],
         } as OnboardingChecklistContext);
 
-        render(<EmptyListPlaceholder labelID="labelID" isSearch={false} isUnread={false} />);
+        render(<EmptyListPlaceholder isSearch={false} isUnread={false} />);
         screen.getByTestId('onboarding-importers');
     });
 
@@ -70,7 +70,7 @@ describe('EmptyListPlaceholder', () => {
             items: new Set(),
         } as OnboardingChecklistContext);
 
-        render(<EmptyListPlaceholder labelID="labelID" isSearch={false} isUnread={false} />);
+        render(<EmptyListPlaceholder isSearch={false} isUnread={false} />);
         screen.getByTestId('empty-view-placeholder--empty-title');
     });
 
@@ -80,7 +80,7 @@ describe('EmptyListPlaceholder', () => {
             items: new Set(),
         } as OnboardingChecklistContext);
 
-        render(<EmptyListPlaceholder labelID="labelID" isSearch={false} isUnread={false} />);
+        render(<EmptyListPlaceholder isSearch={false} isUnread={false} />);
         screen.getByTestId('empty-view-placeholder--empty-title');
     });
 });

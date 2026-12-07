@@ -9,6 +9,8 @@ import clsx from '@proton/utils/clsx';
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
 import { isInDeletedFolder } from '../../helpers/elements';
 import useShowUpsellBanner from '../../hooks/useShowUpsellBanner';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../store/hooks';
 import {
     AlmostAllMailBanner,
     AutoDeleteBanner,
@@ -20,7 +22,6 @@ import {
 } from './banners';
 
 interface Props {
-    labelID: string;
     columnLayout: boolean;
     esState: {
         isESLoading: boolean;
@@ -40,11 +41,11 @@ interface Banner {
 }
 
 const MailboxListBanners = ({
-    labelID,
     columnLayout,
     esState: { isESLoading, showESSlowToolbar: canDisplayESSlowToolbar },
     canDisplayTaskRunningBanner,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const [userSettings] = useUserSettings();
     const { shouldHighlight, esStatus } = useEncryptedSearchContext();
     // Override compactness of the list view to accommodate body preview when showing encrypted search results

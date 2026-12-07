@@ -11,25 +11,21 @@ import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
 import { isConversationMode } from '../../../helpers/mailSettings';
 import { useSelectAll } from '../../../hooks/useSelectAll';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import LabelDropdown, { labelDropdownContentProps } from '../../dropdown/LabelDropdown';
 import MoveDropdown, { moveDropdownContentProps } from '../../dropdown/MoveDropdown';
 import ToolbarDropdown from '../ToolbarDropdown';
 
 interface Props {
-    labelID: string;
     selectedIDs: string[];
     labelDropdownToggleRef: Ref<() => void>;
     moveDropdownToggleRef: Ref<() => void>;
     onCheckAll?: (check: boolean) => void;
 }
 
-const LabelsAndFolders = ({
-    labelID,
-    selectedIDs,
-    labelDropdownToggleRef,
-    moveDropdownToggleRef,
-    onCheckAll,
-}: Props) => {
+const LabelsAndFolders = ({ selectedIDs, labelDropdownToggleRef, moveDropdownToggleRef, onCheckAll }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const [mailSettings] = useMailSettings();
     const { selectAll } = useSelectAll({ labelID });
 

@@ -38,6 +38,8 @@ import {
     keywordToString,
     setFilterInUrl,
 } from '../../../helpers/mailboxUrl';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import EncryptedSearchField from './AdvancedSearchFields/EncryptedSearchField';
 import LocationField from './AdvancedSearchFields/LocationField';
 import SearchField from './AdvancedSearchFields/SearchField';
@@ -129,7 +131,6 @@ interface Props {
     showMore: boolean;
     toggleShowMore: () => void;
     searchInputValue: string;
-    labelID: string;
 }
 
 const AdvancedSearch = ({
@@ -139,8 +140,8 @@ const AdvancedSearch = ({
     showMore,
     searchInputValue,
     toggleShowMore,
-    labelID,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const history = useHistory();
     const [addresses = []] = useAddresses();

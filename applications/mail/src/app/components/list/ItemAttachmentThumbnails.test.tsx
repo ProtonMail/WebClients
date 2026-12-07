@@ -31,6 +31,7 @@ import {
 import { clearAll } from '../../helpers/tests/helper';
 import { createAttachment } from '../../helpers/tests/message';
 import { mailTestRender } from '../../helpers/tests/render';
+import { newElementsState } from '../../store/elements/elementsSlice';
 import ItemColumnLayout from './ItemColumnLayout';
 
 vi.mock('@proton/shared/lib/helpers/downloadFile'); // mocking left to individual tests
@@ -74,7 +75,6 @@ const setup = async (
     const address = getCompleteAddress({ ID: AddressID, Email: fromAddress });
     return mailTestRender(
         <ItemColumnLayout
-            labelID={MAILBOX_LABEL_IDS.INBOX}
             element={element}
             conversationMode={true}
             showIcon={true}
@@ -87,6 +87,7 @@ const setup = async (
         />,
         {
             preloadedState: {
+                elements: newElementsState({ params: { labelID: MAILBOX_LABEL_IDS.INBOX } }),
                 addresses: getModelState([address]),
                 addressKeys: getAddressKeyCache(address, [fromKeys]),
             },

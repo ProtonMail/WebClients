@@ -23,6 +23,7 @@ import { useConversationFocus } from '../../hooks/conversation/useConversationFo
 import { useConversationHotkeys } from '../../hooks/conversation/useConversationHotkeys';
 import { usePlaceholders } from '../../hooks/usePlaceholders';
 import useUnreadNotifications from '../../hooks/useUnreadNotifications';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { SOURCE_ACTION } from '../list/list-telemetry/useListTelemetry';
 import type { MessageViewRef } from '../message/MessageView';
@@ -34,7 +35,6 @@ import UnreadMessages from './UnreadMessages';
 
 interface Props {
     hidden: boolean;
-    labelID: string;
     conversationID: string;
     messageID?: string;
     mailSettings: MailSettings;
@@ -49,7 +49,6 @@ const DEFAULT_FILTER_VALUE = true;
 
 const ConversationView = ({
     hidden,
-    labelID,
     conversationID: inputConversationID,
     messageID,
     mailSettings,
@@ -59,6 +58,7 @@ const ConversationView = ({
     isComposerOpened,
     containerRef,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const { isSearchResult } = useEncryptedSearchContext();
     const [labels = []] = useLabels();
     const {

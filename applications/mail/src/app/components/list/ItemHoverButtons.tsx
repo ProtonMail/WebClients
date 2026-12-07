@@ -28,7 +28,7 @@ import { useApplyLocation } from '../../hooks/actions/applyLocation/useApplyLoca
 import { usePermanentDelete } from '../../hooks/actions/delete/usePermanentDelete';
 import { useMarkAs } from '../../hooks/actions/markAs/useMarkAs';
 import type { Element } from '../../models/element';
-import { selectElementID } from '../../store/elements/elementsSelectors';
+import { selectElementID, selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../store/snooze/snoozeSliceSelectors';
 import { SOURCE_ACTION } from './list-telemetry/useListTelemetry';
@@ -36,14 +36,14 @@ import SnoozeDropdown from './snooze/containers/SnoozeDropdown';
 
 interface Props {
     element: Element; // Element of the current line
-    labelID: string;
     className?: string;
     onBack: () => void;
     hasStar?: boolean;
     size?: 'small' | 'medium';
 }
 
-const ItemHoverButtons = ({ element, labelID, className, onBack, hasStar = true, size = 'medium' }: Props) => {
+const ItemHoverButtons = ({ element, className, onBack, hasStar = true, size = 'medium' }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const { markAs } = useMarkAs();
     const { applyLocation } = useApplyLocation();
     const { handleDelete: permanentDelete, deleteSelectionModal } = usePermanentDelete(labelID);
@@ -202,7 +202,7 @@ const ItemHoverButtons = ({ element, labelID, className, onBack, hasStar = true,
                     </Button>
                 </Tooltip>
 
-                <SnoozeDropdown elements={[element]} size={size} labelID={labelID} />
+                <SnoozeDropdown elements={[element]} size={size} />
                 {hasStar && (
                     <Tooltip title={starAlt} tooltipClassName="pointer-events-none">
                         <Button

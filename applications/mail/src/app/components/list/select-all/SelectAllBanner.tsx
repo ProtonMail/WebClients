@@ -4,13 +4,15 @@ import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButto
 import type { Cancellable } from '@proton/hooks/useHandler';
 
 import { useSelectAll } from '../../../hooks/useSelectAll';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 
 interface Props {
-    labelID: string;
     onCheckAll: ((check: boolean) => void) & Cancellable;
 }
 
-const SelectAllBanner = ({ labelID, onCheckAll }: Props) => {
+const SelectAllBanner = ({ onCheckAll }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const anchorRef = useRef<HTMLButtonElement>(null);
     const { selectAll, setSelectAll, getBannerText, getButtonText } = useSelectAll({ labelID });
     const buttonText = getButtonText();

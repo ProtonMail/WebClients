@@ -23,12 +23,11 @@ import SearchOverlay from './SearchOverlay';
 import './Search.scss';
 
 interface Props {
-    labelID: string;
     location: Location;
     columnMode: boolean;
 }
 
-const MailSearch = ({ labelID, location, columnMode }: Props) => {
+const MailSearch = ({ location, columnMode }: Props) => {
     const [uid] = useState(generateUID('advanced-search-overlay'));
     const { anchorRef, isOpen, open, close } = usePopperAnchor<HTMLInputElement>();
     const searchParams = extractSearchParameters(location);
@@ -126,7 +125,6 @@ const MailSearch = ({ labelID, location, columnMode }: Props) => {
                     showMore={showMore}
                     toggleShowMore={toggleShowMore}
                     searchInputValue={searchInputValue}
-                    labelID={labelID}
                 />
             </SearchOverlay>
         </>

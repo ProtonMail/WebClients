@@ -16,6 +16,7 @@ import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import useSnooze from '../../../../hooks/actions/useSnooze';
 import type { Element } from '../../../../models/element';
+import { selectLabelID } from '../../../../store/elements/elementsSelectors';
 import { useMailDispatch, useMailSelector } from '../../../../store/hooks';
 import { snoozeActions } from '../../../../store/snooze/snoozeSlice';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../../../store/snooze/snoozeSliceSelectors';
@@ -28,12 +29,12 @@ import { sendSnoozeReport } from '../helpers/snoozeTelemetry';
 
 interface Props {
     elements: Element[];
-    labelID: string;
     size?: 'small' | 'medium';
 }
 
-const SnoozeDropdown = ({ elements, size, labelID }: Props) => {
+const SnoozeDropdown = ({ elements, size }: Props) => {
     const api = useApi();
+    const labelID = useMailSelector(selectLabelID);
     const dispatch = useMailDispatch();
     const [{ hasPaidMail }] = useUser();
     const [upsellModalProps, handleUpsellModalDisplay, renderUpsellModal] = useModalState();

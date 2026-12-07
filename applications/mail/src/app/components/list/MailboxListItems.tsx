@@ -22,7 +22,6 @@ import {
     selectConversationMode,
     selectElementID,
     selectIsSearching,
-    selectLabelID,
     selectSearch,
 } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
@@ -74,7 +73,6 @@ const MailboxListItems = ({
         total,
     } = useMailboxListContext();
 
-    const labelID = useMailSelector(selectLabelID);
     const isSearch = useMailSelector(selectIsSearching);
     const conversationMode = useMailSelector(selectConversationMode);
     const elementID = useMailSelector(selectElementID);
@@ -140,7 +138,7 @@ const MailboxListItems = ({
             );
         }
 
-        return <EmptyListPlaceholder labelID={labelID} isSearch={isSearch} isUnread={false} />;
+        return <EmptyListPlaceholder isSearch={isSearch} isUnread={false} />;
     }
 
     const shouldShowUserOnboarding = () => {
@@ -166,7 +164,6 @@ const MailboxListItems = ({
                         <Item
                             conversationMode={conversationMode}
                             isCompactView={isCompactView}
-                            labelID={labelID}
                             loading={mailboxListLoading}
                             columnLayout={columnLayout}
                             element={element}
@@ -205,7 +202,6 @@ const MailboxListItems = ({
                                 <SkeletonItem
                                     conversationMode={conversationMode}
                                     isCompactView={isCompactView}
-                                    labelID={labelID}
                                     loading={mailboxListLoading}
                                     columnLayout={columnLayout}
                                     element={element}

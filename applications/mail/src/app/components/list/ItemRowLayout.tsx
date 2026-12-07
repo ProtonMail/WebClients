@@ -15,6 +15,7 @@ import { canShowAttachmentThumbnails } from '../../helpers/attachment/attachment
 import { useExpiringElement } from '../../hooks/useExpiringElement';
 import type { Element } from '../../models/element';
 import type { ESMessage } from '../../models/encryptedSearch';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../store/snooze/snoozeSliceSelectors';
 import NumMessages from '../conversation/NumMessages';
@@ -33,7 +34,6 @@ import ItemExpiration from './item-expiration/ItemExpiration';
 
 interface Props {
     isCompactView: boolean;
-    labelID: string;
     loading: boolean;
     labels?: Label[];
     element: Element;
@@ -49,7 +49,6 @@ interface Props {
 
 const ItemRowLayout = ({
     isCompactView,
-    labelID,
     loading,
     labels,
     element,
@@ -62,6 +61,7 @@ const ItemRowLayout = ({
     oneTimeCode,
     showHoverButtons,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const { shouldHighlight, highlightMetadata, esStatus } = useEncryptedSearchContext();
     const highlightData = shouldHighlight();
     const { contentIndexingDone, esEnabled } = esStatus;
@@ -145,8 +145,8 @@ const ItemRowLayout = ({
                                     className="shrink-0 mr-2"
                                 />
                             )}
-                            {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */}
                             <span
+                                // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
                                 role="heading"
                                 aria-level={2}
                                 className={clsx(['max-w-full text-ellipsis', unread && 'text-semibold'])}
@@ -183,13 +183,7 @@ const ItemRowLayout = ({
 
                 <span className="flex flex-nowrap items-center shrink-0 justify-end">
                     {showHoverButtons && (
-                        <ItemHoverButtons
-                            element={element}
-                            labelID={labelID}
-                            onBack={onBack}
-                            hasStar={false}
-                            size="small"
-                        />
+                        <ItemHoverButtons element={element} onBack={onBack} hasStar={false} size="small" />
                     )}
                     {loading && <div className="item-senddate-row w-custom" style={{ '--w-custom': '5rem' }} />}
                     <span

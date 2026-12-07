@@ -25,6 +25,7 @@ import { getDate, hasLabel, isElementConversation, isElementMessage, isUnread } 
 import { getDisplayRecipients } from '../../helpers/recipients';
 import { useCategoryViewConversationPrefetch } from '../../hooks/conversation/useCategoryViewConversationPrefetch';
 import type { Element } from '../../models/element';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../store/snooze/snoozeSliceSelectors';
 import { useCategoriesOnboarding } from '../categoryView/categoriesOnboarding/CategoriesOnboardingContext';
@@ -49,7 +50,6 @@ const labelsWithIcons = [
 interface Props {
     conversationMode: boolean;
     isCompactView: boolean;
-    labelID: string;
     loading: boolean;
     columnLayout: boolean;
     element: Element;
@@ -74,7 +74,6 @@ interface Props {
 const Item = ({
     conversationMode,
     isCompactView,
-    labelID,
     loading,
     element,
     columnLayout,
@@ -95,6 +94,7 @@ const Item = ({
     userSettings,
     labels,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const { listSpotlightStep, userIsInB2COnboardingFlow } = useCategoriesOnboarding();
 
     const snoozeDropdownState = useMailSelector(selectSnoozeDropdownState);
@@ -292,7 +292,6 @@ const Item = ({
                 />
                 <ItemLayout
                     isCompactView={isCompactView}
-                    labelID={labelID}
                     loading={loading}
                     labels={labels}
                     element={element}
