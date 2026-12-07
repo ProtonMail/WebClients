@@ -18,12 +18,10 @@ interface SurveyOnboardingPlan {
 export const getSurveyOnboardingPlan = ({
     isRegularB2C,
     isInStepsExperiment,
-    isSurveyEnabled,
     variant,
 }: {
     isRegularB2C: boolean;
     isInStepsExperiment: boolean;
-    isSurveyEnabled: boolean;
     variant: Variant | undefined;
 }): SurveyOnboardingPlan => {
     if (!isRegularB2C || isInStepsExperiment) {
@@ -31,7 +29,7 @@ export const getSurveyOnboardingPlan = ({
     }
 
     // The first treatment asks its questions after the onboarding, see MailStartupModals
-    if (!isSurveyEnabled || !variant || variant === 'T1') {
+    if (!variant || variant === 'T1') {
         return { isSurveyAudience: true, questions: [], replacesAppCards: false };
     }
 
