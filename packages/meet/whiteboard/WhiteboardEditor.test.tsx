@@ -1,3 +1,5 @@
+import type { ComponentProps, ReactNode } from 'react';
+
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -16,22 +18,25 @@ const excalidraw = vi.hoisted(() => {
 });
 
 vi.mock('@excalidraw/excalidraw', () => {
-    const MainMenu = () => null;
-    MainMenu.DefaultItems = {
-        SaveAsImage: () => null,
-        ClearCanvas: () => null,
-        ChangeCanvasBackground: () => null,
-        Help: () => null,
-    };
+    const MainMenu = ({ children }: { children: ReactNode }) => <div>{children}</div>;
+    MainMenu.Group = ({ children }: { children: ReactNode }) => <div>{children}</div>;
+    MainMenu.Item = ({ children, onSelect }: { children: ReactNode; onSelect: () => void }) => (
+        <button type="button" onClick={onSelect}>
+            {children}
+        </button>
+    );
     const Excalidraw = (props: ExcalidrawProps) => {
         excalidraw.props = props;
         return (
-            <div data-testid="excalidraw" ref={(node) => node?.addEventListener('keydown', excalidraw.receiveKey)} />
+            <div data-testid="excalidraw" ref={(node) => node?.addEventListener('keydown', excalidraw.receiveKey)}>
+                {props.children}
+            </div>
         );
     };
     return {
         Excalidraw,
         MainMenu,
+        FONT_FAMILY: {},
         languages: [{ code: 'en' }],
         CaptureUpdateAction: { NEVER: 'NEVER' },
         restoreElements: (elements: ExcalidrawElement[]) => elements.map((element) => ({ ...element, width: 110 })),
@@ -45,14 +50,14 @@ vi.mock('@excalidraw/excalidraw', () => {
 
 const EDITOR_STORAGE_KEYS = ['mermaid-to-excalidraw', 'publish-library-data'];
 
-const createSync = () =>
+const createSync = ({ isReadOnly = false } = {}) =>
     ({
         getElements: () => [],
         attachEditor: vi.fn(),
         detachEditor: vi.fn(),
         handleEditorChange: vi.fn(),
         handlePointerUpdate: vi.fn(),
-        isReadOnly: () => false,
+        isReadOnly: () => isReadOnly,
         subscribeReadOnly: () => () => {},
     }) as unknown as WhiteboardSync;
 
@@ -62,6 +67,27 @@ const changeAppState = (appState: Partial<AppState>) => {
     excalidraw.props?.onChange?.([], appState as AppState, {});
 };
 
+type EditorProps = ComponentProps<typeof WhiteboardEditor>;
+
+const renderEditor = (overrides: Partial<EditorProps> = {}) => {
+    const props: EditorProps = {
+        sync: createSync(),
+        theme: 'light',
+        langCode: 'en_US',
+        canResetCanvas: true,
+        onRequestClear: vi.fn(),
+        onOpenHelp: vi.fn(),
+        isHelpOpen: false,
+        ...overrides,
+    };
+    const result = render(<WhiteboardEditor {...props} />);
+    return {
+        ...result,
+        props,
+        rerender: (changes: Partial<EditorProps>) => result.rerender(<WhiteboardEditor {...props} {...changes} />),
+    };
+};
+
 describe('WhiteboardEditor', () => {
     afterEach(() => {
         window.localStorage.clear();
@@ -69,52 +95,104 @@ describe('WhiteboardEditor', () => {
         excalidraw.receivedKeys.length = 0;
     });
 
-    describe('canvas reset', () => {
-        const renderEditor = (canResetCanvas: boolean) =>
-            render(
-                <WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas={canResetCanvas} />
-            );
-
-        const pressResetShortcuts = (target: Element) => {
+    describe('clearing the whiteboard', () => {
+        const pressClearShortcuts = (target: Element) => {
             fireEvent.keyDown(target, { key: 'Delete', ctrlKey: true });
             fireEvent.keyDown(target, { key: 'Backspace', ctrlKey: true });
             fireEvent.keyDown(target, { key: 'Delete', metaKey: true });
             fireEvent.keyDown(target, { key: 'Backspace', metaKey: true });
         };
 
-        it('is in the menu for hosts only, following a role change mid-meeting', () => {
-            const { rerender } = renderEditor(false);
-            expect(excalidraw.props?.UIOptions?.canvasActions?.clearCanvas).toBe(false);
+        it('is in the main menu, under Export image, for hosts only, following a role change mid-meeting', () => {
+            const { rerender } = renderEditor({ canResetCanvas: false });
+            expect(screen.getByRole('button', { name: 'Export image' })).toBeVisible();
+            expect(screen.queryByRole('button', { name: 'Clear whiteboard' })).toBeNull();
 
-            rerender(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
-            expect(excalidraw.props?.UIOptions?.canvasActions?.clearCanvas).toBe(true);
+            rerender({ canResetCanvas: true });
+            expect(screen.getByRole('button', { name: 'Export image' })).toBeVisible();
+            expect(screen.getByRole('button', { name: 'Clear whiteboard' })).toBeVisible();
         });
 
-        it('keeps its shortcut from Excalidraw for a participant who is not host, until they become host', () => {
-            const { rerender } = renderEditor(false);
+        it('asks for confirmation from the menu, without clearing', () => {
+            const api = createEditorAPI();
+            const { props } = renderEditor();
+            excalidraw.props?.excalidrawAPI?.(api);
 
-            pressResetShortcuts(screen.getByTestId('excalidraw'));
+            fireEvent.click(screen.getByRole('button', { name: 'Clear whiteboard' }));
+
+            expect(props.onRequestClear).toHaveBeenCalledTimes(1);
+            expect(props.onRequestClear).toHaveBeenCalledWith(expect.any(Function));
+            expect(api.updateScene).not.toHaveBeenCalled();
+        });
+
+        it('asks for confirmation on Ctrl or Cmd with Delete or Backspace for a host, and keeps the keys from Excalidraw', () => {
+            const { props } = renderEditor();
+
+            pressClearShortcuts(screen.getByTestId('excalidraw'));
+
+            expect(props.onRequestClear).toHaveBeenCalledTimes(4);
+            expect(excalidraw.receivedKeys).toEqual([]);
+        });
+
+        it('does nothing on the shortcut for a participant who is not host, until they become host', () => {
+            const { props, rerender } = renderEditor({ canResetCanvas: false });
+
+            pressClearShortcuts(screen.getByTestId('excalidraw'));
             fireEvent.keyDown(screen.getByTestId('excalidraw'), { key: 'Delete' });
+            expect(props.onRequestClear).not.toHaveBeenCalled();
             expect(excalidraw.receivedKeys).toEqual(['Delete']);
 
-            rerender(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
-            excalidraw.receivedKeys.length = 0;
-            pressResetShortcuts(screen.getByTestId('excalidraw'));
-            expect(excalidraw.receivedKeys).toEqual(['Delete', 'Backspace', 'Delete', 'Backspace']);
+            rerender({ canResetCanvas: true });
+            pressClearShortcuts(screen.getByTestId('excalidraw'));
+            expect(props.onRequestClear).toHaveBeenCalledTimes(4);
         });
+
+        it('is not offered while the whiteboard is read-only', () => {
+            const { props } = renderEditor({ sync: createSync({ isReadOnly: true }) });
+
+            pressClearShortcuts(screen.getByTestId('excalidraw'));
+
+            expect(screen.queryByRole('button', { name: 'Clear whiteboard' })).toBeNull();
+            expect(props.onRequestClear).not.toHaveBeenCalled();
+        });
+
+        it('leaves the keys to a text being typed, where they delete a word or a line', () => {
+            const { props } = renderEditor();
+            const textEditor = document.createElement('textarea');
+            screen.getByTestId('excalidraw').appendChild(textEditor);
+
+            fireEvent.keyDown(textEditor, { key: 'Backspace', ctrlKey: true });
+
+            expect(props.onRequestClear).not.toHaveBeenCalled();
+            expect(excalidraw.receivedKeys).toEqual(['Backspace']);
+        });
+    });
+
+    it("opens Meet's shortcuts instead of Excalidraw's Help dialog", () => {
+        const api = createEditorAPI();
+        const { props } = renderEditor();
+        excalidraw.props?.excalidrawAPI?.(api);
+
+        changeAppState({ openDialog: { name: 'help' } });
+
+        expect(props.onOpenHelp).toHaveBeenCalledTimes(1);
+        expect(api.updateScene).toHaveBeenCalledWith({ appState: { openDialog: null } });
+
+        changeAppState({ openDialog: null });
+        expect(props.onOpenHelp).toHaveBeenCalledTimes(1);
     });
 
     it('removes Mermaid and library publish drafts left over from a previous session when the board opens', () => {
         EDITOR_STORAGE_KEYS.forEach((key) => window.localStorage.setItem(key, 'draft'));
 
-        render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
+        renderEditor();
 
         EDITOR_STORAGE_KEYS.forEach((key) => expect(window.localStorage.getItem(key)).toBeNull());
     });
 
     it('removes the drafts and detaches the editor when the board closes', () => {
         const sync = createSync();
-        const { unmount } = render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" canResetCanvas />);
+        const { unmount } = renderEditor({ sync });
         EDITOR_STORAGE_KEYS.forEach((key) => window.localStorage.setItem(key, 'draft'));
 
         unmount();
@@ -126,7 +204,7 @@ describe('WhiteboardEditor', () => {
     it('closes the sidebar as soon as it switches to the shape library', () => {
         const sync = createSync();
         const api = createEditorAPI();
-        render(<WhiteboardEditor sync={sync} theme="light" langCode="en_US" canResetCanvas />);
+        renderEditor({ sync });
         excalidraw.props?.excalidrawAPI?.(api);
 
         changeAppState({ openSidebar: { name: 'default', tab: 'search' } });
@@ -150,7 +228,7 @@ describe('WhiteboardEditor', () => {
 
         it('grows to the loaded font as soon as a font loads, kept out of the undo history', () => {
             const api = createTextEditorAPI();
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
+            renderEditor();
             excalidraw.props?.excalidrawAPI?.(api);
 
             document.fonts.dispatchEvent(new Event('loadingdone'));
@@ -163,129 +241,13 @@ describe('WhiteboardEditor', () => {
 
         it('is left alone once the whiteboard closes', () => {
             const api = createTextEditorAPI();
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
+            renderEditor();
             excalidraw.props?.excalidrawAPI?.(api);
 
             cleanup();
             document.fonts.dispatchEvent(new Event('loadingdone'));
 
             expect(api.updateScene).not.toHaveBeenCalled();
-        });
-    });
-
-    describe('Help dialog focus without its hidden links', () => {
-        const element = (tag: string, attributes: Record<string, string>, ...children: (Node | string)[]) => {
-            const node = document.createElement(tag);
-            Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
-            node.append(...children);
-            return node;
-        };
-
-        const openHelp = (...content: Node[]) => {
-            const dialog = element(
-                'div',
-                { class: 'Modal HelpDialog', role: 'dialog', 'aria-labelledby': 'dialog-title' },
-                element('div', { class: 'Modal__content', tabindex: '0' }, ...content)
-            );
-            document.body.appendChild(dialog);
-            render(<WhiteboardEditor sync={createSync()} theme="light" langCode="en_US" canResetCanvas />);
-            changeAppState({ openDialog: { name: 'help' } });
-            vi.runAllTimers();
-            return dialog;
-        };
-
-        const pressTab = (target: Element, shiftKey = false) => {
-            const tab = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
-            target.dispatchEvent(tab);
-            return tab;
-        };
-
-        beforeEach(() => vi.useFakeTimers());
-
-        afterEach(() => {
-            document.querySelectorAll('.HelpDialog').forEach((dialog) => dialog.remove());
-            vi.useRealTimers();
-        });
-
-        it('focuses the dialog content and keeps Tab there when the dialog has no Close button', () => {
-            const dialog = openHelp(
-                element('h2', { id: 'editor-1-dialog-title', class: 'Dialog__title' }, 'Help'),
-                element(
-                    'div',
-                    { class: 'HelpDialog__header' },
-                    element('a', { href: 'https://docs.excalidraw.com' }, 'Docs')
-                )
-            );
-            const content = dialog.querySelector('.Modal__content');
-
-            expect(document.activeElement).toBe(content);
-            expect(pressTab(content!).defaultPrevented).toBe(true);
-            expect(document.activeElement).toBe(content);
-            expect(screen.getByRole('dialog', { name: 'Help' })).toBe(dialog);
-        });
-
-        it('focuses the Close button and keeps Tab and Shift+Tab on it at the mobile breakpoint', () => {
-            const close = element('button', { class: 'Dialog__close', type: 'button' }, 'Close');
-            openHelp(close);
-
-            expect(document.activeElement).toBe(close);
-            expect(pressTab(close).defaultPrevented).toBe(true);
-            expect(pressTab(close, true).defaultPrevented).toBe(true);
-            expect(document.activeElement).toBe(close);
-        });
-
-        it('does not move focus again on later changes while Help stays open', () => {
-            openHelp();
-            const outside = document.createElement('button');
-            document.body.appendChild(outside);
-            outside.focus();
-
-            changeAppState({ openDialog: { name: 'help' } });
-            vi.runAllTimers();
-
-            expect(document.activeElement).toBe(outside);
-            outside.remove();
-        });
-
-        it('follows the Close button when the viewport crosses the mobile breakpoint while Help is open', () => {
-            const dialog = openHelp();
-            const content = dialog.querySelector<HTMLElement>('.Modal__content')!;
-
-            const close = element('button', { class: 'Dialog__close', type: 'button' }, 'Close');
-            content.append(close);
-            pressTab(content);
-            expect(document.activeElement).toBe(close);
-
-            close.remove();
-            expect(pressTab(document.body).defaultPrevented).toBe(true);
-            expect(document.activeElement).toBe(content);
-        });
-
-        it('leaves Tab alone once Help closes', () => {
-            openHelp();
-
-            changeAppState({ openDialog: null });
-
-            expect(pressTab(document.body).defaultPrevented).toBe(false);
-        });
-
-        it('leaves Tab alone once the whiteboard closes with Help open', () => {
-            openHelp();
-
-            cleanup();
-
-            expect(pressTab(document.body).defaultPrevented).toBe(false);
-        });
-
-        it('leaves Tab to a dialog opened over Help', () => {
-            openHelp();
-            const leave = element('button', { type: 'button' }, 'Leave');
-            document.body.appendChild(leave);
-            leave.focus();
-
-            expect(pressTab(leave).defaultPrevented).toBe(false);
-            expect(document.activeElement).toBe(leave);
-            leave.remove();
         });
     });
 });

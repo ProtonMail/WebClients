@@ -9,6 +9,7 @@ import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
     selectParticipantSideBarOpen,
     selectShowsScreenShareInSidebar,
+    selectSwitchTileSource,
     toggleParticipantSideBar,
 } from '@proton/meet/store/slices/layoutSlice';
 import {
@@ -22,6 +23,7 @@ import { Pagination } from '../../../../../atoms/Pagination/Pagination';
 import { useSidebarPagedParticipants } from '../../../../../contexts/ParticipantsProvider/SortedParticipantsProvider';
 import { ParticipantTile } from '../ParticipantTile/ParticipantTile';
 import { ScreenShareTile } from '../ScreenShareTile';
+import { WhiteboardSwitchTile } from '../WhiteboardSwitchTile/WhiteboardSwitchTile';
 import { useTileRovingFocus } from '../useTileRovingFocus';
 
 import './ParticipantSidebar.scss';
@@ -33,6 +35,7 @@ export const ParticipantSidebar = () => {
     const pageCount = useMeetSelector(selectSidebarPageCount);
     const participantSideBarOpen = useMeetSelector(selectParticipantSideBarOpen);
     const showsScreenShareInSidebar = useMeetSelector(selectShowsScreenShareInSidebar);
+    const switchTileSource = useMeetSelector(selectSwitchTileSource);
 
     const sidebarParticipants = useSidebarPagedParticipants();
 
@@ -42,14 +45,14 @@ export const ParticipantSidebar = () => {
 
     const ButtonIcon = participantSideBarOpen ? IcChevronRight : IcMeetParticipants;
 
-    if (sidebarParticipants.length === 0 && !showsScreenShareInSidebar) {
+    if (sidebarParticipants.length === 0 && !showsScreenShareInSidebar && !switchTileSource) {
         return null;
     }
 
     return (
         <div className="participant-sidebar relative" style={{ '--items-per-page': PARTICIPANTS_SIDE_BAR_PAGE_SIZE }}>
             <Button
-                className="participant-sidebar__toggle bg-weak border-none"
+                className="participant-sidebar__toggle"
                 onClick={() => dispatch(toggleParticipantSideBar())}
                 title={participantSideBarOpen ? c('Action').t`Hide participants` : c('Action').t`Show participants`}
             >
@@ -75,6 +78,11 @@ export const ParticipantSidebar = () => {
                 )}
                 {participantSideBarOpen && (
                     <>
+                        {switchTileSource && (
+                            <div className="participant-sidebar__list__item">
+                                <WhiteboardSwitchTile source={switchTileSource} />
+                            </div>
+                        )}
                         {showsScreenShareInSidebar && (
                             <div className="participant-sidebar__list__item">
                                 <ScreenShareTile />

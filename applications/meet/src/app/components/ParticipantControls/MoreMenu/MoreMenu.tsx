@@ -11,6 +11,7 @@ import { IcMeetLiveCaptions } from '@proton/icons/icons/IcMeetLiveCaptions';
 import { IcMeetRecord } from '@proton/icons/icons/IcMeetRecord';
 import { IcMeetSettings } from '@proton/icons/icons/IcMeetSettings';
 import { IcMeetTranscription } from '@proton/icons/icons/IcMeetTranscription';
+import { IcMeetWhiteboard } from '@proton/icons/icons/IcMeetWhiteboard';
 import { IcQuestionCircle } from '@proton/icons/icons/IcQuestionCircle';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
@@ -31,6 +32,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import { CircleButton } from '../../../atoms/CircleButton/CircleButton';
 import { useLiveCaptionsFeatureEnabled } from '../../../hooks/captions/useLiveCaptionsFeatureEnabled';
 import { useHelpAndFeedback } from '../../../hooks/useHelpAndFeedback';
+import { useWhiteboardControl } from '../../../hooks/whiteboard/useWhiteboardControl';
 import { MeetingReadyPopup } from '../../MeetingReadyPopup/MeetingReadyPopup';
 import { useLayoutOptions } from '../../ParticipantsLayout/LayoutSelector/useLayoutOptions';
 import { StopRecordingButton } from '../../RecordingControls/StopRecordingButton';
@@ -64,6 +66,7 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
     const recording = useRecordingToggle();
     const liveCaptions = useLiveCaptionsToggle();
     const helpAndFeedback = useHelpAndFeedback();
+    const whiteboard = useWhiteboardControl();
     const layoutOptions = useLayoutOptions();
     const layout = layoutOptions.options.length > 1 ? layoutOptions : undefined;
 
@@ -107,6 +110,13 @@ export const MoreMenu = ({ variant, showMeetingActions, debugActions = [] }: Pro
             disabled: liveCaptions.disabled,
             tooltip: liveCaptions.tooltip,
             onChange: liveCaptions.onChange,
+        },
+        whiteboard.isAvailable && {
+            id: 'whiteboard',
+            Icon: IcMeetWhiteboard,
+            label: c('Action').t`Whiteboard`,
+            checked: whiteboard.isOpen,
+            onChange: whiteboard.toggle,
         },
     ].filter(isTruthy);
 

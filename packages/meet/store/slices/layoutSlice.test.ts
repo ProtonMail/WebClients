@@ -145,7 +145,7 @@ describe('layoutSlice whiteboard and screen share together', () => {
         expect(nextShareEnded.participantsLayout).toBe(ParticipantsLayouts.Gallery);
     });
 
-    it('gives the spotlight back to a board a share covered, then restores the gallery on close', () => {
+    it('keeps the board in the spotlight through a share, then restores the gallery on close', () => {
         const shareEnded = play(initialLayout, openWhiteboard(), shareStarts, shareStops);
         expect(shareEnded.spotlightSource).toBe(SpotlightSources.Whiteboard);
         expect(shareEnded.participantsLayout).toBe(ParticipantsLayouts.Speaker);
@@ -153,24 +153,26 @@ describe('layoutSlice whiteboard and screen share together', () => {
         expect(reduceLayout(shareEnded, closeWhiteboard()).participantsLayout).toBe(ParticipantsLayouts.Gallery);
     });
 
-    it('closing a board opened during a share restores the layout from before the share', () => {
-        const boardOpenDuringShare = play(initialLayout, shareStarts, openWhiteboard());
+    it('closing a board opened during a share puts the presentation back on stage, and its end restores the gallery', () => {
+        const boardClosed = play(initialLayout, shareStarts, openWhiteboard(), closeWhiteboard());
+        expect(boardClosed.spotlightSource).toBe(SpotlightSources.ScreenShare);
+        expect(boardClosed.participantsLayout).toBe(ParticipantsLayouts.Speaker);
 
-        expect(reduceLayout(boardOpenDuringShare, closeWhiteboard()).participantsLayout).toBe(
-            ParticipantsLayouts.Gallery
-        );
+        expect(reduceLayout(boardClosed, shareStops).participantsLayout).toBe(ParticipantsLayouts.Gallery);
     });
 
-    it('showing a board that a share covered after a layout pick restores the layout from before the share on close', () => {
-        const shown = play(
+    it('closing a board that a share covered after a layout pick gives the stage to the presentation, and its end restores the gallery', () => {
+        const boardClosed = play(
             initialLayout,
             openWhiteboard(),
             setParticipantsLayout(ParticipantsLayouts.Gallery),
             shareStarts,
-            setSpotlightSource(SpotlightSources.Whiteboard)
+            setSpotlightSource(SpotlightSources.Whiteboard),
+            closeWhiteboard()
         );
+        expect(boardClosed.spotlightSource).toBe(SpotlightSources.ScreenShare);
 
-        expect(reduceLayout(shown, closeWhiteboard()).participantsLayout).toBe(ParticipantsLayouts.Gallery);
+        expect(reduceLayout(boardClosed, shareStops).participantsLayout).toBe(ParticipantsLayouts.Gallery);
     });
 
     it('showing the board again after spotlighting the screen share restores the layout from before the board on close', () => {
@@ -200,5 +202,68 @@ describe('layoutSlice whiteboard and screen share together', () => {
 
     it('resetting the layout forgets the open board', () => {
         expect(play(initialLayout, shareStarts, openWhiteboard(), resetLayout())).toEqual(initialLayout);
+    });
+});
+
+describe('layoutSlice someone presents while the whiteboard is on', () => {
+    const boardOnStage = reduceLayout(initialLayout, openWhiteboard());
+    const presentationViewedFromBoard = play(
+        boardOnStage,
+        shareStarts,
+        setSpotlightSource(SpotlightSources.ScreenShare)
+    );
+
+    it('a share starting while the board is open but not on stage takes the stage', () => {
+        const galleryWithBoardOpen = reduceLayout(boardOnStage, setParticipantsLayout(ParticipantsLayouts.Gallery));
+        const shareStarted = reduceLayout(galleryWithBoardOpen, shareStarts);
+
+        expect(shareStarted.spotlightSource).toBe(SpotlightSources.ScreenShare);
+        expect(shareStarted.participantsLayout).toBe(ParticipantsLayouts.Speaker);
+    });
+
+    it('the share ending while the board is on stage moves nothing', () => {
+        expect(play(boardOnStage, shareStarts, shareStops)).toEqual(boardOnStage);
+    });
+
+    it('viewing the presentation puts it on stage', () => {
+        expect(presentationViewedFromBoard.spotlightSource).toBe(SpotlightSources.ScreenShare);
+        expect(presentationViewedFromBoard.participantsLayout).toBe(ParticipantsLayouts.Speaker);
+    });
+
+    it('viewing the board again puts it back on stage, and closing it restores the gallery', () => {
+        const boardViewedAgain = reduceLayout(
+            presentationViewedFromBoard,
+            setSpotlightSource(SpotlightSources.Whiteboard)
+        );
+        expect(boardViewedAgain.spotlightSource).toBe(SpotlightSources.Whiteboard);
+
+        expect(play(boardViewedAgain, shareStops, closeWhiteboard()).participantsLayout).toBe(
+            ParticipantsLayouts.Gallery
+        );
+    });
+
+    it('the viewed presentation ending brings the board back, and closing it restores the gallery', () => {
+        const shareEnded = reduceLayout(presentationViewedFromBoard, shareStops);
+        expect(shareEnded.spotlightSource).toBe(SpotlightSources.Whiteboard);
+        expect(shareEnded.participantsLayout).toBe(ParticipantsLayouts.Speaker);
+
+        expect(reduceLayout(shareEnded, closeWhiteboard()).participantsLayout).toBe(ParticipantsLayouts.Gallery);
+    });
+
+    it('closing the board keeps the viewed presentation on stage, and its end restores the gallery', () => {
+        const boardClosed = reduceLayout(presentationViewedFromBoard, closeWhiteboard());
+        expect(boardClosed.spotlightSource).toBe(SpotlightSources.ScreenShare);
+        expect(boardClosed.participantsLayout).toBe(ParticipantsLayouts.Speaker);
+
+        const shareEnded = reduceLayout(boardClosed, shareStops);
+        expect(shareEnded.spotlightSource).toBe(SpotlightSources.ActiveSpeaker);
+        expect(shareEnded.participantsLayout).toBe(ParticipantsLayouts.Gallery);
+    });
+
+    it('closing the board while the active speaker is on stage does not make a later share end in the gallery', () => {
+        const speakerWithBoardOpen = reduceLayout(boardOnStage, setSpotlightSource(SpotlightSources.ActiveSpeaker));
+        const boardClosed = reduceLayout(speakerWithBoardOpen, closeWhiteboard());
+
+        expect(play(boardClosed, shareStarts, shareStops).participantsLayout).toBe(ParticipantsLayouts.Speaker);
     });
 });

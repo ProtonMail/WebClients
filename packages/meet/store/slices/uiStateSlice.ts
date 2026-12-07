@@ -1,8 +1,10 @@
-import type { PayloadAction } from '@reduxjs/toolkit';
+import type { PayloadAction, UnknownAction } from '@reduxjs/toolkit';
 import { createSlice } from '@reduxjs/toolkit';
 
 import type { MeetState } from '../rootReducer';
 import { roomJoined } from './connectionSlice';
+import { ParticipantsLayouts, SpotlightSources, setParticipantsLayout, setSpotlightSource } from './layoutSlice';
+import { closeWhiteboard } from './whiteboardSlice';
 
 export enum MeetingSideBars {
     Participants = 'Participants',
@@ -11,6 +13,7 @@ export enum MeetingSideBars {
     Chat = 'Chat',
     MeetingDetails = 'MeetingDetails',
     Backgrounds = 'Backgrounds',
+    WhiteboardShortcuts = 'WhiteboardShortcuts',
 }
 
 export enum PopUpControls {
@@ -61,6 +64,7 @@ interface UIState {
         [MeetingSideBars.Chat]: boolean;
         [MeetingSideBars.MeetingDetails]: boolean;
         [MeetingSideBars.Backgrounds]: boolean;
+        [MeetingSideBars.WhiteboardShortcuts]: boolean;
     };
     popupState: Record<PopUpControls, boolean>;
     permissionPromptStatus: PermissionPromptStatus;
@@ -83,6 +87,7 @@ const initialState: UIState = {
         [MeetingSideBars.Chat]: false,
         [MeetingSideBars.MeetingDetails]: false,
         [MeetingSideBars.Backgrounds]: false,
+        [MeetingSideBars.WhiteboardShortcuts]: false,
     },
     popupState: {
         [PopUpControls.Microphone]: false,
@@ -101,6 +106,11 @@ const initialState: UIState = {
     transcriptionEnabled: false,
     joinError: null,
 };
+
+const takesWhiteboardOffStage = (action: UnknownAction) =>
+    closeWhiteboard.match(action) ||
+    (setSpotlightSource.match(action) && action.payload !== SpotlightSources.Whiteboard) ||
+    (setParticipantsLayout.match(action) && action.payload === ParticipantsLayouts.Gallery);
 
 const slice = createSlice({
     name: 'uiState',
@@ -217,6 +227,9 @@ const slice = createSlice({
     extraReducers: (builder) => {
         builder.addCase(roomJoined, (state) => {
             state.joinError = null;
+        });
+        builder.addMatcher(takesWhiteboardOffStage, (state) => {
+            state.sideBarState[MeetingSideBars.WhiteboardShortcuts] = false;
         });
     },
 });

@@ -19,19 +19,47 @@ export enum SpotlightSources {
 interface LayoutState {
     participantsLayout: ParticipantsLayouts;
     spotlightSource: SpotlightSources;
-    layoutBeforeScreenShare: ParticipantsLayouts | null;
-    layoutBeforeWhiteboard: ParticipantsLayouts | null;
+    /** The layout from before the whiteboard or a presentation took the stage, kept while either is still there. */
+    layoutToRestore: ParticipantsLayouts | null;
     participantSideBarOpen: boolean;
     isWhiteboardOpen: boolean;
+    isScreenShareOn: boolean;
 }
+
+const isWhiteboardOnStage = (layout: LayoutState) =>
+    layout.participantsLayout === ParticipantsLayouts.Speaker && layout.spotlightSource === SpotlightSources.Whiteboard;
 
 const initialState: LayoutState = {
     participantsLayout: ParticipantsLayouts.Gallery,
     spotlightSource: SpotlightSources.ActiveSpeaker,
-    layoutBeforeScreenShare: null,
-    layoutBeforeWhiteboard: null,
+    layoutToRestore: null,
     participantSideBarOpen: true,
     isWhiteboardOpen: false,
+    isScreenShareOn: false,
+};
+
+const putOnStage = (state: LayoutState, source: SpotlightSources) => {
+    state.layoutToRestore ??= state.participantsLayout;
+    state.spotlightSource = source;
+    state.participantsLayout = ParticipantsLayouts.Speaker;
+};
+
+/** After the whiteboard closed or the presentation ended: the other one takes its place, or the earlier layout comes back. */
+const leaveStage = (state: LayoutState, endedSource: SpotlightSources) => {
+    const isEndedSourceOnStage = state.spotlightSource === endedSource;
+
+    if (state.isWhiteboardOpen || state.isScreenShareOn) {
+        if (isEndedSourceOnStage) {
+            state.spotlightSource = state.isWhiteboardOpen ? SpotlightSources.Whiteboard : SpotlightSources.ScreenShare;
+        }
+        return;
+    }
+
+    if (isEndedSourceOnStage) {
+        state.spotlightSource = SpotlightSources.ActiveSpeaker;
+        state.participantsLayout = state.layoutToRestore ?? state.participantsLayout;
+    }
+    state.layoutToRestore = null;
 };
 
 const slice = createSlice({
@@ -40,16 +68,16 @@ const slice = createSlice({
     reducers: {
         setParticipantsLayout: (state, action: PayloadAction<ParticipantsLayouts>) => {
             state.participantsLayout = action.payload;
-            state.layoutBeforeScreenShare = null;
-            state.layoutBeforeWhiteboard = null;
+            state.layoutToRestore = null;
         },
         setSpotlightSource: (state, action: PayloadAction<SpotlightSources>) => {
-            if (action.payload === SpotlightSources.Whiteboard) {
-                state.layoutBeforeWhiteboard ??= state.layoutBeforeScreenShare ?? state.participantsLayout;
+            if (action.payload === SpotlightSources.ActiveSpeaker) {
+                state.spotlightSource = action.payload;
+                state.participantsLayout = ParticipantsLayouts.Speaker;
+                return;
             }
-            state.spotlightSource = action.payload;
-            state.participantsLayout = ParticipantsLayouts.Speaker;
-            state.layoutBeforeScreenShare = null;
+
+            putOnStage(state, action.payload);
         },
         toggleParticipantSideBar: (state) => {
             state.participantSideBarOpen = !state.participantSideBarOpen;
@@ -58,44 +86,21 @@ const slice = createSlice({
     },
     extraReducers: (builder) => {
         builder.addCase(setParticipantScreenShare, (state, action) => {
-            if (action.payload) {
-                if (!state.layoutBeforeScreenShare) {
-                    state.layoutBeforeScreenShare = state.participantsLayout;
-                }
+            state.isScreenShareOn = action.payload !== null;
 
-                state.participantsLayout = ParticipantsLayouts.Speaker;
-                state.spotlightSource = SpotlightSources.ScreenShare;
-                return;
+            if (!state.isScreenShareOn) {
+                leaveStage(state, SpotlightSources.ScreenShare);
+            } else if (!isWhiteboardOnStage(state)) {
+                putOnStage(state, SpotlightSources.ScreenShare);
             }
-
-            if (state.isWhiteboardOpen) {
-                state.layoutBeforeWhiteboard ??= state.layoutBeforeScreenShare;
-                state.spotlightSource = SpotlightSources.Whiteboard;
-            } else {
-                state.spotlightSource = SpotlightSources.ActiveSpeaker;
-                state.participantsLayout = state.layoutBeforeScreenShare ?? state.participantsLayout;
-            }
-
-            state.layoutBeforeScreenShare = null;
         });
         builder.addCase(openWhiteboard, (state) => {
             state.isWhiteboardOpen = true;
-            state.layoutBeforeWhiteboard = state.layoutBeforeScreenShare ?? state.participantsLayout;
-            state.spotlightSource = SpotlightSources.Whiteboard;
-            state.participantsLayout = ParticipantsLayouts.Speaker;
+            putOnStage(state, SpotlightSources.Whiteboard);
         });
         builder.addCase(closeWhiteboard, (state) => {
             state.isWhiteboardOpen = false;
-
-            if (state.spotlightSource === SpotlightSources.Whiteboard) {
-                state.spotlightSource = SpotlightSources.ActiveSpeaker;
-
-                if (state.layoutBeforeWhiteboard) {
-                    state.participantsLayout = state.layoutBeforeWhiteboard;
-                }
-            }
-
-            state.layoutBeforeWhiteboard = null;
+            leaveStage(state, SpotlightSources.Whiteboard);
         });
     },
 });
@@ -107,8 +112,26 @@ export const selectSpotlightSource = (state: MeetState) => state.layout.spotligh
 export const selectParticipantSideBarOpen = (state: MeetState) => state.layout.participantSideBarOpen;
 export const selectIsSpotlightLayout = (state: MeetState) =>
     state.layout.participantsLayout === ParticipantsLayouts.Speaker;
-export const selectIsWhiteboardShown = (state: MeetState) =>
-    selectIsSpotlightLayout(state) && state.layout.spotlightSource === SpotlightSources.Whiteboard;
+export const selectIsWhiteboardShown = (state: MeetState) => isWhiteboardOnStage(state.layout);
+
+export type SwitchTileSource = SpotlightSources.ScreenShare | SpotlightSources.Whiteboard;
+
+/** The one of the whiteboard and the presentation that is not on stage. The sidebar page size reads it too, like selectShowsScreenShareInSidebar. */
+export const selectSwitchTileSource = (state: MeetState): SwitchTileSource | null => {
+    if (!state.layout.isWhiteboardOpen || !selectIsScreenShare(state) || !selectIsSpotlightLayout(state)) {
+        return null;
+    }
+
+    if (state.layout.spotlightSource === SpotlightSources.Whiteboard) {
+        return SpotlightSources.ScreenShare;
+    }
+
+    if (state.layout.spotlightSource === SpotlightSources.ScreenShare) {
+        return SpotlightSources.Whiteboard;
+    }
+
+    return null;
+};
 
 /** Both the sidebar render and its page size read this, otherwise the extra tile overflows the slots. */
 export const selectShowsScreenShareInSidebar = (state: MeetState) =>

@@ -344,6 +344,7 @@ export type IconName =
     | 'meet-layout-gallery'
     | 'meet-layout-speaker'
     | 'meet-layout-screen-share'
+    | 'meet-whiteboard'
     | 'minus'
     | 'minus-circle'
     | 'minus-circle-filled'

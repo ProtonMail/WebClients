@@ -9,9 +9,15 @@ interface EndMeetingWarningModalProps {
     onClose: () => void;
     onConfirm: () => void;
     loading?: boolean;
+    deletesWhiteboard: boolean;
 }
 
-export const EndMeetingWarningModal = ({ onClose, onConfirm, loading }: EndMeetingWarningModalProps) => {
+export const EndMeetingWarningModal = ({
+    onClose,
+    onConfirm,
+    loading,
+    deletesWhiteboard,
+}: EndMeetingWarningModalProps) => {
     return (
         <ConfirmationModal
             icon={
@@ -32,8 +38,14 @@ export const EndMeetingWarningModal = ({ onClose, onConfirm, loading }: EndMeeti
                     }
                 />
             }
-            title={c('Info').t`End the meeting for everyone?`}
-            message={c('Info').t`This will end the meeting for all participants.`}
+            title={
+                deletesWhiteboard ? c('Title').t`End meeting for everyone?` : c('Info').t`End the meeting for everyone?`
+            }
+            message={
+                deletesWhiteboard
+                    ? c('Info').t`The meeting will end for all participants, and the whiteboard will be deleted.`
+                    : c('Info').t`This will end the meeting for all participants.`
+            }
             primaryText={c('Action').t`End meeting`}
             primaryButtonClass="danger"
             primaryLoading={loading}

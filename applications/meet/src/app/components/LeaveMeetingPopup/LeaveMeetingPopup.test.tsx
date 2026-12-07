@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import NotificationsChildren from '@proton/components/containers/notifications/Children';
@@ -10,18 +10,47 @@ import {
     participantsReducer,
     setLocalParticipantIdentity,
 } from '@proton/meet/store/slices/participants/participantsSlice';
-import { sortedParticipantsReducer } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
+import {
+    setSortedParticipantIdentities,
+    sortedParticipantsReducer,
+} from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
 import { screenShareStatusReducer, setParticipantScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
 import { PopUpControls, setPopupStateValue, uiStateReducer } from '@proton/meet/store/slices/uiStateSlice';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
 import type { MeetContextValues } from '../../contexts/MeetContext';
 import { MeetContext } from '../../contexts/MeetContext';
+import { WHITEBOARD_ATTRIBUTE, WHITEBOARD_HOLDER_VALUE } from '../../hooks/whiteboard/whiteboardHolders';
+import type { WhiteboardSession } from '../../hooks/whiteboard/whiteboardSession';
+import { endWhiteboardSession, setWhiteboardSession } from '../../hooks/whiteboard/whiteboardSession';
 import { LeaveMeetingPopup } from './LeaveMeetingPopup';
 
 vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: () => false,
 }));
+
+let remoteParticipants = new Map<string, { identity: string; attributes: Record<string, string> }>();
+
+vi.mock('@livekit/components-react', () => ({
+    useRoomContext: () => ({ remoteParticipants }),
+}));
+
+const holdWhiteboard = (elements: { id: string; isDeleted: boolean }[]) =>
+    setWhiteboardSession({ sync: { getElements: () => elements }, dispose: () => {} } as unknown as WhiteboardSession);
+
+const drawnShape = { id: 'shape', isDeleted: false };
+
+const joinRemoteParticipant = (identity: string, { holdsWhiteboard }: { holdsWhiteboard: boolean }) => {
+    remoteParticipants.set(identity, {
+        identity,
+        attributes: holdsWhiteboard ? { [WHITEBOARD_ATTRIBUTE]: WHITEBOARD_HOLDER_VALUE } : {},
+    });
+};
+
+afterEach(() => {
+    endWhiteboardSession();
+    remoteParticipants = new Map();
+});
 
 // ModalTwo renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
 // so happy-dom's default `display: none` for a <dialog> without `open` would hide it from role queries.
@@ -38,11 +67,13 @@ const renderOpenPopup = ({
     handleEndMeeting = vi.fn().mockResolvedValue(undefined),
     popup = PopUpControls.LeaveMeeting,
     screenSharing = false,
+    participantIdentities = [],
 }: {
     isConnectionLost?: boolean;
     handleEndMeeting?: MeetContextValues['handleEndMeeting'];
-    popup?: PopUpControls;
+    popup?: PopUpControls | null;
     screenSharing?: boolean;
+    participantIdentities?: string[];
 } = {}) => {
     const store = configureStore({
         reducer: {
@@ -56,7 +87,10 @@ const renderOpenPopup = ({
         store.dispatch(setLocalParticipantIdentity('local'));
         store.dispatch(setParticipantScreenShare('local'));
     }
-    store.dispatch(setPopupStateValue({ popup, value: true }));
+    store.dispatch(setSortedParticipantIdentities(participantIdentities));
+    if (popup) {
+        store.dispatch(setPopupStateValue({ popup, value: true }));
+    }
     const handleLeave = vi.fn();
 
     const meetContextValue: MeetContextValues = {
@@ -178,5 +212,123 @@ describe('LeaveMeetingPopup', () => {
         expect(await screen.findByText(reconnectedReason)).toBeInTheDocument();
         expect(screen.queryByText('End the meeting for everyone?')).not.toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Leave Meeting' })).toHaveFocus();
+    });
+
+    describe('with content on the whiteboard', () => {
+        const leaveAndDeleteTitle = 'Leave and delete the whiteboard?';
+
+        it('warns the participant alone in the meeting that leaving deletes the whiteboard', async () => {
+            holdWhiteboard([drawnShape]);
+            const { handleLeave } = renderOpenPopup({ popup: null, participantIdentities: ['local'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave Meeting' }));
+
+            const dialog = screen.getByRole('dialog', { name: leaveAndDeleteTitle });
+            expect(dialog).toHaveAccessibleDescription(
+                'You’re the last one in the meeting. When you leave, the whiteboard will be deleted.'
+            );
+            await userEvent.click(within(dialog).getByRole('button', { name: 'Leave meeting' }));
+            expect(handleLeave).toHaveBeenCalled();
+        });
+
+        it('warns the last participant holding the whiteboard while others stay in the meeting', async () => {
+            holdWhiteboard([drawnShape]);
+            joinRemoteParticipant('remote', { holdsWhiteboard: false });
+            const { handleLeave } = renderOpenPopup({ popup: null, participantIdentities: ['local', 'remote'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave Meeting' }));
+
+            const dialog = screen.getByRole('dialog', { name: leaveAndDeleteTitle });
+            expect(dialog).toHaveAccessibleDescription(
+                'You’re the last one with the whiteboard. When you leave, it will be deleted.'
+            );
+            await userEvent.click(within(dialog).getByRole('button', { name: 'Stay in meeting' }));
+            expect(screen.queryByRole('dialog', { name: leaveAndDeleteTitle })).not.toBeInTheDocument();
+            expect(handleLeave).not.toHaveBeenCalled();
+        });
+
+        it('warns when leaving from the host leave options', async () => {
+            holdWhiteboard([drawnShape]);
+            renderOpenPopup({ participantIdentities: ['local', 'remote'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave meeting' }));
+
+            expect(screen.getByRole('dialog', { name: leaveAndDeleteTitle })).toBeInTheDocument();
+        });
+
+        it('asks the usual question when another participant still holds the whiteboard', async () => {
+            holdWhiteboard([drawnShape]);
+            joinRemoteParticipant('remote', { holdsWhiteboard: true });
+            renderOpenPopup({ popup: null, participantIdentities: ['local', 'remote'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave Meeting' }));
+
+            expect(screen.getByRole('dialog', { name: 'Are you sure you want to leave?' })).toBeInTheDocument();
+        });
+
+        it('shows the whiteboard warning instead of the screen share warning', async () => {
+            holdWhiteboard([drawnShape]);
+            joinRemoteParticipant('remote', { holdsWhiteboard: false });
+            const { handleLeave } = renderOpenPopup({
+                popup: null,
+                screenSharing: true,
+                participantIdentities: ['local', 'remote'],
+            });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave Meeting' }));
+
+            expect(screen.queryByRole('dialog', { name: 'Leave meeting and stop sharing?' })).not.toBeInTheDocument();
+            const dialog = screen.getByRole('dialog', { name: leaveAndDeleteTitle });
+            await userEvent.click(within(dialog).getByRole('button', { name: 'Leave meeting' }));
+            expect(handleLeave).toHaveBeenCalled();
+        });
+
+        it('tells the host ending the meeting that the whiteboard will be deleted', async () => {
+            holdWhiteboard([drawnShape]);
+            joinRemoteParticipant('remote', { holdsWhiteboard: true });
+            const handleEndMeeting = vi.fn().mockResolvedValue(undefined);
+            renderOpenPopup({ handleEndMeeting, participantIdentities: ['local', 'remote'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+
+            const dialog = screen.getByRole('dialog', { name: 'End meeting for everyone?' });
+            expect(dialog).toHaveAccessibleDescription(
+                'The meeting will end for all participants, and the whiteboard will be deleted.'
+            );
+            await userEvent.click(within(dialog).getByRole('button', { name: 'End meeting' }));
+            expect(handleEndMeeting).toHaveBeenCalled();
+        });
+
+        it('shows the whiteboard end warning instead of the screen share one to a sharing host', async () => {
+            holdWhiteboard([drawnShape]);
+            renderOpenPopup({ screenSharing: true, participantIdentities: ['local', 'remote'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+
+            expect(screen.getByRole('dialog', { name: 'End meeting for everyone?' })).toHaveAccessibleDescription(
+                'The meeting will end for all participants, and the whiteboard will be deleted.'
+            );
+        });
+    });
+
+    describe('without content on the whiteboard', () => {
+        it('asks the usual question when every shape was deleted', async () => {
+            holdWhiteboard([{ id: 'erased', isDeleted: true }]);
+            renderOpenPopup({ popup: null, participantIdentities: ['local'] });
+
+            await userEvent.click(screen.getByRole('button', { name: 'Leave Meeting' }));
+
+            expect(screen.getByRole('dialog', { name: 'Are you sure you want to leave?' })).toBeInTheDocument();
+        });
+
+        it('keeps the usual end meeting copy when nobody holds the whiteboard', async () => {
+            renderOpenPopup();
+
+            await userEvent.click(screen.getByRole('button', { name: 'End meeting for all' }));
+
+            expect(screen.getByRole('dialog', { name: 'End the meeting for everyone?' })).toHaveAccessibleDescription(
+                'This will end the meeting for all participants.'
+            );
+        });
     });
 });

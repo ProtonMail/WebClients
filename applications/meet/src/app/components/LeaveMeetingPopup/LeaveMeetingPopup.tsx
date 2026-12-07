@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
+import { useRoomContext } from '@livekit/components-react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -31,14 +32,20 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { CloseButton } from '../../atoms/CloseButton/CloseButton';
 import { useMeetContext } from '../../contexts/MeetContext';
 import { useNotifyError } from '../../hooks/useNotifyError';
+import { getRemoteWhiteboardHolders } from '../../hooks/whiteboard/whiteboardHolders';
+import { getWhiteboardSession } from '../../hooks/whiteboard/whiteboardSession';
 import { EndMeetingWarningModal } from '../EndMeetingWarningModal/EndMeetingWarningModal';
-import { LeaveMeetingWarningModal } from '../LeaveMeetingWarningModal/LeaveMeetingWarningModal';
+import {
+    LeaveMeetingWarningModal,
+    type WhiteboardDeletion,
+} from '../LeaveMeetingWarningModal/LeaveMeetingWarningModal';
 import { ScreenShareLeaveWarningModal } from '../ScreenShareLeaveWarningModal/ScreenShareLeaveWarningModal';
 
 import './LeaveMeetingPopup.scss';
 
 export const LeaveMeetingPopup = () => {
     const dispatch = useMeetDispatch();
+    const room = useRoomContext();
     const allowNewHostAssignment = useFlag('MeetAllowNewHostAssignment');
 
     const { anchorRef } = usePopperAnchor<HTMLButtonElement>();
@@ -129,6 +136,55 @@ export const LeaveMeetingPopup = () => {
         }
     };
 
+    // The board lives outside the store, so it is read as a confirmation opens: opening one renders this popup again.
+    const session = getWhiteboardSession();
+    const hasWhiteboardContent = session?.sync.getElements().some(({ isDeleted }) => !isDeleted) ?? false;
+    const leavingDeletesWhiteboard = hasWhiteboardContent && getRemoteWhiteboardHolders(room).length === 0;
+    const whiteboardReplacesScreenShareWarning = endingMeeting ? hasWhiteboardContent : leavingDeletesWhiteboard;
+
+    const getLeaveWhiteboardDeletion = (): WhiteboardDeletion | null => {
+        if (!leavingDeletesWhiteboard) {
+            return null;
+        }
+        return totalParticipantCount === 1 ? 'lastInMeeting' : 'lastWithWhiteboard';
+    };
+
+    const renderLeaveWarning = (controls: PopUpControls) => (
+        <LeaveMeetingWarningModal
+            onClose={() => dispatch(setPopupStateValue({ popup: controls, value: false }))}
+            onConfirm={() => handleConfirm(controls)}
+            isHostOrAdmin={isLocalParticipantHost || isLocalParticipantAdmin}
+            whiteboardDeletion={getLeaveWhiteboardDeletion()}
+        />
+    );
+
+    const renderEndMeetingWarning = (controls: PopUpControls) => (
+        <EndMeetingWarningModal
+            onClose={() => closeEndMeetingConfirm(controls)}
+            onConfirm={() => handleEndMeetingConfirm(controls)}
+            loading={loadingEndMeeting}
+            deletesWhiteboard={hasWhiteboardContent}
+        />
+    );
+
+    const renderScreenShareWarning = () => {
+        if (whiteboardReplacesScreenShareWarning) {
+            return endingMeeting
+                ? renderEndMeetingWarning(PopUpControls.ScreenShareLeaveWarning)
+                : renderLeaveWarning(PopUpControls.ScreenShareLeaveWarning);
+        }
+        return (
+            <ScreenShareLeaveWarningModal
+                onClose={() => closeEndMeetingConfirm(PopUpControls.ScreenShareLeaveWarning)}
+                onConfirm={() => {
+                    const handlerFunction = endingMeeting ? handleEndMeetingConfirm : handleConfirm;
+                    handlerFunction(PopUpControls.ScreenShareLeaveWarning);
+                }}
+                endingMeeting={endingMeeting}
+            />
+        );
+    };
+
     return (
         <>
             <Button
@@ -208,32 +264,10 @@ export const LeaveMeetingPopup = () => {
                     )}
                 </div>
             </Dropdown>
-            {popupState[PopUpControls.ScreenShareLeaveWarning] && (
-                <ScreenShareLeaveWarningModal
-                    onClose={() => closeEndMeetingConfirm(PopUpControls.ScreenShareLeaveWarning)}
-                    onConfirm={() => {
-                        const handlerFunction = endingMeeting ? handleEndMeetingConfirm : handleConfirm;
-                        handlerFunction(PopUpControls.ScreenShareLeaveWarning);
-                    }}
-                    endingMeeting={endingMeeting}
-                />
-            )}
-            {popupState[PopUpControls.LeaveMeetingParticipant] && (
-                <LeaveMeetingWarningModal
-                    onClose={() =>
-                        dispatch(setPopupStateValue({ popup: PopUpControls.LeaveMeetingParticipant, value: false }))
-                    }
-                    onConfirm={() => handleConfirm(PopUpControls.LeaveMeetingParticipant)}
-                    isHostOrAdmin={isLocalParticipantHost || isLocalParticipantAdmin}
-                />
-            )}
-            {popupState[PopUpControls.EndMeeting] && (
-                <EndMeetingWarningModal
-                    onClose={() => closeEndMeetingConfirm(PopUpControls.EndMeeting)}
-                    onConfirm={() => handleEndMeetingConfirm(PopUpControls.EndMeeting)}
-                    loading={loadingEndMeeting}
-                />
-            )}
+            {popupState[PopUpControls.ScreenShareLeaveWarning] && renderScreenShareWarning()}
+            {popupState[PopUpControls.LeaveMeetingParticipant] &&
+                renderLeaveWarning(PopUpControls.LeaveMeetingParticipant)}
+            {popupState[PopUpControls.EndMeeting] && renderEndMeetingWarning(PopUpControls.EndMeeting)}
         </>
     );
 };

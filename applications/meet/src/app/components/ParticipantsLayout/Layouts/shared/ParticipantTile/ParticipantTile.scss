@@ -3,7 +3,8 @@
 }
 
 .participant-tile-body,
-.screen-share-tile {
+.screen-share-tile,
+.whiteboard-switch-tile {
 	&:focus-visible {
 		outline: none;
 

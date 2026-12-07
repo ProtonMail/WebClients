@@ -1,6 +1,6 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import { createWhiteboardSync } from './WhiteboardSync';
@@ -111,7 +111,15 @@ const openBoard = async () => {
         sync.attachEditor(api);
     };
     const { container, unmount } = render(
-        <WhiteboardEditor sync={{ ...sync, attachEditor }} theme="light" langCode="en_US" canResetCanvas />
+        <WhiteboardEditor
+            sync={{ ...sync, attachEditor }}
+            theme="light"
+            langCode="en_US"
+            canResetCanvas
+            onRequestClear={(clear) => clear()}
+            onOpenHelp={() => {}}
+            isHelpOpen={false}
+        />
     );
     await settle();
     const canvas = container.querySelector<HTMLCanvasElement>('canvas.interactive')!;
@@ -367,8 +375,6 @@ describe('a reset of the canvas undone', () => {
         await settle();
 
         board.pressShortcut('Delete');
-        await settle();
-        fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
         await settle();
         expect(board.liveIds()).toEqual([]);
 

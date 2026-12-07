@@ -1,45 +1,33 @@
-import { c } from 'ttag';
-
 import { useMeetSelector } from '@proton/meet/store/hooks';
-import { selectIsWhiteboardShown } from '@proton/meet/store/slices/layoutSlice';
-import { selectIsRemoteWhiteboardOpen, selectIsWhiteboardOpen } from '@proton/meet/store/slices/whiteboardSlice';
+import { selectIsWhiteboardOpen, selectIsWhiteboardStarted } from '@proton/meet/store/slices/whiteboardSlice';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useWhiteboardActions } from './useWhiteboardActions';
-import { loadWhiteboardModule, useWhiteboardSession } from './whiteboardSession';
+import { loadWhiteboardModule } from './whiteboardSession';
 
 const prefetchWhiteboard = () => {
     loadWhiteboardModule().catch(() => {});
 };
 
 export const useWhiteboardControl = () => {
-    const isRemoteWhiteboardOpen = useMeetSelector(selectIsRemoteWhiteboardOpen);
     const isOpen = useMeetSelector(selectIsWhiteboardOpen);
-    const isShown = useMeetSelector(selectIsWhiteboardShown);
-    const isLocalBoardKept = useWhiteboardSession() !== null;
+    const isStarted = useMeetSelector(selectIsWhiteboardStarted);
     const isWhiteboardEnabled = useFlag('MeetWhiteboard');
-    const { openWhiteboard, closeWhiteboard, showWhiteboard } = useWhiteboardActions();
+    const { openWhiteboard, closeWhiteboard } = useWhiteboardActions();
 
-    const getControl = () => {
-        if (isShown) {
-            return { label: c('Action').t`Close whiteboard`, onSelect: closeWhiteboard };
-        }
+    const toggle = () => {
         if (isOpen) {
-            return { label: c('Action').t`Show whiteboard`, onSelect: showWhiteboard };
+            closeWhiteboard();
+        } else {
+            void openWhiteboard();
         }
-        const isBoardStarted = isRemoteWhiteboardOpen || isLocalBoardKept;
-        return {
-            label: isBoardStarted ? c('Action').t`Open whiteboard` : c('Action').t`Start whiteboard`,
-            onSelect: () => {
-                void openWhiteboard();
-            },
-        };
     };
 
     return {
         isAvailable: isWhiteboardEnabled || isOpen,
-        isShown,
+        isOpen,
+        isStarted,
+        toggle,
         prefetch: prefetchWhiteboard,
-        ...getControl(),
     };
 };

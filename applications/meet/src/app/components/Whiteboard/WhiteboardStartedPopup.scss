@@ -1,0 +1,39 @@
+.whiteboard-started-popup {
+	--popup-background: var(--transparent-background);
+	--popup-border-color: var(--border-weak);
+	--caret-size: 1rem;
+
+	background: var(--popup-background);
+	backdrop-filter: blur(22px);
+	border: 1px solid var(--popup-border-color);
+}
+
+.whiteboard-started-popup-caret {
+	position: absolute;
+	inset-inline-start: 50%;
+	inset-block-start: 100%;
+	transform: translateX(-50%);
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: 50%;
+		transform: translateX(-50%);
+		clip-path: polygon(50% 100%, 0 0, 100% 0);
+	}
+
+	&::before {
+		inset-block-start: 0;
+		inline-size: calc(var(--caret-size) * 2 + 2px);
+		block-size: calc(var(--caret-size) + 2px);
+		background: var(--popup-border-color);
+	}
+
+	&::after {
+		inset-block-start: -1px;
+		inline-size: calc(var(--caret-size) * 2);
+		block-size: var(--caret-size);
+		background: var(--popup-background);
+	}
+}

@@ -6,6 +6,10 @@ import { act, renderHook } from '@testing-library/react';
 import { RoomEvent } from 'livekit-client';
 
 import { layoutReducer } from '@proton/meet/store/slices/layoutSlice';
+import {
+    mergeParticipantDecryptedNameMap,
+    participantsReducer,
+} from '@proton/meet/store/slices/participants/participantsSlice';
 import { screenShareStatusReducer } from '@proton/meet/store/slices/screenShareStatusSlice';
 import { whiteboardReducer } from '@proton/meet/store/slices/whiteboardSlice';
 import type { WhiteboardSyncOptions } from '@proton/meet/whiteboard/types';
@@ -20,6 +24,7 @@ import { WHITEBOARD_ATTRIBUTE, WHITEBOARD_HOLDER_VALUE } from './whiteboardHolde
 const mocks = vi.hoisted(() => ({
     room: null as unknown,
     createNotification: vi.fn(),
+    announce: vi.fn(),
     createWhiteboardSync: vi.fn(),
     isWhiteboardEnabled: true,
     isConnectionLost: false,
@@ -35,6 +40,10 @@ vi.mock('@proton/unleash/useFlag', () => ({
 
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: mocks.createNotification }),
+}));
+
+vi.mock('@proton/components/components/liveAnnouncer/useAnnounce', () => ({
+    useAnnounce: () => mocks.announce,
 }));
 
 vi.mock('@proton/meet/hooks/useMeetErrorReporting', () => ({
@@ -84,12 +93,18 @@ const createRoom = () => {
     };
 };
 
-const setup = () => {
+const setup = ({ holdersBeforeMount = [] as string[] } = {}) => {
     vi.clearAllMocks();
     mocks.isWhiteboardEnabled = true;
     mocks.isConnectionLost = false;
     const room = createRoom();
     mocks.room = room;
+    holdersBeforeMount.forEach((identity) =>
+        room.remoteParticipants.set(identity, {
+            identity,
+            attributes: { [WHITEBOARD_ATTRIBUTE]: WHITEBOARD_HOLDER_VALUE },
+        })
+    );
     const syncs: FakeSync[] = [];
     mocks.createWhiteboardSync.mockImplementation((options: WhiteboardSyncOptions) => {
         const sync = {
@@ -103,7 +118,10 @@ const setup = () => {
         return sync;
     });
 
-    const store = configureStore({ reducer: { ...whiteboardReducer, ...layoutReducer, ...screenShareStatusReducer } });
+    const store = configureStore({
+        reducer: { ...whiteboardReducer, ...layoutReducer, ...screenShareStatusReducer, ...participantsReducer },
+    });
+    store.dispatch(mergeParticipantDecryptedNameMap({ marina: 'Marina Norbert' }));
     const meetCoreClient = createMeetCoreClientMock();
     const wrapper = ({ children }: { children: ReactNode }) => (
         <Provider context={ProtonStoreContext} store={store}>
@@ -348,5 +366,55 @@ describe('a lost connection', () => {
             type: 'warning',
             text: 'Connection lost. The whiteboard is read-only until you reconnect.',
         });
+    });
+});
+
+describe('someone else starting the whiteboard', () => {
+    const holder = { [WHITEBOARD_ATTRIBUTE]: WHITEBOARD_HOLDER_VALUE };
+
+    it('tells screen readers who started it', () => {
+        const { room, store } = setup();
+
+        act(() => room.setRemoteAttributes('marina', holder));
+
+        expect(store.getState().whiteboard.startedBy).toBe('marina');
+        expect(mocks.announce).toHaveBeenCalledTimes(1);
+        expect(mocks.announce).toHaveBeenCalledWith('Marina Norbert started the whiteboard', expect.anything());
+    });
+
+    it('tells nothing about a whiteboard started before we joined', () => {
+        const { store } = setup({ holdersBeforeMount: ['marina'] });
+
+        expect(store.getState().whiteboard).toMatchObject({ isStarted: true, startedBy: null });
+        expect(mocks.announce).not.toHaveBeenCalled();
+    });
+
+    it('tells nothing about a whiteboard started while we were reconnecting', () => {
+        const { room, store } = setup();
+        room.remoteParticipants.set('marina', { identity: 'marina', attributes: holder });
+
+        act(() => room.emit(RoomEvent.Connected));
+
+        expect(store.getState().whiteboard).toMatchObject({ isStarted: true, startedBy: null });
+        expect(mocks.announce).not.toHaveBeenCalled();
+    });
+
+    it('tells nothing when a second participant opens it', () => {
+        const { room } = setup();
+        act(() => room.setRemoteAttributes('marina', holder));
+
+        act(() => room.setRemoteAttributes('noah', holder));
+
+        expect(mocks.announce).toHaveBeenCalledTimes(1);
+    });
+
+    it('tells nothing about the whiteboard we started', async () => {
+        const { room, store, openWhiteboard } = setup();
+        await act(() => openWhiteboard());
+
+        act(() => room.setRemoteAttributes('marina', holder));
+
+        expect(store.getState().whiteboard.startedBy).toBeNull();
+        expect(mocks.announce).not.toHaveBeenCalled();
     });
 });

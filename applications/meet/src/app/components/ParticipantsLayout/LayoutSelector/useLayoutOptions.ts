@@ -3,7 +3,7 @@ import { c } from 'ttag';
 import { IcMeetLayoutGallery } from '@proton/icons/icons/IcMeetLayoutGallery';
 import { IcMeetLayoutScreenShare } from '@proton/icons/icons/IcMeetLayoutScreenShare';
 import { IcMeetLayoutSpeaker } from '@proton/icons/icons/IcMeetLayoutSpeaker';
-import { IcPenSquare } from '@proton/icons/icons/IcPenSquare';
+import { IcMeetWhiteboard } from '@proton/icons/icons/IcMeetWhiteboard';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
     ParticipantsLayouts,
@@ -73,7 +73,7 @@ export const useLayoutOptions = () => {
                   {
                       key: 'whiteboard',
                       label: c('Action').t`Whiteboard`,
-                      Icon: IcPenSquare,
+                      Icon: IcMeetWhiteboard,
                       isSelected: isWhiteboardShown,
                       onSelect: () => dispatch(setSpotlightSource(SpotlightSources.Whiteboard)),
                   },
