@@ -1826,6 +1826,15 @@
       ],
       "Trust key": [
         "Schlüssel vertrauen"
+      ],
+      "Let's go": [
+        "Los geht's"
+      ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ]
     },
     "action": {
@@ -5772,6 +5781,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Deine Suche ergab zu viele Treffer. Schränke deine Suche ein und versuche es erneut."
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Anhang konnte nicht in ${ DRIVE_APP_NAME } gespeichert werden. Versuche es nochmal."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Nicht genügend Speicherplatz auf ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Schaffen Sie Speicherplatz in ${ DRIVE_SHORT_APP_NAME } oder wenden Sie sich an Ihren Administrator, um mehr Speicherplatz zu erhalten."
       ]
     },
     "error": {
@@ -6630,6 +6645,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Was war der Hauptgrund dafür, dass du dich bei ${ MAIL_APP_NAME } angemeldet hast?"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Hilf dabei ${ MAIL_APP_NAME } mitzugestalten"
       ]
     },
     "Hint": {
@@ -6656,6 +6674,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
       ]
     },
     "ICS event error": {
@@ -10120,6 +10141,69 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } wird zu ${ DRIVE_SHORT_APP_NAME } hochgeladen"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktiviere ${ MAIL_APP_NAME } um E-Mails an ${ count }, von deinen Domains, zu erhalten.",
+        "Aktiviere ${ MAIL_APP_NAME } um E-Mails an ${ count }, von deinen Domains, zu erhalten."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Support für ${ BRAND_NAME } geprüft"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Möchtest du diesen Anhang trotzdem speichern?"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hey ${ LUMO_SHORT_APP_NAME }, schau dir mal an, was ich am häufigsten in meinem Posteingang habe und welche Ordner und Filter ich bereits eingerichtet habe. Mach mir dann bitte Vorschläge, wie ich alles besser organisieren kann: Was sollte ich an den vorhandenen ändern und gibt es etwas Neues, das sinnvoll wäre? Erkläre mir den Plan bitte vorher und ändere nichts, bevor ich zugestimmt."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hey ${ LUMO_SHORT_APP_NAME }, ich fahre weg und möchte eine Abwesenheitsnotiz einrichten. Frag mich nach den Daten und was sie enthalten soll, und zeig mir die Nachricht, bevor du sie aktivierst."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hey ${ LUMO_SHORT_APP_NAME }, durchsuche meine E-Mails der letzten 7 Tage und sag mir, welche davon tatsächlich eine Antwort von mir erfordern. Gib mir einen kurzen Überblick darüber, was jede einzelne verlangt, und lass alles weg, was ich ignorieren kann."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hey ${ LUMO_SHORT_APP_NAME }, erklär mir doch mal, wie du mir bei meinem Postfach helfen kannst. Was kannst du alles für mich tun, und womit kannst du mir nicht helfen?"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Frage ${ questionNumber } von ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Eine schnelle Umfrage"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
+      "Unknown app": [
+        "Unbekannte App"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Wir haben die Newsletter von deinem Gmail Import zu, nach Sender sortierten, Verteilerlisten hinzugefügt. Lese, behalte oder stoppe sie an einem Ort."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du erhaltest keine E-Mails an ${ count } deiner Domains bis du ${ MAIL_APP_NAME } aktivierst. Du kannst das jederzeit in Einstellungen > Domain Name ändern.",
+        "Du erhaltest keine E-Mails an ${ count } deiner Domains bis du ${ MAIL_APP_NAME } aktivierst. Du kannst das jederzeit in Einstellungen > Domain Name ändern."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Deine Gmail Newsletter wurden jetzt nach Absender gruppiert und sind von deinen persönlichen Mails getrennt. Lese, behalte oder stoppe sie an einem Ort."
       ]
     },
     "info": {
@@ -12215,6 +12299,10 @@
       ],
       "How to import emails from Yahoo": [
         "Wie du E-Mails von Yahoo importierst"
+      ],
+      "Re-sign contact": [
+        "Kontakt neu signieren",
+        "Kontakte neu signieren"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -13634,6 +13722,72 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Deine Domain und dein Abonnement sind jetzt bereit."
+      ],
+      "A friend, family member or colleague": [
+        "Ein Freund, ein Familienmitglied oder ein Kollege"
+      ],
+      "A review or article": [
+        "Eine Rezension oder ein Artikel"
+      ],
+      "AI tools": [
+        "Kl-Werkzeuge"
+      ],
+      "An online ad": [
+        "Eine Online-Anzeige"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Ein anderer privater E-Mail-Dienst (z. B. Tuta)"
+      ],
+      "Choose all that apply": [
+        "Alle zutreffenden Optionen wählen"
+      ],
+      "Choose up to three": [
+        "Wähle bis zu drei"
+      ],
+      "For work or my business": [
+        "Für die Arbeit oder mein Unternehmen"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Wie haben Sie von ${ BRAND_NAME } erfahren?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Wie planst du ${ MAIL_APP_NAME } zu verwenden?"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Ich möchte Big Tech nicht mehr verwenden"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Ich nutze andere ${ BRAND_NAME } Apps oder möchte sie alle an einem Ort haben."
+      ],
+      "I want my emails private and secure": [
+        "Ich will meine E-Mails private und sicher"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Behalten Sie meine aktuelle E-Mail-Adresse, verwenden Sie ${ BRAND_NAME } für Online-Konten und Newsletter."
+      ],
+      "None, this is my first email": [
+        "Keine, das ist meine erste E-Mail"
+      ],
+      "Switch from my current email to here over time": [
+        "Wechsle nach und nach von meiner aktuellen E-Mail-Adresse zu dieser."
+      ],
+      "Tell us in a few words": [
+        "Erzähl uns in ein paar Worten"
+      ],
+      "This is my first email": [
+        "Das ist meine erste E-Mail"
+      ],
+      "Use it for private or sensitive mail": [
+        "Verwende es für private und empfindliche E-Mails"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Verwende es hauptsächlich für Anmeldungen und Konten"
+      ],
+      "Which email did you use before?": [
+        "Welche E-Mail hast du vorher verwendet?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, ein Podcast oder ein Creator"
       ]
     },
     "Onboarding Proton": {
@@ -16425,6 +16579,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Du hast dein Abonnement erfolgreich gekündigt."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "Datei \"${ name }\" wurde in ${ DRIVE_APP_NAME } gespeichert"
       ]
     },
     "Success notification": {
@@ -17767,6 +17924,9 @@
       "Insert image": [
         "Bild einfügen",
         "Bilder einfügen"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Speichere deine Abkürzung zur Privatsphäre als Lesezeichen"
       ]
     },
     "Title header for keys table": {
@@ -18257,6 +18417,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deine Testversion endet am ${ textDate }. Dir werden keine Kosten berechnet, wenn du vor dem ${ textDate } kündigst. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Die Signatur des Anhangs konnte nicht verifiziert werden. Sie können ihn trotzdem unter ${ DRIVE_APP_NAME } speichern, er könnte aber manipuliert worden sein."
       ]
     },
     "WeekDay": {

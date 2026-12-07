@@ -1832,6 +1832,9 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Let's go": [
+        "La os komme i gang"
       ]
     },
     "action": {
@@ -6645,6 +6648,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Hva er hovedgrunnen til at du ble med i ${ MAIL_APP_NAME }?"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Hjelp med å forme ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10183,6 +10189,30 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du er bare noen få klikk unna en ryddig innboks"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } raske spørsmål om hva som brakte deg hit. Svarene dine styrer hva vi bygger videre."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Sjekket kundestøtten til ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, ta en titt på hva jeg får mest av i innboksen min, og på mappene og filtrene jeg allerede har. Foreslå hvordan jeg kan holde det organisert: hva som bør endres ved de jeg har, og hva som er verdt å legge til av nytt. Gå gjennom planen med meg først, og ikke flytt på noe før jeg sier ja."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, jeg skal bort en stund og vil konfigurere et automatisk svar i mellomtiden. Spør meg om datoene og hva som skal stå i svaret, og vis meg meldingen før du slår dette på."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, søk gjennom e-postene mine fra de siste 7 dagene og fortell meg hvilke som faktisk trenger svar fra meg. Gi meg én linje om hva hver av dem ber om, og utelat alt jeg kan se bort fra"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, vis meg hvordan du kan hjelpe meg med postkassen min. Hva slags ting kan jeg be deg om å gjøre, og hva kan du ikke hjelpe med?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Spørsmål ${ questionNumber } av ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Rask undersøkelse"
       ]
     },
     "info": {
@@ -13732,6 +13762,81 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Domenet og abonnementet ditt er klart til bruk."
+      ],
+      "A friend, family member or colleague": [
+        "En venn, et familiemedlem eller en kollega"
+      ],
+      "A review or article": [
+        "En anmeldelse eller artikkel"
+      ],
+      "A search engine or app store": [
+        "En søkemotor eller appbutikk"
+      ],
+      "AI tools": [
+        "KI-verktøy"
+      ],
+      "An online ad": [
+        "En nettannonse"
+      ],
+      "Choose all that apply": [
+        "Velg alt som passer"
+      ],
+      "Choose one": [
+        "Velg en"
+      ],
+      "Choose up to three": [
+        "Velg opptil tre"
+      ],
+      "For work or my business": [
+        "For arbeid eller min bedrift"
+      ],
+      "Haven't decided yet": [
+        "Har ikke bestemt meg enda"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Hvordan hørte du om ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Hvordan planlegger du å bruke ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Jeg bruker andre ${ BRAND_NAME }-apper, eller vil ha dem alle på ett sted"
+      ],
+      "Just exploring for now": [
+        "Bare utforsking"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Beholde min nåværende e-post, bruke ${ BRAND_NAME } for e-post som trenger ekstra personvern"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Behold min nåværende e-post, bruk ${ BRAND_NAME } for nettkontoer og nyhetsbrev"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Gjøre ${ BRAND_NAME } til hoved-e-posten min"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sosiale medier eller et forum, f.eks. Instagram eller Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Bytt fra min nåværende e-post til hit over tid"
+      ],
+      "This is my first email": [
+        "Dette er min første e-post"
+      ],
+      "Use it for private or sensitive mail": [
+        "Bruke den til privat eller sensitiv post"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Bruk den mest for registreringer og kontoer"
+      ],
+      "Which email did you use before?": [
+        "Hvilken e-post brukte du før?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Hvorfor ble du med i ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, en podcast eller en skaper"
       ]
     },
     "Onboarding Proton": {

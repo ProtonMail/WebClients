@@ -1718,6 +1718,9 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ]
     },
     "action": {
@@ -2724,6 +2727,12 @@
         "Итого за ${ cycle } месяца",
         "Итого за ${ cycle } месяцев",
         "Итого за ${ cycle } месяца"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ]
     },
     "Collapsible tooltip": {
@@ -4406,6 +4415,9 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Вы уже создали 10 псевдонимов. Получите неограниченное количество псевдонимов и 500 ГБ для хранения с помощью неограниченным ${ BRAND_NAME }."
+      ],
+      "Lightweight model for everyday tasks": [
+        "Легковесная модель для повседневных задач"
       ]
     },
     "description": {
@@ -8312,7 +8324,7 @@
         "Щёлкните правой кнопкой для настройки"
       ],
       "Sat, ${ formatTime }": [
-        "Сб, ${ formatTime }"
+        "Сб., ${ formatTime }"
       ],
       "Saved at ${ dateString }": [
         "Сохранено ${ dateString }"
@@ -9369,6 +9381,51 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Вы всего в нескольких нажатиях от почтового ящика, свободного от хлама"
+      ],
+      "${ dateString } at ${ formattedTime }": [
+        "${ dateString } в ${ formattedTime }"
+      ],
+      "Add contact": [
+        "Добавить контакт"
+      ],
+      "Apply labels": [
+        "Назначить ярлыки"
+      ],
+      "Change your theme": [
+        "Изменить тему"
+      ],
+      "Create a filter": [
+        "Создать фильтр"
+      ],
+      "Edit ${ contact }": [
+        "Изменить ${ contact }"
+      ],
+      "Move ${ emails } to ${ destination }": [
+        "Переместить ${ emails } в ${ destination }"
+      ],
+      "No contacts found": [
+        "Контакты не найдены"
+      ],
+      "No draft open": [
+        "Нет открытого черновика"
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
+      "Set signature": [
+        "Задать подпись"
+      ],
+      "Snooze emails": [
+        "Отложить электронные письма"
+      ],
+      "View request": [
+        "Посмотреть запрос"
+      ],
+      "What needs handling?": [
+        "Что нужно обработать?"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Ваш аккаунт Gmail подключается к адресу ${ MAIL_APP_NAME }"
       ]
     },
     "info": {
@@ -9633,6 +9690,9 @@
       ],
       "Star": [
         "Отметить звездочкой"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Закрыть ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Keyboard shortcut name, switch to Calendar": {
@@ -10901,7 +10961,7 @@
         "Зарегистрироваться бесплатно"
       ],
       "Snooze": [
-        "Приглушение"
+        "Отложить"
       ],
       "Snoozed": [
         "Отложенные"
@@ -10959,6 +11019,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Вам нужно повторно активировать ключи, чтобы увидеть обновленное приглашение"
+      ],
+      "Activate": [
+        "Активировать"
       ]
     },
     "Link to calendar event": {
@@ -12475,6 +12538,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша подписка скоро обновится"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
       ]
     },
     "Offer fearue": {
@@ -12675,6 +12741,12 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Ваш домен и подписка готовы к использованию."
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Откуда вы узнали о ${ BRAND_NAME }?"
+      ],
+      "This is my first email": [
+        "Это моё первое электронное письмо"
       ]
     },
     "Onboarding Proton": {
@@ -12742,6 +12814,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша полная подписка на ${ planTitle } начинается ${ boldEndDate }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ]
     },
     "Option": {
@@ -13497,6 +13572,9 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "Ask anything…": [
+        "Спросите что угодно…"
       ]
     },
     "Placeholder for contact group name": {
@@ -15429,6 +15507,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "Вы успешно отменили свою подписку"
+      ],
+      "One-time codes disabled": [
+        "Одноразовые коды отключены"
+      ],
+      "One-time codes enabled": [
+        "Одноразовые коды включены"
       ]
     },
     "Success notification": {
@@ -16765,6 +16849,9 @@
       ],
       "Your shorter address is now ready": [
         "Ваш укороченный адрес готов"
+      ],
+      "Keep this banner hidden?": [
+        "Оставить этот баннер скрытым?"
       ]
     },
     "Title header for keys table": {
@@ -17200,13 +17287,13 @@
     },
     "WeekDay": {
       "Mon, ${ formatTime }": [
-        "По, ${ formatTime }"
+        "Пн., ${ formatTime }"
       ],
       "Sat, ${ formatTime }": [
-        "Сб, ${ formatTime }"
+        "Сб., ${ formatTime }"
       ],
       "Sun, ${ formatTime }": [
-        "Во, ${ formatTime }"
+        "Вс., ${ formatTime }"
       ]
     },
     "Weekly recurring event, frequency": {
@@ -17525,6 +17612,14 @@
       ],
       "Passcode:": [
         "Код доступа:"
+      ]
+    },
+    "Snooze info": {
+      "Snooze ${ emails }": [
+        "Отложить ${ emails }"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Отложено ${ emails } до ${ wakeTime }"
       ]
     }
   }

@@ -1820,6 +1820,9 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "Let's go": [
+        "Vamos lá"
       ]
     },
     "action": {
@@ -1987,6 +1990,13 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licença do assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alert": {
@@ -2147,6 +2157,9 @@
       ],
       "You have reached the trial limit.": [
         "Atingiu o limite da avaliação."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "Pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de testes."
       ]
     },
     "b2b_trials_Action": {
@@ -2771,7 +2784,7 @@
         "Até ${ numberOfUsers } utilizadores"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } de armazenamento para os seus e-mails"
+        "${ planMaxSpace } de armazenamento para as mensagens"
       ],
       "Advanced account protection": [
         "Proteção avançada de conta"
@@ -2810,7 +2823,7 @@
         "Experimente o ${ upsellPlanName } e mantenha o acesso a todas as funcionalidades premium de e-mail e calendário."
       ],
       "Ultra fast and private VPN": [
-        "VPN privada ultrarrápida"
+        "VPN privada e ultrarrápida"
       ]
     },
     "Checkout row": {
@@ -4617,7 +4630,7 @@
         "Histórico de versão estendido"
       ],
       "Priority support": [
-        "Apoio ao cliente prioritário"
+        "Apoio prioritário"
       ]
     },
     "Duo offer": {
@@ -5651,6 +5664,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "A sua pesquisa obteve muitas correspondências. Limite a pesquisa e tente novamente."
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Não pode mover um item sem um nome válido, por favor, renomeie primeiro o item"
       ]
     },
     "error": {
@@ -8840,7 +8856,7 @@
         "Pesquisou por correio de ${ sender }"
       ],
       "Searched for mail to ${ recipient }": [
-        "Pesquisou por correio para ${ recipient }"
+        "Procurou por correio para ${ recipient }"
       ],
       "Searched for “${ keyword }”": [
         "Procurou por “${ keyword }”"
@@ -9347,7 +9363,7 @@
         "Experimente novas funcionalidades, atualizações e produtos ${ BRAND_NAME } antes do lançamento público. Isto irá recarregar a aplicação"
       ],
       "Turn off auto-reply": [
-        "Desligar a resposta automática"
+        "Desativar resposta automática"
       ],
       "Turn off your away message": [
         "Desativar a mensagem de ausência"
@@ -9958,6 +9974,32 @@
       ],
       "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
         "Não irá receber mensagens em ${ domainName } até que ative o ${ MAIL_APP_NAME }. Pode fazer isto em qualquer altura em “Definições > Nomes de domínio\"."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nova autenticação na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novas autenticações na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de autenticação na sua 'Conta ${ BRAND_NAME }' foi efetuada utilizando a sua palavra-passe. Confirme que foi você para continuar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Olá ${ LUMO_SHORT_APP_NAME }, procura as minhas mensagens dos últimos 7 dias e diz-me quais delas precisam realmente de uma resposta minha. Dá-me uma linha sobre o que cada uma pede e deixa de fora tudo o que eu posso ignorar."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Questão ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Sondagem rápida"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "As licenças do assistente de escrita já não são vendidas."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Não irá receber mensagens em ${ count } dos seus domínios até que ative o ${ MAIL_APP_NAME }. Pode fazer isto em qualquer altura em “Definições > Nomes de domínio\".",
+        "Não irá receber mensagens em ${ count } dos seus domínios até que ative o ${ MAIL_APP_NAME }. Pode fazer isto em qualquer altura em “Definições > Nomes de domínio\"."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Os seus boletins informativos do Gmail agora estão agrupados pelo remetente, longe do seu correio pessoal. Leia-os, mantenha-os ou pare-os num só lugar."
       ]
     },
     "info": {
@@ -10372,7 +10414,7 @@
         "QUALQUER"
       ],
       "Anything that needs your attention, plus emails from disabled categories": [
-        "Tudo o que precisa da sua atenção, além dos e-mails das categorias desativadas"
+        "Tudo o que precisa da sua atenção, além dos ''e-mails'' das categorias desativadas"
       ],
       "App password": [
         "Palavra-passe da aplicação"
@@ -11020,7 +11062,7 @@
         "Principal"
       ],
       "Primary - Anything that needs your attention, plus emails from disabled categories": [
-        "Principal - Tudo o que precisa da sua atenção, além dos e-mails das categorias desativadas"
+        "Principal - Tudo o que precisa da sua atenção, além dos ''e-mails'' das categorias desativadas"
       ],
       "Promotions": [
         "Promoções"
@@ -11751,7 +11793,7 @@
     },
     "lumo_2026: feature": {
       "5x Plus usage": [
-        "5x mais utilização Plus"
+        "5x a utilização do Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Acesso à API, com ${ credits } crédito por mês",
@@ -11762,7 +11804,7 @@
         "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
-        "Tudo o que está incluído no plano Básico, e:"
+        "Tudo no Basic, e:"
       ],
       "Everything in Free, and:": [
         "Tudo o que está incluído no plano Gratuito, e:"
@@ -11784,6 +11826,9 @@
       ],
       "More usage": [
         "Mais utilização"
+      ],
+      "Everything in Plus, and:": [
+        "Tudo no Plus, e:"
       ]
     },
     "Mail import summary": {
@@ -12726,7 +12771,7 @@
         "Proteja as informações sensíveis do seu negócio e colabore com segurança."
       ],
       "Protect your family with all premium features of ${ plusTitle } for 6 users.": [
-        "Proteja a sua família com todas as funcionalidades premium do ${ plusTitle } para 6 utilizadores."
+        "Proteja a sua família com todas as funcionalidades Premium do ${ plusTitle } para 6 utilizadores."
       ],
       "Protect your family’s privacy with all ${ BRAND_NAME } services combined.": [
         "Proteja a privacidade da sua família com todos os serviços da ${ BRAND_NAME } combinados."
@@ -13247,7 +13292,7 @@
         "Armazenamento"
       ],
       "Ultrafast VPN servers in 110+ countries": [
-        "Servidores VPN ultra-rápidos em mais de 110 países"
+        "Servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Unlimited aliases to protect your identity": [
         "Aliases ilimitados para proteger a sua identidade"
@@ -13435,6 +13480,42 @@
       ],
       "Your domain and subscription are ready to use.": [
         "O seu domínio e a sua subscrição estão prontos para serem usados."
+      ],
+      "A friend, family member or colleague": [
+        "Um amigo, membro familiar ou colega"
+      ],
+      "AI tools": [
+        "Ferramentas de IA"
+      ],
+      "An online ad": [
+        "Um anúncio ''on-line''"
+      ],
+      "Choose all that apply": [
+        "Escolha todos os aplicáveis"
+      ],
+      "Choose one": [
+        "Escolha uma"
+      ],
+      "Choose up to three": [
+        "Escolha até três"
+      ],
+      "For work or my business": [
+        "Para o trabalho ou minha empresa"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Eu utilizo outras aplicações da ${ BRAND_NAME }, ou quero-as todas num único lugar"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Manter o meu ''e-mail'', utilizar a ${ BRAND_NAME } para as contas ''on-line'' e boletins informativos"
+      ],
+      "This is my first email": [
+        "Esta é a minha primeira mensagem"
+      ],
+      "Which email did you use before?": [
+        "Que ''e-mail'' utilizou anteriormente?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, um Podcast ou um criador"
       ]
     },
     "Onboarding Proton": {
@@ -13749,6 +13830,9 @@
       ],
       "You'll lose access to:": [
         "Irá perder o acesso a:"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
       ]
     },
     "pass_signup_2024: Title": {
@@ -14383,10 +14467,10 @@
         "Mais serviços da ${ BRAND_NAME }.${ br }Uma subscrição simples."
       ],
       "Stay on ${ currentPlanTitle }": [
-        "Manter-se no plano ${ currentPlanTitle }"
+        "Ficar no ${ currentPlanTitle }"
       ],
       "Upgrade to ${ upsellPlanTitle }": [
-        "Melhorar para o plano ${ upsellPlanTitle }"
+        "Atualizar para ${ upsellPlanTitle }"
       ]
     },
     "Progress bar description": {
@@ -14424,6 +14508,12 @@
       ],
       "name": [
         "nome"
+      ],
+      "hash key": [
+        "tecla cardinal"
+      ],
+      "membership": [
+        "membro"
       ]
     },
     "Property type": {
@@ -15257,7 +15347,7 @@
         "Obtenha 500 GB para armazenar com segurança todos os seus ficheiros e fotos"
       ],
       "Get access to ultrafast VPN servers in 110+ countries": [
-        "Aceda a servidores VPN ultra-rápidos em mais de 110 países"
+        "Aceda a servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Get one plan that includes it all, get ${ BRAND_NAME } Unlimited": [
         "Obtenha um plano que inclui tudo: o ${ BRAND_NAME } Unlimited"
@@ -15585,7 +15675,7 @@
         "${ planName } oferece à sua equipa o que precisa para ser mais produtiva, organizada e no controlo da caixa de entrada, da agenda e muito mais."
       ],
       "${ planName } goes beyond the basics to help you be more productive, organized, and in control of your inbox, email identity, and more.": [
-        "O ${ planName } não se limita ao essencial e permite-lhe melhorar a sua produtividade, ser mais organizado e controlar a sua caixa de entrada, a sua identidade de e-mail e muito mais."
+        "O ${ planName } vai além do básico para o(a) ajudar a ser mais produtivo(a), organizado, e a ter maior controlo sobre a sua caixa de entrada, a sua identidade de ''e-mail'' e muito mais."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
         "${ planName } ajuda a garantir que cada membro da sua família — e os seus dados — estejam protegidos sempre que estiverem online."
@@ -15647,7 +15737,7 @@
         "Encaminhamento automático de e-mail"
       ],
       "Back up photos from your devices": [
-        "Faça uma fazer de segurança de fotos dos seus dispositivos"
+        "Efetue uma cópia segurança das fotografias dos seus dispositivos"
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Aumente a credibilidade e o reconhecimento da sua marca com e-mails profissionais no seu próprio domínio."
@@ -17835,7 +17925,7 @@
         "Armazenamento"
       ],
       "Ultra servers, reserved for you": [
-        "Ultra servidores, reservados para si"
+        "Servidores do Ultra, reservados para si"
       ],
       "Unlimited": [
         "Ilimitado"
@@ -17848,6 +17938,9 @@
       ],
       "VPN devices at once": [
         "Dispositivos VPN em simultâneo"
+      ],
+      "Ultra servers": [
+        "Servidores do Ultra"
       ]
     },
     "VPN B2B cancellation reason": {

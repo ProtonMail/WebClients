@@ -1832,6 +1832,9 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Let's go": [
+        "Som-hi"
       ]
     },
     "action": {
@@ -6645,6 +6648,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Quina és la raó principal per la qual us heu unit a ${ MAIL_APP_NAME }?"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ajudeu a donar forma a ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10186,6 +10192,30 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Sou tot just a uns quants clics d'una safata d'entrada ordenada"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } preguntes ràpides sobre què us ha portat fins aquí. Les vostres respostes orienten allò que crearem a continuació."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Heu consultat el suport de ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, fes un cop d'ull a què rebo més a la meva safata d'entrada, i a les carpetes i als filtres que ja tinc, i després suggereix-me com mantenir-la organitzada: què caldria canviar dels que ja tinc i què valdria la pena afegir de nou. Explica'm primer el pla i no moguis res fins que et digui que sí."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, marxo uns dies i vull configurar una resposta automàtica d'absència. Demana'm les dates i què ha de dir, i després ensenya'm el missatge abans d'activar-la."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, cerca els meus correus electrònics dels darrers 7 dies i digues-me quins requereixen realment una resposta per part meva. Escriu una línia sobre què demana cadascun i omet tot el que pugui ignorar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, explica'm pas a pas com em pots ajudar amb la meva bústia de correu. Quin tipus de coses et puc demanar que facis i en què no em pots ajudar?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pregunta ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Enquesta ràpida"
       ]
     },
     "info": {
@@ -13743,6 +13773,81 @@
       ],
       "Your domain and subscription are ready to use.": [
         "El vostre domini i la subscripció ja es poden utilitzar."
+      ],
+      "A friend, family member or colleague": [
+        "Una amistat, familiar o col·lega"
+      ],
+      "A review or article": [
+        "Una ressenya o un article"
+      ],
+      "A search engine or app store": [
+        "Un cercador o una botiga d'aplicacions"
+      ],
+      "AI tools": [
+        "Eines d'IA"
+      ],
+      "An online ad": [
+        "Un anunci en línia"
+      ],
+      "Choose all that apply": [
+        "Trieu totes les opcions que corresponguin"
+      ],
+      "Choose one": [
+        "Trieu-ne una"
+      ],
+      "Choose up to three": [
+        "Trieu-ne fins a tres"
+      ],
+      "For work or my business": [
+        "Per a la feina o per a la meva empresa"
+      ],
+      "Haven't decided yet": [
+        "Encara no ho he decidit"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Com heu sentit a parlar de ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Com penseu fer servir ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Faig servir altres aplicacions de ${ BRAND_NAME }, o les vull totes en un sol lloc"
+      ],
+      "Just exploring for now": [
+        "Només explorant, de moment"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per al correu que necessiti més privacitat"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per a comptes en línia i butlletins"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Fer que ${ BRAND_NAME } sigui el meu correu electrònic principal"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Xarxes socials o un fòrum, per exemple Instagram o Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Canviar gradualment el meu correu electrònic actual per aquest"
+      ],
+      "This is my first email": [
+        "Aquest és el meu primer correu electrònic"
+      ],
+      "Use it for private or sensitive mail": [
+        "Fer-lo servir per a correu privat o sensible"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "El faig servir sobretot per a registres i comptes"
+      ],
+      "Which email did you use before?": [
+        "Quin correu electrònic fèieu servir abans?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Per què us heu unit a ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast o un creador"
       ]
     },
     "Onboarding Proton": {

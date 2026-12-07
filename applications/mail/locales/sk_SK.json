@@ -1844,6 +1844,9 @@
       ],
       "Trust key": [
         "Dôverovať kľúču"
+      ],
+      "Let's go": [
+        "Poďme na to"
       ]
     },
     "action": {
@@ -6761,6 +6764,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Aký je hlavný dôvod, prečo ste sa prihlásili do ${ MAIL_APP_NAME }?"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Pomôžte nám vylepšiť ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10544,6 +10550,30 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Nahráva sa súbor „${ announced.name }“ do ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "Pár krátkych otázok o tom, čo vás sem priviedlo (počet: ${ questions.length }). Podľa vašich odpovedí sa rozhodneme, čo budeme vyvíjať ďalej."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Prehľadané stránky podpory ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, pozri sa, čo mi do doručenej pošty chodí najčastejšie a aké priečinky a filtre už mám, a navrhni, ako v nej udržať poriadok: čo zmeniť na tých existujúcich a čo nové by sa oplatilo pridať. Najprv mi plán vysvetli a nič nepresúvaj, kým to neodsúhlasím."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, budem preč a chcem si nastaviť automatickú odpoveď počas neprítomnosti. Spýtaj sa ma na dátumy a na to, čo v nej má byť, a predtým, ako ju zapneš, mi ju ukáž."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, vyhľadaj moje emaily z posledných 7 dní a povedz mi, na ktoré naozaj musím odpovedať. Ku každému mi v jednom riadku napíš, čo sa v ňom odo mňa žiada, a vynechaj všetko, čo môžem ignorovať."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, vysvetli mi, ako mi môžeš pomôcť s mojou poštovou schránkou. O čo všetko ťa môžem požiadať a s čím mi pomôcť nevieš?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Otázka ${ questionNumber } z ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Krátky prieskum"
       ]
     },
     "info": {
@@ -14217,6 +14247,81 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Vaša doména a predplatné sú pripravené na používanie."
+      ],
+      "A friend, family member or colleague": [
+        "Priatelia, rodina alebo kolegovia"
+      ],
+      "A review or article": [
+        "Recenzia alebo článok"
+      ],
+      "A search engine or app store": [
+        "Vyhľadávač alebo obchod s aplikáciami"
+      ],
+      "AI tools": [
+        "Nástroje AI"
+      ],
+      "An online ad": [
+        "Online reklama"
+      ],
+      "Choose all that apply": [
+        "Vyberte všetky vhodné možnosti"
+      ],
+      "Choose one": [
+        "Vyberte jednu možnosť"
+      ],
+      "Choose up to three": [
+        "Vyberte najviac tri možnosti"
+      ],
+      "For work or my business": [
+        "Na prácu alebo podnikanie"
+      ],
+      "Haven't decided yet": [
+        "Ešte neviem"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Ako ste sa dozvedeli o spoločnosti ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Ako plánujete používať ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Používam aj iné aplikácie ${ BRAND_NAME } alebo ich chcem mať všetky na jednom mieste"
+      ],
+      "Just exploring for now": [
+        "Zatiaľ sa len rozhliadam"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Ponechám si súčasný email a ${ BRAND_NAME } budem používať na poštu, ktorá potrebuje viac súkromia"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Ponechám si súčasný email a ${ BRAND_NAME } budem používať na online účty a newslettre"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME } bude môj hlavný email"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sociálne siete alebo fórum, napr. Instagram alebo Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Postupne sem prejdem zo súčasného emailu"
+      ],
+      "This is my first email": [
+        "Toto je moja prvá emailová schránka"
+      ],
+      "Use it for private or sensitive mail": [
+        "Na súkromnú alebo citlivú poštu"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Hlavne na registrácie a účty"
+      ],
+      "Which email did you use before?": [
+        "Akú emailovú službu ste používali predtým?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Prečo ste sa rozhodli pre ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast alebo tvorca obsahu"
       ]
     },
     "Onboarding Proton": {

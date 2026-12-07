@@ -1832,6 +1832,9 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Let's go": [
+        "Nu kör vi"
       ]
     },
     "action": {
@@ -6639,6 +6642,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Vilket är huvudskälet till att du gick med i ${ MAIL_APP_NAME }?"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Hjälp till att forma ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10180,6 +10186,30 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } snabba frågor om vad som förde dig hit. Dina svar vägleder oss i vad vi bygger härnäst."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Kollade ${ BRAND_NAME } support"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, ta en titt på vad jag får mest av i min inkorg, på de mappar och filter jag redan har, och föreslå sen hur jag kan hålla det organiserat: vad som kan ändras på de jag redan har, och något nytt värt att lägga till. Gå igenom planen med mig först, och flytta ingenting innan jag säger ja."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, jag kommer att vara borta och vill konfigurera ett autosvar. Fråga mig om vilka datum det gäller och vad det ska stå, visa mig sen meddelandet innan du aktiverar det."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej ${ LUMO_SHORT_APP_NAME } sök igenom mina mejl från de senaste 7 dagarna och berätta vilka av dem som faktiskt kräver ett svar från mig. Ge mig en kort sammanfattning av vad varje mejl handlar om, och utelämna allt som jag kan ignorera."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, gå igenom med mig om hur du kan hjälpa mig med min e-post. Vilka saker kan jag be dig att göra, och vad kan du inte hjälpa mig med?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Fråga ${ questionNumber } av ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Snabb undersökning"
       ]
     },
     "info": {
@@ -13649,7 +13679,7 @@
         "Ladda ner appen för stationär dator"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Njut av en snabbare, fokuserad e-postupplevelse med appen för stationär dator."
+        "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ner vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
@@ -13737,6 +13767,81 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Din domän och din prenumeration är redo att användas."
+      ],
+      "A friend, family member or colleague": [
+        "En vän, familjemedlem eller kollega"
+      ],
+      "A review or article": [
+        "En recension eller artikel"
+      ],
+      "A search engine or app store": [
+        "En sökmotor eller appbutik"
+      ],
+      "AI tools": [
+        "AI-verktyg"
+      ],
+      "An online ad": [
+        "En annons online"
+      ],
+      "Choose all that apply": [
+        "Välj alla som är tillämpliga"
+      ],
+      "Choose one": [
+        "Välj en"
+      ],
+      "Choose up to three": [
+        "Välj upp till tre"
+      ],
+      "For work or my business": [
+        "För jobb eller mitt företag"
+      ],
+      "Haven't decided yet": [
+        "Har inte bestämt ännu"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Hur hörde du talas om ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Hur planerar du att använda ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Jag använder andra ${ BRAND_NAME }-appar, eller vill ha dem alla på ett ställe"
+      ],
+      "Just exploring for now": [
+        "Bara ute och utforskar än så länge"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Behålla min nuvarande e-post och använda ${ BRAND_NAME } för e-post som kräver extra integritet"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Behålla min nuvarande e-post och använda ${ BRAND_NAME } för konton online och nyhetsbrev"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Göra ${ BRAND_NAME } till min primära e-post"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sociala medier eller ett forum, t.ex. Instagram eller Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Byt från min nuvarande e-post till den här med tiden"
+      ],
+      "This is my first email": [
+        "Detta är min första e-post"
+      ],
+      "Use it for private or sensitive mail": [
+        "Använda det för privat eller känslig e-post"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Använd det främst för registreringar och konton"
+      ],
+      "Which email did you use before?": [
+        "Vilken e-post använde du innan?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Varför gick du med ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, en podd eller en skapare"
       ]
     },
     "Onboarding Proton": {
