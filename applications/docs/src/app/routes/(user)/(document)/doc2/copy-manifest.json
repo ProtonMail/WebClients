@@ -136,7 +136,7 @@
     "sourceSymbol": "onRestore('replace'), showSuccessfullRestoreNotification, showSuccessfulUndoNotification, the restore-revision-by-replace button",
     "sourceCommit": "a9f236b5e491044fb0817628b61db659032e1076",
     "copiedIn": "f744b58abcde0642dffd165e8b7178f392c6d0b6",
-    "notes": "The text branch only. The confirmation drops the sentence on comments. The live editor is the page's EditorInvoker, not docs-core's EditorController. Two fixes to /doc: the button is hidden while the live editor is locked, for any of doc2's lock causes (a viewer's role among them), and disabled until the view's editor exists; the confirmation's submit and the toast's Undo check the lock again, and do nothing when locked. The button shows progress only once the restore is confirmed, as a confirmation dismissed with Escape or its close button left /doc's spinning; a failed restore or undo is logged."
+    "notes": "The text branch only. The live editor is the page's EditorInvoker, not docs-core's EditorController. Two fixes to /doc: the button is hidden while the live editor is locked, for any of doc2's lock causes (a viewer's role among them), and disabled until the view's editor exists; the confirmation's submit and the toast's Undo check the lock again, and do nothing when locked. The button shows progress only once the restore is confirmed, as a confirmation dismissed with Escape or its close button left /doc's spinning; a failed restore or undo is logged."
   },
   {
     "doc2": "__components/HistoryViewerModal.tsx",

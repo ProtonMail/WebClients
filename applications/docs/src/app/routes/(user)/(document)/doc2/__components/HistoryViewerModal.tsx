@@ -114,7 +114,7 @@ function HistoryViewerModalContent({
 
   // The restore in place, its toast and its Undo. Copied from
   // `applications/docs/src/app/components/document/DocumentLayout/DocumentHeader/HistoryViewerModal/HistoryViewerModal.tsx`,
-  // its text branch only, without the comments sentence in the confirmation, which doc2 has no comments for.
+  // its text branch only.
   const showSuccessfulUndoNotification = useCallback(() => {
     createNotification({
       type: 'success',
@@ -181,7 +181,8 @@ function HistoryViewerModalContent({
       submitText: c('Action').t`Restore`,
       className: 'restore-revision-modal',
       canUndo: true,
-      message: c('Info').t`Your current document will be replaced with this version.`,
+      message: c('Info')
+        .t`Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.`,
       onSubmit: () =>
         withRestoring(async () => {
           // The editor may have locked while the confirmation was open, as for a role read again, or be gone
