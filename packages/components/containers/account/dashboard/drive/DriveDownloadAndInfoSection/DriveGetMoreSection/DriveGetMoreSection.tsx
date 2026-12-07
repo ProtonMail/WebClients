@@ -1,8 +1,8 @@
 import { c } from 'ttag';
 
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { useCanOfferPlanForMissingApp } from '@proton/payments-hooks/ui/hooks/useCanOfferPlanForMissingApp';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { type MaybeFreeSubscription, hasFree } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APPS, DOCS_APP_NAME, DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
@@ -17,12 +17,8 @@ import organizeMemories from './illustrations/organize-memories.svg';
 import safeguard from './illustrations/safeguard.svg';
 import shareFiles from './illustrations/share-files.svg';
 
-interface Props {
-    subscription: MaybeFreeSubscription;
-}
-
-const DriveGetMoreSection = ({ subscription }: Props) => {
-    const isFreeSubscription = hasFree(subscription);
+const DriveGetMoreSection = () => {
+    const [canOfferDrivePlus] = useCanOfferPlanForMissingApp(APPS.PROTONDRIVE, PLANS.DRIVE);
     const openSubscriptionModal = useSubscriptionModalRaw();
 
     const handleDrivePlusUpsell = () => {
@@ -44,7 +40,7 @@ const DriveGetMoreSection = ({ subscription }: Props) => {
         {
             id: 'photos-out-of-ai-training',
             title: () => c('Blog').t`Keep your photos out of AI training`,
-            tag: isFreeSubscription ? (
+            tag: canOfferDrivePlus ? (
                 <DashboardMoreInfoSectionTag
                     key="organize-memories-drive-label"
                     prefix={<DriveLogo variant="glyph-only" size={5} />}
@@ -52,12 +48,12 @@ const DriveGetMoreSection = ({ subscription }: Props) => {
                 />
             ) : undefined,
             description: () =>
-                isFreeSubscription
+                canOfferDrivePlus
                     ? c('Blog').t`Get enough storage for over 40,000 photos.`
                     : c('Blog').t`Backup, organize, and securely share a lifetime of memories.`,
             image: organizeMemories,
-            onClick: isFreeSubscription ? () => handleDrivePlusUpsell() : undefined,
-            cardAction: isFreeSubscription ? 'upsell_modal' : undefined,
+            onClick: canOfferDrivePlus ? () => handleDrivePlusUpsell() : undefined,
+            cardAction: canOfferDrivePlus ? 'upsell_modal' : undefined,
         },
         {
             id: 'share-files-securely',

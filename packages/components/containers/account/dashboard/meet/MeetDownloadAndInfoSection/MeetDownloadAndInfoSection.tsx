@@ -1,6 +1,5 @@
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import {
     DashboardGrid,
@@ -8,8 +7,9 @@ import {
     DashboardGridSectionHeader,
 } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import { useCanOfferPlanForMissingApp } from '@proton/payments-hooks/ui/hooks/useCanOfferPlanForMissingApp';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { MEET_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, MEET_APP_NAME } from '@proton/shared/lib/constants';
 
 import DashboardUpgradePlanButton from '../../shared/DashboardDownloadSection/DashboardUpgradePlanButton';
 import { getDownloadAppText } from '../../shared/DashboardMoreInfoSection/helpers';
@@ -17,18 +17,17 @@ import MeetDownloadSection from './MeetDownloadSection/MeetDownloadSection';
 
 const MeetDownloadAndInfoSection = () => {
     const [user] = useUser();
-    const [subscription, loadingSubscription] = useSubscription();
-
     const plan = PLANS.MEET_BUSINESS;
+    const [canOfferMeetBusiness, loadingCanOfferMeetBusiness] = useCanOfferPlanForMissingApp(APPS.PROTONMEET, plan);
 
-    if (loadingSubscription) {
+    if (loadingCanOfferMeetBusiness) {
         return <Loader />;
     }
 
     const upgradeButton = <DashboardUpgradePlanButton plan={plan} key="upgrade-button" />;
 
     const planName = PLAN_NAMES[plan];
-    const downloadsSubtitle = !subscription?.Plans
+    const downloadsSubtitle = canOfferMeetBusiness
         ? c('Title').jt`Get unlimited meetings on all your devices with ${planName}. ${upgradeButton}`
         : undefined;
 

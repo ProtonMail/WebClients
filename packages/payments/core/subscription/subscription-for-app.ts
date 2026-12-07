@@ -61,3 +61,25 @@ export const getSubscriptionForApp = (
         candidate.productFlags.length > best.productFlags.length ? candidate : best
     ).subscription;
 };
+
+export const isMissingAppProduct = ({
+    app,
+    subscriptions,
+    entitlementCatalog,
+    isFree,
+}: {
+    app: APP_NAMES;
+    subscriptions: Subscription[];
+    entitlementCatalog: EntitlementCatalog | undefined;
+    isFree: boolean;
+}): boolean => {
+    const cannotReadSubscriptions = subscriptions.length === 0 && !isFree;
+    const appProductFlag = getProductFlagForApp(app);
+    if (cannotReadSubscriptions || !entitlementCatalog || !appProductFlag) {
+        return isFree;
+    }
+
+    return !subscriptions.some((subscription) =>
+        getGrantedProductFlags(entitlementCatalog, subscription).includes(appProductFlag)
+    );
+};

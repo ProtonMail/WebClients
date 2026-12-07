@@ -1,7 +1,9 @@
 import { c } from 'ttag';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { Loader } from '@proton/atoms/Loader/Loader';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { type MaybeFreeSubscription, hasFree } from '@proton/payments/core/subscription/helpers';
+import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { APPS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
@@ -17,12 +19,14 @@ import filters from './illustrations/filters.svg';
 import manageInbox from './illustrations/manage-inbox.svg';
 import manageSubscription from './illustrations/manage-subscriptions.svg';
 
-interface Props {
-    subscription: MaybeFreeSubscription;
-}
+export const MailGetMoreSection = () => {
+    const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
 
-export const MailGetMoreSection = ({ subscription }: Props) => {
-    const isFreeSubscription = hasFree(subscription);
+    if (loadingEntitlements) {
+        return <Loader />;
+    }
+
+    const hasInboxFeatures = entitlements.hasEntitlement(EntitlementName.FlagsInbox);
     const mailPlusPlanName = PLAN_NAMES[PLANS.MAIL];
     const sections: DashboardMoreInfoSection[] = [
         {
@@ -36,9 +40,9 @@ export const MailGetMoreSection = ({ subscription }: Props) => {
         {
             id: 'easily-manage-inbox',
             title: () =>
-                isFreeSubscription
-                    ? c('Blog').t`Easily manage your inbox with ${mailPlusPlanName}`
-                    : c('Blog').t`Easily manage your inbox`,
+                hasInboxFeatures
+                    ? c('Blog').t`Easily manage your inbox`
+                    : c('Blog').t`Easily manage your inbox with ${mailPlusPlanName}`,
             tag: (
                 <DashboardMoreInfoSectionTag
                     key="watch-shows-label"
@@ -47,13 +51,13 @@ export const MailGetMoreSection = ({ subscription }: Props) => {
                 />
             ),
             description: () =>
-                isFreeSubscription
-                    ? c('Blog')
-                          .t`Discover our tips for effectively managing your inbox so you can stay productive and focused.`
-                    : getBoldFormattedText(
+                hasInboxFeatures
+                    ? getBoldFormattedText(
                           c('Blog')
                               .t`**Auto-delete**, **snooze**, and **email scheduling** are included in your subscription.`
-                      ),
+                      )
+                    : c('Blog')
+                          .t`Discover our tips for effectively managing your inbox so you can stay productive and focused.`,
             image: manageInbox,
             link: getBlogURL('/email-management'),
             cardAction: 'external_link',

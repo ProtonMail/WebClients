@@ -55,6 +55,7 @@
         "./ui/context/paymentsContext": "./ui/context/paymentsContext.ts",
         "./ui/context/useMultiCheckGroups": "./ui/context/useMultiCheckGroups.tsx",
         "./ui/coupon-config/interface": "./ui/coupon-config/interface.ts",
+        "./ui/hooks/useCanOfferPlanForMissingApp": "./ui/hooks/useCanOfferPlanForMissingApp.ts",
         "./ui/hooks/usePaymentPollers": "./ui/hooks/usePaymentPollers.ts",
         "./ui/hooks/usePreferredPlansMap": "./ui/hooks/usePreferredPlansMap.ts",
         "./ui/hooks/useReferralTrialSubscription": "./ui/hooks/useReferralTrialSubscription.ts",
