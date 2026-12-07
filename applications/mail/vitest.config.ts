@@ -1,4 +1,3 @@
-import path from 'node:path';
 import { mergeConfig } from 'vitest/config';
 
 import { getReactTestResolve } from '@proton/vitest-config/react';
@@ -8,7 +7,7 @@ export default mergeConfig(sharedVitestConfig, {
     // The tsconfig keeps jsx as preserve, so transform it explicitly
     oxc: { jsx: { runtime: 'automatic' } },
     // Mail is on the `react19` catalog
-    resolve: { ...getReactTestResolve(__dirname), alias: { 'proton-mail': path.resolve(__dirname, 'src/app') } },
+    resolve: { ...getReactTestResolve(__dirname) },
     test: {
         // Default pool: 81s. vmForks builds the DOM once per worker: 24s, but it leaks (10 GB at 4 workers), so a worker is
         // recycled past the limit. 4 workers, whole process tree: 200MB 33s / 2.9 GB, 300MB 28s / 2.9 GB, 500MB 24s / 4.3 GB

@@ -10,7 +10,7 @@ import { expectElements, getElements, setup } from './Mailbox.test.helpers';
 
 vi.setConfig({ testTimeout: 20000 });
 
-vi.mock('proton-mail/metrics/useMailELDTMetric', () => ({
+vi.mock('../../../metrics/useMailELDTMetric', () => ({
     useMailELDTMetric: () => {
         return { stopELDTMetric: vi.fn() };
     },

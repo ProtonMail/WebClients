@@ -3,7 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { clearAll } from '../../../helpers/tests/helper';
 import { props, setup } from './Mailbox.test.helpers';
 
-vi.mock('proton-mail/metrics/useMailELDTMetric', () => ({
+vi.mock('../../../metrics/useMailELDTMetric', () => ({
     useMailELDTMetric: () => {
         return { stopELDTMetric: vi.fn() };
     },
