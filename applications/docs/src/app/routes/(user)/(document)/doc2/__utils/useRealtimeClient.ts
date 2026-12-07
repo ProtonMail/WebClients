@@ -13,6 +13,7 @@ import { useApplication } from '~/utils/application-context'
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
 import { createVerifyCommentSignature } from './comments/verifyCommentSignature'
 import { createDocsApiFetch } from './createDocsApiFetch'
+import { createSdkReporter } from './createSdkReporter'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
 import { useGetMemberAddressKeys } from './useGetMemberAddressKeys'
 import { signRealtimeDocumentUpdate } from './signRealtimeDocumentUpdate'
@@ -20,7 +21,8 @@ import { createVerifySignature } from './verifySignature'
 
 export function useRealtimeClient() {
   const application = useApplication()
-  const { API_URL, APP_NAME, APP_VERSION } = useConfig()
+  const config = useConfig()
+  const { API_URL, APP_NAME, APP_VERSION } = config
   const { UID } = useAuthentication()
   const api = useApi()
   const getMemberAddressKeys = useGetMemberAddressKeys(api)
@@ -59,6 +61,7 @@ export function useRealtimeClient() {
       },
       verifySignature: createVerifySignature(getVerificationKey, application.logger),
       comments: { verifySignature: createVerifyCommentSignature(getVerificationKey, application.logger) },
+      reporter: createSdkReporter(config),
       logging: { enabled: true, sink: (line) => application.logger.info(line) },
     })
     return {

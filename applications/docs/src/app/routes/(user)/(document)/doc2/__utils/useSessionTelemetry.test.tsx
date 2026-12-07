@@ -51,17 +51,17 @@ describe('useSessionTelemetry', () => {
     })
   })
 
-  test.each(['internalError', 'encryptionFailed', 'clientRejected'] as const)('a %s stop is an error', (condition) => {
-    const { fake } = renderTelemetry()
+  test.each(['internalError', 'encryptionFailed', 'clientRejected'] as const)(
+    'a %s stop is not reported: the SDK reports it to its own project',
+    (condition) => {
+      const { fake } = renderTelemetry()
 
-    act(() => fake.setSnapshot({ status: { name: 'stopped', condition, retryable: false } }))
+      act(() => fake.setSnapshot({ status: { name: 'stopped', condition, retryable: false } }))
+      act(() => fake.setSnapshot({ status: { name: 'connected' } }))
 
-    expect(capture).toHaveBeenCalledWith(
-      'realtime-sdk-switch',
-      'Document session stopped',
-      expect.objectContaining({ level: 'error' }),
-    )
-  })
+      expect(capture).not.toHaveBeenCalled()
+    },
+  )
 
   test.each(['clientOutdated', 'permissionsChanged', 'linkRevoked', 'idleEvicted'] as const)(
     'an expected %s stop is not reported',

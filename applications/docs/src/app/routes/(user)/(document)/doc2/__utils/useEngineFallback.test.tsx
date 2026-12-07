@@ -108,7 +108,7 @@ describe('useEngineFallback', () => {
     expect(storedPin()).toBeNull()
   })
 
-  test.each(['encryptionFailed', 'clientRejected'] as const)(
+  test.each(['encryptionFailed', 'clientRejected', 'internalError'] as const)(
     'a %s stop before the Reveal Point falls back, from a public link too',
     (condition) => {
       const fake = createFakeSession({ status: { name: 'stopped', condition, retryable: false } })

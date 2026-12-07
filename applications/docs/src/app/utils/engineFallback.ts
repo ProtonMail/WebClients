@@ -13,6 +13,7 @@ export type FallbackCause =
   | 'clientFailed'
   | 'encryptionFailed'
   | 'clientRejected'
+  | 'internalError'
   | 'renderError'
 
 /** Before the Reveal Point, or after it */
@@ -66,6 +67,7 @@ const CAUSES: ReadonlySet<string> = new Set<FallbackCause>([
   'clientFailed',
   'encryptionFailed',
   'clientRejected',
+  'internalError',
   'renderError',
 ])
 

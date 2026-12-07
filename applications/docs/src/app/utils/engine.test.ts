@@ -270,6 +270,18 @@ describe('useEngine', () => {
       expect(JSON.parse(localStorage.getItem(FALLBACK_STORAGE_KEY)!)).toMatchObject({ reported: true })
     })
 
+    test('a session that stopped as internalError keeps v0 too', () => {
+      storePin({ cause: 'internalError', phase: 'live' })
+      const { result } = render()
+
+      expect(result.current).toEqual({ engine: 'v0', reason: 'fallback' })
+      expect(captureInitiativeMessage).toHaveBeenCalledWith(
+        'realtime-sdk-switch',
+        'Document fell back to v0',
+        expect.objectContaining({ fingerprint: ['doc2-fallback', 'internalError'] }),
+      )
+    })
+
     test("an editor frame that didn't answer: its wait in the tags, and the time since its load as extra", () => {
       storePin({ frameWait: { rule: 'loaded', sinceLoadMs: 5_012, hidden: true } })
       render()
