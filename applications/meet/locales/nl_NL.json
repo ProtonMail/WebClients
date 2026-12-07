@@ -790,6 +790,57 @@
       ],
       "Waiting room enabled": [
         "Wachtruimte ingeschakeld"
+      ],
+      "Details": [
+        "Details"
+      ],
+      "Fit to window": [
+        "Passend in venster"
+      ],
+      "Mark as favorite": [
+        "Markeer als favoriet"
+      ],
+      "Open": [
+        "Openen"
+      ],
+      "Remove from favorites": [
+        "Verwijder uit favorieten"
+      ],
+      "Restore": [
+        "Herstellen"
+      ],
+      "Retry": [
+        "Opnieuw proberen"
+      ],
+      "Set as album cover": [
+        "Instellen als omslag"
+      ],
+      "Share": [
+        "Delen"
+      ],
+      "Share via link": [
+        "Deel via link"
+      ],
+      "Sharing options": [
+        "Opties voor delen"
+      ],
+      "Show preview": [
+        "Voorbeeld tonen"
+      ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Schakel ${ LUMO_SHORT_APP_NAME } in/uit"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Probeer opnieuw op te slaan. Opslaan mislukt door: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Inzoomen"
+      ],
+      "Zoom out": [
+        "Zoom uit"
       ]
     },
     "Alt": {
@@ -2404,6 +2455,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Je microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken, probeer dan opnieuw."
+      ],
+      "Failed to load the STL preview": [
+        "Fout bij het laden van de STL-preview"
       ]
     },
     "Error message": {
@@ -3423,6 +3477,69 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Uw telefoonnummer wordt alleen gebruikt voor deze eenmalige verificatie."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: afbeelding op volledige grootte"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: voorbeeld in lage resolutie"
+      ],
+      "All your changes will be lost.": [
+        "Alle wijzigingen gaan verloren."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Weet u zeker dat u uw wijzigingen ongedaan wilt maken?"
+      ],
+      "Loading preview": [
+        "Voorbeeld laden"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Vraag aan de eigenaar om u rechtstreeks uit te nodigen voor het document."
+      ],
+      "Please open the document to view it.": [
+        "Open het document om het te bekijken."
+      ],
+      "Please use another browser or download the file.": [
+        "Gebruik een andere browser of download het bestand."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Wacht tot uw wijzigingen gesynchroniseerd zijn met de server."
+      ],
+      "Preview failed to be loaded": [
+        "Voorvertoning kon niet worden geladen"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Voorvertoning voor dit bestandstype wordt momenteel niet ondersteund in deze browser."
+      ],
+      "Preview for this file type is not supported": [
+        "Voorbeeld wordt niet ondersteund voor dit bestandstype"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Voorbeelden van documenten is nog niet ondersteund."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Publiek delen van documenten is nog niet ondersteund."
+      ],
+      "Restore": [
+        "Herstel"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Het aantal downloads omvat zowel daadwerkelijke downloads als exemplaren waarin bestanden worden bekeken."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekening, die de beveiliging van uw gegevens garanderen."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Deze browser ondersteunt geen voorbeeld PDF-documenten. Download het bestand."
+      ],
+      "This file is too large to preview": [
+        "Dit bestand is te groot om het te kunnen tonen"
+      ],
+      "Unsaved changes": [
+        "Niet-opgeslagen wijzigingen"
+      ],
+      "Unsupported file": [
+        "Niet-ondersteund bestand"
       ]
     },
     "Label": {
@@ -4457,6 +4574,24 @@
       ],
       "Your recording is ready": [
         "Uw opname is gereed"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Weet u zeker dat u het voorbeeld wil sluiten?"
+      ],
+      "Preview": [
+        "Voorbeeld"
+      ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Om een voorbeeld van dit spreadsheet te bekijken, download het."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Om een voorbeeld van dit rekenblad te bekijken, opent u het in ${ SHEETS_APP_NAME } of downloadt u het."
+      ],
+      "Your changes are not synced yet": [
+        "Uw wijzigingen zijn nog niet gesynchroniseerd"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4527,6 +4662,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Helaas zijn wij op dit moment niet online. Beschrijf uw probleem in onderstaand formulier en we kijken ernaar en nemen contact met u op zodra we weer online zijn."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Openen in ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Openen in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Openen in ${ appName } (Bèta)"
       ]
     }
   }

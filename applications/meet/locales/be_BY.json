@@ -201,6 +201,9 @@
       ],
       "Your own background applied": [
         "Ваш уласны фон прыменены"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } гатовы да адпраўкі"
       ]
     },
     "Action": {
@@ -893,6 +896,78 @@
       ],
       "Waiting room enabled": [
         "Пакой чакання ўключаны"
+      ],
+      "Close whiteboard": [
+        "Закрыць дошку"
+      ],
+      "Details": [
+        "Падрабязнасці"
+      ],
+      "Download ${ attachment.name }": [
+        "Спампаваць ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Па памеры акна"
+      ],
+      "Mark as favorite": [
+        "Пазначыць як абранае"
+      ],
+      "Open": [
+        "Адкрыць"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Адкрыць ${ attachment.name } у ${ DRIVE_APP_NAME }"
+      ],
+      "Remove attachment": [
+        "Выдаліць далучэнне"
+      ],
+      "Remove from favorites": [
+        "Выдаліць з абранага"
+      ],
+      "Restore": [
+        "Аднавіць"
+      ],
+      "Retry": [
+        "Паўтарыць"
+      ],
+      "Set as album cover": [
+        "Задаць у якасці вокладкі альбома"
+      ],
+      "Share": [
+        "Абагуліць"
+      ],
+      "Share via link": [
+        "Абагуліць праз спасылку"
+      ],
+      "Sharing options": [
+        "Параметры сумеснага доступу"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Паказаць ${ hiddenReplyCount } больш ранні адказ",
+        "Паказаць ${ hiddenReplyCount } больш раннія адказы",
+        "Паказаць ${ hiddenReplyCount } больш ранніх адказаў",
+        "Паказаць ${ hiddenReplyCount } больш ранніх адказаў"
+      ],
+      "Show preview": [
+        "Папярэдні прагляд"
+      ],
+      "Start whiteboard": [
+        "Пачаць дошку"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Перайсці да ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Паспрабуйце захаваць яшчэ раз пазней. Не ўдалося выканаць аперацыю з прычыны: ${ saveError }"
+      ],
+      "Whiteboard": [
+        "Дошка"
+      ],
+      "Zoom in": [
+        "Павялічыць"
+      ],
+      "Zoom out": [
+        "Паменшыць"
       ]
     },
     "Alt": {
@@ -2586,6 +2661,27 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Здаецца, што гадзіннік вашай прылады не сінхранізаваны. Праверце сістэмны час і паўтарыце спробу."
+      ],
+      "Could not download the file": [
+        "Немагчыма спампаваць файл"
+      ],
+      "Could not upload the file": [
+        "Немагчыма запампаваць файл"
+      ],
+      "Failed to load the STL preview": [
+        "Не ўдалося загрузіць папярэдні прагляд STL"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Збой інтэрактыўных цітраў. Уключыце іх, каб паспрабаваць зноў."
+      ],
+      "Personal meeting not created.": [
+        "Асабістая сустрэча не створана."
+      ],
+      "The file is empty": [
+        "Файл пусты"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Не ўдалося адкрыць дошку. Паўтарыце спробу."
       ]
     },
     "Error message": {
@@ -2622,6 +2718,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -3666,6 +3765,105 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: відарыс у поўным памеры"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: папярэдні прагляд у нізкай раздзяляльнасці"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Сустрэча амаль запоўнена"
+      ],
+      "All your changes will be lost.": [
+        "Усе вашы змены будуць страчаны."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Вы сапраўды хочаце адхіліць змены?"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Праверце падключэнне па Wi-Fi або мабільныя даныя, а потым паспрабуйце зноў"
+      ],
+      "Connect a camera or check your system settings.": [
+        "Падключыце камеру або праверце свае сістэмныя налады."
+      ],
+      "Could not load the file": [
+        "Немагчыма загрузіць файл"
+      ],
+      "File no longer available": [
+        "Файл больш недаступны"
+      ],
+      "Loading attachment": [
+        "Загрузка далучэнняў"
+      ],
+      "Loading preview": [
+        "Загрузка папярэдняга прагляду"
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Астатнія будуць бачыць вас. Адключыць гэту функцыю можна ў любы час."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Папрасіце ўладальніка наўпрост запрасіць вас у дакумент."
+      ],
+      "Please open the document to view it.": [
+        "Адкрыйце дакумент, каб паглядзець яго."
+      ],
+      "Please use another browser or download the file.": [
+        "Скарыстайцеся іншым браўзерам або спампуйце файл."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Пачакайце, пакуль вашы змены сінхранізуюцца з серверам."
+      ],
+      "Preview failed to be loaded": [
+        "Не ўдалося загрузіць папярэдні прагляд"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Папярэдні прагляд для гэтага тыпу файла ў цяперашні час не падтрымліваецца ў гэтым браўзеры."
+      ],
+      "Preview for this file type is not supported": [
+        "Папярэдні прагляд гэтага тыпу файла не падтрымліваецца"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Папярэдні прагляд дакументаў пакуль не падтрымліваецца."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Публічнае абагульванне дакументаў пакуль не падтрымліваецца."
+      ],
+      "Restore": [
+        "Аднавіць"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Колькасць спампоўванняў уключае як фактычныя спампоўванні, так і папярэдні прагляд файлаў."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Зашыфраваныя даныя крыху большыя з прычыны службовых даных шыфравання і подпісаў, якія забяспечваюць бяспеку вашых даных."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Дадзены браўзер не падтрымлівае папярэдні прагляд дакументаў PDF. Спампуйце файл."
+      ],
+      "This file is too large to preview": [
+        "Занадта вялікі файл для папярэдняга прагляду"
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Паспрабуйце іншую сетку. Напрыклад, хот-спот сваёй мабільнай прылады"
+      ],
+      "Try these:": [
+        "Паспрабуйце гэта:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Выключыце VPN або проксі"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Выключыце пашырэнні для браўзера. Напрыклад, блакіроўшчыкі рэкламы"
+      ],
+      "Unsaved changes": [
+        "Незахаваныя змены"
+      ],
+      "Unsupported file": [
+        "Файл не падтрымліваецца"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Пачакайце крыху, калі праблема на нашым баку"
       ]
     },
     "Label": {
@@ -4001,6 +4199,15 @@
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (давераны кантакт)"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
+      ],
+      "Uploading ${ file.name }": [
+        "Запампоўванне ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Дошка"
       ]
     },
     "Link": {
@@ -4248,6 +4455,9 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Дзякуй! Ваш водгук быў адпраўлены."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Не ўдалося скапіяваць спасылку. Скапіюйце яе з раздзела «Мае пакоі»"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4842,6 +5052,36 @@
       ],
       "Your recording is ready": [
         "Ваш запіс гатовы"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Вы сапраўды хочаце закрыць папярэдні прагляд?"
+      ],
+      "Audio and video are blocked": [
+        "Аўдыя і відэа заблакіравана"
+      ],
+      "Can’t connect to the call": [
+        "Немагчыма падключыцца да званка"
+      ],
+      "No camera detected": [
+        "Камера не выяўлена"
+      ],
+      "Open external link": [
+        "Адкрыць знешнюю спасылку"
+      ],
+      "Preview": [
+        "Папярэдні прагляд"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Спампуйце гэту электронную табліцу, каб папярэдне прагледзець яе."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Адкрыйце гэту электронную табліцу ў ${ SHEETS_APP_NAME } або спампуйце яе для папярэдняга прагляду."
+      ],
+      "Use your camera?": [
+        "Выкарыстоўваць камеру?"
+      ],
+      "Your changes are not synced yet": [
+        "Пакуль вашы змены не сінхранізаваны"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4919,6 +5159,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "На жаль, у дадзены момант наша каманда падтрымкі знаходзіцца па-за сеткай. Запоўніце форму ніжэй з апісаннем вашай праблемы і мы абавязкова разгледзім яе пасля таго, як станем зноў даступнымі."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Адкрыць у ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Адкрыць у ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Адкрыць у ${ appName } (бэта-версія)"
       ]
     }
   }

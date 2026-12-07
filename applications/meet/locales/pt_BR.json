@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Seu plano de fundo próprio foi aplicado"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } anexado"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } pronto para enviar"
       ]
     },
     "Action": {
@@ -911,6 +917,75 @@
       ],
       "Whiteboard": [
         "Quadro de avisos"
+      ],
+      "Attach a file": [
+        "Anexar um arquivo"
+      ],
+      "Cancel upload": [
+        "Cancelar envio"
+      ],
+      "Details": [
+        "Detalhes"
+      ],
+      "Download ${ attachment.name }": [
+        "Baixar ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Ajustar na janela"
+      ],
+      "Mark as favorite": [
+        "Marcar como favorito"
+      ],
+      "Open": [
+        "Abrir"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Abrir ${ attachment.name } no ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Abrir ${ name }"
+      ],
+      "Play ${ name }": [
+        "Reproduzir ${ name }"
+      ],
+      "Remove attachment": [
+        "Remover anexo"
+      ],
+      "Remove from favorites": [
+        "Remover dos favoritos"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Retry": [
+        "Tentar novamente"
+      ],
+      "Set as album cover": [
+        "Definir como capa do álbum"
+      ],
+      "Share": [
+        "Compartilhar"
+      ],
+      "Share via link": [
+        "Compartilhar via link"
+      ],
+      "Sharing options": [
+        "Opções de compartilhamento"
+      ],
+      "Show preview": [
+        "Mostrar pré-visualização"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Tente salvar novamente. Erro ao salvar devido a: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Aumentar zoom"
+      ],
+      "Zoom out": [
+        "Diminuir zoom"
       ]
     },
     "Action for camera": {
@@ -2687,6 +2762,30 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Seu microfone está ocupado. Feche outros aplicativos ou abas que estejam usando o microfone e tente novamente."
+      ],
+      "Could not download the file": [
+        "Não foi possível baixar o arquivo"
+      ],
+      "Could not upload the file": [
+        "Não foi possível enviar o arquivo"
+      ],
+      "Failed to load the STL preview": [
+        "Erro ao carregar a pré-visualização STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Arquivos maiores que ${ maxSize } não podem ser anexados"
+      ],
+      "Send or remove the attached file first": [
+        "Envie ou remova o arquivo anexado primeiro"
+      ],
+      "The file is empty": [
+        "O arquivo está vazio"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Esta reunião precisa da versão mais recente do ${ MEET_APP_NAME }. Recarregue a página e tente novamente. Se não funcionar, o anfitrião precisa encerrar a reunião e iniciá-la de novo."
+      ],
+      "Wait for the attached file to be sent": [
+        "Esperando que o arquivo anexado seja enviado"
       ]
     },
     "Error message": {
@@ -3887,6 +3986,108 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Seu número de telefone somente será usado nessa verificação única."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagem em tamanho real"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: pré-visualização em baixa resolução"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "As reações com emoji do ${ LUMO_SHORT_APP_NAME } ainda não estão disponíveis para você"
+      ],
+      "All your changes will be lost.": [
+        "Todas as suas alterações serão perdidas."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Você tem certeza que deseja descartar suas alterações?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexão perdida. O quadro branco fica somente leitura até você se reconectar."
+      ],
+      "Could not load the file": [
+        "Não foi possível enviar o arquivo"
+      ],
+      "File no longer available": [
+        "O arquivo não está mais disponível"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Obtenha o aplicativo do ${ protonMeet } para computador"
+      ],
+      "Get the desktop app": [
+        "Obter o aplicativo para computador"
+      ],
+      "Loading attachment": [
+        "Carregando anexo"
+      ],
+      "Loading preview": [
+        "Carregando visualização"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Solicite ao proprietário para convidá-lo diretamente para o documento."
+      ],
+      "Please open the document to view it.": [
+        "Abra o documento para visualizá-lo"
+      ],
+      "Please use another browser or download the file.": [
+        "Use outro navegador ou baixe o arquivo."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Aguarde até que suas alterações sejam sincronizadas com o servidor."
+      ],
+      "Preview failed to be loaded": [
+        "Não foi possível carregar a pré-visualização."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "No momento, a visualização deste tipo de arquivo não é compatível com este navegador."
+      ],
+      "Preview for this file type is not supported": [
+        "A pré-visualização deste arquivo não é suportada."
+      ],
+      "Preview of documents is not yet supported.": [
+        "A pré-visualização de documentos ainda não é suportada."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "O compartilhamento público de documentos ainda não é suportado."
+      ],
+      "Ready to send": [
+        "Pronto para enviar"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Sent a file": [
+        "Enviar um arquivo"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A contagem de downloads inclui downloads reais e instâncias em que os arquivos são visualizados."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Os dados criptografados são levemente maiores devido à sobrecarga da criptografia e assinaturas, que garantem a segurança dos seus dados."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Este navegador não suporta pré-visualização de documentos PDF. Baixe o arquivo."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Este arquivo é grande demais para ser baixado aqui. Abra-o no ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Este arquivo é muito grande para visualizar"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Isto é grande demais para adicionar ao quadro branco. Tente adicionar menos de cada vez."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Esta reunião precisa da versão mais recente do ${ MEET_APP_NAME }. Recarregue a página e tente novamente. Se não funcionar, peça ao anfitrião para encerrar a reunião e iniciá-la de novo."
+      ],
+      "Unsaved changes": [
+        "Alterações não salvas"
+      ],
+      "Unsupported file": [
+        "Arquivo não suportado"
       ]
     },
     "Label": {
@@ -4226,6 +4427,12 @@
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Baixando ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Enviando ${ file.name }"
       ]
     },
     "Link": {
@@ -5089,6 +5296,24 @@
       ],
       "You’re offline": [
         "Você está off-line"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Você tem certeza que deseja fechar a pré-visualização?"
+      ],
+      "Preview": [
+        "Pré-visualização"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Para pré-visualizar esta planilha, baixe-a."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Para pré-visualizar esta planilha, abra-a no ${ SHEETS_APP_NAME } ou faça o download."
+      ],
+      "Update required": [
+        "Atualização necessária"
+      ],
+      "Your changes are not synced yet": [
+        "Sua alteração não foram sintonizadas ainda"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5165,6 +5390,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Infelizmente, não estamos on-line no momento. Preencha o formulário abaixo para descrever seu problema. Nós investigaremos e entraremos em contato quando estivermos de volta."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Abrir no ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Abrir no ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir no ${ appName } (Beta)"
       ]
     }
   }

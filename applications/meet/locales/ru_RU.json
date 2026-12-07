@@ -650,6 +650,51 @@
       ],
       "Waiting room enabled": [
         "Зал ожидания включен"
+      ],
+      "Details": [
+        "Информация"
+      ],
+      "Fit to window": [
+        "Вписать в окно"
+      ],
+      "Mark as favorite": [
+        "Отметить как избранное"
+      ],
+      "Open": [
+        "Открыть"
+      ],
+      "Remove from favorites": [
+        "Убрать из избранных"
+      ],
+      "Restore": [
+        "Восстановить"
+      ],
+      "Retry": [
+        "Повторить"
+      ],
+      "Set as album cover": [
+        "Сделать обложкой альбома"
+      ],
+      "Share": [
+        "Поделиться"
+      ],
+      "Share via link": [
+        "Поделиться по ссылке"
+      ],
+      "Sharing options": [
+        "Параметры совместного доступа"
+      ],
+      "Show preview": [
+        "Показать предпросмотр"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Попробуйте сохранить еще раз. Не удалось сохранить из-за: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Увеличить масштаб"
+      ],
+      "Zoom out": [
+        "Уменьшить масштаб"
       ]
     },
     "Alt": {
@@ -1839,6 +1884,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Похоже, часы вашего устройства не синхронизированы. Пожалуйста, проверьте системное время и попробуйте снова."
+      ],
+      "Failed to load the STL preview": [
+        "Не удалось загрузить предварительный просмотр STL"
       ]
     },
     "Error message": {
@@ -2628,6 +2676,69 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш номер телефона будет использоваться только для этой разовой проверки."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: изображение в полном размере"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: предпросмотр в низком разрешении"
+      ],
+      "All your changes will be lost.": [
+        "Все ваши изменения будут потеряны."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Вы уверены, что хотите отменить изменения?"
+      ],
+      "Loading preview": [
+        "Загрузка предпросмотра"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Попросите владельца прямо пригласить вас в документ."
+      ],
+      "Please open the document to view it.": [
+        "Откройте документ для просмотра."
+      ],
+      "Please use another browser or download the file.": [
+        "Пожалуйста, воспользуйтесь другим браузером или загрузите файл."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Ожидайте пока изменения синхронизируются с сервером."
+      ],
+      "Preview failed to be loaded": [
+        "Не удалось загрузить предварительный просмотр"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Предварительный просмотр для этого типа файлов в настоящее время не поддерживается в этом браузере."
+      ],
+      "Preview for this file type is not supported": [
+        "Предварительный просмотр файлов этого типа не поддерживается"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Предпросмотр документов пока не поддерживается."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Публичный обмен документами пока не поддерживается."
+      ],
+      "Restore": [
+        "Восстановить"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Браузер не поддерживает предварительный просмотр документов PDF. Пожалуйста, скачайте файл."
+      ],
+      "This file is too large to preview": [
+        "Этот файл слишком большой для предпросмотра"
+      ],
+      "Unsaved changes": [
+        "Несохраненные изменения"
+      ],
+      "Unsupported file": [
+        "Неподдерживаемый файл"
       ]
     },
     "Label": {
@@ -3410,6 +3521,21 @@
       ],
       "Your recording is ready": [
         "Ваша запись готова"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Вы уверены, что хотите закрыть предпросмотр?"
+      ],
+      "Preview": [
+        "Предварительный просмотр"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Чтобы открыть предпросмотр этой электронной таблицы, скачайте её."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Чтобы посмотреть предпросмотр этой электронной таблицы, откройте ее в ${ SHEETS_APP_NAME } или скачайте."
+      ],
+      "Your changes are not synced yet": [
+        "Изменения ещё не сохранены"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3475,6 +3601,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "К сожалению, в данный момент мы не работаем в режиме онлайн. Пожалуйста, заполните форму ниже, чтобы описать вашу проблему, и мы рассмотрим ее и свяжемся с вами, когда будем онлайн."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Открыть в ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Открыть в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Открыть в ${ appName } (бета)"
       ]
     }
   }

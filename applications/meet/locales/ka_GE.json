@@ -644,6 +644,51 @@
       ],
       "Waiting room enabled": [
         "მოსაცდელი ოთახი ჩართულია"
+      ],
+      "Details": [
+        "დეტალები"
+      ],
+      "Fit to window": [
+        "ფანჯარაში ჩატევა"
+      ],
+      "Mark as favorite": [
+        "რჩეულად მონიშვნა"
+      ],
+      "Open": [
+        "გახსნა"
+      ],
+      "Remove from favorites": [
+        "წაშლა რჩეულებიდან"
+      ],
+      "Restore": [
+        "აღდგენა"
+      ],
+      "Retry": [
+        "თავიდან"
+      ],
+      "Set as album cover": [
+        "ალბომის ყდად დაყენება"
+      ],
+      "Share": [
+        "გაზიარება"
+      ],
+      "Share via link": [
+        "ბმულით გაზიარება"
+      ],
+      "Sharing options": [
+        "გაზიარების მორგება"
+      ],
+      "Show preview": [
+        "გადახედვის ჩვენება"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "შენახვა კიდევ ერთხელ სცადეთ. შენახვის შეცდომის მიზეზი: ${ saveError }"
+      ],
+      "Zoom in": [
+        "გადიდება"
+      ],
+      "Zoom out": [
+        "დაპატარავება"
       ]
     },
     "Alt": {
@@ -1828,6 +1873,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "როგორც ჩანს, თქვენი მოწყობილობის საათი არ არის სინქრონიზებული. გთხოვთ, შეამოწმოთ თქვენი სისტემის დრო და სცადოთ თავიდან."
+      ],
+      "Failed to load the STL preview": [
+        "STL მინიატურის ჩატვირთვა ჩავარდა"
       ]
     },
     "Error message": {
@@ -2601,6 +2649,69 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "თქვენი ტელეფონის ნომერი, მხოლოდ, ერთხელ, შესამოწმებლად იქნება გამოყენებული."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: სრული ზომის გამოსახულება"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: დაბალი გაფართოების მინიატურა"
+      ],
+      "All your changes will be lost.": [
+        "ყველა თქვენი ცვლილება დაიკარგება."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "გნებავთ თქვენი ცვლილებების გაუქმება?"
+      ],
+      "Loading preview": [
+        "გადახედვის ჩატვირთვა"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "სთხოვეთ მფლობელს, პირდაპირ მოგიწვიოთ დოკუმენტზე."
+      ],
+      "Please open the document to view it.": [
+        "გახსენით დოკუმენტი, რომ ნახოთ ის."
+      ],
+      "Please use another browser or download the file.": [
+        "სცადეთ სხვა ბრაუზერი ან ფაილი გადმოწერეთ."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "მოითმინეთ, მიმდინარეობს თქვენი ცვლილებების სერვერთან სინქრონიზაცია."
+      ],
+      "Preview failed to be loaded": [
+        "მინიატურის ჩატვირთვის შეცდომა"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "ამ ფაილის მინიატურის შექმნა, ამჟამად, ამ ბრაუზერში, მხარდაჭერილი არაა."
+      ],
+      "Preview for this file type is not supported": [
+        "ფაილის ამ ტიპისთვის მინიატურის შექმნა მხარდაჭერილი არაა"
+      ],
+      "Preview of documents is not yet supported.": [
+        "დოკუმენტების მინიატურა ჯერ მხარდაჭერილი არაა."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "დოკუმენტების საჯაროდ გაზიარება ჯერ მხარდაჭერილი არაა."
+      ],
+      "Restore": [
+        "აღდგენა"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "გადმოწერების რიცხვი მოიცავს როგორც მიმდინარე გადმოწერებს, ასევე ფაილების წინასწარ გადახედვის შემთხვევებს."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "დაშიფრული მონაცემები ოდნავ უფრო დიდია დაშიფვრისა და ხელმოწერების ზედმეტი ხარჯის გამო, რაც უზრუნველყოფს თქვენი მონაცემების უსაფრთხოებას."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "ამ ბრაუზერს PDF-ის გადახედვის მხარდაჭერა არ გააჩნია. გადმოწერეთ ფაილი."
+      ],
+      "This file is too large to preview": [
+        "მინიატურისთვის ეს ფაილი მეტისმეტად დიდია"
+      ],
+      "Unsaved changes": [
+        "შეუნახავი ცვლილებები"
+      ],
+      "Unsupported file": [
+        "ფაილის მხარდაჭერა არ არსებობს"
       ]
     },
     "Label": {
@@ -3377,6 +3488,21 @@
       ],
       "Your recording is ready": [
         "თქვენი ჩანაწერი მზადაა"
+      ],
+      "Are you sure you want to close the preview?": [
+        "დარწმუნებული ბრძანდებით, რომ გნებავთ, დახუროთ მინიატურა?"
+      ],
+      "Preview": [
+        "გადახედვა"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "ამ ელცხრილის მინიატურისთვის გადმოწერეთ ის."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "ამ ელცხრილის გადასახედად გახსენით ${ SHEETS_APP_NAME }-ში, ან გადმოწერეთ ის."
+      ],
+      "Your changes are not synced yet": [
+        "თქვენი ცვლილებები ჯერ სინქრონიზებული არაა"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3435,6 +3561,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "სამწუხაროდ, ამჟამად, ონლაინ არ ვართ. შეავსეთ ქვედა ფორმა, აღწერეთ თქვენი პრობლემა და ჩვენ მალევე დაგიკავშირდებით."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "${ SHEETS_APP_NAME }-ში გახსნა"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "${ appName }-ში გახსნა"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "გახსნა ${ appName }-ში (ბეტა)"
       ]
     }
   }

@@ -644,6 +644,54 @@
       ],
       "Waiting room enabled": [
         "等候室已啟用"
+      ],
+      "Details": [
+        "詳細資訊"
+      ],
+      "Fit to window": [
+        "貼齊視窗邊沿"
+      ],
+      "Mark as favorite": [
+        "標記為最愛"
+      ],
+      "Open": [
+        "開啟"
+      ],
+      "Remove from favorites": [
+        "從我的最愛移除"
+      ],
+      "Restore": [
+        "還原"
+      ],
+      "Retry": [
+        "重試"
+      ],
+      "Set as album cover": [
+        "設定相簿封面"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "透過連結分享"
+      ],
+      "Sharing options": [
+        "分享可用選項"
+      ],
+      "Show preview": [
+        "顯示預覽"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "嘗試再次儲存。儲存失敗原因：${ saveError }"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "縮小"
       ]
     },
     "Alt": {
@@ -1966,6 +2014,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "您裝置的時鐘似乎不同步。請檢查您的系統時間，然後再試一次。"
+      ],
+      "Failed to load the STL preview": [
+        "無法載入 STL 預覽"
       ]
     },
     "Error message": {
@@ -2731,6 +2782,69 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整大小圖片"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：低解析度預覽"
+      ],
+      "All your changes will be lost.": [
+        "一切您所作的變更將會消失。"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "您確定要捨棄所作的變更嗎？"
+      ],
+      "Loading preview": [
+        "正在載入預覽"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "請詢問擁有者直接邀請至文件。"
+      ],
+      "Please open the document to view it.": [
+        "請開啟文件以瀏覽。"
+      ],
+      "Please use another browser or download the file.": [
+        "請使用其他瀏覽器或下載檔案。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "請等待您的變更與伺服器同步。"
+      ],
+      "Preview failed to be loaded": [
+        "連結載入失敗"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "目前不支援在這個瀏覽器中預覽這個類型的檔案。"
+      ],
+      "Preview for this file type is not supported": [
+        "不支援預覽此檔案類型"
+      ],
+      "Preview of documents is not yet supported.": [
+        "預覽分享尚未支援。"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "公開分享尚未支援。"
+      ],
+      "Restore": [
+        "還原"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下載數量包含實際下載與預覽檔案時的實體。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "因為加密與簽章的開銷，加密後的資料會較大，保證了您資料的安全。"
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "此瀏覽器不支援預覽 PDF 文件。請下載該檔案。"
+      ],
+      "This file is too large to preview": [
+        "此檔案太大無法預覽"
+      ],
+      "Unsaved changes": [
+        "未儲存的變更"
+      ],
+      "Unsupported file": [
+        "不支援的檔案"
       ]
     },
     "Label": {
@@ -3530,6 +3644,21 @@
       ],
       "You’re offline": [
         "您已離線"
+      ],
+      "Are you sure you want to close the preview?": [
+        "您確定要關閉預覽嗎？"
+      ],
+      "Preview": [
+        "預覽"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "若要預覽此試算表，請下載它。"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "若要預覽此試算表， 於 ${ SHEETS_APP_NAME } 開啟並下載它。"
+      ],
+      "Your changes are not synced yet": [
+        "您的變更尚未同步"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3589,6 +3718,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "不幸的是，我們目前不在線上。請填寫下面的表單來描述您的問題，我們將會進行調查並在我們重新上線後與您聯絡。"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "於 ${ SHEETS_APP_NAME } 開啟"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "於 ${ appName } 開啟"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "於 ${ appName } (測驗)"
       ]
     }
   }

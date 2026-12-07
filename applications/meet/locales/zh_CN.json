@@ -767,6 +767,54 @@
       ],
       "Waiting room enabled": [
         "等候室已启用"
+      ],
+      "Details": [
+        "详细信息"
+      ],
+      "Fit to window": [
+        "适应窗口大小"
+      ],
+      "Mark as favorite": [
+        "标记为收藏"
+      ],
+      "Open": [
+        "检查"
+      ],
+      "Remove from favorites": [
+        "从收藏夹中删除"
+      ],
+      "Restore": [
+        "恢复"
+      ],
+      "Retry": [
+        "重试"
+      ],
+      "Set as album cover": [
+        "设置为专辑封面"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "通过链接分享"
+      ],
+      "Sharing options": [
+        "共享选项"
+      ],
+      "Show preview": [
+        "显示预览"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "切换 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "保存失败，请重试。失败原因：${ saveError }"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "缩小"
       ]
     },
     "Alt": {
@@ -2247,6 +2295,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "您的麦克风正忙，请关闭正在使用它的其他应用或标签页，然后重试。"
+      ],
+      "Failed to load the STL preview": [
+        "加载 STL 预览失败"
       ]
     },
     "Error message": {
@@ -3150,6 +3201,69 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的电话号码将只会用于此一次性验证。"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整图像"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：小图预览"
+      ],
+      "All your changes will be lost.": [
+        "您的所有改动都将丢失。"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "确定要放弃修改吗？"
+      ],
+      "Loading preview": [
+        "正在载入预览"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "请让所有者直接邀请您加入文档。"
+      ],
+      "Please open the document to view it.": [
+        "请打开文档查看。"
+      ],
+      "Please use another browser or download the file.": [
+        "请使用其他浏览器或下载文件。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "请稍候，数据正在与服务器同步。"
+      ],
+      "Preview failed to be loaded": [
+        "预览加载失败"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "此浏览器当前不支持此文件类型的预览。"
+      ],
+      "Preview for this file type is not supported": [
+        "此文件类型暂不支持预览"
+      ],
+      "Preview of documents is not yet supported.": [
+        "暂不支持文档预览。"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "暂不支持公开分享。"
+      ],
+      "Restore": [
+        "还原"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下载次数是在线预览和实际下载的总次数。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "您目前使用的浏览器不支持查看 PDF 文件，请下载后打开。"
+      ],
+      "This file is too large to preview": [
+        "此文件太大，无法预览"
+      ],
+      "Unsaved changes": [
+        "更改未保存"
+      ],
+      "Unsupported file": [
+        "不支持文件"
       ]
     },
     "Label": {
@@ -4068,6 +4182,21 @@
       ],
       "Your recording is ready": [
         "您的录制已准备就绪"
+      ],
+      "Are you sure you want to close the preview?": [
+        "确定要关闭预览吗？"
+      ],
+      "Preview": [
+        "预览"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "要预览此电子表格，请先下载"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "要预览此电子表格，请在 ${ SHEETS_APP_NAME } 中打开或下载它。"
+      ],
+      "Your changes are not synced yet": [
+        "您的改动尚未同步"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4136,6 +4265,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "非常抱歉，我们目前不在线。请填写下面的表格来描述您的问题，我们会进行调查并在上线后联系您。"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "在 ${ SHEETS_APP_NAME } 中打开"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "在 ${ appName } 中打开"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "在 ${ appName } (Beta) 中打开"
       ]
     }
   }

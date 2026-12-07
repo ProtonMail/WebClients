@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Kendi arka planınız uygulandı"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } eklendi"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } gönderilmeye hazır"
       ]
     },
     "Action": {
@@ -911,6 +917,75 @@
       ],
       "Whiteboard": [
         "Beyaz tahta"
+      ],
+      "Attach a file": [
+        "Dosya ekle"
+      ],
+      "Cancel upload": [
+        "Yüklemeyi iptal et"
+      ],
+      "Details": [
+        "Bilgiler"
+      ],
+      "Download ${ attachment.name }": [
+        "${ attachment.name } indir"
+      ],
+      "Fit to window": [
+        "Pencereye sığdır"
+      ],
+      "Mark as favorite": [
+        "Beğenilen olarak işaretle"
+      ],
+      "Open": [
+        "Aç"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "${ attachment.name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
+      ],
+      "Open ${ name }": [
+        "${ name } aç"
+      ],
+      "Play ${ name }": [
+        "${ name } oynat"
+      ],
+      "Remove attachment": [
+        "Ek dosyayı kaldır"
+      ],
+      "Remove from favorites": [
+        "Beğenilenlerden kaldır"
+      ],
+      "Restore": [
+        "Geri yükle"
+      ],
+      "Retry": [
+        "Yeniden dene"
+      ],
+      "Set as album cover": [
+        "Albüm kapağı olarak ayarla"
+      ],
+      "Share": [
+        "Paylaş"
+      ],
+      "Share via link": [
+        "Bağlantı ile paylaş"
+      ],
+      "Sharing options": [
+        "Paylaşım seçenekleri"
+      ],
+      "Show preview": [
+        "Ön izlemeyi görüntüle"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } uygulamasına geç"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Yeniden kaydetmeyi deneyin. Şu sorun nedeniyle kaydedilemedi: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Yakınlaştır"
+      ],
+      "Zoom out": [
+        "Uzaklaştır"
       ]
     },
     "Action for camera": {
@@ -2687,6 +2762,30 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Mikrofonunuz meşgul. Bunu kullanarak diğer uygulamaları veya sekmeleri kapatın ve yeniden deneyin."
+      ],
+      "Could not download the file": [
+        "Dosya indirilemedi"
+      ],
+      "Could not upload the file": [
+        "Dosya yüklenemedi"
+      ],
+      "Failed to load the STL preview": [
+        "STL ön izlemesi yüklenemedi"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "${ maxSize } değerinden daha büyük dosyalar eklenemez"
+      ],
+      "Send or remove the attached file first": [
+        "Önce ekli dosyayı gönderin veya silin"
+      ],
+      "The file is empty": [
+        "Dosya boş"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı düzenleyicisi toplantıyı sonlandırmalı ve yeniden başlatmalıdır."
+      ],
+      "Wait for the attached file to be sent": [
+        "Ekli dosyanın gönderilmesini bekleyin"
       ]
     },
     "Error message": {
@@ -3887,6 +3986,108 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Telefon numaranız yalnızca bu tek seferlik doğrulama için kullanılacak."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: tam boyutlu görsel"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: düşük çözünürlüklü ön izleme"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME } emoji tepkileri henüz sizin için kullanıma açık değil"
+      ],
+      "All your changes will be lost.": [
+        "Yaptığınız tüm değişiklikler kaybolacak."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Değişiklikleri silmek istediğinize emin misiniz?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Bağlantı kesildi. Yeniden bağlanana kadar beyaz tahta salt okunur durumda olacak."
+      ],
+      "Could not load the file": [
+        "Dosya yüklenemedi"
+      ],
+      "File no longer available": [
+        "Dosya artık mevcut değil"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "${ protonMeet } masaüstü uygulamasını edinin"
+      ],
+      "Get the desktop app": [
+        "Masaüstü uygulamasını indirin"
+      ],
+      "Loading attachment": [
+        "Ek dosya yükleniyor"
+      ],
+      "Loading preview": [
+        "Ön izleme yükleniyor"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Belge sahibinden size davet göndermesini isteyin."
+      ],
+      "Please open the document to view it.": [
+        "Görüntülemek için lütfen belgeyi açın."
+      ],
+      "Please use another browser or download the file.": [
+        "Lütfen başka bir tarayıcı kullanın ya da dosyayı indirin."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Lütfen değişiklikleriniz sunucu ile eşitlenene kadar bekleyin."
+      ],
+      "Preview failed to be loaded": [
+        "Ön izleme yüklenemedi"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Bu tarayıcıda bu dosya türünün ön izlemesi görüntülenemiyor."
+      ],
+      "Preview for this file type is not supported": [
+        "Bu dosya türünün ön izlemesi görüntülenemiyor"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Henüz belgeleri ön izleme özelliği yok."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Henüz belgeleri herkese açık olarak paylaşma özelliği yok."
+      ],
+      "Ready to send": [
+        "Gönderilmeye hazır"
+      ],
+      "Restore": [
+        "Geri yükle"
+      ],
+      "Sent a file": [
+        "Dosya gönder"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Bu tarayıcı, PDF belgelerinin ön izlemesini desteklemiyor. Lütfen dosyayı indirin."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Bu dosya buradan indirilemeyecek kadar büyük. Lütfen dosyayı ${ DRIVE_APP_NAME } uygulamasında açın."
+      ],
+      "This file is too large to preview": [
+        "Bu dosya ön izleme için çok büyük"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Bu, beyaz tahtaya eklemek için çok büyük. Bir seferde daha az eklemeyi deneyin."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı sahibinden toplantıyı sonlandırmasını ve yeniden başlatmasını isteyin."
+      ],
+      "Unsaved changes": [
+        "Kaydedilmemiş değişiklikler"
+      ],
+      "Unsupported file": [
+        "Dosya desteklenmiyor"
       ]
     },
     "Label": {
@@ -4226,6 +4427,12 @@
       ],
       "Your password (trusted contact)": [
         "Parolanız (güvenilen kişi)"
+      ],
+      "Downloading ${ attachment.name }": [
+        "${ attachment.name } indiriliyor"
+      ],
+      "Uploading ${ file.name }": [
+        "${ file.name } yükleniyor"
       ]
     },
     "Link": {
@@ -5089,6 +5296,24 @@
       ],
       "You’re offline": [
         "Çevrimdışınız"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Ön izlemeyi kapatmak istediğinize emin misiniz?"
+      ],
+      "Preview": [
+        "Ön izleme"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Bu elektronik tabloyu ön izlemek için indirin."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Bu elektronik tabloyu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
+      ],
+      "Update required": [
+        "Güncelleme gerekli"
+      ],
+      "Your changes are not synced yet": [
+        "Değişiklikleriniz henüz eşitlenmedi"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5165,6 +5390,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Ne yazık ki, şu anca çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "${ SHEETS_APP_NAME } uygulamasında aç"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "${ appName } ile aç"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (Beta) ile aç"
       ]
     }
   }

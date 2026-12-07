@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "S'ha aplicat el vostre propi fons"
+      ],
+      "${ file.name } attached": [
+        "S'ha adjuntat ${ file.name }"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } està llest per a enviar"
       ]
     },
     "Action": {
@@ -911,6 +917,75 @@
       ],
       "Whiteboard": [
         "Pissarra"
+      ],
+      "Attach a file": [
+        "Adjunta un fitxer"
+      ],
+      "Cancel upload": [
+        "Cancel·la la càrrega"
+      ],
+      "Details": [
+        "Detalls"
+      ],
+      "Download ${ attachment.name }": [
+        "Descarrega ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Ajusta a la finestra"
+      ],
+      "Mark as favorite": [
+        "Marca com a favorit"
+      ],
+      "Open": [
+        "Obre"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Obriu ${ attachment.name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Obre ${ name }"
+      ],
+      "Play ${ name }": [
+        "Reprodueix ${ name }"
+      ],
+      "Remove attachment": [
+        "Eliminar el fitxer adjunt"
+      ],
+      "Remove from favorites": [
+        "Suprimeix dels favorits"
+      ],
+      "Restore": [
+        "Restaura"
+      ],
+      "Retry": [
+        "Reintenta"
+      ],
+      "Set as album cover": [
+        "Estableix com a portada de l'àlbum"
+      ],
+      "Share": [
+        "Compartir"
+      ],
+      "Share via link": [
+        "Comparteix amb un enllaç"
+      ],
+      "Sharing options": [
+        "Opcions de compartició"
+      ],
+      "Show preview": [
+        "Mostra visualització prèvia"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Commuta ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Intenteu tornar a desar. No s'ha pogut desar a causa de: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Apropa"
+      ],
+      "Zoom out": [
+        "Allunyar"
       ]
     },
     "Action for camera": {
@@ -2410,7 +2485,7 @@
         "No s'ha detectat cap micròfon"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
-        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa la gravació es reprodueix sense aquesta funció."
+        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa l'enregistrament es reprodueix sense aquesta funció."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
         "La cancel·lació del soroll ha deixat de funcionar i s'ha desactivat. Torneu-la a activar a les preferències d'àudio."
@@ -2687,6 +2762,30 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "El vostre micròfon està ocupat. Tanqueu altres aplicacions o pestanyes que l'estiguin utilitzant i torneu-ho a provar."
+      ],
+      "Could not download the file": [
+        "No s'ha pogut descarregar el fitxer"
+      ],
+      "Could not upload the file": [
+        "No s'ha pogut carregar el fitxer"
+      ],
+      "Failed to load the STL preview": [
+        "No s'ha pogut carregar la previsualització STL."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "No es poden adjuntar fitxers de més de ${ maxSize }"
+      ],
+      "Send or remove the attached file first": [
+        "Envieu o elimineu primer el fitxer adjunt"
+      ],
+      "The file is empty": [
+        "El fitxer és buit"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, cal que l'amfitrió finalitzi la reunió i la torni a iniciar."
+      ],
+      "Wait for the attached file to be sent": [
+        "Espereu que s'enviï el fitxer adjunt"
       ]
     },
     "Error message": {
@@ -3890,6 +3989,105 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imatge a mida completa"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: vista prèvia de baixa resolució"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Les reaccions amb emoticones de ${ LUMO_SHORT_APP_NAME } encara no estan disponibles per a vós"
+      ],
+      "All your changes will be lost.": [
+        "Tots els vostres canvis es perdran."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "N'estás segur que desitges descartar els teus canvis?"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "S'ha perdut la connexió. La pissarra és de només lectura fins que us torneu a connectar."
+      ],
+      "Could not load the file": [
+        "No s'ha pogut carregar el fitxer"
+      ],
+      "File no longer available": [
+        "El fitxer ja no està disponible"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Obteniu l'aplicació d'escriptori de ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Obteniu l'aplicació d'escriptori"
+      ],
+      "Loading attachment": [
+        "S'està carregant el fitxer adjunt"
+      ],
+      "Loading preview": [
+        "S'està carregant la previsualització"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Demaneu al propietari que us convidi directament al document."
+      ],
+      "Please open the document to view it.": [
+        "Obriu el document per visualitzar-lo."
+      ],
+      "Please use another browser or download the file.": [
+        "Utilitzeu un altre navegador o descarregueu el fitxer."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Espereu fins que els canvis s'hagin sincronitzat amb el servidor."
+      ],
+      "Preview failed to be loaded": [
+        "La previsualització no s'ha pogut carregar."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La vista prèvia per a aquest tipus de fitxer no és compatible actualment amb aquest navegador."
+      ],
+      "Preview for this file type is not supported": [
+        "La previsualització d'aquest tipus de fitxers no és compatible."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Encara no s'admet la previsualització de documents."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Encara no s'admet l'intercanvi públic de documents."
+      ],
+      "Ready to send": [
+        "Preparat per a enviar"
+      ],
+      "Restore": [
+        "Restaura"
+      ],
+      "Sent a file": [
+        "S'ha enviat un fitxer"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recompte de descàrregues inclou tant les descàrregues reals com les instàncies en què els fitxers es previsualitzen."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les dades xifrades són lleugerament més grans a causa de la sobrecàrrega del xifratge i les signatures, els quals garanteixen la seguretat de les vostres dades."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Aquest navegador no suporta la previsualització de documents PDF. Descarregueu-vos l'arxiu."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Aquest fitxer és massa gran per descarregar-lo aquí. Obriu-lo a ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Aquest fitxer és massa gran per a previsualitzar-lo."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Això és massa gran per a afegir-ho a la pissarra. Proveu amb menys quantitat a la vegada."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, demaneu a l'amfitrió que finalitzi la reunió i que la torni a iniciar."
+      ],
+      "Unsaved changes": [
+        "Canvis no desats"
+      ],
+      "Unsupported file": [
+        "Fitxer no compatible"
       ]
     },
     "Label": {
@@ -4229,6 +4427,12 @@
       ],
       "Your password (trusted contact)": [
         "La vostra contrasenya (contacte de confiança)"
+      ],
+      "Downloading ${ attachment.name }": [
+        "S'està descarregant ${ attachment.name } "
+      ],
+      "Uploading ${ file.name }": [
+        "S'està carregant ${ file.name }"
       ]
     },
     "Link": {
@@ -5092,6 +5296,24 @@
       ],
       "You’re offline": [
         "Esteu fora de línia"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Segur que voleu tancar la previsualització?"
+      ],
+      "Preview": [
+        "Vista prèvia"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
+      ],
+      "Update required": [
+        "Es requereix una actualització"
+      ],
+      "Your changes are not synced yet": [
+        "Els vostres canvis encara no estan sincronitzats"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5132,7 +5354,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
@@ -5168,6 +5390,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Lamentablement no estem en línia en aquest moment. Completeu el formulari de sota per descriure el vostre problema, i ho mirarem i ens posarem en contacte quan tornem a estar en línia."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Obriu-ho a ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Obre a ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Obriu-ho a ${ appName } (Beta)"
       ]
     }
   }

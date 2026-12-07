@@ -159,6 +159,55 @@
       ],
       "Your camera has been turned off by the host": [
         "Votre caméra a été désactivée par l'hôte."
+      ],
+      "${ file.name } attached": [
+        "${ file.name } joint"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } prêt pour l'envoi"
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } a fait mention de vous : ${ message }"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "${ suggestionCount } suggestion de mention disponible",
+        "${ suggestionCount } suggestions de mention disponibles"
+      ],
+      "Beach landscape background applied": [
+        "Arrière-plan de paysage balnéaire appliqué"
+      ],
+      "Blurred office background applied": [
+        "Arrière-plan de bureau flou appliqué"
+      ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "Arrière-plan sombre ${ BRAND_NAME } appliqué"
+      ],
+      "Library background applied": [
+        "Arrière-plan bibliothèque appliqué"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "Arrière-plan clair ${ BRAND_NAME } appliqué"
+      ],
+      "Live captions allowed for this meeting": [
+        "Les sous-titres en direct sont autorisés pour cette réunion"
+      ],
+      "Live captions turned off": [
+        "Le sous-titrage en direct a été désactivé"
+      ],
+      "Live captions turned off for this meeting": [
+        "Les sous-titres en direct ont été désactivés pour cette réunion"
+      ],
+      "Live captions turned on": [
+        "Le sous-titrage en direct a été activé"
+      ],
+      "Mountain landscape background applied": [
+        "Arrière-plan de paysage montagneux appliqué"
+      ],
+      "You were mentioned: ${ message }": [
+        "Vous avez reçu une mention : ${ message }"
+      ],
+      "Your own background applied": [
+        "Arrière-plan personnel appliqué"
       ]
     },
     "Action": {
@@ -812,6 +861,131 @@
       ],
       "Whiteboard": [
         "Tableau blanc"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } nouvelle mention",
+        "${ newMentionCount } nouvelles mentions"
+      ],
+      "Add your own background": [
+        "Ajoutez votre propre arrière-plan"
+      ],
+      "Attach a file": [
+        "Joindre un fichier"
+      ],
+      "Cancel upload": [
+        "Annuler l'importation"
+      ],
+      "Continue without it": [
+        "Continuer sans"
+      ],
+      "Continue without them": [
+        "Continuer sans"
+      ],
+      "Desync audio output": [
+        "Désynchroniser la sortie audio"
+      ],
+      "Details": [
+        "Détails"
+      ],
+      "Dismiss new mentions": [
+        "Ignorer les nouvelles mentions"
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
+      "Download ${ attachment.name }": [
+        "Télécharger ${ attachment.name }"
+      ],
+      "Fail audio output pin": [
+        "Échouer la fixation de la sortie audio"
+      ],
+      "Fit to window": [
+        "Ajuster à la fenêtre"
+      ],
+      "Log audio output state": [
+        "Journaliser l'état de sortie audio"
+      ],
+      "Mark as favorite": [
+        "Marquer comme favori"
+      ],
+      "Open": [
+        "Ouvrir"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Ouvrir ${ attachment.name } dans ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Ouvrir ${ name }"
+      ],
+      "Open whiteboard": [
+        "Ouvrir le tableau blanc"
+      ],
+      "Play ${ name }": [
+        "Lire ${ name }"
+      ],
+      "Playing back...": [
+        "Restitution en cours"
+      ],
+      "Re-apply audio output": [
+        "Réappliquer la sortie audio"
+      ],
+      "Recording your microphone...": [
+        "Enregistrement de votre microphone en cours"
+      ],
+      "Remove attachment": [
+        "Retirer les pièces jointes"
+      ],
+      "Remove from favorites": [
+        "Retirer des favoris"
+      ],
+      "Restore": [
+        "Restaurer"
+      ],
+      "Retry": [
+        "Réessayer"
+      ],
+      "Set as album cover": [
+        "Définir en tant que couverture d'album"
+      ],
+      "Share": [
+        "Partager"
+      ],
+      "Share via link": [
+        "Partager avec un lien"
+      ],
+      "Sharing options": [
+        "Options de partage"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Montrer ${ hiddenReplyCount } réponse précédente",
+        "Montrer ${ hiddenReplyCount } réponses précédentes"
+      ],
+      "Show preview": [
+        "Afficher un aperçu"
+      ],
+      "Show whiteboard": [
+        "Afficher le tableau blanc"
+      ],
+      "Simulate output device loss": [
+        "Simuler la perte d'appareil audio"
+      ],
+      "Start meeting in browser": [
+        "Démarrer la réunion dans le navigateur"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Afficher ou masquer ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Réessayez d'enregistrer. L'enregistrement n'a pas abouti pour la raison suivante : ${ saveError }"
+      ],
+      "View security details": [
+        "Voir les informations de sécurité"
+      ],
+      "Zoom in": [
+        "Zoom avant"
+      ],
+      "Zoom out": [
+        "Zoom arrière"
       ]
     },
     "Alt": {
@@ -2377,6 +2551,231 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Le microphone est déjà en cours d'utilisation. Fermez les autres applications ou onglets qui l'utilisent, puis réessayez."
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "Le flou d'arrière-plan n'a pas pu être appliqué. Désactivez-le, puis réactivez-le."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Ce navigateur ne prend pas en charge le flou d'arrière-plan"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Ce navigateur ne prend pas en charge les effets d'arrière-plan"
+      ],
+      "Background failed. Pick it again.": [
+        "L'arrière-plan n'a pas pu être appliqué. Sélectionnez-le à nouveau."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Le nombre maximum d'arrière-plans a été atteint. Retirez-en un pour en ajouter un autre."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "L'arrière-plan n'a pas été ajouté. Vérifiez votre connexion et réessayez."
+      ],
+      "Background not added. Try again.": [
+        "L'arrière-plan n'a pas pu être ajouté. Veuillez réessayer."
+      ],
+      "Background not removed. Try again.": [
+        "L'arrière-plan n'a pas pu être retiré. Veuillez réessayer."
+      ],
+      "Background not saved in this browser.": [
+        "L'arrière-plan n'a pas été enregistré dans ce navigateur."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Les arrière-plans n'ont pas pu être chargés. Vous ne pouvez pas en ajouter de nouveaux pour le moment."
+      ],
+      "Caption language not changed. Try again.": [
+        "La langue des sous-titres n'a pas été modifiée. Veuillez réessayer."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "La limite de caractères est atteinte. Retirez du texte pour ajouter un émoji."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "La discussion n'est pas disponible. Actualisez la page pour pouvoir l'utiliser à nouveau."
+      ],
+      "Check your audio settings and try again.": [
+        "Vérifiez vos paramètres audio et réessayez."
+      ],
+      "Could not download the file": [
+        "Le fichier n'a pas pu être téléchargé."
+      ],
+      "Could not upload the file": [
+        "Le fichier n'a pas pu être importé."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Le participant n'a pas pu être admis. Veuillez réessayer."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Les participants n’ont pas pu être admis. Veuillez réessayer."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Le participant n'a pas pu être refusé. Veuillez réessayer."
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "L’enregistrement n’a pas pu être lu sur ce haut-parleur."
+      ],
+      "Couldn’t play the test sound on this speaker.": [
+        "Le son de test n’a pas pu être lu sur ce haut-parleur."
+      ],
+      "Couldn’t prepare the recording": [
+        "L'enregistrement n'a pas pu être préparé."
+      ],
+      "Couldn’t start the microphone test.": [
+        "Le test du microphone n'a pas pu démarrer."
+      ],
+      "Download failed. Try again.": [
+        "Le téléchargement n'a pas abouti. Veuillez réessayer."
+      ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to load the STL preview": [
+        "Le chargement de l’aperçu STL n'a pas abouti."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
+      ],
+      "Feedback not sent. Try again.": [
+        "Le commentaire n'a pas été envoyé. Veuillez réessayer."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Les fichiers plus volumineux que ${ maxSize } ne peuvent pas être mis en pièces jointes."
+      ],
+      "Host not changed. Try again.": [
+        "L'hôte n'a pas été modifié. Veuillez réessayer."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Si vous pensez qu'il s'agit d'une erreur, essayez de rejoindre à nouveau la réunion."
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Les sous-titres en temps réel ne se sont pas lancés. Veuillez les activer pour réessayer."
+      ],
+      "Live captions failed": [
+        "Le sous-titrage en direct n'a pas fonctionné"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Un problème est survenu avec les sous-titres en temps réel. Activez-les pour réessayer."
+      ],
+      "Live captions not updated. Try again.": [
+        "Les sous-titres en direct n'ont pas pu être mis à jour. Veuillez réessayer."
+      ],
+      "Live captions paused": [
+        "Le sous-titrage en direct est mis en pause"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Les sous-titres en temps réel se sont arrêtés. Activez-les pour réessayer."
+      ],
+      "Meeting link not found": [
+        "Le lien de la réunion n'a pas été trouvé."
+      ],
+      "Meeting not created. Try again.": [
+        "La réunion n'a pas été créée. Veuillez réessayer."
+      ],
+      "Meeting not locked. Try again.": [
+        "La réunion n'est pas verrouillée. Veuillez réessayer."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "La réunion n'est pas déverrouillée. Veuillez réessayer."
+      ],
+      "Meeting not updated. Try again.": [
+        "La réunion n'a pas été mise à jour. Veuillez réessayer."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Le message n'a pas été envoyé. Vérifiez votre connexion et réessayez."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Le message est trop long. Raccourcissez-le et réessayez."
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Le microphone est bloqué. Autorisez-le dans les paramètres de votre navigateur."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Le microphone n'a pas démarré. Essayez de le réactiver."
+      ],
+      "No camera detected": [
+        "Aucune caméra détectée"
+      ],
+      "No microphone detected": [
+        "Aucun microphone n'a été détecté"
+      ],
+      "Not sent. Check your connection.": [
+        "Non envoyé. Vérifiez votre connexion."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Seule une partie de la réunion a été enregistrée."
+      ],
+      "Paste the full meeting link": [
+        "Collez le lien de réunion intégral"
+      ],
+      "Personal meeting not created.": [
+        "La réunion personnelle n'a pas été créée."
+      ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "Choisissez une image JPEG, PNG ou WebP."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "Le mode picture-in-picture n'a pas pu être activé. Veuillez réessayer."
+      ],
+      "Reaction not sent. Try again.": [
+        "La réaction n'a pas été envoyée. Veuillez réessayer."
+      ],
+      "Recording didn’t start. Try again.": [
+        "L'enregistrement n'a pas démarré. Veuillez réessayer."
+      ],
+      "Recording not deleted. Try again.": [
+        "L'enregistrement n'a pas pu être supprimé. Veuillez réessayer."
+      ],
+      "Room name not updated. Try again.": [
+        "Le nom de la pièce n'a pas été mis à jour. Réessayez."
+      ],
+      "Room not deleted. Try again.": [
+        "La salle n'a pas été supprimée. Veuillez réessayer."
+      ],
+      "Send or remove the attached file first": [
+        "Vous devez d'abord envoyer ou retirer le fichier joint."
+      ],
+      "Setting not saved. Try again.": [
+        "Le paramètre n'est pas enregistré. Veuillez réessayer."
+      ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
+      "Something went wrong while saving it.": [
+        "Une erreur s'est produite lors de l'enregistrement."
+      ],
+      "The file is empty": [
+        "Le fichier est vide"
+      ],
+      "The host didn’t admit you": [
+        "L'hôte n'a pas accepté votre demande"
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Cet émoji ne peut pas être utilisé comme réaction. Choisissez-en un autre."
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "Cette image ne peut pas être ouverte. Choisissez-en une autre."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Cette réunion a besoin de la version de ${ MEET_APP_NAME }. Actualisez la page et réessayez. Si cela ne fonctionne pas, l'hôte doit mettre fin à la réunion et la redémarrer."
+      ],
+      "Turn live captions off and on again.": [
+        "Désactivez puis réactivez les sous-titres en temps réel."
+      ],
+      "Wait for the attached file to be sent": [
+        "Veuillez patienter jusqu'à l'envoi du fichier joint."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Le paramètre de la salle d'attente n'a pas pu être enregistré. Veuillez réessayer."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Le tableau blanc n'a pas pu être ouvert. Nous vous invitons à réessayer."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Vous pouvez envoyer des commentaires uniquement pour les réunions auxquelles vous avez participé."
       ]
     },
     "Error message": {
@@ -2433,6 +2832,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -3502,6 +3904,180 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Votre numéro de téléphone ne sera utilisé que pour cette vérification."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName } : image en taille réelle"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName } : aperçu en basse résolution"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Les réactions par émoji ne sont pas encore disponibles pour vous avec ${ LUMO_SHORT_APP_NAME }."
+      ],
+      "${ senderNameNode } mentioned you": [
+        "${ senderNameNode } a fait mention de vous"
+      ],
+      "All your changes will be lost.": [
+        "Toutes vos modifications seront perdues."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Voulez-vous vraiment abandonner vos modifications ?"
+      ],
+      "Camera is starting": [
+        "La caméra démarre"
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Vérifiez que le lien de la réunion a été copié en entier, puis réessayez."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Vérifiez votre connexion Wi-Fi ou vos données mobiles, puis réessayez."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Connectez une caméra ou vérifiez les paramètres système."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Connectez un microphone ou vérifiez les paramètres système."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "La connexion a été perdue. Le tableau blanc est en lecture seule jusqu'à votre reconnexion."
+      ],
+      "Could not load the file": [
+        "Le fichier n'a pas pu être chargé."
+      ],
+      "Expires in ${ formattedCountdown }": [
+        "Expire dans ${ formattedCountdown }"
+      ],
+      "File no longer available": [
+        "Le fichier n'est plus disponible"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Téléchargez l'application de bureau ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Téléchargez l'application de bureau"
+      ],
+      "Loading attachment": [
+        "Chargement de la pièce jointe en cours"
+      ],
+      "Loading preview": [
+        "Chargement de l'aperçu"
+      ],
+      "Mention from ${ senderName }": [
+        "Mention de ${ senderName }"
+      ],
+      "Microphone is starting": [
+        "Le microphone démarre."
+      ],
+      "notify everyone here": [
+        "notifier tout le monde ici"
+      ],
+      "Open the window you want to share, then try again.": [
+        "Ouvrez la fenêtre que vous souhaitez partager, puis réessayez."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Les autres vous entendront. Vous pouvez le désactiver à tout moment."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Les autres vous verront. Vous pouvez la désactiver à tout moment."
+      ],
+      "Participant counts don’t match": [
+        "Le nombre de participants ne correspond pas."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Veuillez demander au propriétaire de vous inviter directement au document."
+      ],
+      "Please open the document to view it.": [
+        "Veuillez ouvrir le document pour l'afficher."
+      ],
+      "Please use another browser or download the file.": [
+        "Nous vous invitons à utiliser un autre navigateur ou à télécharger le fichier."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Veuillez attendre que vos modifications soient synchronisées avec le serveur."
+      ],
+      "Preview failed to be loaded": [
+        "L'aperçu n'a pas pu être chargé."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La prévisualisation de ce type de fichier n'est pas encore possible avec ce navigateur."
+      ],
+      "Preview for this file type is not supported": [
+        "La prévisualisation de ce type de fichier n'est pas prise en charge."
+      ],
+      "Preview of documents is not yet supported.": [
+        "L'aperçu des documents n'est pas encore pris en charge."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Le partage public de documents n'est pas encore pris en charge."
+      ],
+      "Ready to send": [
+        "Prêt pour l'envoi"
+      ],
+      "Restore": [
+        "Restauration"
+      ],
+      "Sent a file": [
+        "Un fichier a été envoyé"
+      ],
+      "Something went wrong. Please try again.": [
+        "Une erreur s'est produite. Veuillez réessayer."
+      ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "Réglages Système → Confidentialité et sécurité → Enregistrement de l'écran"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Le nombre de téléchargements comprend les téléchargements et les prévisualisations de fichiers."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les données chiffrées sont légèrement plus volumineuses en raison du chiffrement et des signatures, qui garantissent la sécurité de vos données."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Ce navigateur ne prend pas en charge l'aperçu des documents PDF. Téléchargez le fichier."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Le fichier est trop large pour être téléchargé ici. Ouvrez-le dans ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Ce fichier est trop volumineux pour afficher un aperçu."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Le contenu copié est trop volumineux pour être ajouté au tableau blanc. Essayez d’en ajouter moins à la fois."
+      ],
+      "This meeting has a waiting room": [
+        "Cette réunion a une salle d'attente."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Cette réunion a besoin de la version de ${ MEET_APP_NAME }. Actualisez la page et réessayez. Si cela ne fonctionne pas, demandez à l'hôte de mettre fin à la réunion et de la redémarrer."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Essayez un autre réseau, comme le point d'accès de votre téléphone"
+      ],
+      "Turn off any VPN or proxy": [
+        "Désactivez tout VPN ou proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Désactivez les extensions de navigateur, comme les bloqueurs de publicités"
+      ],
+      "Unsaved changes": [
+        "Les modifications ne sont pas enregistrées."
+      ],
+      "Unsupported file": [
+        "Le fichier n'est pas pris en charge."
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Patientez quelques minutes, le problème vient peut-être de notre côté."
+      ],
+      "Waiting since ${ receivedTime }": [
+        "En attente depuis ${ receivedTime }"
+      ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "Vous pouvez enregistrer jusqu'à ${ max } de vos propres arrière-plans."
+      ],
+      "Your camera is still starting": [
+        "Votre caméra est encore en cours de démarrage."
+      ],
+      "Your microphone is still starting": [
+        "Votre microphone est encore en cours de démarrage."
       ]
     },
     "Label": {
@@ -3814,6 +4390,39 @@
       ],
       "Your password (trusted contact)": [
         "Votre mot de passe (contacts de confiance)"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Audio : ${ microphoneLabel }"
+      ],
+      "Beach landscape background": [
+        "Arrière-plan de paysage balnéaire"
+      ],
+      "Blurred office background": [
+        "Arrière-plan de bureau flou"
+      ],
+      "Dark ${ BRAND_NAME } background": [
+        "Arrière-plan sombre ${ BRAND_NAME }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Téléchargement en cours ${ attachment.name } "
+      ],
+      "Library background": [
+        "Arrière-plan bibliothèque"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "Arrière-plan clair ${ BRAND_NAME }"
+      ],
+      "Live caption agent": [
+        "Agent de sous-titrage en direct"
+      ],
+      "Mountain landscape background": [
+        "Arrière-plan de paysage montagneux"
+      ],
+      "Uploading ${ file.name }": [
+        "Importation de ${ file.name } en cours"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Vidéo : ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4060,6 +4669,9 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Merci ! Votre commentaire a été envoyé."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Le lien n’a pas pu être copié. Copiez-le depuis Mes salles."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4623,6 +5235,72 @@
       ],
       "You’re offline": [
         "Vous êtes hors ligne"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Voulez-vous vraiment fermer la fenêtre d'aperçu ?"
+      ],
+      "Audio and video are blocked": [
+        "L'audio et la vidéo sont bloqués."
+      ],
+      "Audio Output Testing": [
+        "Essai de sortie audio"
+      ],
+      "Can’t connect to the call": [
+        "Vous n'avez pas pu vous connecter à l'appel."
+      ],
+      "Can’t join from this browser": [
+        "Rejoindre n'est pas possible depuis ce navigateur."
+      ],
+      "Couldn’t join the meeting": [
+        "Vous n'avez pas pu rejoindre la réunion."
+      ],
+      "Couldn’t start the meeting": [
+        "La réunion n'a pas pu être lancée."
+      ],
+      "Firefox can’t record your screen": [
+        "Firefox ne peut pas enregistrer votre écran."
+      ],
+      "Join request expired": [
+        "L'invitation a expiré"
+      ],
+      "No camera detected": [
+        "Aucune caméra détectée"
+      ],
+      "No microphone detected": [
+        "Aucun microphone n'a été détecté"
+      ],
+      "No screen or window found": [
+        "Aucun écran ou fenêtre n'a été trouvé."
+      ],
+      "Open external link": [
+        "Ouvrir le lien externe"
+      ],
+      "Participant counts don’t match": [
+        "Le nombre de participants ne correspond pas."
+      ],
+      "Preview": [
+        "Aperçu"
+      ],
+      "Screen share failed": [
+        "L'écran n'a pas été partagé."
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Pour prévisualiser cette feuille de calcul, téléchargez-la."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Pour prévisualiser cette feuille de calcul, ouvrez-la dans ${ SHEETS_APP_NAME } ou téléchargez-la."
+      ],
+      "Update required": [
+        "Une mise à jour est nécessaire."
+      ],
+      "Use your microphone?": [
+        "Utiliser votre microphone ?"
+      ],
+      "Waiting for the host": [
+        "En attente de l'hôte"
+      ],
+      "Your changes are not synced yet": [
+        "Vos modifications ne sont pas encore synchronisées."
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4645,6 +5323,12 @@
       ],
       "You can generate a new meeting link once per day.": [
         "Vous pouvez générer un nouveau lien de réunion une fois par jour."
+      ],
+      "People currently connected to the meeting": [
+        "Personnes actuellement connectées à la réunion"
+      ],
+      "People included in meeting's MLS group": [
+        "Personnes incluses dans le groupe MLS de la réunion"
       ]
     },
     "unprivatization": {
@@ -4693,6 +5377,29 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Nous ne sommes malheureusement pas en ligne pour le moment. Nous vous invitons à remplir le formulaire ci-dessous pour décrire votre problème. Nous l'examinerons et vous contacterons dès que nous serons de nouveau en ligne."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuer sans"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuer sans"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Ouvrir dans ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Ouvrir dans ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Ouvrir dans ${ appName } (Bêta)"
       ]
     }
   }

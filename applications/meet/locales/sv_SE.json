@@ -186,6 +186,28 @@
       ],
       "Your own background applied": [
         "Din egen bakgrund tillämpad"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } bifogad"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } färdig att skicka"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "${ suggestionCount } omnämnandeförslag tillgängligt",
+        "${ suggestionCount } omnämnandeförslag tillgängliga"
+      ],
+      "Beach landscape background applied": [
+        "Bakgrund med strandlandskap tillämpad"
+      ],
+      "Blurred office background applied": [
+        "Oskarp kontorsbakgrund tillämpad"
+      ],
+      "Live captions turned off for this meeting": [
+        "Undertexter i realtid avstängda för det här mötet"
+      ],
+      "Mountain landscape background applied": [
+        "Bakgrund med bergslandskap tillämpad"
       ]
     },
     "Action": {
@@ -883,6 +905,87 @@
       ],
       "Whiteboard": [
         "Whiteboard"
+      ],
+      "Attach a file": [
+        "Bifoga en fil"
+      ],
+      "Cancel upload": [
+        "Avbryt uppladdning"
+      ],
+      "Details": [
+        "Detaljer"
+      ],
+      "Download ${ attachment.name }": [
+        "Ladda ner ${ attachment.name }"
+      ],
+      "Fail audio output pin": [
+        "Stift för ljudutgång vid fel"
+      ],
+      "Fit to window": [
+        "Passa till fönster"
+      ],
+      "Log audio output state": [
+        "Logga ljudutgångens tillstånd"
+      ],
+      "Mark as favorite": [
+        "Markera som favorit"
+      ],
+      "Open": [
+        "Öppna"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Öppna ${ attachment.name } i ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Öppna ${ name }"
+      ],
+      "Play ${ name }": [
+        "Spela ${ name }"
+      ],
+      "Re-apply audio output": [
+        "Återapplicera ljudutmatning"
+      ],
+      "Remove attachment": [
+        "Ta bort bilaga"
+      ],
+      "Remove from favorites": [
+        "Ta bort från favoriter"
+      ],
+      "Restore": [
+        "Återställ"
+      ],
+      "Retry": [
+        "Försök igen"
+      ],
+      "Set as album cover": [
+        "Ställ in som albumomslag"
+      ],
+      "Share": [
+        "Dela"
+      ],
+      "Share via link": [
+        "Dela via länk"
+      ],
+      "Sharing options": [
+        "Delningsalternativ"
+      ],
+      "Show preview": [
+        "Visa förhandsgranskning"
+      ],
+      "Speaker": [
+        "Högtalare"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Slå på/av ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Försök att spara igen. Det gick inte att spara på grund av: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Zooma in"
+      ],
+      "Zoom out": [
+        "Zooma ut"
       ]
     },
     "Action for camera": {
@@ -2641,6 +2744,48 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon är upptagen. Stäng andra appar eller flikar som använder den och försök sedan igen."
+      ],
+      "Could not download the file": [
+        "Kunde inte ladda ner filen"
+      ],
+      "Could not upload the file": [
+        "Kunde inte ladda upp filen"
+      ],
+      "Failed to load the STL preview": [
+        "Misslyckades att ladda STL-förhandsgranskningen"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Filer större än ${ maxSize } kan inte bifogas"
+      ],
+      "Microphone not detected": [
+        "Mikrofon hittades inte"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Brusreducering kunde inte läsas in för mikrofontestet, så inspelningen spelas upp utan den."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Brusreducering slutade fungera och stängdes av. Slå på den igen i ljudinställningar."
+      ],
+      "Not enough storage space to record. Free up space and try again.": [
+        "Inte tillräckligt med lagringsutrymme för att spela in. Frigör utrymme och försök igen."
+      ],
+      "Recording stopped because it could not be saved. We kept it up to this point.": [
+        "Inspelningen avbröts eftersom den inte kunde sparas. Vi har behållit det som spelades in fram till denna punkt."
+      ],
+      "Send or remove the attached file first": [
+        "Skicka eller ta bort den bifogade filen först"
+      ],
+      "The file is empty": [
+        "Filen är tom"
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "Detta filnamn är för långt. Byt namn på bilden och försök igen."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar måste värden avsluta mötet och starta om det."
+      ],
+      "Wait for the attached file to be sent": [
+        "Vänta på den bifogade filen att skickas"
       ]
     },
     "Error message": {
@@ -3807,6 +3952,139 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ditt telefonnummer kommer endast att användas för denna engångsverifiering."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: fullstor bild"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: lågupplöst förhandsgranskning"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME } emojireaktioner är inte tillgänliga för dig ännu"
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "${ participantCount } deltagare är ansluten, medan den säkra gruppen har ${ mlsMemberCountText }. Detta kan hända tillfälligt efter att någon anslutit sig till eller lämnat.",
+        "${ participantCount } deltagare är anslutna, medan den säkra gruppen har ${ mlsMemberCountText }. Detta kan hända tillfälligt efter att någon anslutit sig till eller lämnat."
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "Avancerat läge: finjustera varje oskärpekonstant och välj sedan ”Använd” för att återskapa förhandsvisningen. Manuella inställningar har företräde framför värden från filen eller Unleash-inställningar."
+      ],
+      "All your changes will be lost.": [
+        "Alla dina ändringar kommer att gå förlorade."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Är du säker på att du vill ignorera dina ändringar?"
+      ],
+      "Background blur initializing": [
+        "Bakgrundsoskärpa initieras"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Anslutningen avbröts. Whiteboarden är skrivskyddad tills du återansluter."
+      ],
+      "Could not load the file": [
+        "Kunde inte ladda filen"
+      ],
+      "File no longer available": [
+        "Fil är inte längre tillgänglig"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Skaffa ${ protonMeet }-appen för stationär dator"
+      ],
+      "Get the desktop app": [
+        "Skaffa appen för stationär dator"
+      ],
+      "Loading attachment": [
+        "Laddar bilaga"
+      ],
+      "Loading preview": [
+        "Laddar förhandsgranskning"
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "Låt en uppladdad video eller din livekamera löpa genom en bakgrundssuddning."
+      ],
+      "Meeting recordings aren’t supported in Safari private mode.": [
+        "Mötesinspelningar stöds inte i Safari privat läge."
+      ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "${ downloadLink } installera appen, klicka sedan på Gå med i ${ MEET_APP_NAME } appen igen."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Be ägaren att direkt bjuda in dig till dokumentet."
+      ],
+      "Please open the document to view it.": [
+        "Öppna dokumentet för att visa det."
+      ],
+      "Please use another browser or download the file.": [
+        "Använd en annan webbläsare eller ladda ner filen."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Vänta tills dina ändringar har synkroniserats med servern."
+      ],
+      "Preview failed to be loaded": [
+        "Förhandsgranskning misslyckades att laddas"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Förhandsgranskning för denna filtyp stöds för närvarande inte i denna webbläsare."
+      ],
+      "Preview for this file type is not supported": [
+        "Förhandsgranskning för denna filtyp stöds inte"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Förhandsgranskning av dokument stöds inte ännu."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Offentlig delning av dokument stöds ännu inte."
+      ],
+      "Ready to send": [
+        "Redo att skicka"
+      ],
+      "Restore": [
+        "Återställ"
+      ],
+      "Sent a file": [
+        "Skickade en fil"
+      ],
+      "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
+        "Dela den här länken för att bjuda in andra. Du hittar den också när som helst under Mötesinformation i menyn Fler alternativ."
+      ],
+      "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
+        "Textningstjänsten använder ljudet från mötet. Textningen är endast synlig för dig och sparas inte."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Antalet nedladdningar inkluderar både faktiska nedladdningar och tillfällen när filer förhandsgranskas."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Den krypterade datan är något större på grund av överbelastningen av krypteringen och signaturerna, som säkerställer säkerheten för dina data."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Denna webbläsare stöder inte förhandsgranskning av PDF-dokument. Ladda ner filen."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Denna fil är för stor för att laddas ner här. Öppna den i ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Denna fil är för stor för att förhandsgranska"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Detta är för stort för att läggas till på whiteboarden. Prova att lägga till mindre åt gången."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar, be värden att avsluta mötet och starta det igen."
+      ],
+      "Unsaved changes": [
+        "Osparade ändringar"
+      ],
+      "Unsupported file": [
+        "Fil stöds inte"
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "Väntar på att värden ska släppa in dig. Värden har meddelats om att du väntar."
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "Väntar på att värden ska starta. Du ansluter när värden startar mötet och släpper in dig."
       ]
     },
     "Label": {
@@ -4140,6 +4418,18 @@
       ],
       "Your password (trusted contact)": [
         "Ditt lösenord (betrodd kontakt)"
+      ],
+      "Beach landscape background": [
+        "Bakgrund med strandlandskap"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Laddar ner ${ attachment.name }"
+      ],
+      "Mountain landscape background": [
+        "Bakgrund med bergslandskap"
+      ],
+      "Uploading ${ file.name }": [
+        "Laddar upp ${ file.name }"
       ]
     },
     "Link": {
@@ -4343,11 +4633,26 @@
       ],
       "Tomorrow · ${ monthDay }": [
         "Imorgon · ${ monthDay }"
+      ],
+      "Repeats every ${ interval } month on the ${ ordinalDay }": [
+        "Upprepas varje ${ interval } månad på den ${ ordinalDay }",
+        "Upprepas varje ${ interval } månader på den ${ ordinalDay }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "Upprepas varje ${ interval } vecka på den ${ weekdayName }",
+        "Upprepas varje ${ interval } veckor på den ${ weekdayName }"
+      ],
+      "Repeats on the ${ ordinalDay } of each month": [
+        "Upprepas den ${ ordinalDay } i varje månad"
       ]
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ weekdayList }": [
         "Upprepas varje ${ weekdayList }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "Upprepas varje ${ interval } vecka på ${ weekdayList }",
+        "Upprepas varje ${ interval } veckor på ${ weekdayList }"
       ]
     },
     "Notification": {
@@ -4371,6 +4676,9 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "Tack! Din feedback har skickats."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Länk kunde inte kopieras. Kopiera den från Mina rum."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4985,6 +5293,24 @@
       ],
       "You’re offline": [
         "Du är offline"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Är du säker på att du vill stänga förhandsgranskningen?"
+      ],
+      "Preview": [
+        "Förhandsgranska"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "För att förhandsgranska detta kalkylblad, ladda ner det."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+      ],
+      "Update required": [
+        "Uppdatering krävs"
+      ],
+      "Your changes are not synced yet": [
+        "Dina ändringar är inte synkroniserade än"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5061,6 +5387,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Tyvärr är vi inte online just nu. Fyll i formuläret nedan för att beskriva ditt problem så undersöker vi det och hör av oss när vi är online igen."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Öppna i ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Öppna i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Öppna i ${ appName } (beta)"
       ]
     }
   }
