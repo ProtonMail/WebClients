@@ -121,8 +121,6 @@ export enum CommonFeatureFlag {
     DesktopDownloadApiEnabled = 'DesktopDownloadApiEnabled',
     DisableElectronMail = 'DisableElectronMail',
     DisablePostSubscriptionB2BOnboarding = 'DisablePostSubscriptionB2BOnboarding',
-    EasySwitchB2CForDriveWeb = 'EasySwitchB2CForDriveWeb',
-    EasySwitchB2CForDriveWebNewUI = 'EasySwitchB2CForDriveWebNewUI',
     EasySwitchB2CForDriveWebSidebarRollout = 'EasySwitchB2CForDriveWebSidebarRollout',
     EventLoopInterval = 'EventLoopInterval',
     ForceReload = 'ForceReload',
@@ -242,8 +240,6 @@ enum DriveFeatureFlag {
     DriveWebRecentlyAccessed = 'DriveWebRecentlyAccessed',
     DriveWebSearchFoundation = 'DriveWebSearchFoundation',
     // Offers
-    DriveFreeMinutesUpload = 'DriveFreeMinutesUpload',
-    DriveFreeMinutesUploadDisabled = 'DriveFreeMinutesUploadDisabled',
     DrivePostSignupOneDollarPromo = 'DrivePostSignupOneDollarPromo',
     // Promos
     DriveWebSharePageUpsell = 'DriveWebSharePageUpsell',

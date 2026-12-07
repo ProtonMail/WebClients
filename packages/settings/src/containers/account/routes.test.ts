@@ -381,22 +381,20 @@ describe('getAccountAppRoutes', () => {
         const getAvailability = (overrides: Overrides) =>
             getAccountAppRoutes(buildDefaultParams(overrides)).routes.easySwitch.available;
 
-        it('is hidden in Drive for a B2B user when the Drive import UI is on', () => {
+        it('is hidden in Drive for a B2B user', () => {
             expect(
                 getAvailability({
                     app: APPS.PROTONDRIVE,
                     entitlements: { ...defaultEntitlements, isB2B: true },
-                    flags: { isDriveEasySwitchNewUIEnabled: true },
                 })
             ).toBe(false);
         });
 
-        it('is shown in Drive for a non B2B user when the Drive import UI is on', () => {
+        it('is shown in Drive for a non B2B user', () => {
             expect(
                 getAvailability({
                     app: APPS.PROTONDRIVE,
                     entitlements: { ...defaultEntitlements, isB2B: false },
-                    flags: { isDriveEasySwitchNewUIEnabled: true },
                 })
             ).toBe(true);
         });
@@ -408,24 +406,13 @@ describe('getAccountAppRoutes', () => {
                 () => buildUser({ Flags: { ...buildUser().Flags, 'no-proton-address': true } }),
             ],
         ])('for %s', (_, getUser) => {
-            it('is shown in Drive when the Drive import UI is on', () => {
+            it('is shown in Drive', () => {
                 expect(
                     getAvailability({
                         app: APPS.PROTONDRIVE,
                         user: getUser(),
-                        flags: { isDriveEasySwitchNewUIEnabled: true },
                     })
                 ).toBe(true);
-            });
-
-            it('is hidden in Drive when the Drive import UI is off', () => {
-                expect(
-                    getAvailability({
-                        app: APPS.PROTONDRIVE,
-                        user: getUser(),
-                        flags: { isDriveEasySwitchNewUIEnabled: false },
-                    })
-                ).toBe(false);
             });
 
             it('is hidden in Mail', () => {
@@ -433,7 +420,6 @@ describe('getAccountAppRoutes', () => {
                     getAvailability({
                         app: APPS.PROTONMAIL,
                         user: getUser(),
-                        flags: { isDriveEasySwitchNewUIEnabled: true },
                     })
                 ).toBe(false);
             });
@@ -444,7 +430,6 @@ describe('getAccountAppRoutes', () => {
                 getAvailability({
                     app: APPS.PROTONMAIL,
                     entitlements: { ...defaultEntitlements, isB2B: true },
-                    flags: { isDriveEasySwitchNewUIEnabled: true },
                 })
             ).toBe(true);
         });

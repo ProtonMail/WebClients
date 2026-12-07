@@ -33,7 +33,6 @@ import clsx from '@proton/utils/clsx';
 import { useActiveShare } from '../../../legacy/hooks/drive/useActiveShare';
 import { useUploadInput } from '../../../legacy/hooks/drive/useUploadInput';
 import { useFileSharingModal } from '../../../modals/SelectLinkToShareModal';
-import { useIsFreeUploadInProgress } from '../../../modules/freeUpload';
 import { useTransferManagerState } from '../../../sections/transferManager/useTransferManagerState';
 import useChecklist from './useChecklist';
 
@@ -44,13 +43,11 @@ type IconComponent = typeof IcCheckmark;
 export default function GiftFloatingButton() {
     const checklist = useChecklist();
     const { viewportWidth } = useActiveBreakpoint();
-    const isFreeUploadInProgress = useIsFreeUploadInProgress();
     const { isVisible: isTransferManagerVisible } = useTransferManagerState();
     const { pathname } = useLocation();
     const hasPhotosTimeline = stripLocalBasenameFromPathname(pathname) === '/photos';
 
     if (
-        isFreeUploadInProgress ||
         // Avoid overlap with TransferManager
         isTransferManagerVisible ||
         // Avoid overlap with photo timeline
@@ -88,6 +85,7 @@ function WelcomeActionsDoneSpotlight({ onSeen }: { onSeen: (dismiss?: boolean) =
             // Product wants to mark it seen on backend automatically.
             onSeen(false);
         }, 1000);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const spotlightContent = (

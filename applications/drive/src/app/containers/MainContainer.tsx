@@ -38,7 +38,6 @@ import { DriveProvider, useActivePing } from '../legacy/store';
 import { useSanitization } from '../legacy/store/_sanitization/useSanitization';
 import { useDriveSharingFlags, useShareActions } from '../legacy/store/_shares';
 import { useVolumesState } from '../legacy/store/_volumes';
-import { useRunningFreeUploadTimer } from '../modules/freeUpload';
 import { useSearchModule } from '../modules/search';
 import { PhotosWithAlbumsContainer } from '../photos/PhotosWithAlbumsContainer';
 import { useBookmarksActions } from '../sections/sharedWith/hooks/useBookmarksActions';
@@ -174,8 +173,6 @@ function InitContainer() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    const freeUploadOverModal = useRunningFreeUploadTimer(defaultShareRoot.createTime);
-
     if (loading) {
         return (
             <>
@@ -232,7 +229,6 @@ function InitContainer() {
                     <Route path="/u/:clientId">{routes}</Route>
                     {routes}
                 </Routes>
-                {freeUploadOverModal}
             </DriveWindow>
         </ActiveShareProvider>
     );

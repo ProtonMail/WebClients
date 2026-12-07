@@ -7,7 +7,6 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import SidebarList from '@proton/components/components/sidebar/SidebarList';
 import { handleSdkError } from '@proton/drive/legacy/errorHandling';
 import { DirectoryTreeRootType, type directoryTreeFactory } from '@proton/drive/modules/directoryTree';
-import { useFlagsDriveEasySwitch } from '@proton/drive/modules/flags';
 import { IcImage } from '@proton/icons/icons/IcImage';
 import { IcInbox } from '@proton/icons/icons/IcInbox';
 import { IcLink } from '@proton/icons/icons/IcLink';
@@ -53,7 +52,6 @@ export const DriveSidebarList = ({ shareId, store }: DriveSidebarListProps) => {
 
     const { isDirectSharingDisabled } = useDriveSharingFlags();
     const showSharedWithMeSection = !isDirectSharingDisabled;
-    const { isEasySwitchNewUIEnabled } = useFlagsDriveEasySwitch();
 
     return (
         <SidebarList style={{ width: sidebarWidth, maxWidth: sidebarWidth }}>
@@ -98,7 +96,7 @@ export const DriveSidebarList = ({ shareId, store }: DriveSidebarListProps) => {
                     .t`Trash`}</span>
             </DriveSidebarListItem>
 
-            {isEasySwitchNewUIEnabled && <EasySwitchSidebarSection collapsed={isCollapsed} />}
+            <EasySwitchSidebarSection collapsed={isCollapsed} />
         </SidebarList>
     );
 };

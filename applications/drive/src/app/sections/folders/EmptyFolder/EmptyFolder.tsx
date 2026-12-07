@@ -4,30 +4,21 @@ import { c } from 'ttag';
 import { useShallow } from 'zustand/react/shallow';
 
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
-import { useFlagsDriveEasySwitch } from '@proton/drive/modules/flags';
 import emptySvg from '@proton/styles/assets/img/illustrations/empty-my-files.svg';
 
 import { DriveEmptyView } from '../../../legacy/components/layout/DriveEmptyView';
-import { useIsFreeUploadInProgress } from '../../../modules/freeUpload';
 import { FolderContextMenu } from '../menus/FolderContextMenu';
 import { useFolderStore } from '../useFolder.store';
 import type { FolderActions, FolderUploadFile, FolderUploadFolder } from '../useFolderActions';
-import { DriveEmptyViewFreeUpload } from './DriveEmptyViewFreeUpload';
 import { EmptyRootFolder } from './EmptyRootFolder';
 
 const getEmptyContent = (
-    isFreeUploadInProgress: boolean,
     folder: ReturnType<typeof useFolderStore.getState>['folder'],
     anchorRef: React.Ref<HTMLDivElement>,
     close: () => void,
-    permissions: ReturnType<typeof useFolderStore.getState>['permissions'],
-    isEasySwitchNewUIEnabled: boolean
+    permissions: ReturnType<typeof useFolderStore.getState>['permissions']
 ) => {
-    if (isFreeUploadInProgress && folder?.isRoot) {
-        return <DriveEmptyViewFreeUpload />;
-    }
-
-    if (folder?.isRoot && isEasySwitchNewUIEnabled) {
+    if (folder?.isRoot) {
         return <EmptyRootFolder ref={anchorRef} onClick={close} dataTestId="my-files-empty-placeholder" />;
     }
 
@@ -96,12 +87,9 @@ export const EmptyFolder = ({
         };
     }, [anchorRef, isOpen, close, setContextMenuPosition]);
 
-    const isFreeUploadInProgress = useIsFreeUploadInProgress();
-    const { isEasySwitchNewUIEnabled } = useFlagsDriveEasySwitch();
-
     return (
         <>
-            {getEmptyContent(isFreeUploadInProgress, folder, anchorRef, close, permissions, isEasySwitchNewUIEnabled)}
+            {getEmptyContent(folder, anchorRef, close, permissions)}
             <FolderContextMenu
                 isOpen={isOpen}
                 open={open}

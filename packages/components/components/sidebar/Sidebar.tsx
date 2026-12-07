@@ -41,14 +41,12 @@ const Storage = ({
     user,
     subscription,
     version,
-    wavyMeter,
 }: {
     appSpace: ReturnType<typeof getAppSpace>;
     app: APP_NAMES;
     user: UserModel;
     subscription: Subscription | undefined;
     version?: ReactNode;
-    wavyMeter?: boolean;
 }) => {
     const spacePercentage = percentage(appSpace.maxSpace, appSpace.usedSpace);
     const spacePercentagePrecision = Math.ceil(spacePercentage * 10000) / 10000;
@@ -68,10 +66,7 @@ const Storage = ({
     const storageText = (
         <>
             <span
-                className={clsx([
-                    'used-space text-bold',
-                    `color-${wavyMeter ? 'primary' : getMeterColor(spacePercentagePrecision)}`,
-                ])}
+                className={clsx(['used-space text-bold', `color-${getMeterColor(spacePercentagePrecision)}`])}
                 style={{ '--signal-success': 'initial' }}
                 // Used by Drive E2E tests
                 data-testid="app-used-space"
@@ -87,7 +82,6 @@ const Storage = ({
             <SidebarStorageMeter
                 label={`${c('Storage').t`Your current storage:`} ${humanUsedSpace} / ${humanMaxSpace}`}
                 value={spacePercentagePrecision}
-                wavy={wavyMeter}
             />
             <div className="flex flex-nowrap justify-space-between py-2">
                 <span>
@@ -145,7 +139,6 @@ interface Props extends ComponentPropsWithoutRef<'aside'> {
     collapsed?: boolean;
     wide?: boolean;
     navigationRef?: Ref<HTMLDivElement>;
-    wavyMeter?: boolean;
     /** Used exlusively on Mail for Desktop App. Indicates whether draggable areas should be disabled if composers are in focus.  */
     hasComposerInFocus?: boolean;
 }
@@ -168,7 +161,6 @@ const Sidebar = ({
     wide = false,
     className,
     navigationRef,
-    wavyMeter = false,
     hasComposerInFocus = false,
     ...rest
 }: Props) => {
@@ -286,7 +278,6 @@ const Sidebar = ({
                             user={user}
                             subscription={subscription}
                             version={version}
-                            wavyMeter={wavyMeter}
                         />
                         {postFooter}
                     </div>
