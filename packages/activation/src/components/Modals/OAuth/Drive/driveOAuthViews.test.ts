@@ -11,6 +11,10 @@ describe('driveOAuthViewsOverride', () => {
         );
     });
 
+    it('declares that it renders the OAuth error', () => {
+        expect(driveOAuthViewsOverride.handlesOAuthError).toBe(true);
+    });
+
     it('keeps Instructions, LoadingImporter, Prepare and Success on the same component so the dialog stays open across those steps', () => {
         const { Instructions, LoadingImporter, Prepare, Success } = driveOAuthViewsOverride.views;
 

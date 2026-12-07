@@ -1,5 +1,3 @@
-import { renderToStaticMarkup } from 'react-dom/server';
-
 import { vi } from 'vitest';
 
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
@@ -19,12 +17,7 @@ vi.mock('../hooks/useOAuthPopup.helpers', () => ({
     getProviderNumber: vi.fn(() => 42),
 }));
 
-const mockCreateNotification = vi.fn();
-vi.mock('@proton/app-context/useNotifications', () => ({
-    useNotifications: () => ({
-        createNotification: mockCreateNotification,
-    }),
-}));
+const mockOnError = vi.fn();
 
 const mockCallback = vi.fn();
 
@@ -33,7 +26,9 @@ const setupWindowOpen = (override: Partial<Window> = {}) => {
         document: {
             URL: '',
         },
-        close: vi.fn(),
+        close: vi.fn(() => {
+            mockWindow.closed = true;
+        }),
         focus: vi.fn(),
         closed: false,
         ...override,
@@ -46,7 +41,6 @@ const setupWindowOpen = (override: Partial<Window> = {}) => {
 describe('openOAuthPopup', () => {
     const redirectUri = 'https://account.proton.me/oauth/callback';
     const authorizationUrl = `https://account.proton,me${GOOGLE_OAUTH_PATH}?proton_feature=byoe&redirect_uri=${encodeURIComponent(redirectUri)}`;
-    const errorMessage = 'Something went wrong';
 
     beforeEach(() => {
         vi.useFakeTimers();
@@ -64,7 +58,7 @@ describe('openOAuthPopup', () => {
             provider: OAUTH_PROVIDER.GOOGLE,
             authorizationUrl,
             redirectUri,
-            errorMessage,
+            onError: mockOnError,
             callback: mockCallback,
         });
 
@@ -88,7 +82,7 @@ describe('openOAuthPopup', () => {
             provider: OAUTH_PROVIDER.GOOGLE,
             authorizationUrl,
             redirectUri,
-            errorMessage,
+            onError: mockOnError,
             callback: mockCallback,
         });
 
@@ -102,7 +96,7 @@ describe('openOAuthPopup', () => {
         });
     });
 
-    it('it should show an error notification when getting an error from oAuth flow', async () => {
+    it('it should call onError when getting an error from oAuth flow', async () => {
         setupWindowOpen({
             document: {
                 URL: `${redirectUri}?error=access_denied&state=mock-uid`,
@@ -113,22 +107,19 @@ describe('openOAuthPopup', () => {
             provider: OAUTH_PROVIDER.GOOGLE,
             authorizationUrl,
             redirectUri,
-            errorMessage,
+            onError: mockOnError,
             callback: mockCallback,
         });
 
         vi.advanceTimersByTime(200);
 
-        // Notification content contains a React element, so we need to check the text manually
-        const notificationCall = mockCreateNotification.mock.calls[0][0];
-        expect(notificationCall.type).toBe('error');
-        const renderedHtml = renderToStaticMarkup(notificationCall.text);
-        expect(renderedHtml).toContain(errorMessage);
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith('cancelled');
 
         expect(mockCallback).not.toHaveBeenCalled();
     });
 
-    it('should show an error notification when state uid is different', async () => {
+    it('should call onError when state uid is different', async () => {
         setupWindowOpen({
             document: {
                 URL: `${redirectUri}?code=123&state=invalid-state`,
@@ -139,17 +130,14 @@ describe('openOAuthPopup', () => {
             provider: OAUTH_PROVIDER.GOOGLE,
             authorizationUrl,
             redirectUri,
-            errorMessage,
+            onError: mockOnError,
             callback: mockCallback,
         });
 
         vi.advanceTimersByTime(200);
 
-        // Notification content contains a React element, so we need to check the text manually
-        const notificationCall = mockCreateNotification.mock.calls[0][0];
-        expect(notificationCall.type).toBe('error');
-        const renderedHtml = renderToStaticMarkup(notificationCall.text);
-        expect(renderedHtml).toContain(errorMessage);
+        expect(mockOnError).toHaveBeenCalledTimes(1);
+        expect(mockOnError).toHaveBeenCalledWith('state-mismatch');
 
         expect(mockCallback).not.toHaveBeenCalled();
     });
@@ -161,7 +149,7 @@ describe('openOAuthPopup', () => {
             provider: OAUTH_PROVIDER.GOOGLE,
             authorizationUrl,
             redirectUri,
-            errorMessage,
+            onError: mockOnError,
             callback: mockCallback,
         });
 

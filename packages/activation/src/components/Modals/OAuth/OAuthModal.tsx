@@ -5,6 +5,7 @@ import { displayConfirmLeaveModal, resetOauthDraft } from '../../../logic/draft/
 import {
     selectOauthDraftProvider,
     selectOauthDraftStepConfirmModalDisplay,
+    selectOauthImportStateProducts,
     selectOauthImportStateStep,
 } from '../../../logic/draft/oauthDraft/oauthDraft.selector';
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../logic/store';
@@ -21,9 +22,12 @@ const OAuthModal = ({ oauthViews }: Props) => {
 
     const step = useEasySwitchSelector(selectOauthImportStateStep);
     const provider = useEasySwitchSelector(selectOauthDraftProvider);
+    const products = useEasySwitchSelector(selectOauthImportStateProducts);
     const confirmLeave = useEasySwitchSelector(selectOauthDraftStepConfirmModalDisplay);
 
-    const { triggerOAuth, initialLoading } = useOAuthModal();
+    // Only views that are on screen can show the OAuth error flag
+    const handlesOAuthError = !!oauthViews?.handlesOAuthError && oauthViews.matches({ provider, products });
+    const { triggerOAuth, initialLoading } = useOAuthModal({ handlesOAuthError });
     const { LoadingImporter, Instructions, Prepare, LoadingImporting, Success, ConfirmLeave } =
         useOAuthModalViews(oauthViews);
 

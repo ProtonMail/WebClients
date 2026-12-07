@@ -1,6 +1,3 @@
-import { c } from 'ttag';
-
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { generateProtonWebUID } from '@proton/shared/lib/helpers/uid';
 
 import { getProviderNumber } from '../hooks/useOAuthPopup.helpers';
@@ -12,47 +9,21 @@ const WINDOW_HEIGHT = 600;
 
 const POLLING_INTERVAL = 100;
 
-const CreateAuthCancelledError = (errorMessage: string) => {
-    const { createNotification } = useNotifications();
-
-    createNotification({
-        text: (
-            <div className="text-center">
-                {c('Error').t`Authentication canceled.`}
-                <br />
-                {errorMessage}
-            </div>
-        ),
-        type: 'error',
-    });
-};
-const CreateAuthError = (errorMessage: string) => {
-    const { createNotification } = useNotifications();
-
-    createNotification({
-        text: (
-            <div className="text-center">
-                {c('Error').t`Authentication error.`}
-                <br />
-                {errorMessage}
-            </div>
-        ),
-        type: 'error',
-    });
-};
+export type OAuthPopupErrorReason = 'cancelled' | 'state-mismatch';
 
 export const openOAuthPopup = async ({
     provider,
     authorizationUrl,
     redirectUri,
-    errorMessage,
     callback,
+    onError,
 }: {
     provider: ImportProvider | OAUTH_PROVIDER;
     authorizationUrl: string;
     redirectUri: string;
-    errorMessage: string;
     callback: (oauthProps: any) => void | Promise<void>;
+    /** Called when Google redirects back with an error or a mismatching state */
+    onError: (reason: OAuthPopupErrorReason) => void;
 }) => {
     let interval: number;
 
@@ -93,14 +64,14 @@ export const openOAuthPopup = async ({
                     const error = params.get('error');
 
                     if (error) {
-                        return CreateAuthCancelledError(errorMessage);
+                        return onError('cancelled');
                     }
 
                     const state = params.get('state');
 
                     // State passthrough mismatch error
                     if (state !== uid) {
-                        return CreateAuthError(errorMessage);
+                        return onError('state-mismatch');
                     }
 
                     const Code = params.get('code');

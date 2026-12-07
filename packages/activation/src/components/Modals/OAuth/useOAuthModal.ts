@@ -2,8 +2,10 @@ import { c } from 'ttag';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { useCalendars } from '@proton/calendar/calendars/hooks';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import useAvailableAddresses from '../../../hooks/useAvailableAddresses';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
@@ -11,7 +13,8 @@ import { getEasySwitchFeaturesFromProducts } from '../../../hooks/useOAuthPopup.
 import type { OAuthProps } from '../../../interface';
 import { EASY_SWITCH_SOURCES, ImportProvider } from '../../../interface';
 import { createImporterThunk } from '../../../logic/draft/oauthDraft/createImporter.action';
-import { changeOAuthStep } from '../../../logic/draft/oauthDraft/oauthDraft.actions';
+import { MISSING_ADDRESS_ERROR_MESSAGE } from '../../../logic/draft/oauthDraft/importAddress.helpers';
+import { changeOAuthStep, setOAuthError } from '../../../logic/draft/oauthDraft/oauthDraft.actions';
 import {
     selectOauthDraftProvider,
     selectOauthDraftSource,
@@ -21,7 +24,13 @@ import {
 import { useEasySwitchDispatch, useEasySwitchSelector } from '../../../logic/store';
 import { trackAccountImportEasySwitchError } from '../../../telemetry/accountImportFlow';
 
-const useOAuthModal = () => {
+interface Props {
+    /** The active views show their own error step (see `OAuthModalViewsOverride.handlesOAuthError`) */
+    handlesOAuthError?: boolean;
+}
+
+const useOAuthModal = ({ handlesOAuthError = false }: Props = {}) => {
+    const { createNotification } = useNotifications();
     const [user] = useUser();
     const { availableAddresses } = useAvailableAddresses();
 
@@ -55,14 +64,43 @@ const useOAuthModal = () => {
             provider,
             scope: finalScopes || '',
             features,
+            // Views with their own error step replace the default notification. Cancelling is not an
+            // error: the user stays on the instructions and can try again.
+            onError: handlesOAuthError
+                ? (reason) => {
+                      if (reason === 'state-mismatch') {
+                          dispatch(setOAuthError(true));
+                      }
+                  }
+                : undefined,
             callback: async (oAuthProps: OAuthProps) => {
-                const source = storeSource ?? EASY_SWITCH_SOURCES.UNKNOWN;
-                dispatch(changeOAuthStep('loading-importer'));
-                const result = await dispatch(
-                    createImporterThunk({ oAuthProps, source, user, availableAddresses: availableAddresses ?? [] })
-                );
-                if (createImporterThunk.rejected.match(result)) {
-                    trackAccountImportEasySwitchError({ provider, products, errorStep: 'importer_creation' });
+                try {
+                    const source = storeSource ?? EASY_SWITCH_SOURCES.UNKNOWN;
+                    dispatch(changeOAuthStep('loading-importer'));
+                    const result = await dispatch(
+                        createImporterThunk({
+                            oAuthProps,
+                            source,
+                            user,
+                            availableAddresses: availableAddresses ?? [],
+                            handlesOAuthError,
+                        })
+                    );
+                    if (createImporterThunk.rejected.match(result)) {
+                        trackAccountImportEasySwitchError({ provider, products, errorStep: 'importer_creation' });
+                        if (!handlesOAuthError && result.error.message === MISSING_ADDRESS_ERROR_MESSAGE) {
+                            createNotification({
+                                text: c('Error')
+                                    .t`You need a ${BRAND_NAME} address to import your mail, calendars and contacts.`,
+                                type: 'error',
+                            });
+                        }
+                    }
+                } catch {
+                    // A popup finished after the draft was reset throws above; setOAuthError is a no-op then
+                    if (handlesOAuthError) {
+                        dispatch(setOAuthError(true));
+                    }
                 }
             },
         });

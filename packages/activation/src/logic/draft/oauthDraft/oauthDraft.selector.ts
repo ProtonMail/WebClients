@@ -17,6 +17,10 @@ export const selectOauthImportStateHasReadInstructions = createSelector(
     selectOauthImportState,
     (draft) => draft?.hasReadInstructions
 );
+export const selectOauthImportStateHasOAuthError = createSelector(
+    selectOauthImportState,
+    (draft) => draft?.hasOAuthError
+);
 export const selectOauthImportStateProducts = createSelector(selectOauthImportState, (draft) => draft?.products);
 export const selectOauthImportStateImporterData = createSelector(
     selectOauthImportState,
