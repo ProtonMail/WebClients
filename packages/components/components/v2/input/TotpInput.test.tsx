@@ -256,6 +256,19 @@ describe('TotpInput component', () => {
             expectValues('ab  ', inputNodes);
             expect(inputNodes[2]).toHaveFocus();
         });
+
+        it('should ignore a compositionend event without data, like autofill extensions send', () => {
+            const onError = vi.fn();
+            window.addEventListener('error', onError);
+            const { container } = render(<Test />);
+            const inputNodes = container.querySelectorAll('input');
+
+            fireEvent(inputNodes[1], new Event('compositionend', { bubbles: true }));
+
+            window.removeEventListener('error', onError);
+            expect(onError).not.toHaveBeenCalled();
+            expectValues('1   ', inputNodes);
+        });
     });
 
     it('should move focus when pasting', () => {

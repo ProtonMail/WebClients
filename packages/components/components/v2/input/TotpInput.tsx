@@ -272,7 +272,8 @@ const TotpInput: ForwardRefRenderFunction<HTMLInputElement, TotpInputProps> = (
                                 if (disableChange) {
                                     return;
                                 }
-                                handleMultipleValues(event.data, i);
+                                // Autofill extensions dispatch plain compositionend events without data
+                                handleMultipleValues(event.data ?? '', i);
                             }}
                             onChange={(event) => {
                                 if (disableChange || getIsPendingComposition(event, type)) {
