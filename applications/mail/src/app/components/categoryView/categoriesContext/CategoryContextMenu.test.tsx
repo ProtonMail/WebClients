@@ -8,14 +8,31 @@ import { layoutInitialState } from '../../../store/layout/layoutSlice';
 import { mockActiveCategoriesData } from '../testUtils/helpers';
 import { CategoryContextMenu } from './CategoryContextMenu';
 
+const mockUseCategoriesView = vi.fn();
 vi.mock('../useCategoriesView', () => ({
-    useCategoriesView: vi.fn(() => ({
-        shouldShowTabs: true,
-        activeCategoriesTabs: mockActiveCategoriesData,
-    })),
+    useCategoriesView: () => mockUseCategoriesView(),
 }));
 
+const setCanMove = (canMoveToCategories: boolean) =>
+    mockUseCategoriesView.mockReturnValue({
+        canMoveToCategories,
+        activeCategoriesTabs: mockActiveCategoriesData,
+    });
+
 describe('CategoryContextMenu', () => {
+    beforeEach(() => setCanMove(true));
+
+    it('should not offer the categories when categories cannot be moved to', async () => {
+        setCanMove(false);
+        await mailTestRender(<CategoryContextMenu onCategoryMove={vi.fn()} />, {
+            preloadedState: {
+                layout: { ...layoutInitialState, selectAll: false },
+                elements: newElementsState({ params: { categoryIDs: [MAILBOX_LABEL_IDS.CATEGORY_DEFAULT] } }),
+            },
+        });
+        expect(screen.queryByText('Move to category...')).not.toBeInTheDocument();
+    });
+
     it('should offer the categories when a normal selection is checked', async () => {
         await mailTestRender(<CategoryContextMenu onCategoryMove={vi.fn()} />, {
             preloadedState: {
