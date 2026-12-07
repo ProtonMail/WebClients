@@ -312,6 +312,16 @@ describe('hasOrgMailboxMigration', () => {
     });
 });
 
+describe('hasB2BOnboarding', () => {
+    it.each([PLANS.MAIL_PRO, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)('returns true for %s', (plan) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasB2BOnboarding).toBe(true);
+    });
+
+    it.each([PLANS.MAIL, PLANS.PASS_BUSINESS, PLANS.VPN_BUSINESS] as const)('returns false for %s', (plan) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasB2BOnboarding).toBe(false);
+    });
+});
+
 describe('isDriveB2B', () => {
     it.each([PLANS.DRIVE_BUSINESS, PLANS.BUNDLE_PRO_2024] as const)('returns true for %s', (plan) => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).isDriveB2B).toBe(true);

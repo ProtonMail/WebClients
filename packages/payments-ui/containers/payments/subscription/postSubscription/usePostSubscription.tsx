@@ -2,6 +2,7 @@ import { Suspense, lazy, useRef } from 'react';
 
 import { c } from 'ttag';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
@@ -13,7 +14,7 @@ import type { PlanIDs } from '@proton/payments/core/interface';
 import { getAppFromPathnameSafe } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, type APP_NAMES, MAIL_UPSELL_PATHS, SHARED_UPSELL_PATHS } from '@proton/shared/lib/constants';
 import { canShowB2BOnboardingButton } from '@proton/shared/lib/onboarding/helpers';
-import { getIsB2BAudienceFromPlan, getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
+import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 import { isAdmin } from '@proton/shared/lib/user/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -97,10 +98,12 @@ const getPostSubscriptionFlowName = (
 export const usePostSubscription = () => {
     const [user] = useUser();
     const [subscription] = useSubscription();
+    const [entitlements] = useEntitlementChecksForOrgAndUser();
     /** Allow to ensure user was free before subscribing */
     const userIsFreeRef = useRef<boolean>(user.isFree);
     const isPostSubscriptionFlowEnabled = useFlag('InboxWebPostSubscriptionFlow');
-    const isB2BPostSubscriptionFlowEnabled = useFlag('B2BOnboarding');
+    const b2bOnboardingDisabled = useFlag('B2BOnboardingDisabled');
+    const isB2BPostSubscriptionFlowEnabled = !b2bOnboardingDisabled && entitlements.hasB2BOnboarding;
     const b2bPostSubscriptionFlowKillSwitch = useFlag('DisablePostSubscriptionB2BOnboarding');
     const { APP_NAME } = useConfig();
 
@@ -145,10 +148,10 @@ export const usePostSubscription = () => {
             // - The user is a b2b admin
             const canShowB2BPostSubscription = canShowB2BOnboardingButton(subscription);
             if (!b2bPostSubscriptionFlowKillSwitch && isB2BPostSubscriptionFlowEnabled && canShowB2BPostSubscription) {
-                const planName = getPlanNameFromIDs(planIDs);
-                const isB2BAdmin = isAdmin(user) && getIsB2BAudienceFromPlan(planName);
+                // The plan the user is buying, not the one they already have
+                const isB2BOnboardingAdmin = isAdmin(user) && entitlements.withSelection(planIDs).hasB2BOnboarding;
 
-                if (isB2BAdmin) {
+                if (isB2BOnboardingAdmin) {
                     return (
                         <Suspense
                             fallback={

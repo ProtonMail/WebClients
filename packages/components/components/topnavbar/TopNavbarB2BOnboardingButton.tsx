@@ -3,6 +3,7 @@ import { Suspense, lazy, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
@@ -40,10 +41,12 @@ const B2BOnboardingModal = lazy(
 
 const TopNavbarB2BOnboardingButton = () => {
     const [subscription] = useSubscription();
+    const [entitlements] = useEntitlementChecksForOrgAndUser();
     const { APP_NAME } = useConfig();
     const api = useApi();
     const showB2BButtonFeatureFlag = useFeature(FeatureCode.ShowB2BOnboardingButton);
-    const b2bOnboardingEnabled = useFlag('B2BOnboarding');
+    const b2bOnboardingDisabled = useFlag('B2BOnboardingDisabled');
+    const b2bOnboardingEnabled = !b2bOnboardingDisabled && entitlements.hasB2BOnboarding;
 
     const [onboardingModal, setOnboardingModal, renderOnboardingModal] = useModalState();
     const { viewportWidth } = useActiveBreakpoint();

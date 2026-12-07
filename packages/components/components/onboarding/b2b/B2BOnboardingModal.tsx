@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { useApi } from '@proton/app-context/useApi';
@@ -44,7 +45,9 @@ const B2BOnboardingModal = (props: Props) => {
     const [forceModalSize, setForceModalSize] = useState(false);
     const { welcomeFlags, setDone: setWelcomeFlagsDone } = useWelcomeFlags();
     const { hasAtLeastOneB2BTrial } = useTrialInfo();
-    const b2bOnboardingEnabled = useFlag('B2BOnboarding');
+    const b2bOnboardingDisabled = useFlag('B2BOnboardingDisabled');
+    const [entitlements] = useEntitlementChecksForOrgAndUser();
+    const b2bOnboardingEnabled = !b2bOnboardingDisabled && entitlements.hasB2BOnboarding;
 
     const handleClose = () => {
         props?.onClose?.();
