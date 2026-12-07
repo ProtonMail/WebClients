@@ -18,7 +18,6 @@ import { FreeUploadStep, FreeUploadStepButtons } from './steps/FreeUploadStep';
 import { MobileAppStep, MobileAppStepButtons } from './steps/MobileAppStep';
 import { PendingInvitationStep, PendingInvitationStepButtons } from './steps/PendingInvitationStep';
 import { ThemeStep, ThemeStepButtons } from './steps/ThemeStep';
-import { UploadStep, UploadStepButtons } from './steps/UploadStep';
 import { WelcomeStep, WelcomeStepButtons } from './steps/WelcomeStep';
 
 export const useDriveOnboardingModalState = ({
@@ -45,7 +44,6 @@ export const useDriveOnboardingModalState = ({
     const showPendingInvitationsStep = !showB2BInviteStep && hasPendingExternalInvitations;
 
     const { eligibleForFreeUpload, initializeTimer } = useInitializeFreeUploadTimer();
-    const showUploadStep = !eligibleForFreeUpload && !isMobile();
 
     useEffect(() => {
         if (open) {
@@ -67,7 +65,6 @@ export const useDriveOnboardingModalState = ({
         [MobileAppStep, MobileAppStepButtons],
         showB2BInviteStep && [B2BInviteStep, B2BInviteStepButtons],
         showPendingInvitationsStep && [PendingInvitationStep, PendingInvitationStepButtons],
-        showUploadStep && [UploadStep, UploadStepButtons],
         eligibleForFreeUpload && [FreeUploadStep, FreeUploadStepButtons],
     ].filter(isTruthy) as [() => ReactNode, () => ReactNode, any][];
 
