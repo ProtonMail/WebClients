@@ -7,7 +7,6 @@ import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import OnboardingModal from '@proton/components/containers/onboarding/OnboardingModal';
 import type { OnboardingStepComponent } from '@proton/components/containers/onboarding/interface';
 import useEventManager from '@proton/components/hooks/useEventManager';
-import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 import isTruthy from '@proton/utils/isTruthy';
 
@@ -126,7 +125,6 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
     const { call } = useEventManager();
     const { endReplay, welcomeFlags } = useWelcomeFlags();
     const variant = useVariant('OnboardingStepsExperiment');
-    const isSurveyEnabled = useFlag('PostSignupSurvey');
     const survey = usePostSignupSurvey();
     const { flagsReady, flagsError } = useFlagsStatus();
     // The variant is only final once the flags are loaded, or failed to load (the user then stays on the control layout)
@@ -188,7 +186,6 @@ const MailB2COnboardingModal = (props: MailOnboardingProps) => {
 
             const surveyPlan = getSurveyOnboardingPlan({
                 isRegularB2C,
-                isSurveyEnabled,
                 isInStepsExperiment: !!removedStep,
                 variant: survey.variant,
             });

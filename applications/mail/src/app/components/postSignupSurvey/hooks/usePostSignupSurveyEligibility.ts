@@ -1,7 +1,6 @@
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useWelcomeFlags } from '@proton/account/welcomeFlags';
 import { getIsB2BAudienceFromPlan } from '@proton/shared/lib/payments/plan/helpers';
-import { useFlag } from '@proton/unleash/useFlag';
 import { useVariant } from '@proton/unleash/useVariant';
 
 import { getSurveyVariant } from '../survey/getSurveyVariant';
@@ -13,12 +12,11 @@ import { getSurveyVariant } from '../survey/getSurveyVariant';
 export const usePostSignupSurveyEligibility = () => {
     const { welcomeFlags } = useWelcomeFlags();
     const [organization, loadingOrganization] = useOrganization();
-    // Kill switch of the feature, the experiment variant decides who is in the survey group
-    const isEnabled = useFlag('PostSignupSurvey');
+    // The experiment is also the kill switch: when it is off, the variant is `disabled` and nobody is in the survey
     const variant = useVariant('PostSignupSurveyExperiment');
 
     // Replays of the onboarding never show it, only first-time users do
-    if (!isEnabled || welcomeFlags.isReplay) {
+    if (welcomeFlags.isReplay) {
         return false;
     }
 
