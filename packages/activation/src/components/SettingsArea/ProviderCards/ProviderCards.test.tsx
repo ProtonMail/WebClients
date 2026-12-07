@@ -313,7 +313,7 @@ describe('Provider cards process testing', () => {
             http.get('/calendar/v1', () => {
                 return HttpResponse.json({}, { headers });
             }),
-            http.get('/settings/calendar', () => {
+            http.get('/calendar/v1/user-settings', () => {
                 return HttpResponse.json({}, { headers });
             }),
             http.post('/importer/v1/importers', () => {
