@@ -51,7 +51,7 @@ describe('useSessionTelemetry', () => {
     })
   })
 
-  test.each(['encryptionFailed', 'clientRejected'] as const)('a %s stop is an error', (condition) => {
+  test.each(['internalError', 'encryptionFailed', 'clientRejected'] as const)('a %s stop is an error', (condition) => {
     const { fake } = renderTelemetry()
 
     act(() => fake.setSnapshot({ status: { name: 'stopped', condition, retryable: false } }))
