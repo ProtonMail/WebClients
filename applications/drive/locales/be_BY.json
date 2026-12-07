@@ -1611,6 +1611,9 @@
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
         "Арганізацыі з дадатковым кампанентам «Пастаўшчык кіраваных паслуг» могуць стварыць і кіраваць дапаможнымі арганізацыямі."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alert": {
@@ -8482,6 +8485,21 @@
       ],
       "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
         "Месца ў вашым сховішчы амаль скончылася. Імпарт быў прыпынены, каб пакінуць месца для вашых новых лістоў. Вы можаце прымусова працягнуць імпарт і запоўніць астатнюю дыскавую прастору або палепшыць тарыфны план і атрымаць больш месца ў сховішчы."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Імпартаванне вашых даных з ${ fromEmail }."
+      ],
+      "Resume or cancel your import": [
+        "Узнавіць або скасаваць ваш імпарт"
+      ],
+      "Storage almost full": [
+        "Сховішча амаль запоўнена"
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
+      ],
+      "Unknown app": [
+        "Невядомая праграма"
       ]
     },
     "info": {
@@ -16756,6 +16774,12 @@
       ],
       "Limited Skills, Projects, and scheduled tasks": [
         "Абмежаваныя навыкі, праект і запланаваныя задачы"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ]
     },
     "lumo_2026: Info": {

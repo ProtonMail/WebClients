@@ -1367,6 +1367,15 @@
       ],
       "Switch to ${ planName }": [
         "Zmień na ${ planName }"
+      ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ]
     },
     "Actions": {
@@ -4783,6 +4792,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "App": [
+        "Aplikacja"
       ]
     },
     "Heading": {
@@ -7692,6 +7704,12 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ]
     },
     "info": {
@@ -8614,6 +8632,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Wbudowany moduł uwierzytelniania dwustopniowego (2FA)"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "Label for contact group color": {
@@ -9851,6 +9872,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
+      ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
       ]
     },
     "new_plans: feature highlight": {
@@ -10842,6 +10866,9 @@
       ],
       "Get ${ BRAND_NAME } Duo": [
         "Wybierz plan ${ BRAND_NAME } Duo"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
       ]
     },
     "Offer fearue": {
@@ -11115,6 +11142,9 @@
       ],
       "to keep using all of the features after your trial ends.": [
         "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -14601,6 +14631,9 @@
       ],
       "Subscribe to ${ planTitle }": [
         "Subskrybuj ${ planTitle }"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -15689,6 +15722,11 @@
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
         "Zmiana adresu rozliczeniowego może wpłynąć na wysokość podatków naliczanych na przyszłych fakturach."
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     }
   }
