@@ -1589,7 +1589,7 @@
         "Confiar"
       ],
       "Trust key": [
-        "Clave de confianza"
+        "Confiar en la clave"
       ],
       "Trust public key": [
         "Confiar en la clave pública"
@@ -1835,6 +1835,12 @@
       ],
       "review your active sessions": [
         "Revise sus sesiones activas"
+      ],
+      "Go to my mailing lists": [
+        "Ir a mis listas de correo"
+      ],
+      "Let's go": [
+        "Vamos allá"
       ]
     },
     "action": {
@@ -6646,6 +6652,9 @@
       ],
       "Time": [
         "Hora"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ayúdanos a dar forma a ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10252,6 +10261,33 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Cargando ${ announced.name } en ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } preguntas rápidas sobre qué te ha traído hasta aquí. Tus respuestas marcan lo que desarrollaremos a continuación."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Consultó el soporte de ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Oye, ${ LUMO_SHORT_APP_NAME }, mira qué es lo que más me llega a la bandeja de entrada y qué carpetas y filtros tengo ya, y sugiéreme cómo mantenerlo todo ordenado: qué cambiar en los que tengo y qué merece la pena añadir. Explícame primero el plan y no muevas nada hasta que te diga que sí."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Oye, ${ LUMO_SHORT_APP_NAME }, me voy a ausentar y quiero configurar una respuesta automática de ausencia. Pregúntame las fechas y qué debe decir, y enséñame el mensaje antes de activarla."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Oye, ${ LUMO_SHORT_APP_NAME }, busca mis correos de los últimos 7 días e indícame cuáles necesitan de verdad una respuesta mía. Dame una línea con lo que pide cada uno y omite lo que pueda ignorar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Oye, ${ LUMO_SHORT_APP_NAME }, explícame en qué puedes ayudarme con mi buzón. ¿Qué tipo de cosas puedo pedirte que hagas y en qué no puedes ayudarme?"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando tus datos desde ${ fromEmail }."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pregunta ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Encuesta rápida"
       ]
     },
     "info": {
@@ -12135,6 +12171,14 @@
       ],
       "More usage": [
         "Uso mayor"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acceso a la API, con ${ credits } crédito al mes",
+        "Acceso a la API, con ${ credits } créditos al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acceso a la API, con ${ credits } crédito al mes por usuario",
+        "Acceso a la API, con ${ credits } créditos al mes por usuario"
       ]
     },
     "lumo_2026: Info": {
@@ -13016,6 +13060,9 @@
       "${ n } device": [
         "${ n } dispositivo",
         "${ n } dispositivos"
+      ],
+      "Unlimited items": [
+        "Elementos ilimitados"
       ]
     },
     "new_plans: feature highlight": {
@@ -13792,6 +13839,81 @@
       ],
       "Tell us in a few words": [
         "Díganos en pocas palabras"
+      ],
+      "A friend, family member or colleague": [
+        "Un amigo, familiar o compañero de trabajo"
+      ],
+      "A review or article": [
+        "Una reseña o un artículo"
+      ],
+      "A search engine or app store": [
+        "Un buscador o una tienda de aplicaciones"
+      ],
+      "AI tools": [
+        "Herramientas de IA"
+      ],
+      "An online ad": [
+        "Un anuncio en internet"
+      ],
+      "Choose all that apply": [
+        "Elige todas las opciones que correspondan"
+      ],
+      "Choose one": [
+        "Elige una opción"
+      ],
+      "Choose up to three": [
+        "Elige hasta tres"
+      ],
+      "For work or my business": [
+        "Para el trabajo o mi negocio"
+      ],
+      "Haven't decided yet": [
+        "Todavía no lo he decidido"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "¿Cómo has oído hablar de ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "¿Cómo piensas usar ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Uso otras aplicaciones de ${ BRAND_NAME } o quiero tenerlas todas en un mismo sitio"
+      ],
+      "Just exploring for now": [
+        "Solo estoy echando un vistazo"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantener mi correo actual y usar ${ BRAND_NAME } para los correos que necesitan más privacidad"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantener mi correo actual y usar ${ BRAND_NAME } para cuentas en línea y boletines"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Hacer de ${ BRAND_NAME } mi correo principal"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Redes sociales o un foro, p. ej. Instagram o Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Cambiar de mi correo actual a este poco a poco"
+      ],
+      "This is my first email": [
+        "Este es mi primer correo electrónico"
+      ],
+      "Use it for private or sensitive mail": [
+        "Usarlo para correos privados o sensibles"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Lo uso sobre todo para registros y cuentas"
+      ],
+      "Which email did you use before?": [
+        "¿Qué correo electrónico usabas antes?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "¿Por qué te has unido a ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un pódcast o un creador"
       ]
     },
     "Onboarding Proton": {
@@ -15867,6 +15989,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Has comprado tu plan usando una app de iOS. Para realizar cambios a tu plan o actualizar tus datos de pago necesitarás conectarte a la App Store de Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "En App Store de Apple: inicia sesión en tu cuenta de App Store y, después, selecciona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "En Google Play: inicia sesión en tu cuenta de Play Store y, después, pulsa ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestiona tus suscripciones en Google Play y en la App Store de Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Has comprado tus planes desde las aplicaciones de Android e iOS. Para cambiar tus planes o actualizar tus datos de pago, tendrás que ir a la tienda que has usado para cada plan."
       ]
     },
     "subscription downgrading info": {

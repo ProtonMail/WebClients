@@ -1589,7 +1589,7 @@
         "Confiar"
       ],
       "Trust key": [
-        "Clave de confianza"
+        "Confiar clave"
       ],
       "Trust public key": [
         "Confiar clave pública"
@@ -1832,6 +1832,15 @@
       ],
       "Yes, it was me": [
         "Sí, fui yo."
+      ],
+      "Go to my mailing lists": [
+        "Ir a mis listas de correo"
+      ],
+      "Let's go": [
+        "Continuar"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Abrir en ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "action": {
@@ -6647,6 +6656,9 @@
       ],
       "Time": [
         "Hora"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ayude a moldear ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10237,6 +10249,52 @@
       ],
       "Encrypted": [
         "Cifrado"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } preguntas rápidas sobre qué le trajo aquí. Sus respuestas guiarán lo que construiremos después."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Según su consulta, un asistente de IA podría pedirle más información o proporcionarle una solución antes de transferirle a un asesor humano. ${ learnMoreLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Comprobé el soporte de ${ BRAND_NAME }"
+      ],
+      "Couldn't save": [
+        "No se pudo guardar"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Cifrando y guardando ${ count } archivo en ${ DRIVE_SHORT_APP_NAME }. Continuará incluso si abandona este correo electrónico.",
+        "Cifrando y guardando ${ count } archivos en ${ DRIVE_SHORT_APP_NAME }. Continuarán incluso si abandona este correo electrónico."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Cifrando y guardando en ${ DRIVE_SHORT_APP_NAME }. Continuará incluso si abandona este correo electrónico."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hola ${ LUMO_SHORT_APP_NAME }, eche un vistazo a lo que más recibo en mi bandeja de entrada, así como a las carpetas y filtros que ya tengo. Luego, sugiérame cómo mantenerlo organizado: qué cambiar de los que ya tengo y qué novedades merece la pena añadir. Explíqueme el plan primero y no mueva nada hasta que le dé mi aprobación."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hola ${ LUMO_SHORT_APP_NAME }, me voy de viaje y quiero configurar una respuesta automática de ausencia. Pregúnteme las fechas y qué mensaje debería aparecer y luego muéstreme el mensaje antes de activarlo."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hola ${ LUMO_SHORT_APP_NAME }, busque mis correos de los últimos 7 días y dígame cuáles requieren respuesta. Describa brevemente qué pide cada uno y omita los que pueda ignorar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hola ${ LUMO_SHORT_APP_NAME }, explíqueme cómo puede ayudarme con mi buzón. ¿Qué tipo de cosas puedo pedirle que haga y en qué no puede ayudarme?"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando los datos de ${ fromEmail }."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pregunta ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Encuesta rápida"
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Guardado en ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Cargando ${ announced.name } en ${ DRIVE_SHORT_APP_NAME }"
       ]
     },
     "info": {
@@ -12120,6 +12178,14 @@
       ],
       "More usage": [
         "Mayor uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acceso a la API, con ${ credits } crédito al mes",
+        "Acceso a la API, con ${ credits } créditos al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acceso a la API, con ${ credits } crédito al mes por usuario",
+        "Acceso a la API, con ${ credits } créditos al mes por usuario"
       ]
     },
     "lumo_2026: Info": {
@@ -12353,6 +12419,10 @@
       ],
       "How to import emails from Yahoo": [
         "Cómo importar correos desde Yahoo"
+      ],
+      "Re-sign contact": [
+        "Volver a firmar el contacto",
+        "Volver a firmar los contactos"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12997,6 +13067,9 @@
       "${ n } device": [
         "${ n } dispositivo",
         "${ n } dispositivos"
+      ],
+      "Unlimited items": [
+        "Elementos ilimitados"
       ]
     },
     "new_plans: feature highlight": {
@@ -13773,6 +13846,81 @@
       ],
       "Tell us in a few words": [
         "Cuéntenos en pocas palabras"
+      ],
+      "A friend, family member or colleague": [
+        "Una amistad, familiar o colega"
+      ],
+      "A review or article": [
+        "Una reseña o artículo"
+      ],
+      "A search engine or app store": [
+        "Un motor de búsqueda o tienda de aplicaciones"
+      ],
+      "AI tools": [
+        "Herramientas de IA"
+      ],
+      "An online ad": [
+        "Un anuncio en línea"
+      ],
+      "Choose all that apply": [
+        "Elija todas las que apliquen"
+      ],
+      "Choose one": [
+        "Elija una"
+      ],
+      "Choose up to three": [
+        "Elija hasta tres"
+      ],
+      "For work or my business": [
+        "Para trabajar o mi empresa"
+      ],
+      "Haven't decided yet": [
+        "Aún no he decidido"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "¿Cómo escuchó de ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "¿Cómo planea usar ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Uso otras aplicaciones de ${ BRAND_NAME }, o las quiero todas en un solo lugar"
+      ],
+      "Just exploring for now": [
+        "Solo descubriendo por ahora"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantener mi correo electrónico actual, usar ${ BRAND_NAME } para el correo que necesite privacidad adicional"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantener mi correo electrónico actual, usar ${ BRAND_NAME } para cuentas en línea y boletines"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Hacer de ${ BRAND_NAME } mi correo electrónico principal"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Redes sociales o un foro, p. ej. Instagram o Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Cambiar mi correo electrónico actual hacia aquí con el tiempo"
+      ],
+      "This is my first email": [
+        "Este es mi primer correo electrónico"
+      ],
+      "Use it for private or sensitive mail": [
+        "Usarlo para correo privado o confidencial"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Usarlo principalmente para registros y cuentas"
+      ],
+      "Which email did you use before?": [
+        "¿Cuál correo electrónico usaba antes?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "¿Por qué se unió a ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast o un creador"
       ]
     },
     "Onboarding Proton": {
@@ -14357,6 +14505,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Algo salió mal. Falló la verificación de Google Pay."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. Error al verificar ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.iDEAL": {
@@ -15845,6 +15996,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El plan fue comprado usando una aplicación de iOS. Para realizar cambios a el plan o actualizar los datos de pago necesitará ir a la App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "En App Store de Apple: inicie sesión en su cuenta de App Store, luego seleccione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "En Google Play: inicie sesión en su cuenta de Play Store, luego pulse ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestione sus suscripciones en Google Play y en la App Store de Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Compró sus planes a través de las aplicaciones para Android e iOS. Para modificar sus planes o actualizar los datos de pago, deberá acceder a la tienda que usó para cada plan."
       ]
     },
     "subscription downgrading info": {
@@ -17896,6 +18059,10 @@
       ],
       "Sign-in blocked": [
         "Inicio de sesión bloqueado"
+      ],
+      "Insert image": [
+        "Insertar imagen",
+        "Insertar imágenes"
       ]
     },
     "Title header for keys table": {
@@ -18726,6 +18893,12 @@
     "pass_signup_2024: Title": {
       "Downgrade to ${ passBasicPlanTitle }": [
         "Bajar a ${ passBasicPlanTitle }"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Confiar clave",
+        "Confiar claves"
       ]
     }
   }

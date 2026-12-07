@@ -1766,6 +1766,21 @@
       ],
       "Yes, organize it": [
         "Tak, zrób porządek"
+      ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the left": [
+        "Przesuń ${ LUMO_SHORT_APP_NAME } na lewo"
+      ],
+      "Open Mailing lists": [
+        "Otwórz listy mailingowe"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ]
     },
     "action": {
@@ -6360,6 +6375,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Jaki jest główny powód dołączenia do ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "Aplikacja"
       ]
     },
     "Hint": {
@@ -9795,6 +9813,36 @@
       ],
       "You'll choose a new username": [
         "Wybierzesz nową nazwę użytkownika"
+      ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "Adres **${ emailAddress }** służy również do logowania się na oddzielne konto ${ BRAND_NAME }, poza aplikacją ${ MAIL_APP_NAME }."
+      ],
+      "Apply labels": [
+        "Zastosuj etykiety"
+      ],
+      "Couldn't save": [
+        "Nie można zapisać"
+      ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
+      "Mark ${ emails } as unread": [
+        "Oznacz wiadomości (${ emails }) jako nieprzeczytane"
+      ],
+      "Read your auto-reply": [
+        "Zapoznaj się z automatyczną odpowiedzią"
+      ],
+      "reply all": [
+        "odpowiedz wszystkim"
+      ],
+      "Searched the web": [
+        "Przeszukałem internet"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
+      ],
+      "Turn on your away message": [
+        "Włącz wiadomość o nieobecności"
       ]
     },
     "info": {
@@ -11105,6 +11153,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Wbudowany moduł uwierzytelniania dwustopniowego (2FA)"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12464,6 +12515,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
         "${ LUMO_SHORT_APP_NAME } – asystent pisania z rozszerzonym dostępem"
+      ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
       ]
     },
     "new_plans: feature highlight": {
@@ -12992,6 +13046,9 @@
       ],
       "Your subscription renews soon": [
         "Subskrypcja odnowi się wkrótce"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
       ]
     },
     "Offer fearue": {
@@ -13204,6 +13261,15 @@
       ],
       "Tell us in a few words": [
         "Opisz to w kilku słowach"
+      ],
+      "An online ad": [
+        "Reklama online"
+      ],
+      "This is my first email": [
+        "To mój pierwszy email"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Używaj go głównie do zakładania kont i rejestracji"
       ]
     },
     "Onboarding Proton": {
@@ -13283,6 +13349,9 @@
       ],
       "to keep using all of the features after your trial ends.": [
         "aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -17391,6 +17460,9 @@
       ],
       "Not opened in a while": [
         "Od dłuższego czasu nie otwierano"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ]
     },
     "Title header for keys table": {
@@ -18217,6 +18289,14 @@
     "Snooze info": {
       "Snooze ${ emails }": [
         "Odłóż na później ${ emails }"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Odłóż ${ emails } do ${ wakeTime }"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     }
   }

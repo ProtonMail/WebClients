@@ -1535,8 +1535,7 @@
         "Vertrouwen"
       ],
       "Trust key": [
-        "Vertrouwde sleutel",
-        "Vertrouwde sleutels"
+        "Vertrouwde sleutel"
       ],
       "Trust public key": [
         "Publieke sleutel vertrouwen"
@@ -1782,6 +1781,15 @@
       ],
       "Yes, it was me": [
         "Ja, ik was het"
+      ],
+      "review your active sessions": [
+        "bekijk uw actieve sessies"
+      ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
+      "Switch to ${ planName }": [
+        "Overstappen naar ${ planName }"
       ]
     },
     "action": {
@@ -4438,6 +4446,9 @@
       ],
       "Move emails to the right category to improve categorization.": [
         "Verplaats e-mails naar de juiste categorie om de indeling te verbeteren."
+      ],
+      "Lightweight model for everyday tasks": [
+        "Lichtgewicht model voor alledaagse taken"
       ]
     },
     "description": {
@@ -5667,6 +5678,9 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Er is onvoldoende opslagruimte in ${ DRIVE_SHORT_APP_NAME } om deze bijlage op te slaan. Maak ruimte vrij in ${ DRIVE_SHORT_APP_NAME } of neem contact op met uw beheerder om meer opslagruimte te krijgen."
+      ],
+      "A contact with this email address already exists": [
+        "Er bestaat al een contactpersoon met dit e-mailadres"
       ]
     },
     "error": {
@@ -6510,6 +6524,9 @@
       ],
       "Before ${ MAIL_APP_NAME }, which email did you use most?": [
         "Welke e-maildienst gebruikte u het meest vóór ${ MAIL_APP_NAME }?"
+      ],
+      "Time": [
+        "Tijd"
       ]
     },
     "Hint": {
@@ -9811,6 +9828,55 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Uw Gmail-nieuwsbrieven worden nu per afzender gegroepeerd, apart van uw persoonlijke e-mail. U kunt ze op één plek lezen, bewaren of uitschrijven."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ domainName }. ${ activateLink }"
+      ],
+      "Couldn't save": [
+        "Kon niet opslaan"
+      ],
+      "Create filter": [
+        "Filter aanmaken"
+      ],
+      "Draft an ${ kind }": [
+        "Stel een ${ kind } op"
+      ],
+      "Draft an ${ kind } to ${ recipient }": [
+        "Stel een ${ kind } op aan ${ recipient }"
+      ],
+      "Edit ${ contact }": [
+        "Bewerk ${ contact }"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } bestand wordt versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat.",
+        "${ count } bestanden worden versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat."
+      ],
+      "Move ${ emails } to ${ destination }": [
+        "Verplaats ${ emails } naar ${ destination }"
+      ],
+      "No payment is required.": [
+        "Er hoeft niet te worden betaald."
+      ],
+      "reply": [
+        "antwoord"
+      ],
+      "Revise the ${ draft }": [
+        "Bewerk het ${ draft }"
+      ],
+      "Rewrote and readdressed": [
+        "Herschreven en opnieuw geadresseerd"
+      ],
+      "Tidy up my inbox": [
+        "Mijn inbox opruimen"
+      ],
+      "What needs handling?": [
+        "Wat moet er worden geregeld?"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "U heeft zich afgemeld voor ${ name }, en eerdere e-mails blijven hier staan."
       ]
     },
     "info": {
@@ -11151,6 +11217,9 @@
       ],
       "Let our AI help with this request": [
         "Laat onze AI u helpen met dit verzoek"
+      ],
+      "Until time": [
+        "Tot die tijd"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11504,6 +11573,9 @@
       ],
       "Pay it": [
         "Betalen"
+      ],
+      "Activate": [
+        "Activeer"
       ]
     },
     "Link to calendar event": {
@@ -11794,6 +11866,10 @@
       ],
       "How to import emails from Yahoo": [
         "Hoe u e-mails importeert uit Yahoo"
+      ],
+      "Re-sign contact": [
+        "Contact opnieuw ondertekenen",
+        "Contacten opnieuw ondertekenen"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12434,6 +12510,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "We scannen het dark web om te controleren of uw ${ BRAND_NAME } adressen of aliassen zijn gelekt en waarschuwen u onmiddellijk wanneer we iets vinden."
+      ],
+      "Unlimited items": [
+        "Onbeperkt aantal items"
       ]
     },
     "new_plans: feature highlight": {
@@ -13169,6 +13248,9 @@
       ],
       "You can change this anytime in settings.": [
         "U kunt dit op elk moment in de instellingen wijzigen."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Een andere privé e-maildienst (bijv. Tuta)"
       ]
     },
     "Onboarding Proton": {
@@ -13242,6 +13324,9 @@
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
         "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ]
     },
     "Option": {
@@ -14960,6 +15045,9 @@
       ],
       "Keep your inbox this tidy": [
         "Houd uw inbox zo overzichtelijk"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Schrijf u in voor nieuwsbrieven met een alias in plaats van uw echte e-mailadres. Als de e-mails zich opstapelen, schakel de alias dan uit."
       ]
     },
     "sso": {
@@ -15845,6 +15933,15 @@
       "Unsubscribed from ${ count } mailing list.": [
         "Afgemeld van ${ count } mailinglijst.",
         "Afgemeld van ${ count } mailinglijsten."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "“${ name }” opgeslagen in ${ DRIVE_APP_NAME }"
+      ],
+      "One-time codes disabled": [
+        "Eenmalige codes uitgeschakeld"
+      ],
+      "One-time codes enabled": [
+        "Eenmalige codes ingeschakeld"
       ]
     },
     "Success notification": {
@@ -17156,6 +17253,25 @@
       ],
       "Sign-in blocked": [
         "Inloggen geblokkeerd"
+      ],
+      "Insert image": [
+        "Afbeelding invoegen",
+        "Afbeeldingen invoegen"
+      ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Abonneren op ${ planTitle }"
+      ],
+      "You open these sometimes": [
+        "U opent deze soms"
+      ],
+      "You read these often": [
+        "U leest deze vaak"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Uw Gmail-nieuwsbrieven zijn nu eenvoudiger te beheren"
       ]
     },
     "Title header for keys table": {
@@ -17952,6 +18068,12 @@
       "${ count } email in the last 30 days. Opened sometimes.": [
         "${ count } e-mail in de afgelopen 30 dagen. Soms geopend.",
         "${ count } e-mails in de afgelopen 30 dagen. Soms geopend."
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Vertrouwde sleutel",
+        "Vertrouwde sleutels"
       ]
     }
   }

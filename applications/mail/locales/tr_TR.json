@@ -1835,6 +1835,12 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME } uygulamasında aç"
+      ],
+      "Go to my mailing lists": [
+        "E-posta listelerime git"
+      ],
+      "Let's go": [
+        "Hadi gidelim"
       ]
     },
     "action": {
@@ -6650,6 +6656,9 @@
       ],
       "Time": [
         "Zaman"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME } hizmetlerinin şekillenmesine katkıda bulunun"
       ]
     },
     "Hint": {
@@ -10259,6 +10268,33 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } dosyası ${ DRIVE_SHORT_APP_NAME } uygulamasına yükleniyor"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } kısa soru: Buraya gelmenizin nedeni nedir? Cevaplarınız bundan sonra ne geliştireceğimize yön verecek."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "${ BRAND_NAME } desteği kontrol edildi"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Selam ${ LUMO_SHORT_APP_NAME }, gelen kutuma en çok ne tür iletiler geldiğine, halihazırda oluşturduğum klasörlere ve filtrelere bir göz at ardından bunları nasıl düzenli tutabileceğimi öner: mevcut olanlarda neleri değiştirmem gerektiğini ve eklenmeye değer yeni şeyler varsa bunları da belirt. Önce planı bana ayrıntılı olarak anlat ve ben onay verene kadar hiçbir şeyi değiştirme."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Selam ${ LUMO_SHORT_APP_NAME }, bir süreliğine uzaklarda olacağım ve ofis dışında yanıtını ayarlamak istiyorum. Tarihleri ve iletinin içeriğini bana sor ardından özelliği açmadan önce iletiyi bana göster."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Selam ${ LUMO_SHORT_APP_NAME }, son 7 gün içindeki e-postalarımı ara ve hangilerine gerçekten cevap vermem gerektiğini söyle. Her birinde ne istendiğine dair kısa bir açıklama yap ve göz ardı edebileceğim şeyleri dışarıda bırak."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Selam ${ LUMO_SHORT_APP_NAME }, e-posta kutumla ilgili bana nasıl yardımcı olabileceğini anlatır mısın? Senden ne tür şeyler isteyebilirim ve hangi konularda yardımcı olamazsın?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Soru ${ questionNumber } / ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Hızlı anket"
       ]
     },
     "info": {
@@ -13810,6 +13846,81 @@
       ],
       "Tell us in a few words": [
         "Bize birkaç sözcükle anlatın"
+      ],
+      "A friend, family member or colleague": [
+        "Bir arkadaş, aile üyesi veya iş arkadaşı"
+      ],
+      "A review or article": [
+        "İnceleme veya makale"
+      ],
+      "A search engine or app store": [
+        "Arama motoru ya da uygulama mağazası"
+      ],
+      "AI tools": [
+        "Yapay zeka araçları"
+      ],
+      "An online ad": [
+        "Çevrimiçi reklam"
+      ],
+      "Choose all that apply": [
+        "Uygun olan tüm seçenekleri işaretle"
+      ],
+      "Choose one": [
+        "Birini seçin"
+      ],
+      "Choose up to three": [
+        "En fazla üç tane seçin"
+      ],
+      "For work or my business": [
+        "İş için ya da kendi işim için"
+      ],
+      "Haven't decided yet": [
+        "Henüz karar vermedim"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "${ BRAND_NAME } nasıl duydunuz?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME } uygulamsaını nasıl kullanmayı planlıyorsunuz?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "${ BRAND_NAME } markasına ait başka uygulamaları da kullanıyorum ya da hepsini tek bir yerde toplamak istiyorum"
+      ],
+      "Just exploring for now": [
+        "Şimdilik sadece keşfediyorum"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mevcut e-posta adresimi koru, ekstra gizlilik gerektiren e-postalar için ${ BRAND_NAME } kullan"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mevcut e-posta adresimi koru, çevrimiçi hesaplar ve bültenler için ${ BRAND_NAME } adresini kullan"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME } adresini ana e-posta adresim yap"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sosyal medya veya forum sitesi, örneğin Instagram ya da Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Zaman içinde mevcut e-postamdan buraya geçtim"
+      ],
+      "This is my first email": [
+        "Bu benim ilk e-postam"
+      ],
+      "Use it for private or sensitive mail": [
+        "Özel veya hassas e-postalarınız için kullanın"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Bunu çoğunlukla kayıt işlemleri ve hesaplar için kullanın"
+      ],
+      "Which email did you use before?": [
+        "Daha önce hangi e-posta adresini kullanmıştınız?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Neden ${ MAIL_APP_NAME } uygulamasına katıldınız?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast ya da içerik üreticisi"
       ]
     },
     "Onboarding Proton": {

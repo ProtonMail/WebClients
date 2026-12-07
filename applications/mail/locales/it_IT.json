@@ -1838,6 +1838,9 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Apri in ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Let's go": [
+        "Iniziamo"
       ]
     },
     "action": {
@@ -6653,6 +6656,9 @@
       ],
       "Time": [
         "Ora"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Contribuisci a definire ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10181,8 +10187,8 @@
         "Premi ${ shortcut } per tenere ${ MAIL_APP_NAME } a portata di clic."
       ],
       "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
-        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui.",
-        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui."
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimarranno qui.",
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimarranno qui."
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
         "Le newsletter importate da Gmail sono state aggiunte alle mailing list e raggruppate per mittente. Puoi leggerle, conservarle o bloccarle in un unico posto."
@@ -10262,6 +10268,33 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Caricamento di ${ announced.name } in ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } domande rapide sul motivo per cui sei qui. Le tue risposte orientano ciò che svilupperemo in futuro."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Verificato il supporto di ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, dai un'occhiata a cosa ricevo più spesso nella mia casella di posta, alle cartelle e ai filtri che ho già impostato, poi suggeriscimi come mantenerla organizzata: cosa cambiare in quelli che ho già e se c'è qualcosa di nuovo che vale la pena aggiungere. Spiegami prima il piano e non spostare nulla finché non ti darò il via libera."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, sto per partire e vorrei impostare un messaggio di assenza dall'ufficio. Chiedimi le date e cosa deve dire, poi mostrami il messaggio prima di attivarlo."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, cerca le mie e-mail degli ultimi 7 giorni e dimmi quali richiedono effettivamente una mia risposta. Fammi sapere in breve di cosa si tratta in ciascuna di esse e tralascia tutto ciò che posso ignorare."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, spiegami come puoi aiutarmi con la mia casella di posta. Che tipo di cose posso chiederti di fare e in cosa non puoi aiutarmi?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Domanda ${ questionNumber } di ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Sondaggio veloce"
       ]
     },
     "info": {
@@ -13797,7 +13830,7 @@
         "Utilizzo altre app di Proton o le voglio tutte in un unico posto"
       ],
       "I want an inbox without ads or spam": [
-        "Voglio una casella di posta senza pubblicità né spam"
+        "Voglio una casella di posta in arrivo senza pubblicità né spam"
       ],
       "I want my emails private and secure": [
         "Voglio le mie email private e sicure"
@@ -13813,6 +13846,81 @@
       ],
       "Tell us in a few words": [
         "Raccontacelo in poche parole"
+      ],
+      "A friend, family member or colleague": [
+        "Un amico, un familiare o un collega"
+      ],
+      "A review or article": [
+        "Una recensione o un articolo"
+      ],
+      "A search engine or app store": [
+        "Un motore di ricerca o un app store"
+      ],
+      "AI tools": [
+        "Strumenti IA"
+      ],
+      "An online ad": [
+        "Una pubblicità online"
+      ],
+      "Choose all that apply": [
+        "Scegli tutto ciò che vale"
+      ],
+      "Choose one": [
+        "Scegline uno"
+      ],
+      "Choose up to three": [
+        "Scegline fino a tre"
+      ],
+      "For work or my business": [
+        "Per lavoro o per la mia attività"
+      ],
+      "Haven't decided yet": [
+        "Non ho ancora deciso"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Come hai conosciuto ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Come pensi di utilizzare ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Utilizzo altre app di ${ BRAND_NAME } oppure le vorrei tutte in un unico posto."
+      ],
+      "Just exploring for now": [
+        "Per ora solo esplorando ;)"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantieni il mio indirizzo email attuale, usa ${ BRAND_NAME } per le email che richiedono una maggiore riservatezza"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantieni il mio indirizzo email attuale, usa ${ BRAND_NAME } per account online e newsletter"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Imposta ${ BRAND_NAME } come mia email principale"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Social media o un forum, ad esempio Instagram o Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Passa dalla mia attuale email a questa"
+      ],
+      "This is my first email": [
+        "Questa è la mia prima email"
+      ],
+      "Use it for private or sensitive mail": [
+        "Usalo per corrispondenza privata o riservata"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Utilizzalo principalmente per le registrazioni e gli account"
+      ],
+      "Which email did you use before?": [
+        "Quale indirizzo email utilizzavi in ​​precedenza?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Perché ti sei iscritto a ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast o un creator"
       ]
     },
     "Onboarding Proton": {
@@ -15682,7 +15790,7 @@
         "La tua email pm.me è attiva"
       ],
       "Keep your inbox this tidy": [
-        "Mantieni la tua casella di posta così ordinata"
+        "Mantieni la tua casella di posta in arrivo così ordinata"
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Iscriviti alle newsletter utilizzando un alias anziché il tuo indirizzo email reale. Se le email si accumulano, disattiva l'alias."

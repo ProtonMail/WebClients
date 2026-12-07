@@ -866,7 +866,7 @@
         "S'està carregant ${ ellipsis }"
       ],
       "Lookup document": [
-        "Document de cerca"
+        "Consulta el document"
       ],
       "Make ${ MAIL_APP_NAME } your default email application": [
         "Feu de ${ MAIL_APP_NAME } l'aplicació de correu electrònic predeterminada"
@@ -1589,7 +1589,7 @@
         "De confiança"
       ],
       "Trust key": [
-        "Clau de confiança"
+        "Confia en la clau"
       ],
       "Trust public key": [
         "Confia en la clau pública"
@@ -1822,7 +1822,7 @@
         "Anar a la meva safata d'entrada"
       ],
       "Open Mailing lists": [
-        "Obriu les Llistes de correu"
+        "Obre les Llistes de correu"
       ],
       "No, it wasn't me": [
         "No, no he estat jo"
@@ -1834,10 +1834,13 @@
         "Sí, he estat jo"
       ],
       "Go to my mailing lists": [
-        "Anar a les meves llistes de correu"
+        "Ves a les meves llistes de correu"
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
-        "Obrir-ho a ${ DRIVE_SHORT_APP_NAME }"
+        "Obre a ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Let's go": [
+        "Som-hi"
       ]
     },
     "action": {
@@ -2782,7 +2785,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -2846,8 +2849,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Total": [
         "Total"
@@ -4367,7 +4370,7 @@
         "Llegiu, responeu i estigueu al dia de Gmail des de ${ MAIL_APP_NAME }"
       ],
       "Right-click an email and select “Move to”, or drag and drop it into another category. Similar emails will be sorted there automatically in the future.": [
-        "Feu clic amb el botó dret en un correu i seleccioneu «Moure a», o arrossegueu-lo i deixeu-lo anar en una altra categoria. En el futur, els correus similars s'hi classificaran automàticament."
+        "Feu clic amb el botó dret en un correu i seleccioneu «Moure a» o arrossegueu-lo i deixeu-lo anar en una altra categoria. En el futur, els correus similars s'hi classificaran automàticament."
       ],
       "Send and receive Gmail messages directly in ${ MAIL_APP_NAME }. Connect your address in ${ addressesSettingsLink }.": [
         "Envieu i rebeu missatges de Gmail directament a ${ MAIL_APP_NAME }. Connecteu la vostra adreça a ${ addressesSettingsLink }."
@@ -4482,7 +4485,7 @@
         "Amb l'ajornament personalitzat, podeu amagar els correus electrònics i configurar-los perquè tornin a aparèixer en un moment millor."
       ],
       "You already have a Gmail address forwarding to ${ MAIL_APP_NAME }. Connect it below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
+        "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per a enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
       ],
       "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
         "Ja teniu adreces de Gmail que es reenvien a ${ MAIL_APP_NAME }. Connecteu-ne una a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
@@ -6653,6 +6656,9 @@
       ],
       "Time": [
         "Hora"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ajudeu a donar forma a ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -7360,7 +7366,7 @@
         "**Interruptor de bloqueig (kill switch)**: atura les filtracions de dades en bloquejar la connexió a Internet si la VPN es desconnecta sobtadament."
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "**Ells reben ${ refereeRewardAmount }** en crèdits si es subscriuen."
+        "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Rebreu ${ referrerRewardAmount }** en crèdits per cada amistat que se subscrigui."
@@ -7491,8 +7497,8 @@
         "Tots els vostres canvis es perdran."
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "S'importaran tots els vostres contactes, fins a un límit d'${ maxContact }",
-        "S'importaran tots els vostres contactes, fins a un límit de ${ maxContact }"
+        "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
+        "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
       "Almost done": [
         "Gairebé hem acabat"
@@ -9999,7 +10005,7 @@
         "Rebreu la recompensa en crèdit un mes després que el vostre amic se subscrigui a un pla anual i dos mesos després que ho faci a un pla mensual."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You'll use it to sign in from then on. That's the only change.": [
@@ -10089,7 +10095,7 @@
         "Aquest missatge caducarà demà."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
@@ -10265,6 +10271,30 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "S'està carregant ${ announced.name } a ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } preguntes ràpides sobre què us ha portat fins aquí. Les vostres respostes orienten allò que crearem a continuació."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Heu consultat el suport de ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, fes un cop d'ull a què rebo més a la meva safata d'entrada, i a les carpetes i als filtres que ja tinc, i després suggereix-me com mantenir-la organitzada: què caldria canviar dels que ja tinc i què valdria la pena afegir de nou. Explica'm primer el pla i no moguis res fins que et digui que sí."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, marxo uns dies i vull configurar una resposta automàtica d'absència. Demana'm les dates i què ha de dir, i després ensenya'm el missatge abans d'activar-la."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, cerca els meus correus electrònics dels darrers 7 dies i digues-me quins requereixen realment una resposta per part meva. Escriu una línia sobre què demana cadascun i omet tot el que pugui ignorar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ei, ${ LUMO_SHORT_APP_NAME }, explica'm pas a pas com em pots ajudar amb la meva bústia de correu. Quin tipus de coses et puc demanar que facis i en què no em pots ajudar?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pregunta ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Enquesta ràpida"
       ]
     },
     "info": {
@@ -10341,7 +10371,7 @@
     },
     "Key pinning": {
       "Clicking \"Trust Key\" will associate this public key with this sender and emails from this address will be automatically cryptographically verified.": [
-        "En fer clic a \"Clau de confiança\", s'associarà aquesta clau pública amb aquest remitent i es verificaran els correus electrònics d’aquesta adreça criptogràficament de manera automàtica."
+        "En fer clic a «Confia en la clau», s'associarà aquesta clau pública amb aquest remitent i es verificaran els correus electrònics d’aquesta adreça criptogràficament de manera automàtica."
       ],
       "Clicking \"Trust Key\" will create a new contact and associate this public key with this sender. Emails from this address will be automatically cryptographically verified.": [
         "En fer clic a «Clau de confiança» es crearà un contacte nou i s'associarà aquesta clau pública amb aquest remitent. Els correus electrònics d’aquesta adreça es verificaran criptogràficament de manera automàtica."
@@ -10892,7 +10922,7 @@
         "Nom per a mostrar"
       ],
       "Document ID": [
-        "ID de document"
+        "ID del document"
       ],
       "Don't ask again": [
         "No tornis a preguntar"
@@ -10994,7 +11024,7 @@
         "No s'ha pogut crear la carpeta ${ newFolderName }"
       ],
       "Filter": [
-        "Filtrar"
+        "Filtre"
       ],
       "Filter name": [
         "Nom del filtre"
@@ -11924,7 +11954,7 @@
         "Paga la factura"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Privacy policy": [
         "Política de privacitat"
@@ -12099,10 +12129,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credit } a month credit": [
         "Accés a l'API, amb ${ credit } de crèdit al mes"
@@ -12287,7 +12317,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -13816,6 +13846,81 @@
       ],
       "Tell us in a few words": [
         "Expliqueu-nos-ho en poques paraules"
+      ],
+      "A friend, family member or colleague": [
+        "Una amistat, familiar o col·lega"
+      ],
+      "A review or article": [
+        "Una ressenya o un article"
+      ],
+      "A search engine or app store": [
+        "Un cercador o una botiga d'aplicacions"
+      ],
+      "AI tools": [
+        "Eines d'IA"
+      ],
+      "An online ad": [
+        "Un anunci en línia"
+      ],
+      "Choose all that apply": [
+        "Trieu totes les opcions que corresponguin"
+      ],
+      "Choose one": [
+        "Trieu-ne una"
+      ],
+      "Choose up to three": [
+        "Trieu-ne fins a tres"
+      ],
+      "For work or my business": [
+        "Per a la feina o per a la meva empresa"
+      ],
+      "Haven't decided yet": [
+        "Encara no ho he decidit"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Com heu sentit a parlar de ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Com penseu fer servir ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Faig servir altres aplicacions de ${ BRAND_NAME }, o les vull totes en un sol lloc"
+      ],
+      "Just exploring for now": [
+        "Només explorant, de moment"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per al correu que necessiti més privacitat"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per a comptes en línia i butlletins"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Fer que ${ BRAND_NAME } sigui el meu correu electrònic principal"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Xarxes socials o un fòrum, per exemple Instagram o Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Canviar gradualment el meu correu electrònic actual per aquest"
+      ],
+      "This is my first email": [
+        "Aquest és el meu primer correu electrònic"
+      ],
+      "Use it for private or sensitive mail": [
+        "Fer-lo servir per a correu privat o sensible"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "El faig servir sobretot per a registres i comptes"
+      ],
+      "Which email did you use before?": [
+        "Quin correu electrònic fèieu servir abans?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Per què us heu unit a ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast o un creador"
       ]
     },
     "Onboarding Proton": {
@@ -15443,7 +15548,7 @@
         "${ count } correus electrònics → ${ wakeTime }"
       ],
       "Snooze ${ emails }": [
-        "Ajorneu ${ emails }"
+        "Ajorna ${ emails }"
       ],
       "Snooze ${ emails } until ${ wakeTime }": [
         "Ajorna ${ emails } fins a les ${ wakeTime }"
@@ -15893,16 +15998,16 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Manage your subscriptions on Google Play and Apple App Store": [
         "Gestioneu les vostres subscripcions a Google Play i a l'App Store d'Apple"
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -17887,7 +17992,7 @@
         "La prova gratuïta de ${ planName } acaba el ${ textDate }"
       ],
       "Your ${ planTitle } subscription has started": [
-        "La vostra subscripció a ${ planTitle } ha començat"
+        "La subscripció a ${ planTitle } ha començat"
       ],
       "Your account is protected": [
         "El compte està protegit"
@@ -18080,7 +18185,7 @@
         "Clau OpenPGP de la versió 6"
       ],
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -18185,7 +18290,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
@@ -18676,7 +18781,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"
@@ -18792,8 +18897,8 @@
     },
     "Action Modal": {
       "Trust key": [
-        "Clau de confiança",
-        "Claus de confiança"
+        "Confia en la clau",
+        "Confia en aquestes claus"
       ]
     }
   }

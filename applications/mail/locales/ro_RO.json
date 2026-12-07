@@ -1844,6 +1844,9 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Deschidere în ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Let's go": [
+        "Să începem!"
       ]
     },
     "action": {
@@ -6714,6 +6717,9 @@
       ],
       "Time": [
         "Ora"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Contribuiți la conturarea ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10449,6 +10455,30 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Se încarcă „${ announced.name }” în ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } întrebări rapide despre ce v-a adus aici. Răspunsurile ne ghidează ceea ce vom construi în continuare."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Am verificat asistența ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, aruncă o privire peste mesajele pe care le primesc cel mai des în cont, precum și peste folderele și filtrele pe care le am deja, apoi propune-mi o modalitate de a le organiza: ce ar trebui schimbat la cele existente și ce elemente noi ar merita adăugate. Explică-mi mai întâi planul și nu muta nimic până nu îmi dau acordul."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, plec și vreau să setez un răspuns automat de tip „nu sunt disponibil”. Întreabă-mă care sunt datele calendaristice și ce ar trebui să conțină, apoi arată-mi mesajul înainte de a-l activa."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, caută mesajele din ultimele 7 zile și spune-mi care dintre ele necesită într-adevăr un răspuns din partea mea. Spune-mi pe scurt ce se cere în fiecare dintre ele și exclude tot ce pot ignora."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, explică-mi cum mă poți ajuta cu contul de e-mail. Ce fel de lucruri îți pot cere să faci și cu ce nu mă poți ajuta?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Întrebarea ${ questionNumber } din ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Sondaj rapid"
       ]
     },
     "info": {
@@ -13979,6 +14009,81 @@
       ],
       "Tell us in a few words": [
         "Spuneți-ne în câteva cuvinte"
+      ],
+      "A friend, family member or colleague": [
+        "Un prieten, membru de familie sau coleg"
+      ],
+      "A review or article": [
+        "O recenzie sau un articol"
+      ],
+      "A search engine or app store": [
+        "Un motor de căutare sau un magazin de aplicații"
+      ],
+      "AI tools": [
+        "Instrumente AI"
+      ],
+      "An online ad": [
+        "O reclamă online"
+      ],
+      "Choose all that apply": [
+        "Alegeți toate variantele care se aplică"
+      ],
+      "Choose one": [
+        "Alegeți una"
+      ],
+      "Choose up to three": [
+        "Alegeți maxim trei"
+      ],
+      "For work or my business": [
+        "Pentru lucru sau afacerea mea"
+      ],
+      "Haven't decided yet": [
+        "Încă nu m-am decis"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Cum ați aflat despre ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Cum intenționați să utilizați ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Folosesc alte aplicații ${ BRAND_NAME } sau le vreau pe toate la un loc"
+      ],
+      "Just exploring for now": [
+        "Deocamdată doar explorez"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Păstrez adresa mea de e-mail actuală; folosesc ${ BRAND_NAME } pentru e-mailurile care necesită un plus de confidențialitate."
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Păstrez e-mailul actual, folosesc ${ BRAND_NAME } pentru conturi online și buletine informative"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Stabilește ${ BRAND_NAME } drept adresa mea principală de e-mail"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Social media sau un forum, ex. Instagram sau Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Trec în timp, de la adresa mea de e-mail actuală la aceasta"
+      ],
+      "This is my first email": [
+        "Acesta este primul meu e-mail"
+      ],
+      "Use it for private or sensitive mail": [
+        "Folosești-l pentru corespondență privată sau sensibilă confidențială"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Folosiți-l în principal pentru înscrieri și conturi"
+      ],
+      "Which email did you use before?": [
+        "Ce tip de e-mail ați folosit înainte?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "De ce v-ați alăturat la ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast sau un creator"
       ]
     },
     "Onboarding Proton": {

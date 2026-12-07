@@ -1838,6 +1838,9 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Άνοιγμα σε ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Let's go": [
+        "Πάμε"
       ]
     },
     "action": {
@@ -6653,6 +6656,9 @@
       ],
       "Time": [
         "Ώρα"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Βοηθήστε στη διαμόρφωση του ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10265,6 +10271,30 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Μεταφόρτωση του ${ announced.name } στο ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } σύντομες ερωτήσεις σχετικά με το τι σε έφερε εδώ. Οι απαντήσεις σας καθορίζουν τι θα δημιουργήσουμε στη συνέχεια."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Ελέγχθηκε η υποστήριξη για το ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, ρίξε μια ματιά στα μηνύματα που λαμβάνω συχνότερα στα εισερχόμενά μου, καθώς και στους φακέλους και τα φίλτρα που έχω ήδη. Στη συνέχεια, πρότεινέ μου πώς να τα οργανώσω καλύτερα: τι να αλλάξω στα υπάρχοντα και τι καινούργιο αξίζει να προσθέσω. Πρώτα εξήγησέ μου το σχέδιο και μην μετακινήσεις τίποτα μέχρι να δώσω τη συγκατάθεσή μου."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, θα λείπω και θέλω να ρυθμίσεις μια αυτόματη απάντηση για την απουσία μου. Ρώτησέ με για τις ημερομηνίες και το περιεχόμενο του μηνύματος, και στη συνέχεια δείξε μου το μήνυμα πριν το ενεργοποιήσεις."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, ψάξε στα ηλεκτρονικά μηνύματά μου των τελευταίων 7 ημερών και πες μου ποια απαιτούν όντως απάντηση από εμένα. Γράψε μου με λίγα λόγια τι ζητάει το καθένα και παράλειψε όσα μπορώ να αγνοήσω."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, εξήγησέ μου πώς μπορείς να με βοηθήσεις με το γραμματοκιβώτιό μου. Τι είδους εργασίες μπορώ να σου ζητήσω να κάνεις και σε τι δεν μπορείς να βοηθήσεις;"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Ερώτηση ${ questionNumber } από ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Σύντομη έρευνα"
       ]
     },
     "info": {
@@ -13816,6 +13846,81 @@
       ],
       "Tell us in a few words": [
         "Πείτε μας με λίγα λόγια"
+      ],
+      "A friend, family member or colleague": [
+        "Ένας φίλος, ένα μέλος της οικογένειας ή ένας συνάδελφος"
+      ],
+      "A review or article": [
+        "Μια κριτική ή ένα άρθρο"
+      ],
+      "A search engine or app store": [
+        "Μια μηχανή αναζήτησης ή ένα κατάστημα εφαρμογών"
+      ],
+      "AI tools": [
+        "Εργαλεία AI"
+      ],
+      "An online ad": [
+        "Μια διαδικτυακή διαφήμιση"
+      ],
+      "Choose all that apply": [
+        "Επιλέξτε όλα όσα ισχύουν"
+      ],
+      "Choose one": [
+        "Επιλέξτε ένα"
+      ],
+      "Choose up to three": [
+        "Επίλεξε έως τρία"
+      ],
+      "For work or my business": [
+        "Για δουλειά ή για την επιχείρησή μου"
+      ],
+      "Haven't decided yet": [
+        "Δεν έχω αποφασίσει ακόμα"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Πώς μάθατε για το ${ BRAND_NAME };"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Πώς σκοπεύετε να χρησιμοποιήσετε το ${ MAIL_APP_NAME };"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Χρησιμοποιώ άλλες εφαρμογές της ${ BRAND_NAME } ή θέλω να τις έχω όλες σε ένα μέρος"
+      ],
+      "Just exploring for now": [
+        "Απλώς εξερευνώ προς το παρόν"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Διατηρώ το τρέχον ηλεκτρονικό ταχυδρομείο μου, χρησιμοποιώ το ${ BRAND_NAME } για αλληλογραφία που απαιτεί επιπλέον ιδιωτικότητα"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Διατηρώ το τρέχον ηλεκτρονικό ταχυδρομείο μου, χρησιμοποιώ το ${ BRAND_NAME } για διαδικτυακούς λογαριασμούς και ενημερωτικά δελτία"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Να κάνω το ${ BRAND_NAME } το κύριο ηλεκτρονικό ταχυδρομείο μου"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Μέσα κοινωνικής δικτύωσης ή φόρουμ, π.χ. Instagram ή Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Σταδιακή μετάβαση από το τρέχον ηλεκτρονικό ταχυδρομείο μου σε αυτό εδώ"
+      ],
+      "This is my first email": [
+        "Αυτή είναι η πρώτη διεύθυνση ηλεκτρονικού ταχυδρομείου μου"
+      ],
+      "Use it for private or sensitive mail": [
+        "Χρησιμοποιήστε το για ιδιωτική ή ευαίσθητη αλληλογραφία"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Χρησιμοποίησέ το κυρίως για εγγραφές και λογαριασμούς"
+      ],
+      "Which email did you use before?": [
+        "Ποιο ηλεκτρονικό ταχυδρομείο χρησιμοποιούσατε πριν;"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Γιατί εγγραφήκατε στο ${ MAIL_APP_NAME };"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, ένα podcast ή ένας δημιουργός"
       ]
     },
     "Onboarding Proton": {
