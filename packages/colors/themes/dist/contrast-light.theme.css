@@ -93,3 +93,12 @@
   --optional-background-elevated: white;
   --optional-shadow-primary-color: 70 48 166;
 }
+
+:root[data-ngc],
+:root[data-ngc] .ui-standard {
+  --optional-navigation-current-item-background-color: var(--interaction-default-active);
+  --optional-canvas-background: #f1f3fd;
+  --optional-canvas-padding: calc(var(--space-1) * 2.5);
+  --optional-canvas-radius: var(--border-radius-xl);
+  --optional-canvas-border: 1px solid var(--border-weak);
+}

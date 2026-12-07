@@ -13,9 +13,11 @@ import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoa
 import AuthenticationProvider from '@proton/components/containers/authentication/Provider';
 import EventManagerProvider from '@proton/components/containers/eventManager/EventManagerProvider';
 import { EventManagerV6Provider } from '@proton/components/containers/eventManager/EventManagerV6Provider';
+import NgcFlagSync from '@proton/components/containers/layouts/NgcFlagSync';
 import useEffectOnce from '@proton/hooks/useEffectOnce';
 import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
+import NgcThemeProvider from '@proton/theme/NgcThemeProvider';
 import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProviderWithToolbar';
 
 import config from '../config';
@@ -60,7 +62,7 @@ const PrivateApp = () => {
     });
 
     return (
-        <ProtonApp config={config}>
+        <ProtonApp config={config} ThemeProvider={NgcThemeProvider}>
             {(() => {
                 if (state.error) {
                     return <StandardLoadErrorPage errorMessage={state.error.message} />;
@@ -97,6 +99,7 @@ const PrivateApp = () => {
                                                         logger={logger}
                                                     >
                                                         <PassScopeApiModal api={extraThunkArguments.api} />
+                                                        <NgcFlagSync />
                                                         <Suspense fallback={loader}>
                                                             <LazyMainContainer />
                                                         </Suspense>

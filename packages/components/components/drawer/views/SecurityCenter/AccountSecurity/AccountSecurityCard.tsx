@@ -9,6 +9,7 @@ import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import clsx from '@proton/utils/clsx';
 
+import { useIsNgc } from '../../../../../hooks/useIsNgc';
 import SettingsLink from '../../../../link/SettingsLink';
 
 import './AccountSecurityCard.scss';
@@ -38,6 +39,7 @@ const AccountSecurityCard = ({
     onClick,
     isDanger,
 }: Props) => {
+    const isNgc = useIsNgc();
     // Translator: "Warning" and "Important note" are alternatives for some icons (for blind users)
     const iconAltText = critical ? c('Info').t`Warning` : c('Info').t`Important note`;
 
@@ -45,7 +47,8 @@ const AccountSecurityCard = ({
         <div className="group-hover-opacity-container security-card-container relative">
             <SettingsLink
                 className={clsx(
-                    'drawerAppSection security-card-button text-no-decoration color-norm hover:color-norm block w-full px-4 py-3 rounded-lg shadow-norm',
+                    'drawerAppSection security-card-button text-no-decoration color-norm hover:color-norm block w-full px-4 py-3 rounded-lg',
+                    !isNgc && 'shadow-norm',
                     className
                 )}
                 path={path}

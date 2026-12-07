@@ -58,3 +58,15 @@
 
     --optional-shadow-primary-color: 109 74 255;
 }
+
+:root[data-ngc] .ui-prominent {
+    --text-weak: rgb(255 255 255 / 0.7);
+    --interaction-default-hover: rgb(255 255 255 / 0.14);
+    --interaction-weak: rgb(255 255 255 / 0.04);
+    --optional-navigation-current-item-background-color: rgb(255 255 255 / 0.14);
+    --optional-canvas-border: 1px solid var(--background-norm);
+}
+
+:root[data-ngc] .ui-prominent .navigation-link-header-group-control {
+    --text-weak: rgb(255 255 255 / 0.7);
+}

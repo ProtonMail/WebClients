@@ -7,6 +7,7 @@ import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 import useDrawer from '../../hooks/drawer/useDrawer';
+import { useIsNgc } from '../../hooks/useIsNgc';
 
 import './DrawerSidebar.scss';
 
@@ -18,7 +19,9 @@ const DrawerSidebar = ({ buttons }: Props) => {
     const { setDrawerSidebarMounted, showDrawerSidebar } = useDrawer();
     const hasSidebar = buttons.length > 0;
     const theme = useTheme();
-    const isProminent = theme.information.prominentHeader;
+    const isNgc = useIsNgc();
+    // The uplift has no prominent header
+    const isProminent = theme.information.prominentHeader && !isNgc;
 
     useEffect(() => {
         setDrawerSidebarMounted(true);

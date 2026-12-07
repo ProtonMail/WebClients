@@ -15,10 +15,12 @@ import AppsDropdown from '@proton/components/containers/app/AppsDropdown';
 import SidebarStorageUpsell from '@proton/components/containers/payments/subscription/SidebarStorageUpsell';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
 import useDisplayContactsWidget from '@proton/components/hooks/useDisplayContactsWidget';
+import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import useLocalState from '@proton/components/hooks/useLocalState';
 import { IcChevronsLeft } from '@proton/icons/icons/IcChevronsLeft';
 import { IcChevronsRight } from '@proton/icons/icons/IcChevronsRight';
 import { IcCrossBig } from '@proton/icons/icons/IcCrossBig';
+import { IcHamburger } from '@proton/icons/icons/IcHamburger';
 import { useOnCompose } from '@proton/mail-composer/containers/ComposeProvider';
 import { ComposeTypes } from '@proton/mail-composer/hooks/composer/useCompose';
 import { selectHasFocusedComposer } from '@proton/mail-composer/store/composers/composerSelectors';
@@ -48,6 +50,7 @@ const MailSidebar = () => {
     const [user] = useUser();
     const [showSideBar, setShowSideBar] = useLocalState(true, `${user.ID}-${APPS.PROTONMAIL}-left-nav-opened`);
     const { viewportWidth } = useActiveBreakpoint();
+    const isNgc = useIsNgc();
     const collapsed = !showSideBar && !viewportWidth['<=small'];
 
     const bookingSpotlight = useBookingPageSpotlight();
@@ -164,9 +167,11 @@ const MailSidebar = () => {
                                 onClick={() => onClickExpandNav()}
                                 aria-pressed={showSideBar}
                             >
-                                {showSideBar ? (
+                                {isNgc && <IcHamburger alt={c('Action').t`Show navigation bar`} />}
+                                {!isNgc && showSideBar && (
                                     <IcChevronsLeft className="rtl:mirror" alt={c('Action').t`Show navigation bar`} />
-                                ) : (
+                                )}
+                                {!isNgc && !showSideBar && (
                                     <IcChevronsRight className="rtl:mirror" alt={c('Action').t`Show navigation bar`} />
                                 )}
                             </button>

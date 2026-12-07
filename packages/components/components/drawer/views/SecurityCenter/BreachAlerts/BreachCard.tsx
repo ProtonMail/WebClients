@@ -5,6 +5,7 @@ import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import clsx from '@proton/utils/clsx';
 
 import { getBreachIcon } from '../../../../../containers/credentialLeak/helpers';
+import { useIsNgc } from '../../../../../hooks/useIsNgc';
 
 import './BreachCard.scss';
 
@@ -34,6 +35,7 @@ const getCopy = (email?: string, password?: string | null) => {
 };
 
 const BreachCard = ({ name, email, password, onClick, style, severity, unread }: Props) => {
+    const isNgc = useIsNgc();
     const { colorClass, iconAltText } = style;
 
     const textInfo = getCopy(email, password);
@@ -43,7 +45,10 @@ const BreachCard = ({ name, email, password, onClick, style, severity, unread }:
     return (
         <div className="group-hover-opacity-container security-card-container relative rounded-lg w-full gap-4">
             <Button
-                className="drawerAppSection w-full px-4 py-3 border-none shadow-norm rounded-lg color-norm"
+                className={clsx(
+                    'drawerAppSection w-full px-4 py-3 border-none rounded-lg color-norm',
+                    !isNgc && 'shadow-norm'
+                )}
                 onClick={onClick}
             >
                 <span className="flex flex-nowrap items-start">

@@ -62,6 +62,10 @@ im.$media-expressions: $media-expressions;
 		block-size: 100%;
 		z-index: map.get($z-indexes, 'drawer'); // Need to be on top of the mail content, but not modals
 		box-shadow: var(--shadow-lifted);
+
+		:where(:root[data-ngc]) & {
+			block-size: calc(100% - (2 * var(--canvas-padding)));
+		}
 	}
 
 	@include im.media('<=small') {

@@ -3,9 +3,11 @@ import { useRef } from 'react';
 
 import { type HotkeyTuple, useHotkeys } from '@proton/hooks/useHotkeys';
 import { IcChevronDownFilled } from '@proton/icons/icons/IcChevronDownFilled';
+import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
+import { useIsNgc } from '../../hooks/useIsNgc';
 import SidebarListItem from './SidebarListItem';
 
 interface Props {
@@ -64,6 +66,8 @@ const SimpleSidebarListItemHeader = ({
 
     useHotkeys(buttonRef, shortcutHandlers);
 
+    const isNgc = useIsNgc();
+
     return (
         <SidebarListItem
             className={clsx([
@@ -93,9 +97,13 @@ const SimpleSidebarListItemHeader = ({
                 >
                     {hasCaret && (
                         <span className={clsx('shrink-0', collapsed && 'flex m-auto')}>
-                            <IcChevronDownFilled
-                                className={clsx(['navigation-icon--expand', !toggle && 'rotateZ-270'])}
-                            />
+                            {isNgc ? (
+                                <IcChevronRight className={clsx(['navigation-icon--expand', toggle && 'rotateZ-90'])} />
+                            ) : (
+                                <IcChevronDownFilled
+                                    className={clsx(['navigation-icon--expand', !toggle && 'rotateZ-270'])}
+                                />
+                            )}
                         </span>
                     )}
                     {subText ? (

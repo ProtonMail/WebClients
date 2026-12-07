@@ -218,3 +218,8 @@ im.$media-expressions: $media-expressions;
 		padding-inline-end: 0.5em;
 	}
 }
+
+:where(:root[data-ngc]) .input,
+:where(:root[data-ngc]) .input-element {
+	border-radius: var(--border-radius-lg);
+}

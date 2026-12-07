@@ -3,6 +3,9 @@ import { useRef } from 'react';
 
 import { c } from 'ttag';
 
+import clsx from '@proton/utils/clsx';
+
+import { useIsNgc } from '../../hooks/useIsNgc';
 import { MAIN_CONTENT_ID } from '../layout/constants';
 
 interface Props {
@@ -17,6 +20,7 @@ interface Props {
 
 const PrivateAppContainer = ({ header, sidebar, children, top, bottom, containerRef, drawerApp }: Props) => {
     const mainColumnRef = useRef<HTMLDivElement>(null);
+    const isNgc = useIsNgc();
 
     // Focus instead of following the link, so the URL hash and the router are left alone
     const focusMainContent = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -34,7 +38,7 @@ const PrivateAppContainer = ({ header, sidebar, children, top, bottom, container
 
     return (
         <>
-            <div className="flex flex-row flex-nowrap h-full">
+            <div className={clsx('flex flex-row flex-nowrap h-full', isNgc && 'canvas-app')}>
                 <div
                     className="content-container flex flex-column flex-nowrap overflow-hidden flex-1 relative"
                     ref={containerRef}
@@ -44,14 +48,22 @@ const PrivateAppContainer = ({ header, sidebar, children, top, bottom, container
                         {c('Action').t`Skip to main content`}
                     </a>
                     {top}
-                    <div className="content ui-prominent flex-auto flex flex-column flex-nowrap reset4print">
-                        <div className="flex flex-1 flex-nowrap">
+                    <div
+                        className={clsx(
+                            'flex-auto flex flex-column flex-nowrap reset4print',
+                            !isNgc && 'content ui-prominent'
+                        )}
+                    >
+                        <div className={clsx('flex flex-1 flex-nowrap', isNgc && 'canvas-gap')}>
                             {sidebar}
                             <div className="flex flex-column flex-1 flex-nowrap reset4print">
                                 <div className="flex flex-1 flex-nowrap">
                                     <div
                                         ref={mainColumnRef}
-                                        className="main ui-standard flex flex-column flex-nowrap flex-1 reset4print outline-none--at-all"
+                                        className={clsx(
+                                            'main ui-standard flex flex-column flex-nowrap flex-1 reset4print outline-none--at-all',
+                                            isNgc && 'canvas-radius canvas-border'
+                                        )}
                                     >
                                         {header}
                                         {children}

@@ -4,6 +4,7 @@ import { forwardRef } from 'react';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import clsx from '@proton/utils/clsx';
 
+import { useIsNgc } from '../../hooks/useIsNgc';
 import { MAIN_CONTENT_ID } from './constants';
 
 // No id: it is always MAIN_CONTENT_ID, the target of the "Skip to main content" link
@@ -36,7 +37,9 @@ const PrivateMainAreaBase = (
 ) => {
     const hasDrawerSidebar = !!drawerSidebar && !isDrawerApp;
     const theme = useTheme();
-    const isProminent = theme.information.prominentHeader;
+    const isNgc = useIsNgc();
+    // The uplift has no prominent header
+    const isProminent = theme.information.prominentHeader && !isNgc;
 
     return (
         <main

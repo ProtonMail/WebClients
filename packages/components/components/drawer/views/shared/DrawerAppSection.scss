@@ -9,4 +9,14 @@
 		background-color: var(--background-elevated, var(--bg-norm));
 		min-block-size: rem(40);
 	}
+
+	:where(:root[data-ngc]) & {
+		&,
+		&:hover,
+		&:focus,
+		&:focus-within {
+			background-color: var(--drawerappsection-background-color);
+			border: 1px solid var(--border-weak);
+		}
+	}
 }

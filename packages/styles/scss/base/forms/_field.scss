@@ -154,6 +154,10 @@ $field-container: rem(260) !default;
 	}
 }
 
+:where(:root[data-ngc]) .field {
+	border-radius: var(--border-radius-lg);
+}
+
 // Fix autofill state
 input:-webkit-autofill,
 textarea:-webkit-autofill,

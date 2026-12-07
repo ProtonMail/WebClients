@@ -14,6 +14,7 @@ import TopNavbarB2BOnboardingButton from '../../components/topnavbar/TopNavbarB2
 import TopNavbarList from '../../components/topnavbar/TopNavbarList';
 import TopNavbarListItem from '../../components/topnavbar/TopNavbarListItem';
 import useSubscriptionStateCookie from '../../hooks/subscriptionStateCookie/useSubscriptionStateCookie';
+import { useIsNgc } from '../../hooks/useIsNgc';
 import useIsPaidUserCookie from '../../hooks/useIsPaidUserCookie';
 
 interface Props extends HeaderProps {
@@ -56,7 +57,9 @@ const PrivateHeader = ({
 
     const { APP_NAME } = useConfig();
     const theme = useTheme();
-    const isProminent = theme.information.prominentHeader;
+    const isNgc = useIsNgc();
+    // The uplift has no prominent header
+    const isProminent = theme.information.prominentHeader && !isNgc;
 
     const isCalendarOnElectron = APP_NAME === APPS.PROTONCALENDAR && isElectronMail;
 

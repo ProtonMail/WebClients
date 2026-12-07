@@ -8,9 +8,13 @@ import type { ThemeColor } from '@proton/colors/types';
 import { shouldDisplayEmailNextToName } from '@proton/shared/lib/helpers/email';
 import { getInitials } from '@proton/shared/lib/helpers/string';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
+import { useFlag } from '@proton/unleash/useFlag';
+import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
 import DropdownCaret from '../../components/dropdown/DropdownCaret';
+import { getAvatarColor } from '../../helpers/getAvatarColor';
+import { useIsNgc } from '../../hooks/useIsNgc';
 
 import './UserDropdownButton.scss';
 
@@ -30,6 +34,9 @@ const UserDropdownButton = (
     const nameToDisplay = DisplayName || Name || ''; // nameToDisplay can be falsy for external account
     // DisplayName is null for VPN users without any addresses, cast to undefined in case Name would be null too.
     const initials = getInitials(nameToDisplay || Email || '');
+    const isNgc = useIsNgc();
+    const isAvatarColorEnabled = useFlag('AvatarColorWebUserDropDown');
+    const avatarColor = isAvatarColorEnabled ? getAvatarColor(nameToDisplay || Email || 'User') : undefined;
     const showEmail = shouldDisplayEmailNextToName(nameToDisplay, Email);
     // A name that is just the email is displayed like a missing name
     const showName = !!nameToDisplay && (showEmail || !Email);
@@ -48,7 +55,14 @@ const UserDropdownButton = (
 
             {showName ? (
                 <span className="flex-1 lh130 user-dropdown-text">
-                    <span className="block text-ellipsis text-sm user-dropdown-displayName">{nameToDisplay}</span>
+                    <span
+                        className={clsx(
+                            'block text-ellipsis user-dropdown-displayName',
+                            isNgc ? 'text-semibold' : 'text-sm'
+                        )}
+                    >
+                        {nameToDisplay}
+                    </span>
                     {showEmail ? (
                         <span className="block text-ellipsis color-weak text-sm m-0 lh-rg user-dropdown-email">
                             {Email}
@@ -61,7 +75,12 @@ const UserDropdownButton = (
                 </span>
             )}
             <span
-                className="my-auto text-sm rounded border p-1 inline-block relative flex shrink-0 user-initials"
+                className={clsx(
+                    'my-auto p-1 inline-block relative flex shrink-0 user-initials',
+                    isNgc ? 'rounded-lg user-initials--bigger text-semibold' : 'text-sm rounded border',
+                    avatarColor && 'user-initials--avatar-color'
+                )}
+                style={avatarColor ? { '--avatar-color': avatarColor } : undefined}
                 aria-hidden="true"
             >
                 <span className="m-auto">{initials}</span>

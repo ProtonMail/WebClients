@@ -3,6 +3,7 @@ import clsx from '@proton/utils/clsx';
 
 import Logo from '../../components/logo/Logo';
 import NewBadge from '../../components/newBadge/NewBadge';
+import { useIsNgc } from '../../hooks/useIsNgc';
 
 interface ProductIconProps {
     appToLinkTo: APP_NAMES;
@@ -11,13 +12,17 @@ interface ProductIconProps {
 }
 
 const ProductIcon = ({ appToLinkTo, current, hideName }: ProductIconProps) => {
+    const isNgc = useIsNgc();
     const { altName, bareName, isNew } = APPS_CONFIGURATION[appToLinkTo];
     const appToLinkToName = altName ?? bareName;
 
     return (
         <>
             <div
-                className="apps-dropdown-logo-wrapper relative flex items-center justify-center rounded-lg border border-weak w-custom h-custom mx-auto"
+                className={clsx(
+                    'apps-dropdown-logo-wrapper relative flex items-center justify-center rounded-lg w-custom h-custom mx-auto',
+                    isNgc ? 'outline-none--at-all' : 'border border-weak'
+                )}
                 style={{ '--w-custom': '3.25rem', '--h-custom': '3.25rem' }}
             >
                 <Logo appName={appToLinkTo} variant="glyph-only" className="shrink-0" size={9} />

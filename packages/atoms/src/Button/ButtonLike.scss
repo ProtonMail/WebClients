@@ -102,6 +102,10 @@ im.$media-expressions: $media-expressions;
 	}
 }
 
+:where(:root[data-ngc]) .button {
+	border-radius: var(--border-radius-lg);
+}
+
 .button-underline {
 	--padding-block: #{em(7)}; // To ensure vertical alignments
 
