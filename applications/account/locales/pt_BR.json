@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Change email": [
+        "Alterar e-mail"
+      ],
+      "Use for SSO only": [
+        "Usar para SSO apenas"
       ]
     },
     "action": {
@@ -8570,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Use um e-mail' em um domínio configurado para SSO"
       ]
     },
     "error": {
@@ -15051,6 +15060,36 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ count } group": [
+        "${ count } grupo",
+        "${ count } grupos"
+      ],
+      "${ count } user": [
+        "${ count } usuário",
+        "${ count } usuários"
+      ],
+      "${ count } user connected": [
+        "${ count } usuário conectado",
+        "${ count } usuários conectados"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Volte para **${ applicationName }** e inicie sessão novamente."
+      ],
+      "Load history is still being collected.": [
+        "O histórico de carga ainda está sendo coletado."
+      ],
+      "Reading connections…": [
+        "Lendo conexões…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Atualize o e-mail que ${ userName } usa para fazer login com SSO, por exemplo, depois que ele foi alterado no seu provedor de identidade. O novo e-mail também é adicionado aos endereços dessa pessoa."
+      ],
+      "You can safely close this tab.": [
+        "Você pode fechar esta guia com segurança."
       ]
     },
     "info": {
@@ -17479,6 +17518,9 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Access:": [
+        "Acesso:"
       ]
     },
     "label": {
@@ -17558,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Encontrado um registro válido de ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Usar valor padrão (por exemplo, “@” ou deixar vazio)"
       ]
     },
     "Label for new member": {
@@ -18112,6 +18157,14 @@
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ]
     },
     "lumo_2026: Info": {
@@ -18458,6 +18511,9 @@
       ],
       "Sign in": [
         "Iniciar sessão"
+      ],
+      "Change SSO email": [
+        "Alterar e-mail de SSO"
       ]
     },
     "member_password_reset": {
@@ -25343,6 +25399,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Sua configuração de SSO será excluída."
+      ],
+      "If you closed it, start again from the app.": [
+        "Se você a fechou, comece novamente pelo aplicativo."
+      ],
+      "Verification didn't finish": [
+        "A verificação não foi concluída"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Não foi possível enviar o login da sua organização de volta para a janela do ${ BRAND_NAME } que o solicitou. Volte para essa janela e tente novamente."
       ]
     },
     "sso: auth device state": {
@@ -25798,6 +25863,15 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle suas assinaturas na Google Play e Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -26540,6 +26614,12 @@
       ],
       "User enabled": [
         "Usuário ativado"
+      ],
+      "Domain is now used for SSO only": [
+        "O domínio agora é usado para SSO apenas"
+      ],
+      "SSO email updated": [
+        "E-mail de SSO atualizado"
       ]
     },
     "Success message after sorting folders": {
@@ -29133,6 +29213,12 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Change SSO email": [
+        "Alterar e-mail de SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Esta solicitação de início de sessão não é mais válida"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30960,6 +31046,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Os endereços dos usuários privados não podem ser convertidos. Desative-os antes de continuar."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Todos os endereços em ${ domainName } passarão a ser endereços externos. Eles deixarão de enviar ou receber mensagens e a criptografia de ponta a ponta será desativada para os mesmos. Os usuários continuam a poder iniciar a sessão com SSO."
+      ],
+      "Converting addresses": [
+        "Convertendo os endereços"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Convertendo os endereços no ${ domainName } para os endereços externos."
+      ],
+      "Use domain for SSO only?": [
+        "Usar domínio para SSO apenas?"
+      ],
+      "Use for SSO only": [
+        "Usar para SSO apenas"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Com mais de ${ maxReliableSecurityKeyLength } chave de segurança, o login pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova as chaves que você não usa mais.",
+        "Com mais de ${ maxReliableSecurityKeyLength } chaves de segurança, o login pode falhar em versões mais antigas do macOS e do iOS, por exemplo no Safari e no Firefox. Se isso acontecer, remova as chaves que você não usa mais."
       ]
     }
   }

@@ -1882,6 +1882,12 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Change email": [
+        "Изменить e-mail"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ]
     },
     "action": {
@@ -3347,6 +3353,12 @@
         "Итого за ${ cycle } месяца",
         "Итого за ${ cycle } месяцев",
         "Итого за ${ cycle } месяца"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ]
     },
     "claimed address": {
@@ -12881,6 +12893,15 @@
       ],
       "Zoom meeting": [
         "Конференция в Zoom "
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
+      "View request": [
+        "Посмотреть запрос"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Ваш аккаунт Gmail подключается к адресу ${ MAIL_APP_NAME }"
       ]
     },
     "info": {
@@ -13341,6 +13362,9 @@
       ],
       "Week view": [
         "Вид по неделям"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Закрыть ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Keyboard shortcut name, switch to Calendar": {
@@ -17870,6 +17894,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша подписка скоро обновится"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
       ]
     },
     "Offer fearue": {
@@ -17970,6 +17997,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша полная подписка на ${ planTitle } начинается ${ boldEndDate }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ]
     },
     "Option": {

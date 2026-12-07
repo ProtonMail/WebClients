@@ -2485,6 +2485,24 @@
       ],
       "Zoom out": [
         "Zoom arrière"
+      ],
+      "Add options": [
+        "Ajouter des options"
+      ],
+      "Change email": [
+        "Modifier l'e-mail"
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
+      "Review options": [
+        "Vérifier les options"
+      ],
+      "Set up recovery": [
+        "Configurer la récupération"
+      ],
+      "Use for SSO only": [
+        "À utiliser uniquement pour l’authentification unique (SSO)"
       ]
     },
     "action": {
@@ -8543,6 +8561,24 @@
       ],
       "Zero keys reactivated": [
         "Aucune clé n'est réactivée."
+      ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
+      ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Utilisez une adresse e-mail dont le domaine est configuré pour le SSO"
       ]
     },
     "error": {
@@ -9404,6 +9440,9 @@
       ],
       "Your two-factor authentication key is ready to use.": [
         "Votre clé d'authentification à deux facteurs est prête à être utilisée."
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -15018,6 +15057,39 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "${ count } group": [
+        "${ count } groupe",
+        "${ count } groupes"
+      ],
+      "${ count } user": [
+        "${ count } utilisateur",
+        "${ count } utilisateurs"
+      ],
+      "${ count } user connected": [
+        "${ count } utilisateur connecté",
+        "${ count } utilisateurs connectés"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Retournez sur **${ applicationName }** et connectez-vous à nouveau."
+      ],
+      "Load history is still being collected.": [
+        "L'historique de charge est en cours de collecte."
+      ],
+      "Reading connections…": [
+        "Lecture des connexions en cours"
+      ],
+      "UnionPay logo": [
+        "Logo UnionPay"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Mettre à jour l'e-mail que ${ userName } utilise pour se connecter par SSO, par exemple après un changement dans le fournisseur d'identité. Le nouvel e-mail est aussi ajouté dans ses adresses."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
+      ],
+      "You can safely close this tab.": [
+        "Vous pouvez fermer cet onglet en toute sécurité."
       ]
     },
     "info": {
@@ -17446,6 +17518,12 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Access:": [
+        "Accès :"
+      ],
+      "Load of ${ ip }": [
+        "Charge de ${ ip }"
       ]
     },
     "label": {
@@ -17522,6 +17600,12 @@
       ],
       "Valid ${ group.name } record found": [
         "Un enregistrement de ${ group.name } a été trouvé."
+      ],
+      "Leave field blank": [
+        "Laisser le champ vide"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Utilisez la valeur par défaut (par exemple : « @ » ou laissez-le vide)"
       ]
     },
     "Label for new member": {
@@ -18037,6 +18121,53 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
+      ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -18372,6 +18503,9 @@
       ],
       "Sign in": [
         "Se connecter"
+      ],
+      "Change SSO email": [
+        "Modifier l'e-mail SSO"
       ]
     },
     "member_password_reset": {
@@ -21310,6 +21444,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -21383,6 +21520,19 @@
       ],
       "You'll lose access to:": [
         "Vous perdrez l'accès à :"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
+      ],
+      "Detailed activity logs": [
+        "Journaux d'activité détaillés"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ]
     },
     "pass_signup_2024: Title": {
@@ -22546,6 +22696,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Votre configuration de récupération est solide, mais il reste quelques lacunes à combler. Chaque méthode que vous ajoutez renforce votre filet de sécurité."
+      ],
+      "Complete recovery setup": [
+        "La configuration de récupération est complète"
+      ],
+      "Excellent recovery setup": [
+        "La configuration de récupération est excellente"
+      ],
+      "Incomplete recovery setup": [
+        "La configuration de récupération est incomplète"
+      ],
+      "No recovery options": [
+        "Aucune option de récupération"
+      ],
+      "Solid recovery setup": [
+        "La configuration de récupération est solide"
+      ],
+      "Unsafe recovery setup": [
+        "La configuration de récupération n'est pas sécurisée"
       ]
     },
     "Recovery score item": {
@@ -25217,6 +25385,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "La configuration de votre authentification unique (SSO) sera supprimée."
+      ],
+      "If you closed it, start again from the app.": [
+        "Si vous l'avez fermée, recommencez depuis l'application."
+      ],
+      "Verification didn't finish": [
+        "La vérification ne s'est pas terminée."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "La connexion de votre organisation n'a pas pu être redirigée vers la fenêtre ${ BRAND_NAME } qui en avait besoin. Retournez sur cette fenêtre-là et réessayez."
       ]
     },
     "sso: auth device state": {
@@ -26423,6 +26600,12 @@
       ],
       "User enabled": [
         "L'utilisateur a été activé"
+      ],
+      "Domain is now used for SSO only": [
+        "Désormais ce domaine n'est utilisé que pour l’authentification unique (SSO)"
+      ],
+      "SSO email updated": [
+        "L'e-mail SSO a été mis à jour."
       ]
     },
     "Success message after sorting folders": {
@@ -29007,6 +29190,12 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "Change SSO email": [
+        "Modifier l'e-mail SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Cette demande de connexion n'est plus valide"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30172,6 +30361,24 @@
       ],
       "Your plan": [
         "Votre abonnement"
+      ],
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } par utilisateur"
+      ],
+      "${ storage } shared": [
+        "${ storage } partagé"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
+      ],
+      "Ultra servers": [
+        "Serveurs Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Serveurs Ultra, réservés pour vous"
+      ],
+      "VPN devices at once": [
+        "appareils VPN en même temps"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -30816,6 +31023,43 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Les adresses des utilisateurs privés ne peuvent pas être converties. Désactivez-les avant de poursuivre."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toutes les adresses sur ${ domainName } deviendront des adresses externes. Elles ne pourront plus envoyer ni recevoir de emails, et le chiffrement de bout en bout sera désactivé. Les utilisateurs pourront toujours se connecter par authentification unique (SSO)."
+      ],
+      "Converting addresses": [
+        "Conversion d'adresses"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversion des adresses sur ${ domainName } en adresses externes."
+      ],
+      "Use domain for SSO only?": [
+        "Utiliser seulement avec l'authentification unique (SSO) ?"
+      ],
+      "Use for SSO only": [
+        "Utiliser seulement avec l'authentification unique (SSO)."
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Avec plus de ${ maxReliableSecurityKeyLength } clé de sécurité, il peut être impossible de se connecter sur d'anciennes versions de macOS et d'iOS, par exemple dans Safari et Firefox. Dans ce cas, retirez les clés que vous n'utilisez plus.",
+        "Avec plus de ${ maxReliableSecurityKeyLength } clés de sécurité, il peut être impossible de se connecter sur d'anciennes versions de macOS et d'iOS, par exemple dans Safari et Firefox. Dans ce cas, retirez les clés que vous n'utilisez plus."
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     }
   }

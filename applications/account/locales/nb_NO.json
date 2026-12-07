@@ -2497,6 +2497,9 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "Change email": [
+        "Endre e-post"
       ]
     },
     "action": {
@@ -15048,6 +15051,12 @@
       ],
       "Zoom meeting": [
         "Zoom-møte"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Gå tilbake til **${ applicationName }** og logg på igjen."
+      ],
+      "You can safely close this tab.": [
+        "Du kan trygt lukke denne fanen."
       ]
     },
     "info": {
@@ -17555,6 +17564,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Gyldig ${ group.name }-post funnet"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Bruk standardverdi (f.eks. \"@\" eller la den stå tom)"
       ]
     },
     "Label for new member": {
@@ -25331,6 +25343,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "SSO-konfigurasjonen din vil bli slettet."
+      ],
+      "If you closed it, start again from the app.": [
+        "Hvis du lukket den, start på nytt fra appen."
+      ],
+      "Verification didn't finish": [
+        "Bekreftelsen ble ikke fullført"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Innloggingen via organisasjonen din kunne ikke sendes tilbake til ${ BRAND_NAME }-vinduet som ba om den. Gå tilbake til det vinduet og prøv igjen."
       ]
     },
     "sso: auth device state": {
@@ -29109,6 +29130,9 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "This sign-in request is no longer valid": [
+        "Denne påloggingsforespørselen er ikke lenger gyldig"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30936,6 +30960,12 @@
       ],
       "Yearly, ${ untilString }": [
         "Årlig, ${ untilString }"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkkel kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker.",
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkler kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker."
       ]
     }
   }

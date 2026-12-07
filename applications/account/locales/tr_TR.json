@@ -2485,6 +2485,24 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Add options": [
+        "Seçenek ekle"
+      ],
+      "Change email": [
+        "E-posta adresini değiştir"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Kurtarma puanı ${ score } / ${ maxScore }, ${ scoreLabel }, ayrıntılara bakın"
+      ],
+      "Review options": [
+        "Seçenekleri gözden geçirin"
+      ],
+      "Set up recovery": [
+        "Kurtarmayı kur"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
       ]
     },
     "action": {
@@ -8558,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "SSO için yapılandırılmış etki alanındaki e-posta adresini kullanın"
       ]
     },
     "error": {
@@ -15039,6 +15060,33 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grup"
+      ],
+      "${ count } user": [
+        "${ count } kullanıcı",
+        "${ count } kullanıcı"
+      ],
+      "${ count } user connected": [
+        "${ count } kullanıcı bağlandı",
+        "${ count } kullanıcı bağlandı"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "**${ applicationName }** uygulamasına geri dönün ve tekrar oturum açın."
+      ],
+      "Reading connections…": [
+        "Bağlantılar okunuyor…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "${ userName } kullanıcısının SSO ile oturum açmak için kullandığı e-posta adresini güncelleyin. Örneğin kimlik sağlayıcınızda bu adres değiştiyse. Yeni e-posta adresi kullanıcının adres listesine de eklenir."
+      ],
+      "You can safely close this tab.": [
+        "Bu sekmeyi güvenle kapatabilirsiniz."
       ]
     },
     "info": {
@@ -17470,6 +17518,9 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Access:": [
+        "Erişim:"
       ]
     },
     "label": {
@@ -17549,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Geçerli ${ group.name } kaydı bulundu"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Varsayılan değeri kullanın (örn. “@” veya boş bırakın)"
       ]
     },
     "Label for new member": {
@@ -18457,6 +18511,9 @@
       ],
       "Sign in": [
         "Oturum aç"
+      ],
+      "Change SSO email": [
+        "SSO e-posta adresini değiştir"
       ]
     },
     "member_password_reset": {
@@ -22647,6 +22704,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Kurtarma kurulumunuz sağlam. Ancak tamamlanması gereken birkaç eksik var. Eklediğiniz her seçenek güvenlik ağınızı daha da güçlendirir."
+      ],
+      "Complete recovery setup": [
+        "Kurtarma kurulumunu tamamla"
+      ],
+      "Excellent recovery setup": [
+        "Kurtarma kurulumu mükemmel"
+      ],
+      "Incomplete recovery setup": [
+        "Kurtarma kurulumu tamamlanmamış"
+      ],
+      "No recovery options": [
+        "Herhangi bir kurtarma seçeneği yok"
+      ],
+      "Solid recovery setup": [
+        "Sağlam kurtarma kurulumu"
+      ],
+      "Unsafe recovery setup": [
+        "Güvenli olmayan kurtarma kurulumu"
       ]
     },
     "Recovery score item": {
@@ -25315,6 +25390,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Tek oturum açma yapılandırmanız silinecek"
+      ],
+      "If you closed it, start again from the app.": [
+        "Kapattıysanız uygulamadan tekrar başlayın."
+      ],
+      "Verification didn't finish": [
+        "Doğrulama tamamlanmadı"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Kuruluşunuzun oturum açma bilgileri, bu bilgileri isteyen ${ BRAND_NAME } penceresine geri gönderilemedi. Lütfen o pencereye geri dönün ve tekrar deneyin."
       ]
     },
     "sso: auth device state": {
@@ -26521,6 +26605,12 @@
       ],
       "User enabled": [
         "Kullanıcı etkinleştirildi"
+      ],
+      "Domain is now used for SSO only": [
+        "Etki alanı artık yalnızca tek oturum açma için kullanılıyor"
+      ],
+      "SSO email updated": [
+        "SSO e-posta adresi güncellendi"
       ]
     },
     "Success message after sorting folders": {
@@ -29105,6 +29195,12 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Change SSO email": [
+        "SSO e-posta adresini değiştir"
+      ],
+      "This sign-in request is no longer valid": [
+        "Bu oturum açma isteği artık geçerli değil"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30932,6 +31028,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Yılda bir, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gizli kullanıcıların adresleri dönüştürülemez. Devam etmeden önce bunları devre dışı bırakın."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "${ domainName } üzerindeki tüm adresler dış adreslere dönüştürülecek. Artık e-posta göndermeyecek veya almayacaklar ve bunlar için uçtan uca şifreleme kapatılacak. Kullanıcılar tek oturum açma ile oturum açmayı sürdürebilir."
+      ],
+      "Converting addresses": [
+        "Adresler dönüştürülüyor"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "${ domainName } üzerindeki adresler harici adreslere dönüştürülüyor."
+      ],
+      "Use domain for SSO only?": [
+        "Etki alanı yalnızca tek oturum açma için kullanılsın mı?"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "${ maxReliableSecurityKeyLength } karakterden uzun güvenlik anahtarlarında, örneğin Safari ve Firefox gibi eski macOS ve iOS sürümlerinde oturum açma başarısız olabilir. Böyle bir durumda artık kullanmadığınız anahtarları silmelisiniz.",
+        "${ maxReliableSecurityKeyLength } karakterden uzun güvenlik anahtarlarında, örneğin Safari ve Firefox gibi eski macOS ve iOS sürümlerinde oturum açma başarısız olabilir. Böyle bir durumda artık kullanmadığınız anahtarları silmelisiniz."
       ]
     }
   }

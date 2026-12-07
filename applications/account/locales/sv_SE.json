@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Change email": [
+        "Ändra e-post"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
       ]
     },
     "action": {
@@ -8570,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Noll nycklar återaktiverade"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Använd en e-postadress på en domän som är konfigurerad för SSO"
       ]
     },
     "error": {
@@ -12369,7 +12378,7 @@
         "Om e-postadressen du angav användes för att reservera ett barns e-postadress skickar vi aktiveringskupongen igen."
       ],
       "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
-        "\nOm uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
+        "Om uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "Om systemets tidszon inte matchar den nuvarande tidszonen kommer du att bli ombedd att uppdatera den (högst en gång per dag)."
@@ -15054,6 +15063,33 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ count } group": [
+        "${ count } grupp",
+        "${ count } grupper"
+      ],
+      "${ count } user": [
+        "${ count } användare",
+        "${ count } användare"
+      ],
+      "${ count } user connected": [
+        "${ count } användare ansluten",
+        "${ count } användare anslutna"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Gå tillbaka till **${ applicationName }** och logga in igen."
+      ],
+      "Reading connections…": [
+        "Läser anslutningar..."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Uppdatera e-postadressen som ${ userName } använder för att logga in med SSO, till exempel efter att den har ändrats hos din identitetsleverantör. Den nya e-postadressen läggs också till i deras adresser."
+      ],
+      "You can safely close this tab.": [
+        "Du kan stänga denna flik säkert."
       ]
     },
     "info": {
@@ -17485,6 +17521,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Access:": [
+        "Tillträde:"
       ]
     },
     "label": {
@@ -17564,6 +17603,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Giltig ${ group.name }-post hittades"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Använd standardvärde (t ex \"@\" eller lämna det tomt)"
       ]
     },
     "Label for new member": {
@@ -18472,6 +18514,9 @@
       ],
       "Sign in": [
         "Logga in"
+      ],
+      "Change SSO email": [
+        "Ändra SSO e-post"
       ]
     },
     "member_password_reset": {
@@ -19739,7 +19784,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -19748,7 +19793,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -25357,6 +25402,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Din SSO-konfiguration kommer att tas bort."
+      ],
+      "If you closed it, start again from the app.": [
+        "Om du stängde det, börja igen från appen."
+      ],
+      "Verification didn't finish": [
+        "Verifiering avslutades inte"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Din organisations inloggning kunde inte skickas tillbaka till ${ BRAND_NAME }-fönstret som begärde den. Gå tillbaka till det fönstret och försök igen."
       ]
     },
     "sso: auth device state": {
@@ -26563,6 +26617,12 @@
       ],
       "User enabled": [
         "Användare aktiverad"
+      ],
+      "Domain is now used for SSO only": [
+        "Domän används nu bara för SSO"
+      ],
+      "SSO email updated": [
+        "SSO e-post uppdaterad"
       ]
     },
     "Success message after sorting folders": {
@@ -29156,6 +29216,12 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Change SSO email": [
+        "Ändra SSO e-post"
+      ],
+      "This sign-in request is no longer valid": [
+        "Denna inloggningsförfrågan är inte längre giltig"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30983,6 +31049,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligen, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresser för privata användare kan inte konverteras. Inaktivera dem innan du fortsätter."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alla adresser på ${ domainName } kommer att bli externa adresser. De kommer inte längre att kunna skicka eller ta emot e-post, och end-to-end-kryptering kommer att inaktiveras för dem. Användare kan fortfarande logga in med SSO."
+      ],
+      "Converting addresses": [
+        "Konverterar adresser"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Konverterar adresserna på ${ domainName } till externa adresser."
+      ],
+      "Use domain for SSO only?": [
+        "Använd domän för bara SSO?"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Med fler än ${ maxReliableSecurityKeyLength } säkerhetsnyckel kan inloggningen misslyckas på äldre versioner av macOS och iOS, till exempel i Safari och Firefox. Om det händer, ta bort de nycklar du inte längre använder.",
+        "Med fler än ${ maxReliableSecurityKeyLength } säkerhetsnycklar kan inloggningen misslyckas på äldre versioner av macOS och iOS, till exempel i Safari och Firefox. Om det händer, ta bort de nycklar du inte längre använder."
       ]
     }
   }

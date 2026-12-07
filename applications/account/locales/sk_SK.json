@@ -2485,6 +2485,24 @@
       ],
       "Zoom out": [
         "Oddialiť"
+      ],
+      "Add options": [
+        "Pridať možnosti"
+      ],
+      "Change email": [
+        "Zmeniť email"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Skóre obnovenia: ${ score } z ${ maxScore }, ${ scoreLabel }, zobraziť podrobnosti"
+      ],
+      "Review options": [
+        "Skontrolovať možnosti"
+      ],
+      "Set up recovery": [
+        "Nastaviť obnovenie"
+      ],
+      "Use for SSO only": [
+        "Používať len na SSO"
       ]
     },
     "action": {
@@ -8670,6 +8688,9 @@
       ],
       "Zero keys reactivated": [
         "Žiadne kľúče neboli znovu aktivované"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "oužite email na doméne nakonfigurovanej pre SSO"
       ]
     },
     "error": {
@@ -15350,6 +15371,42 @@
       ],
       "Zoom meeting": [
         "Zoom míting"
+      ],
+      "${ count } group": [
+        "${ count } skupina",
+        "${ count } skupiny",
+        "${ count } skupiny",
+        "${ count } skupín"
+      ],
+      "${ count } user": [
+        "${ count } používateľ",
+        "${ count } používatelia",
+        "${ count } používateľa",
+        "${ count } používateľov"
+      ],
+      "${ count } user connected": [
+        "${ count } pripojený používateľ",
+        "${ count } pripojení používatelia",
+        "${ count } pripojených používateľov",
+        "${ count } pripojených používateľov"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Vráťte sa do aplikácie **${ applicationName }** a prihláste sa znova."
+      ],
+      "Load history is still being collected.": [
+        "História zaťaženia sa ešte zhromažďuje."
+      ],
+      "Reading connections…": [
+        "Načítavajú sa pripojenia…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Aktualizujte email, ktorý ${ userName } používa na prihlásenie cez SSO, napríklad keď sa zmenil u vášho poskytovateľa identity. Nový email sa zároveň pridá k adresám používateľa."
+      ],
+      "You can safely close this tab.": [
+        "Túto kartu môžete pokojne zavrieť."
       ]
     },
     "info": {
@@ -17798,6 +17855,12 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "Access:": [
+        "Prístup:"
+      ],
+      "Current load": [
+        "Aktuálne zaťaženie"
       ]
     },
     "label": {
@@ -17879,6 +17942,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Bol nájdený platný záznam ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Použiť predvolenú hodnotu (napr. „@“ alebo nechať prázdne)"
       ]
     },
     "Label for new member": {
@@ -18435,6 +18501,18 @@
       ],
       "More usage": [
         "Ďalšie možnosti použitia"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Prístup k API s ${ credits } kreditom mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne",
+        "Prístup k API s ${ credits } kreditu mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Prístup k API s ${ credits } kreditom mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditu mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa"
       ]
     },
     "lumo_2026: Info": {
@@ -18809,6 +18887,9 @@
       ],
       "Sign in": [
         "Prihlásiť sa"
+      ],
+      "Change SSO email": [
+        "Zmeniť email pre SSO"
       ]
     },
     "member_password_reset": {
@@ -22351,6 +22432,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Niečo sa pokazilo. Overenie Google Pay zlyhalo."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Niečo sa pokazilo. Overenie pomocou ${ IDEAL_WERO_BRAND_NAME } zlyhalo."
       ]
     },
     "Payments.iDEAL": {
@@ -23128,6 +23212,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Váš plán obnovy je dobre nastavený, zostáva však ešte pár medzier, ktoré treba vyplniť. Každá pridaná možnosť posilňuje vašu bezpečnostnú sieť."
+      ],
+      "Complete recovery setup": [
+        "Úplné nastavenie obnovenia"
+      ],
+      "Excellent recovery setup": [
+        "Výborné nastavenie obnovenia"
+      ],
+      "Incomplete recovery setup": [
+        "Neúplné nastavenie obnovenia"
+      ],
+      "No recovery options": [
+        "Žiadne možnosti obnovenia"
+      ],
+      "Solid recovery setup": [
+        "Dobré nastavenie obnovenia"
+      ],
+      "Unsafe recovery setup": [
+        "Riskantné nastavenie obnovenia"
       ]
     },
     "Recovery score item": {
@@ -25910,6 +26012,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Vaše nastavenie SSO bude vymazané."
+      ],
+      "If you closed it, start again from the app.": [
+        "Ak ste okno zatvorili, začnite znova v aplikácii."
+      ],
+      "Verification didn't finish": [
+        "Overenie sa nedokončilo"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Prihlásenie cez vašu organizáciu sa nepodarilo odoslať späť do okna ${ BRAND_NAME }, ktoré oň požiadalo. Vráťte sa do tohto okna a skúste to znova."
       ]
     },
     "sso: auth device state": {
@@ -26398,6 +26509,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Váš plán bol zakúpený pomocou aplikácie pre iOS. Ak chcete vykonať zmeny vo svojom pláne alebo aktualizovať podrobnosti o platbe, budete musieť prejsť do obchodu Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Správa predplatného v Google Play a Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaše plány boli zakúpené v aplikáciách pre Android a iOS. Ak chcete plány zmeniť alebo aktualizovať platobné údaje, musíte prejsť do obchodu, v ktorom ste jednotlivé plány kúpili."
       ]
     },
     "subscription downgrading info": {
@@ -27154,6 +27277,12 @@
       ],
       "User enabled": [
         "Používateľ povolený"
+      ],
+      "Domain is now used for SSO only": [
+        "Doména sa teraz používa len na SSO"
+      ],
+      "SSO email updated": [
+        "Email pre SSO bol aktualizovaný"
       ]
     },
     "Success message after sorting folders": {
@@ -29778,6 +29907,12 @@
       ],
       "Your subscriptions": [
         "Vaše predplatné"
+      ],
+      "Change SSO email": [
+        "Zmeniť email pre SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Táto žiadosť o prihlásenie už nie je platná"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31705,6 +31840,34 @@
       ],
       "Yearly, ${ untilString }": [
         "Ročne, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresy súkromných používateľov nie je možné previesť. Pred pokračovaním ich deaktivujte."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Všetky adresy na doméne ${ domainName } sa zmenia na externé adresy. Už nebudú môcť odosielať ani prijímať emaily a vypne sa pre ne end-to-end šifrovanie. Používatelia sa budú môcť naďalej prihlasovať cez SSO."
+      ],
+      "Converting addresses": [
+        "Prevádzanie adries"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Adresy na doméne ${ domainName } sa prevádzajú na externé adresy."
+      ],
+      "Use domain for SSO only?": [
+        "Používať doménu len na SSO?"
+      ],
+      "Use for SSO only": [
+        "Používať len na SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Ak máte viac ako ${ maxReliableSecurityKeyLength } bezpečnostný kľúč, prihlásenie môže zlyhať v starších verziách systémov macOS a iOS, napríklad v prehliadačoch Safari a Firefox. Ak sa to stane, odstráňte kľúče, ktoré už nepoužívate.",
+        "Ak máte viac ako ${ maxReliableSecurityKeyLength } bezpečnostné kľúče, prihlásenie môže zlyhať v starších verziách systémov macOS a iOS, napríklad v prehliadačoch Safari a Firefox. Ak sa to stane, odstráňte kľúče, ktoré už nepoužívate.",
+        "Ak máte viac ako ${ maxReliableSecurityKeyLength } bezpečnostného kľúča, prihlásenie môže zlyhať v starších verziách systémov macOS a iOS, napríklad v prehliadačoch Safari a Firefox. Ak sa to stane, odstráňte kľúče, ktoré už nepoužívate.",
+        "Ak máte viac ako ${ maxReliableSecurityKeyLength } bezpečnostných kľúčov, prihlásenie môže zlyhať v starších verziách systémov macOS a iOS, napríklad v prehliadačoch Safari a Firefox. Ak sa to stane, odstráňte kľúče, ktoré už nepoužívate."
       ]
     }
   }

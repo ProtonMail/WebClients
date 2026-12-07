@@ -1859,6 +1859,18 @@
       ],
       "Zoom out": [
         "Pomniejsz"
+      ],
+      "Change email": [
+        "Zmień adres"
+      ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ]
     },
     "action": {
@@ -8678,6 +8690,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "App": [
+        "Aplikacja"
       ]
     },
     "Header for addresses table": {
@@ -12923,6 +12938,15 @@
       ],
       "Zoom meeting": [
         "spotkanie na Zoom"
+      ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "Adres **${ emailAddress }** służy również do logowania się na oddzielne konto ${ BRAND_NAME }, poza aplikacją ${ MAIL_APP_NAME }."
+      ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ]
     },
     "info": {
@@ -15162,6 +15186,9 @@
       ],
       "ZIP code": [
         "Kod pocztowy"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "label": {
@@ -17103,6 +17130,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
       ]
     },
     "new_plans: feature highlight": {
@@ -17927,6 +17957,9 @@
       ],
       "Your subscription renews soon": [
         "Subskrypcja odnowi się wkrótce"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
       ]
     },
     "Offer fearue": {
@@ -18039,6 +18072,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Subskrypcja ${ planTitle } rozpocznie się ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Option": {
@@ -25805,6 +25841,9 @@
       ],
       "Your subscriptions": [
         "Twoja subskrypcja"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27468,6 +27507,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Co rok, ${ untilString }"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     }
   }

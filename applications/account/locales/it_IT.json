@@ -1902,7 +1902,7 @@
         "Rivedi le modifiche"
       ],
       "Review options": [
-        "Rivedi le opzioni"
+        "Rivedi opzioni"
       ],
       "Review policies": [
         "Revisiona le politiche"
@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Change email": [
+        "Modifica email"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per SSO"
       ]
     },
     "action": {
@@ -3762,7 +3768,7 @@
         "Si applica a tutti i tuoi indirizzi Gmail connessi."
       ],
       "Don’t miss private emails while you still check Gmail. Emails from other ${ MAIL_APP_NAME } users stay in ${ MAIL_APP_NAME }, so we’ll remind you in Gmail with the subject and a link.": [
-        "Non perderti le email private mentre controlli Gmail. Le email degli altri utenti di ${ MAIL_APP_NAME } rimarranno in ${ MAIL_APP_NAME }, quindi ti invieremo una notifica su Gmail con l'oggetto e un link."
+        "Non perderti le email private mentre controlli Gmail. Le email degli altri utenti di ${ MAIL_APP_NAME } rimarranno in ${ MAIL_APP_NAME }, quindi ti verrà inviata una notifica su Gmail con l'oggetto e un link."
       ],
       "Get a reminder in Gmail when another ${ MAIL_APP_NAME } user emails you. Applies to all connected addresses.": [
         "Ricevi una promemoria su Gmail quando un altro utente di ${ MAIL_APP_NAME } ti invia un'email. Ciò si applicherà a tutti gli indirizzi collegati."
@@ -8570,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Utilizza un'email appartenente a un dominio configurato per l'SSO"
       ]
     },
     "error": {
@@ -13402,7 +13411,7 @@
         "Imposta la password"
       ],
       "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
-        "Imposta i requisiti per le password, l'applicazione dell'autenticazione a due fattori e le regole di condivisione per proteggere le casseforti del tuo team."
+        "Imposta i requisiti per le password, l'applicazione della 2FA e le regole di condivisione per proteggere le casseforti del tuo team."
       ],
       "Set the name and allocated licenses": [
         "Imposta il nome e le licenze assegnate"
@@ -14405,7 +14414,7 @@
         "Stiamo sviluppando un nuovo modo per gestire la tua organizzazione e stiamo cercando utenti specifici che partecipino a una videochiamata per provare una versione preliminare. Ti interessa sapere se sei il candidato giusto? Rispondi a qualche breve domanda per scoprire se puoi partecipare."
       ],
       "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
-        "Copia dei tuoi file da Google Drive a ${ DRIVE_APP_NAME }."
+        "È in corso la copia dei tuoi file da Google Drive a ${ DRIVE_APP_NAME }."
       ],
       "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
         "Abbiamo notato che alcuni utenti non hanno ancora riscattato il proprio account ${ BRAND_NAME }."
@@ -14516,7 +14525,7 @@
         "Con i gruppi puoi inviare email in modo rapido e semplice a tutte le persone di un gruppo specifico."
       ],
       "With managed companies, you can add, edit, and disable access for organizations you oversee.": [
-        "Con le società gestite; puoi aggiungere, modificare e disabilitare l'accesso per le organizzazioni che supervisioni."
+        "Con le società gestite puoi aggiungere, modificare e disabilitare l'accesso per le organizzazioni che supervisioni."
       ],
       "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
         "Con VPN Professional, gli amministratori possono imporre la VPN sempre attiva per tutti i membri dell'organizzazione, oltre a gateway privati, criteri di accesso e monitoraggio."
@@ -15051,6 +15060,33 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "${ count } group": [
+        "${ count } gruppo",
+        "${ count } gruppi"
+      ],
+      "${ count } user": [
+        "${ count } utente",
+        "${ count } utenti"
+      ],
+      "${ count } user connected": [
+        "${ count } utente connesso",
+        "${ count } utenti connessi"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Torna a **${ applicationName }** ed effettua nuovamente l'accesso."
+      ],
+      "Reading connections…": [
+        "Lettura delle connessioni in corso..."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Aggiorna l'email che ${ userName } utilizza per accedere tramite SSO, ad esempio dopo che è stato modificato dal tuo provider d'identità. La nuova email verrà aggiunta anche ai suoi indirizzi."
+      ],
+      "You can safely close this tab.": [
+        "Puoi chiudere questa scheda in sicurezza."
       ]
     },
     "info": {
@@ -17482,6 +17518,9 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Access:": [
+        "Accesso:"
       ]
     },
     "label": {
@@ -17561,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Record ${ group.name } valido trovato"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Utilizza il valore predefinito (ad esempio \"@\" oppure lascialo vuoto)"
       ]
     },
     "Label for new member": {
@@ -18469,6 +18511,9 @@
       ],
       "Sign in": [
         "Accedi"
+      ],
+      "Change SSO email": [
+        "Modifica l'email SSO"
       ]
     },
     "member_password_reset": {
@@ -20147,7 +20192,7 @@
         "Link copiato negli appunti"
       ],
       "Members can now reset their password with their recovery phrase": [
-        "Ora i membri possono reimpostare la propria password utilizzando la frase di recupero."
+        "Ora i membri possono reimpostare la propria password utilizzando la frase di recupero"
       ],
       "Monitoring disabled": [
         "Monitoraggio disabilitato"
@@ -21280,7 +21325,7 @@
         "Open source e verificato"
       ],
       "Open source and independently audited": [
-        "Software open source e sottoposto a verifica indipendente."
+        "Software open source e sottoposto a verifica indipendente"
       ],
       "Open-source and audited": [
         "Codice open source ed esaminabile"
@@ -25345,6 +25390,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "La tua configurazione SSO verrà eliminata."
+      ],
+      "If you closed it, start again from the app.": [
+        "Se l'hai chiusa, riavviala dall'app."
+      ],
+      "Verification didn't finish": [
+        "La verifica non è terminata"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Non è stato possibile inviare le credenziali di accesso della tua organizzazione alla finestra ${ BRAND_NAME } che le ha richieste. Torna a quella finestra e riprova."
       ]
     },
     "sso: auth device state": {
@@ -26551,6 +26605,12 @@
       ],
       "User enabled": [
         "Utente abilitato"
+      ],
+      "Domain is now used for SSO only": [
+        "Il dominio viene ora utilizzato solo per l'SSO"
+      ],
+      "SSO email updated": [
+        "Email SSO aggiornata"
       ]
     },
     "Success message after sorting folders": {
@@ -29135,6 +29195,12 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Change SSO email": [
+        "Modifica l'email SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Questa richiesta di accesso non è più valida"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30962,6 +31028,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Ogni anno, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gli indirizzi degli utenti privati ​​non possono essere convertiti. Disabilitali prima di continuare."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Tutti gli indirizzi su ${ domainName } diventeranno indirizzi esterni. Non invieranno né riceveranno più email e la crittografia end-to-end verrà disattivata per questi indirizzi. Gli utenti potranno comunque accedere tramite SSO."
+      ],
+      "Converting addresses": [
+        "Conversione di indirizzi"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversione di indirizzi su ${ domainName } a indirizzi esterni."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizzare il dominio solo per l'SSO?"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per l'SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Con più di ${ maxReliableSecurityKeyLength } chiave di sicurezza, l'accesso potrebbe non riuscire nelle versioni precedenti di macOS e iOS, ad esempio in Safari e Firefox. In tal caso, rimuovi le chiavi che non utilizzi più.",
+        "Con più di ${ maxReliableSecurityKeyLength } chiavi di sicurezza, l'accesso potrebbe non riuscire nelle versioni precedenti di macOS e iOS, ad esempio in Safari e Firefox. In tal caso, rimuovi le chiavi che non utilizzi più."
       ]
     }
   }

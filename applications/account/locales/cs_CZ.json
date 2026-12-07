@@ -1850,6 +1850,9 @@
       ],
       "Zoom out": [
         "Oddálit"
+      ],
+      "Change email": [
+        "Změnit e-mail"
       ]
     },
     "action": {
@@ -12826,6 +12829,12 @@
       ],
       "Zoom meeting": [
         "schůzku na Zoomu"
+      ],
+      "Disconnected": [
+        "Odpojeno"
+      ],
+      "Turn on SSO": [
+        "Zapnout SSO"
       ]
     },
     "info": {
@@ -15056,6 +15065,12 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "${ count } manager": [
+        "${ count } manažér",
+        "${ count } manažéři",
+        "${ count } manažérů",
+        "${ count } manažérů"
       ]
     },
     "label": {
@@ -27285,6 +27300,27 @@
       ],
       "Yearly, ${ untilString }": [
         "Ročně, ${ untilString }"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } user is waiting for your approval.": [
+        "${ n } uživatel čeká na vaše potvrzení",
+        "${ n } uživaté čekají na vaše potvrzení",
+        "${ n } uživatelů čekají na vaše potvrzení",
+        "${ n } uživatů čekají na vaše potvrzení"
+      ]
+    },
+    "organization key reset": {
+      "User (${ n })": [
+        "Uživatel (${ n })",
+        "Uživatelé (${ n })",
+        "Uživatelů (${ n })",
+        "Uživatelů (${ n })"
+      ]
+    },
+    "Service account status": {
+      "Active": [
+        "Aktivní"
       ]
     }
   }

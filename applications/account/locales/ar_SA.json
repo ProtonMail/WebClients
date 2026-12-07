@@ -1933,6 +1933,12 @@
       ],
       "Zoom out": [
         "تصغير"
+      ],
+      "Change email": [
+        "تغيير البريد الإلكتروني"
+      ],
+      "Use for SSO only": [
+        "يُستخدم لتسجيل الدخول الموحد فقط"
       ]
     },
     "action": {
@@ -7516,6 +7522,9 @@
       ],
       "Zero keys reactivated": [
         "صفر من المفاتيح تم اعادة تفعليه"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "استخدم عنوان بريد إلكتروني على نطاق تم إعداده لتسجيل الدخول الموحّد (SSO)"
       ]
     },
     "error": {
@@ -13474,6 +13483,39 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } من ${ total }"
+      ],
+      "Find your files": [
+        "اعثر على ملفاتك"
+      ],
+      "Load history is still being collected.": [
+        "لا يزال جاريًا جمع سجل الأحمال."
+      ],
+      "Reading connections…": [
+        "جاري قراءة الاتصالات…"
+      ],
+      "Runs in the background": [
+        "يعمل في الخلفية"
+      ],
+      "They'll be in a new folder in My files.": [
+        "ستجدها في مجلد جديد ضمن «ملفاتي»."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "هذه الميزة غير مدعومة في خطتك. تواصل مع المسؤول لديك للحصول على صلاحية الوصول إليها."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "حدّث عنوان البريد الإلكتروني الذي يستخدمه ${ userName } لتسجيل الدخول الموحّد (SSO)، على سبيل المثال بعد تغييره لدى موفّر الهوية الخاص بك. ستتم أيضًا إضافة عنوان البريد الإلكتروني الجديد إلى قائمة عناوين المستخدم."
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "نقوم بنسخ ملفاتك من Google Drive إلى ${ DRIVE_APP_NAME }."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "يمكنك إغلاق هذا ومواصلة استخدام ${ DRIVE_APP_NAME }."
+      ],
+      "You can safely close this tab.": [
+        "يمكنك إغلاق علامة التبويب هذه بأمان."
       ]
     },
     "info": {
@@ -15758,6 +15800,12 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Access:": [
+        "وصول:"
+      ],
+      "Current load": [
+        "الحمل الحالي"
       ]
     },
     "label": {
@@ -15838,6 +15886,9 @@
       ],
       "Valid ${ group.name } record found": [
         "تم العثور على سجل ${ group.name } صالح"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "استخدم القيمة الافتراضية (على سبيل المثال \"@\" أو اتركها فارغة"
       ]
     },
     "Label for new member": {
@@ -16722,6 +16773,9 @@
       ],
       "Sign in": [
         "تسجيل الدخول"
+      ],
+      "Change SSO email": [
+        "تغيير البريد الإلكتروني لتسجيل الدخول الموحد"
       ]
     },
     "Message": {
@@ -23381,6 +23435,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "سيُحذف تكوين SSO الخاص بك."
+      ],
+      "If you closed it, start again from the app.": [
+        "إذا أغلقت النافذة، فابدأ من جديد من داخل التطبيق."
+      ],
+      "Verification didn't finish": [
+        "لم تكتمل عملية التحقق"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "تعذّر إرسال نتيجة تسجيل الدخول إلى مؤسستك إلى نافذة ${ BRAND_NAME } التي طلبتها. عُد إلى تلك النافذة وحاول مرة أخرى."
       ]
     },
     "sso: auth device state": {
@@ -23844,6 +23907,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "تم شراء خطتك باستخدام تطبيق iOS. لإجراء تغييرات على خطتك أو تحديث تفاصيل الدفع، ستحتاج إلى الانتقال إلى Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "بالنسبة لمتجر تطبيقات Apple (Apple App Store): سجّل الدخول إلى حسابك في المتجر، ثم اختر ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "بالنسبة لـ Google Play: سجّل الدخول إلى حسابك في متجر Play، ثم اضغط على ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "إدارة اشتراكاتك على Google Play وApple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "لقد اشتريت خططك باستخدام تطبيقات Android وiOS. لذا، لإجراء تغييرات على خططك أو تحديث تفاصيل الدفع، ستحتاج إلى الانتقال إلى المتجر الذي استخدمته لشراء كل خطة."
       ]
     },
     "subscription downgrading info": {
@@ -24571,6 +24646,12 @@
       ],
       "User enabled": [
         "تم تفعيل المستخدم"
+      ],
+      "Domain is now used for SSO only": [
+        "يُستخدم النطاق الآن لتسجيل الدخول الموحد فقط"
+      ],
+      "SSO email updated": [
+        "تم تحديث البريد الإلكتروني لتسجيل الدخول الموحّد (SSO)"
       ]
     },
     "Success message after sorting folders": {
@@ -26883,6 +26964,12 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Change SSO email": [
+        "تغيير البريد الإلكتروني لتسجيل الدخول الموحد"
+      ],
+      "Session limit reached": [
+        "تم الوصول إلى حد الجلسات"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -28688,6 +28775,31 @@
       ],
       "Yearly, ${ untilString }": [
         "سنويًا، ${ untilString }"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "قم بالترقية لتفعيل ${ DARK_WEB_MONITORING_NAME }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "لا يمكن تحويل عناوين المستخدمين الخصوصيين. يرجى تعطيلها قبل المتابعة."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "ستصبح جميع العناوين على النطاق ${ domainName } عناوين خارجية. ولن تتمكن بعد ذلك من إرسال رسائل البريد الإلكتروني أو استقبالها، وسيتم تعطيل التشفير التام بين الطرفين لهذه العناوين. وسيظل بإمكان المستخدمين تسجيل الدخول باستخدام SSO"
+      ],
+      "Converting addresses": [
+        "تحويل العناوين"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "تحويل العناوين الموجودة على ${ domainName } إلى عناوين خارجية."
+      ],
+      "Use domain for SSO only?": [
+        "هل يُستخدم النطاق لتسجيل الدخول الموحد فقط؟"
+      ],
+      "Use for SSO only": [
+        "يُستخدم لتسجيل الدخول الموحد فقط"
       ]
     }
   }

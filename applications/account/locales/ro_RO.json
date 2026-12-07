@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Change email": [
+        "Modificare e-mail"
+      ],
+      "Use for SSO only": [
+        "Folosire doar SSO"
       ]
     },
     "action": {
@@ -8626,6 +8632,9 @@
       ],
       "Zero keys reactivated": [
         "Zero taste reactivate."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Utilizați o adresă de e-mail de pe un domeniu configurat pentru SSO."
       ]
     },
     "error": {
@@ -15206,6 +15215,33 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grupuri",
+        "${ count } de grupuri"
+      ],
+      "${ count } user": [
+        "${ count } utilizator",
+        "${ count } utilizatori",
+        "${ count } de utilizatori"
+      ],
+      "${ count } user connected": [
+        "${ count } utilizator conectat",
+        "${ count } utilizatori conectați",
+        "${ count } de utilizatori conectați"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Reveniți la **${ applicationName }** și reautentificați-vă."
+      ],
+      "Reading connections…": [
+        "Se citesc conexiunile…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualizați e-mailul pe care ${ userName } îl folosește pentru a se conecta cu SSO, de exemplu după ce s-a modificat în furnizorul dvs. de identitate. Noul e-mail este adăugat și la adresele sale."
+      ],
+      "You can safely close this tab.": [
+        "Puteți închide această filă în siguranță."
       ]
     },
     "info": {
@@ -17647,6 +17683,9 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Access:": [
+        "Accesare:"
       ]
     },
     "label": {
@@ -17727,6 +17766,9 @@
       ],
       "Valid ${ group.name } record found": [
         "S-a găsit o înregistrare ${ group.name } validă"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Utilizare valoare implicită (de exemplu, „@” sau lăsați gol)"
       ]
     },
     "Label for new member": {
@@ -18652,6 +18694,9 @@
       ],
       "Sign in": [
         "Autentificare"
+      ],
+      "Change SSO email": [
+        "Modificare e-mail SSO"
       ]
     },
     "member_password_reset": {
@@ -25651,6 +25696,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Configurarea pentru autentificarea unică (SSO) va fi ștearsă."
+      ],
+      "If you closed it, start again from the app.": [
+        "Dacă ați închis, luați-o de la capăt din aplicație."
+      ],
+      "Verification didn't finish": [
+        "Verificarea nu s-a finalizat"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Autentificarea organizației nu a putut fi trimisă înapoi la fereastra ${ BRAND_NAME } care a solicitat-o. Reveniți la acea fereastră și reîncercați."
       ]
     },
     "sso: auth device state": {
@@ -26882,6 +26936,12 @@
       ],
       "User enabled": [
         "Utilizatorul a fost activat."
+      ],
+      "Domain is now used for SSO only": [
+        "Domeniul este utilizat acum exclusiv pentru SSO."
+      ],
+      "SSO email updated": [
+        "E-mail SSO actualizat."
       ]
     },
     "Success message after sorting folders": {
@@ -29486,6 +29546,12 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Change SSO email": [
+        "Modificare e-mail SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Această solicitare de autentificare nu mai este valid."
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -31363,6 +31429,33 @@
       ],
       "Yearly, ${ untilString }": [
         "Anual, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresele utilizatorilor privați nu pot fi convertite. Dezactivați-le înainte de a continua."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toate adresele de pe ${ domainName } vor deveni adrese externe. Acestea nu vor mai trimite și nici nu vor mai primi e-mailuri, iar criptarea bilaterală va fi dezactivată pentru ele. Utilizatorii se pot autentifica în continuare folosind SSO."
+      ],
+      "Converting addresses": [
+        "Se convertesc adresele"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Se convertesc adresele de pe ${ domainName } în adrese externe."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizați domeniul exclusiv pentru SSO?"
+      ],
+      "Use for SSO only": [
+        "Folosire doar pentru SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } cheie de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați.",
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } chei de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați.",
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } de chei de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați."
       ]
     }
   }

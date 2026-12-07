@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Change email": [
+        "Canvia el correu electrònic"
+      ],
+      "Use for SSO only": [
+        "Fes-lo servir només per a l'SSO"
       ]
     },
     "action": {
@@ -3972,7 +3978,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -4056,8 +4062,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Summary": [
         "Resum"
@@ -8570,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Feu servir un correu electrònic en un domini configurat per a l'SSO"
       ]
     },
     "error": {
@@ -10929,7 +10938,7 @@
         "**Sincronitzeu els codis** a tots els dispositius"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "**Ells reben ${ refereeRewardAmount }** en crèdits si es subscriuen."
+        "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."
       ],
       "**This will disable 2-factor authentication.**": [
         "**Això desactivarà l'autenticació de doble factor.**"
@@ -11161,8 +11170,8 @@
         "Tots els vostres canvis es perdran."
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "S'importaran tots els vostres contactes, fins a un límit d'${ maxContact }",
-        "S'importaran tots els vostres contactes, fins a un límit de ${ maxContact }"
+        "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
+        "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
       "Allocated": [
         "Assignat"
@@ -13294,7 +13303,7 @@
         "Restaura"
       ],
       "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
-        "En reprendre-ho, s'utilitzarà l'espai reservat per a ${ MAIL_APP_NAME }. Quan l'emmagatzematge estigui ple, no podran arribar correus electrònics nous."
+        "En reprendre-la, s'utilitzarà l'espai reservat per a ${ MAIL_APP_NAME }. Quan l'emmagatzematge estigui ple, no podran arribar correus electrònics nous."
       ],
       "Review and export the data for reporting or client invoicing.": [
         "Reviseu i exporteu les dades per a informes o facturació de clients."
@@ -14825,7 +14834,7 @@
         "Rebreu la recompensa en crèdit dos mesos després de finalitzar la prova del vostre amic."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You'll use it to sign in from then on. That's the only change.": [
@@ -14965,7 +14974,7 @@
         "La vostra informació d'inici de sessió no es desarà quan s'hagi completat la importació."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
@@ -15054,6 +15063,30 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grups"
+      ],
+      "${ count } user": [
+        "${ count } usuari",
+        "${ count } usuaris"
+      ],
+      "${ count } user connected": [
+        "${ count } usuari connectat",
+        "${ count } usuaris connectats"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Torneu a **${ applicationName }** i inicieu la sessió de nou."
+      ],
+      "Reading connections…": [
+        "S'estan llegint les connexions…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualitzeu el correu electrònic que utilitza ${ userName } per a iniciar la sessió amb l'SSO, per exemple després que hagi canviat al vostre proveïdor d'identitat. El correu electrònic nou també s'afegeix a les seves adreces."
+      ],
+      "You can safely close this tab.": [
+        "Podeu tancar aquesta pestanya amb seguretat."
       ]
     },
     "info": {
@@ -16970,7 +17003,7 @@
         "Promocions: ofertes, descomptes i correus electrònics de màrqueting"
       ],
       "Prompt to trust keys": [
-        "Demana confirmació per confiar en les claus"
+        "Demana confirmació per a confiar en les claus"
       ],
       "Proration": [
         "Prorrateig"
@@ -17030,7 +17063,7 @@
         "Requereix l'A2F per a tothom"
       ],
       "Require admin approval": [
-        "Requereix aprovació de l'administrador"
+        "Requereix l'aprovació de l'administrador"
       ],
       "Require password check-ins": [
         "Requereix verificacions de contrasenya"
@@ -17485,6 +17518,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Access:": [
+        "Accés:"
       ]
     },
     "label": {
@@ -17564,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "S'ha trobat un registre vàlid de ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Feu servir el valor per defecte (p. ex., \"@\" o deixeu-ho en blanc)"
       ]
     },
     "Label for new member": {
@@ -17844,7 +17883,7 @@
         "Paga la factura"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Privacy policy": [
         "Política de privacitat"
@@ -18075,10 +18114,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accés a l'API, amb ${ credits } crèdit al mes",
@@ -18355,7 +18394,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -18472,6 +18511,9 @@
       ],
       "Sign in": [
         "Inicia la sessió"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
       ]
     },
     "member_password_reset": {
@@ -19639,7 +19681,7 @@
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
       ],
       "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
-        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si suprimiu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
+        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si elimineu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Esteu gaudint d'un preu promocional al vostre pla actual. Si elimineu el vostre compte, perdreu el preu promocional i no estarà disponible si creeu un compte nou."
@@ -22592,7 +22634,7 @@
         "Comproveu l'accés a les opcions de recuperació"
       ],
       "Complete recovery setup": [
-        "Configuració completa de la recuperació"
+        "La configuració de recuperació està completa"
       ],
       "Critical": [
         "Crític"
@@ -25351,6 +25393,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "S'eliminarà la vostra configuració de SSO."
+      ],
+      "If you closed it, start again from the app.": [
+        "Si l'heu tancada, torneu a començar des de l'aplicació."
+      ],
+      "Verification didn't finish": [
+        "La verificació no s'ha completat."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "No s'ha pogut tornar a enviar l'inici de sessió de la vostra organització a la finestra de ${ BRAND_NAME } que el demanava. Torneu a aquesta finestra i proveu-ho de nou."
       ]
     },
     "sso: auth device state": {
@@ -25784,10 +25835,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Got it": [
         "Entesos"
@@ -25814,7 +25865,7 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -26557,6 +26608,12 @@
       ],
       "User enabled": [
         "L'usuari s'ha activat"
+      ],
+      "Domain is now used for SSO only": [
+        "El domini ara es fa servir només per al SSO"
+      ],
+      "SSO email updated": [
+        "S'ha actualitzat el correu electrònic de l'SSO"
       ]
     },
     "Success message after sorting folders": {
@@ -29086,7 +29143,7 @@
         "La prova gratuïta de ${ planName } acaba el ${ textDate }"
       ],
       "Your ${ planTitle } subscription has started": [
-        "La vostra subscripció a ${ planTitle } ha començat"
+        "La subscripció a ${ planTitle } ha començat"
       ],
       "Your admin at ${ orgName } is inviting you to activate your new secure ${ BRAND_NAME } account and update your password.": [
         "El vostre administrador a ${ orgName } us convida a activar el nou compte segur de ${ BRAND_NAME } i a actualitzar-ne la contrasenya."
@@ -29141,6 +29198,12 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Aquesta sol·licitud d'inici de sessió ja no és vàlida"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29278,7 +29341,7 @@
         "El compte està desconnectat"
       ],
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -30148,7 +30211,7 @@
         "Això crearà un adreçaa nova de ${ MAIL_APP_NAME }."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "User created": [
         "S'ha creat l'usuari"
@@ -30239,7 +30302,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"
@@ -30968,6 +31031,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Cada any, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "No es poden convertir les adreces dels usuaris privats. Desactiveu-les abans de continuar."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Totes les adreces de ${ domainName } passaran a ser adreces externes. Ja no enviaran ni rebran correu electrònic, i es desactivarà el xifratge d'extrem a extrem per a elles. Els usuaris podran continuar iniciant la sessió amb el SSO."
+      ],
+      "Converting addresses": [
+        "S'estan convertint les adreces"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "S'estan convertint les adreces de ${ domainName } en adreces externes."
+      ],
+      "Use domain for SSO only?": [
+        "Voleu utilitzar el domini només per al SSO?"
+      ],
+      "Use for SSO only": [
+        "Fes-lo servir només per a l'SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Amb més d'${ maxReliableSecurityKeyLength } clau de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir.",
+        "Amb més de ${ maxReliableSecurityKeyLength } claus de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir."
       ]
     }
   }

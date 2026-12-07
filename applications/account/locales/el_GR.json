@@ -2497,6 +2497,12 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Change email": [
+        "Αλλαγή διεύθυνσης ηλεκτρονικού ταχυδρομείου"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
       ]
     },
     "action": {
@@ -8570,6 +8576,9 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Χρησιμοποιήστε ένα email σε έναν τομέα που έχει ρυθμιστεί για SSO"
       ]
     },
     "error": {
@@ -15054,6 +15063,30 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "${ count } group": [
+        "${ count } ομάδα",
+        "${ count } ομάδες"
+      ],
+      "${ count } user": [
+        "${ count } χρήστης",
+        "${ count } χρήστες"
+      ],
+      "${ count } user connected": [
+        "${ count } χρήστης συνδέθηκε",
+        "${ count } χρήστες συνδέθηκαν"
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Επιστρέψτε στο **${ applicationName }** και συνδεθείτε ξανά."
+      ],
+      "Reading connections…": [
+        "Ανάγνωση συνδέσεων…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Ενημερώστε τη διεύθυνση ηλεκτρονικού ταχυδρομείου που χρησιμοποιεί ο ${ userName } για να συνδεθεί μέσω SSO, για παράδειγμα μετά από αλλαγή της στον πάροχο ταυτότητας που χρησιμοποιείτε. Η νέα διεύθυνση ηλεκτρονικού ταχυδρομείου προστίθεται επίσης στις διευθύνσεις του."
+      ],
+      "You can safely close this tab.": [
+        "Μπορείτε να κλείσετε με ασφάλεια αυτήν την καρτέλα."
       ]
     },
     "info": {
@@ -17485,6 +17518,9 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Access:": [
+        "Πρόσβαση:"
       ]
     },
     "label": {
@@ -17564,6 +17600,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Βρέθηκε έγκυρη εγγραφή ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Χρησιμοποιήστε την προεπιλεγμένη τιμή (π.χ. \"@\" ή αφήστε το κενό)"
       ]
     },
     "Label for new member": {
@@ -18472,6 +18511,9 @@
       ],
       "Sign in": [
         "Είσοδος"
+      ],
+      "Change SSO email": [
+        "Αλλαγή email SSO"
       ]
     },
     "member_password_reset": {
@@ -25348,6 +25390,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Η διαμόρφωση SSO θα διαγραφεί."
+      ],
+      "If you closed it, start again from the app.": [
+        "Αν το κλείσατε, ξεκινήστε ξανά από την εφαρμογή."
+      ],
+      "Verification didn't finish": [
+        "Η επαλήθευση δεν ολοκληρώθηκε"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Δεν ήταν δυνατή η αποστολή της σύνδεσης του οργανισμού σας στο παράθυρο ${ BRAND_NAME } που τη ζήτησε. Επιστρέψτε σε αυτό το παράθυρο και δοκιμάστε ξανά."
       ]
     },
     "sso: auth device state": {
@@ -26554,6 +26605,12 @@
       ],
       "User enabled": [
         "Ο Χρήστης ενεργοποιήθηκε"
+      ],
+      "Domain is now used for SSO only": [
+        "Ο τομέας χρησιμοποιείται πλέον μόνο για SSO"
+      ],
+      "SSO email updated": [
+        "Το email SSO ανανεώθηκε"
       ]
     },
     "Success message after sorting folders": {
@@ -29138,6 +29195,12 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Change SSO email": [
+        "Αλλαγή email SSO"
+      ],
+      "This sign-in request is no longer valid": [
+        "Αυτό το αίτημα σύνδεσης δεν είναι πλέον έγκυρο"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30965,6 +31028,32 @@
       ],
       "Yearly, ${ untilString }": [
         "Ετησίως, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Οι διευθύνσεις ιδιωτών χρηστών δεν μπορούν να μετατραπούν. Απενεργοποιήστε τις πριν συνεχίσετε."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Όλες οι διευθύνσεις στο ${ domainName } θα καταστούν εξωτερικές διευθύνσεις. Δε θα μπορούν πλέον να στέλνουν ή να λαμβάνουν μηνύματα ηλεκτρονικού ταχυδρομείου, ενώ η διατερματική κρυπτογράφηση θα απενεργοποιηθεί για αυτές. Οι χρήστες θα μπορούν να εξακολουθήσουν να συνδέονται μέσω SSO."
+      ],
+      "Converting addresses": [
+        "Μετατροπή διευθύνσεων"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Μετατροπή των διευθύνσεων στο ${ domainName } σε εξωτερικές διευθύνσεις."
+      ],
+      "Use domain for SSO only?": [
+        "Χρήση του τομέα μόνο για SSO;"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Εάν χρησιμοποιείτε περισσότερο από ${ maxReliableSecurityKeyLength } κλειδί ασφαλείας, ενδέχεται να αποτύχει η σύνδεση σε παλαιότερες εκδόσεις του macOS και του iOS, για παράδειγμα στο Safari και τον Firefox. Σε αυτή την περίπτωση, αφαιρέστε τα κλειδιά που δε χρησιμοποιείτε πλέον.",
+        "Εάν χρησιμοποιείτε περισσότερα από ${ maxReliableSecurityKeyLength } κλειδιά ασφαλείας, ενδέχεται να αποτύχει η σύνδεση σε παλαιότερες εκδόσεις του macOS και του iOS, για παράδειγμα στο Safari και τον Firefox. Σε αυτή την περίπτωση, αφαιρέστε τα κλειδιά που δε χρησιμοποιείτε πλέον."
       ]
     }
   }

@@ -2461,6 +2461,30 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Add options": [
+        "Дадаць параметры"
+      ],
+      "Change email": [
+        "Змяніць электронную пошту"
+      ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
+      ],
+      "Resume anyway": [
+        "Узнавіць у любым выпадку"
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
+      ],
+      "Sign out of all other devices": [
+        "Выйсці з усіх іншы прылад"
+      ],
+      "Use for SSO only": [
+        "Выкарыстоўваць толькі для SSO"
+      ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
       ]
     },
     "action": {
@@ -2623,6 +2647,9 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Address action": {
@@ -8524,6 +8551,21 @@
       ],
       "Zero keys reactivated": [
         "Нуль ключоў паўторна актывавана"
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Некаторыя ключы сэрвіснага ўліковага запіс не ўдалося расшыфраваць."
+      ],
+      "The service account address is unavailable. Please try again.": [
+        "Адрасы сэрвіснага ўліковага запісу недаступныя. Паўтарыце спробу."
+      ],
+      "Unlock your organization key to assign managers.": [
+        "Разблакіруйце свае ключы арганізацыі, каб прызначыць менеджараў."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Выкарыстоўвайце адрас электроннай пошты ў дамене, які сканфігурыраваны для SSO"
+      ],
+      "You do not have permission to make these changes.": [
+        "У вас няма дазволу, каб рабіць гэтыя змяненні."
       ]
     },
     "error": {
@@ -9330,6 +9372,9 @@
       ],
       "This security key is already registered to your account.": [
         "Гэты ключ бяспекі ўжо зарэгістраваны ў вашым уліковым запісе."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -9969,6 +10014,12 @@
       ],
       "Username": [
         "Імя карыстальніка"
+      ],
+      "App": [
+        "Праграма"
+      ],
+      "Time": [
+        "Час"
       ]
     },
     "Header for addresses table": {
@@ -14793,6 +14844,60 @@
       ],
       "Zoom meeting": [
         "сустрэчу па Zoom"
+      ],
+      "${ count } group": [
+        "${ count } група",
+        "${ count } групы",
+        "${ count } груп",
+        "${ count } груп"
+      ],
+      "${ count } user connected": [
+        "${ count } карыстальнік падключаны",
+        "${ count } карыстальнікі падключаны",
+        "${ count } карыстальнікаў падключаны",
+        "${ count } карыстальнікаў падключаны"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
+      ],
+      "Add additional users from your organization to manage this service account.": [
+        "Дадайце дадатковых карыстальнікаў са сваёй арганізацыі, каб кіраваць гэтым сэрвісным уліковымі запісам."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Націсніце ${ viewRequest }, а потым прытрымлівайцеся падказак."
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Вярніцеся ў **${ applicationName }** і ўвайдзіце зноў."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Імпартаванне вашых даных з ${ fromEmail }."
+      ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
+      "Signing in": [
+        "Уваход"
+      ],
+      "Signing out of other devices": [
+        "Адбываецца выхад з іншых прылад"
+      ],
+      "This page will continue to the next step.": [
+        "Працяг гэтай старонкі будзе на наступным кроку."
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
+      ],
+      "Unknown app": [
+        "Невядомая праграма"
+      ],
+      "View request": [
+        "Паглядзець запыт"
+      ],
+      "Waiting for your approval…": [
+        "Чакаецца ваша ўхваленне…"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Вашы файлы будуць скапіяваны з Google Drive у ${ DRIVE_APP_NAME }."
       ]
     },
     "info": {
@@ -17232,6 +17337,12 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "Access:": [
+        "Доступ:"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ]
     },
     "label": {
@@ -17313,6 +17424,9 @@
       ],
       "Valid ${ group.name } record found": [
         "Знойдзены сапраўдны запіс ${ group.name }"
+      ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Выкарыстоўвайце прадвызначанае значэнне (напрыклад, «@» або пакіньце поле пустым)"
       ]
     },
     "Label for new member": {
@@ -17869,6 +17983,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ]
     },
     "lumo_2026: Info": {
@@ -18243,6 +18363,9 @@
       ],
       "Sign in": [
         "Увайсці"
+      ],
+      "Change SSO email": [
+        "Змяніць электронную пошту SSO"
       ]
     },
     "member_password_reset": {
@@ -18290,6 +18413,12 @@
       ],
       "Requested at": [
         "Запыт адпраўлены"
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } карыстальнік запытаў скіданне пароля для свайго ўліковага запісу ${ BRAND_NAME }.",
+        "${ n } карыстальнікі запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }.",
+        "${ n } карыстальнікаў запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }.",
+        "${ n } карыстальнікаў запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }."
       ]
     },
     "Members table usage": {
@@ -19337,6 +19466,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Наша сістэма сканіруе цёмную сетку для праверкі на прадмет уцечкі адрасоў і псеўданімаў ${ BRAND_NAME }. Вы неадкладна будзеце апавешчаны ў выпадку, калі нешта будзе выяўлена."
+      ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
       ]
     },
     "new_plans: feature highlight": {
@@ -21716,6 +21848,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Нешта пайшло не так. Збой спраўджання Google Pay."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Нешта пайшло не так. Збой спраўджання ${ IDEAL_WERO_BRAND_NAME }."
       ]
     },
     "Payments.info": {
@@ -22135,6 +22270,12 @@
       ],
       "The ideal plan for privacy-conscious power users.": [
         "Ідэальны тарыфны план для дасведчаных карыстальнікаў, якія клапоцяцца аб прыватнасці."
+      ],
+      "Next-level password management for your business.": [
+        "Менеджар пароляў наступнага пакалення для вашага бізнесу."
+      ],
+      "Secure, high-speed VPN access for your business.": [
+        "Бяспечны і мае высакахуткасны VPN для вашага бізнесу."
       ]
     },
     "Plans": {
@@ -22482,6 +22623,15 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Ваша сістэма аднаўлення з'яўляецца надзейнай, але ёсць некаторыя недахопы, якія варта выправіць. Кожны дададзены вамі параметр дапамагае ўзмацніць вашу сеткавую бяспеку."
+      ],
+      "Excellent recovery setup": [
+        "Цудоўная наладка аднаўлення"
+      ],
+      "Incomplete recovery setup": [
+        "Няпоўная наладка аднаўлення"
+      ],
+      "No recovery options": [
+        "Адсутнічаюць параметры аднаўлення"
       ]
     },
     "Recovery score item": {
@@ -22672,6 +22822,9 @@
       ],
       "your subscription": [
         "ваша падпіска"
+      ],
+      "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
+        "Я карыстаюся ${ BRAND_NAME } і падумаў, што вашай камандзе таксама ён можа спадабацца. Гэта бяспечная электронная пошта, воблачнае сховішча, менеджар пароляў і VPN, якія абараняюць вашу прыватнасць. Зарэгіструйцеся па гэтай спасылцы, каб атрымаць скідку ў памеры ${ refereeRewardAmount } за першы год ${ BRAND_NAME } for Business: ${ referralLink }"
       ]
     },
     "Remark about a key type option": {
@@ -25222,6 +25375,12 @@
       ],
       "Your SSO configuration will be deleted.": [
         "Ваша канфігурацыя SSO будзе выдалена."
+      ],
+      "If you closed it, start again from the app.": [
+        "Пачніце зноў з праграмы, калі вы закрылі яго."
+      ],
+      "Verification didn't finish": [
+        "Спраўджанне не завершана"
       ]
     },
     "sso: auth device state": {
@@ -26461,6 +26620,9 @@
       ],
       "User enabled": [
         "Карыстальнік уключаны"
+      ],
+      "SSO email updated": [
+        "Электронная пошта SSO абноўлена"
       ]
     },
     "Success message after sorting folders": {
@@ -26642,7 +26804,7 @@
         "Падзея"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Invitation email": [
         "Ліст запрашэння"
@@ -27959,7 +28121,7 @@
         "Ідэнтычнасць і адрасы"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Import and export": [
         "Імпартаванне і экспартаванне"
@@ -29064,6 +29226,24 @@
       ],
       "Your subscriptions": [
         "Вашы падпіскі"
+      ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
+      ],
+      "Cancel this import?": [
+        "Скасаваць гэты імпарт?"
+      ],
+      "Change SSO email": [
+        "Змяніць электронную пошту SSO"
+      ],
+      "How to approve this session": [
+        "Як ухваліць гэты сеанс"
+      ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
+      ],
+      "This sign-in request is no longer valid": [
+        "Гэты запыт на ўваход больш не з'яўляецца сапраўдным"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29517,6 +29697,18 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Відавочна, што ваш уліковы запіс дасягнуў абмежавання паласы прапускання, якая разлічана на суткі. ${ BRAND_NAME } паспрабуе ўзнавіць імпартаванне, як толькі гэта будзе магчыма."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
+      ],
+      "Resume or cancel your import": [
+        "Узнавіць або скасаваць ваш імпарт"
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {
@@ -30913,6 +31105,19 @@
       ],
       "Yearly, ${ untilString }": [
         "Штогод, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Use domain for SSO only?": [
+        "Выкарыстоўваць дамен толькі для SSO?"
+      ],
+      "Use for SSO only": [
+        "Выкарыстоўваць толькі для SSO"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Для падпіскі на знешні або публічны каляндар і яго абнаўленні, увядзіце URL-адрас. Версія календара толькі для чытання будзе дададзена да вашых іншых календароў."
       ]
     }
   }
