@@ -9,12 +9,20 @@ interface SidebarRouteButtonProps {
     label: string;
     onItemClick: () => void;
     pathname: string;
+    exact?: boolean;
     getDestination?: () => string;
 }
 
-export const SidebarRouteButton = ({ icon, label, onItemClick, pathname, getDestination }: SidebarRouteButtonProps) => {
+export const SidebarRouteButton = ({
+    icon,
+    label,
+    onItemClick,
+    pathname,
+    exact = false,
+    getDestination,
+}: SidebarRouteButtonProps) => {
     const history = useHistory();
-    const match = useRouteMatch(pathname);
+    const match = useRouteMatch({ path: pathname, exact });
     const isExactMatch = match?.isExact ?? false;
 
     const handleClick = useCallback(() => {

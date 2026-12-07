@@ -95,6 +95,7 @@ const LumoSidebarContent = () => {
                                 label={c('collider_2025:Button').t`Scheduled`}
                                 onItemClick={closeOnItemClick}
                                 pathname="/schedules"
+                                exact
                             />
                         )}
                         {showGallery && (
