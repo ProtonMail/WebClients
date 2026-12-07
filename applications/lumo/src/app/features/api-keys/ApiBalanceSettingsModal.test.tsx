@@ -12,10 +12,12 @@ const setup = ({
     onSave = vi.fn().mockResolvedValue(undefined),
     canChargeAutoTopUp = true,
     initialSettings = settings,
+    balance,
 }: {
     onSave?: Mock;
     canChargeAutoTopUp?: boolean;
     initialSettings?: ApiBalanceSettings;
+    balance?: number;
 } = {}) => {
     const onClose = vi.fn();
     render(
@@ -24,6 +26,7 @@ const setup = ({
             onClose={onClose}
             onExit={vi.fn()}
             settings={initialSettings}
+            balance={balance}
             spent={12.5}
             canChargeAutoTopUp={canChargeAutoTopUp}
             onSave={onSave}
@@ -270,6 +273,56 @@ describe('ApiBalanceSettingsModal', () => {
         setup();
 
         expect(screen.queryByText(/Automatic top-up needs/)).not.toBeInTheDocument();
+    });
+
+    it('warns of an immediate top-up when only the limit changes', () => {
+        setup({ balance: 10 });
+
+        fireEvent.change(limitInput(), { target: { value: '300' } });
+
+        expect(screen.getByText(/saving will top up 50 credits right away/)).toBeInTheDocument();
+    });
+
+    it('does not warn of an immediate top-up without an edit', () => {
+        setup({ balance: 10 });
+
+        expect(screen.queryByText(/saving will top up/)).not.toBeInTheDocument();
+    });
+
+    it('shows no threshold range from an invalid top-up amount', () => {
+        setup();
+
+        fireEvent.change(thresholdInput(), { target: { value: '60' } });
+        expect(screen.getByText(thresholdError)).toBeInTheDocument();
+
+        fireEvent.change(amountInput(), { target: { value: '500' } });
+
+        expect(screen.queryByText(/^Threshold must be/)).not.toBeInTheDocument();
+        expect(thresholdInput()).not.toHaveAttribute('aria-invalid', 'true');
+        expect(screen.getByText(rangeError)).toBeInTheDocument();
+
+        fireEvent.change(amountInput(), { target: { value: '30' } });
+
+        expect(
+            screen.getByText('Threshold must be a whole amount between 1 credit and 29 credits')
+        ).toBeInTheDocument();
+    });
+
+    const limitPausedWarning = 'Monthly spending limit reached. Automatic top-ups are paused until next month.';
+
+    it('warns, without blocking, of a limit that leaves no room for another top-up this month', () => {
+        setup();
+
+        fireEvent.change(limitInput(), { target: { value: '55' } });
+
+        expect(screen.getByText(limitPausedWarning)).toBeInTheDocument();
+        expect(saveButton()).toBeEnabled();
+    });
+
+    it('does not warn of a limit that leaves room for another top-up', () => {
+        setup();
+
+        expect(screen.queryByText(limitPausedWarning)).not.toBeInTheDocument();
     });
 });
 

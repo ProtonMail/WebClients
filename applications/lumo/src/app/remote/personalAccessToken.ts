@@ -41,7 +41,7 @@ export const createPersonalAccessTokenRequest = (payload: CreatePersonalAccessTo
 export const listPersonalAccessTokensRequest = (params?: { Since?: string; PageSize?: number }) => ({
     url: PAT_BASE_URL,
     method: 'get' as const,
-    params,
+    params: { Product: 'lumo', IncludeExpired: 1, ...params },
 });
 
 export const deletePersonalAccessTokenRequest = (id: string) => ({

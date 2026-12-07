@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { coreEventManagerV6 } from '@proton/account/bootstrap';
@@ -17,6 +17,10 @@ beforeEach(() => {
     vi.clearAllMocks();
     coreEventManager.subscribe.mockReturnValue(unsubscribe);
     (coreEventManagerV6 as Mock).mockReturnValue(coreEventManager);
+});
+
+afterEach(() => {
+    vi.useRealTimers();
 });
 
 const setup = (api: Mock) => {
@@ -55,6 +59,20 @@ describe('useLumoCredits', () => {
 
         await waitFor(() => expect(result.current.loading).toBe(false));
         expect(result.current.balance).toBeUndefined();
+    });
+
+    it('fetches the balance once instead of polling when it was not loaded before the top-up', async () => {
+        const api = vi
+            .fn()
+            .mockRejectedValueOnce(new Error('offline'))
+            .mockResolvedValue({ ...MOCK_LUMO_CREDIT_RESPONSE, Balance: '10' });
+        const result = setup(api);
+        await waitFor(() => expect(result.current.loading).toBe(false));
+        vi.useFakeTimers();
+
+        await act(() => result.current.waitForBalanceIncrease());
+
+        expect(api.mock.calls.filter(isBalanceRequest)).toHaveLength(2);
     });
 
     describe('core events', () => {

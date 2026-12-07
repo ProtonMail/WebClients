@@ -3,6 +3,7 @@ import type { Mock } from 'vitest';
 
 import { renderWithProviders } from '@proton/payments-hooks/testing/renderWithProviders';
 import { PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
+import type { Currency } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { MOCK_PAYMENT_STATUS } from '@proton/payments/testing/api-endpoints';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
@@ -67,6 +68,9 @@ vi.mock('@proton/components/containers/payments/AmountRow', () => ({
         <>
             <button type="button" data-testid="set-low-amount" onClick={() => onChangeAmount(100)}>
                 Set low amount
+            </button>
+            <button type="button" data-testid="set-amount" onClick={() => onChangeAmount(10000)}>
+                Set amount
             </button>
             <span data-testid="currency-selector">{disableCurrencySelector ? 'locked' : 'open'}</span>
         </>
@@ -257,5 +261,59 @@ describe('TopUpModal submit button', () => {
         expect(await screen.findByTestId('paid-by-account-credit-text')).toBeInTheDocument();
         expectOnlyButton('top-up-button');
         expect(screen.getByTestId('top-up-button')).toHaveAttribute('type', 'submit');
+    });
+
+    const checkTopUp = async (amount: number, currency: Currency) => ({
+        Currency: currency,
+        Amount: amount,
+        AmountDue: amount,
+        Credit: 0,
+        TaxInclusive: 1 as const,
+        Taxes: [],
+    });
+
+    it.each([PAYMENT_METHOD_TYPES.CHARGEBEE_CARD, PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL])(
+        'shows the guard refusal and disables the top-up for %s',
+        async (method) => {
+            mockSelectedMethodValue = method;
+
+            renderTopUpModal({
+                checkTopUp: async (amount, currency) => ({
+                    ...(await checkTopUp(amount, currency)),
+                    GuardResult: 'Refused',
+                }),
+            });
+
+            expect(await screen.findByTestId('top-up-guard-error')).toHaveTextContent('Refused');
+            expectOnlyButton('top-up-button');
+            expect(screen.getByTestId('top-up-button')).toBeDisabled();
+        }
+    );
+
+    it('shows the guard refusal and disables the top-up paid by account credit', async () => {
+        renderTopUpModal({
+            checkTopUp: async (amount, currency) => ({
+                ...(await checkTopUp(amount, currency)),
+                AmountDue: 0,
+                Credit: amount,
+                GuardResult: 'Refused',
+            }),
+            onTopUpFromAccountCredit: vi.fn(),
+        });
+
+        expect(await screen.findByTestId('top-up-guard-error')).toHaveTextContent('Refused');
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
+    });
+
+    it('renders a disabled top-up button instead of PayPal right after the amount changed', async () => {
+        mockSelectedMethodValue = PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL;
+
+        renderTopUpModal({ checkTopUp });
+        expect(await screen.findByTestId('chargebee-paypal-button')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByTestId('set-amount'));
+
+        expectOnlyButton('top-up-button');
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
     });
 });

@@ -11,8 +11,13 @@ export const TokenRevealModal = ({ token, onClose }: { token: string; onClose: (
     const { createNotification } = useNotifications();
     const [copied, setCopied] = useState(false);
 
-    const handleCopy = () => {
-        void navigator.clipboard.writeText(token);
+    const handleCopy = async () => {
+        try {
+            await navigator.clipboard.writeText(token);
+        } catch {
+            createNotification({ type: 'error', text: c('collider_2025:Error').t`Could not copy to clipboard` });
+            return;
+        }
         setCopied(true);
         createNotification({ text: c('collider_2025: Notification').t`API key copied to clipboard` });
         setTimeout(() => setCopied(false), 2000);
@@ -20,8 +25,7 @@ export const TokenRevealModal = ({ token, onClose }: { token: string; onClose: (
 
     return (
         <div className="api-keys-token-reveal fixed inset-0 flex items-center justify-center p-4">
-            {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-            <div className="api-keys-token-reveal-overlay absolute inset-0" onClick={onClose} />
+            <div className="api-keys-token-reveal-overlay absolute inset-0" />
             <div className="api-keys-token-reveal-dialog relative overflow-hidden border radius-16 lumo-bg-panel-elevated">
                 <div className="api-keys-token-reveal-header pt-6 pb-5 px-6 flex items-start justify-space-between gap-2">
                     <div className="flex items-center gap-3">

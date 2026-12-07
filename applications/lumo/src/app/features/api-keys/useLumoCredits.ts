@@ -76,7 +76,11 @@ export const useLumoCredits = () => {
     const settings = getBalanceSettings(response);
 
     const waitForBalanceIncrease = async () => {
-        const initialBalance = parseCredits(response?.Balance) ?? 0;
+        const initialBalance = parseCredits(response?.Balance);
+        if (initialBalance === undefined) {
+            await fetchCredits();
+            return;
+        }
         for (let attempt = 0; attempt < BALANCE_POLL_ATTEMPTS; attempt++) {
             await wait(BALANCE_POLL_INTERVAL_MS);
             const latest = await fetchCredits();

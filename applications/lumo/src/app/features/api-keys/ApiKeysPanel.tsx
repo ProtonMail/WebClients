@@ -2,9 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useOrganization } from '@proton/account/organization/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
+import Prompt from '@proton/components/components/prompt/Prompt';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
@@ -26,6 +28,8 @@ const ApiKeysPanel = () => {
     const api = useApi();
     const { createNotification } = useNotifications();
     const { hasLumoPlus } = useLumoPlan();
+    const [organization, organizationLoading] = useOrganization();
+    const isCreationDisabled = !!organization?.Settings?.PersonalAccessTokenCreationDisabled;
 
     const apiRef = useRef(api);
     apiRef.current = api;
@@ -37,6 +41,7 @@ const ApiKeysPanel = () => {
     const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set());
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [revealedToken, setRevealedToken] = useState<string | null>(null);
+    const [tokenToDelete, setTokenToDelete] = useState<PersonalAccessToken | null>(null);
 
     const tokenIds = useMemo(() => tokens.map((t) => t.PersonalAccessTokenID), [tokens]);
     const { byId } = useAllPersonalAccessTokensUsage(tokenIds);
@@ -122,11 +127,42 @@ const ApiKeysPanel = () => {
         void loadTokens();
     };
 
-    const showNewKeyButton = hasLumoPlus && !showCreateForm;
+    const showNewKeyButton = hasLumoPlus && !showCreateForm && !organizationLoading && !isCreationDisabled;
 
     return (
         <div className="api-keys-panel flex flex-column gap-5 w-full min-w-0">
             {revealedToken && <TokenRevealModal token={revealedToken} onClose={() => setRevealedToken(null)} />}
+
+            {tokenToDelete && (
+                <Prompt
+                    open
+                    onClose={() => setTokenToDelete(null)}
+                    title={c('collider_2025: Title').t`Delete API key?`}
+                    buttons={[
+                        <Button
+                            color="danger"
+                            key="delete"
+                            onClick={() => {
+                                void handleDelete(tokenToDelete.PersonalAccessTokenID);
+                                setTokenToDelete(null);
+                            }}
+                        >
+                            {c('Action').t`Delete key`}
+                        </Button>,
+                        <Button key="cancel" onClick={() => setTokenToDelete(null)}>
+                            {c('Action').t`Cancel`}
+                        </Button>,
+                    ]}
+                >
+                    <p className="m-0">
+                        {
+                            // translator: ${tokenToDelete.Name} is the name of the API key being deleted.
+                            c('collider_2025: Info')
+                                .t`"${tokenToDelete.Name}" will stop working immediately. This cannot be undone.`
+                        }
+                    </p>
+                </Prompt>
+            )}
 
             <div className="flex items-center justify-space-between gap-4">
                 <div>
@@ -156,8 +192,15 @@ const ApiKeysPanel = () => {
                 </div>
             ) : (
                 <>
-                    {showCreateForm && (
-                        <CreateKeyForm onCancel={() => setShowCreateForm(false)} onCreated={handleCreated} />
+                    {isCreationDisabled ? (
+                        <div className="p-4 border radius-12 lumo-body-small lumo-color-glyph-mid lumo-bg-control-fill">
+                            {c('collider_2025: Info')
+                                .t`Your organization has turned off API key creation. Contact your administrator.`}
+                        </div>
+                    ) : (
+                        showCreateForm && (
+                            <CreateKeyForm onCancel={() => setShowCreateForm(false)} onCreated={handleCreated} />
+                        )
                     )}
 
                     {isLoading ? (
@@ -185,7 +228,7 @@ const ApiKeysPanel = () => {
                                     key={token.PersonalAccessTokenID}
                                     token={token}
                                     usage={byId[token.PersonalAccessTokenID] ?? getLoadingUsageState()}
-                                    onDelete={handleDelete}
+                                    onDelete={() => setTokenToDelete(token)}
                                     isDeleting={deletingIds.has(token.PersonalAccessTokenID)}
                                 />
                             ))}
