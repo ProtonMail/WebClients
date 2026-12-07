@@ -523,9 +523,7 @@ export const publicAppStateMachine = setup({
          * so a reload can try again while the device's code is valid.
          */
         endsFork: (_, { result }: { result: LoginResult }) =>
-            result.type === 'done' ||
-            getIsSignInForAnotherAppOver(result) ||
-            (result.type === 'app-switcher' && result.payload.error?.type === 'unsupported-app'),
+            result.type === 'done' || getIsSignInForAnotherAppOver(result),
         isConnectionIssue: (_, { error }: { error: unknown }) => getIsConnectionIssue(error),
         /** Only the consent the page shows can be confirmed or cancelled. */
         isShownConsent: ({ context, event }) =>

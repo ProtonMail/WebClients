@@ -135,6 +135,17 @@ const AppSwitcherContainer = ({ state }: Props) => {
 
     const forbiddenApps = getForbiddenApps(User);
 
+    // A sign-in for another app whose product is disabled: the browser already signed out of its session
+    if (persistedSession.ephemeral && error?.type === 'unsupported-app') {
+        return (
+            <Layout toApp={undefined} hasDecoration={false}>
+                <div className="max-w-custom mx-auto" style={{ '--max-w-custom': '30rem' }}>
+                    <UnsupportedAppError organization={Organization} app={error.app} forbiddenApps={forbiddenApps} />
+                </div>
+            </Layout>
+        );
+    }
+
     // The available apps don't account for OAuth sessions, which only VPN allows, nor the desktop Mail app, which only
     // opens Mail and Calendar itself and would send other apps to the browser
     const availableApps = state.availableApps.filter(({ app }) => {

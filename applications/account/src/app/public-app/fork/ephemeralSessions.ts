@@ -6,9 +6,14 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import type { LoginResult } from '../actions/interface';
 
-/** The other app has its session, or the desktop code expired; a failed push keeps going, so a reload can retry it */
+/**
+ * The other app has its session, the desktop code expired, or the app isn't available to the user; a failed push keeps
+ * going, so a reload can retry it
+ */
 export const getIsSignInForAnotherAppOver = (result: LoginResult) =>
-    result.type === 'auth-ext' || (result.type === 'auth-desktop' && result.payload.result.type !== 'error');
+    result.type === 'auth-ext' ||
+    (result.type === 'auth-desktop' && result.payload.result.type !== 'error') ||
+    (result.type === 'app-switcher' && result.payload.error?.type === 'unsupported-app');
 
 // An SSO sign-in's device stays: it may be one the browser already trusted, and the API ends an ephemeral one
 const getRevokeConfig = (UID: string) => ({ ...withUIDHeaders(UID, revoke()), silence: true });
