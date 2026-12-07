@@ -2889,6 +2889,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrabile"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Si è verificato un problema con questo documento e le ultime modifiche potrebbero non essere state salvate. Aggiorna la pagina per continuare a modificarlo."
       ]
     },
     "Error message": {
@@ -3341,7 +3344,7 @@
         "Domini email personalizzati"
       ],
       "Decrypting document…": [
-        "Decrittazione del documento in corso..."
+        "Decriptazione del documento in corso..."
       ],
       "Decrypting your document": [
         "Decrittografia del tuo documento in corso"
@@ -4135,6 +4138,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Potrai ancora visualizzare i dati del tuo account, ma tutti gli account utente verranno rimossi dalla tua organizzazione."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Tutte le versioni precedenti di questo documento verranno rimosse e non potranno essere ripristinate."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Le modifiche precedenti di tutti verranno salvate come tue."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eliminando le revisioni precedenti, il documento non risulterebbe sufficientemente piccolo da poter essere modificato. Copia tutto il lavoro che ti serve per conservarlo."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eliminando le revisioni precedenti, il documento non risulterebbe sufficientemente piccolo da poter essere modificato. Scarica una copia per conservare il tuo lavoro."
+      ],
+      "This document has no older revisions to remove.": [
+        "Questo documento non ha revisioni precedenti da rimuovere."
       ]
     },
     "Label": {
@@ -7497,6 +7518,9 @@
       ],
       "Your exposed information": [
         "Le tue informazioni rese pubbliche"
+      ],
+      "Delete older revisions?": [
+        "Eliminare le revisioni precedenti?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7771,6 +7795,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "La tua prova finirà il ${ textDate }. Non ti verrà addebitato alcun costo se annulli prima del ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Scuro"
+      ],
+      "Light": [
+        "Chiaro"
+      ],
+      "Sync with system": [
+        "Sincronizza con il sistema"
+      ],
+      "System": [
+        "Sistema"
       ]
     }
   }

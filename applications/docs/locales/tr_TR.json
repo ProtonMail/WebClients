@@ -2889,6 +2889,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Şifresi çözülemeyen ad"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Bu belgede bir sorun çıktı ve son değişiklikleriniz kaydedilmemiş olabilir. Düzenlemeyi sürdürmek için lütfen sayfayı yenileyin."
       ]
     },
     "Error message": {
@@ -4135,6 +4138,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Kendi hesap bilgilerinizi görmeyi sürdürebileceksiniz. Ancak kuruluşunuzun tüm kullanıcı hesapları silinecek."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Bu belgenin önceki tüm sürümleri silinecek ve geri yüklenemeyecek."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Herkesin daha önce yaptığı düzenlemeler sizin düzenlemeleriniz olarak kaydedilecek."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eski sürümleri silmek bu belgenin düzenlenebilecek kadar küçük hale gelmesini sağlamaz. Saklamanız gereken kısımları kopyalayın."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eski sürümleri silmek bu belgenin düzenlemeye uygun boyuta gelmesini engeller. Çalışmanızı saklamak için bir kopyasını indirin."
+      ],
+      "This document has no older revisions to remove.": [
+        "Bu belgede kaldırılması gereken daha eski sürümler bulunmuyor."
       ]
     },
     "Label": {
@@ -7497,6 +7518,9 @@
       ],
       "Your exposed information": [
         "Sızdırılmış bilgileriniz"
+      ],
+      "Delete older revisions?": [
+        "Eski sürümler silinsin mi?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7771,6 +7795,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deneme süreniz ${ textDate } tarihinde sona erecek. ${ textDate } tarihinden önce iptal ederseniz sizden ücret alınmayacak. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Koyu"
+      ],
+      "Light": [
+        "Açık"
+      ],
+      "Sync with system": [
+        "Sistemle eşitle"
+      ],
+      "System": [
+        "Sistem"
       ]
     }
   }
