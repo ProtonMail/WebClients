@@ -241,6 +241,4 @@ export interface SignupParameters2 extends Omit<ReturnType<typeof getSignupSearc
     isPassB2BAutoTrial?: boolean;
     /** The `PassB2BSignupAutoTrial` flag, resolved once when the signup loads */
     isPassB2BAutoTrialFlagEnabled?: boolean;
-    /** Pass only: show the Pass Basic card in the B2B plan selector (`showPassBasic=true`) */
-    showPassBasic?: boolean;
 }
