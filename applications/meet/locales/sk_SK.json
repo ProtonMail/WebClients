@@ -204,6 +204,12 @@
       ],
       "Your own background applied": [
         "Vaše vlastné pozadie bolo použité"
+      ],
+      "${ file.name } attached": [
+        "Súbor ${ file.name } je priložený"
+      ],
+      "${ file.name } ready to send": [
+        "Súbor ${ file.name } je pripravený na odoslanie"
       ]
     },
     "Action": {
@@ -932,6 +938,75 @@
       ],
       "Whiteboard": [
         "Tabuľa"
+      ],
+      "Attach a file": [
+        "Priložiť súbor"
+      ],
+      "Cancel upload": [
+        "Zrušiť nahrávanie"
+      ],
+      "Details": [
+        "Detaily"
+      ],
+      "Download ${ attachment.name }": [
+        "Stiahnuť súbor ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Prispôsobiť oknu"
+      ],
+      "Mark as favorite": [
+        "Označiť ako obľúbené"
+      ],
+      "Open": [
+        "Otvoriť"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Otvoriť súbor ${ attachment.name } v ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Otvoriť súbor ${ name }"
+      ],
+      "Play ${ name }": [
+        "Prehrať súbor ${ name }"
+      ],
+      "Remove attachment": [
+        "Odstrániť prílohu"
+      ],
+      "Remove from favorites": [
+        "Odobrať z obľúbených"
+      ],
+      "Restore": [
+        "Obnoviť"
+      ],
+      "Retry": [
+        "Opakovať"
+      ],
+      "Set as album cover": [
+        "Nastaviť ako obal albumu"
+      ],
+      "Share": [
+        "Zdieľať"
+      ],
+      "Share via link": [
+        "Zdieľať cez odkaz"
+      ],
+      "Sharing options": [
+        "Možnosti zdieľania"
+      ],
+      "Show preview": [
+        "Zobraziť náhľad"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Prepnúť ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Pokúste sa znova uložiť. Uloženie zlyhalo z dôvodu: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Priblížiť"
+      ],
+      "Zoom out": [
+        "Oddialiť"
       ]
     },
     "Alt": {
@@ -2706,6 +2781,30 @@
       ],
       "Whiteboard could not be opened. Try again.": [
         "Tabuľu sa nepodarilo otvoriť. Skúste to znova."
+      ],
+      "Could not download the file": [
+        "Súbor sa nepodarilo stiahnuť"
+      ],
+      "Could not upload the file": [
+        "Súbor sa nepodarilo nahrať"
+      ],
+      "Failed to load the STL preview": [
+        "Načítanie STL náhľadu zlyhalo"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Súbory väčšie ako ${ maxSize } nie je možné priložiť"
+      ],
+      "Send or remove the attached file first": [
+        "Najprv odošlite alebo odstráňte priložený súbor"
+      ],
+      "The file is empty": [
+        "Súbor je prázdny"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, organizátor musí schôdzu ukončiť a znova spustiť."
+      ],
+      "Wait for the attached file to be sent": [
+        "Počkajte na odoslanie priloženého súboru"
       ]
     },
     "Error message": {
@@ -3957,6 +4056,108 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Schôdzu pre všetkých môžete ukončiť, keď sa znova pripojíte."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obrázok v plnej veľkosti"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: náhľad v nízkom rozlíšení"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reakcie s emoji ${ LUMO_SHORT_APP_NAME } zatiaľ nemáte k dispozícii"
+      ],
+      "All your changes will be lost.": [
+        "Všetky vaše zmeny budú stratené."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Naozaj chcete zahodiť všetky zmeny?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Pripojenie sa prerušilo. Tabuľa je len na čítanie, kým sa znova nepripojíte."
+      ],
+      "Could not load the file": [
+        "Súbor sa nepodarilo načítať"
+      ],
+      "File no longer available": [
+        "Súbor už nie je k dispozícii"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Stiahnuť aplikáciu ${ protonMeet } pre počítač"
+      ],
+      "Get the desktop app": [
+        "Stiahnuť aplikáciu pre počítač"
+      ],
+      "Loading attachment": [
+        "Načítava sa príloha"
+      ],
+      "Loading preview": [
+        "Načítanie náhľadu"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Požiadajte vlastníka, aby vás do dokumentu priamo pozval."
+      ],
+      "Please open the document to view it.": [
+        "Ak si chcete dokument pozrieť, otvorte ho, prosím."
+      ],
+      "Please use another browser or download the file.": [
+        "Použite iný prehliadač alebo si súbor stiahnite, prosím."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Počkajte prosím, kým sa vaše zmeny nesynchronizujú so serverom."
+      ],
+      "Preview failed to be loaded": [
+        "Náhľad sa nepodarilo načítať"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Náhľad tohto typu súboru nie je v súčasnosti v tomto prehliadači podporovaný."
+      ],
+      "Preview for this file type is not supported": [
+        "Ukážka tohto typu súboru nie je podporovaná"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Náhľady dokumentov zatiaľ nie sú podporované."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Verejné zdieľanie dokumentov zatiaľ nie je podporované."
+      ],
+      "Ready to send": [
+        "Pripravené na odoslanie"
+      ],
+      "Restore": [
+        "Obnoviť"
+      ],
+      "Sent a file": [
+        "Odoslaný súbor"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stiahnutí zahŕňa skutočné stiahnutia aj prípady, keď sú súbory zobrazené v náhľade."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Váš internetový prehliadač nepodporuje zobrazenie PDF dokumentov. Súbor si preto stiahnite."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Tento súbor je príliš veľký na stiahnutie tu. Otvorte ho v ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Tento súbor je príliš veľký na zobrazenie náhľadu"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Obsah je príliš veľký na pridanie na tabuľu. Skúste naraz pridať menej."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, požiadajte organizátora o ukončenie a opätovné spustenie schôdze."
+      ],
+      "Unsaved changes": [
+        "Neuložené zmeny"
+      ],
+      "Unsupported file": [
+        "Nepodporovaný súbor"
       ]
     },
     "Label": {
@@ -4298,6 +4499,12 @@
       ],
       "Whiteboard": [
         "Tabuľa"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Sťahuje sa súbor ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Nahráva sa súbor ${ file.name }"
       ]
     },
     "Link": {
@@ -5178,6 +5385,24 @@
       ],
       "You’re offline": [
         "Ste offline"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Naozaj chcete zatvoriť náhľad?"
+      ],
+      "Preview": [
+        "Náhľad"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Pre zobrazenie ukážky tejto tabuľky si ju stiahnite."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Ak chcete zobraziť náhľad tejto tabuľky, otvorte ju v aplikácii ${ SHEETS_APP_NAME } alebo si ju stiahnite."
+      ],
+      "Update required": [
+        "Vyžaduje sa aktualizácia"
+      ],
+      "Your changes are not synced yet": [
+        "Vaše zmeny zatiaľ nie sú synchronizované"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5268,6 +5493,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Akonáhle používateľ prijme pozvánku, budete môcť priradiť pozície."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otvoriť v ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otvoriť v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otvoriť v ${ appName } (Beta)"
       ]
     }
   }

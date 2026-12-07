@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Εφαρμόστηκε το δικό σας φόντο"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } επισυνημμένο"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } έτοιμο για αποστολή"
       ]
     },
     "Action": {
@@ -920,6 +926,75 @@
       ],
       "Whiteboard": [
         "Λευκοπίνακας"
+      ],
+      "Attach a file": [
+        "Επισύναψη αρχείου"
+      ],
+      "Cancel upload": [
+        "Ακύρωση μεταφόρτωσης"
+      ],
+      "Details": [
+        "Λεπτομέρειες"
+      ],
+      "Download ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Προσαρμογή στο παράθυρο"
+      ],
+      "Mark as favorite": [
+        "Ορισμός ως αγαπημένο"
+      ],
+      "Open": [
+        "Άνοιγμα"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα του ${ attachment.name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Άνοιγμα ${ name }"
+      ],
+      "Play ${ name }": [
+        "Παίξε ${ name }"
+      ],
+      "Remove attachment": [
+        "Αφαίρεση συνημμένου"
+      ],
+      "Remove from favorites": [
+        "Κατάργηση από τα αγαπημένα"
+      ],
+      "Restore": [
+        "Επαναφορά"
+      ],
+      "Retry": [
+        "Δοκιμάστε ξανά"
+      ],
+      "Set as album cover": [
+        "Ορισμός ως εξώφυλλο άλμπουμ"
+      ],
+      "Share": [
+        "Κοινοποίηση"
+      ],
+      "Share via link": [
+        "Κοινοποίηση με σύνδεσμο"
+      ],
+      "Sharing options": [
+        "Επιλογές κοινοποίησης"
+      ],
+      "Show preview": [
+        "Εμφάνιση προεπισκόπησης"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Εναλλαγή ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Παρακαλώ προσπαθήστε να αποθηκεύσετε ξανά. Η αποθήκευση απέτυχε λόγω: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
       ]
     },
     "Alt": {
@@ -2692,6 +2767,30 @@
       ],
       "Whiteboard could not be opened. Try again.": [
         "Δεν ήταν δυνατό το άνοιγμα του λευκοπίνακα. Δοκιμάστε ξανά."
+      ],
+      "Could not download the file": [
+        "Δεν ήταν δυνατή η λήψη του αρχείου"
+      ],
+      "Could not upload the file": [
+        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου"
+      ],
+      "Failed to load the STL preview": [
+        "Αποτυχία φόρτωσης της προεπισκόπησης STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Δεν είναι δυνατή η επισύναψη αρχείων μεγαλύτερων από ${ maxSize }"
+      ],
+      "Send or remove the attached file first": [
+        "Στείλτε ή αφαιρέστε πρώτα το συνημμένο αρχείο"
+      ],
+      "The file is empty": [
+        "Το αρχείο είναι κενό"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Εάν αυτό δε λειτουργήσει, ο διοργανωτής πρέπει να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
+      ],
+      "Wait for the attached file to be sent": [
+        "Περιμένετε να αποσταλεί το συνημμένο αρχείο"
       ]
     },
     "Error message": {
@@ -3922,6 +4021,105 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: εικόνα πλήρους μεγέθους"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: προεπισκόπηση χαμηλής ανάλυσης"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Οι αντιδράσεις με emoji στο ${ LUMO_SHORT_APP_NAME } δεν είναι ακόμα διαθέσιμες για εσάς"
+      ],
+      "All your changes will be lost.": [
+        "Όλες οι αλλαγές σας θα χαθούν."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Θέλετε σίγουρα να απορρίψετε τις αλλαγές σας;"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Η σύνδεση χάθηκε. Ο λευκοπίνακας είναι σε κατάσταση μόνο για ανάγνωση μέχρι να επανασυνδεθείτε."
+      ],
+      "Could not load the file": [
+        "Δεν ήταν δυνατή η φόρτωση του αρχείου"
+      ],
+      "File no longer available": [
+        "Το αρχείο δεν είναι πλέον διαθέσιμο"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Λήψη της ${ protonMeet } εφαρμογής για υπολογιστές"
+      ],
+      "Get the desktop app": [
+        "Λήψη της εφαρμογής για υπολογιστές"
+      ],
+      "Loading attachment": [
+        "Φόρτωση συνημμένου"
+      ],
+      "Loading preview": [
+        "Φόρτωση προεπισκόπησης"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Παρακαλούμε ζητήστε από τον ιδιοκτήτη να σας προσκαλέσει απευθείας στο έγγραφο."
+      ],
+      "Please open the document to view it.": [
+        "Παρακαλούμε ανοίξτε το έγγραφο για να το δείτε."
+      ],
+      "Please use another browser or download the file.": [
+        "Χρησιμοποιήστε άλλο πρόγραμμα περιήγησης ή κατεβάστε το αρχείο."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Παρακαλούμε περιμένετε έως ότου οι αλλαγές σας συγχρονιστούν με τον διακομιστή."
+      ],
+      "Preview failed to be loaded": [
+        "Η φόρτωση της προεπισκόπησης απέτυχε"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται προς το παρόν σε αυτό το πρόγραμμα περιήγησης."
+      ],
+      "Preview for this file type is not supported": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Η προεπισκόπηση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Η δημόσια κοινή χρήση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
+      "Ready to send": [
+        "Έτοιμο για αποστολή"
+      ],
+      "Restore": [
+        "Επαναφορά"
+      ],
+      "Sent a file": [
+        "Εστάλη αρχείο"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Ο αριθμός λήψεων περιλαμβάνει τόσο τις πραγματικές λήψεις όσο και τις εμφανίσεις κατά την προεπισκόπηση αρχείων."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Τα κρυπτογραφημένα δεδομένα είναι ελαφρώς μεγαλύτερα σε μέγεθος λόγω της επιβάρυνσης της κρυπτογράφησης και των υπογραφών, που διασφαλίζουν την προστασία των δεδομένων σας."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Αυτός ο περιηγητής δεν υποστηρίζει προεπισκόπηση αρχείων PDF. Παρακαλούμε κατεβάστε το αρχείο."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για λήψη εδώ. Ανοίξτε το στο ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Αυτό είναι πολύ μεγάλο για να προστεθεί στον λευκοπίνακα. Δοκιμάστε να προσθέσετε λιγότερα ανά φορά."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Αν αυτό δε λειτουργήσει, ζητήστε από τον διοργανωτή να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
+      ],
+      "Unsaved changes": [
+        "Μη αποθηκευμένες αλλαγές"
+      ],
+      "Unsupported file": [
+        "Μη υποστηριζόμενο αρχείο"
       ]
     },
     "Label": {
@@ -4261,6 +4459,12 @@
       ],
       "Whiteboard": [
         "Λευκοπίνακας"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Μεταφόρτωση ${ file.name }"
       ]
     },
     "Link": {
@@ -5127,6 +5331,24 @@
       ],
       "You’re offline": [
         "Είστε εκτός σύνδεσης"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Είστε βέβαιοι ότι θέλετε να κλείσετε την προεπισκόπηση;"
+      ],
+      "Preview": [
+        "Προεπισκόπηση"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Για να δείτε αυτό το υπολογιστικό φύλλο, κατεβάστε το."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Για να κάνετε προεπισκόπηση αυτού του υπολογιστικού φύλλου, ανοίξτε το στο ${ SHEETS_APP_NAME } ή κάντε λήψη του."
+      ],
+      "Update required": [
+        "Απαιτείται ενημέρωση"
+      ],
+      "Your changes are not synced yet": [
+        "Οι αλλαγές σας δεν έχουν συγχρονιστεί ακόμα"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5213,6 +5435,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Θα μπορείτε να αναθέσετε ρόλους μόλις ο χρήστης αποδεχτεί την πρόσκληση."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Άνοιγμα με ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Άνοιγμα σε ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Άνοιγμα σε ${ appName }) (Beta)"
       ]
     }
   }

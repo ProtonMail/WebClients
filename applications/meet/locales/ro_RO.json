@@ -203,6 +203,12 @@
       ],
       "Your own background applied": [
         "Vi s-a aplicat fundalul personal."
+      ],
+      "${ file.name } attached": [
+        "${ file.name } s-a atașat"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } este gata de trimis"
       ]
     },
     "Action": {
@@ -926,6 +932,75 @@
       ],
       "Whiteboard": [
         "Panou de desenare"
+      ],
+      "Attach a file": [
+        "Atașare fișier"
+      ],
+      "Cancel upload": [
+        "Anulare încărcare"
+      ],
+      "Details": [
+        "Detalii"
+      ],
+      "Download ${ attachment.name }": [
+        "Descărcare ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Potrivire la fereastră"
+      ],
+      "Mark as favorite": [
+        "Marcare ca favorită"
+      ],
+      "Open": [
+        "Deschidere"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Deschidere ${ attachment.name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Deschidere ${ name }"
+      ],
+      "Play ${ name }": [
+        "Redare ${ name }"
+      ],
+      "Remove attachment": [
+        "Eliminare atașament"
+      ],
+      "Remove from favorites": [
+        "Eliminare din favorite"
+      ],
+      "Restore": [
+        "Restaurare"
+      ],
+      "Retry": [
+        "Reîncercare"
+      ],
+      "Set as album cover": [
+        "Setare ca o copertă de album"
+      ],
+      "Share": [
+        "Partajare"
+      ],
+      "Share via link": [
+        "Partajare prin legătură web"
+      ],
+      "Sharing options": [
+        "Opțiuni de partajare"
+      ],
+      "Show preview": [
+        "Afișare previzualizare"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Comutare ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Reîncercați salvarea. Aceasta a eșuat deoarece: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
       ]
     },
     "Alt": {
@@ -2699,6 +2774,30 @@
       ],
       "Whiteboard could not be opened. Try again.": [
         "Panoul de desenare nu s-a putut deschide. Reîncercați."
+      ],
+      "Could not download the file": [
+        "Fișierul nu s-a putut descărca."
+      ],
+      "Could not upload the file": [
+        "Fișierul nu s-a putut încărca."
+      ],
+      "Failed to load the STL preview": [
+        "Nu s-a putut încărca examinarea STL."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Fișierele mai mari de ${ maxSize } nu pot fi atașate"
+      ],
+      "Send or remove the attached file first": [
+        "Trimiteți sau eliminați mai întâi fișierul atașat"
+      ],
+      "The file is empty": [
+        "Fișierul este gol"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, gazda trebuie să încheie conferința și să o repornească."
+      ],
+      "Wait for the attached file to be sent": [
+        "Așteptați trimiterea fișierului atașat."
       ]
     },
     "Error message": {
@@ -3941,6 +4040,105 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagine completă"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: pictogramă cu rezoluție mică"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reacțiile cu emoticoane în ${ LUMO_SHORT_APP_NAME } nu vă sunt încă disponibile."
+      ],
+      "All your changes will be lost.": [
+        "Toate modificările vor fi pierdute."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Renunțați la modificări?"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexiune pierdută. Panoul de desenare este în mod citire până la reconectare."
+      ],
+      "Could not load the file": [
+        "Fișierul nu s-a putut încărca."
+      ],
+      "File no longer available": [
+        "Fișierul nu mai este disponibil"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Luați aplicația ${ protonMeet } pentru desktop"
+      ],
+      "Get the desktop app": [
+        "Luați aplicația desktop"
+      ],
+      "Loading attachment": [
+        "Se încarcă atașamentul"
+      ],
+      "Loading preview": [
+        "Se încarcă previzualizarea"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Solicitați proprietarului să vă invite direct la document."
+      ],
+      "Please open the document to view it.": [
+        "Deschideți documentul pentru a-l vedea."
+      ],
+      "Please use another browser or download the file.": [
+        "Folosiți alt tip de navigator web sau descărcați fișierul."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Așteptați până când modificările se sincronizează cu serverul."
+      ],
+      "Preview failed to be loaded": [
+        "Examinarea nu a putut fi încărcată."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Examinarea pentru acest tip de fișier nu este suportată de acest navigator web."
+      ],
+      "Preview for this file type is not supported": [
+        "Examinarea acestui tip de fișier nu este suportată."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Examinarea documentelor nu este încă implementată."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Partajarea publică a documentelor nu este încă implementată."
+      ],
+      "Ready to send": [
+        "Gata de trimis"
+      ],
+      "Restore": [
+        "Restaurare"
+      ],
+      "Sent a file": [
+        "S-a trimis un fișier"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Numărul de descărcări include atât descărcările reale, cât și cazuri când fișierele sunt examinate."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Datele criptate ocupă puțin mai mult spațiu datorită criptării și a semnăturilor, ceea ce asigură securitatea acestora."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Acest navigator nu acceptă previzualizarea documentelor PDF. Descărcați fișierul."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Acest fișier este prea mare pentru a fi descărcat aici. Deschideți-l în ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Acest fișier este prea mare pentru a fi examinat."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Acesta este prea mare pentru a fi adăugat pe panoul de desenare. Încercați să adăugați mai puțin deodată."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, solicitați gazdei să încheie conferința și să o repornească."
+      ],
+      "Unsaved changes": [
+        "Modificări nesalvate"
+      ],
+      "Unsupported file": [
+        "Fişier nesuportat"
       ]
     },
     "Label": {
@@ -4281,6 +4479,12 @@
       ],
       "Whiteboard": [
         "Panou de desenare"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Se descarcă ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Se încarcă ${ file.name }"
       ]
     },
     "Link": {
@@ -5154,6 +5358,24 @@
       ],
       "You’re offline": [
         "Conexiune lipsă"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Închideți examinarea?"
+      ],
+      "Preview": [
+        "Examinare"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Pentru a examina această foaie de calcul, descărcați-o."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+      ],
+      "Update required": [
+        "Actualizare necesară"
+      ],
+      "Your changes are not synced yet": [
+        "Modificările nu sunt încă sincronizate"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5242,6 +5464,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Vei putea atribui roluri după ce utilizatorul a acceptat invitația."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Deschidere în ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Deschidere în ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Deschidere în ${ appName } (Beta)"
       ]
     }
   }

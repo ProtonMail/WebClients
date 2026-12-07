@@ -199,6 +199,12 @@
       ],
       "Your own background applied": [
         "Dein eigener Hintergrund angewendet"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } angehangen"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } kann gesendet werden"
       ]
     },
     "Action": {
@@ -892,6 +898,75 @@
       ],
       "View": [
         "Anzeigen"
+      ],
+      "Attach a file": [
+        "Datei anhängen"
+      ],
+      "Cancel upload": [
+        "Hochladen abbrechen"
+      ],
+      "Details": [
+        "Details"
+      ],
+      "Download ${ attachment.name }": [
+        "${ attachment.name } herunterladen"
+      ],
+      "Fit to window": [
+        "An das Fenster anpassen"
+      ],
+      "Mark as favorite": [
+        "Als Favorit markieren"
+      ],
+      "Open": [
+        "Öffnen"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "${ attachment.name } in ${ DRIVE_APP_NAME } öffnen"
+      ],
+      "Open ${ name }": [
+        "${ name } öffnen"
+      ],
+      "Play ${ name }": [
+        "${ name } wiedergeben"
+      ],
+      "Remove attachment": [
+        "Anhang entfernen"
+      ],
+      "Remove from favorites": [
+        "Von Favoriten entfernen"
+      ],
+      "Restore": [
+        "Wiederherstellen"
+      ],
+      "Retry": [
+        "Erneut versuchen"
+      ],
+      "Set as album cover": [
+        "Setze als Album-Titelbild"
+      ],
+      "Share": [
+        "Teilen"
+      ],
+      "Share via link": [
+        "Als Link teilen"
+      ],
+      "Sharing options": [
+        "Freigabeoptionen"
+      ],
+      "Show preview": [
+        "Vorschau anzeigen"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } umschalten"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Versuche erneut zu speichern. Das Speichern ist fehlgeschlagen aufgrund von: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Vergrößern"
+      ],
+      "Zoom out": [
+        "Verkleinern"
       ]
     },
     "Alt": {
@@ -2592,6 +2667,27 @@
       ],
       "Waiting room setting not saved. Try again.": [
         "Einstellung für den Warteraum nicht gespeichert. Versuche es erneut."
+      ],
+      "Could not download the file": [
+        "Datei konnte nicht heruntergeladen werden"
+      ],
+      "Could not upload the file": [
+        "Datei konnte nicht hochgeladen werden"
+      ],
+      "Failed to load the STL preview": [
+        "Das Laden der STL-Vorschau ist fehlgeschlagen"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Dateien mit einer Größe von mehr als ${ maxSize } können nicht angehängt werden."
+      ],
+      "Send or remove the attached file first": [
+        "Sende oder entferne zuerst die angehängte Datei"
+      ],
+      "The file is empty": [
+        "Datei ist leer"
+      ],
+      "Wait for the attached file to be sent": [
+        "Bitte warten, bis die Datei gesendet wurde"
       ]
     },
     "Error message": {
@@ -2776,6 +2872,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
       ]
     },
     "Info": {
@@ -3752,6 +3851,99 @@
       ],
       "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
         "Aktiviere Firefox unter ${ settingsPath }. Starte Firefox danach neu und tritt dem Anruf erneut bei."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: Bild in voller Größe"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: Vorschau in niedriger Auflösung"
+      ],
+      "All your changes will be lost.": [
+        "Alle deine Änderungen gehen dabei verloren."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Möchtest du deine Änderungen wirklich verwerfen?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
+      ],
+      "Could not load the file": [
+        "Datei konnte nicht geladen werden"
+      ],
+      "File no longer available": [
+        "Datei nicht mehr verfügbar"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "${ protonMeet }-Desktop-App herunterladen"
+      ],
+      "Get the desktop app": [
+        "Desktop-App herunterladen"
+      ],
+      "Loading attachment": [
+        "Anhang wird geladen"
+      ],
+      "Loading preview": [
+        "Vorschau wird geladen"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Bitte den Eigentümer, dich direkt zu dem Dokument einzuladen."
+      ],
+      "Please open the document to view it.": [
+        "Bitte öffne das Dokument, um es anzusehen."
+      ],
+      "Please use another browser or download the file.": [
+        "Bitte verwende einen anderen Browser oder lade die Datei herunter."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Bitte warte, bis deine Änderungen mit dem Server synchronisiert wurden."
+      ],
+      "Preview failed to be loaded": [
+        "Vorschau konnte nicht geladen werden"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Die Vorschau für diesen Dateityp wird derzeit von diesem Browser nicht unterstützt."
+      ],
+      "Preview for this file type is not supported": [
+        "Die Vorschau wird für diesen Dateityp nicht unterstützt."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Die Vorschau von Dokumenten wird noch nicht unterstützt."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Die öffentliche Freigabe von Dokumenten wird noch nicht unterstützt."
+      ],
+      "Ready to send": [
+        "Bereit zum Senden"
+      ],
+      "Restore": [
+        "Wiederherstellen"
+      ],
+      "Sent a file": [
+        "Datei wurde gesendet"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Die Anzahl der Downloads umfasst sowohl die tatsächlichen Downloads als auch die Fälle, in denen Dateien in der Vorschau angezeigt werden."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Die verschlüsselten Daten sind aufgrund des Overheads der Verschlüsselung und der Signaturen, die die Sicherheit deiner Daten gewährleisten, etwas größer."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Dieser Browser unterstützt keine Vorschau von PDF-Dokumenten. Bitte lade die Datei herunter."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Diese Datei ist zu groß, um sie hier herunterzuladen. Öffne sie daher in ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Die Datei ist zu groß, um in der Vorschau angezeigt zu werden."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Der Inhalt ist zu umfangreich, um ihn zum Whiteboard hinzuzufügen. Versuche, kürzere Abschnitte hinzuzufügen."
+      ],
+      "Unsaved changes": [
+        "Ungespeicherte Änderungen"
+      ],
+      "Unsupported file": [
+        "Nicht unterstützte Datei"
       ]
     },
     "Label": {
@@ -4085,6 +4277,12 @@
       ],
       "Let our AI help with this request": [
         "Lassen Sie unsere KI Ihnen bei dieser Anfrage helfen"
+      ],
+      "Downloading ${ attachment.name }": [
+        "${ attachment.name } wird heruntergeladen"
+      ],
+      "Uploading ${ file.name }": [
+        "${ file.name } wird hochgeladen"
       ]
     },
     "Link": {
@@ -4921,6 +5119,21 @@
       ],
       "Screen share failed": [
         "Bildschirmfreigabe fehlgeschlagen"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Möchtest du die Vorschau wirklich schließen?"
+      ],
+      "Preview": [
+        "Vorschau"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Um die Vorschau dieser Tabelle anzuzeigen, lade sie herunter."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Um diese Tabelle in der Vorschau anzuzeigen, öffne sie in ${ SHEETS_APP_NAME } oder lade sie herunter."
+      ],
+      "Your changes are not synced yet": [
+        "Deine Änderungen wurden noch nicht synchronisiert"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4997,6 +5210,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Sobald der Benutzer die Einladung angenommen hat, kannst du ihm Rollen zuweisen."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "In ${ SHEETS_APP_NAME } öffnen"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "In ${ appName } öffnen"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "In ${ appName } (Beta) öffnen"
       ]
     }
   }

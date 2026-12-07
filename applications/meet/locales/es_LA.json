@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Su fondo propio aplicado"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } adjuntado"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } listo para enviarse"
       ]
     },
     "Action": {
@@ -894,7 +900,7 @@
         "Oferta especial"
       ],
       "Close whiteboard": [
-        "Cerrar pizarra digital"
+        "Cerrar la pizarra"
       ],
       "Continue without it": [
         "Continuar sin la función"
@@ -903,23 +909,92 @@
         "Continuar de todos modos"
       ],
       "Open whiteboard": [
-        "Abrir pizarra digital"
+        "Abrir la pizarra"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Mostrar ${ hiddenReplyCount } respuesta anterior",
         "Mostrar ${ hiddenReplyCount } respuestas anteriores"
       ],
       "Show whiteboard": [
-        "Mostrar pizarra digital"
+        "Mostrar la pizarra"
       ],
       "Start whiteboard": [
-        "Iniciar pizarra digital"
+        "Iniciar la pizarra"
       ],
       "View": [
         "Ver"
       ],
       "Whiteboard": [
-        "Pizarra digital"
+        "Pizarra"
+      ],
+      "Attach a file": [
+        "Adjuntar un archivo"
+      ],
+      "Cancel upload": [
+        "Cancelar la carga"
+      ],
+      "Details": [
+        "Detalles"
+      ],
+      "Download ${ attachment.name }": [
+        "Descargar ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Ajustar a la ventana"
+      ],
+      "Mark as favorite": [
+        "Marcar como favorito"
+      ],
+      "Open": [
+        "Abrir"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Abrir ${ attachment.name } en ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Abrir ${ name }"
+      ],
+      "Play ${ name }": [
+        "Reproducir ${ name }"
+      ],
+      "Remove attachment": [
+        "Eliminar archivo adjunto"
+      ],
+      "Remove from favorites": [
+        "Eliminar de favoritos"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Retry": [
+        "Reintentar"
+      ],
+      "Set as album cover": [
+        "Establecer como portada del álbum"
+      ],
+      "Share": [
+        "Compartir"
+      ],
+      "Share via link": [
+        "Compartir con un enlace"
+      ],
+      "Sharing options": [
+        "Opciones para compartir"
+      ],
+      "Show preview": [
+        "Mostrar la vista previa"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Error al guardar debido a: ${ saveError }. Intente guardar de nuevo."
+      ],
+      "Zoom in": [
+        "Acercar"
+      ],
+      "Zoom out": [
+        "Alejar"
       ]
     },
     "Alt": {
@@ -2682,16 +2757,40 @@
         "La cancelación de ruido no se pudo cargar para la prueba del micrófono así que la grabación se reproduce sin ella."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
-        "La cancelación de ruido dejó de funcionar y se desactivó. Para activarla, vaya a configuración de audio."
+        "La cancelación de ruido dejó de funcionar y se desactivó. Vuelva a activarla en los ajustes de audio."
       ],
       "Personal meeting not created.": [
-        "La reunión privada no se creó."
+        "No se creó la reunión personal."
       ],
       "The meeting could not be ended. Check your connection and try again.": [
         "La reunión no pudo finalizar. Compruebe su conexión e intente de nuevo."
       ],
       "Whiteboard could not be opened. Try again.": [
-        "No se pudo abrir la pizarra digital. Intente de nuevo."
+        "No se pudo abrir la pizarra. Intente de nuevo."
+      ],
+      "Could not download the file": [
+        "No se pudo descargar el archivo"
+      ],
+      "Could not upload the file": [
+        "No se pudo cargar el archivo"
+      ],
+      "Failed to load the STL preview": [
+        "Error al cargar la vista previa de STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Los archivos más grandes que ${ maxSize } no se pueden adjuntar"
+      ],
+      "Send or remove the attached file first": [
+        "Primero envíe o elimine el archivo adjunto"
+      ],
+      "The file is empty": [
+        "El archivo está vacío"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Esta reunión requiere la última versión de ${ MEET_APP_NAME }. Recargue la página e intente de nuevo. Si el problema persiste, el anfitrión debe finalizar la reunión y volver a iniciarla."
+      ],
+      "Wait for the attached file to be sent": [
+        "Espere a que se envíe el archivo adjunto"
       ]
     },
     "Error message": {
@@ -3873,22 +3972,22 @@
         "Una VPN, extensión de navegador, red laboral o escolar a menudo causa esto."
       ],
       "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
-        "Una VPN, un cortafuegos o la red pueden hacer que se bloquee o nuestro sevicio se encuentra ocupado."
+        "Es posible que una VPN, un cortafuegos o su red lo estén bloqueando, o que nuestro servicio esté ocupado."
       ],
       "Check your Wi-Fi or mobile data, then try again.": [
-        "Revise la conexión wifi o los datos móviles e intente de nuevo."
+        "Compruebe la conexión Wi-Fi o los datos móviles e intente de nuevo."
       ],
       "Connect a camera or check your system settings.": [
-        "Conecte una cámara o revise las configuraciones del sistema."
+        "Conecte una cámara o compruebe los ajustes del sistema."
       ],
       "Connect a microphone or check your system settings.": [
-        "Conecte un micrófono o revise las configuraciones del sistema."
+        "Conecte un micrófono o compruebe los ajustes del sistema."
       ],
       "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
         "En una red laboral o escolar, pida a TI permitir llamadas de ${ MEET_APP_NAME }"
       ],
       "Others will hear you. You can turn it off anytime.": [
-        "Otras personas le escucharán. Podrá desactivar esto cuando guste."
+        "Otras personas le escucharán. Puede desactivarlo en cualquier momento."
       ],
       "Others will see you. You can turn it off anytime.": [
         "Otros le verán. Puede desactivarla en cualquier momento."
@@ -3897,28 +3996,130 @@
         "Nuestro asistente de IA puede recopilar información sobre usted y ofrecer soluciones rápidas cuando sea posible antes de transferir su solicitud a un asesor humano. ${ learnMoreLink }"
       ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
-        "Pizarra digital llena, elimine algunas formas para añadir nuevas."
+        "La pizarra está llena. Elimine algunas formas para añadir otras."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Este enlace se abrirá en una pestaña nueva. Continúe solo si confía en este sitio."
       ],
       "Try another network, like your phone’s hotspot": [
-        "Intente otra red, como un punto de acceso móvil."
+        "Pruebe con otra red, como el punto de acceso de su teléfono."
       ],
       "Try these:": [
-        "Intente esto:"
+        "Pruebe esto:"
       ],
       "Turn off any VPN or proxy": [
         "Desactive cualquier VPN o proxy"
       ],
       "Turn off browser extensions, like ad blockers": [
-        "Desactive las extensiones de navegador (como bloqueadores de anuncios)"
+        "Desactive las extensiones de navegador como los bloqueadores de anuncios"
       ],
       "Wait a few minutes in case it’s on our side": [
-        "Espere unos minutos en caso de que sea un inconveniente por nuestra parte"
+        "Espere unos minutos por si el problema está de nuestro lado"
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
-        "Podrá finalizar la reunión para todos una vez se haya reconectado."
+        "Puede finalizar la reunión para todos una vez que se haya reconectado."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagen de tamaño completo"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: vista previa de baja resolución"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Las reacciones con emoji de ${ LUMO_SHORT_APP_NAME } aún no están disponibles para usted"
+      ],
+      "All your changes will be lost.": [
+        "Todos los cambios se perderán."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "¿Está seguro que quiere descartar los cambios?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Según su consulta, un asistente de IA podría pedirle más información o proporcionarle una solución antes de transferirle a un asesor humano. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexión perdida. La pizarra es de solo lectura hasta que se reconecte."
+      ],
+      "Could not load the file": [
+        "No se pudo cargar el archivo"
+      ],
+      "File no longer available": [
+        "El archivo ya no está disponible"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Obtener la aplicación de escritorio de ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Obtenga la aplicación de escritorio"
+      ],
+      "Loading attachment": [
+        "Cargando el archivo adjunto"
+      ],
+      "Loading preview": [
+        "Cargando vista previa"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Pregunte al propietario que le invite directamente al documento."
+      ],
+      "Please open the document to view it.": [
+        "Abra el documento para verlo."
+      ],
+      "Please use another browser or download the file.": [
+        "Use otro navegador o descargue el archivo."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Espere hasta que los cambios se sincronicen con el servidor."
+      ],
+      "Preview failed to be loaded": [
+        "Error al cargar la vista previa"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La vista previa para este tipo de archivo no está admitida en este navegador."
+      ],
+      "Preview for this file type is not supported": [
+        "La vista previa para este tipo de archivo no está soportada"
+      ],
+      "Preview of documents is not yet supported.": [
+        "La previsualización de documentos aún no está admitida."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "El intercambio público de documentos aún no está admitido."
+      ],
+      "Ready to send": [
+        "Listo para enviarse"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Sent a file": [
+        "Archivo enviado"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recuento de descargas incluye las descargas reales y las instancias en las que se obtiene una vista previa de los archivos."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Los datos cifrados son un poco más grandes debido a la sobrecarga del cifrado y las firmas que garantizan la seguridad de los datos."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Este navegador no admite la previsualización de documentos PDF. Descargue el archivo."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Este archivo es demasiado grande para descargarlo aquí. Ábralo en ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Este archivo es demasiado grande para previsualizarlo."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Esto es demasiado grande para añadirlo a la pizarra. Pruebe añadir menos a la vez."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Esta reunión requiere la última versión de ${ MEET_APP_NAME }. Recargue la página e intente de nuevo. Si el problema persiste, pídale al anfitrión que finalice la reunión y la vuelva a iniciar."
+      ],
+      "Unsaved changes": [
+        "Cambios sin guardar"
+      ],
+      "Unsupported file": [
+        "Archivo no soportado"
       ]
     },
     "Label": {
@@ -4257,7 +4458,13 @@
         "Permita a nuestra IA ayudar con esta solicitud"
       ],
       "Whiteboard": [
-        "Pizarra digital"
+        "Pizarra"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Descargando ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Cargando ${ file.name }"
       ]
     },
     "Link": {
@@ -4503,7 +4710,7 @@
         "Gracias. Sus comentarios han sido enviados."
       ],
       "Link couldn’t be copied. Copy it from My rooms.": [
-        "No se pudo copiar el enlace. Cópielo de Mis salas."
+        "No se pudo copiar el enlace. Cópielo desde Mis salas."
       ],
       "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
         "Sala creada, pero no se pudo copiar el enlace. Cópielo desde Mis salas."
@@ -5117,13 +5324,31 @@
         "Abrir enlace externo"
       ],
       "Use your camera?": [
-        "¿Utilizar la cámara?"
+        "¿Usar la cámara?"
       ],
       "Use your microphone?": [
-        "¿Utilizar el micrófono?"
+        "¿Usar el micrófono?"
       ],
       "You’re offline": [
         "No tiene conexión"
+      ],
+      "Are you sure you want to close the preview?": [
+        "¿Está seguro de que quiere cerrar la vista previa?"
+      ],
+      "Preview": [
+        "Vista previa"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Para previsualizar esta hoja de cálculo, descárguela."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Para previsualizar esta hoja de cálculo, ábrala en ${ SHEETS_APP_NAME } o descárguela."
+      ],
+      "Update required": [
+        "Actualización requerida"
+      ],
+      "Your changes are not synced yet": [
+        "Sus cambios aún no se han sincronizado"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5210,6 +5435,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Podrá asignar roles una vez que el usuario haya aceptado la invitación."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Abrir en ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Abrir en ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir en ${ appName } (Beta)"
       ]
     }
   }

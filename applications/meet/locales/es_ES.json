@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Fondo propio aplicado"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } se adjuntó"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } listo para enviarse"
       ]
     },
     "Action": {
@@ -905,6 +911,90 @@
       ],
       "Open whiteboard": [
         "Abrir pizarra"
+      ],
+      "Attach a file": [
+        "Adjuntar un archivo"
+      ],
+      "Cancel upload": [
+        "Cancelar carga"
+      ],
+      "Close whiteboard": [
+        "Cerrar pizarra"
+      ],
+      "Continue without them": [
+        "Continúa sin ellos"
+      ],
+      "Details": [
+        "Detalles"
+      ],
+      "Download ${ attachment.name }": [
+        "Descargar ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Ajustar a la ventana"
+      ],
+      "Mark as favorite": [
+        "Marcar como favorito"
+      ],
+      "Open": [
+        "Abierto"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Abrir ${ attachment.name } en ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Abrir ${ name }"
+      ],
+      "Play ${ name }": [
+        "Reproducir ${ name }"
+      ],
+      "Remove attachment": [
+        "Eliminar archivo adjunto"
+      ],
+      "Remove from favorites": [
+        "Eliminar de favoritos"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Retry": [
+        "Reintentar"
+      ],
+      "Set as album cover": [
+        "Establecer como portada de álbum"
+      ],
+      "Share": [
+        "Compartir"
+      ],
+      "Share via link": [
+        "Compartir con un enlace"
+      ],
+      "Sharing options": [
+        "Opciones para compartir"
+      ],
+      "Show preview": [
+        "Mostrar la vista previa"
+      ],
+      "Show whiteboard": [
+        "Mostrar pizarra"
+      ],
+      "Start whiteboard": [
+        "Iniciar pizarra"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Mostrar u ocultar ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Error al guardar debido a: ${ saveError }. Intenta guardar de nuevo."
+      ],
+      "Whiteboard": [
+        "Pizarra blanca"
+      ],
+      "Zoom in": [
+        "Acercar"
+      ],
+      "Zoom out": [
+        "Alejar"
       ]
     },
     "Alt": {
@@ -2665,6 +2755,42 @@
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
         "La cancelación de ruido no se pudo cargar para la prueba del micrófono, por lo que la grabación se reproduce sin ella."
+      ],
+      "Could not download the file": [
+        "No se pudo descargar el archivo"
+      ],
+      "Could not upload the file": [
+        "No se pudo cargar el archivo"
+      ],
+      "Failed to load the STL preview": [
+        "Error al cargar la vista previa STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Los archivos de más de ${ maxSize } no se pueden adjuntar"
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancelación de ruido dejó de funcionar y se desactivó. Vuelve a activarla en la configuración de audio."
+      ],
+      "Personal meeting not created.": [
+        "No se ha creado la reunión personal."
+      ],
+      "Send or remove the attached file first": [
+        "Primero envíe o elimine el archivo adjunto"
+      ],
+      "The file is empty": [
+        "El archivo está vacío"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "No fue posible finalizar la reunión. Comprueba tu conexión y vuelve a intentarlo."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Esta reunión necesita la última versión de ${ MEET_APP_NAME }. Recarga la página e inténtalo de nuevo. Si eso no funciona, el anfitrión debe finalizar la reunión y volver a iniciarla."
+      ],
+      "Wait for the attached file to be sent": [
+        "Espere a que se envíe el archivo adjunto"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "No se pudo abrir la pizarra. Inténtalo de nuevo."
       ]
     },
     "Error message": {
@@ -3850,6 +3976,147 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "Con base en su consulta, un asistente IA podría pedirle más información u ofrecerle una solución antes de transferirlo a un asesor humano. ${ learnMoreLink }"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagen de tamaño completo"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: vista previa de baja resolución"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Las reacciones con emoji de ${ LUMO_SHORT_APP_NAME } todavía no están disponibles para ti"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Una VPN, una extensión del navegador o una red de trabajo o de estudios suelen ser la causa de esto."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Es posible que una VPN, un cortafuegos o tu red lo estén bloqueando, o bien que nuestro servicio esté ocupado."
+      ],
+      "All your changes will be lost.": [
+        "Todos los cambios se perderán."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "¿Estás seguro de que quieres descartar los cambios?"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Comprueba la conexión Wi-Fi o datos móviles y reintentar."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Conecta una cámara o comprueba la configuración de tu sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Conecta un micrófono o comprueba la configuración de tu sistema."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexión perdida. La pizarra es de solo lectura hasta que vuelvas a conectar."
+      ],
+      "Could not load the file": [
+        "No se pudo cargar el archivo"
+      ],
+      "File no longer available": [
+        "El archivo ya no está disponible"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Obtener ${ protonMeet } aplicación de escritorio"
+      ],
+      "Get the desktop app": [
+        "Obtén la aplicación de escritorio"
+      ],
+      "Loading attachment": [
+        "Cargando archivo adjunto"
+      ],
+      "Loading preview": [
+        "Cargando vista previa"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "En una red de trabajo o escolar, pídale al departamento de TI que permita ${ MEET_APP_NAME } llamadas"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Otros te oirán. Puedes desactivarlo en cualquier momento."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Pide al propietario que te invite directamente al documento."
+      ],
+      "Please open the document to view it.": [
+        "Abre el documento para verlo."
+      ],
+      "Please use another browser or download the file.": [
+        "Usa otro navegador o descarga el archivo."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Espera hasta que tus cambios estén sincronizados con el servidor."
+      ],
+      "Preview failed to be loaded": [
+        "Error al cargar la vista previa"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La vista previa para este tipo de archivo no está soportada en este navegador."
+      ],
+      "Preview for this file type is not supported": [
+        "No se admite la vista previa para este tipo de archivo."
+      ],
+      "Preview of documents is not yet supported.": [
+        "La previsualización de documentos aún no está disponible."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "La compartición pública de documentos aún no está disponible."
+      ],
+      "Ready to send": [
+        "Listo para enviarse"
+      ],
+      "Restore": [
+        "Restaurar"
+      ],
+      "Sent a file": [
+        "Se envió un archivo"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recuento de descargas incluye las descargas reales y las instancias en las que se obtiene una vista previa de los archivos."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "El tamaño de los datos cifrados es ligeramente mayor debido al espacio adicional necesario para cifrado y firmas, los cuales aseguran la seguridad de tus datos."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "La pizarra está llena. Elimina algunas formas para añadir otras nuevas."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Este navegador no admite la previsualización de documentos PDF. Descarga el archivo."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "El archivo es demasiado grande para descargarlo aquí. Ábralo en ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Este archivo es demasiado grande para previsualizarlo."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Esto es demasiado grande para añadirlo a la pizarra. Prueba a añadir menos cantidad cada vez."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Este enlace se abre en una pestaña nueva. Continúa solo si confías en el sitio."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Esta reunión necesita la última versión de ${ MEET_APP_NAME }. Recarga la página e inténtalo de nuevo. Si eso no funciona, el anfitrión debe finalizar la reunión y volver a iniciarla."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Prueba con otra red, como el punto de acceso de tu teléfono."
+      ],
+      "Try these:": [
+        "Intentar con estos:"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Desactiva las extensiones del navegador, como los bloqueadores de anuncios."
+      ],
+      "Unsaved changes": [
+        "Cambios no guardados"
+      ],
+      "Unsupported file": [
+        "Archivo no admitido"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Espera unos minutos, por si el problema está de nuestra parte."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Puedes finalizar la reunión para todos una vez que te hayas vuelto a conectar."
       ]
     },
     "Label": {
@@ -4186,6 +4453,15 @@
       ],
       "Let our AI help with this request": [
         "Deja que nuestra AI ayude con esta solicitud"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Descargando ${ attachment.name }"
+      ],
+      "Uploading ${ file.name }": [
+        "Cargando ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Pizarra"
       ]
     },
     "Link": {
@@ -4429,6 +4705,12 @@
       ],
       "Thanks! Your feedback has been submitted.": [
         "¡Gracias! Tus comentarios se han enviado."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "No se pudo copiar el enlace. Cópialo desde «Mis salas»."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Sala creada, pero no se pudo copiar el enlace. Cópialo desde «Mis salas»."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5025,6 +5307,45 @@
       ],
       "No microphone detected": [
         "Ningún micrófono detectado"
+      ],
+      "Are you sure you want to close the preview?": [
+        "¿Estás seguro de que quieres cerrar la previsualización?"
+      ],
+      "Audio and video are blocked": [
+        "El audio y el vídeo están bloqueados."
+      ],
+      "Can’t connect to the call": [
+        "No es posible conectarse a la llamada"
+      ],
+      "No camera detected": [
+        "Cámara no detectada"
+      ],
+      "Open external link": [
+        "Abrir enlace externo"
+      ],
+      "Preview": [
+        "Vista previa"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Descarga esta hoja de cálculo para previsualizarla."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Para previsualizar esta hoja de cálculo, ábrela en ${ SHEETS_APP_NAME } o descárgala."
+      ],
+      "Update required": [
+        "Actualización Requerida"
+      ],
+      "Use your camera?": [
+        "¿Usar tu cámara?"
+      ],
+      "Use your microphone?": [
+        "¿Usar el micrófono?"
+      ],
+      "Your changes are not synced yet": [
+        "Tus cambios todavía no están sincronizados."
+      ],
+      "You’re offline": [
+        "No tienes conexión"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5101,6 +5422,29 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Podrás asignar roles una vez que el usuario haya aceptado la invitación."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continúa sin"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continúa sin"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Abrir en ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Abrir en ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir en ${ appName } (Beta)"
       ]
     }
   }

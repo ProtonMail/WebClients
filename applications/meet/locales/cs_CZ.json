@@ -656,6 +656,51 @@
       ],
       "View": [
         "Zobrazit"
+      ],
+      "Details": [
+        "Detaily"
+      ],
+      "Fit to window": [
+        "Přizpůsobit oknu"
+      ],
+      "Mark as favorite": [
+        "Označit jako oblíbené"
+      ],
+      "Open": [
+        "Otevřít"
+      ],
+      "Remove from favorites": [
+        "Odebrat z oblíbených"
+      ],
+      "Restore": [
+        "Obnovit"
+      ],
+      "Retry": [
+        "Opakovat"
+      ],
+      "Set as album cover": [
+        "Nastavit jako obálku alba"
+      ],
+      "Share": [
+        "Sdílet"
+      ],
+      "Share via link": [
+        "Sdílet přes odkaz"
+      ],
+      "Sharing options": [
+        "Možnosti sdílení"
+      ],
+      "Show preview": [
+        "Zobrazit náhled"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Pokuste se znovu uložit. Uložení se nezdařilo z důvodu: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Přiblížit"
+      ],
+      "Zoom out": [
+        "Oddálit"
       ]
     },
     "Alt": {
@@ -1848,6 +1893,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Hodiny vašeho zařízení jsou pravděpodobně nesynchronizované. Zkontrolujte prosím systémový čas a zkuste to znovu."
+      ],
+      "Failed to load the STL preview": [
+        "Načtení náhledu STL selhalo"
       ]
     },
     "Error message": {
@@ -2655,6 +2703,69 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Chystáte se otevřít odkaz na nové záložce. Než budete pokračovat, ujistěte se, že dané webové stránce důvěřujete."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obrázek v plné velikosti"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: náhled v nízkém rozlišení"
+      ],
+      "All your changes will be lost.": [
+        "Veškeré vaše změny budou ztraceny."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Určitě chcete zahodit všechny provedené změny?"
+      ],
+      "Loading preview": [
+        "Načítání náhledu"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Prosím, požádejte vlastníka, aby vás přímo pozval k dokumentu."
+      ],
+      "Please open the document to view it.": [
+        "Prosím, otevřete dokument pro jeho zobrazení."
+      ],
+      "Please use another browser or download the file.": [
+        "Použijte jiný prohlížeč nebo si soubor stáhněte."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Počkejte prosím, dokud se vaše změny nesynchronizují se serverem."
+      ],
+      "Preview failed to be loaded": [
+        "Náhled se nepodařilo načíst"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Náhled tohoto typu souboru není v tomto prohlížeči aktuálně podporován."
+      ],
+      "Preview for this file type is not supported": [
+        "Náhled tohoto typu souboru není podporován"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Náhled dokumentů ještě není podporován."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Veřejné sdílení dokumentů ještě není podporováno."
+      ],
+      "Restore": [
+        "Obnovit"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stahování zahrnuje jak skutečná stažení, tak případy, kdy jsou soubory zobrazeny v náhledu."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrovaná data jsou o něco větší kvůli režii šifrování a podpisů, které zajišťují bezpečnost vašich dat."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Váš internetový prohlížeč nepodporuje zobrazení PDF dokumentů. Soubor si proto stáhněte."
+      ],
+      "This file is too large to preview": [
+        "Tento soubor je pro náhled příliš velký"
+      ],
+      "Unsaved changes": [
+        "Neuložené změny"
+      ],
+      "Unsupported file": [
+        "Nepodporovaný soubor"
       ]
     },
     "Label": {
@@ -3437,6 +3548,21 @@
       ],
       "Your recording is ready": [
         "Vaše nahrávka je připravena"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Jste si jisti, že chcete náhled zavřít?"
+      ],
+      "Preview": [
+        "Náhled"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Chcete-li si tuto tabulku prohlédnout, stáhněte si ji."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Chcete-li si tuto tabulku prohlédnout, otevřete ji v aplikaci ${ SHEETS_APP_NAME } nebo ji stáhněte."
+      ],
+      "Your changes are not synced yet": [
+        "Vaše změny zatím nejsou synchronizovány"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3499,6 +3625,19 @@
     "user_modal": {
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Jakmile uživatel přijme pozvánku, budete mu moci přiřadit role."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otevřít v ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otevřít v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otevřít v ${ appName } (Beta)"
       ]
     }
   }

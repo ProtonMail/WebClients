@@ -202,6 +202,12 @@
       ],
       "Your own background applied": [
         "Il tuo background personale applicato"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } allegato"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } pronto per l'invio"
       ]
     },
     "Action": {
@@ -920,6 +926,75 @@
       ],
       "Whiteboard": [
         "Lavagna"
+      ],
+      "Attach a file": [
+        "Allega un file"
+      ],
+      "Cancel upload": [
+        "Annulla caricamento"
+      ],
+      "Details": [
+        "Dettagli"
+      ],
+      "Download ${ attachment.name }": [
+        "Scarica ${ attachment.name }"
+      ],
+      "Fit to window": [
+        "Adatta alla finestra"
+      ],
+      "Mark as favorite": [
+        "Segna come preferito"
+      ],
+      "Open": [
+        "Apri"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Apri ${ attachment.name } in ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Apri ${ name }"
+      ],
+      "Play ${ name }": [
+        "Riproduci ${ name }"
+      ],
+      "Remove attachment": [
+        "Rimuovi allegato"
+      ],
+      "Remove from favorites": [
+        "Rimuovere dai preferiti"
+      ],
+      "Restore": [
+        "Ripristina"
+      ],
+      "Retry": [
+        "Riprova"
+      ],
+      "Set as album cover": [
+        "Imposta come copertina dell'album"
+      ],
+      "Share": [
+        "Condividi"
+      ],
+      "Share via link": [
+        "Condividi con link"
+      ],
+      "Sharing options": [
+        "Opzioni di condivisione"
+      ],
+      "Show preview": [
+        "Mostra anteprima"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Attiva/disattiva ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Salvataggio non riuscito a causa di: ${ saveError }. Prova a salvare di nuovo. "
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
       ]
     },
     "Alt": {
@@ -2066,7 +2141,7 @@
         "Impostazione dello sfondo non riuscita. Scegline un altro."
       ],
       "Background limit reached. Remove one to add another.": [
-        "È stato raggiunto il limite di background. Rimuovine uno per aggiungerne un altro."
+        "È stato raggiunto il limite di sfondi. Rimuovine uno per aggiungerne un altro."
       ],
       "Background not added. Check your connection and try again.": [
         "Sfondo non impostato. Verifica la connessione e riprova."
@@ -2159,13 +2234,13 @@
         "Impossibile sbloccare questo elemento."
       ],
       "Couldn’t admit participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t admit participants. Try again.": [
         "Impossibile ammettere partecipanti. Riprova."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Impossibile riprodurre la registrazione su questi altoparlanti."
@@ -2285,7 +2360,7 @@
         "Il file non ha revisioni"
       ],
       "Host not changed. Try again.": [
-        "Host non cambiato. Riprova."
+        "Organizzatore non cambiato. Riprova."
       ],
       "If you think this was a mistake, try joining again.": [
         "Se ritieni si sia trattato di un errore, prova a entrare di nuovo."
@@ -2574,7 +2649,7 @@
         "Non è disponibile alcuna versione di questo file da scaricare"
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
-        "Questo file è troppo grande. Scegline uno di dimensioni inferiori ai ${ maxMegabytes } MB."
+        "Questo file è troppo grande. Scegline uno di dimensioni inferiori a ${ maxMegabytes } MB."
       ],
       "This file name is too long. Rename the image and try again.": [
         "Il nome di questo file è troppo lungo. Rinomina l'immagine e riprova."
@@ -2601,13 +2676,13 @@
         "Questo incontro è su una versione obsoleta, l'organizzatore deve terminarlo e aggiornare Meet per riavviare con l'ultima versione."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Per condividere lo schermo, concedi l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
+        "Per condividere lo schermo, concedine l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
         "Per utilizzarli, abilitali nelle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Per utilizzare la fotocamera, concedi l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
+        "Per utilizzare la fotocamera, concedine l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Per utilizzare il microfono, concedine l'autorizzazione nelle impostazioni del browser, quindi ricollegati alla chiamata."
@@ -2692,6 +2767,30 @@
       ],
       "Whiteboard could not be opened. Try again.": [
         "Impossibile aprire la lavagna. Riprova."
+      ],
+      "Could not download the file": [
+        "Impossibile scaricare il file"
+      ],
+      "Could not upload the file": [
+        "Impossibile caricare il file"
+      ],
+      "Failed to load the STL preview": [
+        "Impossibile caricare l'anteprima STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Non è possibile allegare file di dimensioni superiori a ${ maxSize }"
+      ],
+      "Send or remove the attached file first": [
+        "Invia o rimuovi prima il file allegato"
+      ],
+      "The file is empty": [
+        "Questo file è vuoto"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
+      ],
+      "Wait for the attached file to be sent": [
+        "In attesa dell'invio del file allegato"
       ]
     },
     "Error message": {
@@ -3513,7 +3612,7 @@
         "Riconnesso"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati"
+        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati."
       ],
       "Reconnecting…": [
         "Riconessione in corso..."
@@ -3919,6 +4018,108 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Una volta ristabilita la connessione, è possibile terminare la riunione per tutti i partecipanti."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: immagine a grandezza naturale"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: anteprima a bassa risoluzione"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Le reazioni emoji di ${ LUMO_SHORT_APP_NAME } non sono ancora disponibili per te"
+      ],
+      "All your changes will be lost.": [
+        "Tutte le modifiche andranno perse."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Sei sicuro di voler annullare le tue modifiche?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Connessione persa. La lavagna rimarrà in modalità di sola lettura finché non si ristabilirà la connessione."
+      ],
+      "Could not load the file": [
+        "Impossibile caricare il file"
+      ],
+      "File no longer available": [
+        "File non più disponibile"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Scarica l'app desktop ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Scarica l'app desktop"
+      ],
+      "Loading attachment": [
+        "Caricamento dell'allegato in corso"
+      ],
+      "Loading preview": [
+        "Caricamento dell'anteprima in corso"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Chiedi al proprietario di invitarti direttamente al documento."
+      ],
+      "Please open the document to view it.": [
+        "Apri il documento per visualizzarlo."
+      ],
+      "Please use another browser or download the file.": [
+        "Usa un altro browser o scarica il file."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Attendi che le tue modifiche siano sincronizzate con il server."
+      ],
+      "Preview failed to be loaded": [
+        "Caricamento dell'anteprima non riuscito"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "L'anteprima per questo tipo di file non è attualmente supportata su questo browser."
+      ],
+      "Preview for this file type is not supported": [
+        "L'anteprima per questo tipo di file non è supportata"
+      ],
+      "Preview of documents is not yet supported.": [
+        "L'anteprima dei documenti non è ancora supportata."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "La condivisione pubblica dei documenti non è ancora supportata."
+      ],
+      "Ready to send": [
+        "Pronto per l’invio"
+      ],
+      "Restore": [
+        "Ripristina"
+      ],
+      "Sent a file": [
+        "File inviato"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Il conteggio dei download include sia i download effettivi sia le volte in cui i file vengono mostrati in anteprima."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "I dati crittografati sono leggermente più grandi a causa della crittografia e delle firme, che garantiscono la sicurezza dei dati."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Questo browser non supporta l'anteprima dei documenti PDF. Scarica il file."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Questo file è troppo grande per essere scaricato qui. Aprilo in ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Questo file è troppo grande per l'anteprima"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Questo è troppo lungo per essere scritto sulla lavagna. Prova ad aggiungere meno contenuti alla volta."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
+      ],
+      "Unsaved changes": [
+        "Modifiche non salvate"
+      ],
+      "Unsupported file": [
+        "File non supportato"
       ]
     },
     "Label": {
@@ -4258,6 +4459,12 @@
       ],
       "Whiteboard": [
         "Lavagna"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Scaricamento di ${ attachment.name } in corso"
+      ],
+      "Uploading ${ file.name }": [
+        "Caricamento di ${ file.name } in corso"
       ]
     },
     "Link": {
@@ -5117,13 +5324,31 @@
         "Apri link esterno"
       ],
       "Use your camera?": [
-        "Vuoi usare la fotocamera?"
+        "Utilizzare la fotocamera?"
       ],
       "Use your microphone?": [
-        "Vuoi usare il microfono?"
+        "Utilizzare il microfono?"
       ],
       "You’re offline": [
         "Sei offline"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Sei sicuro di voler chiudere l'anteprima?"
+      ],
+      "Preview": [
+        "Anteprima"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, scaricalo."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, aprilo in ${ SHEETS_APP_NAME } o scaricalo."
+      ],
+      "Update required": [
+        "Aggiornamento richiesto"
+      ],
+      "Your changes are not synced yet": [
+        "Le tue modifiche non sono ancora sincronizzate"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5210,6 +5435,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Potrai assegnare i ruoli non appena l'utente avrà accettato l'invito."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Apri in ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Apri in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Apri in ${ appName } (Beta)"
       ]
     }
   }

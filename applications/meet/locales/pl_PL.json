@@ -662,6 +662,54 @@
       ],
       "View": [
         "Podgląd"
+      ],
+      "Details": [
+        "Szczegóły"
+      ],
+      "Fit to window": [
+        "Dopasuj do okna"
+      ],
+      "Mark as favorite": [
+        "Dodaj do ulubionych"
+      ],
+      "Open": [
+        "Otwórz"
+      ],
+      "Remove from favorites": [
+        "Usuń z ulubionych"
+      ],
+      "Restore": [
+        "Przywróć"
+      ],
+      "Retry": [
+        "Spróbuj ponownie"
+      ],
+      "Set as album cover": [
+        "Ustaw jako okładkę albumu"
+      ],
+      "Share": [
+        "Udostępnij"
+      ],
+      "Share via link": [
+        "Udostępnij przez link"
+      ],
+      "Sharing options": [
+        "Opcje udostępniania"
+      ],
+      "Show preview": [
+        "Pokaż podgląd"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Spróbuj zapisać ponownie. Zapisanie nie powiodło się: ${ saveError }"
+      ],
+      "Zoom in": [
+        "Powiększ"
+      ],
+      "Zoom out": [
+        "Pomniejsz"
       ]
     },
     "Alt": {
@@ -1858,6 +1906,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Zegar Twojego urządzenia wydaje się być niezsynchronizowany. Sprawdź czas systemowy i spróbuj ponownie."
+      ],
+      "Failed to load the STL preview": [
+        "Nie udało się załadować podglądu STL"
       ]
     },
     "Error message": {
@@ -2668,6 +2719,69 @@
       ],
       "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
         "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obraz w pełnym rozmiarze"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: podgląd w niskiej rozdzielczości"
+      ],
+      "All your changes will be lost.": [
+        "Wszystkie zmiany zostaną utracone."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Czy na pewno chcesz odrzucić wprowadzone zmiany?"
+      ],
+      "Loading preview": [
+        "Ładowanie podglądu"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Poproś właściciela o bezpośrednie udostępnienie dokumentu."
+      ],
+      "Please open the document to view it.": [
+        "Otwórz dokument, aby go zobaczyć."
+      ],
+      "Please use another browser or download the file.": [
+        "Użyj innej przeglądarki lub pobierz plik."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Poczekaj na synchronizację zmian z serwerem."
+      ],
+      "Preview failed to be loaded": [
+        "Załadowanie podglądu nie powiodło się"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Podgląd tego pliku nie jest obsługiwany w tej przeglądarce."
+      ],
+      "Preview for this file type is not supported": [
+        "Podgląd dla tego typu pliku nie jest obsługiwany"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Podgląd dokumentu nie jest obsługiwany."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Publiczne udostępnianie dokumentów nie jest obsługiwane."
+      ],
+      "Restore": [
+        "Przywróć"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Liczba pobrań obejmuje rzeczywiste pobrania i podgląd plików."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Zaszyfrowane dane zajmują więcej miejsca ze względu na proces szyfrowania oraz podpisy zapewniające bezpieczeństwo danych."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Ta przeglądarka nie obsługuje podglądu dokumentów PDF. Pobierz plik."
+      ],
+      "This file is too large to preview": [
+        "Plik jest zbyt duży do podglądu"
+      ],
+      "Unsaved changes": [
+        "Niezapisane zmiany"
+      ],
+      "Unsupported file": [
+        "Plik jest nieobsługiwany"
       ]
     },
     "Label": {
@@ -2922,6 +3036,9 @@
       ],
       "Your password (trusted contact)": [
         "Twoje hasło (zaufany kontakt)"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "Link": {
@@ -3459,6 +3576,21 @@
       ],
       "Special offer": [
         "Oferta specjalna"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Czy na pewno chcesz zamknąć podgląd?"
+      ],
+      "Preview": [
+        "Podgląd"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, pobierz go."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, otwórz go w ${ SHEETS_APP_NAME } lub pobierz."
+      ],
+      "Your changes are not synced yet": [
+        "Zmiany nie zostały zsynchronizowane"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3524,6 +3656,19 @@
       ],
       "You'll be able to assign roles once the user has accepted the invitation.": [
         "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otwórz w ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otwórz w ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otwórz w ${ appName } (beta)"
       ]
     }
   }
