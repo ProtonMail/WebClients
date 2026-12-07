@@ -90,6 +90,7 @@ export enum TelemetryMeasurementGroups {
     docsSuggestions = 'common.web.suggestions',
     docsHomepage = 'drive.docs.homepage',
     docsEditor = 'drive.docs.editor',
+    docsSheetsEditor = 'drive.docs.sheets_editor',
     /** Vpn TV */
     vpnTv = 'vpn.any.tv_signin',
     vpnAlwaysOnPolicy = 'vpn.web.always_on_policy',
@@ -541,6 +542,11 @@ export enum TelemetryDocsEditorEvents {
     theme_changed = 'theme.changed',
 }
 
+export enum TelemetryDocsSheetsEditorEvents {
+    spreadsheet_created = 'spreadsheet.created',
+    file_downloaded = 'file.downloaded',
+}
+
 export enum TelemetryDocsHomepageEvents {
     document_opened = 'document.opened',
     document_opened_in_trash = 'document.opened_in_trash',
@@ -781,6 +787,7 @@ export type TelemetryEvents =
     | TelemetryInboxDestkopEvents
     | TelemetryDocsEvents
     | TelemetryDocsEditorEvents
+    | TelemetryDocsSheetsEditorEvents
     | TelemetryDocsHomepageEvents
     | TelemetryCalendarClientEvents
     | TelemetryCalendarVideoConferencing

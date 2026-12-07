@@ -1,5 +1,7 @@
 import { useEffect, useCallback } from 'react'
+import { useApi } from '@proton/app-context/useApi'
 import { useApplication } from '~/utils/application-context'
+import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import { PostApplicationError } from '@proton/docs-core/Application/ApplicationEvent'
 import { c } from 'ttag'
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
@@ -20,6 +22,7 @@ import OpenTracer from '@proton/docs-shared/Tracer/Module'
  */
 export function PublicDocumentCopier({ openAction }: { openAction: DocumentAction | null }) {
   const application = useApplication()
+  const api = useApi()
   const openDocumentWindow = useDocumentWindowAction()
 
   const performCopy = useCallback(
@@ -36,6 +39,9 @@ export function PublicDocumentCopier({ openAction }: { openAction: DocumentActio
             .t`An error occurred while attempting to duplicate the document. Please try again.`,
         })
       } else {
+        if (documentType === 'sheet') {
+          reportSpreadsheetCreated(api, 'copy')
+        }
         const shell = result.getValue()
         void OpenTracer.trace('boot_public_document_copier_open_document_window', { mode: openAction?.mode })
         void openDocumentWindow({
@@ -47,6 +53,7 @@ export function PublicDocumentCopier({ openAction }: { openAction: DocumentActio
       }
     },
     [
+      api,
       application.duplicateDocumentUseCase,
       application.eventBus,
       openAction?.mode,

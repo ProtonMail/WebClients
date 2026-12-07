@@ -6,6 +6,7 @@ import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter'
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'
+import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import NotificationButton from '@proton/components/containers/notifications/NotificationButton'
 import { NOTIFICATION_DEFAULT_EXPIRATION_TIME } from '@proton/app-context/notifications/constants'
@@ -35,6 +36,7 @@ import { downloadJSONFile } from '~/utils/download-json-file'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import { useIsODTEnabled } from '~/utils/flags'
 import { useApplication } from '~/utils/application-context'
+import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { getSafeFileName } from '~/utils/safeFileName'
 import { useOpenDocument } from '@proton/docs-shared/Hooks/useOpenDocument'
@@ -61,6 +63,7 @@ function HistoryViewerModalContent({
   const { isDebugMode } = useDebugMode()
   const isODTEnabled = useIsODTEnabled()
   const application = useApplication()
+  const api = useApi()
 
   const [batchThreshold, setBatchThreshold] = useState(() => versionHistory.batchThreshold)
   const [selectedBatchIndex, setSelectedBatchIndex] = useState(() => versionHistory.batches.length - 1)
@@ -207,6 +210,9 @@ function HistoryViewerModalContent({
         }
         try {
           const { nodeMeta, documentType } = await docController.restoreRevisionAsCopy(yjsState)
+          if (documentType === 'sheet') {
+            reportSpreadsheetCreated(api, 'copy')
+          }
           openDocument(nodeMeta, documentType)
         } catch {
           // [REALTIME-269] Error ignored in legacy implementation, keeping this behaviour
@@ -214,6 +220,7 @@ function HistoryViewerModalContent({
       }
     },
     [
+      api,
       editorInvoker,
       showConfirmModal,
       documentType,

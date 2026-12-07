@@ -9,6 +9,7 @@ import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { DocsApiError, SeedError } from '@proton-docs/realtime-sdk'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
+import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import type { DocumentRole } from './getDocumentRole'
 import { type DocumentFileActions, useDocumentFileActions } from './useDocumentFileActions'
 
@@ -19,6 +20,9 @@ const mockCreateNotification = vi.fn()
 vi.mock('@proton/app-context/useNotifications', () => ({
   useNotifications: () => ({ createNotification: mockCreateNotification }),
 }))
+const api = vi.fn()
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }))
+vi.mock('~/utils/sheetsTelemetry')
 vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ getLocalID: () => 3 }) }))
 const mockShowMoveItemsModal = vi.fn()
 vi.mock('@proton/drive/public/moveItemsModal', () => ({
@@ -150,6 +154,7 @@ describe('useDocumentFileActions', () => {
       expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
         'http://docs.localhost/u/3/sheet?mode=open&volumeId=VOLUME&linkId=SHEET',
       )
+      expect(reportSpreadsheetCreated).toHaveBeenCalledExactlyOnceWith(api, 'blank')
     })
 
     test('takes the name Drive offers when the default one is taken', async () => {
@@ -194,6 +199,7 @@ describe('useDocumentFileActions', () => {
       expect(newWindow.close).toHaveBeenCalled()
       expect(newWindow.handle.location.assign).not.toHaveBeenCalled()
       expect(mockCreateNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' }))
+      expect(reportSpreadsheetCreated).not.toHaveBeenCalled()
     })
 
     test('a second click while creating creates nothing more', async () => {
