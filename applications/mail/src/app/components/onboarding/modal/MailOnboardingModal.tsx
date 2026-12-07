@@ -2,10 +2,9 @@ import { Suspense, lazy } from 'react';
 
 import { logger } from '@protontech/logger';
 
-import { useOrganization } from '@proton/account/organization/hooks';
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
-import { getIsB2BAudienceFromPlan } from '@proton/shared/lib/payments/plan/helpers';
 import { isAdmin } from '@proton/shared/lib/user/helpers';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -30,13 +29,13 @@ interface MailOnboardingProps {
 }
 
 const MailOnboardingModal = ({ hideDiscoverApps, showGenericSteps, ...props }: MailOnboardingProps) => {
-    const [organization] = useOrganization();
+    const [entitlements] = useEntitlementChecksForOrgAndUser();
     const [user] = useUser();
-    const b2bOnboardingEnabled = useFlag('B2BOnboarding');
+    const b2bOnboardingDisabled = useFlag('B2BOnboardingDisabled');
 
-    const isB2BAdmin = isAdmin(user) && getIsB2BAudienceFromPlan(organization?.PlanName);
+    const canSeeB2BOnboarding = isAdmin(user) && entitlements.hasB2BOnboarding;
 
-    if (isB2BAdmin && b2bOnboardingEnabled) {
+    if (canSeeB2BOnboarding && !b2bOnboardingDisabled) {
         return (
             <ErrorBoundary logger={logger}>
                 <Suspense fallback={null}>

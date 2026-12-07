@@ -104,7 +104,7 @@ export enum CommonFeatureFlag {
     AvatarColorWeb = 'AvatarColorWeb',
     AvatarColorWebUserDropDown = 'AvatarColorWebUserDropDown',
     B2BAlwaysOnEnabled = 'B2BAlwaysOnEnabled',
-    B2BOnboarding = 'B2BOnboarding',
+    B2BOnboardingDisabled = 'B2BOnboardingDisabled',
     B2BSidebarRefreshEnabled = 'B2BSidebarRefreshEnabled',
     BlackFriday2026DuoToFamilyOffer = 'BlackFriday2026DuoToFamilyOffer',
     BlackFriday2026FreeToDrivePlusOffer = 'BlackFriday2026FreeToDrivePlusOffer',

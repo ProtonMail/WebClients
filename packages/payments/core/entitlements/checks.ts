@@ -112,6 +112,10 @@ export const entitlementChecksForSelection = {
     hasOrgMailboxMigration: (r) =>
         r.hasMatchingSubscription({ includes: [EntitlementName.Business, EntitlementName.FlagsInbox] }),
 
+    /** B2B onboarding is available to business subscriptions that include Mail. */
+    hasB2BOnboarding: (r) =>
+        r.hasMatchingSubscription({ includes: [EntitlementName.Business, EntitlementName.FlagsInbox] }),
+
     isMailB2C: (r) =>
         r.hasMatchingSubscription({ includes: [EntitlementName.FlagsInbox], excludes: [EntitlementName.Business] }),
 
