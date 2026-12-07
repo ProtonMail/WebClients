@@ -32,7 +32,12 @@ export interface ResetTokenPayload {
     Phone?: string;
 }
 
-export const resetNonPrivateMember = (data: { Username: string; Token: string }) => ({
+export const resetNonPrivateMember = (data: {
+    Username: string;
+    Token: string;
+    PersistentCookies: 0 | 1;
+    Ephemeral?: 1;
+}) => ({
     url: 'core/v4/member/reset',
     method: 'post',
     data,
@@ -52,6 +57,8 @@ export const requestLoginResetToken = <T = ResetTokenPayload>(data: T) => ({
 
 // Login is valid for external accounts
 export type RecoveryMethod = 'email' | 'sms' | 'login' | 'mnemonic';
+// Admin is only returned once the reset code is verified
+export type VerifiedRecoveryMethod = RecoveryMethod | 'admin';
 export type AccountType = 'internal' | 'external';
 
 export interface DelegatedAccessSummary {
@@ -80,4 +87,5 @@ export interface ValidateResetTokenResponse {
     '2FA': {
         Enabled: number;
     };
+    Methods?: VerifiedRecoveryMethod[];
 }

@@ -3,6 +3,7 @@ import { useHistory } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { hasSavedMemberResetRequest } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import { Button } from '@proton/atoms/Button/Button';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
@@ -124,7 +125,10 @@ export const ResetPasswordPage = ({
     }, []);
 
     return (
-        <ForgotPasswordContext.Provider logic={machine}>
+        <ForgotPasswordContext.Provider
+            logic={machine}
+            options={{ input: { hasSavedMemberReset: hasSavedMemberResetRequest() } }}
+        >
             <ResetPasswordLayout toApp={toApp} onReturnToSignIn={redirectToSignIn} />
         </ForgotPasswordContext.Provider>
     );

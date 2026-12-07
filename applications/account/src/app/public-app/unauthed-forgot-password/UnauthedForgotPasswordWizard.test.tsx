@@ -51,12 +51,12 @@ vi.mock('@proton/app-context/useNotifications', () => ({
 /** The page's expiry listener, so a test can expire the unauthenticated session. */
 let expireSession = () => {};
 
-function ForgotPasswordHarness() {
+function ForgotPasswordHarness({ onStartAuth = () => Promise.resolve() }: { onStartAuth?: () => Promise<void> }) {
     return (
         <ResetPasswordPage
             onLogin={vi.fn()}
             onPreSubmit={() => Promise.resolve()}
-            onStartAuth={() => Promise.resolve()}
+            onStartAuth={onStartAuth}
             onSessionExpired={(listener) => {
                 expireSession = listener;
                 return () => {
@@ -117,6 +117,20 @@ describe('UnauthedForgotPasswordWizard', () => {
 
         await waitFor(() => expect(screen.getByRole('heading', { name: 'Recover account' })).toBeInTheDocument());
         expect(screen.getByRole('button', { name: 'Return to sign-in' })).toBeInTheDocument();
+    });
+
+    it('tries a saved member reset once per page load, even when it fails before reading it', async () => {
+        window.localStorage.setItem('member-reset', '{}');
+        const onStartAuth = vi.fn(() => Promise.reject(new Error('offline')));
+        renderWithProviders(<ForgotPasswordHarness onStartAuth={onStartAuth} />);
+
+        await waitFor(() => expect(screen.getByRole('textbox')).toBeInTheDocument());
+        await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+        expect(onStartAuth).toHaveBeenCalledTimes(1);
+        // Kept for the next visit: nothing about the request itself failed
+        expect(window.localStorage.getItem('member-reset')).toBe('{}');
+        window.localStorage.removeItem('member-reset');
     });
 
     it('starts over on the first step when the session expires, saying why under the field until the user types', async () => {

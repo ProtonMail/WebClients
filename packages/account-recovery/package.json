@@ -4,6 +4,9 @@
     "license": "GPL-3.0",
     "sideEffects": false,
     "exports": {
+        "./memberRecovery/MemberAdminApprovalContent": "./memberRecovery/MemberAdminApprovalContent.tsx",
+        "./memberRecovery/memberRecovery": "./memberRecovery/memberRecovery.ts",
+        "./memberRecovery/memberRecoveryErrors": "./memberRecovery/memberRecoveryErrors.ts",
         "./organization/OrganizationAccountRecoverySection": "./organization/OrganizationAccountRecoverySection.tsx",
         "./organization/membersWithoutRecovery": "./organization/membersWithoutRecovery.ts",
         "./passwordReminder/PasswordReminderInput": "./passwordReminder/PasswordReminderInput.tsx",
@@ -26,6 +29,7 @@
     },
     "dependencies": {
         "@proton/account": "workspace:^",
+        "@proton/account-security": "workspace:^",
         "@proton/app-context": "workspace:^",
         "@proton/atoms": "workspace:^",
         "@proton/components": "workspace:^",

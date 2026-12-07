@@ -10,15 +10,24 @@
  */
 import { type SnapshotFrom, assertEvent, assign, emit, or, setup } from 'xstate';
 
+import type { MemberResetSession, ResumedMemberReset } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import { removeSavedMemberResetRequest } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import {
+    MemberDeviceRejectedError,
+    MemberResetNotAvailableError,
+} from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
 import type { DelegatedAccessSummary, RecoveryMethod, ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { DelegatedAccessTypeEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
+import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
+import { getDisplayedAuthDeviceConfirmationCode } from '@proton/shared/lib/keys/device';
 
 import { errorOf, isErrorOf, reportActorError, unprovidedActors } from '../../sign-in/state-machine/machineHelpers';
 import { DeviceRecoveryLevel } from '../actions';
 import type {
     CodeMethod,
     ForgotPasswordActors,
+    MemberApproval,
     MnemonicDataWithoutAPI,
     OwnershipProof,
     RecoveryMethods,
@@ -52,6 +61,11 @@ interface UnauthedForgotPasswordMachineContext {
     invalidCode: boolean;
     /** The attempt started over because its session expired: the entry step says so until the user types or submits. */
     sessionExpired: boolean;
+    /** The page found a member reset saved in this browser; resumed once, when the page opens. */
+    hasSavedMemberReset: boolean;
+    memberSession: MemberResetSession | undefined;
+    memberDevice: RecoveryAuthDeviceData | undefined;
+    memberApproval: MemberApproval | undefined;
 }
 
 /**
@@ -153,6 +167,7 @@ const backFromDataLossOffer = [
 const forgotPasswordSetup = setup({
     types: {
         context: {} as UnauthedForgotPasswordMachineContext,
+        input: {} as { hasSavedMemberReset: boolean },
         events: {} as UnauthedForgotPasswordMachineEvent,
         emitted: {} as UnauthedForgotPasswordMachineEmitted,
         tags: {} as `${UnauthedForgotPasswordStateMachineTags}`,
@@ -166,6 +181,10 @@ const forgotPasswordSetup = setup({
             sendResetCode: true,
             validateResetCode: true,
             validatePhrase: true,
+            startMemberReset: true,
+            createMemberDevice: true,
+            resumeMemberReset: true,
+            waitForMemberApproval: true,
             resetPassword: true,
         }),
     },
@@ -178,6 +197,12 @@ const forgotPasswordSetup = setup({
         hasFullDeviceRecovery: ({ context: { deviceRecoveryLevel } }) =>
             deviceRecoveryLevel === DeviceRecoveryLevel.FULL,
         hasResetResponse: ({ context }) => !!context.resetResponse,
+        /** A non-private member, whose organization recovers their keys. */
+        needsAdminApproval: ({ context }) => !!context.resetResponse?.Methods?.includes('admin'),
+        allowsMnemonic: ({ context }) => !!context.resetResponse?.Methods?.includes('mnemonic'),
+        hasMemberSession: ({ context }) => !!context.memberSession,
+        hasSavedMemberReset: ({ context }) => context.hasSavedMemberReset,
+        hasMemberDevice: ({ context }) => !!context.memberDevice,
         hasOtherLoggedInSessions: ({ context }) => !!context.resetResponse && context.resetResponse.Sessions.length > 0,
         hasSocialContacts: ({ context }) =>
             context.delegatedAccessContacts?.some(({ Types }) => hasBit(Types, DelegatedAccessTypeEnum.SocialRecovery)),
@@ -191,6 +216,7 @@ const forgotPasswordSetup = setup({
     actions: {
         /** Leaves for the sign-in page, whose form starts with the username the user gave, if any. */
         redirectToSignIn: () => {},
+        removeSavedMemberReset: () => removeSavedMemberResetRequest(),
         /** The account's recovery methods, and where their codes go, for this attempt. */
         storeRecoveryMethods: assign((_, params: RecoveryMethods) => ({
             recoveryMethods: params.methods,
@@ -207,6 +233,24 @@ const forgotPasswordSetup = setup({
             resetResponse: params.resetResponse,
             delegatedAccessContacts: params.resetResponse.DelegatedAccesses,
             deviceRecoveryLevel: params.deviceRecoveryLevel,
+        })),
+        storeMemberSession: assign((_, params: { memberSession: MemberResetSession }) => ({
+            memberSession: params.memberSession,
+        })),
+        storeMemberDevice: assign((_, params: { memberDevice: RecoveryAuthDeviceData }) => ({
+            memberDevice: params.memberDevice,
+        })),
+        storeResumedMemberReset: assign((_, params: { resumed: ResumedMemberReset | undefined }) => ({
+            memberSession: params.resumed?.session,
+            memberDevice: params.resumed?.deviceData,
+            memberApproval:
+                params.resumed?.keyPassword !== undefined
+                    ? { deviceData: params.resumed.deviceData, keyPassword: params.resumed.keyPassword }
+                    : undefined,
+        })),
+        forgetSavedMemberReset: assign({ hasSavedMemberReset: false }),
+        storeMemberApproval: assign((_, params: { memberApproval: MemberApproval }) => ({
+            memberApproval: params.memberApproval,
         })),
         /** The recovery phrase decrypted the account's keys, which the reset re-encrypts. */
         storeMnemonicData: assign((_, params: { mnemonicData: MnemonicDataWithoutAPI }) => ({
@@ -225,10 +269,17 @@ const forgotPasswordSetup = setup({
             deviceRecoveryLevel: DeviceRecoveryLevel.NONE,
             invalidCode: false,
             resetWithDataLoss: false,
+            memberSession: undefined,
+            memberDevice: undefined,
+            memberApproval: undefined,
         }),
-        /** After `errorOf(ResetMethodNotAllowedError)`: the error has the API's reason. */
+        /** After `errorOf(ResetMethodNotAllowedError)` or `errorOf(MemberResetNotAvailableError)`: what to show. */
         setApiErrorMessage: assign((_, params: { error: unknown }) => ({
-            apiErrorMessage: params.error instanceof ResetMethodNotAllowedError ? params.error.message : undefined,
+            apiErrorMessage:
+                params.error instanceof ResetMethodNotAllowedError ||
+                params.error instanceof MemberResetNotAvailableError
+                    ? params.error.message
+                    : undefined,
         })),
         clearApiErrorMessage: assign({ apiErrorMessage: undefined }),
         markInvalidCode: assign({ invalidCode: true }),
@@ -352,7 +403,7 @@ const awaitingCode = (method: CodeMethod, step: string) =>
 export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMachine({
     id: 'forgotPassword',
     initial: 'entry',
-    context: {
+    context: ({ input }) => ({
         username: '',
         ownershipVerificationMethod: undefined,
         ownershipVerificationCode: '',
@@ -368,7 +419,11 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
         redactedRecoveryPhoneNumber: undefined,
         invalidCode: false,
         sessionExpired: false,
-    },
+        memberSession: undefined,
+        memberDevice: undefined,
+        memberApproval: undefined,
+        hasSavedMemberReset: input.hasSavedMemberReset,
+    }),
     invoke: { src: 'watchSession' },
     on: {
         // The attempt can't go on without what it did on the session, so it starts over, with the username, and the
@@ -390,6 +445,7 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
             },
             states: {
                 idle: {
+                    always: { guard: 'hasSavedMemberReset', target: 'resumingMemberReset' },
                     on: {
                         // Nothing to start over
                         'session.expired': {},
@@ -435,7 +491,7 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                             return { username: context.username, token: event.payload.token };
                         },
                         onDone: {
-                            target: '#forgotPassword.setNewPassword',
+                            target: '#forgotPassword.routeResetLink',
                             actions: {
                                 type: 'storeOwnershipProof',
                                 params: ({ event }) => ({ ...event.output, method: 'mnemonic' as const }),
@@ -460,6 +516,38 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                             },
                         },
                         onError: { target: 'idle', actions: reportActorError },
+                    },
+                },
+                resumingMemberReset: {
+                    tags: [UnauthedForgotPasswordStateMachineTags.submitting],
+                    entry: 'forgetSavedMemberReset',
+                    invoke: {
+                        src: 'resumeMemberReset',
+                        onDone: [
+                            { guard: ({ event }) => !event.output, target: 'idle' },
+                            {
+                                guard: ({ event }) => !!event.output?.keyPassword,
+                                target: '#forgotPassword.setNewPassword',
+                                actions: {
+                                    type: 'storeResumedMemberReset',
+                                    params: ({ event }) => ({ resumed: event.output }),
+                                },
+                            },
+                            {
+                                target: '#forgotPassword.memberRecovery.adminApproval.waitingForAdmin',
+                                actions: {
+                                    type: 'storeResumedMemberReset',
+                                    params: ({ event }) => ({ resumed: event.output }),
+                                },
+                            },
+                        ],
+                        onError: [
+                            {
+                                guard: errorOf(MemberDeviceRejectedError),
+                                target: '#forgotPassword.memberRecovery.rejected',
+                            },
+                            { target: 'idle', actions: reportActorError },
+                        ],
                     },
                 },
             },
@@ -532,9 +620,14 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
             },
         },
 
+        routeResetLink: {
+            always: [{ guard: 'needsAdminApproval', target: 'routeMemberRecovery' }, { target: 'setNewPassword' }],
+        },
+
         /** With a full device recovery, the password can be reset without losing data. */
         routeDeviceRecovery: {
             always: [
+                { guard: 'needsAdminApproval', target: 'routeMemberRecovery' },
                 {
                     guard: 'hasFullDeviceRecovery',
                     target: 'setNewPassword',
@@ -543,6 +636,11 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                     target: 'mnemonicRecovery',
                 },
             ],
+        },
+
+        /** The phrase first when the organization allows it, with an administrator as the other way. */
+        routeMemberRecovery: {
+            always: [{ guard: 'allowsMnemonic', target: 'mnemonicRecovery.enterPhrase' }, { target: 'memberRecovery' }],
         },
 
         mnemonicRecovery: {
@@ -569,6 +667,7 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                     on: {
                         'decision.back': backFromPhrase,
                         'decision.skip': [
+                            { guard: 'needsAdminApproval', target: '#forgotPassword.memberRecovery' },
                             {
                                 guard: 'hasResetResponse',
                                 target: '#forgotPassword.authenticatedRecovery',
@@ -795,6 +894,104 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
             },
         },
 
+        /** The reset code is used up from here, so back starts a new attempt. */
+        memberRecovery: {
+            initial: 'adminApproval',
+            on: {
+                'decision.back': { ...backToEntry, actions: 'removeSavedMemberReset' },
+                'session.expired': {
+                    target: '#forgotPassword.entry',
+                    actions: ['showSessionExpired', 'removeSavedMemberReset'],
+                },
+            },
+            states: {
+                adminApproval: {
+                    initial: 'startingReset',
+                    states: {
+                        startingReset: {
+                            tags: [UnauthedForgotPasswordStateMachineTags.submitting],
+                            invoke: {
+                                src: 'startMemberReset',
+                                input: ({ context }) => ({
+                                    username: context.username,
+                                    token: context.ownershipVerificationCode,
+                                }),
+                                onDone: {
+                                    target: 'creatingDevice',
+                                    actions: {
+                                        type: 'storeMemberSession',
+                                        params: ({ event }) => ({ memberSession: event.output }),
+                                    },
+                                },
+                                onError: [
+                                    {
+                                        guard: errorOf(MemberResetNotAvailableError),
+                                        target: '#forgotPassword.recoveryMethodVerificationError',
+                                        actions: {
+                                            type: 'setApiErrorMessage',
+                                            params: ({ event }) => ({ error: event.error }),
+                                        },
+                                    },
+                                    { target: 'failed', actions: reportActorError },
+                                ],
+                            },
+                        },
+                        creatingDevice: {
+                            tags: [UnauthedForgotPasswordStateMachineTags.submitting],
+                            invoke: {
+                                src: 'createMemberDevice',
+                                input: ({ context }) => ({
+                                    session: context.memberSession,
+                                    addresses: context.resetResponse?.Addresses,
+                                }),
+                                onDone: {
+                                    target: 'waitingForAdmin',
+                                    actions: {
+                                        type: 'storeMemberDevice',
+                                        params: ({ event }) => ({ memberDevice: event.output }),
+                                    },
+                                },
+                                onError: { target: 'failed', actions: reportActorError },
+                            },
+                        },
+                        waitingForAdmin: {
+                            invoke: {
+                                src: 'waitForMemberApproval',
+                                input: ({ context }) => ({
+                                    session: context.memberSession,
+                                    deviceData: context.memberDevice,
+                                }),
+                                onDone: {
+                                    target: '#forgotPassword.setNewPassword',
+                                    actions: {
+                                        type: 'storeMemberApproval',
+                                        params: ({ event }) => ({ memberApproval: event.output }),
+                                    },
+                                },
+                                onError: [
+                                    {
+                                        guard: errorOf(MemberDeviceRejectedError),
+                                        target: '#forgotPassword.memberRecovery.rejected',
+                                    },
+                                    { target: 'failed', actions: reportActorError },
+                                ],
+                            },
+                        },
+                        failed: {
+                            on: {
+                                'decision.confirm': [
+                                    { guard: 'hasMemberDevice', target: 'waitingForAdmin' },
+                                    { guard: 'hasMemberSession', target: 'creatingDevice' },
+                                    { target: 'startingReset' },
+                                ],
+                            },
+                        },
+                    },
+                },
+                rejected: {},
+            },
+        },
+
         offerDataLossReset: {
             on: {
                 'decision.yes': {
@@ -833,6 +1030,8 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                                 ownershipVerificationCode: context.ownershipVerificationCode,
                                 ownershipVerificationMethod: context.ownershipVerificationMethod,
                                 deviceRecoveryLevel: context.deviceRecoveryLevel,
+                                memberSession: context.memberSession,
+                                memberApproval: context.memberApproval,
                             };
                         },
                         onDone: { target: 'signedIn' },
@@ -976,6 +1175,13 @@ export const selectCanGoBack = (snapshot: UnauthedForgotPasswordSnapshot) =>
  */
 export const selectBackWaits = (snapshot: UnauthedForgotPasswordSnapshot) =>
     snapshot.hasTag(UnauthedForgotPasswordStateMachineTags.backWaits);
+
+/** A loader until the device is created. */
+export const selectMemberConfirmationCode = ({ context }: ContextOnly) =>
+    context.memberDevice ? getDisplayedAuthDeviceConfirmationCode(context.memberDevice) : undefined;
+
+export const selectMemberApprovalFailed = (snapshot: UnauthedForgotPasswordSnapshot) =>
+    snapshot.matches({ memberRecovery: { adminApproval: 'failed' } });
 
 export const selectHideReturnToSignIn = (snapshot: UnauthedForgotPasswordSnapshot) =>
     snapshot.hasTag(UnauthedForgotPasswordStateMachineTags.hideReturnToSignIn);

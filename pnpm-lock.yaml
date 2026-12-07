@@ -5664,6 +5664,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../account
+      '@proton/account-security':
+        specifier: workspace:^
+        version: link:../account-security
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context

@@ -43,7 +43,9 @@ describe('unauthenticated api startUnAuthFlow', () => {
 
     it('replaces a session that a non-private member reset tied to the member', async () => {
         const { unauthenticatedApi, revokedUIDs } = setupUnauthenticatedApi();
-        await unauthenticatedApi.apiCallback(resetNonPrivateMember({ Username: 'member', Token: 'token' }));
+        await unauthenticatedApi.apiCallback(
+            resetNonPrivateMember({ Username: 'member', Token: 'token', PersistentCookies: 1 })
+        );
 
         await unauthenticatedApi.startUnAuthFlow();
         await unauthenticatedApi.apiCallback(validateResetToken('member', 'new-token'));

@@ -1,6 +1,8 @@
 import { CryptoProxy, toPublicKeyReference } from '@protontech/crypto';
 import { computeKeyPassword, generateKeySalt } from '@protontech/crypto/srp';
 
+import type { MemberResetSession } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import { changeMemberPasswordWithApprovedDevice } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import { createPreAuthKTVerifier } from '@proton/key-transparency/shared/createPreAuthKTVerifier';
 import { resetSelfAudit } from '@proton/key-transparency/shared/resetSelfAudit';
 import { getAllAddresses } from '@proton/shared/lib/api/addresses';
@@ -21,6 +23,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DecryptedKey } from '@proton/shared/lib/interfaces/Key';
 import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import { getRequiresPasswordSetup } from '@proton/shared/lib/keys/accountType';
+import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 import { generateKeySaltAndPassphrase } from '@proton/shared/lib/keys/keys';
 import { getResetAddressesKeysV2 } from '@proton/shared/lib/keys/resetKeys';
 import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
@@ -322,6 +325,49 @@ export const performPasswordChangeViaMnemonic = async ({
         return {
             data: sessionResult,
             loginPassword: newPassword,
+            flow: 'reset' as AuthFlows,
+        };
+    } catch (error) {
+        throw new SignInAfterResetError(error);
+    }
+};
+
+export const performMemberPasswordReset = async ({
+    newPassword,
+    keyPassword,
+    session,
+    deviceData,
+    persistent,
+    api,
+}: {
+    newPassword: string;
+    keyPassword: string;
+    session: MemberResetSession;
+    deviceData: RecoveryAuthDeviceData;
+    persistent: boolean;
+    api: Api;
+}): Promise<AuthSession> => {
+    const { user, keyPassword: newKeyPassword } = await changeMemberPasswordWithApprovedDevice({
+        api,
+        newPassword,
+        keyPassword,
+        deviceData,
+    });
+
+    try {
+        const sessionResult = await persistSession({
+            ...session,
+            clearKeyPassword: newPassword,
+            keyPassword: newKeyPassword,
+            persistent,
+            trusted: false,
+            User: user,
+            api,
+            source: SessionSource.Proton,
+        });
+
+        return {
+            data: sessionResult,
             flow: 'reset' as AuthFlows,
         };
     } catch (error) {

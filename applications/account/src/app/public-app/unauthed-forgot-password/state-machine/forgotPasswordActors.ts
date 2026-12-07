@@ -5,11 +5,22 @@
  */
 import { fromCallback, fromPromise } from 'xstate';
 
+import type { MemberResetSession, ResumedMemberReset } from '@proton/account-recovery/memberRecovery/memberRecovery';
+import {
+    createMemberRecoveryDevice,
+    resumeSavedMemberReset,
+    saveMemberResetRequest,
+    startMemberReset,
+    waitForMemberDeviceApproval,
+} from '@proton/account-recovery/memberRecovery/memberRecovery';
+import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { AutoResetTokenPayload, RecoveryMethod, ValidateResetTokenResponse } from '@proton/shared/lib/api/reset';
 import { requestLoginResetToken, validateResetToken } from '@proton/shared/lib/api/reset';
 import type { ProductParam } from '@proton/shared/lib/apps/product';
+import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
+import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import type { OnLoginCallback } from '../../authSession';
 import type { useResetPasswordTelemetry } from '../../reset/resetPasswordTelemetry';
@@ -20,6 +31,7 @@ import {
     authMnemonicAndGetKeys,
     getDeviceRecoveryLevel,
     handleRequestRecoveryMethods,
+    performMemberPasswordReset,
     performPasswordChangeViaMnemonic,
     performPasswordReset,
 } from '../actions';
@@ -66,6 +78,13 @@ export interface ResetPasswordInput {
     ownershipVerificationCode: string;
     ownershipVerificationMethod: RecoveryMethod | undefined;
     deviceRecoveryLevel: DeviceRecoveryLevel;
+    memberSession?: MemberResetSession;
+    memberApproval?: MemberApproval;
+}
+
+export interface MemberApproval {
+    deviceData: RecoveryAuthDeviceData;
+    keyPassword: string;
 }
 
 export interface ForgotPasswordServices {
@@ -167,6 +186,51 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
         }
     ),
 
+    startMemberReset: fromPromise<MemberResetSession, { username: string; token: string }>(({ input }) =>
+        startMemberReset({
+            ...input,
+            persistent: services.getPersistent(),
+            ephemeral: services.ephemeral,
+            api: services.api,
+        })
+    ),
+
+    createMemberDevice: fromPromise<
+        RecoveryAuthDeviceData,
+        { session: MemberResetSession | undefined; addresses: Address[] | undefined }
+    >(async ({ input: { session, addresses } }) => {
+        if (!session || !addresses) {
+            throw new Error('Missing member reset session');
+        }
+        const deviceData = await createMemberRecoveryDevice({
+            api: getUIDApi(session.UID, services.api),
+            addresses,
+        });
+        saveMemberResetRequest({ session, deviceData });
+        return deviceData;
+    }),
+
+    /** The request this browser saved, whether or not an administrator approved it since. */
+    resumeMemberReset: fromPromise<ResumedMemberReset | undefined>(async () => {
+        await services.prepareAttempt();
+        return resumeSavedMemberReset({ getApi: (session) => getUIDApi(session.UID, services.api) });
+    }),
+
+    waitForMemberApproval: fromPromise<
+        MemberApproval,
+        { session: MemberResetSession | undefined; deviceData: RecoveryAuthDeviceData | undefined }
+    >(async ({ input: { session, deviceData }, signal }) => {
+        if (!session || !deviceData) {
+            throw new Error('Missing member device');
+        }
+        const keyPassword = await waitForMemberDeviceApproval({
+            api: getUIDApi(session.UID, services.api),
+            deviceData,
+            signal,
+        });
+        return { deviceData, keyPassword };
+    }),
+
     /** The recovery phrase decrypts the account's keys, which the reset re-encrypts. */
     validatePhrase: fromPromise<MnemonicDataWithoutAPI, { username: string; mnemonic: string }>(({ input }) =>
         authMnemonicAndGetKeys({
@@ -187,6 +251,19 @@ export const createForgotPasswordActors = (services: ForgotPasswordServices) => 
         const persistent = services.getPersistent();
         const recoveredWithDevice = input.deviceRecoveryLevel === DeviceRecoveryLevel.FULL;
         try {
+            if (input.memberSession && input.memberApproval) {
+                const session = await performMemberPasswordReset({
+                    newPassword: input.newPassword,
+                    keyPassword: input.memberApproval.keyPassword,
+                    session: input.memberSession,
+                    deviceData: input.memberApproval.deviceData,
+                    persistent,
+                    api: getUIDApi(input.memberSession.UID, api),
+                });
+                telemetry.sendResetPasswordSuccess({ step: 'setNewPassword', method: 'admin-approval' });
+                await services.onLogin(session).catch(rethrowSignInAfterResetError);
+                return;
+            }
             if (input.mnemonicData) {
                 const session = await performPasswordChangeViaMnemonic({
                     newPassword: input.newPassword,
