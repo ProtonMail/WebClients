@@ -2,35 +2,21 @@ import { c } from 'ttag';
 
 import { useApi } from '@proton/app-context/useApi';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { Href } from '@proton/atoms/Href/Href';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import { TelemetryDriveWebFeature, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { APPS } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
-import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import dropboxLogo from '@proton/styles/assets/img/import/providers/dropbox.svg';
-import onedriveLogo from '@proton/styles/assets/img/import/providers/onedrive.png';
 
 import { type EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '../../../../interface';
 import { useDriveSdk } from '../../../../logic/driveContext';
 import EasySwitchOauthImportButton from '../../../OAuthImportButton/EasySwitchOAuthImportButton';
+import type { DriveKnowledgeBaseProvider } from './DriveKnowledgeBaseImportButtons';
+import { DriveKnowledgeBaseImportButtons } from './DriveKnowledgeBaseImportButtons';
 
-// TODO: also send the account import flow events (any.web.account_import_flow) for Dropbox/OneDrive
-// once they have a real import (needs `dropbox`/`onedrive` added to the funnel's provider list)
-const getKnowledgeBaseProviders = () => [
-    {
-        name: c('Action').t`Dropbox`,
-        logo: dropboxLogo,
-        kbPath: '/import-files-dropbox',
-        action: 'easySwitchDropboxSettingsClicked',
-    },
-    {
-        name: c('Action').t`OneDrive`,
-        logo: onedriveLogo,
-        kbPath: '/import-files-one-drive',
-        action: 'easySwitchOneDriveSettingsClicked',
-    },
-];
+const SETTINGS_ACTIONS: Record<DriveKnowledgeBaseProvider, string> = {
+    dropbox: 'easySwitchDropboxSettingsClicked',
+    onedrive: 'easySwitchOneDriveSettingsClicked',
+};
 
 interface Props {
     source: EASY_SWITCH_SOURCES;
@@ -64,20 +50,10 @@ const DriveConnectEntry = ({ source }: Props) => {
                     disabled={!drive}
                     onClick={() => countClick('easySwitchGoogleSettingsClicked')}
                 />
-                {getKnowledgeBaseProviders().map(({ name, logo, kbPath, action }) => (
-                    <ButtonLike
-                        key={action}
-                        as={Href}
-                        href={getKnowledgeBaseUrl(kbPath)}
-                        shape="outline"
-                        color="weak"
-                        className="mb-2 inline-flex items-center gap-2 rounded-lg"
-                        onClick={() => countClick(action)}
-                    >
-                        <img src={logo} alt="" className="w-4" />
-                        <span>{name}</span>
-                    </ButtonLike>
-                ))}
+                <DriveKnowledgeBaseImportButtons
+                    className="mb-2"
+                    onClick={(provider) => countClick(SETTINGS_ACTIONS[provider])}
+                />
             </div>
             <ButtonLike as={SettingsLink} shape="underline" color="norm" path="/easy-switch" app={APPS.PROTONMAIL}>
                 {c('Link').t`Want to import email, calendar and contacts?`}

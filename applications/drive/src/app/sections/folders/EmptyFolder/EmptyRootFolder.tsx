@@ -3,6 +3,8 @@ import { forwardRef } from 'react';
 
 import { c } from 'ttag';
 
+import type { DriveKnowledgeBaseProvider } from '@proton/activation/src/components/Modals/OAuth/Drive/DriveKnowledgeBaseImportButtons';
+import { DriveKnowledgeBaseImportButtons } from '@proton/activation/src/components/Modals/OAuth/Drive/DriveKnowledgeBaseImportButtons';
 import { useIsDriveImportRestricted } from '@proton/activation/src/components/Modals/OAuth/Drive/useIsDriveImportRestricted';
 import EasySwitchOauthImportButton from '@proton/activation/src/components/OAuthImportButton/EasySwitchOAuthImportButton';
 import { EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '@proton/activation/src/interface';
@@ -11,6 +13,11 @@ import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 
 import { Actions, countActionWithTelemetry } from '../../../utils/telemetry';
 import { EmptyFolderIllustration } from './EmptyFolderIllustration';
+
+const KNOWLEDGE_BASE_ACTIONS: Record<DriveKnowledgeBaseProvider, Actions> = {
+    dropbox: Actions.EasySwitchDropboxEmptyViewClicked,
+    onedrive: Actions.EasySwitchOneDriveEmptyViewClicked,
+};
 
 interface Props {
     onClick?: () => void;
@@ -51,6 +58,11 @@ export const EmptyRootFolder = forwardRef(({ onClick, dataTestId }: Props, ref: 
                             source={EASY_SWITCH_SOURCES.DRIVE_WEB_EMPTY_STATE}
                             onClick={() => {
                                 void countActionWithTelemetry(Actions.EasySwitchGoogleEmptyViewClicked);
+                            }}
+                        />
+                        <DriveKnowledgeBaseImportButtons
+                            onClick={(provider) => {
+                                void countActionWithTelemetry(KNOWLEDGE_BASE_ACTIONS[provider]);
                             }}
                         />
                     </div>
