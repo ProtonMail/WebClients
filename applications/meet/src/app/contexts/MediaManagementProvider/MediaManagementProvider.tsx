@@ -263,7 +263,7 @@ export const MediaManagementProvider = ({
     const { toggleAudio, noiseFilter, toggleNoiseFilter, isAudioEnabled, initialMicrophoneNoiseSuppression } =
         useAudioToggle(switchActiveDevice, meetAudioContext);
 
-    useSilentMicrophoneReport();
+    useSilentMicrophoneReport(meetAudioContext);
 
     const { permissionsLoading } = useDeviceManagement({ toggleAudio, toggleVideo, switchActiveDevice });
 

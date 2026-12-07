@@ -7,6 +7,8 @@ import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting'
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 
 import { useStableCallback } from '../../../hooks/useStableCallback';
+import type { MeetAudioContext } from '../../../utils/meet-audio-context';
+import { type RawLevelMeter, createRawLevelMeter } from './rawLevelMeter';
 import {
     type MicrophoneSendState,
     SILENT_MICROPHONE_SAMPLE_MS,
@@ -14,23 +16,24 @@ import {
     sampleSilentMicrophone,
 } from './silentMicrophone';
 
-const readMicrophoneSendState = async (microphone: LocalAudioTrack): Promise<MicrophoneSendState> => {
+const readMicrophoneSendState = (
+    microphone: LocalAudioTrack,
+    captureTrack: MediaStreamTrack | undefined,
+    rawLevelMeter: RawLevelMeter
+): MicrophoneSendState | undefined => {
     if (microphone.isUpstreamPaused) {
         return 'paused';
     }
 
-    const stats = await microphone.getRTCStatsReport().catch(() => undefined);
-    let audioLevel: number | undefined;
-    stats?.forEach((report) => {
-        if (report.type === 'media-source' && report.kind === 'audio') {
-            audioLevel = report.audioLevel;
-        }
-    });
+    const isSilent = captureTrack && rawLevelMeter.isSilent(captureTrack);
+    if (isSilent === undefined) {
+        return undefined;
+    }
 
-    return audioLevel === 0 ? 'silent' : 'sending';
+    return isSilent ? 'silent' : 'sending';
 };
 
-export const useSilentMicrophoneReport = () => {
+export const useSilentMicrophoneReport = (meetAudioContext: MeetAudioContext) => {
     const { microphoneTrack } = useLocalParticipant();
     const reportMeetError = useStableCallback(useMeetErrorReporting().reportMeetError);
 
@@ -41,6 +44,7 @@ export const useSilentMicrophoneReport = () => {
             return;
         }
 
+        const rawLevelMeter = createRawLevelMeter(meetAudioContext.audioContext);
         let watch: SilentMicrophoneWatch | undefined;
 
         const endWatch = (reason: 'muted' | 'unpublished') => {
@@ -53,19 +57,23 @@ export const useSilentMicrophoneReport = () => {
             watch = undefined;
         };
 
-        const sample = async () => {
+        const sample = () => {
             if (microphone.isMuted) {
                 endWatch('muted');
                 return;
             }
 
-            const state = await readMicrophoneSendState(microphone);
+            const captureTrack = microphone.mediaStream?.getAudioTracks()[0];
+            const state = readMicrophoneSendState(microphone, captureTrack, rawLevelMeter);
+            if (!state) {
+                return;
+            }
+
             const result = sampleSilentMicrophone(watch, { state, atMs: Date.now() });
             watch = result.watch;
             const { transition } = result;
 
             if (transition.type === 'started') {
-                const captureTrack = microphone.mediaStream?.getAudioTracks()[0];
                 reportMeetError('Unmuted microphone is not sending audio', {
                     level: 'warning',
                     tags: {
@@ -85,13 +93,12 @@ export const useSilentMicrophoneReport = () => {
             }
         };
 
-        const interval = setInterval(() => {
-            void sample();
-        }, SILENT_MICROPHONE_SAMPLE_MS);
+        const interval = setInterval(sample, SILENT_MICROPHONE_SAMPLE_MS);
 
         return () => {
             clearInterval(interval);
+            rawLevelMeter.disconnect();
             endWatch('unpublished');
         };
-    }, [microphone, reportMeetError]);
+    }, [microphone, meetAudioContext, reportMeetError]);
 };
