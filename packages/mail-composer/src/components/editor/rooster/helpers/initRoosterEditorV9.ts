@@ -1,3 +1,4 @@
+import type { EditOptions } from 'roosterjs-content-model-plugins';
 import type { ContentModelSegmentFormat } from 'roosterjs-content-model-types';
 import type { EditorPlugin as LegacyEditorPlugin } from 'roosterjs-editor-types';
 
@@ -11,6 +12,12 @@ import getRoosterEditorActions from './getRoosterEditorActions';
 import type { InitRoosterOptions, InitRoosterReturns } from './initRoosterEditor';
 import { getProtonClassNamesDomToModelOption, protonClassNamesModelToDomOption } from './protonClassNames';
 import { loadRoosterV9FormatApi } from './roosterFormatApi';
+
+export const editPluginOptions: EditOptions = {
+    // As on roosterjs 8, Tab outside a list is left to the browser, which moves the focus to the toolbar,
+    // even with several paragraphs selected. ListTabPlugin indents selections whose focus is in a list item
+    handleTabKey: { indentParagraph: false, indentMultipleBlocks: false },
+};
 
 export const initRoosterEditorV9 = async (
     element: HTMLDivElement,
@@ -59,7 +66,7 @@ export const initRoosterEditorV9 = async (
     const editor = new EditorAdapter(element, {
         plugins: [
             new ListTabPlugin(),
-            new EditPlugin(),
+            new EditPlugin(editPluginOptions),
             new AutoFormatPlugin({ autoBullet: true, autoNumbering: true, autoLink: true }),
             new ShortcutPlugin(),
             new PastePlugin(),

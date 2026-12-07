@@ -1,10 +1,11 @@
 import { setModelIndentation } from 'roosterjs-content-model-api';
-import { ChangeSource, getOperationalBlocks, isBlockGroupOfType } from 'roosterjs-content-model-dom';
+import { ChangeSource } from 'roosterjs-content-model-dom';
 import type { EditorPlugin, IEditor, PluginEvent } from 'roosterjs-content-model-types';
 
 /**
  * roosterjs 9 only indents a list item on Tab when the caret is at the start of the item,
- * and inserts spaces anywhere else. roosterjs 8 indents (Shift+Tab outdents) the item wherever the caret is.
+ * and inserts spaces anywhere else. roosterjs 8 indents (Shift+Tab outdents) the item wherever the caret is,
+ * and every selected block when the focus of the selection, the end the user stopped selecting at, is in a list item.
  * Must be registered before EditPlugin, which ignores a Tab key down that is already default prevented.
  */
 export default class ListTabPlugin implements EditorPlugin {
@@ -28,24 +29,26 @@ export default class ListTabPlugin implements EditorPlugin {
         }
 
         const { rawEvent } = event;
+        const selection = this.editor.getDOMSelection();
         if (
             rawEvent.key !== 'Tab' ||
             rawEvent.defaultPrevented ||
             rawEvent.ctrlKey ||
             rawEvent.metaKey ||
             rawEvent.altKey ||
-            this.editor.getDOMSelection()?.type !== 'range'
+            selection?.type !== 'range'
         ) {
+            return;
+        }
+
+        const { range, isReverted } = selection;
+        const focusNode = isReverted ? range.startContainer : range.endContainer;
+        if (this.editor.getDOMHelper().findClosestElementAncestor(focusNode, 'LI,TABLE')?.tagName !== 'LI') {
             return;
         }
 
         this.editor.formatContentModel(
             (model, context) => {
-                const blocks = getOperationalBlocks(model, ['ListItem', 'TableCell'], []);
-                if (blocks.length !== 1 || !isBlockGroupOfType(blocks[0].block, 'ListItem')) {
-                    return false;
-                }
-
                 setModelIndentation(model, rawEvent.shiftKey ? 'outdent' : 'indent', undefined, context);
                 rawEvent.preventDefault();
                 return true;
