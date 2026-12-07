@@ -8,6 +8,7 @@ import SidebarListItemContentIcon from '@proton/components/components/sidebar/Si
 import SidebarListItemLink from '@proton/components/components/sidebar/SidebarListItemLink';
 import useItemsDroppable from '@proton/components/containers/items/useItemsDroppable';
 import useEventManager from '@proton/components/hooks/useEventManager';
+import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import type { HotkeyTuple } from '@proton/hooks/useHotkeys';
 import { useHotkeys } from '@proton/hooks/useHotkeys';
 import useLoading from '@proton/hooks/useLoading';
@@ -187,6 +188,8 @@ const SidebarItem = ({
     const tooltipText = text;
     const titleText = shortcutText !== undefined && Shortcuts ? `${text} ${shortcutText}` : text;
 
+    const isNgc = useIsNgc();
+
     return (
         <SidebarListItem
             className={clsx([
@@ -236,7 +239,7 @@ const SidebarItem = ({
                         <LocationAside
                             labelID={labelID}
                             unreadCount={needsTotalDisplay ? totalMessagesCount : unreadCount}
-                            weak={labelID !== MAILBOX_LABEL_IDS.INBOX}
+                            weak={labelID !== MAILBOX_LABEL_IDS.INBOX || isNgc}
                             refreshing={refreshing}
                             onRefresh={handleRefresh}
                             shouldDisplayTotal={needsTotalDisplay}

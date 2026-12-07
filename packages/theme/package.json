@@ -6,6 +6,8 @@
     "exports": {
         "./constants": "./constants.ts",
         "./initElectronClassnames": "./initElectronClassnames.ts",
+        "./NgcThemeProvider": "./NgcThemeProvider.tsx",
+        "./ngcApps": "./ngcApps.ts",
         "./ThemeProvider": "./ThemeProvider.tsx",
         "./themeCookieStorage": "./themeCookieStorage.ts",
         "./themes": "./themes.ts",

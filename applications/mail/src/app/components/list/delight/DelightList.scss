@@ -5,7 +5,7 @@
 
 .items-column-list {
 	contain: content;
-	background-color: var(--background-lowered, var(--bg-weak));
+	background-color: var(--email-list-background-color);
 
 	&.is-column {
 		inline-size: var(--width-conversation-column, calc(100vw * #{math.div($conversations-column-width, 100%)}));

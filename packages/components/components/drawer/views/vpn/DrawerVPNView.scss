@@ -1,4 +1,4 @@
-.drawer-vpn-view {
+:root:not([data-ngc]) .drawer-vpn-view {
 	.header--drawer,
 	.footer {
 		background-color: var(--background-lowered, var(--bg-weak));

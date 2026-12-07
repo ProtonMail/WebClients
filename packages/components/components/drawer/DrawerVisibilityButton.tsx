@@ -7,11 +7,13 @@ import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { IcChevronsLeft } from '@proton/icons/icons/IcChevronsLeft';
 import { IcChevronsRight } from '@proton/icons/icons/IcChevronsRight';
+import { IcHamburger } from '@proton/icons/icons/IcHamburger';
 import { updateHideDrawer } from '@proton/shared/lib/api/settings';
 import { DRAWER_VISIBILITY } from '@proton/shared/lib/interfaces/UserSettings';
 import clsx from '@proton/utils/clsx';
 
 import useDrawer from '../../hooks/drawer/useDrawer';
+import { useIsNgc } from '../../hooks/useIsNgc';
 
 import './DrawerVisibilityButton.scss';
 
@@ -22,6 +24,7 @@ interface Props {
 const DrawerVisibilityButton = ({ spotlightSeenRef }: Props) => {
     const api = useApi();
     const { showDrawerSidebar, setShowDrawerSidebar } = useDrawer();
+    const isNgc = useIsNgc();
 
     /**
      * Set the showDrawerSidebar value by hand instead of using the setting
@@ -36,6 +39,14 @@ const DrawerVisibilityButton = ({ spotlightSeenRef }: Props) => {
     };
 
     const tooltipText = showDrawerSidebar ? c('Tooltip').t`Hide side panel` : c('Tooltip').t`Show side panel`;
+
+    const getIcon = () => {
+        if (isNgc) {
+            return IcHamburger;
+        }
+        return showDrawerSidebar ? IcChevronsRight : IcChevronsLeft;
+    };
+    const Icon = getIcon();
 
     return (
         <Tooltip title={tooltipText} originalPlacement="left">
@@ -56,11 +67,7 @@ const DrawerVisibilityButton = ({ spotlightSeenRef }: Props) => {
                     onClick={handleClick}
                     aria-expanded={showDrawerSidebar}
                 >
-                    {showDrawerSidebar ? (
-                        <IcChevronsRight alt={c('Action').t`Show side panel`} />
-                    ) : (
-                        <IcChevronsLeft alt={c('Action').t`Show side panel`} />
-                    )}
+                    <Icon alt={c('Action').t`Show side panel`} />
                 </Button>
             </span>
         </Tooltip>

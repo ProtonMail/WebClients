@@ -92,5 +92,28 @@
 				}
 			}
 		}
+
+		&--hoverall {
+			padding: var(--space-1);
+
+			&:hover,
+			&:focus,
+			&:active {
+				background-color: var(--interaction-default-hover);
+
+				&[aria-current] {
+					background-color: var(--interaction-default-hover);
+					font-weight: var(--font-weight-semibold);
+				}
+
+				&:focus-visible,
+				&:has(*:focus-visible) {
+					.apps-dropdown-logo-wrapper {
+						border: none;
+						box-shadow: none;
+					}
+				}
+			}
+		}
 	}
 }

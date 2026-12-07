@@ -3,14 +3,17 @@ import { forwardRef } from 'react';
 
 import clsx from '@proton/utils/clsx';
 
+import { useIsNgc } from '../../hooks/useIsNgc';
+
 interface Props extends LiHTMLAttributes<HTMLLIElement> {
     itemClassName?: string;
 }
 
 const SidebarListItem = forwardRef<HTMLLIElement, Props>(
-    ({ className = '', itemClassName = 'navigation-item w-full px-3 mb-0.5', children, ...rest }, ref) => {
+    ({ className = '', itemClassName = 'navigation-item w-full mb-0.5', children, ...rest }, ref) => {
+        const isNgc = useIsNgc();
         return (
-            <li className={clsx([itemClassName, className])} ref={ref} {...rest}>
+            <li className={clsx([itemClassName, className, isNgc ? 'pl-3' : 'px-3'])} ref={ref} {...rest}>
                 {children}
             </li>
         );

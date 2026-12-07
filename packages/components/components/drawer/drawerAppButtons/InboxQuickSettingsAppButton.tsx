@@ -1,5 +1,8 @@
 import { c } from 'ttag';
 
+import { Button } from '@proton/atoms/Button/Button';
+import { NotificationDot } from '@proton/atoms/NotificationDot/NotificationDot';
+import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { ThemeColor } from '@proton/colors/types';
 import { IcCogDrawer } from '@proton/icons/icons/IcCogDrawer';
 import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
@@ -13,7 +16,8 @@ import DrawerAppButton from './DrawerAppButton';
 // Required to avoid showing desktop app spotlight on other apps
 const InboxQuickSettingsAppButton = ({
     onClick,
-}: Optional<Omit<Props, 'tooltipText' | 'buttonContent'>, 'onClick'>) => {
+    ngcDesign = false,
+}: Optional<Omit<Props, 'tooltipText' | 'buttonContent'>, 'onClick'> & { ngcDesign?: boolean }) => {
     const { toggleDrawerApp } = useDrawer();
 
     const reminders = useQuickSettingsReminders();
@@ -24,6 +28,32 @@ const InboxQuickSettingsAppButton = ({
         onClick?.();
         toggleDrawerApp({ app: DRAWER_NATIVE_APPS.QUICK_SETTINGS })();
     };
+
+    if (ngcDesign) {
+        return (
+            <Tooltip title={c('Title').t`Settings`} originalPlacement="bottom">
+                <Button
+                    className="button-secondary-weak topnav-listItem-button flex relative"
+                    key="toggle-settings-drawer-app-button"
+                    data-testid="settings-drawer-app-button:settings-icon"
+                    onClick={handleClick}
+                    shape="solid"
+                    color="weak"
+                    size="medium"
+                    icon
+                >
+                    <IcCogDrawer size={5} alt={c('Action').t`Toggle settings`} className="m-auto" />
+                    {notificationDotColor && (
+                        <NotificationDot
+                            className="top-0 right-0 notification-dot--top-right absolute"
+                            color={notificationDotColor}
+                            alt={c('Action').t`Attention required`}
+                        />
+                    )}
+                </Button>
+            </Tooltip>
+        );
+    }
 
     return (
         <DrawerAppButton

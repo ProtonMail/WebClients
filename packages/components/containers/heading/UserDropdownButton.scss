@@ -16,6 +16,7 @@ im.$media-expressions: $media-expressions;
 			transition: none;
 		}
 
+		// The NGC uplift and avatar color (AvatarColorWebUserDropDown) rules come after the default ones so they win
 		.user-initials {
 			background-color: var(--interaction-default);
 			transition:
@@ -23,10 +24,22 @@ im.$media-expressions: $media-expressions;
 				background-position 0s;
 		}
 
+		:where(:root[data-ngc]) & .user-initials {
+			background-color: var(--background-weak);
+		}
+
+		.user-initials--avatar-color {
+			background-color: color-mix(in srgb, var(--avatar-color) 20%, var(--background-norm));
+		}
+
 		&:hover,
 		&:focus {
 			.user-initials {
 				background-color: var(--interaction-default-hover);
+			}
+
+			.user-initials--avatar-color {
+				background-color: color-mix(in srgb, var(--avatar-color) 25%, var(--background-norm));
 			}
 		}
 
@@ -35,6 +48,10 @@ im.$media-expressions: $media-expressions;
 		&[aria-expanded='true'] {
 			.user-initials {
 				background-color: var(--interaction-default-active);
+			}
+
+			.user-initials--avatar-color {
+				background-color: color-mix(in srgb, var(--avatar-color) 30%, var(--background-norm));
 			}
 		}
 

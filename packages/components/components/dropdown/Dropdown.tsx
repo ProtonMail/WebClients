@@ -24,6 +24,7 @@ import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
 import useDropdownArrowNavigation from '../../hooks/useDropdownArrowNavigation';
+import { useIsNgc } from '../../hooks/useIsNgc';
 import useFocusTrap from '../focus/useFocusTrap';
 import type { DropdownSize } from './utils';
 import { DropdownSizeUnit, getHeightValue, getMaxSizeValue, getProp, getWidthValue } from './utils';
@@ -90,9 +91,11 @@ const Dropdown = ({
     autoCloseOutsideAnchor = true,
     contentProps,
     disableDefaultArrowNavigation = false,
-    borderRadius = DropdownBorderRadius.MD,
+    borderRadius: borderRadiusProp,
     ...rest
 }: DropdownProps) => {
+    const isNgc = useIsNgc();
+    const borderRadius = borderRadiusProp ?? (isNgc ? DropdownBorderRadius.LG : DropdownBorderRadius.MD);
     const [popperEl, setPopperEl] = useState<HTMLDivElement | null>(null);
     const anchorRect = useElementRect(isOpen && size?.width === DropdownSizeUnit.Anchor ? anchorRef : null);
 

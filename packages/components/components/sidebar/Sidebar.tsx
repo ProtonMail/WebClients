@@ -28,6 +28,7 @@ import percentage from '@proton/utils/percentage';
 
 import UserDropdown from '../../containers/heading/UserDropdown';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
+import { useIsNgc } from '../../hooks/useIsNgc';
 import useFocusTrap from '../focus/useFocusTrap';
 import SettingsLink from '../link/SettingsLink';
 import { getMeterColor } from '../progress/Meter';
@@ -183,12 +184,14 @@ const Sidebar = ({
     const [subscription] = useSubscriptionForApp(app);
     const appSpace = getAppSpace(getSpace(user), app);
     const { viewportWidth } = useActiveBreakpoint();
+    const isNgc = useIsNgc();
 
     return (
         <>
             <aside
                 className={clsx(
                     'sidebar flex flex-nowrap flex-column no-print outline-none',
+                    isNgc && 'ui-prominent canvas-border canvas-radius',
                     collapsed && 'sidebar--collapsed',
                     wide && 'sidebar--wide',
                     className

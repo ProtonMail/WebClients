@@ -7,6 +7,77 @@
 im.$breakpoints: $breakpoints-product;
 im.$media-expressions: $media-expressions;
 
+// Header height of the NGC uplift, scoped under :root[data-ngc]
+$ngc-header-height: 72;
+
+// Sidebar collapse of the NGC uplift, paced like the prototype: its spring sampled into linear() easings. Closing is
+// critically damped (about 220ms to cover 90% of the way, 397ms to land), opening is elastic (full width after about
+// 200ms, a bump of about 6%, then a soft return that settles at 962ms).
+$ngc-sidebar-close-duration: 397ms;
+$ngc-sidebar-close-easing: linear(
+	0,
+	0.033,
+	0.114,
+	0.21,
+	0.317,
+	0.415,
+	0.511,
+	0.591,
+	0.666,
+	0.725,
+	0.779,
+	0.821,
+	0.858,
+	0.888,
+	0.912,
+	0.932,
+	0.947,
+	0.96,
+	0.97,
+	0.978,
+	0.985,
+	0.99,
+	0.994,
+	0.997,
+	1
+);
+$ngc-sidebar-open-duration: 962ms;
+$ngc-sidebar-open-easing: linear(
+	0,
+	0.105,
+	0.318,
+	0.543,
+	0.733,
+	0.872,
+	0.961,
+	1.011,
+	1.04,
+	1.055,
+	1.062,
+	1.064,
+	1.062,
+	1.058,
+	1.053,
+	1.047,
+	1.041,
+	1.036,
+	1.031,
+	1.027,
+	1.023,
+	1.019,
+	1.016,
+	1.013,
+	1.011,
+	1.009,
+	1.008,
+	1.006,
+	1.005,
+	1.004,
+	1.004,
+	1.003,
+	1
+);
+
 /* fix bug on Chrome */
 body {
 	overflow: hidden;
@@ -66,6 +137,39 @@ html,
 	&--drawer {
 		block-size: rem($header-height);
 	}
+}
+
+// NGC uplift canvas, the classes are only applied (and their --canvas-* values only defined) under :root[data-ngc]
+.canvas-app {
+	background-color: var(--canvas-background);
+	padding: var(--canvas-padding);
+	gap: var(--canvas-padding);
+	@include im.media('<=small') {
+		padding: 0;
+		border: 0;
+	}
+}
+
+.canvas-gap {
+	gap: var(--canvas-padding);
+}
+
+.canvas-radius {
+	border-radius: var(--canvas-radius);
+}
+
+.canvas-border {
+	border: var(--canvas-border) !important;
+}
+
+:where(:root[data-ngc]) .header {
+	@include im.media('>small') {
+		block-size: rem($ngc-header-height);
+	}
+}
+
+:where(:root[data-ngc]) .header--drawer {
+	block-size: rem($ngc-header-height);
 }
 
 .searchbox {
@@ -176,11 +280,13 @@ html,
 
 	&-collapse-button--above-scroll {
 		&#{&} {
-			background-color: var(--interaction-weak);
-			color: var(--text-weak);
 			margin-inline-end: 0;
 			border-start-end-radius: 0;
 			border-end-end-radius: 0;
+		}
+		:root:not([data-ngc]) &#{&} {
+			background-color: var(--interaction-weak);
+			color: var(--text-weak);
 		}
 	}
 
@@ -224,6 +330,12 @@ html,
 		&[aria-hidden='true'] {
 			transform: translateX(0);
 		}
+
+		:where(:root[data-ngc]) & {
+			padding: 0;
+			border-start-start-radius: 0;
+			border-start-end-radius: 0;
+		}
 	}
 
 	&-backdrop {
@@ -235,6 +347,32 @@ html,
 			position: fixed;
 			inset: 0;
 			z-index: map.get($z-indexes, 'mobile-navigation') - 1;
+		}
+	}
+}
+
+:where(:root[data-ngc]) .sidebar {
+	overflow: hidden auto;
+	border-radius: var(--canvas-radius);
+}
+
+// The easing of the state the sidebar enters: opening on .sidebar, closing on .sidebar--collapsed
+@include im.media('>small') {
+	@media (prefers-reduced-motion: no-preference) {
+		:where(:root[data-ngc]) .sidebar {
+			transition:
+				visibility 0s ease,
+				transform 0s ease,
+				inline-size $ngc-sidebar-open-duration $ngc-sidebar-open-easing,
+				opacity 1s ease;
+		}
+
+		:where(:root[data-ngc]) .sidebar--collapsed {
+			transition:
+				visibility 0s ease,
+				transform 0s ease,
+				inline-size $ngc-sidebar-close-duration $ngc-sidebar-close-easing,
+				opacity 1s ease;
 		}
 	}
 }
@@ -260,6 +398,12 @@ html,
 		& > a {
 			align-self: center;
 		}
+	}
+}
+
+:where(:root[data-ngc]) .logo-container {
+	@include im.media('>small') {
+		block-size: rem($ngc-header-height);
 	}
 }
 

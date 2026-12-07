@@ -14,11 +14,13 @@ import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoa
 import StandardPrivateApp from '@proton/components/containers/app/StandardPrivateApp';
 import AuthenticationProvider from '@proton/components/containers/authentication/Provider';
 import EventManagerProvider from '@proton/components/containers/eventManager/EventManagerProvider';
+import NgcFlagSync from '@proton/components/containers/layouts/NgcFlagSync';
 import { DrawerProvider } from '@proton/components/hooks/drawer/useDrawer';
 import useEffectOnce from '@proton/hooks/useEffectOnce';
 import { ProtonStoreProvider } from '@proton/redux-shared-store/sharedProvider';
 import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import { DRAWER_VISIBILITY } from '@proton/shared/lib/interfaces/UserSettings';
+import NgcThemeProvider from '@proton/theme/NgcThemeProvider';
 import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProviderWithToolbar';
 
 import { bootstrapApp } from './bootstrap';
@@ -59,7 +61,7 @@ const App = () => {
     });
 
     return (
-        <ProtonApp config={config}>
+        <ProtonApp config={config} ThemeProvider={NgcThemeProvider}>
             {(() => {
                 if (state.error) {
                     return <StandardLoadErrorPage errorMessage={state.error.message} />;
@@ -84,6 +86,7 @@ const App = () => {
                                                         logger={logger}
                                                     >
                                                         <StandardPrivateApp noModals>
+                                                            <NgcFlagSync />
                                                             <NotificationManagerInjector />
                                                             <state.MainContainer />
                                                         </StandardPrivateApp>

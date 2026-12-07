@@ -76,6 +76,8 @@
 		email-message-view-background-color: var(--background-norm),
 		email-message-view-comfort-background-color: var(--background-norm),
 
+		email-list-background-color: var(--background-lowered, var(--bg-weak)),
+
 		field-background-color : var(--background-norm),
 		field-text-color       : var(--text-norm),
 		field-placeholder-color: var(--text-hint),
@@ -131,6 +133,8 @@
 		interaction-ngc-secondary: var(--interaction-weak),
 		interaction-ngc-secondary-hover: var(--interaction-weak-major-1),
 		interaction-ngc-secondary-active: var(--interaction-weak-major-2),
+
+		drawerappsection-background-color: var(--background-elevated, var(--bg-norm)),
 
 	) {
 		// --link-norm: var(--optional-link-norm, var(--interaction-norm));

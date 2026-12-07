@@ -40,6 +40,15 @@ $padding-inline-end-link: var(--space-2) !default;
 	}
 }
 
+:where(:root[data-ngc]) .navigation-link,
+:where(:root[data-ngc]) .navigation-link-header-group {
+	block-size: rem(40);
+
+	&.navigation-link-header-group--force-min-block-size {
+		min-block-size: rem(46);
+	}
+}
+
 // specificity...
 .navigation-link-header-group {
 	&#{&}:not(#{&}--expandable) {
@@ -73,8 +82,26 @@ $padding-inline-end-link: var(--space-2) !default;
 	}
 }
 
+:where(:root[data-ngc]) .navigation-icon {
+	color: inherit;
+}
+
 .navigation-refresh {
 	display: none;
+}
+
+:where(:root[data-ngc]) {
+	.sidebar--collapsed .navigation-item {
+		max-inline-size: rem(46);
+	}
+
+	.navigation-item {
+		max-inline-size: rem(236);
+
+		@include im.media('<=small') {
+			max-inline-size: rem(258);
+		}
+	}
 }
 
 .navigation-link {
@@ -83,6 +110,10 @@ $padding-inline-end-link: var(--space-2) !default;
 	position: relative;
 	border-radius: var(--border-radius-md);
 	border: 1px solid transparent;
+
+	:where(:root[data-ngc]) & {
+		border-radius: var(--border-radius-lg);
+	}
 
 	&:hover,
 	&:focus {
@@ -190,6 +221,10 @@ label.navigation-link {
 	}
 }
 
+:where(:root[data-ngc]) .navigation-link-header-group-link {
+	border-radius: var(--border-radius-lg);
+}
+
 .navigation-link-header-group-control {
 	@extend .interactive;
 
@@ -209,6 +244,14 @@ label.navigation-link {
 			color: inherit;
 		}
 	}
+}
+
+:where(:root[data-ngc]) .navigation-link-header-group-control {
+	padding: 0.25em;
+}
+
+:where(:root[data-ngc]) .navigation-icon--expand {
+	transition: transform 0.15s easing(ease-out-quint);
 }
 
 .navigation-link--expand:focus,
@@ -257,6 +300,10 @@ label.navigation-link {
 		overflow: hidden;
 		visibility: hidden;
 	}
+}
+
+:where(:root[data-ngc]) .navigation-counter-item {
+	border-radius: calc(var(--border-radius-md) * 0.75);
 }
 
 /* Sub folders */

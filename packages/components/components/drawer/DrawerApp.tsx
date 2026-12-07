@@ -17,6 +17,7 @@ import ErrorBoundary from '../../containers/app/ErrorBoundary';
 import StandardErrorPage from '../../containers/app/StandardErrorPage';
 import { useReferralDiscover } from '../../containers/referral/hooks/useReferralDiscover';
 import useDrawer from '../../hooks/drawer/useDrawer';
+import { useIsNgc } from '../../hooks/useIsNgc';
 import DrawerBugModal from './DrawerBugModal';
 import DrawerSecurityCenterView from './views/DrawerSecurityCenterView';
 import DrawerSettingsView from './views/DrawerSettingsView';
@@ -95,6 +96,8 @@ const DrawerApp = ({
         }
     }, [getBreachesCount, canDisplayBreachNotifications]);
 
+    const isNgc = useIsNgc();
+
     return (
         <>
             {contactModals}
@@ -102,7 +105,8 @@ const DrawerApp = ({
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
             <aside
                 className={clsx([
-                    'drawer-app border-left border-weak bg-norm overflow-hidden no-print',
+                    'drawer-app bg-norm overflow-hidden no-print',
+                    isNgc ? 'canvas-border canvas-radius' : 'border-left border-weak',
                     !appInView && 'hidden',
                     !isDisplayedOnMobile && 'drawer-app--hide-on-mobile',
                 ])}

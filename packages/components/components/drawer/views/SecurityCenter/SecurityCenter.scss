@@ -1,4 +1,4 @@
-.securityCenter {
+:root:not([data-ngc]) .securityCenter {
 	.header--drawer,
 	.footer {
 		background-color: var(--background-lowered, var(--bg-weak));

@@ -5,12 +5,14 @@ import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SidebarListItemHeaderLink from '@proton/components/components/sidebar/SidebarListItemHeaderLink';
 import LabelsUpsellModal from '@proton/components/components/upsell/modals/LabelsUpsellModal';
+import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { APPS, MAIL_UPSELL_PATHS } from '@proton/shared/lib/constants';
 import { hasReachedFolderLimit, hasReachedLabelLimit } from '@proton/shared/lib/helpers/folder';
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
+import clsx from '@proton/utils/clsx';
 
 import { useLabelActionsContext } from './EditLabelContext';
 
@@ -28,6 +30,7 @@ type Props = LabelsProps | FoldersProps;
 
 const MailSidebarListActions = ({ type, items }: Props) => {
     const [user] = useUser();
+    const isNgc = useIsNgc();
     const { createLabel } = useLabelActionsContext();
 
     const [upsellModalProps, handleUpsellModalDisplay, renderUpsellModal] = useModalState();
@@ -43,7 +46,7 @@ const MailSidebarListActions = ({ type, items }: Props) => {
     };
 
     return (
-        <div className="flex items-center">
+        <div className={clsx('flex items-center', isNgc && 'pl-0.5 gap-1')}>
             <Tooltip title={type === 'label' ? c('Action').t`Create a new label` : c('Action').t`Create a new folder`}>
                 <button
                     type="button"

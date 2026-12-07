@@ -87,6 +87,7 @@ export enum CalendarFeatureFlag {
     CalendarEventsPrefetch = 'CalendarEventsPrefetch',
     CalendarMetrics = 'CalendarMetrics',
     EditSingleOccurrenceWeb = 'EditSingleOccurrenceWeb',
+    NGCUpliftCalendar = 'NGCUpliftCalendar',
     NGCWebAccess = 'NGCWebAccess',
 }
 
@@ -101,6 +102,7 @@ export enum CommonFeatureFlag {
     AuthenticatorSettingsEnabled = 'AuthenticatorSettingsEnabled',
     AutoAddMeetingLink = 'AutoAddMeetingLink',
     AvatarColorWeb = 'AvatarColorWeb',
+    AvatarColorWebUserDropDown = 'AvatarColorWebUserDropDown',
     B2BAlwaysOnEnabled = 'B2BAlwaysOnEnabled',
     B2BOnboarding = 'B2BOnboarding',
     B2BSidebarRefreshEnabled = 'B2BSidebarRefreshEnabled',
@@ -146,6 +148,8 @@ export enum CommonFeatureFlag {
     MeetSpotlightType = 'MeetSpotlightType',
     NewCancellationFlowUpsell = 'NewCancellationFlowUpsell',
     NewScheduleOption = 'NewScheduleOption',
+    NgcUplift = 'NgcUplift',
+    NgcUpliftDrive = 'NgcUpliftDrive',
     Oles365 = 'Oles365',
     OrganizationLevelEasySwitch = 'OrganizationLevelEasySwitch',
     PassNewOnboarding = 'PassNewOnboarding',
@@ -314,6 +318,7 @@ export enum MailFeatureFlag {
     BookmarkNudgeExperiment = 'BookmarkNudgeExperiment',
     MailDomainMxTopBanner = 'MailDomainMxTopBanner',
     MailMetrics = 'MailMetrics',
+    NgcUpliftMail = 'NgcUpliftMail',
     OnboardingStepsExperiment = 'OnboardingStepsExperiment',
     PasswordNudge = 'PasswordNudge',
     PasswordNudgeForPaidUsers = 'PasswordNudgeForPaidUsers',

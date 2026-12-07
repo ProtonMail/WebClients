@@ -368,3 +368,13 @@ im.$media-expressions: $media-expressions;
 		z-index: map.get($z-indexes, 'modals') - 1;
 	}
 }
+
+:where(:root[data-ngc]) .dropdown {
+	border-color: var(--border-weak);
+}
+
+@include im.media('touch', '<=small') {
+	:where(:root[data-ngc]) .dropdown.adaptive-for-touch-screens .dropdown-content {
+		border-radius: var(--border-radius-lg);
+	}
+}

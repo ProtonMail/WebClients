@@ -8,6 +8,7 @@ import DrawerVisibilityButton from '@proton/components/components/drawer/DrawerV
 import InboxQuickSettingsAppButton from '@proton/components/components/drawer/drawerAppButtons/InboxQuickSettingsAppButton';
 import PrivateMainArea from '@proton/components/containers/layout/PrivateMainArea';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import { useIsNgc } from '@proton/components/hooks/useIsNgc';
 import { useHasLumoAgentDrawer } from '@proton/llm/lib/lumoAgent/ui/lumoAgentDrawerContext';
 import { useCategoriesData } from '@proton/mail/features/categoriesView/useCategoriesData';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
@@ -82,6 +83,7 @@ export const RouterMailboxContainer = () => {
     const dispatch = useMailDispatch();
     useMeasureSearchDuration(elementsParams, isSearching, elementsData);
     const breakpoints = useActiveBreakpoint();
+    const isNgc = useIsNgc();
 
     // When the labelID is updated, reset the select all value
     useEffect(() => {
@@ -94,10 +96,10 @@ export const RouterMailboxContainer = () => {
     const settingsButton = useMemo(() => {
         return (
             <CategoriesOnboardingSpotlight step={OnboardingStep.CUSTOMIZE}>
-                <InboxQuickSettingsAppButton />
+                <InboxQuickSettingsAppButton ngcDesign={isNgc} />
             </CategoriesOnboardingSpotlight>
         );
-    }, []);
+    }, [isNgc]);
 
     if (!labelID) {
         return inboxRedirect;
