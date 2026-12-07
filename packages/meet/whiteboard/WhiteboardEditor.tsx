@@ -1,9 +1,19 @@
 import { type KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useSyncExternalStore } from 'react';
 
-import { CaptureUpdateAction, Excalidraw, MainMenu, languages } from '@excalidraw/excalidraw';
+import {
+    CaptureUpdateAction,
+    Excalidraw,
+    FONT_FAMILY,
+    MainMenu,
+    languages,
+    newElementWith,
+} from '@excalidraw/excalidraw';
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { AppState, ExcalidrawImperativeAPI, ExcalidrawProps } from '@excalidraw/excalidraw/types';
+import { c } from 'ttag';
 
+import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
+import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { removeItem } from '@proton/shared/lib/helpers/storage';
 
 import { growTextToLoadedFonts } from './growTextToLoadedFonts';
@@ -16,7 +26,33 @@ const EDITOR_STORAGE_KEYS = ['mermaid-to-excalidraw', 'publish-library-data'];
 
 const removeEditorDrafts = () => EDITOR_STORAGE_KEYS.forEach((key) => removeItem(key));
 
-const uiOptionsWithReset: ExcalidrawProps['UIOptions'] = {
+// Excalidraw draws a text in the family its `fontFamily` id maps to in FONT_FAMILY, which has no Inter; it leaves
+// id 4 free for a custom font. Meet's stylesheet declares Inter, so the browser loads it when a text uses it.
+const INTER_FONT_FAMILY = 4;
+Object.assign(FONT_FAMILY, { Inter: INTER_FONT_FAMILY });
+
+// Excalidraw has no way to rename its "Background" color, which Meet calls "Fill". Its visible label is
+// `aria-hidden` and replaced in the stylesheet, and its picker button is the only element it names with it.
+const nameFillColorPicker = (fillLabel: string) =>
+    document
+        .querySelector('.meet-whiteboard .panelColumn > div:nth-child(2) .active-color')
+        ?.setAttribute('aria-label', fillLabel);
+
+// Excalidraw's dark theme draws the canvas through `invert(93%) hue-rotate(180deg)`, which turns this color into
+// Meet's stage color (--background-weak, #2E2F42). Exports use the same color, so their background stays opaque.
+const STAGE_COLOR_BEFORE_DARK_FILTER = '#d9daf0';
+
+// Excalidraw's condition for its "To move canvas…" hint (`getHints`), whose copy it offers no way to override.
+// When a sidebar does not fit, or on mobile, Excalidraw renders no hint at all.
+const showsCanvasPanningHint = (elements: readonly ExcalidrawElement[], appState: AppState) =>
+    !(appState.openSidebar?.tab === 'search' && appState.searchMatches.length) &&
+    appState.activeTool.type === 'selection' &&
+    !elements.some(({ id, isDeleted }) => !isDeleted && appState.selectedElementIds[id]) &&
+    !appState.selectionElement &&
+    !appState.editingTextElement &&
+    !appState.croppingElementId;
+
+const uiOptions: ExcalidrawProps['UIOptions'] = {
     tools: { image: false },
     canvasActions: {
         loadScene: false,
@@ -24,53 +60,19 @@ const uiOptionsWithReset: ExcalidrawProps['UIOptions'] = {
         export: false,
         toggleTheme: null,
         saveAsImage: true,
-        clearCanvas: true,
-        changeViewBackgroundColor: true,
+        clearCanvas: false,
+        changeViewBackgroundColor: false,
     },
 };
 
-const uiOptionsWithoutReset: ExcalidrawProps['UIOptions'] = {
-    ...uiOptionsWithReset,
-    canvasActions: { ...uiOptionsWithReset.canvasActions, clearCanvas: false },
-};
+// Excalidraw opens its own reset dialog on these keys whatever `canvasActions.clearCanvas` says.
+const isClearShortcut = (event: ReactKeyboardEvent) =>
+    (event.ctrlKey || event.metaKey) && (event.key === 'Delete' || event.key === 'Backspace');
 
-// Excalidraw opens its reset dialog on Ctrl or Cmd with Delete or Backspace whatever `canvasActions.clearCanvas` says.
-const stopResetShortcut = (event: ReactKeyboardEvent) => {
-    const isResetKey = event.key === 'Delete' || event.key === 'Backspace';
-    if ((event.ctrlKey || event.metaKey) && isResetKey) {
-        event.stopPropagation();
-    }
-};
-
-// With its links hidden, the Help dialog's only Tab stop is its body, or its Close button, which Excalidraw
-// renders only below its mobile breakpoint and adds or removes when the viewport crosses it.
-const getHelpFocusStop = () => {
-    const content = document.querySelector<HTMLElement>('.HelpDialog .Modal__content');
-    return content?.querySelector<HTMLElement>('.Dialog__close') ?? content;
-};
-
-const isFocusInHelpOrLost = (target: EventTarget | null, stop: HTMLElement) =>
-    target === document.body || !!stop.closest('.HelpDialog')?.contains(target as Node);
-
-const keepTabInHelp = (event: KeyboardEvent) => {
-    const stop = getHelpFocusStop();
-    if (event.key === 'Tab' && stop && isFocusInHelpOrLost(event.target, stop)) {
-        event.preventDefault();
-        stop.focus();
-    }
-};
-
-const focusHelpWithoutHiddenLinks = () => {
-    setTimeout(() => {
-        const content = document.querySelector<HTMLElement>('.HelpDialog .Modal__content');
-        // Excalidraw labels its dialogs with `dialog-title`, but renders the title with a per-editor id prefix.
-        const title = content?.querySelector('.Dialog__title');
-        if (title?.id) {
-            content?.closest('[role="dialog"]')?.setAttribute('aria-labelledby', title.id);
-        }
-        getHelpFocusStop()?.focus();
-    });
-};
+// In a text field the same keys delete a word or a line, and Excalidraw leaves them to it.
+const isTextField = (target: EventTarget) =>
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLInputElement && ['text', 'number', 'password'].includes(target.type));
 
 const toExcalidrawLanguage = (locale: string) => {
     const normalized = locale.replace('_', '-').toLowerCase();
@@ -88,12 +90,27 @@ interface WhiteboardEditorProps {
     theme: 'light' | 'dark';
     langCode: string;
     canResetCanvas: boolean;
+    onRequestClear: (clear: () => void) => void;
+    onOpenHelp: () => void;
+    isHelpOpen: boolean;
 }
 
-export const WhiteboardEditor = ({ sync, theme, langCode, canResetCanvas }: WhiteboardEditorProps) => {
+export const WhiteboardEditor = ({
+    sync,
+    theme,
+    langCode,
+    canResetCanvas,
+    onRequestClear,
+    onOpenHelp,
+    isHelpOpen,
+}: WhiteboardEditorProps) => {
+    const wrapperRef = useRef<HTMLDivElement>(null);
     const editorRef = useRef<ExcalidrawImperativeAPI | null>(null);
-    const isHelpOpenRef = useRef(false);
     const isReadOnly = useSyncExternalStore(sync.subscribeReadOnly, sync.isReadOnly);
+    const canClear = canResetCanvas && !isReadOnly;
+    const fillLabel = c('Label').t`Fill`;
+    const mainMenuLabel = c('Label').t`Whiteboard menu`;
+    const canvasPanningHint = c('Info').t`To move around, drag with the hand tool, or hold Space while dragging`;
 
     useEffect(() => {
         // A crash or reload skips the unmount cleanup and leaves the drafts behind.
@@ -111,55 +128,109 @@ export const WhiteboardEditor = ({ sync, theme, langCode, canResetCanvas }: Whit
         return () => {
             sync.detachEditor();
             removeEditorDrafts();
-            document.removeEventListener('keydown', keepTabInHelp, true);
             document.fonts.removeEventListener('loadingdone', growTextOnFontLoad);
         };
     }, [sync]);
+
+    const getMainMenuTrigger = () => wrapperRef.current?.querySelector<HTMLElement>('.main-menu-trigger');
 
     const handleEditorAPI = (api: ExcalidrawImperativeAPI) => {
         editorRef.current = api;
         sync.attachEditor(api);
     };
 
+    const clearBoard = () => {
+        const api = editorRef.current;
+        api?.updateScene({
+            elements: api
+                .getSceneElementsIncludingDeleted()
+                .map((element) => newElementWith(element, { isDeleted: true })),
+            appState: { selectedElementIds: {} },
+            captureUpdate: CaptureUpdateAction.IMMEDIATELY,
+        });
+    };
+
+    const handleKeyDownCapture = (event: ReactKeyboardEvent) => {
+        if (!isClearShortcut(event) || isTextField(event.target)) {
+            return;
+        }
+        event.stopPropagation();
+        if (canClear) {
+            onRequestClear(clearBoard);
+        }
+    };
+
+    const requestClearFromMenu = () => {
+        // The confirmation returns focus to what had it when it opened, and the menu item is gone by then.
+        getMainMenuTrigger()?.focus();
+        onRequestClear(clearBoard);
+    };
+
     const handleChange = (elements: readonly ExcalidrawElement[], appState: AppState) => {
         sync.handleEditorChange(elements, appState);
+        nameFillColorPicker(fillLabel);
+        const mainMenuTrigger = getMainMenuTrigger();
+        mainMenuTrigger?.setAttribute('aria-label', mainMenuLabel);
+        mainMenuTrigger?.setAttribute('aria-expanded', String(appState.openMenu === 'canvas'));
+        wrapperRef.current?.querySelector('.help-icon')?.setAttribute('aria-expanded', String(isHelpOpen));
+        const hint = wrapperRef.current?.querySelector('.HintViewer > span');
+        if (hint && showsCanvasPanningHint(elements, appState)) {
+            hint.textContent = canvasPanningHint;
+        }
         // The search sidebar (Ctrl+F) has a library tab, and the library can publish drawings to Excalidraw's servers.
         if (appState.openSidebar?.tab === 'library') {
             editorRef.current?.updateScene({ appState: { openSidebar: null } });
         }
-        const isHelpOpen = appState.openDialog?.name === 'help';
-        if (isHelpOpen && !isHelpOpenRef.current) {
-            document.addEventListener('keydown', keepTabInHelp, true);
-            focusHelpWithoutHiddenLinks();
-        } else if (!isHelpOpen && isHelpOpenRef.current) {
-            document.removeEventListener('keydown', keepTabInHelp, true);
+        // Meet lists the shortcuts in its own side panel; Excalidraw's Help dialog links to other sites.
+        if (appState.openDialog?.name === 'help') {
+            editorRef.current?.updateScene({ appState: { openDialog: null } });
+            onOpenHelp();
         }
-        isHelpOpenRef.current = isHelpOpen;
     };
 
     return (
         <div
-            className="meet-whiteboard h-full w-full"
-            onKeyDownCapture={canResetCanvas ? undefined : stopResetShortcut}
+            ref={wrapperRef}
+            className="meet-whiteboard bg-weak h-full w-full"
+            style={{ '--meet-whiteboard-fill-label': JSON.stringify(fillLabel) }}
+            onKeyDownCapture={handleKeyDownCapture}
         >
             <Excalidraw
                 excalidrawAPI={handleEditorAPI}
-                initialData={{ elements: sync.getElements() }}
+                initialData={{
+                    elements: sync.getElements(),
+                    appState: {
+                        currentItemFontFamily: INTER_FONT_FAMILY,
+                        viewBackgroundColor: theme === 'dark' ? STAGE_COLOR_BEFORE_DARK_FILTER : undefined,
+                        // Exports then look like the board on the stage unless someone turns dark mode off.
+                        exportWithDarkMode: theme === 'dark',
+                    },
+                }}
                 onChange={handleChange}
                 onPointerUpdate={sync.handlePointerUpdate}
-                isCollaborating
                 viewModeEnabled={isReadOnly}
                 theme={theme}
                 langCode={toExcalidrawLanguage(langCode)}
-                UIOptions={canResetCanvas ? uiOptionsWithReset : uiOptionsWithoutReset}
+                UIOptions={uiOptions}
                 validateEmbeddable={false}
                 aiEnabled={false}
             >
                 <MainMenu>
-                    <MainMenu.DefaultItems.SaveAsImage />
-                    <MainMenu.DefaultItems.ClearCanvas />
-                    <MainMenu.DefaultItems.ChangeCanvasBackground />
-                    <MainMenu.DefaultItems.Help />
+                    <MainMenu.Item
+                        icon={<IcArrowDownLine />}
+                        onSelect={() =>
+                            editorRef.current?.updateScene({ appState: { openDialog: { name: 'imageExport' } } })
+                        }
+                    >
+                        {c('Action').t`Export image`}
+                    </MainMenu.Item>
+                    {canClear && (
+                        <MainMenu.Group>
+                            <MainMenu.Item icon={<IcTrash />} onSelect={requestClearFromMenu}>
+                                {c('Action').t`Clear whiteboard`}
+                            </MainMenu.Item>
+                        </MainMenu.Group>
+                    )}
                 </MainMenu>
             </Excalidraw>
         </div>

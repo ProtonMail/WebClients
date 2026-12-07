@@ -1,0 +1,37 @@
+.whiteboard-switch-tile {
+	cursor: pointer;
+
+	&--whiteboard {
+		background-color: var(--interaction-weak-minor-1);
+	}
+
+	&__icon,
+	&__view {
+		background-color: var(--interaction-weak);
+	}
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&:hover {
+		&::before {
+			border: 2px solid var(--interaction-norm);
+			background-color: var(--background-alpha-norm);
+		}
+
+		.whiteboard-switch-tile__view {
+			background-color: var(--interaction-weak-major-1);
+		}
+	}
+
+	// Meet's global button:focus-visible outline is !important; the tile draws its ring inside, like the participant tiles.
+	&:focus-visible {
+		outline: none !important;
+	}
+}

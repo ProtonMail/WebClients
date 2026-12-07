@@ -3,22 +3,422 @@
 	display: none;
 }
 
-// Excalidraw 0.18 has no prop to drop the Help dialog's links to its docs, blog, GitHub and YouTube.
-// Its dialogs are portaled to `document.body`, outside `.meet-whiteboard`.
-.excalidraw.excalidraw-modal-container .HelpDialog__header {
-	display: none;
-}
-
-// Without the links, focus lands on the dialog body, whose outline Excalidraw removes.
-.excalidraw.excalidraw-modal-container .HelpDialog .Modal__content:focus-visible {
-	outline: 2px solid var(--color-primary);
-	outline-offset: -2px;
-}
-
 // `aiEnabled={false}` leaves the Web embed and Mermaid items (both `toolbar-embeddable`) and the "Generate" heading above Mermaid.
 .meet-whiteboard .App-toolbar__extra-tools-dropdown {
 	[data-testid='toolbar-embeddable'],
 	div[style*='font-weight: 600'] {
 		display: none;
+	}
+}
+
+// Excalidraw's pointer canvas has the class `interactive`, which Proton's styles tint on hover (through the dark
+// theme's canvas filter that lightened the whole stage under the pointer) and animate, so the canvas lagged a resize.
+.meet-whiteboard .excalidraw__canvas.interactive {
+	background-color: transparent;
+	transition: none;
+}
+
+@mixin floating-group {
+	position: relative;
+	padding: 0.5rem;
+	border: 1px solid var(--border-norm);
+	border-radius: var(--border-radius-full);
+	background: none;
+	box-shadow: none;
+
+	// A blur on the group itself would stop the menus it opens from blurring the board behind them.
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: var(--transparent-background);
+		backdrop-filter: blur(14px);
+	}
+}
+
+@mixin floating-panel {
+	border: 1px solid var(--border-card);
+	border-radius: var(--border-radius-xxl);
+	background-color: var(--transparent-background);
+	backdrop-filter: blur(14px);
+}
+
+@mixin focus-ring {
+	outline: 2px solid var(--focus-ring) !important;
+	outline-offset: 2px;
+}
+
+// Excalidraw's own sizes on screens wider than 1920 px: 40 px buttons with 20 px icons.
+.meet-whiteboard .excalidraw {
+	--ui-font: 'Inter', system-ui, sans-serif;
+	--lg-button-size: 2.5rem;
+	--lg-icon-size: 1.25rem;
+}
+
+.meet-whiteboard .excalidraw .layer-ui__wrapper {
+	container-type: inline-size;
+
+	--icon-fill-color: var(--text-norm);
+	--keybinding-color: var(--text-weak);
+	--default-border-color: var(--border-norm);
+	--button-hover-bg: var(--interaction-weak-minor-2);
+	--button-active-border: transparent;
+	--color-surface-primary-container: var(--interaction-norm);
+	--color-on-primary-container: var(--text-invert);
+
+	// Toolbar, main menu, zoom, undo and redo, and help: every control a circle in a floating group.
+	.App-toolbar,
+	.App-menu_top__left > div:has(> .main-menu-trigger),
+	.zoom-actions,
+	.undo-redo-buttons,
+	.layer-ui__wrapper__footer-right {
+		@include floating-group;
+	}
+
+	.App-menu_top__left > div:has(> .main-menu-trigger) {
+		justify-self: start;
+	}
+
+	.App-toolbar > .Stack_horizontal {
+		gap: 0.375rem;
+	}
+
+	.App-toolbar__divider {
+		block-size: 1.5rem;
+		margin: 0;
+		background-color: var(--border-norm);
+	}
+
+	.App-toolbar .ToolIcon__icon {
+		border: 0;
+		border-radius: var(--border-radius-full);
+		background-color: var(--interaction-weak-minor-1);
+	}
+
+	.App-toolbar .ToolIcon:hover .ToolIcon__icon,
+	.App-toolbar .ToolIcon input:focus-visible + .ToolIcon__icon {
+		background-color: var(--interaction-weak-minor-2);
+	}
+
+	.App-toolbar .ToolIcon input:focus-visible + .ToolIcon__icon {
+		@include focus-ring;
+	}
+
+	.App-toolbar .ToolIcon input:checked + .ToolIcon__icon {
+		background-color: var(--interaction-norm);
+	}
+
+	.App-toolbar .ToolIcon input:not(:checked) + .ToolIcon__icon:active svg {
+		color: var(--text-norm);
+	}
+
+	.App-toolbar .ToolIcon__keybinding {
+		inset-block: 1.5625rem auto;
+		inset-inline: auto 0.0625rem;
+		inline-size: 0.75rem;
+		font-size: 0.625rem;
+		line-height: 0.875rem;
+		font-weight: 500;
+		text-align: end;
+	}
+
+	.App-toolbar .ToolIcon input:checked + .ToolIcon__icon .ToolIcon__keybinding {
+		color: var(--text-norm);
+	}
+
+	.App-toolbar .HintViewer {
+		inline-size: min(40rem, 100cqi);
+		max-inline-size: none;
+		inset-inline: calc(50% - min(20rem, 50cqi)) auto;
+		color: var(--text-weak);
+		font-size: 0.75rem;
+		line-height: 1.125rem;
+		font-weight: normal;
+	}
+
+	// The design hides the hint while the style panel shows.
+	.App-menu_top:has(.selected-shape-actions) .HintViewer {
+		display: none;
+	}
+
+	// Zoom and undo and redo come with `!important` sizes, radii and colors from Excalidraw.
+	.App-toolbar__extra-tools-trigger,
+	.main-menu-trigger,
+	.help-icon,
+	.zoom-button,
+	.undo-redo-buttons button {
+		padding: 0;
+		border: 0 !important;
+		border-radius: var(--border-radius-full) !important;
+		background-color: var(--interaction-weak-minor-1) !important;
+		color: var(--text-norm);
+		box-shadow: none;
+
+		&:hover,
+		&:focus-visible {
+			background-color: var(--interaction-weak-minor-2) !important;
+		}
+
+		&:focus-visible {
+			@include focus-ring;
+		}
+
+		.ToolIcon__icon {
+			inline-size: 100%;
+			block-size: 100%;
+			border-radius: var(--border-radius-full) !important;
+		}
+	}
+
+	.App-toolbar__extra-tools-trigger:is(
+		.App-toolbar__extra-tools-trigger--selected,
+		:has(+ .App-toolbar__extra-tools-dropdown)
+	),
+	.help-icon[aria-expanded='true'] {
+		&,
+		&:hover,
+		&:focus-visible {
+			background-color: var(--interaction-norm) !important;
+			color: var(--text-invert);
+		}
+	}
+
+	.App-menu_bottom section {
+		gap: 0.5rem;
+	}
+
+	.zoom-actions > .Stack_horizontal,
+	.undo-redo-buttons {
+		gap: 0.125rem;
+	}
+
+	.undo-redo-buttons {
+		margin-inline-start: 0;
+	}
+
+	.reset-zoom-button {
+		inline-size: 3rem !important;
+		padding: 0 !important;
+		background-color: transparent !important;
+		font-size: 0.75rem !important;
+		line-height: 1.125rem;
+		font-weight: 500;
+	}
+
+	// More tools ("Frame tool" and "Laser pointer") and the main menu, in rows like Meet's More menu.
+	.App-toolbar__extra-tools-dropdown {
+		margin-block-start: 0.5rem;
+		inline-size: 15rem;
+		min-inline-size: 0;
+	}
+
+	.App-menu_top__left .dropdown-menu {
+		inset-inline-start: -0.0625rem;
+		margin-block-start: 0.4375rem;
+		inline-size: 17.5rem;
+	}
+
+	.App-menu_top__left .dropdown-menu-group {
+		padding-block-start: 0.125rem;
+		border-block-start: 1px solid var(--border-card);
+	}
+
+	:is(.App-toolbar__extra-tools-dropdown, .App-menu_top__left .dropdown-menu) .dropdown-menu-container {
+		@include floating-panel;
+
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		padding-block: 0.75rem;
+		padding-inline: 0.5rem;
+		box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.24);
+	}
+
+	:is(.App-toolbar__extra-tools-dropdown, .App-menu_top__left .dropdown-menu) .dropdown-menu-item {
+		gap: 0.75rem;
+		block-size: auto;
+		min-block-size: 3rem;
+		inline-size: 100%;
+		margin: 0;
+		padding-block: 0.5rem;
+		padding-inline: 0.75rem;
+		border: 0;
+		border-radius: 0.75rem;
+		color: var(--text-norm);
+		font-size: 1rem;
+		line-height: 1.5rem;
+		font-weight: 500;
+
+		&:hover,
+		&:focus-visible,
+		&.dropdown-menu-item--selected {
+			background-color: var(--interaction-weak-minor-1);
+		}
+
+		svg {
+			inline-size: 1.25rem;
+			block-size: 1.25rem;
+			color: var(--text-weak);
+		}
+	}
+
+	.App-toolbar__extra-tools-dropdown .dropdown-menu-item__shortcut {
+		display: none;
+	}
+
+	// The selected shape's style panel, top right instead of Excalidraw's left, clear of the participant strip's
+	// collapse tab, which reaches up to 4rem into the stage (`.participant-sidebar__toggle`).
+	.App-menu__left {
+		@include floating-panel;
+
+		inset-block-start: 0;
+		inset-inline-end: 4rem;
+		inline-size: 16rem;
+		padding: 1rem;
+		box-shadow: 0 0.5rem 0.75rem rgb(0 0 0 / 0.24);
+	}
+
+	.App-menu__left .panelColumn {
+		row-gap: 1rem;
+
+		--button-bg: var(--interaction-weak-minor-1);
+		--button-hover-bg: var(--interaction-weak-minor-2);
+		--button-border: transparent;
+		--button-hover-border: transparent;
+		--button-selected-bg: var(--interaction-norm);
+		--button-selected-border: var(--interaction-norm);
+		--button-selected-hover-bg: var(--interaction-norm);
+		--color-slider-track: var(--interaction-norm);
+		--color-slider-thumb: var(--text-norm);
+
+		h3,
+		legend,
+		.control-label {
+			margin-block-end: 0.5rem;
+			color: var(--text-weak);
+			font-size: 0.75rem;
+			line-height: 1.125rem;
+			font-weight: 500;
+		}
+
+		// The background color is the second group, the only `div > h3` that can be second. Its `h3` is `aria-hidden`.
+		> div:nth-child(2) > h3 {
+			font-size: 0;
+
+			&::before {
+				content: var(--meet-whiteboard-fill-label);
+				font-size: 0.75rem;
+			}
+		}
+
+		.buttonList label,
+		.buttonList button {
+			border-radius: var(--border-radius-full);
+		}
+
+		.buttonList label:has(input:focus-visible),
+		.buttonList button:focus-visible {
+			@include focus-ring;
+		}
+
+		// Every label in a `.buttonList` is a radio option, which the design draws as a text pill. Excalidraw's own
+		// translated `title` is the text, so it also names the radio.
+		.buttonList label {
+			inline-size: auto;
+			block-size: 2rem;
+			padding-inline: 0.75rem;
+			color: var(--text-norm);
+			line-height: 1.125rem;
+			font-weight: 500;
+
+			&.active {
+				color: var(--text-invert);
+			}
+
+			svg {
+				display: none;
+			}
+
+			&::after {
+				content: attr(title);
+			}
+		}
+
+		.color-picker-container {
+			grid-template-columns: 1fr auto auto;
+			column-gap: 0.5rem;
+		}
+
+		.color-picker__top-picks {
+			justify-content: start;
+			gap: 0.5rem;
+		}
+
+		// Excalidraw filters the whole swatch through the dark theme's inversion, like the canvas, which would also
+		// invert the selection ring inside it. Only the color layer takes the filter here.
+		.color-picker__button {
+			--radius: var(--border-radius-full);
+
+			inline-size: 1.5rem;
+			block-size: 1.5rem;
+			border: 0;
+			background: none;
+			filter: none;
+
+			&::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				border-radius: inherit;
+				background-color: var(--swatch-color);
+				filter: var(--theme-filter);
+			}
+
+			// Excalidraw's focus ring sits where the selection ring does, in a similar color: Meet's ring tells them apart.
+			&:focus-visible {
+				@include focus-ring;
+
+				&::after {
+					display: none;
+				}
+			}
+		}
+
+		.color-picker__button.active .color-picker__button-outline {
+			inset: -0.25rem;
+			border: 2px solid var(--interaction-norm);
+			box-shadow: none;
+			filter: none;
+		}
+
+		// The dashed border goes on the color layer: on the button it would move the rings 2 px closer than on the other swatches.
+		.color-picker__button.is-transparent::before {
+			border: 2px dashed var(--text-hint);
+			filter: none;
+		}
+
+		.color-picker__button.is-transparent.active::before {
+			border-color: var(--interaction-norm);
+		}
+
+		// Excalidraw hides the selection ring while the selected swatch has focus, so it shows next to Meet's focus ring.
+		.color-picker__button.active:focus-visible .color-picker__button-outline {
+			display: block;
+			inset: -0.375rem;
+		}
+	}
+
+	// The design has no collaborator avatars there: Meet shows who is in the meeting, and every cursor on the board carries its name.
+	.layer-ui__wrapper__top-right .UserList__wrapper {
+		display: none;
+	}
+}
+
+// Narrower than this, the style panel would cover the end of the centred toolbar, so it moves under it.
+@container (width < 1276px) {
+	.meet-whiteboard .excalidraw .App-menu__left {
+		inset-block-start: 4.125rem;
 	}
 }

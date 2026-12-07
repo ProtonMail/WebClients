@@ -66,6 +66,9 @@
 		inset-block-start: -4rem;
 		block-size: 4rem;
 		z-index: 15;
+		background: rgb(15 15 15 / 0.4);
+		backdrop-filter: blur(40px);
+		border: 1px solid var(--border-alpha-norm);
 		border-start-end-radius: var(--border-radius-xxl);
 		border-end-end-radius: 0;
 		border-start-start-radius: var(--border-radius-xxl);

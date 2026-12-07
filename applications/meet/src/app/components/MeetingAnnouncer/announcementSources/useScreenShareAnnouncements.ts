@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
 import { useMeetSelector } from '@proton/meet/store/hooks';
+import { selectIsWhiteboardShown } from '@proton/meet/store/slices/layoutSlice';
 import { selectParticipantDecryptedNameMap } from '@proton/meet/store/slices/participants/participantsSlice';
 import { selectScreenSharingParticipantIdentity } from '@proton/meet/store/slices/screenShareStatusSlice';
 
@@ -12,6 +13,7 @@ export const useScreenShareAnnouncements = () => {
 
     const sharingIdentity = useMeetSelector(selectScreenSharingParticipantIdentity);
     const nameMap = useMeetSelector(selectParticipantDecryptedNameMap);
+    const isWhiteboardShown = useMeetSelector(selectIsWhiteboardShown);
 
     // undefined until first run so a share already in progress before mount is not re-announced.
     const previousRef = useRef<string | null | undefined>(undefined);
@@ -36,10 +38,11 @@ export const useScreenShareAnnouncements = () => {
                 dedupeKey: `screen-share-stopped-${previous}`,
             });
         }
-        if (current) {
+        // A share that starts while the whiteboard stays on stage gets the "is presenting" notice, which is announced.
+        if (current && !isWhiteboardShown) {
             announce(announcementMessages.screenShareStarted(nameMap[current] || undefined), {
                 dedupeKey: `screen-share-started-${current}`,
             });
         }
-    }, [sharingIdentity, nameMap, announce]);
+    }, [sharingIdentity, nameMap, announce, isWhiteboardShown]);
 };

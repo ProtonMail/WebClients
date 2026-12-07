@@ -5,7 +5,6 @@ import { c } from 'ttag';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
-import { SpotlightSources, setSpotlightSource } from '@proton/meet/store/slices/layoutSlice';
 import { selectParticipantName } from '@proton/meet/store/slices/participants/participantsSlice';
 import { closeWhiteboard, openWhiteboard, selectIsWhiteboardOpen } from '@proton/meet/store/slices/whiteboardSlice';
 import type { WhiteboardCollaboratorInfo } from '@proton/meet/whiteboard/types';
@@ -121,14 +120,9 @@ export const useWhiteboardActions = () => {
         session.sync.requestSync();
     };
 
-    const handleShowWhiteboard = () => {
-        dispatch(setSpotlightSource(SpotlightSources.Whiteboard));
-    };
-
     return {
         openWhiteboard: handleOpenWhiteboard,
         closeWhiteboard: handleCloseWhiteboard,
-        showWhiteboard: handleShowWhiteboard,
         republishWhiteboardPresence: handleRepublishWhiteboardPresence,
     };
 };

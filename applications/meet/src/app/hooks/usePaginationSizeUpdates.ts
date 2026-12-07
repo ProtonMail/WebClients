@@ -2,7 +2,11 @@ import { useEffect } from 'react';
 
 import { PARTICIPANTS_SIDE_BAR_PAGE_SIZE } from '@proton/meet/constants';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
-import { selectIsSpotlightLayout, selectShowsScreenShareInSidebar } from '@proton/meet/store/slices/layoutSlice';
+import {
+    selectIsSpotlightLayout,
+    selectShowsScreenShareInSidebar,
+    selectSwitchTileSource,
+} from '@proton/meet/store/slices/layoutSlice';
 import {
     selectPage,
     selectPageCount,
@@ -19,6 +23,8 @@ export const usePaginationSizeUpdates = () => {
 
     const isSpotlightLayout = useMeetSelector(selectIsSpotlightLayout);
     const showsScreenShareInSidebar = useMeetSelector(selectShowsScreenShareInSidebar);
+    const showsSwitchTile = useMeetSelector(selectSwitchTileSource) !== null;
+    const hasLeadingTile = showsScreenShareInSidebar || showsSwitchTile;
 
     // Both containers share `page`, so the clamp has to follow whichever one is on screen
     const pageCount = isSpotlightLayout ? sidebarPageCount : gridPageCount;
@@ -33,7 +39,7 @@ export const usePaginationSizeUpdates = () => {
     // has a fixed number of slots, so it is the only layout that overrides it.
     useEffect(() => {
         if (isSpotlightLayout) {
-            dispatch(setPageSize(PARTICIPANTS_SIDE_BAR_PAGE_SIZE - (showsScreenShareInSidebar ? 1 : 0)));
+            dispatch(setPageSize(PARTICIPANTS_SIDE_BAR_PAGE_SIZE - (hasLeadingTile ? 1 : 0)));
         }
-    }, [dispatch, isSpotlightLayout, showsScreenShareInSidebar]);
+    }, [dispatch, isSpotlightLayout, hasLeadingTile]);
 };

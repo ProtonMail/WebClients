@@ -20,9 +20,12 @@ import { CircleButton } from '../../atoms/CircleButton/CircleButton';
 import { useMediaManagementContext } from '../../contexts/MediaManagementProvider/MediaManagementContext';
 import type { ReconnectingCause } from '../../hooks/useConnectionStatus/getReconnectingCause';
 import type { ConnectionStatus } from '../../hooks/useConnectionStatus/useConnectionStatus';
+import { useDevicesBlockedNotification } from '../../hooks/useDevicesBlockedNotification';
 import { useIsLargerThanMd } from '../../hooks/useIsLargerThanMd';
 import { useIsNarrowHeight } from '../../hooks/useIsNarrowHeight';
 import { useMeetingInitialisation } from '../../hooks/useMeetingInitialisation';
+import { useNotificationsAboveControlBar } from '../../hooks/useNotificationsAboveControlBar';
+import { usePresentationStartedNotice } from '../../hooks/whiteboard/usePresentationStartedNotice';
 import { AssignHostSidebar } from '../AssignHostSidebar/AssignHostSidebar';
 import { AudioPlaybackFrozenBanner } from '../AudioPlaybackPrompt/AudioPlaybackFrozenBanner';
 import { Backgrounds } from '../Backgrounds/Backgrounds';
@@ -42,6 +45,7 @@ import { PermissionRequest } from '../PermissionRequest/PermissionRequest';
 import { ReactionStream } from '../ReactionStream/ReactionStream';
 import { RecordingInProgressModal } from '../RecordingInProgressModal/RecordingInProgressModal';
 import { Settings } from '../Settings/Settings';
+import { WhiteboardShortcutsSideBar } from '../Whiteboard/WhiteboardShortcutsSideBar';
 import { AudioRenderer } from './AudioRenderer';
 
 import './MeetingBody.scss';
@@ -59,6 +63,9 @@ interface MeetingBodyProps {
 
 export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
     useMeetingInitialisation();
+    useDevicesBlockedNotification();
+    useNotificationsAboveControlBar();
+    usePresentationStartedNotice();
 
     const isGuest = useMeetSelector(selectIsGuest);
 
@@ -168,6 +175,7 @@ export const MeetingBody = ({ connectionStatus }: MeetingBodyProps) => {
                             <AssignHostSidebar />
                             <Backgrounds />
                             {isGuest ? <MeetingDetails /> : <WrappedMeetingDetails />}
+                            <WhiteboardShortcutsSideBar />
                         </div>
                     )}
                 </div>

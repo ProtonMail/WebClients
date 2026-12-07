@@ -9645,6 +9645,9 @@ importers:
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
+      '@proton/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@proton/payments':
         specifier: workspace:^
         version: link:../payments

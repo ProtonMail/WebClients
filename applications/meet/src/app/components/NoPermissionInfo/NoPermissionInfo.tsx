@@ -10,6 +10,7 @@ import {
     selectCameraPermission,
     selectMicrophonePermission,
 } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
+import { selectIsWhiteboardShown } from '@proton/meet/store/slices/layoutSlice';
 import {
     PermissionPromptStatus,
     selectPermissionPromptStatus,
@@ -28,8 +29,10 @@ export const NoPermissionInfo = () => {
     const microphone = useMeetSelector(selectMicrophonePermission);
 
     const isLargerThanMd = useIsLargerThanMd();
+    // It would sit over the whiteboard toolbar; there the blocked toast and the "!" on the device buttons say it.
+    const isWhiteboardShown = useMeetSelector(selectIsWhiteboardShown);
 
-    if (!isLargerThanMd) {
+    if (!isLargerThanMd || isWhiteboardShown) {
         return null;
     }
 

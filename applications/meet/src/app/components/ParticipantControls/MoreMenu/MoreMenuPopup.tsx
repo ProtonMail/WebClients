@@ -27,7 +27,7 @@ interface Props {
 export const MoreMenuPopup = ({ isOpen, anchorRef, onClose, toggles, actions, layout, showMeetingActions }: Props) => {
     const menuRef = useRef<HTMLDivElement>(null);
     const [isLayoutSubmenuOpen, setIsLayoutSubmenuOpen] = useState(false);
-    const { participants, raiseHand, screenShare, whiteboard } = useMeetingActions();
+    const { participants, raiseHand, screenShare } = useMeetingActions();
     const { indicatorContent, indicatorStatus, indicatorDescription } = useParticipantCountIndicator();
 
     const participantsWithCount: MoreMenuAction = {
@@ -47,7 +47,7 @@ export const MoreMenuPopup = ({ isOpen, anchorRef, onClose, toggles, actions, la
     };
 
     const leadingSections = showMeetingActions
-        ? [[raiseHand], [screenShare, whiteboard, participantsWithCount].filter(isTruthy)]
+        ? [[raiseHand], [screenShare, participantsWithCount].filter(isTruthy)]
         : undefined;
 
     return (

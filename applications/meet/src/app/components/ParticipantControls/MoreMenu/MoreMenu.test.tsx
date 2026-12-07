@@ -45,6 +45,10 @@ vi.mock('./MoreMenuPopup', () => ({
     MoreMenuPopup: ({ isOpen }: { isOpen: boolean }) => isOpen && <button type="button">Popup item</button>,
 }));
 
+vi.mock('../../../hooks/whiteboard/useWhiteboardControl', () => ({
+    useWhiteboardControl: () => ({ isAvailable: false }),
+}));
+
 vi.mock('./useMeetingActions', () => ({
     useMeetingActions: () => ({}),
 }));

@@ -17,6 +17,7 @@ import {
     toggleSideBarState,
     uiStateReducer,
 } from './uiStateSlice';
+import { closeWhiteboard } from './whiteboardSlice';
 
 const createStore = () => {
     const store = configureStore({
@@ -33,6 +34,28 @@ const getSideBarState = (store: Store) => selectSideBarState(store.getState());
 const getChatFocusedMessageId = (store: Store) => selectChatFocusedMessageId(store.getState());
 
 describe('uiStateSlice', () => {
+    describe('closeWhiteboard', () => {
+        it('should close the keyboard shortcuts side bar, which only applies to the whiteboard', () => {
+            const store = createStore();
+
+            store.dispatch(toggleSideBarState(MeetingSideBars.WhiteboardShortcuts));
+            expect(getSideBarState(store)[MeetingSideBars.WhiteboardShortcuts]).toBe(true);
+
+            store.dispatch(closeWhiteboard());
+
+            expect(getSideBarState(store)[MeetingSideBars.WhiteboardShortcuts]).toBe(false);
+        });
+
+        it('should leave other side bars open', () => {
+            const store = createStore();
+
+            store.dispatch(toggleSideBarState(MeetingSideBars.Chat));
+            store.dispatch(closeWhiteboard());
+
+            expect(getSideBarState(store)[MeetingSideBars.Chat]).toBe(true);
+        });
+    });
+
     describe('openChatAtMessage', () => {
         it('should open the chat side bar and mark the message to land on', () => {
             const store = createStore();

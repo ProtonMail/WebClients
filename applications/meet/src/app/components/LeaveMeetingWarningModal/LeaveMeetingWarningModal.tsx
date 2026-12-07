@@ -5,15 +5,28 @@ import warningImg from '@proton/styles/assets/img/meet/warning-icon.svg';
 
 import { ConfirmationModal } from '../ConfirmationModal/ConfirmationModal';
 
+export type WhiteboardDeletion = 'lastInMeeting' | 'lastWithWhiteboard';
+
 interface LeaveMeetingWarningModalProps {
     onClose: () => void;
     onConfirm: () => void;
     isHostOrAdmin: boolean;
+    whiteboardDeletion: WhiteboardDeletion | null;
 }
 
-export const LeaveMeetingWarningModal = ({ onClose, onConfirm, isHostOrAdmin }: LeaveMeetingWarningModalProps) => {
+const getWhiteboardDeletionMessage = (whiteboardDeletion: WhiteboardDeletion) =>
+    whiteboardDeletion === 'lastInMeeting'
+        ? c('Info').t`You’re the last one in the meeting. When you leave, the whiteboard will be deleted.`
+        : c('Info').t`You’re the last one with the whiteboard. When you leave, it will be deleted.`;
+
+export const LeaveMeetingWarningModal = ({
+    onClose,
+    onConfirm,
+    isHostOrAdmin,
+    whiteboardDeletion,
+}: LeaveMeetingWarningModalProps) => {
     // We only show a subtitle message if the local participant is host or admin
-    const message = isHostOrAdmin ? c('Info').t`You will leave the meeting. Others will continue.` : null;
+    const hostOrAdminMessage = isHostOrAdmin ? c('Info').t`You will leave the meeting. Others will continue.` : null;
 
     return (
         <ConfirmationModal
@@ -35,13 +48,17 @@ export const LeaveMeetingWarningModal = ({ onClose, onConfirm, isHostOrAdmin }: 
                     }
                 />
             }
-            title={c('Info').t`Are you sure you want to leave?`}
-            message={message}
+            title={
+                whiteboardDeletion
+                    ? c('Title').t`Leave and delete the whiteboard?`
+                    : c('Info').t`Are you sure you want to leave?`
+            }
+            message={whiteboardDeletion ? getWhiteboardDeletionMessage(whiteboardDeletion) : hostOrAdminMessage}
             primaryText={c('Action').t`Leave meeting`}
             primaryButtonClass="danger"
             onPrimaryAction={onConfirm}
             secondaryText={c('Action').t`Stay in meeting`}
-            secondaryButtonClass="secondary"
+            secondaryButtonClass={whiteboardDeletion ? 'tertiary' : 'secondary'}
             onSecondaryAction={onClose}
         />
     );

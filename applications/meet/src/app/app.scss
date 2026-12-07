@@ -225,6 +225,13 @@ $profile-colors:
 
 .notifications-container {
 	filter: none;
+
+	// The design system nests its `--shifted` rule in a placeholder, so Sass never emits it and `setOffset` moves nothing.
+	// The control bar's area is its 5rem row and the 1rem gap above it, up to the stage; toasts sit 1rem above that,
+	// in rem so it follows the root font size.
+	&--shifted {
+		inset-block-end: calc(5rem + 1rem + 1rem + env(safe-area-inset-bottom));
+	}
 }
 
 $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
