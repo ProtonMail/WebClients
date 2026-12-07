@@ -50,6 +50,7 @@ export const ApiUsagePanel = () => {
             canChargeAutoTopUp={canChargeAutoTopUp(paymentMethods)}
             showAutoTopUp={showAutoTopUp}
             canTopUp={canTopUp}
+            isChatBilled={entitlements.isLumoApiB2B}
         />
     );
 };

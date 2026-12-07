@@ -56,6 +56,8 @@ export const entitlementChecksForSelection = {
     isMultiUserWithLumoApi: (r) =>
         r.hasEntitlement(EntitlementName.MultiUser) && r.hasEntitlement(EntitlementName.LumoApi),
 
+    isLumoApiB2B: (r) => r.hasMatchingSubscription({ includes: [EntitlementName.Business, EntitlementName.LumoApi] }),
+
     hasLumoCredits: (r) => r.hasEntitlement(EntitlementName.LumoCredits),
 
     isLumoOnlyB2C: (r) =>

@@ -21,6 +21,7 @@ import {
     getSourceUsageDays,
     getUsageRows,
     getUsageSourceLabel,
+    shouldShowChatUsage,
     sumUsage,
 } from './apiUsage';
 
@@ -54,16 +55,22 @@ describe('getUsageRows', () => {
         ]);
     });
 
-    it('costs nothing for usage the plan does not bill', () => {
-        const { Date: _, ...chat } = row({ ClientType: 'frontend', CostMicros: 400_000 });
-        const { Date: __, ...unlisted } = row({ ClientType: 'scribe', CostMicros: null });
+    it('leaves out usage the plan does not bill', () => {
+        const [api, chat, unlisted] = [
+            row({ InputTokens: 4 }),
+            row({ ClientType: 'frontend', CostMicros: 400_000 }),
+            row({ ClientType: 'scribe', CostMicros: null }),
+        ].map(({ Date: _, ...entry }) => entry);
 
         const rows = getUsageRows(
-            [{ Date: '2026-11-02', Usage: [chat, unlisted] }],
-            [{ ClientType: 'frontend', Billed: false }]
+            [{ Date: '2026-11-02', Usage: [api, chat, unlisted] }],
+            [
+                { ClientType: 'api', Billed: true },
+                { ClientType: 'frontend', Billed: false },
+            ]
         );
 
-        expect(rows.map(({ CostMicros }) => CostMicros)).toEqual([0, 0]);
+        expect(rows).toEqual([{ ...api, Date: '2026-11-02' }]);
     });
 
     it('keeps the cost of billed chat usage', () => {
@@ -87,6 +94,20 @@ describe('filterRowsBySource', () => {
         ['chat', ['frontend', 'lumo_desktop', 'lumo_mail', 'scribe']],
     ] as const)('%s keeps %j', (source, clientTypes) => {
         expect(filterRowsBySource(rows, source).map(({ ClientType }) => ClientType)).toEqual(clientTypes);
+    });
+});
+
+describe('shouldShowChatUsage', () => {
+    it('shows chat when the plan bills it, even before any chat usage', () => {
+        expect(shouldShowChatUsage(true, [row({})])).toBe(true);
+    });
+
+    it('shows chat when there is billed chat usage', () => {
+        expect(shouldShowChatUsage(false, [row({ ClientType: 'frontend' })])).toBe(true);
+    });
+
+    it('hides chat when the plan does not bill it and there is no chat usage', () => {
+        expect(shouldShowChatUsage(false, [row({})])).toBe(false);
     });
 });
 
@@ -325,8 +346,8 @@ describe('getApiMemberUsage', () => {
             [
                 {
                     MemberID: 'member-alice',
-                    Totals: totals({ TokensIn: 10, TokensInCached: 5, TokensGenerated: 2 }),
-                    Usage: [entry({ InputTokens: 10, OutputTokens: 2, CostMicros: 1_500_000 })],
+                    Totals: totals({}),
+                    Usage: [entry({ InputTokens: 10, CachedInputTokens: 5, OutputTokens: 2, CostMicros: 1_500_000 })],
                 },
             ],
             members,
@@ -341,13 +362,13 @@ describe('getApiMemberUsage', () => {
             emails: [],
             totalTokens: 17,
             cost: 1.5,
-            models: [{ model: 'lumo-lite', uncachedInputTokens: 10, cachedInputTokens: 0, outputTokens: 2, cost: 1.5 }],
+            models: [{ model: 'lumo-lite', uncachedInputTokens: 10, cachedInputTokens: 5, outputTokens: 2, cost: 1.5 }],
         });
     });
 
     it('lists the members without usage after the others, at zero', () => {
         const usage = getApiMemberUsage(
-            [{ MemberID: 'member-bob', Totals: totals({ TokensIn: 3 }), Usage: [] }],
+            [{ MemberID: 'member-bob', Totals: totals({}), Usage: [entry({ InputTokens: 3 })] }],
             members,
             API_BILLED
         );
@@ -397,11 +418,11 @@ describe('getApiMemberUsage', () => {
         );
 
         expect(alice.models).toEqual([
-            { model: 'lumo-lite', uncachedInputTokens: 12, cachedInputTokens: 5, outputTokens: 0, cost: 0 },
+            { model: 'lumo-lite', uncachedInputTokens: 10, cachedInputTokens: 5, outputTokens: 0, cost: 0 },
         ]);
     });
 
-    it('counts chat tokens but not chat cost when only the API is billed', () => {
+    it('leaves out chat when only the API is billed', () => {
         const [alice] = getApiMemberUsage(
             [
                 {
@@ -418,9 +439,20 @@ describe('getApiMemberUsage', () => {
         );
 
         expect(alice.cost).toBe(1);
+        expect(alice.totalTokens).toBe(10);
         expect(alice.models).toEqual([
-            { model: 'lumo-max', uncachedInputTokens: 15, cachedInputTokens: 0, outputTokens: 0, cost: 1 },
+            { model: 'lumo-max', uncachedInputTokens: 10, cachedInputTokens: 0, outputTokens: 0, cost: 1 },
         ]);
+    });
+
+    it('leaves out former members who only used unbilled chat', () => {
+        const usage = getApiMemberUsage(
+            [{ MemberID: null, Totals: totals({}), Usage: [entry({ ClientType: 'frontend', InputTokens: 5 })] }],
+            [],
+            API_BILLED
+        );
+
+        expect(usage).toEqual([]);
     });
 
     it('lists each model the member used, an unpriced one without a cost', () => {
@@ -448,10 +480,10 @@ describe('getApiMemberUsage', () => {
     it('names former, unknown and nameless members', () => {
         const [bob, former, unknown, nameless] = getApiMemberUsage(
             [
-                { MemberID: 'member-bob', Totals: totals({}), Usage: [] },
-                { MemberID: null, Totals: totals({}), Usage: [] },
-                { MemberID: 'member-gone', Totals: totals({}), Usage: [] },
-                { MemberID: 'member-nameless', Totals: totals({}), Usage: [] },
+                { MemberID: 'member-bob', Totals: totals({}), Usage: [entry({})] },
+                { MemberID: null, Totals: totals({}), Usage: [entry({})] },
+                { MemberID: 'member-gone', Totals: totals({}), Usage: [entry({})] },
+                { MemberID: 'member-nameless', Totals: totals({}), Usage: [entry({})] },
             ],
             members,
             API_BILLED
@@ -497,7 +529,7 @@ describe('getApiMemberUsage', () => {
         );
 
         expect(member.cost).toBeNull();
-        expect(member.models.map(({ cost }) => cost)).toEqual([null, 0]);
+        expect(member.models.map(({ cost }) => cost)).toEqual([null]);
         expect(getCostLabel(member.cost)).toBe('Not priced yet');
         expect(getCostLabel(2.5)).toBe('2.5 credits');
     });
