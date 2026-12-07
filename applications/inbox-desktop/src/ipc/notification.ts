@@ -22,6 +22,14 @@ const notifications: Map<string, Notification> = new Map();
 
 const NOTIFICATION_ID_KEY = "notificationID";
 
+const HRESULT_PATTERN = /\(HRESULT: (-?\d+)\)/;
+const WPN_E_NOTIFICATION_DISABLED = "-2143420143";
+const WPN_E_NOTIFICATION_TYPE_DISABLED = "-2143420140";
+const WINDOWS_NOTIFICATIONS_DISABLED_HRESULTS = new Set([
+    WPN_E_NOTIFICATION_DISABLED,
+    WPN_E_NOTIFICATION_TYPE_DISABLED,
+]);
+
 const GDBUS_CALL_TIMEOUT_SECONDS = 3;
 const GDBUS_PROCESS_KILL_TIMEOUT_MS = 5000;
 const GDBUS_TIMEOUT_STDERR = /Timeout was reached|org\.freedesktop\.DBus\.Error\.NoReply/;
@@ -318,15 +326,27 @@ export const showNotification = async (payload: ElectronNotification) => {
     });
 
     notification.on("failed", (_, error) => {
-        notificationLogger.info("Notification failed", uuid);
+        notifications.delete(uuid);
+        const hresult = error.match(HRESULT_PATTERN)?.[1];
+
+        // Windows rejects every toast for users who turned off notifications for the app or system-wide.
+        // It is a user choice, not actionable, and fires once per incoming email, so it stays out of Sentry.
+        if (hresult && WINDOWS_NOTIFICATIONS_DISABLED_HRESULTS.has(hresult)) {
+            notificationLogger.info(
+                `Notification ${uuid} blocked by Windows notification settings (HRESULT: ${hresult}), not reporting`,
+            );
+            return;
+        }
+
+        notificationLogger.warn(`Notification ${uuid} failed: ${error}`);
         sentryReport.reportMessage("Notification failed", {
             level: "warning",
             error: new Error(error),
             tags: {
                 notificationUUID: uuid,
+                ...(hresult && { hresult }),
             },
         });
-        notifications.delete(uuid);
     });
 
     notification.on("close", () => {

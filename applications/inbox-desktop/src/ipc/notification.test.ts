@@ -276,3 +276,73 @@ describe("showNotification", () => {
         });
     });
 });
+
+describe("notification failed handler", () => {
+    const mockedInfo = notificationLogger.info as Mock;
+
+    const emitFailed = async (error: string) => {
+        await showNotification(baseMailPayload);
+        const onFailed = mockOn.mock.calls.find(([eventName]) => eventName === "failed")?.[1];
+        expect(onFailed).toBeTypeOf("function");
+        onFailed({}, error);
+    };
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        Object.assign(platform, { isWindows: true, isMac: false, isLinux: false, isSnap: false });
+    });
+
+    it.each([
+        [
+            "Notification failed - Settings prevent the notification from being delivered. (HRESULT: -2143420143)",
+            "-2143420143",
+        ],
+        [
+            "Notification failed - Settings prevent the notification type from being delivered. (HRESULT: -2143420140)",
+            "-2143420140",
+        ],
+        [
+            "WinAPI: Show failed, ERROR Notification failed - Settings prevent the notification from being delivered. (HRESULT: -2143420143)",
+            "-2143420143",
+        ],
+    ])("logs and skips Sentry when Windows settings block the toast: %s", async (error, hresult) => {
+        await emitFailed(error);
+
+        expect(mockedReportMessage).not.toHaveBeenCalled();
+        expect(mockedInfo).toHaveBeenCalledWith(
+            expect.stringMatching(
+                new RegExp(
+                    `^Notification .+ blocked by Windows notification settings \\(HRESULT: ${hresult}\\), not reporting$`,
+                ),
+            ),
+        );
+    });
+
+    it.each([
+        [
+            "Notification failed - Application capabilities prevent the notification from being delivered. (HRESULT: -2143420142)",
+            "-2143420142",
+        ],
+        [" (HRESULT: -2147024891)", "-2147024891"],
+    ])("reports other failures to Sentry with the hresult tag: %s", async (error, hresult) => {
+        await emitFailed(error);
+
+        expect(mockedReportMessage).toHaveBeenCalledWith("Notification failed", {
+            level: "warning",
+            error: new Error(error),
+            tags: { notificationUUID: expect.any(String), hresult },
+        });
+        expect(mockedWarn).toHaveBeenCalledWith(expect.stringContaining(error));
+    });
+
+    it("reports an error without HRESULT to Sentry without the hresult tag", async () => {
+        await emitFailed("Unknown failure");
+
+        expect(mockedReportMessage).toHaveBeenCalledWith("Notification failed", {
+            level: "warning",
+            error: new Error("Unknown failure"),
+            tags: { notificationUUID: expect.any(String) },
+        });
+        expect(mockedWarn).toHaveBeenCalledWith(expect.stringContaining("Unknown failure"));
+    });
+});
