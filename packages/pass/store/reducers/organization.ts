@@ -13,12 +13,17 @@ import {
     OrganizationShareMode,
     OrganizationVaultCreateMode,
 } from '../../types/api/pass';
-import type { OrganizationSettings } from '../../types/data/organization';
+import type { OrganizationBranding, OrganizationSettings } from '../../types/data/organization';
 import type { MaybeNull } from '../../types/utils';
 import { or } from '../../utils/fp/predicates';
 import { coreEvent } from '../actions/creators/api';
 import { matchSyncAction } from '../actions/creators/client';
-import { getOrganizationSettings, setOrganization, setOrganizationSettings } from '../actions/creators/organization';
+import {
+    getOrganizationBranding,
+    getOrganizationSettings,
+    setOrganization,
+    setOrganizationSettings,
+} from '../actions/creators/organization';
 import { getUserAccessSuccess } from '../actions/creators/user';
 
 export const INITIAL_ORGANIZATION_SETTINGS: OrganizationSettings = {
@@ -35,10 +40,13 @@ export const INITIAL_ORGANIZATION_SETTINGS: OrganizationSettings = {
     CanStorePasskey: OrganizationCanStorePasskeyMode.ALLOWED,
 };
 
+export const INITIAL_ORGANIZATION_BRANDING: OrganizationBranding = { logo: null, showName: false };
+
 export type OrganizationState = {
     canUpdate: boolean;
     organization: Organization;
     settings: OrganizationSettings;
+    branding: OrganizationBranding;
 };
 
 const organizationReducer: Reducer<MaybeNull<OrganizationState>> = (state = null, action) => {
@@ -55,6 +63,10 @@ const organizationReducer: Reducer<MaybeNull<OrganizationState>> = (state = null
          * if we actually have an organization state in the first place. */
         if (coreEvent.match(action) && action.payload.Organization) {
             return { ...state, organization: action.payload.Organization };
+        }
+
+        if (getOrganizationBranding.success.match(action)) {
+            return { ...state, branding: action.payload };
         }
 
         if (or(setOrganizationSettings.match, getOrganizationSettings.success.match)(action)) {

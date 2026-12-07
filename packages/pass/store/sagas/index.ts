@@ -78,6 +78,7 @@ import monitorAddressToggle from './monitor/monitor-address.toggle.saga';
 import monitorToggle from './monitor/monitor-toggle.saga';
 import sentinelToggle from './monitor/sentinel-toggle.saga';
 import notificationSagas from './notifications/notifications.sagas';
+import organizationBranding from './organization/organization.branding.saga';
 import organizationPauseList from './organization/organization.pause-list.saga';
 import organizationSettings from './organization/organization.settings.saga';
 import secureLinkSagas from './secure-links/secure-links.sagas';
@@ -137,6 +138,7 @@ const COMMON_SAGAS = [
     groupsGetAll,
     groupsGet,
     groupsMembers,
+    organizationBranding,
     organizationPauseList,
     organizationSettings,
     groupInviteAccept,

@@ -5,9 +5,9 @@ import {
     OrganizationItemShareMode,
     OrganizationPublicLinkMode,
 } from '../../types/api/pass';
-import type { OrganizationSettings } from '../../types/data/organization';
+import type { OrganizationBranding, OrganizationSettings } from '../../types/data/organization';
 import type { MaybeNull } from '../../types/utils';
-import { INITIAL_ORGANIZATION_SETTINGS } from '../reducers/organization';
+import { INITIAL_ORGANIZATION_BRANDING, INITIAL_ORGANIZATION_SETTINGS } from '../reducers/organization';
 import type { State } from '../types';
 import {
     selectOrgAliasCreationDisabled,
@@ -15,6 +15,7 @@ import {
     selectOrgPasskeyDisabled,
     selectOrgPublicLinkDisabled,
     selectOrgTOTPDisabled,
+    selectOrganizationLogo,
 } from './organization';
 
 const getState = (settings: MaybeNull<Partial<OrganizationSettings>>) =>
@@ -62,5 +63,30 @@ describe('organization policy selectors', () => {
         const state = getState({ CanStoreTotp: undefined, CanStorePasskey: undefined });
         expect(selectOrgTOTPDisabled(state)).toBe(false);
         expect(selectOrgPasskeyDisabled(state)).toBe(false);
+    });
+});
+
+const getBrandingState = (branding: MaybeNull<Partial<OrganizationBranding>>) =>
+    ({
+        organization: branding ? { branding: { ...INITIAL_ORGANIZATION_BRANDING, ...branding } } : null,
+    }) as unknown as State;
+
+describe('selectOrganizationLogo', () => {
+    const logo = 'data:image/png;base64,AAAA';
+
+    test('returns null without an organization', () => {
+        expect(selectOrganizationLogo(getBrandingState(null))).toBeNull();
+    });
+
+    test('returns null when the organization has no logo', () => {
+        expect(selectOrganizationLogo(getBrandingState({ logo: null, showName: true }))).toBeNull();
+    });
+
+    test('returns null when the admin opted out of showing the organization name', () => {
+        expect(selectOrganizationLogo(getBrandingState({ logo, showName: false }))).toBeNull();
+    });
+
+    test('returns the logo when both a logo and `showName` are set', () => {
+        expect(selectOrganizationLogo(getBrandingState({ logo, showName: true }))).toBe(logo);
     });
 });

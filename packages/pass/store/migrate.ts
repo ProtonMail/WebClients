@@ -12,7 +12,7 @@ import { objectFilter } from '../utils/object/filter';
 import { objectMap } from '../utils/object/map';
 import { unwrapOptimisticState } from './optimistic/utils/transformers';
 import type { FiltersState } from './reducers';
-import { INITIAL_ORGANIZATION_SETTINGS } from './reducers/organization';
+import { INITIAL_ORGANIZATION_BRANDING, INITIAL_ORGANIZATION_SETTINGS } from './reducers/organization';
 import { INITIAL_HIGHSECURITY_SETTINGS } from './reducers/user';
 import { selectAllLoginItems } from './selectors/items';
 import { selectPassPlan, selectUser } from './selectors/user';
@@ -67,6 +67,7 @@ export const migrate = (state: State, snapshot: SerializedCryptoContext<PassCryp
                       organization,
                       canUpdate: user ? isB2BAdmin(user, plan) : false,
                       settings: INITIAL_ORGANIZATION_SETTINGS,
+                      branding: INITIAL_ORGANIZATION_BRANDING,
                   }
                 : null;
         }
@@ -112,6 +113,12 @@ export const migrate = (state: State, snapshot: SerializedCryptoContext<PassCryp
         const filters = state.popup as FiltersState;
         delete state.popup;
         state.filters = filters;
+    }
+
+    /** Organization branding migration: cached states predating the organization
+     * logo have no `branding` entry. It is re-hydrated on the next sync. */
+    if (state.organization && !state.organization.branding) {
+        state.organization.branding = INITIAL_ORGANIZATION_BRANDING;
     }
 
     /** v1.26.0 migration */
