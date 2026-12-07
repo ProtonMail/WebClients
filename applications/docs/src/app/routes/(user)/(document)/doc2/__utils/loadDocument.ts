@@ -29,6 +29,7 @@ import { type LockCall, isLocked, isRevealPoint } from './loadingScreen'
 import { LOADER_DOCUMENT_TYPE } from './loaderDocumentType'
 import { getPublicDocumentRole } from './publicLink'
 import type { useRealtimeClient } from './useRealtimeClient'
+import { countUnreadableUpdate } from './useSessionTelemetry'
 
 /** How long the frame step waits for the editor frame to say it's ready, whatever the frame does */
 export const EDITOR_FRAME_READY_TIMEOUT_MS = 30_000
@@ -495,6 +496,9 @@ class LoaderRun {
     const unreadableBaseStateUuids: string[] = []
     this.listen(
       pending.on('updateUnreadable', ({ uuid, origin }) => {
+        if (!this.session) {
+          countUnreadableUpdate(origin, this.deps.publicLink ? 'public' : 'private')
+        }
         if (origin === 'baseState') {
           logger.error('Base state DU could not be read', { uuid, origin })
           unreadableBaseStateUuids.push(uuid)
