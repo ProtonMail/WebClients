@@ -34,6 +34,13 @@ import type { HttpsProtonMeDocsReadonlyModeDocumentsTotalV1SchemaJson } from './
 import type { HttpsProtonMeDocsRealtimeDisconnectErrorTotalV2SchemaJson } from './types/docs_realtime_disconnect_error_total_v2.schema';
 import type { HttpsProtonMeDocsRealtimeEditLatencyHistogramV1SchemaJson } from './types/docs_realtime_edit_latency_histogram_v1.schema';
 import type { HttpsProtonMeDocsRealtimeEditTimeToAckHistogramV1SchemaJson } from './types/docs_realtime_edit_time_to_ack_histogram_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson } from './types/docs_realtime_sdk_connection_losses_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkDeliveryTotalV1SchemaJson } from './types/docs_realtime_sdk_delivery_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkEditingBlockedTotalV1SchemaJson } from './types/docs_realtime_sdk_editing_blocked_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkLoadsTotalV1SchemaJson } from './types/docs_realtime_sdk_loads_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkRefusalsTotalV1SchemaJson } from './types/docs_realtime_sdk_refusals_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkSessionStopsTotalV1SchemaJson } from './types/docs_realtime_sdk_session_stops_total_v1.schema';
+import type { HttpsProtonMeDocsRealtimeSdkUnreadableUpdatesTotalV1SchemaJson } from './types/docs_realtime_sdk_unreadable_updates_total_v1.schema';
 import type { HttpsProtonMeDocsSheetsYjsDriftDetectedTotalV2SchemaJson } from './types/docs_sheets_yjs_drift_detected_total_v2.schema';
 import type { HttpsProtonMeDocsSquashesLatencyHistogramV1SchemaJson } from './types/docs_squashes_latency_histogram_v1.schema';
 import type { HttpsProtonMeDocsSquashesTotalV1SchemaJson } from './types/docs_squashes_total_v1.schema';
@@ -265,6 +272,20 @@ class Metrics extends MetricsBase {
     public docs_realtime_edit_latency_histogram: Histogram<HttpsProtonMeDocsRealtimeEditLatencyHistogramV1SchemaJson>;
 
     public docs_realtime_edit_time_to_ack_histogram: Histogram<HttpsProtonMeDocsRealtimeEditTimeToAckHistogramV1SchemaJson>;
+
+    public docs_realtime_sdk_connection_losses_total: Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_delivery_total: Counter<HttpsProtonMeDocsRealtimeSdkDeliveryTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_editing_blocked_total: Counter<HttpsProtonMeDocsRealtimeSdkEditingBlockedTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_loads_total: Counter<HttpsProtonMeDocsRealtimeSdkLoadsTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_refusals_total: Counter<HttpsProtonMeDocsRealtimeSdkRefusalsTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_session_stops_total: Counter<HttpsProtonMeDocsRealtimeSdkSessionStopsTotalV1SchemaJson>;
+
+    public docs_realtime_sdk_unreadable_updates_total: Counter<HttpsProtonMeDocsRealtimeSdkUnreadableUpdatesTotalV1SchemaJson>;
 
     public docs_sheets_yjs_drift_detected_total: Counter<HttpsProtonMeDocsSheetsYjsDriftDetectedTotalV2SchemaJson>;
 
@@ -762,6 +783,45 @@ class Metrics extends MetricsBase {
         this.docs_realtime_edit_time_to_ack_histogram =
             new Histogram<HttpsProtonMeDocsRealtimeEditTimeToAckHistogramV1SchemaJson>(
                 { name: 'docs_realtime_edit_time_to_ack_histogram', version: 1 },
+                this.requestService
+            );
+
+        this.docs_realtime_sdk_connection_losses_total =
+            new Counter<HttpsProtonMeDocsRealtimeSdkConnectionLossesTotalV1SchemaJson>(
+                { name: 'docs_realtime_sdk_connection_losses_total', version: 1 },
+                this.requestService
+            );
+
+        this.docs_realtime_sdk_delivery_total = new Counter<HttpsProtonMeDocsRealtimeSdkDeliveryTotalV1SchemaJson>(
+            { name: 'docs_realtime_sdk_delivery_total', version: 1 },
+            this.requestService
+        );
+
+        this.docs_realtime_sdk_editing_blocked_total =
+            new Counter<HttpsProtonMeDocsRealtimeSdkEditingBlockedTotalV1SchemaJson>(
+                { name: 'docs_realtime_sdk_editing_blocked_total', version: 1 },
+                this.requestService
+            );
+
+        this.docs_realtime_sdk_loads_total = new Counter<HttpsProtonMeDocsRealtimeSdkLoadsTotalV1SchemaJson>(
+            { name: 'docs_realtime_sdk_loads_total', version: 1 },
+            this.requestService
+        );
+
+        this.docs_realtime_sdk_refusals_total = new Counter<HttpsProtonMeDocsRealtimeSdkRefusalsTotalV1SchemaJson>(
+            { name: 'docs_realtime_sdk_refusals_total', version: 1 },
+            this.requestService
+        );
+
+        this.docs_realtime_sdk_session_stops_total =
+            new Counter<HttpsProtonMeDocsRealtimeSdkSessionStopsTotalV1SchemaJson>(
+                { name: 'docs_realtime_sdk_session_stops_total', version: 1 },
+                this.requestService
+            );
+
+        this.docs_realtime_sdk_unreadable_updates_total =
+            new Counter<HttpsProtonMeDocsRealtimeSdkUnreadableUpdatesTotalV1SchemaJson>(
+                { name: 'docs_realtime_sdk_unreadable_updates_total', version: 1 },
                 this.requestService
             );
 

@@ -1,11 +1,13 @@
 import { act, renderHook } from '@testing-library/react'
 
+import metrics from '@proton/metrics/metricsInstance'
 import { captureInitiativeMessage } from '@proton/shared/lib/helpers/sentry'
 import type { RecoveryCondition } from '@proton-docs/realtime-sdk'
 
 import { createFakeSession } from './createFakeSession'
+import type { LoaderStatus } from './loadDocument'
 import { wasRetriedByDoc2 } from './useAutoRetry'
-import { type SessionVisibility, useSessionTelemetry } from './useSessionTelemetry'
+import { type SessionVisibility, countLoadResult, snakeCase, useSessionTelemetry } from './useSessionTelemetry'
 
 vi.mock('./useAutoRetry', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -17,7 +19,34 @@ vi.mock('@proton/shared/lib/helpers/sentry', async (importOriginal) => ({
   captureInitiativeMessage: vi.fn(),
 }))
 
+vi.mock('@proton/metrics/metricsInstance', () => ({
+  default: {
+    processAllRequests: vi.fn(async () => {}),
+    docs_realtime_sdk_loads_total: { increment: vi.fn() },
+    docs_realtime_sdk_connection_losses_total: { increment: vi.fn() },
+    docs_realtime_sdk_session_stops_total: { increment: vi.fn() },
+    docs_realtime_sdk_delivery_total: { increment: vi.fn() },
+    docs_realtime_sdk_editing_blocked_total: { increment: vi.fn() },
+    docs_realtime_sdk_refusals_total: { increment: vi.fn() },
+    docs_realtime_sdk_unreadable_updates_total: { increment: vi.fn() },
+  },
+}))
+
 const capture = vi.mocked(captureInitiativeMessage)
+
+/** Every count sent, as `[metric, labels]`, in the order sent */
+function counted() {
+  return Object.entries(metrics)
+    .flatMap(([name, metric]) => {
+      if (!('increment' in metric)) {
+        return []
+      }
+      const { calls, invocationCallOrder } = vi.mocked(metric.increment as (labels: object) => void).mock
+      return calls.map(([labels], index) => ({ order: invocationCallOrder[index], count: [name, labels] }))
+    })
+    .sort((a, b) => a.order - b.order)
+    .map(({ count }) => count)
+}
 
 function renderTelemetry(visibility: SessionVisibility = 'private') {
   const fake = createFakeSession({ status: { name: 'connected' } })
@@ -41,7 +70,6 @@ describe('useSessionTelemetry', () => {
       level: 'warning',
       tags: {
         feature: 'Doc2Session',
-        route: 'doc2',
         condition: 'transient',
         retryable: 'true',
         autoRetry: 'true',
@@ -112,7 +140,7 @@ describe('useSessionTelemetry', () => {
     expect(capture).toHaveBeenCalledTimes(2)
     expect(capture).toHaveBeenLastCalledWith('realtime-sdk-switch', 'Document session recovered', {
       level: 'info',
-      tags: { feature: 'Doc2Session', route: 'doc2', condition: 'transient', visibility: 'public', retriedBy: 'other' },
+      tags: { feature: 'Doc2Session', condition: 'transient', visibility: 'public', retriedBy: 'other' },
       fingerprint: ['doc2-session-recovered', 'transient'],
     })
   })
@@ -177,4 +205,184 @@ describe('useSessionTelemetry', () => {
 
     expect(capture).not.toHaveBeenCalled()
   })
+
+  describe('metrics', () => {
+    test('each change is counted once, in snake_case, and a snapshot that keeps its value counts nothing', () => {
+      const { fake } = renderTelemetry('public')
+
+      act(() =>
+        fake.setSnapshot({
+          status: { name: 'reconnecting', condition: 'staleBaseCommit', nextAttemptAt: 0, budgetExpiresAt: 0 },
+        }),
+      )
+      act(() =>
+        fake.setSnapshot({
+          status: { name: 'reconnecting', condition: 'transient', nextAttemptAt: 1, budgetExpiresAt: 0 },
+        }),
+      )
+      act(() => fake.setSnapshot({ delivery: 'degraded' }))
+      act(() => fake.setSnapshot({ delivery: 'degraded', participants: [] }))
+      act(() => fake.setSnapshot({ status: { name: 'stopped', condition: 'transient', retryable: true } }))
+      act(() => fake.setSnapshot({ delivery: 'failed' }))
+
+      expect(counted()).toEqual([
+        ['docs_realtime_sdk_connection_losses_total', { condition: 'stale_base_commit', visibility: 'public' }],
+        ['docs_realtime_sdk_delivery_total', { state: 'degraded', visibility: 'public' }],
+        ['docs_realtime_sdk_session_stops_total', { condition: 'transient', retryable: 'true', visibility: 'public' }],
+        ['docs_realtime_sdk_delivery_total', { state: 'failed', visibility: 'public' }],
+      ])
+    })
+
+    test('a connection lost again after it came back counts again', () => {
+      const { fake } = renderTelemetry()
+      const reconnecting = {
+        name: 'reconnecting',
+        condition: 'transient',
+        nextAttemptAt: 0,
+        budgetExpiresAt: 0,
+      } as const
+
+      act(() => fake.setSnapshot({ status: reconnecting }))
+      act(() => fake.setSnapshot({ status: { name: 'connected' } }))
+      act(() => fake.setSnapshot({ status: { ...reconnecting } }))
+
+      expect(vi.mocked(metrics.docs_realtime_sdk_connection_losses_total.increment)).toHaveBeenCalledTimes(2)
+    })
+
+    test('editing blocked counts size_locked and incomplete_base_state only, each time it starts', () => {
+      const { fake } = renderTelemetry()
+
+      act(() => fake.setSnapshot({ editing: { allowed: false, reason: 'stopped' } }))
+      act(() => fake.setSnapshot({ editing: { allowed: false, reason: 'incompleteBaseState' } }))
+      act(() => fake.setSnapshot({ editing: { allowed: false, reason: 'incompleteBaseState' } }))
+      act(() => fake.setSnapshot({ editing: { allowed: false, reason: 'sizeLocked' } }))
+      act(() => fake.setSnapshot({ editing: { allowed: false, reason: 'noBaseState' } }))
+
+      expect(counted()).toEqual([
+        ['docs_realtime_sdk_editing_blocked_total', { reason: 'incomplete_base_state', visibility: 'private' }],
+        ['docs_realtime_sdk_editing_blocked_total', { reason: 'size_locked', visibility: 'private' }],
+      ])
+    })
+
+    test('each refusal and unreadable update is counted', () => {
+      const { fake } = renderTelemetry()
+
+      act(() => fake.emit('refusal', { reason: 'documentSizeLimitReached', attemptedBytes: 2, limitBytes: 1 }))
+      act(() => fake.emit('refusal', { reason: 'updateTooLarge', attemptedBytes: 2, limitBytes: 1 }))
+      act(() => fake.emit('updateUnreadable', { uuid: 'UUID', origin: 'baseState' }))
+      act(() => fake.emit('updateUnreadable', { uuid: 'UUID', origin: 'live' }))
+
+      expect(counted()).toEqual([
+        ['docs_realtime_sdk_refusals_total', { reason: 'document_size_limit_reached', visibility: 'private' }],
+        ['docs_realtime_sdk_refusals_total', { reason: 'update_too_large', visibility: 'private' }],
+        ['docs_realtime_sdk_unreadable_updates_total', { origin: 'base_state', visibility: 'private' }],
+        ['docs_realtime_sdk_unreadable_updates_total', { origin: 'live', visibility: 'private' }],
+      ])
+    })
+
+    test("a session's state when the hook mounts is counted, and not again when it mounts again", () => {
+      const fake = createFakeSession({
+        status: { name: 'stopped', condition: 'idleEvicted', retryable: true },
+        delivery: 'degraded',
+      })
+
+      renderHook(() => useSessionTelemetry(fake.session, 'private')).unmount()
+      renderHook(() => useSessionTelemetry(fake.session, 'private'))
+
+      expect(counted()).toEqual([
+        [
+          'docs_realtime_sdk_session_stops_total',
+          { condition: 'idle_evicted', retryable: 'true', visibility: 'private' },
+        ],
+        ['docs_realtime_sdk_delivery_total', { state: 'degraded', visibility: 'private' }],
+      ])
+    })
+
+    test("a stop on internalError isn't counted, as the metrics' schema doesn't list it yet", () => {
+      const { fake } = renderTelemetry()
+
+      act(() => fake.setSnapshot({ status: { name: 'stopped', condition: 'internalError', retryable: false } }))
+
+      expect(counted()).toEqual([])
+    })
+
+    test('nothing is counted after unmount', () => {
+      const { fake, unmount } = renderTelemetry()
+      unmount()
+
+      act(() => fake.setSnapshot({ delivery: 'degraded' }))
+      act(() => fake.emit('refusal', { reason: 'incompleteBaseState' }))
+
+      expect(counted()).toEqual([])
+    })
+
+    test('the page sends the counts it holds when it is hidden, as before a reload', () => {
+      const { unmount } = renderTelemetry()
+
+      window.dispatchEvent(new Event('pagehide'))
+      unmount()
+      window.dispatchEvent(new Event('pagehide'))
+
+      expect(vi.mocked(metrics.processAllRequests)).toHaveBeenCalledTimes(1)
+    })
+
+    test('and when it goes to the background, where a mobile browser may close it without a pagehide', () => {
+      renderTelemetry()
+      const visibility = vi.spyOn(document, 'visibilityState', 'get')
+
+      visibility.mockReturnValue('visible')
+      document.dispatchEvent(new Event('visibilitychange'))
+      visibility.mockReturnValue('hidden')
+      document.dispatchEvent(new Event('visibilitychange'))
+
+      expect(vi.mocked(metrics.processAllRequests)).toHaveBeenCalledTimes(1)
+      visibility.mockRestore()
+    })
+  })
+})
+
+describe('countLoadResult', () => {
+  afterEach(() => {
+    vi.clearAllMocks()
+  })
+
+  const node = {} as never
+  test.each<[string, LoaderStatus[], string | undefined]>([
+    [
+      'revealed',
+      [
+        { name: 'loading', step: 'node' },
+        { name: 'revealed', node, role: node, session: node, editorInvoker: node, editRefused: false },
+      ],
+      'revealed',
+    ],
+    [
+      'stopped before the Reveal Point, then revealed after a retry',
+      [
+        { name: 'stopped', step: 'settle', condition: 'transient', retryable: true },
+        { name: 'revealed', node, role: node, session: node, editorInvoker: node, editRefused: false },
+      ],
+      'stopped',
+    ],
+    ['failed', [{ name: 'failed', reason: 'editorFailed' }], 'editor_failed'],
+    ["failed in the app's own code", [{ name: 'failed', reason: 'clientFailed' }], 'client_failed'],
+    ['sent to /sheet', [{ name: 'failed', reason: 'spreadsheet' }], undefined],
+    ['trashed', [{ name: 'trashed', node, role: node }], undefined],
+    ['redirected', [{ name: 'redirecting' }], undefined],
+  ])('a run %s counts that result, and no later one', (_, statuses, result) => {
+    const count = countLoadResult('public')
+
+    statuses.forEach(count)
+    // Counted only by a run that had no result yet
+    count({ name: 'failed', reason: 'notFound' })
+
+    expect(counted()).toEqual([
+      ['docs_realtime_sdk_loads_total', { result: result ?? 'not_found', visibility: 'public' }],
+    ])
+  })
+})
+
+test('snakeCase gives the registry its casing', () => {
+  expect(snakeCase('staleBaseCommit')).toBe('stale_base_commit')
+  expect(snakeCase('transient')).toBe('transient')
 })

@@ -1,11 +1,17 @@
-import { renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 
-import { type LoaderDeps, loadDocument } from './loadDocument'
+import metrics from '@proton/metrics/metricsInstance'
+
+import { type LoaderDeps, type LoaderIO, loadDocument } from './loadDocument'
 import { createFrameLoads, useDocumentLoader } from './useDocumentLoader'
 
 vi.mock('./loadDocument', async () => ({
   ...(await vi.importActual('./loadDocument')),
   loadDocument: vi.fn(async () => {}),
+}))
+
+vi.mock('@proton/metrics/metricsInstance', () => ({
+  default: { docs_realtime_sdk_loads_total: { increment: vi.fn() } },
 }))
 
 describe('useDocumentLoader', () => {
@@ -32,6 +38,22 @@ describe('useDocumentLoader', () => {
     rerender()
 
     expect(inviteJustAccepted).toHaveBeenCalledTimes(1)
+  })
+
+  test("counts the run's result once, as it publishes it, with the page's visibility", () => {
+    let io: LoaderIO | undefined
+    vi.mocked(loadDocument).mockImplementationOnce(async (_deps, runIO) => {
+      io = runIO
+    })
+    const { result } = renderHook(() => useDocumentLoader({ publicLink: {} } as unknown as LoaderDeps))
+
+    act(() => io?.dispatch({ name: 'failed', reason: 'unreachable' }))
+    act(() => io?.dispatch({ name: 'failed', reason: 'notFound' }))
+
+    expect(result.current.status).toEqual({ name: 'failed', reason: 'notFound' })
+    expect(vi.mocked(metrics.docs_realtime_sdk_loads_total.increment).mock.calls).toEqual([
+      [{ result: 'unreachable', visibility: 'public' }],
+    ])
   })
 
   test("hands the run the frame's load events, as they come", () => {

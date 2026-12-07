@@ -24,6 +24,9 @@ import {
 import { DocsLoadMark } from './loadMarks'
 import { docsLoadMarks, withNodePerformance } from './loadMarksTesting'
 import { createFrameLoads } from './useDocumentLoader'
+import { countUnreadableUpdate } from './useSessionTelemetry'
+
+vi.mock('./useSessionTelemetry', () => ({ countUnreadableUpdate: vi.fn() }))
 
 vi.mock('@proton/shared/lib/env', async () => ({
   ...(await vi.importActual('@proton/shared/lib/env')),
@@ -1163,6 +1166,8 @@ describe('loadDocument', () => {
       expect(load.latest()).toEqual({ name: 'failed', reason: 'unreadableUpdate', session: undefined })
       expect(load.fake.mocks.disconnect).toHaveBeenCalledTimes(1)
       expect(load.fake.listenerCount()).toBe(0)
+      // The page's session telemetry gets the session only after bootstrap, so the Loader counts these
+      expect(vi.mocked(countUnreadableUpdate).mock.calls).toEqual([['baseState', 'private']])
     })
 
     test('a live update that cannot be read is only logged', async () => {
@@ -1172,6 +1177,7 @@ describe('loadDocument', () => {
 
       expect(load.logger.warn).toHaveBeenCalledWith('Live DU could not be read', { uuid: 'update-2', origin: 'live' })
       expect(load.latest().name).toBe('revealed')
+      expect(countUnreadableUpdate).not.toHaveBeenCalled()
     })
 
     test.each(['initializeEditor', 'showEditor'] as const)(

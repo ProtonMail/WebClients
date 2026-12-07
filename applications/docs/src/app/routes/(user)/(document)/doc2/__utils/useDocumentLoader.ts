@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useState } from 'react'
 
 import { type FrameLoads, type LockHold, type LoaderDeps, type LoaderStatus, loadDocument } from './loadDocument'
 import { DocsLoadMark, markDocsLoad } from './loadMarks'
+import { countLoadResult } from './useSessionTelemetry'
 
 const nextStatus = (_previous: LoaderStatus, next: LoaderStatus) => next
 
@@ -52,7 +53,8 @@ export function createFrameLoads(): FrameLoads & { loaded: () => void } {
  * Runs `loadDocument` once per mount, aborted on unmount, and holds its status. `deps` must keep their identity, as
  * a new one opens the document again. `onFrameReady` hands the editor frame to the run, whenever it arrives;
  * `onFrameLoad` tells it of each of the frame's `load` events. `holdCollapseLock` locks the editor for Delete older
- * revisions, whatever the session says, until released.
+ * revisions, whatever the session says, until released. Each run's result is counted once, as the run
+ * publishes it; an aborted run publishes nothing.
  */
 export function useDocumentLoader(deps: LoaderDeps): {
   status: LoaderStatus
@@ -67,7 +69,17 @@ export function useDocumentLoader(deps: LoaderDeps): {
 
   useEffect(() => {
     const controller = new AbortController()
-    void loadDocument(deps, { frame: frame.promise, frameLoads, dispatch, signal: controller.signal, collapseLock })
+    const countLoad = countLoadResult(deps.publicLink ? 'public' : 'private')
+    void loadDocument(deps, {
+      frame: frame.promise,
+      frameLoads,
+      dispatch: (status) => {
+        countLoad(status)
+        dispatch(status)
+      },
+      signal: controller.signal,
+      collapseLock,
+    })
     return () => controller.abort()
   }, [deps, frame, frameLoads, collapseLock])
 
