@@ -73,7 +73,6 @@
 
 	&.is-drawer-app,
 	.drawer-app-view,
-	&:has(.eventpopover),
 	&:has(#webpack-dev-server-client-overlay) {
 		.header,
 		.sidebar-header,
@@ -86,7 +85,8 @@
 	}
 
 	dialog,
-	[role='dialog'] {
+	[role='dialog'],
+	.eventpopover {
 		-webkit-app-region: no-drag;
 		user-select: initial;
 	}
