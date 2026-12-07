@@ -664,6 +664,12 @@
       ],
       "Yes, it was me": [
         "Ja, das war ich"
+      ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ]
     },
     "Addon": {
@@ -2829,6 +2835,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nicht entschlüsselbarer Name"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Bei diesem Dokument ist ein Problem aufgetreten, und deine letzten Änderungen wurden möglicherweise nicht gespeichert. Bitte aktualisiere die Seite, um sie weiterhin bearbeiten zu können."
       ]
     },
     "Error message": {
@@ -3037,6 +3046,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
       ]
     },
     "Info": {
@@ -3999,6 +4011,31 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du kannst weiterhin deine eigenen Kontodaten ansehen, aber alle Benutzerkonten werden aus deiner Organisation entfernt."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
+      "Unknown app": [
+        "Unbekannte App"
       ]
     },
     "Label": {
@@ -7614,6 +7651,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Deine Testversion endet am ${ textDate }. Dir werden keine Kosten berechnet, wenn du vor dem ${ textDate } kündigst. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Dunkel"
+      ],
+      "Light": [
+        "Hell"
+      ],
+      "Sync with system": [
+        "Vom System übernehmen"
+      ],
+      "System": [
+        "System"
       ]
     }
   }

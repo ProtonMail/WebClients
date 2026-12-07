@@ -575,7 +575,7 @@
         "Tentar outro método"
       ],
       "Try Workspace": [
-        "Experimentar o Workspace"
+        "Teste Workspace"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ative o ${ DARK_WEB_MONITORING_NAME }"
@@ -645,10 +645,22 @@
         "Página web (.html)"
       ],
       "Word count": [
-        "Contador de palavra"
+        "Contador de palavras"
       ],
       "Yes, it was me": [
         "Sim, fui eu"
+      ],
+      "Export this version (as odt)": [
+        "Exportar esta versão (como odt)"
+      ],
+      "Go to ${ DOCS_SHORT_APP_NAME } home": [
+        "Ir para o início do ${ DOCS_SHORT_APP_NAME }"
+      ],
+      "OpenDocument Text (.odt)": [
+        "Texto OpenDocument (.odt)"
+      ],
+      "Toggle subfolders of ${ itemName }": [
+        "Alternar subpastas de ${ itemName }"
       ]
     },
     "Addon": {
@@ -740,6 +752,13 @@
       ],
       "Writing assistant seats": [
         "Licenças de assistente de escrita"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licença do assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Apps dropdown": {
@@ -779,6 +798,9 @@
       ],
       "You cannot add custom domains during the trial period.": [
         "Não pode adicionar domínios personalizados durante o período de testes."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "Pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de testes."
       ]
     },
     "b2b_trials_Action": {
@@ -1045,7 +1067,7 @@
         "Até ${ numberOfUsers } utilizadores"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } de armazenamento para os seus e-mails"
+        "${ planMaxSpace } de armazenamento para as mensagens"
       ],
       "Advanced account protection": [
         "Proteção avançada de conta"
@@ -1084,7 +1106,7 @@
         "Experimente o ${ upsellPlanName } e mantenha o acesso a todas as funcionalidades premium de e-mail e calendário."
       ],
       "Ultra fast and private VPN": [
-        "VPN privada ultrarrápida"
+        "VPN privada e ultrarrápida"
       ]
     },
     "Checkout row": {
@@ -2127,7 +2149,7 @@
         "Defina um método de recuperação para evitar a perda de acesso à sua conta."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Configure contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
+        "Configure as contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplifique a sincronização e o agendamento com calendários partilhados."
@@ -2139,7 +2161,7 @@
         "Para começar, dê um nome à sua organização."
       ],
       "Upgrade to ${ planName } to keep sharing files with edit access": [
-        "Melhore o seu plano para o ${ planName } para continuar a partilhar ficheiros com acesso de edição."
+        "Atualize para ${ planName } para continuar a partilhar os ficheiros com acesso de edição."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
         "Use este guia para que a sua organização beneficie rapidamente da encriptação e do ecossistema de privacidade líderes do setor da ${ BRAND_NAME } ."
@@ -2238,7 +2260,7 @@
         "Histórico de versão estendido"
       ],
       "Priority support": [
-        "Apoio ao cliente prioritário"
+        "Apoio prioritário"
       ]
     },
     "Duo offer": {
@@ -2726,6 +2748,21 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome não desencriptável"
+      ],
+      "Cannot move item without a valid name, please rename the item first": [
+        "Não pode mover um item sem um nome válido, por favor, renomeie primeiro o item"
+      ],
+      "Failed to trash document": [
+        "Falha ao mover o documento para o lixo"
+      ],
+      "Some documents could not be loaded": [
+        "Não foi possível carregar alguns documentos"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Este documento encontrou um problema e as suas alterações mais recentes podem não ter sido guardadas. Por favor, atualize a página para continuar a editar."
+      ],
+      "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
+        "A sua última alteração é muito grande para guardar, por isso, a edição está desativada. Copie qualquer trabalho que precise, depois recarregue."
       ]
     },
     "Error message": {
@@ -3131,7 +3168,7 @@
         "A desencriptar o seu documento"
       ],
       "Display word count": [
-        "Mostrar a contagem de palavras"
+        "Exibir contagem de palavras"
       ],
       "Do you remember your password?": [
         "Lembra-se da sua palavra-passe?"
@@ -3805,6 +3842,124 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Ainda poderá ver os seus dados da conta, mas todas as contas de utilizador serão removidas da sua organização."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nova autenticação na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novas autenticações na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Está disponível uma nova versão de ${ DOCS_APP_NAME }."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Está disponível uma nova versão do ${ DOCS_APP_NAME }. Recarregue a página para abrir o documento."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de autenticação na sua 'Conta ${ BRAND_NAME }' foi efetuada utilizando a sua palavra-passe. Confirme que foi você para continuar."
+      ],
+      "Accepting invitation…": [
+        "A aceitar o convite…"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua questão, um assistente de IA pode pedir-lhe mais informação ou apresentar-lhe uma solução antes de o transferir para um assessor humano. ${ learnMoreLink }"
+      ],
+      "Can't connect": [
+        "Não é possível ligar"
+      ],
+      "Checking invitations…": [
+        "A verificar os convites…"
+      ],
+      "Converting document...": [
+        "A converter o documento..."
+      ],
+      "Converting document…": [
+        "A converter o documento…"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Copiar “${ version }” para a área de transferência"
+      ],
+      "Create the copy you asked for.": [
+        "Crie a cópia que pediu."
+      ],
+      "Creating new document...": [
+        "A criar novo documento..."
+      ],
+      "Creating new document…": [
+        "A criar um documento…"
+      ],
+      "Decrypting document…": [
+        "A desencriptar o documento…"
+      ],
+      "Encrypted": [
+        "Encriptado"
+      ],
+      "Error converting document: ${ errorMessage }": [
+        "Erro ao converter o documento: ${ errorMessage }"
+      ],
+      "Error loading document: ${ errorDetail }": [
+        "Erro ao carregar o documento: ${ errorDetail }"
+      ],
+      "Error syncing": [
+        "Erro ao sincronizar"
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Cada versão mais antiga deste documento será removida, e não pode ser restaurada."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "As edições anteriores de todos serão guardadas como suas."
+      ],
+      "Making a copy...": [
+        "A criar uma cópia..."
+      ],
+      "Opening document…": [
+        "A abrir o documento…"
+      ],
+      "Opening…": [
+        "A abrir…"
+      ],
+      "Preparing editor…": [
+        "A preparar o editor…"
+      ],
+      "Reconnecting…": [
+        "A religar…"
+      ],
+      "Redirecting…": [
+        "A redirecionar…"
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "A remoção de revisões mais antigas não tornaria este documento suficientemente pequeno para ser editado. Transfira uma cópia para guardar o seu trabalho."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "A remoção de revisões mais antigas não tornaria este documento suficientemente pequeno para ser editado. Transfira uma cópia para guardar o seu trabalho."
+      ],
+      "Saving…": [
+        "A guardar…"
+      ],
+      "Some of the document's content could not be read.": [
+        "Não foi possível ler algum do conteúdo do documento."
+      ],
+      "Syncing latest changes…": [
+        "A sincronizar as últimas alterações…"
+      ],
+      "The document could not be created.": [
+        "Não foi possível criar o documento."
+      ],
+      "The document could not be loaded.": [
+        "Não foi possível carregar o documento."
+      ],
+      "The editor could not be loaded.": [
+        "Não foi possível carregar o editor."
+      ],
+      "The file could not be loaded.": [
+        "Não foi possível carregar o ficheiro."
+      ],
+      "This document has no older revisions to remove.": [
+        "Este documento tem versões antigas para remover."
+      ],
+      "This link is not supported on this page.": [
+        "Esta hiperligação não é suportada nesta página."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "As licenças do assistente de escrita já não são vendidas."
       ]
     },
     "Label": {
@@ -4043,7 +4198,7 @@
         "Palavra-passe vulnerável"
       ],
       "Weak": [
-        "Fraco"
+        "Fraca"
       ],
       "Weak password": [
         "Palavra-passe fraca"
@@ -4068,6 +4223,33 @@
       ],
       "Your password (trusted contact)": [
         "A sua palavra-passe (contacto de confiança)"
+      ],
+      "Created by ${ displayName }": [
+        "Criado por ${ displayName }"
+      ],
+      "Document": [
+        "Documento"
+      ],
+      "Include debug information": [
+        "Incluir a informação da depuração"
+      ],
+      "Loading": [
+        "A carregar"
+      ],
+      "Location ${ locationLabel }": [
+        "Localização ${ locationLabel }"
+      ],
+      "Select ${ document.name }": [
+        "Selecionar ${ document.name }"
+      ],
+      "Select all": [
+        "Selecionar tudo"
+      ],
+      "Spreadsheet": [
+        "Folha de cálculo"
+      ],
+      "⚠️ Undecryptable name": [
+        "⚠️ Nome não desencriptável"
       ]
     },
     "Link": {
@@ -4197,7 +4379,7 @@
     },
     "lumo_2026: feature": {
       "5x Plus usage": [
-        "5x mais utilização Plus"
+        "5x a utilização do Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Acesso à API, com ${ credits } crédito por mês",
@@ -4208,7 +4390,7 @@
         "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
-        "Tudo o que está incluído no plano Básico, e:"
+        "Tudo no Basic, e:"
       ],
       "Everything in Free, and:": [
         "Tudo o que está incluído no plano Gratuito, e:"
@@ -4230,6 +4412,9 @@
       ],
       "More usage": [
         "Mais utilização"
+      ],
+      "Everything in Plus, and:": [
+        "Tudo no Plus, e:"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4907,7 +5092,7 @@
         "Proteja as informações sensíveis do seu negócio e colabore com segurança."
       ],
       "Protect your family with all premium features of ${ plusTitle } for 6 users.": [
-        "Proteja a sua família com todas as funcionalidades premium do ${ plusTitle } para 6 utilizadores."
+        "Proteja a sua família com todas as funcionalidades Premium do ${ plusTitle } para 6 utilizadores."
       ],
       "Protect your family’s privacy with all ${ BRAND_NAME } services combined.": [
         "Proteja a privacidade da sua família com todos os serviços da ${ BRAND_NAME } combinados."
@@ -4947,10 +5132,10 @@
         "${ DOCS_APP_NAME }: Criar, editar, e colaborar nos documentos encriptados de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "${ DRIVE_APP_NAME }: Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: proteja os seus e-mails com encriptados de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases hide-my-email ilimitados e muito mais."
+        "${ MAIL_APP_NAME }: Proteja as suas mensagens com a encriptação de ponta a ponta. Inclui suporte para domínios de ''e-mail'' personalizados, 15 endereços de ''e-mail'', pseudónimos de \"hide-my-email\" ilimitados, e muito mais."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Criar, editar, e colaborar nas folhas encriptadas de ponta a ponta."
@@ -5295,6 +5480,36 @@
       ],
       "Your settings have been changed successfully": [
         "As suas definições foram alteradas."
+      ],
+      "Because this document was in a shared folder, only the folder owner can restore it": [
+        "Porque este documento estava numa pasta partilhada, só o dono da pasta o pode restaurar"
+      ],
+      "Failed to apply file. Check the file and try again.": [
+        "Não foi possível aplicar o ficheiro. Verifique o mesmo e tente novamente."
+      ],
+      "Failed to delete document": [
+        "Não foi possível eliminar o documento"
+      ],
+      "Failed to load saved items": [
+        "Não foi possível carregar os itens guardados"
+      ],
+      "Failed to reject invitation": [
+        "A rejeição do convite falhou"
+      ],
+      "Failed to restore document": [
+        "Não foi possível restaurar o documento"
+      ],
+      "Failed to save for later": [
+        "Não foi possível guardar para mais tarde"
+      ],
+      "Failed to submit report": [
+        "Não foi possível submeter o relatório"
+      ],
+      "Failed to trash document": [
+        "Falha ao mover o documento para o lixo"
+      ],
+      "Report submitted successfully": [
+        "Relatório submetido com sucesso"
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -5422,7 +5637,7 @@
         "Armazenamento"
       ],
       "Ultrafast VPN servers in 110+ countries": [
-        "Servidores VPN ultra-rápidos em mais de 110 países"
+        "Servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Unlimited aliases to protect your identity": [
         "Aliases ilimitados para proteger a sua identidade"
@@ -5559,6 +5774,9 @@
       ],
       "You'll lose access to:": [
         "Irá perder o acesso a:"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
       ]
     },
     "pass_signup_2024: Title": {
@@ -5735,6 +5953,12 @@
       ],
       "name": [
         "nome"
+      ],
+      "hash key": [
+        "tecla cardinal"
+      ],
+      "membership": [
+        "membro"
       ]
     },
     "Provider option": {
@@ -6128,7 +6352,10 @@
         "Selecione um ficheiro para importar"
       ],
       "Your current spreadsheet, including all sheets within it, will be replaced with this version.": [
-        "A sua folha de cálculo atual, incluindo todas as folhas dentro dela, será substituída por esta versão."
+        "A sua folha de cálculo atual, incluindo todas as folhas dentro dela, serão substituídas por esta versão."
+      ],
+      "Creating new spreadsheet...": [
+        "A criar nova folha de cálculo..."
       ]
     },
     "sheets_2025:Label": {
@@ -6311,7 +6538,7 @@
         "Obtenha 500 GB para armazenar com segurança todos os seus ficheiros e fotos"
       ],
       "Get access to ultrafast VPN servers in 110+ countries": [
-        "Aceda a servidores VPN ultra-rápidos em mais de 110 países"
+        "Aceda a servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Get one plan that includes it all, get ${ BRAND_NAME } Unlimited": [
         "Obtenha um plano que inclui tudo: o ${ BRAND_NAME } Unlimited"
@@ -6337,7 +6564,7 @@
         "Inclui o suporte para 3 domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados do Hide-my-email, partilha de calendário e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Spotlight": {
@@ -6629,7 +6856,7 @@
         "Inclui mais de 2950 servidores em mais de 65 países, ligue até 10 dispositivos, aceda a serviços de streaming em todo o mundo, malware e bloqueador de anúncios e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Time unit": {
@@ -6949,7 +7176,7 @@
         "A subscrição foi cancelada."
       ],
       "This document is password protected": [
-        "Este documento é protegido por palavra-passe.."
+        "Este documento está protegido por palavra-passe"
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "Ativar o ${ DARK_WEB_MONITORING_NAME }"
@@ -7013,6 +7240,18 @@
       ],
       "Your exposed information": [
         "As suas informações expostas"
+      ],
+      "Delete older revisions?": [
+        "Eliminar revisões antigas?"
+      ],
+      "Error syncing": [
+        "Erro ao sincronizar"
+      ],
+      "Problems Detected": [
+        "Detetados Problemas"
+      ],
+      "Report issue": [
+        "Reportar problema"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7075,7 +7314,7 @@
         "${ LUMO_APP_NAME }: Assistente de IA que respeita a sua privacidade"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME } : proteja os seus dados de acesso em todos os seus dispositivos. Inclui aliases ilimitados, partilha, autenticação de dois fatores (A2F) integrada e muitas outras funcionalidades."
+        "${ PASS_APP_NAME } : Proteja as credenciais em todos os seus dispositivos. Inclui pseudónimos ilimitados, partilha, 2FA integrada, e muito mais."
       ]
     },
     "tryduo2026: Action": {
@@ -7278,6 +7517,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "O seu período experimental termina em ${ textDate }. Não lhe será cobrado qualquer valor se cancelar antes de ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Escuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizar com o sistema"
+      ],
+      "System": [
+        "Sistema"
       ]
     }
   }

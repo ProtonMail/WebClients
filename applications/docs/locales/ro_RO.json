@@ -2908,6 +2908,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nume nedecriptabil."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "A apărut o problemă cu acest document, iar ultimele modificări s-ar putea să nu fie salvate. Împrospătați pagina pentru a continua editarea."
       ]
     },
     "Error message": {
@@ -4174,6 +4177,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Veți putea totuși să vă vizualizați datele propriului cont, dar toate conturile de utilizator vor fi eliminate din organizație."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Toate versiunile anterioare ale acestui document vor fi eliminate și nu pot fi restaurate."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Modificările anterioare ale tuturor vor fi salvate ca fiind ale dvs."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eliminarea versiunilor mai vechi nu ar face acest document suficient de mic pentru a putea fi editat. Copiați orice conținut pe care doriți să-l păstrați."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eliminarea versiunilor anterioare nu ar reduce dimensiunea acestui document suficient de mult pentru a permite editarea. Descărcați o copie pentru a vă păstra munca."
+      ],
+      "This document has no older revisions to remove.": [
+        "Acest document nu are versiuni anterioare de eliminat."
       ]
     },
     "Label": {
@@ -7621,6 +7639,9 @@
       ],
       "Your exposed information": [
         "Informații expuse"
+      ],
+      "Delete older revisions?": [
+        "Ștergeți reviziile vechi?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7909,6 +7930,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Perioada de evaluare se va încheia la ${ textDate }. Nu vă vom taxa dacă anulați înainte de ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Întunecată"
+      ],
+      "Light": [
+        "Luminoasă"
+      ],
+      "Sync with system": [
+        "Sincronizare cu sistemul"
+      ],
+      "System": [
+        "Sistem"
       ]
     }
   }

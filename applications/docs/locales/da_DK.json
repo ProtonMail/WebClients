@@ -655,6 +655,12 @@
       ],
       "Word count": [
         "Antal ord"
+      ],
+      "Export this version (as odt)": [
+        "Eksportér denne version (som odt)"
+      ],
+      "OpenDocument Text (.odt)": [
+        "OpenDocument Text (.odt)"
       ]
     },
     "Addon": {
@@ -746,6 +752,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentpladser"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ]
     },
     "Apps dropdown": {
@@ -2795,6 +2808,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn, der ikke kan dekrypteres"
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
+      ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
+      "We couldn't check whether you can take it out of trash.": [
+        "Vi kunne ikke tjekke om du kan fjerne den fra papirkurven."
       ]
     },
     "Error message": {
@@ -2850,6 +2881,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -3952,6 +3989,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil stadig kunne se dine egne kontodata, men alle brugerkonti vil blive fjernet fra din organisation."
+      ],
+      "Copy “${ version }” to clipboard": [
+        "Kopiér \"${ version }\" til udklipsholderen"
+      ],
+      "Create the copy you asked for.": [
+        "Opret kopien du bad om."
+      ],
+      "Encrypted": [
+        "Krypteret"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
+      "Your current document will be replaced with this version.": [
+        "Dine nuværende dokumenter bliver erstattet med denne version."
       ]
     },
     "Label": {
@@ -4248,6 +4300,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn, der ikke kan dekrypteres"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
       ]
     },
     "Link": {
@@ -5356,6 +5411,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan have mere end én administrator. Alle administratorer kan tilføje og administrere brugere, men kun den primære administrator har kontrol over fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -7211,6 +7272,9 @@
       ],
       "Your exposed information": [
         "Dine blotlagte oplysninger"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7248,6 +7312,27 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har sendt dem en invitation til at tilgå emnet."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {

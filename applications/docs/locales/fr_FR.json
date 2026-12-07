@@ -670,6 +670,9 @@
       ],
       "Yes, it was me": [
         "Oui, c'était moi."
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
       ]
     },
     "Addon": {
@@ -2874,6 +2877,24 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nom indéchiffrable"
+      ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
+      ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Un problème est survenu avec ce document ; il est possible que vos dernières modifications n’aient pas été enregistrées. Veuillez actualiser la page pour continuer à travailler sur le document."
       ]
     },
     "Error message": {
@@ -2946,6 +2967,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -4117,6 +4141,24 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Vous pourrez toujours consulter les données de votre propre compte, mais tous les comptes utilisateur seront retirés de votre organisation."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Toutes les versions antérieures de ce document seront retirées et ne pourront pas être restaurées."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Toutes les modifications précédentes seront enregistrées comme les vôtres."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Même sans les anciennes révisions, ce document resterait trop volumineux pour être modifié. Copiez tout ce que vous devez conserver."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Même en retirant les anciennes révisions, ce document resterait trop volumineux pour être modifié. Téléchargez-en une copie pour conserver votre travail."
+      ],
+      "This document has no older revisions to remove.": [
+        "Ce document n'a pas de révision précédente à retirer."
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
       ]
     },
     "Label": {
@@ -4555,6 +4597,53 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
+      ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
       ]
     },
     "mail_signup_2024: Info": {
@@ -5883,6 +5972,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -5930,6 +6022,16 @@
       ],
       "You'll lose access to:": [
         "Vous perdrez l'accès à :"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ]
     },
     "pass_signup_2024: Title": {
@@ -7408,6 +7510,9 @@
       ],
       "Your exposed information": [
         "Vos informations exposées"
+      ],
+      "Delete older revisions?": [
+        "Supprimer les anciennes révisions ?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7682,6 +7787,31 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Votre version d'essai se terminera le ${ textDate }. Vous ne serez pas facturé si vous annulez avant le ${ textDate }. ${ action }"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Sombre"
+      ],
+      "Light": [
+        "Clair"
+      ],
+      "Sync with system": [
+        "Synchroniser avec le système"
+      ],
+      "System": [
+        "Système"
       ]
     }
   }

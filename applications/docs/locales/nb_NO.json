@@ -2889,6 +2889,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Dette dokumentet fikk et problem, og de siste endringene dine blir kanskje ikke lagret. Oppdater siden for å fortsette å redigere."
       ]
     },
     "Error message": {
@@ -4135,6 +4138,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Du vil fortsatt kunne se dine egne kontodata, men alle brukerkontoer vil bli fjernet fra organisasjonen din."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Alle tidligere versjoner av dette dokumentet vil bli fjernet og kan ikke gjenopprettes."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Alles tidligere endringer blir lagret som dine."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Fjerning av eldre versjoner vil ikke gjøre dette dokumentet lite nok til å redigeres. Kopier alt du trenger for å beholde det."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Fjerning av eldre versjoner vil ikke gjøre dette dokumentet lite nok til å redigeres. Last ned en kopi for å beholde arbeidet ditt."
+      ],
+      "This document has no older revisions to remove.": [
+        "Dette dokumentet har ingen eldre versjoner å fjerne."
       ]
     },
     "Label": {
@@ -7477,6 +7495,9 @@
       ],
       "Your exposed information": [
         "Din eksponerte informasjon"
+      ],
+      "Delete older revisions?": [
+        "Slette eldre versjoner?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7751,6 +7772,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Prøveperioden avsluttes ${ textDate }. Du blir ikke belastet hvis du avbryter før ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Mørk"
+      ],
+      "Light": [
+        "Lys"
+      ],
+      "Sync with system": [
+        "Synkroniser med system"
+      ],
+      "System": [
+        "System"
       ]
     }
   }

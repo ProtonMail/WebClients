@@ -2889,6 +2889,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Μη αποκρυπτογραφήσιμο όνομα"
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Αυτό το αρχείο αντιμετώπισε κάποιο πρόβλημα και οι τελευταίες αλλαγές σας ενδέχεται να μην αποθηκευτούν. Ανανεώστε τη σελίδα για να συνεχίσετε την επεξεργασία."
       ]
     },
     "Error message": {
@@ -4138,6 +4141,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Θα εξακολουθείτε να μπορείτε να βλέπετε τα δικά σας δεδομένα λογαριασμού, αλλά όλοι οι λογαριασμοί χρηστών θα καταργηθούν από τον οργανισμό σας."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Κάθε παλαιότερη έκδοση αυτού του εγγράφου θα καταργηθεί και δε θα είναι δυνατή η επαναφορά του."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Οι προηγούμενες αλλαγές όλων θα αποθηκευτούν ως δικές σας."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Η κατάργηση παλαιότερων αναθεωρήσεων δε θα έκανε αυτό το έγγραφο αρκετά μικρό για επεξεργασία. Αντιγράψτε οποιοδήποτε έργο χρειάζεστε για να το διατηρήσετε."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Η κατάργηση παλαιότερων αναθεωρήσεων δε θα έκανε αυτό το έγγραφο αρκετά μικρό για επεξεργασία. Κατεβάστε ένα αντίγραφο για να διατηρήσετε την εργασία σας."
+      ],
+      "This document has no older revisions to remove.": [
+        "Αυτό το έγγραφο δεν έχει παλαιότερες αναθεωρήσεις προς κατάργηση."
       ]
     },
     "Label": {
@@ -7500,6 +7518,9 @@
       ],
       "Your exposed information": [
         "Οι εκτεθειμένες πληροφορίες σας"
+      ],
+      "Delete older revisions?": [
+        "Κατάργηση παλαιότερων αναθεωρήσεων;"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7774,6 +7795,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Η δοκιμαστική περίοδος θα λήξει στις ${ textDate }. Δε θα χρεωθείτε αν ακυρώσετε πριν από τις ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Σκοτεινό"
+      ],
+      "Light": [
+        "Φωτεινό"
+      ],
+      "Sync with system": [
+        "Συγχρονισμός με το σύστημα"
+      ],
+      "System": [
+        "Σύστημα"
       ]
     }
   }

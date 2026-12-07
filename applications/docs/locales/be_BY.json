@@ -666,6 +666,15 @@
       ],
       "Word count": [
         "Колькасць слоў"
+      ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
+      ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
       ]
     },
     "Addon": {
@@ -779,6 +788,9 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Apps dropdown": {
@@ -2935,6 +2947,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -3062,6 +3077,12 @@
       ],
       "Username": [
         "Імя карыстальніка"
+      ],
+      "App": [
+        "Праграма"
+      ],
+      "Time": [
+        "Час"
       ]
     },
     "Hint": {
@@ -4058,6 +4079,33 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы ўсё яшчэ зможаце праглядаць даныя свайго ўласнага ўліковага запісу, але ўсе ўліковыя запісы карыстальнікаў будуць выдалены з вашай арганізацыі."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Даступна новая версія ${ DOCS_APP_NAME }."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Папярэднія рэдагаванні ўсіх карыстальнікаў будуць захаваны як вашы."
+      ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
+      "The file could not be loaded.": [
+        "Не ўдалося загрузіць файл."
+      ],
+      "This document has no older revisions to remove.": [
+        "У гэтым дакуменце няма старых рэдакцый для выдалення."
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
+      ],
+      "Unknown app": [
+        "Невядомая праграма"
+      ],
+      "View request": [
+        "Паглядзець запыт"
       ]
     },
     "Label": {
@@ -4357,6 +4405,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ]
     },
     "Link": {
@@ -4532,6 +4583,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ]
     },
     "lumo_2026: Info": {
@@ -5208,6 +5265,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Наша сістэма сканіруе цёмную сетку для праверкі на прадмет уцечкі адрасоў і псеўданімаў ${ BRAND_NAME }. Вы неадкладна будзеце апавешчаны ў выпадку, калі нешта будзе выяўлена."
+      ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
       ]
     },
     "new_plans: feature highlight": {
@@ -7533,6 +7593,12 @@
       ],
       "Your exposed information": [
         "Вашы скампраметаваныя звесткі"
+      ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
+      ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7570,6 +7636,15 @@
       ],
       "We have sent them an invite to access the item.": [
         "Ім адпраўлена запрашэнне, каб яны змаглі атрымаць доступ да элемента."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {
@@ -7805,6 +7880,20 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Ваш пробны перыяд завершыцца ${ textDate }. З вас не будзе спаганяцца плата, калі вы адмовіцеся да ${ textDate }. ${ action }"
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Цёмная"
+      ],
+      "Light": [
+        "Светлая"
+      ],
+      "Sync with system": [
+        "Сінхранізацыя з сістэмай"
+      ],
+      "System": [
+        "Сістэмная"
       ]
     }
   }

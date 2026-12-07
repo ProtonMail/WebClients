@@ -621,6 +621,9 @@
       ],
       "Word count": [
         "Licznik słów"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ]
     },
     "Addon": {
@@ -2700,6 +2703,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "App": [
+        "Aplikacja"
       ]
     },
     "Hint": {
@@ -3573,6 +3579,12 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Nadal będziesz mógł przeglądać dane konta, ale wszystkie konta użytkowników zostaną usunięte z organizacji."
+      ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ]
     },
     "Label": {
@@ -3824,6 +3836,9 @@
       ],
       "Your password (trusted contact)": [
         "Twoje hasło (zaufany kontakt)"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "Link": {
@@ -4605,6 +4620,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Skanujemy dark web, aby sprawdzić, czy adresy lub aliasy ${ BRAND_NAME } zostały ujawnione. W przypadku wycieku danych zostaniesz powiadomiony."
+      ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
       ]
     },
     "new_plans: feature highlight": {
@@ -5153,6 +5171,9 @@
       ],
       "Your subscription renews soon": [
         "Subskrypcja odnowi się wkrótce"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
       ]
     },
     "Offer fearue": {
@@ -5249,6 +5270,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Subskrypcja ${ planTitle } rozpocznie się ${ boldEndDate }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ]
     },
     "Page title": {
@@ -6779,6 +6803,9 @@
       ],
       "Your exposed information": [
         "Twoje ujawnione informacje:"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7063,6 +7090,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Twoja wersja próbna zakończy się ${ textDate }. Nie zostaną naliczone opłaty, jeśli anulujesz subskrypcję przed ${ textDate }. ${ action }"
+      ]
+    },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
       ]
     }
   }
