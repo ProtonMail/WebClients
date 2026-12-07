@@ -72,7 +72,8 @@
 	&:hover,
 	&:focus,
 	&:focus-within,
-	&[aria-busy='true'] {
+	&[aria-busy='true'],
+	&--spotlight {
 		background-color: transparent;
 
 		.message-attachmentSecondaryAction-size {
@@ -112,7 +113,8 @@
 	// The zone reveals both icons, but only the hovered, focused or busy button gets the grey square
 	&:hover,
 	&:focus-within,
-	&[aria-busy='true'] {
+	&[aria-busy='true'],
+	&.message-attachmentSecondaryAction--spotlight {
 		.message-attachmentSecondaryAction-download {
 			background-color: transparent;
 		}

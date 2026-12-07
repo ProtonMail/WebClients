@@ -9,6 +9,9 @@ import { clearAll } from '../../../../helpers/tests/helper';
 import { mailTestRender } from '../../../../helpers/tests/render';
 import type { AttachmentDriveSavesState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import AttachmentItem from './AttachmentItem';
+import { useSaveToDriveSpotlight } from './useSaveToDriveSpotlight';
+
+vi.mock('./useSaveToDriveSpotlight', () => ({ useSaveToDriveSpotlight: vi.fn() }));
 
 const archive = { ID: 'ID1', Name: 'archive.zip', MIMEType: 'application/zip', Size: 10 } as Attachment;
 
@@ -110,6 +113,45 @@ describe('AttachmentItem', () => {
             expect(saveToDrive.compareDocumentPosition(download)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
         });
 
+        it("keeps the attachment's buttons revealed while the spotlight shows, and only then", async () => {
+            const spotlightZoneClass = 'message-attachmentSecondaryAction--spotlight';
+            const mockSpotlight = (shouldShowSpotlight: boolean) => {
+                vi.mocked(useSaveToDriveSpotlight).mockReturnValue({
+                    shouldShowSpotlight,
+                    onDisplayed: vi.fn(),
+                    onClose: vi.fn(),
+                });
+            };
+            const item = () => {
+                return (
+                    <AttachmentItem
+                        attachment={archive}
+                        primaryAction={AttachmentAction.Preview}
+                        secondaryAction={AttachmentAction.Download}
+                        onPrimary={noop}
+                        onSecondary={noop}
+                        onSaveToDrive={noop}
+                        saveToDriveSpotlight={{ isBodyReady: true, isDismissed: false }}
+                    />
+                );
+            };
+
+            mockSpotlight(false);
+            const { getByRole, rerender } = await mailTestRender(item());
+            const saveZone = getByRole('button', { name: saveToDriveName }).closest(
+                '.message-attachmentSecondaryAction'
+            );
+            expect(saveZone).not.toHaveClass(spotlightZoneClass);
+
+            mockSpotlight(true);
+            await rerender(item());
+            expect(saveZone).toHaveClass(spotlightZoneClass);
+
+            mockSpotlight(false);
+            await rerender(item());
+            expect(saveZone).not.toHaveClass(spotlightZoneClass);
+        });
+
         it('shows the Save to Proton Drive tooltip when the Save to Drive button has focus', async () => {
             const { getByRole, findByText } = await mailTestRender(
                 <AttachmentItem
@@ -142,8 +184,8 @@ describe('AttachmentItem', () => {
             const saveToDrive = getByRole('button', { name: saveToDriveName });
             const logo = saveToDrive.querySelector('svg.logo.glyph-only');
 
-            expect(logo).toHaveClass('icon-size-4');
-            expect(logo).toHaveAttribute('viewBox', '3 2.5 30 30');
+            expect(logo).toHaveClass('icon-size-5');
+            expect(logo).toHaveAttribute('viewBox', '0 0 36 36');
             expect(within(saveToDrive).queryByRole('img')).toBe(null);
         });
 

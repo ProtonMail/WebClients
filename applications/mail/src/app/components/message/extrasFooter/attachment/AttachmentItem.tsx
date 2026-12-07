@@ -28,6 +28,7 @@ import clsx from '@proton/utils/clsx';
 
 import { useAttachmentDriveSaveState } from '../../../../hooks/attachments/useAttachmentDriveSaveStates';
 import AttachmentDriveSaveRow from './AttachmentDriveSaveRow';
+import SaveToDriveSpotlight from './SaveToDriveSpotlight';
 
 const getActionTitle = (action: AttachmentAction, attachmentName: string) => {
     switch (action) {
@@ -74,6 +75,8 @@ interface Props {
     onSecondary: AttachmentHandler;
     /** Shows a Save to Drive button on a received attachment, and its save row while it saves. */
     onSaveToDrive?: (attachment: Attachment) => Promise<void>;
+    /** Points the Save to Drive spotlight at this attachment's Drive logo, when it offers Save to Drive. */
+    saveToDriveSpotlight?: { isBodyReady: boolean; isDismissed: boolean };
 }
 
 const AttachmentItem = ({
@@ -85,7 +88,11 @@ const AttachmentItem = ({
     onPrimary,
     onSecondary,
     onSaveToDrive,
+    saveToDriveSpotlight,
 }: Props) => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const driveButtonRef = useRef<HTMLButtonElement>(null);
+    const [isSaveToDriveSpotlightShown, setIsSaveToDriveSpotlightShown] = useState(false);
     const [loading, withLoading] = useLoading();
     const canSaveToDrive = !!attachment && !!onSaveToDrive;
     const driveSave = useAttachmentDriveSaveState(attachment?.ID);
@@ -197,8 +204,52 @@ const AttachmentItem = ({
         </span>
     );
 
+    const saveButtons = (
+        <>
+            <Tooltip title={c('Action').t`Save to ${DRIVE_APP_NAME}`}>
+                <button
+                    ref={driveButtonRef}
+                    type="button"
+                    className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
+                    onClick={handleSaveToDrive}
+                    aria-label={c('Action').t`Save ${name} to ${DRIVE_APP_NAME}`}
+                    disabled={busy}
+                    aria-busy={saving}
+                    data-testid={`attachment-item:${name}--save-to-drive`}
+                >
+                    <span className="message-attachmentSecondaryAction-download flex shrink-0">
+                        {saving ? (
+                            <CircleLoader className="m-auto" size="small" />
+                        ) : (
+                            // One size up, as the glyph has built-in padding and should match the download icon's size
+                            <DriveLogo
+                                variant="glyph-only"
+                                size={5}
+                                hasTitle={false}
+                                aria-hidden="true"
+                                focusable="false"
+                                className="m-auto"
+                            />
+                        )}
+                    </span>
+                </button>
+            </Tooltip>
+            <button
+                type="button"
+                className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
+                onClick={handleAction(false)}
+                title={secondaryActionTitle}
+                disabled={busy}
+                aria-busy={loading}
+                data-testid={`attachment-item:${name}--secondary-action`}
+            >
+                {secondaryActionIcon}
+            </button>
+        </>
+    );
+
     return (
-        <div className="message-attachmentList-item-container" data-testid="attachment-item">
+        <div className="message-attachmentList-item-container" data-testid="attachment-item" ref={containerRef}>
             <div
                 className={clsx([
                     'message-attachmentList-item flex border flex-nowrap pm_button p-0 rounded',
@@ -246,51 +297,30 @@ const AttachmentItem = ({
                 </span>
                 {canSaveToDrive ? (
                     <div
-                        className="inline-flex pr-2 pl-1 rounded relative message-attachmentSecondaryAction message-attachmentSecondaryAction--with-save"
+                        className={clsx([
+                            'inline-flex pr-2 pl-1 rounded relative message-attachmentSecondaryAction message-attachmentSecondaryAction--with-save',
+                            saveToDriveSpotlight &&
+                                isSaveToDriveSpotlightShown &&
+                                'message-attachmentSecondaryAction--spotlight',
+                        ])}
                         aria-busy={busy}
                     >
                         {secondaryActionSize}
-                        <span className="message-attachmentSecondaryAction-buttons flex flex-nowrap">
-                            <Tooltip title={c('Action').t`Save to ${DRIVE_APP_NAME}`}>
-                                <button
-                                    type="button"
-                                    className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
-                                    onClick={handleSaveToDrive}
-                                    aria-label={c('Action').t`Save ${name} to ${DRIVE_APP_NAME}`}
-                                    disabled={busy}
-                                    aria-busy={saving}
-                                    data-testid={`attachment-item:${name}--save-to-drive`}
-                                >
-                                    <span className="message-attachmentSecondaryAction-download flex shrink-0">
-                                        {saving ? (
-                                            <CircleLoader className="m-auto" size="small" />
-                                        ) : (
-                                            // Unlike other logo callers, the viewBox crops the glyph's built-in padding so it matches the download icon's size, as in the design
-                                            <DriveLogo
-                                                variant="glyph-only"
-                                                size={4}
-                                                viewBox="3 2.5 30 30"
-                                                hasTitle={false}
-                                                aria-hidden="true"
-                                                focusable="false"
-                                                className="m-auto"
-                                            />
-                                        )}
-                                    </span>
-                                </button>
-                            </Tooltip>
-                            <button
-                                type="button"
-                                className="*:pointer-events-none rounded relative interactive-pseudo interactive--no-background message-attachmentSecondaryAction-button"
-                                onClick={handleAction(false)}
-                                title={secondaryActionTitle}
-                                disabled={busy}
-                                aria-busy={loading}
-                                data-testid={`attachment-item:${name}--secondary-action`}
+                        {saveToDriveSpotlight ? (
+                            <SaveToDriveSpotlight
+                                containerRef={containerRef}
+                                anchorRef={driveButtonRef}
+                                isBodyReady={saveToDriveSpotlight.isBodyReady}
+                                isDismissed={saveToDriveSpotlight.isDismissed}
+                                onShownChange={setIsSaveToDriveSpotlightShown}
                             >
-                                {secondaryActionIcon}
-                            </button>
-                        </span>
+                                {saveButtons}
+                            </SaveToDriveSpotlight>
+                        ) : (
+                            <span className="message-attachmentSecondaryAction-buttons flex flex-nowrap">
+                                {saveButtons}
+                            </span>
+                        )}
                     </div>
                 ) : (
                     <button

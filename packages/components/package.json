@@ -330,6 +330,7 @@
         "./components/videoInstructions/VideoInstructions": "./components/videoInstructions/VideoInstructions.tsx",
         "./components/vintageClock/VintageClock": "./components/vintageClock/VintageClock.tsx",
         "./components/visibility/VisibilityTracker": "./components/visibility/VisibilityTracker.tsx",
+        "./components/visibility/useVisibilityTracker": "./components/visibility/useVisibilityTracker.ts",
         "./containers/account/AccessibilitySection": "./containers/account/AccessibilitySection.tsx",
         "./containers/account/ChangePasswordModal": "./containers/account/ChangePasswordModal.tsx",
         "./containers/account/constants/email-subscriptions": "./containers/account/constants/email-subscriptions.ts",

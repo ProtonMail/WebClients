@@ -49,6 +49,8 @@ const AttachmentList = ({
     const [expanded, setExpanded] = useState(!collapsable);
     const [manuallyExpanded, setManuallyExpanded] = useState(false);
     const [verifiedAttachments, setVerifiedAttachments] = useState<SimpleMap<MAIL_VERIFICATION_STATUS>>({});
+    // Spotlights usually call the hook's onClose from the action, but this hook lives in the first item
+    const [isSaveToDriveSpotlightDismissed, setIsSaveToDriveSpotlightDismissed] = useState(false);
 
     const previewRef = useRef<AttachmentPreviewControls>(undefined);
 
@@ -109,7 +111,15 @@ const AttachmentList = ({
         });
     };
 
-    const handlePreview = async (attachment: Attachment) => previewRef.current?.preview(attachment);
+    const handlePreview = async (attachment: Attachment) => {
+        setIsSaveToDriveSpotlightDismissed(true);
+        return previewRef.current?.preview(attachment);
+    };
+
+    const handleSaveToDrive = async (attachment: Attachment) => {
+        setIsSaveToDriveSpotlightDismissed(true);
+        await onSaveToDrive?.(attachment);
+    };
 
     const handlePreviewDownload = (attachment: Attachment, verificationStatus: MAIL_VERIFICATION_STATUS) => {
         setVerifiedAttachments((verifiedAttachments) => {
@@ -243,7 +253,7 @@ const AttachmentList = ({
                         hasVerticalScroll && 'border-top border-bottom border-weak',
                     ])}
                 >
-                    {attachmentsToShow.map((attachment) => {
+                    {attachmentsToShow.map((attachment, index) => {
                         // Only offer preview for attachments we can actually preview. Everything
                         // else — executables, archives, and SVGs (which we refuse to render for
                         // security) — gets a download action instead of a preview that would only
@@ -261,7 +271,15 @@ const AttachmentList = ({
                                 secondaryAction={secondaryAction}
                                 onPrimary={actions[itemPrimaryAction]}
                                 onSecondary={actions[secondaryAction]}
-                                onSaveToDrive={isSaveToDriveEnabled ? onSaveToDrive : undefined}
+                                onSaveToDrive={showDriveSave ? handleSaveToDrive : undefined}
+                                saveToDriveSpotlight={
+                                    showDriveSave && index === 0
+                                        ? {
+                                              isBodyReady: !!message.messageDocument?.initialized,
+                                              isDismissed: isSaveToDriveSpotlightDismissed,
+                                          }
+                                        : undefined
+                                }
                             />
                         );
                     })}
