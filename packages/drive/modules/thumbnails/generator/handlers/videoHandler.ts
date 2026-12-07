@@ -8,7 +8,22 @@ import { FileLoadError, FileTooLargeError, UnsupportedFormatError } from '../thu
 import { BaseHandler } from './baseHandler';
 import type { ThumbnailGenerationResult } from './interfaces';
 import { getImageFromCanvas } from './utils/getImageFromCanvas';
-import { isIsoBmffContainer, parseMp4Metadata } from './utils/mp4BoxParser';
+import { type Mp4Metadata, isIsoBmffContainer, parseMp4Metadata } from './utils/mp4BoxParser';
+
+function hasValidDuration(video: HTMLVideoElement): boolean {
+    return Number.isFinite(video.duration) && video.duration > 0;
+}
+
+/**
+ * Where to take the thumbnail frame: a tenth into the video, at most
+ * `VIDEO_THUMBNAIL_MAX_TIME_LOCATION`. When the duration is unknown, the first frame.
+ */
+export function getThumbnailSeekTime(durationInSeconds: number | undefined): number {
+    if (durationInSeconds === undefined || !Number.isFinite(durationInSeconds) || durationInSeconds <= 0) {
+        return 0;
+    }
+    return Math.min(VIDEO_THUMBNAIL_MAX_TIME_LOCATION, durationInSeconds / 10);
+}
 
 export class VideoHandler extends BaseHandler {
     readonly handlerName = 'VideoHandler';
@@ -171,15 +186,15 @@ export class VideoHandler extends BaseHandler {
     // local at upload time.
     private async resolveVideoMetadata(
         video: HTMLVideoElement,
-        content: Blob
+        getContainerMetadata: () => Promise<Mp4Metadata | null>
     ): Promise<{ width: number; height: number; duration: number }> {
-        const validDuration = Number.isFinite(video.duration) && video.duration > 0;
+        const validDuration = hasValidDuration(video);
         const validDimensions = video.videoWidth > 0 && video.videoHeight > 0;
         if (validDuration && validDimensions) {
             return { width: video.videoWidth, height: video.videoHeight, duration: video.duration };
         }
 
-        const metadata = parseMp4Metadata(await content.arrayBuffer());
+        const metadata = await getContainerMetadata();
         return {
             width: validDimensions ? video.videoWidth : (metadata?.width ?? video.videoWidth),
             height: validDimensions ? video.videoHeight : (metadata?.height ?? video.videoHeight),
@@ -214,11 +229,36 @@ export class VideoHandler extends BaseHandler {
                 URL.revokeObjectURL(objectUrl);
             };
 
+            // Parsed at most once: it reads the whole file.
+            let containerMetadata: Promise<Mp4Metadata | null> | undefined;
+            const getContainerMetadata = () => {
+                containerMetadata ??= content.arrayBuffer().then(parseMp4Metadata);
+                return containerMetadata;
+            };
+
             const listeners: ListenerContainer = [
                 {
                     type: 'loadedmetadata',
-                    listener: () => {
-                        video.currentTime = Math.min(VIDEO_THUMBNAIL_MAX_TIME_LOCATION, video.duration / 10);
+                    // Chrome reports `duration` as `Infinity` for fragmented MP4. Seeking to
+                    // `min(300, Infinity / 10)` then goes past the end of the video, where no frame
+                    // is decoded, so take the duration from the container instead.
+                    listener: async () => {
+                        try {
+                            const duration = hasValidDuration(video)
+                                ? video.duration
+                                : (await getContainerMetadata())?.durationInSeconds;
+                            video.currentTime = getThumbnailSeekTime(duration);
+                        } catch (error) {
+                            cleanup(listeners);
+                            reject(
+                                new FileLoadError('Video seek failed', {
+                                    context: {
+                                        stage: 'video seek',
+                                    },
+                                    cause: error instanceof Error ? error : undefined,
+                                })
+                            );
+                        }
                     },
                 },
                 {
@@ -266,7 +306,10 @@ export class VideoHandler extends BaseHandler {
                             // Draw video frame to canvas
                             context.drawImage(video, 0, 0, canvas.width, canvas.height);
                             const img = await getImageFromCanvas(canvas);
-                            const { width, height, duration } = await this.resolveVideoMetadata(video, content);
+                            const { width, height, duration } = await this.resolveVideoMetadata(
+                                video,
+                                getContainerMetadata
+                            );
                             cleanup(listeners);
                             resolve({
                                 img,
