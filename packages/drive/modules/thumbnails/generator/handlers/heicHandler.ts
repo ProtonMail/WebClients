@@ -1,12 +1,37 @@
 import type { ThumbnailType } from '@protontech/drive-sdk';
 
-import type { SupportedMimeTypes } from '@proton/shared/lib/drive/constants';
-import { isHEIC } from '@proton/shared/lib/helpers/mimetype';
+import { SupportedMimeTypes } from '@proton/shared/lib/drive/constants';
+import { FALLBACK_MIME_TYPE, getFileExtension, sanitizeMimeType } from '@proton/shared/lib/helpers/mimetype';
 
 import { UnsupportedFormatError } from '../thumbnailError';
 import { BaseHandler } from './baseHandler';
 import type { ThumbnailGenerationResult } from './interfaces';
 import { getImageFromFile } from './utils/getImageFromFile';
+
+// Image sequences (burst, animated HEIC) are included: the decoder renders their primary image.
+const HEIC_MIME_TYPES = new Set<string>([
+    SupportedMimeTypes.heic,
+    SupportedMimeTypes.heif,
+    SupportedMimeTypes.heics,
+    SupportedMimeTypes.heifs,
+]);
+
+const HEIC_EXTENSIONS = new Set(['heic', 'heif', 'heics', 'heifs']);
+
+function isHEICFile(mimeType: string, fileName: string): boolean {
+    const normalizedMimeType = sanitizeMimeType(mimeType);
+    if (HEIC_MIME_TYPES.has(normalizedMimeType)) {
+        return true;
+    }
+    // Browsers and OS pickers give files they don't recognize an empty or generic MIME type, which
+    // sanitizes to the fallback. The upload keeps it as it is, so the file extension is the only
+    // hint left that the file is HEIC.
+    if (normalizedMimeType !== FALLBACK_MIME_TYPE) {
+        return false;
+    }
+    const extension = fileName.includes('.') ? getFileExtension(fileName)?.toLowerCase() : undefined;
+    return !!extension && HEIC_EXTENSIONS.has(extension);
+}
 
 async function heicToBlob(heicFile: File | Blob): Promise<Blob> {
     const { heicTo } = await import(
@@ -26,8 +51,8 @@ async function heicToBlob(heicFile: File | Blob): Promise<Blob> {
 export class HeicHandler extends BaseHandler {
     readonly handlerName = 'HeicHandler';
 
-    canHandle(mimeType: string): boolean {
-        return isHEIC(mimeType);
+    canHandle(mimeType: string, fileName: string = ''): boolean {
+        return isHEICFile(mimeType, fileName);
     }
 
     async generate(
@@ -41,28 +66,11 @@ export class HeicHandler extends BaseHandler {
     ): Promise<ThumbnailGenerationResult> {
         const perf = this.createPerformanceTracker(debug);
 
+        let blob: Blob;
         try {
             perf.start('heicConversion');
-            const blob = await heicToBlob(content);
+            blob = await heicToBlob(content);
             perf.end('heicConversion');
-
-            perf.start('imageDecoding');
-            const img = await getImageFromFile(blob);
-            perf.end('imageDecoding');
-
-            const thumbnails = await this.generateThumbnailsFromImage({
-                fileSize,
-                img,
-                mimeType,
-                thumbnailTypes,
-                originalMimeType,
-                perf,
-            });
-
-            return {
-                thumbnails,
-                performance: perf.getResults(),
-            };
         } catch (error) {
             // HEIC conversion can fail for corrupted files or unsupported HEIC variants
             throw new UnsupportedFormatError('HEIC format', {
@@ -73,5 +81,25 @@ export class HeicHandler extends BaseHandler {
                 cause: error instanceof Error ? error : undefined,
             });
         }
+
+        // Errors after the conversion keep their own type (corrupted, canvas, encoding,
+        // thumbnail size…) so the metrics show the stage that really failed.
+        perf.start('imageDecoding');
+        const img = await getImageFromFile(blob);
+        perf.end('imageDecoding');
+
+        const thumbnails = await this.generateThumbnailsFromImage({
+            fileSize,
+            img,
+            mimeType,
+            thumbnailTypes,
+            originalMimeType,
+            perf,
+        });
+
+        return {
+            thumbnails,
+            performance: perf.getResults(),
+        };
     }
 }
