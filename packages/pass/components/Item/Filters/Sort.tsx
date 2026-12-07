@@ -15,7 +15,7 @@ import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import clsx from '@proton/utils/clsx';
 
 import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
-import { intoDisplayedSortFilter } from '../../../lib/items/item.utils';
+import { intoDisplayedSortFilter, isDefaultSortFilter } from '../../../lib/items/item.utils';
 import { PassFeature } from '../../../types/api/features';
 import type { ItemSortFilter } from '../../../types/data/items';
 import { DropdownMenuButton } from '../../Layout/Dropdown/DropdownMenuButton';
@@ -81,13 +81,13 @@ export const SortFilter = memo(({ value, hasSearch, onChange }: Props) => {
     const showRelevantSort = useFeatureFlag(PassFeature.PassWeb__V1_41__RelevantSort);
 
     const displayValue = intoDisplayedSortFilter(value, hasSearch);
-    const isActive = displayValue !== 'recent';
+    const isActive = !isDefaultSortFilter(value, hasSearch);
     const { label, shortLabel } = getSortOptionDetails(displayValue);
     const options = ITEMS_SORT_OPTIONS.filter((type) => type !== 'relevant' || (hasSearch && showRelevantSort));
 
     const handleClear = (event: MouseEvent | KeyboardEvent) => {
         event.stopPropagation();
-        onChange('recent');
+        onChange('relevant');
     };
 
     return (

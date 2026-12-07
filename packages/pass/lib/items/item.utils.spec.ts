@@ -30,6 +30,7 @@ import {
     intoLoginItemPreview,
     intoSelectedItem,
     intoUserIdentifier,
+    isDefaultSortFilter,
     matchDraftsForShare,
     smartCloneItemName,
     sortItems,
@@ -390,6 +391,20 @@ describe('Item utils', () => {
             ];
             const sortedItems = sortItems('titleASC')(itemsWithTitles);
             expect(sortedItems.map((item) => item.data.metadata.name)).toEqual(['Apple', 'Mango', 'Zebra']);
+        });
+    });
+
+    describe('isDefaultSortFilter', () => {
+        test('relevant is the default while searching', () => {
+            expect(isDefaultSortFilter('relevant', true)).toBe(true);
+            expect(isDefaultSortFilter('recent', true)).toBe(false);
+            expect(isDefaultSortFilter('titleASC', true)).toBe(false);
+        });
+
+        test('relevant shows as recent and both are the default without a search', () => {
+            expect(isDefaultSortFilter('relevant', false)).toBe(true);
+            expect(isDefaultSortFilter('recent', false)).toBe(true);
+            expect(isDefaultSortFilter('createTimeDESC', false)).toBe(false);
         });
     });
 

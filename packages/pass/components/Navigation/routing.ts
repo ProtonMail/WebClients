@@ -93,8 +93,7 @@ export const getMonitorRoute = () => getLocalPath('monitor');
 
 export const getInitialFilters = (): ItemFilters => ({
     search: '',
-    // TODO: replace to `sort: 'relevant'` before enabling PassFeature.PassWeb__V1_41__RelevantSort
-    sort: 'recent',
+    sort: 'relevant',
     type: '*',
     selectedShareId: null,
     selectedFolderId: null,

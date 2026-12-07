@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from 'react';
 
-import { intoDisplayedSortFilter } from '../../../lib/items/item.utils';
+import { isDefaultSortFilter } from '../../../lib/items/item.utils';
 import type { ItemSortFilter, ItemTypeFilter } from '../../../types/data/items';
 import { BulkActions } from '../../Bulk/BulkActions';
 import { useBulkActions } from '../../Bulk/BulkSelectionActions';
@@ -27,7 +27,7 @@ export const ItemsListActions = () => {
     const hasSearch = Boolean(filters.search);
 
     const hasActiveFilters = useMemo(
-        () => filters.type !== '*' || intoDisplayedSortFilter(filters.sort, hasSearch) !== 'recent',
+        () => filters.type !== '*' || !isDefaultSortFilter(filters.sort, hasSearch),
         [filters.type, filters.sort, hasSearch]
     );
 
@@ -35,7 +35,7 @@ export const ItemsListActions = () => {
 
     const onChangeTypeFilter = useCallback((type: ItemTypeFilter) => setFilters({ type }), []);
     const onChangeSortFilter = useCallback((sort: ItemSortFilter) => setFilters({ sort }), []);
-    const onResetFilters = useCallback(() => setFilters({ type: '*', sort: 'recent' }), []);
+    const onResetFilters = useCallback(() => setFilters({ type: '*', sort: 'relevant' }), []);
 
     return (
         <div className="flex flex-column gap-1 w-full min-w-0">
