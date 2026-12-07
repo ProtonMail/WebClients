@@ -33,6 +33,7 @@ export enum PassFeature {
     PassNavbarUpgradeToAccount = 'PassNavbarUpgradeToAccount',
     PassNewOnboarding = 'PassNewOnboarding',
     PassOnboardingUpgrade = 'PassOnboardingUpgrade',
+    PassOrganizationLogo = 'PassOrganizationLogo',
     PassProtonAnniversaryPromo2025 = 'PassProtonAnniversaryPromo2025',
     PassRenameAdminToManager = 'PassRenameAdminToManager',
     Pass__V1_44__ShareWithHiddenPassword = 'Pass__V1_44__ShareWithHiddenPassword',

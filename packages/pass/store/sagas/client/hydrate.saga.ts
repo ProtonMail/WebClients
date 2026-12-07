@@ -16,6 +16,7 @@ import { DEFAULT_SYNC_STRATEGY, setSyncStrategy } from '../../../lib/sync/global
 import { SyncStrategy } from '../../../lib/sync/types';
 import { userStateHydrated } from '../../../lib/user/user.predicates';
 import { getUserData } from '../../../lib/user/user.requests';
+import { PassFeature } from '../../../types/api/features';
 import type { Maybe, MaybeNull } from '../../../types/utils';
 import type { EncryptedPassCache, PassCache } from '../../../types/worker/cache';
 import { logger } from '../../../utils/logger';
@@ -75,7 +76,8 @@ export function* hydrate(
         /** Request #2: Fetch organization data for B2B users if not cached.
          * Graceful fallback to null on network failure to avoid blocking hydration. */
         const organization: MaybeNull<OrganizationState> = yield isPassB2BPlan(userState.plan)
-            ? (cachedState?.organization ?? getOrganization().catch(() => null))
+            ? (cachedState?.organization ??
+              getOrganization(userState.features?.[PassFeature.PassOrganizationLogo] ?? false).catch(() => null))
             : null;
 
         const twoPasswordMode = userState.userSettings.Password.Mode === SETTINGS_PASSWORD_MODE.TWO_PASSWORD_MODE;

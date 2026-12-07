@@ -7,9 +7,13 @@ import type { HydratedAccessState } from '../../store/reducers';
 import type { OrganizationState } from '../../store/reducers/organization';
 import type { SharesState } from '../../store/reducers/shares';
 import { selectLoadGroupInvites } from '../../store/selectors/invites';
+import { selectOrganizationBranding } from '../../store/selectors/organization';
 import { selectAllShares, selectShareState } from '../../store/selectors/shares';
+import { selectFeatureFlag } from '../../store/selectors/user';
 import type { RootSagaOptions } from '../../store/types';
+import { PassFeature } from '../../types/api/features';
 import type { InvitesGetResponse, PassEventListResponse, ShareGetResponse } from '../../types/api/pass';
+import type { OrganizationBranding } from '../../types/data/organization';
 import type { Share } from '../../types/data/shares';
 import type { Maybe, MaybeNull } from '../../types/utils';
 import { logger } from '../../utils/logger';
@@ -99,7 +103,14 @@ function* migrateV2(options: RootSagaOptions) {
     const userAccess: HydratedAccessState = yield call(getUserAccess);
     yield put(setUserAccess(userAccess));
     /** 2b. Revalidate organization state (plan may have changed while V1 was active) */
-    const organization: MaybeNull<OrganizationState> = yield call(getOrganizationForPlan, userAccess.plan);
+    const orgLogoEnabled: boolean = yield select(selectFeatureFlag(PassFeature.PassOrganizationLogo));
+    const orgBranding: Maybe<OrganizationBranding> = yield select(selectOrganizationBranding);
+    const organization: MaybeNull<OrganizationState> = yield call(
+        getOrganizationForPlan,
+        userAccess.plan,
+        orgLogoEnabled,
+        orgBranding
+    );
     yield put(setOrganization(organization));
 
     /** 3a. Drain per-share events in parallel */

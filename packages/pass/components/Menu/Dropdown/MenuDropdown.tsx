@@ -38,6 +38,7 @@ import { DownloadAppsButton } from '../DownloadApps/DownloadAppsButton';
 import { useDownloadAppsModal } from '../DownloadApps/useDownloadAppsModal';
 import { Submenu } from '../Submenu';
 import { AppMenuButton } from './MenuButtons';
+import { MenuOrganization } from './MenuOrganization';
 import { MenuUser } from './MenuUser';
 
 import './MenuDropdown.scss';
@@ -112,6 +113,7 @@ export const MenuDropdown: FC<Props> = ({ onLock, onLogout, interactive }) => {
                 style={{ '--custom-max-width': DROPDOWN_SIZE.width }}
             >
                 <DropdownMenu>
+                    <MenuOrganization />
                     <MenuUser />
 
                     <hr className="mb-2 mx-4" aria-hidden="true" />

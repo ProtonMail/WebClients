@@ -4,7 +4,7 @@ import { uniqueId } from '../utils/string/unique-id';
 import { createTestItem } from '../utils/tests/fixtures/items';
 import { cacheGuard, migrate } from './migrate';
 import { INITIAL_HIGHSECURITY_SETTINGS, rootReducer } from './reducers';
-import { INITIAL_ORGANIZATION_SETTINGS } from './reducers/organization';
+import { INITIAL_ORGANIZATION_BRANDING, INITIAL_ORGANIZATION_SETTINGS } from './reducers/organization';
 
 const snapshot = { shareManagers: [], folderKeys: [] };
 
@@ -44,6 +44,7 @@ describe('`migrate`', () => {
             organization,
             canUpdate: false,
             settings: INITIAL_ORGANIZATION_SETTINGS,
+            branding: INITIAL_ORGANIZATION_BRANDING,
         });
     });
 

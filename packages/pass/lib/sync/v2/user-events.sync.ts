@@ -13,7 +13,9 @@ import type {
 import type { OrganizationState } from '../../../store/reducers/organization';
 import type { ShareDedupeState } from '../../../store/reducers/shares-dedupe';
 import { selectLoadGroupInvites } from '../../../store/selectors/invites';
+import { selectFeatureFlag } from '../../../store/selectors/user';
 import type { RootSagaOptions, State } from '../../../store/types';
+import { PassFeature } from '../../../types/api/features';
 import type { BreachesGetResponse, ShareGetResponse } from '../../../types/api/pass';
 import type { Invite } from '../../../types/data/invites';
 import type { Share } from '../../../types/data/shares';
@@ -56,7 +58,13 @@ export function* syncV2(state: State, { getCore }: RootSagaOptions): Generator<u
     /** 2a. Get user access state */
     const access: HydratedAccessState = yield call(getUserAccess);
     /** 2b. Get organization state (no-op for non-business plans) */
-    const organization: MaybeNull<OrganizationState> = yield call(getOrganizationForPlan, access.plan);
+    const orgLogoEnabled = selectFeatureFlag(PassFeature.PassOrganizationLogo)(state);
+    const organization: MaybeNull<OrganizationState> = yield call(
+        getOrganizationForPlan,
+        access.plan,
+        orgLogoEnabled,
+        state.organization?.branding
+    );
     /** 3a. Get all shares */
     const encryptedShares: ShareGetResponse[] = yield call(requestShares);
     /** 3b. Open all shares (may fail on inactive keys) */
