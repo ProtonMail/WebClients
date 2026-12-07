@@ -262,6 +262,12 @@
       ],
       "words out of": [
         "ord ud af"
+      ],
+      "Back": [
+        "Tilbage"
+      ],
+      "Next": [
+        "Næste"
       ]
     },
     "color": {
@@ -722,6 +728,18 @@
     "sheets_2025:Sheet tab rename": {
       "A sheet with this name already exists": [
         "Et ark med dette navn eksisterer allerede."
+      ],
+      "History is a reserved name and can't be used for a sheet": [
+        "\"History\" er et reserveret navn og kan ikke bruges på et ark"
+      ],
+      "Sheet names can't be longer than 31 characters": [
+        "Navne på ark må ikke være længere end 31 tegn"
+      ],
+      "Sheet names can't contain \\ / ? * [ ] or :": [
+        "Navne på ark må ikke indeholde \\ / ? * [ ] eller :"
+      ],
+      "Sheet names can't start or end with an apostrophe": [
+        "Navne på ark må ikke begynde eller slutte med apostrof"
       ]
     },
     "sheets_2025:Spreadsheet border editor menu": {
@@ -2276,6 +2294,39 @@
       ],
       "Sum": [
         "Sum"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Vis i statuslinjen"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, ikke gældende"
+      ],
+      "Copy": [
+        "Kopiér"
+      ],
+      "Copy formula": [
+        "Kopiér formel"
+      ],
+      "Copy value": [
+        "Kopiér værdi"
+      ],
+      "Count numbers": [
+        "Tæl tal"
+      ],
+      "Detach from selection": [
+        "Fjern fra valgte"
+      ],
+      "Pin by the selection": [
+        "Fastgør til valgte"
+      ],
+      "Selection summary": [
+        "Opsummering af valgte"
+      ],
+      "Summary": [
+        "Opsummering"
+      ],
+      "Unpin from selection": [
+        "Frigør fra valgte"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -2448,6 +2499,24 @@
       ],
       "Vertical axis title": [
         "Lodret aksetitel"
+      ],
+      "Labels": [
+        "Etiketter"
+      ],
+      "Level ${ level }": [
+        "Niveau ${ level }"
+      ],
+      "Parent labels": [
+        "Overordnede etiketter"
+      ],
+      "Remove level ${ level }": [
+        "Fjern niveau ${ level }"
+      ],
+      "Size": [
+        "Størrelse"
+      ],
+      "Use first row as headers": [
+        "Brug første række som overskrifter"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2738,6 +2807,11 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Indsættelse af eksterne billeder understøttes ikke. Download billedet og brug \"Indsæt billede\" i stedet."
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Nogle billeder kunne ikke indsættes. Kopiér selve billedet, eller download det og indsæt filen."
       ]
     }
   }

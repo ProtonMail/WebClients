@@ -60,7 +60,7 @@
         "carateres"
       ],
       "characters out of": [
-        "caracteres de"
+        "carateres de"
       ],
       "Check List": [
         "Lista de verificação"
@@ -247,6 +247,18 @@
       ],
       "words out of": [
         "palavras de"
+      ],
+      "Back": [
+        "Recuar"
+      ],
+      "Close outline": [
+        "Fechar estrutura"
+      ],
+      "Header row": [
+        "Linha de cabeçalho"
+      ],
+      "Next": [
+        "Seguinte"
       ]
     },
     "color": {
@@ -279,6 +291,9 @@
       ],
       "slateblue": [
         "azul-ardósia"
+      ],
+      "default": [
+        "predefinição"
       ]
     },
     "Confirm": {
@@ -311,7 +326,7 @@
         "Erro ao importar a formatação markdown devido a um erro desconhecido."
       ],
       "Failed to import Word document due to unknown error.": [
-        "Erro ao importar o documento Word devido a um erro desconhecido."
+        "Não foi possível importar o documento do Word devido a um erro desconhecido."
       ],
       "Failed to initialize editor due to unknown error.": [
         "Erro ao inicializar o editor devido a um erro desconhecido."
@@ -432,6 +447,24 @@
       ],
       "You cannot undo this action.": [
         "Esta ação não pode ser desfeita."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Mais suave para os olhos à noite. Ative-o no menu do documento, em \"Tema\"."
+      ],
+      "Loading emoji…": [
+        "A carregar o emoji…"
+      ],
+      "New in Docs": [
+        "Novo no Docs"
+      ],
+      "No emoji found": [
+        "Nenhum emoji encontrado"
+      ],
+      "Remote image blocked": [
+        "Imagem remota bloqueada"
       ]
     },
     "Label": {
@@ -542,6 +575,24 @@
       ],
       "with \"${ replaceWith }\"": [
         "por «${ replaceWith }»"
+      ],
+      "Emoji": [
+        "Emoji"
+      ],
+      "Emoji suggestions": [
+        "Sugestões de emojis"
+      ],
+      "Resize outline": [
+        "Redimensionar estrutura"
+      ],
+      "Search emoji": [
+        "Procurar emojis"
+      ],
+      "Search results": [
+        "Resultados da procura"
+      ],
+      "Table": [
+        "Tabela"
       ]
     },
     "Placeholder": {
@@ -1059,7 +1110,7 @@
         "Ecrã demasiado pequeno para edição"
       ],
       "We’re working on bringing this feature to you soon. For now, sheets can only be edited on desktop": [
-        "Estamos a trabalhar para lhe disponibilizar esta funcionalidade em breve. Por enquanto, as folhas só podem ser editadas no computador"
+        "Nós estamos a trabalhar para disponibilizar esta funcionalidade brevemente. Por agora, as folhas só podem ser editadas no computador"
       ],
       "Your screen is too small to edit this spreadsheet. You’re in view-only mode. To make changes, please open this spreadsheet on a larger screen or expand your browser window.": [
         "O seu ecrã é demasiado pequeno para editar esta folha de cálculo. Está no modo de apenas visualização. Para fazer alterações, abra esta folha de cálculo num ecrã maior ou maximize a janela do seu navegador."
@@ -1625,6 +1676,21 @@
       ],
       "Zoom": [
         "Zoom"
+      ],
+      "Apply border": [
+        "Aplicar margem"
+      ],
+      "Border": [
+        "Margem"
+      ],
+      "Choose border": [
+        "Escolher margem"
+      ],
+      "Choose text color": [
+        "Escolher cor do texto"
+      ],
+      "Fill color": [
+        "Cor de preenchimento"
       ]
     },
     "sheets_2025:Spreadsheet filter menu": {
@@ -1713,6 +1779,12 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Default ${ size }": [
+        "Predefinição ${ size }"
+      ],
+      "Resize column ${ title }": [
+        "Redimensionar coluna ${ title }"
       ]
     },
     "sheets_2025:Spreadsheet sheet status bar": {
@@ -1730,6 +1802,36 @@
       ],
       "Sum": [
         "Soma"
+      ],
+      "${ label }, ${ value }. Show in the status bar": [
+        "${ label }, ${ value }. Mostrar na barra de estado"
+      ],
+      "${ label }, not applicable": [
+        "${ label }, não aplicável"
+      ],
+      "Copy": [
+        "Copiar"
+      ],
+      "Copy formula": [
+        "Copiar fórmula"
+      ],
+      "Copy value": [
+        "Copiar valor"
+      ],
+      "Count numbers": [
+        "Contar números"
+      ],
+      "Detach from selection": [
+        "Desanexar da seleção"
+      ],
+      "Pin by the selection": [
+        "Afixar pela seleção"
+      ],
+      "Selection summary": [
+        "Resumo da seleção"
+      ],
+      "Summary": [
+        "Resumo"
       ]
     },
     "sheets_2025:Spreadsheet sidebar cell format editor dialog": {
@@ -1908,6 +2010,12 @@
       ],
       "Vertical axis title": [
         "Título do eixo vertical"
+      ],
+      "Series ${ seriesNumber }": [
+        "Série ${ seriesNumber }"
+      ],
+      "Series ${ seriesNumber } Name": [
+        "Série ${ seriesNumber } Nome"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2075,6 +2183,9 @@
       ],
       "Validation rules": [
         "Regras de validação"
+      ],
+      "Add rule": [
+        "Adicionar regra"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2169,6 +2280,15 @@
       ],
       "Orange": [
         "Cor de Laranja"
+      ],
+      "Blue": [
+        "Azul"
+      ],
+      "Green": [
+        "Verde"
+      ],
+      "Plain": [
+        "Simples"
       ]
     },
     "Title": {
@@ -2186,11 +2306,386 @@
       ],
       "Superscript, subscript and page breaks": [
         "Superscript, \"subscript\" e quebras de página"
+      ],
+      "Docs now has dark mode": [
+        "Docs agora tem um modo escuro"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Superscript, \"subscript\" e quebras de página"
       ]
     },
     "Warning": {
       "Making suggestions inside code blocks is not supported": [
         "Não é possível fazer sugestões nos blocos de código."
+      ]
+    },
+    "Emoji category": {
+      "Activities": [
+        "Atividades"
+      ],
+      "Animals and nature": [
+        "Animais e natureza"
+      ],
+      "Flags": [
+        "Sinalizadores"
+      ],
+      "Food and drink": [
+        "Comida e bebida"
+      ],
+      "Objects": [
+        "Objetos"
+      ],
+      "Smileys and people": [
+        "Sorrisos e pessoas"
+      ],
+      "Symbols": [
+        "Símbolos"
+      ],
+      "Travel and places": [
+        "Viagem e locais"
+      ]
+    },
+    "sheets_2025:Sheet tab rename": {
+      "Sheet names can't start or end with an apostrophe": [
+        "Os nomes da folha não podem começar ou terminar com um apóstrofo"
+      ]
+    },
+    "sheets_2025:Spreadsheet cellFormatOptions": {
+      "Accounting": [
+        "Contabilidade"
+      ],
+      "Bottom": [
+        "Base"
+      ],
+      "Center": [
+        "Centro"
+      ],
+      "Currency": [
+        "Moeda"
+      ],
+      "Custom": [
+        "Personalizado"
+      ],
+      "Date": [
+        "Data"
+      ],
+      "Fraction": [
+        "Fração"
+      ],
+      "General": [
+        "Geral"
+      ],
+      "Left": [
+        "Esquerda"
+      ],
+      "Number": [
+        "Número"
+      ],
+      "Percentage": [
+        "Percentagem"
+      ],
+      "Right": [
+        "Direita"
+      ],
+      "Text": [
+        "Texto"
+      ],
+      "Time": [
+        "Hora"
+      ],
+      "Wrap": [
+        "Quebrar"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartAggregates": {
+      "Average": [
+        "Média"
+      ],
+      "Max": [
+        "Máx"
+      ],
+      "Median": [
+        "Mediano"
+      ],
+      "Sum": [
+        "Soma"
+      ]
+    },
+    "sheets_2025:Spreadsheet chartTypes": {
+      "2D Pie": [
+        "Círculo 2D"
+      ],
+      "Clustered Column": [
+        "Coluna Agrupada"
+      ],
+      "Column": [
+        "Coluna"
+      ],
+      "Doughnut": [
+        "Circular"
+      ],
+      "Hierarchy": [
+        "Hierarquia"
+      ],
+      "Line": [
+        "Linha"
+      ],
+      "Pie": [
+        "Círculo com Setores"
+      ],
+      "Treemap": [
+        "Mapa de árvore"
+      ]
+    },
+    "sheets_2025:Spreadsheet conditions": {
+      "August": [
+        "Agosto"
+      ],
+      "Below average": [
+        "Abaixo da média"
+      ],
+      "Between": [
+        "Entre"
+      ],
+      "Checkbox": [
+        "Caixa de seleção"
+      ],
+      "Custom formula": [
+        "Fórmula personalizada"
+      ],
+      "Date is after": [
+        "A data é posterior a"
+      ],
+      "Date is equal to": [
+        "A data não é igual a"
+      ],
+      "Date is not equal to": [
+        "A data não é igual a"
+      ],
+      "Date is valid": [
+        "A data é inválida"
+      ],
+      "December": [
+        "Dezembro"
+      ],
+      "Dropdown": [
+        "Menu suspenso"
+      ],
+      "Equal to": [
+        "Igual a"
+      ],
+      "Errors": [
+        "Erros"
+      ],
+      "February": [
+        "Fevereiro"
+      ],
+      "Greater than": [
+        "Maior que"
+      ],
+      "Greater than or equal to previous": [
+        "Maior do que ou igual ao anterior"
+      ],
+      "Is not empty": [
+        "Não está vazia"
+      ],
+      "January": [
+        "Janeiro"
+      ],
+      "July": [
+        "Julho"
+      ],
+      "June": [
+        "Junho"
+      ],
+      "Last 7 days": [
+        "Últimos 7 dias"
+      ],
+      "Last month": [
+        "Último mês"
+      ],
+      "Last quarter": [
+        "Último trimestre"
+      ],
+      "Last week": [
+        "Última semana"
+      ],
+      "Last year": [
+        "Último ano"
+      ],
+      "Less than or equal to previous": [
+        "Menor do que ou igual ao anterior"
+      ],
+      "March": [
+        "Março"
+      ],
+      "May": [
+        "Maio"
+      ],
+      "Next month": [
+        "Próximo mês"
+      ],
+      "Next quarter": [
+        "Próximo trimestre"
+      ],
+      "Next week": [
+        "Próxima semana"
+      ],
+      "Next year": [
+        "Próximo ano"
+      ],
+      "No errors": [
+        "Sem erros"
+      ],
+      "Not between": [
+        "Não entre"
+      ],
+      "November": [
+        "Novembro"
+      ],
+      "October": [
+        "Outubro"
+      ],
+      "Quarter 2": [
+        "Trimestre 2"
+      ],
+      "Quarter 3": [
+        "Trimestre 3"
+      ],
+      "Quarter 4": [
+        "Trimestre 4"
+      ],
+      "September": [
+        "Setembro"
+      ],
+      "Text contains": [
+        "O texto contém"
+      ],
+      "Text does not contain": [
+        "O texto não contém"
+      ],
+      "This month": [
+        "Este mês"
+      ],
+      "This quarter": [
+        "Este trimestre"
+      ],
+      "This week": [
+        "Esta semana"
+      ],
+      "Today": [
+        "Hoje"
+      ],
+      "Tomorrow": [
+        "Amanhã"
+      ],
+      "Yesterday": [
+        "Ontem"
+      ]
+    },
+    "sheets_2025:Spreadsheet customCurrencyFormatDialog": {
+      "Symbol": [
+        "Símbolo"
+      ]
+    },
+    "sheets_2025:Spreadsheet editingDisabledButton": {
+      "Edit": [
+        "Editar"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Escuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizar com o sistema"
+      ],
+      "System": [
+        "Sistema"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
+    "sheets_2025:Spreadsheet filterByCondition": {
+      "None": [
+        "Nenhum"
+      ]
+    },
+    "sheets_2025:Spreadsheet formatMenu": {
+      "Coming soon...": [
+        "Brevemente..."
+      ]
+    },
+    "sheets_2025:Spreadsheet formulaBar": {
+      "Edit": [
+        "Editar"
+      ],
+      "Remove": [
+        "Remover"
+      ],
+      "View": [
+        "Visualizar"
+      ]
+    },
+    "sheets_2025:Spreadsheet gridFooter": {
+      "Add": [
+        "Adicionar"
+      ]
+    },
+    "sheets_2025:Spreadsheet viewMenu": {
+      "1 column": [
+        "Uma coluna"
+      ],
+      "1 row": [
+        "Uma linha"
+      ],
+      "2 rows": [
+        "2 linhas"
+      ],
+      "No columns": [
+        "Sem colunas"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Adicione cabeçalhos, filtros e linhas alternadas. Clique com o botão direito do rato nas células › Converter em tabela."
+      ],
+      "Back": [
+        "Voltar"
+      ],
+      "Close": [
+        "Fechar"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Mais suave para os olhos à noite. Ative-o no menu \"Ficheiro\", em \"Tema\"."
+      ],
+      "Got it": [
+        "Percebi"
+      ],
+      "New in Sheets": [
+        "Novo no Sheets"
+      ],
+      "Next": [
+        "Seguinte"
+      ],
+      "Quick stats for your selection": [
+        "Estatísticas rápidas para a sua seleção"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Selecione as células para ver a respetiva soma, média e contagem na parte inferior da folha."
+      ],
+      "Sheets now has dark mode": [
+        "As folhas agora têm o modo escuro"
+      ],
+      "Turn your data into a table": [
+        "Transforme os seus dados numa tabela"
       ]
     }
   }

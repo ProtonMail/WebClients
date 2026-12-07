@@ -262,6 +262,12 @@
       ],
       "words out of": [
         "palabras de"
+      ],
+      "Back": [
+        "Atrás"
+      ],
+      "Next": [
+        "Siguiente"
       ]
     },
     "color": {
@@ -294,6 +300,9 @@
       ],
       "slateblue": [
         "azul pizarra"
+      ],
+      "default": [
+        "Predeterminado"
       ]
     },
     "Confirm": {
@@ -506,6 +515,12 @@
       ],
       "You cannot undo this action.": [
         "No se puede deshacer esta acción."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Más cómodo para usted por la noche. Actívelo en el menú del documento, abajo de Tema."
       ]
     },
     "Label": {
@@ -1764,6 +1779,9 @@
       ],
       "Wrapping": [
         "Ajuste de texto"
+      ],
+      "Convert to table": [
+        "Convertir en tabla"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -2689,6 +2707,12 @@
       ],
       "Validation rules": [
         "Reglas de validación"
+      ],
+      "Add another rule": [
+        "Añadir otra regla"
+      ],
+      "Add rule": [
+        "Añadir regla"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2807,6 +2831,12 @@
       ],
       "Superscript, subscript and page breaks": [
         "superscript, sub script y saltos de página"
+      ],
+      "Docs now has dark mode": [
+        "Docs tiene ahora modo oscuro"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "superscript, sub script, y saltos de página"
       ]
     },
     "Warning": {
@@ -2815,6 +2845,83 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "No se admite pegar imágenes remotas. Descarga la imagen y usa «Insertar imagen» en su lugar."
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Oscuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizado con el sistema"
+      ],
+      "System": [
+        "Sistema"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Estilo de tabla"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Azul"
+      ],
+      "Green": [
+        "Verde"
+      ],
+      "Grey": [
+        "Gris"
+      ],
+      "Orange": [
+        "Naranja"
+      ],
+      "Plain": [
+        "Simple"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Añade encabezados, filtros y filas alternas. Haz clic con el botón derecho en las celdas › Convertir en tabla."
+      ],
+      "Back": [
+        "Atrás"
+      ],
+      "Close": [
+        "Cerrar"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Más cómodo para sus ojos en la noche. Actívelo en el menú Archivo, abajo de Tema."
+      ],
+      "Got it": [
+        "Entendido"
+      ],
+      "New in Sheets": [
+        "Lo nuevo en Sheets"
+      ],
+      "Next": [
+        "Siguiente"
+      ],
+      "Quick stats for your selection": [
+        "Estadísticas para su selección"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Seleccione las celdas para ver la suma, promedio y conteo en la parte inferior de la hoja."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets tiene ahora modo oscuro"
+      ],
+      "Turn your data into a table": [
+        "Convierta sus datos en una tabla"
       ]
     }
   }
