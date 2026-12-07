@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
-import { app, Notification, session as electronSession } from "electron";
+import { app, session as electronSession } from "electron";
 import { monitorEventLoopDelay, performance } from "node:perf_hooks";
 import { getSettings, updateSettings } from "../../store/settingsStore";
 import { getAppURL } from "../../store/urlStore";
@@ -12,6 +12,7 @@ import { StartupRequestRecorder } from "./startupRequests";
 import { systemContext } from "./system";
 import { PROFILER_REPORT_EXTENSION, PROFILER_REPORT_PREFIX } from "./reports";
 import { restartApp } from "../restartApp";
+import { showSystemNotification } from "../notifications/showSystemNotification";
 
 class Profiler {
     private static instance: Profiler;
@@ -144,10 +145,12 @@ class Profiler {
             try {
                 fs.writeFileSync(outputPath, JSON.stringify(report, null, 2), "utf-8");
                 profilerLogger.info(`Performance report written to: ${outputPath}`);
-                new Notification({
-                    title: "Performance report saved",
-                    body: "Saved to the app logs folder. Use File -> Show logs to open it.",
-                }).show();
+                showSystemNotification({
+                    options: {
+                        title: "Performance report saved",
+                        body: "Saved to the app logs folder. Use File -> Show logs to open it.",
+                    },
+                });
             } catch (err) {
                 profilerLogger.error("Failed to write performance report:", err);
             }
@@ -163,10 +166,12 @@ class Profiler {
         if (!cold) {
             restartApp("profiler-warm");
         } else {
-            new Notification({
-                title: "Startup profiling enabled",
-                body: "The next time you open the app, a performance report will be captured. For best results, restart your computer first.",
-            }).show();
+            showSystemNotification({
+                options: {
+                    title: "Startup profiling enabled",
+                    body: "The next time you open the app, a performance report will be captured. For best results, restart your computer first.",
+                },
+            });
         }
     }
 

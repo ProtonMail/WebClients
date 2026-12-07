@@ -3,14 +3,7 @@ import { isMac, OneTimeArgument } from "../helpers";
 import { protocolLogger } from "../log";
 import { openCalendarWithoutReload, getCurrentLocalID, openMail } from "../view/viewManagement";
 import { parseURLParams } from "../urls/urlHelpers";
-import { DEEPLINK_PROTOCOL, DeepLinkActions } from "./deepLinkProtocol";
-
-const findDeepLink = (argv: string[], action: DeepLinkActions): string | undefined => {
-    return argv.find(
-        (value: string) =>
-            value.startsWith(`${DEEPLINK_PROTOCOL}://${action}`) || value.startsWith(`${DEEPLINK_PROTOCOL}:${action}`),
-    );
-};
+import { DeepLinkActions, findDeepLink } from "./deepLinkProtocol";
 
 const parseOpenMailParams = (url: string): { labelID?: string; elementID?: string; messageID?: string } => {
     const params = parseURLParams(url);

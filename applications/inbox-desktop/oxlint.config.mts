@@ -55,6 +55,7 @@ const config = createOxlintConfig({
                     devDependencies: inboxDesktopDevDependencies,
                 }),
                 "inbox-desktop/no-direct-electron-store-access": "error",
+                "inbox-desktop/no-direct-electron-notification": "error",
             },
         },
         {
