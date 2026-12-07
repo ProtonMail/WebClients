@@ -1,5 +1,5 @@
 diff --git a/dist/LexicalYjs.dev.js b/dist/LexicalYjs.dev.js
-index b8902c4b270dd49ef9f0c330a9a20e64a233cd48..183ecf36dbce16d460444847dd92ad0cf76ee307 100644
+index 6c54dac2d93ef7d34abf88d4317610dea8f0be28..120e3a953953743b47345c89eddfb446d73d2efc 100644
 --- a/dist/LexicalYjs.dev.js
 +++ b/dist/LexicalYjs.dev.js
 @@ -301,7 +301,11 @@ class CollabTextNode {
@@ -27,7 +27,7 @@ index b8902c4b270dd49ef9f0c330a9a20e64a233cd48..183ecf36dbce16d460444847dd92ad0c
  const textExcludedProperties = new Set(['__text']);
  
 diff --git a/dist/LexicalYjs.dev.mjs b/dist/LexicalYjs.dev.mjs
-index 86bf4bbdf79c91883adf94de64ba3dd5146eea1d..55e5267b19df8568d7027e31508da4a078d7b642 100644
+index 0591af0ada3c451a0cb6a9b2cdea86b844f0265a..2e3635be6604114df4d1fa5bcb9c81ccfa886404 100644
 --- a/dist/LexicalYjs.dev.mjs
 +++ b/dist/LexicalYjs.dev.mjs
 @@ -299,7 +299,11 @@ class CollabTextNode {
