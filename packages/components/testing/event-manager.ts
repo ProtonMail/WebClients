@@ -9,5 +9,5 @@ export const mockEventManager: EventManager<any> = {
     start: vi.fn(),
     stop: vi.fn(),
     reset: vi.fn(),
-    subscribe: vi.fn(),
+    subscribe: vi.fn(() => () => {}),
 };
