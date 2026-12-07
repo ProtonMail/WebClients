@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
@@ -15,12 +15,12 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import { getDownloadAppText } from '@proton/components/containers/account/dashboard/shared/DashboardMoreInfoSection/helpers';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { useCanOfferPlanForMissingApp } from '@proton/payments-hooks/ui/hooks/useCanOfferPlanForMissingApp';
+import { useSubscriptionForApp } from '@proton/payments-hooks/ui/hooks/useSubscriptionForApp';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { hasAnyPlusWithoutVPN, hasFree } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { VPN_APP_NAME, VPN_CONNECTIONS } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES, VPN_APP_NAME, VPN_CONNECTIONS } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 
 import { DownloadSection } from './DownloadSection';
@@ -29,9 +29,11 @@ import { GetMoreSection } from './GetMoreSection';
 export const VPNDownloadAndInfoSection = ({ app }: { app: APP_NAMES }) => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription, loadingSubscription] = useSubscription();
+    const [allSubscriptions] = useAllSubscriptions();
+    const [vpnSubscription] = useSubscriptionForApp(APPS.PROTONVPN_SETTINGS);
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
-    const plan = hasAnyPlusWithoutVPN(subscription) ? PLANS.BUNDLE : PLANS.VPN2024;
+    const plan = allSubscriptions?.length ? PLANS.BUNDLE : PLANS.VPN2024;
+    const [canOfferPlan, loadingCanOfferPlan] = useCanOfferPlanForMissingApp(APPS.PROTONVPN_SETTINGS, plan);
 
     const handleExplorePlans = () => {
         void openSubscriptionModal({
@@ -45,7 +47,7 @@ export const VPNDownloadAndInfoSection = ({ app }: { app: APP_NAMES }) => {
                     measurementGroup: TelemetryMeasurementGroups.accountDashboard,
                     dimensions: {
                         app,
-                        billing_cycle: subscription?.Cycle?.toString() ?? undefined,
+                        billing_cycle: vpnSubscription?.Cycle?.toString() ?? undefined,
                         user_tier: getTelemetryUserTier(user),
                     },
                 });
@@ -53,7 +55,7 @@ export const VPNDownloadAndInfoSection = ({ app }: { app: APP_NAMES }) => {
         });
     };
 
-    if (loadingSubscription) {
+    if (loadingCanOfferPlan) {
         return <Loader />;
     }
 
@@ -74,11 +76,9 @@ export const VPNDownloadAndInfoSection = ({ app }: { app: APP_NAMES }) => {
     let downloadsSubtitle: ReactNode;
     if (user.canPay) {
         const vpnPlusOrUnlimited = PLAN_NAMES[plan];
-        downloadsSubtitle =
-            hasFree(subscription) || hasAnyPlusWithoutVPN(subscription)
-                ? c('Title')
-                      .jt`Connect to ${VPN_CONNECTIONS} devices at once with ${vpnPlusOrUnlimited}. ${upgradeButton}`
-                : c('Title').t`Start protecting your devices with the ${VPN_APP_NAME} app.`;
+        downloadsSubtitle = canOfferPlan
+            ? c('Title').jt`Connect to ${VPN_CONNECTIONS} devices at once with ${vpnPlusOrUnlimited}. ${upgradeButton}`
+            : c('Title').t`Start protecting your devices with the ${VPN_APP_NAME} app.`;
     }
 
     return (

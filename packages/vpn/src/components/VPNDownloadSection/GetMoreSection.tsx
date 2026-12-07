@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
+import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import VpnLogo from '@proton/components/components/logo/VpnLogo';
@@ -12,8 +12,8 @@ import {
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { useCanOfferPlanForMissingApp } from '@proton/payments-hooks/ui/hooks/useCanOfferPlanForMissingApp';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
-import { hasAnyPlusWithoutVPN } from '@proton/payments/core/subscription/helpers';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
 import { APPS, VPN_APP_NAME, VPN_CONNECTIONS } from '@proton/shared/lib/constants';
@@ -28,7 +28,8 @@ import tv from '@proton/styles/assets/img/vpn/download-section/tv.svg';
 export const GetMoreSection = () => {
     const api = useApi();
     const [user] = useUser();
-    const [subscription] = useSubscription();
+    const [allSubscriptions] = useAllSubscriptions();
+    const [canOfferBundle] = useCanOfferPlanForMissingApp(APPS.PROTONVPN_SETTINGS, PLANS.BUNDLE);
     const openSubscriptionModal = useSubscriptionModalRaw();
     const handleUnlimitedUpsell = () => {
         void openSubscriptionModal({
@@ -50,7 +51,7 @@ export const GetMoreSection = () => {
         });
     };
 
-    const userHasPlusPlanWithoutVPN = hasAnyPlusWithoutVPN(subscription);
+    const canOfferUnlimited = Boolean(allSubscriptions?.length) && canOfferBundle;
     const sections: DashboardMoreInfoSection[] = [
         {
             id: 'get-round-clock-protection',
@@ -93,7 +94,7 @@ export const GetMoreSection = () => {
             link: 'https://proton.me/business/vpn',
             cardAction: 'external_link',
         },
-        userHasPlusPlanWithoutVPN
+        canOfferUnlimited
             ? {
                   id: 'connect-device-at-once',
                   title: () => c('Blog').t`Connect ${VPN_CONNECTIONS} devices at once`,

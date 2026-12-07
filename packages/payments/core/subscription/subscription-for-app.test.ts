@@ -6,7 +6,12 @@ import { ADDON_NAMES, PLANS } from '../constants';
 import { EntitlementName } from '../entitlements/entitlement-names';
 import type { PlanIDs } from '../interface';
 import type { Subscription } from './interface';
-import { appsByProductFlag, getProductFlagForApp, getSubscriptionForApp } from './subscription-for-app';
+import {
+    appsByProductFlag,
+    getProductFlagForApp,
+    getSubscriptionForApp,
+    isMissingAppProduct,
+} from './subscription-for-app';
 
 const catalogWithProdProductFlags = buildEntitlementCatalog(
     {
@@ -116,5 +121,33 @@ describe('getProductFlagForApp', () => {
         const mappedApps = Object.values(appsByProductFlag).flat();
 
         expect(new Set(mappedApps).size).toBe(mappedApps.length);
+    });
+});
+
+describe('isMissingAppProduct', () => {
+    it.each([
+        [APPS.PROTONMAIL, [], true, true],
+        [APPS.PROTONMAIL, [PLANS.LUMO], false, true],
+        [APPS.PROTONMAIL, [PLANS.MAIL], false, false],
+        [APPS.PROTONMAIL, [PLANS.VPN2024, PLANS.BUNDLE], false, false],
+        [APPS.PROTONVPN_SETTINGS, [PLANS.MAIL, PLANS.DRIVE], false, true],
+        [APPS.PROTONLUMO, [{ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 }], false, false],
+        [APPS.PROTONMAIL, [], false, false],
+        [APPS.PROTONACCOUNT, [PLANS.LUMO], false, false],
+        [APPS.PROTONACCOUNT, [], true, true],
+    ] as const)('in %s with %j and isFree %s gives %s', (app, plans, isFree, missing) => {
+        const subscriptions = subscriptionsFor(...plans);
+
+        expect(
+            isMissingAppProduct({ app, subscriptions, entitlementCatalog: catalogWithProdProductFlags, isFree })
+        ).toBe(missing);
+    });
+
+    it('falls back to isFree while the catalog is not loaded', () => {
+        const subscriptions = subscriptionsFor(PLANS.LUMO);
+
+        expect(
+            isMissingAppProduct({ app: APPS.PROTONMAIL, subscriptions, entitlementCatalog: undefined, isFree: false })
+        ).toBe(false);
     });
 });
