@@ -470,6 +470,28 @@ describe('getProduceForkLoginResult', () => {
             expect(result.type).toBe('auth-desktop');
         });
 
+        it('is signed out when the app is not available to the user', async () => {
+            const session = getEphemeralSession();
+
+            const result = await getProduceForkLoginResult({
+                // Refuses the extension's push fork
+                api: vi.fn(async () =>
+                    Promise.reject({
+                        data: {
+                            Code: API_CUSTOM_ERROR_CODES.SSO_APPLICATION_INVALID,
+                            Error: 'This application is not supported',
+                        },
+                    })
+                ) as unknown as Api,
+                data: getProtonForkData({ app: APPS.PROTONVPNBROWSEREXTENSION }),
+                session,
+                paths,
+            });
+
+            expect(result).toMatchObject({ type: 'app-switcher', payload: { error: { type: 'unsupported-app' } } });
+            expect(signOutEphemeralSession).toHaveBeenCalledWith(expect.anything(), session.data.persistedSession);
+        });
+
         it('is signed out after the handover when the sign-in resumes it, after a reload or an upgrade', async () => {
             const session = getEphemeralSession('auto-resume');
 
