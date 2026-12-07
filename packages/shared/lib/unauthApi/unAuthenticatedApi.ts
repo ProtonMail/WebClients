@@ -33,7 +33,7 @@ const setupComplete = Symbol('setup complete');
 
 const authConfig = auth({} as any, true);
 const mnemonicAuthConfig = authMnemonic('', true);
-const memberResetConfig = resetNonPrivateMember({ Username: '', Token: '' });
+const memberResetConfig = resetNonPrivateMember({ Username: '', Token: '', PersistentCookies: 1 });
 const auth2FAConfig = auth2FA({ TwoFactorCode: '' });
 const localKeyConfig = setLocalKey('');
 

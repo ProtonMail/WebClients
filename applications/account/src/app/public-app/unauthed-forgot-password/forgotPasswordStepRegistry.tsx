@@ -13,6 +13,9 @@ import { SocialRecoveryStep } from './steps/authenticated-recovery/delegated-acc
 import { VerifyEmailRecoveryCode } from './steps/email-recovery/VerifyEmailRecoveryCode';
 import { EntryStep } from './steps/entry/EntryStep';
 import { RecoveryMethodVerificationError } from './steps/error/RecoveryMethodVerificationError';
+import { MemberAdminApproval } from './steps/member-recovery/MemberAdminApproval';
+import { MemberRequestRejected } from './steps/member-recovery/MemberRequestRejected';
+import { MemberResumingReset } from './steps/member-recovery/MemberResumingReset';
 import { ConfirmMnemonicPhraseRecovery } from './steps/mnemonic-recovery/ConfirmMnemonicPhraseRecovery';
 import { EnterMnemonicPhrase } from './steps/mnemonic-recovery/EnterMnemonicPhrase';
 import { ResetPassword } from './steps/reset-password/ResetPassword';
@@ -31,6 +34,8 @@ type ForgotPasswordState = StateValueFrom<typeof UnauthedForgotPasswordStateMach
  * without updating this list fails to compile. The `route*` states pass straight through, so they have no step.
  */
 const forgotPasswordSteps: [ForgotPasswordState, ComponentType<ForgotPasswordStepProps>][] = [
+    // Before `entry`, which holds this state: the username form would only show a loading button
+    [{ entry: 'resumingMemberReset' }, MemberResumingReset],
     ['entry', EntryStep],
     ['verifyRecoveryEmail', VerifyEmailRecoveryCode],
     ['enterRecoverySms', ConfirmPhoneVerification],
@@ -45,6 +50,8 @@ const forgotPasswordSteps: [ForgotPasswordState, ComponentType<ForgotPasswordSte
     [{ authenticatedRecovery: 'activeSessionInstructions' }, ShowSignedInResetSteps],
     [{ authenticatedRecovery: 'socialRecoveryOffer' }, SocialRecoveryStep],
     [{ authenticatedRecovery: 'emergencyAccessOffer' }, EmergencyAccessStep],
+    [{ memberRecovery: 'adminApproval' }, MemberAdminApproval],
+    [{ memberRecovery: 'rejected' }, MemberRequestRejected],
     ['offerDataLossReset', ResetPasswordWithDataLoss],
     ['recoveryFailed', AccountLost],
     ['setNewPassword', ResetPassword],

@@ -7,7 +7,7 @@ import { sendTelemetryReport, telemetryReportsBatchQueue } from '@proton/shared/
 
 interface EventProps {
     step: string;
-    method: RecoveryMethod | undefined | 'device-recovery';
+    method: RecoveryMethod | undefined | 'device-recovery' | 'admin-approval';
 }
 
 /**

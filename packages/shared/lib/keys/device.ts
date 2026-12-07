@@ -60,6 +60,11 @@ export interface DeviceData {
     deviceOutput: AuthDeviceOutput;
 }
 
+export interface RecoveryAuthDeviceData {
+    deviceSecretData: DeviceSecretData;
+    deviceOutput: Pick<AuthDeviceOutput, 'ID' | 'DeviceToken' | 'ConfirmationCodeVersion'>;
+}
+
 export interface DeviceSecretUser {
     deviceSecretData: DeviceSecretData;
     keyPassword: string;
@@ -348,7 +353,13 @@ const decryptAuthDeviceSecret = async ({ key, encryptedSecret }: { key: CryptoKe
     return uint8ArrayToUtf8String(decryptedSecret);
 };
 
-export const getRecoveryAuthDeviceKeyPassword = async ({ api, deviceData }: { api: Api; deviceData: DeviceData }) => {
+export const getRecoveryAuthDeviceKeyPassword = async ({
+    api,
+    deviceData,
+}: {
+    api: Api;
+    deviceData: RecoveryAuthDeviceData;
+}) => {
     const {
         AuthDevice: { EncryptedSecret },
     } = await api<{ AuthDevice: AssociateAuthDeviceOutput }>(

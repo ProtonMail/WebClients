@@ -15,6 +15,7 @@ import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
+import type { RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import {
     DeviceRecoveryLevel,
@@ -22,6 +23,7 @@ import {
     authMnemonicAndGetKeys,
     getDeviceRecoveryLevel,
     handleRequestRecoveryMethods,
+    performMemberPasswordReset,
     performPasswordChangeViaMnemonic,
     performPasswordReset,
 } from '../actions';
@@ -40,6 +42,7 @@ vi.mock('../actions', async () => ({
     getDeviceRecoveryLevel: vi.fn(),
     performPasswordReset: vi.fn(),
     performPasswordChangeViaMnemonic: vi.fn(),
+    performMemberPasswordReset: vi.fn(),
 }));
 
 const resetResponse = { UserID: 'user-id', UserKeys: [] } as unknown as ValidateResetTokenResponse;
@@ -109,6 +112,7 @@ beforeEach(() => {
     vi.mocked(getDeviceRecoveryLevel).mockReset().mockResolvedValue(DeviceRecoveryLevel.PARTIAL);
     vi.mocked(performPasswordReset).mockReset().mockResolvedValue(session);
     vi.mocked(performPasswordChangeViaMnemonic).mockReset().mockResolvedValue(session);
+    vi.mocked(performMemberPasswordReset).mockReset().mockResolvedValue(session);
 });
 
 describe('createForgotPasswordActors', () => {
@@ -516,6 +520,23 @@ describe('createForgotPasswordActors', () => {
             expect(telemetry.sendResetPasswordSuccess).toHaveBeenCalledWith({
                 step: 'setNewPassword',
                 method: 'device-recovery',
+            });
+        });
+
+        it('reports a member’s reset as an administrator approval, also when it was resumed', async () => {
+            const { services, telemetry } = makeServices();
+            await run(
+                createForgotPasswordActors(services).resetPassword,
+                resetInput({
+                    ownershipVerificationMethod: undefined,
+                    memberSession: { UID: 'member-uid', LocalID: 3 },
+                    memberApproval: { deviceData: {} as RecoveryAuthDeviceData, keyPassword: 'key-password' },
+                })
+            );
+            expect(performMemberPasswordReset).toHaveBeenCalled();
+            expect(telemetry.sendResetPasswordSuccess).toHaveBeenCalledWith({
+                step: 'setNewPassword',
+                method: 'admin-approval',
             });
         });
 

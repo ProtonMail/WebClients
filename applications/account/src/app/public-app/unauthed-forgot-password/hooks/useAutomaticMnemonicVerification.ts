@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
-import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { uint8ArrayToBinaryString } from '@proton/shared/lib/helpers/encoding';
 
 import { ForgotPasswordContext } from '../wizard/ForgotPasswordContext';
@@ -19,7 +18,6 @@ export const useAutomaticMnemonicVerification = () => {
     const { send } = ForgotPasswordContext.useActorRef();
     const history = useHistory();
     const location = useLocation();
-    const errorHandler = useErrorHandler();
 
     useEffect(() => {
         const hash = location.hash.slice(1);
@@ -31,8 +29,8 @@ export const useAutomaticMnemonicVerification = () => {
         let params;
         try {
             params = decodeAutomaticResetParams(hash);
-        } catch (error) {
-            errorHandler(error);
+        } catch {
+            return;
         }
 
         if (!params) {

@@ -1,27 +1,42 @@
 import { type AnyActorLogic, createActor, fromCallback, fromPromise, waitFor } from 'xstate';
 import type { StateValue } from 'xstate';
 
+import {
+    hasSavedMemberResetRequest,
+    saveMemberResetRequest,
+} from '@proton/account-recovery/memberRecovery/memberRecovery';
+import {
+    MemberDeviceRejectedError,
+    MemberResetNotAvailableError,
+} from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
 import type {
     DelegatedAccessSummary,
     ExistingSession,
     RecoveryMethod,
     ValidateResetTokenResponse,
+    VerifiedRecoveryMethod,
 } from '@proton/shared/lib/api/reset';
 import type { AuthResponse } from '@proton/shared/lib/authentication/interface';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { DelegatedAccessTypeEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
+import { ConfirmationCodeVersion, type RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 
 import { DeviceRecoveryLevel } from '../actions';
 import {
     type UnauthedForgotPasswordMachineEmitted,
     UnauthedForgotPasswordStateMachine,
     UnauthedForgotPasswordStateMachineTags,
+    selectApiErrorMessage,
     selectCanGoBack,
+    selectMemberApprovalFailed,
+    selectMemberConfirmationCode,
     selectSessionExpired,
 } from './UnauthedForgotPasswordStateMachine';
 import type {
     CodeInput,
     ForgotPasswordActors,
+    MemberApproval,
     MnemonicDataWithoutAPI,
     OwnershipProof,
     ResetPasswordInput,
@@ -37,7 +52,12 @@ import {
 } from './forgotPasswordErrors';
 
 function makeResetResponse(
-    overrides: { Sessions?: ExistingSession[]; DelegatedAccesses?: DelegatedAccessSummary[] } = {}
+    overrides: {
+        Sessions?: ExistingSession[];
+        DelegatedAccesses?: DelegatedAccessSummary[];
+        Methods?: VerifiedRecoveryMethod[];
+        Addresses?: Address[];
+    } = {}
 ): ValidateResetTokenResponse {
     return {
         Sessions: [],
@@ -70,6 +90,30 @@ const emergencyContact = () => makeContact(DelegatedAccessTypeEnum.EmergencyAcce
 
 const mnemonicData: MnemonicDataWithoutAPI = { authResponse: {} as AuthResponse, decryptedUserKeys: [] };
 
+const memberAddresses = [{ ID: 'address-id' }] as Address[];
+
+const makeMemberProof = (
+    methods: VerifiedRecoveryMethod[] = ['admin'],
+    deviceRecoveryLevel = DeviceRecoveryLevel.NONE
+) =>
+    makeOwnershipProof({
+        deviceRecoveryLevel,
+        resetResponse: makeResetResponse({ Methods: methods, Addresses: memberAddresses }),
+    });
+
+const memberSession = { UID: 'member-uid', LocalID: 3 };
+
+const memberDevice = {
+    deviceOutput: { ID: 'device-id', DeviceToken: 'device-token', ConfirmationCodeVersion: ConfirmationCodeVersion.V2 },
+    deviceSecretData: {
+        confirmationCodes: { [ConfirmationCodeVersion.V1]: 'AAAA', [ConfirmationCodeVersion.V2]: 'B2C3' },
+    },
+} as unknown as RecoveryAuthDeviceData;
+
+const memberApproval: MemberApproval = { deviceData: memberDevice, keyPassword: 'key-password' };
+
+const waitsForever = () => fromPromise(() => new Promise<never>(() => {}));
+
 const apiError = (code: number) => ({ data: { Code: code, Error: `error ${code}` } });
 
 /** How the requests fail in the ways the machine acts on (`forgotPasswordErrors`). */
@@ -95,7 +139,10 @@ interface Harness {
 
 const harnesses = new WeakMap<object, Harness>();
 
-function startActor(overrides: Partial<Record<keyof ForgotPasswordActors, AnyActorLogic>> = {}) {
+function startActor(
+    overrides: Partial<Record<keyof ForgotPasswordActors, AnyActorLogic>> = {},
+    { hasSavedMemberReset = false } = {}
+) {
     const harness: Harness = {
         methods: [],
         hasEmergencyContacts: false,
@@ -133,13 +180,17 @@ function startActor(overrides: Partial<Record<keyof ForgotPasswordActors, AnyAct
             }),
             validateResetCode: fromPromise(async () => harness.proof),
             validatePhrase: fromPromise(async () => mnemonicData),
+            startMemberReset: fromPromise(async () => memberSession),
+            createMemberDevice: fromPromise(async () => memberDevice),
+            resumeMemberReset: fromPromise(async () => ({ ...memberApproval, session: memberSession })),
+            waitForMemberApproval: fromPromise(async () => memberApproval),
             resetPassword: fromPromise(async ({ input }: { input: ResetPasswordInput }) => {
                 harness.resets.push(input);
             }),
             ...overrides,
         } as NonNullable<Parameters<typeof UnauthedForgotPasswordStateMachine.provide>[0]['actors']>,
     });
-    const actor = createActor(machine);
+    const actor = createActor(machine, { input: { hasSavedMemberReset } });
     actor.on('*', (event) => harness.emitted.push(event));
     harnesses.set(actor, harness);
     return actor.start();
@@ -1875,6 +1926,246 @@ describe('UnauthedForgotPasswordStateMachine', () => {
             expect(harnessOf(actor).resets).toEqual([
                 expect.objectContaining({ newPassword: 'new password', mnemonicData, resetResponse: undefined }),
             ]);
+        });
+    });
+
+    describe('memberRecovery', () => {
+        it('asks an administrator, even with a device recovery file, then resets with the approval', async () => {
+            const startMemberReset = vi.fn(async (_input: unknown) => memberSession);
+            const createMemberDevice = vi.fn(async (_input: unknown) => memberDevice);
+            const actor = startActor({
+                startMemberReset: fromPromise(({ input }) => startMemberReset(input)),
+                createMemberDevice: fromPromise(({ input }) => createMemberDevice(input)),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof(['admin'], DeviceRecoveryLevel.FULL));
+            await waitForState(actor, 'setNewPassword');
+
+            actor.send({ type: 'password.submitted', payload: { password: 'new password' } });
+            await waitForState(actor, { setNewPassword: 'signedIn' });
+
+            expect(startMemberReset).toHaveBeenCalledWith({ username: 'user@example.com', token: 'token-abc' });
+            expect(createMemberDevice).toHaveBeenCalledWith({
+                session: memberSession,
+                addresses: memberAddresses,
+            });
+            expect(harnessOf(actor).resets).toEqual([
+                expect.objectContaining({ newPassword: 'new password', memberSession, memberApproval }),
+            ]);
+        });
+
+        it('shows the device’s confirmation code while the administrator hasn’t approved', async () => {
+            const actor = startActor({ waitForMemberApproval: waitsForever() });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+
+            const snapshot = await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+            expect(selectMemberConfirmationCode(snapshot)).toBe('B2C3');
+        });
+
+        it('offers the recovery phrase first, and an administrator as another way', async () => {
+            const startMemberReset = vi.fn(async () => memberSession);
+            const actor = startActor({
+                startMemberReset: fromPromise(() => startMemberReset()),
+                waitForMemberApproval: waitsForever(),
+            });
+            await sendRecoveryStarted(actor, ['email', 'mnemonic']);
+            await submitCode(actor, makeMemberProof(['mnemonic', 'admin']));
+            await waitForState(actor, { mnemonicRecovery: 'enterPhrase' });
+            expect(startMemberReset).not.toHaveBeenCalled();
+
+            actor.send({ type: 'decision.skip' });
+
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+        });
+
+        it('says the administrator rejected the reset, and back starts a new attempt', async () => {
+            const actor = startActor({
+                waitForMemberApproval: fromPromise(() =>
+                    Promise.reject(new MemberDeviceRejectedError(apiError(10303)))
+                ),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, { memberRecovery: 'rejected' });
+            expect(errors(actor)).toEqual([]);
+
+            actor.send({ type: 'decision.back' });
+
+            const snapshot = await waitForState(actor, 'entry');
+            expect(snapshot.context.memberSession).toBeUndefined();
+            expect(snapshot.context.memberDevice).toBeUndefined();
+        });
+
+        it('creates the device again on the same session when the user retries', async () => {
+            const startMemberReset = vi.fn(async () => memberSession);
+            const createMemberDevice = vi
+                .fn()
+                .mockRejectedValueOnce(new Error('network'))
+                .mockResolvedValueOnce(memberDevice);
+            const actor = startActor({
+                startMemberReset: fromPromise(() => startMemberReset()),
+                createMemberDevice: fromPromise(() => createMemberDevice()),
+                waitForMemberApproval: waitsForever(),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            const failed = await waitForState(actor, { memberRecovery: { adminApproval: 'failed' } });
+            expect(selectMemberApprovalFailed(failed)).toBe(true);
+            expect(errors(actor)).toEqual([new Error('network')]);
+
+            actor.send({ type: 'decision.confirm' });
+
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+            expect(startMemberReset).toHaveBeenCalledTimes(1);
+            expect(createMemberDevice).toHaveBeenCalledTimes(2);
+        });
+
+        it('checks the approval again, on the same device, when checking it failed', async () => {
+            const createMemberDevice = vi.fn(async () => memberDevice);
+            const waitForMemberApproval = vi
+                .fn()
+                .mockRejectedValueOnce(new Error('network'))
+                .mockResolvedValueOnce(memberApproval);
+            const actor = startActor({
+                createMemberDevice: fromPromise(() => createMemberDevice()),
+                waitForMemberApproval: fromPromise(() => waitForMemberApproval()),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, { memberRecovery: { adminApproval: 'failed' } });
+
+            actor.send({ type: 'decision.confirm' });
+
+            await waitForState(actor, 'setNewPassword');
+            expect(createMemberDevice).toHaveBeenCalledTimes(1);
+            expect(waitForMemberApproval).toHaveBeenCalledTimes(2);
+        });
+
+        it('says the reset isn’t available when the organization doesn’t have it', async () => {
+            const actor = startActor({
+                startMemberReset: fromPromise(() =>
+                    Promise.reject(new MemberResetNotAvailableError(apiError(API_CUSTOM_ERROR_CODES.NOT_ALLOWED)))
+                ),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+
+            const snapshot = await waitForState(actor, 'recoveryMethodVerificationError');
+            expect(selectApiErrorMessage(snapshot)).toBe(
+                'Your organization manages your password. Contact your administrator to reset it.'
+            );
+        });
+
+        it('takes a member’s reset link to an administrator, not the password form', async () => {
+            const actor = startActor({ waitForMemberApproval: waitsForever() });
+            harnessOf(actor).proof = makeMemberProof();
+            actor.send({ type: 'resetLink.opened', payload: { username: 'user@example.com', token: 'link-token' } });
+
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+        });
+
+        it('goes straight to the new password with the approved request this browser saved', async () => {
+            const actor = startActor({}, { hasSavedMemberReset: true });
+            await waitForState(actor, 'setNewPassword');
+
+            actor.send({ type: 'password.submitted', payload: { password: 'new password' } });
+            await waitForState(actor, { setNewPassword: 'signedIn' });
+
+            expect(harnessOf(actor).resets).toEqual([expect.objectContaining({ memberSession, memberApproval })]);
+        });
+
+        it('waits for an administrator again with a saved request they haven’t approved yet', async () => {
+            const actor = startActor(
+                {
+                    resumeMemberReset: fromPromise(async () => ({
+                        session: memberSession,
+                        deviceData: memberDevice,
+                        keyPassword: undefined,
+                    })),
+                    waitForMemberApproval: waitsForever(),
+                },
+                { hasSavedMemberReset: true }
+            );
+
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+            expect(actor.getSnapshot().context).toMatchObject({
+                memberSession,
+                memberDevice,
+                memberApproval: undefined,
+            });
+        });
+
+        it('says an administrator denied the saved request', async () => {
+            const actor = startActor(
+                {
+                    resumeMemberReset: fromPromise(() => Promise.reject(new MemberDeviceRejectedError(undefined))),
+                },
+                { hasSavedMemberReset: true }
+            );
+
+            await waitForState(actor, { memberRecovery: 'rejected' });
+        });
+
+        it('resumes the saved request once, not each time the entry step is back', async () => {
+            const resumeMemberReset = vi.fn(() => Promise.reject(new Error('offline')));
+            const actor = startActor(
+                { resumeMemberReset: fromPromise(resumeMemberReset) },
+                { hasSavedMemberReset: true }
+            );
+
+            await waitForState(actor, { entry: 'idle' });
+
+            expect(resumeMemberReset).toHaveBeenCalledTimes(1);
+            expect(actor.getSnapshot().context.hasSavedMemberReset).toBe(false);
+        });
+
+        it('stays on the entry step, without an error, when the saved request can’t be resumed', async () => {
+            const actor = startActor(
+                { resumeMemberReset: fromPromise(async () => undefined) },
+                { hasSavedMemberReset: true }
+            );
+
+            await waitForState(actor, { entry: 'idle' });
+            expect(errors(actor)).toEqual([]);
+        });
+
+        it('starts a new attempt on back, since the reset code is used up', async () => {
+            const actor = startActor({ waitForMemberApproval: waitsForever() });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+
+            actor.send({ type: 'decision.back' });
+
+            await waitForState(actor, 'entry');
+        });
+
+        it('forgets the request this browser saved when the session expires', async () => {
+            const actor = startActor({ waitForMemberApproval: waitsForever() });
+            saveMemberResetRequest({ session: memberSession, deviceData: memberDevice });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+
+            harnessOf(actor).expireSession();
+
+            await waitForState(actor, 'entry');
+            expect(actor.getSnapshot().context.sessionExpired).toBe(true);
+            expect(hasSavedMemberResetRequest()).toBe(false);
+        });
+
+        it('forgets the request this browser saved on back', async () => {
+            const actor = startActor({ waitForMemberApproval: waitsForever() });
+            saveMemberResetRequest({ session: memberSession, deviceData: memberDevice });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, { memberRecovery: { adminApproval: 'waitingForAdmin' } });
+
+            actor.send({ type: 'decision.back' });
+
+            await waitForState(actor, 'entry');
+            expect(hasSavedMemberResetRequest()).toBe(false);
         });
     });
 });
