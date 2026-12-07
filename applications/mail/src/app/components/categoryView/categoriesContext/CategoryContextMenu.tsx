@@ -19,14 +19,14 @@ interface Props {
 }
 
 export const CategoryContextMenu = ({ onCategoryMove }: Props) => {
-    const { shouldShowTabs, activeCategoriesTabs } = useCategoriesView();
+    const { canMoveToCategories, activeCategoriesTabs } = useCategoriesView();
 
     const currentCategories = useMailSelector(selectCategoryIDs);
     const labelID = useMailSelector(selectLabelID);
     const { selectAll } = useSelectAll({ labelID });
     const { sendReportRecategorizeEmail } = useCategoriesTelemetry();
 
-    if (!shouldShowTabs || selectAll) {
+    if (!canMoveToCategories || selectAll) {
         return null;
     }
 

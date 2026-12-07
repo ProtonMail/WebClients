@@ -54,6 +54,13 @@ describe('selectCanMoveToCategories', () => {
         expect(selectCanMoveToCategories(state)).toBe(false);
     });
 
+    it('returns false when searching in almost all mail', () => {
+        const state = buildMailState(
+            elementsState({ params: { labelID: MAILBOX_LABEL_IDS.ALMOST_ALL_MAIL, isSearching: true } })
+        );
+        expect(selectCanMoveToCategories(state)).toBe(false);
+    });
+
     it('returns false outside of Inbox', () => {
         const state = buildMailState(elementsState({ params: { labelID: MAILBOX_LABEL_IDS.DRAFTS } }));
         expect(selectCanMoveToCategories(state)).toBe(false);
