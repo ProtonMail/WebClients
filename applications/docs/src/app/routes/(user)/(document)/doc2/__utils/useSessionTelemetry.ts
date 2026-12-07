@@ -17,7 +17,11 @@ const EXPECTED_STOPS: ReadonlySet<RecoveryCondition> = new Set<RecoveryCondition
 ])
 
 /** Stops that mean a bug in the app or the SDK, not the network or the server */
-const ERROR_STOPS: ReadonlySet<RecoveryCondition> = new Set<RecoveryCondition>(['encryptionFailed', 'clientRejected'])
+const ERROR_STOPS: ReadonlySet<RecoveryCondition> = new Set<RecoveryCondition>([
+  'internalError',
+  'encryptionFailed',
+  'clientRejected',
+])
 
 /**
  * Reports the session's unexpected stops to Sentry, once per condition for the session's life, with a fingerprint per
