@@ -1,4 +1,6 @@
-import { act, fireEvent, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
+
+import { act, fireEvent, waitFor, within } from '@testing-library/react';
 
 import { AttachmentAction } from '@proton/mail-composer/attachments/attachmentListTypes';
 import type { Attachment, Message } from '@proton/shared/lib/interfaces/mail/Message';
@@ -11,6 +13,27 @@ import { mailTestRender } from '../../../../helpers/tests/render';
 import type { AttachmentDriveSavesState } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import { attachmentDriveSavesActions } from '../../../../store/attachmentDriveSaves/attachmentDriveSavesSlice';
 import AttachmentList from './AttachmentList';
+import SaveToDriveSpotlight from './SaveToDriveSpotlight';
+
+vi.mock('./SaveToDriveSpotlight', () => ({ __esModule: true, default: vi.fn() }));
+
+const mockPreview = vi.hoisted(() => vi.fn());
+// The real preview decrypts the attachment, which the test render can't do
+vi.mock('./AttachmentPreview', async () => {
+    const { forwardRef, useImperativeHandle } = await import('react');
+    return {
+        __esModule: true,
+        default: forwardRef((_props, ref) => {
+            useImperativeHandle(ref, () => ({ preview: mockPreview }));
+            return null;
+        }),
+    };
+});
+
+const mockedSaveToDriveSpotlight = vi.mocked(SaveToDriveSpotlight);
+const getLastSpotlightProps = () => {
+    return mockedSaveToDriveSpotlight.mock.lastCall?.[0];
+};
 
 const localID = 'localID';
 const cid = 'cid';
@@ -33,6 +56,12 @@ const props = {
 };
 
 describe('AttachmentsList', () => {
+    beforeEach(() => {
+        mockedSaveToDriveSpotlight.mockImplementation(({ children }: { children: ReactNode }) => {
+            return <span data-testid="save-to-drive-spotlight">{children}</span>;
+        });
+    });
+
     afterEach(() => {
         clearAll();
         vi.restoreAllMocks();
@@ -116,6 +145,69 @@ describe('AttachmentsList', () => {
 
             expect(queryByRole('button', { name: 'Save archive.zip to Proton Drive' })).toBeNull();
             expect(getByRole('button', { name: 'Download archive.zip' })).toBeInTheDocument();
+        });
+
+        describe('spotlight', () => {
+            const photo = { ID: 'ID4', Name: 'photo.png', MIMEType: 'image/png' } as Attachment;
+
+            const list = (
+                onSaveToDrive: (attachment: Attachment) => Promise<void>,
+                messageDocument?: { initialized: boolean }
+            ) => {
+                return (
+                    <AttachmentList
+                        {...props}
+                        message={{ ...props.message, messageImages: createMessageImages([]), messageDocument }}
+                        attachments={[archive, photo]}
+                        primaryAction={AttachmentAction.Preview}
+                        secondaryAction={AttachmentAction.Download}
+                        collapsable={false}
+                        onSaveToDrive={onSaveToDrive}
+                    />
+                );
+            };
+
+            beforeEach(() => {
+                mockUseFlag().mockImplementation((flag) => flag === MailFeatureFlag.MailSaveToDrive);
+            });
+
+            it('puts the spotlight on the first attachment only', async () => {
+                const { getAllByTestId } = await mailTestRender(list(() => Promise.resolve()));
+
+                const [archiveItem, photoItem] = getAllByTestId('attachment-item');
+                expect(within(archiveItem).queryByTestId('save-to-drive-spotlight')).not.toBeNull();
+                expect(within(photoItem).queryByTestId('save-to-drive-spotlight')).toBeNull();
+            });
+
+            it('dismisses it and still saves when Save to Drive is clicked on another attachment', async () => {
+                const onSaveToDrive = vi.fn(() => Promise.resolve());
+                const { getByRole } = await mailTestRender(list(onSaveToDrive));
+                expect(getLastSpotlightProps()?.isDismissed).toBe(false);
+
+                fireEvent.click(getByRole('button', { name: 'Save photo.png to Proton Drive' }));
+
+                expect(onSaveToDrive).toHaveBeenCalledWith(photo);
+                expect(getLastSpotlightProps()?.isDismissed).toBe(true);
+            });
+
+            it('dismisses it when an attachment preview opens', async () => {
+                const { getByTestId } = await mailTestRender(list(() => Promise.resolve()));
+
+                fireEvent.click(getByTestId('attachment-item:photo.png--primary-action'));
+
+                await waitFor(() => {
+                    expect(mockPreview).toHaveBeenCalledWith(photo);
+                });
+                expect(getLastSpotlightProps()?.isDismissed).toBe(true);
+            });
+
+            it("tells the spotlight when the email's body is ready", async () => {
+                const { rerender } = await mailTestRender(list(() => Promise.resolve()));
+                expect(getLastSpotlightProps()?.isBodyReady).toBe(false);
+
+                await rerender(list(() => Promise.resolve(), { initialized: true }));
+                expect(getLastSpotlightProps()?.isBodyReady).toBe(true);
+            });
         });
 
         describe('while saving', () => {
