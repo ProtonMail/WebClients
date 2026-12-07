@@ -17,7 +17,6 @@ export const defaultFlags: Flags = {
     isAlwaysOnVpnEnabled: false,
     isReferralProgramEnabled: false,
     isReferralBusinessEnabled: false,
-    isDriveEasySwitchNewUIEnabled: false,
     isMemberResetEnabled: false,
     canDisplayNonPrivateEmailPhone: false,
     isScribeEnabled: false,

@@ -39,9 +39,7 @@ const SettingsArea = ({ config, app }: Props) => {
     const [hasAccessToBYOE] = useBYOEFeatureStatus();
     const [user] = useUser();
     const showByoeReminder = useFlag('InboxByoeNewMessageReminderClient') && getIsBYOEAccount(user);
-    const isDriveEnabled = useFlag('EasySwitchB2CForDriveWeb');
-    // Also needs the base Drive flag, which loads the Drive SDK provider this flow depends on.
-    const isDriveNewUIEnabled = useFlag('EasySwitchB2CForDriveWebNewUI') && isDriveEnabled && app === APPS.PROTONDRIVE;
+    const isDriveApp = app === APPS.PROTONDRIVE;
     // B2B admins and members --> no Drive import section
     const isDriveImportRestricted = useIsDriveImportRestricted();
     const [DriveProvider, setDriveProvider] = useState<
@@ -53,26 +51,23 @@ const SettingsArea = ({ config, app }: Props) => {
     const hasAccessToOLES = olesFeatureStatus.featureSupported && olesFeatureStatus.allowedForUser;
 
     useEffect(() => {
-        if (!isDriveEnabled) {
-            return;
-        }
-        // @proton/drive is dynamically imported to keep it out of the activation bundle when the flag is off.
+        // @proton/drive is dynamically imported to keep it out of the activation bundle.
         // A static import would pull the drive SDK into every app that uses activation (mail, account, etc.).
         import('@proton/drive/LazyDriveProvider')
             .then(({ LazyDriveProvider }) => setDriveProvider(() => LazyDriveProvider))
             .catch(noop);
-    }, [isDriveEnabled]);
+    }, []);
 
     const renderEasySwitch = (drive?: ProtonDriveClient) => (
-        <EasySwitchStoreProvider drive={drive} oauthViews={isDriveNewUIEnabled ? driveOAuthViewsOverride : undefined}>
+        <EasySwitchStoreProvider drive={drive} oauthViews={isDriveApp ? driveOAuthViewsOverride : undefined}>
             <EasySwitchStoreInitializer>
                 <PrivateMainSettingsArea config={config}>
-                    {isDriveNewUIEnabled && isDriveImportRestricted ? null : (
+                    {isDriveApp && isDriveImportRestricted ? null : (
                         <SettingsSectionWide data-testid="SettingsArea:forwardSection">
                             <ProviderCard
                                 app={app}
-                                entryView={isDriveNewUIEnabled ? DriveConnectEntry : undefined}
-                                showAdvancedImport={!isDriveNewUIEnabled}
+                                entryView={isDriveApp ? DriveConnectEntry : undefined}
+                                showAdvancedImport={!isDriveApp}
                                 source={
                                     hasAccessToBYOE
                                         ? EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS_BYOE
@@ -103,7 +98,7 @@ const SettingsArea = ({ config, app }: Props) => {
                     </SettingsSectionWide>
                 </PrivateMainSettingsArea>
             </EasySwitchStoreInitializer>
-            {isDriveNewUIEnabled ? <DriveImportOutcomeModal /> : null}
+            {isDriveApp ? <DriveImportOutcomeModal /> : null}
         </EasySwitchStoreProvider>
     );
 

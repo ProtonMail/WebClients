@@ -199,7 +199,6 @@ const MainContainerContent: FunctionComponent = () => {
         isAlwaysOnVpnEnabled,
         isReferralProgramEnabled,
         isReferralBusinessEnabled: false,
-        isDriveEasySwitchNewUIEnabled: false,
         isMemberResetEnabled,
     };
 

@@ -9,12 +9,10 @@ import isTruthy from '@proton/utils/isTruthy';
 
 import { useOnboarding } from '../../legacy/components/onboarding/useOnboarding';
 import { useDesktopDownloads } from '../../legacy/hooks/drive/useDesktopDownloads';
-import { useInitializeFreeUploadTimer } from '../../modules/freeUpload';
 import { Actions, countActionWithTelemetry } from '../../utils/telemetry';
 import type { DriveOnboardingModalViewProps } from './DriveOnboardingModalView';
 import { B2BInviteStep, B2BInviteStepButtons } from './steps/B2BInviteStep';
 import { DesktopAppStep, DesktopAppStepButtons } from './steps/DesktopAppStep';
-import { FreeUploadStep, FreeUploadStepButtons } from './steps/FreeUploadStep';
 import { MobileAppStep, MobileAppStepButtons } from './steps/MobileAppStep';
 import { PendingInvitationStep, PendingInvitationStepButtons } from './steps/PendingInvitationStep';
 import { ThemeStep, ThemeStepButtons } from './steps/ThemeStep';
@@ -43,8 +41,6 @@ export const useDriveOnboardingModalState = ({
     const showDesktopAppStep = !!preferredPlatform && !isMobile();
     const showPendingInvitationsStep = !showB2BInviteStep && hasPendingExternalInvitations;
 
-    const { eligibleForFreeUpload, initializeTimer } = useInitializeFreeUploadTimer();
-
     useEffect(() => {
         if (open) {
             void countActionWithTelemetry(Actions.OnboardingV2Shown);
@@ -65,19 +61,13 @@ export const useDriveOnboardingModalState = ({
         [MobileAppStep, MobileAppStepButtons],
         showB2BInviteStep && [B2BInviteStep, B2BInviteStepButtons],
         showPendingInvitationsStep && [PendingInvitationStep, PendingInvitationStepButtons],
-        eligibleForFreeUpload && [FreeUploadStep, FreeUploadStepButtons],
     ].filter(isTruthy) as [() => ReactNode, () => ReactNode, any][];
 
-    const onNext = async () => {
+    const onNext = () => {
         if (step < steps.length - 1) {
             setStep((step) => step + 1);
         } else {
             setWelcomeFlagsDone();
-
-            if (eligibleForFreeUpload) {
-                await initializeTimer();
-            }
-
             onClose?.();
         }
     };

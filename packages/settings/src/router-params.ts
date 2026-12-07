@@ -57,7 +57,6 @@ export type Flags = {
     isLumoApiEnabled: boolean;
     isReferralProgramEnabled: boolean;
     isReferralBusinessEnabled: boolean;
-    isDriveEasySwitchNewUIEnabled: boolean;
     isMemberResetEnabled: boolean;
 };
 

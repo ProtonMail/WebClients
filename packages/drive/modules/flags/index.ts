@@ -2,6 +2,5 @@ export { useFlagsDriveDirectSharing } from './internal/sharingModal/useFlagsDriv
 export { useFlagsDriveDocsPublicSharing } from './internal/sharingModal/useFlagsDriveDocsPublicSharing';
 export { useFlagsDrivePublicSharing } from './internal/sharingModal/useFlagsDrivePublicSharing';
 export { unleashVanillaStore as featureFlagStore } from './internal/unleash.store';
-export { useFlagsDriveEasySwitch } from './internal/useFlagsDriveEasySwitch';
 export { useFlagsDriveLumo } from './internal/useFlagsDriveLumo';
 export { useFlagsDriveSheet } from './internal/useFlagsDriveSheet';

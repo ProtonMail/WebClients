@@ -5,7 +5,6 @@ import { getModelState } from '@proton/account/testing/getModelState';
 import { useWriteableCalendars } from '@proton/calendar/calendars/hooks';
 import { ADDRESS_FLAGS } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { EASY_SWITCH_SOURCES, ImportProvider, ImportType } from '../../../interface';
 import { useDriveSdk } from '../../../logic/driveContext';
@@ -18,11 +17,6 @@ const { restriction } = vi.hoisted(() => ({ restriction: { isRestricted: false }
 
 vi.mock('../OAuth/Drive/useIsDriveImportRestricted', () => ({
     useIsDriveImportRestricted: () => restriction.isRestricted,
-}));
-
-vi.mock('@proton/unleash/useFlag', () => ({
-    __esModule: true,
-    useFlag: vi.fn(),
 }));
 
 vi.mock('../../../logic/driveContext', async () => ({
@@ -48,12 +42,8 @@ vi.mock('@proton/byoe/src/components/BYOEClaimProtonAddressModal/BYOEClaimProton
     default: () => <div data-testid="byoeClaimProtonAddressModal" />,
 }));
 
-const mockedUseFlag = useFlag as Mock;
 const mockedUseWriteableCalendars = useWriteableCalendars as Mock;
 const mockedUseDriveSdk = useDriveSdk as Mock;
-
-const setDriveFlag = (enabled: boolean) =>
-    mockedUseFlag.mockImplementation((flag: string) => (flag === 'EasySwitchB2CForDriveWeb' ? enabled : false));
 
 // Drive is only offered once the host app has initialized the Drive SDK.
 // The modal reads the client via useDriveSdk().
@@ -85,8 +75,8 @@ const renderModal = (provider: ImportProvider, options?: RenderOptions) =>
     );
 
 beforeEach(() => {
-    setDriveFlag(false);
-    setDriveInitialized(true);
+    // Drive is offered only in the Drive option tests below
+    setDriveInitialized(false);
     setHasWriteableCalendar(false);
 });
 
@@ -212,11 +202,11 @@ describe('ProductSelectionModal - product selection', () => {
 describe('ProductSelectionModal - Drive option', () => {
     beforeEach(() => {
         restriction.isRestricted = false;
+        setDriveInitialized(true);
     });
 
     it('hides Drive from B2B users and never submits it', () => {
         restriction.isRestricted = true;
-        setDriveFlag(true);
         renderModal(ImportProvider.GOOGLE);
 
         expect(screen.queryByTestId('productCheckbox:Drive')).not.toBeInTheDocument();
@@ -226,8 +216,7 @@ describe('ProductSelectionModal - Drive option', () => {
         expect(getSubmittedProducts()).not.toContain(ImportType.DRIVE);
     });
 
-    it('shows Drive, pre-selected, when the flag is on and the provider is Google', () => {
-        setDriveFlag(true);
+    it('shows Drive, pre-selected, when the provider is Google', () => {
         renderModal(ImportProvider.GOOGLE);
 
         const driveCheckbox = screen.getByTestId('productCheckbox:Drive');
@@ -239,17 +228,7 @@ describe('ProductSelectionModal - Drive option', () => {
         expect(getSubmittedProducts()).toContain(ImportType.DRIVE);
     });
 
-    it('hides Drive when the flag is off, even for Google', () => {
-        setDriveFlag(false);
-        renderModal(ImportProvider.GOOGLE);
-
-        expect(screen.queryByTestId('productCheckbox:Drive')).not.toBeInTheDocument();
-        // The Google product block still renders the other products.
-        expect(screen.getByTestId('productCheckbox:Mail')).toBeInTheDocument();
-    });
-
-    it('hides Drive when the Drive SDK is not initialized, even with the flag on and Google', () => {
-        setDriveFlag(true);
+    it('hides Drive when the Drive SDK is not initialized, even for Google', () => {
         setDriveInitialized(false);
         renderModal(ImportProvider.GOOGLE);
 
@@ -261,8 +240,7 @@ describe('ProductSelectionModal - Drive option', () => {
         expect(getSubmittedProducts()).not.toContain(ImportType.DRIVE);
     });
 
-    it('hides Drive for Outlook even when the flag is on (Drive is Google-only)', () => {
-        setDriveFlag(true);
+    it('hides Drive for Outlook (Drive is Google-only)', () => {
         renderModal(ImportProvider.OUTLOOK);
 
         expect(screen.queryByTestId('productCheckbox:Drive')).not.toBeInTheDocument();
@@ -274,7 +252,6 @@ describe('ProductSelectionModal - Drive option', () => {
     });
 
     it('removes Drive when the selected provider is switched away from Google', () => {
-        setDriveFlag(true);
         renderModal(ImportProvider.GOOGLE);
 
         expect(screen.getByTestId('productCheckbox:Drive')).toBeInTheDocument();

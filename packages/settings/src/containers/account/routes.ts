@@ -481,7 +481,7 @@ export const getAccountAppRoutes = ({
         getHasStorageSplit(user) && !allSubscriptions.some(getHasVpnB2BPlan) && app !== APPS.PROTONVPN_SETTINGS;
 
     // External users have no Proton address to import mail into, but can still import files into Drive
-    const isDriveOnlyEasySwitch = app === APPS.PROTONDRIVE && flags.isDriveEasySwitchNewUIEnabled;
+    const isDriveOnlyEasySwitch = app === APPS.PROTONDRIVE;
     const showEasySwitchSection =
         (!isExternalUser || isBYOEUser || isDriveOnlyEasySwitch) &&
         !(
@@ -491,7 +491,7 @@ export const getAccountAppRoutes = ({
             app === APPS.PROTONLUMO
         ) &&
         !isSSOUser &&
-        !(app === APPS.PROTONDRIVE && flags.isDriveEasySwitchNewUIEnabled && entitlements.isB2B);
+        !(app === APPS.PROTONDRIVE && entitlements.isB2B);
 
     const showVideoConferenceSection =
         (flags.isZoomIntegrationEnabled || flags.isProtonMeetIntegrationEnabled) &&
@@ -1075,7 +1075,7 @@ export const getAccountAppRoutes = ({
                 id: 'easySwitch',
                 text: c('Title').t`Import via ${PRODUCT_NAMES.EASY_SWITCH}`,
                 description:
-                    app === APPS.PROTONDRIVE && flags.isDriveEasySwitchNewUIEnabled
+                    app === APPS.PROTONDRIVE
                         ? c('Description').t`Bring over your files and folders from another provider.`
                         : c('Description')
                               .t`Bring over your email, calendar events, and contacts from another provider.`,

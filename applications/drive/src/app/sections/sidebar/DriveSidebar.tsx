@@ -29,7 +29,6 @@ import {
 import { getCanAddStorage } from '@proton/shared/lib/user/storage';
 import clsx from '@proton/utils/clsx';
 
-import { FreeUploadCounter } from '../../legacy/components/layout/sidebar/DriveSidebar/FreeUploadCounter';
 import SidebarStorageUpsell from '../../legacy/components/layout/sidebar/SidebarStorageUpsell';
 import { useActiveShare } from '../../legacy/hooks/drive/useActiveShare';
 import { useDebug } from '../../legacy/hooks/drive/useDebug';
@@ -37,7 +36,6 @@ import type { ShareWithKey } from '../../legacy/store';
 import { useCreateDevice } from '../../legacy/store/_shares/useCreateDevice';
 import { useCreatePhotos } from '../../legacy/store/_shares/useCreatePhotos';
 import { useDefaultShare } from '../../legacy/store/_shares/useDefaultShare';
-import { useIsFreeUploadInProgress } from '../../modules/freeUpload';
 import { ActionMenuButton } from './ActionMenu/ActionMenuButton';
 import { DriveSidebarFooter } from './DriveSidebarFooter';
 import { DriveSidebarList } from './DriveSidebarList';
@@ -99,6 +97,7 @@ export const DriveSidebar = ({ isNewUploadDisabled, isHeaderExpanded, toggleHead
                 setDefaultShare(share);
             }
         });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [getDefaultShare]);
 
     useEffect(() => {
@@ -120,8 +119,6 @@ export const DriveSidebar = ({ isNewUploadDisabled, isHeaderExpanded, toggleHead
         setShowSideBar(!showSideBar);
     };
 
-    const isFreeUploadInProgress = useIsFreeUploadInProgress();
-
     return (
         <Sidebar
             app={APPS.PROTONDRIVE}
@@ -133,12 +130,10 @@ export const DriveSidebar = ({ isNewUploadDisabled, isHeaderExpanded, toggleHead
                 <ActionMenuButton className="hidden md:flex" collapsed={collapsed} disabled={isNewUploadDisabled} />
             }
             version={<DriveSidebarFooter />}
-            preFooter={isFreeUploadInProgress ? <FreeUploadCounter /> : null}
             postFooter={showStorage ? <SidebarStorageUpsell storageRef={storageRef} app={APPS.PROTONDRIVE} /> : null}
             navigationRef={navigationRef}
             collapsed={collapsed}
             footerVariant={showSideBar ? 'full' : 'hidden'}
-            wavyMeter={isFreeUploadInProgress}
         >
             <SidebarNav className="flex *:min-size-auto">
                 <div>

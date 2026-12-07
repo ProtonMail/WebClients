@@ -5,7 +5,6 @@ import { c } from 'ttag';
 import Table from '@proton/components/components/table/Table';
 import TableBody from '@proton/components/components/table/TableBody';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { EASY_SWITCH_TABLE_CLASS_NAME } from '../../constants';
 import { loadDashboard } from '../../logic/actions';
@@ -22,7 +21,6 @@ const ImportsTable = () => {
     const reportEntries = useEasySwitchSelector(selectReportEntriesByDate);
     const activeImporterEntries = useEasySwitchSelector(selectActiveImporterEntriesByDate);
     const dispatch = useEasySwitchDispatch();
-    const isDriveEnabled = useFlag('EasySwitchB2CForDriveWeb');
 
     const [organizationImports = []] = useImporterOrganizations();
 
@@ -50,11 +48,8 @@ const ImportsTable = () => {
             )}
 
             <div className="mb-2 color-weak">
-                {isDriveEnabled
-                    ? c('Info')
-                          .t`Import show one-time transfers of email, calendars, contacts, or files into your ${BRAND_NAME} account.`
-                    : c('Info')
-                          .t`Import show one-time transfers of email, calendars, or contacts into your ${BRAND_NAME} account.`}
+                {c('Info')
+                    .t`Import show one-time transfers of email, calendars, contacts, or files into your ${BRAND_NAME} account.`}
             </div>
             {reportEntries.length === 0 && activeImporterEntries.length === 0 ? (
                 <div className="color-weak">{c('Info').t`No import history.`}</div>

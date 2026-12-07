@@ -24,7 +24,6 @@ import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { APPS, BRAND_NAME, CALENDAR_APP_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';
-import { useFlag } from '@proton/unleash/useFlag';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { providerMap } from '../../../constants';
@@ -76,10 +75,9 @@ export const ProductSelectionModal = ({ onClose, provider, source, onComplete, .
 
     const hasCalendar = !isBYOEAccount && writeableCalendars.length > 0;
 
-    const isDriveFlagEnabled = useFlag('EasySwitchB2CForDriveWeb');
     const isDriveImportRestricted = useIsDriveImportRestricted();
     // Don't offer Drive unless the Drive SDK has been initialized by the host app.
-    const isDriveAvailable = isDriveFlagEnabled && !!drive && !isDriveImportRestricted;
+    const isDriveAvailable = !!drive && !isDriveImportRestricted;
 
     const [selectedProvider, setSelectedProvider] = useState(provider);
     const [selectedProducts, setSelectedProducts] = useState<ImportType[]>(

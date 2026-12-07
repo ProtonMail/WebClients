@@ -12,7 +12,7 @@ export type DriveOnboardingModalViewProps = ModalStateProps & {
     isLoading: boolean;
     step: number;
     steps: [() => ReactNode, () => ReactNode, any?][];
-    onNext: () => Promise<void>;
+    onNext: () => void;
     onBack: (() => void) | undefined;
 };
 

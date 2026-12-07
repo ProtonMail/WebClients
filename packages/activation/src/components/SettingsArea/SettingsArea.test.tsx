@@ -83,7 +83,7 @@ describe('SettingsArea', () => {
     describe('Drive import section', () => {
         const renderDriveSettings = () => {
             mockUseUser.mockReturnValue([{ Flags: [] }, false]);
-            vi.mocked(useFlag).mockReturnValue(true);
+            mockFlags([]);
             easySwitchRender(<SettingsArea config={{ ...settingsAreaConfig, subsections }} app={APPS.PROTONDRIVE} />);
         };
 

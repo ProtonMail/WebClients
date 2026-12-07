@@ -123,8 +123,6 @@ const MainContainerContent = () => {
     const isReferralB2C2BEnabled = useFlag('ReferralProgramB2C2B');
     const isLumoApiEnabled = useFlag('LumoAPIKeyManagement');
     const isServiceAccountsEnabled = useFlag('ServiceAccounts');
-    const isDriveEasySwitchEnabled = useFlag('EasySwitchB2CForDriveWeb');
-    const isDriveEasySwitchNewUIEnabled = useFlag('EasySwitchB2CForDriveWebNewUI') && isDriveEasySwitchEnabled;
 
     const { canUseCategoryView } = useCategoriesData();
 
@@ -215,7 +213,6 @@ const MainContainerContent = () => {
         isLumoApiEnabled,
         isReferralProgramEnabled,
         isReferralBusinessEnabled: isReferralProgramEnabled && isReferralB2C2BEnabled,
-        isDriveEasySwitchNewUIEnabled,
         isMemberResetEnabled,
     };
 
