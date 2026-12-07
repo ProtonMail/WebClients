@@ -7,7 +7,6 @@ const plan = (overrides: Partial<Parameters<typeof getSurveyOnboardingPlan>[0]> 
     getSurveyOnboardingPlan({
         isRegularB2C: true,
         isInStepsExperiment: false,
-        isSurveyEnabled: true,
         variant: 'T2',
         ...overrides,
     });
@@ -33,11 +32,8 @@ describe('getSurveyOnboardingPlan', () => {
         });
     });
 
-    it.each([
-        ['the flag is off', { isSurveyEnabled: false }],
-        ['the user has no arm', { variant: undefined }],
-    ])('keeps the regular cards when %s', (_, overrides) => {
-        expect(plan(overrides)).toMatchObject({ questions: [], replacesAppCards: false });
+    it('keeps the regular cards when the user has no arm', () => {
+        expect(plan({ variant: undefined })).toMatchObject({ questions: [], replacesAppCards: false });
     });
 
     it('leaves users of the steps experiment out of the survey', () => {

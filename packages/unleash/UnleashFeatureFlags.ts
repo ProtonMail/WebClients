@@ -317,7 +317,6 @@ export enum MailFeatureFlag {
     OnboardingStepsExperiment = 'OnboardingStepsExperiment',
     PasswordNudge = 'PasswordNudge',
     PasswordNudgeForPaidUsers = 'PasswordNudgeForPaidUsers',
-    PostSignupSurvey = 'PostSignupSurvey',
     PostSignupSurveyExperiment = 'PostSignupSurveyExperiment',
     RemoveReplyStyles = 'RemoveReplyStyles',
     // Shared with the API: it records the A/B assignment at signup with this same flag
