@@ -9,7 +9,6 @@ import ItemRowLayout from './ItemRowLayout';
 
 interface Props {
     conversationMode: boolean;
-    labelID: string;
     isCompactView: boolean;
     loading: boolean;
     columnLayout: boolean;
@@ -17,7 +16,7 @@ interface Props {
     index: number;
 }
 
-const SkeletonItem = ({ labelID, conversationMode, isCompactView, loading, element, columnLayout, index }: Props) => {
+const SkeletonItem = ({ conversationMode, isCompactView, loading, element, columnLayout, index }: Props) => {
     const ItemLayout = columnLayout ? ItemColumnLayout : ItemRowLayout;
 
     return (
@@ -48,7 +47,6 @@ const SkeletonItem = ({ labelID, conversationMode, isCompactView, loading, eleme
                 />
                 <ItemLayout
                     isCompactView={isCompactView}
-                    labelID={labelID}
                     loading={loading}
                     element={element}
                     conversationMode={conversationMode}

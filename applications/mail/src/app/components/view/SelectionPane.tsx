@@ -24,7 +24,6 @@ import {
     loadedEmpty,
     selectActiveCategoryID,
     selectLabelID,
-    taskRunningInLabel,
 } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import EmptyView from './EmptyView/EmptyView';
@@ -63,7 +62,6 @@ const SelectionPane = ({ checkedIDs = [], onCheckAll }: Props) => {
     const [labels] = useLabels();
     const [folders] = useFolders();
 
-    const taskIsRunningInLabel = useMailSelector((state) => taskRunningInLabel(state, { labelID }));
     const isLoadedEmpty = useMailSelector(loadedEmpty);
 
     const categoryID = useMailSelector(selectActiveCategoryID);
@@ -139,7 +137,7 @@ const SelectionPane = ({ checkedIDs = [], onCheckAll }: Props) => {
     };
 
     if (isSearch && isLoadedEmpty) {
-        return <EmptyView isSearch isUnread={false} labelID={labelID} isTaskRunningInLabel={!!taskIsRunningInLabel} />;
+        return <EmptyView isSearch isUnread={false} />;
     }
 
     if (checkeds === 0 && labelID === MAILBOX_LABEL_IDS.SPAM) {

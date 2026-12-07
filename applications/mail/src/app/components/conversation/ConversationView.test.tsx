@@ -22,6 +22,7 @@ import {
     initialize as initializeConversation,
     updateConversation,
 } from '../../store/conversations/conversationsActions';
+import { newElementsState } from '../../store/elements/elementsSlice';
 import ConversationView from './ConversationView';
 
 vi.mock('../../hooks/message/useGetMessageKeys');
@@ -33,10 +34,12 @@ const mockUseGetMessageKeys = () => {
 
 vi.setConfig({ testTimeout: 20000 });
 
+// The view reads the current label from the store
+const preloadedState = { elements: newElementsState({ params: { labelID: 'labelID' } }) };
+
 describe('ConversationView', () => {
     const props = {
         hidden: false,
-        labelID: 'labelID',
         conversationID: 'conversationID',
         mailSettings: {} as MailSettings,
         onBack: vi.fn(),
@@ -72,7 +75,7 @@ describe('ConversationView', () => {
         conversationStates?: ConversationState[];
         messageState?: MessageState;
     }) => {
-        const result = await mailTestRender(<></>);
+        const result = await mailTestRender(<></>, { preloadedState });
         const rerender = (newProps: Partial<typeof props> = {}) =>
             result.rerender(<ConversationView {...props} {...newProps} />);
 
@@ -330,7 +333,7 @@ describe('ConversationView', () => {
                 );
             };
 
-            const { store, rerender, container } = await mailTestRender(<></>);
+            const { store, rerender, container } = await mailTestRender(<></>, { preloadedState });
             store.dispatch(initializeConversation(conversationState));
             await act(async () => {
                 await rerender(<TestComponent {...props} />);

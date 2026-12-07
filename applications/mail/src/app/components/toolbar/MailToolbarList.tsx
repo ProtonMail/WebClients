@@ -80,7 +80,6 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
                 >
                     <div className="flex items-center flex-nowrap toolbar-inner gap-2">
                         <SelectAll
-                            labelID={labelID}
                             elementIDs={elementsData.elementIDs}
                             checkedIDs={actions.checkedIDs}
                             onCheck={actions.handleCheck}
@@ -125,7 +124,6 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
             >
                 <div className="flex items-center flex-nowrap toolbar-inner gap-2">
                     <SelectAll
-                        labelID={labelID}
                         elementIDs={elementsData.elementIDs}
                         checkedIDs={actions.checkedIDs}
                         onCheck={actions.handleCheck}
@@ -139,8 +137,6 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
                             <ReadUnreadButtons selectedIDs={actions.selectedIDs} onMarkAs={actions.handleMarkAs} />
                             {actions.selectedIDs.length > 0 && <Vr />}
                             <MoveButtons
-                                // This is needed to avoir showing a <Vr />. Will be removed in a future version.
-                                labelID={labelID}
                                 isExtraTiny={isExtraTiny}
                                 viewportIsNarrow
                                 selectedIDs={actions.selectedIDs}
@@ -149,16 +145,13 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
                             />
                             {!isTiny && (
                                 <LabelsAndFolders
-                                    labelID={labelID}
                                     selectedIDs={actions.selectedIDs}
                                     labelDropdownToggleRef={labelDropdownToggleRef}
                                     moveDropdownToggleRef={moveDropdownToggleRef}
                                     onCheckAll={actions.handleCheckAll}
                                 />
                             )}
-                            {!isTiny && !isSelectAll && (
-                                <SnoozeToolbarDropdown selectedIDs={actions.selectedIDs} labelID={labelID} />
-                            )}
+                            {!isTiny && !isSelectAll && <SnoozeToolbarDropdown selectedIDs={actions.selectedIDs} />}
                             <MoreDropdown
                                 elementIDs={elementsData.elementIDs}
                                 selectedIDs={actions.selectedIDs}

@@ -11,6 +11,8 @@ import { TelemetryMailSelectAllEvents } from '@proton/shared/lib/api/telemetry';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import { type MoveAllToFolderArgs, MoveAllType } from '../../../hooks/actions/move/useMoveAllToFolder';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import useListTelemetry, {
     ACTION_TYPE,
     SELECTED_RANGE,
@@ -109,13 +111,8 @@ export const DeleteAction = ({ onDelete }: DeleteActionProps) => {
     );
 };
 
-export const MoveAllToTrashAction = ({
-    labelID,
-    moveAllToFolder,
-}: {
-    labelID: string;
-    moveAllToFolder: (args: MoveAllToFolderArgs) => void;
-}) => {
+export const MoveAllToTrashAction = ({ moveAllToFolder }: { moveAllToFolder: (args: MoveAllToFolderArgs) => void }) => {
+    const labelID = useMailSelector(selectLabelID);
     const handleMoveAllToTrash = () => {
         void moveAllToFolder({
             type: MoveAllType.moveAll,
@@ -148,12 +145,11 @@ export const MoveAllToTrashAction = ({
 };
 
 export const MoveAllToArchiveAction = ({
-    labelID,
     moveAllToFolder,
 }: {
-    labelID: string;
     moveAllToFolder: (args: MoveAllToFolderArgs) => void;
 }) => {
+    const labelID = useMailSelector(selectLabelID);
     const handleMoveAllToArchive = () => {
         void moveAllToFolder({
             type: MoveAllType.moveAll,
@@ -178,13 +174,8 @@ export const MoveAllToArchiveAction = ({
     );
 };
 
-export const DeleteAllAction = ({
-    labelID,
-    emptyLabel,
-}: {
-    labelID: string;
-    emptyLabel: (labelID: string) => void;
-}) => {
+export const DeleteAllAction = ({ emptyLabel }: { emptyLabel: (labelID: string) => void }) => {
+    const labelID = useMailSelector(selectLabelID);
     const { sendSimpleActionReport } = useListTelemetry();
 
     const handleEmptyLabel = () => {

@@ -9,7 +9,7 @@ import { IcArrowUp } from '@proton/icons/icons/IcArrowUp';
 import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 
 import { isConversationMode } from '../../../helpers/mailSettings';
-import { selectElementID } from '../../../store/elements/elementsSelectors';
+import { selectElementID, selectLabelID } from '../../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../../store/hooks';
 
 interface Props {
@@ -18,15 +18,15 @@ interface Props {
     messageID?: string;
     elementIDs: string[];
     onElement: (elementID?: string, preventComposer?: boolean) => void;
-    labelID: string;
 }
 
-const NavigationControls = ({ loading, conversationMode, messageID, elementIDs, onElement, labelID }: Props) => {
+const NavigationControls = ({ loading, conversationMode, messageID, elementIDs, onElement }: Props) => {
     const location = useLocation();
     const [mailSettings] = useMailSettings();
     const { Shortcuts } = mailSettings;
 
     const elementID = useMailSelector(selectElementID);
+    const labelID = useMailSelector(selectLabelID);
 
     const ID = !isConversationMode(labelID, mailSettings, location) && messageID ? messageID : elementID;
     const index = elementIDs.findIndex((id) => id === ID);

@@ -10,6 +10,7 @@ import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 
 import { mockUseEncryptedSearchContext } from '../../helpers/tests/mockUseEncryptedSearchContext';
 import { mailTestRender } from '../../helpers/tests/render';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import MailboxListBanners from './MailboxListBanners';
 import { mockUseAutoDeleteBanner, mockUseShowUpsellBanner } from './MailboxListBanners.test.utils';
@@ -25,7 +26,6 @@ vi.mock('./banners/auto-delete/useAutodeleteBanner', () => ({
 }));
 
 const baseProps = {
-    labelID: MAILBOX_LABEL_IDS.INBOX,
     columnLayout: false,
     userSettings: { Density: DENSITY.COMFORTABLE } as UserSettings,
     esState: {
@@ -43,13 +43,17 @@ vi.mock('../../store/hooks', async () => ({
 }));
 const useMailSelectorMock = useMailSelector as Mock;
 
+// The component reads the current label from the store, every other selector is falsy
+const mockLabelID = (labelID: string) =>
+    useMailSelectorMock.mockImplementation((selector: unknown) => (selector === selectLabelID ? labelID : false));
+
 describe('ListBanners', () => {
     beforeEach(() => {
         mockUseEncryptedSearchContext();
         mockUseAutoDeleteBanner();
         mockUseShowUpsellBanner();
         mockUseUser();
-        useMailSelectorMock.mockReturnValue(false);
+        mockLabelID(MAILBOX_LABEL_IDS.INBOX);
     });
 
     it('should display no banner', async () => {
@@ -105,10 +109,10 @@ describe('ListBanners', () => {
         });
 
         it('should display almost all mail banner', async () => {
+            mockLabelID(MAILBOX_LABEL_IDS.ALMOST_ALL_MAIL);
             await mailTestRender(
                 <MailboxListBanners
                     {...baseProps}
-                    labelID={MAILBOX_LABEL_IDS.ALMOST_ALL_MAIL}
                     esState={{
                         isESLoading: false,
                         isSearch: false,
@@ -160,7 +164,8 @@ describe('ListBanners', () => {
         });
 
         it('should display auto delete banner', async () => {
-            await mailTestRender(<MailboxListBanners {...baseProps} labelID={MAILBOX_LABEL_IDS.TRASH} />);
+            mockLabelID(MAILBOX_LABEL_IDS.TRASH);
+            await mailTestRender(<MailboxListBanners {...baseProps} />);
             expect(
                 screen.getByText(
                     /Automatically delete messages that have been in trash and spam for more than 30 days./i

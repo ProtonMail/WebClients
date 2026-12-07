@@ -215,13 +215,9 @@ export const MoreDropdown = ({
                                 </>
                             ) : null}
 
-                            {showMoveAllToTrash ? (
-                                <MoveAllToTrashAction labelID={labelID} moveAllToFolder={moveAllToFolder} />
-                            ) : null}
-                            {showMoveAllToArchive ? (
-                                <MoveAllToArchiveAction labelID={labelID} moveAllToFolder={moveAllToFolder} />
-                            ) : null}
-                            {showDelete ? <DeleteAllAction labelID={labelID} emptyLabel={emptyLabel} /> : null}
+                            {showMoveAllToTrash ? <MoveAllToTrashAction moveAllToFolder={moveAllToFolder} /> : null}
+                            {showMoveAllToArchive ? <MoveAllToArchiveAction moveAllToFolder={moveAllToFolder} /> : null}
+                            {showDelete ? <DeleteAllAction emptyLabel={emptyLabel} /> : null}
                         </DropdownMenu>
                     ),
                 }}

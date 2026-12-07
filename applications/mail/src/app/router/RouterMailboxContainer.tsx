@@ -116,12 +116,7 @@ export const RouterMailboxContainer = () => {
     return (
         <MailboxContainerContextProvider containerRef={messageContainerRef} isResizing={isResizing}>
             <CategoriesOnboardingProvider>
-                <MailHeader
-                    elementsData={elementsData}
-                    actions={actions}
-                    labelID={labelID}
-                    settingsButton={settingsButton}
-                />
+                <MailHeader elementsData={elementsData} actions={actions} settingsButton={settingsButton} />
                 <PrivateMainArea
                     className={clsx([
                         'flex',

@@ -21,7 +21,7 @@ import { isElectronMail } from '@proton/shared/lib/helpers/desktop';
 import { getLabelName } from '../../helpers/labels';
 import type { ElementsStructure } from '../../hooks/mailbox/useElements';
 import type { MailboxActions } from '../../router/interface';
-import { selectElementID } from '../../store/elements/elementsSelectors';
+import { selectElementID, selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { layoutActions } from '../../store/layout/layoutSlice';
 import { selectLayoutIsExpanded } from '../../store/layout/layoutSliceSelectors';
@@ -32,14 +32,14 @@ import { OnboardingStep } from '../categoryView/categoriesOnboarding/onboardingI
 import { MailToolbar } from '../toolbar/MailToolbar';
 
 interface Props {
-    labelID: string;
     elementsData: ElementsStructure;
     actions: MailboxActions;
     settingsButton?: ReactNode;
 }
 
-const MailHeader = ({ labelID, elementsData, actions, settingsButton }: Props) => {
+const MailHeader = ({ elementsData, actions, settingsButton }: Props) => {
     const elementID = useMailSelector(selectElementID);
+    const labelID = useMailSelector(selectLabelID);
 
     const [labels = []] = useLabels();
     const [folders = []] = useFolders();

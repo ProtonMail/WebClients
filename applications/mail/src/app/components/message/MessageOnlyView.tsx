@@ -13,13 +13,16 @@ import clsx from '@proton/utils/clsx';
 import useClickOutsideFocusedMessage from '../../hooks/conversation/useClickOutsideFocusedMessage';
 import { useLoadMessage } from '../../hooks/message/useLoadMessage';
 import { useMessage } from '../../hooks/message/useMessage';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../store/hooks';
 import ConversationHeader from '../conversation/ConversationHeader';
 import type { MessageViewRef } from './MessageView';
 import MessageView from './MessageView';
 
 interface Props {
     hidden: boolean;
-    labelID: string;
+    /** Overrides the label of the route, for views that show a message outside of it */
+    labelID?: string;
     messageID: string;
     mailSettings: MailSettings;
     onBack: () => void;
@@ -31,7 +34,7 @@ interface Props {
 
 const MessageOnlyView = ({
     hidden,
-    labelID,
+    labelID: labelIDOverride,
     messageID,
     mailSettings,
     onBack,
@@ -40,6 +43,8 @@ const MessageOnlyView = ({
     isComposerOpened,
     showBackButton = false,
 }: Props) => {
+    const routeLabelID = useMailSelector(selectLabelID);
+    const labelID = labelIDOverride ?? routeLabelID;
     const [labels = []] = useLabels();
 
     const [isMessageFocused, setIsMessageFocused] = useState(false);

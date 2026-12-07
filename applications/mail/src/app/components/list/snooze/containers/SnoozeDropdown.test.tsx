@@ -8,7 +8,8 @@ import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import useSnooze from '../../../../hooks/actions/useSnooze';
 import type { Element } from '../../../../models/element';
-import { useMailDispatch } from '../../../../store/hooks';
+import { selectLabelID } from '../../../../store/elements/elementsSelectors';
+import { useMailDispatch, useMailSelector } from '../../../../store/hooks';
 import SnoozeDropdown from './SnoozeDropdown';
 
 vi.mock('@proton/account/user/hooks');
@@ -60,8 +61,13 @@ describe('Snooze dropdown', () => {
     const useSnoozeMock = useSnooze as Mock;
     const useAppDispatchMock = useMailDispatch as Mock;
     const useUserSettingsMock = useUserSettings as Mock;
+    const useMailSelectorMock = useMailSelector as Mock;
 
     beforeAll(() => {
+        const snoozeState = vi.fn();
+        useMailSelectorMock.mockImplementation((selector: unknown) =>
+            selector === selectLabelID ? MAILBOX_LABEL_IDS.INBOX : snoozeState
+        );
         useUserMock.mockImplementation(() => [{ hasPaidMail: false }, vi.fn]);
         useUserSettingsMock.mockImplementation(() => [{ WeekStart: 1 }, vi.fn]);
     });
@@ -80,21 +86,21 @@ describe('Snooze dropdown', () => {
     it('should not return anything when cannot snooze or unsnooze', async () => {
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps, canSnooze: false, canUnsnooze: false });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         expect(screen.queryByTestId('dropdown-button')).toBeNull();
     });
 
     it('should not return anything when element is an empty array', async () => {
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[]} />);
+        render(<SnoozeDropdown elements={[]} />);
         expect(screen.queryByTestId('dropdown-button')).toBeNull();
     });
 
     it('should open dropdown with all Monday options', async () => {
         vi.useFakeTimers({ now: nextMonday(new Date()).getTime() });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 
@@ -109,7 +115,7 @@ describe('Snooze dropdown', () => {
         vi.useFakeTimers({ now: nextMonday(new Date()).getTime() });
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps, canUnsnooze: true });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 
@@ -126,7 +132,7 @@ describe('Snooze dropdown', () => {
         useUserMock.mockImplementation(() => [{ hasPaidMail: true }, vi.fn]);
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps, snooze: spySnooze });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 
@@ -143,7 +149,7 @@ describe('Snooze dropdown', () => {
         useUserMock.mockImplementation(() => [{ hasPaidMail: true }, vi.fn]);
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps, unsnooze: spySnooze, canUnsnooze: true });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 
@@ -157,7 +163,7 @@ describe('Snooze dropdown', () => {
         useUserMock.mockImplementation(() => [{ hasPaidMail: true }, vi.fn]);
         useSnoozeMock.mockReturnValue({ ...useSnoozeProps, handleCustomClick: spyCustom });
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 
@@ -169,7 +175,7 @@ describe('Snooze dropdown', () => {
     it('should open upsell modal when free user press the custom button', async () => {
         useUserMock.mockImplementation(() => [{ hasPaidMail: false }, vi.fn]);
 
-        render(<SnoozeDropdown labelID={MAILBOX_LABEL_IDS.INBOX} elements={[element]} />);
+        render(<SnoozeDropdown elements={[element]} />);
         const button = screen.getByTestId('dropdown-button');
         fireEvent.click(button);
 

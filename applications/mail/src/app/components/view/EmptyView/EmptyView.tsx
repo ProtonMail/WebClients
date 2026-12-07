@@ -31,19 +31,21 @@ import noTrashSvgWarm from '@proton/styles/assets/img/placeholders/trash-empty-w
 import { useTheme } from '@proton/theme/ThemeProvider';
 
 import { useEncryptedSearchContext } from '../../../containers/EncryptedSearchProvider';
+import { selectLabelID, taskRunningInLabel } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import EnableEncryptedSearchModal from '../../header/search/AdvancedSearchFields/EnableEncryptedSearchModal';
 import ProtonPassPlaceholder from '../ProtonPassPlaceholder';
 import { EmptyViewWrapper } from './EmptyViewWrapper';
 import { getEmptyViewDescription, getEmptyViewTitle } from './emptyViewHelpers';
 
 interface Props {
-    labelID: string;
     isSearch: boolean;
     isUnread: boolean;
-    isTaskRunningInLabel: boolean;
 }
 
-const EmptyView = ({ labelID, isSearch, isUnread, isTaskRunningInLabel }: Props) => {
+const EmptyView = ({ isSearch, isUnread }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
+    const isTaskRunningInLabel = useMailSelector((state) => !!taskRunningInLabel(state, { labelID }));
     const theme = useTheme();
 
     const { esStatus } = useEncryptedSearchContext();

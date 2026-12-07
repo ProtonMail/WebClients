@@ -72,7 +72,6 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
                         <ReadUnreadButtons selectedIDs={actions.selectedIDs} onMarkAs={actions.handleMarkAs} />
                         <Vr />
                         <MoveButtons
-                            labelID={labelID}
                             isExtraTiny={false}
                             viewportIsNarrow
                             selectedIDs={actions.selectedIDs}
@@ -81,16 +80,13 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
                         />
                         {!isTiny && (
                             <LabelsAndFolders
-                                labelID={labelID}
                                 selectedIDs={actions.selectedIDs}
                                 labelDropdownToggleRef={labelDropdownToggleRef}
                                 moveDropdownToggleRef={moveDropdownToggleRef}
                                 onCheckAll={actions.handleCheckAll}
                             />
                         )}
-                        {!isTiny && !isSelectAll && (
-                            <SnoozeToolbarDropdown labelID={labelID} selectedIDs={actions.selectedIDs} />
-                        )}
+                        {!isTiny && !isSelectAll && <SnoozeToolbarDropdown selectedIDs={actions.selectedIDs} />}
                         <MoreDropdown
                             elementIDs={elementsData.elementIDs}
                             selectedIDs={actions.selectedIDs}
@@ -134,7 +130,7 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
                 >
                     <div className="flex items-center flex-nowrap toolbar-inner gap-2 ml-2">{content}</div>
                 </nav>
-                {!elementID && <MailSearch labelID={labelID} location={location} columnMode={isColumn} />}
+                {!elementID && <MailSearch location={location} columnMode={isColumn} />}
             </>
         );
     }
@@ -153,22 +149,18 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
                     <>
                         <ReadUnreadButtons selectedIDs={actions.selectedIDs} onMarkAs={actions.handleMarkAs} />
                         <MoveButtons
-                            labelID={labelID}
                             isExtraTiny={false}
                             selectedIDs={actions.selectedIDs}
                             onMove={actions.handleMove}
                             onDelete={actions.handleDelete}
                         />
                         <LabelsAndFolders
-                            labelID={labelID}
                             selectedIDs={actions.selectedIDs}
                             labelDropdownToggleRef={labelDropdownToggleRef}
                             moveDropdownToggleRef={moveDropdownToggleRef}
                             onCheckAll={actions.handleCheckAll}
                         />
-                        {!isSelectAll && !isExtraTiny && (
-                            <SnoozeToolbarDropdown labelID={labelID} selectedIDs={actions.selectedIDs} />
-                        )}
+                        {!isSelectAll && !isExtraTiny && <SnoozeToolbarDropdown selectedIDs={actions.selectedIDs} />}
                     </>
                 )}
 
@@ -181,13 +173,12 @@ export const MailToolbarHeader = ({ elementsData, actions }: Props) => {
                             messageID={messageID}
                             elementIDs={elementsData.elementIDs}
                             onElement={actions.handleElement}
-                            labelID={labelID}
                         />
                     </>
                 ) : null}
             </div>
         </nav>
     ) : (
-        <MailSearch labelID={labelID} location={location} columnMode={isColumn} />
+        <MailSearch location={location} columnMode={isColumn} />
     );
 };

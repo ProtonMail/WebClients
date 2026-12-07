@@ -18,6 +18,7 @@ import { getLabelIDs, isStarred as testIsStarred } from '../../helpers/elements'
 import { useExpiringElement } from '../../hooks/useExpiringElement';
 import type { Element } from '../../models/element';
 import type { ESMessage } from '../../models/encryptedSearch';
+import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../store/snooze/snoozeSliceSelectors';
 import NumMessages from '../conversation/NumMessages';
@@ -35,7 +36,6 @@ import ItemUnread from './ItemUnread';
 import ItemExpiration from './item-expiration/ItemExpiration';
 
 interface Props {
-    labelID: string;
     labels?: Label[];
     element: Element;
     conversationMode: boolean;
@@ -51,7 +51,6 @@ interface Props {
 }
 
 const ItemColumnLayout = ({
-    labelID,
     labels,
     element,
     conversationMode,
@@ -65,6 +64,7 @@ const ItemColumnLayout = ({
     oneTimeCode,
     showHoverButtons,
 }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const { shouldHighlight, highlightMetadata, esStatus } = useEncryptedSearchContext();
     const highlightData = shouldHighlight();
     const { contentIndexingDone, esEnabled } = esStatus;
@@ -184,8 +184,8 @@ const ItemColumnLayout = ({
                                 </span>
                             )}
                             {conversationMode && <NumMessages className="mr-1 shrink-0" conversation={element} />}
-                            {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */}
                             <span
+                                // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
                                 role="heading"
                                 aria-level={2}
                                 className="inline-block max-w-full mr-1 text-ellipsis"
@@ -250,9 +250,7 @@ const ItemColumnLayout = ({
                         </div>
                     </div>
                 </div>
-                {showHoverButtons && (
-                    <ItemHoverButtons element={element} labelID={labelID} onBack={onBack} size="small" />
-                )}
+                {showHoverButtons && <ItemHoverButtons element={element} onBack={onBack} size="small" />}
             </div>
 
             {hasLabels && !isCompactView && (

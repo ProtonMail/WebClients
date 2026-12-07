@@ -12,11 +12,12 @@ import { useMailSettings } from '@proton/mail/store/mailSettings/hooks';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 
 import { useLabelActions } from '../../../hooks/useLabelActions';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import type { SOURCE_ACTION } from '../../list/list-telemetry/useListTelemetry';
 import DeleteButton from './DeleteButton';
 
 interface Props {
-    labelID: string;
     isExtraTiny: boolean;
     viewportIsNarrow?: boolean;
     selectedIDs: string[];
@@ -24,7 +25,8 @@ interface Props {
     onDelete: (sourceAction: SOURCE_ACTION) => Promise<void>;
 }
 
-const MoveButtons = ({ labelID = '', isExtraTiny, viewportIsNarrow, selectedIDs = [], onMove, onDelete }: Props) => {
+const MoveButtons = ({ isExtraTiny, viewportIsNarrow, selectedIDs = [], onMove, onDelete }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const [{ Shortcuts }] = useMailSettings();
 
     let [actions] = useLabelActions(labelID);

@@ -13,10 +13,11 @@ import { IcStarFilled } from '@proton/icons/icons/IcStarFilled';
 import { isStarred, isUnread } from '../../../helpers/elements';
 import { useGetElementsFromIDs } from '../../../hooks/mailbox/useElements';
 import { useSelectAll } from '../../../hooks/useSelectAll';
+import { selectLabelID } from '../../../store/elements/elementsSelectors';
+import { useMailSelector } from '../../../store/hooks';
 import ToolbarDropdown from '../ToolbarDropdown';
 
 interface Props {
-    labelID: string;
     loading?: boolean;
     disabled?: boolean;
     elementIDs: string[];
@@ -24,7 +25,8 @@ interface Props {
     onCheck: (IDs: string[], checked: boolean, replace: boolean) => void;
 }
 
-const SelectAll = ({ labelID, loading, disabled, elementIDs, checkedIDs, onCheck }: Props) => {
+const SelectAll = ({ loading, disabled, elementIDs, checkedIDs, onCheck }: Props) => {
+    const labelID = useMailSelector(selectLabelID);
     const getElementsFromIDs = useGetElementsFromIDs();
     const { selectAll, setSelectAll } = useSelectAll({ labelID });
 
