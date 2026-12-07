@@ -3,7 +3,6 @@ import { createLocation } from 'history';
 
 import { ADDON_NAMES, CYCLE, PLANS, TRIAL_MAX_USERS } from '@proton/payments/core/constants';
 import { getTestPlans } from '@proton/payments/testing/data-plans';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 
@@ -61,13 +60,11 @@ const getConfiguration = ({
     audience = Audience.B2B,
     preSelectedPlan,
     isPassB2BAutoTrialFlagEnabled = true,
-    showPassBasic,
     users,
 }: {
     audience?: Audience.B2B | Audience.B2C;
     preSelectedPlan?: string;
     isPassB2BAutoTrialFlagEnabled?: boolean;
-    showPassBasic?: boolean;
     users?: number;
 }) =>
     getPassConfiguration({
@@ -79,7 +76,7 @@ const getConfiguration = ({
         isPaidPass: false,
         isPaidPassVPNBundle: false,
         plan: undefined,
-        signupParameters: { preSelectedPlan, isPassB2BAutoTrialFlagEnabled, showPassBasic, users },
+        signupParameters: { preSelectedPlan, isPassB2BAutoTrialFlagEnabled, users },
     });
 
 describe('getPassConfiguration', () => {
@@ -149,7 +146,7 @@ describe('getPassConfiguration', () => {
 
     describe('Pass Basic default users, while the auto-trial is off', () => {
         it('starts the Pass Basic card at 10 users', () => {
-            const passBasicCard = getConfiguration({ showPassBasic: true }).planCards[Audience.B2B].find(
+            const passBasicCard = getConfiguration({}).planCards[Audience.B2B].find(
                 ({ plan }) => plan === PLANS.PASS_BASIC
             );
             // Pass Basic includes 1 user, the addons add the other 9
@@ -187,49 +184,22 @@ describe('getPassConfiguration', () => {
         });
     });
 
-    describe('Pass Basic card', () => {
-        const getB2BPlans = (url: string, toApp: APP_NAMES = APPS.PROTONPASS) => {
-            const { showPassBasic } = getSignupParameters({
-                toApp,
-                visionarySignupEnabled: false,
-                location: createLocation(url),
-            });
-            return getConfiguration({ isPassB2BAutoTrialFlagEnabled: false, showPassBasic }).planCards[
-                Audience.B2B
-            ].map(({ plan }) => plan);
-        };
-
-        it('is hidden from the B2B plan selector by default', () => {
-            expect(getB2BPlans('/pass/signup/business')).not.toContain(PLANS.PASS_BASIC);
-            expect(getB2BPlans('/pass/signup/business?showPassBasic=false')).not.toContain(PLANS.PASS_BASIC);
-        });
-
-        it('is shown when the link asks for it', () => {
-            expect(getB2BPlans('/pass/signup/business?showPassBasic=true')).toEqual([
-                PLANS.PASS_BASIC,
-                PLANS.PASS_PRO,
-                PLANS.PASS_BUSINESS,
-                undefined,
-            ]);
-        });
-
-        it('ignores the parameter outside Pass signups', () => {
-            expect(getB2BPlans('/mail/signup/business?showPassBasic=true', APPS.PROTONMAIL)).not.toContain(
-                PLANS.PASS_BASIC
-            );
-        });
+    it('lists Pass Basic first in the B2B plan selector', () => {
+        expect(
+            getConfiguration({ isPassB2BAutoTrialFlagEnabled: false }).planCards[Audience.B2B].map(({ plan }) => plan)
+        ).toEqual([PLANS.PASS_BASIC, PLANS.PASS_PRO, PLANS.PASS_BUSINESS, undefined]);
     });
 
     describe('Pass B2B plan card features', () => {
-        const renderCard = (plan: PLANS, showPassBasic: boolean) => {
-            const card = getConfiguration({ isPassB2BAutoTrialFlagEnabled: false, showPassBasic }).planCards[
-                Audience.B2B
-            ].find((entry) => entry.plan === plan);
+        const renderCard = (plan: PLANS) => {
+            const card = getConfiguration({ isPassB2BAutoTrialFlagEnabled: false }).planCards[Audience.B2B].find(
+                (entry) => entry.plan === plan
+            );
             render(<>{card?.subsection}</>);
         };
 
         it('lists the Pass Basic limits', () => {
-            renderCard(PLANS.PASS_BASIC, true);
+            renderCard(PLANS.PASS_BASIC);
 
             expect(screen.getByText('Unlimited items')).toBeInTheDocument();
             expect(screen.getByText('Secure vault, item and link sharing')).toBeInTheDocument();
@@ -240,8 +210,8 @@ describe('getPassConfiguration', () => {
             expect(screen.getAllByRole('listitem')).toHaveLength(6);
         });
 
-        it('lists only what Pass Essentials adds when the Pass Basic card is shown', () => {
-            renderCard(PLANS.PASS_PRO, true);
+        it('lists only what Pass Essentials adds to Pass Basic', () => {
+            renderCard(PLANS.PASS_PRO);
 
             expect(screen.getByText('Everything from Pass Basic, plus...')).toBeInTheDocument();
             expect(screen.getByText('Unlimited devices')).toBeInTheDocument();
@@ -250,18 +220,6 @@ describe('getPassConfiguration', () => {
             expect(screen.getByText('Dark Web Monitoring')).toBeInTheDocument();
             expect(screen.getByText('Password health')).toBeInTheDocument();
             expect(screen.queryByText('Unlimited items')).not.toBeInTheDocument();
-        });
-
-        it('lists every Pass Essentials feature when the Pass Basic card is hidden', () => {
-            renderCard(PLANS.PASS_PRO, false);
-
-            expect(screen.queryByText(/Everything from/)).not.toBeInTheDocument();
-            expect(screen.getByText('Unlimited items')).toBeInTheDocument();
-            expect(screen.getByText('Built-in 2FA authenticator')).toBeInTheDocument();
-            expect(screen.getByText('Unlimited devices')).toBeInTheDocument();
-            expect(screen.getByText('Unlimited hide-my-email aliases')).toBeInTheDocument();
-            expect(screen.getByText('Dark Web Monitoring')).toBeInTheDocument();
-            expect(screen.getByText('Password health')).toBeInTheDocument();
         });
     });
 });

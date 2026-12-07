@@ -611,7 +611,6 @@ export const getPassConfiguration = ({
         invite?: SignupInviteParameters;
         hideIncludedProducts?: boolean;
         isPassB2BAutoTrialFlagEnabled?: boolean;
-        showPassBasic?: boolean;
         users?: number;
     };
 }): SignupConfiguration => {
@@ -639,11 +638,10 @@ export const getPassConfiguration = ({
     const features = getGenericFeatures(isLargeViewport);
     const planTitle = plansMap?.[PLANS.PASS_PRO]?.Title || PLAN_NAMES[PLANS.PASS_PRO];
     const passBasicTitle = plansMap?.[PLANS.PASS_BASIC]?.Title || PLAN_NAMES[PLANS.PASS_BASIC];
-    const showPassBasic = !!signupParameters?.showPassBasic;
 
     const planCards: SignupConfiguration['planCards'] = {
         [Audience.B2B]: [
-            showPassBasic && {
+            {
                 plan: PLANS.PASS_BASIC,
                 subsection: (
                     <FeatureListPlanCardSubSection
@@ -668,22 +666,14 @@ export const getPassConfiguration = ({
                         description={c('pass_signup_2023: Info')
                             .t`Essential protection and secure collaboration for unlimited users`}
                         features={
-                            showPassBasic ? (
-                                <EverythingFromFeatureList
-                                    planTitle={passBasicTitle}
-                                    features={
-                                        getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO], {
-                                            afterPassBasic: true,
-                                        }).features
-                                    }
-                                />
-                            ) : (
-                                <PlanCardFeatureList
-                                    {...planCardFeatureProps}
-                                    tooltip={true}
-                                    features={getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO]).features}
-                                />
-                            )
+                            <EverythingFromFeatureList
+                                planTitle={passBasicTitle}
+                                features={
+                                    getPassEssentialsSignupPlan(plansMap?.[PLANS.PASS_PRO], {
+                                        afterPassBasic: true,
+                                    }).features
+                                }
+                            />
                         }
                     />
                 ),
@@ -719,7 +709,7 @@ export const getPassConfiguration = ({
                 guarantee: true,
                 interactive: false as const,
             },
-        ].filter(isTruthy),
+        ],
         [Audience.B2C]: [
             !hideFreePlan && {
                 plan: PLANS.FREE,
