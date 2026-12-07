@@ -4,13 +4,48 @@ import { SupportedMimeTypes } from '@proton/shared/lib/drive/constants';
 
 import * as constants from '../constants';
 import { FileTooLargeError, UnsupportedFormatError } from '../thumbnailError';
-import { VideoHandler } from './videoHandler';
+import type * as Utils from '../utils';
+import { parseMp4Metadata } from './utils/mp4BoxParser';
+import type * as Mp4BoxParser from './utils/mp4BoxParser';
+import { VideoHandler, getThumbnailSeekTime } from './videoHandler';
 
 vi.mock('../constants', async () => ({
     ...(await vi.importActual('../constants')),
     isIosDevice: false,
     MAX_VIDEO_SIZE_FOR_THUMBNAIL_IOS: 500 * 1024 * 1024,
 }));
+
+vi.mock('./utils/mp4BoxParser', async (importOriginal) => {
+    const actual = await importOriginal<typeof Mp4BoxParser>();
+    return { ...actual, parseMp4Metadata: vi.fn(actual.parseMp4Metadata) };
+});
+
+// jsdom can't encode images: the frame capture and the scaling are out of scope here.
+vi.mock('./utils/getImageFromCanvas', () => ({
+    getImageFromCanvas: vi.fn(async () => Object.assign(new Image(), { src: 'blob:frame' })),
+}));
+
+vi.mock('../utils', async (importOriginal) => ({
+    ...(await importOriginal<typeof Utils>()),
+    scaleImage: vi.fn(async (_img: HTMLImageElement, type: ThumbnailType) => ({
+        thumbnail: new Uint8Array([1]),
+        type,
+    })),
+}));
+
+describe('getThumbnailSeekTime', () => {
+    test('Seeks a tenth into the video, at most 300 seconds', () => {
+        expect(getThumbnailSeekTime(20)).toBe(2);
+        expect(getThumbnailSeekTime(3600 * 2)).toBe(300);
+    });
+
+    test('Seeks to the first frame when the duration is unknown', () => {
+        expect(getThumbnailSeekTime(Infinity)).toBe(0);
+        expect(getThumbnailSeekTime(NaN)).toBe(0);
+        expect(getThumbnailSeekTime(0)).toBe(0);
+        expect(getThumbnailSeekTime(undefined)).toBe(0);
+    });
+});
 
 describe('VideoHandler', () => {
     let handler: VideoHandler;
@@ -226,6 +261,95 @@ describe('VideoHandler', () => {
                     expect(error.context.originalMimeType).toBe('video/mp4');
                 }
             }
+        });
+
+        describe('Fragmented MP4 with an unknown duration', () => {
+            const REAL_DURATION = 2;
+            let seekTargets: number[];
+            const { createObjectURL, revokeObjectURL } = URL;
+
+            beforeEach(() => {
+                seekTargets = [];
+                // Not every jsdom version has them.
+                URL.createObjectURL = vi.fn(() => 'blob:video');
+                URL.revokeObjectURL = vi.fn();
+                vi.spyOn(HTMLVideoElement.prototype, 'canPlayType').mockReturnValue('probably');
+                vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+                    drawImage: vi.fn(),
+                } as unknown as CanvasRenderingContext2D);
+                vi.mocked(parseMp4Metadata).mockReturnValue({
+                    width: 1280,
+                    height: 720,
+                    durationInSeconds: REAL_DURATION,
+                });
+
+                // Like Chrome on a fragmented MP4: `duration` is `Infinity` and the dimensions are 0.
+                // A seek past the real end gives no frame, reported here as a loading error.
+                vi.spyOn(HTMLVideoElement.prototype, 'load').mockImplementation(function (this: HTMLVideoElement) {
+                    let currentTime = 0;
+                    Object.defineProperty(this, 'duration', { configurable: true, value: Infinity });
+                    Object.defineProperty(this, 'currentTime', {
+                        configurable: true,
+                        get: () => currentTime,
+                        set: (time: number) => {
+                            seekTargets.push(time);
+                            currentTime = time;
+                            queueMicrotask(() =>
+                                this.dispatchEvent(new Event(time <= REAL_DURATION ? 'seeked' : 'error'))
+                            );
+                        },
+                    });
+                    queueMicrotask(() => this.dispatchEvent(new Event('loadedmetadata')));
+                });
+            });
+
+            afterEach(() => {
+                URL.createObjectURL = createObjectURL;
+                URL.revokeObjectURL = revokeObjectURL;
+                vi.mocked(parseMp4Metadata).mockReset();
+                vi.restoreAllMocks();
+            });
+
+            test('Seeks within the duration read from the container and generates a Type 1 thumbnail', async () => {
+                const blob = new Blob(['fragmented video'], { type: 'video/mp4' });
+
+                const result = await handler.generate(
+                    blob,
+                    'screen-recording.mp4',
+                    blob.size,
+                    SupportedMimeTypes.webp,
+                    [ThumbnailType.Type1, ThumbnailType.Type2],
+                    'video/mp4'
+                );
+
+                expect(seekTargets).toEqual([REAL_DURATION / 10]);
+                expect(result.thumbnails).toEqual({
+                    width: 1280,
+                    height: 720,
+                    duration: REAL_DURATION,
+                    thumbnails: [{ thumbnail: new Uint8Array([1]), type: ThumbnailType.Type1 }],
+                });
+                // Parsed once, for both the seek and the dimensions.
+                expect(parseMp4Metadata).toHaveBeenCalledTimes(1);
+            });
+
+            test('Seeks to the first frame when the container has no duration either', async () => {
+                vi.mocked(parseMp4Metadata).mockReturnValue(null);
+                vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+                vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+                const blob = new Blob(['fragmented video'], { type: 'video/mp4' });
+
+                await handler.generate(
+                    blob,
+                    'screen-recording.mp4',
+                    blob.size,
+                    SupportedMimeTypes.webp,
+                    [ThumbnailType.Type1],
+                    'video/mp4'
+                );
+
+                expect(seekTargets).toEqual([0]);
+            });
         });
 
         test('Handler name is VideoHandler', () => {
