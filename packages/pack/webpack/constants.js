@@ -23,6 +23,7 @@ const TRANSPILE_NODE_MODULES = [
     'immer',
     '@scure/base',
     'pdfjs-dist',
+    'chart.js',
 ];
 const TRANSPILE_EXCLUDE_FILES = ['mailparser.js'];
 
