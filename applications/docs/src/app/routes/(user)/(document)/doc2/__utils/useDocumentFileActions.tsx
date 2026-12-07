@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
+import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
@@ -16,6 +17,7 @@ import { c } from 'ttag'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { useApplication } from '~/utils/application-context'
 import { useIsSheetsEnabled } from '~/utils/flags'
+import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import { TrashedDocumentModal } from '../__components/TrashedDocumentModal'
 import {
   type SeedingClient,
@@ -95,6 +97,7 @@ export function useDocumentFileActions({
   exportInvoker: Pick<EditorInvoker, 'exportData'> | undefined
 }): DocumentFileActions {
   const { logger } = useApplication()
+  const api = useApi()
   const { getLocalID } = useAuthentication()
   const { createNotification } = useNotifications()
   const isSheetsEnabled = useIsSheetsEnabled()
@@ -148,7 +151,10 @@ export function useDocumentFileActions({
     const newWindow = getNewWindow()
     createSpreadsheet(node, canOrganize, createDocumentNode)
       .then(
-        (nodeMeta) => newWindow.handle.location.assign(getSpreadsheetHref(nodeMeta, getLocalID())),
+        (nodeMeta) => {
+          reportSpreadsheetCreated(api, 'blank')
+          newWindow.handle.location.assign(getSpreadsheetHref(nodeMeta, getLocalID()))
+        },
         (error) => {
           newWindow.close()
           logger.error('Failed to create a spreadsheet', error)

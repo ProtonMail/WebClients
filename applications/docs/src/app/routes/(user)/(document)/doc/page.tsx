@@ -31,6 +31,7 @@ import { getMyFilesNodeMeta } from '@proton/docs-core/DriveSDK/getMyFilesNodeMet
 import { getNodeContents } from '@proton/docs-core/DriveSDK/getNodeContents'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
 import { useApi } from '@proton/app-context/useApi'
+import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 
 export default function UserDocumentPage() {
   const application = useApplication()
@@ -81,10 +82,14 @@ export default function UserDocumentPage() {
             linkId: openAction.parentLinkId,
           }
         : await getMyFilesNodeMeta()
-    const result = await createDocumentNode(root, name, tmpConvertNewDocTypeToOld(openAction?.type ?? 'doc'))
+    const documentType = tmpConvertNewDocTypeToOld(docType)
+    const result = await createDocumentNode(root, name, documentType)
+    if (documentType === 'sheet') {
+      reportSpreadsheetCreated(api, 'blank')
+    }
 
     return result
-  }, [application.logger, createDocumentNode, openAction])
+  }, [api, application.logger, createDocumentNode, openAction])
 
   useEffect(() => {
     if (isCreatingNewDocument) {
@@ -155,10 +160,13 @@ export default function UserDocumentPage() {
 
   const onConversionSuccess = useCallback(
     (result: FileToDocConversionResult) => {
+      if (result.dataToConvert.type.docType === 'sheet') {
+        reportSpreadsheetCreated(api, 'import')
+      }
       setContentToInject(result.dataToConvert)
       updateParameters({ newVolumeId: result.newShell.volumeId, newLinkId: result.newShell.linkId })
     },
-    [updateParameters],
+    [api, updateParameters],
   )
 
   const editorInitializationConfig = useMemo((): EditorInitializationConfig | undefined => {

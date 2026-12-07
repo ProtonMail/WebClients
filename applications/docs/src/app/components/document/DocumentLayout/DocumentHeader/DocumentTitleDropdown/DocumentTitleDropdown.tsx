@@ -8,6 +8,7 @@ import Toggle from '@proton/components/components/toggle/Toggle'
 import useAppTitle from '@proton/components/hooks/useAppTitle'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor'
+import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { getAppVersion } from '@proton/components/helpers/appVersion'
@@ -53,6 +54,7 @@ import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import { getStaticURL } from '@proton/shared/lib/helpers/url'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { useApplication } from '~/utils/application-context'
+import { reportSpreadsheetCreated, reportSpreadsheetDownloaded } from '~/utils/sheetsTelemetry'
 import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { AutoGrowingInput } from './AutoGrowingInput'
@@ -106,6 +108,7 @@ export function DocumentTitleDropdown({
   shareId,
 }: DocumentTitleDropdownProps) {
   const application = useApplication()
+  const api = useApi()
   const isPublicMode = application.isPublicMode
   const { publicContext, privateContext } = useDocsContext()
   const user = privateContext?.user || publicContext?.user
@@ -236,6 +239,9 @@ export function DocumentTitleDropdown({
       const editorState = await editorController?.exportData('yjs')
       if (editorState) {
         const { nodeMeta, documentType } = await authenticatedController.duplicateDocument(editorState)
+        if (documentType === 'sheet') {
+          reportSpreadsheetCreated(api, 'copy')
+        }
         openDocument(nodeMeta, documentType)
       }
     } catch {
@@ -243,7 +249,7 @@ export function DocumentTitleDropdown({
     } finally {
       setIsDuplicating(false)
     }
-  }, [authenticatedController, editorController, openDocument])
+  }, [api, authenticatedController, editorController, openDocument])
 
   const printAsPDF = useCallback(() => {
     editorController.printAsPDF().catch(console.error)
@@ -279,6 +285,9 @@ export function DocumentTitleDropdown({
       try {
         if (authenticatedController) {
           const nodeMeta = await authenticatedController.createNewDocument(docType)
+          if (docType === 'sheet') {
+            reportSpreadsheetCreated(api, 'blank')
+          }
           openDocument(nodeMeta, docType)
         }
       } catch {
@@ -287,7 +296,7 @@ export function DocumentTitleDropdown({
         setIsLoading(false)
       }
     },
-    [authenticatedController, documentType, openDocument],
+    [api, authenticatedController, documentType, openDocument],
   )
 
   useEffect(() => {
@@ -461,7 +470,10 @@ export function DocumentTitleDropdown({
           void openDriveFolderForDocument()
           break
         case 'download':
-          void editorController.exportAndDownload(data.format)
+          editorController
+            .exportAndDownload(data.format)
+            .then(() => reportSpreadsheetDownloaded(api, data.format))
+            .catch((error) => application.logger.error('Failed to download the document', error))
           break
         case 'view-recent-spreadsheets':
           openRecentSpreadsheets()
@@ -472,7 +484,9 @@ export function DocumentTitleDropdown({
       }
     }, FileMenuActionEvent)
   }, [
+    api,
     application.eventBus,
+    application.logger,
     onDuplicate,
     onNewDocument,
     openMoveToFolderModal,
