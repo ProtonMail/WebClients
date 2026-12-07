@@ -11,10 +11,13 @@ import type { ComponentProps, ReactNode } from 'react'
 
 import { ApplicationProvider } from '~/utils/application-context'
 
+import { createSdkReporter } from './createSdkReporter'
 import { useRealtimeClient } from './useRealtimeClient'
 
 vi.mock('@proton/account/addresses/hooks')
 vi.mock('@proton/account/addressKeys/hooks')
+const { sdkReporter } = vi.hoisted(() => ({ sdkReporter: { report: () => {} } }))
+vi.mock('./createSdkReporter', () => ({ createSdkReporter: vi.fn(() => sdkReporter) }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -91,6 +94,13 @@ describe('useRealtimeClient', () => {
       appVersion: 'web-docs@0.0.2.89-dev',
       subProtocol: '0.0.2.89',
     })
+  })
+
+  test("reports its sessions' stops on a bug with the app's reporter for the SDK's project", () => {
+    const { result } = renderHook(() => useRealtimeClient(), { wrapper })
+
+    expect(createSdkReporter).toHaveBeenCalledWith(config)
+    expect(result.current.config.reporter).toBe(sdkReporter)
   })
 
   test('verifies comment signatures, so a session can turn comments on', () => {

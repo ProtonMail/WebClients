@@ -26,8 +26,12 @@ const CRASH_FAILURES: ReadonlySet<LoaderFailure> = new Set<LoaderFailure>([
   'clientFailed',
 ])
 
-/** The session stops that mean a bug in the app or the SDK, as `useSessionTelemetry` reports them as errors */
-const CRASH_STOPS: ReadonlySet<RecoveryCondition> = new Set<RecoveryCondition>(['encryptionFailed', 'clientRejected'])
+/** The session stops that mean a bug in the app or the SDK, which the SDK reports to its own project (`createSdkReporter`) */
+const CRASH_STOPS: ReadonlySet<RecoveryCondition> = new Set<RecoveryCondition>([
+  'encryptionFailed',
+  'clientRejected',
+  'internalError',
+])
 
 /** The page's own crash, whatever the Reveal Point: an error rendering doc2's page (`EngineFallbackBoundary`) */
 let revealedInLoad = false

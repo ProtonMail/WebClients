@@ -13,10 +13,13 @@ import type { ComponentProps, ReactNode } from 'react'
 import { ApplicationProvider } from '~/utils/application-context'
 
 import type { PublicLinkHandoff } from './publicLink'
+import { createSdkReporter } from './createSdkReporter'
 import { usePublicRealtimeClient } from './usePublicRealtimeClient'
 
 vi.mock('@proton/account/addresses/hooks')
 vi.mock('@proton/account/addressKeys/hooks')
+const { sdkReporter } = vi.hoisted(() => ({ sdkReporter: { report: () => {} } }))
+vi.mock('./createSdkReporter', () => ({ createSdkReporter: vi.fn(() => sdkReporter) }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -94,6 +97,13 @@ describe('usePublicRealtimeClient', () => {
       uid: 'share-session-uid',
       fetch: expect.any(Function),
     })
+  })
+
+  test("reports its sessions' stops on a bug with the app's reporter for the SDK's project", () => {
+    const { result } = render('public-unauthenticated')
+
+    expect(createSdkReporter).toHaveBeenCalledWith(config)
+    expect(result.current.config.reporter).toBe(sdkReporter)
   })
 
   test("verifies comment signatures, so a public editor's session can turn comments on", () => {

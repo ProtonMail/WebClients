@@ -16,6 +16,7 @@ import { useApplication } from '~/utils/application-context'
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
 import { createVerifyCommentSignature } from './comments/verifyCommentSignature'
 import { createDocsApiFetch } from './createDocsApiFetch'
+import { createSdkReporter } from './createSdkReporter'
 import { getMyFilesRootFolder } from './getMyFilesNodeMeta'
 import { getWebSocketServerURL } from './getWebSocketServerURL'
 import { type PublicLinkHandoff, getPublicAuthHeaders } from './publicLink'
@@ -32,7 +33,8 @@ export function usePublicRealtimeClient({
   providerType,
 }: Pick<PublicLinkHandoff, 'publicDrive' | 'linkInfo' | 'providerType'>) {
   const application = useApplication()
-  const { API_URL, APP_NAME, APP_VERSION } = useConfig()
+  const config = useConfig()
+  const { API_URL, APP_NAME, APP_VERSION } = config
   const api = useApi()
   const getDefaultShareAddressKeys = useGetDefaultShareAddressKeys()
   const getVerificationKey = useGetVerificationKey(api)
@@ -84,6 +86,7 @@ export function usePublicRealtimeClient({
             ? async () => 'unavailable'
             : createVerifyCommentSignature(getVerificationKey, application.logger),
       },
+      reporter: createSdkReporter(config),
       logging: { enabled: true, sink: (line) => application.logger.info(line) },
     })
   })

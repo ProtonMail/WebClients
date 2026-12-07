@@ -14,7 +14,13 @@ vi.mock('@sentry/browser', () => ({
     startInactiveSpan: vi.fn(),
 }));
 
-const { isProduction, redactSensitiveString, default: initSentry } = await import('../../lib/helpers/sentry');
+const {
+    isProduction,
+    redactSensitiveString,
+    getSentryTunnelOptions,
+    setSentryEnabled,
+    default: initSentry,
+} = await import('../../lib/helpers/sentry');
 const { init } = await import('@sentry/browser');
 
 describe('isProduction', () => {
@@ -454,5 +460,52 @@ describe('redactSensitiveString()', () => {
         expect(redactSensitiveString('div#root > button.toolbar-button', { redactFragment: false })).toBe(
             'div#root > button.toolbar-button'
         );
+    });
+});
+
+describe('getSentryTunnelOptions()', () => {
+    const projectDSN = 'https://key111@sentry/111';
+    const config = { SENTRY_DSN: 'https://key@sentry/62', APP_NAME: APPS.PROTONDOCS } as ProtonConfig;
+    const sentryConfig = { host: 'docs.proton.me', release: '1.0.0', environment: 'proton.me' };
+
+    afterEach(() => {
+        setSentryEnabled(true);
+    });
+
+    it("sends the project's events through the tunnel on the app's host, in the app's environment", () => {
+        expect(getSentryTunnelOptions(config, projectDSN, sentryConfig)).toMatchObject({
+            dsn: 'https://key111@docs.proton.me/api/core/v4/reports/sentry/111',
+            environment: 'proton.me',
+        });
+    });
+
+    it("is undefined where the app's own client sends nothing", () => {
+        expect(getSentryTunnelOptions({ ...config, SENTRY_DSN: '' }, projectDSN, sentryConfig)).toBeUndefined();
+        expect(getSentryTunnelOptions(config, projectDSN, { ...sentryConfig, host: 'localhost:8080' })).toBeUndefined();
+    });
+
+    it("follows the user's crash reports setting", () => {
+        const options = getSentryTunnelOptions(config, projectDSN, sentryConfig);
+
+        expect(options?.enabled()).toBe(true);
+        setSentryEnabled(false);
+        expect(options?.enabled()).toBe(false);
+    });
+
+    it("redacts as the app's own client does", () => {
+        const options = getSentryTunnelOptions(config, projectDSN, sentryConfig);
+        const event = {
+            type: undefined,
+            message: 'Failed for name@example.com',
+            exception: { values: [{ value: 'Failed on https://docs.proton.me/urls/ABC#secret' }] },
+            contexts: { sdk: { steps: ['+10ms status connected', 'https://x.test/?token=secret'] } },
+        } as ErrorEvent;
+
+        expect(options?.beforeSend(event, {})).toEqual({
+            type: undefined,
+            message: 'Failed for [Filtered]',
+            exception: { values: [{ value: 'Failed on https://docs.proton.me/urls/ABC#[Filtered]' }] },
+            contexts: { sdk: { steps: ['+10ms status connected', 'https://x.test/?token=[Filtered]'] } },
+        });
     });
 });
