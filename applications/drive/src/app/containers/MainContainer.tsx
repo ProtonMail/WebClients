@@ -242,7 +242,10 @@ const MainContainer: FunctionComponent = () => {
     const location = useLocation();
     const { init } = useDrive();
     const [user] = useUser();
-    const [loading, setLoading] = useState(true);
+    // Start without the loader when the SDK is already set up: the init effect below skips `initializeSDK`, which is
+    // the only place that turns the loader off, so a remount (after a language or date settings change) would stay on
+    // the loader forever.
+    const [loading, setLoading] = useState(() => !getDrive());
     const coreEventManager = useEventManager();
     const isRecentlyAccessedEnabled = useFlag('DriveWebRecentlyAccessed');
 
