@@ -1056,7 +1056,7 @@ export const getAccountAppRoutes = ({
             referralBusiness: {
                 id: 'referral-business',
                 text: c('Title').t`Refer businesses`,
-                title: c('Title').t`Bring ${BRAND_NAME} to Work. Earn credits.`,
+                title: c('Title').t`Know a business that would benefit with ${BRAND_NAME}? Earn credits.`,
                 to: '/referral/business',
                 icon: IcBuildings,
                 available: flags.isReferralBusinessEnabled,
