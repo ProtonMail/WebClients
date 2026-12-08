@@ -214,6 +214,9 @@
       "Export this version (as docx)": [
         "Eksportér denne version (som docx)"
       ],
+      "Export this version (as odt)": [
+        "Eksportér denne version (som odt)"
+      ],
       "Export this version (as xlsx)": [
         "Eksportér denne version (som xlsx)"
       ],
@@ -369,6 +372,9 @@
       ],
       "Open navigation": [
         "Åbn navigation"
+      ],
+      "OpenDocument Text (.odt)": [
+        "OpenDocument Text (.odt)"
       ],
       "PDF (.pdf)": [
         "PDF (.pdf)"
@@ -687,6 +693,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } bruger)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } brugere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikerede server"
       ],
@@ -710,6 +719,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME }-licens",
         "${ seats } ${ LUMO_APP_NAME }-licenser"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licens",
@@ -2449,6 +2462,9 @@
       "Failed to fetch sharing info": [
         "Kunne ikke hente delingsoplysninger"
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitationsnøgler"
       ],
@@ -2460,6 +2476,12 @@
       ],
       "Failed to load recent documents": [
         "Kunne ikke indlæse de seneste dokumenter"
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
       ],
       "Failed to remove older revisions": [
         "Kunne ikke fjerne ældre versioner"
@@ -2484,6 +2506,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekræfte invitationen"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
       ],
       "File download failed due to empty response": [
         "Kunne ikke downloade på grund af tomt svar"
@@ -2631,6 +2656,9 @@
       "Some file parts failed to upload. Please try again.": [
         "Nogle fildele kunne ikke uploades. Prøv igen."
       ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
       "Some items could not be loaded": [
         "Nogle elementer kunne ikke indlæses"
       ],
@@ -2757,6 +2785,9 @@
       "We are having trouble syncing your document. Please refresh the page.": [
         "Vi har problemer med at synkronisere dit dokument. Opdatér siden."
       ],
+      "We couldn't check whether you can take it out of trash.": [
+        "Vi kunne ikke tjekke om du kan fjerne den fra papirkurven."
+      ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "Vi kunne ikke importere denne fil til ${ SHEETS_APP_NAME }. Du kan prøve at kopiere og indsætte indholdet i en ny ${ SHEETS_APP_NAME }."
       ],
@@ -2848,8 +2879,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noget gik galt ved godkendelsen med din sikkerhedsnøgle. Prøv venligst igen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -3168,6 +3205,9 @@
       "Copy your referral link": [
         "Kopier dit henvisningslink"
       ],
+      "Copy “${ version }” to clipboard": [
+        "Kopiér \"${ version }\" til udklipsholderen"
+      ],
       "Country code": [
         "Landekode"
       ],
@@ -3180,6 +3220,9 @@
       ],
       "Create end-to-end encrypted documents and spreadsheets.": [
         "Opret end-to-end-krypterede dokumenter og regneark."
+      ],
+      "Create the copy you asked for.": [
+        "Opret kopien du bad om."
       ],
       "Creating new document...": [
         "Opretter nyt dokument..."
@@ -3234,6 +3277,9 @@
       ],
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
         "E-mailhosting er kun tilgængelig for domæner, du allerede ejer. Domæneregistrering er ikke tilgængelig i øjeblikket via ${ BRAND_NAME }. Du kan hoste e-mail for domæner, der er registreret hos en hvilken som helst domæneregistrator."
+      ],
+      "Encrypted": [
+        "Krypteret"
       ],
       "End-to-end encrypted": [
         "End-to-end krypteret"
@@ -3717,6 +3763,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For at bekæmpe spam og misbrug bedes du bekræfte, at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
         "For at hjælpe dig med at fejlfinde problemet uploades fejlfindingsoplysninger til dit Drive, og bliver delt sikkert med ${ BRAND_NAME }-supportteamet. Filindhold vil muligvis blive medtaget. Du kan til enhver tid stoppe med at dele, og den delte data slettes efter gennemgangen."
       ],
@@ -3955,6 +4004,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } brugernavn"
       ],
@@ -5146,11 +5198,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beskyt din planlægning med end-to-end-kryptering. Inkluderer understøttelse af brugerdefinerede kalendere, kalenderdeling og mere."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beskyt dine filer med krypteret skylagring. Omfatter automatisk synkronisering, krypteret fildeling og mere til."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beskyt dine e-mails med end-to-end kryptering. Inkluderer understøttelse af brugerdefinerede e-mail-domæner, 15 e-mail-adresser, ubegrænsede hide-my-email-aliaser, og mere."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få adgang til blokeret indhold, og browse privat. Inkluderer ${ serversAndCountries }, højeste VPN-hastigheder, adgang til verdensomspændende streamingtjenester, malware- og reklamer-blokering, hurtige BitTorrent-downloads og meget mere."
@@ -6876,6 +6934,9 @@
       "Cancel subscription?": [
         "Opsig abonnement?"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Change access to viewer?": [
         "Skift adgang til seer?"
       ],
@@ -7219,6 +7280,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Tilføj denne delte fil på din ${ DRIVE_APP_NAME } til nem adgang senere."
       ],
@@ -7227,6 +7294,12 @@
       ],
       "Change shared item settings": [
         "Skift indstillinger for delte elementer"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Lynhurtig AI-assistance med en menneskelig ekspert, der sidder klar!"
@@ -7240,6 +7313,9 @@
       "Shared with end-to-end encryption": [
         "Delt med end-to-end-kryptering"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
+      ],
       "This link has expired. Please extend expiration date": [
         "Dette link er udløbet. Forlæng udløbsdatoen"
       ],
@@ -7248,6 +7324,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har sendt dem en invitation til at tilgå emnet."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {

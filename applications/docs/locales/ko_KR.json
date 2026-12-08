@@ -325,6 +325,9 @@
       "Next month": [
         "다음 달"
       ],
+      "No, it wasn't me": [
+        "아뇨, 제가 아니였어요."
+      ],
       "No, thanks": [
         "아니요, 괜찮아요"
       ],
@@ -630,6 +633,9 @@
       ],
       "Word count": [
         "단어 개수"
+      ],
+      "Yes, it was me": [
+        "네, 저였어요."
       ]
     },
     "Addon": {
@@ -2875,6 +2881,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "앱"
+      ],
       "Domain": [
         "도메인"
       ],
@@ -2883,6 +2892,9 @@
       ],
       "Password ends with": [
         "비밀번호 마지막 글자"
+      ],
+      "Time": [
+        "시간"
       ],
       "Username": [
         "사용자 이름"
@@ -2983,6 +2995,9 @@
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "재택 근무시에는 안전한 연결이 필수적입니다. VPN이 사이버 위협으로부터 기업의 데이터를 보호하고 작업을 비공개로 유지합니다."
       ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "회원님의 ${ BRAND_NAME } 계정 비밀번호를 사용하여 로그인이 시도되었습니다. 만약 본인이 맞는 경우 계속 진행하세요."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "사용자는 단일 사용자 이름, 사서함 및 사람과 연결된 계정입니다."
       ],
@@ -3024,6 +3039,9 @@
       ],
       "Author is not provided on public link": [
         "작성자가 공개 링크에서 제공되지 않았습니다"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "새 인증 코드를 요청하기 전에 스팸 폴더를 확인하고 ${ strong } 이(가) 올바른 주소인지 확인하세요."
@@ -3177,6 +3195,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "모든 변경 사항이 안전하게 자동으로 Drive에 저장되었습니다."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "이 문서의 모든 이전 버전이 삭제되며 복구할 수 없습니다."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "모든 사람의 이전 편집 내용이 회원님의 편집으로 저장됩니다."
       ],
       "Everything in ${ planOrAppName }": [
         "${ planOrAppName }(에)서 하나로"
@@ -3424,6 +3448,9 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "페이지를 새로고침하거나 ${ link } 대부분의 문제가 자동으로 해결됩니다."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "이전 버전을 삭제해도 이 문서를 편집할 수 있을 만큼 크기가 줄지 않습니다. 작업을 보관하려면 사본을 다운로드하세요."
+      ],
       "Restored version to": [
         "다음 버전으로 복구됨:"
       ],
@@ -3468,6 +3495,9 @@
       ],
       "Show table of contents": [
         "목차 보기"
+      ],
+      "Sign-in approved": [
+        "로그인 승인됨"
       ],
       "Some edits are taking longer to sync than expected.": [
         "일부 편집 사항이 동기화로 인해 지연되고 있습니다."
@@ -3538,6 +3568,9 @@
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "이 문서에 활성 공동 작업자가 너무 많습니다. 실시간 편집을 일시적으로 사용할 수 없습니다. 새로고침하여 최신 업데이트를 확인하세요."
       ],
+      "This document has no older revisions to remove.": [
+        "이 문서에는 삭제할 이전 버전이 없습니다."
+      ],
       "This document may not exist, or we are having issues loading it. Please reload the page and try again.": [
         "이 문서는 존재하지 않거나 로드하는 데 문제가 발생했을 수 있습니다. 페이지를 새로 고침하고 다시 시도해 주십시오."
       ],
@@ -3552,6 +3585,9 @@
       ],
       "This message will be presented again later": [
         "이 메시지가 나중에 다시 표시됩니다."
+      ],
+      "This sign-in request is no longer pending": [
+        "로그인 요청이 더 이상 대기 중이지 않습니다."
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 위치와 검색 기록을 기기에 연결하는 데 사용할 수 있습니다."
@@ -3580,6 +3616,9 @@
       "Undo successful": [
         "실행 취소 성공"
       ],
+      "Unknown app": [
+        "알 수 없는 앱"
+      ],
       "Update recent documents": [
         "최근 문서 업데이트"
       ],
@@ -3600,6 +3639,9 @@
       ],
       "View only": [
         "보기 전용"
+      ],
+      "View request": [
+        "요청 보기"
       ],
       "VPN IP": [
         "VPN IP"
@@ -3926,6 +3968,9 @@
       ],
       "Integrated 2FA authenticator": [
         "2단계 인증기 내장"
+      ],
+      "Let our AI help with this request": [
+        "이 요청에 대해 Lumo AI에게 물어보세요"
       ],
       "Log in or sign up ": [
         "로그인하거나 회원 가입하세요 "
@@ -4698,6 +4743,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "무제한 폴더, 라벨, 그리고 필터"
+      ],
+      "Unlimited items": [
+        "무제한 항목"
       ],
       "Unlimited labels": [
         "무제한 라벨"
@@ -6528,6 +6576,9 @@
       "Are you sure?": [
         "확실하신가요?"
       ],
+      "Are you trying to sign in?": [
+        "로그인을 시도하고 계신가요?"
+      ],
       "Cancel subscription?": [
         "구독을 취소하시겠어요?"
       ],
@@ -6572,6 +6623,9 @@
       ],
       "Decline invitation?": [
         "초대를 거절하시겠어요?"
+      ],
+      "Delete older revisions?": [
+        "이전 버전을 삭제하시겠습니까?"
       ],
       "Delete permanently": [
         "영구적으로 삭제"
@@ -6782,6 +6836,9 @@
       ],
       "Sign out": [
         "로그아웃"
+      ],
+      "Sign-in blocked": [
+        "로그인 차단됨"
       ],
       "Simplify email distribution": [
         "이메일 배포 간소화하기"

@@ -2752,6 +2752,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Questo documento è troppo grande per essere copiato. Scaricalo per conservare una copia del tuo lavoro."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Si è verificato un problema con questo documento e le ultime modifiche potrebbero non essere state salvate. Aggiorna la pagina per continuare a modificarlo."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Questo campo supera il numero massimo di ${ maximumLength } caratteri."
       ],
@@ -3243,6 +3246,9 @@
       "Author is not provided on public link": [
         "L’autore non è indicato nel link pubblico."
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Prima di richiedere un nuovo codice di verifica, controlla la tua cartella spam e verifica che ${ strong } sia l'indirizzo corretto."
       ],
@@ -3341,7 +3347,7 @@
         "Domini email personalizzati"
       ],
       "Decrypting document…": [
-        "Decrittazione del documento in corso..."
+        "Decriptazione del documento in corso..."
       ],
       "Decrypting your document": [
         "Decrittografia del tuo documento in corso"
@@ -3423,6 +3429,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Ogni modifica apportata viene salvata automaticamente e in modo sicuro su Drive."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Tutte le versioni precedenti di questo documento verranno rimosse e non potranno essere ripristinate."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Le modifiche precedenti di tutti verranno salvate come tue."
       ],
       "Everything in ${ planOrAppName }": [
         "Tutto in ${ planOrAppName }"
@@ -3692,6 +3704,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Aggiornare la pagina o ${ link } risolverà automaticamente la maggior parte dei problemi."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eliminando le revisioni precedenti, il documento non risulterebbe sufficientemente piccolo da poter essere modificato. Copia tutto il lavoro che ti serve per conservarlo."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eliminando le revisioni precedenti, il documento non risulterebbe sufficientemente piccolo da poter essere modificato. Scarica una copia per conservare il tuo lavoro."
+      ],
       "Restored version to": [
         "Versione ripristinata a"
       ],
@@ -3845,6 +3863,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Questo documento ha molti collaboratori attivi. La modifica in tempo reale è temporaneamente non disponibile. Aggiorna per visualizzare gli ultimi aggiornamenti."
+      ],
+      "This document has no older revisions to remove.": [
+        "Questo documento non ha revisioni precedenti da rimuovere."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Questo documento ha raggiunto la dimensione massima consentita, pertanto non è possibile modificarlo."
@@ -4065,9 +4086,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Le modifiche non sono state sincronizzate. Drive tenterà automaticamente di salvare le modifiche. Non chiudere la pagina web."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Il documento attuale verrà sostituito con questa versione."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Il tuo documento attuale verrà sostituito con questa versione. Commenti e suggerimenti verranno rimossi dal documento ma rimarranno accessibili nella cronologia dei commenti."
@@ -7104,6 +7122,20 @@
         "Proteggi i tuoi file con l'archiviazione in cloud crittografata. Sono incluse la cronologia delle versioni, la sincronizzazione automatica, la condivisione di file crittografati e altre funzioni ancora."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Scuro"
+      ],
+      "Light": [
+        "Chiaro"
+      ],
+      "Sync with system": [
+        "Sincronizza con il sistema"
+      ],
+      "System": [
+        "Sistema"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } giorno",
@@ -7200,6 +7232,9 @@
       ],
       "Decline invitation?": [
         "Vuoi rifiutare l'invito?"
+      ],
+      "Delete older revisions?": [
+        "Eliminare le revisioni precedenti?"
       ],
       "Delete permanently": [
         "Elimina definitivamente"

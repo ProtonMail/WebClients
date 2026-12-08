@@ -4301,6 +4301,12 @@
       "5x Plus usage": [
         "5 倍 Plus 用量"
       ],
+      "API access, with ${ credits } credit a month": [
+        "API 访问权限，每月 ${ credits } 额度"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API 访问权限，每位用户每月 ${ credits } 额度"
+      ],
       "Everything in Basic, and:": [
         "包含基础版的所有功能，以及："
       ],
@@ -4868,6 +4874,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "不限量文件夹、标签和筛选规则"
+      ],
+      "Unlimited items": [
+        "无限项目"
       ],
       "Unlimited labels": [
         "标签数量不限"
@@ -6590,6 +6599,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "对于 Apple App Store：登录您的 Apple App Store 账户，然后选择 ${ subscriptions }。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "对于 Google Play：登录您的 Play 商店账户，然后点击 ${ subscriptions }。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -6602,6 +6617,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "在 ${ subscriptionManager } 管理您的订阅"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "在 Google Play 和 Apple App Store 上管理您的订阅"
+      ],
       "Subscriptions": [
         "订阅"
       ],
@@ -6610,6 +6628,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "您的套餐是通过 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往 Apple App Store 操作。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "您的套餐是通过 Android 和 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往购买各套餐时所用的应用商店。"
       ]
     },
     "subscription downgrading info": {

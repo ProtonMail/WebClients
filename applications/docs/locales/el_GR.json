@@ -2752,6 +2752,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Αυτό το έγγραφο είναι πολύ μεγάλο για αντιγραφή. Κατεβάστε το για να κρατήσετε ένα αντίγραφο της προόδου σας."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Αυτό το αρχείο αντιμετώπισε κάποιο πρόβλημα και οι τελευταίες αλλαγές σας ενδέχεται να μην αποθηκευτούν. Ανανεώστε τη σελίδα για να συνεχίσετε την επεξεργασία."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Αυτό το πεδίο υπερβαίνει το μέγιστο των χαρακτήρων ${ maximumLength }."
       ],
@@ -3427,6 +3430,12 @@
       "Every change you make is automatically and securely saved to Drive.": [
         "Κάθε αλλαγή που κάνετε αποθηκεύεται αυτόματα και με ασφάλεια στο Drive."
       ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Κάθε παλαιότερη έκδοση αυτού του εγγράφου θα καταργηθεί και δε θα είναι δυνατή η επαναφορά του."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Οι προηγούμενες αλλαγές όλων θα αποθηκευτούν ως δικές σας."
+      ],
       "Everything in ${ planOrAppName }": [
         "Όλα στο ${ planOrAppName }"
       ],
@@ -3695,6 +3704,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Η ανανέωση της σελίδας ή ${ link } θα επιλύσει αυτόματα τα περισσότερα προβλήματα."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Η κατάργηση παλαιότερων αναθεωρήσεων δε θα έκανε αυτό το έγγραφο αρκετά μικρό για επεξεργασία. Αντιγράψτε οποιοδήποτε έργο χρειάζεστε για να το διατηρήσετε."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Η κατάργηση παλαιότερων αναθεωρήσεων δε θα έκανε αυτό το έγγραφο αρκετά μικρό για επεξεργασία. Κατεβάστε ένα αντίγραφο για να διατηρήσετε την εργασία σας."
+      ],
       "Restored version to": [
         "Έγινε επαναφορά στην έκδοση"
       ],
@@ -3848,6 +3863,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Αυτό το έγγραφο έχει πολλούς ενεργούς συνεργάτες. Η επεξεργασία σε πραγματικό χρόνο δεν είναι προσωρινά διαθέσιμη. Ανανεώστε για να δείτε τις τελευταίες ενημερώσεις."
+      ],
+      "This document has no older revisions to remove.": [
+        "Αυτό το έγγραφο δεν έχει παλαιότερες αναθεωρήσεις προς κατάργηση."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Αυτό το έγγραφο έχει φτάσει στο μέγιστο μέγεθός του, επομένως δεν είναι δυνατή η επεξεργασία του."
@@ -4068,9 +4086,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Οι αλλαγές σας απέτυχαν να συγχρονιστούν. Το Drive θα προσπαθήσει αυτόματα να αποθηκεύσει τις αλλαγές. Παρακαλούμε μην κλείσετε την ιστοσελίδα."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Το τρέχον έγγραφό σας θα αντικατασταθεί από αυτή την έκδοση."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Το τρέχον έγγραφο θα αντικατασταθεί από αυτήν την έκδοση. Τυχόν σχόλια και προτάσεις θα αφαιρεθούν από το έγγραφο, αλλά θα παραμείνουν προσβάσιμα στο ιστορικό σχολίων."
@@ -7107,6 +7122,20 @@
         "Ασφαλίστε τα αρχεία σας με κρυπτογραφημένο χώρο αποθήκευσης cloud. Περιλαμβάνει ιστορικό εκδόσεων, κρυπτογραφημένη κοινή χρήση αρχείων και πολλά άλλα."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Σκοτεινό"
+      ],
+      "Light": [
+        "Φωτεινό"
+      ],
+      "Sync with system": [
+        "Συγχρονισμός με το σύστημα"
+      ],
+      "System": [
+        "Σύστημα"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } ημέρα",
@@ -7203,6 +7232,9 @@
       ],
       "Decline invitation?": [
         "Απόρριψη πρόσκλησης;"
+      ],
+      "Delete older revisions?": [
+        "Κατάργηση παλαιότερων αναθεωρήσεων;"
       ],
       "Delete permanently": [
         "Οριστική διαγραφή"

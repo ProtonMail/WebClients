@@ -2771,6 +2771,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Acest document este prea mare pentru a fi copiat. Descărcați-l pentru a păstra o copie."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "A apărut o problemă cu acest document, iar ultimele modificări s-ar putea să nu fie salvate. Împrospătați pagina pentru a continua editarea."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Acest câmp depășește maximul de ${ maximumLength } de caractere."
       ],
@@ -3459,6 +3462,12 @@
       "Every change you make is automatically and securely saved to Drive.": [
         "Fiecare modificare efectuată este salvată automat și în siguranță în Drive."
       ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Toate versiunile anterioare ale acestui document vor fi eliminate și nu pot fi restaurate."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Modificările anterioare ale tuturor vor fi salvate ca fiind ale dvs."
+      ],
       "Everything in ${ planOrAppName }": [
         "Toate din ${ planOrAppName }"
       ],
@@ -3728,6 +3737,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Reîmprospătând pagina sau ${ link } veți rezolva majoritatea problemelor."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eliminarea versiunilor mai vechi nu ar face acest document suficient de mic pentru a putea fi editat. Copiați orice conținut pe care doriți să-l păstrați."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eliminarea versiunilor anterioare nu ar reduce dimensiunea acestui document suficient de mult pentru a permite editarea. Descărcați o copie pentru a vă păstra munca."
+      ],
       "Restored version to": [
         "S-a restaurat la versiunea"
       ],
@@ -3882,6 +3897,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Acest document are mulți colaboratori activi. Editarea în timp real este indisponibilă temporar. Împrospătați pagina pentru a vizualiza cele mai recente actualizări."
+      ],
+      "This document has no older revisions to remove.": [
+        "Acest document nu are versiuni anterioare de eliminat."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Acest document a atins dimensiunea maximă, prin urmare nu mai poate fi editat."
@@ -4103,9 +4121,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Modificările nu s-au sincronizat. Drive va încerca automat să salveze modificările. Nu închideți pagina web."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Documentul actual va fi înlocuit cu această versiune."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Documentul actual va fi înlocuit cu această versiune. Comentariile și sugestiile vor fi eliminate din document, dar vor rămâne accesibile în istoricul comentariilor."
@@ -7224,6 +7239,20 @@
         "Protejați-vă fișierele cu stocarea criptată în cloud. Include sincronizare automată, partajare criptată a fișierelor și multe altele."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Întunecată"
+      ],
+      "Light": [
+        "Luminoasă"
+      ],
+      "Sync with system": [
+        "Sincronizare cu sistemul"
+      ],
+      "System": [
+        "Sistem"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } zi",
@@ -7324,6 +7353,9 @@
       ],
       "Decline invitation?": [
         "Refuzați invitația?"
+      ],
+      "Delete older revisions?": [
+        "Ștergeți reviziile vechi?"
       ],
       "Delete permanently": [
         "Ștergere permanentă"

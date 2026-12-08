@@ -621,6 +621,9 @@
       ],
       "Word count": [
         "Licznik słów"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ]
     },
     "Addon": {
@@ -2689,6 +2692,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikacja"
+      ],
       "Domain": [
         "Domena"
       ],
@@ -2919,6 +2925,9 @@
       ],
       "Display word count": [
         "Wyświetl liczbę słów"
+      ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
       ],
       "Document is in trash": [
         "Dokument znajduje się w koszu"
@@ -3255,6 +3264,9 @@
       ],
       "Show table of contents": [
         "Pokaż spis treści"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Some edits are taking longer to sync than expected.": [
         "Synchronizacja niektórych zmian trwa dłużej."
@@ -3692,6 +3704,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Zintegrowana aplikacja uwierzytelniająca 2FA"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Log in or sign up ": [
         "Zaloguj się lub zarejestruj "
@@ -4534,6 +4549,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -4975,6 +4993,11 @@
         "Wsparcie dla ${ n } niestandardowych domen"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "\"${ ellipsedName }\" created successfully": [
         "Pomyślnie utworzono „${ ellipsedName }”"
@@ -5109,6 +5132,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
+      ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
       ],
@@ -5204,6 +5230,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -6698,6 +6727,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Simplify email distribution": [
         "Uprość wysyłanie poczty"

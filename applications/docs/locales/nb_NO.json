@@ -251,7 +251,7 @@
         "Gå tilbake"
       ],
       "Go to ${ DOCS_SHORT_APP_NAME } home": [
-        "Gå til ${ DOCS_SHORT_APP_NAME } startside"
+        "Gå til startsiden for ${ DOCS_SHORT_APP_NAME }"
       ],
       "Go to ${ planOrAppName }": [
         "Gå til ${ planOrAppName }"
@@ -2752,6 +2752,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Dette dokumentet er for stort til å kopiere. Last det ned for å beholde en kopi av det du jobber med."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Dette dokumentet fikk et problem, og de siste endringene dine blir kanskje ikke lagret. Oppdater siden for å fortsette å redigere."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dette feltet overskrider maksimalt tillatt ${ maximumLength } tegn."
       ],
@@ -3424,6 +3427,12 @@
       "Every change you make is automatically and securely saved to Drive.": [
         "Alle endringer du gjør, lagres automatisk og sikkert i Drive."
       ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Alle tidligere versjoner av dette dokumentet vil bli fjernet og kan ikke gjenopprettes."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Alles tidligere endringer blir lagret som dine."
+      ],
       "Everything in ${ planOrAppName }": [
         "Alt i ${ planOrAppName }"
       ],
@@ -3692,6 +3701,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Oppdatering av siden eller ${ link } løser automatisk de fleste problemer."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Fjerning av eldre versjoner vil ikke gjøre dette dokumentet lite nok til å redigeres. Kopier alt du trenger for å beholde det."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Fjerning av eldre versjoner vil ikke gjøre dette dokumentet lite nok til å redigeres. Last ned en kopi for å beholde arbeidet ditt."
+      ],
       "Restored version to": [
         "Gjenopprettet versjonen til"
       ],
@@ -3845,6 +3860,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Dette dokumentet har mange aktive samarbeidspartnere. Redigering i sanntid er midlertidig utilgjengelig. Oppdater for å se de siste endringene."
+      ],
+      "This document has no older revisions to remove.": [
+        "Dette dokumentet har ingen eldre versjoner å fjerne."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Dette dokumentet har nådd sin maksimale størrelse, så det kan ikke redigeres."
@@ -4065,9 +4083,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Endringene kunne ikke synkroniseres. Drive vil automatisk prøve å lagre endringene. Ikke lukk nettsiden."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Ditt nåværende dokument vil bli erstattet med denne versjonen."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Ditt nåværende dokument vil bli erstattet med denne versjonen. Kommentarer og forslag vil bli fjernet fra dokumentet, men vil fortsatt være tilgjengelige i kommentarloggen."
@@ -7084,6 +7099,20 @@
         "Sikre filene dine med kryptert skylagring. Inkluderer versjonshistorikk, kryptert fildeling og mer."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Mørk"
+      ],
+      "Light": [
+        "Lys"
+      ],
+      "Sync with system": [
+        "Synkroniser med system"
+      ],
+      "System": [
+        "System"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } dag",
@@ -7180,6 +7209,9 @@
       ],
       "Decline invitation?": [
         "Avvise invitasjonen?"
+      ],
+      "Delete older revisions?": [
+        "Slette eldre versjoner?"
       ],
       "Delete permanently": [
         "Slett permanent"
