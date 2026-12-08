@@ -685,6 +685,9 @@
       "Save": [
         "Захаваць"
       ],
+      "Save as new": [
+        "Захаваць як новы"
+      ],
       "Save passkey": [
         "Захаванне ключа доступу"
       ],
@@ -1074,6 +1077,9 @@
       ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "Не ўдалося прааналізаваць файл ${ provider }. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Праверка біяметрычнай разблакіроўкі ўжо адбываецца."
       ],
       "A desktop unlock check is already in progress.": [
         "Адбываецца праверка, ці разблакіраваны працоўны стол."
@@ -2119,6 +2125,9 @@
       ],
       "Access your passwords on the go with our mobile apps.": [
         "Атрымлівайце доступ да сваіх пароляў дзе б вы не знаходзіліся пры дапамозе нашых мабільных праграм."
+      ],
+      "Add ${ domain }?": [
+        "Дадаць ${ domain }?"
       ],
       "Add your custom email address to monitor:": [
         "Дадайце карыстальніцкі адрас электроннай пошты для назірання:"
@@ -4078,7 +4087,7 @@
         "Аўтазапаўненне ідэнтычнасці"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Import passwords": [
         "Імпартаваць паролі"
