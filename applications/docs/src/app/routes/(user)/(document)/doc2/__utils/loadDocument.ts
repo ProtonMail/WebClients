@@ -500,7 +500,8 @@ class LoaderRun {
           countUnreadableUpdate(origin, this.deps.publicLink ? 'public' : 'private')
         }
         if (origin === 'baseState') {
-          logger.error('Base state DU could not be read', { uuid, origin })
+          // A static message, without the uuid, so that Sentry groups these in one issue rather than one per update
+          logger.error(new Error('Base state DU could not be read'), { origin })
           unreadableBaseStateUuids.push(uuid)
           return
         }

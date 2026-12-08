@@ -71,7 +71,8 @@ export class ClientEditorBridge {
       }
       this.editorFrame.contentWindow?.postMessage(reply, BridgeOriginProvider.GetEditorOrigin())
     } catch (error) {
-      this.logger.error('Error while handling editor request', { functionName, error })
+      // The error as an argument of its own, which the Logger sends to Sentry with its stack
+      this.logger.error('Error while handling editor request', { functionName }, error as Error)
     }
   }
 }

@@ -115,6 +115,25 @@ describe('ClientEditorBridge', () => {
     )
   })
 
+  test('logs a call that fails with its Error as an argument of its own, which keeps its stack for Sentry', async () => {
+    const error = new Error('No image')
+    fetchExternalImageAsBase64.mockRejectedValueOnce(error)
+    receiveFromEditor({
+      type: EditorBridgeMessageType.EditorToClientInvokation,
+      functionName: 'fetchExternalImageAsBase64',
+      args: ['https://example.com/image.png'],
+      messageId: 'message-1',
+    })
+
+    await waitForReply()
+
+    expect(logger.error).toHaveBeenCalledWith(
+      'Error while handling editor request',
+      { functionName: 'fetchExternalImageAsBase64' },
+      error,
+    )
+  })
+
   test('sizes the frame for printing to the height the editor reports, which says its editor is rendered', async () => {
     receiveFromEditor({
       type: EditorBridgeMessageType.EditorToClientInvokation,

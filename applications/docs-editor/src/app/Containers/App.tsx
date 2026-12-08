@@ -274,7 +274,9 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
 
       void bridge.getClientInvoker().reportUserInterfaceError(error, { irrecoverable: true })
 
-      reportErrorToSentry(error)
+      // Not the user's translated message, which would make each locale its own Sentry issue. Its stack says which
+      // load failed.
+      reportErrorToSentry(new Error('The editor failed to load the document'))
     },
     [bridge],
   )
@@ -737,9 +739,7 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
         .getClientInvoker()
         .reportUserInterfaceError(new Error(message), { irrecoverable: false, lockEditor: true })
 
-      /** Report the underlying error */
-      reportErrorToSentry(error)
-
+      /** Report the underlying error, once: the logger sends it to Sentry, which the client tags as the editor's */
       application.logger.error('A lexical error occurred', error)
 
       setEditorError(error)

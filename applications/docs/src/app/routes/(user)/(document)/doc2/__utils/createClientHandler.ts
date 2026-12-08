@@ -17,6 +17,7 @@ import {
   isThreadGone,
 } from './comments/commentChangeFailures'
 import { toEditorComment, toEditorThread } from './comments/editorComments'
+import { toEditorUserInterfaceError } from './editorUserInterfaceError'
 import { isRunningInNativeMobileWeb } from './isRunningInNativeMobileWeb'
 
 export type ClientHandler = EditorRequiresClientMethods
@@ -156,7 +157,7 @@ export function createClientHandler({
   return {
     // The editor renders nothing until it knows which editor package to load
     checkIfFeatureFlagIsEnabled: async (flag) => isFlagEnabled(flag),
-    reportUserInterfaceError: async (error) => onEditorError(error),
+    reportUserInterfaceError: async (error) => onEditorError(toEditorUserInterfaceError(error)),
 
     editorRequestsPropagationOfUpdate: async (message) => {
       if (message.type.wrapper === 'du') {

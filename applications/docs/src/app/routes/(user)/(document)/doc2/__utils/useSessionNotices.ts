@@ -36,7 +36,8 @@ export function useSessionNotices(session: DocumentSession | undefined) {
       }),
       // The SDK fails `delivery` for the rest of the session in the same step, which locks the editor
       session.on('invalidation', (invalidation) => {
-        logger.error('Edit discarded by the realtime SDK', invalidation)
+        // A static message, without the update id, so that Sentry groups these in one issue rather than one per update
+        logger.error(new Error('Edit discarded by the realtime SDK'), { condition: invalidation.condition })
         createNotification({
           type: 'error',
           text: c('Error')

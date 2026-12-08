@@ -14,6 +14,20 @@ describe('createClientHandler', () => {
     expect(onToolbarClicked).toHaveBeenCalledTimes(1)
   })
 
+  test("an error the editor shows the user reaches onEditorError with a fixed English message, never the user's text", async () => {
+    const onEditorError = vi.fn()
+    const handler = createClientHandler(dependencies({ onEditorError }))
+
+    await handler.reportUserInterfaceError(new Error('Une erreur est survenue'), { irrecoverable: true })
+
+    const [reported] = onEditorError.mock.calls[0]
+    expect(reported).toMatchObject({
+      name: 'EditorUserInterfaceError',
+      message: 'The editor reported an error to the user',
+    })
+    expect(reported.stack).not.toContain('Une erreur')
+  })
+
   test('without onToolbarClicked, a toolbar click does nothing', async () => {
     const handler = createClientHandler(dependencies({}))
 
