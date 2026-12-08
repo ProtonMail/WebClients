@@ -19,6 +19,7 @@ export const PERMISSIONS = [
     'account.user.read',
     'account.user.update',
     'account.user.delete',
+    'account.user.approve_password_reset',
     'account.group.create',
     'account.group.read',
     'account.group.update',

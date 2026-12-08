@@ -14,6 +14,7 @@ import { selectMembers } from '@proton/account/members';
 import { type OrganizationKeyState, selectOrganizationKey } from '@proton/account/organizationKey';
 import { userThunk } from '@proton/account/user';
 import type { UserKeysState } from '@proton/account/userKeys';
+import { type UserPermissionsState, selectUserPermissions } from '@proton/account/userPermissions';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { createAsyncModelThunk, handleAsyncModel, previousSelector } from '@proton/redux-utilities/creator';
 import { getInitialModelState } from '@proton/redux-utilities/initialModelState';
@@ -33,7 +34,7 @@ import { AuthDeviceState, getMemberAuthDevice, getPendingMemberAuthDevices } fro
 const name = 'memberAuthDevices' as const;
 
 export interface MemberAuthDevicesState
-    extends UserKeysState, AddressKeysState, OrganizationKeyState, MembersState, DomainsState {
+    extends UserKeysState, AddressKeysState, OrganizationKeyState, MembersState, DomainsState, UserPermissionsState {
     [name]: ModelState<MemberAuthDeviceOutput[]>;
 }
 
@@ -43,17 +44,19 @@ type Model = NonNullable<SliceState['value']>;
 export const selectMemberAuthDevices = (state: MemberAuthDevicesState) => state.memberAuthDevices;
 
 export const selectPendingMemberAuthDevices = createSelector(
-    [selectMemberAuthDevices, selectMembers, selectOrganizationKey],
-    (memberAuthDevices, members, organizationKey) => {
+    [selectMemberAuthDevices, selectMembers, selectOrganizationKey, selectUserPermissions],
+    (memberAuthDevices, members, organizationKey, userPermissions) => {
         if (!Boolean(organizationKey?.value?.privateKey)) {
             return {
                 pendingAdminActivationsWithMembers: [],
             };
         }
 
+        const canApprovePasswordReset = !!userPermissions.value?.permissions?.['account.user.approve_password_reset'];
         const devices = memberAuthDevices.value || [];
         const pendingAdminActivations = devices.filter((device) => {
-            return device.State === AuthDeviceState.PendingAdminActivation;
+            const isApprovable = !device.IsRecovery || canApprovePasswordReset;
+            return device.State === AuthDeviceState.PendingAdminActivation && isApprovable;
         });
 
         const pendingAdminActivationsWithMembers = pendingAdminActivations.reduce<

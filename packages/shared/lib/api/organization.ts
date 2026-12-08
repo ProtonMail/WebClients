@@ -51,7 +51,6 @@ export const updateOrganizationSettings = (data: {
     SSOBackupPasswordDisabled?: boolean;
     PasswordReminderEnforced?: boolean;
     LumoApiEnabled?: boolean;
-    AdminOptionalForPasswordChange?: boolean;
     AllowedProducts?: OrganizationSettings['AllowedProducts'];
     PasswordPolicies?: OrganizationSettings['PasswordPolicies'];
     InvoiceEmail?: OrganizationSettings['InvoiceEmail'];
@@ -60,6 +59,12 @@ export const updateOrganizationSettings = (data: {
     url: 'core/v4/organizations/settings',
     method: 'put',
     data,
+});
+
+export const updateAdminOptionalForPasswordChange = (AdminOptionalForPasswordChange: boolean) => ({
+    url: 'core/v4/organizations/settings/admin-optional-for-password-change',
+    method: 'put',
+    data: { AdminOptionalForPasswordChange },
 });
 
 export const getMembersWithoutRecoveryCount = () => ({

@@ -2,18 +2,18 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { TestStoreProvider } from '@proton/account/testing/TestStoreProvider';
-import { useUserPermissions } from '@proton/account/userPermissions/hooks';
+import { useIsOrganizationOwner } from '@proton/account/userPermissions/hooks';
 import { mockUseApi } from '@proton/app-context/testing/mockUseApi';
 import { mockUseNotifications } from '@proton/app-context/testing/mockUseNotifications';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
-import { updateOrganizationSettings } from '@proton/shared/lib/api/organization';
+import { updateAdminOptionalForPasswordChange } from '@proton/shared/lib/api/organization';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 
 import OrganizationAccountRecoverySection from './OrganizationAccountRecoverySection';
 
 vi.mock('@proton/account/userPermissions/hooks');
-const mockedUseUserPermissions = useUserPermissions as Mock;
+const mockedUseIsOrganizationOwner = useIsOrganizationOwner as Mock;
 
 vi.mock('./membersWithoutRecovery', () => ({
     useMembersWithoutRecovery: () => [undefined, false],
@@ -40,7 +40,7 @@ describe('OrganizationAccountRecoverySection', () => {
         mockedApi = vi.fn().mockResolvedValue({});
         mockUseApi(mockedApi);
         mockUseNotifications();
-        mockedUseUserPermissions.mockReturnValue([{ permissions: { 'account.security_policy.update': true } }]);
+        mockedUseIsOrganizationOwner.mockReturnValue([true, false]);
     });
 
     it('shows admin approval as required when it is not optional', () => {
@@ -63,9 +63,7 @@ describe('OrganizationAccountRecoverySection', () => {
         fireEvent.click(screen.getByRole('checkbox'));
 
         await waitFor(() => {
-            expect(mockedApi).toHaveBeenCalledWith(
-                updateOrganizationSettings({ AdminOptionalForPasswordChange: true })
-            );
+            expect(mockedApi).toHaveBeenCalledWith(updateAdminOptionalForPasswordChange(true));
         });
     });
 
@@ -75,9 +73,14 @@ describe('OrganizationAccountRecoverySection', () => {
         fireEvent.click(screen.getByRole('checkbox'));
 
         await waitFor(() => {
-            expect(mockedApi).toHaveBeenCalledWith(
-                updateOrganizationSettings({ AdminOptionalForPasswordChange: false })
-            );
+            expect(mockedApi).toHaveBeenCalledWith(updateAdminOptionalForPasswordChange(false));
         });
+    });
+
+    it('doesn’t let anyone but the owner change the requirement', () => {
+        mockedUseIsOrganizationOwner.mockReturnValue([false, false]);
+        renderSection(false);
+
+        expect(screen.getByRole('checkbox')).toBeDisabled();
     });
 });
