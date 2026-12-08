@@ -314,6 +314,8 @@ export const useMeetingConnection = ({
                 signal.throwIfAborted();
             }
 
+            allowHealthCheck();
+
             await participantsFetch;
 
             return {
@@ -331,7 +333,6 @@ export const useMeetingConnection = ({
 
     const getDisplayName = useStableCallback(() => displayName);
     const stableReportMeetError = useStableCallback(reportMeetError);
-    const stableAllowHealthCheck = useStableCallback(allowHealthCheck);
     const stableDisallowHealthCheck = useStableCallback(disallowHealthCheck);
     const stableCleanupMlsState = useStableCallback(cleanupMlsState);
     const stableShowMeetingEnded = useStableCallback(showMeetingEnded);
@@ -345,7 +346,6 @@ export const useMeetingConnection = ({
                   getFlag,
                   connectWithMls,
                   reportMeetError: stableReportMeetError,
-                  allowHealthCheck: stableAllowHealthCheck,
                   disallowHealthCheck: stableDisallowHealthCheck,
                   cleanupMlsState: stableCleanupMlsState,
                   showMeetingEnded: stableShowMeetingEnded,
@@ -548,7 +548,6 @@ export const useMeetingConnection = ({
             } else {
                 trackCallJoined('legacy');
                 dispatch(roomJoined());
-                allowHealthCheck();
             }
             dispatch(setIsReconnecting(false));
             endRun();

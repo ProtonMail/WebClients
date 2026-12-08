@@ -338,6 +338,31 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.getParticipants).not.toHaveBeenCalled();
         });
 
+        it('does not allow the health check while LiveKit is still connecting', async () => {
+            const params = createParams({
+                connectWithStunFallbackToTurnRelay: vi.fn(() => new Promise(() => {})),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                void result.current.connectWithMls(baseConnectParams);
+            });
+
+            expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled();
+            expect(params.allowHealthCheck).not.toHaveBeenCalled();
+        });
+
+        it('allows the health check once LiveKit is connected', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                await result.current.connectWithMls(baseConnectParams);
+            });
+
+            expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
+        });
+
         it('uses the seamless key rotation scheduler when the flag is on', async () => {
             enableFlags('MeetSeamlessKeyRotationEnabled');
             const params = createParams();
@@ -422,6 +447,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             });
 
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
+            expect(params.allowHealthCheck).not.toHaveBeenCalled();
             expect(params.disallowHealthCheck).toHaveBeenCalledTimes(1);
             expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
             expect(params.getParticipants).not.toHaveBeenCalled();
