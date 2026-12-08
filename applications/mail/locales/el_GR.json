@@ -5798,6 +5798,9 @@
       ],
       "An error occurred": [
         "Παρουσιάστηκε σφάλμα"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
       ]
     },
     "error": {
@@ -15794,6 +15797,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Εγγραφείτε σε ενημερωτικά δελτία χρησιμοποιώντας ένα ψευδώνυμο αντί για την πραγματική σας διεύθυνση. Αν τα μηνύματα ηλεκτρονικού ταχυδρομείου συσσωρευτούν, απενεργοποιήστε το ψευδώνυμο."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Κάντε κλικ στο ${ driveLogo } για να αποθηκεύσετε τα συνημμένα των μηνυμάτων ηλεκτρονικού ταχυδρομείου στο ${ DRIVE_SHORT_APP_NAME }, κρυπτογραφημένα."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Νέο: αποθήκευση συνημμένων στο ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

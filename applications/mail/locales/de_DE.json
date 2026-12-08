@@ -5795,6 +5795,9 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Nicht genügend Speicherplatz auf ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Schaffen Sie Speicherplatz in ${ DRIVE_SHORT_APP_NAME } oder wenden Sie sich an Ihren Administrator, um mehr Speicherplatz zu erhalten."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
       ]
     },
     "error": {
@@ -10236,16 +10239,16 @@
         "Wird verschlüsselt und in ${ DRIVE_SHORT_APP_NAME } gespeichert. Der Vorgang wird auch dann fortgesetzt, wenn die E-Mail verlassen wird."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hey ${ LUMO_SHORT_APP_NAME }, schau dir mal an, was ich am häufigsten in meinem Posteingang habe und welche Ordner und Filter ich bereits eingerichtet habe. Mach mir dann bitte Vorschläge, wie ich alles besser organisieren kann: Was sollte ich an den vorhandenen ändern und gibt es etwas Neues, das sinnvoll wäre? Erkläre mir den Plan bitte vorher und ändere nichts, bevor ich zugestimmt."
+        "Hey ${ LUMO_SHORT_APP_NAME }, analysiere, welche Arten von E-Mails ich am häufigsten in meinem Posteingang erhalte und welche Ordner und Filter ich bereits eingerichtet habe. Schlage mir anschließend vor, wie ich alles übersichtlich organisieren kann: Was sollte ich an den bestehenden Ordnern und Filtern ändern und was wäre zusätzlich sinnvoll? Erläutere mir zunächst deine Vorschläge und nimm keine Änderungen vor, bevor ich meine Zustimmung gegeben habe."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hey ${ LUMO_SHORT_APP_NAME }, ich fahre weg und möchte eine Abwesenheitsnotiz einrichten. Frag mich nach den Daten und was sie enthalten soll, und zeig mir die Nachricht, bevor du sie aktivierst."
+        "Hey ${ LUMO_SHORT_APP_NAME }, ich bin demnächst nicht erreichbar und möchte eine Abwesenheitsnotiz einrichten. Frag mich nach dem Zeitraum und dem gewünschten Text und zeig mir die Nachricht, bevor du sie aktivierst."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hey ${ LUMO_SHORT_APP_NAME }, durchsuche meine E-Mails der letzten 7 Tage und sag mir, welche davon tatsächlich eine Antwort von mir erfordern. Gib mir einen kurzen Überblick darüber, was jede einzelne verlangt, und lass alles weg, was ich ignorieren kann."
+        "Hey ${ LUMO_SHORT_APP_NAME }, durchsuche meine E-Mails der letzten 7 Tage und sag mir, welche davon tatsächlich eine Antwort von mir erfordern. Gib mir zu jeder E-Mail kurz an, was darin von mir erwartet wird, und lass alles weg, was ich ignorieren kann."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hey ${ LUMO_SHORT_APP_NAME }, erklär mir doch mal, wie du mir bei meinem Postfach helfen kannst. Was kannst du alles für mich tun, und womit kannst du mir nicht helfen?"
+        "Hey ${ LUMO_SHORT_APP_NAME }, erkläre mir Schritt für Schritt, wie du mich bei der Verwaltung meines Postfachs unterstützen kannst. Welche Aufgaben kann ich dir übertragen und wobei kannst du mir nicht helfen?"
       ],
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
@@ -10254,7 +10257,7 @@
         "Frage ${ questionNumber } von ${ questionCount }"
       ],
       "Quick survey": [
-        "Eine schnelle Umfrage"
+        "Kurze Umfrage"
       ],
       "Saved to ${ DRIVE_SHORT_APP_NAME }": [
         "In ${ DRIVE_SHORT_APP_NAME } gespeichert"
@@ -10280,6 +10283,9 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Deine Gmail Newsletter wurden jetzt nach Absender gruppiert und sind von deinen persönlichen Mails getrennt. Lese, behalte oder stoppe sie an einem Ort."
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } kurze Fragen dazu, was dich hierhergeführt hat. Deine Antworten helfen dabei, zu entscheiden, was als Nächstes entwickelt werden sollte."
       ]
     },
     "info": {
@@ -13752,16 +13758,16 @@
         "Ein anderer privater E-Mail-Dienst (z. B. Tuta)"
       ],
       "Choose all that apply": [
-        "Alle zutreffenden Optionen wählen"
+        "Alle zutreffenden Optionen auswählen"
       ],
       "Choose up to three": [
         "Wähle bis zu drei"
       ],
       "For work or my business": [
-        "Für die Arbeit oder mein Unternehmen"
+        "Berufliche oder geschäftliche Zwecke"
       ],
       "How did you hear about ${ BRAND_NAME }?": [
-        "Wie haben Sie von ${ BRAND_NAME } erfahren?"
+        "Wie bist du auf ${ BRAND_NAME } aufmerksam geworden?"
       ],
       "How do you plan to use ${ MAIL_APP_NAME }?": [
         "Wie planst du ${ MAIL_APP_NAME } zu verwenden?"
@@ -13770,19 +13776,19 @@
         "Ich möchte Big Tech nicht mehr verwenden"
       ],
       "I use other ${ BRAND_NAME } apps, or want them all in one place": [
-        "Ich nutze andere ${ BRAND_NAME } Apps oder möchte sie alle an einem Ort haben."
+        "Ich nutze weitere Apps von ${ BRAND_NAME } oder möchte alles an einem Ort haben"
       ],
       "I want my emails private and secure": [
         "Ich will meine E-Mails private und sicher"
       ],
       "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
-        "Behalten Sie meine aktuelle E-Mail-Adresse, verwenden Sie ${ BRAND_NAME } für Online-Konten und Newsletter."
+        "Meine bisherige E-Mail-Adresse behalten und ${ BRAND_NAME } für Online-Konten und Newsletter verwenden"
       ],
       "None, this is my first email": [
         "Keine, das ist meine erste E-Mail"
       ],
       "Switch from my current email to here over time": [
-        "Wechsle nach und nach von meiner aktuellen E-Mail-Adresse zu dieser."
+        "Nach und nach von meiner bisherigen E-Mail-Adresse hierher wechseln"
       ],
       "Tell us in a few words": [
         "Erzähl uns in ein paar Worten"
@@ -13791,16 +13797,40 @@
         "Das ist meine erste E-Mail"
       ],
       "Use it for private or sensitive mail": [
-        "Verwende es für private und empfindliche E-Mails"
+        "Für private oder vertrauliche E-Mails verwenden"
       ],
       "Use it mostly for sign-ups and accounts": [
         "Verwende es hauptsächlich für Anmeldungen und Konten"
       ],
       "Which email did you use before?": [
-        "Welche E-Mail hast du vorher verwendet?"
+        "Welchen E-Mail-Dienst hast du bisher genutzt?"
       ],
       "YouTube, a podcast or a creator": [
-        "YouTube, ein Podcast oder ein Creator"
+        "YouTube, ein Podcast oder ein Content-Creator"
+      ],
+      "A search engine or app store": [
+        "Eine Suchmaschine oder ein App-Store"
+      ],
+      "Choose one": [
+        "Eine Option wählen"
+      ],
+      "Haven't decided yet": [
+        "Noch keine Entscheidung getroffen"
+      ],
+      "Just exploring for now": [
+        "Ich schaue mich erst einmal nur um"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Meine bisherige E-Mail-Adresse behalten und ${ BRAND_NAME } für E-Mails verwenden, die zusätzlichen Schutz der Privatsphäre benötigen"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME } als meinen Haupt-E-Mail-Dienst verwenden"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Soziale Medien oder ein Forum, z. B. Instagram oder Reddit"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Warum hast du dich für ${ MAIL_APP_NAME } entschieden?"
       ]
     },
     "Onboarding Proton": {

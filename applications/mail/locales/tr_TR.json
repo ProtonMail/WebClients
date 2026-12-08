@@ -5798,6 +5798,9 @@
       ],
       "An error occurred": [
         "Bir sorun çıktı"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "E-postalarınızı, takvimlerinizi ve kişilerinizi içe aktarmak için bir ${ BRAND_NAME } adresine ihtiyacınız var."
       ]
     },
     "error": {
@@ -15794,6 +15797,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Duyurulara gerçek adresiniz yerine bir takma ad ile abone olun. E-postalar birikirse, takma adı kapatabilirsiniz."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "E-posta ekdosyalarını şifrelenmiş olarak ${ DRIVE_SHORT_APP_NAME } üzerine kaydetmek için ${ driveLogo } üzerine tıklayın."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Yeni: Ek dosyaları ${ DRIVE_APP_NAME } üzerine kaydet"
       ]
     },
     "sso": {

@@ -82,7 +82,7 @@
         "Adicione destinatários Cc"
       ],
       "Add condition": [
-        "Adicionar uma condição"
+        "Adicionar condição"
       ],
       "Add contact": [
         "Adicionar contacto"
@@ -323,7 +323,7 @@
         "Continuar para ${ planOrAppName }"
       ],
       "Continue with Free": [
-        "Continuar com a versão gratuita"
+        "Continuar com Free"
       ],
       "Continue with Google": [
         "Continuar com o Google"
@@ -884,7 +884,7 @@
         "Marcar como resolvida"
       ],
       "Mark as unread": [
-        "Marcar como não lido"
+        "Marcar como não lida"
       ],
       "mark emails as": [
         "marcar as mensagens como"
@@ -4407,7 +4407,7 @@
         "Arraste e largue para alterar a prioridade de união entre contactos. Desmarque os contactos que não deseja unir."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use este guia para que a sua organização beneficie rapidamente da encriptação e do ecossistema de privacidade líderes do setor da ${ BRAND_NAME } ."
+        "Utilize este guia para que a sua organização beneficie rapidamente da encriptação e do ecossistema de privacidade líderes do setor da ${ BRAND_NAME } ."
       ],
       "We can't access ${ boldEmails } anymore.": [
         "Já não conseguimos aceder a ${ boldEmails }."
@@ -4453,7 +4453,7 @@
       ],
       "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
         "Está a reencaminhar ${ numAddressesOrSync } endereço Gmail para o ${ MAIL_APP_NAME }.",
-        "Está a encaminhar ${ numAddressesOrSync } endereços Gmail para o ${ MAIL_APP_NAME }."
+        "Está a reencaminhar ${ numAddressesOrSync } endereços Gmail para o ${ MAIL_APP_NAME }."
       ],
       "You're forwarding emails from ${ forwardingCount } Gmail address. By connecting it, you'll be able to both receive and reply in ${ MAIL_APP_NAME }": [
         "Está a reencaminhar emails de ${ forwardingCount } endereço Gmail. Ao ligá-lo, poderá receber e responder a emails no ${ MAIL_APP_NAME }.",
@@ -4540,7 +4540,7 @@
         "Encontrei uma VPN mais barata."
       ],
       "I found a VPN with better features": [
-        "Encontrei uma VPN com melhores funcionalidades."
+        "Eu encontrei uma VPN com melhores funcionalidades"
       ],
       "I have not managed to connect": [
         "Eu não consegui ligar"
@@ -5657,6 +5657,9 @@
       ],
       "Cannot move item without a valid name, please rename the item first": [
         "Não pode mover um item sem um nome válido, por favor, renomeie primeiro o item"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Precisa de um endereço da ${ BRAND_NAME } para importar o seu ''e-mail'', calendários e contactos."
       ]
     },
     "error": {
@@ -6368,7 +6371,7 @@
         "Continue a utilizar ${ MAIL_APP_NAME } para descobrir mais formas de a ${ BRAND_NAME } proteger a sua privacidade e simplificar o envio de mensagens."
       ],
       "Learn more": [
-        "Mais informação"
+        "Saber mais"
       ],
       "Protection from trackers": [
         "Proteção contra rastreadores"
@@ -6380,7 +6383,7 @@
         "Inicie sessão na aplicação móvel para concluir este passo"
       ],
       "Storage unlocked": [
-        "O armazenamento foi desbloqueado."
+        "Armazenamento desbloqueado"
       ],
       "Tasks to complete count": [
         "Tarefas pendentes para concluir"
@@ -8722,7 +8725,7 @@
         "Símbolos (#$&)"
       ],
       "Sync and manage files with the ${ DRIVE_APP_NAME } app. Create and share documents in ${ DOCS_APP_NAME }, and securely store them. All on ${ ios }, ${ android } and ${ desktop }.": [
-        "Sincronize e gire ficheiros com a aplicação ${ DRIVE_APP_NAME }. Crie e partilhe documentos no ${ DOCS_APP_NAME }e armazene-os de forma segura. Tudo em ${ ios }, ${ android } e ${ desktop }."
+        "Sincronize e gira os ficheiros com a aplicação ${ DRIVE_APP_NAME }. Crie e partilhe documentos no ${ DOCS_APP_NAME },e guarde-os de forma segura. Tudo no ${ ios }, ${ android } e ${ desktop }."
       ],
       "Temporarily unavailable due to high demand. Please try again later.": [
         "Temporariamente indisponível devido à elevada procura. Tente novamente mais tarde."
@@ -9049,7 +9052,7 @@
         "Alterações não guardadas"
       ],
       "Unsubscribe": [
-        "Cancelar a subscrição"
+        "Cancelar subscrição"
       ],
       "Unsupported file": [
         "Ficheiro não suportado"
@@ -9480,7 +9483,7 @@
         "O seu e-mail só será utilizado para esta verificação única."
       ],
       "Your files will be encrypted and then saved": [
-        "Os seus ficheiros serão encriptados e depois guardados."
+        "Os seus ficheiros serão encriptados e depois guardados"
       ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "O seu período de testes gratuito foi convertido para uma subscrição de ${ cycle } meses. A sua data de renovação é ${ nextBillingDate }."
@@ -9501,7 +9504,7 @@
         "O seu IP"
       ],
       "Your IP address is visible and can be used to track your online activity.": [
-        "O seu endereço IP fica visível e pode ser utilizado para rastrear a sua atividade online."
+        "O seu endereço de IP fica visível e pode ser utilizado para rastrear a sua atividade ''on-line''."
       ],
       "Your login information will not be saved after the import is completed.": [
         "A informação de início de sessão não será guardada após concluir a importação."
@@ -10052,6 +10055,9 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Os seus boletins informativos do Gmail agora estão agrupados pelo remetente, longe do seu correio pessoal. Leia-os, mantenha-os ou pare-os num só lugar."
+      ],
+      "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
+        "Eu vou ver o que você recebe mais e as pastas e os filtros que já tem, e depois sugerir o que melhorar e o que falta. Nada é alterado até que o diga."
       ]
     },
     "info": {
@@ -10943,7 +10949,7 @@
         "Movido para ${ labelName }"
       ],
       "Moved to Archive": [
-        "Movido para o arquivo"
+        "Movido para Arquivo"
       ],
       "Moved to Trash": [
         "Movida para o lixo"
@@ -11114,7 +11120,7 @@
         "Remover videoconferência ${ MEET_APP_NAME }"
       ],
       "Remove metadata": [
-        "Remover os metadados"
+        "Remover metadados"
       ],
       "Remove Zoom video conference": [
         "Remover videoconferência Zoom"
@@ -12726,7 +12732,7 @@
         "1 domínio de e-mail personalizado"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Crie vários endereços de e-mail para as suas identidades online, por exemplo, JohnShopper@${ domain } para contas de compras, JohnNews@${ domain2 } para subscrição de notícias"
+        "Crie vários endereços de correio eletrónico para as suas identidades ''on-line'', por exemplo, JohnShopper@${ domain } para contas de compras, JohnNews@${ domain2 } para subscrição de notícias"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "O espaço de armazenamento é partilhado entre ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }"
@@ -13811,6 +13817,13 @@
       ],
       "Unlimited seats": [
         "Licenças ilimitadas"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-limite de licença",
+        "${ PASS_BASIC_MAX_USERS }-limite de licença"
+      ],
+      "No reporting": [
+        "Nenhum relatório"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14187,7 +14200,7 @@
         "Esta chave é usada para encriptar mensagens para este contato."
       ],
       "This key is used to encrypt messages to this contact on older apps": [
-        "Esta chave é usada para encriptar mensagens para este contacto em aplicações mais antigas"
+        "Esta chave é utilizada para encriptar as mensagens para este contacto nas aplicações antigas"
       ],
       "We recommend that you \"untrust\" this key.": [
         "Recomendamos que \"não confie\" nesta chave."
@@ -15329,6 +15342,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Subscreva os boletins informativos com um pseudónimo em vez do seu endereço real. Se as mensagens se acumularem, desative o pseudónimo."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Clique no ${ driveLogo } para guardar os anexos das mensagens no ${ DRIVE_SHORT_APP_NAME }, encriptados."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novo: guardar anexos no ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
@@ -15778,7 +15797,7 @@
         "Privacidade ilimitada para dois"
       ],
       "Upload any new files": [
-        "Enviar novos ficheiros"
+        "Enviar quaisquer novos ficheiros"
       ],
       "User subscriptions are ${ BRAND_NAME }'s sole revenue. Your support keeps us independent, furthers our mission for online privacy, and aids activists and organizations fighting for freedom.": [
         "As subscrições de utilizadores são a única fonte de receita da ${ BRAND_NAME }. O seu apoio mantém-nos independentes, promove a nossa missão pela privacidade online e apoia ativistas e organizações que lutam pela liberdade."
@@ -16211,7 +16230,7 @@
         "Assistente de escrita desativado"
       ],
       "Writing assistant enabled": [
-        "O assistente de escrita é ativado."
+        "Assistente de escrita ativado"
       ],
       "Writing assistant setting updated": [
         "A definição do assistente de escrita foi atualizada."
@@ -17279,7 +17298,7 @@
         "Enviar e receber emails Gmail usando o ${ MAIL_APP_NAME }"
       ],
       "Send email": [
-        "Enviar um e-mail"
+        "Enviar mensagem"
       ],
       "Send with changed preferences?": [
         "Enviar com preferências alteradas?"
@@ -17586,6 +17605,9 @@
       "Insert image": [
         "Inserir imagem",
         "Inserir imagens"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title header for keys table": {
@@ -17915,7 +17937,7 @@
         "${ n } carteiras"
       ],
       "Bitcoin via Email": [
-        "Bitcoin via e-mail"
+        "Bitcoin via E-mail"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
         "Endereço de e-mail ${ MAIL_APP_NAME } encriptado e seguro. Pode enviar facilmente Bitcoin para qualquer pessoa apenas com o respetivo nome ${ BRAND_NAME }."
@@ -18437,6 +18459,24 @@
       ],
       "Everything in Plus, and:": [
         "Tudo no Plus, e:"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Código"
+      ],
+      "2x Basic usage": [
+        "2x utilização de Basic"
+      ],
+      "Extended image generation": [
+        "Geração de imagem extendida"
+      ],
+      "Limited image generation": [
+        "Geração de imagem limitada"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Competências Limitadas, Projetos, e tarefas agendadas"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mais Competências, Projetos, e tarefas agendadas"
       ]
     },
     "pass_signup_2024: Action": {
@@ -18505,12 +18545,29 @@
       ],
       "Ultra servers": [
         "Servidores do Ultra"
+      ],
+      "${ storage } shared": [
+        "${ storage } partilhado"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Correio Premium, Calendário, Drive, e Pass"
+      ],
+      "Subscribers only": [
+        "Apenas subscritores"
       ]
     },
     "Action Modal": {
       "Trust key": [
         "chave confiável",
         "chaves confiáveis"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Para programação e criação"
+      ],
+      "For everyday chats": [
+        "Para conversações diárias"
       ]
     }
   }

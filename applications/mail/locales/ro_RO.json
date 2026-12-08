@@ -5848,6 +5848,9 @@
       ],
       "An error occurred": [
         "A apărut o eroare."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aveți nevoie de o adresă ${ BRAND_NAME } pentru a vă importa e-mailurile, calendarele și contactele."
       ]
     },
     "error": {
@@ -15997,6 +16000,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Abonați-vă la buletine informative folosind un alias, în loc de adresa reală. Dacă e-mailurile se adună, dezactivați aliasul."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Faceți clic pe ${ driveLogo } pentru a salva atașamentele din e-mail în ${ DRIVE_SHORT_APP_NAME }, într-o formă criptată."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nou: salvați atașamentele în ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

@@ -5798,6 +5798,9 @@
       ],
       "An error occurred": [
         "Si è verificato un errore"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Per importare email, calendari e contatti, è necessario un indirizzo ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -15794,6 +15797,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Iscriviti alle newsletter utilizzando un alias anziché il tuo indirizzo email reale. Se le email si accumulano, disattiva l'alias."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Clicca su ${ driveLogo } per salvare gli allegati email in ${ DRIVE_SHORT_APP_NAME } in forma crittografata."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novità: salva gli allegati in ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

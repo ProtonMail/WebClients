@@ -206,7 +206,7 @@
         "Cancel·la la subscripció"
       ],
       "Cancel trial": [
-        "Cancel·lar la prova"
+        "Cancel·la la prova"
       ],
       "Cancel trial and pay": [
         "Cancel·la la prova i paga"
@@ -1094,7 +1094,7 @@
         "Obrir ajustos de ${ CALENDAR_APP_NAME }"
       ],
       "Open debug menu": [
-        "Obrir el menú de depuració"
+        "Obre el menú de depuració"
       ],
       "Open navigation": [
         "Obre la navegació"
@@ -1433,7 +1433,7 @@
         "Mostra"
       ],
       "Show ${ title }": [
-        "Mostrar ${ title }"
+        "Mostra ${ title }"
       ],
       "Show advanced PGP settings": [
         "Mostra la configuració avançada del PGP"
@@ -1813,7 +1813,7 @@
         "Dona'm de baixa de ${ selectedCount }"
       ],
       "Create an alias": [
-        "Crear un àlies"
+        "Crea un àlies"
       ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "baixeu de categoria a ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
@@ -1860,7 +1860,7 @@
     },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
-        "Obriu-ho a ${ SHEETS_APP_NAME }"
+        "Obre-ho a ${ SHEETS_APP_NAME }"
       ]
     },
     "Actions": {
@@ -4115,7 +4115,7 @@
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "Per ${ MEET_APP_NAME }"
+        "Per a ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
@@ -4404,7 +4404,7 @@
         "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
       ],
       "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "Per a continuar utilitzant ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, afegiu-lo a la subscripció."
@@ -4434,7 +4434,7 @@
         "Per a utilitzar ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, afegiu-lo a la subscripció."
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
-        "Per utilitzar ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, sol·liciteu accés al vostre administrador."
+        "Per a utilitzar ${ LUMO_SHORT_APP_NAME } a ${ MAIL_APP_NAME }, sol·liciteu accés al vostre administrador."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Activeu la protecció del rastrejador de correus electrònics per evitar que els anunciants i altres persones facin un seguiment de la vostra ubicació i activitat en línia."
@@ -5791,13 +5791,16 @@
         "No s'ha pogut desar el fitxer adjunt a ${ DRIVE_APP_NAME }. Torneu-ho a provar."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
-        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per desar aquest fitxer adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
+        "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquest adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } i torneu-ho a provar."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "No hi ha prou espai d'emmagatzematge a ${ DRIVE_SHORT_APP_NAME } per a desar aquest adjunt. Allibereu espai a ${ DRIVE_SHORT_APP_NAME } o contacteu amb el vostre administrador per a obtenir més emmagatzematge."
       ],
       "An error occurred": [
         "S'ha produït un error"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
       ]
     },
     "error": {
@@ -6506,7 +6509,7 @@
         "Només per als vostres ulls"
       ],
       "Get storage bonus": [
-        "Obtingueu una bonificació d'emmagatzematge"
+        "Obteniu una bonificació d'emmagatzematge"
       ],
       "Get the ${ MAIL_APP_NAME } mobile app": [
         "Obtingueu l'aplicació mòbil de ${ MAIL_APP_NAME }"
@@ -7297,7 +7300,7 @@
         "Us queda ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a no perdre l'accés. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la vostra subscripció. ${ learnMoreLink }"
+        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la subscripció. ${ learnMoreLink }"
       ],
       "${ total } conversation": [
         "${ total } conversa",
@@ -7360,7 +7363,7 @@
         "**Connexió automàtica**: s'obre i es connecta a la VPN tan bon punt encengueu el dispositiu."
       ],
       "**Invite your friends** to ${ BRAND_NAME } with your referral link.": [
-        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de referència."
+        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de recomanació."
       ],
       "**Kill switch**: Stops data leaks by blocking your internet if the VPN drops unexpectedly.": [
         "**Interruptor de bloqueig (kill switch)**: atura les filtracions de dades en bloquejar la connexió a Internet si la VPN es desconnecta sobtadament."
@@ -7612,7 +7615,7 @@
         "Elimina automàticament els missatges que han estat a la paperera i al correu brossa durant més de 30 dies."
       ],
       "Automatically sort incoming emails into categories": [
-        "Classifiqueu automàticament els correus electrònics entrants en categories"
+        "Classifica automàticament els correus electrònics entrants en categories"
       ],
       "Awaiting transaction": [
         "S'està esperant la transacció"
@@ -8139,7 +8142,7 @@
         "Heu oblidat la contrasenya?"
       ],
       "forward": [
-        "reenviar"
+        "reenvia"
       ],
       "Found ${ count } contact": [
         "S'ha trobat ${ count } contacte",
@@ -8185,7 +8188,7 @@
         "aquí"
       ],
       "Here is my availability:": [
-        "Aquí teniu la meva disponibilitat:"
+        "Aquesta és la meva disponibilitat:"
       ],
       "Here's what happens when you continue:": [
         "Això és el que passa quan continueu:"
@@ -8354,7 +8357,7 @@
         "Etiqueta ${ emails }"
       ],
       "Label ${ emails } as ${ names }": [
-        "Etiquetar ${ emails } com a ${ names }"
+        "Etiqueta ${ emails } com a ${ names }"
       ],
       "Label all imported messages as": [
         "Etiqueta tots els missatges importats com a"
@@ -8441,10 +8444,10 @@
         "Marca com no llegit"
       ],
       "Mark the whole of ${ place } as read": [
-        "Marcar tot ${ place } com a llegit"
+        "Marca tot ${ place } com a llegit"
       ],
       "Mark the whole of ${ place } as unread": [
-        "Marcar tot ${ place } com a no llegit"
+        "Marca tot ${ place } com a no llegit"
       ],
       "Mastercard SecureCode logo": [
         "Logo de Mastercard SecureCode"
@@ -10273,13 +10276,13 @@
         "S'està carregant ${ announced.name } a ${ DRIVE_SHORT_APP_NAME }"
       ],
       "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
-        "${ questions.length } preguntes ràpides sobre què us ha portat fins aquí. Les vostres respostes orienten allò que crearem a continuació."
+        "${ questions.length } preguntes ràpides sobre què us ha portat fins aquí. Les vostres respostes guien allò que crearem a continuació."
       ],
       "Checked ${ BRAND_NAME } support": [
-        "Heu consultat el suport de ${ BRAND_NAME }"
+        "S'ha consultat el suport de ${ BRAND_NAME }"
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Ei, ${ LUMO_SHORT_APP_NAME }, fes un cop d'ull a què rebo més a la meva safata d'entrada, i a les carpetes i als filtres que ja tinc, i després suggereix-me com mantenir-la organitzada: què caldria canviar dels que ja tinc i què valdria la pena afegir de nou. Explica'm primer el pla i no moguis res fins que et digui que sí."
+        "Ei, ${ LUMO_SHORT_APP_NAME }, fes un cop d'ull a què rebo més a la meva safata d'entrada i a les carpetes i als filtres que ja tinc, i després suggereix-me com mantenir-la organitzada: què caldria canviar dels que ja tinc i què valdria la pena afegir de nou. Explica'm primer el pla i no moguis res fins que et digui que sí."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
         "Ei, ${ LUMO_SHORT_APP_NAME }, marxo uns dies i vull configurar una resposta automàtica d'absència. Demana'm les dates i què ha de dir, i després ensenya'm el missatge abans d'activar-la."
@@ -10814,7 +10817,7 @@
         "Netejat"
       ],
       "Clear logs": [
-        "Netejar els registres"
+        "Neteja els registres"
       ],
       "Client": [
         "Client"
@@ -11276,7 +11279,7 @@
         "Butlletins"
       ],
       "Newsletters - News, editorial emails, and non-promotional content": [
-        "Butlletins: notícies, correus editorials i contingut no promocional"
+        "Butlletins: Notícies, correus editorials i contingut no promocional"
       ],
       "No label found": [
         "No s'ha trobat cap etiqueta"
@@ -11478,7 +11481,7 @@
         "Social"
       ],
       "Social - Social media updates, activity, and messages": [
-        "Social: actualitzacions de xarxes socials, activitat i missatges"
+        "Social: Actualitzacions de xarxes socials, activitat i missatges"
       ],
       "Social media updates and activity": [
         "Actualitzacions i activitat de les xarxes socials"
@@ -11568,7 +11571,7 @@
         "Transaccions"
       ],
       "Transactions - Receipts, bookings, bills, and orders": [
-        "Transaccions: rebuts, reserves, factures i comandes"
+        "Transaccions: Rebuts, reserves, factures i comandes"
       ],
       "Trash": [
         "Paperera"
@@ -11766,7 +11769,7 @@
     },
     "Labels": {
       "Loading your newsletter subscriptions...": [
-        "S'estan carregant les vostres subscripcions al butlletí..."
+        "S'estan carregant les vostres subscripcions a butlletins..."
       ],
       "Newsletters or mailing lists you unsubscribe from will show up here.": [
         "Els butlletins informatius o llistes de correu dels quals anul·leu la subscripció apareixeran aquí."
@@ -12301,7 +12304,7 @@
         "Compartició de pantalla xifrada d’extrem a extrem i xat efímer durant la trucada"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Els amfitrions poden gravar reunions localment als seus ordinadors"
+        "Els amfitrions poden enregistrar les reunions localment als seus ordinadors"
       ],
       "Meeting recording": [
         "Enregistrament de la reunió"
@@ -13863,7 +13866,7 @@
         "Un anunci en línia"
       ],
       "Choose all that apply": [
-        "Trieu totes les opcions que corresponguin"
+        "Trieu tot el que correspongui"
       ],
       "Choose one": [
         "Trieu-ne una"
@@ -13872,7 +13875,7 @@
         "Trieu-ne fins a tres"
       ],
       "For work or my business": [
-        "Per a la feina o per a la meva empresa"
+        "Per a la feina o el meu negoci"
       ],
       "Haven't decided yet": [
         "Encara no ho he decidit"
@@ -13884,7 +13887,7 @@
         "Com penseu fer servir ${ MAIL_APP_NAME }?"
       ],
       "I use other ${ BRAND_NAME } apps, or want them all in one place": [
-        "Faig servir altres aplicacions de ${ BRAND_NAME }, o les vull totes en un sol lloc"
+        "Faig servir altres aplicacions de ${ BRAND_NAME } o les vull totes en un sol lloc"
       ],
       "Just exploring for now": [
         "Només explorant, de moment"
@@ -13893,7 +13896,7 @@
         "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per al correu que necessiti més privacitat"
       ],
       "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
-        "Mantenir el meu correu electrònic actual i fer servir ${ BRAND_NAME } per a comptes en línia i butlletins"
+        "Mantén el meu correu electrònic actual i fes servir ${ BRAND_NAME } per a comptes en línia i butlletins"
       ],
       "Make ${ BRAND_NAME } my main email": [
         "Fer que ${ BRAND_NAME } sigui el meu correu electrònic principal"
@@ -15794,6 +15797,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Subscriviu-vos a butlletins amb un àlies en lloc de la vostra adreça real. Si s'acumulen els correus electrònics, desactiveu l'àlies."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Cliqueu a ${ driveLogo } per desar els fitxers adjunts del correu electrònic a ${ DRIVE_SHORT_APP_NAME }, xifrats."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novetat: deseu els fitxers adjunts a ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
@@ -17110,7 +17119,7 @@
         "Contactes"
       ],
       "Continue with free storage": [
-        "Continueu amb l'emmagatzematge gratuït"
+        "Continua amb l'emmagatzematge gratuït"
       ],
       "Continue with partial import?": [
         "Continuar amb la importació parcial?"
@@ -17401,7 +17410,7 @@
         "Informació exposada en la filtració"
       ],
       "Insert a booking page": [
-        "Inseriu una pàgina de reserves"
+        "Insereix una pàgina de reserves"
       ],
       "Insert contacts": [
         "Introdueix els contactes"
@@ -17937,7 +17946,7 @@
         "No s'ha pogut completar la verificació."
       ],
       "Verify your password": [
-        "Verifiqueu la vostra contrasenya"
+        "Verifiqueu la contrasenya"
       ],
       "Verifying your card...": [
         "S'està verificant la targeta…"
@@ -18191,7 +18200,7 @@
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+        "Creeu una frase de recuperació per a poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
@@ -18224,7 +18233,7 @@
     },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
-        "Obtingueu un ${ discount }% de descompte al ${ planName }"
+        "Obtingueu un ${ discount }% de descompte a ${ planName }"
       ],
       "Get ${ planName }": [
         "Obtingueu el pla ${ planName }"
@@ -18235,7 +18244,7 @@
         "/mes"
       ],
       "2 TB of storage to share": [
-        "2 TB d'emmagatzematge per compartir"
+        "2 TB d'emmagatzematge per a compartir"
       ],
       "2 user accounts": [
         "2 comptes d'usuari"

@@ -1826,6 +1826,9 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "在 ${ DRIVE_SHORT_APP_NAME } 中打开"
+      ],
+      "Let's go": [
+        "开始吧"
       ]
     },
     "action": {
@@ -6565,6 +6568,9 @@
       ],
       "Time": [
         "时间"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "帮助改进 ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10048,6 +10054,30 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "正在将 ${ announced.name } 上传到 ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } 个简短问题，了解您为何来到这里。您的回答将指引我们接下来的开发方向。"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "已查询 ${ BRAND_NAME } 支持"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，看看我收件箱里最常收到什么，以及我已有的文件夹和筛选器，然后建议如何保持井然有序：现有的哪些需要调整，以及有什么值得新增的。先给我讲讲你的方案，我说同意之前不要移动任何邮件。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，我要外出了，想设置自动回复。请先问我日期和回复内容，然后在开启前把消息给我看看。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，搜索我最近 7 天的邮件，告诉我哪些确实需要我回复。每封用一句话说明它在请求什么，可以忽略的直接跳过。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，讲讲你能怎么帮我管理邮箱。我可以请你做哪些事情，又有哪些是你帮不上忙的？"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "第 ${ questionNumber } / ${ questionCount } 题"
+      ],
+      "Quick survey": [
+        "快速问卷"
       ]
     },
     "info": {
@@ -13470,6 +13500,81 @@
       ],
       "You can change this anytime in settings.": [
         "您可以随时在设置中更改此项。"
+      ],
+      "A friend, family member or colleague": [
+        "朋友、家人或同事"
+      ],
+      "A review or article": [
+        "评测或文章"
+      ],
+      "A search engine or app store": [
+        "搜索引擎或应用商店"
+      ],
+      "AI tools": [
+        "AI 工具"
+      ],
+      "An online ad": [
+        "在线广告"
+      ],
+      "Choose all that apply": [
+        "选择所有适用项"
+      ],
+      "Choose one": [
+        "选择一项"
+      ],
+      "Choose up to three": [
+        "最多选择三项"
+      ],
+      "For work or my business": [
+        "用于工作或我的业务"
+      ],
+      "Haven't decided yet": [
+        "还没决定"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "您是从哪里听说 ${ BRAND_NAME } 的？"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "您打算如何使用 ${ MAIL_APP_NAME }？"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "我使用其他 ${ BRAND_NAME } 应用，或希望将它们集中在一处"
+      ],
+      "Just exploring for now": [
+        "目前只是随便看看"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于需要额外隐私保护的邮件"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于在线账户和通讯"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "将 ${ BRAND_NAME } 设为主要邮箱"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "社交媒体或论坛，例如 Instagram 或 Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "逐步从当前邮箱切换到此处"
+      ],
+      "This is my first email": [
+        "这是我的第一个邮箱"
+      ],
+      "Use it for private or sensitive mail": [
+        "用于私密或敏感邮件"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "主要用于注册账号和各类账户"
+      ],
+      "Which email did you use before?": [
+        "您之前使用哪个邮箱？"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "您为什么加入 ${ MAIL_APP_NAME }？"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube、播客或创作者"
       ]
     },
     "Onboarding Proton": {
