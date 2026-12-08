@@ -25,6 +25,9 @@ const getMemoryLimit = () => {
     return MEMORY_DOWNLOAD_LIMIT;
 };
 
+// The selected mechanism, updated by each fallback --> metrics count the mechanism that saved (or failed) the file
+type SaveAttempt = { mechanism: SavingMechanism };
+
 enum DonwloadOutcome {
     Success = 'success',
     Failure = 'failure',
@@ -44,6 +47,27 @@ const hasEnoughOPFSStorage = async (size?: number): Promise<boolean> => {
 
 const log = (message: string) => fileSaverLogDebug(message);
 
+// Debug logs reach Sentry breadcrumbs --> sizes are rounded down to 100 MiB, enough to see the OPFS limit.
+// The usage too: it includes what is already in OPFS, partly written files included.
+const toMiBBucket = (bytes?: number) => (bytes === undefined ? undefined : Math.floor(bytes / (100 * MB)) * 100);
+
+// Keeps the estimate next to what OPFS really accepted, so a change in the browser quota model can be diagnosed.
+const logOPFSQuotaFailure = async (
+    reason: string,
+    details: { size?: number; bytesWritten?: number; error: unknown }
+) => {
+    const estimate = await navigator.storage.estimate().catch(() => undefined);
+    fileSaverLogDebug(`OPFS quota failure: ${reason}`, {
+        quotaMiB: toMiBBucket(estimate?.quota),
+        usageMiB: toMiBBucket(estimate?.usage),
+        sizeMiB: toMiBBucket(details.size),
+        bytesWrittenMiB: toMiBBucket(details.bytesWritten),
+        error: details.error instanceof Error ? details.error.name : String(details.error),
+    });
+};
+
+const isQuotaExceededError = (error: unknown) => error instanceof DOMException && error.name === 'QuotaExceededError';
+
 // Growing the file checks the real quota without writing data; it is shrunk back before writing.
 // Any failure (not only QuotaExceededError) means OPFS can't be trusted for this file, so SW is used.
 const reservesOPFSSpace = async (writable: FileSystemWritableFileStream, size: number): Promise<boolean> => {
@@ -52,7 +76,11 @@ const reservesOPFSSpace = async (writable: FileSystemWritableFileStream, size: n
         await writable.truncate(0);
         return true;
     } catch (e) {
-        log(`OPFS reservation failed: ${e instanceof Error ? e.name : String(e)}`);
+        if (isQuotaExceededError(e)) {
+            await logOPFSQuotaFailure('reservation', { size, error: e });
+        } else {
+            log(`OPFS reservation failed: ${e instanceof Error ? e.name : String(e)}`);
+        }
         return false;
     }
 };
@@ -126,7 +154,12 @@ export class FileSaver {
     // Ideally, once we update to openpgpjs v5 with custom web workers, would
     // be great if we could merge this to the same worker (but note the
     // difference between web and service worker) to reduce data exchanges.
-    private async saveViaDownload(stream: ReadableStream<Uint8Array<ArrayBuffer>>, meta: TransferMeta) {
+    private async saveViaDownload(
+        stream: ReadableStream<Uint8Array<ArrayBuffer>>,
+        meta: TransferMeta,
+        attempt: SaveAttempt
+    ) {
+        attempt.mechanism = 'sw';
         if (!this.isSWReady) {
             // Always wait for Service Worker initialization to complete
             try {
@@ -148,6 +181,7 @@ export class FileSaver {
         }
 
         if (this.useBlobFallback) {
+            attempt.mechanism = 'memory_fallback';
             return this.saveViaBuffer(stream, meta);
         }
 
@@ -168,9 +202,13 @@ export class FileSaver {
         }
     }
 
-    private async saveViaOPFS(stream: ReadableStream<Uint8Array<ArrayBuffer>>, meta: TransferMeta) {
+    private async saveViaOPFS(
+        stream: ReadableStream<Uint8Array<ArrayBuffer>>,
+        meta: TransferMeta,
+        attempt: SaveAttempt
+    ) {
         if (this.useSWFallback) {
-            return this.saveViaDownload(stream, meta);
+            return this.saveViaDownload(stream, meta, attempt);
         }
 
         log('Saving via OPFS');
@@ -188,7 +226,7 @@ export class FileSaver {
                 log(`Failed to initiate OPFS: ${e instanceof Error ? e.message : String(e)}`);
                 log('Fallback to SW download');
                 this.useSWFallback = true;
-                return await this.saveViaDownload(stream, meta);
+                return await this.saveViaDownload(stream, meta, attempt);
             }
 
             // The quota estimate can be higher than what OPFS accepts (e.g. Chrome incognito), so
@@ -206,11 +244,12 @@ export class FileSaver {
                     );
                 });
                 root = undefined;
-                return await this.saveViaDownload(stream, meta);
+                return await this.saveViaDownload(stream, meta, attempt);
             }
 
             // Manually read from the incoming stream and write to the OPFS file
             const reader = stream.getReader();
+            let bytesWritten = 0;
             try {
                 while (true) {
                     const { done, value } = await reader.read();
@@ -218,9 +257,16 @@ export class FileSaver {
                         break;
                     }
                     await writable.write(value);
+                    bytesWritten += value.byteLength;
                 }
                 await writable.close();
             } catch (e) {
+                // The stream is already partly read, so this download fails; OPFS accepted less than reserved,
+                // so the retry and the next downloads of the session use SW.
+                if (isQuotaExceededError(e)) {
+                    this.useSWFallback = true;
+                    await logOPFSQuotaFailure('write', { size: meta.size, bytesWritten, error: e });
+                }
                 // A failed write leaves the writable errored, so closing it would throw
                 // "Cannot close a ERRORED writable stream" and hide the real error.
                 await writable.abort(e).catch((abortError) => {
@@ -289,41 +335,46 @@ export class FileSaver {
         }
     }
 
-    private recordMetrics(mechanism: SavingMechanism, outcome: DonwloadOutcome) {
-        fileSaverLogDebug('FileSaver Download Metrics', { status: outcome });
+    private recordMetrics(selected: SavingMechanism, used: SavingMechanism, outcome: DonwloadOutcome) {
+        fileSaverLogDebug('FileSaver Download Metrics', {
+            status: outcome,
+            mechanismSelected: selected,
+            mechanismUsed: used,
+        });
         metrics.drive_download_mechanism_success_rate_total.increment({
             status: outcome,
             retry: 'false',
-            mechanism,
+            mechanism: used,
         });
     }
 
     private async saveWithMechanism(
         stream: ReadableStream<Uint8Array<ArrayBuffer>>,
         meta: TransferMeta,
-        mechanism: SavingMechanism
+        attempt: SaveAttempt
     ) {
-        log(`Saving file. meta size: ${meta.size}, mechanism: ${mechanism}`);
+        log(`Saving file. meta size: ${meta.size}, mechanism: ${attempt.mechanism}`);
 
-        if (mechanism === 'memory' || mechanism === 'memory_fallback') {
+        if (attempt.mechanism === 'memory' || attempt.mechanism === 'memory_fallback') {
             return this.saveViaBuffer(stream, meta);
         }
 
-        if (mechanism === 'opfs') {
-            return this.saveViaOPFS(stream, meta);
+        if (attempt.mechanism === 'opfs') {
+            return this.saveViaOPFS(stream, meta, attempt);
         }
 
-        return this.saveViaDownload(stream, meta);
+        return this.saveViaDownload(stream, meta, attempt);
     }
 
     async saveAsFile(stream: ReadableStream<Uint8Array<ArrayBuffer>>, meta: TransferMeta) {
         const mechanism = await this.selectMechanismForDownload(meta.size);
-        return this.saveWithMechanism(stream, meta, mechanism)
+        const attempt: SaveAttempt = { mechanism };
+        return this.saveWithMechanism(stream, meta, attempt)
             .then(() => {
-                this.recordMetrics(mechanism, DonwloadOutcome.Success);
+                this.recordMetrics(mechanism, attempt.mechanism, DonwloadOutcome.Success);
             })
             .catch((error) => {
-                this.recordMetrics(mechanism, DonwloadOutcome.Failure);
+                this.recordMetrics(mechanism, attempt.mechanism, DonwloadOutcome.Failure);
                 throw error;
             });
     }
