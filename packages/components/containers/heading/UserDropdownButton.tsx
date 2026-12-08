@@ -24,10 +24,12 @@ export interface Props extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLButton
     isOpen?: boolean;
     notification?: ThemeColor;
     dropdownIcon?: ReactElement;
+    /** Shows only the initials. The name and email stay available to screen readers. */
+    compact?: boolean;
 }
 
 const UserDropdownButton = (
-    { user, isOpen, notification, dropdownIcon, ...rest }: Props,
+    { user, isOpen, notification, dropdownIcon, compact, ...rest }: Props,
     ref: Ref<HTMLButtonElement>
 ) => {
     const { Email, DisplayName, Name } = user;
@@ -41,6 +43,8 @@ const UserDropdownButton = (
     // A name that is just the email is displayed like a missing name
     const showName = !!nameToDisplay && (showEmail || !Email);
     const title = [showName ? nameToDisplay : Email, showEmail && `<${Email}>`].filter(isTruthy).join(' ');
+    // Without the user-dropdown-text class, whose responsive styles would hide the text from screen readers too
+    const textClassName = compact ? 'sr-only' : 'flex-1 lh130 user-dropdown-text';
 
     return (
         <button
@@ -54,7 +58,7 @@ const UserDropdownButton = (
             <DropdownCaret className="md:hidden ml-1 color-weak" icon={dropdownIcon} isOpen={isOpen} />
 
             {showName ? (
-                <span className="flex-1 lh130 user-dropdown-text">
+                <span className={textClassName}>
                     <span
                         className={clsx(
                             'block text-ellipsis user-dropdown-displayName',
@@ -70,7 +74,7 @@ const UserDropdownButton = (
                     ) : null}
                 </span>
             ) : (
-                <span className="flex-1 lh130 user-dropdown-text">
+                <span className={textClassName}>
                     <span className="block text-ellipsis user-dropdown-displayName">{Email}</span>
                 </span>
             )}
