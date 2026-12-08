@@ -30,17 +30,20 @@ export const NativeMacOSAutofill: FC = () => {
             nativeAutofill?.sync();
             /** The system prompt can be declined, so only confirm once it is actually on */
             if (await macos.isAutofillEnabled().catch(() => false)) {
-                createNotification({ text: c('Info').t`${PASS_APP_NAME} AutoFill is enabled.` });
+                createNotification({ text: c('Info').t`Native macOS autofill is enabled.` });
             }
         } catch {
-            createNotification({ type: 'error', text: c('Error').t`Failed to enable AutoFill. Please try again.` });
+            createNotification({
+                type: 'error',
+                text: c('Error').t`Failed to enable native macOS autofill. Please try again.`,
+            });
         } finally {
             setEnabling(false);
         }
     };
 
     return (
-        <SettingsPanel title={c('Label').t`AutoFill`}>
+        <SettingsPanel title={c('Label').t`Native macOS autofill`}>
             {state.canEnableInApp ? (
                 <div className="flex gap-2 flex-row items-start">
                     {state.enabled ? (
@@ -52,8 +55,8 @@ export const NativeMacOSAutofill: FC = () => {
                         <div className="flex-1">
                             <span className={clsx('block', state.enabled ? 'color-success' : '')}>
                                 {state.enabled
-                                    ? c('Info').t`${PASS_APP_NAME} AutoFill is enabled.`
-                                    : c('Info').t`${PASS_APP_NAME} AutoFill is disabled.`}
+                                    ? c('Info').t`Native macOS autofill is enabled.`
+                                    : c('Info').t`Native macOS autofill is disabled.`}
                             </span>
                         </div>
                         {!state.enabled && (

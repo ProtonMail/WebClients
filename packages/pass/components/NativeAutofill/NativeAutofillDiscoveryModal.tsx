@@ -55,14 +55,14 @@ export const NativeAutofillDiscoveryModal: FC = () => {
         nativeAutofill?.sync();
         /** The system prompt can be declined, so only confirm once it is actually on */
         if (await macos?.isAutofillEnabled().catch(() => false)) {
-            createNotification({ text: c('Info').t`${PASS_APP_NAME} AutoFill is enabled.` });
+            createNotification({ text: c('Info').t`Native macOS autofill is enabled.` });
         }
     };
 
     return (
         <PassModal className="overflow-auto" size="small" open onClose={close}>
             <ModalTwoHeader
-                title={c('Title').t`AutoFill your apps with ${PASS_APP_NAME}`}
+                title={c('Title').t`Autofill your apps with ${PASS_APP_NAME}`}
                 titleClassName="text-center"
                 subline={
                     <div className="flex items-center justify-center gap-5 mt-2">
@@ -73,7 +73,7 @@ export const NativeAutofillDiscoveryModal: FC = () => {
                         />
                         <span className="text-weak text-center w-full">
                             {c('Info')
-                                .t`Fill your logins, passkeys and 2FA codes in Safari and desktop apps through the native macOS AutoFill.`}
+                                .t`Fill your logins, passkeys and 2FA codes in Safari and desktop apps through native macOS autofill.`}
                         </span>
                     </div>
                 }
@@ -81,7 +81,7 @@ export const NativeAutofillDiscoveryModal: FC = () => {
 
             <ModalTwoFooter className="flex flex-column items-stretch text-center gap-1">
                 <Button color="norm" shape="solid" size="large" fullWidth onClick={onEnable} pill>
-                    {c('Action').t`Enable macOS AutoFill`}
+                    {c('Action').t`Enable macOS Autofill`}
                 </Button>
                 <Button color="weak" shape="solid" size="large" onClick={close} pill>
                     {c('Action').t`Not now`}

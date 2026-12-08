@@ -53,7 +53,7 @@ struct PasskeyUiModel: Identifiable, Equatable {
         self.credentialId = credentialId
         self.domain = domain
         creationDate = Date(timeIntervalSince1970: TimeInterval(createTime))
-        creationDateString = creationDate.formatted(kAbsoluteFormatStyle)
+        creationDateString = kRelativeDateFormatter.localizedString(for: creationDate, relativeTo: .now)
         self.deviceName = deviceName
         self.appVersion = appVersion
     }

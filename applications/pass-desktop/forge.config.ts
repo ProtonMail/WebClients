@@ -103,10 +103,10 @@ const bundleMacHost: PackagerHook = async ({ buildPath, platform }) => {
     if (platform === 'darwin') await wrapMacHostInBundle(buildPath);
 };
 
-// Signed macOS builds (CI): the AutoFill extension and its XPC service are built and Developer ID signed
-// by Xcode (fastlane `build_developer_id`), then copied in before signing. osx-sign leaves them
-// as they are (`ignore`) and the app signature seals them.
-const withAutofill = process.platform === 'darwin' && !!process.env.CI;
+// Signed macOS builds (CI) with PASS_DESKTOP_AUTOFILL=true: the AutoFill extension and its XPC service are built
+// and Developer ID signed by Xcode (fastlane `build_developer_id`), then copied in before signing. osx-sign leaves
+// them as they are (`ignore`) and the app signature seals them. Without them, the app hides AutoFill at runtime.
+const withAutofill = process.platform === 'darwin' && !!process.env.CI && process.env.PASS_DESKTOP_AUTOFILL === 'true';
 const AUTOFILL_BUNDLES = ['PlugIns/Proton Pass AutoFill.appex', 'XPCServices/Proton Pass XPC Service.xpc'];
 
 const copyAutofillBundles = (appPath: string) => {
@@ -149,7 +149,7 @@ const config: ForgeConfig = {
         // required for debian, else MakerDeb will incorrectly use name from package.json
         name: 'Proton Pass',
         appCategoryType: 'public.app-category.productivity',
-        // Only used on macOS, where CI builds always bundle AutoFill (`withAutofill`)
+        // Only used on macOS, where CI builds may bundle AutoFill (`withAutofill`)
         osxSign: process.env.CI ? autofillOsxSign : undefined,
         osxNotarize,
         // @electron/universal refuses identical Mach-O files across the x64/arm64 slices unless whitelisted.

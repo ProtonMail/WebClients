@@ -28,20 +28,17 @@ private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-pee
 /// How long a request forwarded to Electron may stay unanswered before the extension gets an empty reply
 private let kPendingReplyTimeout: TimeInterval = 5
 
-private let kTeamID = "2SB5Z68H26"
-
 enum PeerRole: String {
     case host = "me.proton.pass.electron"
     case autofillExtension = "me.proton.pass.electron.autofill"
 
-    /// `identifier` is chosen by whoever signs the binary, so it is bound to the team through
-    /// `com.apple.application-identifier`: a restricted entitlement AMFI only honours when a
-    /// provisioning profile of that team backs it. This is why the app and its extension embed
-    /// Developer ID provisioning profiles (`signing/` and fastlane `build_developer_id`).
+    /// `identifier` is chosen by whoever signs the binary, so it is bound to Proton's team through the
+    /// Developer ID certificate, and again through `com.apple.application-identifier`: a restricted
+    /// entitlement AMFI only honours when a provisioning profile of that team backs it. This is why
+    /// the app and its extension embed Developer ID provisioning profiles (`signing/` and fastlane
+    /// `build_developer_id`).
     var requirement: String {
-        let req = "anchor apple generic"
-            + " and identifier \"\(rawValue)\""
-            + " and entitlement[\"com.apple.application-identifier\"] = \"\(kTeamID).\(rawValue)\""
+        let req = passCodeSigningRequirement(identifier: rawValue, applicationIdentifier: true)
         var parsed: SecRequirement?
         let status = SecRequirementCreateWithString(req as CFString, [], &parsed)
         precondition(status == errSecSuccess, "Malformed peer code-signing requirement (status \(status)): \(req)")

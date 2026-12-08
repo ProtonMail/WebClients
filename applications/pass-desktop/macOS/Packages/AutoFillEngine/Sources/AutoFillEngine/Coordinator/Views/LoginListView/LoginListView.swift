@@ -34,11 +34,6 @@ private enum ColumnWidth {
 }
 
 struct LoginListView: View {
-    @AppStorage(.showLastAutofillDate) private var showLastAutofillDate = true
-    @AppStorage(.showModificationDate) private var showModificationDate = true
-    @AppStorage(.showCreationDate) private var showCreationDate = false
-    @AppStorage(.dateDisplayFormat) private var dateDisplayFormat = DateDisplayFormat.absoluteRelative
-    @AppStorage(.autoFillTrigger) private var autoFillTrigger = AutoFillTrigger.ask
     @State private var sheet: Sheet?
     @State private var selectedLoginId: LoginUiModel.ID?
     @State private var selectedLogin: LoginUiModel?
@@ -101,8 +96,6 @@ struct LoginListView: View {
         .frame(width: viewWidth, height: 500)
         .animation(.default, value: viewModel.state)
         .animation(.default, value: viewModel.collection)
-        // Required to make the format changes taken into account. SwiftUI bug?
-        .animation(.default, value: dateDisplayFormat)
         .task {
             await viewModel.loadLogins()
             viewModel.filterLogins(searchTerm: searchTerm)
@@ -204,11 +197,7 @@ private extension LoginListView {
     }
 
     var viewWidth: CGFloat {
-        var width = ColumnWidth.itemIdeal + 100
-        let dateColumnCount =
-            [showLastAutofillDate, showModificationDate, showCreationDate].count(where: { $0 })
-        width += ColumnWidth.dateMin * CGFloat(dateColumnCount)
-        return max(kMinWidth, width)
+        max(kMinWidth, ColumnWidth.itemIdeal + 100 + ColumnWidth.dateMin * 3)
     }
 
     var bottomBar: some View {
@@ -255,35 +244,26 @@ private extension LoginListView {
                   }
                   .width(min: ColumnWidth.itemMin, ideal: ColumnWidth.itemIdeal, max: ColumnWidth.itemMax)
 
-                  if showLastAutofillDate {
-                      TableColumn("Date Autofilled", value: \.sortableLastAutofilledDate) { login in
-                          columnContent(for: login) {
-                              dateText(absolute: login.lastAutofilledDateString,
-                                       relative: login.lastAutofilledRelativeDateString)
-                          }
+                  TableColumn("Last autofilled at", value: \.sortableLastAutofilledDate) { login in
+                      columnContent(for: login) {
+                          dateText(login.lastAutofilledRelativeDateString)
                       }
-                      .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
                   }
+                  .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
 
-                  if showModificationDate {
-                      TableColumn("Date Modified", value: \.modificationDate) { login in
-                          columnContent(for: login) {
-                              dateText(absolute: login.modificationDateString,
-                                       relative: login.modificationRelativeDateString)
-                          }
+                  TableColumn("Modified at", value: \.modificationDate) { login in
+                      columnContent(for: login) {
+                          dateText(login.modificationRelativeDateString)
                       }
-                      .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
                   }
+                  .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
 
-                  if showCreationDate {
-                      TableColumn("Date Created", value: \.creationDate) { login in
-                          columnContent(for: login) {
-                              dateText(absolute: login.creationDateString,
-                                       relative: login.creationRelativeDateString)
-                          }
+                  TableColumn("Created at", value: \.creationDate) { login in
+                      columnContent(for: login) {
+                          dateText(login.creationRelativeDateString)
                       }
-                      .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
                   }
+                  .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
               },
               rows: {
                   if viewModel.isPasskeyRegistrationMode {
@@ -319,21 +299,12 @@ private extension LoginListView {
               .onChange(of: selectedLoginId) { _, newId in
                   guard let newId else { return }
                   if let login = viewModel.collection.getLogin(id: newId) {
-                      switch autoFillTrigger {
-                      case .ask:
-                          if viewModel.isPasskeyRegistrationMode {
-                              selectedRegistrationLogin = login
-                          } else if viewModel.isPasskeyAuthenticationMode {
-                              handlePasskeySelection(login)
-                          } else {
-                              self.selectedLogin = login
-                          }
-
-                      case .click:
-                          askForAssociationOrAutofill(login)
-
-                      case .doubleClick:
-                          break
+                      if viewModel.isPasskeyRegistrationMode {
+                          selectedRegistrationLogin = login
+                      } else if viewModel.isPasskeyAuthenticationMode {
+                          handlePasskeySelection(login)
+                      } else {
+                          selectedLogin = login
                       }
                   } else {
                       onResult(.failure(AutoFillError.itemNotFound(newId)))
@@ -355,48 +326,13 @@ private extension LoginListView {
             .simultaneousGesture(TapGesture(count: 1).onEnded {
                 selectedLoginId = login.id
             })
-            .simultaneousGesture(TapGesture(count: 2).onEnded {
-                if autoFillTrigger == .doubleClick {
-                    askForAssociationOrAutofill(login)
-                }
-            })
     }
 
-    func dateText(absolute: String?, relative: String?) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Group {
-                switch dateDisplayFormat {
-                case .absoluteRelative:
-                    if let absolute, let relative {
-                        Text(verbatim: absolute)
-                        Text(verbatim: "(\(relative))")
-                    } else {
-                        Text(verbatim: "--")
-                    }
-
-                case .absolute:
-                    Text(verbatim: absolute ?? "--")
-
-                case .relative:
-                    Text(verbatim: relative ?? "--")
-                }
-            }
+    func dateText(_ relative: String?) -> some View {
+        Text(verbatim: relative ?? "--")
             .foregroundStyle(.secondary)
             .lineLimit(nil)
             .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    func askForAssociationOrAutofill(_ login: LoginUiModel) {
-        if viewModel.isPasskeyRegistrationMode {
-            selectedRegistrationLogin = login
-            return
-        }
-        if viewModel.isPasskeyAuthenticationMode {
-            handlePasskeySelection(login)
-            return
-        }
-        handlePasswordSelection(login)
     }
 
     func handlePasswordSelection(_ login: LoginUiModel) {

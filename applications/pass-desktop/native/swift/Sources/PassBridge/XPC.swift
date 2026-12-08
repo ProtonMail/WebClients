@@ -223,6 +223,7 @@ private final class HostConnectionManager {
     private func makeConnection() -> NSXPCConnection {
         os_log("connect() opening NSXPCConnection(serviceName: %{public}@)", log: log, type: .info, kXPCServiceName)
         let conn = NSXPCConnection(serviceName: kXPCServiceName)
+        conn.setCodeSigningRequirement(passCodeSigningRequirement(identifier: kXPCServiceName))
         let connId = ObjectIdentifier(conn)
         conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
         conn.exportedInterface = NSXPCInterface(with: ElectronCallbackProtocol.self)

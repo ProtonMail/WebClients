@@ -261,6 +261,7 @@ private extension HostAppBridge {
                type: .info,
                kXPCServiceName)
         let conn = NSXPCConnection(machServiceName: kXPCServiceName)
+        conn.setCodeSigningRequirement(passCodeSigningRequirement(identifier: kXPCServiceName))
         conn.remoteObjectInterface = NSXPCInterface(with: PassXPCServiceProtocol.self)
 
         let lock = NSLock()

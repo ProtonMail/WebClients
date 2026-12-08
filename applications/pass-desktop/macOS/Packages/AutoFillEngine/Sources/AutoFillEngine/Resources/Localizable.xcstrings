@@ -131,16 +131,6 @@
         }
       }
     },
-    "Always ask" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Always ask"
-          }
-        }
-      }
-    },
     "An error occurred" : {
       "localizations" : {
         "en" : {
@@ -177,16 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autofill"
-          }
-        }
-      }
-    },
-    "Autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autofilled"
           }
         }
       }
@@ -237,16 +217,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a saved passkey to sign-in to %@"
-          }
-        }
-      }
-    },
-    "Click" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Click"
           }
         }
       }
@@ -321,12 +291,12 @@
         }
       }
     },
-    "Created" : {
+    "Created at" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Created"
+            "value" : "Created at"
           }
         }
       }
@@ -337,66 +307,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Date"
-          }
-        }
-      }
-    },
-    "Date & time" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date & time"
-          }
-        }
-      }
-    },
-    "Date & time + time ago" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date & time + time ago"
-          }
-        }
-      }
-    },
-    "Date & Time Display" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date & Time Display"
-          }
-        }
-      }
-    },
-    "Date Autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Autofilled"
-          }
-        }
-      }
-    },
-    "Date Created" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Created"
-          }
-        }
-      }
-    },
-    "Date Modified" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Modified"
           }
         }
       }
@@ -427,16 +337,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
-          }
-        }
-      }
-    },
-    "Double-click" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Double-click"
           }
         }
       }
@@ -561,16 +461,6 @@
         }
       }
     },
-    "In-Page AutoFill" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In-Page AutoFill"
-          }
-        }
-      }
-    },
     "Include numbers" : {
       "localizations" : {
         "en" : {
@@ -611,6 +501,16 @@
         }
       }
     },
+    "Last autofilled at" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last autofilled at"
+          }
+        }
+      }
+    },
     "Memorable" : {
       "localizations" : {
         "en" : {
@@ -621,12 +521,12 @@
         }
       }
     },
-    "Modified" : {
+    "Modified at" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modified"
+            "value" : "Modified at"
           }
         }
       }
@@ -841,32 +741,12 @@
         }
       }
     },
-    "Set the interaction for the autofill menu in websites and apps" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set the interaction for the autofill menu in websites and apps"
-          }
-        }
-      }
-    },
     "Settings" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
-          }
-        }
-      }
-    },
-    "Show Dates" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Dates"
           }
         }
       }
@@ -961,16 +841,6 @@
         }
       }
     },
-    "Time ago" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time ago"
-          }
-        }
-      }
-    },
     "Title" : {
       "localizations" : {
         "en" : {
@@ -1057,36 +927,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Websites"
-          }
-        }
-      }
-    },
-    "When an item was created" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was created"
-          }
-        }
-      }
-    },
-    "When an item was last autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was last autofilled"
-          }
-        }
-      }
-    },
-    "When an item was last modified" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was last modified"
           }
         }
       }

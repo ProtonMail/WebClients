@@ -21,15 +21,8 @@
 import Core
 import Foundation
 
-let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
-    .day(.twoDigits)
-    .month(.abbreviated)
-    .year(.extended())
-    .hour(.twoDigits(amPM: .omitted))
-    .minute(.twoDigits)
-
 // swiftlint:disable:next modifier_order
-private nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
+nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
 
 struct LoginUiModel: Identifiable, Equatable {
     let id: String
@@ -42,13 +35,10 @@ struct LoginUiModel: Identifiable, Equatable {
     let twoFaEnabled: Bool
     let shared: Bool
     let creationDate: Date
-    let creationDateString: String
     let creationRelativeDateString: String?
     let modificationDate: Date
-    let modificationDateString: String
     let modificationRelativeDateString: String?
     let lastAutofilledDate: Date?
-    let lastAutofilledDateString: String?
     let lastAutofilledRelativeDateString: String?
     let passkeys: [PasskeyUiModel]
 
@@ -77,15 +67,12 @@ struct LoginUiModel: Identifiable, Equatable {
         self.shared = shared
 
         self.creationDate = creationDate
-        creationDateString = creationDate.formatted(kAbsoluteFormatStyle)
         creationRelativeDateString = kRelativeDateFormatter.string(for: creationDate)
 
         self.modificationDate = modificationDate
-        modificationDateString = modificationDate.formatted(kAbsoluteFormatStyle)
         modificationRelativeDateString = kRelativeDateFormatter.string(for: modificationDate)
 
         self.lastAutofilledDate = lastAutofilledDate
-        lastAutofilledDateString = lastAutofilledDate?.formatted(kAbsoluteFormatStyle)
         lastAutofilledRelativeDateString = kRelativeDateFormatter.string(for: lastAutofilledDate)
 
         self.passkeys = passkeys

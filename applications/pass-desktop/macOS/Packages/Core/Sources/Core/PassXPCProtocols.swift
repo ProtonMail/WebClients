@@ -22,6 +22,25 @@ import Foundation
 
 public let kXPCServiceName = "me.proton.pass.electron.xpcservice"
 
+private let kTeamID = "2SB5Z68H26"
+
+/// Code-signing requirement for a Proton Pass binary signed with Proton's Developer ID Application
+/// certificate, so a binary signed by any other team never satisfies it.
+/// Same as the designated requirement `codesign` generates for a Developer ID app (`codesign -d -r- <app>`),
+/// see TN3127: https://developer.apple.com/documentation/technotes/tn3127-inside-code-signing-requirements
+/// `applicationIdentifier` additionally binds the identity through the provisioning profile.
+public func passCodeSigningRequirement(identifier: String, applicationIdentifier: Bool = false) -> String {
+    var req = "anchor apple generic"
+        + " and certificate 1[field.1.2.840.113635.100.6.2.6] exists" // Developer ID intermediate CA
+        + " and certificate leaf[field.1.2.840.113635.100.6.1.13] exists" // Developer ID Application
+        + " and certificate leaf[subject.OU] = \"\(kTeamID)\""
+        + " and identifier \"\(identifier)\""
+    if applicationIdentifier {
+        req += " and entitlement[\"com.apple.application-identifier\"] = \"\(kTeamID).\(identifier)\""
+    }
+    return req
+}
+
 /// Shared XPC protocol between the host app (Electron) and the AutoFill extension.
 @objc public protocol PassXPCServiceProtocol {
     /// Electron calls once on startup to register itself as the host.

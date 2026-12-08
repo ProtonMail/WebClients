@@ -24,12 +24,7 @@ import Macro
 import SwiftUI
 
 struct ConfigurationView: View {
-    @AppStorage(.autoFillTrigger) private var autoFillTrigger = AutoFillTrigger.ask
     @AppStorage(.copy2FaCode) private var copy2FaCode = true
-    @AppStorage(.showLastAutofillDate) private var showLastAutofillDate = true
-    @AppStorage(.showModificationDate) private var showModificationDate = true
-    @AppStorage(.showCreationDate) private var showCreationDate = false
-    @AppStorage(.dateDisplayFormat) private var dateDisplayFormat = DateDisplayFormat.absoluteRelative
     private let openHostApp = resolve(\UseCaseContainer.openHostApp)
     var bundle: Bundle = .main
     let onClose: () -> Void
@@ -38,19 +33,8 @@ struct ConfigurationView: View {
         VStack(spacing: 0) {
             titleWith(subtitle: #localized("Version %@", bundle: .module, bundle.fullAppVersion))
 
-            VStack(spacing: 0) {
-                autoFillTriggerOption
-                divider
-                copy2FAOption
-            }
-            .groupBoxed(paddingEdges: [.horizontal, .bottom])
-
-            VStack(spacing: 0) {
-                showDatesOptions
-                divider
-                dateDisplayFormatOption
-            }
-            .groupBoxed(paddingEdges: [.horizontal, .bottom])
+            copy2FAOption
+                .groupBoxed(paddingEdges: [.horizontal, .bottom])
 
             Divider()
 
@@ -72,11 +56,6 @@ struct ConfigurationView: View {
 }
 
 private extension ConfigurationView {
-    var divider: some View {
-        Divider()
-            .padding(.horizontal, 8)
-    }
-
     func titleWith(subtitle: String) -> some View {
         HStack {
             PassIcon.passLogo
@@ -108,27 +87,6 @@ private extension ConfigurationView {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 
-    var autoFillTriggerOption: some View {
-        HStack {
-            optionDescription(title: "In-Page AutoFill",
-                              description: "Set the interaction for the autofill menu in websites and apps")
-
-            Spacer()
-
-            Picker(selection: $autoFillTrigger) {
-                ForEach(AutoFillTrigger.allCases, id: \.self) { trigger in
-                    Text(trigger.title, bundle: .module)
-                        .tag(trigger)
-                }
-            } label: {
-                EmptyView()
-            }
-            .pickerStyle(.menu)
-            .fixedSize()
-        }
-        .padding(8)
-    }
-
     var copy2FAOption: some View {
         Toggle(isOn: $copy2FaCode) {
             optionDescription(title: "Copy 2FA Code",
@@ -136,41 +94,6 @@ private extension ConfigurationView {
         }
         .toggleStyle(.switch)
         .controlSize(.small)
-        .padding(8)
-    }
-
-    var showDatesOptions: some View {
-        HStack {
-            Text("Show Dates", bundle: .module)
-            Spacer()
-            Group {
-                Toggle("Autofilled", isOn: $showLastAutofillDate)
-                    .help("When an item was last autofilled")
-                Toggle("Modified", isOn: $showModificationDate)
-                    .help("When an item was last modified")
-                Toggle("Created", isOn: $showCreationDate)
-                    .help("When an item was created")
-            }
-            .toggleStyle(.checkbox)
-        }
-        .padding(8)
-    }
-
-    var dateDisplayFormatOption: some View {
-        HStack {
-            Text("Date & Time Display", bundle: .module)
-            Spacer()
-            Picker(selection: $dateDisplayFormat) {
-                ForEach(DateDisplayFormat.allCases, id: \.self) { format in
-                    Text(format.title, bundle: .module)
-                        .tag(format)
-                }
-            } label: {
-                EmptyView()
-            }
-            .pickerStyle(.menu)
-            .fixedSize()
-        }
         .padding(8)
     }
 }
