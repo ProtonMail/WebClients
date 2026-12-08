@@ -93,6 +93,7 @@ const BugModal = ({
     const { APP_VERSION, CLIENT_TYPE, APP_NAME } = useConfig();
     const isVpn = APP_NAME === APPS.PROTONVPN_SETTINGS;
     const isDrive = APP_NAME === APPS.PROTONDRIVE;
+    const isConsole = APP_NAME === APPS.PROTONCONSOLE;
     const clearCacheLink = isVpn
         ? 'https://protonvpn.com/support/clear-browser-cache-cookies/'
         : getKnowledgeBaseUrl('/how-to-clean-cache-and-cookies');
@@ -102,7 +103,7 @@ const BugModal = ({
     const isAuthenticatorAvailable = useFlag('AuthenticatorSettingsEnabled');
 
     const options = useMemo(() => {
-        return isVpn ? getVPNOptions() : getMailOptions({ isAuthenticatorAvailable });
+        return isVpn ? getVPNOptions() : getMailOptions({ isAuthenticatorAvailable, isConsole });
     }, []);
 
     const categoryOptions = options.map((option) => {

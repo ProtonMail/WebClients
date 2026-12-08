@@ -1,3 +1,5 @@
+import { APPS } from '@proton/shared/lib/constants';
+
 import { getMailBugCategoryValues, getMailOptions } from './bugCategories';
 
 describe('getMailBugCategoryValues', () => {
@@ -17,5 +19,21 @@ describe('getMailBugCategoryValues', () => {
 
         expect(withFlagOff).not.toContain('Authenticator problem');
         expect(getMailBugCategoryValues()).toContain('Authenticator problem');
+    });
+
+    it('leaves out the Console category, which only the admin Console offers', () => {
+        expect(getMailBugCategoryValues()).not.toContain('Admin Console problem');
+    });
+});
+
+describe('getMailOptions', () => {
+    it('offers the Console category, defaulting to it, only in the admin Console', () => {
+        const findConsoleOption = (isConsole: boolean) =>
+            getMailOptions({ isAuthenticatorAvailable: true, isConsole }).find(
+                (option) => option.type === 'option' && option.value === 'Admin Console problem'
+            );
+
+        expect(findConsoleOption(true)).toMatchObject({ app: APPS.PROTONCONSOLE });
+        expect(findConsoleOption(false)).toBeUndefined();
     });
 });
