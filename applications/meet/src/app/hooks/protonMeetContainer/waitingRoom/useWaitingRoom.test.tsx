@@ -48,7 +48,7 @@ describe('useWaitingRoom leaving the waiting room', () => {
     });
 
     it('ends the call as user, awaiting readmission, for a participant a rejoin sent back to ask for admission', async () => {
-        trackCallJoined();
+        trackCallJoined('legacy');
         trackRejoinRun();
         trackConnectionState('awaiting_readmission');
         const { result } = renderWaitingRoom();

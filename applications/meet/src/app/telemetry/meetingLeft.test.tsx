@@ -1,4 +1,4 @@
-import type { LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
+import type { ConnectionPath, LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from './meetingLeft';
@@ -38,7 +38,7 @@ const meetingLeft = (
 const leaveReasons: LeaveReason[] = ['user', 'meeting_ended', 'removed', 'joined_elsewhere'];
 
 const events: Record<string, () => void> = {
-    'join succeeded': trackCallJoined,
+    'join succeeded': () => trackCallJoined('legacy'),
     'rejoin run started': trackRejoinRun,
     'rejoin gave up': () => trackConnectionState('connection_lost'),
     'rejoin needs readmission': () => trackConnectionState('awaiting_readmission'),
@@ -126,7 +126,7 @@ describe('meeting_left', () => {
 
     it.each(transitions)('$event, with $state', ({ event, state, sent, nextLeaveSends }) => {
         if (state === 'call reconnecting after a rejoin run') {
-            trackCallJoined();
+            trackCallJoined('legacy');
             trackRejoinRun();
         }
         vi.setSystemTime(EVENT_AT_MS);
@@ -140,6 +140,18 @@ describe('meeting_left', () => {
         expect(getMeetingLeftSent()).toEqual(nextLeaveSends ? [nextLeaveSends] : []);
     });
 
+    it.each<ConnectionPath>(['legacy', 'class'])('is sent with the %s connection path the join tracked', (path) => {
+        trackCallJoined(path);
+
+        sendMeetingLeft('user');
+
+        expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+            TelemetryMeetConnectionEvents.meeting_left,
+            expect.objectContaining({ connectionPath: path }),
+            expect.any(Object)
+        );
+    });
+
     it('says how the call ended only, as connectionState says whether the connection was lost', () => {
         expectTypeOf<'server_disconnected'>().not.toExtend<LeaveReason>();
         expectTypeOf<'connection_lost'>().not.toExtend<LeaveReason>();
@@ -149,7 +161,7 @@ describe('meeting_left', () => {
     const trackCallWatchingPageListeners = () => {
         const addEventListener = vi.spyOn(window, 'addEventListener');
         const removeEventListener = vi.spyOn(window, 'removeEventListener');
-        trackCallJoined();
+        trackCallJoined('legacy');
         expect(addEventListener).toHaveBeenCalledTimes(1);
         expect(addEventListener).toHaveBeenCalledWith('pagehide', expect.any(Function));
         const [[, pageHideListener]] = addEventListener.mock.calls;

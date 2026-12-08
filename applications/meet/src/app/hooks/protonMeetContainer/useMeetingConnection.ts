@@ -1,4 +1,4 @@
-import { type MutableRefObject, useEffect, useRef } from 'react';
+import { type MutableRefObject, useEffect, useRef, useState } from 'react';
 
 import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
@@ -22,8 +22,11 @@ import {
 import { refreshMeetingInfoThunk } from '@proton/meet/store/slices/meetingInfoModel';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
-import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
-import type { RejoinFailureReasonDimension, RejoinOutcomeDimension } from '@proton/meet/telemetry/events';
+import type {
+    ConnectionPath,
+    RejoinFailureReasonDimension,
+    RejoinOutcomeDimension,
+} from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
@@ -32,6 +35,7 @@ import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHel
 import { SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { useFlag } from '@proton/unleash/useFlag';
+import { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
@@ -49,6 +53,7 @@ import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
 import type { UseKeyManagementResult } from '../useKeyManagement';
 import type { UseLiveKitConnectionResult } from '../useLiveKitConnection';
 import { useStableCallback } from '../useStableCallback';
+import { MeetingConnection, type RejoinStatus } from './MeetingConnection';
 import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {
     AUTOMATIC_REJOIN_RUN_LIMIT,
@@ -117,16 +122,15 @@ interface UseMeetingConnectionParams {
     triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
 }
 
-type RejoinStatus = RejoinOutcome['status'] | 'skipped';
-
 type PerformFullReconnection = (reason: RejoinReasonInfo, options?: { manual?: boolean }) => Promise<RejoinStatus>;
 
 export interface UseMeetingConnectionResult {
-    isReconnectingRef: MutableRefObject<boolean>;
+    isReconnecting: () => boolean;
     websocketUrlRef: MutableRefObject<string | null>;
     performFullReconnection: PerformFullReconnection;
     cancelReconnection: () => void;
     connectWithMls: (params: ConnectWithMlsParams) => Promise<ConnectWithMlsResult>;
+    connectionPath: ConnectionPath;
 }
 
 export const useMeetingConnection = ({
@@ -161,6 +165,7 @@ export const useMeetingConnection = ({
     const meetCoreClient = useMeetCoreClient();
     const room = useRoomContext();
     const { showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
+    const getFlag = useGetFlag();
 
     const isReconnectingRef = useRef(false);
     const rejoinControllerRef = useRef<AbortController | null>(null);
@@ -324,6 +329,37 @@ export const useMeetingConnection = ({
         }
     );
 
+    const getDisplayName = useStableCallback(() => displayName);
+    const stableReportMeetError = useStableCallback(reportMeetError);
+    const stableAllowHealthCheck = useStableCallback(allowHealthCheck);
+    const stableDisallowHealthCheck = useStableCallback(disallowHealthCheck);
+    const stableCleanupMlsState = useStableCallback(cleanupMlsState);
+    const stableShowMeetingEnded = useStableCallback(showMeetingEnded);
+
+    const [connection] = useState(() =>
+        getFlag('MeetConnectionOwner')
+            ? new MeetingConnection({
+                  room,
+                  meetCoreClient,
+                  store,
+                  getFlag,
+                  connectWithMls,
+                  reportMeetError: stableReportMeetError,
+                  allowHealthCheck: stableAllowHealthCheck,
+                  disallowHealthCheck: stableDisallowHealthCheck,
+                  cleanupMlsState: stableCleanupMlsState,
+                  showMeetingEnded: stableShowMeetingEnded,
+                  getDisplayName,
+                  meetingLinkNameRef,
+                  mlsSetupDone,
+                  accessTokenRef,
+                  websocketUrlRef,
+              })
+            : null
+    );
+
+    useEffect(() => () => connection?.dispose(), [connection]);
+
     const endRun = () => {
         rejoinControllerRef.current = null;
         isReconnectingRef.current = false;
@@ -393,7 +429,7 @@ export const useMeetingConnection = ({
                         isManual: !!manual,
                         outcome,
                         ...failure,
-                        connectionPath: CONNECTION_PATH,
+                        connectionPath: 'legacy',
                     },
                     { attempts, durationMs }
                 );
@@ -510,7 +546,7 @@ export const useMeetingConnection = ({
             if (mustAskForReadmission) {
                 trackConnectionState('awaiting_readmission');
             } else {
-                trackCallJoined();
+                trackCallJoined('legacy');
                 dispatch(roomJoined());
                 allowHealthCheck();
             }
@@ -587,17 +623,31 @@ export const useMeetingConnection = ({
         dispatch(setIsReconnecting(false));
     });
 
+    const isReconnecting = useStableCallback(() => isReconnectingRef.current);
+
     // Keep the stable ref in sync so callbacks registered before performFullReconnection was defined
     // (e.g. useConnectionHealthCheck's onMlsFailed) always call the latest version.
     useEffect(() => {
-        triggerFullReconnectionRef.current = performFullReconnection;
-    }, [performFullReconnection, triggerFullReconnectionRef]);
+        triggerFullReconnectionRef.current = connection?.rejoin ?? performFullReconnection;
+    }, [connection, performFullReconnection, triggerFullReconnectionRef]);
+
+    if (connection) {
+        return {
+            isReconnecting: connection.isReconnecting,
+            websocketUrlRef,
+            performFullReconnection: connection.rejoin,
+            cancelReconnection: connection.cancelRejoin,
+            connectWithMls,
+            connectionPath: 'class',
+        };
+    }
 
     return {
-        isReconnectingRef,
+        isReconnecting,
         websocketUrlRef,
         performFullReconnection,
         cancelReconnection,
         connectWithMls,
+        connectionPath: 'legacy',
     };
 };

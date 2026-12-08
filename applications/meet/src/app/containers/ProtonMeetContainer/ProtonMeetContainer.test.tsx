@@ -137,11 +137,12 @@ vi.mock('../../hooks/protonMeetContainer/useMlsSession', () => ({
 }));
 vi.mock('../../hooks/protonMeetContainer/useMeetingConnection', () => ({
     useMeetingConnection: () => ({
-        isReconnectingRef: { current: false },
+        isReconnecting: () => false,
         websocketUrlRef: { current: '' },
         performFullReconnection: vi.fn(),
         cancelReconnection: vi.fn(),
         connectWithMls: vi.fn(),
+        connectionPath: 'legacy',
     }),
 }));
 vi.mock('../../hooks/protonMeetContainer/useJoinFlow', () => ({
@@ -357,7 +358,7 @@ describe('ProtonMeetContainer page exit', () => {
 describe('ProtonMeetContainer meeting_left', () => {
     const renderJoinedCall = (participants: object, user?: object) => {
         setState(participants, user);
-        trackCallJoined();
+        trackCallJoined('legacy');
         render(<ProtonMeetContainer keyProvider={keyProvider} />);
     };
 
@@ -416,7 +417,7 @@ describe('ProtonMeetContainer meeting_left', () => {
     it('is sent as user, with the connection lost, when the person leaves from the Connection lost modal', () => {
         setState(participant, { value: {} });
         mockState.connection = { ...(mockState.connection as object), joinedRoom: false, reconnectionFailed: true };
-        trackCallJoined();
+        trackCallJoined('legacy');
         trackRejoinRun();
         trackConnectionState('connection_lost');
         render(<ProtonMeetContainer keyProvider={keyProvider} />);
