@@ -69,7 +69,7 @@ export const getPublicAppThemeSettingForMode = ({
     }
 
     // 5. System preference
-    return { ...defaultThemeSetting, ...getThemeSettingFromMode(ThemeModeSetting.Light) };
+    return { ...defaultThemeSetting, ...getThemeSettingFromMode(ThemeModeSetting.Auto) };
 };
 
 // This function is called on initial load and on location changes.
