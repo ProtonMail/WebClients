@@ -37,10 +37,6 @@ im.$media-expressions: $media-expressions;
 			padding-inline: rem(6);
 			border-radius: inherit;
 			text-align: start;
-
-			&.with-delete {
-				padding-inline-end: em(6, 12);
-			}
 		}
 
 		&-inner:not(#{&}-button) &-text {
@@ -112,20 +108,9 @@ im.$media-expressions: $media-expressions;
 				transform: scale(var(--item-scale));
 			}
 
-			&-inner,
-			&-delete-icon {
+			&-inner {
 				opacity: var(--button-opacity, 1);
 				transition: opacity 0.2s 0.1s easing(ease-out-quart);
-			}
-
-			&-delete {
-				overflow: hidden;
-			}
-		}
-
-		@include im.media('<=small') {
-			.label-stack-item-delete {
-				display: none;
 			}
 		}
 

@@ -5,8 +5,6 @@ import { c } from 'ttag';
 
 import { usePopperAnchor } from '@proton/atoms/Popper/usePopperAnchor';
 import genAccentShades from '@proton/colors/gen-accent-shades';
-import { IcCrossSmall } from '@proton/icons/icons/IcCrossSmall';
-import clsx from '@proton/utils/clsx';
 
 import Dropdown from '../dropdown/Dropdown';
 import DropdownMenu from '../dropdown/DropdownMenu';
@@ -16,10 +14,9 @@ import type { LabelDescription } from './LabelStack';
 interface Props {
     label: LabelDescription;
     showDropdown?: boolean;
-    showDelete?: boolean;
 }
 
-const LabelStackItem = ({ label, showDelete = false, showDropdown = false }: Props) => {
+const LabelStackItem = ({ label, showDropdown = false }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
 
     const handleLabelClick = (e: MouseEvent<HTMLButtonElement>) => {
@@ -65,10 +62,7 @@ const LabelStackItem = ({ label, showDelete = false, showDropdown = false }: Pro
             {label.onClick ? (
                 <button
                     type="button"
-                    className={clsx([
-                        'label-stack-item-inner label-stack-item-button text-ellipsis',
-                        showDelete && 'with-delete',
-                    ])}
+                    className="label-stack-item-inner label-stack-item-button text-ellipsis"
                     onClick={(e) => handleLabelClick(e)}
                     title={label.title}
                     ref={anchorRef}
@@ -80,18 +74,6 @@ const LabelStackItem = ({ label, showDelete = false, showDropdown = false }: Pro
                 <span className="label-stack-item-inner text-ellipsis" title={label.title}>
                     <span className="label-stack-item-text">{label.name}</span>
                 </span>
-            )}
-
-            {showDelete && (
-                <button
-                    type="button"
-                    className="label-stack-item-delete label-stack-item-button shrink-0"
-                    onClick={label.onDelete}
-                    title={`${c('Action').t`Remove`} ${label.title}`}
-                    data-testid="label-item:close-button"
-                >
-                    <IcCrossSmall className="label-stack-item-delete-icon" alt={c('Action').t`Remove`} />
-                </button>
             )}
 
             {showDropdown && (
