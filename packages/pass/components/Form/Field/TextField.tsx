@@ -36,6 +36,7 @@ const BaseTextFieldRender: ForwardRefRenderFunction<HTMLInputElement, BaseTextFi
         labelContainerClassName,
         lengthLimiters = false,
         onKeyDown,
+        onBlur: onBlurProp = identity,
         onFocus = identity,
         onPaste,
         ...props
@@ -67,7 +68,11 @@ const BaseTextFieldRender: ForwardRefRenderFunction<HTMLInputElement, BaseTextFi
             )}
             {...props}
             {...field}
-            onBlur={pipe(onBlur, () => setFocused(false))}
+            onBlur={(evt) => {
+                onBlur(evt);
+                onBlurProp(evt);
+                setFocused(false);
+            }}
             onFocus={pipe(onFocus, () => setFocused(true))}
             onKeyDown={lengthLimiters && props.maxLength ? maxLengthLimiter(props.maxLength, onKeyDown) : onKeyDown}
             onPaste={lengthLimiters && props.maxLength ? pasteLengthLimiter(props.maxLength, onPaste) : onPaste}
