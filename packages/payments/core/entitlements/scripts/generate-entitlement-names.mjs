@@ -5,10 +5,12 @@
 // file is stale, or when releaseCandidates in overrides.json contains an id
 // that already exists in the fetched (prod) Chargebee catalog (CI drift check).
 //
-// Required environment variables (loaded from core/entitlements/scripts/.env
+// Environment variables (loaded from core/entitlements/scripts/.env
 // via `node --env-file-if-exists`, or supplied directly in CI):
 //   CHARGEBEE_API_KEY — Chargebee site API key
 //   CHARGEBEE_SITE    — Chargebee site URL, e.g. https://proton-test.chargebee.com
+// Outside CI they are optional: without them, the committed entitlement-names.ts
+// stands in for the Chargebee catalog (limits in README.internal.md).
 //
 // Customize enum keys or JSDoc descriptions in ./overrides.json. The same file
 // supports a `releaseCandidates` array of Chargebee IDs that exist in dev but
@@ -24,8 +26,8 @@
 //
 // Notes for future maintainers:
 //
-// - CI secret rotation: today --check requires CHARGEBEE_API_KEY in the CI
-//   runner.
+// - CI secret rotation: in CI the script exits 1 without CHARGEBEE_API_KEY and
+//   CHARGEBEE_SITE.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -38,6 +40,7 @@ const {
     render,
     dropReleaseCandidates,
     formatOverrides,
+    readGeneratedFeatures,
     summarizeEntitlementChanges,
     renderSyncDescription,
 } = require('./lib.js');
@@ -46,7 +49,8 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const OVERRIDES_PATH = join(SCRIPT_DIR, 'overrides.json');
 const OUTPUT_PATH = join(SCRIPT_DIR, '..', 'entitlement-names.ts');
 
-async function fetchAllFeatures(auth, site) {
+async function fetchAllFeatures(apiKey, site) {
+    const auth = 'Basic ' + Buffer.from(apiKey + ':').toString('base64');
     const features = [];
     let offset;
     do {
@@ -88,7 +92,7 @@ function checkInSync({ current, next, supersededByChargebee, featureCount }) {
         process.exit(1);
     }
     if (current !== next) {
-        console.error('entitlement-names.ts is out of sync with Chargebee.');
+        console.error('entitlement-names.ts is out of date.');
         console.error('Run: pnpm --filter @proton/payments run generate:entitlement-names');
         process.exit(1);
     }
@@ -119,20 +123,33 @@ function writeGenerated({ overrides, current, next, supersededByChargebee, featu
 async function main() {
     const apiKey = process.env.CHARGEBEE_API_KEY;
     const site = process.env.CHARGEBEE_SITE;
-    if (!apiKey || !site) {
-        console.error('CHARGEBEE_API_KEY and CHARGEBEE_SITE must be set (see core/entitlements/scripts/.env).');
+    const fromChargebee = Boolean(apiKey && site);
+    if (!fromChargebee && process.env.CI) {
+        console.error('CHARGEBEE_API_KEY and CHARGEBEE_SITE must be set in CI.');
         process.exit(1);
+    }
+    if (!fromChargebee) {
+        console.log(
+            'CHARGEBEE_API_KEY and CHARGEBEE_SITE are not set: using the committed entitlement-names.ts as the catalog. Prod Chargebee changes come from the nightly sync.'
+        );
     }
 
     const overrides = JSON.parse(readFileSync(OVERRIDES_PATH, 'utf8'));
-    const auth = 'Basic ' + Buffer.from(apiKey + ':').toString('base64');
     const checkMode = process.argv.includes('--check');
+    const current = readCurrent(OUTPUT_PATH);
 
-    const chargebeeFeatures = await fetchAllFeatures(auth, site);
-    const { features: withReleaseCandidates, supersededByChargebee } = mergeReleaseCandidateFeatures(
-        chargebeeFeatures,
+    const baseFeatures = fromChargebee ? await fetchAllFeatures(apiKey, site) : readGeneratedFeatures(current);
+    if (!baseFeatures.length) {
+        console.error(
+            `Found no entitlements in ${fromChargebee ? site : OUTPUT_PATH}, so entitlement-names.ts is left as is.`
+        );
+        process.exit(1);
+    }
+    const { features: withReleaseCandidates, supersededByChargebee: alreadyInCatalog } = mergeReleaseCandidateFeatures(
+        baseFeatures,
         overrides
     );
+    const supersededByChargebee = fromChargebee ? alreadyInCatalog : [];
     if (checkMode && supersededByChargebee.length) {
         console.error(
             `Release-candidate entitlements are already in Chargebee (prod) and must be removed from releaseCandidates in overrides.json: ${supersededByChargebee.join(', ')}`
@@ -146,7 +163,7 @@ async function main() {
     }
     const state = {
         overrides,
-        current: readCurrent(OUTPUT_PATH),
+        current,
         next: render(features, overrides),
         supersededByChargebee,
         featureCount: features.length,

@@ -14,6 +14,7 @@ const {
     render,
     dropReleaseCandidates,
     formatOverrides,
+    readGeneratedFeatures,
     summarizeEntitlementChanges,
     renderSyncDescription,
 } = require('./lib');
@@ -317,6 +318,33 @@ describe('formatOverrides', () => {
 
         expect(formatOverrides({ removed: [fitsIn120] })).toBe(`{\n    "removed": ["${fitsIn120}"]\n}\n`);
         expect(formatOverrides({ removed: [needs121] })).toBe(`{\n    "removed": [\n        "${needs121}"\n    ]\n}\n`);
+    });
+});
+
+describe('readGeneratedFeatures', () => {
+    it('reads back the id, description and status of every rendered entitlement', () => {
+        const features = [
+            { id: 'active-bare', description: '', status: undefined },
+            { id: 'active-described', description: 'Described', status: undefined },
+            { id: 'archived-described', description: 'Old', status: 'archived' },
+            { id: 'deleted-bare', description: '', status: 'deleted' },
+            { id: 'zz-active-after-deprecated', description: 'After', status: undefined },
+        ];
+
+        expect(readGeneratedFeatures(render(features, {}))).toEqual(features);
+    });
+
+    it('keeps an entitlement deprecated when its @deprecated reason is unknown', () => {
+        const source = ['    /**', '     * @deprecated Some older wording.', '     */', "    Foo = 'foo',"].join('\n');
+
+        expect(readGeneratedFeatures(source)).toEqual([{ id: 'foo', description: '', status: 'archived' }]);
+    });
+
+    it('re-renders the committed entitlement-names.ts byte for byte', () => {
+        const committed = readFileSync(join(__dirname, '..', 'entitlement-names.ts'), 'utf8');
+        const overrides = JSON.parse(readFileSync(join(__dirname, 'overrides.json'), 'utf8'));
+
+        expect(render(readGeneratedFeatures(committed), overrides)).toBe(committed);
     });
 });
 
