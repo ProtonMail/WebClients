@@ -265,12 +265,12 @@ export const updateCalendarSettings = (calendarID: string, data: Partial<Calenda
 });
 
 export const getCalendarUserSettings = () => ({
-    url: 'settings/calendar',
+    url: `${CALENDAR_V1}/user-settings`,
     method: 'get',
 });
 
 export const updateCalendarUserSettings = (data: Partial<CalendarUserSettings>) => ({
-    url: 'settings/calendar',
+    url: `${CALENDAR_V1}/user-settings`,
     method: 'put',
     data,
 });
