@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
+import { useContactEmails } from '@proton/account/contactEmails/hooks'
 import { useGetUserSettings } from '@proton/account/userSettings/hooks'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
@@ -104,6 +105,9 @@ export function DocumentViewerV2({
   const { isDebugMode, toggleDebugMode } = useDebugMode()
   const theme = useDocumentTheme('docs')
   const userName = useUserName()
+  // Undefined until they load. Adapted from
+  // `applications/docs/src/app/routes/(user)/(document)/doc/__components/PrivateHookChangesToEvents.tsx`
+  const [contactEmails] = useContactEmails()
   const { createNotification } = useNotifications()
   const suggestionsAllowed = useSuggestionsAllowed()
   // Stable, as the Loader builds the bridge with them once: each runs the latest render's code
@@ -115,6 +119,7 @@ export function DocumentViewerV2({
         userName,
         suggestionsEnabled: suggestionsAllowed && hasComments,
         getUserSettings: isPublicMode ? undefined : getUserSettings,
+        contactEmails,
       },
       logger,
     ),
@@ -273,6 +278,7 @@ export function DocumentViewerV2({
     userName,
     suggestionsEnabled,
     wordCountEnabled: wordCount.isShown,
+    contactEmails,
   })
   usePrintShortcut(exportInvoker ? print : undefined)
   const receivePresenceFromEditor = usePresenceBridge(session, editorInvoker)

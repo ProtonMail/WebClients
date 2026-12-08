@@ -37,6 +37,7 @@ vi.mock('~/drive-sdk/event-subscriber', () => ({
 }))
 vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({}) }))
 vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ DisplayName: '', Name: 'member', Email: '' }] }))
+vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn(async () => ({})) }))
 vi.mock('@proton/drive/public/moveItemsModal', () => ({
   useMoveItemsModal: () => ({ moveItemsModal: null, showMoveItemsModal: vi.fn() }),

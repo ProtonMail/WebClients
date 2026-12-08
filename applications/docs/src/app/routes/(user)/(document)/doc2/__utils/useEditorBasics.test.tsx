@@ -3,6 +3,7 @@ import { renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
+import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
@@ -11,6 +12,9 @@ import { sendEditorBasics, useEditorBasicsInSync, useUserName } from './useEdito
 
 let mockUser = { DisplayName: 'Alice A.', Name: 'alice', Email: 'alice@example.com' }
 vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [mockUser] }))
+
+const BOB = { ID: 'CONTACT_BOB', Email: 'bob@example.com', Name: 'Bob B.' } as ContactEmail
+const CAROL = { ID: 'CONTACT_CAROL', Email: 'carol@example.com', Name: 'Carol C.' } as ContactEmail
 
 const USER_SETTINGS = { Locale: 'fr_FR' } as UserSettings
 const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() } as unknown as LoggerInterface & {
@@ -21,7 +25,7 @@ function createInvoker() {
   return {
     setTheme: vi.fn(async () => {}),
     loadUserSettings: vi.fn(async () => {}),
-    syncProperty: vi.fn(async () => {}),
+    syncProperty: vi.fn(async (_property: string, _value: unknown) => {}),
   }
 }
 
@@ -52,6 +56,21 @@ describe('sendEditorBasics', () => {
       await waitFor(() => expect(invoker.loadUserSettings).toHaveBeenCalledWith(USER_SETTINGS))
     },
   )
+
+  test("gives the editor the user's contacts once they have loaded, and none before", () => {
+    const loaded = createInvoker()
+    const loading = createInvoker()
+
+    sendEditorBasics(
+      loaded,
+      { theme: 'dark' as const, userName: 'Alice', suggestionsEnabled: false, contactEmails: [BOB] },
+      logger,
+    )
+    sendEditorBasics(loading, { theme: 'dark' as const, userName: 'Alice', suggestionsEnabled: false }, logger)
+
+    expect(loaded.syncProperty).toHaveBeenCalledWith('contactEmails', [BOB])
+    expect(loading.syncProperty).not.toHaveBeenCalledWith('contactEmails', expect.anything())
+  })
 
   test('gives the editor no user settings in a public-link session, which has none', async () => {
     const invoker = createInvoker()
@@ -129,6 +148,27 @@ describe('useEditorBasicsInSync', () => {
       ['userName', 'Alice B.'],
       ['suggestionsEnabled', false],
       ['wordCountEnabled', true],
+    ])
+  })
+
+  test("gives an open editor the user's contacts once they load, and each time they change", () => {
+    const invoker = createInvoker()
+    const basics = { theme: 'dark' as const, userName: 'Alice', suggestionsEnabled: true, wordCountEnabled: false }
+    const { rerender } = renderHook(
+      (contactEmails: ContactEmail[] | undefined) => useEditorBasicsInSync(invoker, { ...basics, contactEmails }),
+      { wrapper: wrapperFor(), initialProps: undefined },
+    )
+    const contactEmailsCalls = () =>
+      invoker.syncProperty.mock.calls.filter(([property]) => property === 'contactEmails')
+
+    expect(contactEmailsCalls()).toEqual([])
+
+    rerender([BOB])
+    rerender([BOB, CAROL])
+
+    expect(contactEmailsCalls()).toEqual([
+      ['contactEmails', [BOB]],
+      ['contactEmails', [BOB, CAROL]],
     ])
   })
 })

@@ -14,6 +14,7 @@ import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
+import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
 import {
   DocsApiError,
   SeedError,
@@ -89,6 +90,10 @@ vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () =>
 vi.mock('@proton/account/user/hooks', () => ({
   useUser: () => [{ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }],
 }))
+const BOB_CONTACT = { ID: 'CONTACT_BOB', Email: 'bob@example.com', Name: 'Bob B.' } as ContactEmail
+const CAROL_CONTACT = { ID: 'CONTACT_CAROL', Email: 'carol@example.com', Name: 'Carol C.' } as ContactEmail
+let mockContactEmails: ContactEmail[] | undefined = [BOB_CONTACT]
+vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [mockContactEmails, false] }))
 // The app shell and the header need the whole app around them; the header has its own tests
 vi.mock('./DocumentShell', () => ({
   DocumentShell: ({
@@ -491,6 +496,7 @@ describe('DocumentViewerV2', () => {
         ...beforeCatchUp,
         'syncProperty:suggestionsEnabled',
         'syncProperty:userName',
+        'syncProperty:contactEmails',
         'initializeEditor',
         'showEditor',
         'broadcastPresenceState',
@@ -630,6 +636,38 @@ describe('DocumentViewerV2', () => {
 
     expect(mockEditorCalls.indexOf('syncProperty:userName')).toBeGreaterThan(-1)
     expect(mockEditorCalls.indexOf('syncProperty:userName')).toBeLessThan(mockEditorCalls.indexOf('initializeEditor'))
+  })
+
+  test("gives the editor the user's contacts before initializing it, and again each time they change", async () => {
+    mockContactEmails = [BOB_CONTACT]
+    const fake = createSession()
+    fake.setSnapshot({ caughtUp: true })
+    const { rerender } = await renderRevealed(fake)
+    const { editorInvoker } = vi.mocked(ClientEditorBridge).mock.results.at(-1)!.value
+    const contactEmailsCalls = () =>
+      editorInvoker.syncProperty.mock.calls.filter(([property]: [string]) => property === 'contactEmails')
+
+    expect(mockEditorCalls.indexOf('syncProperty:contactEmails')).toBeGreaterThan(-1)
+    expect(mockEditorCalls.indexOf('syncProperty:contactEmails')).toBeLessThan(
+      mockEditorCalls.indexOf('initializeEditor'),
+    )
+    expect(contactEmailsCalls().at(-1)).toEqual(['contactEmails', [BOB_CONTACT]])
+
+    mockContactEmails = [BOB_CONTACT, CAROL_CONTACT]
+    rerender()
+
+    await waitFor(() => expect(contactEmailsCalls().at(-1)).toEqual(['contactEmails', [BOB_CONTACT, CAROL_CONTACT]]))
+  })
+
+  test('gives the editor no contacts while they load', async () => {
+    mockContactEmails = undefined
+    try {
+      await renderRevealed(createSession())
+
+      expect(mockEditorCalls).not.toContain('syncProperty:contactEmails')
+    } finally {
+      mockContactEmails = [BOB_CONTACT]
+    }
   })
 
   test("draws no word count pill of its own, and the title menu's toggle turns the editor's on and off", async () => {

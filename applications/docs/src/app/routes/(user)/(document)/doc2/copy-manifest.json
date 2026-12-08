@@ -94,6 +94,15 @@
   },
   {
     "doc2": "__components/DocumentViewerV2.tsx",
+    "doc2Symbol": "contactEmails",
+    "kind": "adaptation",
+    "source": "applications/docs/src/app/routes/(user)/(document)/doc/__components/PrivateHookChangesToEvents.tsx",
+    "sourceCommit": "6fb4e7768e0daa3ca732bad6bfc6710aa6ca96a7",
+    "copiedIn": "3a7bbda94debc837f114ace1f39f19b5490a8f87",
+    "notes": "The user's contact emails the editor names comment and suggestion authors by, synced through the EditorInvoker (sendEditorBasics, useEditorBasicsInSync), and only once loaded."
+  },
+  {
+    "doc2": "__components/DocumentViewerV2.tsx",
     "kind": "adaptation",
     "source": "applications/docs/src/app/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/DocumentTitleDropdown.tsx",
     "sourceSymbol": "the history action mode's effect",
