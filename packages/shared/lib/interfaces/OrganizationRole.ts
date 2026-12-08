@@ -9,14 +9,46 @@ export enum ROLE_SOURCE {
     GROUP = 'group',
 }
 
+export enum ROLE_TYPE {
+    PREDEFINED = 'predefined',
+    CUSTOM = 'custom',
+}
+
+export enum PERMISSION_FLAGS {
+    REQUIRES_ORG_KEY = 1 << 0,
+    CANNOT_ASSIGN_TO_CUSTOM_ROLE = 1 << 1,
+}
+
 export interface OrganizationRole {
     OrganizationRoleID: string;
-    OrganizationID: string;
+    /** `null` for predefined roles */
+    OrganizationID: string | null;
+    Type: ROLE_TYPE;
     Name: string;
     Description: string | null;
     Flags: number;
     CreateTime: number;
     UpdateTime: number;
+}
+
+export interface OrganizationRoleDetail {
+    Role: OrganizationRole;
+    AssignmentUserCount: number;
+    AssignmentGroupCount: number;
+    Permissions: string[];
+}
+
+export interface RoleHolder {
+    Source: ROLE_SOURCE;
+    SourceID: string;
+    SourceDisplayName: string | null;
+    SourceEmail: string | null;
+    SourceGroupMemberCount: number | null;
+}
+
+export interface PermissionCatalogEntry {
+    Permission: string;
+    PermissionFlags: PERMISSION_FLAGS;
 }
 
 export interface RoleAssignment {

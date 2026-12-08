@@ -21,11 +21,13 @@ import { membersReducer } from '@proton/account/members';
 import { organizationReducer } from '@proton/account/organization';
 import { organizationThemeSlice } from '@proton/account/organization/theme/slice';
 import { organizationKeyReducer } from '@proton/account/organizationKey';
+import { organizationRoleDetailsReducer } from '@proton/account/organizationRoleDetails';
 import { organizationRolesReducer } from '@proton/account/organizationRoles';
 import { passwordReminderReducer } from '@proton/account/passwordReminder';
 import { paymentMethodsReducer } from '@proton/account/paymentMethods';
 import { paymentStatusReducer } from '@proton/account/paymentStatus';
 import { paymentsInitReducer } from '@proton/account/paymentsInit';
+import { permissionCatalogReducer } from '@proton/account/permissionCatalog';
 import { plansReducer } from '@proton/account/plans';
 import { previousSubscriptionReducer } from '@proton/account/previousSubscription';
 import { protonDomainsReducer } from '@proton/account/protonDomains';
@@ -66,6 +68,8 @@ export const sharedReducers = {
     ...organizationReducer,
     ...organizationKeyReducer,
     ...organizationRolesReducer,
+    ...organizationRoleDetailsReducer,
+    ...permissionCatalogReducer,
     ...protonDomainsReducer,
     ...domainsReducer,
     ...entitlementCatalogReducer,

@@ -41,7 +41,7 @@ const AdminRoleItem = ({ role, isLastItem }: AdminRoleItemProps) => {
 
     return (
         <span className="inline-flex items-center">
-            <span>{getTranslatedRoleName(role.Role.Name)}</span>
+            <span>{getTranslatedRoleName(role.Role)}</span>
             {groupNames && (
                 <Tooltip title={c('tooltip').t`via ${groupNames}`} openDelay={0}>
                     <span className="inline-flex shrink-0 ml-1">

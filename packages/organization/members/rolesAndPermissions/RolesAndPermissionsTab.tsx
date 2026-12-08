@@ -28,7 +28,7 @@ const buildRows = (
     );
     const userSourcedRoleIds = getUserSourcedRoleIds(userRoles);
 
-    return organizationRoles.map(({ OrganizationRoleID, Name, Description }) => {
+    return organizationRoles.map(({ OrganizationRoleID, Name, Type, Description }) => {
         const hasGroupSource = groupByRoleId.has(OrganizationRoleID);
         const hasUserSource = userSourcedRoleIds.has(OrganizationRoleID);
         const isSelected = selectedRoles.has(OrganizationRoleID);
@@ -47,6 +47,7 @@ const buildRows = (
         return {
             id: OrganizationRoleID,
             name: Name,
+            type: Type,
             description: Description,
             isChecked: isGroupLocked || isSelected,
             isDisabled: disableAll || isGroupLocked || isOwnerLocked,

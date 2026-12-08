@@ -5,7 +5,7 @@ import { Href } from '@proton/atoms/Href/Href';
 import Checkbox from '@proton/components/components/input/Checkbox';
 import Info from '@proton/components/components/link/Info';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
-import { PREDEFINED_ROLE_NAME } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { PREDEFINED_ROLE_NAME, type ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 import clsx from '@proton/utils/clsx';
 
 const ROLE_KNOWLEDGE_BASE_LINKS: Record<string, string> = {
@@ -40,6 +40,7 @@ const getFallbackDescription = (roleName: string, isGroupContext: boolean): stri
 export interface RoleRow {
     id: string;
     name: string;
+    type: ROLE_TYPE;
     description: string | null;
     isChecked: boolean;
     isDisabled: boolean;
@@ -56,7 +57,7 @@ interface Props {
 const RoleCheckList = ({ rows, onToggle, isGroupContext = false }: Props) => {
     return (
         <div className="flex flex-column gap-3">
-            {rows.map(({ id, name, description, isChecked, isDisabled, badge, tooltip }) => {
+            {rows.map(({ id, name, type, description, isChecked, isDisabled, badge, tooltip }) => {
                 const resolvedDescription = description || getFallbackDescription(name, isGroupContext);
                 return (
                     <div key={id} className="flex flex-nowrap items-start gap-2 py-2">
@@ -69,7 +70,7 @@ const RoleCheckList = ({ rows, onToggle, isGroupContext = false }: Props) => {
                         />
                         <div className={clsx('flex-1', isDisabled && 'color-disabled')}>
                             <label htmlFor={`role-${id}`} className={clsx(!isDisabled && 'cursor-pointer')}>
-                                {getTranslatedRoleName(name)}
+                                {getTranslatedRoleName({ Name: name, Type: type })}
                                 {badge && <span className="ml-1">{badge}</span>}
                             </label>
                             {tooltip && <Info buttonClass="align-text-bottom ml-1" title={tooltip} />}

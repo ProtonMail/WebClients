@@ -9,7 +9,7 @@ import { MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { CachedOrganizationKey } from '@proton/shared/lib/interfaces/OrganizationKey';
 import type { OrganizationRole, RoleAssignment } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { PREDEFINED_ROLE_NAME, ROLE_SOURCE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { PREDEFINED_ROLE_NAME, ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import SubUserEditModal from './SubUserEditModal';
 
@@ -52,6 +52,7 @@ vi.mock('@proton/account/userPermissions/hooks', async () => {
 const mockOwnerRole: OrganizationRole = {
     OrganizationRoleID: 'owner-role',
     OrganizationID: 'organization',
+    Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.OWNER,
     Description: null,
     Flags: 0,
@@ -61,6 +62,7 @@ const mockOwnerRole: OrganizationRole = {
 const mockUserAdminRole: OrganizationRole = {
     ...mockOwnerRole,
     OrganizationRoleID: 'user-admin-role',
+    Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.USER_ADMIN,
 };
 vi.mock('@proton/account/organizationRoles/hooks', () => ({

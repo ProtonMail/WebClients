@@ -90,7 +90,7 @@ const ViewGroup = () => {
     const isE2eeEnabled = !hasBit(primaryGroupAddressKey?.Flags ?? 0, KEY_FLAG.FLAG_EMAIL_NO_ENCRYPT);
 
     const groupRoles = groupRolesMap[group.ID] ?? [];
-    const roleNames = groupRoles.map((assignment) => getTranslatedRoleName(assignment.Role.Name)).join(', ');
+    const roleNames = groupRoles.map((assignment) => getTranslatedRoleName(assignment.Role)).join(', ');
     const groupHasOrgKeyRole = groupRoles.some(({ Role }) => isOrgKeyRequired(Role));
 
     const isScimGroup = getIsScimGroup(group);

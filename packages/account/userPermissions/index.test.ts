@@ -2,7 +2,7 @@ import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/inte
 import { CacheType } from '@proton/redux-utilities/interface';
 import { getTestStore } from '@proton/redux-utilities/testing/getTestStore';
 import { USER_ROLES } from '@proton/shared/lib/constants';
-import { type OrganizationRole, PREDEFINED_ROLE_NAME } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { type OrganizationRole, PREDEFINED_ROLE_NAME, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import { PERMISSIONS } from '@proton/shared/lib/interfaces/UserPermission';
 
@@ -297,8 +297,8 @@ describe('refreshing the user after accepting a group invitation', () => {
 });
 
 describe('isOrganizationOwnerThunk', () => {
-    const ownerRole = { Name: PREDEFINED_ROLE_NAME.OWNER } as OrganizationRole;
-    const userAdminRole = { Name: PREDEFINED_ROLE_NAME.USER_ADMIN } as OrganizationRole;
+    const ownerRole = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.OWNER } as OrganizationRole;
+    const userAdminRole = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.USER_ADMIN } as OrganizationRole;
     const admin = { Subscribed: 1, isAdmin: true, isSelf: true, Role: USER_ROLES.ADMIN_ROLE } as UserModel;
 
     const setup = ({ isAdminRoleMVPEnabled, roles }: { isAdminRoleMVPEnabled: boolean; roles: OrganizationRole[] }) => {
