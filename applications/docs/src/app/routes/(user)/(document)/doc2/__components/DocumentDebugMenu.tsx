@@ -8,8 +8,9 @@ import Summary from '@proton/components/components/container/Summary'
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'
 import { IcCross } from '@proton/icons/icons/IcCross'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
+import humanSize from '@proton/shared/lib/helpers/humanSize'
 import { SquashError, version } from '@proton-docs/realtime-sdk'
-import type { Session, SessionSnapshot } from '@proton-docs/realtime-sdk'
+import type { Session, SessionDiagnostics, SessionSnapshot } from '@proton-docs/realtime-sdk'
 
 import { EngineSetting } from '~/components/document/EngineSetting'
 import { useApplication } from '~/utils/application-context'
@@ -22,7 +23,14 @@ const UpdateReplayTool = lazy(() => import('./UpdateReplayTool'))
 export type DocumentDebugMenuProps = {
   session: Pick<
     Session,
-    'config' | 'squash' | 'collapseBaseCommit' | 'exportDebugArtifacts' | 'getBaseState' | 'getHistory' | 'sendUpdate'
+    | 'config'
+    | 'squash'
+    | 'collapseBaseCommit'
+    | 'exportDebugArtifacts'
+    | 'getBaseState'
+    | 'getHistory'
+    | 'getDiagnostics'
+    | 'sendUpdate'
   >
   snapshot: SessionSnapshot
   editorInvoker: Pick<
@@ -33,6 +41,9 @@ export type DocumentDebugMenuProps = {
 
 type SquashState = 'squashing' | 'squashed' | { nothingToMerge: number } | { failed: string }
 type CollapseState = 'collapsing' | 'collapsed' | 'unchanged' | { failed: string }
+
+/** The tracked size that size-locks a session, as the SDK's `Editability` documents it */
+const SIZE_LOCK_BYTES = 24_000_000
 
 /** As `Session.squash` documents it: it keeps the oldest half, rounded down, merges the rest, and skips merging one */
 function isWorthSquashing(updateCount: number) {
@@ -52,6 +63,7 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
   const [squashState, setSquashState] = useState<SquashState>()
   const [collapseState, setCollapseState] = useState<CollapseState>()
   const [showUpdateReplayTool, setShowUpdateReplayTool] = useState(false)
+  const [diagnostics, setDiagnostics] = useState<SessionDiagnostics>()
 
   useEffect(() => {
     if (!isOpen) {
@@ -59,6 +71,11 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
     }
     editorInvoker.getClientId().then(setEditorClientId, (error) => logger.error('Debug menu action failed', error))
   }, [editorInvoker, isOpen, logger])
+
+  // Read once per opening: reopen the menu for newer values
+  useEffect(() => {
+    setDiagnostics(isOpen ? session.getDiagnostics() : undefined)
+  }, [isOpen, session])
 
   const logFailure = (action: () => Promise<void>) => () => {
     action().catch((error) => logger.error('Debug menu action failed', error))
@@ -149,6 +166,8 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
             <Diagnostic label="Session client ID">{session.config.clientId}</Diagnostic>
             <Diagnostic label="Editor client ID">{editorClientId ?? '…'}</Diagnostic>
             <Diagnostic label="Base commit">{snapshot.baseCommitId ?? 'none'}</Diagnostic>
+            <Diagnostic label="Document size">{formatDocumentSize(diagnostics?.documentSize)}</Diagnostic>
+            <Diagnostic label="Document updates">{diagnostics?.documentUpdateCount ?? '…'}</Diagnostic>
             <Diagnostic label="Status">{snapshot.status.name}</Diagnostic>
             <Diagnostic label="Delivery">{snapshot.delivery}</Diagnostic>
             <Diagnostic label="SDK version">{version}</Diagnostic>
@@ -242,6 +261,13 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
       </div>
     </div>
   )
+}
+
+function formatDocumentSize(bytes: number | undefined) {
+  if (bytes === undefined) {
+    return '…'
+  }
+  return `${humanSize({ bytes })} (${((bytes / SIZE_LOCK_BYTES) * 100).toFixed(1)}% of the size lock)`
 }
 
 type DiagnosticProps = { label: string; children: ReactNode }
