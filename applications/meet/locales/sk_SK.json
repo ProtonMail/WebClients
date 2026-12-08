@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "hovorí"
+      ],
+      "Participants": [
+        "Účastníci"
       ]
     },
     "Accessibility announcement": {
@@ -207,6 +210,12 @@
       ],
       "Reconnected": [
         "Znova pripojené"
+      ],
+      "${ file.name } attached": [
+        "Súbor ${ file.name } je priložený"
+      ],
+      "${ file.name } ready to send": [
+        "Súbor ${ file.name } je pripravený na odoslanie"
       ]
     },
     "Action": {
@@ -911,6 +920,99 @@
       ],
       "Special Offer": [
         "Špeciálna ponuka"
+      ],
+      "Attach a file": [
+        "Priložiť súbor"
+      ],
+      "Cancel upload": [
+        "Zrušiť nahrávanie"
+      ],
+      "Close whiteboard": [
+        "Zatvoriť tabuľu"
+      ],
+      "Continue without it": [
+        "Pokračovať aj tak"
+      ],
+      "Continue without them": [
+        "Pokračovať bez nich"
+      ],
+      "Details": [
+        "Detaily"
+      ],
+      "Download ${ attachment.name }": [
+        "Stiahnuť súbor ${ attachment.name }"
+      ],
+      "Export image": [
+        "Exportovať obrázok"
+      ],
+      "Fit to window": [
+        "Prispôsobiť oknu"
+      ],
+      "Mark as favorite": [
+        "Označiť ako obľúbené"
+      ],
+      "Open": [
+        "Otvoriť"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Otvoriť súbor ${ attachment.name } v ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Otvoriť súbor ${ name }"
+      ],
+      "Open whiteboard": [
+        "Otvoriť tabuľu"
+      ],
+      "Play ${ name }": [
+        "Prehrať súbor ${ name }"
+      ],
+      "Remove attachment": [
+        "Odstrániť prílohu"
+      ],
+      "Remove from favorites": [
+        "Odobrať z obľúbených"
+      ],
+      "Restore": [
+        "Obnoviť"
+      ],
+      "Set as album cover": [
+        "Nastaviť ako obal albumu"
+      ],
+      "Share": [
+        "Zdieľať"
+      ],
+      "Share via link": [
+        "Zdieľať cez odkaz"
+      ],
+      "Sharing options": [
+        "Možnosti zdieľania"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Zobraziť ${ hiddenReplyCount } staršiu odpoveď",
+        "Zobraziť ${ hiddenReplyCount } staršie odpovede",
+        "Zobraziť ${ hiddenReplyCount } staršej odpovede",
+        "Zobraziť ${ hiddenReplyCount } starších odpovedí"
+      ],
+      "Show preview": [
+        "Zobraziť náhľad"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Prepnúť ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Pokúste sa znova uložiť. Uloženie zlyhalo z dôvodu: ${ saveError }"
+      ],
+      "View": [
+        "Zobraziť"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
+      ],
+      "Zoom in": [
+        "Priblížiť"
+      ],
+      "Zoom out": [
+        "Oddialiť"
       ]
     },
     "Alt": {
@@ -2826,6 +2928,45 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "Spätnú väzbu môžete odoslať len k schôdzam, ktorých ste sa zúčastnili."
+      ],
+      "Could not download the file": [
+        "Súbor sa nepodarilo stiahnuť"
+      ],
+      "Could not upload the file": [
+        "Súbor sa nepodarilo nahrať"
+      ],
+      "Failed to load the STL preview": [
+        "Načítanie STL náhľadu zlyhalo"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Súbory väčšie ako ${ maxSize } nie je možné priložiť"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Potlačenie šumu sa pri teste mikrofónu nepodarilo načítať, takže nahrávka sa prehrá bez neho."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Potlačenie šumu prestalo fungovať a bolo vypnuté. Znova ho zapnete v nastaveniach zvuku."
+      ],
+      "Personal meeting not created.": [
+        "Osobná schôdza nebola vytvorená."
+      ],
+      "Send or remove the attached file first": [
+        "Najprv odošlite alebo odstráňte priložený súbor"
+      ],
+      "The file is empty": [
+        "Súbor je prázdny"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Schôdzu sa nepodarilo ukončiť. Skontrolujte pripojenie a skúste to znova."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, organizátor musí schôdzu ukončiť a znova spustiť."
+      ],
+      "Wait for the attached file to be sent": [
+        "Počkajte na odoslanie priloženého súboru"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Tabuľu sa nepodarilo otvoriť. Skúste to znova."
       ]
     },
     "Error message": {
@@ -3022,6 +3163,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplikácie ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4119,6 +4263,156 @@
       ],
       "You joined": [
         "Pripojili ste sa"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obrázok v plnej veľkosti"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: náhľad v nízkom rozlíšení"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reakcie s emoji ${ LUMO_SHORT_APP_NAME } zatiaľ nemáte k dispozícii"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Často to spôsobuje VPN, rozšírenie prehliadača alebo pracovná či školská sieť."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Môže ho blokovať VPN, firewall alebo vaša sieť, prípadne môže byť naša služba preťažená."
+      ],
+      "All your changes will be lost.": [
+        "Všetky vaše zmeny budú stratené."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Naozaj chcete zahodiť všetky zmeny?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Skontrolujte Wi-Fi alebo mobilné dáta a skúste to znova."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Pripojte kameru alebo skontrolujte nastavenia systému."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Pripojte mikrofón alebo skontrolujte nastavenia systému."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Pripojenie sa prerušilo. Tabuľa je len na čítanie, kým sa znova nepripojíte."
+      ],
+      "Could not load the file": [
+        "Súbor sa nepodarilo načítať"
+      ],
+      "File no longer available": [
+        "Súbor už nie je k dispozícii"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Stiahnuť aplikáciu ${ protonMeet } pre počítač"
+      ],
+      "Get the desktop app": [
+        "Stiahnuť aplikáciu pre počítač"
+      ],
+      "Loading attachment": [
+        "Načítava sa príloha"
+      ],
+      "Loading preview": [
+        "Načítanie náhľadu"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "V pracovnej alebo školskej sieti požiadajte IT oddelenie, aby povolilo hovory ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Ostatní vás budú počuť. Kedykoľvek ho môžete vypnúť."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Ostatní vás budú vidieť. Kedykoľvek ju môžete vypnúť."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Požiadajte vlastníka, aby vás do dokumentu priamo pozval."
+      ],
+      "Please open the document to view it.": [
+        "Ak si chcete dokument pozrieť, otvorte ho, prosím."
+      ],
+      "Please use another browser or download the file.": [
+        "Použite iný prehliadač alebo si súbor stiahnite, prosím."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Počkajte prosím, kým sa vaše zmeny nesynchronizujú so serverom."
+      ],
+      "Preview failed to be loaded": [
+        "Náhľad sa nepodarilo načítať"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Náhľad tohto typu súboru nie je v súčasnosti v tomto prehliadači podporovaný."
+      ],
+      "Preview for this file type is not supported": [
+        "Ukážka tohto typu súboru nie je podporovaná"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Náhľady dokumentov zatiaľ nie sú podporované."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Verejné zdieľanie dokumentov zatiaľ nie je podporované."
+      ],
+      "Ready to send": [
+        "Pripravené na odoslanie"
+      ],
+      "Restore": [
+        "Obnoviť"
+      ],
+      "Sent a file": [
+        "Odoslaný súbor"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stiahnutí zahŕňa skutočné stiahnutia aj prípady, keď sú súbory zobrazené v náhľade."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Tabuľa je plná. Ak chcete pridať nové tvary, niektoré vymažte."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Váš internetový prehliadač nepodporuje zobrazenie PDF dokumentov. Súbor si preto stiahnite."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Tento súbor je príliš veľký na stiahnutie tu. Otvorte ho v ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Tento súbor je príliš veľký na zobrazenie náhľadu"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Obsah je príliš veľký na pridanie na tabuľu. Skúste naraz pridať menej."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Tento odkaz sa otvorí na novej karte. Pokračujte, iba ak tejto stránke dôverujete."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, požiadajte organizátora o ukončenie a opätovné spustenie schôdze."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Skúste inú sieť, napríklad hotspot z telefónu"
+      ],
+      "Try these:": [
+        "Vyskúšajte toto:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Vypnite VPN alebo proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Vypnite rozšírenia prehliadača, napríklad blokovače reklám"
+      ],
+      "Unsaved changes": [
+        "Neuložené zmeny"
+      ],
+      "Unsupported file": [
+        "Nepodporovaný súbor"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Ak je problém na našej strane, počkajte niekoľko minút"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Schôdzu pre všetkých môžete ukončiť, keď sa znova pripojíte."
       ]
     },
     "Label": {
@@ -4457,6 +4751,18 @@
       ],
       "Video: ${ cameraLabel }": [
         "Video: ${ cameraLabel }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Sťahuje sa súbor ${ attachment.name }"
+      ],
+      "Let our AI help with this request": [
+        "Nechajte si s touto žiadosťou pomôcť od našej AI"
+      ],
+      "Uploading ${ file.name }": [
+        "Nahráva sa súbor ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Tabuľa"
       ]
     },
     "Link": {
@@ -4726,6 +5032,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Nemôžete poslať spätnú väzbu k schôdzke, na ktorej ste neboli."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Miestnosť bola vytvorená, ale odkaz sa nepodarilo skopírovať. Skopírujte ho z Mojich miestností."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4774,6 +5086,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Na vykonanie tejto operácie potrebujete prístup ku kľúču organizácie."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Nesúkromní používatelia môžu byť povýšení na správcu, ak majú inštalačné kľúče"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Na udelenie oprávnení správcu musí byť aktivovaný organizačný kľúč"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Súkromní používatelia môžu byť po prvom prihlásení povýšení na správcu"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Pred vytvorením nového kľúča organizácie musíte odstrániť všetky skupiny."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Pred vygenerovaním nového kľúča organizácie musíte všetkých používateľov nastaviť ako súkromných"
       ]
     },
     "Placeholder": {
@@ -5320,6 +5647,51 @@
       ],
       "Verify it’s you": [
         "Overiť, že ste to vy"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Naozaj chcete zatvoriť náhľad?"
+      ],
+      "Audio and video are blocked": [
+        "Zvuk a video sú blokované"
+      ],
+      "Can’t connect to the call": [
+        "Nedá sa pripojiť k hovoru"
+      ],
+      "Keyboard shortcuts": [
+        "Klávesové skratky"
+      ],
+      "No camera detected": [
+        "Nebola zistená žiadna kamera"
+      ],
+      "No microphone detected": [
+        "Nebol zistený žiadny mikrofón"
+      ],
+      "Open external link": [
+        "Otvoriť externý odkaz"
+      ],
+      "Preview": [
+        "Náhľad"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Pre zobrazenie ukážky tejto tabuľky si ju stiahnite."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Ak chcete zobraziť náhľad tejto tabuľky, otvorte ju v aplikácii ${ SHEETS_APP_NAME } alebo si ju stiahnite."
+      ],
+      "Update required": [
+        "Vyžaduje sa aktualizácia"
+      ],
+      "Use your camera?": [
+        "Použiť kameru?"
+      ],
+      "Use your microphone?": [
+        "Použiť mikrofón?"
+      ],
+      "Your changes are not synced yet": [
+        "Vaše zmeny zatiaľ nie sú synchronizované"
+      ],
+      "You’re offline": [
+        "Ste offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5402,6 +5774,69 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Bohužiaľ nie sme momentálne dostupní. Ak chcete popísať svoj problém, vyplňte nižšie uvedený formulár. Budeme sa ním zaoberať a kontaktovať vás, až budeme opäť online."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Pokračovať bez nej"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Pokračovať bez neho"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otvoriť v ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } alebo ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Select all": [
+        "Vybrať všetko"
+      ],
+      "Text": [
+        "Text"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otvoriť v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otvoriť v ${ appName } (Beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Správcovia nemajú prístup k dátam súkromných používateľov a nemôžu resetovať ich heslo."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Tento používateľ získa práva správcu pri najbližšom prihlásení."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Navýšte úroveň na podporovaný plán, aby ste mohli využívať pozície správcov."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Svoje vlastné role nemôžete zmeniť. Požiadajte iného správcu, aby ich zmenil."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Akonáhle používateľ prijme pozvánku, budete môcť priradiť pozície."
       ]
     }
   }

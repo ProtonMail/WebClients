@@ -659,6 +659,60 @@
       ],
       "Special Offer": [
         "特別優惠"
+      ],
+      "Clear whiteboard": [
+        "清空白板"
+      ],
+      "Details": [
+        "詳細資訊"
+      ],
+      "Fit to window": [
+        "貼齊視窗邊沿"
+      ],
+      "Mark as favorite": [
+        "標記為最愛"
+      ],
+      "Open": [
+        "開啟"
+      ],
+      "Remove from favorites": [
+        "從我的最愛移除"
+      ],
+      "Restore": [
+        "還原"
+      ],
+      "Set as album cover": [
+        "設定相簿封面"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "透過連結分享"
+      ],
+      "Sharing options": [
+        "分享可用選項"
+      ],
+      "Show preview": [
+        "顯示預覽"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "嘗試再次儲存。儲存失敗原因：${ saveError }"
+      ],
+      "View": [
+        "檢視"
+      ],
+      "View whiteboard": [
+        "顯示白板"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "縮小"
       ]
     },
     "Alt": {
@@ -2044,6 +2098,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "您裝置的時鐘似乎不同步。請檢查您的系統時間，然後再試一次。"
+      ],
+      "Failed to load the STL preview": [
+        "無法載入 STL 預覽"
       ]
     },
     "Error message": {
@@ -2896,6 +2953,69 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "您即將在新索引標籤中開啟連結。請確保您信任該網站後再繼續。"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整大小圖片"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：低解析度預覽"
+      ],
+      "All your changes will be lost.": [
+        "一切您所作的變更將會消失。"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "您確定要捨棄所作的變更嗎？"
+      ],
+      "Loading preview": [
+        "正在載入預覽"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "請詢問擁有者直接邀請至文件。"
+      ],
+      "Please open the document to view it.": [
+        "請開啟文件以瀏覽。"
+      ],
+      "Please use another browser or download the file.": [
+        "請使用其他瀏覽器或下載檔案。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "請等待您的變更與伺服器同步。"
+      ],
+      "Preview failed to be loaded": [
+        "連結載入失敗"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "目前不支援在這個瀏覽器中預覽這個類型的檔案。"
+      ],
+      "Preview for this file type is not supported": [
+        "不支援預覽此檔案類型"
+      ],
+      "Preview of documents is not yet supported.": [
+        "預覽分享尚未支援。"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "公開分享尚未支援。"
+      ],
+      "Restore": [
+        "還原"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下載數量包含實際下載與預覽檔案時的實體。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "因為加密與簽章的開銷，加密後的資料會較大，保證了您資料的安全。"
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "此瀏覽器不支援預覽 PDF 文件。請下載該檔案。"
+      ],
+      "This file is too large to preview": [
+        "此檔案太大無法預覽"
+      ],
+      "Unsaved changes": [
+        "未儲存的變更"
+      ],
+      "Unsupported file": [
+        "不支援的檔案"
       ]
     },
     "Label": {
@@ -3147,6 +3267,9 @@
       ],
       "Start time": [
         "開始時間"
+      ],
+      "Fill": [
+        "填入"
       ]
     },
     "Link": {
@@ -3278,6 +3401,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "您要先存取至組織金鑰以完成此操作"
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "如取有設定金鑰, 非私人用戶便可以提升至管理員"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "需啟用組織金鑰才能授予管理員權限"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "私有使用者首次登入後即可提升至管理員"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "在產生新的組織金鑰前，您必須刪除所有群組"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "在產生新的組織金鑰前，用戶必須將所有使用者私有化"
       ]
     },
     "Placeholder": {
@@ -3705,6 +3843,27 @@
       ],
       "Special offer": [
         "特別優惠"
+      ],
+      "Are you sure you want to close the preview?": [
+        "您確定要關閉預覽嗎？"
+      ],
+      "Keyboard shortcuts": [
+        "鍵盤快速鍵"
+      ],
+      "Preview": [
+        "預覽"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "若要預覽此試算表，請下載它。"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "若要預覽此試算表， 於 ${ SHEETS_APP_NAME } 開啟並下載它。"
+      ],
+      "Your changes are not synced yet": [
+        "您的變更尚未同步"
+      ],
+      "You’re offline": [
+        "您已離線"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3769,6 +3928,78 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "不幸的是，我們目前不在線上。請填寫下面的表單來描述您的問題，我們將會進行調查並在我們重新上線後與您聯絡。"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "於 ${ SHEETS_APP_NAME } 開啟"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "ctrl"
+      ],
+      "Delete": [
+        "刪除"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "箭頭"
+      ],
+      "Delete": [
+        "刪除"
+      ],
+      "Line": [
+        "線"
+      ],
+      "Rectangle": [
+        "長方形"
+      ],
+      "Redo": [
+        "重做"
+      ],
+      "Select all": [
+        "選取全部"
+      ],
+      "Selection": [
+        "選擇"
+      ],
+      "Undo": [
+        "復原"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "縮小"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "於 ${ appName } 開啟"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "於 ${ appName } (測驗)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "管理員無法存取私有使用者的資料，也無法重設其密碼。"
+      ]
+    },
+    "user_modal": {
+      "Upgrade to a supported plan to use admin roles.": [
+        "升級到支援使用管理員角色的方案。"
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "一旦使用者接受邀請，您便能分配角色。"
       ]
     }
   }

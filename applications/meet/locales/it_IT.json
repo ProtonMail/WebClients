@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "sta parlando"
+      ],
+      "Participants": [
+        "Partecipanti"
       ]
     },
     "Accessibility announcement": {
@@ -205,6 +208,12 @@
       ],
       "Reconnected": [
         "Riconnesso"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } allegato"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } pronto per l'invio"
       ]
     },
     "Action": {
@@ -901,6 +910,112 @@
       ],
       "Special Offer": [
         "Offerta speciale"
+      ],
+      "Attach a file": [
+        "Allega un file"
+      ],
+      "Cancel upload": [
+        "Annulla caricamento"
+      ],
+      "Clear whiteboard": [
+        "Pulisci la lavagna"
+      ],
+      "Close whiteboard": [
+        "Chiudi lavagna"
+      ],
+      "Continue without it": [
+        "Continua senza fotocamera o microfono"
+      ],
+      "Continue without them": [
+        "Continua senza"
+      ],
+      "Details": [
+        "Dettagli"
+      ],
+      "Download ${ attachment.name }": [
+        "Scarica ${ attachment.name }"
+      ],
+      "Export image": [
+        "Esporta immagine"
+      ],
+      "Fit to window": [
+        "Adatta alla finestra"
+      ],
+      "Mark as favorite": [
+        "Segna come preferito"
+      ],
+      "Open": [
+        "Apri"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Apri ${ attachment.name } in ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Apri ${ name }"
+      ],
+      "Open whiteboard": [
+        "Apri lavagna"
+      ],
+      "Play ${ name }": [
+        "Riproduci ${ name }"
+      ],
+      "Remove attachment": [
+        "Rimuovi allegato"
+      ],
+      "Remove from favorites": [
+        "Rimuovere dai preferiti"
+      ],
+      "Restore": [
+        "Ripristina"
+      ],
+      "Set as album cover": [
+        "Imposta come copertina dell'album"
+      ],
+      "Share": [
+        "Condividi"
+      ],
+      "Share via link": [
+        "Condividi con link"
+      ],
+      "Sharing options": [
+        "Opzioni di condivisione"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Mostra ${ hiddenReplyCount } risposta precedenti",
+        "Mostra ${ hiddenReplyCount } risposte precedenti"
+      ],
+      "Show preview": [
+        "Mostra anteprima"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Attiva/disattiva ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Salvataggio non riuscito a causa di: ${ saveError }. Prova a salvare di nuovo. "
+      ],
+      "View": [
+        "Visualizza"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visualizza la presentazione di ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Visualizza la presentazione"
+      ],
+      "View whiteboard": [
+        "Visualizza la lavagna"
+      ],
+      "View your presentation": [
+        "Visualizza la tua presentazione"
+      ],
+      "Whiteboard": [
+        "Lavagna"
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
       ]
     },
     "Alt": {
@@ -2573,7 +2688,7 @@
         "Impostazione dello sfondo non riuscita. Scegline un altro."
       ],
       "Background limit reached. Remove one to add another.": [
-        "È stato raggiunto il limite di background. Rimuovine uno per aggiungerne un altro."
+        "È stato raggiunto il limite di sfondi. Rimuovine uno per aggiungerne un altro."
       ],
       "Background not added. Check your connection and try again.": [
         "Sfondo non impostato. Verifica la connessione e riprova."
@@ -2621,13 +2736,13 @@
         "Connessione persa. I sottotitoli riprenderanno al ripristino della connessione."
       ],
       "Couldn’t admit participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t admit participants. Try again.": [
         "Impossibile ammettere partecipanti. Riprova."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t prepare the recording": [
         "Impossibile preparare la registrazione"
@@ -2666,7 +2781,7 @@
         "Feedback non inviato. Riprova."
       ],
       "Host not changed. Try again.": [
-        "Host non cambiato. Riprova."
+        "Organizzatore non cambiato. Riprova."
       ],
       "If you think this was a mistake, try joining again.": [
         "Se ritieni si sia trattato di un errore, prova a entrare di nuovo."
@@ -2789,19 +2904,19 @@
         "Impossibile utilizzare quest'emoji come reazione. Scegline un'altra."
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
-        "Questo file è troppo grande. Scegline uno di dimensioni inferiori ai ${ maxMegabytes } MB."
+        "Questo file è troppo grande. Scegline uno di dimensioni inferiori a ${ maxMegabytes } MB."
       ],
       "This image can’t be opened. Pick another one.": [
         "Impossibile aprire quest'immagine. Scegline un'altra."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Per condividere lo schermo, concedi l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
+        "Per condividere lo schermo, concedine l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
         "Per utilizzarli, abilitali nelle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Per utilizzare la fotocamera, concedi l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
+        "Per utilizzare la fotocamera, concedine l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Per utilizzare il microfono, concedine l'autorizzazione nelle impostazioni del browser, quindi ricollegati alla chiamata."
@@ -2814,6 +2929,45 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "È possibile inviare un feedback solo per le riunioni a cui hai partecipato."
+      ],
+      "Could not download the file": [
+        "Impossibile scaricare il file"
+      ],
+      "Could not upload the file": [
+        "Impossibile caricare il file"
+      ],
+      "Failed to load the STL preview": [
+        "Impossibile caricare l'anteprima STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Non è possibile allegare file di dimensioni superiori a ${ maxSize }"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Impossibile caricare la funzione di cancellazione del rumore per il test del microfono, pertanto la registrazione verrà riprodotta senza di essa."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "La cancellazione del rumore ha smesso di funzionare ed è stata disattivata. Riattivala nelle impostazioni audio."
+      ],
+      "Personal meeting not created.": [
+        "Riunione personale non creata."
+      ],
+      "Send or remove the attached file first": [
+        "Invia o rimuovi prima il file allegato"
+      ],
+      "The file is empty": [
+        "Questo file è vuoto"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Impossibile terminare la riunione. Verifica la tua connessione e riprova."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
+      ],
+      "Wait for the attached file to be sent": [
+        "In attesa dell'invio del file allegato"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Impossibile aprire la lavagna. Riprova."
       ]
     },
     "Error message": {
@@ -2998,6 +3152,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "App ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4055,7 +4212,7 @@
         "Riconnesso"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati"
+        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati."
       ],
       "Room deleted": [
         "Stanza eliminata"
@@ -4083,6 +4240,189 @@
       ],
       "You joined": [
         "Ti sei unito"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: immagine a grandezza naturale"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: anteprima a bassa risoluzione"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Le reazioni emoji di ${ LUMO_SHORT_APP_NAME } non sono ancora disponibili per te"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha avviato la lavagna"
+      ],
+      "A participant is presenting": [
+        "Un partecipante sta presentando"
+      ],
+      "A participant started the whiteboard": [
+        "Un partecipante ha avviato la lavagna"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Spesso ciò è causato da una VPN, un'estensione del browser o una rete aziendale o scolastica."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Potrebbe essere che una VPN, un firewall o la tua rete lo stiano bloccando, oppure il nostro servizio potrebbe essere occupato."
+      ],
+      "All your changes will be lost.": [
+        "Tutte le modifiche andranno perse."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Sei sicuro di voler annullare le tue modifiche?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Verifica la tua connessione Wi-Fi o dati mobili, quindi riprova."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Collega una fotocamera o controlla le impostazioni di sistema."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Collega un microfono o controlla le impostazioni di sistema."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Connessione persa. La lavagna rimarrà in modalità di sola lettura finché non si ristabilirà la connessione."
+      ],
+      "Could not load the file": [
+        "Impossibile caricare il file"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tutto ciò che è presente sulla lavagna verrà eliminato per tutti i partecipanti alla riunione."
+      ],
+      "File no longer available": [
+        "File non più disponibile"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Scarica l'app desktop ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Scarica l'app desktop"
+      ],
+      "Loading attachment": [
+        "Caricamento dell'allegato in corso"
+      ],
+      "Loading preview": [
+        "Caricamento dell'anteprima in corso"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Su una rete aziendale o scolastica, chiedi al dipartimento IT di consentire le chiamate ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Altri potranno sentirti. È possibile disattivarlo in qualsiasi momento."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Altri potranno vederti. È possibile disattivarlo in qualsiasi momento."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Chiedi al proprietario di invitarti direttamente al documento."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso alla tua fotocamera."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al microfono e alla fotocamera."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al tuo microfono."
+      ],
+      "Please open the document to view it.": [
+        "Apri il documento per visualizzarlo."
+      ],
+      "Please use another browser or download the file.": [
+        "Usa un altro browser o scarica il file."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Attendi che le tue modifiche siano sincronizzate con il server."
+      ],
+      "Preview failed to be loaded": [
+        "Caricamento dell'anteprima non riuscito"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "L'anteprima per questo tipo di file non è attualmente supportata su questo browser."
+      ],
+      "Preview for this file type is not supported": [
+        "L'anteprima per questo tipo di file non è supportata"
+      ],
+      "Preview of documents is not yet supported.": [
+        "L'anteprima dei documenti non è ancora supportata."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "La condivisione pubblica dei documenti non è ancora supportata."
+      ],
+      "Ready to send": [
+        "Pronto per l’invio"
+      ],
+      "Restore": [
+        "Ripristina"
+      ],
+      "Sent a file": [
+        "File inviato"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Il conteggio dei download include sia i download effettivi sia le volte in cui i file vengono mostrati in anteprima."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "I dati crittografati sono leggermente più grandi a causa della crittografia e delle firme, che garantiscono la sicurezza dei dati."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La riunione terminerà per tutti i partecipanti e la lavagna verrà eliminata."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "La lavagna è piena. Elimina alcune forme per aggiungerne di nuove."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Questo browser non supporta l'anteprima dei documenti PDF. Scarica il file."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Questo file è troppo grande per essere scaricato qui. Aprilo in ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Questo file è troppo grande per l'anteprima"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Questo è troppo lungo per essere scritto sulla lavagna. Prova ad aggiungere meno contenuti alla volta."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Questo link si aprirà in una nuova scheda. Prosegui solo se consideri il sito affidabile."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Per spostarti, trascina con lo strumento mano, oppure tieni premuto il tasto Spazio mentre trascini"
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Prova un'altra rete, come l'hotspot del tuo telefono."
+      ],
+      "Try these:": [
+        "Prova questi:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Disattiva qualsiasi VPN o proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Disattiva le estensioni del browser, come gli ad blocker"
+      ],
+      "Unsaved changes": [
+        "Modifiche non salvate"
+      ],
+      "Unsupported file": [
+        "File non supportato"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Attendi qualche minuto, nel caso il problema dovesse derivare da noi"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Una volta ristabilita la connessione, è possibile terminare la riunione per tutti i partecipanti."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sei l'ultima persona presente alla riunione. Quando uscirai, la lavagna verrà cancellata."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sei l'ultimo a usare la lavagna. Quando te ne andrai, verrà cancellata."
       ]
     },
     "Label": {
@@ -4419,6 +4759,24 @@
       ],
       "Video: ${ cameraLabel }": [
         "Video: ${ cameraLabel }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Scaricamento di ${ attachment.name } in corso"
+      ],
+      "Fill": [
+        "Riempi"
+      ],
+      "Let our AI help with this request": [
+        "Lascia che la nostra IA ti aiuti con questa richiesta"
+      ],
+      "Uploading ${ file.name }": [
+        "Caricamento di ${ file.name } in corso"
+      ],
+      "Whiteboard": [
+        "Lavagna"
+      ],
+      "Whiteboard menu": [
+        "Menu della lavagna"
       ]
     },
     "Link": {
@@ -4678,6 +5036,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Non puoi inviare un feedback per una riunione a cui non hai partecipato"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Impossibile copiare il link. Copialo da Le mie stanze."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Stanza creata, ma non è stato possibile copiare il link. Copialo da Le mie stanze."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4726,6 +5090,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Devi avere accesso alla chiave dell'organizzazione per eseguire questa operazione."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Gli utenti non privati possono essere promossi ad amministratore quando dispongono delle chiavi di configurazione"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "La chiave dell'organizzazione deve essere attivata per poter concedere i privilegi di amministratore"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Gli utenti privati possono essere promossi ad amministratore quando effettuano l'accesso per la prima volta"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "È necessario eliminare tutti i gruppi prima di generare una nuova chiave di organizzazione"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Devi rendere privati tutti gli utenti prima di poter generare una nuova chiave dell’organizzazione"
       ]
     },
     "Placeholder": {
@@ -5268,6 +5647,60 @@
       ],
       "Verify it’s you": [
         "Verifica che sia tu"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Sei sicuro di voler chiudere l'anteprima?"
+      ],
+      "Audio and video are blocked": [
+        "L'audio e il video sono bloccati"
+      ],
+      "Can’t connect to the call": [
+        "Impossibile connettersi alla chiamata"
+      ],
+      "Clear whiteboard?": [
+        "Pulire la lavagna?"
+      ],
+      "End meeting for everyone?": [
+        "Terminare la riunione per tutti?"
+      ],
+      "Keyboard shortcuts": [
+        "Scorciatoie tastiera"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Uscire ed eliminare la lavagna?"
+      ],
+      "No camera detected": [
+        "Nessuna fotocamera rilevata"
+      ],
+      "No microphone detected": [
+        "Nessun microfono rilevato"
+      ],
+      "Open external link": [
+        "Apri link esterno"
+      ],
+      "Preview": [
+        "Anteprima"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, scaricalo."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, aprilo in ${ SHEETS_APP_NAME } o scaricalo."
+      ],
+      "Update required": [
+        "Aggiornamento richiesto"
+      ],
+      "Use your camera?": [
+        "Utilizzare la fotocamera?"
+      ],
+      "Use your microphone?": [
+        "Utilizzare il microfono?"
+      ],
+      "Your changes are not synced yet": [
+        "Le tue modifiche non sono ancora sincronizzate"
+      ],
+      "You’re offline": [
+        "Sei offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5346,6 +5779,131 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Sfortunatamente, al momento non sei online. Per favore completa il modulo sotto per descrivere il problema, lo esamineremo e ti contatteremo quando quando saremo di nuovo online."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continua senza fotocamera"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continua senza microfono"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Apri in ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Freccia"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Diamond": [
+        "Diamante"
+      ],
+      "Draw": [
+        "Traccia"
+      ],
+      "Ellipse": [
+        "Ellisse"
+      ],
+      "Eraser": [
+        "Cancellino"
+      ],
+      "Frame tool": [
+        "Strumento riquadro"
+      ],
+      "Hand": [
+        "Mano"
+      ],
+      "Laser pointer": [
+        "Puntatore laser"
+      ],
+      "Line": [
+        "Linea"
+      ],
+      "Rectangle": [
+        "Rettangolo"
+      ],
+      "Redo": [
+        "Ripristina"
+      ],
+      "Select all": [
+        "Seleziona tutto"
+      ],
+      "Selection": [
+        "Selezione"
+      ],
+      "Text": [
+        "Testo"
+      ],
+      "Undo": [
+        "Annulla"
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Azioni"
+      ],
+      "Tools": [
+        "Strumenti"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Apri in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Apri in ${ appName } (Beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Gli amministratori non possono accedere ai dati degli utenti privati ​​e non possono reimpostare la loro password."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Questo utente otterrà i diritti di amministratore al prossimo accesso."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Passa a un piano supportato per utilizzare i ruoli amministratore"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Non puoi modificare i tuoi ruoli. Chiedi a un altro amministratore di modificarli."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Potrai assegnare i ruoli non appena l'utente avrà accettato l'invito."
       ]
     }
   }

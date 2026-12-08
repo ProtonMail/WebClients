@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "μιλάει"
+      ],
+      "Participants": [
+        "Συμμετέχοντες"
       ]
     },
     "Accessibility announcement": {
@@ -205,6 +208,12 @@
       ],
       "Reconnected": [
         "Επανασυνδέθηκε"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } επισυνημμένο"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } έτοιμο για αποστολή"
       ]
     },
     "Action": {
@@ -901,6 +910,112 @@
       ],
       "Special Offer": [
         "Ειδική Προσφορά"
+      ],
+      "Attach a file": [
+        "Επισύναψη αρχείου"
+      ],
+      "Cancel upload": [
+        "Ακύρωση μεταφόρτωσης"
+      ],
+      "Clear whiteboard": [
+        "Σβήσιμο πίνακα"
+      ],
+      "Close whiteboard": [
+        "Κλείσιμο λευκοπίνακα"
+      ],
+      "Continue without it": [
+        "Συνέχεια χωρίς αυτό"
+      ],
+      "Continue without them": [
+        "Συνέχιση χωρίς αυτά"
+      ],
+      "Details": [
+        "Λεπτομέρειες"
+      ],
+      "Download ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
+      ],
+      "Export image": [
+        "Εξαγωγή εικόνας"
+      ],
+      "Fit to window": [
+        "Προσαρμογή στο παράθυρο"
+      ],
+      "Mark as favorite": [
+        "Ορισμός ως αγαπημένο"
+      ],
+      "Open": [
+        "Άνοιγμα"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα του ${ attachment.name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Άνοιγμα ${ name }"
+      ],
+      "Open whiteboard": [
+        "Άνοιγμα λευκοπίνακα"
+      ],
+      "Play ${ name }": [
+        "Παίξε ${ name }"
+      ],
+      "Remove attachment": [
+        "Αφαίρεση συνημμένου"
+      ],
+      "Remove from favorites": [
+        "Κατάργηση από τα αγαπημένα"
+      ],
+      "Restore": [
+        "Επαναφορά"
+      ],
+      "Set as album cover": [
+        "Ορισμός ως εξώφυλλο άλμπουμ"
+      ],
+      "Share": [
+        "Κοινοποίηση"
+      ],
+      "Share via link": [
+        "Κοινοποίηση με σύνδεσμο"
+      ],
+      "Sharing options": [
+        "Επιλογές κοινοποίησης"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενης απάντησης",
+        "Εμφάνιση ${ hiddenReplyCount } προηγούμενων απαντήσεων"
+      ],
+      "Show preview": [
+        "Εμφάνιση προεπισκόπησης"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Εναλλαγή ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Παρακαλώ προσπαθήστε να αποθηκεύσετε ξανά. Η αποθήκευση απέτυχε λόγω: ${ saveError }"
+      ],
+      "View": [
+        "Προβολή"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Δείτε την παρουσίαση του ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Δείτε την παρουσίαση"
+      ],
+      "View whiteboard": [
+        "Προβολή πίνακα"
+      ],
+      "View your presentation": [
+        "Δείτε την παρουσίασή σας"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
       ]
     },
     "Alt": {
@@ -2814,6 +2929,45 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "Μπορείτε να στείλετε σχόλια μόνο για συσκέψεις στις οποίες συμμετείχατε."
+      ],
+      "Could not download the file": [
+        "Δεν ήταν δυνατή η λήψη του αρχείου"
+      ],
+      "Could not upload the file": [
+        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου"
+      ],
+      "Failed to load the STL preview": [
+        "Αποτυχία φόρτωσης της προεπισκόπησης STL"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Δεν είναι δυνατή η επισύναψη αρχείων μεγαλύτερων από ${ maxSize }"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Η ακύρωση θορύβου δεν μπόρεσε να φορτωθεί για τη δοκιμή του μικροφώνου, επομένως η αναπαραγωγή της ηχογράφησης γίνεται χωρίς αυτήν."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Η ακύρωση θορύβου σταμάτησε να λειτουργεί και απενεργοποιήθηκε. Ενεργοποιήστε την ξανά στις ρυθμίσεις ήχου."
+      ],
+      "Personal meeting not created.": [
+        "Η προσωπική συνάντηση δε δημιουργήθηκε."
+      ],
+      "Send or remove the attached file first": [
+        "Στείλτε ή αφαιρέστε πρώτα το συνημμένο αρχείο"
+      ],
+      "The file is empty": [
+        "Το αρχείο είναι κενό"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Δεν ήταν δυνατός ο τερματισμός της σύσκεψης. Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Εάν αυτό δε λειτουργήσει, ο διοργανωτής πρέπει να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
+      ],
+      "Wait for the attached file to be sent": [
+        "Περιμένετε να αποσταλεί το συνημμένο αρχείο"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Δεν ήταν δυνατό το άνοιγμα του λευκοπίνακα. Δοκιμάστε ξανά."
       ]
     },
     "Error message": {
@@ -2998,6 +3152,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } εφαρμογές"
       ]
     },
     "Info": {
@@ -4083,6 +4240,189 @@
       ],
       "You joined": [
         "Συμμετείχατε"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: εικόνα πλήρους μεγέθους"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: προεπισκόπηση χαμηλής ανάλυσης"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Οι αντιδράσεις με emoji στο ${ LUMO_SHORT_APP_NAME } δεν είναι ακόμα διαθέσιμες για εσάς"
+      ],
+      "${ participantName } started the whiteboard": [
+        "Ο ${ participantName } ξεκίνησε τον λευκοπίνακα"
+      ],
+      "A participant is presenting": [
+        "Ένας συμμετέχων παρουσιάζει"
+      ],
+      "A participant started the whiteboard": [
+        "Ένας συμμετέχων ξεκίνησε τον πίνακα"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Ένα VPN, μια επέκταση προγράμματος περιήγησης ή ένα δίκτυο εργασίας ή σχολείου προκαλεί συχνά αυτό το ζήτημα."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Ένα VPN, ένα τείχος προστασίας ή το δίκτυό σας ενδέχεται να το μπλοκάρουν, ή η υπηρεσία μας μπορεί να είναι απασχολημένη."
+      ],
+      "All your changes will be lost.": [
+        "Όλες οι αλλαγές σας θα χαθούν."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Θέλετε σίγουρα να απορρίψετε τις αλλαγές σας;"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Με βάση το ερώτημά σας, ένας βοηθός Τεχνητής Νοημοσύνης μπορεί να σας ζητήσει περισσότερες πληροφορίες ή να σας παράσχει μια λύση πριν σας μεταφέρει σε έναν ανθρώπινο σύμβουλο. ${ learnMoreLink }"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής τηλεφωνίας σας και, στη συνέχεια, δοκιμάστε ξανά."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Συνδέστε μία κάμερα ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Συνδέστε ένα μικρόφωνο ή ελέγξτε τις ρυθμίσεις του συστήματός σας."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Η σύνδεση χάθηκε. Ο λευκοπίνακας είναι σε κατάσταση μόνο για ανάγνωση μέχρι να επανασυνδεθείτε."
+      ],
+      "Could not load the file": [
+        "Δεν ήταν δυνατή η φόρτωση του αρχείου"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Ό,τι υπάρχει στον λευκοπίνακα θα διαγραφεί για όλους τους συμμετέχοντες στη σύσκεψη."
+      ],
+      "File no longer available": [
+        "Το αρχείο δεν είναι πλέον διαθέσιμο"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Λήψη της ${ protonMeet } εφαρμογής για υπολογιστές"
+      ],
+      "Get the desktop app": [
+        "Λήψη της εφαρμογής για υπολογιστές"
+      ],
+      "Loading attachment": [
+        "Φόρτωση συνημμένου"
+      ],
+      "Loading preview": [
+        "Φόρτωση προεπισκόπησης"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Σε δίκτυο εργασίας ή σχολείου, ζητήστε από το τμήμα IT να επιτρέψει τις κλήσεις μέσω του ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας ακούσουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Οι άλλοι θα μπορούν να σας δουν. Μπορείτε να το απενεργοποιήσετε ανά πάσα στιγμή."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Παρακαλούμε ζητήστε από τον ιδιοκτήτη να σας προσκαλέσει απευθείας στο έγγραφο."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στην κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνο και την κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνό σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please open the document to view it.": [
+        "Παρακαλούμε ανοίξτε το έγγραφο για να το δείτε."
+      ],
+      "Please use another browser or download the file.": [
+        "Χρησιμοποιήστε άλλο πρόγραμμα περιήγησης ή κατεβάστε το αρχείο."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Παρακαλούμε περιμένετε έως ότου οι αλλαγές σας συγχρονιστούν με τον διακομιστή."
+      ],
+      "Preview failed to be loaded": [
+        "Η φόρτωση της προεπισκόπησης απέτυχε"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται προς το παρόν σε αυτό το πρόγραμμα περιήγησης."
+      ],
+      "Preview for this file type is not supported": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Η προεπισκόπηση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Η δημόσια κοινή χρήση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
+      "Ready to send": [
+        "Έτοιμο για αποστολή"
+      ],
+      "Restore": [
+        "Επαναφορά"
+      ],
+      "Sent a file": [
+        "Εστάλη αρχείο"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Ο αριθμός λήψεων περιλαμβάνει τόσο τις πραγματικές λήψεις όσο και τις εμφανίσεις κατά την προεπισκόπηση αρχείων."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Τα κρυπτογραφημένα δεδομένα είναι ελαφρώς μεγαλύτερα σε μέγεθος λόγω της επιβάρυνσης της κρυπτογράφησης και των υπογραφών, που διασφαλίζουν την προστασία των δεδομένων σας."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Η σύσκεψη θα λήξει για όλους τους συμμετέχοντες και ο λευκοπίνακας θα διαγραφεί."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Ο λευκοπίνακας είναι γεμάτος. Διαγράψτε ορισμένα σχήματα για να προσθέσετε νέα."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Αυτός ο περιηγητής δεν υποστηρίζει προεπισκόπηση αρχείων PDF. Παρακαλούμε κατεβάστε το αρχείο."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για λήψη εδώ. Ανοίξτε το στο ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Αυτό είναι πολύ μεγάλο για να προστεθεί στον λευκοπίνακα. Δοκιμάστε να προσθέσετε λιγότερα ανά φορά."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Αυτός ο σύνδεσμος ανοίγει σε νέα καρτέλα. Συνεχίστε μόνο αν εμπιστεύεστε τον ιστότοπο."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Αν αυτό δε λειτουργήσει, ζητήστε από τον διοργανωτή να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Για να μετακινηθείτε, σύρετε με το εργαλείο χεριού ή κρατήστε πατημένο το πλήκτρο Space ενώ σύρετε."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Δοκίμασε ένα άλλο δίκτυο, όπως το hotspot του τηλεφώνου σου"
+      ],
+      "Try these:": [
+        "Try these:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Απενεργοποιήστε τυχόν VPN ή διακομιστή μεσολάβησης"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Απενεργοποιήστε τις επεκτάσεις του προγράμματος περιήγησης, όπως τα προγράμματα αποκλεισμού διαφημίσεων"
+      ],
+      "Unsaved changes": [
+        "Μη αποθηκευμένες αλλαγές"
+      ],
+      "Unsupported file": [
+        "Μη υποστηριζόμενο αρχείο"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Περιμένετε λίγα λεπτά, σε περίπτωση που το ζήτημα αφορά εμάς."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Μπορείτε να τερματίσετε τη σύσκεψη για όλους μόλις επανασυνδεθείτε."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Είστε ο τελευταίος στη σύσκεψη. Όταν αποχωρήσετε, ο πίνακας θα διαγραφεί."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Είστε ο τελευταίος που έχει τον λευκοπίνακα. Όταν φύγετε, αυτός θα διαγραφεί."
       ]
     },
     "Label": {
@@ -4419,6 +4759,24 @@
       ],
       "Video: ${ cameraLabel }": [
         "Βίντεο: ${ cameraLabel }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
+      ],
+      "Fill": [
+        "Συμπλήρωση"
+      ],
+      "Let our AI help with this request": [
+        "Αφήστε την τεχνητή νοημοσύνη μας να σας βοηθήσει με αυτό το αίτημα"
+      ],
+      "Uploading ${ file.name }": [
+        "Μεταφόρτωση ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Λευκοπίνακας"
+      ],
+      "Whiteboard menu": [
+        "Μενού πίνακα"
       ]
     },
     "Link": {
@@ -4678,6 +5036,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Δεν μπορείτε να στείλετε σχόλια για μια σύσκεψη στην οποία δεν έχετε συμμετάσχει"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Η αίθουσα δημιουργήθηκε, αλλά δεν ήταν δυνατή η αντιγραφή του συνδέσμου. Αντιγράψτε τον από την ενότητα Οι αίθουσές μου."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4726,6 +5090,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Χρειάζεστε πρόσβαση στο κλειδί οργανισμού για να εκτελέσετε αυτήν τη λειτουργία."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Οι μη ιδιωτικοί χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν έχουν κλειδιά εγκατάστασης"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Το κλειδί οργανισμού πρέπει να ενεργοποιηθεί για να εκχωρήσει δικαιώματα διαχειριστή"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Οι ιδιώτες χρήστες μπορούν να προβιβαστούν σε διαχειριστή όταν συνδεθούν για πρώτη φορά"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Πρέπει να διαγράψετε όλες τις ομάδες πριν τη δημιουργία νέου κλειδιού οργανισμού"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Πρέπει να ιδιωτικοποιήσετε όλους τους χρήστες πριν δημιουργήσετε ένα νέο κλειδί οργανισμού"
       ]
     },
     "Placeholder": {
@@ -5268,6 +5647,60 @@
       ],
       "Verify it’s you": [
         "Επαλήθευση ταυτότητας"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Είστε βέβαιοι ότι θέλετε να κλείσετε την προεπισκόπηση;"
+      ],
+      "Audio and video are blocked": [
+        "Ο ήχος και το βίντεο είναι αποκλεισμένα"
+      ],
+      "Can’t connect to the call": [
+        "Δεν είναι δυνατή η σύνδεση στην κλήση"
+      ],
+      "Clear whiteboard?": [
+        "Καθαρισμός λευκοπίνακα;"
+      ],
+      "End meeting for everyone?": [
+        "Τερματισμός σύσκεψης για όλους;"
+      ],
+      "Keyboard shortcuts": [
+        "Συντομεύσεις πληκτρολογίου"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Έξοδος και διαγραφή του πίνακα;"
+      ],
+      "No camera detected": [
+        "Δεν εντοπίστηκε κάμερα"
+      ],
+      "No microphone detected": [
+        "Δεν εντοπίστηκε μικρόφωνο"
+      ],
+      "Open external link": [
+        "Άνοιγμα εξωτερικού συνδέσμου"
+      ],
+      "Preview": [
+        "Προεπισκόπηση"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Για να δείτε αυτό το υπολογιστικό φύλλο, κατεβάστε το."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Για να κάνετε προεπισκόπηση αυτού του υπολογιστικού φύλλου, ανοίξτε το στο ${ SHEETS_APP_NAME } ή κάντε λήψη του."
+      ],
+      "Update required": [
+        "Απαιτείται ενημέρωση"
+      ],
+      "Use your camera?": [
+        "Να χρησιμοποιηθεί η κάμερά σας;"
+      ],
+      "Use your microphone?": [
+        "Χρήση του μικροφώνου σας;"
+      ],
+      "Your changes are not synced yet": [
+        "Οι αλλαγές σας δεν έχουν συγχρονιστεί ακόμα"
+      ],
+      "You’re offline": [
+        "Είστε εκτός σύνδεσης"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5346,6 +5779,131 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Δυστυχώς, δεν είμαστε συνδεδεμένοι αυτή τη στιγμή. Παρακαλούμε συμπληρώστε την παρακάτω φόρμα για να περιγράψετε το πρόβλημά σας και θα το εξετάσουμε και θα επικοινωνήσουμε μαζί σας όταν επιστρέψουμε στο διαδίκτυο."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Άνοιγμα με ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ή ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Βέλος"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Diamond": [
+        "Ρόμβος"
+      ],
+      "Draw": [
+        "Σχέδιο"
+      ],
+      "Ellipse": [
+        "Έλλειψη"
+      ],
+      "Eraser": [
+        "Γόμα"
+      ],
+      "Frame tool": [
+        "Εργαλείο πλαισίου"
+      ],
+      "Hand": [
+        "Χέρι"
+      ],
+      "Laser pointer": [
+        "Δείκτης λέιζερ"
+      ],
+      "Line": [
+        "Γραμμή"
+      ],
+      "Rectangle": [
+        "Ορθογώνιο"
+      ],
+      "Redo": [
+        "Επανάληψη"
+      ],
+      "Select all": [
+        "Επιλογή όλων"
+      ],
+      "Selection": [
+        "Επιλογή"
+      ],
+      "Text": [
+        "Κείμενο"
+      ],
+      "Undo": [
+        "Αναίρεση"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Ενέργειες"
+      ],
+      "Tools": [
+        "Εργαλεία"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Άνοιγμα σε ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Άνοιγμα σε ${ appName }) (Beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Οι διαχειριστές δεν μπορούν να έχουν πρόσβαση στα δεδομένα των ιδιωτών χρηστών και δεν μπορούν να επαναφέρουν τον κωδικό πρόσβασής τους."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Αυτός ο χρήστης αποκτά δικαιώματα διαχειριστή την επόμενη φορά που θα συνδεθεί."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Αναβαθμίστε σε ένα υποστηριζόμενο πρόγραμμα για να χρησιμοποιήσετε ρόλους διαχειριστή."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Δεν μπορείς να αλλάξεις τους δικούς σου ρόλους. Ζήτησε από έναν άλλον διαχειριστή να τους αλλάξει."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Θα μπορείτε να αναθέσετε ρόλους μόλις ο χρήστης αποδεχτεί την πρόσκληση."
       ]
     }
   }

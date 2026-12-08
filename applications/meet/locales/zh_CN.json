@@ -782,6 +782,54 @@
       ],
       "Special Offer": [
         "超值特惠"
+      ],
+      "Details": [
+        "详细信息"
+      ],
+      "Fit to window": [
+        "适应窗口大小"
+      ],
+      "Mark as favorite": [
+        "标记为收藏"
+      ],
+      "Open": [
+        "检查"
+      ],
+      "Remove from favorites": [
+        "从收藏夹中删除"
+      ],
+      "Restore": [
+        "恢复"
+      ],
+      "Set as album cover": [
+        "设置为专辑封面"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "通过链接分享"
+      ],
+      "Sharing options": [
+        "共享选项"
+      ],
+      "Show preview": [
+        "显示预览"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "切换 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "保存失败，请重试。失败原因：${ saveError }"
+      ],
+      "View": [
+        "查看"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "缩小"
       ]
     },
     "Alt": {
@@ -2400,6 +2448,9 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "您的麦克风正忙，请关闭正在使用它的其他应用或标签页，然后重试。"
+      ],
+      "Failed to load the STL preview": [
+        "加载 STL 预览失败"
       ]
     },
     "Error message": {
@@ -2572,6 +2623,9 @@
       ],
       "SMS": [
         "短信验证"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 应用"
       ]
     },
     "Info": {
@@ -3399,6 +3453,72 @@
       ],
       "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
         "折扣基于标准月度价格。结算周期结束时，您的订阅将按标准年度费率续订。"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整图像"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：小图预览"
+      ],
+      "All your changes will be lost.": [
+        "您的所有改动都将丢失。"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "确定要放弃修改吗？"
+      ],
+      "Loading preview": [
+        "正在载入预览"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "请让所有者直接邀请您加入文档。"
+      ],
+      "Please open the document to view it.": [
+        "请打开文档查看。"
+      ],
+      "Please use another browser or download the file.": [
+        "请使用其他浏览器或下载文件。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "请稍候，数据正在与服务器同步。"
+      ],
+      "Preview failed to be loaded": [
+        "预览加载失败"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "此浏览器当前不支持此文件类型的预览。"
+      ],
+      "Preview for this file type is not supported": [
+        "此文件类型暂不支持预览"
+      ],
+      "Preview of documents is not yet supported.": [
+        "暂不支持文档预览。"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "暂不支持公开分享。"
+      ],
+      "Restore": [
+        "还原"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下载次数是在线预览和实际下载的总次数。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "您目前使用的浏览器不支持查看 PDF 文件，请下载后打开。"
+      ],
+      "This file is too large to preview": [
+        "此文件太大，无法预览"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "为帮助保障账户安全，请先确认确实是您本人再继续。"
+      ],
+      "Unsaved changes": [
+        "更改未保存"
+      ],
+      "Unsupported file": [
+        "不支持文件"
       ]
     },
     "Label": {
@@ -3710,6 +3830,12 @@
       ],
       "Start time": [
         "开始时间"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 账户密码"
+      ],
+      "Let our AI help with this request": [
+        "让我们的 AI 协助处理此请求"
       ]
     },
     "Link": {
@@ -3844,6 +3970,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "您需要访问组织密钥才能执行此操作。"
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "非私人用户拥有设置密钥后可晋升为管理员"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "必须激活组织密钥才能赋予管理员权限"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "私人用户首次登录时可晋升为管理员"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "在生成新的组织密钥前，您必须删除所有群组"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "在生成新的组织密钥之前，您必须先将所有用户私有化"
       ]
     },
     "Placeholder": {
@@ -4321,6 +4462,30 @@
       ],
       "Verify it’s you": [
         "验证您的身份"
+      ],
+      "Are you sure you want to close the preview?": [
+        "确定要关闭预览吗？"
+      ],
+      "Captcha": [
+        "CAPTCHA"
+      ],
+      "Keyboard shortcuts": [
+        "键盘快捷键"
+      ],
+      "Preview": [
+        "预览"
+      ],
+      "Special offer": [
+        "特别优惠"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "要预览此电子表格，请先下载"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "要预览此电子表格，请在 ${ SHEETS_APP_NAME } 中打开或下载它。"
+      ],
+      "Your changes are not synced yet": [
+        "您的改动尚未同步"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4391,6 +4556,38 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "非常抱歉，我们目前不在线。请填写下面的表格来描述您的问题，我们会进行调查并在上线后联系您。"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "在 ${ SHEETS_APP_NAME } 中打开"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "在 ${ appName } 中打开"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "在 ${ appName } (Beta) 中打开"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "管理员无法访问私人用户的数据，也无法重置他们的密码。"
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "该用户下次登录时将获得管理员权限。"
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "升级至受支持的套餐以使用管理员角色。"
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "您无法更改自己的角色，请联系其他管理员进行更改。"
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "用户接受邀请后，您即可为其分配角色。"
       ]
     }
   }

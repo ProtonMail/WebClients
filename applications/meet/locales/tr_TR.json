@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "konuşuyor"
+      ],
+      "Participants": [
+        "Katılımcılar"
       ]
     },
     "Accessibility announcement": {
@@ -205,6 +208,12 @@
       ],
       "Reconnected": [
         "Yeniden bağlandı"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } eklendi"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } gönderilmeye hazır"
       ]
     },
     "Action": {
@@ -901,6 +910,112 @@
       ],
       "Special Offer": [
         "Özel teklif"
+      ],
+      "Attach a file": [
+        "Dosya ekle"
+      ],
+      "Cancel upload": [
+        "Yüklemeyi iptal et"
+      ],
+      "Clear whiteboard": [
+        "Yazı tahtasını temizle"
+      ],
+      "Close whiteboard": [
+        "Beyaz tahtayı kapat"
+      ],
+      "Continue without it": [
+        "Onsuz devam et"
+      ],
+      "Continue without them": [
+        "Onlar olmadan devam et"
+      ],
+      "Details": [
+        "Bilgiler"
+      ],
+      "Download ${ attachment.name }": [
+        "${ attachment.name } indir"
+      ],
+      "Export image": [
+        "Görseli dışa aktar"
+      ],
+      "Fit to window": [
+        "Pencereye sığdır"
+      ],
+      "Mark as favorite": [
+        "Beğenilen olarak işaretle"
+      ],
+      "Open": [
+        "Aç"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "${ attachment.name } dosyasını ${ DRIVE_APP_NAME } uygulamasında aç"
+      ],
+      "Open ${ name }": [
+        "${ name } aç"
+      ],
+      "Open whiteboard": [
+        "Beyaz tahtayı aç"
+      ],
+      "Play ${ name }": [
+        "${ name } oynat"
+      ],
+      "Remove attachment": [
+        "Ek dosyayı kaldır"
+      ],
+      "Remove from favorites": [
+        "Beğenilenlerden kaldır"
+      ],
+      "Restore": [
+        "Geri yükle"
+      ],
+      "Set as album cover": [
+        "Albüm kapağı olarak ayarla"
+      ],
+      "Share": [
+        "Paylaş"
+      ],
+      "Share via link": [
+        "Bağlantı ile paylaş"
+      ],
+      "Sharing options": [
+        "Paylaşım seçenekleri"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Önceki ${ hiddenReplyCount } yanıtı göster",
+        "Önceki ${ hiddenReplyCount } yanıtı göster"
+      ],
+      "Show preview": [
+        "Ön izlemeyi görüntüle"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "${ LUMO_SHORT_APP_NAME } uygulamasına geç"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Yeniden kaydetmeyi deneyin. Şu sorun nedeniyle kaydedilemedi: ${ saveError }"
+      ],
+      "View": [
+        "Görüntüle"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "${ presenterName } katılımcısının sunumunu görüntüle"
+      ],
+      "View the presentation": [
+        "Sunumu görüntüle"
+      ],
+      "View whiteboard": [
+        "Yazı tahtasını görüntüle"
+      ],
+      "View your presentation": [
+        "Sunumunuzu görüntüleyin"
+      ],
+      "Whiteboard": [
+        "Beyaz tahta"
+      ],
+      "Zoom in": [
+        "Yakınlaştır"
+      ],
+      "Zoom out": [
+        "Uzaklaştır"
       ]
     },
     "Alt": {
@@ -2814,6 +2929,45 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "Yalnızca katıldığınız toplantılar için geri bildirim gönderebilirsiniz."
+      ],
+      "Could not download the file": [
+        "Dosya indirilemedi"
+      ],
+      "Could not upload the file": [
+        "Dosya yüklenemedi"
+      ],
+      "Failed to load the STL preview": [
+        "STL ön izlemesi yüklenemedi"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "${ maxSize } değerinden daha büyük dosyalar eklenemez"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Mikrofon testi sırasında gürültü engelleme yüklenemedi. Kayıt bu özellik olmadan dinletiliyor."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Gürültü engelleme çalışmayı durdurdu ve devre dışı bırakıldı. Ses ayarlarından tekrar açın."
+      ],
+      "Personal meeting not created.": [
+        "Kişisel toplantı oluşturulmadı."
+      ],
+      "Send or remove the attached file first": [
+        "Önce ekli dosyayı gönderin veya silin"
+      ],
+      "The file is empty": [
+        "Dosya boş"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Toplantı sonlandırılamadı. İnternet bağlantınızı kontrol edin ve tekrar deneyin."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı düzenleyicisi toplantıyı sonlandırmalı ve yeniden başlatmalıdır."
+      ],
+      "Wait for the attached file to be sent": [
+        "Ekli dosyanın gönderilmesini bekleyin"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Beyaz tahta açılamadı. Lütfen tekrar deneyin."
       ]
     },
     "Error message": {
@@ -2998,6 +3152,9 @@
       ],
       "SMS": [
         "Kısa mesaj"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } uygulamaları"
       ]
     },
     "Info": {
@@ -4083,6 +4240,189 @@
       ],
       "You joined": [
         "Katıldınız"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: tam boyutlu görsel"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: düşük çözünürlüklü ön izleme"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME } emoji tepkileri henüz sizin için kullanıma açık değil"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } yazı tahtasını başlattı"
+      ],
+      "A participant is presenting": [
+        "Bir katılımcı sunum yapıyor"
+      ],
+      "A participant started the whiteboard": [
+        "Bir katılımcı yazı tahtasını kullanmaya başladı"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Bunun nedeni genellikle VPN, tarayıcı eklentisi ya da iş veya okul ağıdır."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "VPN, güvenlik duvarı veya ağınız bu erişimi engelliyor olabilir ya da hizmetimiz yoğun olabilir."
+      ],
+      "All your changes will be lost.": [
+        "Yaptığınız tüm değişiklikler kaybolacak."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Değişiklikleri silmek istediğinize emin misiniz?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Wi-Fi veya mobil veri bağlantınızı kontrol edin ardından tekrar deneyin."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Kamera bağlayın veya sistem ayarlarınızı kontrol edin."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Mikrofon bağlayın veya sistem ayarlarınızı kontrol edin."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Bağlantı kesildi. Yeniden bağlanana kadar beyaz tahta salt okunur durumda olacak."
+      ],
+      "Could not load the file": [
+        "Dosya yüklenemedi"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Toplantıya katılan herkes için yazı tahtasındaki her şey silinecek."
+      ],
+      "File no longer available": [
+        "Dosya artık mevcut değil"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "${ protonMeet } masaüstü uygulamasını edinin"
+      ],
+      "Get the desktop app": [
+        "Masaüstü uygulamasını indirin"
+      ],
+      "Loading attachment": [
+        "Ek dosya yükleniyor"
+      ],
+      "Loading preview": [
+        "Ön izleme yükleniyor"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "İş veya okul ağındaysanız BT departmanından ${ MEET_APP_NAME } aramalarına izin vermelerini isteyin"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Başkaları sizi duyabilir. İstediğiniz zaman kapatabilirsiniz."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Başkaları sizi görebilir. İstediğiniz zaman kapatabilirsiniz."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Belge sahibinden size davet göndermesini isteyin."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "En iyi deneyim için lütfen kameranıza erişimi etkinleştirin."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "En iyi deneyim için lütfen mikrofonunuza ve kameranıza erişimi etkinleştirin."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "En iyi deneyim için lütfen mikrofonunuza erişimi etkinleştirin."
+      ],
+      "Please open the document to view it.": [
+        "Görüntülemek için lütfen belgeyi açın."
+      ],
+      "Please use another browser or download the file.": [
+        "Lütfen başka bir tarayıcı kullanın ya da dosyayı indirin."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Lütfen değişiklikleriniz sunucu ile eşitlenene kadar bekleyin."
+      ],
+      "Preview failed to be loaded": [
+        "Ön izleme yüklenemedi"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Bu tarayıcıda bu dosya türünün ön izlemesi görüntülenemiyor."
+      ],
+      "Preview for this file type is not supported": [
+        "Bu dosya türünün ön izlemesi görüntülenemiyor"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Henüz belgeleri ön izleme özelliği yok."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Henüz belgeleri herkese açık olarak paylaşma özelliği yok."
+      ],
+      "Ready to send": [
+        "Gönderilmeye hazır"
+      ],
+      "Restore": [
+        "Geri yükle"
+      ],
+      "Sent a file": [
+        "Dosya gönder"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "İndirme sayısına hem güncel indirmeler hem de dosya ön izlemeleri katılır."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Şifrelenmiş veriler, verilerinizin güvenliğini sağlayan şifreleme ve imzaların ek yükü nedeniyle biraz daha büyüktür."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Toplantı tüm katılımcılar için sona erecek ve yazı tahtası silinecek."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Beyaz tahta doldu. Yeni şekiller eklemek için bazılarını silin."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Bu tarayıcı, PDF belgelerinin ön izlemesini desteklemiyor. Lütfen dosyayı indirin."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Bu dosya buradan indirilemeyecek kadar büyük. Lütfen dosyayı ${ DRIVE_APP_NAME } uygulamasında açın."
+      ],
+      "This file is too large to preview": [
+        "Bu dosya ön izleme için çok büyük"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Bu, beyaz tahtaya eklemek için çok büyük. Bir seferde daha az eklemeyi deneyin."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Bu bağlantı yeni sekmede açılır. Yalnızca siteye güveniyorsanız devam edin."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Bu toplantı için ${ MEET_APP_NAME } uygulamasının en son sürümü gerekli. Sayfayı yeniden yükleyin ve tekrar deneyin. İşe yaramazsa toplantı sahibinden toplantıyı sonlandırmasını ve yeniden başlatmasını isteyin."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Hareket etmek için el aracını kullanarak sürükleyin ya da sürüklerken Boşluk tuşuna basılı tutun"
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Telefonunuzun kablosuz bağlantı noktası gibi başka bir ağ deneyin"
+      ],
+      "Try these:": [
+        "Şunları dene:"
+      ],
+      "Turn off any VPN or proxy": [
+        "VPN veya proxy bağlantılarınızı kapatın"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Reklam engelleyiciler gibi tarayıcı eklentilerini devre dışı bırakın"
+      ],
+      "Unsaved changes": [
+        "Kaydedilmemiş değişiklikler"
+      ],
+      "Unsupported file": [
+        "Dosya desteklenmiyor"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Sorun bizden kaynaklanıyor olabilir, bu ihtimale karşı birkaç dakika bekleyin"
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Bağlantınız yeniden kurulduğunda toplantıyı herkes için sonlandırabilirsiniz."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Toplantıda kalan son kişisiniz. Ayrıldığında yazı tahtası silinecek."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Beyaz tahtayı kullanan son kişisiniz. Ayrıldığınızda silinecek."
       ]
     },
     "Label": {
@@ -4419,6 +4759,24 @@
       ],
       "Video: ${ cameraLabel }": [
         "Görüntü: ${ cameraLabel }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "${ attachment.name } indiriliyor"
+      ],
+      "Fill": [
+        "Doldur"
+      ],
+      "Let our AI help with this request": [
+        "Bu talepte yapay zekamızın size yardımcı olmasına izin verin"
+      ],
+      "Uploading ${ file.name }": [
+        "${ file.name } yükleniyor"
+      ],
+      "Whiteboard": [
+        "Beyaz tahta"
+      ],
+      "Whiteboard menu": [
+        "Yazı tahtası menüsü"
       ]
     },
     "Link": {
@@ -4678,6 +5036,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Katılmadığınız bir toplantı için geri bildirim gönderemezsiniz"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Bağlantı kopyalanamadı. Lütfen Odalarım bölümünden kopyalayın."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Oda oluşturuldu ancak bağlantı kopyalanamadı. Odalarım bölümünden kopyalayabilirsiniz."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4726,6 +5090,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Bu işlemi gerçekleştirmek için kuruluş anahtarına erişebilmeniz gerekir."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Korunmayan kullanıcılar, kurulum anahtarlarına sahip olduklarında yöneticiliğe yükseltilebilir"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Yönetici yetkileri vermek için kuruluş anahtarı kullanıma alınmalıdır"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Korunan kullanıcılar ilk kez oturum açtıklarında yöneticiliğe yükseltilebilir"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Yeni bir kuruluş anahtarı oluşturmadan önce tüm grupları silmeniz gerekir"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Yeni bir kuruluş anahtarı oluşturmadan önce tüm kullanıcıları korunan olarak güncellemeniz gerekir"
       ]
     },
     "Placeholder": {
@@ -5268,6 +5647,60 @@
       ],
       "Verify it’s you": [
         "Siz olduğunuzu doğrulayın"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Ön izlemeyi kapatmak istediğinize emin misiniz?"
+      ],
+      "Audio and video are blocked": [
+        "Ses ve video engellendi"
+      ],
+      "Can’t connect to the call": [
+        "Aramaya bağlanılamadı"
+      ],
+      "Clear whiteboard?": [
+        "Yazı tahtası temizlensin mi?"
+      ],
+      "End meeting for everyone?": [
+        "Toplantı herkes için sona erdirilsin mi?"
+      ],
+      "Keyboard shortcuts": [
+        "Klavye kısayolları"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Yazı tahtasını silip ayrılmak ister misiniz?"
+      ],
+      "No camera detected": [
+        "Kamera algılanmadı"
+      ],
+      "No microphone detected": [
+        "Mikrofon algılanmadı"
+      ],
+      "Open external link": [
+        "Harici bağlantıyı aç"
+      ],
+      "Preview": [
+        "Ön izleme"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Bu elektronik tabloyu ön izlemek için indirin."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Bu elektronik tabloyu ön izlemek için ${ SHEETS_APP_NAME } uygulaması ile açın ya da indirin."
+      ],
+      "Update required": [
+        "Güncelleme gerekli"
+      ],
+      "Use your camera?": [
+        "Kameranızı kullanmak ister misiniz?"
+      ],
+      "Use your microphone?": [
+        "Mikrofonunuzu kullanmak ister misiniz?"
+      ],
+      "Your changes are not synced yet": [
+        "Değişiklikleriniz henüz eşitlenmedi"
+      ],
+      "You’re offline": [
+        "Çevrimdışınız"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5346,6 +5779,131 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Ne yazık ki, şu anca çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Onsuz devam et"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Onsuz devam et"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "${ SHEETS_APP_NAME } uygulamasında aç"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Sil"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ya da ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Ok"
+      ],
+      "Delete": [
+        "Sil"
+      ],
+      "Diamond": [
+        "Elmas"
+      ],
+      "Draw": [
+        "Çiz"
+      ],
+      "Ellipse": [
+        "Elips"
+      ],
+      "Eraser": [
+        "Silgi"
+      ],
+      "Frame tool": [
+        "Çerçeve aracı"
+      ],
+      "Hand": [
+        "El"
+      ],
+      "Laser pointer": [
+        "Lazer işaretçisi"
+      ],
+      "Line": [
+        "Satır"
+      ],
+      "Rectangle": [
+        "Dikdörtgen"
+      ],
+      "Redo": [
+        "Yinele"
+      ],
+      "Select all": [
+        "Tümünü seç"
+      ],
+      "Selection": [
+        "Seçim"
+      ],
+      "Text": [
+        "Metin"
+      ],
+      "Undo": [
+        "Geri al"
+      ],
+      "Zoom in": [
+        "Yakınlaştır"
+      ],
+      "Zoom out": [
+        "Uzaklaştır"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Eylemler"
+      ],
+      "Tools": [
+        "Araçlar"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "${ appName } ile aç"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "${ appName } (Beta) ile aç"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Yöneticiler gizli kullanıcıların verilerine erişemez ve parolalarını sıfırlayamaz."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Bu kullanıcı bir sonraki oturum açmasında yönetici yetkilerini alacak."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Yönetici rollerini kullanabilmek için bu rolleri destekleyen bir tarifeye yükseltin."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Kendi rollerinizi değiştiremezsiniz. Başka bir yöneticiden bunları değiştirmesini isteyin."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Kullanıcı daveti kabul ettikten sonra rol atayabileceksiniz."
       ]
     }
   }

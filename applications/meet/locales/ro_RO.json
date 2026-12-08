@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "vorbește"
+      ],
+      "Participants": [
+        "Participanți"
       ]
     },
     "Accessibility announcement": {
@@ -206,6 +209,12 @@
       ],
       "Reconnected": [
         "Reconectat"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } s-a atașat"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } este gata de trimis"
       ]
     },
     "Action": {
@@ -906,6 +915,113 @@
       ],
       "Special Offer": [
         "Ofertă specială"
+      ],
+      "Attach a file": [
+        "Atașare fișier"
+      ],
+      "Cancel upload": [
+        "Anulare încărcare"
+      ],
+      "Clear whiteboard": [
+        "Golire tablă"
+      ],
+      "Close whiteboard": [
+        "Închidere panou de desenare"
+      ],
+      "Continue without it": [
+        "Continuă fără"
+      ],
+      "Continue without them": [
+        "Continuare fără ele"
+      ],
+      "Details": [
+        "Detalii"
+      ],
+      "Download ${ attachment.name }": [
+        "Descărcare ${ attachment.name }"
+      ],
+      "Export image": [
+        "Exportare imagine"
+      ],
+      "Fit to window": [
+        "Potrivire la fereastră"
+      ],
+      "Mark as favorite": [
+        "Marcare ca favorită"
+      ],
+      "Open": [
+        "Deschidere"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Deschidere ${ attachment.name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Deschidere ${ name }"
+      ],
+      "Open whiteboard": [
+        "Deschidere panou de desenare"
+      ],
+      "Play ${ name }": [
+        "Redare ${ name }"
+      ],
+      "Remove attachment": [
+        "Eliminare atașament"
+      ],
+      "Remove from favorites": [
+        "Eliminare din favorite"
+      ],
+      "Restore": [
+        "Restaurare"
+      ],
+      "Set as album cover": [
+        "Setare ca o copertă de album"
+      ],
+      "Share": [
+        "Partajare"
+      ],
+      "Share via link": [
+        "Partajare prin legătură web"
+      ],
+      "Sharing options": [
+        "Opțiuni de partajare"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
+        "Afișare răspunsuri anterioare: ${ hiddenReplyCount }"
+      ],
+      "Show preview": [
+        "Afișare previzualizare"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Comutare ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Reîncercați salvarea. Aceasta a eșuat deoarece: ${ saveError }"
+      ],
+      "View": [
+        "Afișare"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Vizionare prezentarea lui ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Vizionare prezentare"
+      ],
+      "View whiteboard": [
+        "Afișare panou de desenare"
+      ],
+      "View your presentation": [
+        "Vizionați-vă prezentarea"
+      ],
+      "Whiteboard": [
+        "Panou de desenare"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
       ]
     },
     "Alt": {
@@ -2820,6 +2936,45 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "Puteți trimite feedback doar pentru conferințele la care ați participat."
+      ],
+      "Could not download the file": [
+        "Fișierul nu s-a putut descărca."
+      ],
+      "Could not upload the file": [
+        "Fișierul nu s-a putut încărca."
+      ],
+      "Failed to load the STL preview": [
+        "Nu s-a putut încărca examinarea STL."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Fișierele mai mari de ${ maxSize } nu pot fi atașate"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Anularea zgomotului nu a putut fi încărcată pentru testul microfonului, așa că înregistrarea este redată fără aceasta."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Anularea zgomotului a încetat să funcționeze și a fost dezactivată. Reactivați-o din setările audio."
+      ],
+      "Personal meeting not created.": [
+        "Conferința personală nu s-a creat."
+      ],
+      "Send or remove the attached file first": [
+        "Trimiteți sau eliminați mai întâi fișierul atașat"
+      ],
+      "The file is empty": [
+        "Fișierul este gol"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Conferința nu a putut fi încheiată. Verificați conexiunea și reîncercați."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, gazda trebuie să încheie conferința și să o repornească."
+      ],
+      "Wait for the attached file to be sent": [
+        "Așteptați trimiterea fișierului atașat."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Panoul de desenare nu s-a putut deschide. Reîncercați."
       ]
     },
     "Error message": {
@@ -3010,6 +3165,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "Aplicații ${ BRAND_NAME }"
       ]
     },
     "Info": {
@@ -4101,6 +4259,189 @@
       ],
       "You joined": [
         "V-ați alăturat."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagine completă"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: pictogramă cu rezoluție mică"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reacțiile cu emoticoane în ${ LUMO_SHORT_APP_NAME } nu vă sunt încă disponibile."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } a pornit panoul de desenare"
+      ],
+      "A participant is presenting": [
+        "Un participant prezintă"
+      ],
+      "A participant started the whiteboard": [
+        "Un participant a pornit panoul de desenare"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "Un VPN, o extensie pentru navigator web sau o rețea de la serviciu sau de la școală cauzează adesea acest lucru."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Un VPN, un paravan de foc sau rețeaua ar putea bloca acest lucru sau serviciul nostru ar putea fi ocupat."
+      ],
+      "All your changes will be lost.": [
+        "Toate modificările vor fi pierdute."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Renunțați la modificări?"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Pe baza solicitării dvs., un asistent bazat pe inteligență artificială vă poate cere mai multe informații sau vă poate oferi o soluție înainte de a vă transfera la un consilier uman. ${ learnMoreLink }"
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Verificați datele mobile sau Wi-Fi, apoi reîncercați."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Conectați o cameră sau verificați setările sistemului."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Conectați un microfon sau verificați setările sistemului."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexiune pierdută. Panoul de desenare este în mod citire până la reconectare."
+      ],
+      "Could not load the file": [
+        "Fișierul nu s-a putut încărca."
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tot ce se află pe panoul de desenare va fi șters pentru toți participanții la ședință."
+      ],
+      "File no longer available": [
+        "Fișierul nu mai este disponibil"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Luați aplicația ${ protonMeet } pentru desktop"
+      ],
+      "Get the desktop app": [
+        "Luați aplicația desktop"
+      ],
+      "Loading attachment": [
+        "Se încarcă atașamentul"
+      ],
+      "Loading preview": [
+        "Se încarcă previzualizarea"
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Într-o rețea de serviciu sau școlară, solicitați echipei IT să permită apelurile de la ${ MEET_APP_NAME }."
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Alții vă vor auzi. Puteți să opriți asta oricând."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Alții vă vor vedea. Puteți dezactiva asta oricând."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Solicitați proprietarului să vă invite direct la document."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Trebui să permiteți accesul la cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Trebui să permiteți accesul la microfon și cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Trebui să permiteți accesul la microfon pentru o experiență optimă."
+      ],
+      "Please open the document to view it.": [
+        "Deschideți documentul pentru a-l vedea."
+      ],
+      "Please use another browser or download the file.": [
+        "Folosiți alt tip de navigator web sau descărcați fișierul."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Așteptați până când modificările se sincronizează cu serverul."
+      ],
+      "Preview failed to be loaded": [
+        "Examinarea nu a putut fi încărcată."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Examinarea pentru acest tip de fișier nu este suportată de acest navigator web."
+      ],
+      "Preview for this file type is not supported": [
+        "Examinarea acestui tip de fișier nu este suportată."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Examinarea documentelor nu este încă implementată."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Partajarea publică a documentelor nu este încă implementată."
+      ],
+      "Ready to send": [
+        "Gata de trimis"
+      ],
+      "Restore": [
+        "Restaurare"
+      ],
+      "Sent a file": [
+        "S-a trimis un fișier"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Numărul de descărcări include atât descărcările reale, cât și cazuri când fișierele sunt examinate."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Datele criptate ocupă puțin mai mult spațiu datorită criptării și a semnăturilor, ceea ce asigură securitatea acestora."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Întâlnirea se va încheia pentru toți participanții, iar panoul de desenare va fi șters."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Panoul de desenare este plin. Ștergeți unele forme pentru a adăuga altele."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Acest navigator nu acceptă previzualizarea documentelor PDF. Descărcați fișierul."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Acest fișier este prea mare pentru a fi descărcat aici. Deschideți-l în ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Acest fișier este prea mare pentru a fi examinat."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Acesta este prea mare pentru a fi adăugat pe panoul de desenare. Încercați să adăugați mai puțin deodată."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Această legătură web se deschide într-o filă nouă. Continuați doar dacă aveți încredere în site."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, solicitați gazdei să încheie conferința și să o repornească."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Pentru a vă deplasa, trageți folosind instrumentul mână sau țineți apăsată tasta Space în timp ce trageți."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Încercați o altă rețea, cum ar fi hotspot-ul telefonului"
+      ],
+      "Try these:": [
+        "Încercați asta:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Dezactivați orice VPN sau proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Dezactivare extensii pentru navigatoare web, cum ar fi blocarea reclamelor."
+      ],
+      "Unsaved changes": [
+        "Modificări nesalvate"
+      ],
+      "Unsupported file": [
+        "Fişier nesuportat"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Așteptați câteva minute în caz că problema e de la noi."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Puteți încheia conferința pentru toată lumea după ce v-ați reconectat."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sunteți ultimul participant care a rămas cu panoul de desenare. Când veți pleca, acesta va fi șters."
       ]
     },
     "Label": {
@@ -4438,6 +4779,24 @@
       ],
       "Video: ${ cameraLabel }": [
         "Video: ${ cameraLabel }"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Se descarcă ${ attachment.name }"
+      ],
+      "Fill": [
+        "Umplere"
+      ],
+      "Let our AI help with this request": [
+        "Lăsați IA să vă ajute cu această solicitare"
+      ],
+      "Uploading ${ file.name }": [
+        "Se încarcă ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Panou de desenare"
+      ],
+      "Whiteboard menu": [
+        "Meniu panou de desenare"
       ]
     },
     "Link": {
@@ -4702,6 +5061,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Nu puteți trimite un feedback pentru o conferință la care nu ați participat."
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Sala s-a creat, dar legătura web nu a putut fi copiată. Copiați-o din „Sălile mele”."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4750,6 +5115,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Aveți nevoie de accesul la cheia organizației pentru a efectua această operație."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Utilizatorii neprivați pot fi promovați la funcția de administrator atunci când au chei de configurare."
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Cheia organizației trebuie activată pentru a acorda drepturi administrative."
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Utilizatorii privați pot fi promovați la funcția de administrator atunci când s-au conectat pentru prima dată."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Trebuie să ștergeți toate grupurile înainte de a genera o cheie nouă pentru organizație."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Trebuie să faceți privați toți utilizatorii înainte de a genera o cheie nouă pentru organizație."
       ]
     },
     "Placeholder": {
@@ -5294,6 +5674,60 @@
       ],
       "Verify it’s you": [
         "Verificați-vă autenticitatea"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Închideți examinarea?"
+      ],
+      "Audio and video are blocked": [
+        "Audio și video sunt blocate"
+      ],
+      "Can’t connect to the call": [
+        "Apelul nu s-a putut conecta"
+      ],
+      "Clear whiteboard?": [
+        "Goliți tabla?"
+      ],
+      "End meeting for everyone?": [
+        "Încheiați conferința pentru toată lumea?"
+      ],
+      "Keyboard shortcuts": [
+        "Combinații de taste"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Părăsiți și ștergeți panoul de desenare?"
+      ],
+      "No camera detected": [
+        "Nu a fost detectată nicio cameră."
+      ],
+      "No microphone detected": [
+        "Nu a fost detectat niciun microfon"
+      ],
+      "Open external link": [
+        "Deschidere legătură web externă"
+      ],
+      "Preview": [
+        "Examinare"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Pentru a examina această foaie de calcul, descărcați-o."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+      ],
+      "Update required": [
+        "Actualizare necesară"
+      ],
+      "Use your camera?": [
+        "Folosiți camera?"
+      ],
+      "Use your microphone?": [
+        "Folosiți microfonul?"
+      ],
+      "Your changes are not synced yet": [
+        "Modificările nu sunt încă sincronizate"
+      ],
+      "You’re offline": [
+        "Conexiune lipsă"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5374,6 +5808,131 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom reveni online."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuare fără ea"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuare fără el"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Deschidere în ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } sau ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Săgeată"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Desenare"
+      ],
+      "Ellipse": [
+        "Elipsă"
+      ],
+      "Eraser": [
+        "Radieră"
+      ],
+      "Frame tool": [
+        "Instrument chenar"
+      ],
+      "Hand": [
+        "Mână"
+      ],
+      "Laser pointer": [
+        "Indicator laser"
+      ],
+      "Line": [
+        "Linie"
+      ],
+      "Rectangle": [
+        "Dreptunghi"
+      ],
+      "Redo": [
+        "Refacere"
+      ],
+      "Select all": [
+        "Selectare tot"
+      ],
+      "Selection": [
+        "Selecție"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Anulare"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acțiuni"
+      ],
+      "Tools": [
+        "Instrumente"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Deschidere în ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Deschidere în ${ appName } (Beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorii nu pot accesa datele utilizatorilor privați și nu le pot reseta parola."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Acest utilizator primește drepturi de administrator la următoarea autentificare."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Treceți la un plan care suportă roluri de administrator."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nu vă puteți modifica propriile roluri. Rugați un alt administrator să le modifice."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Vei putea atribui roluri după ce utilizatorul a acceptat invitația."
       ]
     }
   }

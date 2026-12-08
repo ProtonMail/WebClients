@@ -34,6 +34,12 @@
       ],
       "speaking": [
         "spreekt"
+      ],
+      "host": [
+        "host"
+      ],
+      "Microphone muted": [
+        "Microfoon gedempt"
       ]
     },
     "Accessibility announcement": {
@@ -175,6 +181,30 @@
       ],
       "You were mentioned: ${ message }": [
         "Je werd vermeld: ${ message }"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } bijgevoegd"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } klaar om te verzenden"
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } heeft u vermeld: ${ message }"
+      ],
+      "Background effect turned off": [
+        "Achtergrondeffect uitgeschakeld"
+      ],
+      "Blurred background applied": [
+        "Vervaagde achtergrond toegepast"
+      ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "Donkere ${ BRAND_NAME }-achtergrond toegepast"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "Lichte ${ BRAND_NAME }-achtergrond toegepast"
+      ],
+      "Your own background applied": [
+        "Uw eigen achtergrond toegepast"
       ]
     },
     "Action": {
@@ -808,6 +838,139 @@
       ],
       "Virtual backgrounds": [
         "Virtuele achtergronden"
+      ],
+      "Add your own background": [
+        "Eigen achtergrond toevoegen"
+      ],
+      "Cancel upload": [
+        "Upload annuleren"
+      ],
+      "Chat": [
+        "Chat"
+      ],
+      "Clear whiteboard": [
+        "Whiteboard wissen"
+      ],
+      "Close whiteboard": [
+        "Whiteboard sluiten"
+      ],
+      "Continue without them": [
+        "Doorgaan zonder hen"
+      ],
+      "Debug overlay": [
+        "Debug-overlay"
+      ],
+      "Details": [
+        "Details"
+      ],
+      "Export image": [
+        "Afbeelding exporteren"
+      ],
+      "Fit to window": [
+        "Passend in venster"
+      ],
+      "Gallery": [
+        "Galerij"
+      ],
+      "Getting ready...": [
+        "Voorbereiden..."
+      ],
+      "Go to today": [
+        "Naar vandaag gaan"
+      ],
+      "Join and leave sounds": [
+        "Geluiden bij deelnemen en verlaten"
+      ],
+      "Mark as favorite": [
+        "Markeer als favoriet"
+      ],
+      "Mirror self view": [
+        "Eigen beeld spiegelen"
+      ],
+      "More reactions": [
+        "Meer reacties"
+      ],
+      "Open": [
+        "Openen"
+      ],
+      "Open mention from ${ senderName } in chat": [
+        "Vermelding van ${ senderName } openen in chat"
+      ],
+      "Open whiteboard": [
+        "Whiteboard openen"
+      ],
+      "Picture-in-picture while sharing": [
+        "Beeld-in-beeld tijdens het delen"
+      ],
+      "Play ${ name }": [
+        "${ name } afspelen"
+      ],
+      "Preview logs": [
+        "Logboeken bekijken"
+      ],
+      "Recording": [
+        "Opname"
+      ],
+      "Recording your microphone...": [
+        "Uw microfoon wordt opgenomen..."
+      ],
+      "Remove attachment": [
+        "Bijlage verwijderen"
+      ],
+      "Remove from favorites": [
+        "Verwijder uit favorieten"
+      ],
+      "Restore": [
+        "Herstellen"
+      ],
+      "Set as album cover": [
+        "Instellen als omslag"
+      ],
+      "Share": [
+        "Delen"
+      ],
+      "Share via link": [
+        "Deel via link"
+      ],
+      "Sharing options": [
+        "Opties voor delen"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "${ hiddenReplyCount } eerder antwoord tonen",
+        "${ hiddenReplyCount } eerdere antwoorden tonen"
+      ],
+      "Show preview": [
+        "Voorbeeld tonen"
+      ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Schakel ${ LUMO_SHORT_APP_NAME } in/uit"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Probeer opnieuw op te slaan. Opslaan mislukt door: ${ saveError }"
+      ],
+      "View": [
+        "Bekijken"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Presentatie van ${ presenterName } bekijken"
+      ],
+      "View the presentation": [
+        "Presentatie bekijken"
+      ],
+      "View your presentation": [
+        "Uw presentatie bekijken"
+      ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
+      "Zoom in": [
+        "Inzoomen"
+      ],
+      "Zoom out": [
+        "Zoom uit"
       ]
     },
     "Alt": {
@@ -897,6 +1060,15 @@
       ],
       "Self view": [
         "Eigen perspectief"
+      ],
+      "Allow live captions": [
+        "Live ondertiteling toestaan"
+      ],
+      "Join and leave sounds": [
+        "Geluiden bij deelnemen en verlaten"
+      ],
+      "Mirror self view": [
+        "Eigen beeld spiegelen"
       ]
     },
     "Apps dropdown": {
@@ -943,6 +1115,12 @@
       ],
       "Virtual backgrounds": [
         "Virtuele achtergronden"
+      ],
+      "Layouts": [
+        "Indelingen"
+      ],
+      "Microphone input level": [
+        "Invoerniveau van de microfoon"
       ]
     },
     "Badge": {
@@ -2349,13 +2527,13 @@
         "Achtergronden limiet bereikt. Verwijder één om een andere toe te voegen."
       ],
       "Background not added. Check your connection and try again.": [
-        "Achtergrond niet toegevoegd. Controleer je verbinding en probeer opnieuw."
+        "Achtergrond niet toegevoegd. Controleer uw verbinding en probeer opnieuw."
       ],
       "Background not added. Try again.": [
         "Achtergrond niet toegevoegd. Probeer opnieuw."
       ],
       "Background not removed. Check your connection and try again.": [
-        "Achtergrond niet verwijderd. Controleer je verbinding en probeer opnieuw."
+        "Achtergrond niet verwijderd. Controleer uw verbinding en probeer opnieuw."
       ],
       "Background not removed. Try again.": [
         "Achtergrond niet verwijderd. Probeer opnieuw."
@@ -2382,7 +2560,7 @@
         "Gesprek niet beschikbaar. Herlaad de pagina om deze opnieuw te gebruiken."
       ],
       "Connection lost. Captions will start again when you’re reconnected.": [
-        "Verbinding verloren. Ondertiteling zal opnieuw starten wanneer je terug verbonden bent."
+        "Verbinding verloren. Ondertiteling zal opnieuw starten wanneer u terug verbonden bent."
       ],
       "Couldn’t admit participants. Try again.": [
         "Kon deelnemers niet toelaten. Probeer opnieuw."
@@ -2412,7 +2590,7 @@
         "Host niet verandert. Probeer opnieuw."
       ],
       "If you think this was a mistake, try joining again.": [
-        "Als je denkt dat dit een fout was, probeer opnieuw deel te nemen."
+        "Als u denkt dat dit een fout was, probeer opnieuw deel te nemen."
       ],
       "Live captions failed": [
         "Live ondertiteling mislukt"
@@ -2436,13 +2614,13 @@
         "Vergadering niet ontgrendeld. Probeer opnieuw."
       ],
       "Message not sent. Check your connection and try again.": [
-        "Bericht niet verzonden. Controleer je internetverbinding en probeer opnieuw."
+        "Bericht niet verzonden. Controleer uw internetverbinding en probeer opnieuw."
       ],
       "Microphone blocked": [
         "Microfoon geblokkeerd"
       ],
       "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
-        "Ruisonderdrukking is uitgeschakeld omdat je apparaat traag werkt. Je kunt deze weer inschakelen in de audio-instellingen."
+        "Ruisonderdrukking is uitgeschakeld omdat uw apparaat traag werkt. U kunt deze weer inschakelen in de audio-instellingen."
       ],
       "Only part of the meeting was recorded.": [
         "De vergadering is slechts gedeeltelijk opgenomen."
@@ -2496,13 +2674,13 @@
         "Deze afbeelding kan niet geopend worden. Kies een andere."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Om je scherm te delen, sta dit toe in je browserinstellingen en neem dan opnieuw deel aan de vergadering."
+        "Om uw scherm te delen, sta dit toe in uw browserinstellingen en neem dan opnieuw deel aan de vergadering."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
         "Om ze te gebruiken, sta ze toe in je browser instelling, neem dan opnieuw deel aan het gesprek."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Om je camera te gebruiken, sta dit toe in je browserinstellingen en neem dan opnieuw deel aan de vergadering."
+        "Om uw camera te gebruiken, sta dit toe in uw browserinstellingen en neem dan opnieuw deel aan de vergadering."
       ],
       "Turn live captions off and on again.": [
         "Zet live ondertiteling uit en opnieuw aan."
@@ -2511,7 +2689,109 @@
         "Wachtruimte instellingen niet opgeslagen. Probeer opnieuw."
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
-        "Je microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken, probeer dan opnieuw."
+        "Uw microfoon is in gebruik. Sluit andere apps of tabbladen die deze gebruiken, probeer dan opnieuw."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Achtergronden zijn niet geladen. U kunt nu geen nieuwe toevoegen."
+      ],
+      "Check your audio settings and try again.": [
+        "Controleer uw audio-instellingen en probeer het opnieuw."
+      ],
+      "Could not download the file": [
+        "Kan het bestand niet downloaden"
+      ],
+      "Could not upload the file": [
+        "Kan het bestand niet uploaden"
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Kan de deelnemer niet toelaten. Probeer het opnieuw."
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "De opname kon niet worden afgespeeld op deze luidspreker."
+      ],
+      "End time must be after start time": [
+        "De eindtijd moet na de starttijd liggen"
+      ],
+      "Enter a meeting name": [
+        "Voer een vergadernaam in"
+      ],
+      "Enter a time": [
+        "Voer een tijd in"
+      ],
+      "Failed to get invitee keys": [
+        "Kan de sleutels van de genodigden niet ophalen"
+      ],
+      "Failed to load the STL preview": [
+        "Fout bij het laden van de STL-preview"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Bestanden groter dan ${ maxSize } kunnen niet worden bijgevoegd"
+      ],
+      "Link removed": [
+        "Link verwijderd"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Live ondertiteling is niet gestart. Schakel deze in om het opnieuw te proberen."
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Live ondertiteling is gestopt. Schakel deze in om het opnieuw te proberen."
+      ],
+      "Meeting link not found": [
+        "Vergaderlink niet gevonden"
+      ],
+      "Meeting not created. Try again.": [
+        "Vergadering niet aangemaakt. Probeer het opnieuw."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Bericht te lang. Verwijder wat tekst en probeer het opnieuw."
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Microfoon geblokkeerd. Sta deze toe in uw browserinstellingen."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Microfoon is niet gestart. Probeer hem opnieuw in te schakelen."
+      ],
+      "No camera detected": [
+        "Geen camera gevonden"
+      ],
+      "No microphone detected": [
+        "Geen microfoon gevonden"
+      ],
+      "Not sent. Check your connection.": [
+        "Niet verzonden. Controleer uw verbinding."
+      ],
+      "Paste the full meeting link": [
+        "Plak de volledige vergaderlink"
+      ],
+      "Personal meeting not created.": [
+        "Persoonlijke vergadering niet aangemaakt."
+      ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "Kies een JPEG-, PNG- of WebP-afbeelding."
+      ],
+      "Some invitations could not be loaded": [
+        "Sommige uitnodigingen konden niet worden geladen"
+      ],
+      "The file is empty": [
+        "Het bestand is leeg"
+      ],
+      "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
+        "Deze afbeelding is te groot. Kies er een van maximaal ${ maxEdge } pixels breed en hoog."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Voor deze vergadering is de nieuwste versie van ${ MEET_APP_NAME } nodig. Laad de pagina opnieuw en probeer het opnieuw. Als dat niet werkt, moet de host de vergadering beëindigen en opnieuw starten."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Om uw microfoon te gebruiken, staat u deze toe in uw browserinstellingen en neemt u daarna opnieuw deel aan het gesprek."
+      ],
+      "Wait for the attached file to be sent": [
+        "Wacht tot het bijgevoegde bestand is verzonden"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Whiteboard kon niet worden geopend. Probeer het opnieuw."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "U kunt alleen feedback sturen voor vergaderingen waaraan u hebt deelgenomen."
       ]
     },
     "Error message": {
@@ -2548,6 +2828,12 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Deze browser ondersteunt geen beveiligingssleutels. Probeer een andere browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere aanmeldmethode."
       ]
     },
     "fido2: Info": {
@@ -2687,6 +2973,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apps"
       ]
     },
     "Info": {
@@ -3455,7 +3744,7 @@
         "${ participantName } is vertrokken"
       ],
       "${ senderNameNode } mentioned you": [
-        "${ senderNameNode } heeft jou vermeld"
+        "${ senderNameNode } heeft u vermeld"
       ],
       "${ spotlightParticipantName } is the active speaker": [
         "${ spotlightParticipantName } is de actieve spreker."
@@ -3476,7 +3765,7 @@
         "App niet geopend?"
       ],
       "Ask the host to unlock it so you can join.": [
-        "Vraag de beheerder te ontgrendelen zodat je kan deelnemen."
+        "Vraag de beheerder te ontgrendelen zodat u kan deelnemen."
       ],
       "Available with a paid plan": [
         "Beschikbaar met een betalend plan"
@@ -3539,7 +3828,7 @@
         "Gebruikt nu ${ first }, ${ second } en ${ third }."
       ],
       "Open the window you want to share, then try again.": [
-        "Open het venster dat je wil delen, probeer dan opnieuw."
+        "Open het venster dat u wil delen, probeer dan opnieuw."
       ],
       "Participant counts don’t match": [
         "Deelnemer hoeveelheid komt niet overeen"
@@ -3575,13 +3864,13 @@
         "Geselecteerde luidspreker is losgekoppeld."
       ],
       "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
-        "Deel deze link om andere uit te nodigen. Je kan deze ook steeds terugvinden onder Vergadering-info in het menu Meer opties."
+        "Deel deze link om andere uit te nodigen. U kunt deze ook steeds terugvinden onder Vergadering-info in het menu Meer opties."
       ],
       "Show live captions?": [
         "Toon live ondertiteling?"
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
-        "De ondertiteling service gebruikt vergadering audio. Ondertitels zijn enkel voor jou zichtbaar en worden niet opgeslagen."
+        "De ondertiteling service gebruikt vergadering audio. Ondertitels zijn enkel voor u zichtbaar en worden niet opgeslagen."
       ],
       "The host has another meeting in progress.": [
         "De organisator heeft nog een vergadering gaande."
@@ -3602,7 +3891,7 @@
         "Tijd voor ${ meetingName } is om"
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
-        "Om deel te nemen, gebruik een andere browser of apparaat, of de ${ MEET_APP_NAME } app op je telefoon."
+        "Om deel te nemen, gebruik een andere browser of apparaat, of de ${ MEET_APP_NAME } app op uw telefoon."
       ],
       "Turn on Firefox in ${ settingsPath }. Then restart Firefox and rejoin the call.": [
         "Activeer Firefox in ${ settingsPath }. Herstart Firefox dan en neem opnieuw deel aan het gesprek."
@@ -3614,22 +3903,248 @@
         "Wachtend sinds ${ receivedTime }"
       ],
       "You can save up to ${ max } of your own backgrounds.": [
-        "Je kan tot ${ max } van je eigen achtergronden opslaan."
+        "U kunt tot ${ max } van uw eigen achtergronden opslaan."
       ],
       "You have too many meetings in progress": [
-        "Je hebt te veel actieve vergaderingen"
+        "U heeft te veel actieve vergaderingen"
       ],
       "You joined": [
-        "Je bent toegetreden tot"
+        "U bent toegetreden tot"
       ],
       "You left ${ meetingName }": [
-        "Je verliet ${ meetingName }"
+        "U verliet ${ meetingName }"
       ],
       "You were removed from ${ meetingName }": [
         "U bent uit ${ meetingName } verwijderd"
       ],
       "Your camera is still starting": [
-        "Je camera is nog aan het starten"
+        "Uw camera is nog aan het starten"
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } persoon heeft toegang maar neemt niet deel aan het gesprek",
+        "${ count } personen hebben toegang maar nemen niet deel aan het gesprek"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: afbeelding op volledige grootte"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: voorbeeld in lage resolutie"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Vergadering bijna vol"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Vergadering vol"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME }-emojireacties zijn nog niet voor u beschikbaar"
+      ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "${ MEET_APP_NAME } heeft toegang tot schermopname nodig zodat u uw scherm kunt delen tijdens het gesprek. Nadat u toegang hebt gegeven, vraagt macOS u de app opnieuw te openen."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } heeft het whiteboard gestart"
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "Een vpn, een firewall of uw netwerk blokkeert het mogelijk, of onze dienst is mogelijk druk bezet."
+      ],
+      "Admitting": [
+        "Toelaten"
+      ],
+      "All your changes will be lost.": [
+        "Alle wijzigingen gaan verloren."
+      ],
+      "Allow camera access to preview your background": [
+        "Sta cameratoegang toe om een voorbeeld van uw achtergrond te zien"
+      ],
+      "Anyone with the link can join immediately": [
+        "Iedereen met de link kan direct deelnemen"
+      ],
+      "Approve participants before they can join": [
+        "Deelnemers goedkeuren voordat ze kunnen deelnemen"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Weet u zeker dat u uw wijzigingen ongedaan wilt maken?"
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Audio werkt niet meer. U kunt anderen niet horen en zij u ook niet."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Sluit een camera aan of controleer uw systeeminstellingen."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Sluit een microfoon aan of controleer uw systeeminstellingen."
+      ],
+      "Connection lost": [
+        "Verbinding verbroken"
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Verbinding verbroken. Het whiteboard is alleen-lezen totdat u opnieuw verbinding maakt."
+      ],
+      "Could not load the file": [
+        "Kan het bestand niet laden"
+      ],
+      "Debug": [
+        "Debug"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Alles op het whiteboard wordt voor iedereen in de vergadering verwijderd."
+      ],
+      "File no longer available": [
+        "Bestand niet meer beschikbaar"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Download de ${ protonMeet }-desktop-app"
+      ],
+      "Get the desktop app": [
+        "Download de desktop-app"
+      ],
+      "Host has another meeting in progress": [
+        "De host heeft een andere vergadering bezig"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "Open in Firefox ${ configPage } en stel ${ preference } in op ${ value }."
+      ],
+      "Incoming video off": [
+        "Binnenkomende video uit"
+      ],
+      "Loading attachment": [
+        "Bijlage laden"
+      ],
+      "Loading preview": [
+        "Voorbeeld laden"
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Logboeken helpen ons te begrijpen wat er gebeurde voordat het probleem optrad. Ze bevatten acties in de app en foutmeldingen, maar geen berichtinhoud."
+      ],
+      "Meeting almost full": [
+        "Vergadering bijna vol"
+      ],
+      "Microphone is starting": [
+        "Microfoon wordt gestart"
+      ],
+      "Now using ${ first }.": [
+        "Nu ${ first } gebruiken."
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "Deelnemers kunnen live ondertiteling inschakelen. Schakel uw eigen ondertiteling in onder Weergave."
+      ],
+      "Participants shows who is currently connected. MLS members shows who is included in the meeting’s security group. These numbers can differ briefly, but this difference has lasted longer than expected.": [
+        "Deelnemers toont wie momenteel verbonden is. MLS-leden toont wie is opgenomen in de beveiligingsgroep van de vergadering. Deze aantallen kunnen kort van elkaar verschillen, maar dit verschil duurt langer dan verwacht."
+      ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "${ downloadLink } en installeer de app. Klik daarna opnieuw op Deelnemen in de ${ MEET_APP_NAME }-app."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Vraag aan de eigenaar om u rechtstreeks uit te nodigen voor het document."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Schakel toegang tot uw camera in voor de beste ervaring."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Schakel toegang tot uw microfoon en camera in voor de beste ervaring."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Schakel toegang tot uw microfoon in voor de beste ervaring."
+      ],
+      "Please open the document to view it.": [
+        "Open het document om het te bekijken."
+      ],
+      "Please use another browser or download the file.": [
+        "Gebruik een andere browser of download het bestand."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Wacht tot uw wijzigingen gesynchroniseerd zijn met de server."
+      ],
+      "Preview failed to be loaded": [
+        "Voorvertoning kon niet worden geladen"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Voorvertoning voor dit bestandstype wordt momenteel niet ondersteund in deze browser."
+      ],
+      "Preview for this file type is not supported": [
+        "Voorbeeld wordt niet ondersteund voor dit bestandstype"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Voorbeelden van documenten is nog niet ondersteund."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Publiek delen van documenten is nog niet ondersteund."
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Opnieuw verbinden is mislukt. Controleer uw internetverbinding en neem opnieuw deel."
+      ],
+      "Restore": [
+        "Herstel"
+      ],
+      "Run your live camera through the custom background processor. Upload an image to use as the background.": [
+        "Laat uw livecamera door de aangepaste achtergrondverwerking lopen. Upload een afbeelding om als achtergrond te gebruiken."
+      ],
+      "Selected devices have disconnected.": [
+        "De geselecteerde apparaten zijn losgekoppeld."
+      ],
+      "Selected speaker and camera have disconnected.": [
+        "De geselecteerde luidspreker en camera zijn losgekoppeld."
+      ],
+      "Sent a file": [
+        "Heeft een bestand verzonden"
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Stel de datum en tijd van uw apparaat in op automatisch bijwerken en probeer het opnieuw."
+      ],
+      "Something went wrong. Please try again.": [
+        "Er is iets misgegaan. Probeer het opnieuw."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Het aantal downloads omvat zowel daadwerkelijke downloads als exemplaren waarin bestanden worden bekeken."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De versleutelde gegevens zijn iets groter door de extra gegevens voor de versleuteling en de handtekening, die de beveiliging van uw gegevens garanderen."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "De vergadering wordt voor alle deelnemers beëindigd en het whiteboard wordt verwijderd."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Het whiteboard is vol. Verwijder enkele vormen om nieuwe toe te voegen."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Deze browser ondersteunt geen voorbeeld PDF-documenten. Download het bestand."
+      ],
+      "This file is too large to preview": [
+        "Dit bestand is te groot om het te kunnen tonen"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Dit is te groot om aan het whiteboard toe te voegen. Probeer minder tegelijk toe te voegen."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Deze link opent in een nieuw tabblad. Ga alleen verder als u de site vertrouwt."
+      ],
+      "This meeting has a waiting room": [
+        "Deze vergadering heeft een wachtkamer"
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Dit betekent meestal dat de verbinding is verbroken. Het zou vanzelf moeten herstellen."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
+      ],
+      "Unsaved changes": [
+        "Niet-opgeslagen wijzigingen"
+      ],
+      "Unsupported file": [
+        "Niet-ondersteund bestand"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Wacht een paar minuten voor het geval het aan onze kant ligt"
+      ],
+      "You": [
+        "U"
+      ],
+      "Your microphone is still starting": [
+        "Uw microfoon is nog aan het opstarten"
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "U bent de laatste met het whiteboard. Wanneer u vertrekt, wordt het verwijderd."
       ]
     },
     "Label": {
@@ -3939,6 +4454,45 @@
       ],
       "unknown": [
         "onbekend"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } Account-wachtwoord"
+      ],
+      "Agent": [
+        "Agent"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Audio: ${ microphoneLabel }"
+      ],
+      "Blurred office background": [
+        "Vervaagde kantoorachtergrond"
+      ],
+      "Dark ${ BRAND_NAME } background": [
+        "Donkere ${ BRAND_NAME }-achtergrond"
+      ],
+      "Debug": [
+        "Debug"
+      ],
+      "Downloading ${ attachment.name }": [
+        "${ attachment.name } downloaden"
+      ],
+      "Fill": [
+        "Vulling"
+      ],
+      "Let our AI help with this request": [
+        "Laat onze AI u helpen met dit verzoek"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "Lichte ${ BRAND_NAME }-achtergrond"
+      ],
+      "Live caption agent": [
+        "Agent voor live ondertiteling"
+      ],
+      "Uploading ${ file.name }": [
+        "${ file.name } uploaden"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Video: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4025,6 +4579,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "U kunt geen feedback verzenden voor een vergadering waar u niet aan hebt deelgenomen"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "De link kon niet worden gekopieerd. Kopieer hem vanuit Mijn ruimtes."
+      ],
+      "Thanks! Your feedback has been submitted.": [
+        "Bedankt! Uw feedback is verzonden."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4073,6 +4633,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "U heeft toegang nodig tot de organisatiesleutel om deze bewerking uit te voeren."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Niet-privé gebruikers kunnen worden gepromoveerd tot admin wanneer ze de configuratiesleutels hebben"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "De organisatiesleutel moet geactiveerd worden om admin rechten te geven"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Privégebruikers kunnen worden gepromoveerd tot admin wanneer ze voor de eerste keer zijn ingelogd"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "U moet alle groepen verwijderen voordat u een nieuwe organisatiesleutel kunt genereren"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "U moet eerst alle gebruikers privatiseren voordat u een nieuwe organisatiesleutel genereert"
       ]
     },
     "Placeholder": {
@@ -4122,7 +4697,7 @@
         "Typ een versleuteld bericht..."
       ],
       "Enter your name to join": [
-        "Geef je naam in om deel te nemen"
+        "Geef uw naam in om deel te nemen"
       ]
     },
     "Property": {
@@ -4556,6 +5131,81 @@
       ],
       "Virtual backgrounds": [
         "Virtuele achtergronden"
+      ],
+      "Allow screen recording": [
+        "Schermopname toestaan"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Weet u zeker dat u het voorbeeld wil sluiten?"
+      ],
+      "Blur and personal": [
+        "Vervagen en persoonlijk"
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Clear whiteboard?": [
+        "Whiteboard wissen?"
+      ],
+      "Display": [
+        "Weergave"
+      ],
+      "End meeting for everyone?": [
+        "Vergadering voor iedereen beëindigen?"
+      ],
+      "Firefox can’t record your screen": [
+        "Firefox kan uw scherm niet opnemen"
+      ],
+      "Host settings": [
+        "Hostinstellingen"
+      ],
+      "Incorrect meeting password": [
+        "Onjuist vergaderwachtwoord"
+      ],
+      "Keyboard shortcuts": [
+        "Sneltoetsen"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Het whiteboard verlaten en verwijderen?"
+      ],
+      "Meeting locked": [
+        "Vergadering vergrendeld"
+      ],
+      "MLS members": [
+        "MLS-leden"
+      ],
+      "No screen or window found": [
+        "Geen scherm of venster gevonden"
+      ],
+      "Open external link": [
+        "Externe link openen"
+      ],
+      "Preview": [
+        "Voorbeeld"
+      ],
+      "Screen share failed": [
+        "Scherm delen is mislukt"
+      ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Om een voorbeeld van dit spreadsheet te bekijken, download het."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Om een voorbeeld van dit rekenblad te bekijken, opent u het in ${ SHEETS_APP_NAME } of downloadt u het."
+      ],
+      "Update required": [
+        "Update vereist"
+      ],
+      "Use your microphone?": [
+        "Uw microfoon gebruiken?"
+      ],
+      "Your changes are not synced yet": [
+        "Uw wijzigingen zijn nog niet gesynchroniseerd"
+      ],
+      "You’re offline": [
+        "U bent offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4580,7 +5230,10 @@
         "U kunt één keer per dag een nieuwe vergaderlink genereren."
       ],
       "Stop sharing your screen to change this setting": [
-        "Stop je schermdelen om deze instelling aan te passen"
+        "Stop uw schermdelen om deze instelling aan te passen"
+      ],
+      "People currently connected to the meeting": [
+        "Personen die momenteel met de vergadering verbonden zijn"
       ]
     },
     "Validation": {
@@ -4693,6 +5346,30 @@
       ],
       "This is fine": [
         "Dit is oke."
+      ],
+      "Cash": [
+        "Contant"
+      ],
+      "Coffee": [
+        "Koffie"
+      ],
+      "Happy": [
+        "Blij"
+      ],
+      "Party": [
+        "Feest"
+      ],
+      "Schrödinger in a box": [
+        "Schrödinger in een doos"
+      ],
+      "Slay": [
+        "Slay"
+      ],
+      "Watch left": [
+        "Horloge links"
+      ],
+      "Write": [
+        "Schrijven"
       ]
     },
     "Meeting schedule": {
@@ -4735,17 +5412,127 @@
       ],
       "Today · ${ monthDay }": [
         "Vandaag · ${ monthDay }"
+      ],
+      "${ startDateLabel }, ${ startTimeLabel } to ${ endTimeLabel }": [
+        "${ startDateLabel }, ${ startTimeLabel } tot ${ endTimeLabel }"
+      ],
+      "Repeats daily": [
+        "Herhaalt dagelijks"
+      ],
+      "Repeats weekly": [
+        "Herhaalt wekelijks"
+      ],
+      "Repeats yearly": [
+        "Herhaalt jaarlijks"
+      ],
+      "Tomorrow · ${ monthDay }": [
+        "Morgen · ${ monthDay }"
       ]
     },
     "Meeting schedule, several weekdays": {
       "Repeats every ${ interval } week on ${ weekdayList }": [
         "Herhaalt elke ${ interval } week op ${ weekdayList }",
         "Herhaalt elke ${ interval } weken op ${ weekdayList }"
+      ],
+      "Repeats every ${ weekdayList }": [
+        "Herhaalt elke ${ weekdayList }"
       ]
     },
     "Subtitle": {
       "This system agent creates live captions. It is not a participant and cannot send messages.": [
         "De systeemagent maakt live ondertiteling. Het is geen deelnemer en kan geen berichten verzetten."
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Doorgaan zonder"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Doorgaan zonder"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Openen in ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Verwijderen"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } of ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Diamond": [
+        "Ruit"
+      ],
+      "Draw": [
+        "Tekenen"
+      ],
+      "Ellipse": [
+        "Ellips"
+      ],
+      "Hand": [
+        "Hand"
+      ],
+      "Laser pointer": [
+        "Laserpointer"
+      ],
+      "Line": [
+        "Lijn"
+      ],
+      "Select all": [
+        "Alles selecteren"
+      ],
+      "Text": [
+        "Tekst"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acties"
+      ],
+      "Tools": [
+        "Tools"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Openen in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Openen in ${ appName } (Bèta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Beheerders hebben geen toegang tot de gegevens van privégebruikers en kunnen hun wachtwoord niet resetten."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Deze gebruiker krijgt beheerdersrechten bij de volgende aanmelding."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Upgrade naar een ondersteund abonnement om beheerdersrollen te gebruiken."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "U kunt uw eigen rollen niet veranderen. Vraag een andere beheerder om deze te wijzigen."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "U kunt functies toewijzen zodra de gebruiker de uitnodiging heeft geaccepteerd."
       ]
     }
   }

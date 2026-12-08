@@ -671,6 +671,54 @@
       ],
       "Special Offer": [
         "Oferta specjalna"
+      ],
+      "Details": [
+        "Szczegóły"
+      ],
+      "Fit to window": [
+        "Dopasuj do okna"
+      ],
+      "Mark as favorite": [
+        "Dodaj do ulubionych"
+      ],
+      "Open": [
+        "Otwórz"
+      ],
+      "Remove from favorites": [
+        "Usuń z ulubionych"
+      ],
+      "Restore": [
+        "Przywróć"
+      ],
+      "Set as album cover": [
+        "Ustaw jako okładkę albumu"
+      ],
+      "Share": [
+        "Udostępnij"
+      ],
+      "Share via link": [
+        "Udostępnij przez link"
+      ],
+      "Sharing options": [
+        "Opcje udostępniania"
+      ],
+      "Show preview": [
+        "Pokaż podgląd"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Spróbuj zapisać ponownie. Zapisanie nie powiodło się: ${ saveError }"
+      ],
+      "View": [
+        "Podgląd"
+      ],
+      "Zoom in": [
+        "Powiększ"
+      ],
+      "Zoom out": [
+        "Pomniejsz"
       ]
     },
     "Alt": {
@@ -1930,6 +1978,9 @@
       ],
       "Your device's clock appears to be out of sync. Please check your system time and try again.": [
         "Zegar Twojego urządzenia wydaje się być niezsynchronizowany. Sprawdź czas systemowy i spróbuj ponownie."
+      ],
+      "Failed to load the STL preview": [
+        "Nie udało się załadować podglądu STL"
       ]
     },
     "Error message": {
@@ -2806,6 +2857,75 @@
       ],
       "You’re about to open a link in a new tab. Make sure you trust the website before continuing.": [
         "Za chwilę otworzysz link w nowej karcie. Zanim przejdziesz dalej, upewnij się, że to zaufana strona internetowa."
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obraz w pełnym rozmiarze"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: podgląd w niskiej rozdzielczości"
+      ],
+      "All your changes will be lost.": [
+        "Wszystkie zmiany zostaną utracone."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Czy na pewno chcesz odrzucić wprowadzone zmiany?"
+      ],
+      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
+        "Zniżki są ustalane na podstawie standardowych cen za miesiąc. Po zakończeniu cyklu rozliczeniowego subskrypcja zostanie odnowiona z uwzględnieniem standardowej ceny za rok."
+      ],
+      "If you lost access to your authenticator app, you can use 1 of the 16 backup recovery codes provided when you set up two-factor authentication. ${ learnMoreLink }": [
+        "W przypadku utraty dostępu do aplikacji uwierzytelniającej można skorzystać z jednego z 16 zapasowych kodów odzyskiwania, które zostały udostępnione podczas konfigurowania uwierzytelniania dwustopniowego. ${ learnMoreLink }"
+      ],
+      "Loading preview": [
+        "Ładowanie podglądu"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Poproś właściciela o bezpośrednie udostępnienie dokumentu."
+      ],
+      "Please open the document to view it.": [
+        "Otwórz dokument, aby go zobaczyć."
+      ],
+      "Please use another browser or download the file.": [
+        "Użyj innej przeglądarki lub pobierz plik."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Poczekaj na synchronizację zmian z serwerem."
+      ],
+      "Preview failed to be loaded": [
+        "Załadowanie podglądu nie powiodło się"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Podgląd tego pliku nie jest obsługiwany w tej przeglądarce."
+      ],
+      "Preview for this file type is not supported": [
+        "Podgląd dla tego typu pliku nie jest obsługiwany"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Podgląd dokumentu nie jest obsługiwany."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Publiczne udostępnianie dokumentów nie jest obsługiwane."
+      ],
+      "Restore": [
+        "Przywróć"
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Liczba pobrań obejmuje rzeczywiste pobrania i podgląd plików."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Zaszyfrowane dane zajmują więcej miejsca ze względu na proces szyfrowania oraz podpisy zapewniające bezpieczeństwo danych."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Ta przeglądarka nie obsługuje podglądu dokumentów PDF. Pobierz plik."
+      ],
+      "This file is too large to preview": [
+        "Plik jest zbyt duży do podglądu"
+      ],
+      "Unsaved changes": [
+        "Niezapisane zmiany"
+      ],
+      "Unsupported file": [
+        "Plik jest nieobsługiwany"
       ]
     },
     "Label": {
@@ -3063,6 +3183,9 @@
       ],
       "Start time": [
         "Czas rozpoczęcia"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ]
     },
     "Link": {
@@ -3194,6 +3317,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Potrzebujesz dostępu do klucza organizacji, aby wykonać to działanie."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Służbowi użytkownicy mogą uzyskać uprawnienia administratora po skonfigurowaniu kluczy"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Musisz aktywować klucz organizacji, aby przyznać uprawnienia administratora"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Prywatni użytkownicy mogą uzyskać uprawnienia administratora po pierwszym zalogowaniu się."
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Przed wygenerowaniem nowego klucza organizacji musisz usunąć wszystkie grupy"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Musisz zmienić służbowych użytkowników na prywatnych przed wygenerowaniem nowego klucza organizacji"
       ]
     },
     "Placeholder": {
@@ -3610,6 +3748,24 @@
       ],
       "Verify it’s you": [
         "Potwierdź swoją tożsamość"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Czy na pewno chcesz zamknąć podgląd?"
+      ],
+      "Keyboard shortcuts": [
+        "Skróty klawiszowe"
+      ],
+      "Preview": [
+        "Podgląd"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, pobierz go."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, otwórz go w ${ SHEETS_APP_NAME } lub pobierz."
+      ],
+      "Your changes are not synced yet": [
+        "Zmiany nie zostały zsynchronizowane"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3680,6 +3836,32 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Jesteśmy teraz niedostępni. Wypełnij formularz, na który odpowiemy, kiedy będziemy ponownie dostępni."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otwórz w ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otwórz w ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otwórz w ${ appName } (beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorzy nie mają dostępu do danych prywatnych użytkowników i nie mogą zresetować ich haseł."
+      ]
+    },
+    "user_modal": {
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Nie możesz samodzielnie zmieniać swoich ról. Poproś innego administratora o ich zmianę."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Będziesz mieć możliwość przypisywania stanowisk, gdy tylko użytkownik zaakceptuje zaproszenie."
       ]
     }
   }

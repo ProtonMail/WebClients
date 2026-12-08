@@ -199,6 +199,12 @@
       ],
       "Your own background applied": [
         "Din egen anvendte baggrund"
+      ],
+      "Disconnected from the meeting": [
+        "Forbindelsen til mødet blev afbrudt"
+      ],
+      "Reconnected": [
+        "Forbundet igen"
       ]
     },
     "Action": {
@@ -889,6 +895,54 @@
       ],
       "Special Offer": [
         "Særtilbud"
+      ],
+      "Details": [
+        "Detaljer"
+      ],
+      "Fit to window": [
+        "Tilpas til vinduet"
+      ],
+      "Mark as favorite": [
+        "Markér som favorit"
+      ],
+      "Open": [
+        "Åbn"
+      ],
+      "Remove from favorites": [
+        "Fjern fra favoritter"
+      ],
+      "Restore": [
+        "Gendan"
+      ],
+      "Set as album cover": [
+        "Indstil som albumcover"
+      ],
+      "Share": [
+        "Del"
+      ],
+      "Share via link": [
+        "Del via link"
+      ],
+      "Sharing options": [
+        "Delemuligheder"
+      ],
+      "Show preview": [
+        "Vis en forhåndsvisning"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Vis/skjul ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Prøv at gemme igen. Det lykkedes ikke at gemme på grund af: ${ saveError }"
+      ],
+      "View": [
+        "Vis"
+      ],
+      "Zoom in": [
+        "Zoom ind"
+      ],
+      "Zoom out": [
+        "Zoom ud"
       ]
     },
     "Alt": {
@@ -984,6 +1038,9 @@
       ],
       "Waiting room": [
         "Venteværelse"
+      ],
+      "Debug": [
+        "Fejlfind"
       ]
     },
     "Apps dropdown": {
@@ -2541,6 +2598,261 @@
       ],
       "Your microphone is busy. Close other apps or tabs using it, then try again.": [
         "Din mikrofon er optaget. Luk andre apps eller faner, der bruger den, og prøv igen."
+      ],
+      "Background blur failed. Turn it off and on again.": [
+        "Baggrundssløring mislykkedes. Slå det fra og til igen."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Baggrundssløring understøttes ikke i denne browser"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Baggrundseffekter understøttes ikke i denne browser"
+      ],
+      "Background failed. Pick it again.": [
+        "Baggrunden mislykkedes. Vælg den igen."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Du har nået det maksimale antal baggrunde. Fjern en for at tilføje en anden."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "Baggrunden er ikke tilføjet. Kontrollér din forbindelse og prøv igen."
+      ],
+      "Background not added. Try again.": [
+        "Baggrunden er ikke tilføjet. Prøv igen."
+      ],
+      "Background not removed. Check your connection and try again.": [
+        "Baggrunden er ikke fjernet. Kontrollér din forbindelse og prøv igen."
+      ],
+      "Background not removed. Try again.": [
+        "Baggrunden er ikke fjernet. Prøv igen."
+      ],
+      "Background not saved in this browser.": [
+        "Baggrunden er ikke gemt i denne browser."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Baggrunde blev ikke indlæst. Du kan ikke tilføje nye lige nu."
+      ],
+      "Camera and microphone didn’t start. Try turning them on again.": [
+        "Kameraet og mikrofon startede ikke. Prøv at slå dem til igen."
+      ],
+      "Camera blocked": [
+        "Kamera blokeret"
+      ],
+      "Camera didn’t start. Try turning it on again.": [
+        "Kameraet startede ikke. Prøv at slå det til igen."
+      ],
+      "Caption language not changed. Try again.": [
+        "Sproget for undertekster er ikke ændret. Prøv igen."
+      ],
+      "Character limit reached. Remove some text to add a mention.": [
+        "Du har nået det maksimale antal tegn. Fjern noget tekst for at tilføje en omtale."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "Du har nået det maksimale antal tegn. Fjern noget tekst for at tilføje en emoji."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "Chatten er ikke tilgængelig. Genindlæs siden for at bruge den igen."
+      ],
+      "Check your audio settings and try again.": [
+        "Kontrollér dine lydindstillinger og prøv igen."
+      ],
+      "Connection lost. Captions will start again when you’re reconnected.": [
+        "Forbindelsen gik tabt. Undertekster starter igen så snart du er forbundet igen."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Deltageren kunne ikke lukkes ind. Prøv igen."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Deltagere kunne ikke lukkes ind. Prøv igen."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Deltageren kunne ikke afvises. Prøv igen."
+      ],
+      "Couldn’t prepare the recording": [
+        "Optagelsen kunne ikke forberedes"
+      ],
+      "Download failed. Try again.": [
+        "Download mislykkedes. Prøv igen."
+      ],
+      "End time must be after start time": [
+        "Sluttidspunktet skal være efter starttidspunktet"
+      ],
+      "Enter a date": [
+        "Indtast en dato"
+      ],
+      "Enter a meeting name": [
+        "Indtast et mødenavn"
+      ],
+      "Enter a time": [
+        "Indtast et tidspunkt"
+      ],
+      "Event not deleted. Try again.": [
+        "Begivenheden er ikke slettet. Prøv igen."
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
+      ],
+      "Failed to load the STL preview": [
+        "Indlæsning af STL-forhåndsvisningen mislykkedes"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
+      ],
+      "Feedback not sent. Try again.": [
+        "Feedbacken er ikke sent. Prøv igen."
+      ],
+      "Host not changed. Try again.": [
+        "Værten er ikke ændret. Prøv igen."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Hvis du tror det er en fejl, så prøv at tilslutte mødet igen."
+      ],
+      "Link removed": [
+        "Link fjernet"
+      ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Live undertekster startede ikke. Slå dem til for at prøve igen."
+      ],
+      "Live captions failed": [
+        "Live undertekster mislykkedes"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Live undertekster mislykkedes. Slå dem til for at prøve igen."
+      ],
+      "Live captions not updated. Try again.": [
+        "Live undertekster er ikke opdateret. Prøv igen."
+      ],
+      "Live captions paused": [
+        "Live undertekster sat på pause"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Live undertekster stoppede. Slå dem til for at prøve igen."
+      ],
+      "Meeting full": [
+        "Mødet er fuldt"
+      ],
+      "Meeting link not found": [
+        "Mødelinket blev ikke fundet"
+      ],
+      "Meeting not created. Try again.": [
+        "Mødet er ikke oprettet. Prøv igen."
+      ],
+      "Meeting not locked. Try again.": [
+        "Mødet ikke er ikke låst. Prøv igen."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "Mødet er ikke låst op. Prøv igen."
+      ],
+      "Meeting not updated. Try again.": [
+        "Mødet er ikke opdateret. Prøv igen."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Beskeden er ikke sendt. Kontrollér din forbindelse og prøv igen."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Beskeden er for lang. Fjern noget tekst og prøv igen."
+      ],
+      "Microphone blocked": [
+        "Mikrofonen er blokeret"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Adgang til mikrofonen er blokeret. Tillad den i dine browserindstillinger."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Mikrofonen startede ikke. Prøv at slå den til igen."
+      ],
+      "No camera detected": [
+        "Intet kamera fundet"
+      ],
+      "No microphone detected": [
+        "Ingen mikrofon fundet"
+      ],
+      "Noise cancellation turned off because your device is running slowly. Turn it back on in audio settings.": [
+        "Støjreduktion blev slået fra fordi din enhed kører langsomt. Slå det til igen i lydindstillinger."
+      ],
+      "Not sent. Check your connection.": [
+        "Ikke sendt. Kontrollér din forbindelse."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Kun en del af mødet blev optaget."
+      ],
+      "Paste the full meeting link": [
+        "Indsæt det komplette mødelink"
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "Billede-i-billede-tilstand mislykkedes. Prøv igen."
+      ],
+      "Reaction not sent. Try again.": [
+        "Reaktionen er ikke sendt. Prøv igen."
+      ],
+      "Recording didn’t start. Try again.": [
+        "Optagelsen startede ikke. Prøv igen."
+      ],
+      "Recording not deleted. Try again.": [
+        "Optagelsen er ikke slettet. Prøv igen."
+      ],
+      "Recording stopped unexpectedly. Start a new recording to continue.": [
+        "Mødet stoppede uventet. Start en ny optagelse for at fortsætte."
+      ],
+      "Room name not updated. Try again.": [
+        "Navnet på rummet er ikke opdateret. Prøv igen."
+      ],
+      "Room not deleted. Try again.": [
+        "Rummet er ikke slettet. Prøv igen."
+      ],
+      "Setting not saved. Try again.": [
+        "Indstillingen er ikke gemt. Prøv igen."
+      ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
+      "Something went wrong while saving it.": [
+        "Noget gik galt med at gemme den."
+      ],
+      "The host didn’t admit you": [
+        "Værten gav dig ikke adgang"
+      ],
+      "The host didn’t admit you in time. Send a new request to join.": [
+        "Værten gav dig ikke adgang i tide. Send en ny anmodning om at tilslutte."
+      ],
+      "The link may be incomplete or expired. Check it, or start a new meeting.": [
+        "Linket er muligvis ufærdigt eller er udløbet. Kontrollér det eller start et nyt møde."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Denne emoji kan ikke bruges som reaktion. Vælg en anden."
+      ],
+      "This file is too large. Pick one under ${ maxMegabytes } MB.": [
+        "Denne fil er for stor. Vælg en anden under ${ maxMegabytes } MB."
+      ],
+      "This image can’t be opened. Pick another one.": [
+        "Dette billede kan ikke åbnes. Vælg et andet."
+      ],
+      "To share your screen, allow it in your browser settings, then rejoin the call.": [
+        "Giv adgang i dine browserindstillinger for at dele din skærm, og forlad og tilslut mødet igen derefter."
+      ],
+      "To use them, allow them in your browser settings, then rejoin the call.": [
+        "Giv adgang i dine browserindstillinger for at bruge dem, og forlad og tilslut mødet igen derefter."
+      ],
+      "To use your camera, allow it in your browser settings, then rejoin the call.": [
+        "Giv adgang i dine browserindstillinger for bruge dit kamera, og forlad og tilslut mødet igen derefter."
+      ],
+      "To use your microphone, allow it in your browser settings, then rejoin the call.": [
+        "Giv adgang i dine browserindstillinger for bruge din mikrofon, og forlad og tilslut mødet igen derefter."
+      ],
+      "Turn live captions off and on again.": [
+        "Slå live undertekster fra og prøv igen."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Indstillingen for venteværelset er ikke gemt. Prøv igen."
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Du kan kun indsende feedback for møder du deltog i."
       ]
     },
     "Error message": {
@@ -2580,6 +2892,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -3731,6 +4049,133 @@
       ],
       "You joined": [
         "Du tilsluttede dig"
+      ],
+      "${ count } person has access but isn't in the call": [
+        "${ count } person har adgang, men er ikke i opkaldet",
+        "${ count } personer har adgang, men er ikke i opkaldet"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: billede i fuld størrelse"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: forhåndsvisning i lav opløsning"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Mødet er næsten fuldt"
+      ],
+      "${ hiddenParticipantTitle }. Meeting full": [
+        "${ hiddenParticipantTitle }. Mødet er fuldt"
+      ],
+      "${ MEET_APP_NAME } needs WebAssembly, which is off or not available in this browser. Turn it on, or use another browser.": [
+        "${ MEET_APP_NAME } kræver WebAssembly, hvilket er slået fra eller ikke tilgængeligt i din browser. Slå det til eller brug en anden browser."
+      ],
+      "${ MEET_APP_NAME } needs WebRTC, which is off or blocked in this browser. Turn it on, turn off extensions that block it, or use another browser.": [
+        "${ MEET_APP_NAME } kræver WebRTC, som er slået fra eller blokeret i denne browser. Slå det til, slå udvidelser fra som blokerer for det eller brug en anden browser."
+      ],
+      "All your changes will be lost.": [
+        "Alle dine ændringer vil gå tabt."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Er du sikker på at du vil kassere dine ændringer?"
+      ],
+      "Ask the host to unlock it so you can join.": [
+        "Spørg værten om at låse det op, så du kan tilslutte dig."
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Kontrollér at du kopierede hele mødelinket og prøv igen."
+      ],
+      "Connection lost": [
+        "Forbindelse afbrudt"
+      ],
+      "Debug": [
+        "Fejlfind"
+      ],
+      "Event deleted": [
+        "Begivenhed slettet"
+      ],
+      "In Firefox, open ${ configPage } and set ${ preference } to ${ value }.": [
+        "I Firefox åbner du ${ configPage } og sætter ${ preference } til ${ value }."
+      ],
+      "Loading preview": [
+        "Indlæser forhåndsvisning"
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Bed ejeren om at invitere dig direkte til dokumentet."
+      ],
+      "Please open the document to view it.": [
+        "Åbn venligst dokumentet for at se det."
+      ],
+      "Please use another browser or download the file.": [
+        "Brug en anden browser eller download filen."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Vent indtil dine ændringer er synkroniseret med serveren."
+      ],
+      "Preview failed to be loaded": [
+        "Forhåndsvisning kunne ikke indlæses"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Forhåndsvisning for denne filtype understøttes i øjeblikket ikke i denne browser."
+      ],
+      "Preview for this file type is not supported": [
+        "Forhåndsvisning af denne filtype er ikke understøttet"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Forhåndsvisning af dokumenter understøttes ikke endnu."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Offentlig deling af dokumenter understøttes ikke endnu."
+      ],
+      "Reconnected": [
+        "Forbundet igen"
+      ],
+      "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
+        "Det virkede ikke at genoprette forbindelsen. Kontrollér din internetforbindelse, og tilslut igen."
+      ],
+      "Restore": [
+        "Gendan"
+      ],
+      "Room deleted": [
+        "Rum slettet"
+      ],
+      "Set your device’s date and time to update automatically, then try again.": [
+        "Indstil din enheds dato og tid til at opdatere automatisk, og prøv derefter igen."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Antallet af downloads omfatter både faktiske downloads og tilfælde, hvor filer forhåndsvises."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "De krypterede data er en smule større på grund af overheadomkostningerne ved krypteringen og signaturerne, som garanterer sikkerheden for dine data."
+      ],
+      "The host has another meeting in progress.": [
+        "Værten er i gang med et andet møde."
+      ],
+      "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
+        "Værten er ikke med i mødet lige nu. Antallet af deltagere passer igen så snart værten tilslutter sig."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Denne browser understøtter ikke forhåndsvisning af PDF-dokumenter. Download filen."
+      ],
+      "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
+        "Denne browser understøtter ikke den end-to-end-kryptering, som ${ MEET_APP_NAME } bruger til at beskytte hvert møde."
+      ],
+      "This file is too large to preview": [
+        "Denne fil er for stor til forhåndsvisning"
+      ],
+      "This usually means a lost connection. It should clear on its own.": [
+        "Dette betyder normalt at forbindelsen blev tabt. Det burde forsvinde af sig selv."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
+      "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
+        "Brug en anden browser, enhed eller ${ MEET_APP_NAME }-appen til din mobil for at tilslutte."
+      ],
+      "Unsaved changes": [
+        "Ikke-gemte ændringer"
+      ],
+      "Unsupported file": [
+        "Ikke-understøttet fil"
       ]
     },
     "Label": {
@@ -4055,6 +4500,18 @@
       ],
       "Start time": [
         "Starttidspunkt"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
+      ],
+      "Audio: ${ microphoneLabel }": [
+        "Lyd: ${ microphoneLabel }"
+      ],
+      "Debug": [
+        "Fejlfind"
+      ],
+      "Video: ${ cameraLabel }": [
+        "Video: ${ cameraLabel }"
       ]
     },
     "Link": {
@@ -4362,6 +4819,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Du skal have adgang til organisationsnøglen for at udføre denne handling."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Ikke-private brugere kan forfremmes til admin, når de har opsætningsnøgler"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Organisationsnøgle skal aktiveres for at give administratorrettigheder"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Private brugere kan blive forfremmet til administrator, når de har logget ind for første gang"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Du skal slette alle grupper, før du genererer en ny organisationsnøgle."
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Du skal privatisere alle brugere, før du genererer en ny organisationsnøgle"
       ]
     },
     "Placeholder": {
@@ -4870,10 +5342,52 @@
         "Skærmdeling fejlede"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Verify it’s you": [
         "Bekræft at det er dig"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Er du sikker på, at du vil lukke forhåndsvisningen?"
+      ],
+      "Browser not supported": [
+        "Browseren understøttes ikke"
+      ],
+      "Can’t join from this browser": [
+        "Kan ikke tilslutte fra denne browser"
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Couldn’t join the meeting": [
+        "Kunne ikke tilslutte mødet"
+      ],
+      "Couldn’t start the meeting": [
+        "Kunne ikke starte mødet"
+      ],
+      "Incorrect date and time": [
+        "Forkert dato og tid"
+      ],
+      "Incorrect meeting password": [
+        "Forkert adgangskode til mødet"
+      ],
+      "Keyboard shortcuts": [
+        "Tastaturgenveje"
+      ],
+      "Meeting locked": [
+        "Mødet er låst"
+      ],
+      "Preview": [
+        "Forhåndsvisning"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "For at forhåndsvise dette regneark, skal du downloade det."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Åbn dette regneark i ${ SHEETS_APP_NAME } eller download det for at forhåndsvise det."
+      ],
+      "Your changes are not synced yet": [
+        "Dine ændringer er endnu ikke synkroniseret"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4952,6 +5466,38 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Vi er desværre ikke online i øjeblikket. Udfyld venligst formularen nedenfor for at beskrive dit problem. Så vil vi se på det og vende tilbage, når vi er tilbage online."
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Åbn i ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Åbn i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Åbn i ${ appName } (Beta)"
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratorer kan ikke tilgå private brugeres data eller nulstille deres adgangskode."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Denne bruger får administratorrettigheder næste gang de logger ind."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Opgrader til en understøttet plan for at bruge administratorroller."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Du kan ikke ændre dine egne roller. Bed en anden administrator om at ændre dem."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Du vil kunne tildele roller når brugeren har accepteret invitationen."
       ]
     }
   }

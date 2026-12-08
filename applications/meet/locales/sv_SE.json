@@ -40,6 +40,9 @@
       ],
       "Microphone muted": [
         "Mikrofon tystad"
+      ],
+      "Participants": [
+        "Deltagare"
       ]
     },
     "Accessibility announcement": {
@@ -183,6 +186,34 @@
       ],
       "Reconnected": [
         "Anslöt igen"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } bifogad"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } färdig att skicka"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "${ suggestionCount } omnämnandeförslag tillgängligt",
+        "${ suggestionCount } omnämnandeförslag tillgängliga"
+      ],
+      "Beach landscape background applied": [
+        "Bakgrund med strandlandskap tillämpad"
+      ],
+      "Blurred office background applied": [
+        "Oskarp kontorsbakgrund tillämpad"
+      ],
+      "Live captions allowed for this meeting": [
+        "Undertexter i realtid tillåtna för det här mötet"
+      ],
+      "Live captions turned off for this meeting": [
+        "Undertexter i realtid avstängda för det här mötet"
+      ],
+      "Live captions turned on": [
+        "Textning i realtid på"
+      ],
+      "Mountain landscape background applied": [
+        "Bakgrund med bergslandskap tillämpad"
       ]
     },
     "Action": {
@@ -848,6 +879,143 @@
       ],
       "Join and leave sounds": [
         "Gå med och lämna ljud"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } nytt omnämnande",
+        "${ newMentionCount } nya omnämnanden"
+      ],
+      "Allow live captions": [
+        "Tillåt undertexter i realtid"
+      ],
+      "Attach a file": [
+        "Bifoga en fil"
+      ],
+      "Cancel upload": [
+        "Avbryt uppladdning"
+      ],
+      "Clear whiteboard": [
+        "Rensa whiteboard"
+      ],
+      "Close whiteboard": [
+        "Stäng whiteboard"
+      ],
+      "Continue without it": [
+        "Fortsätt utan det"
+      ],
+      "Continue without them": [
+        "Fortsätt utan dem"
+      ],
+      "Desync audio output": [
+        "Ljudutmatning ur synk"
+      ],
+      "Details": [
+        "Detaljer"
+      ],
+      "Download ${ attachment.name }": [
+        "Ladda ner ${ attachment.name }"
+      ],
+      "Export image": [
+        "Exportera bild"
+      ],
+      "Fail audio output pin": [
+        "Stift för ljudutgång vid fel"
+      ],
+      "Fit to window": [
+        "Passa till fönster"
+      ],
+      "Log audio output state": [
+        "Logga ljudutgångens tillstånd"
+      ],
+      "Mark as favorite": [
+        "Markera som favorit"
+      ],
+      "Open": [
+        "Öppna"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Öppna ${ attachment.name } i ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Öppna ${ name }"
+      ],
+      "Open mention from ${ senderName } in chat": [
+        "Öppet omnämnande från ${ senderName } i chatt"
+      ],
+      "Open whiteboard": [
+        "Öppna whiteboard"
+      ],
+      "Play ${ name }": [
+        "Spela ${ name }"
+      ],
+      "Re-apply audio output": [
+        "Återapplicera ljudutmatning"
+      ],
+      "Remove attachment": [
+        "Ta bort bilaga"
+      ],
+      "Remove from favorites": [
+        "Ta bort från favoriter"
+      ],
+      "Restore": [
+        "Återställ"
+      ],
+      "Self view": [
+        "Egenvy"
+      ],
+      "Set as album cover": [
+        "Ställ in som albumomslag"
+      ],
+      "Share": [
+        "Dela"
+      ],
+      "Share via link": [
+        "Dela via länk"
+      ],
+      "Sharing options": [
+        "Delningsalternativ"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Visa ${ hiddenReplyCount } tidigare svar",
+        "Visa ${ hiddenReplyCount } tidigare svar"
+      ],
+      "Show preview": [
+        "Visa förhandsgranskning"
+      ],
+      "Simulate output device loss": [
+        "Simulera förlust av utdataenhet"
+      ],
+      "Speaker": [
+        "Högtalare"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Slå på/av ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Försök att spara igen. Det gick inte att spara på grund av: ${ saveError }"
+      ],
+      "View": [
+        "Visa"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visa ${ presenterName }s presentationer"
+      ],
+      "View the presentation": [
+        "Visa presentationen"
+      ],
+      "View whiteboard": [
+        "Visa whiteboard"
+      ],
+      "View your presentation": [
+        "Visa din presentation"
+      ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
+      "Zoom in": [
+        "Zooma in"
+      ],
+      "Zoom out": [
+        "Zooma ut"
       ]
     },
     "Alt": {
@@ -943,6 +1111,12 @@
       ],
       "Join and leave sounds": [
         "Gå med och lämna ljud"
+      ],
+      "Live captions": [
+        "Undertexter i realtid"
+      ],
+      "Self view": [
+        "Egenvy"
       ]
     },
     "Apps dropdown": {
@@ -2692,6 +2866,57 @@
       ],
       "You can send feedback only for meetings you joined.": [
         "Du kan bara skicka feedback för möten du var med på."
+      ],
+      "Could not download the file": [
+        "Kunde inte ladda ner filen"
+      ],
+      "Could not upload the file": [
+        "Kunde inte ladda upp filen"
+      ],
+      "Failed to load the STL preview": [
+        "Misslyckades att ladda STL-förhandsgranskningen"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Filer större än ${ maxSize } kan inte bifogas"
+      ],
+      "Microphone not detected": [
+        "Mikrofon hittades inte"
+      ],
+      "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
+        "Brusreducering kunde inte läsas in för mikrofontestet, så inspelningen spelas upp utan den."
+      ],
+      "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
+        "Brusreducering slutade fungera och stängdes av. Slå på den igen i ljudinställningar."
+      ],
+      "Not enough storage space to record. Free up space and try again.": [
+        "Inte tillräckligt med lagringsutrymme för att spela in. Frigör utrymme och försök igen."
+      ],
+      "Personal meeting not created.": [
+        "Personligt möte har inte skapats."
+      ],
+      "Recording stopped because it could not be saved. We kept it up to this point.": [
+        "Inspelningen avbröts eftersom den inte kunde sparas. Vi har behållit det som spelades in fram till denna punkt."
+      ],
+      "Send or remove the attached file first": [
+        "Skicka eller ta bort den bifogade filen först"
+      ],
+      "The file is empty": [
+        "Filen är tom"
+      ],
+      "The meeting could not be ended. Check your connection and try again.": [
+        "Mötet kunde inte avslutas. Kontrollera din anslutning och försök igen."
+      ],
+      "This file name is too long. Rename the image and try again.": [
+        "Detta filnamn är för långt. Byt namn på bilden och försök igen."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar måste värden avsluta mötet och starta om det."
+      ],
+      "Wait for the attached file to be sent": [
+        "Vänta på den bifogade filen att skickas"
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Whiteboard kunde inte öppnas. Försök igen."
       ]
     },
     "Error message": {
@@ -2748,6 +2973,9 @@
       ],
       "Still waiting?": [
         "Väntar du fortfarande?"
+      ],
+      "Touch your security key to continue.": [
+        "Tryck din säkerhetsnyckel för att fortsätta."
       ]
     },
     "fido2: Label": {
@@ -2873,6 +3101,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-appar"
       ]
     },
     "Info": {
@@ -3900,6 +4131,235 @@
       ],
       "Participants can’t use live captions": [
         "Deltagare kan inte använda undertexter i realtid"
+      ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: fullstor bild"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: lågupplöst förhandsgranskning"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "${ LUMO_SHORT_APP_NAME } emojireaktioner är inte tillgänliga för dig ännu"
+      ],
+      "${ MEET_APP_NAME } needs screen recording access so you can share your screen during the call. After you allow it, macOS will ask you to reopen the app.": [
+        "${ MEET_APP_NAME } behöver åtkomst till skärminspelning för att du ska kunna dela din skärm under samtalet. När du har gett tillåtelse kommer macOS att be dig öppna appen på nytt."
+      ],
+      "${ participantCount } participant is connected, while the secure group has ${ mlsMemberCountText }. This may happen temporarily after someone joins or leaves.": [
+        "${ participantCount } deltagare är ansluten, medan den säkra gruppen har ${ mlsMemberCountText }. Detta kan hända tillfälligt efter att någon anslutit sig till eller lämnat.",
+        "${ participantCount } deltagare är anslutna, medan den säkra gruppen har ${ mlsMemberCountText }. Detta kan hända tillfälligt efter att någon anslutit sig till eller lämnat."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } startade whiteboarden"
+      ],
+      "A participant is presenting": [
+        "En deltagare presenterar"
+      ],
+      "A participant started the whiteboard": [
+        "En deltagare startade whiteboarden"
+      ],
+      "A VPN, a browser extension or a work or school network often causes this.": [
+        "En VPN, ett webbläsartillägg eller ett arbets- eller skolnätverk orsakar ofta detta."
+      ],
+      "A VPN, a firewall or your network may be blocking it, or our service may be busy.": [
+        "En VPN, en brandvägg eller ditt nätverk kan blockera det, eller så kan vår tjänst vara upptagen."
+      ],
+      "Advanced mode: tune every blur constant, then Apply to rebuild the preview. Overrides take precedence over file and Unleash values.": [
+        "Avancerat läge: finjustera varje oskärpekonstant och välj sedan ”Använd” för att återskapa förhandsvisningen. Manuella inställningar har företräde framför värden från filen eller Unleash-inställningar."
+      ],
+      "All your changes will be lost.": [
+        "Alla dina ändringar kommer att gå förlorade."
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Är du säker på att du vill ignorera dina ändringar?"
+      ],
+      "Background blur initializing": [
+        "Bakgrundsoskärpa initieras"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
+      "Captions on": [
+        "Undertexter i realtid på"
+      ],
+      "Check that you copied the full meeting link and try again.": [
+        "Kontrollera att du har kopierat hela möteslänken och försök igen."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Kontrollera ditt Wi-Fi eller din mobildata och försök sedan igen."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Anslut en kamera eller kontrollera dina systeminställningar."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Anslut en mikrofon eller kontrollera dina systeminställningar."
+      ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Anslutningen avbröts. Whiteboarden är skrivskyddad tills du återansluter."
+      ],
+      "Could not load the file": [
+        "Kunde inte ladda filen"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Allt på whiteboarden kommer att tas bort för alla i mötet."
+      ],
+      "File no longer available": [
+        "Fil är inte längre tillgänglig"
+      ],
+      "Get the ${ protonMeet } desktop app": [
+        "Skaffa ${ protonMeet }-appen för stationär dator"
+      ],
+      "Get the desktop app": [
+        "Skaffa appen för stationär dator"
+      ],
+      "Loading attachment": [
+        "Laddar bilaga"
+      ],
+      "Loading preview": [
+        "Laddar förhandsgranskning"
+      ],
+      "Loop an uploaded video or your live camera through background blur.": [
+        "Låt en uppladdad video eller din livekamera löpa genom en bakgrundssuddning."
+      ],
+      "Meeting recordings aren’t supported in Safari private mode.": [
+        "Mötesinspelningar stöds inte i Safari privat läge."
+      ],
+      "On a work or school network, ask IT to allow ${ MEET_APP_NAME } calls": [
+        "Om du befinner dig på ett arbets- eller skolnätverk, be IT-avdelningen att tillåta samtal via ${ MEET_APP_NAME }"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Andra kommer att höra dig. Du kan stänga av det när som helst."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Andra kommer att se dig. Du kan stänga av det när som helst."
+      ],
+      "Participants can turn live captions on. Turn on your own under Display.": [
+        "Deltagare kan aktivera undertexter i realtid. Slå på dina egna under Display."
+      ],
+      "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
+        "${ downloadLink } installera appen, klicka sedan på Gå med i ${ MEET_APP_NAME } appen igen."
+      ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Be ägaren att direkt bjuda in dig till dokumentet."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Aktivera åtkomst till din kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Aktivera åtkomst till din mikrofon och kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Aktivera åtkomst till din mikrofon för den bästa upplevelsen."
+      ],
+      "Please open the document to view it.": [
+        "Öppna dokumentet för att visa det."
+      ],
+      "Please use another browser or download the file.": [
+        "Använd en annan webbläsare eller ladda ner filen."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Vänta tills dina ändringar har synkroniserats med servern."
+      ],
+      "Preview failed to be loaded": [
+        "Förhandsgranskning misslyckades att laddas"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Förhandsgranskning för denna filtyp stöds för närvarande inte i denna webbläsare."
+      ],
+      "Preview for this file type is not supported": [
+        "Förhandsgranskning för denna filtyp stöds inte"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Förhandsgranskning av dokument stöds inte ännu."
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Offentlig delning av dokument stöds ännu inte."
+      ],
+      "Ready to send": [
+        "Redo att skicka"
+      ],
+      "Restore": [
+        "Återställ"
+      ],
+      "Sent a file": [
+        "Skickade en fil"
+      ],
+      "Share this link to invite others. You can also find it anytime under Meeting info in the More options menu.": [
+        "Dela den här länken för att bjuda in andra. Du hittar den också när som helst under Mötesinformation i menyn Fler alternativ."
+      ],
+      "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
+        "Textningstjänsten använder ljudet från mötet. Textningen är endast synlig för dig och sparas inte."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Antalet nedladdningar inkluderar både faktiska nedladdningar och tillfällen när filer förhandsgranskas."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Den krypterade datan är något större på grund av överbelastningen av krypteringen och signaturerna, som säkerställer säkerheten för dina data."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Mötet kommer att avslutas för alla deltagare och whiteboarden kommer att tas bort."
+      ],
+      "The whiteboard is full. Delete some shapes to add new ones.": [
+        "Whiteboarden är full. Ta bort några former för att lägga till nya."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Denna webbläsare stöder inte förhandsgranskning av PDF-dokument. Ladda ner filen."
+      ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Denna fil är för stor för att laddas ner här. Öppna den i ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Denna fil är för stor för att förhandsgranska"
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Detta är för stort för att läggas till på whiteboarden. Prova att lägga till mindre åt gången."
+      ],
+      "This link opens in a new tab. Only continue if you trust the site.": [
+        "Denna länk öppnas i en ny flik. Fortsätt endast om du litar på webbplatsen."
+      ],
+      "This meeting has a time limit. This call will disconnect soon.": [
+        "Detta möte har en tidsgräns. Detta samtal kommer snart att kopplas från."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Det här mötet behöver den senaste versionen av ${ MEET_APP_NAME }. Ladda om sidan och försök igen. Om det inte fungerar, be värden att avsluta mötet och starta det igen."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "För att förflytta dig, dra med handverktyget eller håll nere mellanslagstangenten medan du drar."
+      ],
+      "Try another network, like your phone’s hotspot": [
+        "Prova ett annat nätverk, till exempel din telefons hotspot"
+      ],
+      "Try these:": [
+        "Prova dessa:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Stäng av eventuell VPN eller proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Stäng av webbläsartillägg, som annonsblockerare"
+      ],
+      "Unsaved changes": [
+        "Osparade ändringar"
+      ],
+      "Unsupported file": [
+        "Fil stöds inte"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Vänta några minuter, utifall att det ligger hos oss"
+      ],
+      "Waiting for the host to admit you. The host has been notified that you're waiting.": [
+        "Väntar på att värden ska släppa in dig. Värden har meddelats om att du väntar."
+      ],
+      "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
+        "Väntar på att värden ska starta. Du ansluter när värden startar mötet och släpper in dig."
+      ],
+      "You can end the meeting for everyone once you’re reconnected.": [
+        "Du kan avsluta mötet för alla när du har anslutit igen."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Du är den sista i mötet. När du lämnar kommer whiteboarden att tas bort."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Du är den sista med whiteboarden. När du lämnar kommer den att tas bort."
       ]
     },
     "Label": {
@@ -4227,6 +4687,33 @@
       ],
       "Video: ${ cameraLabel }": [
         "Video: ${ cameraLabel }"
+      ],
+      "Beach landscape background": [
+        "Bakgrund med strandlandskap"
+      ],
+      "Blurred office background": [
+        "Oskarp kontorsbakgrund"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Laddar ner ${ attachment.name }"
+      ],
+      "Fill": [
+        "Fyll"
+      ],
+      "Let our AI help with this request": [
+        "Låt vår AI hjälpa till med denna förfrågan"
+      ],
+      "Mountain landscape background": [
+        "Bakgrund med bergslandskap"
+      ],
+      "Uploading ${ file.name }": [
+        "Laddar upp ${ file.name }"
+      ],
+      "Whiteboard": [
+        "Whiteboard"
+      ],
+      "Whiteboard menu": [
+        "Whiteboard-meny"
       ]
     },
     "Link": {
@@ -4436,6 +4923,21 @@
       ],
       "Repeats yearly": [
         "Upprepas årligen"
+      ],
+      "Repeats every ${ interval } month on the ${ ordinalDay }": [
+        "Upprepas varje ${ interval } månad på den ${ ordinalDay }",
+        "Upprepas varje ${ interval } månader på den ${ ordinalDay }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayName }": [
+        "Upprepas varje ${ interval } vecka på den ${ weekdayName }",
+        "Upprepas varje ${ interval } veckor på den ${ weekdayName }"
+      ],
+      "Repeats every ${ interval } year on ${ monthDay }": [
+        "Upprepas vart ${ interval }:e år den ${ monthDay }",
+        "Upprepas vart ${ interval } år den ${ monthDay }"
+      ],
+      "Repeats on the ${ ordinalDay } of each month": [
+        "Upprepas den ${ ordinalDay } i varje månad"
       ]
     },
     "Notification": {
@@ -4462,6 +4964,12 @@
       ],
       "You can't send a feedback for a meeting you haven't been to": [
         "Du kan inte skicka feedback för ett möte du inte har varit på"
+      ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Länk kunde inte kopieras. Kopiera den från Mina rum."
+      ],
+      "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
+        "Rum skapades, men länken kunde inte kopieras. Kopiera den från Mina rum."
       ]
     },
     "Notification for duplicate filenames in the current upload": {
@@ -4510,6 +5018,21 @@
       ],
       "You need access to the organization key to perform this operation.": [
         "Du behöver åtkomst till organisationsnyckeln för att utföra denna åtgärd."
+      ],
+      "Non-private users can be promoted to admin when they have setup keys": [
+        "Icke-privata användare kan befordras till admin när de har inställningsnycklar"
+      ],
+      "Organization key must be activated to give admin privileges": [
+        "Organisationsnyckel måste aktiveras för att ge administratörsrättigheter"
+      ],
+      "Private users can be promoted to admin when they've signed in for the first time": [
+        "Privata användare kan befordras till admin när de har loggat in för första gången"
+      ],
+      "You must delete all groups before generating a new organization key": [
+        "Du måste ta bort alla grupper innan du genererar en ny organisationsnyckel"
+      ],
+      "You must privatize all users before generating a new organization key": [
+        "Du måste privatisera alla användare innan du genererar en ny organisationsnyckel"
       ]
     },
     "Placeholder": {
@@ -5044,6 +5567,60 @@
       ],
       "Blur and personal": [
         "Oskärpa och personligt"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Är du säker på att du vill stänga förhandsgranskningen?"
+      ],
+      "Audio and video are blocked": [
+        "Ljud och video är blockerade"
+      ],
+      "Can’t connect to the call": [
+        "Kan inte ansluta till samtalet"
+      ],
+      "Clear whiteboard?": [
+        "Rensa whiteboard?"
+      ],
+      "End meeting for everyone?": [
+        "Avsluta möte för alla?"
+      ],
+      "Keyboard shortcuts": [
+        "Tangentbordsgenvägar"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Lämna och ta bort whiteboarden?"
+      ],
+      "No camera detected": [
+        "Ingen kamera upptäckt"
+      ],
+      "No microphone detected": [
+        "Ingen mikrofon upptäckt"
+      ],
+      "Open external link": [
+        "Öppna extern länk"
+      ],
+      "Preview": [
+        "Förhandsgranska"
+      ],
+      "To preview this spreadsheet, download it.": [
+        "För att förhandsgranska detta kalkylblad, ladda ner det."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "För att förhandsgranska detta kalkylblad, öppna det i ${ SHEETS_APP_NAME } eller ladda ner det."
+      ],
+      "Update required": [
+        "Uppdatering krävs"
+      ],
+      "Use your camera?": [
+        "Använd din kamera?"
+      ],
+      "Use your microphone?": [
+        "Använd din mikrofon?"
+      ],
+      "Your changes are not synced yet": [
+        "Dina ändringar är inte synkroniserade än"
+      ],
+      "You’re offline": [
+        "Du är offline"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5075,6 +5652,9 @@
       ],
       "People included in meeting's MLS group": [
         "Personer som ingår i mötets MLS-grupp"
+      ],
+      "People currently connected to the meeting": [
+        "Personer som för närvarande är anslutna till mötet"
       ]
     },
     "Validation": {
@@ -5124,6 +5704,140 @@
     "Meeting schedule, several weekdays": {
       "Repeats every ${ weekdayList }": [
         "Upprepas varje ${ weekdayList }"
+      ],
+      "Repeats every ${ interval } week on ${ weekdayList }": [
+        "Upprepas varje ${ interval } vecka på ${ weekdayList }",
+        "Upprepas varje ${ interval } veckor på ${ weekdayList }"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Fortsätt utan det"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Fortsätt utan det"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Öppna i ${ SHEETS_APP_NAME }"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } eller ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Pil"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Rita"
+      ],
+      "Ellipse": [
+        "Ellips"
+      ],
+      "Eraser": [
+        "Suddgummi"
+      ],
+      "Frame tool": [
+        "Rutverktyg"
+      ],
+      "Hand": [
+        "Hand"
+      ],
+      "Laser pointer": [
+        "Laserpekare"
+      ],
+      "Line": [
+        "Rad"
+      ],
+      "Rectangle": [
+        "Rektangel"
+      ],
+      "Redo": [
+        "Gör om"
+      ],
+      "Select all": [
+        "Välj alla"
+      ],
+      "Selection": [
+        "Val"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Ångra"
+      ],
+      "Zoom in": [
+        "Zooma in"
+      ],
+      "Zoom out": [
+        "Zooma ut"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Åtgärder"
+      ],
+      "Tools": [
+        "Verktyg"
+      ]
+    },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Öppna i ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Öppna i ${ appName } (beta)"
+      ]
+    },
+    "Subtitle": {
+      "This system agent creates live captions. It is not a participant and cannot send messages.": [
+        "Det här systemet skapar undertexter i realtid. Det är inte en deltagare och kan inte skicka meddelanden."
+      ]
+    },
+    "unprivatization": {
+      "Admins can't access the data of private users and can't reset their password.": [
+        "Administratörer kan inte komma åt privata användares data och kan inte återställa deras lösenord."
+      ]
+    },
+    "user_modal": {
+      "This user gets administrator rights the next time they sign in.": [
+        "Den här användaren får administratörsrättigheter nästa gång hen loggar in."
+      ],
+      "Upgrade to a supported plan to use admin roles.": [
+        "Uppgradera till en stödd version för att använda administratörroller."
+      ],
+      "You can't change your own roles. Ask another admin to change them.": [
+        "Du kan inte ändra dina egna roller. Be en annan administratör att ändra dem."
+      ],
+      "You'll be able to assign roles once the user has accepted the invitation.": [
+        "Du kommer att kunna tilldela roller när användaren har accepterat inbjudan."
       ]
     }
   }
