@@ -10,14 +10,12 @@ import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import type { Optional } from '@proton/shared/lib/interfaces/utils';
 
 import type { OfferProduct } from './helpers/getOfferProduct';
-import type { BlackFriday2026OfferId } from './operations/blackFriday2026offers';
 
 export type OfferId =
     | 'go-unlimited-2022'
     | 'mail-trial-2023'
     | 'pass-family-plan-2024-yearly'
-    | 'unlimited-to-duo-discounted'
-    | BlackFriday2026OfferId;
+    | 'unlimited-to-duo-discounted';
 
 export type OfferGlobalFeatureCodeValue = Record<OfferId, boolean>;
 

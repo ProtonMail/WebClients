@@ -1,6 +1,5 @@
 import type { CouponConfig } from '@proton/payments-hooks/ui/coupon-config/interface';
 
-import { blackFriday2026Config } from './blackFriday2026';
 import { cancellationFlow } from './cancellation-flow';
 import { monthlyNudgeConfig } from './monthlyNudge';
 import { porkbunConfig } from './porkbun';
@@ -13,7 +12,6 @@ import { vpn15mConfig } from './vpn15m';
 export const defaultCouponConfigs: CouponConfig[] = [
     monthlyNudgeConfig,
     vpn15mConfig,
-    blackFriday2026Config,
     cancellationFlow,
     tryMailPlus0724Config,
     tryMailPlus0926Config,

@@ -127,30 +127,6 @@
 		}
 	}
 
-	&--black-friday-2026 {
-		// used for Black Friday 2026
-		&#{&} {
-			&,
-			&:hover,
-			&:focus {
-				background: linear-gradient(121.44deg, #fffad7 1.71%, #ffc283 57.71%, #ff8383 97.19%);
-				color: #08031f;
-				border: 0;
-				border-radius: var(--border-radius-md);
-				text-transform: uppercase;
-				font-weight: var(--font-weight-semibold);
-			}
-
-			&.button-medium {
-				--padding-inline: #{rem(16)};
-
-				> span {
-					gap: rem(6);
-				}
-			}
-		}
-	}
-
 	// Unlimited to Duo discounted offer
 	&--unlimited-to-duo-discounted {
 		&#{&} {
