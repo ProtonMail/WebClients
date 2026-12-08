@@ -72,11 +72,16 @@ export const markMessagesAsReadPending = (
     const { messages } = action.meta.arg;
 
     messages.forEach((message) => {
+        const messageState = getMessage(state, message.ID);
+
+        // Pending-only: the reminder is cleared even if already read. Not reused for rollbacks, which must keep it
+        if (messageState?.data?.DisplaySnoozedReminder) {
+            messageState.data.DisplaySnoozedReminder = false;
+        }
+
         if (message.Unread === 0) {
             return;
         }
-
-        const messageState = getMessage(state, message.ID);
 
         if (messageState) {
             if (messageState.data) {
@@ -114,13 +119,20 @@ export const markConversationsAsReadPending = (
     const { conversations, labelID } = action.meta.arg;
 
     conversations.forEach((conversation) => {
+        const messageStates = getMessagesByConversationID(state, conversation.ID);
+
+        // Pending-only: the reminder is cleared even if already read. Not reused for rollbacks, which must keep it
+        messageStates.forEach((messageState) => {
+            if (messageState?.data?.DisplaySnoozedReminder) {
+                messageState.data.DisplaySnoozedReminder = false;
+            }
+        });
+
         const conversationLabel = conversation?.Labels?.find((label) => label.ID === labelID);
 
         if (conversationLabel?.ContextNumUnread === 0) {
             return;
         }
-
-        const messageStates = getMessagesByConversationID(state, conversation.ID);
 
         // Update all messages attach to the same conversation in message state
         messageStates.forEach((messageState) => {

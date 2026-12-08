@@ -70,6 +70,28 @@ export const markConversationsAsRead = (
     });
 };
 
+// Reverts markConversationsAsRead when the request fails: only the labels it decreased are increased again.
+// markConversationsAsUnread can't be used, it increases the counters even for conversations that were already read.
+export const rollbackMarkConversationsAsRead = (
+    state: Draft<ModelState<LabelCount[]>>,
+    action: PayloadAction<{ conversations: Conversation[]; labelID: string }>
+) => {
+    const { conversations } = action.payload;
+
+    conversations.forEach((conversation) => {
+        conversation?.Labels?.forEach((conversationLabel) => {
+            if (conversationLabel?.ContextNumUnread === 0) {
+                return;
+            }
+
+            const conversationCounter = state.value?.find((counter) => counter.LabelID === conversationLabel.ID);
+            if (conversationCounter) {
+                conversationCounter.Unread = safeIncreaseCount(conversationCounter.Unread, 1);
+            }
+        });
+    });
+};
+
 export const markMessagesAsUnread = (
     state: Draft<ModelState<LabelCount[]>>,
     action: PayloadAction<{

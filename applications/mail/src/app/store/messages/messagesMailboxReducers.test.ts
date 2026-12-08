@@ -45,6 +45,47 @@ describe('messagesReducer', () => {
         });
     });
 
+    describe('snooze reminder', () => {
+        it('should clear the reminder of an already read message', () => {
+            const messageState = {
+                localID: 'msg1',
+                data: { ID: 'msg1', Unread: 0, DisplaySnoozedReminder: true } as Message,
+            } as MessageState;
+            const state = { msg1: messageState } as Draft<MessagesState>;
+
+            markMessagesAsReadPending(state, {
+                type: 'markMessagesAsRead/pending',
+                payload: undefined,
+                meta: { arg: { messages: [{ ID: 'msg1', Unread: 0 } as MessageMetadata], labelID: 'label1' } },
+            });
+
+            expect(messageState.data?.DisplaySnoozedReminder).toBe(false);
+        });
+
+        it('should clear the reminder of messages of an already read conversation', () => {
+            const messageState = {
+                localID: 'msg1',
+                data: { ID: 'msg1', Unread: 0, ConversationID: 'conv1', DisplaySnoozedReminder: true } as Message,
+            } as MessageState;
+            const state = { msg1: messageState } as Draft<MessagesState>;
+
+            markConversationsAsReadPending(state, {
+                type: 'markConversationsAsRead/pending',
+                payload: undefined,
+                meta: {
+                    arg: {
+                        conversations: [
+                            { ID: 'conv1', Labels: [{ ID: 'label1', ContextNumUnread: 0 }] } as Conversation,
+                        ],
+                        labelID: 'label1',
+                    },
+                },
+            });
+
+            expect(messageState.data?.DisplaySnoozedReminder).toBe(false);
+        });
+    });
+
     describe('markMessagesAsUnreadPending', () => {
         it('should mark read messages as unread', () => {
             const messageState: MessageState = {

@@ -391,6 +391,27 @@ describe('conversationsReducers', () => {
                 ).toBe(true);
             });
 
+            it('should clear the snooze reminder on an already read conversation and its messages', () => {
+                state[conversationID]!.Conversation.DisplaySnoozedReminder = true;
+                state[conversationID]!.Messages = [{ ID: 'm1', Unread: 0, DisplaySnoozedReminder: true } as any];
+
+                markConversationsAsReadPending(state, {
+                    type: 'markConversationsAsRead/pending',
+                    payload: undefined,
+                    meta: {
+                        arg: {
+                            conversations: [
+                                { ...mockConversation, Labels: [{ ID: MAILBOX_LABEL_IDS.INBOX, ContextNumUnread: 0 }] },
+                            ],
+                            labelID: MAILBOX_LABEL_IDS.INBOX,
+                        },
+                    },
+                });
+
+                expect(state[conversationID]!.Conversation.DisplaySnoozedReminder).toBe(false);
+                expect(state[conversationID]!.Messages![0].DisplaySnoozedReminder).toBe(false);
+            });
+
             it('should skip already read conversations', () => {
                 const readConversation = {
                     ...mockConversation,
