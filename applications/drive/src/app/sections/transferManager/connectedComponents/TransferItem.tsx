@@ -158,7 +158,10 @@ export const TransferItem = ({ entry, onShare, cancelTransfer, retryTransfer, on
                     {entry.name}
                 </span>
                 <div className="gap-1 flex flex-nowrap items-center">
-                    <span className="flex items-center gap-1 text-sm color-weak" data-testid="transfer-row:status">
+                    <span
+                        className="shrink-0 flex items-center gap-1 text-sm color-weak"
+                        data-testid="transfer-row:status"
+                    >
                         {getStatusLabel(entry)}
                     </span>
                     {/* TODO: Uncomment once Show location is able to highlight and scroll to the item */}

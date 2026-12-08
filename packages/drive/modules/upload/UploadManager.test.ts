@@ -2,8 +2,19 @@ import { NodeType } from '@protontech/drive-sdk';
 
 import { UploadManager } from './UploadManager';
 import { EMPTY_FOLDER_PLACEHOLDER_FILE, EMPTY_FOLDER_PLACEHOLDER_MIMETYPE } from './constants';
+import { useUploadControllerStore } from './store/uploadController.store';
 import { useUploadQueueStore } from './store/uploadQueue.store';
-import { EmptyFileDecision, type FileUploadItem, type PhotosUploadItem, isPhotosUploadItem } from './types';
+import {
+    EmptyFileDecision,
+    type FileUploadItem,
+    type PhotosUploadItem,
+    UploadStatus,
+    isPhotosUploadItem,
+} from './types';
+import { FileUnreadableError } from './utils/findUnreadableFiles';
+import { uploadLogError } from './utils/uploadLogger';
+
+vi.mock('./utils/uploadLogger');
 
 const createFileWithPath = (name: string, path: string) => {
     const file = new File(['test content'], name);
@@ -16,6 +27,17 @@ const createEmptyFileWithPath = (name: string, path: string, type?: string) => {
     Object.defineProperty(file, 'webkitRelativePath', { value: path });
     return file;
 };
+
+// Some browsers hand over a dropped file that is not empty on disk as a 0-byte File: a 0-length
+// slice reads fine, but reading it whole fails (DRVWEB-5615). Only the whole read is mocked.
+const createUnreadableFileWithPath = (name: string, path: string, errorName = 'NotFoundError') => {
+    const file = createEmptyFileWithPath(name, path);
+    vi.spyOn(file, 'arrayBuffer').mockRejectedValue(new DOMException('File could not be read', errorName));
+    return file;
+};
+
+const getQueueItem = (name: string) =>
+    Array.from(useUploadQueueStore.getState().queue.values()).find((item) => item.name === name) as FileUploadItem;
 
 vi.mock('./orchestration/UploadOrchestrator', () => {
     return {
@@ -211,6 +233,133 @@ describe('UploadManager', () => {
 
             const queueItems = Array.from(useUploadQueueStore.getState().queue.values());
             expect(queueItems).toHaveLength(0);
+        });
+    });
+
+    describe('unreadable 0-byte files', () => {
+        beforeEach(() => {
+            vi.mocked(uploadLogError).mockClear();
+        });
+
+        it.each(['NotFoundError', 'NotReadableError', 'SecurityError'])(
+            'should fail a 0-byte file whose whole read fails with %s instead of prompting for it',
+            async (errorName) => {
+                const emptyFileResolver = vi.fn().mockResolvedValue(EmptyFileDecision.Allow);
+                uploadManager.setEmptyFileResolver(emptyFileResolver);
+                const file = createUnreadableFileWithPath('gone.txt', 'gone.txt', errorName);
+                await expect(file.slice(0).arrayBuffer()).resolves.toHaveProperty('byteLength', 0);
+
+                await uploadManager.upload([file], 'parent-uid-123');
+
+                expect(emptyFileResolver).not.toHaveBeenCalled();
+                const item = getQueueItem('gone.txt');
+                expect(item.status).toBe(UploadStatus.Failed);
+                expect(item.error).toBeInstanceOf(FileUnreadableError);
+                expect(item.allowEmptyFile).toBe(false);
+            }
+        );
+
+        it('should still prompt for a 0-byte file whose read fails with another error', async () => {
+            const emptyFileResolver = vi.fn().mockResolvedValue(EmptyFileDecision.Allow);
+            uploadManager.setEmptyFileResolver(emptyFileResolver);
+
+            await uploadManager.upload([createUnreadableFileWithPath('odd.txt', 'odd.txt', 'AbortError')], 'parent');
+
+            expect(emptyFileResolver).toHaveBeenCalledWith(['odd.txt']);
+            expect(getQueueItem('odd.txt').status).toBe(UploadStatus.Pending);
+        });
+
+        it('should queue the other files of the drop as usual', async () => {
+            const emptyFileResolver = vi.fn().mockResolvedValue(EmptyFileDecision.Allow);
+            uploadManager.setEmptyFileResolver(emptyFileResolver);
+
+            await uploadManager.upload(
+                [
+                    createUnreadableFileWithPath('gone.txt', 'gone.txt'),
+                    createUnreadableFileWithPath('nested-gone.txt', 'MyFolder/nested-gone.txt'),
+                    createEmptyFileWithPath('empty.txt', 'MyFolder/empty.txt'),
+                    createFileWithPath('file.txt', 'file.txt'),
+                ],
+                'parent-uid-123'
+            );
+
+            expect(emptyFileResolver).toHaveBeenCalledWith(['empty.txt']);
+            expect(getQueueItem('nested-gone.txt').status).toBe(UploadStatus.Failed);
+            expect(getQueueItem('nested-gone.txt').error).toBeInstanceOf(FileUnreadableError);
+            expect(getQueueItem('empty.txt')).toMatchObject({ status: UploadStatus.Pending, allowEmptyFile: true });
+            expect(getQueueItem('file.txt')).toMatchObject({ status: UploadStatus.Pending, allowEmptyFile: false });
+
+            const { getController } = useUploadControllerStore.getState();
+            expect(getController(getQueueItem('gone.txt').uploadId)).toBeUndefined();
+            expect(getController(getQueueItem('nested-gone.txt').uploadId)).toBeUndefined();
+            expect(getController(getQueueItem('file.txt').uploadId)).toBeDefined();
+        });
+
+        it('should fail an unreadable photo', async () => {
+            await uploadManager.uploadPhotos([createUnreadableFileWithPath('gone.jpg', 'gone.jpg')]);
+
+            expect(getQueueItem('gone.jpg').status).toBe(UploadStatus.Failed);
+            expect(getQueueItem('gone.jpg').error).toBeInstanceOf(FileUnreadableError);
+            expect(
+                useUploadControllerStore.getState().getController(getQueueItem('gone.jpg').uploadId)
+            ).toBeUndefined();
+        });
+
+        it('should keep an unreadable file failed on retry', async () => {
+            await uploadManager.upload([createUnreadableFileWithPath('gone.txt', 'gone.txt')], 'parent-uid-123');
+            const { uploadId, error } = getQueueItem('gone.txt');
+
+            uploadManager.retryUpload(uploadId);
+
+            expect(getQueueItem('gone.txt')).toMatchObject({ status: UploadStatus.Failed, error });
+        });
+
+        it('should log once per upload, with counts only', async () => {
+            await uploadManager.upload(
+                [
+                    createUnreadableFileWithPath('gone1.txt', 'gone1.txt'),
+                    createUnreadableFileWithPath('gone2.txt', 'gone2.txt'),
+                    createEmptyFileWithPath('empty.txt', 'empty.txt'),
+                ],
+                'parent-uid-123'
+            );
+
+            expect(uploadLogError).toHaveBeenCalledTimes(1);
+            expect(uploadLogError).toHaveBeenCalledWith(
+                'Unreadable 0-byte files',
+                new Error('Unreadable 0-byte files'),
+                {
+                    batchId: expect.any(String),
+                    zeroByteFileCount: 3,
+                    unreadableFileCount: 2,
+                }
+            );
+        });
+
+        it('should read at most 10 0-byte files at once', async () => {
+            let inFlight = 0;
+            let maxInFlight = 0;
+            const files = Array.from({ length: 25 }, (_, index) => {
+                const file = createEmptyFileWithPath(`empty${index}.txt`, `empty${index}.txt`);
+                vi.spyOn(file, 'arrayBuffer').mockImplementation(async () => {
+                    inFlight += 1;
+                    maxInFlight = Math.max(maxInFlight, inFlight);
+                    await new Promise((resolve) => setTimeout(resolve, 0));
+                    inFlight -= 1;
+                    return new ArrayBuffer(0);
+                });
+                return file;
+            });
+
+            await uploadManager.upload(files, 'parent-uid-123');
+
+            expect(maxInFlight).toBe(10);
+        });
+
+        it('should not log when every 0-byte file is readable', async () => {
+            await uploadManager.upload([createEmptyFileWithPath('empty.txt', 'empty.txt')], 'parent-uid-123');
+
+            expect(uploadLogError).not.toHaveBeenCalled();
         });
     });
 
