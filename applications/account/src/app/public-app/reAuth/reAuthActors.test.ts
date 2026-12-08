@@ -54,7 +54,8 @@ describe('submitPassword', () => {
         const { output, login, api } = submitPassword({ needsKeys: false });
         await expect(output).resolves.toEqual({ unlockWithSalts: undefined });
         expect(mockSrpAuth).toHaveBeenCalledWith(expect.objectContaining({ credentials: { password: 'password' } }));
-        expect(login).toHaveBeenCalledWith({ ...state.session, interruptions: ['reauth'] });
+        // Kept for the address setup of an account without keys
+        expect(login).toHaveBeenCalledWith({ ...state.session, loginPassword: 'password', interruptions: ['reauth'] });
         expect(api).not.toHaveBeenCalled();
         expect(mockHandleReAuthKeyPassword).not.toHaveBeenCalled();
     });

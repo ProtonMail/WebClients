@@ -30,7 +30,6 @@ import type { FreePlanDefault, Plan } from '@proton/shared/lib/payments/plan/int
 import useLoad from '../../../../../hooks/useLoad';
 
 interface AlsoInYourPlanSectionContextValue {
-    app: APP_NAMES;
     plan: Plan | undefined;
     freePlan: FreePlanDefault;
     isBundlePlan: boolean;
@@ -104,7 +103,6 @@ const AlsoInYourPlanSection = ({
     return (
         <AlsoInYourPlanSectionContext.Provider
             value={{
-                app,
                 freePlan,
                 plan,
                 isBundlePlan: !!allProductsSubscription,

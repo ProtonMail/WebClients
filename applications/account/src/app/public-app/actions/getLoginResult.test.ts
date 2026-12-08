@@ -1,9 +1,14 @@
 import { Product } from '@proton/shared/lib/ProductEnum';
+import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
+import type { ProduceForkParametersFull } from '@proton/shared/lib/authentication/fork/produce';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
+import { UserType } from '@proton/shared/lib/interfaces/User';
+import { buildUser } from '@proton/shared/testing/buildUser';
 
 import type { AppIntent, AuthSession } from '../authSession';
 import { getPaths } from '../helper';
+import { type ProduceForkData, SSOType } from './forkInterface';
 import { getLoginResult } from './getLoginResult';
 
 const api = vi.fn() as unknown as Api;
@@ -70,5 +75,83 @@ describe('getLoginResult signup redirect', () => {
         const url = await getSignupUrl({ appIntent: { app: APPS.PROTONPASS } });
 
         expect(url.searchParams.get('signupProduct')).toBe(Product.Pass);
+    });
+});
+
+describe('getLoginResult address setup', () => {
+    const getResult = ({
+        forkState,
+        session: sessionOverrides,
+    }: { forkState?: ProduceForkData; session?: Partial<AuthSession> } = {}) => {
+        const initialSearchParams = new URLSearchParams();
+        const session = {
+            flow: 'login',
+            loginPassword: 'password',
+            data: {
+                UID: 'uid',
+                localID: 1,
+                User: buildUser({ Type: UserType.EXTERNAL, Keys: [] }),
+                persistedSession: { source: SessionSource.Proton },
+            },
+            ...sessionOverrides,
+        } as unknown as AuthSession;
+
+        return getLoginResult({
+            api,
+            session,
+            forkState,
+            initialSearchParams,
+            preAppIntent: APPS.PROTONMAIL,
+            paths: getPaths({
+                maybeLocalePrefix: '',
+                forkState: undefined,
+                app: undefined,
+                productParam: undefined,
+                searchParams: initialSearchParams,
+            }),
+        });
+    };
+
+    it('asks an external account signing in to Mail for its address in the sign-in', async () => {
+        expect(await getResult()).toMatchObject({
+            type: 'setup-address',
+            location: '/setup-proton-address',
+            payload: { app: APPS.PROTONMAIL },
+        });
+    });
+
+    it('asks a picked account without keys for its password first, to protect its new keys with', async () => {
+        expect(await getResult({ session: { flow: 'switch', loginPassword: undefined } })).toMatchObject({
+            type: 'reauth',
+            payload: { reAuthType: 'default' },
+        });
+    });
+
+    it("leaves the address to a Mail fork, which asks for it after the fork's own reauth", async () => {
+        const result = await getResult({
+            forkState: {
+                type: SSOType.Proton,
+                payload: {
+                    forkParameters: {
+                        app: APPS.PROTONMAIL,
+                        state: 'state',
+                        prompt: 'login',
+                    } as ProduceForkParametersFull,
+                },
+            },
+            // Has keys, so only the fork's prompt asks for a reauth
+            session: {
+                flow: 'switch',
+                loginPassword: undefined,
+                data: {
+                    UID: 'uid',
+                    localID: 1,
+                    User: buildUser({ Type: UserType.EXTERNAL }),
+                    persistedSession: { source: SessionSource.Proton },
+                },
+            } as unknown as Partial<AuthSession>,
+        });
+
+        expect(result).toMatchObject({ type: 'reauth' });
     });
 });

@@ -4,15 +4,17 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { type User, UserType } from '@proton/shared/lib/interfaces/User';
-import { handleCreateAddressAndKey } from '@proton/shared/lib/keys/setupAddress';
+import { handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
 
+import { upgradeKeysAndFinalize } from './accountKeys';
 import { UnavailableUsernameError, createClaimedAddressAndFinalize, loadClaimedAddressSetup } from './claimedAddress';
+import { finalizeSignIn } from './finalizeSignIn';
 import type { LoginFlowContext } from './loginFlowContext';
 
 vi.mock('@proton/shared/lib/api/addresses', () => ({ getAllAddresses: vi.fn() }));
 vi.mock('@proton/shared/lib/keys/setupAddress', async () => ({
     ...(await vi.importActual<any>('@proton/shared/lib/keys/setupAddress')),
-    handleCreateAddressAndKey: vi.fn(),
+    handleAddressGeneration: vi.fn(),
 }));
 vi.mock('./accountKeys', () => ({ upgradeKeysAndFinalize: vi.fn() }));
 vi.mock('./finalizeSignIn', () => ({ finalizeSignIn: vi.fn() }));
@@ -93,15 +95,80 @@ describe('createClaimedAddressAndFinalize', () => {
 
             expect(failure).toBeInstanceOf(UnavailableUsernameError);
             expect(failure).toMatchObject({ message: `error ${code}`, cause: error });
-            expect(handleCreateAddressAndKey).not.toHaveBeenCalled();
+            expect(handleAddressGeneration).not.toHaveBeenCalled();
         }
     );
 
     it('fails with a later error as it is, whatever its code: something may have been created by then', async () => {
         const error = apiError(API_CUSTOM_ERROR_CODES.ALREADY_USED);
         const api = vi.fn(() => Promise.resolve({})) as unknown as Api;
-        vi.mocked(handleCreateAddressAndKey).mockRejectedValue(error);
+        vi.mocked(handleAddressGeneration).mockRejectedValue(error);
 
         await expect(create(api)).rejects.toBe(error);
+    });
+});
+
+describe('createClaimedAddressAndFinalize key passwords', () => {
+    const fetchedUser = { ID: 'user', Name: 'new' } as User;
+    const run = (unlocked: Parameters<typeof createClaimedAddressAndFinalize>[1]['unlocked']) =>
+        createClaimedAddressAndFinalize(
+            {
+                api: vi.fn(() => Promise.resolve({ User: fetchedUser })),
+                preAuthKTVerifier: { preAuthKTVerify: vi.fn() },
+                productParam: 'mail',
+            } as unknown as LoginFlowContext,
+            {
+                user: { Name: '' } as User,
+                loginPassword: 'login-password',
+                unlocked,
+                username: 'new',
+                domain: 'proton.me',
+                checkAvailability: false,
+            }
+        );
+
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.mocked(getAllAddresses).mockResolvedValue([] as Address[]);
+        // As the helper does: the key password the keys are protected with after the step
+        vi.mocked(handleAddressGeneration).mockImplementation(async ({ setup }) =>
+            setup.mode === 'create' ? setup.keyPassword : 'new-key-password'
+        );
+    });
+
+    it('protects the new address key with the unlocked key password, and signs in with the unlocked passwords', async () => {
+        await run({ keyPassword: 'key-password', clearKeyPassword: 'second-password', isOnePasswordMode: false });
+
+        expect(handleAddressGeneration).toHaveBeenCalledWith(
+            expect.objectContaining({ setup: { mode: 'create', keyPassword: 'key-password' } })
+        );
+        expect(upgradeKeysAndFinalize).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({
+                user: fetchedUser,
+                loginPassword: 'login-password',
+                keyPassword: 'key-password',
+                clearKeyPassword: 'second-password',
+                isOnePasswordMode: false,
+            })
+        );
+        expect(finalizeSignIn).not.toHaveBeenCalled();
+    });
+
+    it('sets up keys with the login password, and signs in with their new key password', async () => {
+        await run(undefined);
+
+        expect(handleAddressGeneration).toHaveBeenCalledWith(
+            expect.objectContaining({ setup: { mode: 'setup', loginPassword: 'login-password' } })
+        );
+        expect(finalizeSignIn).toHaveBeenCalledWith(
+            expect.anything(),
+            expect.objectContaining({
+                loginPassword: 'login-password',
+                keyPassword: 'new-key-password',
+                clearKeyPassword: 'login-password',
+            })
+        );
+        expect(upgradeKeysAndFinalize).not.toHaveBeenCalled();
     });
 });

@@ -24,8 +24,8 @@ import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import type { Renew } from '@proton/shared/lib/payments/subscription/constants';
 
-import type { AddressGeneration } from '../../private-app/setup-address/addressGeneration';
 import type { AppIntent, AuthFlows, AuthSession } from '../authSession';
+import type { AddressGeneration } from '../setupAddress/addressGeneration';
 
 export interface SessionData {
     resumedSessionResult: ResumedSessionResult;

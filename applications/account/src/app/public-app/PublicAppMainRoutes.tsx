@@ -28,6 +28,7 @@ import JoinMagicLinkContainer from './joinMagicLink/JoinMagicLinkContainer';
 import TokenRedemptionContainer from './orgJoiningLink/TokenRedemptionContainer';
 import { usePublicAppAuth } from './publicAppAuth';
 import ReAuthContainer from './reAuth/ReAuthContainer';
+import SetupAddressContainer from './setupAddress/SetupAddressContainer';
 import PublicAppSignIn from './sign-in/PublicAppSignIn';
 import SessionNotificationMethodWithLumo from './sign-in/SessionNotificationMethodWithLumo';
 import SigninHelpContainer from './sign-in/SigninHelpContainer';
@@ -176,6 +177,11 @@ const PublicAppMainRoutes = () => {
                                 {locationState?.type === 'reauth' && (
                                     <Route path={ACCOUNT_PATHS.REAUTH}>
                                         <ReAuthContainer state={locationState.payload} />
+                                    </Route>
+                                )}
+                                {locationState?.type === 'setup-address' && (
+                                    <Route path={ACCOUNT_PATHS.SETUP_ADDRESS}>
+                                        <SetupAddressContainer state={locationState.payload} />
                                     </Route>
                                 )}
                                 {locationState?.type === 'app-switcher' && (

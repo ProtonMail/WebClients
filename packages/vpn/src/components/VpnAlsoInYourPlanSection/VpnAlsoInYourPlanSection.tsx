@@ -6,7 +6,6 @@ import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
-import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton/atoms/DashboardCard/DashboardCard';
@@ -183,7 +182,6 @@ const cards = ({ plan, space, freePlan }: CardProps): Card[] => {
 export const VpnAlsoInYourPlanSection = ({ app }: { app: APP_NAMES }) => {
     const api = useApi();
     const [user] = useUser();
-    const { APP_NAME } = useConfig();
     const [subscription, loadingSubscription] = useSubscriptionForApp(app);
     const [allSubscriptions = []] = useAllSubscriptions();
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
@@ -317,9 +315,7 @@ export const VpnAlsoInYourPlanSection = ({ app }: { app: APP_NAMES }) => {
                                     <ButtonLike
                                         onAppClick={() => onCardClick(card.app)}
                                         as={ProductLink}
-                                        ownerApp={APP_NAME}
                                         appToLinkTo={card.app}
-                                        app={app}
                                         user={user}
                                         fullWidth
                                         shape="solid"

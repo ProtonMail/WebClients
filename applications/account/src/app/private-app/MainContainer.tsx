@@ -75,13 +75,10 @@ import type {
 } from '@proton/settings/router-params';
 import { getRoutes } from '@proton/settings/routes';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
-import { stripLocalBasenameFromPathname } from '@proton/shared/lib/authentication/pathnameHelper';
-import { APPS, SETUP_ADDRESS_PATH, VPN_TV_PATHS, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
+import { APPS, VPN_TV_PATHS, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
 import { getIsAccountRecoveryAvailable } from '@proton/shared/lib/helpers/recovery';
-import { stripLeadingAndTrailingSlash } from '@proton/shared/lib/helpers/string';
 import { getPathFromLocation } from '@proton/shared/lib/helpers/url';
 import { localeCode } from '@proton/shared/lib/i18n';
-import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
 import { useFlag } from '@proton/unleash/useFlag';
 import { GetStartedOnboarding } from '@proton/vpn/components/Onboarding';
 import { TVContainer } from '@proton/vpn/components/tv/containers/TVContainer';
@@ -90,6 +87,7 @@ import { NavigationProvider } from '@proton/vpn/contexts/navigation';
 
 import Layout from '../public-app/layout/Layout';
 import Main from '../public-app/layout/Main';
+import SettingsSetupAddressModal from '../public-app/setupAddress/SettingsSetupAddressModal';
 import AccountStartupModals from './AccountStartupModals';
 import { getAssistantKillSwitch } from './assistantKillSwitch';
 import { useSettingsApp } from './useSettingsApp';
@@ -324,14 +322,6 @@ const MainContainerContent = () => {
         />
     );
 
-    if (
-        getRequiresAddressSetup(app, user) &&
-        location.pathname !== `${pathPrefix}${routes.account.routes.password.to}`
-    ) {
-        const toPath = `/${stripLeadingAndTrailingSlash(stripLocalBasenameFromPathname(location.pathname))}`;
-        return <Redirect to={`${SETUP_ADDRESS_PATH}?to=${app}&to-type=settings&to-path=${toPath}`} />;
-    }
-
     const match = matchPath<{ code: string }>(location.pathname, VPN_TV_PATH_WITH_CODE);
     if (app === APPS.PROTONVPN_SETTINGS && match) {
         return (
@@ -367,6 +357,11 @@ const MainContainerContent = () => {
         <NavigationProvider prefix={pathPrefix}>
             <PrivateAppContainer top={top} header={header} sidebar={sidebar}>
                 <AccountStartupModals />
+                <SettingsSetupAddressModal
+                    app={app}
+                    passwordPath={`${pathPrefix}${routes.account.routes.password.to}`}
+                    dashboardPath={routes.account.routes.dashboard.to}
+                />
                 {offerEntry.modal}
                 <FeatureTour />
                 <SettingsRoutes

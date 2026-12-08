@@ -7,12 +7,13 @@ import SubscriptionModalProvider from '@proton/payments-ui/containers/payments/s
 import { PaymentsContextProvider } from '@proton/payments-ui/ui/context/PaymentContext';
 import { SafetyReviewRoute } from '@proton/safety-review/components/SafetyReviewRoute';
 import { getRoutesWithoutSlug } from '@proton/settings/routesWithoutSlug';
+import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
+import { getValidatedApp } from '@proton/shared/lib/authentication/fork/validation';
 import { APPS } from '@proton/shared/lib/constants';
 
 import AccountLoaderPage from '../AccountLoaderPage';
 import MainContainer from './MainContainer';
 import PartnerClaimContainer from './containers/PartnerClaimContainer';
-import SetupAddressContainer from './setup-address/SetupAddressContainer';
 
 const SetupMainContainer: FunctionComponent = () => {
     const routes = getRoutesWithoutSlug();
@@ -21,7 +22,10 @@ const SetupMainContainer: FunctionComponent = () => {
             <AccountSpotlightsProvider>
                 <Switch>
                     <Route path={routes.setup}>
-                        <SetupAddressContainer />
+                        {/* Older links: the app's settings ask for the address when it needs one */}
+                        <Redirect
+                            to={`/${getSlugFromApp(getValidatedApp(new URLSearchParams(location.search).get('to') || '') || APPS.PROTONMAIL)}`}
+                        />
                     </Route>
                     <Route path={routes.securityCheckup}>
                         <SubscriptionModalProvider app={APPS.PROTONACCOUNT}>

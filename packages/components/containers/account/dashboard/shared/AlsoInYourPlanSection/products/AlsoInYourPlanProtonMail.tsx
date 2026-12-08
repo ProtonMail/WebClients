@@ -22,7 +22,7 @@ const AlsoInYourPlanProtonMail = () => {
         return null;
     }
 
-    const { app, plan, isBundlePlan } = planSectionContext;
+    const { plan, isBundlePlan } = planSectionContext;
 
     const cardConfig = {
         app: APPS.PROTONMAIL,
@@ -37,7 +37,7 @@ const AlsoInYourPlanProtonMail = () => {
         ],
     };
 
-    return <AlsoInYourPlanSectionCard app={app} config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
+    return <AlsoInYourPlanSectionCard config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
 };
 
 export default AlsoInYourPlanProtonMail;

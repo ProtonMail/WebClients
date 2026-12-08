@@ -9,7 +9,7 @@ import {
     getProduceForkUrl,
     produceFork,
 } from '@proton/shared/lib/authentication/fork/produce';
-import { APPS, type APP_NAMES, SETUP_ADDRESS_PATH } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { type UserModel, UserType } from '@proton/shared/lib/interfaces/User';
@@ -52,7 +52,7 @@ const mockSignInWithAnotherDevicePush = signInWithAnotherDevicePush as MockedFun
     typeof signInWithAnotherDevicePush
 >;
 
-const paths = { appSwitcher: '/apps' } as Paths;
+const paths = { appSwitcher: '/apps', reauth: '/reauth' } as Paths;
 // Only the available apps read it, and they're mocked
 
 const getSession = (source: SessionSource, user: Partial<UserModel>): AuthSession =>
@@ -84,6 +84,9 @@ const externalUserWithoutProtonAddressCreation: Partial<UserModel> = {
     Private: 0,
     Flags: { ...buildUser().Flags, 'no-proton-address': true },
 };
+
+// Signed up with an external address
+const externalUser: Partial<UserModel> = { Type: UserType.EXTERNAL };
 
 // Like a provisioned global SSO member: managed, with keys, and without a Proton address
 const globalSSOUser: Partial<UserModel> = {
@@ -161,17 +164,66 @@ describe('getProduceForkLoginResult', () => {
     });
 
     it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR, APPS.PROTONCONTACTS])(
-        'sends an external account that cannot create a Proton address to ask its administrator, for %s',
+        'shows an external account that cannot create a Proton address to ask its administrator, for %s',
         async (app) => {
             const result = await setup({ user: externalUserWithoutProtonAddressCreation, app });
 
-            expect(result.type).toBe('done');
-            const { url } = result.payload as { url: URL };
-            expect(url.pathname).toContain(SETUP_ADDRESS_PATH);
-            expect(url.searchParams.get('to')).toBe(app);
+            expect(result).toMatchObject({
+                type: 'setup-address',
+                location: '/setup-proton-address',
+                payload: { app },
+            });
             expect(mockProduceFork).not.toHaveBeenCalled();
         }
     );
+
+    it('does not ask a picked account without keys for its password when it can only ask its administrator', async () => {
+        const session = {
+            ...getSession(SessionSource.Proton, { ...externalUserWithoutProtonAddressCreation, Keys: [] }),
+            flow: 'switch' as const,
+        };
+
+        const result = await getProduceForkLoginResult({
+            api: vi.fn() as unknown as Api,
+            data: getForkData(APPS.PROTONMAIL),
+            session,
+            paths,
+        });
+
+        expect(result).toMatchObject({ type: 'setup-address', payload: { app: APPS.PROTONMAIL } });
+    });
+
+    it('asks an external account with keys for its Proton address before forking to Mail', async () => {
+        const result = await setup({ user: externalUser, app: APPS.PROTONMAIL });
+
+        expect(result).toMatchObject({ type: 'setup-address', payload: { app: APPS.PROTONMAIL } });
+        expect(mockProduceFork).not.toHaveBeenCalled();
+    });
+
+    it('asks a picked external account without keys for its password before its address', async () => {
+        const api = vi.fn() as unknown as Api;
+        const session = { ...getSession(SessionSource.Proton, { ...externalUser, Keys: [] }), flow: 'switch' as const };
+        const data = getForkData(APPS.PROTONMAIL);
+
+        expect(await getProduceForkLoginResult({ api, data, session, paths })).toMatchObject({ type: 'reauth' });
+        // The reauth kept the password
+        expect(
+            await getProduceForkLoginResult({
+                api,
+                data,
+                session: { ...withInterruption(session, 'reauth'), loginPassword: 'password' },
+                paths,
+            })
+        ).toMatchObject({ type: 'setup-address' });
+        expect(mockProduceFork).not.toHaveBeenCalled();
+    });
+
+    it('forks an external account to Drive, which needs no Proton address', async () => {
+        const result = await setup({ user: externalUser, app: APPS.PROTONDRIVE });
+
+        expect(result.type).toBe('done');
+        expect(mockProduceFork).toHaveBeenCalled();
+    });
 
     it.each([APPS.PROTONMAIL, APPS.PROTONCALENDAR])(
         'leaves a global SSO account forking to %s to the fork API, rather than asking its administrator',

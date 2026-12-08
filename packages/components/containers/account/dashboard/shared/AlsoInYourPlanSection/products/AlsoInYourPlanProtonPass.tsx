@@ -23,7 +23,7 @@ const AlsoInYourPlanProtonPass = () => {
         return null;
     }
 
-    const { app, isBundlePlan } = planSectionContext;
+    const { isBundlePlan } = planSectionContext;
 
     const cardConfig = {
         app: APPS.PROTONPASS,
@@ -34,7 +34,7 @@ const AlsoInYourPlanProtonPass = () => {
         features: [getLoginsAndNotes(), getVaultSharing(PASS_PLUS_VAULT_SHARING), get2FAAuthenticator(true)],
     };
 
-    return <AlsoInYourPlanSectionCard app={app} config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
+    return <AlsoInYourPlanSectionCard config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
 };
 
 export default AlsoInYourPlanProtonPass;

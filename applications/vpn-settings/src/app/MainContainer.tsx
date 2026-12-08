@@ -418,7 +418,7 @@ const MainContainerContent: FunctionComponent = () => {
                                     variant={SettingsLayoutVariant.Card}
                                     maxWidth={SettingsCardMaxWidth.Narrow}
                                 >
-                                    <UsernameSection app={app} />
+                                    <UsernameSection />
                                     <PasswordsSection verifyPasswordButton={<VerifyPasswordButton />} />
                                     <>
                                         <LanguageSection locales={locales} />

@@ -1,4 +1,3 @@
-import { utf8StringToUint8Array } from '@protontech/crypto/utils';
 import { c } from 'ttag';
 
 import { Product } from '../ProductEnum';
@@ -7,8 +6,6 @@ import { queryCheckUsernameAvailability } from '../api/user';
 import { getProduct } from '../apps/helper';
 import type { ProductParam } from '../apps/product';
 import { getRequiresAddress, getRequiresProtonAddress } from '../authentication/apps';
-import { getClientKey } from '../authentication/clientKey';
-import { getDecryptedBlob, getEncryptedBlob } from '../authentication/sessionBlobCryptoHelper';
 import { APPS, type APP_NAMES, KEYGEN_CONFIGS, KEYGEN_TYPES } from '../constants';
 import { getEmailParts, removePlusAliasLocalPart } from '../helpers/email';
 import type { Address } from '../interfaces/Address';
@@ -124,7 +121,7 @@ const handleSetupUsernameAndAddress = async ({
     return handleSetupAddress({ api, domain, username: actualUsername });
 };
 
-export const handleCreateAddressAndKey = async ({
+const handleCreateAddressAndKey = async ({
     username,
     domain,
     api,
@@ -181,7 +178,7 @@ export const handleCreateAddressAndKey = async ({
     return passphrase;
 };
 
-export const handleSetupAddressAndKey = async ({
+const handleSetupAddressAndKey = async ({
     username,
     domain,
     api,
@@ -214,6 +211,52 @@ export const handleSetupAddressAndKey = async ({
     });
 };
 
+/**
+ * Creates the Proton address and its key, and returns the key password. An account with keys protects the new address
+ * key with its key password (`create`); one without keys gets them now, protected by the login password (`setup`), and
+ * the returned key password is new.
+ */
+export const handleAddressGeneration = async ({
+    username,
+    domain,
+    setup,
+    preAuthKTVerify,
+    api,
+    productParam,
+    user,
+    addresses,
+}: AddressGenerationPayload & {
+    api: Api;
+    productParam: ProductParam;
+    user: User;
+    addresses: Address[];
+}) => {
+    if (setup.mode === 'create') {
+        return handleCreateAddressAndKey({
+            username,
+            domain,
+            api,
+            passphrase: setup.keyPassword,
+            preAuthKTVerify,
+            user,
+            addresses,
+        });
+    }
+    if (setup.mode === 'setup') {
+        return handleSetupAddressAndKey({
+            username,
+            domain,
+            api,
+            password: setup.loginPassword,
+            preAuthKTVerify,
+            productParam,
+            user,
+            addresses,
+        });
+    }
+    throw new Error('Login password required to setup keys');
+};
+
 export const getRequiresAddressSetup = (toApp: APP_NAMES, user: tsUser) => {
     if (!user || !isPrivate(user)) {
         return false;
@@ -242,30 +285,4 @@ export const getRequiresProtonAddressFromAdmin = (toApp: APP_NAMES, user: tsUser
         // SSO accounts can't use Mail or Calendar at all, which the fork API tells them
         !getIsSSOAccount(user)
     );
-};
-
-interface SetupBlob {
-    loginPassword: string;
-}
-
-export const getEncryptedSetupBlob = async (clientKey: string, loginPassword: string) => {
-    const key = await getClientKey(clientKey);
-    const setupBlob: SetupBlob = {
-        loginPassword,
-    };
-    return getEncryptedBlob(key, JSON.stringify(setupBlob), utf8StringToUint8Array('setup'));
-};
-
-export const getDecryptedSetupBlob = async (clientKey: string, blob: string): Promise<SetupBlob | undefined> => {
-    try {
-        const key = await getClientKey(clientKey);
-        const result = await getDecryptedBlob(key, blob, utf8StringToUint8Array('setup'));
-        const json = JSON.parse(result);
-        if (!json?.loginPassword) {
-            return undefined;
-        }
-        return json;
-    } catch (e) {
-        return;
-    }
 };

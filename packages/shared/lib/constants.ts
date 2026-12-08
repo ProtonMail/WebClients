@@ -431,6 +431,8 @@ export const SSO_PATHS = {
     SIGNUP: '/signup',
 } as const;
 export const SETUP_ADDRESS_PATH = '/setup-address';
+/** The `action` location state with which the account settings open the address setup. */
+export const SETUP_ADDRESS_ACTION = 'setup-address';
 
 export const SECURITY_CHECKUP_PATHS = {
     ROOT: '/safety-review',

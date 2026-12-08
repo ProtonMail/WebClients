@@ -86,8 +86,6 @@ const AppsDropdown = forwardRef<HTMLButtonElement, AppsDropdownListProps>(
                             <Fragment key={appToLinkTo}>
                                 <li className="dropdown-item apps-dropdown-item" data-testid="apps-dropdown-item">
                                     <ProductLink
-                                        ownerApp={APP_NAME}
-                                        app={app}
                                         user={user}
                                         appToLinkTo={appToLinkTo}
                                         className={clsx(

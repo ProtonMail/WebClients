@@ -5,9 +5,9 @@ import { c } from 'ttag';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { ClaimableAddressType } from '@proton/shared/lib/keys/setupAddress';
 
-import ClaimInternalAddressForm from '../../../../../../private-app/setup-address/ClaimInternalAddressForm';
-import GenerateAddressForm from '../../../../../../private-app/setup-address/GenerateAddressForm';
 import Text from '../../../../../layout/Text';
+import ClaimInternalAddressForm from '../../../../../setupAddress/ClaimInternalAddressForm';
+import GenerateAddressForm from '../../../../../setupAddress/GenerateAddressForm';
 import type { SignInScreen, SignInScreenProps } from '../../../../routes/signInRoute';
 import { useSignInProps } from '../../../../wizard/SignInProvider';
 import { PasswordAccountContext } from '../../PasswordAccountContext';

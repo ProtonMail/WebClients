@@ -5,10 +5,10 @@ import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import { getToApp } from '@proton/shared/lib/authentication/apps';
 import { getReturnUrl } from '@proton/shared/lib/authentication/returnUrl';
-import { APPS, type APP_NAMES, SETUP_ADDRESS_PATH } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { joinPaths } from '@proton/shared/lib/helpers/url';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
-import { getEncryptedSetupBlob, getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
+import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
 import { getAppSwitcherState } from '../appSwitcher/appSwitcherState';
@@ -169,8 +169,7 @@ export const getLoginResult = async ({
     paths: Paths;
 }): Promise<LoginResult> => {
     const {
-        loginPassword,
-        data: { User: user, clientKey, persistedSession },
+        data: { User: user, persistedSession },
         appIntent,
     } = session;
 
@@ -225,14 +224,23 @@ export const getLoginResult = async ({
         };
     }
 
+    // If there is an app-intent, the app from the intent has priority over the app from the fork state.
+    // This may be different if a product is disabled in producing a fork, and then another product
+    // is selected. In those cases, the fork state should be ignored. However, the fork state shouldn't be completely
+    // reset as another user might get picked at some point.
+    const protonForkState =
+        forkState?.type === SSOType.Proton &&
+        (!appIntent?.app || appIntent.app === forkState.payload.forkParameters.app)
+            ? forkState
+            : undefined;
+
     if (
+        // A Proton fork sets up the address in the sign-in, after its reauth, so it goes on to its app afterwards
+        !protonForkState &&
         getRequiresAddressSetup(toApp, user) &&
-        !maybeLocalRedirect?.location.pathname.includes(SETUP_ADDRESS_PATH) &&
         maybeLocalRedirect?.context !== 'public'
     ) {
-        const blob =
-            loginPassword && clientKey ? await getEncryptedSetupBlob(clientKey, loginPassword).catch(noop) : undefined;
-        return getSetupAddressLoginResult({ app: toApp, session, blob });
+        return getSetupAddressLoginResult({ session, app: toApp, paths });
     }
 
     if (forkState?.type === SSOType.OAuth && !appIntent?.app) {
@@ -247,14 +255,7 @@ export const getLoginResult = async ({
         });
     }
 
-    if (
-        forkState?.type === SSOType.Proton &&
-        // If there is an app-intent, the app from the intent has priority over the app from the fork state.
-        // This may be different if a product is disabled in producing a fork, and then another product
-        // is selected. In those cases, the fork state should be ignored. However, the fork state shouldn't be completely
-        // reset as another user might get picked at some point.
-        (!appIntent?.app || appIntent.app === forkState.payload.forkParameters.app)
-    ) {
+    if (protonForkState) {
         const searchParameters = new URLSearchParams();
         if (session.flow === 'signup') {
             addSignupSearchParams(searchParameters, { appIntent, toApp });
@@ -264,8 +265,8 @@ export const getLoginResult = async ({
                 type: SSOType.Proton,
                 payload: {
                     searchParameters,
-                    forkParameters: forkState.payload.forkParameters,
-                    desktopForkParameters: forkState.payload.desktopForkParameters,
+                    forkParameters: protonForkState.payload.forkParameters,
+                    desktopForkParameters: protonForkState.payload.desktopForkParameters,
                 },
             },
             session,
