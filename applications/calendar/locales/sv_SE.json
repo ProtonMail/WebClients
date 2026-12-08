@@ -4147,6 +4147,9 @@
       "You must set a name": [
         "Du måste ange ett namn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
+      ],
       "You reached the maximum number of connected addresses": [
         "Du nådde maxantalet av anslutna adresser"
       ],
@@ -5388,6 +5391,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo från din tidigare prenumeration"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Baserat på din tidszon"
@@ -8766,7 +8772,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -8775,7 +8781,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."

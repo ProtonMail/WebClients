@@ -1134,6 +1134,9 @@
         "Assistente de escrita de ${ LUMO_SHORT_APP_NAME } (para ${ quantity } utilizador)",
         "Assistente de escrita de ${ LUMO_SHORT_APP_NAME } (para ${ quantity } utilizadores)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+      ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
       ],
@@ -1157,6 +1160,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } licença do ${ LUMO_APP_NAME }",
         "${ seats } licenças do ${ LUMO_APP_NAME }"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } licença do assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } licença do ${ MEET_APP_NAME }",
@@ -1300,6 +1307,9 @@
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+      ],
+      "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
+        "Pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de testes."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças Scribe durante o período de avaliação."
@@ -1621,7 +1631,7 @@
         "Continue a sua subscrição"
       ],
       "Create label": [
-        "Crie uma etiqueta"
+        "Criar Etiqueta"
       ],
       "Discover and set up features": [
         "Descubra e configure as funcionalidades"
@@ -1837,7 +1847,7 @@
         "Até ${ numberOfUsers } utilizadores"
       ],
       "${ planMaxSpace } email storage": [
-        "${ planMaxSpace } de armazenamento para os seus e-mails"
+        "${ planMaxSpace } de armazenamento para as mensagens"
       ],
       "Advanced account protection": [
         "Proteção avançada de conta"
@@ -1876,7 +1886,7 @@
         "Experimente o ${ upsellPlanName } e mantenha o acesso a todas as funcionalidades premium de e-mail e calendário."
       ],
       "Ultra fast and private VPN": [
-        "VPN privada ultrarrápida"
+        "VPN privada e ultrarrápida"
       ]
     },
     "Checkout row": {
@@ -3201,7 +3211,7 @@
         "Defina um método de recuperação para evitar a perda de acesso à sua conta."
       ],
       "Set up accounts for all users and invite them to join ${ BRAND_NAME }.": [
-        "Configure contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
+        "Configure as contas para todos os utilizadores e convide-os a aderir à ${ BRAND_NAME }."
       ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplifique a sincronização e o agendamento com calendários partilhados."
@@ -3237,7 +3247,7 @@
         "Arraste e largue para alterar a prioridade de união entre contactos. Desmarque os contactos que não deseja unir."
       ],
       "Use this guide to get your organization promptly benefiting from ${ BRAND_NAME }'s industry-leading encryption and privacy ecosystem.": [
-        "Use este guia para que a sua organização beneficie rapidamente da encriptação e do ecossistema de privacidade líderes do setor da ${ BRAND_NAME } ."
+        "Utilize este guia para que a sua organização beneficie rapidamente da encriptação e do ecossistema de privacidade líderes do setor da ${ BRAND_NAME } ."
       ],
       "We can't access ${ boldEmails } anymore.": [
         "Já não conseguimos aceder a ${ boldEmails }."
@@ -3323,7 +3333,7 @@
         "Encontrei uma VPN mais barata."
       ],
       "I found a VPN with better features": [
-        "Encontrei uma VPN com melhores funcionalidades."
+        "Eu encontrei uma VPN com melhores funcionalidades"
       ],
       "I have not managed to connect": [
         "Eu não consegui ligar"
@@ -3388,7 +3398,7 @@
         "Histórico de versão estendido"
       ],
       "Priority support": [
-        "Apoio ao cliente prioritário"
+        "Apoio prioritário"
       ]
     },
     "Dropdown action icon tooltip": {
@@ -4122,6 +4132,9 @@
       "You must set a name": [
         "Tem de definir um nome"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Precisa de um endereço da ${ BRAND_NAME } para importar o seu ''e-mail'', calendários e contactos."
+      ],
       "You reached the maximum number of connected addresses": [
         "Atingiu o número máximo de endereços conetados"
       ],
@@ -4486,10 +4499,10 @@
         "Foi convidado a juntar-se a ${ bannerOrganization }. ${ viewInviteButton }"
       ],
       "You have successfully joined the family group": [
-        "Entrou no grupo de família."
+        "Entrou no grupo de família com sucesso"
       ],
       "You have unpaid invoices. Please pay them before joining a family plan.": [
-        "Tem faturas em atraso. Pague-as antes de aderir a um plano de família."
+        "Tem faturas em atraso. Por favor, pague-as antes de aderir a um plano de família."
       ],
       "Your account has more email addresses than what's available to you in this plan. ${ addressSettingsLink }": [
         "A sua conta tem mais endereços de e-mail do que os que estão disponíveis neste plano. ${ addressSettingsLink }"
@@ -4644,10 +4657,10 @@
     },
     "Google Meet": {
       "Join Google Meet": [
-        "Juntar-se ao Google Meet"
+        "Participar no Google Meet"
       ],
       "Joining instructions": [
-        "Instruções de acesso"
+        "Instruções de adesão"
       ],
       "Less details": [
         "Menos detalhes"
@@ -5150,6 +5163,10 @@
         "${ providerFoldersNumLocalized } etiqueta encontrada no Gmail",
         "${ providerFoldersNumLocalized } etiquetas encontradas no Gmail"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nova autenticação na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
+        "${ requestCount } novas autenticações na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendário",
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendários"
@@ -5230,6 +5247,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Uma ligação segura é essencial quando se trabalha remotamente. Uma VPN protege os dados da empresa contra ameaças cibernéticas e mantém o seu trabalho privado."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Uma tentativa de autenticação na sua 'Conta ${ BRAND_NAME }' foi efetuada utilizando a sua palavra-passe. Confirme que foi você para continuar."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Um utilizador é uma conta associada com um único nome de utilizador, caixa de correio e pessoa."
@@ -5348,6 +5368,9 @@
       "Balance from your previous subscription": [
         "Saldo da sua subscrição anterior"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua questão, um assistente de IA pode pedir-lhe mais informação ou apresentar-lhe uma solução antes de o transferir para um assessor humano. ${ learnMoreLink }"
+      ],
       "Based on your time zone": [
         "Baseado no seu fuso horário"
       ],
@@ -5370,7 +5393,7 @@
         "Agendamento atualizado com sucesso"
       ],
       "Boost your organization’s brand identity and create a more consistent online experience for your users.": [
-        "Impulsione a identidade da sua organização e crie uma experiência online mais consistente para os seus utilizadores."
+        "Reforce a identidade da marca da sua organização e crie uma experiência ''on-line'' mais consistente para os seus utilizadores."
       ],
       "By sharing the full event details of this calendar, you accept to grant ${ BRAND_NAME } access to this calendar's encrypted information.": [
         "Ao partilhar todos os detalhes de evento deste calendário, aceita conceder acesso ao ${ BRAND_NAME } à informação encriptada neste calendário."
@@ -6394,6 +6417,9 @@
       "Writing assistant": [
         "Assistente de escrita"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "As licenças do assistente de escrita já não são vendidas."
+      ],
       "Yearly": [
         "Anualmente"
       ],
@@ -6551,7 +6577,7 @@
         "Os seus eventos serão encriptados e guardados."
       ],
       "Your files will be encrypted and then saved": [
-        "Os seus ficheiros serão encriptados e depois guardados."
+        "Os seus ficheiros serão encriptados e depois guardados"
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
         "O seu período de testes gratuito terminou. Subscreva agora para manter o acesso da sua equipa sem interrupções e as contas seguras."
@@ -6575,7 +6601,7 @@
         "O seu IP"
       ],
       "Your IP address is visible and can be used to track your online activity.": [
-        "O seu endereço IP fica visível e pode ser utilizado para rastrear a sua atividade online."
+        "O seu endereço de IP fica visível e pode ser utilizado para rastrear a sua atividade ''on-line''."
       ],
       "Your login information will not be saved after the import is completed.": [
         "A informação de início de sessão não será guardada após concluir a importação."
@@ -7346,7 +7372,7 @@
         "Palavra-passe vulnerável"
       ],
       "Weak": [
-        "Fraco"
+        "Fraca"
       ],
       "Weak password": [
         "Palavra-passe fraca"
@@ -7468,7 +7494,7 @@
         "Adicionar código de oferta"
       ],
       "Booking pages": [
-        "Páginas de agendamento"
+        "Páginas de reserva"
       ],
       "Calendars": [
         "Calendários"
@@ -7644,8 +7670,14 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Código"
+      ],
+      "2x Basic usage": [
+        "2x utilização de Basic"
+      ],
       "5x Plus usage": [
-        "5x mais utilização Plus"
+        "5x a utilização do Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Acesso à API, com ${ credits } crédito por mês",
@@ -7656,16 +7688,28 @@
         "Acesso à API, com ${ credits } créditos por mês por utilizador"
       ],
       "Everything in Basic, and:": [
-        "Tudo o que está incluído no plano Básico, e:"
+        "Tudo no Basic, e:"
       ],
       "Everything in Free, and:": [
         "Tudo o que está incluído no plano Gratuito, e:"
       ],
+      "Everything in Plus, and:": [
+        "Tudo no Plus, e:"
+      ],
+      "Extended image generation": [
+        "Geração de imagem extendida"
+      ],
       "Includes:": [
         "Incluí:"
       ],
+      "Limited image generation": [
+        "Geração de imagem limitada"
+      ],
       "Limited messages and chat history": [
         "Mensagens e histórico de conversas limitados"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Competências Limitadas, Projetos, e tarefas agendadas"
       ],
       "Maximum image generation": [
         "Geração de imagem máxima"
@@ -7676,8 +7720,19 @@
       "More image generation": [
         "Mais geração de imagem"
       ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mais Competências, Projetos, e tarefas agendadas"
+      ],
       "More usage": [
         "Mais utilização"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Para programação e criação"
+      ],
+      "For everyday chats": [
+        "Para conversações diárias"
       ]
     },
     "Mail import summary": {
@@ -8543,7 +8598,7 @@
         "1 domínio de e-mail personalizado"
       ],
       "Create multiple email addresses for your online identities e.g. JohnShopper@${ domain } for shopping accounts, JohnNews@${ domain2 } for news subscription": [
-        "Crie vários endereços de e-mail para as suas identidades online, por exemplo, JohnShopper@${ domain } para contas de compras, JohnNews@${ domain2 } para subscrição de notícias"
+        "Crie vários endereços de correio eletrónico para as suas identidades ''on-line'', por exemplo, JohnShopper@${ domain } para contas de compras, JohnNews@${ domain2 } para subscrição de notícias"
       ],
       "Storage space is shared across ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } and ${ DRIVE_APP_NAME }": [
         "O espaço de armazenamento é partilhado entre ${ MAIL_APP_NAME }, ${ CALENDAR_APP_NAME } e ${ DRIVE_APP_NAME }"
@@ -8601,7 +8656,7 @@
         "Proteja as informações sensíveis do seu negócio e colabore com segurança."
       ],
       "Protect your family with all premium features of ${ plusTitle } for 6 users.": [
-        "Proteja a sua família com todas as funcionalidades premium do ${ plusTitle } para 6 utilizadores."
+        "Proteja a sua família com todas as funcionalidades Premium do ${ plusTitle } para 6 utilizadores."
       ],
       "Protect your family’s privacy with all ${ BRAND_NAME } services combined.": [
         "Proteja a privacidade da sua família com todos os serviços da ${ BRAND_NAME } combinados."
@@ -8654,10 +8709,10 @@
         "${ DOCS_APP_NAME }: Criar, editar, e colaborar nos documentos encriptados de ponta a ponta."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "${ DRIVE_APP_NAME }: proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "${ DRIVE_APP_NAME }: Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
-        "${ MAIL_APP_NAME }: proteja os seus e-mails com encriptados de ponta a ponta. Inclui suporte para domínios de e-mail personalizados, 15 endereços de e-mail, aliases hide-my-email ilimitados e muito mais."
+        "${ MAIL_APP_NAME }: Proteja as suas mensagens com a encriptação de ponta a ponta. Inclui suporte para domínios de ''e-mail'' personalizados, 15 endereços de ''e-mail'', pseudónimos de \"hide-my-email\" ilimitados, e muito mais."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
         "${ SHEETS_APP_NAME }: Criar, editar, e colaborar nas folhas encriptadas de ponta a ponta."
@@ -9231,7 +9286,7 @@
         "Armazenamento"
       ],
       "Ultrafast VPN servers in 110+ countries": [
-        "Servidores VPN ultra-rápidos em mais de 110 países"
+        "Servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Unlimited aliases to protect your identity": [
         "Aliases ilimitados para proteger a sua identidade"
@@ -9454,6 +9509,10 @@
         "${ PASS_BASIC_DEVICES } dispositivo por utilizador",
         "${ PASS_BASIC_DEVICES } dispositivos por utilizador"
       ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "${ PASS_BASIC_MAX_USERS }-limite de licença",
+        "${ PASS_BASIC_MAX_USERS }-limite de licença"
+      ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } cofre por utilizador",
         "${ PASS_BASIC_VAULTS } cofres por utilizador"
@@ -9479,11 +9538,17 @@
       "No policy management": [
         "Sem gestão de política"
       ],
+      "No reporting": [
+        "Nenhum relatório"
+      ],
       "Team policies": [
         "Regras da equipa"
       ],
       "Unlimited devices": [
         "Dispositivos ilimitados"
+      ],
+      "Unlimited seats": [
+        "Licenças ilimitadas"
       ],
       "Unlimited vaults": [
         "Cofres ilimitados"
@@ -9644,7 +9709,7 @@
         "Mudar de plano é incompatível pelos seguintes motivos:"
       ],
       "Please reactivate your subscription first to decrease the number of add-ons.": [
-        "Reative primeiro a sua subscrição antes para diminuir o número de complementos."
+        "Por favor, reative primeiro a sua subscrição para diminuir o número de complementos."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "O preço da renovação está sujeito a alterações de acordo com ${ termsAndConditionsLink }."
@@ -9823,6 +9888,9 @@
       "Apple Pay - card ending in ${ Last4 }": [
         "Apple Pay - cartão que termina em ${ Last4 }"
       ],
+      "Bank transfer - ${ iban }": [
+        "Transferência bancária - ${ iban }"
+      ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - cartão terminado em ${ Last4 }"
       ]
@@ -9889,7 +9957,7 @@
         "Esta chave é usada para encriptar mensagens para este contato."
       ],
       "This key is used to encrypt messages to this contact on older apps": [
-        "Esta chave é usada para encriptar mensagens para este contacto em aplicações mais antigas"
+        "Esta chave é utilizada para encriptar as mensagens para este contacto nas aplicações antigas"
       ],
       "We recommend that you \"untrust\" this key.": [
         "Recomendamos que \"não confie\" nesta chave."
@@ -10084,10 +10152,10 @@
         "Mais serviços da ${ BRAND_NAME }.${ br }Uma subscrição simples."
       ],
       "Stay on ${ currentPlanTitle }": [
-        "Manter-se no plano ${ currentPlanTitle }"
+        "Ficar no ${ currentPlanTitle }"
       ],
       "Upgrade to ${ upsellPlanTitle }": [
-        "Melhorar para o plano ${ upsellPlanTitle }"
+        "Atualizar para ${ upsellPlanTitle }"
       ]
     },
     "Progress bar description": {
@@ -10721,7 +10789,7 @@
         "Obtenha 500 GB para armazenar com segurança todos os seus ficheiros e fotos"
       ],
       "Get access to ultrafast VPN servers in 110+ countries": [
-        "Aceda a servidores VPN ultra-rápidos em mais de 110 países"
+        "Aceda a servidores de VPN ultrarrápidos em mais de 110 países"
       ],
       "Get one plan that includes it all, get ${ BRAND_NAME } Unlimited": [
         "Obtenha um plano que inclui tudo: o ${ BRAND_NAME } Unlimited"
@@ -10747,7 +10815,7 @@
         "Inclui o suporte para 3 domínios de e-mail personalizados, 15 endereços de e-mail, aliases ilimitados do Hide-my-email, partilha de calendário e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui sincronização automática, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Spotlight": {
@@ -10996,13 +11064,13 @@
         "${ planName } oferece privacidade ilimitada e mais espaço para até 2 pessoas."
       ],
       "${ planName } gives your team what they need to be more productive and organized in their work with access to all ${ BRAND_NAME } apps and their premium features.": [
-        "${ planName } oferece à sua equipa o que precisa para ser mais produtiva e organizada no trabalho, com acesso a todas as aplicações da ${ BRAND_NAME } e às suas funcionalidades premium."
+        "${ planName } oferece à sua equipa o que ela precisa para ser mais produtiva e organizada no trabalho, com acesso a todas as aplicações da ${ BRAND_NAME } e às suas funcionalidades Premium."
       ],
       "${ planName } gives your team what they need to be more productive, organized, and in control of their inbox, schedule, and more.": [
         "${ planName } oferece à sua equipa o que precisa para ser mais produtiva, organizada e no controlo da caixa de entrada, da agenda e muito mais."
       ],
       "${ planName } goes beyond the basics to help you be more productive, organized, and in control of your inbox, email identity, and more.": [
-        "O ${ planName } não se limita ao essencial e permite-lhe melhorar a sua produtividade, ser mais organizado e controlar a sua caixa de entrada, a sua identidade de e-mail e muito mais."
+        "O ${ planName } vai além do básico para o(a) ajudar a ser mais produtivo(a), organizado, e a ter maior controlo sobre a sua caixa de entrada, a sua identidade de ''e-mail'' e muito mais."
       ],
       "${ planName } helps you ensure that each of your family members — and their data — are protected whenever they're online.": [
         "${ planName } ajuda a garantir que cada membro da sua família — e os seus dados — estejam protegidos sempre que estiverem online."
@@ -11052,7 +11120,7 @@
         "Após a expiração da subscrição ${ planName }, será reduzido para o ${ BRAND_NAME } Free, que apenas oferece até 1 GB de armazenamento de correio e até 5 GB de armazenamento no Drive. Também perderá quaisquer bónus de armazenamento anteriormente atribuídos."
       ],
       "After your ${ planName } subscription expires, you will be downgraded to ${ BRAND_NAME } Free, which only offers up to 1 GB of Mail storage and up to 5 GB of Drive storage. Your team will experience interruptions in their work since additional users are not supported on the free plan.": [
-        "Depois de a sua subscrição ${ planName } expirar, a sua conta será reduzida para o ${ BRAND_NAME } Free, que oferece apenas até 1 GB de armazenamento de e-mail e até 5 GB de armazenamento no Drive. A sua equipa sofrerá interrupções no trabalho, pois utilizadores adicionais não são suportados no plano gratuito."
+        "Depois de a sua subscrição do ${ planName } expirar, você reverterá para o ${ BRAND_NAME } Free, que oferece apenas até 1 GB de armazenamento de 'Correio' e até 5 GB de armazenamento do Drive. A sua equipa sofrerá interrupções no trabalho, uma vez que não são suportados utilizadores adicionais no plano gratuito."
       ],
       "All you need for your business": [
         "Tudo o que precisa para o seu negócio"
@@ -11064,7 +11132,7 @@
         "Encaminhamento automático de e-mail"
       ],
       "Back up photos from your devices": [
-        "Faça uma fazer de segurança de fotos dos seus dispositivos"
+        "Efetue uma cópia segurança das fotografias dos seus dispositivos"
       ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Aumente a credibilidade e o reconhecimento da sua marca com e-mails profissionais no seu próprio domínio."
@@ -11181,7 +11249,7 @@
         "Privacidade ilimitada para dois"
       ],
       "Upload any new files": [
-        "Enviar novos ficheiros"
+        "Enviar quaisquer novos ficheiros"
       ],
       "User subscriptions are ${ BRAND_NAME }'s sole revenue. Your support keeps us independent, furthers our mission for online privacy, and aids activists and organizations fighting for freedom.": [
         "As subscrições de utilizadores são a única fonte de receita da ${ BRAND_NAME }. O seu apoio mantém-nos independentes, promove a nossa missão pela privacidade online e apoia ativistas e organizações que lutam pela liberdade."
@@ -11499,7 +11567,7 @@
         "Inclui mais de 2950 servidores em mais de 65 países, ligue até 10 dispositivos, aceda a serviços de streaming em todo o mundo, malware e bloqueador de anúncios e muito mais."
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
-        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados e muito mais."
+        "Proteja os seus ficheiros com armazenamento encriptado na nuvem. Inclui histórico de versões, partilha de ficheiros encriptados, e muito mais."
       ]
     },
     "Tab subscription modal": {
@@ -11754,6 +11822,9 @@
       ],
       "Cannot create more Booking pages": [
         "Não é possível criar mais páginas de agendamento"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Verificação do cartão"
@@ -12568,7 +12639,7 @@
         "${ LUMO_APP_NAME }: Assistente de IA que respeita a sua privacidade"
       ],
       "${ PASS_APP_NAME }: Secure logins on all your devices. Includes unlimited aliases, sharing, integrated 2FA, and more.": [
-        "${ PASS_APP_NAME } : proteja os seus dados de acesso em todos os seus dispositivos. Inclui aliases ilimitados, partilha, autenticação de dois fatores (A2F) integrada e muitas outras funcionalidades."
+        "${ PASS_APP_NAME } : Proteja as credenciais em todos os seus dispositivos. Inclui pseudónimos ilimitados, partilha, 2FA integrada, e muito mais."
       ]
     },
     "Tooltip; share calendar modal ": {
@@ -12683,6 +12754,9 @@
       "${ devicesPerUser } per user": [
         "${ devicesPerUser } por utilizador"
       ],
+      "${ storage } shared": [
+        "${ storage } partilhado"
+      ],
       "10 years": [
         "10 anos"
       ],
@@ -12704,14 +12778,23 @@
       "Password vaults": [
         "Cofres de palavras-passe"
       ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Correio Premium, Calendário, Drive, e Pass"
+      ],
       "Previous versions": [
         "Versões anteriores"
       ],
       "Storage": [
         "Armazenamento"
       ],
+      "Subscribers only": [
+        "Apenas subscritores"
+      ],
+      "Ultra servers": [
+        "Servidores do Ultra"
+      ],
       "Ultra servers, reserved for you": [
-        "Ultra servidores, reservados para si"
+        "Servidores do Ultra, reservados para si"
       ],
       "Unlimited": [
         "Ilimitado"
@@ -12801,7 +12884,7 @@
         "${ n } carteiras"
       ],
       "Bitcoin via Email": [
-        "Bitcoin via e-mail"
+        "Bitcoin via E-mail"
       ],
       "Encrypted and secure ${ MAIL_APP_NAME } email address. You can easily send Bitcoin to anyone with just their ${ BRAND_NAME } name.": [
         "Endereço de e-mail ${ MAIL_APP_NAME } encriptado e seguro. Pode enviar facilmente Bitcoin para qualquer pessoa apenas com o respetivo nome ${ BRAND_NAME }."
