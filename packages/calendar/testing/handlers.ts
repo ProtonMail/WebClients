@@ -43,7 +43,7 @@ export const getHandlers = (): unknown[] => [
             User: userBuilder(),
         });
     }),
-    http.get(`/settings/calendar`, () => {
+    http.get(`/calendar/v1/user-settings`, () => {
         return HttpResponse.json({
             CalendarUserSettings: {
                 WeekStart: 1,
