@@ -39,10 +39,11 @@ export const EDITOR_FRAME_READY_TIMEOUT_MS = 30_000
  * and nothing it awaits before saying it goes over the network, so a working frame says it within milliseconds (6 ms to
  * 0.73 s measured, with a CPU up to 20x slower, hidden or frozen tabs and Slow 3G, R-647), and one whose HTML or a
  * script failed, or that crashed, never does. Only the page's main thread, which the frame shares, blocked from its
- * `load` past this limit could make a working frame miss it. A frame that hasn't loaded yet, on a slow network, gets
+ * `load` past this limit could make a working frame miss it. It was 5 s, until a slow but working load missed it in
+ * production (Sentry WEB-DOCS-GT0, R-647). A frame that hasn't loaded yet, on a slow network, gets
  * EDITOR_FRAME_READY_TIMEOUT_MS.
  */
-export const EDITOR_FRAME_LOADED_READY_TIMEOUT_MS = 5_000
+export const EDITOR_FRAME_LOADED_READY_TIMEOUT_MS = 10_000
 
 /** The prefix of each step's measure on the page's time line, `docs-loader:<step>` */
 const LOADER_MEASURE_PREFIX = 'docs-loader:'
