@@ -166,13 +166,13 @@ vi.mock('@proton/llm/lib/hooks/useAssistant', () => {
     };
 });
 
-vi.mock('proton-mail/components/list/tip/useTips.tsx', () => ({
+vi.mock('./src/app/components/list/tip/useTips.tsx', () => ({
     __esModule: true,
     default: vi.fn().mockReturnValue({}),
 }));
 
-vi.mock('proton-mail/components/list/list-telemetry/useListTelemetry.tsx', async () => ({
-    ...(await vi.importActual('proton-mail/components/list/list-telemetry/useListTelemetry.tsx')),
+vi.mock('./src/app/components/list/list-telemetry/useListTelemetry.tsx', async () => ({
+    ...(await vi.importActual('./src/app/components/list/list-telemetry/useListTelemetry.tsx')),
     __esModule: true,
     folderLocation: () => {
         return 'INBOX';

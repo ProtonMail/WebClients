@@ -35,13 +35,13 @@ export default createOxlintConfig({
                 name: '@proton/mail/store/counts/conversationCountsSlice',
                 importNames: ['useConversationCounts'],
                 message:
-                    'To get location count, use useMailboxCounter from proton-mail/hooks/mailboxCounter/useMailboxCounter instead.',
+                    'To get location count, use useMailboxCounter from hooks/mailboxCounter/useMailboxCounter instead.',
             },
             {
                 name: '@proton/mail/store/counts/messageCountsSlice',
                 importNames: ['useMessageCounts'],
                 message:
-                    'To get location count, use useMailboxCounter from proton-mail/hooks/mailboxCounter/useMailboxCounter instead.',
+                    'To get location count, use useMailboxCounter from hooks/mailboxCounter/useMailboxCounter instead.',
             },
         ],
     },

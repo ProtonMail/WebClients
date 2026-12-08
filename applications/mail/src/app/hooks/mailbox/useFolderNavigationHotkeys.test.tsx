@@ -8,7 +8,7 @@ import { useFolderNavigationHotkeys } from './useFolderNavigationHotkeys';
 vi.mock('@proton/shared/lib/shortcuts/helpers', () => ({ __esModule: true, isBusy: vi.fn(() => false) }));
 
 const mockHookPush = vi.fn();
-vi.mock('proton-mail/components/categoryView/useCategoriesShortcuts', () => ({
+vi.mock('../../components/categoryView/useCategoriesShortcuts', () => ({
     __esModule: true,
     useCategoriesShortcuts: vi.fn().mockReturnValue({
         categoriesAndInboxShortcuts: [['G', 'I', (e: KeyboardEvent) => mockHookPush(e)]],

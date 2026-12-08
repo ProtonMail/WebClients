@@ -4,7 +4,7 @@ import { addApiMock } from '../../../helpers/tests/api';
 import { clearAll } from '../../../helpers/tests/helper';
 import { expectElements, getElements, props, setup } from './Mailbox.test.helpers';
 
-vi.mock('proton-mail/metrics/useMailELDTMetric', () => ({
+vi.mock('../../../metrics/useMailELDTMetric', () => ({
     useMailELDTMetric: () => ({ stopELDTMetric: vi.fn() }),
 }));
 

@@ -10,21 +10,21 @@ import { clearAll } from '../../helpers/tests/helper';
 import { mailTestRender } from '../../helpers/tests/render';
 import SidebarItem from './SidebarItem';
 
-vi.mock('proton-mail/hooks/mailbox/useElements', () => ({
+vi.mock('../../hooks/mailbox/useElements', () => ({
     useGetElementsFromIDs: vi.fn(() => vi.fn()),
 }));
 
-vi.mock('proton-mail/hooks/useSelectAll', () => ({
+vi.mock('../../hooks/useSelectAll', () => ({
     useSelectAll: vi.fn(() => ({ selectAll: false })),
 }));
 
-vi.mock('proton-mail/containers/CheckAllRefProvider', async () => ({
-    ...(await vi.importActual('proton-mail/containers/CheckAllRefProvider')),
+vi.mock('../../containers/CheckAllRefProvider', async () => ({
+    ...(await vi.importActual('../../containers/CheckAllRefProvider')),
     useCheckAllRef: vi.fn(() => ({ checkAllRef: { current: null } })),
 }));
 
-vi.mock('proton-mail/store/hooks', async () => ({
-    ...(await vi.importActual('proton-mail/store/hooks')),
+vi.mock('../../store/hooks', async () => ({
+    ...(await vi.importActual('../../store/hooks')),
     useMailSelector: vi.fn(() => ({ labelID: '0', sort: {}, filter: {}, search: {}, page: 0 })),
 }));
 
