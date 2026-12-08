@@ -13,12 +13,14 @@ import { IcTrash } from '@proton/icons/icons/IcTrash';
 import { IcUser } from '@proton/icons/icons/IcUser';
 
 import type { AliasForLoginProps } from '../../../hooks/useAliasForLogin';
+import { useEmailSuggestions } from '../../../hooks/useEmailSuggestions';
 import { deriveAliasPrefix } from '../../../lib/alias/alias.utils';
 import PassUI from '../../../lib/core/ui.proxy';
 import { intoCleanHostname } from '../../../lib/urls/utils/utils';
 import type { LoginItemFormValues } from '../../../types/forms/item';
 import { merge, withMerge } from '../../../utils/object/merge';
 import { isEmptyString } from '../../../utils/string/is-empty-string';
+import { EmailSuggestionsDropdown } from '../../Form/Field/EmailSuggestions';
 import { Field } from '../../Form/Field/Field';
 import { PasswordField } from '../../Form/Field/PasswordField';
 import { TextField } from '../../Form/Field/TextField';
@@ -39,6 +41,14 @@ export const LoginEditCredentials: FC<Props> = ({ form, alias }) => {
     const passwordHistory = usePasswordHistoryActions();
 
     const { itemEmail, withUsername } = form.values;
+
+    /** An alias owns the email field: there is nothing to suggest there. The
+     * gate goes into the hook so the field stays wired either way: it can flip
+     * while the form is open (generating or deleting an alias). */
+    const emailSuggestions = useEmailSuggestions(itemEmail, (email) => form.setFieldValue('itemEmail', email), {
+        disabled: aliasModal.willCreate || aliasModal.usernameIsAlias,
+    });
+
     const itemEmailFieldIcon = withUsername ? (
         <IcEnvelope size={4} className="mt-2" />
     ) : (
@@ -64,6 +74,8 @@ export const LoginEditCredentials: FC<Props> = ({ form, alias }) => {
         <>
             <Field
                 name="itemEmail"
+                {...emailSuggestions.inputProps}
+                rootRef={emailSuggestions.anchorRef}
                 label={(() => {
                     if (aliasModal.willCreate) return c('Label').t`Email (new alias)`;
                     if (aliasModal.relatedAlias) return c('Label').t`Email (alias)`;
@@ -147,6 +159,9 @@ export const LoginEditCredentials: FC<Props> = ({ form, alias }) => {
                     ].filter(Boolean) as ReactElement[]
                 }
             />
+            {/* Rendered through a portal: adds no node to the fieldset cluster.
+                Renders nothing while closed, which covers the disabled case. */}
+            <EmailSuggestionsDropdown suggestions={emailSuggestions} />
             {withUsername && (
                 <Field
                     name="itemUsername"

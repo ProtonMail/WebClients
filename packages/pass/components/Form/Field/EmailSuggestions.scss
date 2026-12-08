@@ -1,0 +1,12 @@
+.pass-email-suggestions--option {
+	cursor: pointer;
+
+	// The generic `--interaction-default-hover` tint is too faint on this small
+	// popup to read as "selectable", so the suggestion rows use the brand tint.
+	// Hover and keyboard navigation share one highlight: pointing at a row makes
+	// it the active one, so `Enter` always commits the row under the cursor.
+	&:hover,
+	&.is-highlighted {
+		background-color: var(--interaction-norm-minor-1);
+	}
+}
