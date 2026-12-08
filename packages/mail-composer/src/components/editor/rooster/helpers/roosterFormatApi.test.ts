@@ -129,4 +129,28 @@ describe('roosterFormatApi with roosterjs 9', () => {
         editor.dispose();
         element.remove();
     });
+
+    it('keeps the selection after a background color, so the next format applies to the same word', async () => {
+        const element = document.createElement('div');
+        document.body.append(element);
+        const editor = new EditorAdapter(element);
+        const api = await loadRoosterV9FormatApi();
+        editor.setContent('<div>Only this word is styled</div>');
+        const text = element.querySelector('div')!.firstChild!;
+        const range = document.createRange();
+        range.setStart(text, 'Only this '.length);
+        range.setEnd(text, 'Only this word'.length);
+        editor.select(range);
+
+        api.setBackgroundColor(editor, '#FDF84E');
+        api.setFontName(editor, 'Georgia');
+
+        const georgia = [...element.querySelectorAll<HTMLElement>('span')].filter(
+            (span) => span.style.fontFamily === 'Georgia'
+        );
+        expect(georgia.map((span) => span.textContent)).toEqual(['word']);
+        expect(georgia[0].style.backgroundColor).toBe('rgb(253, 248, 78)');
+        editor.dispose();
+        element.remove();
+    });
 });
