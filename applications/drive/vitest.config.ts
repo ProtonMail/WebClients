@@ -8,6 +8,7 @@ const FORKS_FILES = [
     'src/app/legacy/store/_shares/useLockedVolume/*.test.{ts,tsx}',
     'src/app/modules/download/DownloadManager.test.ts',
     'src/app/modules/download/utils/handleError.test.ts',
+    'src/app/modules/fileSaver/fileSaver.test.ts',
     'src/app/modules/search/internal/mainThread/CryptoProxyBridge.test.ts',
     'src/app/utils/telemetry.test.ts',
 ];

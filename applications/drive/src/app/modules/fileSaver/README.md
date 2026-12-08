@@ -87,7 +87,11 @@ When OPFS succeeds we schedule a clean-up of the temporary entry, accounting for
 
 If acquiring the directory or creating the writable stream fails, we mark `useSWFallback = true` and re-enter the Service Worker flow. Users still get a streamed download, just without OPFS performance benefits.
 
-Before reading the stream, the writable is grown to the download size and shrunk back. If that throws `QuotaExceededError`, that download uses the Service Worker instead, because browsers can report more quota than OPFS accepts (e.g. Chrome incognito).
+Before reading the stream, the writable is grown to the download size and shrunk back. If that throws `QuotaExceededError`, that download uses the Service Worker instead, because browsers can report more quota than OPFS accepts. Chrome 158 incognito reports 10 GiB but holds about 2 GiB per file (truncate up to 2045 MiB). Once reserved, writes succeed up to the reserved size; without the reservation they stop at 2000 MiB.
+
+If a write still throws `QuotaExceededError`, the stream is already partly read, so the download fails ("Not enough browser storage" in the transfer manager). `useSWFallback` is then set, so Retry and the next downloads of the session use the Service Worker.
+
+Each quota failure logs the storage estimate next to the size and the bytes written, all rounded down to 100 MiB because debug logs reach Sentry breadcrumbs. The `drive_download_mechanism_success_rate_total` metric counts the mechanism that saved (or failed to save) the file, after any fallback.
 
 ## Streaming Service Worker
 
