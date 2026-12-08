@@ -1,0 +1,408 @@
+import { ContextMenu, ContextMenuButtons } from './ContextMenu';
+import { CopyModal } from './CopyModal';
+import { CreateFolderModal } from './CreateFolderModal';
+import { FileBrowser } from './FileBrowser';
+import { GiftSpotlight } from './GiftSpotlight';
+import { LeaveShareModal } from './LeaveShareModal';
+import type { Notifications } from './Notifications';
+import { RenameModal } from './RenameModal';
+import { DropdownButtonsNames, ShareModal, ShareWithAnyoneDropdownButtonsNames } from './ShareModal';
+import { ShareModalSettings } from './ShareModalSettings';
+import { Sidebar } from './Sidebar';
+import { Toolbar, ToolbarButtons } from './Toolbar';
+import { TransferManager } from './TransferManager';
+import {
+    type EmptyPageTextInfo,
+    NotificationsText,
+    Section,
+    ShareModalText,
+    type UsingComponent,
+    WAIT_FOR_SHARE_LOAD,
+    getItemSharedNotificationText,
+    getNotificationName,
+} from './constants';
+import type { PageDriver, PageLocator } from './driver';
+
+/**
+ * For a given component perform the actions added as objects
+ * @param component Toolbar | Context | Sidebar
+ * @param actions
+ */
+export const performActionUsingComponent = async (
+    component: UsingComponent,
+    actions: {
+        toolbar?: () => Promise<void>;
+        context?: () => Promise<void>;
+        CTA?: () => Promise<void>;
+    }
+) => {
+    switch (component) {
+        case Section.toolbar:
+            if (actions.toolbar) {
+                await actions.toolbar();
+            }
+            break;
+        case Section.context:
+            if (actions.context) {
+                await actions.context();
+            }
+            break;
+        case Section.CTA:
+            if (actions.CTA) {
+                await actions.CTA();
+            }
+            break;
+        default:
+            if (actions.toolbar) {
+                await actions.toolbar();
+            }
+            break;
+    }
+};
+
+export class BasePage {
+    protected readonly driver: PageDriver;
+
+    readonly fileBrowser: FileBrowser;
+    readonly toolbar: Toolbar;
+    readonly contextMenu: ContextMenu;
+    readonly sidebar: Sidebar;
+    readonly transferManager: TransferManager;
+    readonly renameModal: RenameModal;
+    readonly spotlightClose: PageLocator;
+    readonly createFolderModal: CreateFolderModal;
+    readonly shareModal: ShareModal;
+    readonly leaveShareModal: LeaveShareModal;
+    readonly shareModalSettings: ShareModalSettings;
+    readonly giftSpotlight: GiftSpotlight;
+    readonly notifications: Notifications;
+    private readonly copyModal: CopyModal;
+
+    readonly onboardingDismissButton: PageLocator;
+    readonly onboardingV2: PageLocator;
+
+    protected emptyListPlaceholder: PageLocator;
+
+    protected overlayModal: PageLocator;
+
+    protected unsupportedPageLocator: PageLocator;
+
+    constructor(driver: PageDriver, notifications: Notifications) {
+        this.driver = driver;
+
+        this.fileBrowser = new FileBrowser(driver);
+        this.toolbar = new Toolbar(driver);
+        this.contextMenu = new ContextMenu(driver);
+        this.sidebar = new Sidebar(driver);
+        this.renameModal = new RenameModal(driver);
+
+        this.transferManager = new TransferManager(driver);
+        this.createFolderModal = new CreateFolderModal(driver);
+        this.shareModal = new ShareModal(driver);
+        this.leaveShareModal = new LeaveShareModal(driver);
+        this.shareModalSettings = new ShareModalSettings(driver);
+        this.giftSpotlight = new GiftSpotlight(driver);
+        this.notifications = notifications;
+        this.copyModal = new CopyModal(driver);
+
+        this.spotlightClose = driver.actions.css(driver.root, '.spotlight-close');
+
+        this.onboardingDismissButton = driver.root.getByTestId('drive-onboarding-dismiss');
+        this.onboardingV2 = driver.root.getByTestId('drive-onboarding-v2');
+
+        this.emptyListPlaceholder = driver.actions.css(driver.root, 'main figure');
+
+        this.overlayModal = driver.actions.css(driver.root, '.modal-two-content');
+
+        this.unsupportedPageLocator = driver.root.getByText('You are using an unsupported browser');
+    }
+
+    async verifyEmptyList({ headerText, infoText, buttonText }: EmptyPageTextInfo, locator?: PageLocator) {
+        const placeholder = locator ?? this.emptyListPlaceholder;
+        const { actions, expect } = this.driver;
+
+        if (headerText) {
+            const headerElementText = actions.or(actions.css(placeholder, 'h3'), actions.css(placeholder, 'h1'));
+            await expect.text(headerElementText, headerText, {
+                message: `Header element should be present and have text: "${headerText}"`,
+            });
+        }
+
+        if (infoText) {
+            // an empty view can hold several paragraphs, so match the whole list of them
+            const infoTexts = Array.isArray(infoText) ? infoText : [infoText];
+            const infoElementsText = actions.css(placeholder, 'p');
+            const message = `Info elements should be present and have text: "${infoText}"`;
+            await expect.count(infoElementsText, infoTexts.length, { message });
+            for (const [index, text] of infoTexts.entries()) {
+                await expect.text(infoElementsText.nth(index), text, { message });
+            }
+        }
+
+        if (buttonText) {
+            const buttonElementText = actions.css(placeholder, 'button');
+            await expect.text(buttonElementText, buttonText, {
+                message: `Button should be present and have text: "${buttonText}"`,
+            });
+        }
+
+        // illustrations are an `img` on the older empty views and an inlined `svg` on the newer ones
+        const imageElement = actions.css(placeholder, 'img, svg').first();
+        await expect.visible(imageElement, { message: `Image should be present` });
+    }
+
+    async waitForEmptyPageDetached(timeout?: number) {
+        await this.driver.expect.hidden(this.emptyListPlaceholder, {
+            message: 'Empty list placeholder should be hidden',
+            timeout,
+        });
+    }
+
+    async waitForEmptyList(timeout: number) {
+        await this.driver.expect.visible(this.emptyListPlaceholder, {
+            message: 'Empty list placeholder should be visible',
+            timeout,
+        });
+    }
+
+    // to avoid flakiness, close the spotlight so that it won't interfere with other clicks
+    async dismissSpotlight({ closeSpotlight }: { closeSpotlight: boolean } = { closeSpotlight: true }) {
+        if (closeSpotlight) {
+            if (await this.driver.actions.isVisible(this.giftSpotlight.spotlightInnerCloseButton)) {
+                await this.giftSpotlight.closeSpotlight();
+            }
+        }
+    }
+
+    async verifyUnsupportedBrowser({ visible = true }: { visible: boolean }) {
+        const message = 'Unsupported browser page locator should be visible';
+        if (visible) {
+            await this.driver.expect.visible(this.unsupportedPageLocator, { message });
+        } else {
+            await this.driver.expect.hidden(this.unsupportedPageLocator, { message });
+        }
+    }
+
+    async openShareModal(itemName: string) {
+        await this.fileBrowser.selectItems(itemName);
+        await this.toolbar.click(ToolbarButtons.shareLink);
+        await this.shareModal.waitForOpened();
+    }
+
+    async deselectItem(itemName: string) {
+        await this.fileBrowser.deselectItems(itemName);
+    }
+
+    async createInvitations(emails: string[], ...itemsNames: string[]) {
+        for (const item of itemsNames) {
+            await this.openShareModal(item);
+
+            await this.shareModal.shareWithAddresses(emails, {
+                permission: DropdownButtonsNames.editPermission,
+                itemName: item,
+            });
+
+            await this.notifications.verifyText(getItemSharedNotificationText(item));
+
+            for (const email of emails) {
+                await this.shareModal.verifyMemberState(email, DropdownButtonsNames.editPermission);
+            }
+
+            await this.shareModal.close();
+
+            await this.fileBrowser.deselectItems(item);
+        }
+    }
+
+    /**
+     * Verify that toolbar displays the specified buttons, their count, and no other button
+     * @param buttonsToCheck an array of Toolbar buttons to be checked
+     * @param enabledState whether it's enabled or disabled
+     */
+    async verifyToolbarState(
+        buttonsToCheck: ToolbarButtons[],
+        options: {
+            enabledState?: boolean;
+            visibleState?: boolean;
+        } = { enabledState: true, visibleState: true }
+    ) {
+        await this.toolbar.verifyActionCount(buttonsToCheck.length);
+        await this.toolbar.verifyButtonsState({
+            buttons: buttonsToCheck,
+            enabled: options.enabledState ?? true,
+            visible: options.visibleState ?? true,
+        });
+    }
+
+    /** Clicks "New document" or "New spreadsheet" in `usingComponent`: the app opens Docs or Sheets in a new tab. */
+    async startCreateDocument(docType: 'sheet' | 'document', usingComponent: UsingComponent = Section.toolbar) {
+        const actions = {
+            sheet: {
+                toolbar: () => this.toolbar.click(ToolbarButtons.newSheet),
+                context: async () => {
+                    await this.fileBrowser.clickEmptySpace();
+                    await this.contextMenu.click(ContextMenuButtons.sheet);
+                },
+                CTA: async () => {
+                    await this.sidebar.clickMainButton();
+                    await this.sidebar.createSheetButton.click();
+                },
+            },
+            document: {
+                toolbar: () => this.toolbar.click(ToolbarButtons.createNewDocument),
+                context: async () => {
+                    await this.fileBrowser.clickEmptySpace();
+                    await this.contextMenu.click(ContextMenuButtons.newDocument);
+                },
+                CTA: async () => {
+                    await this.sidebar.clickMainButton();
+                    await this.sidebar.createDocumentButton.click();
+                },
+            },
+        };
+
+        await performActionUsingComponent(usingComponent, actions[docType]);
+    }
+
+    async createFolder(folderName: string, usingComponent: UsingComponent = Section.toolbar) {
+        await performActionUsingComponent(usingComponent, {
+            toolbar: async () => {
+                await this.toolbar.click(ToolbarButtons.createNewFolder);
+            },
+            CTA: async () => {
+                await this.sidebar.clickMainButton();
+                await this.sidebar.createNewFolderButton.click();
+            },
+        });
+
+        await this.createFolderModal.createFolder(folderName);
+        await this.fileBrowser.verifyItemsExist(folderName);
+    }
+
+    async shareLink(itemName: string, usingComponent: UsingComponent = Section.toolbar) {
+        await this.fileBrowser.selectItems(itemName);
+
+        await performActionUsingComponent(usingComponent, {
+            toolbar: async () => {
+                await this.toolbar.openShareModal();
+            },
+            context: async () => {
+                await this.contextMenu.openShareModal();
+            },
+        });
+
+        await this.shareModal.toggleShareWithAnyone();
+        await this.shareModal.waitForOpened();
+        await this.shareModal.verifyHeaderText(`${ShareModalText.header} "${itemName}"`);
+    }
+
+    async rename({
+        itemName,
+        newName,
+        submit = true,
+        usingComponent = Section.toolbar,
+    }: {
+        itemName: string;
+        newName: string;
+        submit?: boolean;
+        usingComponent?: UsingComponent;
+    }) {
+        await performActionUsingComponent(usingComponent, {
+            toolbar: async () => {
+                await this.fileBrowser.selectItems(itemName);
+                await this.toolbar.click(ToolbarButtons.rename);
+            },
+            context: async () => {
+                await this.fileBrowser.openContextMenu(itemName);
+                await this.contextMenu.click(ContextMenuButtons.rename);
+            },
+        });
+
+        await this.renameModal.waitForOpened();
+        await this.renameModal.fillName(newName);
+        if (submit) {
+            await this.renameModal.submit();
+            await this.fileBrowser.waitToFinishLoading();
+        }
+    }
+
+    async verifyRenamedSuccess(oldName: string, newName: string) {
+        if (oldName === newName) {
+            await this.fileBrowser.verifyItemsExist(newName);
+            return;
+        }
+        await this.fileBrowser.verifyItemsNotExist(oldName);
+        await this.fileBrowser.verifyItemsExist(newName);
+    }
+
+    async getPublicLink(
+        itemName: string,
+        { permission, getPassword }: { permission?: ShareWithAnyoneDropdownButtonsNames; getPassword?: boolean } = {
+            permission: ShareWithAnyoneDropdownButtonsNames.viewPermission,
+            getPassword: false,
+        }
+    ) {
+        await this.fileBrowser.selectItems(itemName);
+        await this.toolbar.openShareModal();
+        await this.fileBrowser.waitToFinishLoading(WAIT_FOR_SHARE_LOAD);
+        await this.shareModal.toggleShareWithAnyone();
+        if (permission) {
+            await this.shareModal.setShareWithAnyonePermission({
+                permission: permission || ShareWithAnyoneDropdownButtonsNames.viewPermission,
+            });
+        }
+        const link = await this.shareModal.getLink();
+
+        let password: string = 'HardCoded!';
+        if (getPassword) {
+            await this.shareModal.openPublicLinkSettings();
+            password = (await this.shareModalSettings.getPassword()) || 'HardCoded!';
+            await this.shareModalSettings.close();
+        }
+
+        await this.shareModal.close();
+        await this.shareModal.waitForClosed();
+        await this.fileBrowser.deselectItems(itemName);
+        return { link, password };
+    }
+
+    async shareItemWithPassword(itemName: string, password: string) {
+        await this.fileBrowser.selectItems(itemName);
+        await this.toolbar.openShareModal();
+
+        await this.shareModal.toggleShareWithAnyone({ enabled: true });
+
+        await this.shareModal.openPublicLinkSettings();
+
+        await this.shareModalSettings.setPassword(password);
+        await this.shareModal.submit();
+        await this.notifications.verifySuccessText(NotificationsText.savedSettingsShare);
+        await this.notifications.waitForNoNotification();
+
+        const link = await this.shareModal.getLink();
+
+        await this.shareModal.close();
+        await this.shareModal.waitForClosed();
+
+        return { link, password };
+    }
+
+    async copyNode({
+        nodeName,
+        parentFolder,
+        destinationFolder,
+    }: {
+        nodeName: string;
+        parentFolder?: string | string[];
+        destinationFolder: string;
+    }) {
+        const expectedText = `"${getNotificationName(nodeName)}" copiedUndo`;
+
+        await this.fileBrowser.selectItems(nodeName);
+
+        await this.toolbar.click(ToolbarButtons.copy);
+
+        await this.copyModal.copyToFolder({ parentFolder, destinationFolder });
+        await this.notifications.verifySuccessText(expectedText);
+    }
+}

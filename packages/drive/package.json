@@ -35,6 +35,7 @@
         "./modules/sandbox/webpack/SandboxedLibrariesPlugin": "./modules/sandbox/webpack/SandboxedLibrariesPlugin.ts",
         "./modules/sorting": "./modules/sorting/index.ts",
         "./modules/testing": "./modules/testing/index.ts",
+        "./modules/testing/pageObjects": "./modules/testing/pageObjects/index.ts",
         "./modules/thumbnails": "./modules/thumbnails/index.ts",
         "./modules/transferPerformance": "./modules/transferPerformance/index.ts",
         "./modules/upload": "./modules/upload/index.ts",
@@ -43,6 +44,7 @@
         "./public/nodes": "./public/nodes/index.ts",
         "./public/publicDocsSharing": "./public/publicDocsSharing/index.ts",
         "./public/sharingModal": "./public/sharingModal/index.ts",
+        "./public/testing/pageObjects": "./public/testing/pageObjects/index.ts",
         "./public/thumbnails": "./public/thumbnails/index.ts",
         "./sdk": "./sdk.ts"
     },
