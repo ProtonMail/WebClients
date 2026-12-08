@@ -213,7 +213,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         getGroupKeyInfo,
         onNewGroupKeyInfo,
         updateAdminParticipant,
-        allowHealthCheck,
         triggerFullReconnectionRef,
         currentKeyRef,
         refreshMlsGroupState,

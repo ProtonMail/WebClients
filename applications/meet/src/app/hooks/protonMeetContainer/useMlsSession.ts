@@ -29,7 +29,6 @@ interface UseMlsSessionParams {
     getGroupKeyInfo: () => Promise<{ key: string; epoch: bigint }>;
     onNewGroupKeyInfo: (key: string, epoch: bigint) => Promise<void>;
     updateAdminParticipant: (meetingLinkName: string, participantUid: string, participantType: Number) => Promise<void>;
-    allowHealthCheck: () => void;
     triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
     currentKeyRef: MutableRefObject<string | null>;
     refreshMlsGroupState: (epoch: bigint) => Promise<void>;
@@ -65,7 +64,6 @@ export const useMlsSession = ({
     getGroupKeyInfo,
     onNewGroupKeyInfo,
     updateAdminParticipant,
-    allowHealthCheck,
     triggerFullReconnectionRef,
     currentKeyRef,
     refreshMlsGroupState,
@@ -250,8 +248,6 @@ export const useMlsSession = ({
             // Started after the group state reads, since in measured joins meet-core answered getGroupKey and
             // refreshMlsGroupState only once the sweep's agent/keypackages request had finished.
             void agentAdmissionRef.current.admitPendingAgents();
-
-            allowHealthCheck();
 
             return groupKeyData;
         } catch (error) {

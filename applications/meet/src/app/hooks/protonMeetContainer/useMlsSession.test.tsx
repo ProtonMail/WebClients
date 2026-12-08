@@ -79,7 +79,6 @@ const createParams = () => ({
     getGroupKeyInfo: vi.fn().mockResolvedValue({ key: 'group-key', epoch: 1n }),
     onNewGroupKeyInfo: vi.fn().mockResolvedValue(undefined),
     updateAdminParticipant: vi.fn().mockResolvedValue(undefined),
-    allowHealthCheck: vi.fn(),
     triggerFullReconnectionRef: { current: vi.fn() },
     currentKeyRef: { current: null },
     refreshMlsGroupState: vi.fn().mockResolvedValue(undefined),

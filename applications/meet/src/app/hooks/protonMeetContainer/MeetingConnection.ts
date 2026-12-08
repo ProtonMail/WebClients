@@ -48,7 +48,6 @@ interface MeetingConnectionDependencies {
     getFlag: ReturnType<typeof useGetFlag>;
     connectWithMls: UseMeetingConnectionResult['connectWithMls'];
     reportMeetError: ReportMeetError;
-    allowHealthCheck: () => void;
     disallowHealthCheck: () => void;
     cleanupMlsState: () => void;
     showMeetingEnded: () => void;
@@ -78,7 +77,6 @@ export class MeetingConnection {
             meetCoreClient,
             connectWithMls,
             reportMeetError,
-            allowHealthCheck,
             disallowHealthCheck,
             cleanupMlsState,
             showMeetingEnded,
@@ -168,7 +166,6 @@ export class MeetingConnection {
             } else {
                 this.telemetry.callRejoined();
                 store.dispatch(roomJoined());
-                allowHealthCheck();
             }
             store.dispatch(setIsReconnecting(false));
             this.rejoinController = null;
