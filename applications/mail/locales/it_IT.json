@@ -859,6 +859,9 @@
       "Least read": [
         "Meno letti"
       ],
+      "Let's go": [
+        "Iniziamo"
+      ],
       "Load": [
         "Carica"
       ],
@@ -5767,6 +5770,9 @@
       "You must set a name": [
         "È necessario impostare un nome"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Per importare email, calendari e contatti, è necessario un indirizzo ${ BRAND_NAME }."
+      ],
       "You reached the maximum number of connected addresses": [
         "È stato raggiunto il numero massimo di indirizzi connessi"
       ],
@@ -6595,9 +6601,6 @@
       "App": [
         "App"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Prima di ${ MAIL_APP_NAME }, quale servizio di posta elettronica utilizzavi maggiormente?"
-      ],
       "Contacts": [
         "Contatti"
       ],
@@ -6612,6 +6615,9 @@
       ],
       "Hardware not compatible": [
         "Hardware non compatibile"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Contribuisci a definire ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "La password termina con"
@@ -6642,9 +6648,6 @@
       ],
       "Username": [
         "Utente"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Qual è il motivo principale per cui ti sei iscritto a ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7091,9 +7094,6 @@
         "${ currentProgress } su ${ totalProgress }",
         "${ currentProgress } su ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } di ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } alle ${ formattedTime }"
       ],
@@ -7248,6 +7248,9 @@
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } file allegato",
         "${ pureAttachmentsCount } file allegati"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } domande rapide sul motivo per cui sei qui. Le tue risposte orientano ciò che svilupperemo in futuro."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } email il mese scorso",
@@ -7494,9 +7497,6 @@
         "Tutti i tuoi contatti verranno importati, fino a un limite di ${ maxContact }",
         "Tutti i tuoi contatti verranno importati, fino a un limite di ${ maxContact }"
       ],
-      "Almost done": [
-        "Quasi finito…"
-      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7614,14 +7614,14 @@
       "Awaiting transaction": [
         "In attesa della transazione"
       ],
-      "Back": [
-        "Indietro"
-      ],
       "Background color": [
         "Colore di sfondo"
       ],
       "Balance from your previous subscription": [
         "Saldo del tuo abbonamento precedente"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
       ],
       "Based only on which emails you've opened.": [
         "Solo sulla base delle email che hai aperto."
@@ -7692,20 +7692,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Conversa con ${ LUMO_SHORT_APP_NAME } per cercare, leggere, organizzare e redigere le email."
       ],
-      "Checked Proton support": [
-        "Consultato il supporto Proton."
+      "Checked ${ BRAND_NAME } support": [
+        "Verificato il supporto di ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Controllo contatto ${ progress } di ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Scegli un piano che funziona meglio per te."
-      ],
-      "Choose all that apply.": [
-        "Scegli tutte le opzioni che si applicano."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Scegline uno. Ci aiuta a migliorare ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Scegli il tuo servizio con cui connettere"
@@ -7879,9 +7873,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Logo Discover ProtectBuy"
-      ],
-      "Dismiss": [
-        "Ignora"
       ],
       "Do you remember your password?": [
         "Ti ricordi la tua password?"
@@ -8205,17 +8196,17 @@
       "Here's what happens when you continue:": [
         "Ecco cosa succede se continui:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Ehi Lumo, dai un'occhiata a cosa ricevo più spesso nella mia casella di posta, alle cartelle e ai filtri che ho già impostato, poi suggeriscimi come mantenerla organizzata: cosa cambiare in quelli che ho già e se c'è qualcosa di nuovo che vale la pena aggiungere. Spiegami prima il piano e non spostare nulla finché non ti darò il via libera."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, dai un'occhiata a cosa ricevo più spesso nella mia casella di posta, alle cartelle e ai filtri che ho già impostato, poi suggeriscimi come mantenerla organizzata: cosa cambiare in quelli che ho già e se c'è qualcosa di nuovo che vale la pena aggiungere. Spiegami prima il piano e non spostare nulla finché non ti darò il via libera."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Ehi Lumo, sto per partire e vorrei impostare un messaggio di assenza dall'ufficio. Chiedimi le date e cosa deve dire, poi mostrami il messaggio prima di attivarlo."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, sto per partire e vorrei impostare un messaggio di assenza dall'ufficio. Chiedimi le date e cosa deve dire, poi mostrami il messaggio prima di attivarlo."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Ehi Lumo, cerca le mie e-mail degli ultimi 7 giorni e dimmi quali richiedono effettivamente una mia risposta. Fammi sapere in breve di cosa si tratta in ciascuna di esse e tralascia tutto ciò che posso ignorare."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, cerca le mie e-mail degli ultimi 7 giorni e dimmi quali richiedono effettivamente una mia risposta. Fammi sapere in breve di cosa si tratta in ciascuna di esse e tralascia tutto ciò che posso ignorare."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Ehi Lumo, spiegami come puoi aiutarmi con la mia casella di posta. Che tipo di cose posso chiederti di fare e in cosa non puoi aiutarmi?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ehi ${ LUMO_SHORT_APP_NAME }, spiegami come puoi aiutarmi con la mia casella di posta. Che tipo di cose posso chiederti di fare e in cosa non puoi aiutarmi?"
       ],
       "Hide original message": [
         "Nascondi il messaggio originale"
@@ -8551,9 +8542,6 @@
       "newsletter": [
         "newsletter"
       ],
-      "Next": [
-        "Successivo"
-      ],
       "Next time you sign in to your other account": [
         "La prossima volta che accedi al tuo altro account"
       ],
@@ -8667,9 +8655,6 @@
       ],
       "On public WiFi networks": [
         "Sulle reti Wi-Fi pubbliche"
-      ],
-      "One last step": [
-        "Un ultimo passo"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Una o più chiavi attendibili sono state contrassegnate come \"compromesse\" dal loro proprietario. Ti consigliamo di \"non considerare attendibili\" queste chiavi."
@@ -8857,6 +8842,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "La condivisione pubblica dei documenti non è ancora supportata."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Domanda ${ questionNumber } di ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Sondaggio veloce"
       ],
       "Quickly spot": [
         "Individua rapidamente"
@@ -9181,9 +9172,6 @@
       "Start sharing it with contacts and use it for online services.": [
         "Inizia a condividerlo con i contatti e utilizzalo per i servizi online."
       ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Inizia a utilizzare ${ MAIL_APP_NAME }"
-      ],
       "Start using the shorter, catchier version of your email address.": [
         "Inizia a usare la versione più breve del tuo indirizzo email."
       ],
@@ -9261,8 +9249,8 @@
         "Grazie per esserti abbonato. La navigazione sicura inizia ora."
       ],
       "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
-        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui.",
-        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimangono qui."
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimarranno qui.",
+        "Si tratta di circa ${ emailCount } email in meno al mese, e le email precedenti rimarranno qui."
       ],
       "The data you have entered in the draft may not be saved if you leave the page.": [
         "I dati inseriti nella bozza non possono essere salvati se si lascia la pagina."
@@ -13603,6 +13591,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } significa che non sarai più seguito su Internet."
       ],
+      "A friend, family member or colleague": [
+        "Un amico, un familiare o un collega"
+      ],
+      "A review or article": [
+        "Una recensione o un articolo"
+      ],
+      "A search engine or app store": [
+        "Un motore di ricerca o un app store"
+      ],
       "Activate premium features": [
         "Funzionalità premium"
       ],
@@ -13614,6 +13611,12 @@
       ],
       "Advanced encryption": [
         "Crittografia avanzata"
+      ],
+      "AI tools": [
+        "Strumenti IA"
+      ],
+      "An online ad": [
+        "Una pubblicità online"
       ],
       "Android": [
         "Android"
@@ -13629,6 +13632,15 @@
       ],
       "browser": [
         "browser"
+      ],
+      "Choose all that apply": [
+        "Scegli tutto ciò che vale"
+      ],
+      "Choose one": [
+        "Scegline uno"
+      ],
+      "Choose up to three": [
+        "Scegline fino a tre"
       ],
       "Choose your inbox layout": [
         "Scegli il layout della tua posta in arrivo"
@@ -13657,8 +13669,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Per accedere in qualsiasi momento alla posta elettronica e ottimizzare l'esperienza mobile, scarica la nostra app ${ mobileAppAppStoreLink } o ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Per lavoro o per la mia attività"
+      ],
       "Get notified if your password is compromised.": [
         "Ricevi una notifica se la tua password è compromessa."
+      ],
+      "Haven't decided yet": [
+        "Non ho ancora deciso"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Come hai conosciuto ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Come pensi di utilizzare ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Non voglio più affidarmi alle Big Tech"
@@ -13666,11 +13690,11 @@
       "I need a new email address": [
         "Ho bisogno di un nuovo indirizzo email"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Utilizzo altre app di Proton o le voglio tutte in un unico posto"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Utilizzo altre app di ${ BRAND_NAME } oppure le vorrei tutte in un unico posto."
       ],
       "I want an inbox without ads or spam": [
-        "Voglio una casella di posta senza pubblicità né spam"
+        "Voglio una casella di posta in arrivo senza pubblicità né spam"
       ],
       "I want my emails private and secure": [
         "Voglio le mie email private e sicure"
@@ -13681,8 +13705,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Per ora solo esplorando ;)"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Mantieni il mio indirizzo email attuale, usa ${ BRAND_NAME } per le email che richiedono una maggiore riservatezza"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Mantieni il mio indirizzo email attuale, usa ${ BRAND_NAME } per account online e newsletter"
+      ],
       "Let's get started": [
         "Cominciamo"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Imposta ${ BRAND_NAME } come mia email principale"
       ],
       "Make the most of your paid plan.": [
         "Ottieni il massimo dal tuo piano a pagamento."
@@ -13711,23 +13747,44 @@
       "Set a display name": [
         "Imposta un nome visualizzato"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Social media o un forum, ad esempio Instagram o Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Inizia a utilizzare ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Inizia a usare la versione più breve del tuo indirizzo email."
       ],
+      "Switch from my current email to here over time": [
+        "Passa dalla mia attuale email a questa"
+      ],
       "Tell us in a few words": [
         "Raccontacelo in poche parole"
       ],
+      "This is my first email": [
+        "Questa è la mia prima email"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Per iniziare, scegli un nome utente. Questo è quello che vedranno le persone quando invierai email, inviti a un evento, o condividerai un file."
+      ],
+      "Use it for private or sensitive mail": [
+        "Usalo per corrispondenza privata o riservata"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Utilizzalo principalmente per le registrazioni e gli account"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Ti diamo il benvenuto in ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Dove la privacy è predefinita."
+      ],
+      "Which email did you use before?": [
+        "Quale indirizzo email utilizzavi in ​​precedenza?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Perché ti sei iscritto a ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Tutto impostato!"
@@ -13740,6 +13797,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Il tuo dominio e il tuo abbonamento sono pronti per essere usati."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast o un creator"
       ]
     },
     "Onboarding Proton": {
@@ -15617,6 +15677,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Dai un'occhiata a cosa è incluso nel tuo abbonamento e inizia a goderti i vantaggi."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Clicca su ${ driveLogo } per salvare gli allegati email in ${ DRIVE_SHORT_APP_NAME } in forma crittografata."
+      ],
       "Discover your subscription benefits": [
         "Scopri i vantaggi del tuo abbonamento"
       ],
@@ -15624,7 +15687,10 @@
         "Protezione dal tracciamento email"
       ],
       "Keep your inbox this tidy": [
-        "Mantieni la tua casella di posta così ordinata"
+        "Mantieni la tua casella di posta in arrivo così ordinata"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novità: salva gli allegati in ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Programma l'invio"

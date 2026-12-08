@@ -675,6 +675,9 @@
       "Google": [
         "Google"
       ],
+      "Google Drive": [
+        "Google Диск"
+      ],
       "Got it": [
         "Понятно"
       ],
@@ -2707,6 +2710,12 @@
         "${ users } пользователей",
         "${ users } пользователей"
       ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
+      ],
       "Subtotal": [
         "Промежуточный итог"
       ],
@@ -4211,6 +4220,9 @@
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Позволяет мгновенно добавлять ссылки на встречи к вашим приглашениям на события."
+      ],
+      "Lightweight model for everyday tasks": [
+        "Легковесная модель для повседневных задач"
       ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Выполняется объединение контактов. Это может занять несколько минут. Когда процесс завершится, вы сможете закрыть это сообщение."
@@ -6718,6 +6730,9 @@
         "${ currentProgress } из ${ totalProgress }",
         "${ currentProgress } из ${ totalProgress }"
       ],
+      "${ dateString } at ${ formattedTime }": [
+        "${ dateString } в ${ formattedTime }"
+      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } цепочка писем будет помечена как:",
         "${ elementsCount } цепочки писем будет помечены как:",
@@ -7063,6 +7078,9 @@
       "Add ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }": [
         "Добавить приложение ${ PLAN_NAMES[PLANS.MEET_BUSINESS] }"
       ],
+      "Add contact": [
+        "Добавить контакт"
+      ],
       "Add image URL": [
         "Добавить ссылку на изображение"
       ],
@@ -7149,6 +7167,9 @@
       ],
       "Any subfolders will also be deleted. However, emails stored in the folder ${ nameDeleted } will not be deleted and can be found in All Mail folder.": [
         "Все вложенные папки также будут удалены. Однако письма из папки ${ nameDeleted } не будут удалены и могут быть найдены в папке Всей почты."
+      ],
+      "Apply labels": [
+        "Назначить ярлыки"
       ],
       "Apply to future messages": [
         "Применить к будущим сообщениям"
@@ -7288,6 +7309,9 @@
       "Center": [
         "Центрировать"
       ],
+      "Change your theme": [
+        "Изменить тему"
+      ],
       "Checking contact ${ progress } of ${ max }...": [
         "Проверка контакта ${ progress } из ${ max }..."
       ],
@@ -7362,6 +7386,9 @@
         "Создать ${ calendarsToBeCreatedCount } новых календаря",
         "Создать ${ calendarsToBeCreatedCount } новых календарей",
         "Создать ${ calendarsToBeCreatedCount } новых календарей"
+      ],
+      "Create a filter": [
+        "Создать фильтр"
       ],
       "Create a folder such as “${ suggestedFolderName }“ to keep all your online receipts in one place.": [
         "Создайте папку, например, «${ suggestedFolderName }», чтобы хранить все чеки в одном месте."
@@ -7450,9 +7477,6 @@
       "Discover ProtectBuy logo": [
         "Логотип Discover ProtectBuy"
       ],
-      "Dismiss": [
-        "Отклонить"
-      ],
       "Do you remember your password?": [
         "Вы помните свой пароль?"
       ],
@@ -7530,6 +7554,9 @@
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
         "Удобное управление и отказ от подписки на новостные рассылки и списки рассылок."
+      ],
+      "Edit ${ contact }": [
+        "Изменить ${ contact }"
       ],
       "Edit a contact": [
         "Изменить контакт"
@@ -7734,9 +7761,6 @@
       ],
       "here": [
         "здесь"
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Привет, Lumo, я уезжаю и хочу настроить автоответчик. Спроси у меня даты и текст сообщения, а затем покажи мне его, прежде чем включить функцию."
       ],
       "Hide original message": [
         "Скрыть исходное сообщение"
@@ -7999,6 +8023,9 @@
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "Большинство публичных сетей WiFi безопасны, но в некоторых из них отсутствует защита, что подвергает вас киберугрозам. VPN шифрует ваш трафик, обеспечивая вам защиту."
       ],
+      "Move ${ emails } to ${ destination }": [
+        "Переместить ${ emails } в ${ destination }"
+      ],
       "Move emails": [
         "Переместить письма"
       ],
@@ -8019,6 +8046,12 @@
       ],
       "No contacts added yet": [
         "Контакты ещё не добавлены"
+      ],
+      "No contacts found": [
+        "Контакты не найдены"
+      ],
+      "No draft open": [
+        "Нет открытого черновика"
       ],
       "No email address": [
         "Нет адреса электронной почты"
@@ -8049,6 +8082,9 @@
       ],
       "No payment is required at this time.": [
         "В данный момент оплата не требуется."
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
       ],
       "No results found": [
         "Результаты не найдены"
@@ -8312,7 +8348,7 @@
         "Щёлкните правой кнопкой для настройки"
       ],
       "Sat, ${ formatTime }": [
-        "Сб, ${ formatTime }"
+        "Сб., ${ formatTime }"
       ],
       "Saved at ${ dateString }": [
         "Сохранено ${ dateString }"
@@ -8401,6 +8437,9 @@
       "Set ${ MAIL_APP_NAME } as your default email application. ${ MAIL_APP_NAME } will open automatically when you click an email link.": [
         "Установите ${ MAIL_APP_NAME } в качестве почтового приложения по умолчанию. Приложение ${ MAIL_APP_NAME } будет открываться автоматически при нажатии на ссылку электронной почты."
       ],
+      "Set signature": [
+        "Задать подпись"
+      ],
       "Set up your organization": [
         "Настройка организации"
       ],
@@ -8424,6 +8463,9 @@
       ],
       "Sign-in approved": [
         "Вход подтверждён"
+      ],
+      "Snooze emails": [
+        "Отложить электронные письма"
       ],
       "Snooze messages for later so they are top of your inbox when you want": [
         "Откладывайте сообщения на потом, чтобы они находились в верхней части вашего почтового ящика, когда вам это нужно."
@@ -8920,6 +8962,9 @@
       "Version number successfully copied to clipboard": [
         "Номер версии скопирован в буфер обмена"
       ],
+      "View request": [
+        "Посмотреть запрос"
+      ],
       "Visa Secure logo": [
         "Логотип Visa Secure"
       ],
@@ -8982,6 +9027,9 @@
       ],
       "Week": [
         "Неделя"
+      ],
+      "What needs handling?": [
+        "Что нужно обработать?"
       ],
       "When do you want your message to be automatically deleted from the recipient's inbox and your sent folder?": [
         "Когда Вы хотите, чтобы Ваше сообщение было автоматически удалено из папки «Входящие» получателя и из Вашей папки «Отправленные»?"
@@ -9292,6 +9340,9 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ваш бесплатный пробный период был успешно переведен в ежемесячную подписку. Дата продления — ${ nextBillingDate }."
       ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Ваш аккаунт Gmail подключается к адресу ${ MAIL_APP_NAME }"
+      ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Ваше оборудование не поддерживает работу помощника по написанию локально. Попробуйте запустить его на серверах."
       ],
@@ -9489,6 +9540,9 @@
       ],
       "Cancel / close": [
         "Отменить / закрыть"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Закрыть ${ LUMO_SHORT_APP_NAME }"
       ],
       "Close draft": [
         "Закрыть черновик"
@@ -10726,6 +10780,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "Активировать"
+      ],
       "Add a gift code": [
         "Добавить подарочный код"
       ],
@@ -10901,7 +10958,7 @@
         "Зарегистрироваться бесплатно"
       ],
       "Snooze": [
-        "Приглушение"
+        "Отложить"
       ],
       "Snoozed": [
         "Отложенные"
@@ -12431,6 +12488,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Последний шанс получить скидку 80 % на первый месяц подписки ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
+      ],
       "Last day to save": [
         "Последний день, чтобы сэкономить"
       ],
@@ -12619,6 +12679,9 @@
       "Get notified if your password is compromised.": [
         "Получайте уведомления, если ваш пароль скомпрометирован."
       ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Откуда вы узнали о ${ BRAND_NAME }?"
+      ],
       "Industry-leading spam protection": [
         "Лучшая в отрасли защита от спама"
       ],
@@ -12654,6 +12717,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Начните использовать более короткий и запоминающийся вариант своего адреса электронной почты."
+      ],
+      "This is my first email": [
+        "Это моё первое электронное письмо"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Для начала работы выберите отображаемое имя. Его будут видеть люди, когда вы отправите им электронное сообщение, пригласите их на мероприятие или поделитесь файлом."
@@ -12709,6 +12775,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " посетите наш ${ helpCenterLink } или ${ contactSupportLink }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ],
       "Cancel anytime before ${ cancelDate }.": [
         "Отмените в любое время до ${ cancelDate }."
@@ -13320,6 +13389,9 @@
       ],
       "Anytown": [
         "Любой город"
+      ],
+      "Ask anything…": [
+        "Спросите что угодно…"
       ],
       "Company name": [
         "Название компании"
@@ -14242,6 +14314,14 @@
       ],
       "Private, fast, and organized": [
         "Приватный, быстрый и организованный"
+      ]
+    },
+    "Snooze info": {
+      "Snooze ${ emails }": [
+        "Отложить ${ emails }"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Отложено ${ emails } до ${ wakeTime }"
       ]
     },
     "Snooze message": {
@@ -15373,6 +15453,12 @@
       "Moved to ${ label }. Similar messages will be categorized there in the future.": [
         "Перемещено в ${ label }. В будущем похожие сообщения будут попадать туда же."
       ],
+      "One-time codes disabled": [
+        "Одноразовые коды отключены"
+      ],
+      "One-time codes enabled": [
+        "Одноразовые коды включены"
+      ],
       "Password copied to clipboard": [
         "Пароль скопирован в буфер обмена"
       ],
@@ -16162,6 +16248,9 @@
       ],
       "Invalid verification code": [
         "Неверный проверочный код"
+      ],
+      "Keep this banner hidden?": [
+        "Оставить этот баннер скрытым?"
       ],
       "Label as": [
         "Отметить как"
@@ -17200,13 +17289,13 @@
     },
     "WeekDay": {
       "Mon, ${ formatTime }": [
-        "По, ${ formatTime }"
+        "Пн., ${ formatTime }"
       ],
       "Sat, ${ formatTime }": [
-        "Сб, ${ formatTime }"
+        "Сб., ${ formatTime }"
       ],
       "Sun, ${ formatTime }": [
-        "Во, ${ formatTime }"
+        "Вс., ${ formatTime }"
       ]
     },
     "Weekly recurring event, frequency": {

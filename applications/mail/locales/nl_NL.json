@@ -1264,6 +1264,9 @@
       "Revert to original display": [
         "Terugkeren naar originele weergave"
       ],
+      "review your active sessions": [
+        "bekijk uw actieve sessies"
+      ],
       "Run on ${ BRAND_NAME } servers": [
         "Uitvoeren op ${ BRAND_NAME }-servers"
       ],
@@ -1477,6 +1480,9 @@
       "Snooze": [
         "Snooze"
       ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
       "Star": [
         "Ster"
       ],
@@ -1522,6 +1528,9 @@
       "Switch or add account": [
         "Account toevoegen of wisselen"
       ],
+      "Switch to ${ planName }": [
+        "Overstappen naar ${ planName }"
+      ],
       "Take a tour": [
         "Volg een rondleiding"
       ],
@@ -1566,6 +1575,9 @@
       ],
       "Trust": [
         "Vertrouwen"
+      ],
+      "Trust key": [
+        "Vertrouwde sleutel"
       ],
       "Trust public key": [
         "Publieke sleutel vertrouwen"
@@ -1780,6 +1792,12 @@
     "action": {
       "Search messages": [
         "Doorzoek berichten"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Vertrouwde sleutel",
+        "Vertrouwde sleutels"
       ]
     },
     "Action: rename folder": {
@@ -4257,6 +4275,9 @@
       "Let's you instantly add meeting links to your event invitations.": [
         "Hiermee kunt u direct vergader koppelingen toevoegen aan uw afspraak uitnodigingen."
       ],
+      "Lightweight model for everyday tasks": [
+        "Lichtgewicht model voor alledaagse taken"
+      ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "Contactpersonen samenvoegen... Dit kan enkele minuten duren. Wanneer het proces is voltooid, kunt u dit venster sluiten."
       ],
@@ -4344,7 +4365,7 @@
         "Geef uw organisatie een naam om te beginnen."
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Om ${ LUMO_SHORT_APP_NAME } te gebruiken in ${ MAIL_APP_NAME }, voeg het toe aan je abonnementen."
+        "Om ${ LUMO_SHORT_APP_NAME } te gebruiken in ${ MAIL_APP_NAME }, voeg het toe aan uw abonnementen."
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "Schakel e-mail tracker beveiliging in om te voorkomen dat adverteerders en anderen uw locatie en online activiteit kunnen volgen."
@@ -4748,6 +4769,9 @@
       ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } is uw gebruikersnaam. Om ${ emailAddress } aan te maken gaat u naar Instellingen > Identiteit en adressen > Kort domein (pm.me)"
+      ],
+      "A contact with this email address already exists": [
+        "Er bestaat al een contactpersoon met dit e-mailadres"
       ],
       "A group with this name already exists": [
         "Er bestaat al een groep met deze naam"
@@ -6456,9 +6480,6 @@
       "App": [
         "App"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Welke e-maildienst gebruikte u het meest vóór ${ MAIL_APP_NAME }?"
-      ],
       "Contacts": [
         "Contacten"
       ],
@@ -6495,11 +6516,11 @@
       "Tell us more": [
         "Vertel ons meer"
       ],
+      "Time": [
+        "Tijd"
+      ],
       "Username": [
         "Gebruikersnaam"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Wat is de belangrijkste reden dat je ${ MAIL_APP_NAME } gebruikt?"
       ]
     },
     "Hint": {
@@ -6943,9 +6964,6 @@
         "${ currentProgress } van ${ totalProgress }",
         "${ currentProgress } van ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } van ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } om ${ formattedTime }"
       ],
@@ -7215,6 +7233,9 @@
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Een veilige verbinding is essentieel bij het werken op afstand. Een VPN beschermt bedrijfsgegevens tegen cyberbedreigingen en houdt uw werk privé."
       ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
       ],
@@ -7236,6 +7257,9 @@
       "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
         "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen.",
         "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ count } van uw domeinen."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Activeer ${ MAIL_APP_NAME } om e-mails te ontvangen op ${ domainName }. ${ activateLink }"
       ],
       "Activation in progress": [
         "Activatie in voortgang"
@@ -7493,13 +7517,10 @@
         "Wijzig de weergave-instelling"
       ],
       "Change your mailbox layout": [
-        "Pas je mailbox lay-out aan"
+        "Pas uw mailbox lay-out aan"
       ],
       "Change your theme": [
         "Wijzig uw thema"
-      ],
-      "Checked Proton support": [
-        "Protonondersteuning gecontroleerd"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Controle van contact ${ progress } van ${ max }..."
@@ -7564,6 +7585,9 @@
       "Copy your referral link": [
         "Kopieer uw doorverwijslink"
       ],
+      "Couldn't save": [
+        "Kon niet opslaan"
+      ],
       "Country code": [
         "Landcode"
       ],
@@ -7595,6 +7619,9 @@
       "Create a secure cloud for ${ memberCount } member": [
         "Maak een beveiligde cloud voor ${ memberCount } lid",
         "Maak een beveiligde cloud voor ${ memberCount } leden"
+      ],
+      "Create filter": [
+        "Filter aanmaken"
       ],
       "Create folder": [
         "Map maken"
@@ -7668,9 +7695,6 @@
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy logo"
       ],
-      "Dismiss": [
-        "Negeren"
-      ],
       "Do you remember your password?": [
         "Weet u uw wachtwoord nog?"
       ],
@@ -7726,6 +7750,12 @@
       "Draft": [
         "Concept"
       ],
+      "Draft an ${ kind }": [
+        "Stel een ${ kind } op"
+      ],
+      "Draft an ${ kind } to ${ recipient }": [
+        "Stel een ${ kind } op aan ${ recipient }"
+      ],
       "Draft discarded": [
         "Concept weggegooid"
       ],
@@ -7752,6 +7782,9 @@
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
         "Beheer en meld u eenvoudig af voor nieuwsbrieven en adressenlijsten."
+      ],
+      "Edit ${ contact }": [
+        "Bewerk ${ contact }"
       ],
       "Edit a contact": [
         "Contactgegevens bewerken"
@@ -7807,6 +7840,10 @@
       ],
       "Encrypt message": [
         "Bericht versleutelen"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } bestand wordt versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat.",
+        "${ count } bestanden worden versleuteld en opgeslagen in ${ DRIVE_SHORT_APP_NAME }. Dit proces gaat door, zelfs als u deze e-mail verlaat."
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Geniet van een snellere, doelgerichte e-mailervaring met de desktop app."
@@ -7955,15 +7992,6 @@
       ],
       "Here is my availability:": [
         "Hier is mijn beschikbaarheid:"
-      ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hé Lumo, kijk eens wat ik het meest in mijn inbox krijg, en naar de mappen en filters die ik al heb, en doe dan een voorstel om het overzichtelijk te houden: wat er veranderd moet worden aan de huidige mappen en filters, en of er iets nieuws is dat de moeite waard is om toe te voegen. Leg me eerst het plan uit, en verander niets voordat ik ja zeg."
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hey Lumo, ik ga weg en wil een afwezigheidsbericht instellen. Vraag me naar de data en wat er op moet staan, en laat me dan het bericht zien voordat u het aanzet."
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hey Lumo, laat me zien hoe u me kunt helpen met mijn mailbox. Wat voor dingen kan ik van u vragen, en waar kunt u niet mee helpen?"
       ],
       "Hide original message": [
         "Verberg origineel bericht"
@@ -8245,6 +8273,9 @@
       "Most public WiFi networks are safe, but some lack security, exposing you to cyber threats. A VPN encrypts your traffic, keeping you protected.": [
         "De meeste openbare wifi-netwerken zijn veilig, maar sommige zijn onveilig, waardoor u wordt blootgesteld aan cyberbedreigingen. Een VPN versleutelt uw verkeer en houdt u beschermd."
       ],
+      "Move ${ emails } to ${ destination }": [
+        "Verplaats ${ emails } naar ${ destination }"
+      ],
       "Move emails": [
         "Verplaats e-mails"
       ],
@@ -8262,9 +8293,6 @@
       ],
       "newsletter": [
         "nieuwsbrief"
-      ],
-      "Next": [
-        "Volgende"
       ],
       "No action selected": [
         "Geen actie geselecteerd"
@@ -8320,6 +8348,9 @@
       "No payment is required at this time.": [
         "Er is op dit moment geen betaling vereist."
       ],
+      "No payment is required.": [
+        "Er hoeft niet te worden betaald."
+      ],
       "No results found": [
         "Geen resultaten gevonden"
       ],
@@ -8358,9 +8389,6 @@
       ],
       "On public WiFi networks": [
         "Op openbare wifinetwerken"
-      ],
-      "One last step": [
-        "Een laatste stap"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Eén of meerdere van uw vertrouwde sleutels zijn gemarkeerd als \"gecompromitteerd\" door hun eigenaars. We adviseren u deze sleutel niet meer te vertrouwen."
@@ -8619,6 +8647,9 @@
       "Rename this folder": [
         "Hernoem deze map"
       ],
+      "reply": [
+        "antwoord"
+      ],
       "reply all": [
         "antwoord allen"
       ],
@@ -8636,6 +8667,12 @@
       ],
       "Results came from the server.": [
         "De resultaten kwamen van de server."
+      ],
+      "Revise the ${ draft }": [
+        "Bewerk het ${ draft }"
+      ],
+      "Rewrote and readdressed": [
+        "Herschreven en opnieuw geadresseerd"
       ],
       "Right to Left": [
         "Rechts naar links"
@@ -9099,6 +9136,9 @@
       "This will sign you out of all accounts currently logged in.": [
         "Dit zal u uitloggen uit alle accounts die momenteel zijn ingelogd."
       ],
+      "Tidy up my inbox": [
+        "Mijn inbox opruimen"
+      ],
       "to ${ destinationElement } folder.": [
         "naar ${ destinationElement } map."
       ],
@@ -9394,6 +9434,9 @@
       "Week": [
         "Week"
       ],
+      "What needs handling?": [
+        "Wat moet er worden geregeld?"
+      ],
       "When do you want your message to be automatically deleted from the recipient's inbox and your sent folder?": [
         "Wanneer wilt u dat uw bericht automatisch wordt verwijderd uit de inbox van de ontvanger en uit uw map met Verzonden berichten?"
       ],
@@ -9612,7 +9655,7 @@
         "U schreef \"${ attachmentsFoundKeyword }\", maar er is geen bijlage toegevoegd. Wilt u uw bericht toch verzenden?"
       ],
       "You'll choose a new username": [
-        "Je kiest een nieuwe gebruikersnaam"
+        "U kiest een nieuwe gebruikersnaam"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "U ontvangt het tegoed 1 maand nadat uw vriend(in) zich abonneert op een jaarlijks abonnement, en 2 maanden nadat zij zich abonneren op een maandelijks abonnement."
@@ -9636,6 +9679,9 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "U heeft het maximale aantal beschikbare boekingspagina's voor uw abonnement bereikt."
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "U heeft zich afgemeld voor ${ name }, en eerdere e-mails blijven hier staan."
       ],
       "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
         "U heeft zich afgemeld van ${ unsubscribedCount } mailinglijst, eerdere e-mails blijven hier staan.",
@@ -11001,6 +11047,9 @@
       "Unsubscribed from ${ truncatedName }.": [
         "Afgemeld van ${ truncatedName }."
       ],
+      "Until time": [
+        "Tot die tijd"
+      ],
       "Updates": [
         "Updates"
       ],
@@ -11209,6 +11258,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "Activeer"
+      ],
       "Add a gift code": [
         "Voeg een geschenkcode toe"
       ],
@@ -11763,6 +11815,10 @@
       ],
       "How to import emails from Yahoo": [
         "Hoe u e-mails importeert uit Yahoo"
+      ],
+      "Re-sign contact": [
+        "Contact opnieuw ondertekenen",
+        "Contacten opnieuw ondertekenen"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12341,6 +12397,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Ongelimiteerde mappen, labels en filters"
+      ],
+      "Unlimited items": [
+        "Onbeperkt aantal items"
       ],
       "Unlimited labels": [
         "Onbeperkt aantal labels"
@@ -13051,6 +13110,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "Een andere privé e-maildienst (bijv. Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Altijd en overal toegang"
       ],
@@ -13061,7 +13123,7 @@
         "browser"
       ],
       "Choose your inbox layout": [
-        "Kies jouw inbox indeling"
+        "Kies uw inbox indeling"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "Wis verwijderde e-mails en spam na 30 dagen."
@@ -13189,6 +13251,9 @@
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
         "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -14949,6 +15014,9 @@
       "Schedule send": [
         "Gepland versturen"
       ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Schrijf u in voor nieuwsbrieven met een alias in plaats van uw echte e-mailadres. Als de e-mails zich opstapelen, schakel de alias dan uit."
+      ],
       "This is now your default address. Open the dropdown to send from a different address. ": [
         "Dit is nu uw standaardadres. Open het dropdown menu om vanaf een ander adres te verzenden. "
       ],
@@ -15506,6 +15574,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "“${ name }” opgeslagen in ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } gesprek verwijderd",
         "${ count } gesprekken verwijderd"
@@ -15767,6 +15838,12 @@
       ],
       "Moved to ${ label }. Similar messages will be categorized there in the future.": [
         "Verplaatst naar ${ label }. Soortgelijke berichten zullen daar in de toekomst worden gecategoriseerd."
+      ],
+      "One-time codes disabled": [
+        "Eenmalige codes uitgeschakeld"
+      ],
+      "One-time codes enabled": [
+        "Eenmalige codes ingeschakeld"
       ],
       "Password copied to clipboard": [
         "Wachtwoord gekopieerd naar klembord"
@@ -16521,6 +16598,10 @@
       "Insert contacts": [
         "Contacten invoegen"
       ],
+      "Insert image": [
+        "Afbeelding invoegen",
+        "Afbeeldingen invoegen"
+      ],
       "Invalid verification code": [
         "De ingevoerde code is ongeldig"
       ],
@@ -16951,6 +17032,9 @@
       "Snooze:": [
         "Snooze:"
       ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
       "Start a new import": [
         "Start een nieuwe import"
       ],
@@ -16962,6 +17046,9 @@
       ],
       "Subject missing": [
         "Onderwerp ontbreekt"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Abonneren op ${ planTitle }"
       ],
       "Subscription canceled": [
         "Abonnement opgezegd"
@@ -17097,6 +17184,12 @@
       "You can now create unlimited folders and labels": [
         "U kunt nu onbeperkt mappen en labels maken"
       ],
+      "You open these sometimes": [
+        "U opent deze soms"
+      ],
+      "You read these often": [
+        "U leest deze vaak"
+      ],
       "You're in control": [
         "U heeft de controle"
       ],
@@ -17117,6 +17210,9 @@
       ],
       "Your free trial has ended": [
         "Uw gratis proefperiode is afgelopen"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Uw Gmail-nieuwsbrieven zijn nu eenvoudiger te beheren"
       ],
       "Your inbox, automatically organized": [
         "Uw inbox, automatisch georganiseerd"

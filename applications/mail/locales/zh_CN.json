@@ -681,6 +681,9 @@
       "Go to label": [
         "转至标签"
       ],
+      "Go to my mailing lists": [
+        "前往我的邮件列表"
+      ],
       "Go to next page": [
         "转到下一页"
       ],
@@ -845,6 +848,9 @@
       ],
       "Least read": [
         "最少已读"
+      ],
+      "Let's go": [
+        "开始吧"
       ],
       "Load": [
         "载入"
@@ -1094,6 +1100,9 @@
       ],
       "Open debug menu": [
         "打开调试菜单"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "在 ${ DRIVE_SHORT_APP_NAME } 中打开"
       ],
       "Open Mailing lists": [
         "打开邮件列表"
@@ -1602,6 +1611,9 @@
       "Trust": [
         "信任"
       ],
+      "Trust key": [
+        "信任密钥"
+      ],
       "Trust public key": [
         "信任公钥"
       ],
@@ -1816,6 +1828,11 @@
     "action": {
       "Search messages": [
         "搜索邮件"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "信任密钥"
       ]
     },
     "Action: rename folder": {
@@ -6492,9 +6509,6 @@
       "App": [
         "应用"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "在使用 ${ MAIL_APP_NAME } 之前，您最常使用哪个邮箱？"
-      ],
       "Contacts": [
         "通讯录"
       ],
@@ -6509,6 +6523,9 @@
       ],
       "Hardware not compatible": [
         "硬件不兼容"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "帮助改进 ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "密码结尾是"
@@ -6539,9 +6556,6 @@
       ],
       "Username": [
         "用户名"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "您加入 ${ MAIL_APP_NAME } 的主要原因是什么？"
       ]
     },
     "Hint": {
@@ -6966,9 +6980,6 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ currentProgress } / ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } / ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } ${ formattedTime }"
       ],
@@ -7100,6 +7111,9 @@
       ],
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } 附件"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } 个简短问题，了解您为何来到这里。您的回答将指引我们接下来的开发方向。"
       ],
       "${ receivedMessagesCount } email last month": [
         "上月收到 ${ receivedMessagesCount } 封邮件"
@@ -7326,9 +7340,6 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "将导入您所有的联系人，上限为 ${ maxContact } 人"
       ],
-      "Almost done": [
-        "即将完成"
-      ],
       "American Express SafeKey logo": [
         "American Express SafeKey 图标"
       ],
@@ -7443,9 +7454,6 @@
       "Awaiting transaction": [
         "等待交易"
       ],
-      "Back": [
-        "返回"
-      ],
       "Background color": [
         "背景颜色"
       ],
@@ -7521,20 +7529,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "与 ${ LUMO_SHORT_APP_NAME } 对话，搜索、阅读、整理和起草您的邮件。"
       ],
-      "Checked Proton support": [
-        "已检查 Proton 支持"
+      "Checked ${ BRAND_NAME } support": [
+        "已查询 ${ BRAND_NAME } 支持"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "正在检查联系人 ${ progress } / ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "选择最适合您的套餐！"
-      ],
-      "Choose all that apply.": [
-        "请选择所有适用项。"
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "请选择一个，这有助于我们改进 ${ MAIL_APP_NAME }。"
       ],
       "Choose your service to connect with": [
         "请选择要连接的服务"
@@ -7595,6 +7597,9 @@
       ],
       "Copy your referral link": [
         "复制您的推荐链接"
+      ],
+      "Couldn't save": [
+        "无法保存"
       ],
       "Country code": [
         "国家/地区代码"
@@ -7703,9 +7708,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy 图标"
-      ],
-      "Dismiss": [
-        "关闭"
       ],
       "Do you remember your password?": [
         "您还记得密码吗？"
@@ -7866,6 +7868,12 @@
       "Encrypt message": [
         "加密邮件"
       ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "正在将 ${ count } 个文件加密并保存到 ${ DRIVE_SHORT_APP_NAME }。即使您离开此邮件，操作也会继续。"
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "正在加密并保存到 ${ DRIVE_SHORT_APP_NAME }。即使您离开此邮件，操作也会继续。"
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "使用桌面应用，享受更快、更专注的邮件体验。"
       ],
@@ -8010,17 +8018,17 @@
       "Here's what happens when you continue:": [
         "继续操作后将发生以下情况："
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "嗨 Lumo，看看我收件箱里最常收到什么，以及我已有的文件夹和筛选器，然后建议如何保持井然有序：已有的该改什么，有什么值得新增的。先给我讲讲方案，我说可以之前不要动任何东西。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，看看我收件箱里最常收到什么，以及我已有的文件夹和筛选器，然后建议如何保持井然有序：现有的哪些需要调整，以及有什么值得新增的。先给我讲讲你的方案，我说同意之前不要移动任何邮件。"
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "嗨 Lumo，我要出门了，想设置一个自动回复。先问我要日期和内容，然后在开启之前把消息给我看看。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，我要外出了，想设置自动回复。请先问我日期和回复内容，然后在开启前把消息给我看看。"
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "嗨 Lumo，搜索我最近 7 天的邮件，告诉我哪些确实需要我回复。每封用一句话说明它在要什么，可以忽略的就不要列出来。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，搜索我最近 7 天的邮件，告诉我哪些确实需要我回复。每封用一句话说明它在请求什么，可以忽略的直接跳过。"
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "嗨 Lumo，给我讲讲你能怎么帮我处理邮箱。我可以让你做哪些事，哪些事你帮不了？"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "嗨 ${ LUMO_SHORT_APP_NAME }，讲讲你能怎么帮我管理邮箱。我可以请你做哪些事情，又有哪些是你帮不上忙的？"
       ],
       "Hide original message": [
         "隐藏原始邮件"
@@ -8355,9 +8363,6 @@
       "newsletter": [
         "新闻通讯"
       ],
-      "Next": [
-        "下一步"
-      ],
       "Next time you sign in to your other account": [
         "下次您登录其他账户时"
       ],
@@ -8471,9 +8476,6 @@
       ],
       "On public WiFi networks": [
         "在公共 WiFi 网络环境下"
-      ],
-      "One last step": [
-        "最后一步"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "您信任的某些密钥已被其所有者标为「已泄露」，建议您不再信任这些密钥。"
@@ -8661,6 +8663,12 @@
       "Public sharing of documents is not yet supported.": [
         "暂不支持公开分享。"
       ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "第 ${ questionNumber } / ${ questionCount } 题"
+      ],
+      "Quick survey": [
+        "快速问卷"
+      ],
       "Quickly spot": [
         "快速识别"
       ],
@@ -8798,6 +8806,9 @@
       ],
       "Saved at ${ dateString }": [
         "保存于 ${ dateString }"
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "已保存到 ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Saved yesterday": [
         "昨天已保存"
@@ -8972,9 +8983,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "开始与联系人分享，并将其用于在线服务。"
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "开始使用 ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "开始使用更简短、更易记的邮箱地址"
@@ -9458,6 +9466,9 @@
       ],
       "Upload picture": [
         "上传图片"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "正在将 ${ announced.name } 上传到 ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Uppercase and lowercase letters": [
         "大写字母和小写字母"
@@ -11766,6 +11777,12 @@
       "5x Plus usage": [
         "5 倍 Plus 用量"
       ],
+      "API access, with ${ credits } credit a month": [
+        "API 访问权限，每月 ${ credits } 额度"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API 访问权限，每位用户每月 ${ credits } 额度"
+      ],
       "Everything in Basic, and:": [
         "包含基础版的所有功能，以及："
       ],
@@ -12025,6 +12042,9 @@
       ],
       "How to import emails from Yahoo": [
         "如何从Yahoo导入邮件"
+      ],
+      "Re-sign contact": [
+        "重新签署联系人"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12586,6 +12606,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "不限量文件夹、标签和筛选规则"
+      ],
+      "Unlimited items": [
+        "无限项目"
       ],
       "Unlimited labels": [
         "标签数量不限"
@@ -13291,6 +13314,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } 意味着不再被跨网追踪！"
       ],
+      "A friend, family member or colleague": [
+        "朋友、家人或同事"
+      ],
+      "A review or article": [
+        "评测或文章"
+      ],
+      "A search engine or app store": [
+        "搜索引擎或应用商店"
+      ],
       "Activate premium features": [
         "激活高级功能"
       ],
@@ -13302,6 +13334,12 @@
       ],
       "Advanced encryption": [
         "高级加密"
+      ],
+      "AI tools": [
+        "AI 工具"
+      ],
+      "An online ad": [
+        "在线广告"
       ],
       "Android": [
         "Android"
@@ -13317,6 +13355,15 @@
       ],
       "browser": [
         "浏览器"
+      ],
+      "Choose all that apply": [
+        "选择所有适用项"
+      ],
+      "Choose one": [
+        "选择一项"
+      ],
+      "Choose up to three": [
+        "最多选择三项"
       ],
       "Choose your inbox layout": [
         "选择收件箱布局"
@@ -13345,8 +13392,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "如需随时访问邮件并获得优化的移动端体验，请下载我们的 ${ mobileAppAppStoreLink } 或 ${ mobileAppGooglePlayLink } 应用。"
       ],
+      "For work or my business": [
+        "用于工作或我的业务"
+      ],
       "Get notified if your password is compromised.": [
         "密码泄露时获知通知"
+      ],
+      "Haven't decided yet": [
+        "还没决定"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "您是从哪里听说 ${ BRAND_NAME } 的？"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "您打算如何使用 ${ MAIL_APP_NAME }？"
       ],
       "I don't want to use Big Tech anymore": [
         "我不想再使用大型科技公司的服务"
@@ -13354,8 +13413,8 @@
       "I need a new email address": [
         "我需要一个新的邮箱地址"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "我使用其他 Proton 应用，或希望将它们集中在一处"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "我使用其他 ${ BRAND_NAME } 应用，或希望将它们集中在一处"
       ],
       "I want an inbox without ads or spam": [
         "我想要一个没有广告和垃圾邮件的收件箱"
@@ -13369,8 +13428,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "目前只是随便看看"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于需要额外隐私保护的邮件"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "保留我当前的邮箱，将 ${ BRAND_NAME } 用于在线账户和通讯"
+      ],
       "Let's get started": [
         "立即开始"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "将 ${ BRAND_NAME } 设为主要邮箱"
       ],
       "Make the most of your paid plan.": [
         "充分利用您的付费套餐！"
@@ -13399,23 +13470,44 @@
       "Set a display name": [
         "设置显示名称"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "社交媒体或论坛，例如 Instagram 或 Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "开始使用 ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "开始使用更简短、更易记的邮箱地址"
       ],
+      "Switch from my current email to here over time": [
+        "逐步从当前邮箱切换到此处"
+      ],
       "Tell us in a few words": [
         "用几句话告诉我们"
       ],
+      "This is my first email": [
+        "这是我的第一个邮箱"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "要开始使用，请选择一个显示名称。当您发送电子邮件、邀请他人参加活动或共享文件时，人们看到的就是这个名称。"
+      ],
+      "Use it for private or sensitive mail": [
+        "用于私密或敏感邮件"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "主要用于注册账号和各类账户"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "欢迎使用 ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "隐私即默认"
+      ],
+      "Which email did you use before?": [
+        "您之前使用哪个邮箱？"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "您为什么加入 ${ MAIL_APP_NAME }？"
       ],
       "You are all set!": [
         "一切就绪！"
@@ -13428,6 +13520,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "您的域名和订阅已准备就绪！"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube、播客或创作者"
       ]
     },
     "Onboarding Proton": {
@@ -14013,6 +14108,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "出现问题，${ IDEAL_WERO_BRAND_NAME } 验证失败。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "出错了，Google Pay 验证失败。"
       ]
@@ -15467,6 +15565,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "对于 Apple App Store：登录您的 Apple App Store 账户，然后选择 ${ subscriptions }。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "对于 Google Play：登录您的 Play 商店账户，然后点击 ${ subscriptions }。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -15479,6 +15583,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "在 ${ subscriptionManager } 管理您的订阅"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "在 Google Play 和 Apple App Store 上管理您的订阅"
+      ],
       "Subscriptions": [
         "订阅"
       ],
@@ -15487,6 +15594,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "您的套餐是通过 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往 Apple App Store 操作。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "您的套餐是通过 Android 和 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往购买各套餐时所用的应用商店。"
       ]
     },
     "subscription downgrading info": {
@@ -16815,6 +16925,9 @@
       ],
       "Insert contacts": [
         "添加联系人"
+      ],
+      "Insert image": [
+        "插入图像"
       ],
       "Invalid verification code": [
         "验证码无效"

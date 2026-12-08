@@ -693,6 +693,9 @@
       "Go to label": [
         "Prejsť na štítok"
       ],
+      "Go to my mailing lists": [
+        "Prejsť na moje distribučné zoznamy"
+      ],
       "Go to next page": [
         "Ísť na ďalšiu stránku"
       ],
@@ -863,6 +866,9 @@
       ],
       "Least read": [
         "Najmenej čítané"
+      ],
+      "Let's go": [
+        "Poďme na to"
       ],
       "Load": [
         "Načítať"
@@ -1112,6 +1118,9 @@
       ],
       "Open debug menu": [
         "Otvoriť ladiace menu"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "Otvoriť v ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Open Mailing lists": [
         "Otvoriť Distribučné zoznamy"
@@ -1620,6 +1629,9 @@
       "Trust": [
         "Dôverovať"
       ],
+      "Trust key": [
+        "Dôverovať kľúču"
+      ],
       "Trust public key": [
         "Dôverovať verejnému kľúču"
       ],
@@ -1840,6 +1852,14 @@
     "action": {
       "Search messages": [
         "Vyhľadať správy"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Dôverovať kľúču",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom",
+        "Dôverovať kľúčom"
       ]
     },
     "Action: rename folder": {
@@ -6702,9 +6722,6 @@
       "App": [
         "Aplikácia"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Ktorý email ste používali najčastejšie predtým, než ste začali používať ${ MAIL_APP_NAME }?"
-      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -6719,6 +6736,9 @@
       ],
       "Hardware not compatible": [
         "Hardvér nie je kompatibilný"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Pomôžte nám vylepšiť ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Heslo končí znakmi"
@@ -6749,9 +6769,6 @@
       ],
       "Username": [
         "Používateľské meno"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Aký je hlavný dôvod, prečo ste sa prihlásili do ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7242,9 +7259,6 @@
         "${ currentProgress } z ${ totalProgress }",
         "${ currentProgress } z ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } z ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } o ${ formattedTime }"
       ],
@@ -7445,6 +7459,9 @@
         "${ pureAttachmentsCount } pripojené súbory",
         "${ pureAttachmentsCount } pripojených súborov",
         "${ pureAttachmentsCount } pripojených súborov"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "Pár krátkych otázok o tom, čo vás sem priviedlo (počet: ${ questions.length }). Podľa vašich odpovedí sa rozhodneme, čo budeme vyvíjať ďalej."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } email za posledný mesiac",
@@ -7731,9 +7748,6 @@
         "Všetky vaše kontakty budú importované až do limitu ${ maxContact }",
         "Všetky vaše kontakty budú importované až do limitu ${ maxContact }"
       ],
-      "Almost done": [
-        "Takmer hotovo"
-      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -7857,14 +7871,14 @@
       "Awaiting transaction": [
         "Čakanie na transakciu"
       ],
-      "Back": [
-        "Späť"
-      ],
       "Background color": [
         "Farba pozadia"
       ],
       "Balance from your previous subscription": [
         "Zostatok z vášho predchádzajúceho predplatného"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
       ],
       "Based only on which emails you've opened.": [
         "Iba na základe toho, ktoré emaily ste otvorili."
@@ -7935,20 +7949,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Komunikujte s aplikáciou ${ LUMO_SHORT_APP_NAME } a vyhľadávajte, čítajte, usporiadajte a pripravte si svoje emaily."
       ],
-      "Checked Proton support": [
-        "Overená podpora pre Proton"
+      "Checked ${ BRAND_NAME } support": [
+        "Prehľadané stránky podpory ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Vyhľadávanie kontaktu ${ progress } o ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Vyberte si plán, ktorý vám najviac vyhovuje."
-      ],
-      "Choose all that apply.": [
-        "Vyberte všetky, ktoré sa hodia."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Vyberte si jednu možnosť. Pomôžete nám tak vylepšiť ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Vyberte si službu na pripojenie"
@@ -8009,6 +8017,9 @@
       ],
       "Copy your referral link": [
         "Kopírujte váš odporúčací odkaz"
+      ],
+      "Couldn't save": [
+        "Nepodarilo sa uložiť"
       ],
       "Country code": [
         "Kód krajiny"
@@ -8123,9 +8134,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy logo"
-      ],
-      "Dismiss": [
-        "Zavrieť"
       ],
       "Do you remember your password?": [
         "Pamätáte si svoje heslo?"
@@ -8295,6 +8303,15 @@
       "Encrypted": [
         "Šifrované"
       ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Prebieha šifrovanie a ukladanie ${ count } súboru do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súborov do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súboru do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte.",
+        "Prebieha šifrovanie a ukladanie ${ count } súborov do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte."
+      ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "Prebieha šifrovanie a ukladanie do ${ DRIVE_SHORT_APP_NAME }. Bude pokračovať, aj keď tento email opustíte."
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Vychutnajte si rýchlejšie a cielené odosielanie emailov pomocou aplikácie pre počítače."
       ],
@@ -8460,17 +8477,17 @@
       "Here's what happens when you continue:": [
         "V prípade, že budete pokračovať, udeje sa nasledovné:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Ahoj Lumo, pozri sa, aké správy mi najčastejšie prichádzajú do doručenej pošty a tiež na zložky a filtre, ktoré už mám. Potom mi navrhni, ako to udržať v poriadku: čo by som mal zmeniť na tých, ktoré už mám a či by stálo za to pridať niečo nové. Najprv mi ten plán podrobne vysvetli a nič nemeň, kým ti nedám súhlas."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, pozri sa, čo mi do doručenej pošty chodí najčastejšie a aké priečinky a filtre už mám, a navrhni, ako v nej udržať poriadok: čo zmeniť na tých existujúcich a čo nové by sa oplatilo pridať. Najprv mi plán vysvetli a nič nepresúvaj, kým to neodsúhlasím."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Ahoj, Lumo, odchádzam a chcem si nastaviť automatickú odpoveď v neprítomnosti. Opýtaj sa ma na termíny a na to, čo by sa v nej malo odznieť a potom mi tú správu ukáž, kým ju aktivuješ."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, budem preč a chcem si nastaviť automatickú odpoveď počas neprítomnosti. Spýtaj sa ma na dátumy a na to, čo v nej má byť, a predtým, ako ju zapneš, mi ju ukáž."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Ahoj Lumo, prezri moje emaily za posledných 7 dní a povedz mi, na ktoré z nich musím odpovedať. Stručne mi zhrň, o čo v každom z nich ide a vynechaj všetko, čo môžem ignorovať."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, vyhľadaj moje emaily z posledných 7 dní a povedz mi, na ktoré naozaj musím odpovedať. Ku každému mi v jednom riadku napíš, čo sa v ňom odo mňa žiada, a vynechaj všetko, čo môžem ignorovať."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Ahoj, Lumo, vysvetli mi, ako mi môžeš pomôcť s mojou schránkou. O čo ťa môžem požiadať a s čím mi nemôžeš pomôcť?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ahoj ${ LUMO_SHORT_APP_NAME }, vysvetli mi, ako mi môžeš pomôcť s mojou poštovou schránkou. O čo všetko ťa môžem požiadať a s čím mi pomôcť nevieš?"
       ],
       "Hide original message": [
         "Skryť pôvodnú správu"
@@ -8808,9 +8825,6 @@
       "newsletter": [
         "newsletter"
       ],
-      "Next": [
-        "Ďalej"
-      ],
       "Next time you sign in to your other account": [
         "Keď sa nabudúce prihlásite do vášho druhého účtu"
       ],
@@ -8924,9 +8938,6 @@
       ],
       "On public WiFi networks": [
         "Vo verejných WiFi sieťach"
-      ],
-      "One last step": [
-        "Jeden posledný krok"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Jeden alebo viac dôveryhodných kľúčov bol vlastníkom označený ako \"kompromitovaný\". Odporúčame, aby ste u takýchto kľúčov vybrali voľbu \"Nedôverovať\"."
@@ -9117,6 +9128,12 @@
       "Public sharing of documents is not yet supported.": [
         "Verejné zdieľanie dokumentov zatiaľ nie je podporované."
       ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Otázka ${ questionNumber } z ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Krátky prieskum"
+      ],
       "Quickly spot": [
         "Rýchlo zistiť"
       ],
@@ -9275,6 +9292,9 @@
       ],
       "Saved at ${ dateString }": [
         "Uložené ${ dateString }"
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Uložené do ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Saved yesterday": [
         "Uložené včera"
@@ -9452,9 +9472,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Začnite ju zdieľať s kontaktmi a používajte ju na online služby."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Začať používať ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Začnite používať kratšiu verziu vašej emailovej adresy."
@@ -9953,6 +9970,9 @@
       ],
       "Upload picture": [
         "Nahrať obrázok"
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Nahráva sa súbor „${ announced.name }“ do ${ DRIVE_SHORT_APP_NAME }"
       ],
       "Uppercase and lowercase letters": [
         "Veľké a malé písmená"
@@ -12366,6 +12386,18 @@
       "5x Plus usage": [
         "5-násobné využitie Plus"
       ],
+      "API access, with ${ credits } credit a month": [
+        "Prístup k API s ${ credits } kreditom mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne",
+        "Prístup k API s ${ credits } kreditu mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Prístup k API s ${ credits } kreditom mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditu mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa"
+      ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
       ],
@@ -12661,6 +12693,12 @@
       ],
       "How to import emails from Yahoo": [
         "Ako importovať e-maily z Yahoo"
+      ],
+      "Re-sign contact": [
+        "Znova podpísať kontakt",
+        "Znova podpísať kontakty",
+        "Znova podpísať kontakty",
+        "Znova podpísať kontakty"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -14032,6 +14070,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } znamená, že už vás nebudú sledovať na internete."
       ],
+      "A friend, family member or colleague": [
+        "Priatelia, rodina alebo kolegovia"
+      ],
+      "A review or article": [
+        "Recenzia alebo článok"
+      ],
+      "A search engine or app store": [
+        "Vyhľadávač alebo obchod s aplikáciami"
+      ],
       "Activate premium features": [
         "Aktivujte prémium funkcie"
       ],
@@ -14043,6 +14090,12 @@
       ],
       "Advanced encryption": [
         "Pokročilé šifrovanie"
+      ],
+      "AI tools": [
+        "Nástroje AI"
+      ],
+      "An online ad": [
+        "Online reklama"
       ],
       "Android": [
         "Android"
@@ -14058,6 +14111,15 @@
       ],
       "browser": [
         "prehliadač"
+      ],
+      "Choose all that apply": [
+        "Vyberte všetky vhodné možnosti"
+      ],
+      "Choose one": [
+        "Vyberte jednu možnosť"
+      ],
+      "Choose up to three": [
+        "Vyberte najviac tri možnosti"
       ],
       "Choose your inbox layout": [
         "Vyberte si rozloženie doručenej pošty"
@@ -14086,8 +14148,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Ak chcete mať k emailom prístup kedykoľvek a mať optimalizované mobilné prostredie, stiahnite si našu aplikáciu ${ mobileAppAppStoreLink } alebo ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Na prácu alebo podnikanie"
+      ],
       "Get notified if your password is compromised.": [
         "Dostávejte upozornění, pokud dojde ke kompromitaci vašeho hesla."
+      ],
+      "Haven't decided yet": [
+        "Ešte neviem"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Ako ste sa dozvedeli o spoločnosti ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Ako plánujete používať ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Už nechcem používať služby technologických gigantov"
@@ -14095,8 +14169,8 @@
       "I need a new email address": [
         "Potrebujem novú emailovú adresu"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Používam iné aplikácie Proton alebo ich chcem mať všetky na jednom mieste"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Používam aj iné aplikácie ${ BRAND_NAME } alebo ich chcem mať všetky na jednom mieste"
       ],
       "I want an inbox without ads or spam": [
         "Chcem schránku bez reklám a spamu"
@@ -14110,8 +14184,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Zatiaľ sa len rozhliadam"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Ponechám si súčasný email a ${ BRAND_NAME } budem používať na poštu, ktorá potrebuje viac súkromia"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Ponechám si súčasný email a ${ BRAND_NAME } budem používať na online účty a newslettre"
+      ],
       "Let's get started": [
         "Poďme na to"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME } bude môj hlavný email"
       ],
       "Make the most of your paid plan.": [
         "Využite svoj platený plán na maximum."
@@ -14140,23 +14226,44 @@
       "Set a display name": [
         "Nastavte zobrazované meno"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sociálne siete alebo fórum, napr. Instagram alebo Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Začnite používať ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Začnite používať kratšiu verziu vašej emailovej adresy."
       ],
+      "Switch from my current email to here over time": [
+        "Postupne sem prejdem zo súčasného emailu"
+      ],
       "Tell us in a few words": [
         "Napíšte nám to v niekoľkých slovách"
       ],
+      "This is my first email": [
+        "Toto je moja prvá emailová schránka"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Ak chcete začať, vyberte si zobrazované meno. Toto sa zobrazí ľuďom, keď im pošlete email, pozvete ich na udalosť alebo zdieľate súbor."
+      ],
+      "Use it for private or sensitive mail": [
+        "Na súkromnú alebo citlivú poštu"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Hlavne na registrácie a účty"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Vitajte v ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Kde je súkromie na prvom mieste."
+      ],
+      "Which email did you use before?": [
+        "Akú emailovú službu ste používali predtým?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Prečo ste sa rozhodli pre ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Všetko je nastavené!"
@@ -14169,6 +14276,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Vaša doména a predplatné sú pripravené na používanie."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast alebo tvorca obsahu"
       ]
     },
     "Onboarding Proton": {
@@ -14784,6 +14894,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Niečo sa pokazilo. Overenie pomocou ${ IDEAL_WERO_BRAND_NAME } zlyhalo."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Niečo sa pokazilo. Overenie Google Pay zlyhalo."
       ]
@@ -16346,6 +16459,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+      ],
       "Got it": [
         "Rozumiem"
       ],
@@ -16358,6 +16477,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Spravujte svoje predplatné na ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Správa predplatného v Google Play a Apple App Store"
+      ],
       "Subscriptions": [
         "Predplatné"
       ],
@@ -16366,6 +16488,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Váš plán bol zakúpený pomocou aplikácie pre iOS. Ak chcete vykonať zmeny vo svojom pláne alebo aktualizovať podrobnosti o platbe, budete musieť prejsť do obchodu Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaše plány boli zakúpené v aplikáciách pre Android a iOS. Ak chcete plány zmeniť alebo aktualizovať platobné údaje, musíte prejsť do obchodu, v ktorom ste jednotlivé plány kúpili."
       ]
     },
     "subscription downgrading info": {
@@ -17856,6 +17981,12 @@
       ],
       "Insert contacts": [
         "Vložte kontakty"
+      ],
+      "Insert image": [
+        "Vložiť obrázok",
+        "Vložiť obrázky",
+        "Vložiť obrázky",
+        "Vložiť obrázky"
       ],
       "Invalid verification code": [
         "Nesprávny overovací kód"

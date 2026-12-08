@@ -839,7 +839,7 @@
         "Märk som"
       ],
       "Label as...": [
-        "Märk som …"
+        "Märk som…"
       ],
       "label emails as": [
         "märk e-post som"
@@ -858,6 +858,9 @@
       ],
       "Least read": [
         "Minst läst"
+      ],
+      "Let's go": [
+        "Nu kör vi"
       ],
       "Load": [
         "Ladda"
@@ -1016,10 +1019,10 @@
         "Flytta till arkiv"
       ],
       "Move to Archive": [
-        "Flytta till arkiv"
+        "Flytta till Arkiv"
       ],
       "Move to category...": [
-        "Flytta till kategori …"
+        "Flytta till kategori…"
       ],
       "Move to folder": [
         "Flytta till mapp"
@@ -1839,6 +1842,12 @@
         "Sök meddelanden"
       ]
     },
+    "Action Modal": {
+      "Trust key": [
+        "Lita på nyckel",
+        "Lita på nycklar"
+      ]
+    },
     "Action: rename folder": {
       "Rename ${ folder } to…": [
         "Döp om ${ folder } till …"
@@ -2577,7 +2586,7 @@
         "${ participantName } hade accepterat en inbjudan och föreslagit en ny tid för denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had accepted an invitation to one occurrence of the event.": [
-        "${ participantName } har accepterat en inbjudan till en förekomst av händelsen."
+        "${ participantName } hade accepterat en inbjudan till en förekomst av händelsen."
       ],
       "${ participantName } had accepted an invitation to this event.": [
         "${ participantName } hade accepterat en inbjudan till denna händelse."
@@ -2586,7 +2595,7 @@
         "${ participantName } hade accepterat din inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had accepted your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
-        "${ participantName } har accepterat din inbjudan och föreslagit en ny tid för denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade accepterat din inbjudan och föreslog en ny tid för denna händelse. Svaret och förslaget är inaktuella."
       ],
       "${ participantName } had declined an invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
         "${ participantName } hade avböjt en inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
@@ -2601,7 +2610,7 @@
         "${ participantName } har avböjt en inbjudan till denna händelse."
       ],
       "${ participantName } had declined your invitation and proposed a new time for one occurrence of this event. Answer and proposal are out of date.": [
-        "${ participantName } hade avböjt din inbjudan och föreslog en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade avböjt din inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svaret och förslaget är inaktuella."
       ],
       "${ participantName } had declined your invitation and proposed a new time for this event. Answer and proposal are out of date.": [
         "${ participantName } hade avböjt din inbjudan och föreslog en ny tid för denna händelse. Svar och förslag är inaktuella."
@@ -2646,7 +2655,7 @@
         "${ participantName } hade preliminärt accepterat en inbjudan och föreslagit en ny tid för en förekomst av denna händelse. Svar och förslag är inaktuella."
       ],
       "${ participantName } had tentatively accepted an invitation and proposed a new time for this event. Answer and proposal are out of date.": [
-        "${ participantName } har preliminärt accepterat en inbjudan och föreslagit en ny tid för denna händelse. Svar och förslag är inaktuella."
+        "${ participantName } hade preliminärt accepterat en inbjudan och föreslagit en ny tid för denna händelse. Svaret och förslaget är inaktuella."
       ],
       "${ participantName } had tentatively accepted an invitation to one occurrence of the event.": [
         "${ participantName } hade preliminärt accepterat en inbjudan till en förekomst av händelsen."
@@ -3122,7 +3131,7 @@
         "Gå till inkorg"
       ],
       "Go to Sent": [
-        "Gå till skickat"
+        "Gå till Skickat"
       ],
       "Go to Spam": [
         "Gå till skräppost"
@@ -4304,7 +4313,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "Tillräckligt med plats för åratal av e-post, bilagor och mer."
+        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -5183,7 +5192,7 @@
         "Ogiltig kod"
       ],
       "Invalid coupon": [
-        "Ogiltig rabattkod"
+        "Ogiltig kupong"
       ],
       "Invalid email address": [
         "Ogiltig e-postadress"
@@ -5428,7 +5437,7 @@
         "Den primära nyckeln för ${ BRAND_NAME } användare är inte giltig för att skicka"
       ],
       "Problem downloading the writing assistant. If you're using private mode, try using normal browsing mode or run the writing assistant on servers.": [
-        "Problem att ladda ner skrivassistenten. Om du använder privat läge, prova använda normalt surfläge eller kör skrivassistenten på servrar."
+        "Problem att ladda ned skrivassistenten. Om du använder privat läge, prova använda normalt surfläge eller kör skrivassistenten på servrar."
       ],
       "Problem downloading the writing assistant. Please try again.": [
         "Problem att ladda ner skrivassistenten. Försök igen."
@@ -5761,6 +5770,9 @@
       "You must set a name": [
         "Du måste ange ett namn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
+      ],
       "You reached the maximum number of connected addresses": [
         "Du nådde maxantalet av anslutna adresser"
       ],
@@ -5774,7 +5786,7 @@
         "Din import kommer inte att bearbetas."
       ],
       "Your message cannot be decrypted. If you deleted any of your address keys, try ${ reimportKeyLink } them. ${ learnMoreLink }": [
-        "Ditt meddelande kan inte dekrypteras. Om du tog bort några av dina adressnycklar, försök att ${ reimportKeyLink } dem. ${ learnMoreLink }"
+        "Ditt meddelande kan inte dekrypteras. Om du har raderat några av dina adressnycklar, försök att ${ reimportKeyLink } dem. ${ learnMoreLink }"
       ],
       "Your message cannot be decrypted. The key used to encrypt this message does not match any of the keys associated with your address. If you deleted any of your address keys, try ${ reimportKeyLink } them. ${ learnMoreLink }": [
         "Ditt meddelande kan inte dekrypteras. Nyckeln som används för att kryptera detta meddelande matchar inte någon av nycklarna associerade med din adress. Om du tagit bort någon av dina adressnycklar, prova ${ reimportKeyLink } dem. ${ learnMoreLink }"
@@ -6589,9 +6601,6 @@
       "App": [
         "App"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Innan ${ MAIL_APP_NAME }, vilken e-post använde du mest?"
-      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -6606,6 +6615,9 @@
       ],
       "Hardware not compatible": [
         "Hårdvara inte kompatibel"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Hjälp till att forma ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Lösenord slutar med"
@@ -6636,9 +6648,6 @@
       ],
       "Username": [
         "Användarnamn"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Vilket är huvudskälet till att du gick med i ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7085,9 +7094,6 @@
         "${ currentProgress } av ${ totalProgress }",
         "${ currentProgress } av ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } av ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } kl. ${ formattedTime }"
       ],
@@ -7242,6 +7248,9 @@
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } fil bifogad",
         "${ pureAttachmentsCount } filer bifogade"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } snabba frågor om vad som förde dig hit. Dina svar vägleder oss i vad vi bygger härnäst."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } e-postmeddelande förra månaden",
@@ -7467,7 +7476,7 @@
         "Alla meddelanden från denna e-postlista kommer att markeras som lästa."
       ],
       "All messages from this mailing list will be moved to Archive.": [
-        "Alla meddelanden från denna e-postlista kommer att flyttas till arkiv."
+        "Alla meddelanden från denna e-postlista kommer att flyttas till Arkiv."
       ],
       "All messages from this mailing list will be moved to Trash.": [
         "Alla meddelanden från denna e-postlista kommer att flyttas till papperskorg."
@@ -7487,9 +7496,6 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "Alla dina kontakter kommer att importeras, upp till en gräns på ${ maxContact }",
         "Alla dina kontakter kommer att importeras, upp till en gräns på ${ maxContact }"
-      ],
-      "Almost done": [
-        "Nästan klar"
       ],
       "American Express SafeKey logo": [
         "Logga för American Express SafeKey"
@@ -7608,14 +7614,14 @@
       "Awaiting transaction": [
         "Väntar på transaktion"
       ],
-      "Back": [
-        "Tillbaka"
-      ],
       "Background color": [
         "Bakgrundsfärg"
       ],
       "Balance from your previous subscription": [
         "Saldo från din tidigare prenumeration"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
       ],
       "Based only on which emails you've opened.": [
         "Baserat bara på vilka mejl du har öppnat"
@@ -7686,20 +7692,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Chatta med ${ LUMO_SHORT_APP_NAME } för att söka, läsa, organisera och göra utkast till din e-post."
       ],
-      "Checked Proton support": [
-        "Kollad Proton-support"
+      "Checked ${ BRAND_NAME } support": [
+        "Kollade ${ BRAND_NAME } support"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Kontrollerar kontakt ${ progress } av ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Välj ett paket som passar dig bäst."
-      ],
-      "Choose all that apply.": [
-        "Välj alla som är tillämpliga."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Välj en. Det hjälper oss förbättra ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Välj din tjänst att ansluta med"
@@ -7874,9 +7874,6 @@
       "Discover ProtectBuy logo": [
         "Logga för Discover ProtectBuy"
       ],
-      "Dismiss": [
-        "Avfärda"
-      ],
       "Do you remember your password?": [
         "Kommer du ihåg ditt lösenord?"
       ],
@@ -7978,7 +7975,7 @@
         "Varje kod kan endast användas en gång"
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
-        "Smidigt hantera och avsluta prenumerationer på nyhetsbrev och e-postlistor."
+        "Hantera enkelt och avsluta prenumerationer från nyhetsbrev och e-postlistor, "
       ],
       "Edit ${ contact }": [
         "Redigera ${ contact }"
@@ -8199,17 +8196,17 @@
       "Here's what happens when you continue:": [
         "Här är vad som händer när du fortsätter:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hej Lumo, ta en titt på vad jag får mest av i min inkorg, på de mappar och filter jag redan har, och föreslå sen hur jag kan hålla det organiserat: vad som kan ändras på de jag redan har, och något nytt värt att lägga till. Gå igenom planen med mig först, och flytta ingenting innan jag säger ja."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, ta en titt på vad jag får mest av i min inkorg, på de mappar och filter jag redan har, och föreslå sen hur jag kan hålla det organiserat: vad som kan ändras på de jag redan har, och något nytt värt att lägga till. Gå igenom planen med mig först, och flytta ingenting innan jag säger ja."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hej Lumo, jag kommer att vara borta och vill konfigurera ett autosvar. Fråga mig om vilka datum det gäller och vad det ska stå, visa mig sen meddelandet innan du aktiverar det."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, jag kommer att vara borta och vill konfigurera ett autosvar. Fråga mig om vilka datum det gäller och vad det ska stå, visa mig sen meddelandet innan du aktiverar det."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hej Lumo, sök igenom mina mejl från de senaste 7 dagarna och berätta vilka av dem som faktiskt kräver ett svar från mig. Ge mig en kort sammanfattning av vad varje mejl handlar om, och utelämna allt som jag kan ignorera."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej ${ LUMO_SHORT_APP_NAME } sök igenom mina mejl från de senaste 7 dagarna och berätta vilka av dem som faktiskt kräver ett svar från mig. Ge mig en kort sammanfattning av vad varje mejl handlar om, och utelämna allt som jag kan ignorera."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hej Lumo, gå igenom med mig om hur du kan hjälpa mig med min e-post. Vilka saker kan jag be dig att göra, och vad kan du inte hjälpa mig med?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, gå igenom med mig om hur du kan hjälpa mig med min e-post. Vilka saker kan jag be dig att göra, och vad kan du inte hjälpa mig med?"
       ],
       "Hide original message": [
         "Dölj originalmeddelande"
@@ -8224,7 +8221,7 @@
         "Jag ska gå igenom förra veckans e-post och ta fram vad som faktiskt behöver besvaras, så du kan hantera allt på en gång."
       ],
       "I'll look at what you get most of and the folders and filters you already have, then suggest what to improve and what's missing. Nothing moves until you say so.": [
-        "Jag tittar på vad du får mest av och de mappar och filter du redan har, och kommer därefter med förslag på vad som kan förbättras och vad som saknas. Ingenting flyttas utan din tillåtelse."
+        "Jag tittar på vad du får mest av och de mappar och filter du redan har, och kommer förslår sedan vad som kan förbättras och vad som saknas. Ingenting flyttas utan din tillåtelse."
       ],
       "I'm sending this message to a non-${ MAIL_APP_NAME } user.": [
         "Jag skickar detta meddelande till en användare som inte använder ${ MAIL_APP_NAME }."
@@ -8545,9 +8542,6 @@
       "newsletter": [
         "nyhetsbrev"
       ],
-      "Next": [
-        "Nästa"
-      ],
       "Next time you sign in to your other account": [
         "Nästa gång du loggar in på ditt andra konto"
       ],
@@ -8662,9 +8656,6 @@
       "On public WiFi networks": [
         "På offentliga WiFi-nätverk"
       ],
-      "One last step": [
-        "Ett sista steg"
-      ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "En eller flera av dina betrodda nycklar markerades som \"läckta\" av dess ägare. Vi rekommenderar att du återkallar \"lita\" på dessa nycklar."
       ],
@@ -8778,7 +8769,7 @@
         "Välj vilken e-postadress eller adresser som ska läggas till i ${ groupName }."
       ],
       "Please share what the issue is": [
-        "Dela vad problemet är"
+        "Berätta vad problemet är"
       ],
       "Please share what you expected": [
         "Dela vad du förväntade dig"
@@ -8851,6 +8842,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "Offentlig delning av dokument stöds ännu inte."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Fråga ${ questionNumber } av ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Snabb undersökning"
       ],
       "Quickly spot": [
         "Identifiera snabbt"
@@ -9174,9 +9171,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Börja dela den med kontakter och använd den för onlinetjänster."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Börja använda ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Börja använda den kortare, klatschigare versionen av din e-postadress."
@@ -9679,7 +9673,7 @@
         "URL: ${ unsubscribeMethods.HttpClient }"
       ],
       "Use different email addresses for different purposes so you can easily separate your emails by work, personal, or other areas.": [
-        "Använd olika e-postadresser för olika ändamål så att du enkelt kan separera din e-post efter arbete, personligt eller andra områden."
+        "Använd olika e-postadresser för olika ändamål, så att du enkelt kan hålla isär e-post som rör arbete, privatliv eller andra områden."
       ],
       "Use keyboard shortcuts to manage your email faster.": [
         "Använd tangentbordsgenvägar för att hantera din e-post snabbare."
@@ -10370,7 +10364,7 @@
         "Flytta höger/expandera"
       ],
       "Move to Archive": [
-        "Flytta till arkiv"
+        "Flytta till Arkiv"
       ],
       "Move to Inbox": [
         "Flytta till inkorg"
@@ -11134,7 +11128,7 @@
         "Flyttad till ${ labelName }"
       ],
       "Moved to Archive": [
-        "Flyttad till arkiv"
+        "Flyttad till Arkiv"
       ],
       "Moved to Trash": [
         "Flyttad till papperskorg"
@@ -13072,7 +13066,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -13081,7 +13075,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -13597,6 +13591,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } innebär att du inte längre följs över internet."
       ],
+      "A friend, family member or colleague": [
+        "En vän, familjemedlem eller kollega"
+      ],
+      "A review or article": [
+        "En recension eller artikel"
+      ],
+      "A search engine or app store": [
+        "En sökmotor eller appbutik"
+      ],
       "Activate premium features": [
         "Aktivera premiumfunktioner"
       ],
@@ -13608,6 +13611,12 @@
       ],
       "Advanced encryption": [
         "Avancerad kryptering"
+      ],
+      "AI tools": [
+        "AI-verktyg"
+      ],
+      "An online ad": [
+        "En annons online"
       ],
       "Android": [
         "Android"
@@ -13623,6 +13632,15 @@
       ],
       "browser": [
         "webbläsare"
+      ],
+      "Choose all that apply": [
+        "Välj alla som är tillämpliga"
+      ],
+      "Choose one": [
+        "Välj en"
+      ],
+      "Choose up to three": [
+        "Välj upp till tre"
       ],
       "Choose your inbox layout": [
         "Ändra din mejlboxs layout"
@@ -13646,13 +13664,25 @@
         "Ladda ner appen för stationär dator"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
-        "Njut av en snabbare, fokuserad e-postupplevelse med appen för stationär dator."
+        "Njut av en snabbare, fokuserad e-postupplevelse med appen för skrivbord."
       ],
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "För åtkomst när som helst till e-post och en optimerad mobil upplevelse ladda ner vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
       ],
+      "For work or my business": [
+        "För jobb eller mitt företag"
+      ],
       "Get notified if your password is compromised.": [
         "Bli aviserad om ditt lösenord är komprometterat."
+      ],
+      "Haven't decided yet": [
+        "Har inte bestämt ännu"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Hur hörde du talas om ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Hur planerar du att använda ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Jag ville inte använda storföretagen längre"
@@ -13660,8 +13690,8 @@
       "I need a new email address": [
         "Jag behöver en ny e-postadress"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Jag använder andra Proton-appar, eller vill ha alla samlade på ett ställe"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Jag använder andra ${ BRAND_NAME }-appar, eller vill ha dem alla på ett ställe"
       ],
       "I want an inbox without ads or spam": [
         "Jag vill ha en inkorg utan annonser eller skräppost"
@@ -13675,8 +13705,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Bara ute och utforskar än så länge"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Behålla min nuvarande e-post och använda ${ BRAND_NAME } för e-post som kräver extra integritet"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Behålla min nuvarande e-post och använda ${ BRAND_NAME } för konton online och nyhetsbrev"
+      ],
       "Let's get started": [
         "Låt oss komma igång"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Göra ${ BRAND_NAME } till min primära e-post"
       ],
       "Make the most of your paid plan.": [
         "Få ut det mesta av ditt betalda paket."
@@ -13705,23 +13747,44 @@
       "Set a display name": [
         "Ställ in ett visningsnamn"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sociala medier eller ett forum, t.ex. Instagram eller Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Börja använda ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Börja använda den kortare och mer slagkraftiga versionen av din e-postadress."
       ],
+      "Switch from my current email to here over time": [
+        "Byt från min nuvarande e-post till den här med tiden"
+      ],
       "Tell us in a few words": [
         "Berätta för oss med några få ord"
       ],
+      "This is my first email": [
+        "Detta är min första e-post"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "För att komma igång, välj ett visningsnamn. Detta är vad andra kommer att se när du skickar ett e-postmeddelande, bjuder in dem till en händelse eller delar en fil."
+      ],
+      "Use it for private or sensitive mail": [
+        "Använda det för privat eller känslig e-post"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Använd det främst för registreringar och konton"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Välkommen till ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Där integritet är standard."
+      ],
+      "Which email did you use before?": [
+        "Vilken e-post använde du innan?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Varför gick du med ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Du är klar!"
@@ -13734,6 +13797,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Din domän och din prenumeration är redo att användas."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, en podd eller en skapare"
       ]
     },
     "Onboarding Proton": {
@@ -13969,7 +14035,7 @@
         "Standardmappar"
       ],
       "Move to...": [
-        "Flytta till …"
+        "Flytta till…"
       ]
     },
     "Option group label": {
@@ -14203,7 +14269,7 @@
         "Inklusive ${ rate } % moms"
       ],
       "Including ${ rate }% taxes: ${ taxAmountElement }": [
-        "Inklusive ${ rate } % moms: ${ taxAmountElement }"
+        "Inklusive ${ rate }% skatt: ${ taxAmountElement }"
       ],
       "MM/YY": [
         "MM/ÅÅ"
@@ -14233,7 +14299,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Moms ${ rate } %"
+        "Skatter ${ rate }%"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -15617,6 +15683,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Kolla in vad som är inkluderat i din prenumeration och njut av förmånerna."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME }, krypterat."
+      ],
       "Discover your subscription benefits": [
         "Upptäck dina prenumerationsförmåner"
       ],
@@ -15625,6 +15694,9 @@
       ],
       "Keep your inbox this tidy": [
         "Håll din inkorg så här städad"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nytt: spara bilagor till ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Schemalägg sändning"
@@ -17051,7 +17123,7 @@
         "Stationär dator"
       ],
       "Disconnected from Gmail": [
-        "Koppla från Gmail"
+        "Frånkopplad från Gmail"
       ],
       "Discover your subscription benefits": [
         "Upptäck dina prenumerationsförmåner"

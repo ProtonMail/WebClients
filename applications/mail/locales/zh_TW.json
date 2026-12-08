@@ -816,6 +816,9 @@
       "Least read": [
         "閱讀量最少"
       ],
+      "Let's go": [
+        "開始吧"
+      ],
       "Load": [
         "載入"
       ],
@@ -1052,6 +1055,9 @@
       ],
       "Open debug menu": [
         "開啟偵錯選單"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "於 ${ DRIVE_SHORT_APP_NAME } 開啟"
       ],
       "Open navigation": [
         "開啟導覽"
@@ -1512,6 +1518,9 @@
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
         "要安全搜尋電子郵件，我們必須再瀏覽器下載訊息。下載需要一些時間。"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Toggle Calendar app": [
         "切換行事曆應用程式"
       ],
@@ -1538,6 +1547,9 @@
       ],
       "Trust": [
         "信任"
+      ],
+      "Trust key": [
+        "信任金鑰"
       ],
       "Trust public key": [
         "信任公開金鑰"
@@ -1583,6 +1595,9 @@
       ],
       "Unsubscribe": [
         "取消訂購"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "從 ${ selectedCount } 取消訂閱？"
       ],
       "Unsubscribed": [
         "已取消訂閱"
@@ -1719,6 +1734,9 @@
       "Yes, I'll attend": [
         "是，我會出席"
       ],
+      "Yes, it was me": [
+        "對，就是我"
+      ],
       "Yes, organize it": [
         "是，整理它。"
       ],
@@ -1747,6 +1765,11 @@
     "action": {
       "Search messages": [
         "搜尋訊息"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "信任金鑰"
       ]
     },
     "Action: rename folder": {
@@ -1871,6 +1894,9 @@
       ],
       "Domains": [
         "網域"
+      ],
+      "Managed Service Provider": [
+        "代管服務供應商"
       ],
       "Servers": [
         "伺服器"
@@ -4273,6 +4299,9 @@
       ],
       "To start, give your organization a name.": [
         "若要開始，為貴組織取個名稱。"
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "添加它們至您的訂閱，以使用於 ${ MAIL_APP_NAME } 的 ${ LUMO_SHORT_APP_NAME }。"
       ],
       "Turn on email tracker protection to prevent advertisers and others from tracking your location and online activity.": [
         "開啟電郵追蹤程式保護以避免廣告商或其他人追踪您的地點或網上活動。"
@@ -6702,9 +6731,6 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ totalProgress } 總數其中的 ${ currentProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "目前使用 ${ currentStep }，共 ${ steps }"
-      ],
       "${ elementsCount } conversation will be labelled as:": [
         "${ elementsCount } 則對話內容將標記為："
       ],
@@ -6779,6 +6805,9 @@
       ],
       "${ n } unread conversation": [
         "${ n } 則未讀的往來對話"
+      ],
+      "${ n } unread message": [
+        "${ n } 則未讀訊息"
       ],
       "${ numberOfUTMTrackers } link cleaned": [
         "${ numberOfUTMTrackers } 個連結已清理"
@@ -6938,6 +6967,9 @@
       ],
       "Account successfully updated": [
         "帳號已成功更新"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "啟用 ${ MAIL_APP_NAME } 以開始接收於 ${ count } 項的網域。"
       ],
       "Activation in progress": [
         "啟動中"
@@ -7182,9 +7214,6 @@
       "Change your theme": [
         "變更您的主題"
       ],
-      "Checked Proton support": [
-        "查詢 Proton 支援"
-      ],
       "Checking contact ${ progress } of ${ max }...": [
         "正在檢查聯絡人 ${ progress } / ${ max }..."
       ],
@@ -7355,9 +7384,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy 商標"
-      ],
-      "Dismiss": [
-        "忽略"
       ],
       "Do you remember your password?": [
         "您記得您的密碼嗎?"
@@ -7628,9 +7654,6 @@
       ],
       "here": [
         "這裡"
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "嘿 Lumo ，帶領我你如何幫助我處理電子郵件信箱。 哪些事情可請你去做，那些不行?"
       ],
       "Hide original message": [
         "隱藏原始訊息"
@@ -7929,9 +7952,6 @@
       "newsletter": [
         "新聞信件"
       ],
-      "Next": [
-        "下一個"
-      ],
       "No action selected": [
         "未選取任何動作"
       ],
@@ -8205,6 +8225,9 @@
       "Public sharing of documents is not yet supported.": [
         "公開分享尚未支援。"
       ],
+      "Quick survey": [
+        "快速問卷調查"
+      ],
       "Quickly spot": [
         "快速發現"
       ],
@@ -8213,6 +8236,9 @@
       ],
       "Read ${ count } email": [
         "已讀 ${ count } 封電子郵件"
+      ],
+      "Read the open draft": [
+        "閱讀此開啟的草稿"
       ],
       "Read your ${ count } folder": [
         "已讀您的 ${ count } 資料夾"
@@ -8292,6 +8318,9 @@
       "Results came from the server.": [
         "結果來自伺服器。"
       ],
+      "Revise the ${ draft }": [
+        "潤飾此 ${ draft } 稿件"
+      ],
       "Right to Left": [
         "由右至左"
       ],
@@ -8336,6 +8365,9 @@
       ],
       "Searched for mail from ${ sender }": [
         "搜尋來自於 ${ sender } 的電子郵件"
+      ],
+      "Searched for mail to ${ recipient }": [
+        "搜尋寄送至 ${ recipient } 的電子郵件"
       ],
       "Searched the web": [
         "搜尋此網頁"
@@ -10193,6 +10225,9 @@
       "Message:": [
         "訊息:"
       ],
+      "Model": [
+        "模型"
+      ],
       "Move ${ sidebarElementName }": [
         "移動 ${ sidebarElementName }"
       ],
@@ -10267,6 +10302,9 @@
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
         "通知已關閉，若要啟用它們請變更瀏覽器設定。"
+      ],
+      "One-time codes": [
+        "一次性代碼"
       ],
       "Operating system": [
         "作業系統"
@@ -12248,6 +12286,17 @@
         "支援 ${ n } 組自訂電子郵件網域"
       ]
     },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } 則電子郵件在 30 天內。尚未開啟。"
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } 則電子郵件在 30 天內。經常開啟。"
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } 則電子郵件在 30 天內。曾被開啟。"
+      ]
+    },
     "ngc_access_banner: action": {
       "Try it now": [
         "立刻體驗"
@@ -12503,6 +12552,9 @@
       "Advanced encryption": [
         "進階加密"
       ],
+      "AI tools": [
+        "AI 工具"
+      ],
       "Android": [
         "Android"
       ],
@@ -12517,6 +12569,9 @@
       ],
       "browser": [
         "瀏覽器"
+      ],
+      "Choose your inbox layout": [
+        "選擇您的電子郵件信箱版面配置"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "30天後清空已刪除的訊息和垃圾電子郵件。"
@@ -15132,6 +15187,9 @@
       "Moved to ${ label }. Similar messages will be categorized there in the future.": [
         "已移動至 ${ label }。未來類似的訊息將會被歸入該處。"
       ],
+      "One-time codes disabled": [
+        "單次代碼已停用"
+      ],
       "One-time codes enabled": [
         "單次代碼已啟用"
       ],
@@ -16272,6 +16330,9 @@
       ],
       "Sign out": [
         "登出"
+      ],
+      "Sign-in blocked": [
+        "已阻擋登入"
       ],
       "Simplify email distribution": [
         "簡化電子郵件發送"

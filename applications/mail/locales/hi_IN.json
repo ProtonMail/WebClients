@@ -6453,9 +6453,6 @@
       ]
     },
     "Header": {
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "${ MAIL_APP_NAME } से पहले, आपने सबसे अधिक किस ईमेल का उपयोग किया था?"
-      ],
       "Contacts": [
         "संपर्क"
       ],
@@ -6497,9 +6494,6 @@
       ],
       "Username": [
         "यूज़रनेम"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "आपने ${ MAIL_APP_NAME } से जुड़ने का मुख्य कारण क्या है?"
       ]
     },
     "Hint": {
@@ -6931,9 +6925,6 @@
         "${ totalProgress } में से ${ currentProgress }",
         "${ totalProgress } में से ${ currentProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ steps } में से ${ currentStep }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } को ${ formattedTime } बजे"
       ],
@@ -7314,9 +7305,6 @@
         "आपके सभी संपर्क आयात किए जाएंगे, जिनकी अधिकतम सीमा ${ maxContact } है",
         "आपके सभी संपर्क आयात किए जाएंगे, जिनकी अधिकतम सीमा ${ maxContact } है"
       ],
-      "Almost done": [
-        "लगभग हो गया"
-      ],
       "American Express SafeKey logo": [
         "American Express SafeKey लोगो"
       ],
@@ -7431,9 +7419,6 @@
       "Awaiting transaction": [
         "लेन-देन का इंतजार है"
       ],
-      "Back": [
-        "पीछे"
-      ],
       "Background color": [
         "पीछे का रंग"
       ],
@@ -7503,20 +7488,11 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "अपने ईमेल खोजने, पढ़ने, व्यवस्थित करने और ड्राफ्ट करने के लिए ${ LUMO_SHORT_APP_NAME } के साथ चैट करें।"
       ],
-      "Checked Proton support": [
-        "Proton सहायता देखी"
-      ],
       "Checking contact ${ progress } of ${ max }...": [
         "${ max } के संपर्क ${ progress } की जाँच की जा रही है..."
       ],
       "Choose a plan that works best for you.": [
         "वह प्लान चुनें जो आपके लिए सबसे अच्छा काम करे।"
-      ],
-      "Choose all that apply.": [
-        "लागू होने वाले सभी चुनें।"
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "एक चुनें। इससे हमें ${ MAIL_APP_NAME } को बेहतर बनाने में मदद मिलती है।"
       ],
       "Choose your service to connect with": [
         "कनेक्ट करने के लिए अपनी सेवा चुनें"
@@ -7684,9 +7660,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy लोगो"
-      ],
-      "Dismiss": [
-        "खारिज करें"
       ],
       "Do you remember your password?": [
         "क्या आपको अपना पासवर्ड याद है?"
@@ -7996,18 +7969,6 @@
       ],
       "Here's what happens when you continue:": [
         "जारी रखने पर ये होगा:"
-      ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "हे Lumo, मेरे इन्बॉक्स में सबसे ज़्यादा क्या आता है और जो फोल्डर और फिल्टर पहले से हैं, उन पर नज़र डालें, फिर बताएं कि सब व्यवस्थित कैसे रखें: मौजूद चीज़ों में क्या बदलें और क्या नया जोड़ना ठीक रहेगा। पहले प्लान समझाएं और जब तक मैं हां न कहूं, कुछ भी न बदलें।"
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "हे Lumo, मुझे बाहर जाना है और ऑफिस से बाहर का जवाब सेटअप करना है। मुझसे तारीखें और यह पूछें कि उसमें क्या लिखा हो, फिर चालू करने से पहले मुझे संदेश दिखाएं।"
-      ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "हे Lumo, पिछले 7 दिनों के मेरे ईमेल खोजें और बताएं कि किनका जवाब देना ज़रूरी है। हर एक में क्या पूछा गया है, इस पर एक लाइन दें और जो नज़रअंदाज़ करने लायक हैं उन्हें छोड़ दें।"
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "हे Lumo, बताइए कि मेरे मेलबॉक्स के लिए आप किस तरह मदद कर सकते हैं। आपसे किन-किन कामों के लिए कहा जा सकता है और किनमें आपकी मदद नहीं मिल सकती?"
       ],
       "Hide original message": [
         "मूल संदेश छिपाएँ"
@@ -8331,9 +8292,6 @@
       "newsletter": [
         "खबरपत्र"
       ],
-      "Next": [
-        "आगे"
-      ],
       "Next time you sign in to your other account": [
         "अगली बार अपने अन्य खाते में साइन-इन करने पर"
       ],
@@ -8444,9 +8402,6 @@
       ],
       "On public WiFi networks": [
         "सार्वजनिक वाई-फाई नेटवर्क पर"
-      ],
-      "One last step": [
-        "एक आखिरी चरण"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "एक या उससे ज़्यादा आपके भरोसेमंद चाबियां मालिक ने \"समझौता हुआ\" मार्क की। हमारी सलाह है की आप इनसे भरोसेमंद का मार्क हटा दें।"
@@ -8945,9 +8900,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "इसे संपर्कों के साथ साझा करना शुरू करें और इसे ऑनलाइन सेवाओं के लिए उपयोग करें।"
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "${ MAIL_APP_NAME } का इस्तेमाल शुरू करें"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "अपने ईमेल पते के छोटे, अधिक आकर्षक संस्करण का उपयोग करना शुरू करें।"

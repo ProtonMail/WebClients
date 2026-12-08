@@ -859,6 +859,9 @@
       "Least read": [
         "Λιγότερο αναγνωσμένα"
       ],
+      "Let's go": [
+        "Πάμε"
+      ],
       "Load": [
         "Φόρτωση"
       ],
@@ -5767,6 +5770,9 @@
       "You must set a name": [
         "Πρέπει να ορίσετε ένα όνομα"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
+      ],
       "You reached the maximum number of connected addresses": [
         "Φτάσατε τον μέγιστο αριθμό συνδεδεμένων διευθύνσεων"
       ],
@@ -6595,9 +6601,6 @@
       "App": [
         "Εφαρμογή"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Πριν από το ${ MAIL_APP_NAME }, ποια εφαρμογή ηλεκτρονικού ταχυδρομείου χρησιμοποιούσατε περισσότερο;"
-      ],
       "Contacts": [
         "Επαφές"
       ],
@@ -6612,6 +6615,9 @@
       ],
       "Hardware not compatible": [
         "Το υλικό δεν είναι συμβατό"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Βοηθήστε στη διαμόρφωση του ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Ο κωδικός πρόσβασης τελειώνει με"
@@ -6642,9 +6648,6 @@
       ],
       "Username": [
         "Όνομα Χρήστη"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Ποιος είναι ο κύριος λόγος για τον οποίο εγγραφήκατε στο ${ MAIL_APP_NAME };"
       ]
     },
     "Hint": {
@@ -7091,9 +7094,6 @@
         "${ currentProgress } από ${ totalProgress }",
         "${ currentProgress } από ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } από ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } για ${ formattedTime }"
       ],
@@ -7248,6 +7248,9 @@
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } συνημμένο αρχείο",
         "${ pureAttachmentsCount } συνημμένα αρχεία"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } σύντομες ερωτήσεις σχετικά με το τι σε έφερε εδώ. Οι απαντήσεις σας καθορίζουν τι θα δημιουργήσουμε στη συνέχεια."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } ηλεκτρονικό μήνυμα τον περασμένο μήνα",
@@ -7494,9 +7497,6 @@
         "Όλες οι επαφές σας θα εισαχθούν, μέχρι το όριο των ${ maxContact }",
         "Όλες οι επαφές σας θα εισαχθούν, μέχρι το όριο των ${ maxContact }"
       ],
-      "Almost done": [
-        "Σχεδόν τελειώσαμε"
-      ],
       "American Express SafeKey logo": [
         "λογότυπο American Express SafeKey"
       ],
@@ -7614,9 +7614,6 @@
       "Awaiting transaction": [
         "Εν αναμονή συναλλαγής"
       ],
-      "Back": [
-        "Πίσω"
-      ],
       "Background color": [
         "Χρώμα φόντου"
       ],
@@ -7695,20 +7692,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Συνομιλήστε με το ${ LUMO_SHORT_APP_NAME } για να αναζητήσετε, να διαβάσετε, να οργανώσετε και να συντάξετε τα μηνύματα ηλεκτρονικού ταχυδρομείου σας."
       ],
-      "Checked Proton support": [
-        "Έλεγξα την υποστήριξη Proton"
+      "Checked ${ BRAND_NAME } support": [
+        "Ελέγχθηκε η υποστήριξη για το ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Έλεγχος επαφής ${ progress } από ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Επιλέξτε το πλάνο που σας ταιριάζει καλύτερα."
-      ],
-      "Choose all that apply.": [
-        "Επιλέξτε όλα όσα ισχύουν."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Επιλέξτε ένα. Μας βοηθά να βελτιώσουμε το ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Επιλέξτε την υπηρεσία σας για να συνδεθείτε"
@@ -7882,9 +7873,6 @@
       ],
       "Discover ProtectBuy logo": [
         "λογότυπο Discover ProtectBuy"
-      ],
-      "Dismiss": [
-        "Παράβλεψη"
       ],
       "Do you remember your password?": [
         "Θυμάστε τον κωδικό πρόσβασής σας;"
@@ -8208,17 +8196,17 @@
       "Here's what happens when you continue:": [
         "Ορίστε τι συμβαίνει όταν συνεχίζετε:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Γεια σου Lumo, ρίξε μια ματιά στα μηνύματα που λαμβάνω συχνότερα στα εισερχόμενά μου, καθώς και στους φακέλους και τα φίλτρα που έχω ήδη. Στη συνέχεια, πρότεινέ μου πώς να τα οργανώσω καλύτερα: τι να αλλάξω στα υπάρχοντα και τι καινούργιο αξίζει να προσθέσω. Πρώτα εξήγησέ μου το σχέδιο και μην μετακινήσεις τίποτα μέχρι να δώσω τη συγκατάθεσή μου."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, ρίξε μια ματιά στα μηνύματα που λαμβάνω συχνότερα στα εισερχόμενά μου, καθώς και στους φακέλους και τα φίλτρα που έχω ήδη. Στη συνέχεια, πρότεινέ μου πώς να τα οργανώσω καλύτερα: τι να αλλάξω στα υπάρχοντα και τι καινούργιο αξίζει να προσθέσω. Πρώτα εξήγησέ μου το σχέδιο και μην μετακινήσεις τίποτα μέχρι να δώσω τη συγκατάθεσή μου."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Γεια σου Lumo, θα λείπω και θέλω να ρυθμίσεις μια αυτόματη απάντηση για την απουσία μου. Ρώτησέ με για τις ημερομηνίες και το περιεχόμενο του μηνύματος, και στη συνέχεια δείξε μου το μήνυμα πριν το ενεργοποιήσεις."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, θα λείπω και θέλω να ρυθμίσεις μια αυτόματη απάντηση για την απουσία μου. Ρώτησέ με για τις ημερομηνίες και το περιεχόμενο του μηνύματος, και στη συνέχεια δείξε μου το μήνυμα πριν το ενεργοποιήσεις."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Γεια σου Lumo, ψάξε στα ηλεκτρονικά μηνύματά μου των τελευταίων 7 ημερών και πες μου ποια απαιτούν όντως απάντηση από εμένα. Γράψε μου με λίγα λόγια τι ζητάει το καθένα και παράλειψε όσα μπορώ να αγνοήσω."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, ψάξε στα ηλεκτρονικά μηνύματά μου των τελευταίων 7 ημερών και πες μου ποια απαιτούν όντως απάντηση από εμένα. Γράψε μου με λίγα λόγια τι ζητάει το καθένα και παράλειψε όσα μπορώ να αγνοήσω."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Γεια σου Lumo, εξήγησέ μου πώς μπορείς να με βοηθήσεις με το γραμματοκιβώτιό μου. Τι είδους εργασίες μπορώ να σου ζητήσω να κάνεις και σε τι δεν μπορείς να βοηθήσεις;"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Γεια σου ${ LUMO_SHORT_APP_NAME }, εξήγησέ μου πώς μπορείς να με βοηθήσεις με το γραμματοκιβώτιό μου. Τι είδους εργασίες μπορώ να σου ζητήσω να κάνεις και σε τι δεν μπορείς να βοηθήσεις;"
       ],
       "Hide original message": [
         "Απόκρυψη αρχικού μηνύματος"
@@ -8554,9 +8542,6 @@
       "newsletter": [
         "ενημερωτικό δελτίο"
       ],
-      "Next": [
-        "Επόμενο"
-      ],
       "Next time you sign in to your other account": [
         "Την επόμενη φορά που θα συνδεθείτε στον άλλο λογαριασμό σας"
       ],
@@ -8670,9 +8655,6 @@
       ],
       "On public WiFi networks": [
         "Σε δημόσια δίκτυα WiFi"
-      ],
-      "One last step": [
-        "Ένα τελευταίο βήμα"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Ένα η περισσότερα από τα αξιόπιστα κλειδιά σας έχουν επισημανθεί ως \"παραβιασμένα\" από τον κάτοχό τους. Σας συνιστούμε να τα επισημάνετε ως \"μη αξιόπιστα\"."
@@ -8860,6 +8842,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "Η δημόσια κοινή χρήση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Ερώτηση ${ questionNumber } από ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Σύντομη έρευνα"
       ],
       "Quickly spot": [
         "Εντοπίστε γρήγορα"
@@ -9183,9 +9171,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Ξεκινήστε να το μοιράζεστε με επαφές και χρησιμοποιήστε το για ηλεκτρονικές υπηρεσίες."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Ξεκινήστε να χρησιμοποιείτε το ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Ξεκινήστε να χρησιμοποιείτε τη συντομότερη, πιο πιασάρικη έκδοση της διεύθυνσης ηλεκτρονικού ταχυδρομείου σας."
@@ -13606,6 +13591,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } σημαίνει ότι δεν ακολουθείται πλέον στο διαδίκτυο."
       ],
+      "A friend, family member or colleague": [
+        "Ένας φίλος, ένα μέλος της οικογένειας ή ένας συνάδελφος"
+      ],
+      "A review or article": [
+        "Μια κριτική ή ένα άρθρο"
+      ],
+      "A search engine or app store": [
+        "Μια μηχανή αναζήτησης ή ένα κατάστημα εφαρμογών"
+      ],
       "Activate premium features": [
         "Ενεργοποιήστε premium δυνατότητες"
       ],
@@ -13617,6 +13611,12 @@
       ],
       "Advanced encryption": [
         "Προηγμένη κρυπτογράφηση"
+      ],
+      "AI tools": [
+        "Εργαλεία AI"
+      ],
+      "An online ad": [
+        "Μια διαδικτυακή διαφήμιση"
       ],
       "Android": [
         "Android"
@@ -13632,6 +13632,15 @@
       ],
       "browser": [
         "πρόγραμμα περιήγησης"
+      ],
+      "Choose all that apply": [
+        "Επιλέξτε όλα όσα ισχύουν"
+      ],
+      "Choose one": [
+        "Επιλέξτε ένα"
+      ],
+      "Choose up to three": [
+        "Επίλεξε έως τρία"
       ],
       "Choose your inbox layout": [
         "Επιλογή διάταξης εισερχομένων"
@@ -13660,8 +13669,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Για πρόσβαση ανά πάσα στιγμή στο ηλεκτρονικό ταχυδρομείο και βελτιστοποιημένη εμπειρία κινητής τηλεφωνίας, κατεβάστε την εφαρμογή ${ mobileAppAppStoreLink } ή ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Για δουλειά ή για την επιχείρησή μου"
+      ],
       "Get notified if your password is compromised.": [
         "Λάβετε ειδοποίηση εάν ο κωδικός πρόσβασής σας έχει παραβιαστεί."
+      ],
+      "Haven't decided yet": [
+        "Δεν έχω αποφασίσει ακόμα"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Πώς μάθατε για το ${ BRAND_NAME };"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Πώς σκοπεύετε να χρησιμοποιήσετε το ${ MAIL_APP_NAME };"
       ],
       "I don't want to use Big Tech anymore": [
         "Δε θέλω να χρησιμοποιώ πλέον τις Μεγάλες Εταιρείες Τεχνολογίας."
@@ -13669,8 +13690,8 @@
       "I need a new email address": [
         "Χρειάζομαι μια νέα διεύθυνση ηλεκτρονικού ταχυδρομείου"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Χρησιμοποιώ άλλες εφαρμογές της Proton ή θέλω να τις έχω όλες σε ένα μέρος"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Χρησιμοποιώ άλλες εφαρμογές της ${ BRAND_NAME } ή θέλω να τις έχω όλες σε ένα μέρος"
       ],
       "I want an inbox without ads or spam": [
         "Θέλω ένα γραμματοκιβώτιο χωρίς διαφημίσεις ή ανεπιθύμητα μηνύματα"
@@ -13684,8 +13705,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Απλώς εξερευνώ προς το παρόν"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Διατηρώ το τρέχον ηλεκτρονικό ταχυδρομείο μου, χρησιμοποιώ το ${ BRAND_NAME } για αλληλογραφία που απαιτεί επιπλέον ιδιωτικότητα"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Διατηρώ το τρέχον ηλεκτρονικό ταχυδρομείο μου, χρησιμοποιώ το ${ BRAND_NAME } για διαδικτυακούς λογαριασμούς και ενημερωτικά δελτία"
+      ],
       "Let's get started": [
         "Ας αρχίσουμε"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Να κάνω το ${ BRAND_NAME } το κύριο ηλεκτρονικό ταχυδρομείο μου"
       ],
       "Make the most of your paid plan.": [
         "Αξιοποιήστε στο έπακρο το πλάνο σας επί πληρωμή."
@@ -13714,23 +13747,44 @@
       "Set a display name": [
         "Ορίστε ένα εμφανιζόμενο όνομα"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Μέσα κοινωνικής δικτύωσης ή φόρουμ, π.χ. Instagram ή Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Αρχίστε να χρησιμοποιείτε το ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Ξεκινήστε να χρησιμοποιείτε τη συντομότερη, πιο πιασάρικη έκδοση της διεύθυνσης ηλεκτρονικού ταχυδρομείου σας."
       ],
+      "Switch from my current email to here over time": [
+        "Σταδιακή μετάβαση από το τρέχον ηλεκτρονικό ταχυδρομείο μου σε αυτό εδώ"
+      ],
       "Tell us in a few words": [
         "Πείτε μας με λίγα λόγια"
       ],
+      "This is my first email": [
+        "Αυτή είναι η πρώτη διεύθυνση ηλεκτρονικού ταχυδρομείου μου"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Για να ξεκινήσετε, επιλέξτε ένα εμφανιζόμενο όνομα. Αυτό θα βλέπουν οι χρήστες όταν στέλνετε ένα μήνυμα ηλεκτρονικού ταχυδρομείου, τους προσκαλείτε σε ένα συμβάν ή μοιράζεστε ένα αρχείο."
+      ],
+      "Use it for private or sensitive mail": [
+        "Χρησιμοποιήστε το για ιδιωτική ή ευαίσθητη αλληλογραφία"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Χρησιμοποίησέ το κυρίως για εγγραφές και λογαριασμούς"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Καλώς ήρθατε στο ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Όπου το απόρρητο είναι προεπιλεγμένο."
+      ],
+      "Which email did you use before?": [
+        "Ποιο ηλεκτρονικό ταχυδρομείο χρησιμοποιούσατε πριν;"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Γιατί εγγραφήκατε στο ${ MAIL_APP_NAME };"
       ],
       "You are all set!": [
         "Είστε έτοιμοι!"
@@ -13743,6 +13797,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Ο τομέας και η συνδρομή σας είναι έτοιμα για χρήση."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, ένα podcast ή ένας δημιουργός"
       ]
     },
     "Onboarding Proton": {
@@ -15620,6 +15677,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Δείτε τι περιλαμβάνεται στη συνδρομή σας και αρχίστε να απολαμβάνετε τα οφέλη."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Κάντε κλικ στο ${ driveLogo } για να αποθηκεύσετε τα συνημμένα των μηνυμάτων ηλεκτρονικού ταχυδρομείου στο ${ DRIVE_SHORT_APP_NAME }, κρυπτογραφημένα."
+      ],
       "Discover your subscription benefits": [
         "Ανακαλύψτε τα πλεονεκτήματα της συνδρομής σας"
       ],
@@ -15628,6 +15688,9 @@
       ],
       "Keep your inbox this tidy": [
         "Διατηρήστε τα εισερχόμενά σας τόσο τακτοποιημένα"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Νέο: αποθήκευση συνημμένων στο ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Προγραμματισμός αποστολής"
