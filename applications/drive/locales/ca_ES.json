@@ -1455,6 +1455,12 @@
       ],
       "Yes, it was me": [
         "Sí, he estat jo"
+      ],
+      "Dropbox": [
+        "Dropbox"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ]
     },
     "Action: Docs": {
@@ -4658,6 +4664,9 @@
       ],
       "Some invitations could not be loaded": [
         "No s'han pogut carregar algunes invitacions"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
       ]
     },
     "error": {
@@ -7883,7 +7892,7 @@
         "S'han trobat ${ total } usuaris"
       ],
       "**Invite your friends** to ${ BRAND_NAME } with your referral link.": [
-        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de referència."
+        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de recomanació."
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
         "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."

@@ -1452,6 +1452,12 @@
       ],
       "Yes, it was me": [
         "Ja, det var jag"
+      ],
+      "Dropbox": [
+        "Dropbox"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ]
     },
     "Action: Docs": {
@@ -3358,7 +3364,7 @@
         "Du kan nu skicka e-post från ${ BRAND_NAME } med denna adress."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "Tillräckligt med plats för åratal av e-post, bilagor och mer."
+        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
@@ -3877,7 +3883,7 @@
         "Ogiltig kod"
       ],
       "Invalid coupon": [
-        "Ogiltig rabattkod"
+        "Ogiltig kupong"
       ],
       "Invalid email address": [
         "Ogiltig e-postadress"
@@ -4645,6 +4651,9 @@
       ],
       "Could not load the image preview: ${ message }": [
         "Kunde inte ladda förhandsbilden: ${ message }"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
       ]
     },
     "error": {
@@ -11887,7 +11896,7 @@
         "Inklusive ${ rate } % moms"
       ],
       "Including ${ rate }% taxes: ${ taxAmountElement }": [
-        "Inklusive ${ rate } % moms: ${ taxAmountElement }"
+        "Inklusive ${ rate }% skatt: ${ taxAmountElement }"
       ],
       "MM/YY": [
         "MM/ÅÅ"
@@ -11911,7 +11920,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Moms ${ rate } %"
+        "Skatter ${ rate }%"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -15102,7 +15111,7 @@
         "Sök"
       ],
       "Disconnected from Gmail": [
-        "Koppla från Gmail"
+        "Frånkopplad från Gmail"
       ],
       "Continue with free storage": [
         "Fortsätt med gratis lagringsutrymme"

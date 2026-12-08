@@ -1466,6 +1466,15 @@
       ],
       "Yes, it was me": [
         "Так, гэта быў я."
+      ],
+      "Dropbox": [
+        "Dropbox"
+      ],
+      "OneDrive": [
+        "OneDrive"
+      ],
+      "Resume import": [
+        "Узнавіць імпартаванне"
       ]
     },
     "Action: Docs": {
@@ -7995,16 +8004,16 @@
         "${ folders } папак"
       ],
       "Indexed ${ first }": [
-        "Індэксавана ${ first }"
+        "Праіндэксавана ${ first }"
       ],
       "Indexed ${ first }, ${ second }, ${ third } and ${ fourth }": [
         "Праіндэксавана ${ first }, ${ second }, ${ third } і ${ fourth }"
       ],
       "Indexed ${ first } and ${ second }": [
-        "Індэксавана ${ first }, ${ second }"
+        "Праіндэксавана ${ first }, ${ second }"
       ],
       "Indexed ${ first }, ${ second } and ${ third }": [
-        "Індэксавана ${ first }, ${ second } і ${ third }"
+        "Праіндэксавана ${ first }, ${ second } і ${ third }"
       ],
       "${ DRIVE_APP_NAME } detected that the local search index is corrupted and can no longer be used. Rebuild the index to restore search.": [
         "Праграма ${ DRIVE_APP_NAME } выявіла, што лакальны індэкс пошуку пашкоджаны і яго больш нельга выкарыстоўваць. Паспрабуйце аднавіць індэкс, каб мець магчымасць карыстацца пошукам далей."

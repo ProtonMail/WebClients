@@ -1437,6 +1437,12 @@
       ],
       "review your active sessions": [
         "Revise sus sesiones activas"
+      ],
+      "Dropbox": [
+        "Dropbox"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ]
     },
     "Action: Docs": {
@@ -4605,6 +4611,9 @@
       ],
       "Some invitations could not be loaded": [
         "No se han podido cargar algunas invitaciones"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necesita una dirección ${ BRAND_NAME } para importar su correo, calendarios y contactos."
       ]
     },
     "error": {
@@ -11169,6 +11178,10 @@
       "${ errors.length } item failed to be deleted": [
         "No se pudo eliminar ${ errors.length } elemento",
         "No se pudieron eliminar ${ errors.length } elementos"
+      ],
+      "${ failedCount } item failed to be recovered": [
+        "Error al recuperar ${ failedCount }elemento.",
+        "Error al recuperar ${ failedCount } elementos"
       ]
     },
     "Notification for duplicate filenames in the current upload": {

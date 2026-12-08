@@ -1382,6 +1382,15 @@
       ],
       "Special Offer": [
         "특별 제안"
+      ],
+      "No, it wasn't me": [
+        "아뇨, 제가 아니였어요."
+      ],
+      "OneDrive": [
+        "OneDrive"
+      ],
+      "Yes, it was me": [
+        "네, 저였어요."
       ]
     },
     "Action: Docs": {
@@ -5070,6 +5079,12 @@
       ],
       "Username": [
         "사용자 이름"
+      ],
+      "App": [
+        "앱"
+      ],
+      "Time": [
+        "시간"
       ]
     },
     "Heading": {
@@ -7987,6 +8002,21 @@
       ],
       "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
         "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "회원님의 ${ BRAND_NAME } 계정 비밀번호를 사용하여 로그인이 시도되었습니다. 만약 본인이 맞는 경우 계속 진행하세요."
+      ],
+      "Sign-in approved": [
+        "로그인 승인됨"
+      ],
+      "This sign-in request is no longer pending": [
+        "로그인 요청이 더 이상 대기 중이지 않습니다."
+      ],
+      "Unknown app": [
+        "알 수 없는 앱"
+      ],
+      "View request": [
+        "요청 보기"
       ]
     },
     "info": {
@@ -8912,6 +8942,9 @@
       ],
       "Built-in 2FA authenticator": [
         "내장형 2단계 인증기"
+      ],
+      "Let our AI help with this request": [
+        "이 요청에 대해 Lumo AI에게 물어보세요"
       ]
     },
     "Label for contact group color": {
@@ -9999,6 +10032,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
         "제한된 접근을 포함하는 ${ LUMO_SHORT_APP_NAME } 글쓰기 도우미"
+      ],
+      "Unlimited items": [
+        "무제한 항목"
       ]
     },
     "new_plans: feature highlight": {
@@ -11577,6 +11613,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "문제가 발생했습니다. Google Pay 인증에 실패했습니다."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "문제가 발생했습니다. ${ IDEAL_WERO_BRAND_NAME } 확인에 실패했습니다."
       ]
     },
     "Payments.info": {
@@ -14701,6 +14740,12 @@
       ],
       "Verify it’s you": [
         "본인 여부 확인"
+      ],
+      "Are you trying to sign in?": [
+        "로그인을 시도하고 계신가요?"
+      ],
+      "Sign-in blocked": [
+        "로그인 차단됨"
       ]
     },
     "Today icon tooltip in mini calendar": {
