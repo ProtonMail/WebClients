@@ -1,4 +1,4 @@
-import { waitForPageReady } from '@proton/pass/utils/dom/state';
+import { waitForPageReady, waitForPageVisible } from '@proton/pass/utils/dom/state';
 import { type Awaiter, awaiter } from '@proton/pass/utils/fp/promises';
 import { error, throwError } from '@proton/pass/utils/fp/throw';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
@@ -52,9 +52,10 @@ export const createMessageBridge = () => {
     };
 
     /** The bridge is created in the MAIN world on `document_start`, while
-     * the content script is injected on `document_end`. As such, we wait
-     * for the page to be ready before setting up the listener. A timeout
-     * is used to prevent indefinite waiting in case of a stale script. */
+     * the content script is injected on `document_end` and only starts once
+     * the page is visible. As such, we wait for the page to be ready and
+     * visible before starting a timeout which prevents indefinite waiting
+     * in case of a stale script. */
     const init = () => {
         window.addEventListener('message', onClientScriptReady);
 
@@ -63,6 +64,7 @@ export const createMessageBridge = () => {
                 state.connected = false;
                 throwError({ name: 'BridgeDisconnected' });
             })
+            .then(waitForPageVisible)
             .then(() => {
                 const initTimeout = awaiter<void>();
                 const timer = setTimeout(
@@ -104,9 +106,9 @@ export const createMessageBridge = () => {
         };
 
         try {
-            await (state.connected ? state.ready : throwError({ name: 'BridgeDisconnected' }));
-            window.postMessage(message);
             window.addEventListener('message', handleMessage);
+            await Promise.race([state.connected ? state.ready : throwError({ name: 'BridgeDisconnected' }), response]);
+            window.postMessage(message);
             return await response;
         } catch (err: unknown) {
             return {
