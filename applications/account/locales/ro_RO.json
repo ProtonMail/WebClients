@@ -8667,6 +8667,21 @@
       ],
       "Zero keys reactivated": [
         "Zero taste reactivate."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Fișierele de recuperare nu pot fi utilizate, deoarece contul nu are niciun fișier de recuperare activ. Încercați o altă metodă de recuperare."
+      ],
+      "Sign in again to create your address": [
+        "Reconectați-vă pentru a vă crea adresa"
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Fișierul încărcat nu este un fișier de recuperare sau o cheie privată. Verificați fișierul și reîncercați."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aceste fișiere de recuperare nu corespund datelor actuale de recuperare ale contului. Este posibil să fie învechite sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Acest fișier de recuperare nu se potrivește cu datele actuale de recuperare ale contului. Poate fi învechit sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
       ]
     },
     "error": {
@@ -29594,6 +29609,9 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Managers": [
+        "Manageri"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

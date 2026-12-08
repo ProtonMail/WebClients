@@ -8611,6 +8611,21 @@
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No es poden fer servir els fitxers de recuperació perquè el vostre compte no en té cap d'actiu. Proveu un altre mètode de recuperació."
+      ],
+      "Sign in again to create your address": [
+        "Torneu a iniciar la sessió per crear la vostra adreça"
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El fitxer carregat no és un fitxer de recuperació ni una clau privada. Reviseu el fitxer i torneu-ho a provar."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aquests fitxers de recuperació no coincideixen amb les dades de recuperació actuals del vostre compte. Potser estan desactualitzats o pertanyen a un altre compte. Proveu un altre mètode de recuperació."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aquest fitxer de recuperació no coincideix amb les dades de recuperació actuals del vostre compte. Potser està desactualitzat o pertany a un altre compte. Proveu un altre mètode de recuperació."
       ]
     },
     "error": {
@@ -29245,6 +29260,9 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Managers": [
+        "Gestors"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
