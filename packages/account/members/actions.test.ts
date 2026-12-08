@@ -7,7 +7,7 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { EnhancedMember, Member } from '@proton/shared/lib/interfaces/Member';
 import { MEMBER_ORG_KEY_STATE, MemberUnprivatizationState } from '@proton/shared/lib/interfaces/Member';
 import type { OrganizationRole, RoleAssignment } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { PREDEFINED_ROLE_NAME, ROLE_SOURCE } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { PREDEFINED_ROLE_NAME, ROLE_SOURCE, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import type { PromoteGlobalSSOPayload } from '../organizationKey/actions';
 import { assignMemberRoles, provideOrgKeyAccessToMember, resumeMemberRoleAssignment, setRole } from './actions';
@@ -60,6 +60,7 @@ vi.mock('./index', async () => ({
 
 const ownerRole = {
     OrganizationRoleID: 'owner-role-id',
+    Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.OWNER,
 } as OrganizationRole;
 
@@ -196,11 +197,13 @@ describe('setRole for an SSO member who has not signed in', () => {
 describe('removing roles from a member with a pending admin request', () => {
     const userAdminRole = {
         OrganizationRoleID: 'user-admin-role-id',
+        Type: ROLE_TYPE.PREDEFINED,
         Name: PREDEFINED_ROLE_NAME.USER_ADMIN,
     } as OrganizationRole;
 
     const securityAdminRole = {
         OrganizationRoleID: 'security-admin-role-id',
+        Type: ROLE_TYPE.PREDEFINED,
         Name: PREDEFINED_ROLE_NAME.SECURITY_ADMIN,
     } as OrganizationRole;
 

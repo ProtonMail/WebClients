@@ -28,9 +28,7 @@ const GroupItem = ({ active, group, serializedGroup, onClick, isNew, onDeleteGro
     const showMailFeatures = entitlements.hasGroupMail;
 
     const groupOrganizationRoles = group ? groupRolesMap[group.ID] : undefined;
-    const roleNames = groupOrganizationRoles
-        ?.map((assignment) => getTranslatedRoleName(assignment.Role.Name))
-        .join(', ');
+    const roleNames = groupOrganizationRoles?.map((assignment) => getTranslatedRoleName(assignment.Role)).join(', ');
     const isResumingRoleAssignment =
         restrictedBy.reason === GROUPS_RESTRICTION_REASON.RESUMING_ROLE_ASSIGNMENT &&
         restrictedBy.groupId === group?.ID;

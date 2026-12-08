@@ -10,7 +10,7 @@ import {
     MemberUnprivatizationState,
 } from '@proton/shared/lib/interfaces/Member';
 import type { OrganizationRole } from '@proton/shared/lib/interfaces/OrganizationRole';
-import { PREDEFINED_ROLE_NAME } from '@proton/shared/lib/interfaces/OrganizationRole';
+import { PREDEFINED_ROLE_NAME, ROLE_TYPE } from '@proton/shared/lib/interfaces/OrganizationRole';
 
 import { createMember } from './createMember';
 import MemberCreationValidationError from './errors/MemberCreationValidationError';
@@ -66,11 +66,13 @@ vi.mock('./index', async () => ({
 
 const ownerRole = {
     OrganizationRoleID: 'owner-role-id',
+    Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.OWNER,
 } as OrganizationRole;
 
 const securityAdminRole = {
     OrganizationRoleID: 'security-admin-role-id',
+    Type: ROLE_TYPE.PREDEFINED,
     Name: PREDEFINED_ROLE_NAME.SECURITY_ADMIN,
 } as OrganizationRole;
 
