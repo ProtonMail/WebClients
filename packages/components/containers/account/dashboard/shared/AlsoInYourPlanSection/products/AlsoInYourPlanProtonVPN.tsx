@@ -22,7 +22,7 @@ const AlsoInYourPlanProtonVPN = () => {
         return null;
     }
 
-    const { app, isBundlePlan } = planSectionContext;
+    const { isBundlePlan } = planSectionContext;
 
     const cardConfig = {
         app: APPS.PROTONVPN_SETTINGS,
@@ -33,7 +33,7 @@ const AlsoInYourPlanProtonVPN = () => {
         features: [getVPNPaidCountriesFeature(), getVPNPaidServersFeature(), getVPNLightningFastSpeedFeature()],
     };
 
-    return <AlsoInYourPlanSectionCard app={app} config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
+    return <AlsoInYourPlanSectionCard config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
 };
 
 export default AlsoInYourPlanProtonVPN;

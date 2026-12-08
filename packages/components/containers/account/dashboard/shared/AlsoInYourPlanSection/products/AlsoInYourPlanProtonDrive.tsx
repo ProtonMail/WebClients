@@ -24,7 +24,7 @@ const AlsoInYourPlanProtonDrive = () => {
         return null;
     }
 
-    const { app, freePlan, plan, isBundlePlan } = planSectionContext;
+    const { freePlan, plan, isBundlePlan } = planSectionContext;
     const maxDriveSpace = humanSize({ bytes: space.maxDriveSpace, unit: 'GB', fraction: 0 });
 
     const cardConfig = {
@@ -44,7 +44,7 @@ const AlsoInYourPlanProtonDrive = () => {
         ],
     };
 
-    return <AlsoInYourPlanSectionCard app={app} config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
+    return <AlsoInYourPlanSectionCard config={cardConfig} shouldDisplayAllFeatures={isBundlePlan} />;
 };
 
 export default AlsoInYourPlanProtonDrive;

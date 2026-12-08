@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
 import { useUser } from '@proton/account/user/hooks';
-import { useConfig } from '@proton/app-context/useConfig';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCard, DashboardCardContent, DashboardCardImage } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGridSection } from '@proton/atoms/DashboardGrid/DashboardGrid';
@@ -23,11 +22,9 @@ interface Configuration {
 interface Props {
     config: Configuration;
     shouldDisplayAllFeatures: boolean;
-    app: APP_NAMES;
 }
 
-const AlsoInYourPlanSectionCard = ({ config, shouldDisplayAllFeatures, app }: Props) => {
-    const { APP_NAME } = useConfig();
+const AlsoInYourPlanSectionCard = ({ config, shouldDisplayAllFeatures }: Props) => {
     const [user] = useUser();
     return (
         <DashboardGridSection key={config.app}>
@@ -51,9 +48,7 @@ const AlsoInYourPlanSectionCard = ({ config, shouldDisplayAllFeatures, app }: Pr
                     <footer className="mt-auto pt-2">
                         <ButtonLike
                             as={ProductLink}
-                            ownerApp={APP_NAME}
                             appToLinkTo={config.app}
-                            app={app}
                             user={user}
                             fullWidth
                             shape="solid"

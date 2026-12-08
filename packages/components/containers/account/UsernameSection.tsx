@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
@@ -26,8 +26,6 @@ import { IcUserCircle } from '@proton/icons/icons/IcUserCircle';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { postVerifySend } from '@proton/shared/lib/api/verify';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
-import { stripLocalBasenameFromPathname } from '@proton/shared/lib/authentication/pathnameHelper';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
 import {
     ADDRESS_TYPE,
     APPS,
@@ -35,19 +33,17 @@ import {
     CALENDAR_SHORT_APP_NAME,
     MAIL_APP_NAME,
     MAIL_SHORT_APP_NAME,
-    SETUP_ADDRESS_PATH,
+    SETUP_ADDRESS_ACTION,
     SSO_PATHS,
 } from '@proton/shared/lib/constants';
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address';
 import { wait } from '@proton/shared/lib/helpers/promise';
-import { stripLeadingAndTrailingSlash } from '@proton/shared/lib/helpers/string';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { AddressConfirmationState } from '@proton/shared/lib/interfaces/Address';
 import { SessionRecoveryState, UserType } from '@proton/shared/lib/interfaces/User';
 import { getCanSetupProtonAddress, getIsExternalAccount } from '@proton/shared/lib/keys/accountType';
 
 import { Badge } from '../../components/badge/Badge';
-import AppLink from '../../components/link/AppLink';
 import Info from '../../components/link/Info';
 import useModalState from '../../components/modalTwo/useModalState';
 import { getVerificationSentText } from '../../containers/recovery/email/VerifyRecoveryEmailModal';
@@ -63,17 +59,12 @@ import PasswordResetAvailableCard from './sessionRecovery/statusCards/PasswordRe
 import SessionRecoveryInProgressCard from './sessionRecovery/statusCards/SessionRecoveryInProgressCard';
 import unverified from './unverified.svg';
 
-interface Props {
-    app: APP_NAMES;
-}
-
-const UsernameSection = ({ app }: Props) => {
+const UsernameSection = () => {
     const { APP_NAME } = useConfig();
     const api = useApi();
     const [loading, withLoading] = useLoading();
     const { createNotification } = useNotifications();
     const [user] = useUser();
-    const location = useLocation();
     const [addresses, loadingAddresses] = useAddresses();
     const [tmpAddress, setTmpAddress] = useState<Address>();
     const [modalProps, setModalOpen, renderModal] = useModalState();
@@ -84,8 +75,6 @@ const UsernameSection = ({ app }: Props) => {
     const primaryAddress = addresses?.find(getIsAddressEnabled);
 
     const BRAND_NAME_TWO = BRAND_NAME;
-
-    const fromPath = `/${stripLeadingAndTrailingSlash(stripLocalBasenameFromPathname(location.pathname))}`;
 
     const handleSendVerificationEmail = async (destination: string) => {
         await wait(500);
@@ -154,9 +143,9 @@ const UsernameSection = ({ app }: Props) => {
                 )}
                 {canSetupProtonAddress && (
                     <div>
-                        <AppLink
-                            toApp={APPS.PROTONACCOUNT}
-                            to={`${SETUP_ADDRESS_PATH}?to=${APPS.PROTONMAIL}&from=${app}&from-type=settings&from-path=${fromPath}`}
+                        <Link
+                            // The account app's settings open the address setup for it
+                            to={(location) => ({ ...location, state: { action: SETUP_ADDRESS_ACTION } })}
                             className="text-no-decoration"
                             data-testid="get-proton-address"
                         >
@@ -175,7 +164,7 @@ const UsernameSection = ({ app }: Props) => {
                                     </div>
                                 }
                             />
-                        </AppLink>
+                        </Link>
                     </div>
                 )}
 

@@ -19,11 +19,7 @@ import mutatePassword from '@proton/shared/lib/authentication/mutate';
 import { ADDRESS_STATUS, ADDRESS_TYPE, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
-import {
-    type AddressGenerationPayload,
-    handleCreateAddressAndKey,
-    handleSetupAddressAndKey,
-} from '@proton/shared/lib/keys/setupAddress';
+import { type AddressGenerationPayload, handleAddressGeneration } from '@proton/shared/lib/keys/setupAddress';
 import { handleSetupAddressKeys } from '@proton/shared/lib/keys/setupAddressKeys';
 import noop from '@proton/utils/noop';
 
@@ -292,58 +288,44 @@ export const setupExternalUserForProton = ({
         const api = getSilentApi(extra.api);
         const authentication = extra.authentication;
 
-        const [user, addresses] = await Promise.all([dispatch(userThunk()), dispatch(addressesThunk())]);
+        // New keys come with a new key password; the event loop must not run until the app has it
+        extra.eventManager.stop();
+        try {
+            const [user, addresses] = await Promise.all([dispatch(userThunk()), dispatch(addressesThunk())]);
 
-        if (payload.setup.mode === 'setup') {
             const { preAuthKTCommit, preAuthKTVerify } = createPreAuthKTVerifier(dispatch(getKTActivation()));
 
-            const keyPassword = await handleSetupAddressAndKey({
-                username: payload.username,
-                domain: payload.domain,
-                api,
-                password: payload.setup.loginPassword,
+            dispatch(removePersistedStateEvent()); // Avoid resuming a critically out-of-date user
+
+            const keyPassword = await handleAddressGeneration({
+                ...payload,
                 preAuthKTVerify,
+                api,
                 productParam: app,
                 user,
                 addresses,
             });
 
-            dispatch(removePersistedStateEvent()); // Avoid resuming a critically out-of-date user
-
-            await mutatePassword({
-                authentication,
-                keyPassword,
-                clearKeyPassword: payload.setup.loginPassword,
-                User: user,
-                api,
-            });
+            if (payload.setup.mode === 'setup') {
+                await mutatePassword({
+                    authentication,
+                    keyPassword,
+                    clearKeyPassword: payload.setup.loginPassword,
+                    User: user,
+                    api,
+                });
+            }
             await preAuthKTCommit(user.ID, api);
+
+            dispatch(userInvitationsThunk({ cache: CacheType.None })).catch(noop);
+
+            await Promise.all([
+                dispatch(userThunk({ cache: CacheType.None })),
+                dispatch(addressesThunk({ cache: CacheType.None })),
+            ]);
+        } finally {
+            extra.eventManager.start();
         }
-
-        if (payload.setup.mode === 'create') {
-            const { preAuthKTCommit, preAuthKTVerify } = createPreAuthKTVerifier(dispatch(getKTActivation()));
-
-            dispatch(removePersistedStateEvent()); // Avoid resuming a critically out-of-date user
-
-            await handleCreateAddressAndKey({
-                username: payload.username,
-                domain: payload.domain,
-                api,
-                passphrase: payload.setup.keyPassword,
-                preAuthKTVerify,
-                user,
-                addresses,
-            });
-
-            await preAuthKTCommit(user.ID, api);
-        }
-
-        dispatch(userInvitationsThunk({ cache: CacheType.None })).catch(noop);
-
-        await Promise.all([
-            dispatch(userThunk({ cache: CacheType.None })),
-            dispatch(addressesThunk({ cache: CacheType.None })),
-        ]);
     };
 };
 

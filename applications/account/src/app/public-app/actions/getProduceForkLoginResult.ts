@@ -130,7 +130,7 @@ const getForkLoginResult = async ({
             // Where they're told to ask their administrator
             getRequiresProtonAddressFromAdmin(app, session.data.User)
         ) {
-            return getSetupAddressLoginResult({ session, app });
+            return getSetupAddressLoginResult({ session, app, paths });
         }
 
         try {

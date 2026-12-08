@@ -16,6 +16,8 @@ export const ACCOUNT_PATHS = {
     AUTH_DESKTOP_CONSENT: '/auth-desktop/confirm',
     AUTH_EXTENSION: '/auth-ext',
     SESSION_LIMIT: '/session-limit',
+    /** The address setup of a sign-in; `SETUP_ADDRESS_PATH` only redirects old links to the app's settings. */
+    SETUP_ADDRESS: '/setup-proton-address',
     RESET_PASSWORD: '/reset-password',
     FORGOT_USERNAME: '/forgot-username',
     SIGNIN_HELP: '/signin-help',

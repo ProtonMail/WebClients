@@ -2,18 +2,15 @@ import type { ReactNode } from 'react';
 
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS, SETUP_ADDRESS_PATH } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { getAppStaticUrl } from '@proton/shared/lib/helpers/url';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
 
 import type { AppLinkProps } from '../../components/link/AppLink';
 import AppLink from '../../components/link/AppLink';
 import SettingsLink from '../../components/link/SettingsLink';
 
 interface ProductLinkProps {
-    ownerApp: APP_NAMES;
-    app?: APP_NAMES;
     appToLinkTo: APP_NAMES;
     user?: UserModel;
     current?: boolean;
@@ -25,8 +22,6 @@ interface ProductLinkProps {
 }
 
 const ProductLink = ({
-    ownerApp,
-    app,
     appToLinkTo,
     user,
     current,
@@ -37,30 +32,6 @@ const ProductLink = ({
     onAppClick,
 }: ProductLinkProps) => {
     const appToLinkToName = getAppName(appToLinkTo);
-
-    if (user && app && getRequiresAddressSetup(appToLinkTo, user)) {
-        const params = new URLSearchParams();
-        params.set('to', appToLinkTo);
-        params.set('from', app);
-        if (ownerApp === APPS.PROTONACCOUNT) {
-            params.set('from-type', 'settings');
-        }
-        return (
-            <AppLink
-                key={appToLinkTo}
-                to={`${SETUP_ADDRESS_PATH}?${params.toString()}`}
-                toApp={APPS.PROTONACCOUNT}
-                title={appToLinkToName}
-                className={className}
-                aria-current={current}
-                reloadDocument={reloadDocument}
-                target={target}
-                onClick={onAppClick}
-            >
-                {children}
-            </AppLink>
-        );
-    }
 
     // If a user is passed here, it means the user is signed in (e.g. not viewing a public link)
     // and as such we should not show the static product links

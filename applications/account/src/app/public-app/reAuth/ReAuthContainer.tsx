@@ -8,9 +8,6 @@ import { c } from 'ttag';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import DropdownMenu from '@proton/components/components/dropdown/DropdownMenu';
-import DropdownMenuButton from '@proton/components/components/dropdown/DropdownMenuButton';
-import SimpleDropdown from '@proton/components/components/dropdown/SimpleDropdown';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import PasswordInputTwo from '@proton/components/components/v2/input/PasswordInput';
@@ -19,7 +16,6 @@ import SSOAuthModal from '@proton/components/containers/password/SSOAuthModal';
 import { getAuthPasswordCopy } from '@proton/components/containers/password/getAuthPasswordCopy';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { IcKey } from '@proton/icons/icons/IcKey';
-import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcUserCircle } from '@proton/icons/icons/IcUserCircle';
 import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { queryUnlock } from '@proton/shared/lib/api/user';
@@ -28,7 +24,7 @@ import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getInitials } from '@proton/shared/lib/helpers/string';
 
 import type { OnLoginCallback } from '../authSession';
-import PublicUserItem from '../components/PublicUserItem';
+import SwitchAccountDropdown from '../components/SwitchAccountDropdown';
 import SSOBackupPasswordForm from '../components/password-forms/SSOBackupPasswordForm';
 import UnlockForm from '../components/password-forms/UnlockForm';
 import Content from '../layout/Content';
@@ -255,24 +251,7 @@ const ReAuthContainer = ({ state }: { state: ReAuthState }) => {
             )}
             <Layout
                 toApp={toApp}
-                topRight={
-                    <SimpleDropdown
-                        as={PublicUserItem}
-                        originalPlacement="bottom-end"
-                        title={c('Action').t`Switch or add account`}
-                        User={User}
-                    >
-                        <DropdownMenu>
-                            <DropdownMenuButton
-                                className="flex flex-nowrap items-center gap-2 text-left"
-                                onClick={onSwitch}
-                            >
-                                <IcPlus />
-                                {c('Action').t`Switch or add account`}
-                            </DropdownMenuButton>
-                        </DropdownMenu>
-                    </SimpleDropdown>
-                }
+                topRight={<SwitchAccountDropdown User={User} onSwitch={onSwitch} />}
                 hasDecoration={false}
             >
                 <Main>

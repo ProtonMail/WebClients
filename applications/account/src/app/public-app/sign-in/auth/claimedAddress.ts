@@ -14,8 +14,7 @@ import { type User, UserType } from '@proton/shared/lib/interfaces/User';
 import {
     type ClaimableAddress,
     getClaimableAddress,
-    handleCreateAddressAndKey,
-    handleSetupAddressAndKey,
+    handleAddressGeneration,
 } from '@proton/shared/lib/keys/setupAddress';
 import noop from '@proton/utils/noop';
 
@@ -156,37 +155,29 @@ export const createClaimedAddressAndFinalize = async (
 
     const addresses: Address[] = await getAllAddresses(api);
 
+    const keyPassword = await handleAddressGeneration({
+        username,
+        domain,
+        setup: unlocked ? { mode: 'create', keyPassword: unlocked.keyPassword } : { mode: 'setup', loginPassword },
+        preAuthKTVerify: preAuthKTVerifier.preAuthKTVerify,
+        api,
+        productParam,
+        user,
+        addresses,
+    });
+
     if (unlocked) {
-        await handleCreateAddressAndKey({
-            username,
-            domain,
-            api,
-            passphrase: unlocked.keyPassword,
-            preAuthKTVerify: preAuthKTVerifier.preAuthKTVerify,
-            user,
-            addresses,
-        });
         // Setting up the address also sets the username, so the session is created from freshly fetched data
         return upgradeKeysAndFinalize(context, {
             user: await getUser(api),
             addresses: undefined,
             loginPassword,
             clearKeyPassword: unlocked.clearKeyPassword,
-            keyPassword: unlocked.keyPassword,
+            keyPassword,
             isOnePasswordMode: unlocked.isOnePasswordMode,
         });
     }
 
-    const keyPassword = await handleSetupAddressAndKey({
-        username,
-        domain,
-        api,
-        password: loginPassword,
-        preAuthKTVerify: preAuthKTVerifier.preAuthKTVerify,
-        productParam,
-        user,
-        addresses,
-    });
     // The keys just changed, so the session is created from freshly fetched data
     return finalizeSignIn(context, {
         user: undefined,

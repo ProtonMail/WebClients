@@ -48,6 +48,7 @@ export type LoginLocationState =
     | LoginLocationStateData<'sessions-switcher', null>
     | LoginLocationStateData<'oauth-partners', OAuthPartnersInitiateState | OAuthPartnersCallbackState>
     | LoginLocationStateData<'reauth', ReAuthState>
+    | LoginLocationStateData<'setup-address', { session: AuthSession; app: APP_NAMES }>
     | LoginLocationStateData<'app-switcher', AppSwitcherState>
     | LoginLocationStateData<'auth-ext', AuthExtensionState>
     | LoginLocationStateData<'auth-desktop', AuthDesktopState>

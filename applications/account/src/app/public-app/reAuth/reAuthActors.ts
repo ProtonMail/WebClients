@@ -76,7 +76,8 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
             );
 
             if (!needsKeys) {
-                await loginReAuthenticated(state.session);
+                // Kept in memory for an account without keys, whose address setup protects its new keys with it
+                await loginReAuthenticated({ ...state.session, loginPassword: password });
                 return { unlockWithSalts: undefined };
             }
 
