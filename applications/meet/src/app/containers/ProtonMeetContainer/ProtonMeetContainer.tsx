@@ -230,29 +230,35 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         lastEpochRef.current = null;
     }, [isMeetSeamlessKeyRotationEnabled, keyRotationScheduler, keyProvider, lastEpochRef, mlsSetupDone]);
 
-    const { isReconnectingRef, websocketUrlRef, performFullReconnection, cancelReconnection, connectWithMls } =
-        useMeetingConnection({
-            meetingLinkRef,
-            meetingLinkNameRef,
-            meetingPassword,
-            displayName,
-            decryptionKeyRef,
-            mlsSetupDone,
-            accessTokenRef,
-            keyProvider,
-            keyRotationScheduler,
-            handleMlsSetup,
-            reportMLSRelatedError,
-            connectWithStunFallbackToTurnRelay,
-            cleanupMlsState,
-            allowHealthCheck,
-            disallowHealthCheck,
-            initializeDevices,
-            getParticipants,
-            getQueryParticipantsCount,
-            reportMeetError,
-            triggerFullReconnectionRef,
-        });
+    const {
+        isReconnecting: isRejoinRunning,
+        websocketUrlRef,
+        performFullReconnection,
+        cancelReconnection,
+        connectWithMls,
+        connectionPath,
+    } = useMeetingConnection({
+        meetingLinkRef,
+        meetingLinkNameRef,
+        meetingPassword,
+        displayName,
+        decryptionKeyRef,
+        mlsSetupDone,
+        accessTokenRef,
+        keyProvider,
+        keyRotationScheduler,
+        handleMlsSetup,
+        reportMLSRelatedError,
+        connectWithStunFallbackToTurnRelay,
+        cleanupMlsState,
+        allowHealthCheck,
+        disallowHealthCheck,
+        initializeDevices,
+        getParticipants,
+        getQueryParticipantsCount,
+        reportMeetError,
+        triggerFullReconnectionRef,
+    });
 
     const { cleanupMeeting } = useMeetingCleanup({
         instantMeetingRef,
@@ -276,7 +282,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         joinedRoomLoggedRef,
         instantMeetingRef,
         mlsSetupDone,
-        isReconnectingRef,
+        isReconnecting: isRejoinRunning,
         isExpiringRef,
         meetingLinkRef,
         meetingLinkNameRef,
@@ -304,6 +310,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         cleanupMlsState,
         disallowHealthCheck,
         joinTelemetryDimensions,
+        connectionPath,
     });
 
     useEffect(() => {

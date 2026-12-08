@@ -11,6 +11,7 @@ import {
     selectMeetingInfoModel,
 } from '@proton/meet/store/slices/meetingInfoModel';
 import { setJoinError } from '@proton/meet/store/slices/uiStateSlice';
+import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
 import { CacheType } from '@proton/redux-utilities/interface';
@@ -94,7 +95,7 @@ const mockConnectWithMls = vi.fn();
 const mockGetAccessDetails = vi.fn();
 const dispatch = vi.fn();
 
-const createParams = (): any => ({
+const createParams = (connectionPath: ConnectionPath): any => ({
     urlMeetingLinkName: 'meeting-abc',
     urlMeetingPassword: 'pw',
     isInstantJoin: false,
@@ -113,16 +114,17 @@ const createParams = (): any => ({
     cleanupMlsState: vi.fn(),
     disallowHealthCheck: vi.fn(),
     joinTelemetryDimensions: { joinSource: 'link', meetingType: 'scheduled' },
+    connectionPath,
 });
 
-const renderJoinFlow = (prejoinMeetingLinkName?: string) => {
+const renderJoinFlow = (prejoinMeetingLinkName?: string, connectionPath: ConnectionPath = 'legacy') => {
     useMeetSelectorMock.mockImplementation((selector) => {
         if (selector === selectMeetingInfoModel) {
             return { value: prejoinMeetingLinkName ? { meetingLinkName: prejoinMeetingLinkName } : undefined };
         }
         return {};
     });
-    const params = createParams();
+    const params = createParams(connectionPath);
     return { ...renderHook(() => useJoinFlow(params)), params };
 };
 
@@ -1016,6 +1018,20 @@ describe('useJoinFlow join_finished telemetry', () => {
             expectOneJoinFinished({ isAfterAdmission: false, outcome: 'success', errorKind: 'n/a' });
         });
 
+        it('sends the connection path the call was mounted with', async () => {
+            const { result } = renderJoinFlow(undefined, 'class');
+
+            await act(async () => {
+                await result.current.joinMeeting('Alice');
+            });
+
+            expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+                TelemetryMeetConnectionEvents.join_finished,
+                expect.objectContaining({ connectionPath: 'class' }),
+                { durationMs: expect.any(Number) }
+            );
+        });
+
         it('sends failed with the kind of the error when reading the meeting fails', async () => {
             mockMeetingInfo.mockRejectedValue(apiError(422, 2026));
             const { result } = renderJoinFlow();
@@ -1216,6 +1232,21 @@ describe('useJoinFlow meeting_left', () => {
         expect(getMeetingLeftReasons()).toEqual(['user']);
     });
 
+    it('starts the call with the connection path the call was mounted with', async () => {
+        const { result } = renderJoinFlow(undefined, 'class');
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+        sendMeetingLeft('user');
+
+        expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
+            TelemetryMeetConnectionEvents.meeting_left,
+            expect.objectContaining({ connectionPath: 'class' }),
+            expect.any(Object)
+        );
+    });
+
     it('does not start a call when the join fails', async () => {
         mockConnectWithMls.mockRejectedValue(apiError(422, 2502));
         const { result } = renderJoinFlow();
@@ -1272,7 +1303,7 @@ describe('useJoinFlow meeting_left', () => {
     });
 
     it('is sent as meeting_ended when a join from the readmission prejoin finds the meeting gone', async () => {
-        trackCallJoined();
+        trackCallJoined('legacy');
         mockMeetingInfo.mockRejectedValue(apiError(422, 2501, 'Meeting does not exist'));
         const joinPage = renderJoinFlow();
 

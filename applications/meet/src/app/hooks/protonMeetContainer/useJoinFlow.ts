@@ -20,7 +20,7 @@ import { setIsGuestAdmin } from '@proton/meet/store/slices/participants/particip
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
 import { type JoinError, setJoinError, setMeetingReadyPopupOpen } from '@proton/meet/store/slices/uiStateSlice';
 import { selectIsGuest, selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
-import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
+import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { deriveEncryptionKeyFromSessionKey, encryptDisplayNameWithKey } from '@proton/meet/utils/cryptoUtils';
 import { getMeetingLink } from '@proton/meet/utils/getMeetingLink';
@@ -78,6 +78,7 @@ interface UseJoinFlowParams {
     cleanupMlsState: () => void;
     disallowHealthCheck: () => void;
     joinTelemetryDimensions: JoinTelemetryDimensions;
+    connectionPath: ConnectionPath;
 }
 
 export interface UseJoinFlowResult {
@@ -213,6 +214,7 @@ export const useJoinFlow = ({
     cleanupMlsState,
     disallowHealthCheck,
     joinTelemetryDimensions,
+    connectionPath,
 }: UseJoinFlowParams): UseJoinFlowResult => {
     const dispatch = useMeetDispatch();
     const { getAccessDetails, initHandshake } = useMeetingAuthentication();
@@ -408,7 +410,7 @@ export const useJoinFlow = ({
                 }
             }
 
-            trackCallJoined();
+            trackCallJoined(connectionPath);
 
             // In case of mobile devices we need to set these states early, as the camera preview being active while initializing the devices for LiveKit causes issues.
             if (isMobile()) {
@@ -492,7 +494,7 @@ export const useJoinFlow = ({
                 isAfterAdmission,
                 outcome: result.outcome,
                 errorKind: result.outcome === 'failed' ? result.errorKind : 'n/a',
-                connectionPath: CONNECTION_PATH,
+                connectionPath,
             },
             { durationMs: Date.now() - startMs }
         );

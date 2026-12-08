@@ -3,9 +3,7 @@ import { MeetingType } from '@proton/shared/lib/interfaces/Meet';
 import type { BackgroundEffect } from '../store/slices/backgroundSlice';
 import { getCustomBackgroundRecordId } from '../utils/customBackgrounds';
 import { isVirtualBackgroundId } from '../utils/virtualBackgrounds';
-import type { BackgroundEffectType, ConnectionPath, MeetingTypeDimension, ToggleState } from './events';
-
-export const CONNECTION_PATH: ConnectionPath = 'legacy';
+import type { BackgroundEffectType, MeetingTypeDimension, ToggleState } from './events';
 
 export const toToggleState = (enabled: boolean): ToggleState => (enabled ? 'on' : 'off');
 

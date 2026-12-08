@@ -1,11 +1,11 @@
-import { CONNECTION_PATH } from '@proton/meet/telemetry/dimensions';
-import type { LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
+import type { ConnectionPath, LeaveReason, MeetingConnectionState } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 interface TrackedCall {
     joinedAtMs: number;
     rejoins: number;
     connectionState: MeetingConnectionState;
+    connectionPath: ConnectionPath;
     handlePageHide: () => void;
 }
 
@@ -16,13 +16,13 @@ export const sendMeetingLeft = (leaveReason: LeaveReason) => {
         return;
     }
 
-    const { joinedAtMs, rejoins, connectionState, handlePageHide } = trackedCall;
+    const { joinedAtMs, rejoins, connectionState, connectionPath, handlePageHide } = trackedCall;
     trackedCall = undefined;
     window.removeEventListener('pagehide', handlePageHide);
 
     sendMeetConnectionEvent(
         TelemetryMeetConnectionEvents.meeting_left,
-        { leaveReason, hadRejoin: rejoins > 0, connectionState, connectionPath: CONNECTION_PATH },
+        { leaveReason, hadRejoin: rejoins > 0, connectionState, connectionPath },
         { rejoins, durationMs: Date.now() - joinedAtMs }
     );
 };
@@ -33,14 +33,14 @@ export const trackConnectionState = (connectionState: MeetingConnectionState) =>
     }
 };
 
-export const trackCallJoined = () => {
+export const trackCallJoined = (connectionPath: ConnectionPath) => {
     if (trackedCall) {
         trackedCall.connectionState = 'connected';
         return;
     }
 
     const handlePageHide = () => sendMeetingLeft('page_exit');
-    trackedCall = { joinedAtMs: Date.now(), rejoins: 0, connectionState: 'connected', handlePageHide };
+    trackedCall = { joinedAtMs: Date.now(), rejoins: 0, connectionState: 'connected', connectionPath, handlePageHide };
     window.addEventListener('pagehide', handlePageHide);
 };
 

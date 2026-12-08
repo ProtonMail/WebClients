@@ -26,11 +26,11 @@ import type { DeviceManagementState } from '@proton/meet/store/slices/deviceMana
 import { setPreviousMeeting, setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
 import { resetParticipantMaps } from '@proton/meet/store/slices/participants/participantsSlice';
 import { hydrateMeetingPolicies } from '@proton/meet/store/slices/settings';
+import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
@@ -50,7 +50,9 @@ vi.mock('@proton/meet/store/hooks', () => ({
     useMeetSelector: vi.fn(),
     useMeetStore: vi.fn(),
 }));
-vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
+const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
+vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (flag: string) => flags.enabled.has(flag) }));
+vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => (flag: string) => flags.enabled.has(flag) }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     sendMeetConnectionEvent: vi.fn(),
@@ -62,12 +64,13 @@ const useRoomContextMock = useRoomContext as unknown as Mock;
 const useMeetDispatchMock = useMeetDispatch as unknown as Mock;
 const useMeetSelectorMock = useMeetSelector as unknown as Mock;
 const useMeetStoreMock = useMeetStore as unknown as Mock;
-const useFlagMock = useFlag as unknown as Mock;
 const useMeetCoreClientMock = useMeetCoreClient as unknown as Mock;
 const useMeetingAuthenticationMock = useMeetingAuthentication as unknown as Mock;
 const useHistoryMock = useHistory as unknown as Mock;
 
 const mockGetAccessDetails = vi.fn();
+
+const enableFlags = (...names: string[]) => names.forEach((name) => flags.enabled.add(name));
 
 const noFailure = { failureReason: 'n/a', errorKind: 'n/a' };
 
@@ -75,7 +78,7 @@ const reduceDeviceManagement = deviceManagementReducer.deviceManagement;
 const waitingRoomState = (waitingRoom: boolean, canManageWaitingRoom: boolean) => ({
     meetSettings: { waitingRoomSetting: waitingRoom },
     meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: canManageWaitingRoom } } },
-    currentMeeting: { navigationSeed: null },
+    currentMeeting: { navigationSeed: null, meetingPassword: 'pw' },
 });
 let storeState: { deviceManagement: DeviceManagementState } & ReturnType<typeof waitingRoomState>;
 const applyToStore = (...actions: UnknownAction[]) => {
@@ -156,7 +159,10 @@ const baseConnectParams = {
     notifyMlsErrors: 'actionable' as const,
 };
 
-describe('useMeetingConnection', () => {
+describe.each<{ flag: string; enabledFlags: string[]; connectionPath: ConnectionPath }>([
+    { flag: 'off', enabledFlags: [], connectionPath: 'legacy' },
+    { flag: 'on', enabledFlags: ['MeetConnectionOwner'], connectionPath: 'class' },
+])('useMeetingConnection with MeetConnectionOwner $flag', ({ enabledFlags, connectionPath }) => {
     beforeEach(() => {
         vi.clearAllMocks();
         useRoomContextMock.mockReturnValue(mockRoom);
@@ -165,7 +171,7 @@ describe('useMeetingConnection', () => {
         useMeetCoreClientMock.mockReturnValue(mockMeetCoreClient);
         mockGetAccessDetails.mockResolvedValue({ websocketUrl: 'wss://x', accessToken: 'tok' });
         useMeetingAuthenticationMock.mockReturnValue({ getAccessDetails: mockGetAccessDetails });
-        useFlagMock.mockReturnValue(false);
+        flags.enabled = new Set(enabledFlags);
         mockRoom.state = ConnectionState.Disconnected;
         storeState = {
             deviceManagement: reduceDeviceManagement(undefined, { type: 'init' }),
@@ -174,7 +180,7 @@ describe('useMeetingConnection', () => {
         useMeetSelectorMock.mockImplementation((selector: (state: typeof storeState) => unknown) =>
             selector(storeState)
         );
-        useMeetStoreMock.mockReturnValue({ getState: () => storeState });
+        useMeetStoreMock.mockReturnValue({ getState: () => storeState, dispatch: mockDispatch });
         mockRoom.setE2EEEnabled.mockResolvedValue(undefined);
         mockRoom.prepareConnection.mockResolvedValue(undefined);
         mockRoom.disconnect.mockResolvedValue(undefined);
@@ -284,7 +290,7 @@ describe('useMeetingConnection', () => {
         });
 
         it('prepares the LiveKit connection while MLS setup is still running when the flag is on', async () => {
-            useFlagMock.mockImplementation((name: string) => name === 'MeetPrepareLiveKitConnection');
+            enableFlags('MeetPrepareLiveKitConnection');
             const mlsSetup = createDeferred<{ key: string; epoch: bigint }>();
             const params = createParams({ handleMlsSetup: vi.fn(() => mlsSetup.promise) });
             const { result } = renderHook(() => useMeetingConnection(params));
@@ -333,7 +339,7 @@ describe('useMeetingConnection', () => {
         });
 
         it('uses the seamless key rotation scheduler when the flag is on', async () => {
-            useFlagMock.mockImplementation((name: string) => name === 'MeetSeamlessKeyRotationEnabled');
+            enableFlags('MeetSeamlessKeyRotationEnabled');
             const params = createParams();
             const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -441,7 +447,9 @@ describe('useMeetingConnection', () => {
         it('no-ops when a reconnection is already in progress', async () => {
             const params = createParams();
             const { result } = renderHook(() => useMeetingConnection(params));
-            result.current.isReconnectingRef.current = true;
+            mockRoom.disconnect.mockReturnValueOnce(new Promise(() => {}));
+            void result.current.performFullReconnection(RejoinReasonInfo.Other);
+            mockDispatch.mockClear();
 
             let status;
             await act(async () => {
@@ -470,7 +478,7 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).toHaveBeenCalledWith(roomJoined());
             expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
             expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
-            expect(result.current.isReconnectingRef.current).toBe(false);
+            expect(result.current.isReconnecting()).toBe(false);
         });
 
         it('sends rejoin_finished once with the reason, attempts and duration of an automatic rejoin', async () => {
@@ -489,7 +497,7 @@ describe('useMeetingConnection', () => {
                     isManual: false,
                     outcome: 'success',
                     ...noFailure,
-                    connectionPath: 'legacy',
+                    connectionPath,
                 },
                 { attempts: 1, durationMs: expect.any(Number) }
             );
@@ -505,7 +513,7 @@ describe('useMeetingConnection', () => {
 
             expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
                 TelemetryMeetConnectionEvents.rejoin_finished,
-                { rejoinReason: 'Other', isManual: true, outcome: 'success', ...noFailure, connectionPath: 'legacy' },
+                { rejoinReason: 'Other', isManual: true, outcome: 'success', ...noFailure, connectionPath },
                 { attempts: 1, durationMs: expect.any(Number) }
             );
         });
@@ -567,12 +575,12 @@ describe('useMeetingConnection', () => {
                     );
                     expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
                     expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
-                    expect(result.current.isReconnectingRef.current).toBe(false);
+                    expect(result.current.isReconnecting()).toBe(false);
                 }
             );
 
             it('reports the rejoin as a success when it sends the participant back to the prejoin', async () => {
-                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
+                enableFlags('MeetClientMetricsLog');
                 answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
@@ -608,7 +616,7 @@ describe('useMeetingConnection', () => {
                         isManual: false,
                         outcome: 'readmission',
                         ...noFailure,
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: 1, durationMs: expect.any(Number) }
                 );
@@ -616,7 +624,7 @@ describe('useMeetingConnection', () => {
 
             it('ends the call as awaiting readmission when the participant leaves the prejoin it sent them back to', async () => {
                 answerMeetingInfo({ WaitingRoom: 1, ManageWaitingRoom: 0 });
-                trackCallJoined();
+                trackCallJoined(connectionPath);
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -631,7 +639,7 @@ describe('useMeetingConnection', () => {
                         leaveReason: 'user',
                         hadRejoin: true,
                         connectionState: 'awaiting_readmission',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { rejoins: 1, durationMs: expect.any(Number) }
                 );
@@ -839,7 +847,7 @@ describe('useMeetingConnection', () => {
             expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
             expect(params.accessTokenRef.current).toBeNull();
             expect(result.current.websocketUrlRef.current).toBeNull();
-            expect(result.current.isReconnectingRef.current).toBe(false);
+            expect(result.current.isReconnecting()).toBe(false);
         });
 
         it('stops the health check when the run fails after the MLS setup allowed it', async () => {
@@ -882,7 +890,7 @@ describe('useMeetingConnection', () => {
                 );
                 expect(params.handleMlsSetup).toHaveBeenCalled();
                 expect(mockDispatch).toHaveBeenCalledWith(roomJoined());
-                expect(result.current.isReconnectingRef.current).toBe(false);
+                expect(result.current.isReconnecting()).toBe(false);
             });
 
             it.each([
@@ -965,7 +973,7 @@ describe('useMeetingConnection', () => {
                 await expect(run).resolves.toBe('joined');
                 expect(params.handleMlsSetup).toHaveBeenCalledTimes(2);
                 expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
-                expect(result.current.isReconnectingRef.current).toBe(false);
+                expect(result.current.isReconnecting()).toBe(false);
             });
 
             it('gives up a join from the join page at the deadline, restarting meet-core, instead of waiting on it', async () => {
@@ -1052,7 +1060,7 @@ describe('useMeetingConnection', () => {
                 isOnline = true;
                 vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => isOnline);
                 vi.spyOn(Math, 'random').mockReturnValue(1);
-                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
+                enableFlags('MeetClientMetricsLog');
             });
             afterEach(() => {
                 vi.restoreAllMocks();
@@ -1071,7 +1079,7 @@ describe('useMeetingConnection', () => {
                 expect(mockGetAccessDetails).toHaveBeenCalledTimes(1);
                 expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
                 expect(mockDispatch).not.toHaveBeenCalledWith(setIsReconnecting(false));
-                expect(result.current.isReconnectingRef.current).toBe(true);
+                expect(result.current.isReconnecting()).toBe(true);
 
                 isOnline = true;
                 act(() => {
@@ -1159,7 +1167,7 @@ describe('useMeetingConnection', () => {
                         outcome: 'failed',
                         failureReason: 'retries_exhausted',
                         errorKind: 'callServiceUnreachable',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts, durationMs: allRetryDelaysMs }
                 );
@@ -1186,7 +1194,7 @@ describe('useMeetingConnection', () => {
                         outcome: 'failed',
                         failureReason: 'not_retryable',
                         errorKind: 'deviceClock',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: 1, durationMs: 0 }
                 );
@@ -1194,7 +1202,7 @@ describe('useMeetingConnection', () => {
 
             it('ends the call with the connection lost when the person leaves after the rejoin gave up', async () => {
                 mockGetAccessDetails.mockRejectedValue(networkError);
-                trackCallJoined();
+                trackCallJoined(connectionPath);
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -1209,7 +1217,7 @@ describe('useMeetingConnection', () => {
                         leaveReason: 'user',
                         hadRejoin: true,
                         connectionState: 'connection_lost',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { rejoins: 1, durationMs: allRetryDelaysMs }
                 );
@@ -1376,7 +1384,7 @@ describe('useMeetingConnection', () => {
                         isManual: false,
                         outcome: 'cancelled',
                         ...noFailure,
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: 1, durationMs: 1 }
                 );
@@ -1407,7 +1415,7 @@ describe('useMeetingConnection', () => {
                         outcome: 'failed',
                         failureReason: 'offline',
                         errorKind: 'offline',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: OFFLINE_GIVE_UP_MS / OFFLINE_RECHECK_MS, durationMs: OFFLINE_GIVE_UP_MS }
                 );
@@ -1430,7 +1438,7 @@ describe('useMeetingConnection', () => {
                         isManual: false,
                         outcome: 'success',
                         ...noFailure,
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: 1, durationMs: expect.any(Number) }
                 );
@@ -1458,7 +1466,7 @@ describe('useMeetingConnection', () => {
                         isManual: false,
                         outcome: 'meeting_ended',
                         ...noFailure,
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: OFFLINE_GIVE_UP_MS / OFFLINE_RECHECK_MS, durationMs: OFFLINE_GIVE_UP_MS }
                 );
@@ -1477,7 +1485,7 @@ describe('useMeetingConnection', () => {
 
             beforeEach(() => {
                 vi.useFakeTimers();
-                useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
+                enableFlags('MeetClientMetricsLog');
             });
             afterEach(() => vi.useRealTimers());
 
@@ -1492,7 +1500,7 @@ describe('useMeetingConnection', () => {
                 expect(params.handleMlsSetup).toHaveBeenCalledTimes(3);
                 expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalledTimes(3);
                 expect(mockDispatch).toHaveBeenLastCalledWith(setReconnectionFailed(true));
-                expect(result.current.isReconnectingRef.current).toBe(false);
+                expect(result.current.isReconnecting()).toBe(false);
                 expect(params.accessTokenRef.current).toBeNull();
                 expect(result.current.websocketUrlRef.current).toBeNull();
                 expect(params.reportMeetError).toHaveBeenCalledTimes(1);
@@ -1509,7 +1517,7 @@ describe('useMeetingConnection', () => {
                         outcome: 'failed',
                         failureReason: 'automatic_limit',
                         errorKind: 'n/a',
-                        connectionPath: 'legacy',
+                        connectionPath,
                     },
                     { attempts: 0, durationMs: 0 }
                 );
@@ -1599,9 +1607,12 @@ describe('useMeetingConnection', () => {
             it('a skipped rejoin does not count', async () => {
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
-                result.current.isReconnectingRef.current = true;
+                const pendingDisconnect = createDeferred<void>();
+                mockRoom.disconnect.mockReturnValueOnce(pendingDisconnect.promise);
+                const runInProgress = result.current.performFullReconnection(RejoinReasonInfo.Other, { manual: true });
                 await expect(result.current.performFullReconnection(reason)).resolves.toBe('skipped');
-                result.current.isReconnectingRef.current = false;
+                pendingDisconnect.resolve();
+                await expect(runInProgress).resolves.toBe('joined');
 
                 await rejoinThreeTimesThirtySecondsApart(result);
             });
@@ -1616,12 +1627,12 @@ describe('useMeetingConnection', () => {
             ) =>
                 expect(sendMeetConnectionEvent).toHaveBeenCalledWith(
                     TelemetryMeetConnectionEvents.meeting_left,
-                    { leaveReason, hadRejoin, connectionState, connectionPath: 'legacy' },
+                    { leaveReason, hadRejoin, connectionState, connectionPath },
                     { rejoins, durationMs: expect.any(Number) }
                 );
 
             it('counts each rejoin run of the call, including one still going when the call ends, but not a skipped one', async () => {
-                trackCallJoined();
+                trackCallJoined(connectionPath);
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -1635,7 +1646,7 @@ describe('useMeetingConnection', () => {
             });
 
             it('is sent as connected when the person leaves after a rejoin that joined', async () => {
-                trackCallJoined();
+                trackCallJoined(connectionPath);
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -1661,7 +1672,7 @@ describe('useMeetingConnection', () => {
                     status: 422,
                     data: { Code: 2501, Error: 'Meeting does not exist' },
                 });
-                trackCallJoined();
+                trackCallJoined(connectionPath);
                 const params = createParams();
                 const { result } = renderHook(() => useMeetingConnection(params));
 
@@ -1674,7 +1685,7 @@ describe('useMeetingConnection', () => {
 
     describe('cancelReconnection', () => {
         beforeEach(() => {
-            useFlagMock.mockImplementation((name: string) => name === 'MeetClientMetricsLog');
+            enableFlags('MeetClientMetricsLog');
         });
 
         it.each([
@@ -1812,7 +1823,7 @@ describe('useMeetingConnection', () => {
 
             const run = result.current.performFullReconnection(RejoinReasonInfo.Other);
             await vi.waitFor(() => expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalled());
-            expect(result.current.isReconnectingRef.current).toBe(true);
+            expect(result.current.isReconnecting()).toBe(true);
             result.current.cancelReconnection();
             mockDispatch.mockClear();
             mockRoom.disconnect.mockClear();
@@ -1831,7 +1842,7 @@ describe('useMeetingConnection', () => {
                     isManual: false,
                     outcome: 'cancelled',
                     ...noFailure,
-                    connectionPath: 'legacy',
+                    connectionPath,
                 },
                 { attempts: 1, durationMs: expect.any(Number) }
             );
@@ -1848,7 +1859,7 @@ describe('useMeetingConnection', () => {
             mockDispatch.mockClear();
             result.current.cancelReconnection();
 
-            expect(result.current.isReconnectingRef.current).toBe(false);
+            expect(result.current.isReconnecting()).toBe(false);
             expect(mockDispatch).toHaveBeenCalledTimes(1);
             expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
 
@@ -1892,7 +1903,7 @@ describe('useMeetingConnection', () => {
             await expect(cancelledRun).resolves.toBe('cancelled');
             expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalledTimes(1);
             expect(mockDispatch).not.toHaveBeenCalled();
-            expect(result.current.isReconnectingRef.current).toBe(false);
+            expect(result.current.isReconnecting()).toBe(false);
         });
     });
 });

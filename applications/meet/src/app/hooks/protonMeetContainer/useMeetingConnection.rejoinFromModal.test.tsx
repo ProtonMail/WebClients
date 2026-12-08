@@ -9,7 +9,6 @@ import type { Mock } from 'vitest';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
 import { roomJoined, setReconnectionFailed } from '@proton/meet/store/slices/connectionSlice';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
@@ -23,7 +22,9 @@ vi.mock('@proton/meet/store/hooks', () => ({
     useMeetStore: vi.fn(),
     useMeetSelector: vi.fn(() => false),
 }));
-vi.mock('@proton/unleash/useFlag', () => ({ useFlag: vi.fn() }));
+const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
+vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (flag: string) => flags.enabled.has(flag) }));
+vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => (flag: string) => flags.enabled.has(flag) }));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
@@ -101,7 +102,7 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
             joinedRoomLoggedRef: { current: true },
             instantMeetingRef: { current: false },
             mlsSetupDone,
-            isReconnectingRef: connection.isReconnectingRef,
+            isReconnecting: connection.isReconnecting,
             isExpiringRef: { current: false },
             meetingLinkRef: { current: 'https://meet/link' },
             meetingLinkNameRef,
@@ -118,6 +119,11 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
 
 let room: ReturnType<typeof createRoomThatEmitsOnDisconnect>;
 
+const connectionOwnerFlag = [
+    { flag: 'MeetConnectionOwner off', enabledFlags: [] },
+    { flag: 'MeetConnectionOwner on', enabledFlags: ['MeetConnectionOwner'] },
+];
+
 beforeEach(() => {
     vi.clearAllMocks();
     room = createRoomThatEmitsOnDisconnect();
@@ -131,16 +137,21 @@ beforeEach(() => {
             deviceManagement,
             meetSettings: { waitingRoomSetting: false },
             meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: 0 } } },
+            currentMeeting: { meetingPassword: 'pw' },
         }),
+        dispatch: mockDispatch,
     });
-    (useFlag as unknown as Mock).mockReturnValue(false);
     (useMeetCoreClient as unknown as Mock).mockReturnValue(mockMeetCoreClient);
     (useMeetingAuthentication as unknown as Mock).mockReturnValue({ getAccessDetails: mockGetAccessDetails });
     mockGetAccessDetails.mockResolvedValue({ websocketUrl: 'wss://x', accessToken: 'tok' });
     mockHandleMlsSetup.mockResolvedValue({ key: 'group-key', epoch: 1n });
 });
 
-describe('rejoining from the Connection lost modal', () => {
+describe.each(connectionOwnerFlag)('rejoining from the Connection lost modal, $flag', ({ enabledFlags }) => {
+    beforeEach(() => {
+        flags.enabled = new Set(enabledFlags);
+    });
+
     it('rejoins after a rejoin that failed once the room had connected', async () => {
         const getParticipants = vi
             .fn()
@@ -169,7 +180,11 @@ describe('rejoining from the Connection lost modal', () => {
     });
 });
 
-describe('rejoining after an unexpected LiveKit disconnect', () => {
+describe.each(connectionOwnerFlag)('rejoining after an unexpected LiveKit disconnect, $flag', ({ enabledFlags }) => {
+    beforeEach(() => {
+        flags.enabled = new Set(enabledFlags);
+    });
+
     it.each([
         ['no reason', undefined],
         ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],

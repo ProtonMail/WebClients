@@ -370,6 +370,7 @@ enum MeetFeatureFlag {
     MeetChatThreads = 'MeetChatThreads',
     MeetClientMetricsLog = 'MeetClientMetricsLog',
     MeetCollectLogsKillSwitch = 'MeetCollectLogsKillSwitch',
+    MeetConnectionOwner = 'MeetConnectionOwner',
     MeetCoreWorker = 'MeetCoreWorker',
     MeetCountdownUpsell = 'MeetCountdownUpsell',
     MeetCpuLoadShedding = 'MeetCpuLoadShedding',

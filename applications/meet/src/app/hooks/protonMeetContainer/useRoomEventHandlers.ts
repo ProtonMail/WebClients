@@ -71,7 +71,7 @@ interface UseRoomEventHandlersParams {
     joinedRoomLoggedRef: MutableRefObject<boolean>;
     instantMeetingRef: MutableRefObject<boolean>;
     mlsSetupDone: MutableRefObject<boolean>;
-    isReconnectingRef: MutableRefObject<boolean>;
+    isReconnecting: () => boolean;
     isExpiringRef: MutableRefObject<boolean>;
     meetingLinkRef: MutableRefObject<string | null>;
     meetingLinkNameRef: MutableRefObject<string>;
@@ -92,7 +92,7 @@ export const useRoomEventHandlers = ({
     joinedRoomLoggedRef,
     instantMeetingRef,
     mlsSetupDone,
-    isReconnectingRef,
+    isReconnecting,
     isExpiringRef,
     meetingLinkRef,
     meetingLinkNameRef,
@@ -125,7 +125,7 @@ export const useRoomEventHandlers = ({
         reconnectStallTimeoutRef.current = null;
 
         // The timer is cleared whenever LiveKit leaves the reconnecting states, so LiveKit is still reconnecting here.
-        if (isReconnectingRef.current) {
+        if (isReconnecting()) {
             return;
         }
 
@@ -207,7 +207,7 @@ export const useRoomEventHandlers = ({
 
         joinedRoomLoggedRef.current = false;
         // Skip leaveMeeting when performFullReconnection is active, it will await it properly.
-        if (!isReconnectingRef.current) {
+        if (!isReconnecting()) {
             void meetCoreClient.leaveMeeting();
         }
         void stopPiP();

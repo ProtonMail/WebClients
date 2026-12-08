@@ -69,7 +69,7 @@ const createParams = (overrides: Record<string, any> = {}) => ({
     joinedRoomLoggedRef: { current: true },
     instantMeetingRef: { current: true },
     mlsSetupDone: { current: true },
-    isReconnectingRef: { current: false },
+    isReconnecting: () => false,
     isExpiringRef: { current: false },
     meetingLinkRef: { current: 'https://meet/link' },
     meetingLinkNameRef: { current: 'meeting-abc' },
@@ -243,7 +243,7 @@ describe('useRoomEventHandlers', () => {
         });
 
         it('skips leaveMeeting while a full reconnection is active', () => {
-            const params = createParams({ isReconnectingRef: { current: true } });
+            const params = createParams({ isReconnecting: () => true });
             renderHook(() => useRoomEventHandlers(params));
 
             act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.CLIENT_INITIATED));
@@ -252,7 +252,7 @@ describe('useRoomEventHandlers', () => {
         });
 
         it('keeps the meeting link name on a client-initiated disconnect', () => {
-            const params = createParams({ isReconnectingRef: { current: true } });
+            const params = createParams({ isReconnecting: () => true });
             renderHook(() => useRoomEventHandlers(params));
 
             act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.CLIENT_INITIATED));
@@ -271,7 +271,7 @@ describe('useRoomEventHandlers', () => {
         )('on %s during a rejoin leaves the meeting after cancelling the run', (_name, reason) => {
             const isReconnectingRef = { current: true };
             const params = createParams({
-                isReconnectingRef,
+                isReconnecting: () => isReconnectingRef.current,
                 cancelReconnection: vi.fn(() => {
                     isReconnectingRef.current = false;
                 }),
@@ -388,7 +388,7 @@ describe('useRoomEventHandlers', () => {
         it.each(meetingEndingDisconnects)(
             'sends meeting_left once for a %s disconnect in the call as %s, connected',
             (_name, leaveReason, reason) => {
-                trackCallJoined();
+                trackCallJoined('legacy');
                 renderHook(() => useRoomEventHandlers(createParams()));
 
                 act(() => getHandler(RoomEvent.Disconnected)(reason));
@@ -405,11 +405,11 @@ describe('useRoomEventHandlers', () => {
         it.each(meetingEndingDisconnects)(
             'sends meeting_left for a %s disconnect during a rejoin run as %s, reconnecting',
             (_name, leaveReason, reason) => {
-                trackCallJoined();
+                trackCallJoined('legacy');
                 trackRejoinRun();
                 const isReconnectingRef = { current: true };
                 const params = createParams({
-                    isReconnectingRef,
+                    isReconnecting: () => isReconnectingRef.current,
                     cancelReconnection: vi.fn(() => {
                         isReconnectingRef.current = false;
                     }),
@@ -427,7 +427,7 @@ describe('useRoomEventHandlers', () => {
         );
 
         it('does not send meeting_left for a CLIENT_INITIATED disconnect, as the leave that caused it sends it', () => {
-            trackCallJoined();
+            trackCallJoined('legacy');
             renderHook(() => useRoomEventHandlers(createParams()));
 
             act(() => getHandler(RoomEvent.Disconnected)(DisconnectReason.CLIENT_INITIATED));
@@ -439,7 +439,7 @@ describe('useRoomEventHandlers', () => {
             ['none', undefined],
             ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],
         ])('does not send meeting_left for a %s disconnect, which rejoins', (_name, reason) => {
-            trackCallJoined();
+            trackCallJoined('legacy');
             renderHook(() => useRoomEventHandlers(createParams()));
 
             act(() => getHandler(RoomEvent.Disconnected)(reason));
@@ -490,7 +490,7 @@ describe('useRoomEventHandlers', () => {
 
         it('sends meeting_left once as meeting_ended when the meeting no longer exists', async () => {
             requestMeetingInfoMock.mockRejectedValue(meetingGoneError);
-            trackCallJoined();
+            trackCallJoined('legacy');
             renderHook(() => useRoomEventHandlers(createParams()));
 
             await act(() => getHandler(RoomEvent.Reconnected)());
@@ -727,7 +727,7 @@ describe('useRoomEventHandlers', () => {
             });
 
             it('does not trigger while a full reconnection is already running', () => {
-                const params = createParams({ isReconnectingRef: { current: true } });
+                const params = createParams({ isReconnecting: () => true });
                 renderHook(() => useRoomEventHandlers(params));
 
                 act(() => getHandler(RoomEvent.ConnectionStateChanged)(ConnectionState.Reconnecting));
