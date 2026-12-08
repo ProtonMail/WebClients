@@ -1,0 +1,79 @@
+.lumo-all-chats-header {
+	container: lumo-all-chats-header / inline-size;
+
+	&__title-row {
+		align-items: center;
+	}
+
+	&__title {
+		flex: 1;
+	}
+
+	&__search {
+		// The input grows to fill its wrapper. Give it up to 280px beside the title.
+		flex: 0 1 17.5rem;
+
+		&:only-child {
+			flex: 1;
+		}
+	}
+
+	&__filter-chips {
+		display: flex;
+	}
+
+	&__filter-select {
+		display: none;
+	}
+
+	&__filter-trigger.button {
+		display: inline-flex;
+	}
+
+	// Give Browse and Select mode the same minimum height so switching doesn't move the list.
+	&__toolbar {
+		min-block-size: var(--lumo-space-32);
+	}
+
+	&__done-icon {
+		display: none;
+	}
+
+	@container lumo-all-chats-header (inline-size <= 36rem) {
+		// Leave room for the filters or selection count when the toolbar is narrow.
+		&__action-button.button {
+			padding-inline: var(--lumo-space-6);
+		}
+
+		&__action-label {
+			display: none;
+		}
+
+		&__done-icon {
+			display: block;
+		}
+	}
+
+	@container lumo-all-chats-header (inline-size <= 28rem) {
+		// Give search its own full-width row when the header is narrow.
+		&__title-row {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		// A zero flex basis in the stacked layout would collapse the title.
+		&__title,
+		&__search,
+		&__search:only-child {
+			flex: none;
+		}
+
+		&__filter-chips {
+			display: none;
+		}
+
+		&__filter-select {
+			display: block;
+		}
+	}
+}

@@ -457,42 +457,44 @@ export const MessageChainComponent = ({
 
     return (
         <AnswerNowButtonContainerContext.Provider value={answerNowButtonContainer}>
-            <div
-                ref={messageChainRef}
-                className={`lumo-message-chain flex-1 h-full px-8 overflow-y-auto reset4print${className ? ` ${className}` : ''}`}
-            >
-                {messageChain.map((message, index) => {
-                    const isLastMessage = index === messageChain.length - 1;
+            <div className="relative flex flex-column flex-nowrap flex-1 min-h-0 reset4print">
+                <div
+                    ref={messageChainRef}
+                    className={`lumo-message-chain flex-1 min-h-0 px-8 overflow-y-auto reset4print${className ? ` ${className}` : ''}`}
+                >
+                    {messageChain.map((message, index) => {
+                        const isLastMessage = index === messageChain.length - 1;
 
-                    return (
-                        <div key={message.id}>
-                            <MessageComponent
-                                message={message}
-                                handleRegenerateMessage={handleRegenerateMessage}
-                                handleEditMessage={handleEditMessage}
-                                siblingInfo={getSiblingInfo(message)}
-                                messageChainRef={messageChainRef}
-                                sourcesContainerRef={sourcesContainerRef}
-                                handleOpenSources={handleOpenSources}
-                                handleOpenFiles={handleOpenFiles}
-                                handleOpenFilePreview={handleOpenFilePreview}
-                                messageChain={messageChain}
-                                newMessageRef={index === messageChain.length - 2 ? newMessageRef : undefined}
-                                isLastMessage={isLastMessage}
-                                isGenerating={isGenerating || false}
-                                onRetryPanelToggle={onRetryPanelToggle}
-                            />
-                        </div>
-                    );
-                })}
+                        return (
+                            <div key={message.id}>
+                                <MessageComponent
+                                    message={message}
+                                    handleRegenerateMessage={handleRegenerateMessage}
+                                    handleEditMessage={handleEditMessage}
+                                    siblingInfo={getSiblingInfo(message)}
+                                    messageChainRef={messageChainRef}
+                                    sourcesContainerRef={sourcesContainerRef}
+                                    handleOpenSources={handleOpenSources}
+                                    handleOpenFiles={handleOpenFiles}
+                                    handleOpenFilePreview={handleOpenFilePreview}
+                                    messageChain={messageChain}
+                                    newMessageRef={index === messageChain.length - 2 ? newMessageRef : undefined}
+                                    isLastMessage={isLastMessage}
+                                    isGenerating={isGenerating || false}
+                                    onRetryPanelToggle={onRetryPanelToggle}
+                                />
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <ScrollToBottomButton
+                    onClick={resumeAutoScroll}
+                    show={showScrollIndicator && !showAnswerNow}
+                    composerContainerRef={composerContainerRef}
+                    floatingContent={<div ref={setAnswerNowButtonContainer} />}
+                />
             </div>
-
-            <ScrollToBottomButton
-                onClick={resumeAutoScroll}
-                show={showScrollIndicator && !showAnswerNow}
-                composerContainerRef={composerContainerRef}
-                floatingContent={<div ref={setAnswerNowButtonContainer} />}
-            />
         </AnswerNowButtonContainerContext.Provider>
     );
 };

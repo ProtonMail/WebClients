@@ -21,7 +21,12 @@ export const ComposerPreInputPortalProvider = ({ children }: { children: ReactNo
 export const ComposerPreInputPortalRoot = () => {
     const context = useContext(ComposerPreInputPortalContext);
 
-    return <div className="empty:hidden flex flex-column flex-nowrap w-full mb-2" ref={context?.setRoot} />;
+    return (
+        <div
+            className="composer-pre-input-portal flex flex-column flex-nowrap items-stretch gap-3 w-full empty:hidden"
+            ref={context?.setRoot}
+        />
+    );
 };
 
 /** Render children above the composer once its root is available. */

@@ -20,7 +20,7 @@ export const GalleryImageLimitUpsell = () => {
     const showUpgrade = Boolean(upsellConfig?.onUpgrade || upsellConfig?.path);
 
     return (
-        <div className="gallery-image-limit-upsell flex flex-nowrap items-center justify-space-between gap-3 w-full mb-3 p-4 radius-12">
+        <div className="gallery-image-limit-upsell flex flex-nowrap items-center justify-space-between gap-3 w-full p-4 radius-12">
             <output className="flex-1 min-w-0 m-0 lumo-body-small lumo-color-glyph">
                 {showUpgrade
                     ? c('collider_2025: Info')

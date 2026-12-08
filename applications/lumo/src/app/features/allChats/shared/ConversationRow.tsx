@@ -139,7 +139,7 @@ export const ConversationRow = memo(
                     />
                 ) : null}
 
-                <div className="relative z-1 flex flex-column flex-1 gap-0.5 min-w-0 pointer-events-none">
+                <div className="relative z-1 flex flex-column flex-nowrap flex-1 gap-0.5 min-w-0 pointer-events-none">
                     {isRenaming ? (
                         // The wrapper keeps Input's own flex-1 from collapsing its height in this column.
                         <div className="all-chats-row-interactive">
@@ -155,10 +155,10 @@ export const ConversationRow = memo(
                             />
                         </div>
                     ) : (
-                        <div className="flex flex-nowrap items-center gap-2 min-w-0">
+                        <div className="flex flex-nowrap items-center gap-2 w-full min-w-0">
                             <span
                                 dir="auto"
-                                className="text-ellipsis lumo-color-glyph"
+                                className="min-w-0 text-ellipsis lumo-color-glyph"
                                 data-testid="all-chats-row-title"
                             >
                                 {label}

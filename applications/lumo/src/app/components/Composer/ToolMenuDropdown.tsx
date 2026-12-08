@@ -180,7 +180,7 @@ export const ToolMenuDropdown = ({
                                         'tool-menu-item--disabled pointer-events-none opacity-55'
                                 )}
                             >
-                                <MenuItem {...item} />
+                                <MenuItem {...item} labelClassName="lumo-body-small" />
                             </div>
                         ))}
 

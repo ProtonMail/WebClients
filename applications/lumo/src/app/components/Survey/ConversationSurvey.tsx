@@ -25,7 +25,7 @@ export const ConversationSurvey = ({ isGenerating }: ConversationSurveyProps) =>
 
     return (
         <div
-            className="lumo-chat-item flex flex-column w-full max-w-custom mx-auto mb-4 no-print"
+            className="lumo-chat-item flex flex-column w-full max-w-custom mx-auto no-print"
             style={{ '--max-w-custom': '45rem' }}
         >
             <SurveyPanel onDismiss={handleSurveyDismiss} />

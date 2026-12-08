@@ -7,6 +7,7 @@ import { type DropdownSize, DropdownSizeUnit } from '@proton/components/componen
 export interface MenuItemProps {
     icon?: React.ReactNode;
     getLabel: () => string;
+    labelClassName?: string;
     getDescription?: () => string;
     badge?: React.ReactNode;
     onClick: () => void;
@@ -14,7 +15,16 @@ export interface MenuItemProps {
     rightElement?: React.ReactNode;
 }
 
-export const MenuItem = ({ icon, getLabel, getDescription, badge, onClick, onClose, rightElement }: MenuItemProps) => (
+export const MenuItem = ({
+    icon,
+    getLabel,
+    labelClassName = 'lumo-label-medium',
+    getDescription,
+    badge,
+    onClick,
+    onClose,
+    rightElement,
+}: MenuItemProps) => (
     <DropdownMenuButton
         onClick={() => {
             onClick();
@@ -26,7 +36,7 @@ export const MenuItem = ({ icon, getLabel, getDescription, badge, onClick, onClo
             {icon && <span className="shrink-0 flex">{icon}</span>}
             <div className="flex flex-column flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                    <span className="lumo-label-medium">{getLabel()}</span>
+                    <span className={labelClassName}>{getLabel()}</span>
                     {badge}
                 </div>
                 {getDescription && (

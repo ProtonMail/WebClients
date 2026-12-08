@@ -15,6 +15,7 @@ import { useIsGuest } from '../../providers/IsGuestProvider';
 import type { Attachment } from '../../types';
 import { ComposerMode, type Message } from '../../types';
 import { ComposerComponent } from '../Composer/ComposerComponent';
+import { ComposerPreInputPortal } from '../Composer/ComposerPreInputPortal';
 import { FilesManagementView } from '../Files';
 import { FilePreviewModal } from '../Files/Common/FilePreviewModal';
 import { PublicHeader } from '../Guest/PublicHeader';
@@ -117,12 +118,17 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
                             ))}
 
                         <div className="composer-container relative w-full md:px-8">
-                            <ImageLimitNotice exceedsLimit={imageLimitExceeded} exceedsPageLimit={pageLimitExceeded} />
+                            <ComposerPreInputPortal>
+                                <ImageLimitNotice
+                                    exceedsLimit={imageLimitExceeded}
+                                    exceedsPageLimit={pageLimitExceeded}
+                                />
+                            </ComposerPreInputPortal>
                             <ComposerComponent
                                 composerMode={ComposerMode.NEW_CONVERSATION}
                                 handleSendMessage={handleSendMessage}
                                 isProcessingAttachment={isProcessingAttachment}
-                                className="main-container fixed z-20 md:static md:w-full"
+                                fixedOnSmallScreen
                                 setIsEditorFocused={setIsEditorFocused}
                                 isEditorFocused={isEditorFocused}
                                 setIsEditorEmpty={setIsEditorEmpty}

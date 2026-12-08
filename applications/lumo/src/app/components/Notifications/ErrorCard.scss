@@ -48,6 +48,15 @@ im.$media-expressions: $media-expressions;
 		color: var(--lumo-glyph-brand-text);
 	}
 
+	.error-card-action {
+		--button-hover-background-color: var(--lumo-control-fill-mid);
+		--button-active-background-color: var(--lumo-control-fill-strongest);
+
+		&.error-card-dismiss-button {
+			--button-default-background-color: var(--lumo-panel);
+		}
+	}
+
 	&-dismiss-button {
 		&#{&} {
 			transform: translate(35%, -35%);
@@ -55,6 +64,48 @@ im.$media-expressions: $media-expressions;
 			// to get 24px button
 			--padding-block: #{rem(3)};
 			--padding-inline: #{rem(3)};
+		}
+	}
+}
+
+.lumo-error-card {
+	container: lumo-error-card / inline-size;
+
+	&__layout {
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
+	}
+
+	&__art {
+		inline-size: var(--lumo-space-32);
+		block-size: var(--lumo-space-32);
+	}
+
+	&__retry {
+		grid-area: 2 / 2;
+		justify-self: end;
+	}
+
+	// The card can be narrow even on desktop when a side panel is open.
+	@container lumo-error-card (inline-size >= 20rem) {
+		&__layout {
+			grid-template-rows: auto;
+			grid-auto-flow: column;
+			grid-auto-columns: auto;
+			align-items: center;
+			column-gap: var(--lumo-space-12);
+		}
+
+		&__retry {
+			grid-area: auto;
+			max-inline-size: 7rem;
+		}
+	}
+
+	@container lumo-error-card (inline-size >= 30rem) {
+		&__art {
+			inline-size: 3.5rem;
+			block-size: 3.5rem;
 		}
 	}
 }

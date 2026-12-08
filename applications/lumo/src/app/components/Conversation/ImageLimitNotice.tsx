@@ -31,7 +31,7 @@ export const ImageLimitNotice = ({ exceedsLimit, exceedsPageLimit = false }: Ima
     const message = [exceedsLimit && imagesMessage, exceedsPageLimit && pagesMessage].filter(Boolean).join(' ');
 
     return (
-        <div className="flex flex-row flex-nowrap items-center gap-2 mt-2 mb-2 px-3 py-2 radius-12 lumo-body-small lumo-bg-notice">
+        <div className="flex flex-row flex-nowrap items-center gap-2 px-3 py-2 radius-12 lumo-body-small lumo-bg-notice">
             <LumoIcon name="Info" size={16} className="shrink-0 lumo-color-glyph-brand-text" />
             <span>{message}</span>
         </div>

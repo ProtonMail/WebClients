@@ -44,14 +44,18 @@ export const UploadMenuDropdown = ({
 
     const uploadMenuItems: UploadActionItemProps[] = [
         {
-            icon: <IcBrandProtonDrive size={4} />,
+            icon: <IcBrandProtonDrive size={4} stroke="currentColor" strokeWidth={0.3} strokeLinejoin="round" />,
             getLabel: () => c('collider_2025: UploadAction').t`Add from ${DRIVE_APP_NAME}`,
             onClick: onBrowseDrive,
             onClose: onClose,
             canShow: showBrowseDriveOption,
         },
         {
-            icon: showUploadToDrive ? <IcBrandProtonDriveFilled size={4} /> : <LumoIcon name="Upload" size={16} />,
+            icon: showUploadToDrive ? (
+                <IcBrandProtonDriveFilled size={4} />
+            ) : (
+                <LumoIcon name="Upload" size={16} strokeWidth={1.4} absoluteStrokeWidth />
+            ),
             getLabel: () =>
                 showUploadToDrive
                     ? c('collider_2025: Action').t`Add file to ${DRIVE_APP_NAME}`
@@ -61,7 +65,7 @@ export const UploadMenuDropdown = ({
             canShow: true,
         },
         {
-            icon: <LumoIcon name="Pencil" size={16} />,
+            icon: <LumoIcon name="Pencil" size={16} strokeWidth={1.4} absoluteStrokeWidth />,
             getLabel: () => c('collider_2025: Action').t`Draw a sketch`,
             onClick: onDrawSketch,
             onClose: onClose,

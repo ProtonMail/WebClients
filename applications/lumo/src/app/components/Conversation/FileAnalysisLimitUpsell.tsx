@@ -13,7 +13,6 @@ import {
 import type { ConversationId } from '../../types';
 import { LUMO_USER_TYPE } from '../../types';
 import UpsellCard from '../../upsells/components/UpsellCard';
-import ChatContainerItem from '../ChatContainerItem';
 
 /**
  * `staged`: the file is in the composer and sending is held back. `stopped`: a send was stopped
@@ -78,7 +77,6 @@ export const FileAnalysisLimitCard = ({ shortfall, stage, onDismiss }: CardProps
     return (
         <UpsellCard
             showSadCat={false}
-            inChat={stage !== 'staged'}
             error={{
                 errorTitle: title,
                 errorMessage: `${reason} ${offer}`,
@@ -101,14 +99,12 @@ export const FileAnalysisLimitUpsell = ({ conversationId }: Props) => {
     }
 
     return (
-        <ChatContainerItem className="px-2">
-            <FileAnalysisLimitCard
-                shortfall={notice}
-                stage={notice.stage}
-                onDismiss={() => {
-                    clearFileAnalysisLimitNotice(conversationId);
-                }}
-            />
-        </ChatContainerItem>
+        <FileAnalysisLimitCard
+            shortfall={notice}
+            stage={notice.stage}
+            onDismiss={() => {
+                clearFileAnalysisLimitNotice(conversationId);
+            }}
+        />
     );
 };

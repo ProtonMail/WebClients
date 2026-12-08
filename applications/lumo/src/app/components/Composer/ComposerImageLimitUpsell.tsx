@@ -83,7 +83,7 @@ export const ComposerImageLimitUpsell = ({ composerMode }: Props) => {
 
     if (isGuest || !planSold) {
         return (
-            <output className="flex items-center gap-2 mb-2 px-3 py-2 radius-12 lumo-body-small lumo-bg-notice">
+            <output className="flex items-center gap-2 px-3 py-2 radius-12 lumo-body-small lumo-bg-notice">
                 <LumoIcon name="Info" size={16} className="shrink-0 lumo-color-glyph-brand-text" />
                 <span>{c('collider_2025:Title').t`You've reached your image limit`}</span>
             </output>
