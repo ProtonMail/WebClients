@@ -1093,7 +1093,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -1157,8 +1157,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Total": [
         "Total"
@@ -2141,7 +2141,7 @@
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "Per ${ MEET_APP_NAME }"
+        "Per a ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
@@ -3261,7 +3261,7 @@
         "Perdreu l'accés a les característiques de ${ planTitle } en aquesta data."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
@@ -3280,7 +3280,7 @@
         "El vostre correu electrònic només s’utilitzarà per a aquesta única verificació."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
@@ -3706,10 +3706,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accés a l'API, amb ${ credits } crèdit al mes",
@@ -3840,7 +3840,7 @@
         "Compartició de pantalla xifrada d’extrem a extrem i xat efímer durant la trucada"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Els amfitrions poden gravar reunions localment als seus ordinadors"
+        "Els amfitrions poden enregistrar les reunions localment als seus ordinadors"
       ],
       "Meeting recording": [
         "Enregistrament de la reunió"
@@ -3856,7 +3856,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -5549,10 +5549,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Got it": [
         "Entesos"
@@ -5579,7 +5579,7 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -5975,13 +5975,13 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+        "Creeu una frase de recuperació per a poder recuperar les dades si oblideu la contrasenya."
       ],
       "Generate a recovery phrase to protect your account against data loss.": [
         "Genereu una frase de recuperació per a protegir el compte davant la pèrdua de dades."
@@ -6073,7 +6073,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
@@ -6103,7 +6103,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"

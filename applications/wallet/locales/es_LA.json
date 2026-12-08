@@ -2878,6 +2878,9 @@
       "Balance from your previous subscription": [
         "Balance de la suscripción anterior"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Según su consulta, un asistente de IA podría pedirle más información o proporcionarle una solución antes de transferirle a un asesor humano. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de solicitar un código de verificación nuevo, revise la carpeta de spam y verifique que ${ strong } sea la dirección correcta."
       ],
@@ -3708,6 +3711,14 @@
       "5x Plus usage": [
         "Uso 5 veces superior al plan Plus"
       ],
+      "API access, with ${ credits } credit a month": [
+        "Acceso a la API, con ${ credits } crédito al mes",
+        "Acceso a la API, con ${ credits } créditos al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acceso a la API, con ${ credits } crédito al mes por usuario",
+        "Acceso a la API, con ${ credits } créditos al mes por usuario"
+      ],
       "Everything in Basic, and:": [
         "Todo en Basic y:"
       ],
@@ -4261,6 +4272,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Carpetas, etiquetas y filtros ilimitados"
+      ],
+      "Unlimited items": [
+        "Elementos ilimitados"
       ],
       "Unlimited labels": [
         "Etiquetas ilimitadas"
@@ -5013,6 +5027,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. Error al verificar ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Algo salió mal. Falló la verificación de Google Pay."
       ]
@@ -5531,6 +5548,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "En App Store de Apple: inicie sesión en su cuenta de App Store, luego seleccione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "En Google Play: inicie sesión en su cuenta de Play Store, luego pulse ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -5543,6 +5566,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestione la suscripción en ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestione sus suscripciones en Google Play y en la App Store de Apple"
+      ],
       "Subscriptions": [
         "Suscripciones"
       ],
@@ -5551,6 +5577,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El plan fue comprado usando una aplicación de iOS. Para realizar cambios a el plan o actualizar los datos de pago necesitará ir a la App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Compró sus planes a través de las aplicaciones para Android e iOS. Para modificar sus planes o actualizar los datos de pago, deberá acceder a la tienda que usó para cada plan."
       ]
     },
     "subscription downgrading info": {

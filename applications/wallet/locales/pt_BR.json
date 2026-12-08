@@ -2878,6 +2878,9 @@
       "Balance from your previous subscription": [
         "Saldo da sua assinatura anterior"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Antes de pedir um novo código de verificação, verifique sua pasta de spam e verifique que ${ strong } é o endereço correto."
       ],
@@ -3707,6 +3710,14 @@
       ],
       "5x Plus usage": [
         "5x o uso do plano Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
         "Tudo do plano básico e e:"
@@ -5543,6 +5554,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+      ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
         "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
       ],
@@ -5558,6 +5572,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gerencie sua assinatura em ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle suas assinaturas na Google Play e Apple App Store"
+      ],
       "Subscriptions": [
         "Assinaturas"
       ],
@@ -5566,6 +5583,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
       ]
     },
     "subscription downgrading info": {
