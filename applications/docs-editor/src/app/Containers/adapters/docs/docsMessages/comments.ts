@@ -32,6 +32,9 @@ export function createCommentsMessages(): Pick<DocsMessages, 'comments'> {
       deleteThread: c('Action').t`Delete thread`,
       deleteComment: c('Action').t`Delete comment`,
       signatureUnverified: c('Action').t`Signature could not be verified`,
+      copiedAuthorUnverified: c('Info')
+        .t`Copied from another document. Only the person who copied it vouches for its author and time.`,
+      copiedBy: (name: string) => c('Info').t`Copied by ${name}`,
       editCommentPlaceholder: c('Placeholder').t`Edit comment...`,
       cancel: c('Action').t`Cancel`,
       save: c('Action').t`Save`,
