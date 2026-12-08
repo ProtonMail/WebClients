@@ -44,6 +44,9 @@
       "Apply": [
         "套用"
       ],
+      "Back": [
+        "返回"
+      ],
       "Bold": [
         "粗體"
       ],
@@ -169,6 +172,9 @@
       ],
       "More options": [
         "更多選項"
+      ],
+      "Next": [
+        "下一個"
       ],
       "Numbered List": [
         "編號清單"
@@ -365,6 +371,9 @@
     "Info": {
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast }和${ lastTyper }"
+      ],
+      "${ page } of ${ pages }": [
+        "第 ${ page } 頁，共 ${ pages } 頁"
       ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } 正在輸入中"

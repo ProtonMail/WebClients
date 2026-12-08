@@ -44,6 +44,9 @@
       "Apply": [
         "Aplicare"
       ],
+      "Back": [
+        "Înapoi"
+      ],
       "Bold": [
         "Îngroșat"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Mai multe opțiuni"
       ],
+      "Next": [
+        "Înainte"
+      ],
       "Numbered List": [
         "Listă numerotată"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "morcov"
+      ],
+      "default": [
+        "implicit"
       ],
       "gray": [
         "gri"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } și ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } din ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } scrie...",
         "${ usersTranslation } scriu...",
@@ -429,6 +441,9 @@
       ],
       "Comments": [
         "Comentarii"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Mai blând cu ochii pe timpul nopții. Activați-o din meniul documentului, la secțiunea Temă."
       ],
       "Editing": [
         "Se editează"
@@ -1722,6 +1737,23 @@
         "Afișare registre de lucru recente"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Întunecată"
+      ],
+      "Light": [
+        "Luminoasă"
+      ],
+      "Sync with system": [
+        "Sincronizare cu sistemul"
+      ],
+      "System": [
+        "Sistem"
+      ],
+      "Theme": [
+        "Temă"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Aliniere"
@@ -2828,6 +2860,44 @@
         "Niciun rând"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } din ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Adăugați anteturi, filtre și rânduri colorate alternativ. Faceți clic dreapta pe celule › Convertire în tabel."
+      ],
+      "Back": [
+        "Înapoi"
+      ],
+      "Close": [
+        "Închidere"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Mai blând cu ochii pe timpul nopții. Activați-o din meniul Fișier, la secțiunea Temă."
+      ],
+      "Got it": [
+        "Am înțeles"
+      ],
+      "New in Sheets": [
+        "Nou în Sheets"
+      ],
+      "Next": [
+        "Înainte"
+      ],
+      "Quick stats for your selection": [
+        "Statistici rapide pentru selecție"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Selectați celule pentru a vedea suma, media și numărul acestora în partea de jos a foii de calcul."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets are acum modul întunecat"
+      ],
+      "Turn your data into a table": [
+        "Transformați datele într-un tabel"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Ștergere comentariu"
@@ -2835,13 +2905,16 @@
       "Delete thread": [
         "Ștergere conversație"
       ],
+      "Docs now has dark mode": [
+        "Docs are acum modul întunecat"
+      ],
       "Language not supported": [
         "Limba nu este suportată"
       ],
       "Outline": [
         "Schiță"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Indici, exponenți și întreruperi de pagină"
       ]
     },

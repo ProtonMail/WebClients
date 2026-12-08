@@ -44,6 +44,9 @@
       "Apply": [
         "Anvend"
       ],
+      "Back": [
+        "Tilbake"
+      ],
       "Bold": [
         "Fet"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Flere valg"
       ],
+      "Next": [
+        "Neste"
+      ],
       "Numbered List": [
         "Nummerert liste"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "gulrot"
+      ],
+      "default": [
+        "standard"
       ],
       "gray": [
         "grå"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } og ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } av ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } skriver...",
         "${ usersTranslation } skriver..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Kommentarer"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Lettere for øynene om kvelden. Slå den på i dokumentmenyen, under Tema."
       ],
       "Editing": [
         "Redigerer"
@@ -811,7 +826,7 @@
         "Bunn"
       ],
       "Center": [
-        "Midtstille"
+        "Midtstill"
       ],
       "Clip": [
         "Klipp"
@@ -1719,6 +1734,23 @@
         "Vis nylige regneark"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Mørk"
+      ],
+      "Light": [
+        "Lys"
+      ],
+      "Sync with system": [
+        "Synkroniser med system"
+      ],
+      "System": [
+        "System"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Justering"
@@ -2217,7 +2249,7 @@
         "Fjern"
       ],
       "View": [
-        "Vis"
+        "Visning"
       ]
     },
     "sheets_2025:Spreadsheet gridFooter": {
@@ -2325,7 +2357,7 @@
         "Fest etter valget"
       ],
       "Selection summary": [
-        "Sammendrag av utvalget"
+        "Sammendrag av markeringen"
       ],
       "Sum": [
         "Sum"
@@ -2823,6 +2855,44 @@
         "Ingen rader"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } av ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Legg til overskrifter, filtre og vekslende radfarger. Høyreklikk på celler › Konverter til tabell."
+      ],
+      "Back": [
+        "Tilbake"
+      ],
+      "Close": [
+        "Lukk"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Lettere for øynene om kvelden. Slå den på i filmenyen, under Tema."
+      ],
+      "Got it": [
+        "Skjønner"
+      ],
+      "New in Sheets": [
+        "Nytt i Sheets"
+      ],
+      "Next": [
+        "Neste"
+      ],
+      "Quick stats for your selection": [
+        "Rask statistikk for markeringen din"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Velg celler for å se summen, gjennomsnittet og tellingen deres nederst på arket."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets har nå mørk modus"
+      ],
+      "Turn your data into a table": [
+        "Gjør dataene dine om til en tabell"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Slett kommentar"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Slett tråd"
       ],
+      "Docs now has dark mode": [
+        "Docs har nå mørk modus"
+      ],
       "Language not supported": [
         "Språk ikke støttet"
       ],
       "Outline": [
         "Omriss"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Hevet skrift, senket skrift og sideskift"
       ]
     },

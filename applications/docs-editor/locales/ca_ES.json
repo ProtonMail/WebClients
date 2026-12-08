@@ -44,6 +44,9 @@
       "Apply": [
         "Aplica"
       ],
+      "Back": [
+        "Torna"
+      ],
       "Bold": [
         "Negreta"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Més opcions"
       ],
+      "Next": [
+        "Següent"
+      ],
       "Numbered List": [
         "Llista numerada"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "pastanaga"
+      ],
+      "default": [
+        "per defecte"
       ],
       "gray": [
         "gris"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } i ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } està escrivint...",
         "${ usersTranslation } estan escrivint..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Comentaris"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "És més còmode per a la vista a la nit. Activeu-lo al menú del document, a Tema."
       ],
       "Editing": [
         "Edició"
@@ -1719,6 +1734,23 @@
         "Mostra fulls de càlcul recents"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Fosc"
+      ],
+      "Light": [
+        "Clar"
+      ],
+      "Sync with system": [
+        "Sincronitzar amb el sistema"
+      ],
+      "System": [
+        "Sistema"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Alineació"
@@ -2800,7 +2832,7 @@
         "Taronja"
       ],
       "Plain": [
-        "Simple"
+        "Pla"
       ]
     },
     "sheets_2025:Spreadsheet viewMenu": {
@@ -2823,6 +2855,44 @@
         "Sense files"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Afegiu capçaleres, filtres i files amb colors alterns. Feu clic amb el botó dret a les cel·les › Converteix a taula."
+      ],
+      "Back": [
+        "Torna"
+      ],
+      "Close": [
+        "Tanca"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Més suau per a la vista a la nit. Activeu-lo al menú Fitxer, a Tema."
+      ],
+      "Got it": [
+        "Entesos"
+      ],
+      "New in Sheets": [
+        "Nou a Sheets"
+      ],
+      "Next": [
+        "Següent"
+      ],
+      "Quick stats for your selection": [
+        "Estadístiques ràpides de la vostra selecció"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Seleccioneu cel·les per a veure'n la suma, la mitjana i el recompte a la part inferior del full."
+      ],
+      "Sheets now has dark mode": [
+        "El full de càlcul ara té mode fosc"
+      ],
+      "Turn your data into a table": [
+        "Convertiu les vostres dades en una taula"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Elimina el comentari"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Elimina el fil"
       ],
+      "Docs now has dark mode": [
+        "Ara Docs té mode fosc"
+      ],
       "Language not supported": [
         "L'idioma no està disponible."
       ],
       "Outline": [
         "Esquema"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Superíndex, subíndex i salts de pàgina"
       ]
     },

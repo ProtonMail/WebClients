@@ -44,6 +44,9 @@
       "Apply": [
         "Uygula"
       ],
+      "Back": [
+        "Geri"
+      ],
       "Bold": [
         "Koyu"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Diğer seçenekler"
       ],
+      "Next": [
+        "İleri"
+      ],
       "Numbered List": [
         "Numaralı liste"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "havuç"
+      ],
+      "default": [
+        "varsayılan"
       ],
       "gray": [
         "gri"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } ve ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } yazıyor...",
         "${ usersTranslation } yazıyor..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Yorumlar"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Geceleri gözlerinizi daha az yorar. Belge menüsündeki Tema seçeneğinden açabilirsiniz."
       ],
       "Editing": [
         "Düzenleniyor"
@@ -1719,6 +1734,23 @@
         "Son kullanılan elektronik tabloları görüntüle"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Koyu"
+      ],
+      "Light": [
+        "Açık"
+      ],
+      "Sync with system": [
+        "Sistemle eşitle"
+      ],
+      "System": [
+        "Sistem"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Hizalama"
@@ -2823,6 +2855,44 @@
         "Herhangi bir satır yok"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Başlıklar, filtreler ve şeritli satırlar ekleyin. Hücrelere sağ tıklayın › Tabloya dönüştür."
+      ],
+      "Back": [
+        "Geri"
+      ],
+      "Close": [
+        "Kapat"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Geceleri gözlerinizi daha az yorar. Dosya menüsündeki Tema seçeneğinden etkinleştirebilirsiniz."
+      ],
+      "Got it": [
+        "Anladım"
+      ],
+      "New in Sheets": [
+        "Elektronik Tablolardaki Yenilikler"
+      ],
+      "Next": [
+        "İleri"
+      ],
+      "Quick stats for your selection": [
+        "Seçiminizin hızlı istatistikleri"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Hücreleri seçtiğinizde sayfanın alt kısmında bunların toplamı, ortalaması ve sayısı görüntülenir."
+      ],
+      "Sheets now has dark mode": [
+        "Elektromik tablolar artık koyu mod özelliğine sahip"
+      ],
+      "Turn your data into a table": [
+        "Verilerinizi bir tabloya dönüştürün"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Yorumu sil"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Konuyu sil"
       ],
+      "Docs now has dark mode": [
+        "Docs artık koyu moda sahip"
+      ],
       "Language not supported": [
         "Dil desteklenmiyor"
       ],
       "Outline": [
         "Özet"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Üsttakı, alt simge ve sayfa sonları"
       ]
     },

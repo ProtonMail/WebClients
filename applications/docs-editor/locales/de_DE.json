@@ -44,6 +44,9 @@
       "Apply": [
         "Übernehmen"
       ],
+      "Back": [
+        "Zurück"
+      ],
       "Bold": [
         "Fett"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Weitere Optionen"
       ],
+      "Next": [
+        "Weiter"
+      ],
       "Numbered List": [
         "Nummerierte Liste"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "Karotte"
+      ],
+      "default": [
+        "Standard"
       ],
       "gray": [
         "grau"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } und ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } von ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } schreibt...",
         "${ usersTranslation } schreiben..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Kommentare"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Nachts angenehmer für die Augen. Aktiviere den Dunkelmodus im Menü „Dokument“ unter „Farbschema“."
       ],
       "Editing": [
         "Bearbeiten"
@@ -1719,6 +1734,23 @@
         "Zuletzt erstellte Tabellen anzeigen"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Dunkel"
+      ],
+      "Light": [
+        "Hell"
+      ],
+      "Sync with system": [
+        "Vom System übernehmen"
+      ],
+      "System": [
+        "System"
+      ],
+      "Theme": [
+        "Farbschema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Ausrichtung"
@@ -2792,6 +2824,41 @@
         "Keine Zeilen"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } von ${ pages }"
+      ],
+      "Back": [
+        "Zurück"
+      ],
+      "Close": [
+        "Schließen"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Nachts angenehmer für die Augen. Aktiviere den Dunkelmodus im Menü „Datei“ unter „Farbschema“."
+      ],
+      "Got it": [
+        "Verstanden"
+      ],
+      "New in Sheets": [
+        "Neu in Sheets"
+      ],
+      "Next": [
+        "Weiter"
+      ],
+      "Quick stats for your selection": [
+        "Schnellstatistik für deine Auswahl"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Wähle Zellen aus, um deren Summe, Durchschnitt und Anzahl am unteren Rand des Arbeitsblatts anzuzeigen."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets verfügt nun über einen Dunkelmodus"
+      ],
+      "Turn your data into a table": [
+        "Daten in Tabelle umwandeln"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Kommentar löschen"
@@ -2799,13 +2866,16 @@
       "Delete thread": [
         "Unterhaltung löschen"
       ],
+      "Docs now has dark mode": [
+        "Docs verfügt nun über einen Dunkelmodus"
+      ],
       "Language not supported": [
         "Sprache wird nicht unterstützt"
       ],
       "Outline": [
         "Gliederung"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Hoch- und Tiefstellen sowie Seitenumbrüche"
       ]
     },

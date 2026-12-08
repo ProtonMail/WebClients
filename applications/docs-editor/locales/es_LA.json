@@ -44,6 +44,9 @@
       "Apply": [
         "Aplicar"
       ],
+      "Back": [
+        "Atrás"
+      ],
       "Bold": [
         "Negrita"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Más opciones"
       ],
+      "Next": [
+        "Siguiente"
+      ],
       "Numbered List": [
         "Lista numerada"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "zanahoria"
+      ],
+      "default": [
+        "predeterminado"
       ],
       "gray": [
         "gris"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } y ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } está escribiendo...",
         "${ usersTranslation } están escribiendo..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Comentarios"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Más cómodo para la vista por la noche. Actívelo en el menú del documento, en Tema."
       ],
       "Editing": [
         "Editar"
@@ -1719,6 +1734,23 @@
         "Ver hojas de cálculo recientes"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Oscuro"
+      ],
+      "Light": [
+        "Claro"
+      ],
+      "Sync with system": [
+        "Sincronizar con el sistema"
+      ],
+      "System": [
+        "Sistema"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Alineación"
@@ -2823,6 +2855,44 @@
         "Sin filas"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } de ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Añada encabezados, filtros y filas con bandas. Pulse con el botón derecho en las celdas › Convertir a tabla."
+      ],
+      "Back": [
+        "Regresar"
+      ],
+      "Close": [
+        "Cerrar"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Más cómodo para la vista por la noche. Actívelo en el menú Archivo, en Tema."
+      ],
+      "Got it": [
+        "Entendido"
+      ],
+      "New in Sheets": [
+        "Novedades en Sheets"
+      ],
+      "Next": [
+        "Siguiente"
+      ],
+      "Quick stats for your selection": [
+        "Estadísticas rápidas para su selección"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Seleccione las celdas para ver su suma, promedio y recuento en la parte inferior de la hoja."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets ahora tiene modo oscuro"
+      ],
+      "Turn your data into a table": [
+        "Convierta sus datos en una tabla"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Eliminar el comentario"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Eliminar el hilo"
       ],
+      "Docs now has dark mode": [
+        "Docs ahora tiene modo oscuro"
+      ],
       "Language not supported": [
         "Este idioma no está disponible."
       ],
       "Outline": [
         "Esquema"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Superíndices, subíndices y saltos de página"
       ]
     },

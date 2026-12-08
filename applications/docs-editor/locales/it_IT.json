@@ -44,6 +44,9 @@
       "Apply": [
         "Applica"
       ],
+      "Back": [
+        "Indietro"
+      ],
       "Bold": [
         "Grassetto"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Più opzioni"
       ],
+      "Next": [
+        "Avanti"
+      ],
       "Numbered List": [
         "Elenco numerato"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "carota"
+      ],
+      "default": [
+        "predefinito"
       ],
       "gray": [
         "grigio"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } e ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } di ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } sta scrivendo...",
         "${ usersTranslation } stanno scrivendo..."
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Commenti"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Più riposante per gli occhi di notte. Attivalo nel menu File, alla voce Tema."
       ],
       "Editing": [
         "Modifica"
@@ -1719,6 +1734,23 @@
         "Visualizza fogli di calcolo recenti"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Scuro"
+      ],
+      "Light": [
+        "Chiaro"
+      ],
+      "Sync with system": [
+        "Sincronizza con il sistema"
+      ],
+      "System": [
+        "Sistema"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Allineamento"
@@ -2823,6 +2855,44 @@
         "Nessuna riga"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } di ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Aggiungi intestazioni, filtri e righe alternate. Fai clic con il pulsante destro del mouse sulle celle › Converti in tabella."
+      ],
+      "Back": [
+        "Indietro"
+      ],
+      "Close": [
+        "Chiudi"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Più riposante per gli occhi di notte. Attivalo nel menu File, alla voce Tema."
+      ],
+      "Got it": [
+        "Capito"
+      ],
+      "New in Sheets": [
+        "Nuovo in Fogli"
+      ],
+      "Next": [
+        "Successivo"
+      ],
+      "Quick stats for your selection": [
+        "Statistiche rapide per la tua selezione"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Seleziona le celle per visualizzarne la somma, la media e il conteggio in fondo al foglio."
+      ],
+      "Sheets now has dark mode": [
+        "Ora Sheets dispone della modalità scura"
+      ],
+      "Turn your data into a table": [
+        "Trasforma i tuoi dati in una tabella"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Elimina commento"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Elimina conversazione"
       ],
+      "Docs now has dark mode": [
+        "Ora Docs dispone della modalità scura"
+      ],
       "Language not supported": [
         "Lingua non supportata"
       ],
       "Outline": [
         "Struttura"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Apice, pedice e interruzioni di pagina"
       ]
     },
