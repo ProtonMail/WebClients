@@ -52,12 +52,18 @@ export enum EntitlementName {
     /** Access to Lumo Code */
     LumoCode = 'lumo-code',
     LumoCredits = 'lumo-credits',
+    LumoLiteCachedTokens = 'Lumo-Lite-Cached-Tokens',
+    LumoLiteInputTokens = 'Lumo-Lite-Input-Tokens',
     /** Messages per day on the Lite model */
     LumoLiteModelDailyMessages = 'lumo-lite-model-daily-messages',
+    LumoLiteOutputTokens = 'Lumo-Lite-Output-Tokens',
+    LumoMaxCachedTokens = 'Lumo-Max-Cached-Tokens',
     /** Maximum context size, in tokens */
     LumoMaxContextTokens = 'lumo-max-context-tokens',
+    LumoMaxInputTokens = 'Lumo-Max-Input-Tokens',
     /** Messages per day on the Max model */
     LumoMaxModelDailyMessages = 'lumo-max-model-daily-messages',
+    LumoMaxOutputTokens = 'Lumo-Max-Output-Tokens',
     /** Maximum number of projects */
     LumoMaxProjects = 'lumo-max-projects',
     /** Maximum number of schedules */
