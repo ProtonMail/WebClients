@@ -202,7 +202,8 @@
         },
         "packages/account-recovery": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx}"],
+            "ignoreDependencies": ["@proton/styles"]
         },
         "packages/account-security": {
             "entry": [],

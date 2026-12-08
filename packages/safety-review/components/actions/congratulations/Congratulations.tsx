@@ -1,13 +1,13 @@
 import { c } from 'ttag';
 
-import type { SafetyReviewContainerProps } from '@proton/account/safetyReview/components/interface';
-import type { RecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
-import { RecoveryScoreShield } from '@proton/components/containers/recovery/RecoveryScoreBanner/RecoveryScoreShield';
+import { RecoveryScoreShield } from '@proton/account-recovery/recovery/RecoveryScoreBanner/RecoveryScoreShield';
 import {
     SCORE_TONE_CLASS,
     getRecoveryScoreHint,
     getRecoveryScoreState,
-} from '@proton/components/containers/recovery/RecoveryScoreBanner/recoveryScoreState';
+} from '@proton/account-recovery/recovery/RecoveryScoreBanner/recoveryScoreState';
+import type { SafetyReviewContainerProps } from '@proton/account/safetyReview/components/interface';
+import type { RecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { IcCheckmarkCircleFilled } from '@proton/icons/icons/IcCheckmarkCircleFilled';
 import { IcCircleRadioEmpty } from '@proton/icons/icons/IcCircleRadioEmpty';
 

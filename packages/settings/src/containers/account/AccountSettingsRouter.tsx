@@ -3,6 +3,7 @@ import { Route, Switch } from 'react-router-dom';
 
 import VerifyPasswordButton from '@proton/account-recovery/passwordReminder/VerifyPasswordButton';
 import NonPrivateRecoverySection from '@proton/account-recovery/recovery/NonPrivateRecoveySection';
+import SignInWithAnotherDeviceSettings from '@proton/account-recovery/recovery/SignInWithAnotherDeviceSettings';
 import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
 import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
 import EasySwitchSettingsArea from '@proton/activation/src/components/SettingsArea/SettingsArea';
@@ -12,7 +13,6 @@ import AccessibilitySection from '@proton/components/containers/account/Accessib
 import DeleteSection from '@proton/components/containers/account/DeleteSection';
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
 import TwoFactorSection from '@proton/components/containers/account/TwoFactorSection';
-import UsernameSection from '@proton/components/containers/account/UsernameSection';
 import GroupMembershipSection from '@proton/components/containers/account/groups/GroupMembershipSection';
 import CredentialLeakSection from '@proton/components/containers/credentialLeak/CredentialLeakSection';
 import LanguageAndTimeSection from '@proton/components/containers/general/LanguageAndTimeSection';
@@ -32,7 +32,6 @@ import AssistantToggle from '@proton/components/containers/payments/subscription
 import { CancelSubscriptionSection } from '@proton/components/containers/payments/subscription/cancelSubscription/CancelSubscriptionSection';
 import CancelSubscriptionViaSupportSection from '@proton/components/containers/payments/subscription/cancelSubscriptionViaSupport/CancelSubscriptionViaSupportSection';
 import PrivacySection from '@proton/components/containers/privacy/PrivacySection';
-import SignInWithAnotherDeviceSettings from '@proton/components/containers/recovery/SignInWithAnotherDeviceSettings';
 import { ReferralInvitesContextProvider } from '@proton/components/containers/referral/ReferralInvitesContext';
 import { BusinessReferralSection } from '@proton/components/containers/referral/business/BusinessReferralSection';
 import ReferralPageTelemetry from '@proton/components/containers/referral/components/ReferralPageTelemetry';
@@ -57,6 +56,7 @@ import { VpnBlogSection } from '@proton/vpn/components/VpnBlogSection';
 import FamilyPlanSection from './FamilyPlanSection';
 import { SettingsLinkRedirect, type SettingsLinkRedirectRule } from './SettingsLinkRedirect';
 import UpgradePage from './UpgradePage';
+import UsernameSection from './UsernameSection';
 import AccountDashboard from './dashboard/dashboard';
 import EmailSubscriptionSettings from './notifications/EmailSubscriptionSettings';
 import RecoverySettingsRouter from './recovery/RecoverySettingsRouter';

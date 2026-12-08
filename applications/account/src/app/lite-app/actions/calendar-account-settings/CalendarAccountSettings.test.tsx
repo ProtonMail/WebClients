@@ -22,7 +22,7 @@ vi.mock('@proton/shared/lib/helpers/address', () => ({ getIsBYOEOnlyAccount: vi.
 vi.mock('../../components/Address/useDefaultAddress', () => ({
     useDefaultAddress: () => ({ defaultAddress: undefined, options: [], saving: false, setDefaultAddress: vi.fn() }),
 }));
-vi.mock('@proton/components/containers/recovery/useQrCodeSignInToggle', () => ({
+vi.mock('@proton/account-recovery/recovery/useQrCodeSignInToggle', () => ({
     useQrCodeSignInToggle: () => ({ checked: true, loading: false, onChange: vi.fn() }),
 }));
 
@@ -39,11 +39,11 @@ vi.mock('@proton/components/containers/privacy/TelemetryToggle', () => ({
     __esModule: true,
     default: ({ id }: { id: string }) => <div id={id} />,
 }));
-vi.mock('@proton/components/containers/recovery/email/RecoveryEmail', () => ({
+vi.mock('@proton/account-recovery/recovery/email/RecoveryEmail', () => ({
     __esModule: true,
     default: () => <div id="recovery-email-input" />,
 }));
-vi.mock('@proton/components/containers/recovery/phone/RecoveryPhone', () => ({
+vi.mock('@proton/account-recovery/recovery/phone/RecoveryPhone', () => ({
     __esModule: true,
     default: () => <div id="phoneInput" />,
 }));

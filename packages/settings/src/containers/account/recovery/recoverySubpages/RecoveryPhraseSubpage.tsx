@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { useUpdateRecoveryKit } from '@proton/account-recovery/recovery/recoveryKit/useUpdateRecoveryKit';
 import { selectMnemonicData } from '@proton/account/recovery/mnemonic';
 import { Banner } from '@proton/atoms/Banner/Banner';
@@ -10,7 +11,6 @@ import { Href } from '@proton/atoms/Href/Href';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
 import { IcArrowRotateRight } from '@proton/icons/icons/IcArrowRotateRight';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';

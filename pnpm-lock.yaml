@@ -5679,12 +5679,21 @@ importers:
       '@proton/components':
         specifier: workspace:^
         version: link:../components
+      '@proton/features':
+        specifier: workspace:^
+        version: link:../features
       '@proton/hooks':
         specifier: workspace:^
         version: link:../hooks
       '@proton/icons':
         specifier: workspace:^
         version: link:../icons
+      '@proton/metrics':
+        specifier: workspace:^
+        version: link:../metrics
+      '@proton/redux-shared-store':
+        specifier: workspace:^
+        version: link:../redux-shared-store
       '@proton/redux-shared-store-types':
         specifier: workspace:^
         version: link:../redux-shared-store-types
@@ -5694,15 +5703,33 @@ importers:
       '@proton/shared':
         specifier: workspace:^
         version: link:../shared
+      '@proton/styles':
+        specifier: workspace:^
+        version: link:../styles
+      '@proton/theme':
+        specifier: workspace:^
+        version: link:../theme
       '@proton/unleash':
         specifier: workspace:^
         version: link:../unleash
       '@proton/utils':
         specifier: workspace:^
         version: link:../utils
+      '@protontech/crypto':
+        specifier: 'catalog:'
+        version: 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@18.3.32)(react-redux@9.3.1(@types/react@18.3.32)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
+      '@types/react-router-dom':
+        specifier: 'catalog:'
+        version: 5.3.3(@types/react@18.3.32)
+      date-fns:
+        specifier: 'catalog:'
+        version: 4.4.0
+      react-router-dom:
+        specifier: 'catalog:'
+        version: 5.3.4(react@18.3.1)
       ttag:
         specifier: 'catalog:'
         version: 1.8.12
@@ -5722,6 +5749,9 @@ importers:
       '@testing-library/react':
         specifier: 'catalog:'
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@testing-library/user-event':
+        specifier: 'catalog:'
+        version: 14.6.13(@testing-library/dom@10.4.2)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -7506,6 +7536,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../account
+      '@proton/account-recovery':
+        specifier: workspace:^
+        version: link:../account-recovery
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
@@ -10100,6 +10133,9 @@ importers:
       '@proton/account':
         specifier: workspace:^
         version: link:../account
+      '@proton/account-recovery':
+        specifier: workspace:^
+        version: link:../account-recovery
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context
@@ -11761,6 +11797,9 @@ importers:
       '@proton/wallet':
         specifier: workspace:^
         version: link:../wallet
+      '@protontech/crypto':
+        specifier: 'catalog:'
+        version: 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
       '@types/react':
         specifier: 'catalog:'
         version: 18.3.32

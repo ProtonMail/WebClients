@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import ExportRecoveryFileButton from '@proton/account-recovery/recovery/ExportRecoveryFileButton';
 import { useUpdateRecoveryFile } from '@proton/account-recovery/recovery/useUpdateRecoveryFile';
 import { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
 import { Button } from '@proton/atoms/Button/Button';
@@ -7,7 +8,6 @@ import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@prot
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
-import ExportRecoveryFileButton from '@proton/components/containers/recovery/ExportRecoveryFileButton';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcTrashCross } from '@proton/icons/icons/IcTrashCross';

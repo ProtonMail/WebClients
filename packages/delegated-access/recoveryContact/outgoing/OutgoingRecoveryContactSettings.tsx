@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { getFormattedAccessibleAtDate } from '@proton/account/delegatedAccess/emergencyContact/date';
 import { ContactCell } from '@proton/account/delegatedAccess/shared/ContactCell';
 import {
@@ -23,7 +24,6 @@ import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { DelegatedAccessStateEnum } from '@proton/shared/lib/interfaces/DelegatedAccess';
 import isTruthy from '@proton/utils/isTruthy';

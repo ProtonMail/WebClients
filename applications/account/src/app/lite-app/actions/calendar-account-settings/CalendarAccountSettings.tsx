@@ -2,6 +2,9 @@ import type { ReactNode } from 'react';
 
 import { c } from 'ttag';
 
+import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail';
+import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
+import { useQrCodeSignInToggle } from '@proton/account-recovery/recovery/useQrCodeSignInToggle';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
@@ -13,9 +16,6 @@ import Toggle from '@proton/components/components/toggle/Toggle';
 import CrashReportsToggle from '@proton/components/containers/privacy/CrashReportsToggle';
 import DataCollectionDescription from '@proton/components/containers/privacy/DataCollectionDescription';
 import TelemetryToggle from '@proton/components/containers/privacy/TelemetryToggle';
-import RecoveryEmail from '@proton/components/containers/recovery/email/RecoveryEmail';
-import RecoveryPhone from '@proton/components/containers/recovery/phone/RecoveryPhone';
-import { useQrCodeSignInToggle } from '@proton/components/containers/recovery/useQrCodeSignInToggle';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getIsBYOEOnlyAccount } from '@proton/shared/lib/helpers/address';

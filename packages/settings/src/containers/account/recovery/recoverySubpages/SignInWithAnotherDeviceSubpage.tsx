@@ -1,5 +1,8 @@
 import { c } from 'ttag';
 
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
+import SignInWithAnotherDeviceModal from '@proton/account-recovery/recovery/SignInWithAnotherDeviceModal';
+import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import { getLastModifiedDate } from '@proton/account/recovery/lastModifiedTime';
 import { toggleQrCodeSignIn } from '@proton/account/recovery/userSettingsActions';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
@@ -11,9 +14,6 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
-import SignInWithAnotherDeviceModal from '@proton/components/containers/recovery/SignInWithAnotherDeviceModal';
-import { useRecoverySettingsTelemetry } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
 import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { BRAND_NAME } from '@proton/shared/lib/constants';

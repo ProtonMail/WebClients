@@ -30,7 +30,6 @@ import DeleteSection from '@proton/components/containers/account/DeleteSection';
 import EmailSubscriptionSection from '@proton/components/containers/account/EmailSubscriptionSection';
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
 import TwoFactorSection from '@proton/components/containers/account/TwoFactorSection';
-import UsernameSection from '@proton/components/containers/account/UsernameSection';
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer';
 import CredentialLeakSection from '@proton/components/containers/credentialLeak/CredentialLeakSection';
 import LanguageSection, { LanguageTranslationHelp } from '@proton/components/containers/general/LanguageSection';
@@ -88,6 +87,7 @@ import {
 } from '@proton/payments-ui/ui/subscriptions/CheckoutLinkRedirect';
 import { SafetyReviewRoute } from '@proton/safety-review/components/SafetyReviewRoute';
 import { AutocompleteSettingsSearch } from '@proton/settings/SettingsSearch';
+import UsernameSection from '@proton/settings/containers/account/UsernameSection';
 import RecoverySettingsRouter from '@proton/settings/containers/account/recovery/RecoverySettingsRouter';
 import UpgradeVpnSection from '@proton/settings/containers/account/yourPlan/UpgradeVpnSection';
 import YourPlanSection from '@proton/settings/containers/account/yourPlan/YourPlanSection';
