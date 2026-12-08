@@ -29,7 +29,7 @@ const setup = ({ calendars = [calendar, otherCalendar] }: { calendars?: Calendar
         if (url === 'calendar/v1') {
             return Promise.resolve({ Calendars: calendars });
         }
-        if (url === 'settings/calendar') {
+        if (url === 'calendar/v1/user-settings') {
             return Promise.resolve({ CalendarUserSettings: { WeekLength: 5 } });
         }
         return Promise.reject(new Error(`unexpected url ${url}`));
@@ -111,7 +111,7 @@ describe('calendar event loop v6', () => {
 
         await fire({ CalendarUserSettings: [{ ID: 'settings-id', Action: ActionEventV6.Update }] });
 
-        expect(urlsCalled()).toEqual(['settings/calendar']);
+        expect(urlsCalled()).toEqual(['calendar/v1/user-settings']);
         expect(store.getState().calendarUserSettings.value).toEqual({ WeekLength: 5 });
     });
 });
