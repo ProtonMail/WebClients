@@ -24,6 +24,18 @@ describe('TokenRevealModal', () => {
         createNotification.mockClear();
     });
 
+    it('is a modal dialog named by its title', () => {
+        setup();
+
+        expect(screen.getByRole('dialog', { name: 'Your new API key' })).toHaveAttribute('aria-modal', 'true');
+    });
+
+    it('moves focus to the copy button when it opens', () => {
+        setup();
+
+        expect(screen.getByRole('button', { name: 'Copy API key' })).toHaveFocus();
+    });
+
     it('stays open on a backdrop click and on Escape', () => {
         const { onClose } = setup();
 

@@ -202,7 +202,8 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
         ) : (
             <ApiNotIncludedNotice />
         );
-    const canManageApiKeys = !isGuest && apiKeyManagement && hasApiAccess && !apiAccessDenied;
+    const canManageApiKeys =
+        !isGuest && apiKeyManagement && (hasApiAccess || (hasLumoApi && isOrgMember)) && !apiAccessDenied;
     /** Organization preview only reveals mocked UI and does not grant backend permissions. */
     const canViewApiUsage =
         !apiAccessDenied &&
@@ -448,8 +449,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                                     </h1>
                                     <p className="m-0 mb-6 lumo-body-medium lumo-color-glyph-mid">
                                         {isOrgMember
-                                            ? c('collider_2025: Info')
-                                                  .t`Monitor your API usage and organization balance status.`
+                                            ? c('collider_2025: Info').t`Monitor your API usage.`
                                             : c('collider_2025: Info')
                                                   .t`Monitor your balance, usage, spending controls, and access.`}
                                     </p>

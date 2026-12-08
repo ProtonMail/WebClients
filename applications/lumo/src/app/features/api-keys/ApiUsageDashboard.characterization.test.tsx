@@ -172,6 +172,18 @@ const selectPeriod = (label: string) => {
     fireEvent.click(screen.getByLabelText('Usage period'));
     fireEvent.click(within(screen.getByTestId('select-list')).getByText(label));
 };
+const exportCsv = async () => {
+    const createObjectURL = vi.fn((_: Blob) => 'blob:usage');
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+
+    expect(click).toHaveBeenCalledTimes(1);
+    click.mockRestore();
+    return (await createObjectURL.mock.calls[0][0].text()).split('\n');
+};
 
 describe('ApiUsageDashboard outside the balance amount', () => {
     it('shows the usage metrics for the last 30 days', () => {
@@ -184,6 +196,12 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByTestId('token-usage-chart')).toHaveAttribute('data-days', '30');
         expect(screen.getByRole('group', { name: 'lumo-max' })).toHaveTextContent('4.5 credits');
         expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(/Input1\.5M.*Cached input500\.0k/);
+    });
+
+    it('says the days of the chart are UTC days', () => {
+        setup();
+
+        expect(screen.getByText('Days are in UTC.')).toBeInTheDocument();
     });
 
     it('updates the usage for the selected period', () => {
@@ -253,6 +271,20 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(getMetric('Output tokens')).toContain('Chat 200.0k');
     });
 
+    it('counts only the selected source in the model usage', () => {
+        setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 2_000_000, 'frontend')] } });
+
+        fireEvent.click(screen.getByRole('button', { name: 'API' }));
+        expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
+            /Input1\.5M.*Balance used3 credits/
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Chat' }));
+        expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
+            /Input700\.0k.*Balance used2 credits/
+        );
+    });
+
     it('does not price the balance used when a model has no known price', () => {
         setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-next', 1, 1, null)] } });
 
@@ -293,28 +325,40 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(useApiUsageSummary).toHaveBeenCalledWith('organization');
     });
 
-    it('does not estimate the organization runway from a member’s own usage', async () => {
-        setup({ isOrgMember: true, creditResponse: Promise.resolve(MOCK_LUMO_CREDIT_RESPONSE) });
+    it('shows an organization member only their own usage', () => {
+        setup({ isOrgMember: true });
 
         expect(useApiUsageSummary).toHaveBeenCalledWith('self');
-        expect(await screen.findByText('Usage estimate unavailable')).toBeInTheDocument();
     });
 
     it('exports the usage as CSV', async () => {
-        const createObjectURL = vi.fn((_: Blob) => 'blob:usage');
-        URL.createObjectURL = createObjectURL;
-        URL.revokeObjectURL = vi.fn();
-        const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
         setup();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }));
+        expect(await exportCsv()).toEqual([
+            '"date","source","model","input_tokens","input_cached_tokens","output_tokens","credits_used"',
+            '"day-80","api","lumo-max","2000000","0","1000000","4.500000"',
+            '"day-89","api","lumo-lite","2000000","500000","2000000","3.000000"',
+        ]);
+    });
 
-        expect(click).toHaveBeenCalledTimes(1);
-        const csv = await createObjectURL.mock.calls[0][0].text();
-        expect(csv.split('\n')[0]).toBe('"date","input_tokens","input_cached_tokens","output_tokens","credits_used"');
-        expect(csv.split('\n')).toHaveLength(31);
-        expect(csv.split('\n').at(-1)).toBe('"day-89","2000000","500000","2000000","3.000000"');
-        click.mockRestore();
+    it('exports only the usage of the selected source and model', async () => {
+        setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 0, 'frontend')] } });
+
+        fireEvent.click(screen.getByRole('button', { name: 'API' }));
+        fireEvent.click(screen.getByRole('button', { name: 'lumo-lite' }));
+
+        expect(await exportCsv()).toEqual([
+            '"date","source","model","input_tokens","input_cached_tokens","output_tokens","credits_used"',
+            '"day-89","api","lumo-lite","2000000","500000","2000000","3.000000"',
+        ]);
+    });
+
+    it('does not export when the selected model has no usage', () => {
+        setup({ usage: { rows: [usageRows[0]] } });
+
+        fireEvent.click(screen.getByRole('button', { name: 'lumo-max' }));
+
+        expect(screen.getByRole('button', { name: 'Export CSV' })).toBeDisabled();
     });
 
     it('opens the credits modal from Top up balance', () => {
@@ -389,6 +433,15 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(setApiAccessForEveryone).toHaveBeenCalledWith(false);
     });
 
+    it('shows API access as on for everyone when only an invited member has it off', () => {
+        setup({
+            isOrgAdmin: true,
+            members: [organizationMembers[0], { ...organizationMembers[1], State: MEMBER_STATE.STATUS_INVITED }],
+        });
+
+        expect(screen.getByLabelText('Toggle API access for everyone')).toBeChecked();
+    });
+
     it('disables API access for everyone when the organization has the Lumo API off', () => {
         setup({ isOrgAdmin: true, isOrganizationApiEnabled: false });
 
@@ -398,6 +451,8 @@ describe('ApiUsageDashboard outside the balance amount', () => {
             'title',
             'The Lumo API is turned off for your organization.'
         );
+        expect(everyone).not.toBeChecked();
+        expect(screen.getByLabelText('Toggle API access for Alice')).not.toBeChecked();
     });
 
     it.each([

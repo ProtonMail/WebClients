@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ComponentProps, useState } from 'react';
 
 import { c } from 'ttag';
 
@@ -23,41 +23,28 @@ import { ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { ApiUsageModelStats } from './ApiUsageModelStats';
 import { formatTokenCount, getBalanceEstimate, getSpendingLimitSummary } from './apiKeysHelpers';
 import {
-    type ApiUsageDay,
     type UsagePeriod,
     type UsageRow,
     type UsageSource,
     filterRowsBySource,
+    filterUsageRows,
     getModelUsage,
     getAverageDailySpend,
     getCostLabel,
     getPeriodDates,
     getSourceUsageDays,
-    getUsageDays,
+    getUsageCsv,
     isChatHiddenByModelFilter,
     sumUsage,
 } from './apiUsage';
 import { useApiUsageSummary } from './useApiUsageSummary';
 import { useLumoCredits } from './useLumoCredits';
 
-const escapeCsvValue = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
-
-const exportUsageCsv = (days: ApiUsageDay[]) => {
-    const rows = [
-        ['date', 'input_tokens', 'input_cached_tokens', 'output_tokens', 'credits_used'],
-        ...days.map((day) => [
-            day.date,
-            day.inputTokens,
-            day.cachedInputTokens,
-            day.outputTokens,
-            day.cost?.toFixed(6) ?? '',
-        ]),
-    ];
-    const csv = rows.map((row) => row.map(escapeCsvValue).join(',')).join('\n');
+const downloadUsageCsv = (csv: string, lastDate: string | undefined) => {
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `lumo-api-usage-${days.at(-1)?.date ?? 'export'}.csv`;
+    anchor.download = `lumo-api-usage-${lastDate ?? 'export'}.csv`;
     anchor.click();
     URL.revokeObjectURL(url);
 };
@@ -88,17 +75,30 @@ const SourceTokenSplit = ({
     </span>
 );
 
-const ApiUsageOverviewContent = ({ rows, dates }: { rows: UsageRow[]; dates: string[] }) => {
-    const [selectedModel, setSelectedModel] = useState<'all' | ApiTokenPricingModelId>('all');
-    const [selectedSource, setSelectedSource] = useState<'all' | UsageSource>('all');
+const ApiUsageOverviewContent = ({
+    rows,
+    dates,
+    selectedModel,
+    setSelectedModel,
+    selectedSource,
+    setSelectedSource,
+}: {
+    rows: UsageRow[];
+    dates: string[];
+    selectedModel: 'all' | ApiTokenPricingModelId;
+    setSelectedModel: (model: 'all' | ApiTokenPricingModelId) => void;
+    selectedSource: 'all' | UsageSource;
+    setSelectedSource: (source: 'all' | UsageSource) => void;
+}) => {
     const totals = sumUsage(rows);
     const apiTotals = sumUsage(filterRowsBySource(rows, 'api'));
     const chatTotals = sumUsage(filterRowsBySource(rows, 'chat'));
-    const modelUsage = API_TOKEN_PRICING_MODEL_IDS.map((model) => getModelUsage(rows, model));
-    const modelRows = selectedModel === 'all' ? rows : rows.filter((row) => row.Model === selectedModel);
-    const chartDays = getSourceUsageDays(filterRowsBySource(modelRows, selectedSource), dates);
+    const modelUsage = API_TOKEN_PRICING_MODEL_IDS.map((model) =>
+        getModelUsage(filterRowsBySource(rows, selectedSource), model)
+    );
+    const chartDays = getSourceUsageDays(filterUsageRows(rows, selectedSource, selectedModel), dates);
     return (
-        <div className="api-usage-overview-content flex flex-column gap-7">
+        <div className="api-usage-overview-content flex flex-column flex-nowrap gap-7">
             <div className="api-usage-metrics gap-2.5">
                 <ApiUsageMetricCard
                     icon="Coins"
@@ -141,6 +141,9 @@ const ApiUsageOverviewContent = ({ rows, dates }: { rows: UsageRow[]; dates: str
                             .t`Token usage`}</h4>
                         <p className="m-0 mt-1 lumo-body-small lumo-color-glyph-mid">
                             {c('collider_2025: Info').t`Daily usage by token type`}
+                        </p>
+                        <p className="m-0 lumo-body-small lumo-color-glyph-mid">
+                            {c('collider_2025: Info').t`Days are in UTC.`}
                         </p>
                     </div>
                     <div className="flex flex-column items-start gap-3 md:items-end">
@@ -198,14 +201,11 @@ const ApiUsageOverviewContent = ({ rows, dates }: { rows: UsageRow[]; dates: str
 };
 
 const ApiUsageOverview = ({
-    rows,
-    dates,
     hasAnyUsage,
     isLoading,
     error,
-}: {
-    rows: UsageRow[];
-    dates: string[];
+    ...contentProps
+}: ComponentProps<typeof ApiUsageOverviewContent> & {
     hasAnyUsage: boolean;
     isLoading: boolean;
     error: boolean;
@@ -236,17 +236,17 @@ const ApiUsageOverview = ({
         );
     }
 
-    return <ApiUsageOverviewContent rows={rows} dates={dates} />;
+    return <ApiUsageOverviewContent {...contentProps} />;
 };
 
 const ApiUsageHeader = ({ isOrgMember }: { isOrgMember: boolean }) => (
     <header className="min-w-0 pb-3">
-        <h2 className="api-usage-dashboard__title m-0 mb-1 lumo-headline-small lumo-color-glyph">{c(
-            'collider_2025: Title'
-        ).t`API usage & balance`}</h2>
+        <h2 className="api-usage-dashboard__title m-0 mb-1 lumo-headline-small lumo-color-glyph">
+            {isOrgMember ? c('collider_2025: Title').t`API usage` : c('collider_2025: Title').t`API usage & balance`}
+        </h2>
         <p className="api-usage-dashboard__subtitle m-0 lumo-body-medium lumo-color-glyph-mid">
             {isOrgMember
-                ? c('collider_2025: Info').t`Monitor your organization's API balance and token usage.`
+                ? c('collider_2025: Info').t`Monitor your API token usage.`
                 : c('collider_2025: Info').t`Monitor your API balance, tokens, and spending controls.`}
         </p>
     </header>
@@ -256,28 +256,20 @@ const getBalanceStatus = (balance: number) => {
     if (balance <= 0) {
         return 'empty';
     }
-    return balance <= 10 ? 'low' : 'available';
+    return balance < 5 ? 'low' : 'available';
 };
 
-const ApiBalanceStatusMessage = ({ balance, isOrgMember }: { balance: number; isOrgMember: boolean }) => {
+const ApiBalanceStatusMessage = ({ balance }: { balance: number }) => {
     const status = getBalanceStatus(balance);
     if (status === 'available') {
         return null;
     }
 
-    const message = (() => {
-        if (isOrgMember) {
-            return status === 'empty'
-                ? c('collider_2025: Status')
-                      .t`Organization API requests are paused. Contact your organization administrator to top up the balance.`
-                : c('collider_2025: Status')
-                      .t`Your organization API balance is running low. Contact your organization administrator to avoid interruptions.`;
-        }
-        return status === 'empty'
+    const message =
+        status === 'empty'
             ? c('collider_2025: Status').t`API requests are paused. Top up your balance to resume requests.`
             : c('collider_2025: Status')
                   .t`Your API balance is running low. Top up your balance to avoid interruptions.`;
-    })();
 
     return (
         <output
@@ -339,7 +331,6 @@ const ApiBalanceCard = ({
     isBalanceLoading,
     credits,
     averageDailySpend,
-    isOrgMember,
     canManageBalance,
     canChargeAutoTopUp,
     showAutoTopUp,
@@ -351,7 +342,6 @@ const ApiBalanceCard = ({
     isBalanceLoading: boolean;
     credits: ReturnType<typeof useLumoCredits>;
     averageDailySpend: number;
-    isOrgMember: boolean;
     canManageBalance: boolean;
     canChargeAutoTopUp: boolean;
     showAutoTopUp: boolean;
@@ -374,9 +364,7 @@ const ApiBalanceCard = ({
                 <div className="flex flex-nowrap items-center justify-space-between gap-4">
                     <div className="api-usage-credit-balance flex flex-column items-start gap-1 min-w-0">
                         <h3 id="api-usage-balance-label" className="lumo-title-medium">
-                            {isOrgMember
-                                ? c('collider_2025: Label').t`Organization API balance`
-                                : c('collider_2025: Label').t`Remaining balance`}
+                            {c('collider_2025: Label').t`Remaining balance`}
                         </h3>
                         {balance === undefined ? (
                             <p className="m-0 lumo-body-small lumo-color-glyph-mid">
@@ -393,19 +381,19 @@ const ApiBalanceCard = ({
                             </>
                         )}
                     </div>
-                    {!isOrgMember && canTopUp && (
+                    {canTopUp && (
                         <Button color="norm" className="shrink-0" disabled={topUpDisabled} onClick={onTopUp}>
                             {c('collider_2025: Action').t`Top up balance`}
                         </Button>
                     )}
                 </div>
-                {balance !== undefined && <ApiBalanceStatusMessage balance={balance} isOrgMember={isOrgMember} />}
-                {showAutoTopUp && !isOrgMember && autoTopUpStatus && (
+                {balance !== undefined && <ApiBalanceStatusMessage balance={balance} />}
+                {showAutoTopUp && autoTopUpStatus && (
                     <ApiAutoTopUpStatusMessage status={autoTopUpStatus} reason={credits.autoTopUpReason} />
                 )}
             </div>
 
-            {showAutoTopUp && !isOrgMember && (
+            {showAutoTopUp && (
                 <div className="api-usage-balance-card__settings border-top lumo-border lumo-bg-control-fill py-5 api-usage-balance-row flex flex-nowrap items-center gap-4">
                     <span className="api-usage-balance-row__icon relative flex flex-none items-center justify-center border radius-12 lumo-color-glyph lumo-bg-panel">
                         <LumoIcon name="RefreshCw" size={18} />
@@ -490,7 +478,9 @@ export const ApiUsageDashboard = ({
     const usageRows = emptyUsageEnabled ? [] : usageSummary.rows;
     const periodDates = getPeriodDates(usageSummary.dates, usagePeriod);
     const periodRows = usageRows.filter((row) => periodDates.includes(row.Date));
-    const usageDays = getUsageDays(periodRows, periodDates);
+    const [selectedModel, setSelectedModel] = useState<'all' | ApiTokenPricingModelId>('all');
+    const [selectedSource, setSelectedSource] = useState<'all' | UsageSource>('all');
+    const exportRows = filterUsageRows(periodRows, selectedSource, selectedModel);
     const periodLabel = {
         'last-7-days': c('collider_2025: Date range').t`Last 7 days`,
         'last-30-days': c('collider_2025: Date range').t`Last 30 days`,
@@ -498,12 +488,10 @@ export const ApiUsageDashboard = ({
         'last-90-days': c('collider_2025: Date range').t`Last 90 days`,
     }[usagePeriod];
     const recentDates = getPeriodDates(usageSummary.dates, 'last-30-days');
-    const averageDailySpend = isOrgMember
-        ? 0
-        : getAverageDailySpend(
-              usageRows.filter((row) => recentDates.includes(row.Date)),
-              recentDates.length
-          );
+    const averageDailySpend = getAverageDailySpend(
+        usageRows.filter((row) => recentDates.includes(row.Date)),
+        recentDates.length
+    );
 
     return (
         <section
@@ -511,22 +499,25 @@ export const ApiUsageDashboard = ({
             aria-label={c('collider_2025: Title').t`API usage dashboard`}
         >
             <ApiUsageHeader isOrgMember={isOrgMember} />
-            <div className="api-usage-account-grid gap-4">
-                <ApiBalanceCard
-                    balance={displayedCreditBalance}
-                    isBalanceLoading={lumoCredits.loading}
-                    credits={lumoCredits}
-                    averageDailySpend={averageDailySpend}
-                    isOrgMember={isOrgMember}
-                    canManageBalance={canManageBalance}
-                    canChargeAutoTopUp={canChargeAutoTopUp}
-                    showAutoTopUp={showAutoTopUp}
-                    topUpDisabled={paymentStatusLoading || !paymentStatus}
-                    onTopUp={() => setCreditModalOpen(true)}
-                    canTopUp={canTopUp}
-                />
+            {isOrgMember ? (
                 <ApiPayAsYouGoCard />
-            </div>
+            ) : (
+                <div className="api-usage-account-grid gap-4">
+                    <ApiBalanceCard
+                        balance={displayedCreditBalance}
+                        isBalanceLoading={lumoCredits.loading}
+                        credits={lumoCredits}
+                        averageDailySpend={averageDailySpend}
+                        canManageBalance={canManageBalance}
+                        canChargeAutoTopUp={canChargeAutoTopUp}
+                        showAutoTopUp={showAutoTopUp}
+                        topUpDisabled={paymentStatusLoading || !paymentStatus}
+                        onTopUp={() => setCreditModalOpen(true)}
+                        canTopUp={canTopUp}
+                    />
+                    <ApiPayAsYouGoCard />
+                </div>
+            )}
 
             <section className="api-usage-overview-section w-full min-w-0 border radius-16 lumo-bg-panel">
                 <div className="api-usage-period-row flex flex-column items-stretch justify-space-between gap-4 md:flex-row md:items-center">
@@ -540,8 +531,8 @@ export const ApiUsageDashboard = ({
                         <Button
                             color="weak"
                             className="flex flex-nowrap items-center gap-2 shrink-0"
-                            disabled={periodRows.length === 0}
-                            onClick={() => exportUsageCsv(usageDays)}
+                            disabled={exportRows.length === 0}
+                            onClick={() => downloadUsageCsv(getUsageCsv(exportRows, periodDates), periodDates.at(-1))}
                         >
                             <LumoIcon name="ArrowDownToLine" size={16} />
                             {c('collider_2025: Action').t`Export CSV`}
@@ -567,6 +558,10 @@ export const ApiUsageDashboard = ({
                     rows={periodRows}
                     hasAnyUsage={usageRows.length > 0}
                     dates={periodDates}
+                    selectedModel={selectedModel}
+                    setSelectedModel={setSelectedModel}
+                    selectedSource={selectedSource}
+                    setSelectedSource={setSelectedSource}
                     isLoading={usageSummary.isLoading}
                     error={usageSummary.error}
                 />

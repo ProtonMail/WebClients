@@ -37,13 +37,14 @@ const getUsageSource = (clientType: string): UsageSource => (clientType === 'api
 export const filterRowsBySource = (rows: UsageRow[], source: 'all' | UsageSource) =>
     source === 'all' ? rows : rows.filter((row) => getUsageSource(row.ClientType) === source);
 
+export const filterUsageRows = (rows: UsageRow[], source: 'all' | UsageSource, model: string) =>
+    filterRowsBySource(model === 'all' ? rows : rows.filter((row) => row.Model === model), source);
+
 /** Chat usage is recorded under internal model IDs, so a model filter hides it. */
 export const isChatHiddenByModelFilter = (rows: UsageRow[], model: string, source: 'all' | UsageSource) =>
     model !== 'all' &&
     source !== 'api' &&
     filterRowsBySource(rows, 'chat').some((row) => !(row.Model in API_TOKEN_CREDITS_PER_MILLION));
-
-export type ApiUsageDay = ApiUsageTotals & { date: string };
 
 export type UsagePeriod = 'last-7-days' | 'last-30-days' | 'previous-30-days' | 'last-90-days';
 
@@ -104,9 +105,6 @@ export const getModelUsage = (usage: UsageEntry[], model: string): ApiModelUsage
 export const getAverageDailySpend = (rows: UsageRow[], dayCount: number) =>
     dayCount === 0 ? 0 : rows.reduce((sum, row) => sum + (row.CostMicros ?? 0), 0) / CREDIT_MICROS / dayCount;
 
-export const getUsageDays = (rows: UsageRow[], dates: string[]): ApiUsageDay[] =>
-    dates.map((date) => ({ date, ...sumUsage(rows.filter((row) => row.Date === date)) }));
-
 export const getSourceUsageDays = (rows: UsageRow[], dates: string[]) =>
     dates.map((date) => {
         const dayRows = rows.filter((row) => row.Date === date);
@@ -122,11 +120,32 @@ export const getSourceUsageDays = (rows: UsageRow[], dates: string[]) =>
         };
     });
 
+const escapeCsvValue = (value: string | number) => `"${String(value).replaceAll('"', '""')}"`;
+
+const getUsageCsvLines = (rows: UsageRow[], date: string, source: UsageSource) => {
+    const groupRows = filterRowsBySource(rows, source).filter((row) => row.Date === date);
+    return [...new Set(groupRows.map(({ Model }) => Model))].map((model) => {
+        const { inputTokens, cachedInputTokens, outputTokens, cost } = sumUsage(
+            groupRows.filter((row) => row.Model === model)
+        );
+        return [date, source, model, inputTokens, cachedInputTokens, outputTokens, cost?.toFixed(6) ?? ''];
+    });
+};
+
+export const getUsageCsv = (rows: UsageRow[], dates: string[]) =>
+    [
+        ['date', 'source', 'model', 'input_tokens', 'input_cached_tokens', 'output_tokens', 'credits_used'],
+        ...dates.flatMap((date) => [...getUsageCsvLines(rows, date, 'api'), ...getUsageCsvLines(rows, date, 'chat')]),
+    ]
+        .map((line) => line.map(escapeCsvValue).join(','))
+        .join('\n');
+
 export type ApiMemberUsage = {
     id: string;
     name: string;
     role: string;
     isCurrentMember: boolean;
+    emails: string[];
     accessUnavailableReason: string | undefined;
     totalTokens: number;
     cost: number | null;
@@ -193,6 +212,7 @@ export const getApiMemberUsage = (
             name: getMemberName(MemberID, member),
             role: getMemberRole(MemberID, member),
             isCurrentMember: member !== undefined,
+            emails: member?.Addresses?.map(({ Email }) => Email) ?? [],
             accessUnavailableReason: getAccessUnavailableReason(member),
             totalTokens: Totals.TokensIn + Totals.TokensInCached + Totals.TokensGenerated,
             cost: toCredits(sumCostMicros(billedUsage)),
@@ -200,16 +220,25 @@ export const getApiMemberUsage = (
         };
     });
 
-export const filterMembersByName = (members: ApiMemberUsage[], search: string) =>
-    members.filter((member) => member.name.toLowerCase().includes(search.toLowerCase()));
+export const filterMembersBySearch = (members: ApiMemberUsage[], search: string) =>
+    members.filter((member) =>
+        [member.name, ...member.emails].some((text) => text.toLowerCase().includes(search.toLowerCase()))
+    );
 
 export const getCostLabel = (cost: number | null) =>
     cost === null ? c('collider_2025: Info').t`Not priced yet` : formatCredits(cost);
 
-export const isApiAccessOnForEveryone = (enabledByMemberId: Record<string, boolean>) => {
-    const accesses = Object.values(enabledByMemberId);
+export const isApiAccessOnForEveryone = (members: ApiMemberUsage[], enabledByMemberId: Record<string, boolean>) => {
+    const accesses = members
+        .filter(({ isCurrentMember, accessUnavailableReason }) => isCurrentMember && !accessUnavailableReason)
+        .map(({ id }) => enabledByMemberId[id]);
     return accesses.length > 0 && accesses.every(Boolean);
 };
+
+export const getMemberApiAccess = (enabledByMemberId: Record<string, boolean>, isOrganizationApiEnabled: boolean) =>
+    isOrganizationApiEnabled
+        ? enabledByMemberId
+        : Object.fromEntries(Object.keys(enabledByMemberId).map((memberId) => [memberId, false]));
 
 export const getApiAccessHint = ({
     isOrganizationApiEnabled,

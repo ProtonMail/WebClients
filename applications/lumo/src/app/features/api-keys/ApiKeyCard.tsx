@@ -10,7 +10,7 @@ import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
 import type { PersonalAccessToken } from '../../remote/personalAccessToken';
 import { ApiKeyUsageExpanded, UsageSparklineCompact } from './ApiKeyUsageCharts';
-import { type TokenStatus, formatDate, getDaysRemaining, getTokenStatus } from './apiKeysHelpers';
+import { type TokenStatus, getExpiryLabel, getTokenStatus } from './apiKeysHelpers';
 
 const StatusBadge = ({ status }: { status: TokenStatus }) => {
     const labels: Record<TokenStatus, string> = {
@@ -40,14 +40,7 @@ export const ApiKeyCard = ({
 }) => {
     const [expanded, setExpanded] = useState(false);
     const status = getTokenStatus(token.ExpireTime);
-    const daysLeft = getDaysRemaining(token.ExpireTime);
-
-    const expiryLabel =
-        status === 'expired'
-            ? c('collider_2025: Info').t`Expired ` + formatDate(token.ExpireTime)
-            : daysLeft === 1
-              ? c('collider_2025: Info').t`Expires tomorrow`
-              : c('collider_2025: Info').t`Expires ` + formatDate(token.ExpireTime);
+    const expiryLabel = getExpiryLabel(token.ExpireTime);
 
     const toggleExpanded = () => setExpanded((v) => !v);
 

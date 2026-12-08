@@ -7,7 +7,8 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
+import { HTTP_STATUS_CODE, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
@@ -21,13 +22,14 @@ import {
 import { ApiKeyCard } from './ApiKeyCard';
 import { CreateKeyForm } from './CreateKeyForm';
 import { TokenRevealModal } from './TokenRevealModal';
+import { getCreationDisabledNotice, getNoSeatNotice, sortNewestFirst } from './apiKeysHelpers';
 
 import './ApiKeysPanel.scss';
 
 const ApiKeysPanel = () => {
     const api = useApi();
     const { createNotification } = useNotifications();
-    const { hasLumoPlus } = useLumoPlan();
+    const { hasLumoPlus, isOrgAdmin } = useLumoPlan();
     const [organization, organizationLoading] = useOrganization();
     const isCreationDisabled = !!organization?.Settings?.PersonalAccessTokenCreationDisabled;
 
@@ -47,9 +49,6 @@ const ApiKeysPanel = () => {
     const { byId } = useAllPersonalAccessTokensUsage(tokenIds);
 
     const loadTokens = useCallback(async () => {
-        if (!hasLumoPlus) {
-            return;
-        }
         setIsLoading(true);
         try {
             const response = await apiRef.current<ListPersonalAccessTokensResponse>(listPersonalAccessTokensRequest());
@@ -62,15 +61,9 @@ const ApiKeysPanel = () => {
         } finally {
             setIsLoading(false);
         }
-    }, [hasLumoPlus]);
+    }, []);
 
     useEffect(() => {
-        if (!hasLumoPlus) {
-            setIsLoading(false);
-            setTokens([]);
-            return;
-        }
-
         let ignore = false;
 
         void (async () => {
@@ -99,12 +92,18 @@ const ApiKeysPanel = () => {
         return () => {
             ignore = true;
         };
-    }, [hasLumoPlus]);
+    }, []);
 
     const handleDelete = async (id: string) => {
         setDeletingIds((prev) => new Set(prev).add(id));
         try {
-            await api(deletePersonalAccessTokenRequest(id));
+            await api({ ...deletePersonalAccessTokenRequest(id), silence: [HTTP_STATUS_CODE.NOT_FOUND] }).catch(
+                (error) => {
+                    if (getApiError(error).status !== HTTP_STATUS_CODE.NOT_FOUND) {
+                        throw error;
+                    }
+                }
+            );
             setTokens((prev) => prev.filter((t) => t.PersonalAccessTokenID !== id));
             createNotification({ text: c('collider_2025: Notification').t`API key deleted` });
         } catch {
@@ -188,53 +187,54 @@ const ApiKeysPanel = () => {
 
             {!hasLumoPlus ? (
                 <div className="p-4 border radius-12 lumo-body-small lumo-color-glyph-mid lumo-bg-control-fill">
-                    {c('collider_2025: Info').t`Assign a ${LUMO_SHORT_APP_NAME} seat to create a personal API key.`}
+                    {getNoSeatNotice(isOrgAdmin)}
                 </div>
             ) : (
                 <>
                     {isCreationDisabled ? (
                         <div className="p-4 border radius-12 lumo-body-small lumo-color-glyph-mid lumo-bg-control-fill">
-                            {c('collider_2025: Info')
-                                .t`Your organization has turned off API key creation. Contact your administrator.`}
+                            {getCreationDisabledNotice(isOrgAdmin)}
                         </div>
                     ) : (
                         showCreateForm && (
                             <CreateKeyForm onCancel={() => setShowCreateForm(false)} onCreated={handleCreated} />
                         )
                     )}
-
-                    {isLoading ? (
-                        <div className="flex flex-column gap-2">
-                            <div className="api-keys-skeleton-item" />
-                            <div className="api-keys-skeleton-item" />
-                        </div>
-                    ) : tokens.length === 0 ? (
-                        <div className="flex flex-column items-center justify-center text-center gap-3 pt-12 pb-8">
-                            <div className="api-keys-empty-icon mb-1 flex items-center justify-center radius-16 lumo-color-glyph-brand-text">
-                                <LumoIcon name="KeyRound" size={24} />
-                            </div>
-                            <p className="api-keys-empty-title m-0 lumo-title-medium lumo-color-glyph">{c(
-                                'collider_2025: Title'
-                            ).t`No API keys yet`}</p>
-                            <p className="api-keys-empty-subtitle m-0 lumo-body-small lumo-color-glyph-mid">
-                                {c('collider_2025: Description')
-                                    .t`Create a key to integrate ${LUMO_SHORT_APP_NAME} with your scripts and tools.`}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="flex flex-column gap-2">
-                            {tokens.map((token) => (
-                                <ApiKeyCard
-                                    key={token.PersonalAccessTokenID}
-                                    token={token}
-                                    usage={byId[token.PersonalAccessTokenID] ?? getLoadingUsageState()}
-                                    onDelete={() => setTokenToDelete(token)}
-                                    isDeleting={deletingIds.has(token.PersonalAccessTokenID)}
-                                />
-                            ))}
-                        </div>
-                    )}
                 </>
+            )}
+
+            {isLoading ? (
+                <div className="flex flex-column gap-2">
+                    <div className="api-keys-skeleton-item" />
+                    <div className="api-keys-skeleton-item" />
+                </div>
+            ) : tokens.length === 0 ? (
+                <div className="flex flex-column items-center justify-center text-center gap-3 pt-12 pb-8">
+                    <div className="api-keys-empty-icon mb-1 flex items-center justify-center radius-16 lumo-color-glyph-brand-text">
+                        <LumoIcon name="KeyRound" size={24} />
+                    </div>
+                    <p className="api-keys-empty-title m-0 lumo-title-medium lumo-color-glyph">{c(
+                        'collider_2025: Title'
+                    ).t`No API keys yet`}</p>
+                    {hasLumoPlus && !isCreationDisabled && (
+                        <p className="api-keys-empty-subtitle m-0 lumo-body-small lumo-color-glyph-mid">
+                            {c('collider_2025: Description')
+                                .t`Create a key to integrate ${LUMO_SHORT_APP_NAME} with your scripts and tools.`}
+                        </p>
+                    )}
+                </div>
+            ) : (
+                <div className="flex flex-column gap-2">
+                    {sortNewestFirst(tokens).map((token) => (
+                        <ApiKeyCard
+                            key={token.PersonalAccessTokenID}
+                            token={token}
+                            usage={byId[token.PersonalAccessTokenID] ?? getLoadingUsageState()}
+                            onDelete={() => setTokenToDelete(token)}
+                            isDeleting={deletingIds.has(token.PersonalAccessTokenID)}
+                        />
+                    ))}
+                </div>
             )}
         </div>
     );

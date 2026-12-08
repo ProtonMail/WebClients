@@ -1,9 +1,12 @@
 import { CryptoProxy } from '@protontech/crypto';
 import type { PublicKeyReference } from '@protontech/crypto';
+import { differenceInCalendarDays } from 'date-fns';
 import { c, msgid } from 'ttag';
 
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
 
+import type { PersonalAccessToken } from '../../remote/personalAccessToken';
 import { formatCredits } from '../api-docs/apiTokenPricing';
 
 export const EXPIRATION_OPTIONS = [
@@ -19,11 +22,6 @@ export const getExpirationTimestamp = (days: number) => Math.floor(Date.now() / 
 
 export const formatDate = (unixTs: number) =>
     new Date(unixTs * 1000).toLocaleDateString(dateLocale.code, { year: 'numeric', month: 'short', day: 'numeric' });
-
-export const getDaysRemaining = (unixTs: number) => {
-    const diff = unixTs - Math.floor(Date.now() / 1000);
-    return Math.ceil(diff / 86400);
-};
 
 export async function buildPersonalAccessTokenKey(publicKey: PublicKeyReference): Promise<string> {
     const tokenKeyBytes = crypto.getRandomValues(new Uint8Array(32));
@@ -43,6 +41,35 @@ export const getTokenStatus = (expireTime: number): TokenStatus => {
     if (expireTime - now < EXPIRING_SOON_THRESHOLD) return 'expiring';
     return 'active';
 };
+
+export const getExpiryLabel = (expireTime: number) => {
+    const date = formatDate(expireTime);
+    if (getTokenStatus(expireTime) === 'expired') {
+        return c('collider_2025: Info').t`Expired ${date}`;
+    }
+    const daysLeft = differenceInCalendarDays(new Date(expireTime * 1000), new Date());
+    if (daysLeft === 0) {
+        return c('collider_2025: Info').t`Expires today`;
+    }
+    if (daysLeft === 1) {
+        return c('collider_2025: Info').t`Expires tomorrow`;
+    }
+    return c('collider_2025: Info').t`Expires ${date}`;
+};
+
+export const sortNewestFirst = (tokens: PersonalAccessToken[]) =>
+    [...tokens].sort((a, b) => b.CreateTime - a.CreateTime);
+
+export const getCreationDisabledNotice = (isOrgAdmin: boolean) =>
+    isOrgAdmin
+        ? c('collider_2025: Info').t`API key creation is turned off for your organization.`
+        : c('collider_2025: Info').t`Your organization has turned off API key creation. Contact your administrator.`;
+
+export const getNoSeatNotice = (isOrgAdmin: boolean) =>
+    isOrgAdmin
+        ? c('collider_2025: Info').t`Assign a ${LUMO_SHORT_APP_NAME} seat to create a personal API key.`
+        : c('collider_2025: Info')
+              .t`Ask your organization administrator to assign you a ${LUMO_SHORT_APP_NAME} seat to create API keys.`;
 
 export const formatTokenCount = (n: number): string => {
     if (n >= 999_950) return `${(n / 1_000_000).toFixed(1)}M`;

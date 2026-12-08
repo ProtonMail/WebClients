@@ -143,6 +143,7 @@ export const TopUpModal = ({
             : DEFAULT_TOP_UP_AMOUNT
     );
     const debouncedAmount = useDebounceInput(amount);
+    const [invalidOtherAmount, setInvalidOtherAmount] = useState(false);
     const [latestCheck, setLatestCheck] = useState<CheckedTopUp>();
     const [subscriptions = [], loadingSubscriptions] = useAllSubscriptions();
     const [user, loadingUser] = useUser();
@@ -384,6 +385,7 @@ export const TopUpModal = ({
                     onChangeCurrency={setCurrency}
                     disableCurrencySelector={disableCurrencySelector}
                     presetWholeAmounts={presetWholeAmounts}
+                    onOtherAmountInvalid={setInvalidOtherAmount}
                 />
                 {currentCheck && (
                     <TopUpSummary check={currentCheck} amountTitle={getAmountLabel?.(debouncedAmount, currency)} />
@@ -403,12 +405,14 @@ export const TopUpModal = ({
                         {c('Payments').t`Paid from your account credit.`}
                     </p>
                 ) : (
-                    <PaymentWrapper
-                        {...paymentFacade}
-                        noMaxWidth
-                        minCreditAmount={lowAmount ? toAmountDue(minAmount) : 0}
-                        minCreditLabel={getAmountLabel?.(minAmount, currency)}
-                    />
+                    !invalidOtherAmount && (
+                        <PaymentWrapper
+                            {...paymentFacade}
+                            noMaxWidth
+                            minCreditAmount={lowAmount ? toAmountDue(minAmount) : 0}
+                            minCreditLabel={getAmountLabel?.(minAmount, currency)}
+                        />
+                    )
                 )}
                 {!paidByAccountCredit && amountToCharge && (
                     <p

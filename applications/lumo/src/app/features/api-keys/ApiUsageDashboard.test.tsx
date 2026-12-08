@@ -73,11 +73,18 @@ describe('ApiUsageDashboard balance card', () => {
         await waitFor(() => expect(getBalanceAmount()).toBe('5.56 credits'));
     });
 
-    it('warns when the balance is running low', async () => {
-        setup(withBalance('5.0000000000'));
+    it('warns when the balance is below 5 credits', async () => {
+        setup(withBalance('4.9900000000'));
 
         expect(await screen.findByText(lowBalanceMessage)).toBeInTheDocument();
-        expect(getBalanceAmount()).toBe('5 credits');
+        expect(getBalanceAmount()).toBe('4.99 credits');
+    });
+
+    it('does not warn at exactly 5 credits', async () => {
+        setup(withBalance('5.0000000000'));
+
+        await waitFor(() => expect(getBalanceAmount()).toBe('5 credits'));
+        expect(screen.queryByText(lowBalanceMessage)).not.toBeInTheDocument();
     });
 
     it('pauses requests when the balance is empty', async () => {
@@ -115,19 +122,22 @@ describe('ApiUsageDashboard balance card', () => {
     });
 
     it('shows the debug balance override over the fetched balance', async () => {
-        setDebugApiCreditBalance(5);
+        setDebugApiCreditBalance(4);
         const api = setup(withBalance('15.0000000000'));
 
         await waitFor(() => expect(api).toHaveBeenCalled());
-        expect(getBalanceAmount()).toBe('5 credits');
+        expect(getBalanceAmount()).toBe('4 credits');
         expect(screen.getByText(lowBalanceMessage)).toBeInTheDocument();
     });
 
-    it('shows the organization balance to a member without a top-up button', async () => {
-        setup(withBalance('15.0000000000'), { isOrgMember: true });
+    it('does not show the balance to an organization member, who cannot read it', async () => {
+        const api = setup(withBalance('15.0000000000'), { isOrgMember: true });
 
-        await waitFor(() => expect(getBalanceAmount()).toBe('15 credits'));
-        expect(screen.getByText('Organization API balance')).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Top up balance' })).not.toBeInTheDocument();
+        expect(await screen.findByText('Pay as you go')).toBeInTheDocument();
+        await waitFor(() => expect(api).toHaveBeenCalled());
+        expect(getBalanceAmount()).toBeUndefined();
+        expect(screen.queryByText('Balance unavailable')).not.toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'API usage' })).toBeInTheDocument();
+        expect(screen.getByText('Monitor your API token usage.')).toBeInTheDocument();
     });
 });
