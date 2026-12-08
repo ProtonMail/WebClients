@@ -2,7 +2,7 @@ import { c, msgid } from 'ttag';
 
 import { organizationActions } from '@proton/account/organization';
 import { useDispatch } from '@proton/account/store/hooks';
-import { useUserPermissions } from '@proton/account/userPermissions/hooks';
+import { useIsOrganizationOwner } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -17,7 +17,7 @@ import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLa
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import useLoading from '@proton/hooks/useLoading';
-import { sendRecoveryMethodReminder, updateOrganizationSettings } from '@proton/shared/lib/api/organization';
+import { sendRecoveryMethodReminder, updateAdminOptionalForPasswordChange } from '@proton/shared/lib/api/organization';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { OrganizationExtended, OrganizationSettings } from '@proton/shared/lib/interfaces/Organization';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -38,8 +38,7 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
     const isSendReminderEnabled = useFlag('MemberResetSendReminder');
     const [membersWithoutRecovery] = useMembersWithoutRecovery();
 
-    const [{ permissions }] = useUserPermissions();
-    const canSavePolicy = permissions?.['account.security_policy.update'];
+    const [isOrganizationOwner] = useIsOrganizationOwner();
 
     if (!organization) {
         return <Loader />;
@@ -61,7 +60,7 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
                 })
             );
             const organizationSettings = await api<OrganizationSettings>(
-                updateOrganizationSettings({ AdminOptionalForPasswordChange: nextAdminOptional })
+                updateAdminOptionalForPasswordChange(nextAdminOptional)
             );
             dispatch(organizationActions.updateOrganizationSettings({ value: organizationSettings }));
             createNotification({
@@ -100,10 +99,10 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
                         )}
                     </span>
                     {isSendReminderEnabled && (
-                        <PermissionTooltip hasPermission={!!canSavePolicy}>
+                        <PermissionTooltip hasPermission={isOrganizationOwner}>
                             <Button
                                 loading={sendingReminder}
-                                disabled={!canSavePolicy}
+                                disabled={!isOrganizationOwner}
                                 onClick={() => withSendingReminder(handleSendReminder())}
                             >{c('Action').t`Send reminder`}</Button>
                         </PermissionTooltip>
@@ -112,7 +111,7 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
             )}
 
             <PermissionBanner
-                hasPermission={!!canSavePolicy}
+                hasPermission={isOrganizationOwner}
                 className="mb-4 max-w-custom"
                 style={{ '--max-w-custom': '43em' }}
             />
@@ -127,12 +126,12 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
                     </label>
                 </SettingsLayoutLeft>
                 <SettingsLayoutRight isToggleContainer>
-                    <PermissionTooltip hasPermission={!!canSavePolicy}>
+                    <PermissionTooltip hasPermission={isOrganizationOwner}>
                         <Toggle
                             id="member-reset-admin-required"
                             checked={isAdminRequired}
                             loading={loading}
-                            disabled={!canSavePolicy}
+                            disabled={!isOrganizationOwner}
                             onChange={() => withLoading(handleToggle())}
                         >
                             {isAdminRequired ? c('Status').t`Enabled` : c('Status').t`Disabled`}
