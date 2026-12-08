@@ -81,6 +81,8 @@ The package exposes exactly two entry points to the rest of the monorepo:
 
 Everything else (`modules/`, `modals/`, `components/`, `internal/`, `legacy/`) is private and off-limits to external apps.
 
+One exception: `@proton/drive/public/testing/*` holds test code only. Today that is `pageObjects`, the page objects the Drive and Docs e2e suites share with the Drive tests (`modules/testing/pageObjects`). It is for test suites, never for app code, and has no stability promise.
+
 These import boundaries are enforced by the oxlint rule `proton/restricted-imports`, configured in `packages/oxlint-config/src/restrictedImports.ts`.
 
 The Drive team is responsbile to provide stable interfaces for the Drive SDK and modules built on top of it. Any changes to the interfaces will be announced, documented, and provided with a migration support.
