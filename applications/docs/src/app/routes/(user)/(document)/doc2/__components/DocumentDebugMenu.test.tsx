@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 
 import { CryptoProxy } from '@protontech/crypto'
 import { SquashError, version } from '@proton-docs/realtime-sdk'
-import type { DebugArtifacts, HistoryEntry, SquashErrorReason } from '@proton-docs/realtime-sdk'
+import type { DebugArtifacts, HistoryEntry, SessionDiagnostics, SquashErrorReason } from '@proton-docs/realtime-sdk'
 import JSZip from 'jszip'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
@@ -65,6 +65,10 @@ const HISTORY: HistoryEntry[] = [
 ]
 const BUFFER: DebugArtifacts['buffer'] = [{ since: 700, content: new Uint8Array([6]) }]
 
+function diagnostics(documentSize: number, documentUpdateCount: number): SessionDiagnostics {
+  return { sdkVersion: version, entries: [], error: undefined, documentSize, documentUpdateCount }
+}
+
 function renderMenu({ baseUpdateCount = 3 } = {}) {
   const fake = createFakeSession({ status: { name: 'connected' }, delivery: 'pending', baseCommitId: 'commit-1' })
   fake.mocks.getBaseState.mockReturnValue({
@@ -76,6 +80,7 @@ function renderMenu({ baseUpdateCount = 3 } = {}) {
     config: { clientId: SESSION_CLIENT_ID },
     squash: vi.fn(async () => {}),
     exportDebugArtifacts: vi.fn(() => ({ baseCommit: BASE_COMMIT, sentOrReceived: [], outbox: [], buffer: BUFFER })),
+    getDiagnostics: vi.fn(() => diagnostics(2_400_000, 42)),
   })
   const editorInvoker = {
     getClientId: vi.fn(async () => EDITOR_CLIENT_ID),
@@ -139,6 +144,31 @@ describe('DocumentDebugMenu', () => {
     expect(diagnostics).toHaveTextContent(`SDK version: ${version}`)
     expect(session.exportDebugArtifacts).not.toHaveBeenCalled()
     expect(session.getHistory).not.toHaveBeenCalled()
+  })
+
+  test("shows the document's size, against the size lock, and its document update count, read once each time it opens", async () => {
+    const { session } = renderMenu()
+    expect(session.getDiagnostics).not.toHaveBeenCalled()
+
+    await open()
+
+    const rows = screen.getByTestId('debug-diagnostics')
+    expect(rows).toHaveTextContent('Document size: 2.29 MB (10.0% of the size lock)')
+    expect(rows).toHaveTextContent('Document updates: 42')
+    expect(session.getDiagnostics).toHaveBeenCalledTimes(1)
+
+    session.getDiagnostics.mockReturnValue(diagnostics(12_000_000, 43))
+    await userEvent.click(screen.getByRole('button', { name: 'Copy Y.Doc as JSON' }))
+    expect(rows).toHaveTextContent('Document updates: 42')
+    expect(session.getDiagnostics).toHaveBeenCalledTimes(1)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close menu' }))
+    await open()
+
+    const reopened = screen.getByTestId('debug-diagnostics')
+    expect(reopened).toHaveTextContent('Document size: 11.44 MB (50.0% of the size lock)')
+    expect(reopened).toHaveTextContent('Document updates: 43')
+    expect(session.getDiagnostics).toHaveBeenCalledTimes(2)
   })
 
   test.each([
