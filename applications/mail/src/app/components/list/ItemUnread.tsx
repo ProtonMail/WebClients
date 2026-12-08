@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { c } from 'ttag';
 
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
@@ -34,4 +36,4 @@ const ItemUnread = ({ element, labelID, className, isSelected }: Props) => {
     );
 };
 
-export default ItemUnread;
+export default memo(ItemUnread);
