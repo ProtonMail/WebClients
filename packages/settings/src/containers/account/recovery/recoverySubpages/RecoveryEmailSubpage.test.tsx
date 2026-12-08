@@ -10,13 +10,13 @@ import RecoveryEmailSubpage from './RecoveryEmailSubpage';
 vi.mock('@proton/account/recovery/sentinelHooks');
 vi.mock('@proton/account-recovery/recovery/useUpdateAccountRecovery');
 vi.mock('@proton/theme/ThemeProvider');
-vi.mock('@proton/components/containers/recovery/email/RecoveryEmail', () => ({
+vi.mock('@proton/account-recovery/recovery/email/RecoveryEmail', () => ({
     __esModule: true,
     default: () => {
         return null;
     },
 }));
-vi.mock('@proton/components/containers/recovery/LastChanged', () => ({
+vi.mock('@proton/account-recovery/recovery/LastChanged', () => ({
     LastChanged: () => {
         return null;
     },

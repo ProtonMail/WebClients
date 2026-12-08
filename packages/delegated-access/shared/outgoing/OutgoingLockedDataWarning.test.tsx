@@ -16,7 +16,7 @@ vi.mock('@proton/features/useFeature', () => ({
     default: vi.fn(),
 }));
 
-vi.mock('@proton/components/containers/keys/reactivateKeys/ReactivateKeysModal', () => ({
+vi.mock('@proton/account-recovery/recovery/reactivateKeys/ReactivateKeysModal', () => ({
     __esModule: true,
     default: ({ open, keyReactivationRequests }: { open: boolean; keyReactivationRequests: unknown[] }) =>
         open ? <div data-testid="reactivate-keys-modal">{keyReactivationRequests.length} requests</div> : null,

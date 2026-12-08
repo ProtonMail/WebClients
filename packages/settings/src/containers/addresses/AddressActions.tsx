@@ -13,7 +13,6 @@ import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
 import type { DropdownActionProps } from '@proton/components/components/dropdown/DropdownActions';
 import DropdownActions from '@proton/components/components/dropdown/DropdownActions';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import EditExternalAddressModal from '@proton/components/containers/account/EditExternalAddressModal';
 import useAddressFlags from '@proton/components/hooks/useAddressFlags';
 import { useErrorWrapper } from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
@@ -30,6 +29,8 @@ import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { Member } from '@proton/shared/lib/interfaces/Member';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import isTruthy from '@proton/utils/isTruthy';
+
+import EditExternalAddressModal from '../account/EditExternalAddressModal';
 
 interface Props {
     address: Address;

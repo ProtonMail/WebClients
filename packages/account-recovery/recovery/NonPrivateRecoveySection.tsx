@@ -4,11 +4,11 @@ import { c } from 'ttag';
 
 import { DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import { RecoveryFieldForm } from '@proton/components/containers/recovery/RecoveryFieldForm';
-import RecoveryEmail from '@proton/components/containers/recovery/email/RecoveryEmail';
-import RecoveryPhone from '@proton/components/containers/recovery/phone/RecoveryPhone';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 
+import { RecoveryFieldForm } from './RecoveryFieldForm';
+import RecoveryEmail from './email/RecoveryEmail';
+import RecoveryPhone from './phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from './useUpdateAccountRecovery';
 
 const NonPrivateRecoverySection = () => {

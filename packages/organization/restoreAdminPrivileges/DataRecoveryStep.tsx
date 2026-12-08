@@ -2,14 +2,14 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import type { ReactivateKeysContentProps } from '@proton/account-recovery/recovery/reactivateKeys/interface';
+import { useReactivateKeysForms } from '@proton/account-recovery/recovery/reactivateKeys/useReactivateKeysForms';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
-import type { ReactivateKeysContentProps } from '@proton/components/containers/keys/reactivateKeys/interface';
-import { useReactivateKeysForms } from '@proton/components/containers/keys/reactivateKeys/useReactivateKeysForms';
 import { pick } from '@proton/shared/lib/helpers/object';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { getInitialStates } from '@proton/shared/lib/keys/getInactiveKeys';

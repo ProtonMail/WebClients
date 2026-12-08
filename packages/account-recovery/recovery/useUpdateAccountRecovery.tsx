@@ -14,17 +14,17 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import AuthModal, { type AuthModalResult } from '@proton/components/containers/password/AuthModal';
-import ConfirmRemoveEmailModal from '@proton/components/containers/recovery/email/ConfirmRemoveEmailModal';
-import VerifyRecoveryEmailModal from '@proton/components/containers/recovery/email/VerifyRecoveryEmailModal';
-import ConfirmRemovePhoneModal from '@proton/components/containers/recovery/phone/ConfirmRemovePhoneModal';
-import VerifyRecoveryPhoneModal from '@proton/components/containers/recovery/phone/VerifyRecoveryPhoneModal';
-import { useRecoverySettingsTelemetry } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
 import useLoading from '@proton/hooks/useLoading';
 import { unlockPasswordChanges } from '@proton/shared/lib/api/user';
 import { SETTINGS_STATUS, type UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import noop from '@proton/utils/noop';
 
 import { RecoveryMethodWarningModal } from './RecoveryMethodWarningModal';
+import ConfirmRemoveEmailModal from './email/ConfirmRemoveEmailModal';
+import VerifyRecoveryEmailModal from './email/VerifyRecoveryEmailModal';
+import ConfirmRemovePhoneModal from './phone/ConfirmRemovePhoneModal';
+import VerifyRecoveryPhoneModal from './phone/VerifyRecoveryPhoneModal';
+import { useRecoverySettingsTelemetry } from './recoverySettingsTelemetry';
 
 interface UseUpdateAccountRecoveryOptions {
     sendSettingEnabledTelemetry?: boolean;

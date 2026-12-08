@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import ValidationError from '@proton/account/delegatedAccess/ValidationError';
 import { addDelegatedAccessThunk } from '@proton/account/delegatedAccess/outgoingActions';
 import { useAddContactInputs } from '@proton/account/delegatedAccess/shared/outgoing/useAddContactInputs';
@@ -13,7 +14,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import { useRecoverySettingsTelemetry } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME, SECOND } from '@proton/shared/lib/constants';

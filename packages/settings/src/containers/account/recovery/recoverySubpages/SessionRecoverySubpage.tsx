@@ -1,5 +1,8 @@
 import { c } from 'ttag';
 
+import ConfirmDisableSessionRecoveryModal from '@proton/account-recovery/recovery/ConfirmDisableSessionRecoveryModal';
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
+import { useRecoverySettingsTelemetry } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
 import {
     selectAvailableRecoveryMethods,
@@ -18,9 +21,6 @@ import ReauthUsingRecoveryModal from '@proton/components/containers/account/Reau
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import InitiateSessionRecoveryModal from '@proton/components/containers/account/sessionRecovery/InitiateSessionRecoveryModal';
-import ConfirmDisableSessionRecoveryModal from '@proton/components/containers/recovery/ConfirmDisableSessionRecoveryModal';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
-import { useRecoverySettingsTelemetry } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
 import useLoading from '@proton/hooks/useLoading';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';
 import { IcShieldExclamationFilled } from '@proton/icons/icons/IcShieldExclamationFilled';

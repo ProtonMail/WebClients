@@ -2,8 +2,9 @@ import { updateDeviceRecoverySettingsThunk } from '@proton/account/recovery/devi
 import type { selectRecoveryFileData } from '@proton/account/recovery/recoveryFile';
 import { useDispatch } from '@proton/account/store/hooks';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import VoidRecoveryFilesModal from '@proton/components/containers/recovery/VoidRecoveryFilesModal';
-import { useRecoverySettingsTelemetry } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
+
+import VoidRecoveryFilesModal from './VoidRecoveryFilesModal';
+import { useRecoverySettingsTelemetry } from './recoverySettingsTelemetry';
 
 interface UseUpdateRecoveryFileOptions {
     sendSettingEnabledTelemetry?: boolean;

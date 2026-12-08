@@ -2,23 +2,23 @@ import { Redirect, Route, Switch, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
+import { OverviewSection } from '@proton/account-recovery/recovery/OverviewSection';
+import RecoveryPageTelemetry from '@proton/account-recovery/recovery/RecoveryPageTelemetry';
+import EmergencyContacts from '@proton/account-recovery/recovery/navItems/EmergencyContacts';
+import RecoveryContacts from '@proton/account-recovery/recovery/navItems/RecoveryContacts';
+import RecoveryDevice from '@proton/account-recovery/recovery/navItems/RecoveryDevice';
+import RecoveryEmail from '@proton/account-recovery/recovery/navItems/RecoveryEmail';
+import RecoveryFile from '@proton/account-recovery/recovery/navItems/RecoveryFile';
+import RecoveryPhone from '@proton/account-recovery/recovery/navItems/RecoveryPhone';
+import RecoveryPhrase from '@proton/account-recovery/recovery/navItems/RecoveryPhrase';
+import RecoveryQrCode from '@proton/account-recovery/recovery/navItems/RecoveryQrCode';
+import SignedInReset from '@proton/account-recovery/recovery/navItems/SignedInReset';
+import { RecoverySettingsTelemetryVariantProvider } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import PrivateMainSubSettingsArea from '@proton/components/containers/layout/PrivateMainSubSettingsArea';
 import SettingsNavGroup from '@proton/components/containers/layout/SettingsNavGroup';
 import { getSectionPath, getSubroutePath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
-import { OverviewSection } from '@proton/components/containers/recovery/OverviewSection';
-import RecoveryPageTelemetry from '@proton/components/containers/recovery/RecoveryPageTelemetry';
-import EmergencyContacts from '@proton/components/containers/recovery/navItems/EmergencyContacts';
-import RecoveryContacts from '@proton/components/containers/recovery/navItems/RecoveryContacts';
-import RecoveryDevice from '@proton/components/containers/recovery/navItems/RecoveryDevice';
-import RecoveryEmail from '@proton/components/containers/recovery/navItems/RecoveryEmail';
-import RecoveryFile from '@proton/components/containers/recovery/navItems/RecoveryFile';
-import RecoveryPhone from '@proton/components/containers/recovery/navItems/RecoveryPhone';
-import RecoveryPhrase from '@proton/components/containers/recovery/navItems/RecoveryPhrase';
-import RecoveryQrCode from '@proton/components/containers/recovery/navItems/RecoveryQrCode';
-import SignedInReset from '@proton/components/containers/recovery/navItems/SignedInReset';
-import { RecoverySettingsTelemetryVariantProvider } from '@proton/components/containers/recovery/recoverySettingsTelemetry';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import type { getAccountAppRoutes } from '../routes';

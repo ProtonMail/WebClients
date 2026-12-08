@@ -12,13 +12,13 @@ vi.mock('@proton/account/recovery/sentinelHooks');
 vi.mock('@proton/account-recovery/recovery/useUpdateAccountRecovery');
 vi.mock('@proton/theme/ThemeProvider');
 vi.mock('@proton/components/hooks/useMyCountry');
-vi.mock('@proton/components/containers/recovery/phone/RecoveryPhone', () => ({
+vi.mock('@proton/account-recovery/recovery/phone/RecoveryPhone', () => ({
     __esModule: true,
     default: () => {
         return null;
     },
 }));
-vi.mock('@proton/components/containers/recovery/LastChanged', () => ({
+vi.mock('@proton/account-recovery/recovery/LastChanged', () => ({
     LastChanged: () => {
         return null;
     },

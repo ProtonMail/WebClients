@@ -30,7 +30,7 @@ vi.mock('@proton/features/useFeature', () => ({
     default: vi.fn(),
 }));
 
-vi.mock('@proton/components/containers/keys/reactivateKeys/ReactivateKeysModal', () => ({
+vi.mock('@proton/account-recovery/recovery/reactivateKeys/ReactivateKeysModal', () => ({
     __esModule: true,
     default: () => null,
 }));

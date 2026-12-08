@@ -9,9 +9,6 @@ import { InboxDesktopSettingsSection } from '@proton/components/containers/deskt
 import { SimpleEditorProvider } from '@proton/components/containers/editor/SimpleEditorContext';
 import PmMeSection from '@proton/components/containers/general/PmMeSection';
 import ImportExportAppSection from '@proton/components/containers/importExportApp/ImportExportAppSection';
-import AddressKeysSection from '@proton/components/containers/keys/AddressKeysSection';
-import PostQuantumKeysOptInSection from '@proton/components/containers/keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection';
-import UserKeysSection from '@proton/components/containers/keys/UserKeysSection';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getIsSectionAvailable, getSectionPath } from '@proton/components/containers/layout/helper';
@@ -46,6 +43,9 @@ import CatchAllSection from '@proton/organization/domains/CatchAllSection';
 import DomainsSection, { useShowDomainsUpsell } from '@proton/organization/domains/DomainsSection';
 
 import AddressesSection from '../addresses/AddressesSection';
+import AddressKeysSection from '../keys/AddressKeysSection';
+import PostQuantumKeysOptInSection from '../keys/PostQuantumKeysOptInSection/PostQuantumKeysOptInSection';
+import UserKeysSection from '../keys/UserKeysSection';
 import MessagesGeneralSection from './MessagesGeneralSection';
 import type { getMailAppRoutes } from './routes';
 import { getHasPmMeAddress } from './routes';

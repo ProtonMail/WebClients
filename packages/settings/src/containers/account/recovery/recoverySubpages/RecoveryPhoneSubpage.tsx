@@ -2,6 +2,9 @@ import { useState } from 'react';
 
 import { c } from 'ttag';
 
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
+import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFieldForm';
+import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
@@ -11,9 +14,6 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import SettingsDescription from '@proton/components/containers/account/SettingsDescription';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
-import { RecoveryFieldForm } from '@proton/components/containers/recovery/RecoveryFieldForm';
-import RecoveryPhone from '@proton/components/containers/recovery/phone/RecoveryPhone';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 import { BRAND_NAME } from '@proton/shared/lib/constants';

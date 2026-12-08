@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
+import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { DateCountdown } from '@proton/account/delegatedAccess/emergencyContact/DateCountdown';
 import {
     getFormattedAccessibleAtDate,
@@ -30,7 +31,6 @@ import TableCell from '@proton/components/components/table/TableCell';
 import TableHeader from '@proton/components/components/table/TableHeader';
 import TableHeaderCell from '@proton/components/components/table/TableHeaderCell';
 import TableRow from '@proton/components/components/table/TableRow';
-import { LastChanged } from '@proton/components/containers/recovery/LastChanged';
 import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedText';
 import { IcCalendarGrid } from '@proton/icons/icons/IcCalendarGrid';
 import { IcHourglass } from '@proton/icons/icons/IcHourglass';

@@ -1,11 +1,11 @@
 import { c } from 'ttag';
 
+import ReactivateKeysModal from '@proton/account-recovery/recovery/reactivateKeys/ReactivateKeysModal';
+import lockSvg from '@proton/account-recovery/recovery/recover-data-banner-lock.svg';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
 import { Button } from '@proton/atoms/Button/Button';
 import { DashboardCard, DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
-import ReactivateKeysModal from '@proton/components/containers/keys/reactivateKeys/ReactivateKeysModal';
-import lockSvg from '@proton/components/containers/recovery/recover-data-banner-lock.svg';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 

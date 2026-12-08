@@ -1,5 +1,6 @@
 import { c } from 'ttag';
 
+import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useUser } from '@proton/account/user/hooks';
 import { userSettingsActions } from '@proton/account/userSettings';
@@ -8,12 +9,12 @@ import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Href } from '@proton/atoms/Href/Href';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
+import Toggle from '@proton/components/components/toggle/Toggle';
 import { SettingsCardRows } from '@proton/components/containers/account/SettingsCardRows';
 import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import ToggleAssistantContainer from '@proton/components/containers/general/ToggleAssistant/ToggleAssistantContainer';
-import DailyEmailNotificationToggle from '@proton/components/containers/recovery/DailyEmailNotificationToggle';
-import RecoveryEmail from '@proton/components/containers/recovery/email/RecoveryEmail';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
+import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { patchNews } from '@proton/shared/lib/api/settings';
 import { APPS, MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -34,6 +35,7 @@ const MessagesGeneralSection = () => {
     const { createNotification } = useNotifications();
     const accountRecovery = useUpdateAccountRecovery();
     const assistantFeatureEnabled = useAssistantFeatureEnabled();
+    const [loadingEmailNotify, withLoadingEmailNotify] = useLoading();
 
     const showRecoveryEmailInput = !user.isPrivate;
     const canEnableDailyEmails = !!userSettings?.Email?.Value;
@@ -86,11 +88,12 @@ const MessagesGeneralSection = () => {
                             </>
                         }
                         toggle={
-                            <DailyEmailNotificationToggle
+                            <Toggle
                                 id="dailyNotificationsToggle"
-                                isEnabled={isDailyEmailEnabled}
-                                canEnable={canEnableDailyEmails}
-                                onChange={handleChangeEmailNotify}
+                                loading={loadingEmailNotify}
+                                checked={isDailyEmailEnabled}
+                                disabled={!canEnableDailyEmails}
+                                onChange={() => withLoadingEmailNotify(handleChangeEmailNotify())}
                             />
                         }
                     />

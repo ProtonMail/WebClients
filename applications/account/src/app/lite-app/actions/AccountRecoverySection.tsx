@@ -1,5 +1,8 @@
 import { c } from 'ttag';
 
+import SignInWithAnotherDeviceSettings from '@proton/account-recovery/recovery/SignInWithAnotherDeviceSettings';
+import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail';
+import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import Toggle from '@proton/components/components/toggle/Toggle';
@@ -8,9 +11,6 @@ import SettingsLayout from '@proton/components/containers/account/SettingsLayout
 import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
 import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
 import SettingsSection from '@proton/components/containers/account/SettingsSection';
-import SignInWithAnotherDeviceSettings from '@proton/components/containers/recovery/SignInWithAnotherDeviceSettings';
-import RecoveryEmail from '@proton/components/containers/recovery/email/RecoveryEmail';
-import RecoveryPhone from '@proton/components/containers/recovery/phone/RecoveryPhone';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 
 export const AccountRecoverySection = ({ divider = true }: { divider?: boolean }) => {
