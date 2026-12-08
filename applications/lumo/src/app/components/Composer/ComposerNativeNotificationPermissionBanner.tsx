@@ -36,5 +36,5 @@ export const ComposerNativeNotificationPermissionBanner = ({
 
     if (!hasNotifyingSchedule) return null;
 
-    return <NativeNotificationPermissionBanner className="mx-1.5" key={messageChain[0]?.conversationId} dismissible />;
+    return <NativeNotificationPermissionBanner key={messageChain[0]?.conversationId} dismissible />;
 };

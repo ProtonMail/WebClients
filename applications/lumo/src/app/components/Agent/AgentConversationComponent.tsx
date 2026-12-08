@@ -11,6 +11,7 @@ import { useLumoSelector } from '../../redux/hooks';
 import { selectConversationErrors } from '../../redux/slices/meta/errors';
 import { ComposerMode, type Conversation } from '../../types';
 import { ComposerComponent } from '../Composer/ComposerComponent';
+import { ComposerPreInputPortal } from '../Composer/ComposerPreInputPortal';
 import { ArtifactProvider } from '../Conversation/artifact/ArtifactContext';
 import { MessageChainComponent } from '../Conversation/messageChain/MessageChainComponent';
 import { FloatingRetryPanel } from '../FloatingRetryPanel';
@@ -77,10 +78,12 @@ const AgentConversationLayout = ({
                 className="pt-2 md:px-6"
                 conversationId={conversationId}
             />
-            {conversationErrors.length > 0 && (
-                <ErrorCard error={conversationErrors[0]} index={0} onRetry={handleRetryGeneration} />
-            )}
             <div ref={composerContainerRef} className="lumo-chat-item no-print flex flex-column w-full px-4 md:px-6">
+                <ComposerPreInputPortal>
+                    {conversationErrors.length > 0 && (
+                        <ErrorCard error={conversationErrors[0]} index={0} onRetry={handleRetryGeneration} />
+                    )}
+                </ComposerPreInputPortal>
                 <ComposerComponent
                     composerMode={ComposerMode.CONVERSATION}
                     handleSendMessage={handleSendMessage}

@@ -100,7 +100,7 @@ export const SketchCanvas = ({
             </div>
 
             <div className="sketch-canvas__controls shrink-0 w-full px-4 pb-4 pt-3 md:px-6 md:pb-6 md:pt-4">
-                <div className="sketch-canvas__edit-panel w-full lumo-bg-panel">
+                <div className="sketch-canvas__edit-panel w-full">
                     {shouldShowDescription && (
                         <>
                             <label className="sketch-canvas__edit-panel-text flex items-start gap-2 m-0 mb-3 px-4 py-3 border radius-12 lumo-bg-control-fill">

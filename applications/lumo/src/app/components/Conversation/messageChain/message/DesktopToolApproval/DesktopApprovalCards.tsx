@@ -140,13 +140,12 @@ const DesktopApprovalCards = ({ conversationId }: { conversationId: string | und
     };
 
     return (
-        <div className="desktop-approval-cards w-full px-1.5">
+        <div className="desktop-approval-cards w-full pb-3">
             <div
                 className={clsx(
                     'desktop-approval-cards__stack',
                     waiting > 0 && 'desktop-approval-cards__stack--depth-2',
-                    waiting > 1 && 'desktop-approval-cards__stack--depth-3',
-                    waiting > 1 ? 'mb-3' : waiting > 0 && 'mb-1.5'
+                    waiting > 1 && 'desktop-approval-cards__stack--depth-3'
                 )}
             >
                 <ConfirmCard

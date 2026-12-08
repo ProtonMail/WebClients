@@ -3,6 +3,45 @@
 im.$breakpoints: $breakpoints-product;
 im.$media-expressions: $media-expressions;
 
+$fixed-composer-inline-inset: var(--lumo-space-32);
+
+.composer-pre-input {
+	// Give focus rings and the error card's offset dismiss button room inside the scrollport.
+	--composer-notice-gutter: var(--lumo-space-12);
+
+	position: relative;
+	inline-size: calc(100% + 2 * var(--composer-notice-gutter));
+	max-block-size: calc(50dvh + 2 * var(--composer-notice-gutter));
+	margin: calc(-1 * var(--composer-notice-gutter));
+	padding: var(--composer-notice-gutter);
+	overflow-y: auto;
+
+	> * {
+		flex-shrink: 0;
+	}
+
+	// A mounted but hidden notice must not take up a gap in the stack.
+	> .composer-notification-card--hidden {
+		position: absolute;
+	}
+
+	&:not(:has(> :not(.composer-notification-card--hidden, .composer-pre-input-portal:empty))) {
+		display: none;
+	}
+
+	&.composer-pre-input--fixed-editor {
+		@include im.media('<=small') {
+			align-self: center;
+			inline-size: calc(100dvw - 2 * #{$fixed-composer-inline-inset} + 2 * var(--composer-notice-gutter));
+		}
+	}
+}
+
+.composer-fixed-input {
+	inset-block-end: var(--lumo-space-16);
+	inset-inline: $fixed-composer-inline-inset;
+}
+
 .composer-input-glow-wrapper {
 	overflow: visible;
 }

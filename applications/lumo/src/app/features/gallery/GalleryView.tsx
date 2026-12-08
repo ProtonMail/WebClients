@@ -10,6 +10,7 @@ import lumojiCreateDark from '@proton/styles/assets/img/lumo/lumoji-create-dark.
 import lumojiCreateLight from '@proton/styles/assets/img/lumo/lumoji-create-light.svg';
 
 import { ComposerComponent } from '../../components/Composer/ComposerComponent';
+import { ComposerPreInputPortal } from '../../components/Composer/ComposerPreInputPortal';
 import { useFileHandling } from '../../components/Composer/hooks/useFileHandling';
 import { useNativeComposerVisibilityApi } from '../../components/Composer/hooks/useNativeComposerVisibilityApi';
 import { FilesManagementView } from '../../components/Files';
@@ -77,8 +78,10 @@ const GalleryComposerPanel = ({
     return (
         <div className={clsx('gallery-bottom w-full', !isSmallScreen && 'absolute')}>
             <div className="gallery-inner mx-auto">
-                <GalleryImageLimitUpsell />
                 <div className="gallery-composer-wrapper">
+                    <ComposerPreInputPortal>
+                        <GalleryImageLimitUpsell />
+                    </ComposerPreInputPortal>
                     <ComposerComponent
                         composerMode={ComposerMode.GALLERY}
                         handleSendMessage={handleSendMessage}
@@ -207,7 +210,9 @@ const CreateTabContent = ({
                     </h1>
                 </div>
                 <div className="composer-container md:px-4 w-full">
-                    <GalleryImageLimitUpsell />
+                    <ComposerPreInputPortal>
+                        <GalleryImageLimitUpsell />
+                    </ComposerPreInputPortal>
                     <ComposerComponent
                         composerMode={ComposerMode.GALLERY}
                         handleSendMessage={handleSendMessage}
@@ -216,7 +221,7 @@ const CreateTabContent = ({
                         autoOpenSketch={gallerySketchTrigger}
                         onShowDriveBrowser={onShowDriveBrowser}
                         placeholder={c('collider_2025:Placeholder').t`Describe your image...`}
-                        className="main-container fixed bottom-0 md:static w-full z-20"
+                        fixedOnSmallScreen
                     />
                 </div>
                 {/* <DiscoverList onSuggestionClick={onSuggestionClick} /> */}

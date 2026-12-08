@@ -20,7 +20,7 @@ export const ScrollToBottomButton = ({
     floatingContent?: React.ReactNode;
 }) => {
     const floatingContainerRef = useRef<HTMLDivElement>(null);
-    const [composerPosition, setComposerPosition] = useState({ height: 0, topOffset: 0 });
+    const [composerTopOffset, setComposerTopOffset] = useState(0);
 
     useEffect(() => {
         const updateComposerPosition = () => {
@@ -28,17 +28,21 @@ export const ScrollToBottomButton = ({
                 const rect = composerContainerRef.current.getBoundingClientRect();
                 const parent = floatingContainerRef.current?.offsetParent;
                 const parentBottom = parent?.getBoundingClientRect().bottom ?? rect.bottom;
-                setComposerPosition({ height: rect.height, topOffset: parentBottom - rect.top });
+                setComposerTopOffset(parentBottom - rect.top);
             }
         };
 
         updateComposerPosition();
 
-        // Use ResizeObserver for composer size changes
+        // Keep Answer now anchored to the composer when either the composer or the message viewport changes size.
         let resizeObserver: ResizeObserver | null = null;
         if (composerContainerRef.current) {
             resizeObserver = new ResizeObserver(updateComposerPosition);
             resizeObserver.observe(composerContainerRef.current);
+            const messageViewport = floatingContainerRef.current?.offsetParent;
+            if (messageViewport) {
+                resizeObserver.observe(messageViewport);
+            }
         }
 
         // Listen for scroll and resize events
@@ -59,15 +63,13 @@ export const ScrollToBottomButton = ({
             <div
                 ref={floatingContainerRef}
                 className="absolute w-full z-50 flex justify-center"
-                style={{ bottom: `${composerPosition.topOffset + 16}px`, insetInlineStart: 0, pointerEvents: 'none' }}
+                style={{ bottom: `${composerTopOffset + 16}px`, insetInlineStart: 0, pointerEvents: 'none' }}
             >
                 {floatingContent}
             </div>
             <div
-                className="absolute z-50 flex justify-center w-full transition-all duration-200 lumo-easing-standard"
+                className="absolute bottom-0 left-0 z-50 flex justify-center w-full mb-2 transition-all duration-200 lumo-easing-standard"
                 style={{
-                    bottom: `${composerPosition.height + 32}px`,
-                    insetInlineStart: 0,
                     transform: show ? 'translateY(0)' : 'translateY(8px)',
                     opacity: show ? 1 : 0,
                     pointerEvents: 'none',

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
@@ -19,7 +20,9 @@ import { useLumoSelector } from '../../redux/hooks';
 import { selectConversationErrors } from '../../redux/slices/meta/errors';
 import type { Conversation } from '../../types';
 import { ComposerMode, SpaceType } from '../../types';
+import { canShowWebComposer } from '../../util/userAgent';
 import { ComposerComponent } from '../Composer/ComposerComponent';
+import { ComposerPreInputPortal } from '../Composer/ComposerPreInputPortal';
 import { FilesManagementView } from '../Files';
 import { FilePreviewPanel } from '../Files/Common/FilePreviewPanel';
 import { FloatingRetryPanel } from '../FloatingRetryPanel';
@@ -91,7 +94,8 @@ const ConversationLayout = ({
     } = useConversationPanelState();
 
     const { close: closeRightDrawer, isOpen: isRightDrawerOpen } = useRightPanel();
-    const { artifactsView: isArtifactsViewEnabled } = useLumoFlags();
+    const { artifactsView: isArtifactsViewEnabled, nativeComposer: isNativeComposerEnabled } = useLumoFlags();
+    const usesNativeComposer = !canShowWebComposer(isNativeComposerEnabled);
 
     const { isPanelOpen, isFullscreen, exitFullscreen, closePanel, openArtifact, registry } = useArtifactContext();
 
@@ -319,7 +323,10 @@ const ConversationLayout = ({
             >
                 <div
                     ref={chatContainerRef}
-                    className="conversation-split-row lumo-chat-container relative flex flex-column flex-1 w-full min-w-0 min-h-0 px-0 pt-3 pb-8 overflow-hidden reset4print"
+                    className={clsx(
+                        'conversation-split-row lumo-chat-container relative flex flex-column flex-1 w-full min-w-0 min-h-0 px-0 pt-3 overflow-hidden reset4print',
+                        usesNativeComposer ? 'pb-2' : 'pb-8'
+                    )}
                 >
                     <div className="outer conversation-page-component reset4print flex flex-column flex-nowrap flex-1 w-full min-h-0 overflow-hidden radius-16">
                         <MessageChainComponent
@@ -338,20 +345,26 @@ const ConversationLayout = ({
                             conversationId={conversationId}
                         />
                         <div className="flex flex-column flex-nowrap shrink-0 w-full px-8">
-                            {conversationErrors.length > 0 && (
-                                <ErrorCard error={conversationErrors[0]} index={0} onRetry={handleRetryGeneration} />
-                            )}
-                            <FileAnalysisLimitUpsell conversationId={conversationId} />
                             <ConversationSurvey isGenerating={isGenerating} />
                             <div
                                 ref={composerContainerRef}
                                 className="lumo-chat-item flex flex-column flex-nowrap shrink-0 w-full max-w-custom mx-auto no-print"
                                 style={{ '--max-w-custom': '45rem' }}
                             >
-                                <ImageLimitNotice
-                                    exceedsLimit={imageLimitExceeded}
-                                    exceedsPageLimit={pageLimitExceeded}
-                                />
+                                <ComposerPreInputPortal>
+                                    {conversationErrors.length > 0 && (
+                                        <ErrorCard
+                                            error={conversationErrors[0]}
+                                            index={0}
+                                            onRetry={handleRetryGeneration}
+                                        />
+                                    )}
+                                    <FileAnalysisLimitUpsell conversationId={conversationId} />
+                                    <ImageLimitNotice
+                                        exceedsLimit={imageLimitExceeded}
+                                        exceedsPageLimit={pageLimitExceeded}
+                                    />
+                                </ComposerPreInputPortal>
                                 <ComposerComponent
                                     composerMode={ComposerMode.CONVERSATION}
                                     handleSendMessage={handleSendMessage}

@@ -34,14 +34,29 @@ export const AllChatsBulkActionButtons = ({
     const [isMoveMenuOpen, setIsMoveMenuOpen] = useState(false);
     const moveButtonRef = useRef<HTMLButtonElement>(null);
     const isBar = variant === 'bar';
-    const buttonClassName = clsx('flex flex-nowrap items-center justify-center gap-2', isBar ? 'flex-1' : 'shrink-0');
+    const buttonClassName = clsx(
+        'flex flex-nowrap items-center justify-center gap-2',
+        isBar ? 'flex-1' : 'lumo-all-chats-header__action-button shrink-0'
+    );
+    const labelClassName = isBar ? undefined : 'lumo-all-chats-header__action-label';
     const size = isBar ? 'medium' : 'small';
+    const favoriteLabel = isBar ? c('collider_2025:Action').t`Favorite` : c('collider_2025:Action').t`Add to favorites`;
+    const moveLabel = isBar ? c('collider_2025:Action').t`Move` : c('collider_2025:Action').t`Move to project`;
+    const deleteLabel = c('collider_2025:Action').t`Delete`;
 
     return (
         <>
-            <Button shape="ghost" size={size} className={buttonClassName} disabled={disabled} onClick={onFavorite}>
+            <Button
+                shape="ghost"
+                size={size}
+                className={buttonClassName}
+                disabled={disabled}
+                aria-label={favoriteLabel}
+                title={favoriteLabel}
+                onClick={onFavorite}
+            >
                 <LumoIcon name="Star" size={16} className="shrink-0" />
-                {isBar ? c('collider_2025:Action').t`Favorite` : c('collider_2025:Action').t`Add to favorites`}
+                <span className={labelClassName}>{favoriteLabel}</span>
             </Button>
             {showMove ? (
                 <>
@@ -51,6 +66,8 @@ export const AllChatsBulkActionButtons = ({
                         size={size}
                         className={buttonClassName}
                         disabled={disabled || !canMove}
+                        aria-label={moveLabel}
+                        title={moveLabel}
                         aria-expanded={isMoveMenuOpen}
                         onClick={() => {
                             setIsMoveMenuOpen((open) => {
@@ -59,7 +76,7 @@ export const AllChatsBulkActionButtons = ({
                         }}
                     >
                         <LumoIcon name="Folder" size={16} className="shrink-0" />
-                        {isBar ? c('collider_2025:Action').t`Move` : c('collider_2025:Action').t`Move to project`}
+                        <span className={labelClassName}>{moveLabel}</span>
                     </Button>
                     <AllChatsMoveToProjectMenu
                         isOpen={isMoveMenuOpen}
@@ -79,10 +96,12 @@ export const AllChatsBulkActionButtons = ({
                 size={size}
                 className={buttonClassName}
                 disabled={disabled}
+                aria-label={deleteLabel}
+                title={deleteLabel}
                 onClick={onDelete}
             >
                 <LumoIcon name="Trash" size={16} className="shrink-0" />
-                {c('collider_2025:Action').t`Delete`}
+                <span className={labelClassName}>{deleteLabel}</span>
             </Button>
         </>
     );

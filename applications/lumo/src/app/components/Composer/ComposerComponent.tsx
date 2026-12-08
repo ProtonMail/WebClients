@@ -91,6 +91,7 @@ export type ComposerComponentProps = {
     isGenerating?: boolean;
     isProcessingAttachment: boolean;
     className?: string;
+    fixedOnSmallScreen?: boolean;
     inputContainerRef?: RefObjectReact18Compat<HTMLDivElement>;
     setIsEditorFocused?: (isEditorFocused: boolean) => void;
     isEditorFocused?: boolean;
@@ -123,6 +124,7 @@ const ComposerComponentInner = ({
     isGenerating,
     isProcessingAttachment,
     className,
+    fixedOnSmallScreen = false,
     inputContainerRef,
     setIsEditorFocused,
     isEditorFocused,
@@ -485,9 +487,10 @@ const ComposerComponentInner = ({
         return () => clearTimeout(timer);
     }, [pendingSketchDescription, isProcessingAttachment, setValue, sendGenerateMessage]);
 
+    const showWebComposer = nativeComposerVisibilityApi.showWebComposer();
     const showLegalDisclaimer = shouldShowLegalDisclaimer({
         canShowLegalDisclaimer: canShowLegalDisclaimer ?? false,
-        canShowWebComposer: nativeComposerVisibilityApi.showWebComposer(),
+        canShowWebComposer: showWebComposer,
         isEditorFocused: isEditorFocused ?? false,
         isEditorEmpty: isEmpty,
     });
@@ -528,7 +531,7 @@ const ComposerComponentInner = ({
                     onSelect={(text) => {
                         void sendGenerateMessage(text);
                     }}
-                    className="justify-center mb-1"
+                    className="justify-center"
                 />
             )}
 
@@ -544,7 +547,7 @@ const ComposerComponentInner = ({
 
     return (
         <>
-            <div className="flex flex-column w-full gap-4">
+            <div className="flex flex-column gap-3 w-full">
                 {/*
                  * Banners stay outside the fixed input section so they remain in document
                  * flow on mobile home/gallery (className may include fixed bottom-0).
@@ -552,21 +555,24 @@ const ComposerComponentInner = ({
                  * stay visible and dismissible when the native composer is active.
                  */}
                 <div
-                    className="composer-pre-input flex flex-column flex-nowrap items-center gap-2 w-full max-h-custom"
-                    style={{ '--max-h-custom': '50dvh' }}
+                    className={clsx(
+                        'composer-pre-input flex flex-column flex-nowrap items-stretch gap-3',
+                        fixedOnSmallScreen && showWebComposer && 'composer-pre-input--fixed-editor'
+                    )}
                 >
                     {composerPreInputContent}
                 </div>
 
                 {!isConversationClosed && (
                     <div
-                        style={{ visibility: nativeComposerVisibilityApi.showWebComposer() ? 'visible' : 'hidden' }}
+                        style={{ visibility: showWebComposer ? 'visible' : 'hidden' }}
                         className="shrink-0 w-full"
                         ref={inputContainerRef}
                     >
                         <section
                             ref={composerContainerRef}
                             className={clsx(
+                                fixedOnSmallScreen && 'composer-fixed-input fixed z-20 md:static md:w-full',
                                 'flex flex-column flex-nowrap min-h-custom items-center gap-2',
                                 className,
                                 isGhostChatMode && 'ghost-mode'
@@ -574,7 +580,7 @@ const ComposerComponentInner = ({
                             style={{
                                 '--min-h-custom': '4.375rem' /* 70px */,
                                 // Reserve the hidden input's footprint below banners; the native editor overlays it.
-                                position: nativeComposerVisibilityApi.showWebComposer() ? undefined : 'static',
+                                position: showWebComposer ? undefined : 'static',
                             }}
                             aria-label={c('collider_2025: Info').t`Ask anything to ${LUMO_SHORT_APP_NAME}`}
                         >

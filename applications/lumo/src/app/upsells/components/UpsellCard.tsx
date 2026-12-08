@@ -15,29 +15,19 @@ interface WrapperProps {
     children: React.ReactNode;
     error: Pick<TierError, 'errorTitle' | 'errorMessage'>;
     showSadCat?: boolean;
-    /** In the chat rather than above the composer: no upward nudge over the content above. */
-    inChat?: boolean;
     /** Keep the artwork, copy, and actions in one row at all viewport widths. */
     inlineLayout?: boolean;
     onDismiss?: () => void;
 }
 
-const UpsellCardWrapper = ({
-    children,
-    error,
-    showSadCat = true,
-    inChat = false,
-    inlineLayout,
-    onDismiss,
-}: WrapperProps) => {
+const UpsellCardWrapper = ({ children, error, showSadCat = true, inlineLayout, onDismiss }: WrapperProps) => {
     return (
         <div
             className={clsx(
                 'upsell-card relative flex flex-nowrap w-full radius-16',
                 inlineLayout ? 'flex-row items-center gap-2 p-3' : 'flex-column lg:flex-row',
                 !inlineLayout && (showSadCat ? 'gap-4 p-3 lg:gap-2' : 'gap-3 p-4 lg:items-center lg:gap-6'),
-                onDismiss && 'upsell-card--dismissible',
-                inChat && 'upsell-card--in-chat mt-2'
+                onDismiss && 'upsell-card--dismissible'
             )}
         >
             {showSadCat && (

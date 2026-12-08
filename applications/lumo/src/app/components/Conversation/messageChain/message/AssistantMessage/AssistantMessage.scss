@@ -4,6 +4,15 @@
 im.$breakpoints: $breakpoints-product;
 im.$media-expressions: $media-expressions;
 
+.action-toolbar .button:where(:not(:disabled, .is-disabled)) {
+	--button-hover-background-color: var(--lumo-control-fill-mid);
+	--button-active-background-color: var(--lumo-control-fill-strongest);
+
+	&:focus-visible:not(:active, .is-active, [aria-expanded='true']) {
+		background-color: var(--button-hover-background-color);
+	}
+}
+
 @keyframes border-spin {
 	100% {
 		transform: rotate(-360deg);

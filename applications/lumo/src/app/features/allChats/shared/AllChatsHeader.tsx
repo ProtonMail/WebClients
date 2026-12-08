@@ -11,6 +11,8 @@ import { AllChatsBulkActionButtons } from './AllChatsBulkActionButtons';
 import { AllChatsFilterChips } from './AllChatsFilterChips';
 import { AllChatsSortMenu } from './AllChatsSortMenu';
 
+import './AllChatsHeader.scss';
+
 interface TitleProps {
     title: string;
     count: number;
@@ -86,30 +88,31 @@ export const AllChatsHeader = ({
     onCancelSelection,
 }: Props) => {
     const showTitleRow = showTitle || !!searchSlot;
+    const selectLabel = c('collider_2025:Action').t`Select`;
+    const doneLabel = c('collider_2025:Action').t`Done`;
 
     return (
-        <div className="all-chats-header flex flex-column flex-nowrap gap-3 md:gap-4 shrink-0 mb-2 md:mb-6">
+        <div className="lumo-all-chats-header flex flex-column flex-nowrap shrink-0 gap-3 w-full mb-3">
             {showTitleRow ? (
-                <div className="flex flex-column md:flex-row md:flex-nowrap md:items-center gap-3">
+                <div className="lumo-all-chats-header__title-row flex flex-nowrap gap-3">
                     {showTitle ? (
-                        // flex-1 only in the row layout: in the stacked (column) layout a zero flex
-                        // basis collapses the title and the chips draw over it.
-                        <div className="md:flex-1 min-w-0">
+                        <div className="lumo-all-chats-header__title min-w-0 py-0.5">
                             <AllChatsTitle title={title} count={conversationCount} as={titleAs} />
                         </div>
                     ) : null}
-                    {searchSlot}
+                    {searchSlot && <div className="lumo-all-chats-header__search min-w-0">{searchSlot}</div>}
                 </div>
             ) : null}
 
-            {/* 32px, as in Select mode, so switching doesn't move the list. Only grows if long
-                translations make the chips wrap. */}
-            <div className="flex flex-nowrap items-center gap-2 min-h-custom" style={{ '--min-h-custom': '2rem' }}>
+            <div
+                className={`lumo-all-chats-header__toolbar flex items-center gap-2 ${isSelectionMode ? 'flex-wrap' : 'flex-nowrap'}`}
+            >
                 {isSelectionMode ? (
                     <>
-                        <div className="flex flex-1 flex-nowrap items-center gap-3 min-w-0 pl-3">
+                        <div className="flex flex-nowrap flex-auto items-center gap-3 min-w-0 pl-3">
                             {showSelectAll ? (
                                 <Checkbox
+                                    className="shrink-0"
                                     checked={allSelected}
                                     indeterminate={someSelected}
                                     onChange={onToggleSelectAll}
@@ -120,7 +123,7 @@ export const AllChatsHeader = ({
                                     }
                                 />
                             ) : null}
-                            <span className="text-ellipsis">
+                            <span className="min-w-0 text-ellipsis">
                                 {c('collider_2025:Label').t`${selectedCount} selected`}
                             </span>
                         </div>
@@ -140,10 +143,13 @@ export const AllChatsHeader = ({
                             shape="outline"
                             color="weak"
                             size="small"
-                            className="shrink-0"
+                            className="lumo-all-chats-header__action-button shrink-0"
+                            aria-label={doneLabel}
+                            title={doneLabel}
                             onClick={onCancelSelection}
                         >
-                            {c('collider_2025:Action').t`Done`}
+                            <LumoIcon name="Check" size={16} className="lumo-all-chats-header__done-icon" aria-hidden />
+                            <span className="lumo-all-chats-header__action-label">{doneLabel}</span>
                         </Button>
                     </>
                 ) : (
@@ -154,20 +160,18 @@ export const AllChatsHeader = ({
                             excludedFilters={excludedFilters}
                             className="flex-1"
                         />
-                        <AllChatsSortMenu sort={sort} onSortChange={onSortChange} iconOnly={isMobileLayout} />
+                        <AllChatsSortMenu sort={sort} onSortChange={onSortChange} />
                         {showSelectButton ? (
-                            // Icon only on small screens, so the chips fit beside Sort and Select.
                             <Button
                                 shape="ghost"
                                 size="small"
-                                icon={isMobileLayout}
-                                className="shrink-0 flex flex-nowrap items-center gap-2"
-                                aria-label={isMobileLayout ? c('collider_2025:Action').t`Select` : undefined}
-                                title={isMobileLayout ? c('collider_2025:Action').t`Select` : undefined}
+                                className="lumo-all-chats-header__action-button flex flex-nowrap shrink-0 items-center gap-2"
+                                aria-label={selectLabel}
+                                title={selectLabel}
                                 onClick={onToggleSelectionMode}
                             >
                                 <LumoIcon name="ListChecks" size={16} className="shrink-0" />
-                                {isMobileLayout ? null : c('collider_2025:Action').t`Select`}
+                                <span className="lumo-all-chats-header__action-label">{selectLabel}</span>
                             </Button>
                         ) : null}
                     </>

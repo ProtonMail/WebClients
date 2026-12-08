@@ -13,11 +13,9 @@ import { getAllChatsSortOptions } from './allChatsHeaderOptions';
 interface Props {
     sort: AllChatsSortValue;
     onSortChange: (value: AllChatsSortValue) => void;
-    /** Icon-only button, for narrow screens. */
-    iconOnly?: boolean;
 }
 
-export const AllChatsSortMenu = ({ sort, onSortChange, iconOnly = false }: Props) => {
+export const AllChatsSortMenu = ({ sort, onSortChange }: Props) => {
     const [isOpen, setIsOpen] = useState(false);
     const anchorRef = useRef<HTMLButtonElement>(null);
     const options = getAllChatsSortOptions();
@@ -25,6 +23,7 @@ export const AllChatsSortMenu = ({ sort, onSortChange, iconOnly = false }: Props
         options.find((option) => {
             return option.value === sort;
         })?.label ?? '';
+    const sortLabel = c('collider_2025:Action').t`Sort chats: ${currentLabel}`;
 
     return (
         <>
@@ -32,9 +31,9 @@ export const AllChatsSortMenu = ({ sort, onSortChange, iconOnly = false }: Props
                 ref={anchorRef}
                 shape="ghost"
                 size="small"
-                icon={iconOnly}
-                className="shrink-0 flex flex-nowrap items-center gap-2"
-                aria-label={iconOnly ? c('collider_2025:Action').t`Sort chats: ${currentLabel}` : undefined}
+                className="lumo-all-chats-header__action-button shrink-0 flex flex-nowrap items-center gap-2"
+                aria-label={sortLabel}
+                title={sortLabel}
                 aria-expanded={isOpen}
                 onClick={() => {
                     setIsOpen((open) => {
@@ -43,7 +42,7 @@ export const AllChatsSortMenu = ({ sort, onSortChange, iconOnly = false }: Props
                 }}
             >
                 <LumoIcon name="ArrowUpDown" size={16} className="shrink-0" />
-                {iconOnly ? null : <span>{currentLabel}</span>}
+                <span className="lumo-all-chats-header__action-label">{currentLabel}</span>
             </Button>
 
             <MenuDropdown
