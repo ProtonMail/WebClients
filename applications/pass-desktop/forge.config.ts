@@ -35,26 +35,47 @@ const osxNotarize =
         : undefined;
 
 // windows sign options
+const windowsSignThumbprint = process.env.WINDOWS_SIGN_THUMBPRINT;
 const windowsSignOptions =
     process.env.CI || process.env.WINDOWS_SIGN_TIMESTAMP_SERVER
         ? {
               hashes: [process.env.WINDOWS_SIGN_HASHES as Hash],
               timestampServer: process.env.WINDOWS_SIGN_TIMESTAMP_SERVER,
-              automaticallySelectCertificate: true,
+              // prowinsig selects the certificate by thumbprint when sent with /sha1; /a (automatic selection)
+              // makes it pick the first certificate the project and user are allowed to use.
+              ...(windowsSignThumbprint
+                  ? { signWithParams: ['/sha1', windowsSignThumbprint] }
+                  : { automaticallySelectCertificate: true }),
           }
         : undefined;
-const windowsPublisher = process.env.WINDOWS_SIGN_PUBLISHER ?? 'CN=Proton AG';
+// MSIX manifest Publisher; it must match the signing certificate subject exactly. WINDOWS_SIGN_PUBLISHER
+// takes either a key from this map or a full subject. The subjects live here rather than in CI because
+// Windows PowerShell decodes the script GitLab pipes in with the console code page, so the "è" would
+// arrive garbled, while Node reads this file as UTF-8. Unset (local builds) falls back to CN=Proton AG.
+const WINDOWS_PUBLISHERS: Record<string, string> = {
+    // EV code-signing certificate used by prowinsig in CI
+    proton: 'CN=Proton AG, O=Proton AG, S=Genève, C=CH, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.3=CH, SERIALNUMBER=CHE-354.686.492',
+};
+const windowsPublisherEnv = process.env.WINDOWS_SIGN_PUBLISHER;
+const windowsPublisher = windowsPublisherEnv
+    ? (WINDOWS_PUBLISHERS[windowsPublisherEnv] ?? windowsPublisherEnv)
+    : 'CN=Proton AG';
 
 // MSIX requires a 4-part numeric version (Major.Minor.Build.Revision).
 const toWindowsVersion = (semver: string): string =>
     /^\d+\.\d+\.\d+\.\d+$/.test(semver) ? semver : `${semver.replace(/[-+].*/, '')}.0`;
+
+// Escapes an XML attribute value and writes every non-ASCII character as a character reference
+// ("è" becomes "&#xE8;"), so the manifest is pure ASCII; XML parsers, including makeappx, decode it.
+const toXmlAttribute = (value: string): string =>
+    value.replace(/[&<>"]|[^\x00-\x7F]/gu, (c) => `&#x${c.codePointAt(0)!.toString(16).toUpperCase()};`);
 
 const buildAppxManifest = (): Maybe<string> => {
     if (process.platform !== 'win32') return undefined;
     const template = readFileSync(path.join(__dirname, 'AppxManifest.xml.in'), 'utf-8');
     const resolved = template
         .replace(/{{Version}}/g, toWindowsVersion(pkg.version))
-        .replace(/{{Publisher}}/g, windowsPublisher);
+        .replace(/{{Publisher}}/g, () => toXmlAttribute(windowsPublisher));
     const outPath = path.join(os.tmpdir(), `proton-pass-AppxManifest-${process.pid}.xml`);
     writeFileSync(outPath, resolved);
     return outPath;
