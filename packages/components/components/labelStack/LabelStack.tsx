@@ -17,7 +17,6 @@ export interface LabelDescription {
 
 interface Props {
     labels: LabelDescription[];
-    showDelete?: boolean;
     isStacked?: boolean;
     /**
      * Reverses stacking order when isStacked is true.
@@ -29,15 +28,7 @@ interface Props {
     showDropDown?: boolean;
 }
 
-const LabelStack = ({
-    labels,
-    showDelete = false,
-    isStacked = false,
-    leftToRight = false,
-    maxNumber,
-    showDropDown,
-    className,
-}: Props) => {
+const LabelStack = ({ labels, isStacked = false, leftToRight = false, maxNumber, showDropDown, className }: Props) => {
     const labelsToShow = maxNumber ? labels.slice(0, maxNumber) : labels;
     const labelsOverflow = maxNumber ? labels.slice(maxNumber) : [];
 
@@ -54,7 +45,7 @@ const LabelStack = ({
             aria-label={labelsContext}
         >
             {labelsToShow.map((label: LabelDescription) => (
-                <LabelStackItem label={label} key={label.name} showDropdown={showDropDown} showDelete={showDelete} />
+                <LabelStackItem label={label} key={label.name} showDropdown={showDropDown} />
             ))}
             {labelsOverflow.length > 0 && (
                 <li className="label-stack-overflow-count flex">

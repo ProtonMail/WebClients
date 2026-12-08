@@ -58,13 +58,6 @@ export const Clickable: Story = {
     },
 };
 
-export const WithDelete: Story = {
-    args: {
-        labels: labelListWithHandlers,
-        showDelete: true,
-    },
-};
-
 export const Stacked: Story = {
     render: () => (
         <div className="flex justify-space-between">
