@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import clsx from '@proton/utils/clsx';
 
@@ -27,4 +29,4 @@ const ProtonBadge = ({ text, tooltipText, className, selected = false }: Props) 
     );
 };
 
-export default ProtonBadge;
+export default memo(ProtonBadge);

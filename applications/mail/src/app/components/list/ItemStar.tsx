@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { memo, useMemo } from 'react';
 
 import { c } from 'ttag';
 
@@ -41,6 +42,20 @@ const ItemStar = ({ element, size, labelID }: Props) => {
           ? c('Alt').t`Unstar conversation`
           : c('Alt').t`Star conversation`;
 
+    const tooltipTitle = useMemo(
+        () =>
+            Shortcuts ? (
+                <>
+                    {title}
+                    <br />
+                    <Kbd shortcut="*" />
+                </>
+            ) : (
+                title
+            ),
+        [Shortcuts, title]
+    );
+
     const buttonTxt = isElementMessage(element) ? c('Alt').t`Star message` : c('Alt').t`Star conversation`;
 
     const handleClick = async (event: MouseEvent) => {
@@ -67,19 +82,7 @@ const ItemStar = ({ element, size, labelID }: Props) => {
     }
 
     return (
-        <Tooltip
-            title={
-                Shortcuts ? (
-                    <>
-                        {title}
-                        <br />
-                        <Kbd shortcut="*" />
-                    </>
-                ) : (
-                    title
-                )
-            }
-        >
+        <Tooltip title={tooltipTitle}>
             <button
                 data-testid={`item-star-${isStarred}`}
                 type="button"
@@ -97,4 +100,4 @@ const ItemStar = ({ element, size, labelID }: Props) => {
     );
 };
 
-export default ItemStar;
+export default memo(ItemStar);
