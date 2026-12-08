@@ -252,6 +252,9 @@
       "Change configuration": [
         "Změnit nastavení"
       ],
+      "Change email": [
+        "Změnit e-mail"
+      ],
       "Change keys": [
         "Změnit klíče"
       ],
@@ -10226,6 +10229,9 @@
       "Disabling the data backup on this device will prevent you from automatically unlocking your encrypted data after a password reset.": [
         "Vypnutím zálohování dat na tomto zařízení zabráníte automatickému odemknutí šifrovaných dat po resetování hesla."
       ],
+      "Disconnected": [
+        "Odpojeno"
+      ],
       "Discount": [
         "Sleva"
       ],
@@ -10774,9 +10780,6 @@
       ],
       "Import mailbox": [
         "Importovat poštovní schránku"
-      ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Zobrazit import jednorázového přenosu e-mailů, kalendářů nebo kontaktů do vašeho účtu ${ BRAND_NAME }."
       ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "DŮLEŽITÉ: Pokud vaše konzola DNS neumožňuje, aby hodnoty CNAME končily tečkou, můžete poslední tečku v hodnotách CNAME odebrat."
@@ -12076,6 +12079,9 @@
       ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "Zkuste obnovit svůj účet ze **zařízení nebo prohlížeče, ve kterém jste se již dříve přihlásili**, protože odtud by to mohlo být možné:"
+      ],
+      "Turn on SSO": [
+        "Zapnout SSO"
       ],
       "Two-factor authentication": [
         "Dvoufázové ověření"
@@ -13403,6 +13409,12 @@
       ],
       "${ BRAND_NAME } username": [
         "Uživatelské jméno ${ BRAND_NAME }"
+      ],
+      "${ count } manager": [
+        "${ count } manažér",
+        "${ count } manažéři",
+        "${ count } manažérů",
+        "${ count } manažérů"
       ],
       "${ group.UserCount } user": [
         "${ group.UserCount } uživatel",
@@ -15129,9 +15141,6 @@
       "Type": [
         "Typ"
       ],
-      "Use default value (e.g. “@”)": [
-        "Použít výchozí hodnotu (např. „@“)"
-      ],
       "Valid ${ group.name } record found": [
         "Byl nalezen platný záznam ${ group.name }"
       ]
@@ -15976,6 +15985,14 @@
       ],
       "Sign in": [
         "Přihlásit se"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } user is waiting for your approval.": [
+        "${ n } uživatel čeká na vaše potvrzení",
+        "${ n } uživaté čekají na vaše potvrzení",
+        "${ n } uživatelů čekají na vaše potvrzení",
+        "${ n } uživatů čekají na vaše potvrzení"
       ]
     },
     "Message": {
@@ -18264,6 +18281,14 @@
       ],
       "Your plan includes a maximum of ${ humanReadableAvailableSpace } more storage.": [
         "Váš tarif zahrnuje maximálně ${ humanReadableAvailableSpace } dalšího úložného prostoru."
+      ]
+    },
+    "organization key reset": {
+      "User (${ n })": [
+        "Uživatel (${ n })",
+        "Uživatelé (${ n })",
+        "Uživatelů (${ n })",
+        "Uživatelů (${ n })"
       ]
     },
     "Organization logo upload": {
@@ -20819,6 +20844,11 @@
       ],
       "to be deleted": [
         "bude smazán"
+      ]
+    },
+    "Service account status": {
+      "Active": [
+        "Aktivní"
       ]
     },
     "Service provider": {

@@ -258,6 +258,9 @@
       "Change configuration": [
         "Thay đổi cấu hình"
       ],
+      "Change email": [
+        "Thay đổi email"
+      ],
       "Change keys": [
         "Thay đổi khóa"
       ],
@@ -10475,9 +10478,6 @@
       "Import mailbox": [
         "Nhập hộp thư"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Tính năng nhập hiển thị các lượt chuyển dữ liệu email, lịch hoặc danh bạ một lần vào tài khoản ${ BRAND_NAME }."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "QUAN TRỌNG: Nếu bảng điều khiển DNS không cho phép giá trị CNAME kết thúc bằng dấu chấm, có thể xóa dấu chấm cuối cùng trong các giá trị CNAME."
       ],
@@ -14753,9 +14753,6 @@
       ],
       "Type": [
         "Kiểu"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Sử dụng giá trị mặc định (ví dụ: “@”)"
       ],
       "Valid ${ group.name } record found": [
         "Tìm thấy bản ghi ${ group.name } hợp lệ"

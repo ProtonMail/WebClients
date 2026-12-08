@@ -332,6 +332,9 @@
       "Change configuration": [
         "Muuta määritystä"
       ],
+      "Change email": [
+        "Vaihda sähköpostiosoitteesi"
+      ],
       "Change keys": [
         "Muuta avaimia"
       ],
@@ -10777,9 +10780,6 @@
       "Import mailbox": [
         "Tuo postilaatikko"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Tuo sähköpostit, kalenterit tai yhteystiedot kertaluonteisesti ${ BRAND_NAME } -tiliisi."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "TÄRKEÄÄ: Mikäli DNS-hallintasi ei hyväksy pisteeseen päättyviä CNAME-tietueita, voit poistaa viimeiset pisteet."
       ],
@@ -15175,9 +15175,6 @@
       ],
       "Type": [
         "Tyyppi"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Käytä oletusarvoa (esim. ”@”)"
       ],
       "Valid ${ group.name } record found": [
         "Löydettiin voimassa oleva ${ group.name }-tietue"

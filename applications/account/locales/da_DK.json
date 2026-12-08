@@ -298,6 +298,12 @@
       "Referral rewards": [
         "Henvisningsbelønninger"
       ],
+      "Reminder": [
+        "Påmindelse"
+      ],
+      "Reset member password": [
+        "Nulstil adgangskoden for medlemmet"
+      ],
       "Restrict app access": [
         "Begræns app-adgang"
       ],
@@ -482,6 +488,9 @@
       "Add referral link to ${ MAIL_APP_NAME } signature": [
         "Tilføj henvisningslink til ${ MAIL_APP_NAME }-signatur"
       ],
+      "Add service account": [
+        "Tilføj servicekonto"
+      ],
       "Add sieve filter": [
         "Tilføj Sieve-filter"
       ],
@@ -546,7 +555,7 @@
         "Tilbage"
       ],
       "Back to menu": [
-        "Back to menu"
+        "Tilbage til menuen"
       ],
       "Back to sign in": [
         "Tilbage til login"
@@ -590,11 +599,17 @@
       "Change configuration": [
         "Skift konfiguration"
       ],
+      "Change email": [
+        "Skift e-mail"
+      ],
       "Change keys": [
         "Skift nøgler"
       ],
       "Change password": [
         "Skift adgangskode"
+      ],
+      "Change plan": [
+        "Skift abonnement"
       ],
       "Change second password": [
         "Ændr anden adgangskode"
@@ -1337,6 +1352,9 @@
       "Hide more benefits": [
         "Skjul flere fordele"
       ],
+      "Hide plan details": [
+        "Skjul abonnementdetaljer"
+      ],
       "Hide plan features": [
         "Gem abonnementsfunktioner"
       ],
@@ -2042,6 +2060,9 @@
       "Show more benefits": [
         "Vis flere fordele"
       ],
+      "Show plan details": [
+        "Vis abonnementdetaljer"
+      ],
       "Show preview": [
         "Vis en forhåndsvisning"
       ],
@@ -2246,6 +2267,9 @@
       "Upgrade now": [
         "Opgradér nu"
       ],
+      "Upgrade to ${ planTitle }": [
+        "Opgrader til ${ planTitle }"
+      ],
       "Upgrade to 2 devices or more": [
         "Opgrader til 2 eller flere enheder"
       ],
@@ -2359,6 +2383,9 @@
       ],
       "View invoice": [
         "Vis faktura"
+      ],
+      "View keyboard shortcuts": [
+        "Vis tastaturgenveje"
       ],
       "View plans details": [
         "Vis abonnementdetaljer"
@@ -2482,6 +2509,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } bruger)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } brugere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikerede server"
       ],
@@ -2505,6 +2535,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME }-licens",
         "${ seats } ${ LUMO_APP_NAME }-licenser"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licens",
@@ -3657,6 +3691,20 @@
         "Dine nyeste e-mails bliver importeret først. E-mails, du allerede har importeret, kopieres ikke igen."
       ]
     },
+    "BYOE reminder": {
+      "Applies to all your connected Gmail addresses.": [
+        "Gælder for alle dine forbundne Gmail-adresser."
+      ],
+      "Don’t miss private emails while you still check Gmail. Emails from other ${ MAIL_APP_NAME } users stay in ${ MAIL_APP_NAME }, so we’ll remind you in Gmail with the subject and a link.": [
+        "Gå ikke glip af private e-mails mens du stadig tjekker Gmail. E-mails fra andre ${ MAIL_APP_NAME }-brugere forbliver i ${ MAIL_APP_NAME }, så vi giver dig besked i Gmail med emnet og et link."
+      ],
+      "Get a reminder in Gmail when another ${ MAIL_APP_NAME } user emails you. Applies to all connected addresses.": [
+        "Få besked i Gmail når en anden ${ MAIL_APP_NAME }-bruger sender dig en e-mail. Gælder for alle forbundne adresser."
+      ],
+      "Private email reminders in Gmail": [
+        "Private påmindelser om e-mails i Gmail"
+      ]
+    },
     "Calendar access select label": {
       "Add people or groups": [
         "Tilføj personer eller grupper"
@@ -3753,7 +3801,7 @@
     },
     "Calendar sharing access option label": {
       "Edit (view, create or edit event details)": [
-        "Rediger (vis, opret og rediger begivenhedsoplysninger)"
+        "Rediger (vis, opret og rediger begivenhedsdetaljer)"
       ],
       "View (see all event details)": [
         "Vis (se alle detaljer om begivenheden)"
@@ -5394,6 +5442,11 @@
         "Hver ${ interval } dag, ${ untilString }"
       ]
     },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "Opgrader for at aktivere ${ DARK_WEB_MONITORING_NAME }"
+      ]
+    },
     "Dashboard": {
       "Communicate and schedule with end-to-end encryption.": [
         "Kommunikér og planlæg med end-to-end kryptering."
@@ -6588,6 +6641,9 @@
       "Delete this condition": [
         "Slet denne betingelse"
       ],
+      "Edit": [
+        "Rediger"
+      ],
       "Got it": [
         "Forstået"
       ],
@@ -7217,7 +7273,7 @@
         "Krævet tid før der automatisk gives adgang"
       ],
       "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
-        "Åben din browser for at logge på konto${ ACCOUNT_APP_NAME }"
+        "Log ind på ${ ACCOUNT_APP_NAME } i en browser for at tilgå deres konto."
       ],
       "To disable this recovery method, remove all your recovery contacts.": [
         "For at deaktivere denne gendannelsesmetode, skal du fjerne alle dine gendannelseskontakter."
@@ -7351,6 +7407,9 @@
       "Activation failed. The details may be incorrect, or the email is already active. Please check your input or sign in.": [
         "Aktivering mislykkedes. Detaljerne kan være forkerte, eller e-mailen er allerede aktiv. Tjek venligst dine oplysninger eller log ind."
       ],
+      "Add and verify a custom domain to create service accounts.": [
+        "Tilføj og bekræft et tilpasset domæne for at oprette servicekonti."
+      ],
       "Add at least one action": [
         "Tilføj mindst én handling"
       ],
@@ -7428,6 +7487,9 @@
       ],
       "Cannot verify who uploaded this file": [
         "Kan ikke bekræfte hvem, der uploadede filen"
+      ],
+      "Changes could not be saved. Please try again.": [
+        "Ændringerne kunne ikke gemmes. Prøv igen."
       ],
       "Checkout expired, please try again": [
         "Betalingen er udløbet, prøv venligst igen"
@@ -7596,6 +7658,9 @@
       "Failed to get active sessions. Please ${ refresh } or try again later.": [
         "Kunne ikke hente aktive sessioner. ${ refresh } eller prøv igen senere."
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitationsnøgler"
       ],
@@ -7610,6 +7675,12 @@
       ],
       "Failed to load subscription data. Please try again later.": [
         "Kunne ikke indlæse abonnementsdata. Prøv igen senere."
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
       ],
       "Failed to load the STL preview": [
         "Indlæsning af STL-forhåndsvisningen mislykkedes"
@@ -7628,6 +7699,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekræfte invitationen"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
       ],
       "File download failed due to empty response": [
         "Kunne ikke downloade på grund af tomt svar"
@@ -7780,6 +7854,9 @@
       "Name already exists": [
         "Navnet findes allerede"
       ],
+      "Name already used within your organization": [
+        "Navnet er allerede i brug i din organisation"
+      ],
       "Name does not match": [
         "Navn matcher ikke"
       ],
@@ -7813,6 +7890,9 @@
       ],
       "No file data was received. Please try again.": [
         "Ingen fildata blev modtaget. Prøv igen."
+      ],
+      "No free address was found for this name. Try another name.": [
+        "Ingen ledig adresse blev fundet for dette navn. Prøv et andet navn."
       ],
       "No image selected": [
         "Intet billede valgt"
@@ -7855,6 +7935,9 @@
       ],
       "Organization key must be activated to create non-private users": [
         "Organisationsnøgle skal være aktiveret for at oprette ikke private brugere"
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "Organisationsbrugerne kunne ikke indlæses. Prøv inge."
       ],
       "Part of the file appears to be corrupted": [
         "En del af filen er tilsyneladende beskadiget"
@@ -8026,8 +8109,14 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "Rolleændringer kunne ikke gemmes, da brugerens rolle ikke kunne indlæses."
       ],
+      "Select a user from your organization.": [
+        "Vælg en bruger fra din organisation."
+      ],
       "Server not found": [
         "Server ikke fundet"
+      ],
+      "Service accounts could not be loaded.": [
+        "Indlæsning af servicekonto mislykkedes."
       ],
       "Session expired. Please refresh the page.": [
         "Sessionen er udløbet. Opdater venligst siden."
@@ -8056,6 +8145,9 @@
       "Some file parts failed to upload. Please try again.": [
         "Nogle fildele kunne ikke uploades. Prøv igen."
       ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
       "Some items could not be loaded": [
         "Nogle elementer kunne ikke indlæses"
       ],
@@ -8073,6 +8165,9 @@
       ],
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Nogle af dine etikettenavne overskrider ${ MAIL_APP_NAME }'s maksimale tegngrænse. Tilpas venligst importen for at ændre disse navne."
+      ],
+      "Some service account keys could not be decrypted.": [
+        "Nogle servicekonti kunne ikke dekrypteres."
       ],
       "Something went wrong": [
         "Noget gik galt"
@@ -8149,6 +8244,15 @@
       "The sending key is not valid": [
         "Afsendelsesnøgle er ikke gyldig"
       ],
+      "The service account address is unavailable. Please try again.": [
+        "Adressen for servicekontoen er ikke tilgængelig. Prøv igen."
+      ],
+      "The service account could not be updated. Please try again.": [
+        "Servicekontoen kunne ikke opdateres. Prøv igen."
+      ],
+      "The service account keys are unavailable. Please try again.": [
+        "Servicekontonøglerne er ikke tilgængelige. Prøv igen."
+      ],
       "The session has expired. Please sign in again.": [
         "Sessionen er udløbet. Log ind igen."
       ],
@@ -8206,11 +8310,20 @@
       "This label name is not available. Please choose a different name.": [
         "Dette etikettenavn er ikke tilgængeligt. Vælg venligst et andet navn."
       ],
+      "This manager has no encryption keys. Ask them to finish setting up their account.": [
+        "Denne manager har ingen krypteringsnøgler. Bed dem om at færdiggøre opsætningen af deres konto."
+      ],
       "This message may contain some links URL that cannot be properly opened by your current browser.": [
         "Denne besked kan indeholde link-adresser, som ikke kan åbnes korrekt af din aktuelle browser."
       ],
+      "This name does not make a valid address. Try another name.": [
+        "Dette navn udgør ikke en gyldig adresse. Prøv et andet navn."
+      ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Denne sætning kan ikke gendanne din konto. Du kan generere en ny en for at sikre, at din konto kan gendannes i fremtiden."
+      ],
+      "This service account no longer exists.": [
+        "Denne servicekonto eksisterer ikke længere."
       ],
       "To create non-private user accounts and access their accounts, you'll need to restore your administrator privileges.": [
         "Du skal aktivere dine organisationsnøgler. Uden aktivering vil du ikke kunne oprette eller få adgang til ikke-private brugere."
@@ -8251,6 +8364,12 @@
       "Unknown payment token status": [
         "Ukendt betalingstokenstatus"
       ],
+      "Unlock your organization key to assign managers.": [
+        "Lås op for din organisationsnøgle for at tildele managers."
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "Lås op for din organisationsnøgle for konfigurere denne servicekonto."
+      ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "Uploadet fil er ikke en gyldig privat nøgle. Kontrollér og prøv igen."
       ],
@@ -8280,6 +8399,9 @@
       ],
       "We couldn't disconnect this address. Please try again.": [
         "Vi kunne ikke forbinde denne adresse. Prøv igen."
+      ],
+      "We couldn't load your migrated users. Please refresh the page and try again": [
+        "Vi kunne ikke indlæse dine migrerede brugere. Genindlæs siden og prøv igen"
       ],
       "We couldn't reconnect this address.": [
         "Vi kunne ikke genoprette forbindelsen til adressen."
@@ -8322,6 +8444,18 @@
       ],
       "You do not have access to this shared item": [
         "Du har ikke adgang til dette delte element"
+      ],
+      "You do not have permission to create service accounts.": [
+        "Du har ikke tilladelse til at oprette servicekonti."
+      ],
+      "You do not have permission to delete service accounts.": [
+        "Du har ikke tilladelse til at slette servicekonti."
+      ],
+      "You do not have permission to make these changes.": [
+        "Du har ikke tilladelse til at lave disse ændringer."
+      ],
+      "You do not have permission to update service accounts.": [
+        "Du har ikke tilladelse til at opdatere servicekonti."
       ],
       "You have reached the maximum number of calendars.": [
         "Du har nået det maksimale antal kalendere."
@@ -9148,11 +9282,20 @@
       "Something went wrong registering your security key. Please try again.": [
         "Noget gik galt med registreringen af din sikkerhedsnøgle. Prøv venligst igen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
       ],
       "This security key is already registered to your account.": [
         "Denne sikkerhedsnøgle er allerede registreret på din konto."
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller opret nøglen fra en anden enhed."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -10380,6 +10523,9 @@
         "${ countriesCount } land aktiveret",
         "${ countriesCount } lande aktiveret"
       ],
+      "${ current } of ${ total }": [
+        "${ current } af ${ total }"
+      ],
       "${ DataLockedText }, but recoverable with your ${ RecoveryContactsLink }:": [
         "${ DataLockedText }, men kan gendannes med dine ${ RecoveryContactsLink }:"
       ],
@@ -10451,6 +10597,10 @@
       "${ MEET_APP_NAME } seats": [
         "${ MEET_APP_NAME } pladser"
       ],
+      "${ membersWithoutRecovery } member has not set up a recovery method.": [
+        "${ membersWithoutRecovery } medlem har ikke oprettet en gendannelsesmetode.",
+        "${ membersWithoutRecovery } medlemmer har ikke oprettet en gendannelsesmetode."
+      ],
       "${ n } address": [
         "${ n } adresse",
         "${ n } adresser"
@@ -10475,6 +10625,15 @@
       ],
       "${ name } is not available": [
         "${ name } er ikke tilgængelig"
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } bliver fjernet fra din godkendt-liste."
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } bliver fjernet fra din blokeringsliste."
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } bliver fjernet fra din spam-liste."
       ],
       "${ none }: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.": [
         "${ none }: sæt hverken uautoriserede e-mails i karantæne eller afvis dem. Normalt bruger folk kun denne politik til fejlfinding eller test."
@@ -10659,6 +10818,9 @@
       "**${ appName }** is not supported.": [
         "**${ appName }** understøttes ikke."
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** vil ikke kunne nulstille deres adgangskode med denne anmodning. Er du sikker?"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** bruges også til at logge ind på en separat ${ BRAND_NAME }-konto, udenfor ${ MAIL_APP_NAME }."
       ],
@@ -10726,6 +10888,9 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Et telefonnummer kan kun bruges til at bekræfte én ${ BRAND_NAME }-konto"
       ],
+      "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
+        "En servicekonto er en digital identitet, som tilhører din organisation rettere end en enkelt bruger. Brug den til at automatisere ${ BRAND_NAME }-tjenester igennem CLI-værktøjet eller API'et. Ingen kan logge ind på en servicekonto – den agererer kun igennem adgangstokens."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruger er en konto, der er knyttet til et enkelt brugernavn, en enkelt postkasse og en enkelt person"
       ],
@@ -10746,6 +10911,9 @@
       ],
       "active": [
         "aktiv"
+      ],
+      "Active service accounts have a valid access token. Service accounts without a token or manager are marked accordingly.": [
+        "Aktive servicekonti har en gyldig adgangstoken. Servicekonti uden en token eller manager bliver markeret herefter."
       ],
       "Activity Monitor": [
         "Aktivitetsovervågning"
@@ -10770,6 +10938,9 @@
       ],
       "add a recovery method": [
         "tilføj en gendannelsesmetode"
+      ],
+      "Add additional users from your organization to manage this service account.": [
+        "Tilføj flere brugere fra din organisation til at administrere denne servicekonto."
       ],
       "Add additional users to **${ company.name }** from your organization to manage this company.": [
         "Tilføj flere brugere til **${ company.name }** fra din organisation til at administrere denne virksomhed."
@@ -10821,6 +10992,9 @@
       "Adding gateway server: ${ serverNumber } / ${ total }": [
         "Tilføjer gateway-server: ${ serverNumber } / ${ total }",
         "Tilføjer gateway-servere: ${ serverNumber } / ${ total }"
+      ],
+      "Adding service account": [
+        "Tilføjer servicekonto"
       ],
       "Address copied to clipboard": [
         "Adresse kopieret til udklipsholder"
@@ -11462,6 +11636,9 @@
         "Sletter ${ deletedServerCount } gateway-server",
         "Sletter ${ deletedServerCount } gateway-servere"
       ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "Ved at slette ${ name } trækkes alle dens adgangstokens tilbage og dens managers fjernes."
+      ],
       "Depending on your settings, they may receive access immediately, or after a designated **waiting period.**": [
         "Afhængigt af dine indstillinger, kan du få adgang med det samme eller efter en bestemt **venteperiode.**"
       ],
@@ -11485,6 +11662,9 @@
       ],
       "Disabled on ${ boldValue }": [
         "Deaktiveret den ${ boldValue }"
+      ],
+      "Disabling ${ name } will stop it from accessing ${ BRAND_NAME } services.": [
+        "Ved at deaktivere ${ name } vil den ikke kunne tilgå ${ BRAND_NAME }-tjenester."
       ],
       "Disabling authenticator app 2FA will make your account less secure. Only proceed if absolutely necessary.": [
         "Deaktivering af totrins-godkendelsesappen 2FA gør din konto mindre sikker. Gør kun dette hvis det er absolut nødvendigt."
@@ -11651,6 +11831,9 @@
       ],
       "Employees can't go online without a VPN connection": [
         "Medarbejdere kan ikke være online uden en VPN-forbindelse"
+      ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "Aktivér ${ name } for at give den adgang til ${ BRAND_NAME }-tjenester igen."
       ],
       "Enable auto-renew to keep access to Plus servers and features.": [
         "Aktivér auto-fornyelse for fortsat at have adgang til Plus-servere og -funktioner."
@@ -11862,6 +12045,12 @@
       "Find out what can be migrated.": [
         "Find ud af, hvad der kan migreres."
       ],
+      "Find your files": [
+        "Find dine filer"
+      ],
+      "Folders are where your messages are stored. A message can only be in one folder.": [
+        "Mapper er de steder, som dine beskeder er opbevaret. En besked kan kun være i én mappe."
+      ],
       "for ${ price }": [
         "til ${ price }"
       ],
@@ -12042,6 +12231,9 @@
       "If disabled, organization members won't be able to save passkeys in ${ PASS_APP_NAME } or sign in with them. Nothing is deleted.": [
         "Hvis deaktiveret, vil organisationsmedlemmer ikke kunne gemme adgangskoder i ${ PASS_APP_NAME } eller logge ind med dem. Der slettes intet."
       ],
+      "If enabled, members can't reset their password without an administrator's approval.": [
+        "Medlemmer kan ikke nulstille deres adgangskode uden en administrators godkendelse, hvis dette er aktiveret."
+      ],
       "If enabled, organization members will be able to share individual items in addition to vaults.": [
         "Hvis aktiveret, vil organisationsmedlemmer være i stand til at dele individuelle elementer ud over hele bokse."
       ],
@@ -12139,9 +12331,6 @@
       ],
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Importér engangsoverførelser af e-mails, kalendere, kontakter eller filer til din ${ BRAND_NAME }-konto."
-      ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Importér engangsoverførelser af e-mails, kalendere eller kontakter til din ${ BRAND_NAME }-konto."
       ],
       "Import your files and folders": [
         "Importér dine filer og mapper"
@@ -12279,6 +12468,9 @@
       "Label all imported messages as": [
         "Mærk alle importerede beskeder som"
       ],
+      "Labels are tags that make your messages easier to search and filter. A message can have several labels.": [
+        "Etiketter er mærkater, som gør dine beskeder lettere at søge i og filtrere. En besked kan have flere etiketter."
+      ],
       "Labels:": [
         "Etiketter:"
       ],
@@ -12374,6 +12566,9 @@
       ],
       "Make sure you ${ addARecoveryMethod } so that you can get back into your account if you forget your password.": [
         "Sørg for ${ addARecoveryMethod }, så du kan få adgang til din konto igen, hvis du glemmer din adgangskode."
+      ],
+      "Manage account recovery settings for your organization members.": [
+        "Administrer indstillinger for gendannelse for dine organisationsmedlemmer."
       ],
       "Manage groups in your identity provider": [
         "Administrer grupper i din identitetsudbyder"
@@ -12536,6 +12731,12 @@
       ],
       "No results found": [
         "Ingen resultater fundet"
+      ],
+      "No service accounts match your search.": [
+        "Ingen servicekonti matcher din søgning."
+      ],
+      "No service accounts yet. Add one to automate ${ BRAND_NAME } services.": [
+        "Ingen servicekonti endnu. Tilføj en for at automatisere ${ BRAND_NAME }-tjenester."
       ],
       "No single sign-on": [
         "Ingen single sign-on"
@@ -12937,6 +13138,9 @@
       "Right to Left": [
         "Højre mod venstre"
       ],
+      "Runs in the background": [
+        "Kører i baggrunden"
+      ],
       "SAML configuration saved": [
         "SAML-konfiguration gemt"
       ],
@@ -13032,6 +13236,12 @@
       ],
       "Set password": [
         "Indstil adgangskode"
+      ],
+      "Set the name and allocated licenses": [
+        "Angiv navnet og allokerede licenser"
+      ],
+      "Set up a custom domain to use service accounts": [
+        "Opret et tilpasset domæne for at bruge servicekonti"
       ],
       "Set up your organization": [
         "Konfigurer din organisation"
@@ -13328,6 +13538,9 @@
       "The securest way to browse, stream, and be online.": [
         "Den sikreste måde at surfe, streame og være online på."
       ],
+      "The service account was created. Retry saving to finish setting up its keys and managers.": [
+        "Servicekontoen blev oprettet. Prøv at gemme igen for afslutte konfigureringen af dens nøgler og managers."
+      ],
       "The unpublished changes you made will be lost.": [
         "De ikke-udgivne ændringer, du har foretaget, går tabt."
       ],
@@ -13345,6 +13558,9 @@
       ],
       "They get end-to-end encrypted email, storage, and collaboration tools": [
         "De får end-to-end-krypteret e-mail, lagerplads og samarbejdsværktøjer"
+      ],
+      "They'll be in a new folder in My files.": [
+        "De vil være i en ny mappe under Mine filer."
       ],
       "This account has been suspended due to a potential policy violation.": [
         "Denne konto er blevet suspenderet på grund af en potentiel overtrædelse af politik."
@@ -13369,6 +13585,9 @@
       ],
       "This feature delays sending your emails, giving you the opportunity to undo send during the selected time frame.": [
         "Denne funktion forsinker afsendelsen af dine e-mails med mulighed for at fortryde afsendelsen inden for den valgte tidsramme."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denne funktion understøttes ikke i dit abonnement. Kontakt din administrator for at få adgang."
       ],
       "This file is too large to preview": [
         "Denne fil er for stor til forhåndsvisning"
@@ -13577,6 +13796,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For at bekæmpe spam og misbrug bedes du bekræfte, at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
         "For at holde din konto sikker skal vi sikre os at det faktisk er dig der prøver at logge ind."
       ],
@@ -13693,6 +13915,9 @@
       ],
       "Unlock streaming with VPN Plus.": [
         "Lås op for streaming med VPN Plus."
+      ],
+      "Unlock your organization key to create service accounts and assign managers.": [
+        "Lås op for dine organisationsnøgler for at oprette servicekonti og tildele managers."
       ],
       "Unsaved changes": [
         "Ikke-gemte ændringer"
@@ -13967,6 +14192,9 @@
       "We're building a new way for you to manage your organization, and we're looking for specific users to join a video call and try an early version. Curious if you'd be a good match? Answer a few quick questions to see if you can participate.": [
         "Vi er i gang med at bygge en ny måde at administrere din organisation, og vi leder efter specifikke brugere til at deltage i et videoopkald og prøve en tidlig version. Er du nysgerrig på om du er et match? Besvar nogle korte spørgsmål for at se om du kan deltage."
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Vi kopierer dine filer fra Google Drive til ${ DRIVE_APP_NAME }."
+      ],
       "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
         "Vi har bemærket at nogle brugere ikke har oprettet deres ${ BRAND_NAME }-konti."
       ],
@@ -14072,6 +14300,9 @@
       "With groups, you can quickly and easily send emails to all the people in a specified group.": [
         "Med grupper kan du hurtigt og nemt sende mails til alle personer i en bestemt gruppe."
       ],
+      "With managed companies, you can add, edit, and disable access for organizations you oversee.": [
+        "Med administrerede virksomheder kan du tilføje, redigere og deaktivere adgang for organisationer, du fører tilsyn med."
+      ],
       "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
         "Med VPN Professional kan administratorer håndhæve always-on VPN for alle organisationsmedlemmer, sammen med private gateways, adgangspolitikker og overvågning."
       ],
@@ -14159,6 +14390,9 @@
       ],
       "You can close the tab or browser in the meantime.": [
         "Du kan lukke fanen eller browseren i mellemtiden."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Du kan lukke dette og fortsætte med at bruge ${ DRIVE_APP_NAME }."
       ],
       "You can define the policies of ${ PASS_APP_NAME } for the organization members.": [
         "Du kan fastlægge retningslinjer for ${ PASS_APP_NAME } for organisationens medlemmer."
@@ -14491,6 +14725,9 @@
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Din Google Drive er muligvis tom, eller indeholder kun filer, som ikke understøttes."
       ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Din import er begyndt, men den bliver sat på pause så snart din lagerplads er fuldt. Opgrader for at overføre alle dine filer."
+      ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "Din information er sikker hos os. Vi kontakter dig kun når det er nødvendigt for at levere vores tjenester."
       ],
@@ -14505,6 +14742,9 @@
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "Din næste faktureringsdato er ${ renewalTime }. Du kan annullere når som helst. Kontakt support, hvis du har brug for en øjeblikkelig ændring af dit abonnement."
+      ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "Din organisation har deaktiveret oprettelse af personlige adgangstokens. Aktivér det før du tilføjer servicekonti."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Din organisation bruger single sign-on (SSO). Tryk på Log ind for at fortsætte med din SSO-udbyder."
@@ -14603,6 +14843,9 @@
     "Info (Scribe)": {
       "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses } or ${ addMoreSeats }": [
         "Hjælper med at skrive, svare på og korrekturlæse e-mails. Hvis deaktiveret, vil kun administratorer få adgang. Administrér for individuelle brugere i ${ userAndAddresses } eller ${ addMoreSeats }"
+      ],
+      "Helps write, reply to, and proofread emails. If disabled only administrators will have access. Manage for individual users in ${ userAndAddresses }.": [
+        "Hjælper med at skrive, svare på og korrekturlæse e-mails. Kun administratorer har adgang, hvis det er deaktiveret. Administrer for individuelle brugere i ${ userAndAddresses }."
       ]
     },
     "Info (sub-heading)": {
@@ -15167,6 +15410,9 @@
       "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } desktop app": [
         "${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } skrivebordsapp"
       ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
+      ],
       "${ BRAND_NAME } Easy Switch": [
         "${ BRAND_NAME } Easy Switch"
       ],
@@ -15175,6 +15421,10 @@
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } brugernavn"
+      ],
+      "${ count } manager": [
+        "${ count } manager",
+        "${ count } managers"
       ],
       "${ group.UserCount } user": [
         "${ group.UserCount } bruger",
@@ -16189,6 +16439,9 @@
       "Managed Companies": [
         "Administrerede virksomheder"
       ],
+      "Managers": [
+        "Managers"
+      ],
       "Mark as": [
         "Markér som"
       ],
@@ -16309,6 +16562,9 @@
       "No label found": [
         "Ingen etikette fundet"
       ],
+      "No manager": [
+        "Ingen manager"
+      ],
       "Non-promotional content and news": [
         "Ikke-salgsfremmende indhold og nyheder"
       ],
@@ -16377,6 +16633,9 @@
       ],
       "Organization size": [
         "Organisationsstørrelse"
+      ],
+      "Organization user": [
+        "Organisationsbruger"
       ],
       "Other": [
         "Andet"
@@ -16531,6 +16790,9 @@
       "Require 2FA for everyone": [
         "Kræv 2FA for alle"
       ],
+      "Require admin approval": [
+        "Kræv godkendelse af admin"
+      ],
       "Require password check-ins": [
         "Kræv adgangskodetjek"
       ],
@@ -16602,6 +16864,9 @@
       ],
       "Server name": [
         "Servernavn"
+      ],
+      "Service name": [
+        "Navn på tjenesten"
       ],
       "Set password": [
         "Indstil adgangskode"
@@ -17054,9 +17319,6 @@
       ],
       "Type": [
         "Type"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Brug standardværdi (f.eks. “@”)"
       ],
       "Valid ${ group.name } record found": [
         "Gyldigt ${ group.name }-record fundet"
@@ -17960,6 +18222,57 @@
       ],
       "Sign in": [
         "Log ind"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } anmod om at nulstille adgangskoden på deres ${ BRAND_NAME }-konto."
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } medlem kræver din godkendelse.",
+        "${ n } medlemmer kræver din godkendelse."
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } medlem anmod om at nulstille adgangskoden.",
+        "${ n } medlemmer anmod om at nulstille adgangskoden."
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } bruger venter på din godkendelse.",
+        "${ n } brugere venter på din godkendelse."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } bruger anmod om at nulstille adgangskoden på deres ${ BRAND_NAME }-konto.",
+        "${ n } brugere anmod om at nulstille adgangskoden på deres ${ BRAND_NAME }-konto."
+      ],
+      "Approve": [
+        "Godkend"
+      ],
+      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
+        "Godkend kun, hvis du har bekræftet denne anmodning med brugeren. Derefter angiver de en ny adgangskode."
+      ],
+      "Approve password reset?": [
+        "Godkend nulstilling af adgangskoden?"
+      ],
+      "Approve password resets?": [
+        "Godkend nulstillinger af adgangskoder?"
+      ],
+      "Approve requests?": [
+        "Godkend anmodninger?"
+      ],
+      "Deny": [
+        "Afvis"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "Indtast bekræftelseskoden, der er vist på brugerens skærm."
+      ],
+      "Password reset request approved": [
+        "Anmodning om nulstilling af adgangskode godkendt"
+      ],
+      "Password reset request denied": [
+        "Nulstilling af adgangskode afvist"
+      ],
+      "Requested at": [
+        "Anmodet"
       ]
     },
     "Members table usage": {
@@ -19159,11 +19472,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beskyt din planlægning med end-to-end-kryptering. Inkluderer understøttelse af brugerdefinerede kalendere, kalenderdeling og mere."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beskyt dine filer med krypteret skylagring. Omfatter automatisk synkronisering, krypteret fildeling og mere til."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beskyt dine e-mails med end-to-end kryptering. Inkluderer understøttelse af brugerdefinerede e-mail-domæner, 15 e-mail-adresser, ubegrænsede hide-my-email-aliaser, og mere."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få adgang til blokeret indhold, og browse privat. Inkluderer ${ serversAndCountries }, højeste VPN-hastigheder, adgang til verdensomspændende streamingtjenester, malware- og reklamer-blokering, hurtige BitTorrent-downloads og meget mere."
@@ -19456,6 +19775,9 @@
       "1-2 emails per month": [
         "1-2 e-mails pr. måned"
       ],
+      "1-4 emails per year": [
+        "1-4 e-mails om året"
+      ],
       "2-4 emails per year": [
         "2-4 e-mails pr. år"
       ],
@@ -19480,6 +19802,12 @@
       "During your first month of using a ${ BRAND_NAME } product": [
         "I løbet af din første måned med et ${ BRAND_NAME }-produkt"
       ],
+      "Email subscriptions": [
+        "E-mail-abonnementer"
+      ],
+      "Get the latest privacy news and what is going on in the ${ BRAND_NAME } universe.": [
+        "Få de seneste nyheder om digital privatliv, og hvad der sker i ${ BRAND_NAME }-universet."
+      ],
       "In-app notifications": [
         "Notifikationer i appen"
       ],
@@ -19491,6 +19819,9 @@
       ],
       "Recovery checklist": [
         "Gendannelsestjekliste"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "Påmindelser om at holde dine gendannelsesmetoder opdaterede."
       ]
     },
     "ngc_access_banner: action": {
@@ -19555,6 +19886,9 @@
       "Link copied to clipboard": [
         "Link kopieret til udklipsholder"
       ],
+      "Members can now reset their password with their recovery phrase": [
+        "Medlemmer kan nu nulstille deres adgangskode med deres gendannelsessætning"
+      ],
       "Monitoring disabled": [
         "Monitorering deaktiveret"
       ],
@@ -19572,6 +19906,9 @@
       ],
       "Password check-ins are now required for all members": [
         "Adgangskodetjek kræves nu af alle medlemmer"
+      ],
+      "Password resets now require administrator approval": [
+        "Nulstilling af adgangskoder kræver nu administratorgodkendelse"
       ],
       "Reminder has been sent": [
         "En påmindelse er blevet sendt."
@@ -21378,6 +21715,9 @@
       "domain.com": [
         "domæne.dk"
       ],
+      "e.g. ci-bot": [
+        "f.eks. ci-bot"
+      ],
       "e.g. https://example.com/app/protonvpn/XXXXX/sso/metadata": [
         "f.eks. https://example.com/app/protonvpn/XXXXX/sso/metadata"
       ],
@@ -21470,6 +21810,9 @@
       ],
       "Search for a company": [
         "Søg efter en virksomhed"
+      ],
+      "Search for a service account": [
+        "Søg efter en servicekonto"
       ],
       "Search for a user or address": [
         "Søg efter en bruger eller adresse"
@@ -23060,6 +23403,23 @@
       ],
       "to be deleted": [
         "skal slettes"
+      ]
+    },
+    "Service account status": {
+      "Active": [
+        "Aktiv"
+      ],
+      "Disabled": [
+        "Deaktiveret"
+      ],
+      "No manager": [
+        "Ingen manager"
+      ],
+      "No tokens": [
+        "Ingen tokens"
+      ],
+      "Unknown": [
+        "Ukendt"
       ]
     },
     "Service provider": {
@@ -24911,6 +25271,11 @@
         "Få mere at vide om, hvordan du får et privat kalenderlink."
       ]
     },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Hvis du vil abonnere på en ekstern eller offentlig kalender og dens opdateringer, skal du indtaste URL-adressen. En skrivebeskyttet version af kalenderen vil blive tilføjet til dine andre kalendere."
+      ]
+    },
     "Subscribed calendar section description": {
       "Add public, external, or shared calendars.": [
         "Tilføj offentlige, eksterne eller delte kalendere."
@@ -25704,6 +26069,18 @@
       "Server copied to clipboard": [
         "Server kopieret til udklipsholder"
       ],
+      "Service account deleted": [
+        "Servicekonto slettet"
+      ],
+      "Service account disabled": [
+        "Servicekonto deaktiveret"
+      ],
+      "Service account enabled": [
+        "Servicekonto aktiveret"
+      ],
+      "Service account saved": [
+        "Servicekonto gemt"
+      ],
       "Session revoked": [
         "Session tilbagekaldt"
       ],
@@ -25911,8 +26288,14 @@
       "Estimated size": [
         "Anslået størrelse"
       ],
+      "Managers": [
+        "Managers"
+      ],
       "Migration status": [
         "Migrationsstatus"
+      ],
+      "Service name": [
+        "Navn på tjenesten"
       ],
       "Size": [
         "Størrelse"
@@ -26270,11 +26653,17 @@
       "Add filter": [
         "Tilføj filter"
       ],
+      "Add new company": [
+        "Tilføj en ny virksomhed"
+      ],
       "Add PayPal payment method": [
         "Tilføj PayPal-betalingsmetode"
       ],
       "Add pm.me subdomain": [
         "Tilføj pm.me-underdomæne"
+      ],
+      "Add service account": [
+        "Tilføj servicekonto"
       ],
       "Add Sieve filter": [
         "Tilføj Sieve-filter"
@@ -26417,9 +26806,6 @@
       "Bridge for ${ platform }": [
         "Bridge til ${ platform }"
       ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Flyt ${ BRAND_NAME } til din arbejdsplads. Optjen kredit."
-      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Flyt din Gmail ind i ${ MAIL_APP_NAME }"
       ],
@@ -26451,6 +26837,9 @@
       ],
       "Cannot add more users": [
         "Der kan ikke tilføjes flere brugere"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kortbekræftelse"
@@ -26753,6 +27142,9 @@
       "Delete folder?": [
         "Slet mappe?"
       ],
+      "Delete from list?": [
+        "Slet fra listen?"
+      ],
       "Delete group?": [
         "Slet gruppe?"
       ],
@@ -26764,6 +27156,9 @@
       ],
       "Delete organization logo?": [
         "Slet organisationens logo?"
+      ],
+      "Delete service account?": [
+        "Slet servicekonto?"
       ],
       "Delete the server (you will still be able to recover it for ${ days } day)": [
         "Slet serveren (du vil stadig kunne gendanne den inden for ${ days } dag)",
@@ -26777,6 +27172,9 @@
       ],
       "Deny access to user?": [
         "Nægt bruger adgang?"
+      ],
+      "Deny password reset?": [
+        "Afvist nulstilling af adgangskoder?"
       ],
       "Deploy device profile to your devices": [
         "Rul enhedsprofilen ud til dine enheder"
@@ -26816,6 +27214,9 @@
       ],
       "Disable device data backup?": [
         "Deaktiver sikkerhedskopiering af data på enheden"
+      ],
+      "Disable service account?": [
+        "Deaktiver servicekonto?"
       ],
       "Disable two-factor authentication": [
         "Deaktivér to-faktor-godkendelse"
@@ -26925,6 +27326,9 @@
       "Edit servers": [
         "Redigér servere"
       ],
+      "Edit service account": [
+        "Rediger servicekonto"
+      ],
       "Edit Sieve filter": [
         "Rediger Sieve-filter"
       ],
@@ -26975,6 +27379,9 @@
       ],
       "Enable advanced account protection": [
         "Aktiver avanceret kontobeskyttelse"
+      ],
+      "Enable service account?": [
+        "Aktivér servicekonto?"
       ],
       "Encryption and keys": [
         "Kryptering og nøgler"
@@ -27416,6 +27823,9 @@
       "No need to empty the trash": [
         "Intet behov for at tømme papirkurven"
       ],
+      "Nothing to import": [
+        "Intet at importere"
+      ],
       "Notifications": [
         "Notifikationer"
       ],
@@ -27755,6 +28165,12 @@
       "Service": [
         "Tjeneste"
       ],
+      "Service accounts": [
+        "Servicekonti"
+      ],
+      "Session limit reached": [
+        "Maksimalt antal sessioner nået"
+      ],
       "Session management": [
         "Sessionshåndtering"
       ],
@@ -27897,7 +28313,7 @@
         "Spam-, blokerings- og tilladelseslister"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Special Offer": [
         "Særtilbud"
@@ -28419,6 +28835,12 @@
       "Account is disconnected": [
         "Kontoforbindelse er afbrudt"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Føjet til dit abonnement: ${ mergedAddonTitles }"
       ],
@@ -28466,6 +28888,9 @@
       ],
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "Kopiér og indsæt denne URL i feltet Entity ID hos din identitetsudbyder"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
       ],
       "Customize import to reduce the number of folders": [
         "Tilpas import for at reducere antallet af mapper"
@@ -28526,6 +28951,9 @@
       ],
       "For example, **password, qwerty**, etc.": [
         "For eksempel **adgangskode, qwerty** osv."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
       ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "Få tips til produktivitet og sikkerhed for at få mest muligt ud af ${ MAIL_APP_NAME } og mere til."
@@ -28619,6 +29047,9 @@
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
         "Signaturer produceret af denne nøgle behandles som ugyldige, og denne nøgle kan ikke bruges til kryptering"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "Angiv det domæne, der har tilladelse til at autentificere med SAML SSO."
@@ -28742,6 +29173,16 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Din eksterne konto har muligvis nået sin 24-timers båndbreddegrænse. ${ BRAND_NAME } vil forsøge at genoptage importen så hurtig som muligt."
+      ],
+      "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
+        "Din organisation har nået det maksimale antal servicekonti på ${ maxServiceAccounts }.",
+        "Din organisation har nået det maksimale antal servicekonti på ${ maxServiceAccounts }."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {
@@ -29327,6 +29768,113 @@
         "Afspil video igen"
       ]
     },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruger"
+      ],
+      "${ meet }, ${ lumo } and Scribe included": [
+        "${ meet }, ${ lumo } og Scribe inkluderet"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } lagerplads"
+      ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "${ yearlyTotal } faktureret hver 12. måned"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et VPN-serverniveau i ${ VPN_APP_NAME } med højere kapacitet: markant færre mennesker deler hver enkelt, og de bruger ${ BRAND_NAME }-ejede IP-adresser. Hurtig tilslutning vælger dem automatisk hvor de er tilgængelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Tilpassede e-maildomæner"
+      ],
+      "Early access to new features": [
+        "Tidlig adgang til nye funktioner"
+      ],
+      "Email addresses": [
+        "E-mailadresser"
+      ],
+      "Everything in ${ unlimitedName }, plus:": [
+        "Alt i ${ unlimitedName }, plus:"
+      ],
+      "Exclusive to subscribers": [
+        "Eksklusivt til abonnementer"
+      ],
+      "Feature": [
+        "Funktion"
+      ],
+      "Group plans": [
+        "Gruppeabonnementer"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliasser"
+      ],
+      "Included": [
+        "Inkluderet"
+      ],
+      "Includes Ultra servers, reserved for you": [
+        "Inkluderer Ultra-servere, reserveret til dig"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Navngivet efter de personer der gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } muligt igennem crowdfunding i 2014. Alle premium ${ BRAND_NAME }-tjenester i ét abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester uden ekstra betaling"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "Ny tjenester uden ekstra betaling, og tidlig adgang til det næste vi bygger."
+      ],
+      "Not included": [
+        "Ikke inkluderet"
+      ],
+      "Password vaults": [
+        "Bokse til adgangskoder"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versioner"
+      ],
+      "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
+        "Privatlivspakke med sikker e-mail, ${ VPN_SHORT_APP_NAME }, skylagring og adgangskodeadministrator."
+      ],
+      "Storage": [
+        "Lagerplads"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reserveret til dig"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Op til ${ limit }"
+      ],
+      "Users": [
+        "Brugere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheder samtidig"
+      ],
+      "Your plan": [
+        "Dit abonnement"
+      ]
+    },
     "VPN B2B cancellation reason": {
       "I found another service that I like better": [
         "Jeg fandt en anden tjeneste, som jeg synes bedre om"
@@ -29462,6 +30010,15 @@
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
         "Adgang til Secure Core-servere, hurtige P2P/BitTorrent-downloads, Tor over VPN og meget mere."
+      ]
+    },
+    "vpn_signup_three_plans: Info": {
+      "for ${ cycle } month": [
+        "i ${ cycle } måned",
+        "i ${ cycle } måneder"
+      ],
+      "Premium calendar features": [
+        "Premium kalenderfunktioner"
       ]
     },
     "VPNClient": {

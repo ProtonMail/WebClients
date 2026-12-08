@@ -269,6 +269,9 @@
       "Change configuration": [
         "Изменить конфигурацию"
       ],
+      "Change email": [
+        "Изменить e-mail"
+      ],
       "Change keys": [
         "Изменить ключи"
       ],
@@ -919,6 +922,9 @@
       ],
       "Google": [
         "Google"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ],
       "Got it": [
         "Понятно"
@@ -3317,6 +3323,12 @@
         "${ users } пользователя",
         "${ users } пользователей",
         "${ users } пользователей"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ],
       "Started ${ formattedStartDate }": [
         "Начало действия: ${ formattedStartDate }"
@@ -10824,9 +10836,6 @@
       "Import mailbox": [
         "Импорт почтового ящика"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Импорт позволяет перенести разовым переводом электронные письма, календари или контакты в ваш аккаунт ${ BRAND_NAME }."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "ВАЖНО: Если ваша консоль DNS не позволяет значениям CNAME заканчиваться точкой, вы можете удалить последнюю точку в значениях CNAME."
       ],
@@ -11159,6 +11168,9 @@
       ],
       "No payment is required at this time.": [
         "В данный момент оплата не требуется."
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
       ],
       "No results found": [
         "Результаты не найдены"
@@ -12276,6 +12288,9 @@
       "View and manage your groups.": [
         "Просмотр и управление группами."
       ],
+      "View request": [
+        "Посмотреть запрос"
+      ],
       "View VPN session details for your organization.": [
         "Просмотр информации о сеансах VPN для вашей организации."
       ],
@@ -12792,6 +12807,9 @@
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Ваш бесплатный пробный период был успешно переведен в ежемесячную подписку. Дата продления — ${ nextBillingDate }."
       ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Ваш аккаунт Gmail подключается к адресу ${ MAIL_APP_NAME }"
+      ],
       "Your information is safe with us. We'll only contact you when it's required to provide our services.": [
         "С нами ваши данные находятся в безопасности. Мы свяжемся с вами только в случае предоставления наших сервисов."
       ],
@@ -13170,6 +13188,9 @@
       ],
       "Cancel / close": [
         "Отменить / закрыть"
+      ],
+      "Close ${ LUMO_SHORT_APP_NAME }": [
+        "Закрыть ${ LUMO_SHORT_APP_NAME }"
       ],
       "Close draft": [
         "Закрыть черновик"
@@ -15192,9 +15213,6 @@
       ],
       "Type": [
         "Тип"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Использовать значение по умолчанию (например, \"@\")"
       ],
       "Valid ${ group.name } record found": [
         "Запись ${ group.name } действительна"
@@ -17826,6 +17844,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Последний шанс получить скидку 80 % на первый месяц подписки ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
+      ],
       "Last day to save": [
         "Последний день, чтобы сэкономить"
       ],
@@ -17937,6 +17958,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " посетите наш ${ helpCenterLink } или ${ contactSupportLink }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ],
       "Cancel anytime before ${ cancelDate }.": [
         "Отмените в любое время до ${ cancelDate }."

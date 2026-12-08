@@ -479,6 +479,9 @@
       "Add notification": [
         "Дадаць апавяшчэнне"
       ],
+      "Add options": [
+        "Дадаць параметры"
+      ],
       "Add payment method": [
         "Дадаць спосаб аплаты"
       ],
@@ -604,6 +607,9 @@
       ],
       "Change configuration": [
         "Змяніць канфігурацыю"
+      ],
+      "Change email": [
+        "Змяніць электронную пошту"
       ],
       "Change keys": [
         "Змяніць ключы"
@@ -1463,6 +1469,9 @@
       "Keep editing": [
         "Працягнуць рэдагаванне"
       ],
+      "Keep importing": [
+        "Працягнуць імпартаванне"
+      ],
       "Keep logo": [
         "Пакінуць лагатып"
       ],
@@ -1618,6 +1627,9 @@
       ],
       "No thanks, opt out of the trial": [
         "Не, дзякуй. Я хачу адмовіцца ад пробнага перыяду."
+      ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
       ],
       "No, thanks": [
         "Не, дзякуй"
@@ -1865,6 +1877,9 @@
       "Resume": [
         "Узнавіць"
       ],
+      "Resume anyway": [
+        "Узнавіць у любым выпадку"
+      ],
       "Resume membership": [
         "Узнавіць членства"
       ],
@@ -1883,11 +1898,17 @@
       "Review changes": [
         "Разгледзець змены"
       ],
+      "Review options": [
+        "Параметры прагляду"
+      ],
       "Review policies": [
         "Прагледзець палітыкі"
       ],
       "Review recovery options": [
         "Паглядзець параметры аднаўлення"
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
       ],
       "Revoke": [
         "Адклікаць"
@@ -2054,6 +2075,9 @@
       "Set up email forwarding": [
         "Наладзіць перасылку лістоў"
       ],
+      "Set up recovery": [
+        "Наладзіць аднаўленне"
+      ],
       "Set up SSO": [
         "Наладзіць SSO"
       ],
@@ -2123,6 +2147,9 @@
       "Sign out of all accounts": [
         "Выйсці з усіх уліковых запісаў"
       ],
+      "Sign out of all other devices": [
+        "Выйсці з усіх іншы прылад"
+      ],
       "Sign out on all devices": [
         "Выйсці на ўсіх прыладах"
       ],
@@ -2164,6 +2191,9 @@
       ],
       "Start live chat": [
         "Пачаць інтэрактыўны чат"
+      ],
+      "Start over": [
+        "Пачаць спачатку"
       ],
       "Start subscription": [
         "Пачаць падпіску"
@@ -2351,6 +2381,9 @@
       "Use authentication code": [
         "Выкарыстаць код аўтэнтыфікацыі"
       ],
+      "Use for SSO only": [
+        "Выкарыстоўваць толькі для SSO"
+      ],
       "Use group sending permissions": [
         "Выкарыстоўваць дазволы групавой адпраўкі"
       ],
@@ -2423,6 +2456,9 @@
       "View recovery setup details": [
         "Паглядзець падрабязнасці наладкі аднаўлення"
       ],
+      "View request": [
+        "Паглядзець запыт"
+      ],
       "Void": [
         "Ануляваць"
       ],
@@ -2449,6 +2485,9 @@
       ],
       "Yes": [
         "Так"
+      ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
       ],
       "Yes, undo": [
         "Так, адрабіць"
@@ -2548,6 +2587,9 @@
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } за вылучаны сервер"
@@ -6013,6 +6055,14 @@
         "Адключыць адрас?"
       ]
     },
+    "Disable domain mail": {
+      "Use domain for SSO only?": [
+        "Выкарыстоўваць дамен толькі для SSO?"
+      ],
+      "Use for SSO only": [
+        "Выкарыстоўваць толькі для SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } за першы месяц. Падаўжаецца за ${ regularPrice }/месяц. Скасаваць можна ў любы час."
@@ -8222,6 +8272,9 @@
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "Назвы некаторых вашых метак перавышаюць максімальнае абмежаванне па колькасці сімвалаў ${ MAIL_APP_NAME }. Наладзьце імпартаванне, каб змяніць гэтыя назвы."
       ],
+      "Some service account keys could not be decrypted.": [
+        "Некаторыя ключы сэрвіснага ўліковага запіс не ўдалося расшыфраваць."
+      ],
       "Something went wrong": [
         "Нешта пайшло не так"
       ],
@@ -8293,6 +8346,9 @@
       ],
       "The sending key is not valid": [
         "Несапраўдны ключ адпраўкі"
+      ],
+      "The service account address is unavailable. Please try again.": [
+        "Адрасы сэрвіснага ўліковага запісу недаступныя. Паўтарыце спробу."
       ],
       "The service account could not be updated. Please try again.": [
         "Не ўдалося абнавіць сэрвісны ўліковы запіс. Паўтарыце спробу."
@@ -8405,11 +8461,17 @@
       "Unknown payment token status": [
         "Невядомы статус плацежнага токена"
       ],
+      "Unlock your organization key to assign managers.": [
+        "Разблакіруйце свае ключы арганізацыі, каб прызначыць менеджараў."
+      ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "Запампаваны файл з'яўляецца несапраўдным закрытым ключом. Спраўдзіце яго і паўтарыце спробу."
       ],
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Запампаваныя файлы з'яўляюцца несапраўднымі закрытымі ключамі. Спраўдзіце іх і паўтарыце спробу."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Выкарыстоўвайце адрас электроннай пошты ў дамене, які сканфігурыраваны для SSO"
       ],
       "Username must begin with a letter or digit": [
         "Імя карыстальніка павінна пачынацца з літары або лічбы"
@@ -8482,6 +8544,9 @@
       ],
       "You do not have permission to delete service accounts.": [
         "У вас няма дазволу, каб выдаліць сэрвісны ўліковы запісы."
+      ],
+      "You do not have permission to make these changes.": [
+        "У вас няма дазволу, каб рабіць гэтыя змяненні."
       ],
       "You do not have permission to update service accounts.": [
         "У вас няма дазволу, каб абнавіць сэрвісны ўліковы запіс."
@@ -9328,6 +9393,9 @@
       "Something went wrong registering your security key. Please try again.": [
         "Нешта пайшло не так з рэгістрацыяй вашага ключа бяспекі. Паўтарыце спробу."
       ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
+      ],
       "This security key is already registered to your account.": [
         "Гэты ключ бяспекі ўжо зарэгістраваны ў вашым уліковым запісе."
       ]
@@ -9868,6 +9936,9 @@
       "Actions": [
         "Дзеянні"
       ],
+      "App": [
+        "Праграма"
+      ],
       "Best deal": [
         "Лепшая прапанова"
       ],
@@ -9963,6 +10034,9 @@
       ],
       "Status": [
         "Статус"
+      ],
+      "Time": [
+        "Час"
       ],
       "User": [
         "Карыстальнік"
@@ -10588,6 +10662,24 @@
         "${ calendarsToBeMergedCount } аб'яднаных календароў",
         "${ calendarsToBeMergedCount } аб'яднаных календароў"
       ],
+      "${ count } group": [
+        "${ count } група",
+        "${ count } групы",
+        "${ count } груп",
+        "${ count } груп"
+      ],
+      "${ count } user": [
+        "${ count } карыстальнік",
+        "${ count } карыстальнікі",
+        "${ count } карыстальнікаў",
+        "${ count } карыстальнікаў"
+      ],
+      "${ count } user connected": [
+        "${ count } карыстальнік падключаны",
+        "${ count } карыстальнікі падключаны",
+        "${ count } карыстальнікаў падключаны",
+        "${ count } карыстальнікаў падключаны"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } краіна ўключана",
         "${ countriesCount } краіны ўключаны",
@@ -10999,6 +11091,9 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Нумар тэлефона можа быць выкарыстаны для спраўджання аднаго ўліковага запісу ${ BRAND_NAME }"
       ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Карыстальнік - гэта ўліковы запіс, які звязаны з асобным імем карыстальніка, паштовай скрыняй і асобай"
       ],
@@ -11043,6 +11138,9 @@
       ],
       "add a recovery method": [
         "дададзены спосаб аднаўлення"
+      ],
+      "Add additional users from your organization to manage this service account.": [
+        "Дадайце дадатковых карыстальнікаў са сваёй арганізацыі, каб кіраваць гэтым сэрвісным уліковымі запісам."
       ],
       "Add an email address in case we need to contact you": [
         "Дадайце адрас электроннай пошты на выпадак, калі нам спатрэбіцца звязацца з вамі"
@@ -11511,6 +11609,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "Націсніце ${ viewRequest }, а потым прытрымлівайцеся падказак."
       ],
       "Click **Request password reset** and follow the prompts.": [
         "Націсніце **Запытаць скіданне пароля** і выконвайце інструкцыі."
@@ -12232,6 +12333,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Перадайце свой адкрыты ключ сябрам або апублікуйце яго ў інтэрнэце, каб кожны мог адпраўляць вам лісты са скразным шыфраваннем!"
       ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Вярніцеся ў **${ applicationName }** і ўвайдзіце зноў."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Перайдзіце да свайго пастаўшчыка пасведчанняў, каб атрымаць метаданыя SAML для ${ appName } і імпартаваць іх сюды."
       ],
@@ -12397,9 +12501,6 @@
       "Import mailbox": [
         "Імпартаванне паштовай скрыні"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Імпартуйце аднаразовыя перадачы электроннай пошты, календароў або кантактаў у ваш уліковы запіс ${ BRAND_NAME }."
-      ],
       "Import your files and folders": [
         "Імпарт вашых файлаў і папак"
       ],
@@ -12411,6 +12512,9 @@
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Імпартаванне вашых даных з ${ fromEmail } у ${ toEmail }."
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Імпартаванне вашых даных з ${ fromEmail }."
       ],
       "Improve your ${ BRAND_NAME } experience by adapting the application to your needs.": [
         "Паляпшайце свой досвед выкарыстання ${ BRAND_NAME }, адаптаваўшы праграму пад свае патрэбы."
@@ -13354,6 +13458,9 @@
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Увайдзіце ў ${ MAIL_APP_NAME }, каб актываваць свой адрас"
       ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
       "Sign-in complete": [
         "Уваход завершаны"
       ],
@@ -13362,6 +13469,12 @@
       ],
       "Signed up": [
         "Зарэгістравалася"
+      ],
+      "Signing in": [
+        "Уваход"
+      ],
+      "Signing out of other devices": [
+        "Адбываецца выхад з іншых прылад"
       ],
       "Signup link no longer valid": [
         "Спасылка для рэгістрацыі больш не дзейнічае"
@@ -13690,11 +13803,17 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "Гэта паведамленне не трапіць у службу падтрымкі, калі ў вас праблемы з нашым сэрвісам або неабходны нейкія дзеянні з нашага боку ${ supportLink }"
       ],
+      "This page will continue to the next step.": [
+        "Працяг гэтай старонкі будзе на наступным кроку."
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "Гэты пароль выкарыстоўваецца для ўваходу ў ваш уліковы запіс ${ BRAND_NAME }"
       ],
       "This service is not available to users signing in with single sign-on.": [
         "Гэты сэрвіс недаступны для карыстальнікаў, якія ўваходзяць з дапамогай адзінага ўваходу."
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "Гэты токен не будзе даступны пасля закрыцця гэтага акна і валодаць ім павінны толькі вы."
@@ -13921,6 +14040,9 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Унікальны ідэнтыфікатар згенерыраваны вашым пастаўшчыком пасведчанняў. Звычайна ён уяўляе сабой URL-адрас, які ўключае назву вашага пастаўшчыка пасведчанняў (напрыклад, https://idp.example.com/XXXXX)."
       ],
+      "Unknown app": [
+        "Невядомая праграма"
+      ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Пакуль вы не выйдзеце са свайго ўліковага запісу або не зменіце свой пароль, ваш сеанс будзе актыўным. Сеансы спыняюцца праз 60 дзён бяздзейнасці."
       ],
@@ -14074,6 +14196,9 @@
       "View and manage your groups.": [
         "Прагляд і кіраванне вашай групай."
       ],
+      "View request": [
+        "Паглядзець запыт"
+      ],
       "View VPN session details for your organization.": [
         "Паглядзець падрабязнасці сеанса VPN для вашай арганізацыі."
       ],
@@ -14088,6 +14213,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "VPN з вылучанымі серверамі і IP-адрасамі"
+      ],
+      "Waiting for your approval…": [
+        "Чакаецца ваша ўхваленне…"
       ],
       "Want to learn more?": [
         "Хочаце даведацца больш?"
@@ -14181,6 +14309,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "Вам адпраўлены новы код спраўджання на ${ strong }"
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Вашы файлы будуць скапіяваны з Google Drive у ${ DRIVE_APP_NAME }."
       ],
       "Web sessions detected:": [
         "Выяўлены вэб-сеансы:"
@@ -15502,6 +15633,9 @@
       "Access tokens": [
         "Токены доступу"
       ],
+      "Access:": [
+        "Доступ:"
+      ],
       "Account credit": [
         "Крэдыты ўліковага запісу"
       ],
@@ -15961,6 +16095,9 @@
       "Current email": [
         "Бягучая электронная пошта"
       ],
+      "Current load": [
+        "Бягучая загрузка"
+      ],
       "Custom domain": [
         "Карыстальніцкі дамен"
       ],
@@ -16381,6 +16518,9 @@
       "Last name": [
         "Прозвішча"
       ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
+      ],
       "Level for NetShield blocker filtering": [
         "Узровень фільтрацыі блакіроўшчыка NetShield"
       ],
@@ -16389,6 +16529,9 @@
       ],
       "Link label (optional)": [
         "Метка спасылкі (неабавязкова)"
+      ],
+      "Load of ${ ip }": [
+        "Загрузка ${ ip }"
       ],
       "Lock app after inactivity": [
         "Заблакіраваць праграму пасля бяздзейнасці"
@@ -17308,8 +17451,8 @@
       "Type": [
         "Тып"
       ],
-      "Use default value (e.g. “@”)": [
-        "Выкарыстоўвайце прадвызначанае значэнне (напрыклад, “@”)"
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Выкарыстоўвайце прадвызначанае значэнне (напрыклад, «@» або пакіньце поле пустым)"
       ],
       "Valid ${ group.name } record found": [
         "Знойдзены сапраўдны запіс ${ group.name }"
@@ -17831,6 +17974,12 @@
       "5x Plus usage": [
         "Выкарыстанне 5x Plus"
       ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
+      ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
       ],
@@ -18208,6 +18357,9 @@
       "Change password": [
         "Змяніць пароль"
       ],
+      "Change SSO email": [
+        "Змяніць электронную пошту SSO"
+      ],
       "Convert to SSO": [
         "Пераўтварыць у SSO"
       ],
@@ -18263,6 +18415,12 @@
         "Вашага ўхвалення чакаюць ${ n } карыстальнікі.",
         "Вашага ўхвалення чакаюць ${ n } карыстальнікаў.",
         "Вашага ўхвалення чакаюць ${ n } карыстальнікаў."
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } карыстальнік запытаў скіданне пароля для свайго ўліковага запісу ${ BRAND_NAME }.",
+        "${ n } карыстальнікі запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }.",
+        "${ n } карыстальнікаў запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }.",
+        "${ n } карыстальнікаў запыталі скіданне пароля для сваіх уліковых запісаў ${ BRAND_NAME }."
       ],
       "Approve": [
         "Ухваліць"
@@ -19262,6 +19420,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Неабмежаваная колькасць папак, метак і фільтраў"
+      ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
       ],
       "Unlimited labels": [
         "Неабмежаваная колькасць метак"
@@ -21714,6 +21875,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Нешта пайшло не так. Збой спраўджання ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Нешта пайшло не так. Збой спраўджання Google Pay."
       ]
@@ -22115,6 +22279,9 @@
       "Great for everyday use and photo backups.": [
         "Ідэальна пасуе для штодзённага выкарыстання і рэзервавання вашых фатаграфій."
       ],
+      "Next-level password management for your business.": [
+        "Менеджар пароляў наступнага пакалення для вашага бізнесу."
+      ],
       "Perfect for getting started with secure cloud storage.": [
         "Ідэальна пасуе для пачатку працы з бяспечным воблачным сховішчам."
       ],
@@ -22132,6 +22299,9 @@
       ],
       "Secure cloud storage and file sharing for your business.": [
         "Бяспечнае воблачнае сховішча і абагульванне файлаў для вашага бізнесу."
+      ],
+      "Secure, high-speed VPN access for your business.": [
+        "Бяспечны і мае высакахуткасны VPN для вашага бізнесу."
       ],
       "The ideal plan for privacy-conscious power users.": [
         "Ідэальны тарыфны план для дасведчаных карыстальнікаў, якія клапоцяцца аб прыватнасці."
@@ -22417,14 +22587,23 @@
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Не страцьце доступ да свайго ўліковага запісу ${ BRAND_NAME }"
       ],
+      "Excellent recovery setup": [
+        "Цудоўная наладка аднаўлення"
+      ],
       "How you increased your account protection": [
         "Як павялічыць абарону вашага ўліковага запісу"
       ],
       "Inactive recovery options": [
         "Неактыўныя параметры аднаўлення"
       ],
+      "Incomplete recovery setup": [
+        "Няпоўная наладка аднаўлення"
+      ],
       "Maximum": [
         "Максімальны"
+      ],
+      "No recovery options": [
+        "Адсутнічаюць параметры аднаўлення"
       ],
       "Partial": [
         "Частковы"
@@ -22633,6 +22812,9 @@
       ],
       "I've been using ${ BRAND_NAME } and thought you might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your next subscription: ${ referralLink }": [
         "Я выкарыстоўваю ${ BRAND_NAME } і падумаў, што вам таксама ён можа спадабацца. Гэта бяспечная электронная пошта, воблачнае сховішча, менеджар пароляў і VPN, якія абараняюць вашу прыватнасць. Зарэгіструйцеся па гэтай спасылцы, каб атрымаць скідку ў памеры ${ refereeRewardAmount } на наступную падпіску: ${ referralLink }"
+      ],
+      "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
+        "Я карыстаюся ${ BRAND_NAME } і падумаў, што вашай камандзе таксама ён можа спадабацца. Гэта бяспечная электронная пошта, воблачнае сховішча, менеджар пароляў і VPN, якія абараняюць вашу прыватнасць. Зарэгіструйцеся па гэтай спасылцы, каб атрымаць скідку ў памеры ${ refereeRewardAmount } за першы год ${ BRAND_NAME } for Business: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
         "Вы будзеце паніжаны да ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] }, калі скасуеце тарыфны план да завяршэння пробнага перыяду. Ваш поўны тарыфны план пачне дзейнічаць і вы атрымаеце **${ referrerRewardAmount }** у крэдытах, калі не зробіце гэтага."
@@ -25085,6 +25267,9 @@
       "Grant access to users?": [
         "Даць доступ карыстальнікам?"
       ],
+      "If you closed it, start again from the app.": [
+        "Пачніце зноў з праграмы, калі вы закрылі яго."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Скасуйце гэты запыт, калі вы яго не рабілі."
       ],
@@ -25204,6 +25389,9 @@
       ],
       "User details:": [
         "Падрабязнасці карыстальніка:"
+      ],
+      "Verification didn't finish": [
+        "Спраўджанне не завершана"
       ],
       "Welcome": [
         "Вітаем"
@@ -25532,6 +25720,11 @@
     "Subscribe to calendar modal description": {
       "Learn how to get a private calendar link.": [
         "Даведайцеся, як атрымаць прыватную спасылку на каляндар."
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "Для падпіскі на знешні або публічны каляндар і яго абнаўленні, увядзіце URL-адрас. Версія календара толькі для чытання будзе дададзена да вашых іншых календароў."
       ]
     },
     "Subscribed calendar section description": {
@@ -26453,6 +26646,9 @@
       "Sessions revoked": [
         "Сеансы адкліканы"
       ],
+      "SSO email updated": [
+        "Электронная пошта SSO абноўлена"
+      ],
       "User deleted": [
         "Карыстальнік выдалены"
       ],
@@ -26642,7 +26838,7 @@
         "Падзея"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Invitation email": [
         "Ліст запрашэння"
@@ -27103,6 +27299,9 @@
       "Are you sure?": [
         "Вы ўпэўнены?"
       ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
+      ],
       "Ask your emergency contacts for help": [
         "Папрасіце сваіх экстранных кантактаў дапамагчы вам"
       ],
@@ -27136,9 +27335,6 @@
       "Bridge for ${ platform }": [
         "Bridge для ${ platform }"
       ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Пачніце карыстацца ${ BRAND_NAME } на працы і зарабіце крэдыты."
-      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Перанясіце свае лісты Gmail у ${ MAIL_APP_NAME }"
       ],
@@ -27171,6 +27367,9 @@
       ],
       "Cancel subscription?": [
         "Скасаваць падпіску?"
+      ],
+      "Cancel this import?": [
+        "Скасаваць гэты імпарт?"
       ],
       "Cannot add more users": [
         "Немагчыма дадаць больш карыстальнікаў"
@@ -27210,6 +27409,9 @@
       ],
       "Change second password": [
         "Змяніць другі пароль"
+      ],
+      "Change SSO email": [
+        "Змяніць электронную пошту SSO"
       ],
       "Choose a deployment method": [
         "Выберыце спосаб разгортвання"
@@ -27946,6 +28148,9 @@
       "How it works": [
         "Як гэта працуе"
       ],
+      "How to approve this session": [
+        "Як ухваліць гэты сеанс"
+      ],
       "How to choose a good logo": [
         "Як выбраць добры лагатып"
       ],
@@ -27959,7 +28164,7 @@
         "Ідэнтычнасць і адрасы"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Import and export": [
         "Імпартаванне і экспартаванне"
@@ -28423,6 +28628,9 @@
       "Reports": [
         "Справаздачы"
       ],
+      "Request denied": [
+        "Запыт адхілены"
+      ],
       "Request new code": [
         "Запытайце новы код"
       ],
@@ -28618,6 +28826,9 @@
       "Sign out on all devices?": [
         "Выйсці на ўсіх прыладах?"
       ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
+      ],
       "Sign-in protection": [
         "Абарона пры ўваходзе"
       ],
@@ -28779,6 +28990,9 @@
       ],
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Гэты Gmail звязаны з іншым уліковым запісам ${ BRAND_NAME }"
+      ],
+      "This sign-in request is no longer valid": [
+        "Гэты запыт на ўваход больш не з'яўляецца сапраўдным"
       ],
       "Time zone": [
         "Часавы пояс"
@@ -29200,6 +29414,9 @@
       "Account is disconnected": [
         "Уліковы запіс адключаны"
       ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
       "Added to your plan: ${ mergedAddonTitles }": [
         "Дададзена ў ваш тарыфны план: ${ mergedAddonTitles }"
       ],
@@ -29302,6 +29519,9 @@
       "For example, **password, qwerty**, etc.": [
         "Напрыклад, **password, qwerty** і г.д."
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
+      ],
       "Get productivity and security tips to help you make the most of ${ MAIL_APP_NAME } and beyond.": [
         "Атрымаць парады па прадукцыйнасці і бяспецы, якія дапамогуць вам атрымаць максімум ад ${ MAIL_APP_NAME } і не толькі."
       ],
@@ -29358,6 +29578,9 @@
       ],
       "Remove metadata from images to protect your privacy.": [
         "Выдаляйце метаданыя з відарысаў, каб абараніць сваю прыватнасць."
+      ],
+      "Resume or cancel your import": [
+        "Узнавіць або скасаваць ваш імпарт"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "Захавайце фразу даўжынёй з 12 слоў у надзейным месцы. Яна дазволіць імгненна разблакіраваць ваш уліковы запіс і зашыфраваныя даныя, калі вы забудзеце свой пароль."
@@ -29517,6 +29740,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "Відавочна, што ваш уліковы запіс дасягнуў абмежавання паласы прапускання, якая разлічана на суткі. ${ BRAND_NAME } паспрабуе ўзнавіць імпартаванне, як толькі гэта будзе магчыма."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {

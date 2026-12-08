@@ -252,6 +252,9 @@
       "Change configuration": [
         "Palitan ang configuration"
       ],
+      "Change email": [
+        "Palitan ang email"
+      ],
       "Change keys": [
         "Baguhin ang mga key"
       ],
@@ -10542,9 +10545,6 @@
       "Import mailbox": [
         "I-import ang mailbox"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Ipinapakita ng mga i-import ang isang beses na paglilipat ng email, mga kalendaryo, o mga contact sa iyong account sa ${ BRAND_NAME }."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "MAHALAGA: Kung hindi pinapayagan ng DNS console na magtapos sa tuldok ang mga value ng CNAME, maaaring alisin ang huling tuldok sa mga value ng CNAME."
       ],
@@ -14829,9 +14829,6 @@
       ],
       "Type": [
         "Uri"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Gamitin ang default na halaga (hal. “@”)"
       ],
       "Valid ${ group.name } record found": [
         "Nahanap na valid na ${ group.name } record"

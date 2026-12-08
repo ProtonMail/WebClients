@@ -252,6 +252,9 @@
       "Change configuration": [
         "კონფიგურაციის შეცვლა"
       ],
+      "Change email": [
+        "ელფოსტის შეცვლა"
+      ],
       "Change keys": [
         "გასაღებების შეცვლა"
       ],
@@ -10548,9 +10551,6 @@
       "Import mailbox": [
         "საფოსტო ყუთის შემოტანა"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "იმპორტი აჩვენებს ელფოსტის, კალენდრების ან კონტაქტების ერთჯერად გადატანას თქვენს ${ BRAND_NAME } ანგარიშში."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "მნიშვნელოვანია: თუ თქვენს DNS კონსოლს CNAME მნიშვნელობების, რომლებიც მძიმით მთავრდება, მხარდაჭერა არ აქვს, CNAME-ის მნიშვნელობებში ბოლო წერტილი შეგიძლიათ წაშალოთ."
       ],
@@ -14838,9 +14838,6 @@
       ],
       "Type": [
         "ტიპი"
-      ],
-      "Use default value (e.g. “@”)": [
-        "ნაგულისხმევი მნიშვნელობის გამოყენება (მაგ. „@“)"
       ],
       "Valid ${ group.name } record found": [
         "ნაპოვნია ${ group.name }-ის მართებული ჩანაწერი"

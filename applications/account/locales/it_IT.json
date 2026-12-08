@@ -608,6 +608,9 @@
       "Change configuration": [
         "Modificare la configurazione"
       ],
+      "Change email": [
+        "Modifica email"
+      ],
       "Change keys": [
         "Cambia chiavi"
       ],
@@ -1902,7 +1905,7 @@
         "Rivedi le modifiche"
       ],
       "Review options": [
-        "Rivedi le opzioni"
+        "Rivedi opzioni"
       ],
       "Review policies": [
         "Revisiona le politiche"
@@ -2195,6 +2198,9 @@
       "Start live chat": [
         "Avvia una Live chat"
       ],
+      "Start over": [
+        "Ricomincia"
+      ],
       "Start subscription": [
         "Avvia l'abbonamento"
       ],
@@ -2380,6 +2386,9 @@
       ],
       "Use authentication code": [
         "Usa il codice di autenticazione"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per SSO"
       ],
       "Use group sending permissions": [
         "Utilizza le autorizzazioni di invio di gruppo"
@@ -3762,7 +3771,7 @@
         "Si applica a tutti i tuoi indirizzi Gmail connessi."
       ],
       "Don’t miss private emails while you still check Gmail. Emails from other ${ MAIL_APP_NAME } users stay in ${ MAIL_APP_NAME }, so we’ll remind you in Gmail with the subject and a link.": [
-        "Non perderti le email private mentre controlli Gmail. Le email degli altri utenti di ${ MAIL_APP_NAME } rimarranno in ${ MAIL_APP_NAME }, quindi ti invieremo una notifica su Gmail con l'oggetto e un link."
+        "Non perderti le email private mentre controlli Gmail. Le email degli altri utenti di ${ MAIL_APP_NAME } rimarranno in ${ MAIL_APP_NAME }, quindi ti verrà inviata una notifica su Gmail con l'oggetto e un link."
       ],
       "Get a reminder in Gmail when another ${ MAIL_APP_NAME } user emails you. Applies to all connected addresses.": [
         "Ricevi una promemoria su Gmail quando un altro utente di ${ MAIL_APP_NAME } ti invia un'email. Ciò si applicherà a tutti gli indirizzi collegati."
@@ -6036,6 +6045,26 @@
         "Vuoi disabilitare l'indirizzo?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gli indirizzi degli utenti privati ​​non possono essere convertiti. Disabilitali prima di continuare."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Tutti gli indirizzi su ${ domainName } diventeranno indirizzi esterni. Non invieranno né riceveranno più email e la crittografia end-to-end verrà disattivata per questi indirizzi. Gli utenti potranno comunque accedere tramite SSO."
+      ],
+      "Converting addresses": [
+        "Conversione di indirizzi"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversione di indirizzi su ${ domainName } a indirizzi esterni."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizzare il dominio solo per l'SSO?"
+      ],
+      "Use for SSO only": [
+        "Utilizza solo per l'SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } per il primo mese. Si rinnova a ${ regularPrice }/mese, annulla quando vuoi."
@@ -7521,6 +7550,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Importo inferiore al minimo (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Un amministratore ha negato la reimpostazione della password"
+      ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "Si è verificato un errore sconosciuto. Ricarica la pagina e riprova."
       ],
@@ -8451,6 +8483,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "I file caricati non sono chiavi private valide. Verifica e riprova."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Utilizza un'email appartenente a un dominio configurato per l'SSO"
+      ],
       "Username must begin with a letter or digit": [
         "Il nome utente deve iniziare con una lettera o un numero."
       ],
@@ -8547,6 +8582,9 @@
       "You must set a name": [
         "È necessario impostare un nome"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Per importare email, calendari e contatti, è necessario un indirizzo ${ BRAND_NAME }."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Devi disporre di un dominio personalizzato attivo per poter generare un token di invio SMTP."
       ],
@@ -8564,6 +8602,9 @@
       ],
       "Your import will not be processed.": [
         "La tua importazione non verrà elaborata."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "La tua password è gestita dalla tua organizzazione. Contatta il tuo amministratore per reimpostarla."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Non è stato possibile reimpostare la password. Riprova."
@@ -9459,6 +9500,12 @@
       ],
       "Security keys": [
         "Chiavi di sicurezza"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Con più di ${ maxReliableSecurityKeyLength } chiave di sicurezza, l'accesso potrebbe non riuscire nelle versioni precedenti di macOS e iOS, ad esempio in Safari e Firefox. In tal caso, rimuovi le chiavi che non utilizzi più.",
+        "Con più di ${ maxReliableSecurityKeyLength } chiavi di sicurezza, l'accesso potrebbe non riuscire nelle versioni precedenti di macOS e iOS, ad esempio in Safari e Firefox. In tal caso, rimuovi le chiavi che non utilizzi più."
       ]
     },
     "file size format": {
@@ -10600,6 +10647,18 @@
         "${ calendarsToBeMergedCount } calendario unito",
         "${ calendarsToBeMergedCount } calendari uniti"
       ],
+      "${ count } group": [
+        "${ count } gruppo",
+        "${ count } gruppi"
+      ],
+      "${ count } user": [
+        "${ count } utente",
+        "${ count } utenti"
+      ],
+      "${ count } user connected": [
+        "${ count } utente connesso",
+        "${ count } utenti connessi"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } paese attivato",
         "${ countriesCount } paesi attivati"
@@ -11206,6 +11265,9 @@
       "Amount below minimum (${ amount }).": [
         "Importo inferiore al minimo (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Un amministratore ha negato la reimpostazione della password. Contatta il tuo amministratore se il problema persiste."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Un alias email funziona come un indirizzo email, ma riduce lo spam e mantiene nascosti il tuo indirizzo email e la tua reale identità."
       ],
@@ -11383,6 +11445,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo del tuo abbonamento precedente"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "In base al fuso orario"
@@ -12263,8 +12328,8 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Dai la tua chiave pubblica ai tuoi amici, o pubblicala online, in modo che tutti possano inviarti email crittografate end-to-end!"
       ],
-      "Go back to **${ applicationName }** to get a new code and sign in again.": [
-        "Torna su **${ applicationName }** per ottenere un nuovo codice ed effettuare nuovamente l'accesso."
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Torna a **${ applicationName }** ed effettua nuovamente l'accesso."
       ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Vai nel tuo fornitore di identità, ottieni i metadati SAML per ${ appName } e importali qui."
@@ -12454,9 +12519,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Importa i trasferimenti una tantum di e-mail, calendari, contatti o file nel tuo account ${ BRAND_NAME }."
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "L'importazione mostra i trasferimenti una tantum di email, calendari o contatti nel tuo account ${ BRAND_NAME }."
-      ],
       "Import your files and folders": [
         "Importa i tuoi file e le tue cartelle"
       ],
@@ -12580,6 +12642,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Devi solo confermare la tua selezione e noi faremo il resto."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Tieni aperta questa pagina. Una volta che l'amministratore avrà approvato, potrai impostare la tua nuova password."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Mantieni le tue informazioni più sicure e private con queste guide e suggerimenti."
@@ -13218,6 +13283,9 @@
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Contattaci per ricevere aiuto su qualsiasi cosa ${ BRAND_NAME }."
       ],
+      "Reading connections…": [
+        "Lettura delle connessioni in corso..."
+      ],
       "Receive notifications for ${ categoryLabel }": [
         "Ricevi notifiche per ${ categoryLabel }"
       ],
@@ -13402,7 +13470,7 @@
         "Imposta la password"
       ],
       "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
-        "Imposta i requisiti per le password, l'applicazione dell'autenticazione a due fattori e le regole di condivisione per proteggere le casseforti del tuo team."
+        "Imposta i requisiti per le password, l'applicazione della 2FA e le regole di condivisione per proteggere le casseforti del tuo team."
       ],
       "Set the name and allocated licenses": [
         "Imposta il nome e le licenze assegnate"
@@ -14140,6 +14208,9 @@
       "Unverified email address.": [
         "Indirizzo email non verificato."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Aggiorna l'email che ${ userName } utilizza per accedere tramite SSO, ad esempio dopo che è stato modificato dal tuo provider d'identità. La nuova email verrà aggiunta anche ai suoi indirizzi."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Effettua l'upgrade in qualsiasi momento per trasferire il resto"
       ],
@@ -14405,7 +14476,7 @@
         "Stiamo sviluppando un nuovo modo per gestire la tua organizzazione e stiamo cercando utenti specifici che partecipino a una videochiamata per provare una versione preliminare. Ti interessa sapere se sei il candidato giusto? Rispondi a qualche breve domanda per scoprire se puoi partecipare."
       ],
       "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
-        "Copia dei tuoi file da Google Drive a ${ DRIVE_APP_NAME }."
+        "È in corso la copia dei tuoi file da Google Drive a ${ DRIVE_APP_NAME }."
       ],
       "We've noticed some users have not claimed their ${ BRAND_NAME } accounts.": [
         "Abbiamo notato che alcuni utenti non hanno ancora riscattato il proprio account ${ BRAND_NAME }."
@@ -14516,7 +14587,7 @@
         "Con i gruppi puoi inviare email in modo rapido e semplice a tutte le persone di un gruppo specifico."
       ],
       "With managed companies, you can add, edit, and disable access for organizations you oversee.": [
-        "Con le società gestite; puoi aggiungere, modificare e disabilitare l'accesso per le organizzazioni che supervisioni."
+        "Con le società gestite puoi aggiungere, modificare e disabilitare l'accesso per le organizzazioni che supervisioni."
       ],
       "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
         "Con VPN Professional, gli amministratori possono imporre la VPN sempre attiva per tutti i membri dell'organizzazione, oltre a gateway privati, criteri di accesso e monitoraggio."
@@ -14652,6 +14723,9 @@
       ],
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Puoi avere solo una sessione di chat aperta alla volta. Chiudi le conversazioni precedenti prima di avviarne una nuova."
+      ],
+      "You can safely close this tab.": [
+        "Puoi chiudere questa scheda in sicurezza."
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puoi attivare le notifiche per ricevere avvisi quando arrivano nuovi messaggi email in questa cartella."
@@ -14969,6 +15043,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "La tua organizzazione ha disabilitato la creazione di token di accesso personali. Abilitala prima di aggiungere account di servizio."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Il tuo account è gestito dalla tua organizzazione. Condividi questo codice di conferma con un amministratore della tua organizzazione affinché possa autorizzare la reimpostazione della password."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "La tua organizzazione usa single sign-on (SSO). Clicca su \"Accedi\" per continuare con il tuo fornitore SSO."
@@ -15746,6 +15823,9 @@
       ],
       "Access tokens": [
         "Token di accesso"
+      ],
+      "Access:": [
+        "Accesso:"
       ],
       "Account credit": [
         "Credito account"
@@ -17556,8 +17636,8 @@
       "Type": [
         "Tipo"
       ],
-      "Use default value (e.g. “@”)": [
-        "Usa il valore predefinito (ad es. “@”)"
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Utilizza il valore predefinito (ad esempio \"@\" oppure lascialo vuoto)"
       ],
       "Valid ${ group.name } record found": [
         "Record ${ group.name } valido trovato"
@@ -18433,6 +18513,9 @@
       ],
       "Change password": [
         "Cambia la password"
+      ],
+      "Change SSO email": [
+        "Modifica l'email SSO"
       ],
       "Convert to SSO": [
         "Converti in SSO"
@@ -20147,7 +20230,7 @@
         "Link copiato negli appunti"
       ],
       "Members can now reset their password with their recovery phrase": [
-        "Ora i membri possono reimpostare la propria password utilizzando la frase di recupero."
+        "Ora i membri possono reimpostare la propria password utilizzando la frase di recupero"
       ],
       "Monitoring disabled": [
         "Monitoraggio disabilitato"
@@ -21280,7 +21363,7 @@
         "Open source e verificato"
       ],
       "Open source and independently audited": [
-        "Software open source e sottoposto a verifica indipendente."
+        "Software open source e sottoposto a verifica indipendente"
       ],
       "Open-source and audited": [
         "Codice open source ed esaminabile"
@@ -25205,6 +25288,9 @@
       "Grant access to users?": [
         "Consentire l'accesso all'utente?"
       ],
+      "If you closed it, start again from the app.": [
+        "Se l'hai chiusa, riavviala dall'app."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Se non hai effettuato tu questa richiesta, annullala immediatamente."
       ],
@@ -25328,6 +25414,9 @@
       "User details:": [
         "Dettagli utente:"
       ],
+      "Verification didn't finish": [
+        "La verifica non è terminata"
+      ],
       "Welcome": [
         "Benvenuto"
       ],
@@ -25342,6 +25431,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "La tua vecchia password diventerà la tua **password di backup**. Potrai utilizzarla in futuro per autorizzare l'accesso unico (SSO) su nuovi dispositivi."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Non è stato possibile inviare le credenziali di accesso della tua organizzazione alla finestra ${ BRAND_NAME } che le ha richieste. Torna a quella finestra e riprova."
       ],
       "Your SSO configuration will be deleted.": [
         "La tua configurazione SSO verrà eliminata."
@@ -26537,11 +26629,17 @@
       "Domain deleted": [
         "Dominio eliminato"
       ],
+      "Domain is now used for SSO only": [
+        "Il dominio viene ora utilizzato solo per l'SSO"
+      ],
       "Invitation resent": [
         "Invito spedito nuovamente"
       ],
       "Sessions revoked": [
         "Sessioni revocate"
+      ],
+      "SSO email updated": [
+        "Email SSO aggiornata"
       ],
       "User deleted": [
         "Utente rimosso"
@@ -27170,6 +27268,9 @@
       "Are you trying to sign in?": [
         "Stai cercando di accedere?"
       ],
+      "Ask your administrator to approve": [
+        "Chiedi al tuo amministratore di approvare"
+      ],
       "Ask your emergency contacts for help": [
         "Chiedi aiuto ai tuoi contatti di emergenza"
       ],
@@ -27202,9 +27303,6 @@
       ],
       "Bridge for ${ platform }": [
         "Bridge per ${ platform }"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Porta ${ BRAND_NAME } al lavoro e guadagna crediti."
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Porta il tuo Gmail su ${ MAIL_APP_NAME }"
@@ -27276,6 +27374,9 @@
       ],
       "Change second password": [
         "Cambia la seconda password"
+      ],
+      "Change SSO email": [
+        "Modifica l'email SSO"
       ],
       "Choose a deployment method": [
         "Scegli un metodo di distribuzione"
@@ -28103,6 +28204,9 @@
       "Keyboard shortcuts": [
         "Scorciatoie tastiera"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Conosci un'azienda che potrebbe trarre vantaggio da ${ BRAND_NAME }? Guadagna crediti."
+      ],
       "Labels": [
         "Etichette"
       ],
@@ -28484,6 +28588,9 @@
       "Reports": [
         "Segnalazioni"
       ],
+      "Request denied": [
+        "Richiesta negata"
+      ],
       "Request new code": [
         "Richiedi nuovo codice"
       ],
@@ -28842,8 +28949,8 @@
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Questo account Gmail è collegato a un altro account ${ BRAND_NAME }"
       ],
-      "This sign-in code is no longer valid": [
-        "Questo codice di accesso non è più valido"
+      "This sign-in request is no longer valid": [
+        "Questa richiesta di accesso non è più valida"
       ],
       "Time zone": [
         "Fuso orario"

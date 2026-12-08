@@ -252,6 +252,9 @@
       "Change configuration": [
         "Promijeni konfiguraciju"
       ],
+      "Change email": [
+        "Promijeni adresu e-pošte"
+      ],
       "Change keys": [
         "Promijeni ključeve"
       ],
@@ -10656,9 +10659,6 @@
       "Import mailbox": [
         "Uvezi poštanski sandučić"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Uvoz prikazuje jednokratne prijenose e-pošte, kalendara ili kontakata na vaš ${ BRAND_NAME } korisnički račun."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "VAŽNO: ako vaša DNS konzola ne dopušta da CNAME vrijednosti završavaju točkom, možete ukloniti zadnju točku u CNAME vrijednostima."
       ],
@@ -14976,9 +14976,6 @@
       ],
       "Type": [
         "Vrsta"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Koristi zadanu vrijednost (npr. “@”)"
       ],
       "Valid ${ group.name } record found": [
         "Pronađen je valjani ${ group.name } zapis"
