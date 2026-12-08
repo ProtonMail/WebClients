@@ -1043,6 +1043,9 @@
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "Не ўдалося прааналізаваць файл ${ provider }. ${ errorDetail }"
       ],
+      "A biometric unlock check is already in progress.": [
+        "Праверка біяметрычнай разблакіроўкі ўжо адбываецца."
+      ],
       "A desktop unlock check is already in progress.": [
         "Адбываецца праверка, ці разблакіраваны працоўны стол."
       ],
@@ -3706,7 +3709,7 @@
         "Ідэнтычнасць"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Import passwords": [
         "Імпартаваць паролі"
