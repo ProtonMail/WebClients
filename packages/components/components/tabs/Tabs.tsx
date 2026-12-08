@@ -23,6 +23,7 @@ export type Tab = {
     content?: ReactNode;
     icon?: ReactElement;
     iconPosition?: 'leading' | 'trailing';
+    disabled?: boolean;
 };
 
 interface Props {
@@ -167,7 +168,7 @@ export const Tabs = ({
                                 : {}
                         }
                     >
-                        {tabList.map(({ title, titleNode, icon, iconPosition = 'trailing' }, index) => {
+                        {tabList.map(({ title, titleNode, icon, iconPosition = 'trailing', disabled }, index) => {
                             const tabId = `${tabsId}-tab-${index}`;
                             const selected = value === index;
 
@@ -194,6 +195,7 @@ export const Tabs = ({
                                             onChange(index);
                                         }}
                                         type="button"
+                                        disabled={disabled}
                                         className={clsx(
                                             'tabs-list-link flex flex-nowrap items-center gap-1 relative interactive--no-background',
                                             variant === 'underline' && 'justify-center interactive-pseudo-inset',

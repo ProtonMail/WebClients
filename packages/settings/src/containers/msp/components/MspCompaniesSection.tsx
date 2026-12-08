@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { c } from 'ttag';
+import { c, msgid } from 'ttag';
 
 import { useMembers } from '@proton/account/members/hooks';
 import { addCompanyThunk, setCompanyStatusThunk, updateCompanyThunk } from '@proton/account/mspSubsidiaries/actions';
@@ -34,6 +34,7 @@ import useErrorHandler from '@proton/components/hooks/useErrorHandler';
 import { IcArrowOutSquare } from '@proton/icons/icons/IcArrowOutSquare';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
+import { IcUser } from '@proton/icons/icons/IcUser';
 import type { MspDelegatedManager } from '@proton/shared/lib/api/msp';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, ORGANIZATION_STATE } from '@proton/shared/lib/constants';
@@ -45,15 +46,17 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { MSP_SETTING_UP_ACCESS_PATH } from '../../../helpers/mspPaths';
+import { getAddedManagers } from '../getAddedManagers';
 import type { CompanyFormData, MspCompany } from '../types';
 import { useAdminPublicKeys } from '../useAdminPublicKeys';
 import CompanyModal from './CompanyModal';
+import type { CompanyModalTab } from './CompanyModal';
 import DisableCompanyModal from './DisableCompanyModal';
 import ManageManagersModal from './ManageManagersModal';
 
 import './MspCompaniesSection.scss';
 
-type ModalState = { mode: 'add' } | { mode: 'edit'; company: MspCompany } | null;
+type ModalState = { mode: 'add' } | { mode: 'edit'; company: MspCompany; tab: CompanyModalTab } | null;
 
 const PAGE_SIZE = 15;
 const MANAGERS_COLLAPSE_THRESHOLD = 5;
@@ -79,7 +82,7 @@ const toManagedCompany = (org: UserOrganization): MspCompany => ({
     managers: [],
 });
 
-const ManagersCell = ({ managers, onManage }: { managers: MspDelegatedManager[]; onManage: () => void }) => {
+const ManagerNamesCell = ({ managers, onManage }: { managers: MspDelegatedManager[]; onManage: () => void }) => {
     const names = [...managers.map((manager) => manager.Name), c('Info').t`All admins`];
 
     if (names.length <= MANAGERS_COLLAPSE_THRESHOLD) {
@@ -90,6 +93,19 @@ const ManagersCell = ({ managers, onManage }: { managers: MspDelegatedManager[];
     return (
         <InlineLinkButton onClick={onManage}>
             {names.slice(0, MANAGERS_VISIBLE_COUNT).join(', ')} <span className="color-weak">{`+${remaining}`}</span>
+        </InlineLinkButton>
+    );
+};
+
+const ManagerCountCell = ({ count, onManage }: { count: number; onManage: () => void }) => {
+    if (count === 0) {
+        return null;
+    }
+
+    return (
+        <InlineLinkButton className="inline-flex flex-nowrap items-center gap-1" onClick={onManage}>
+            <IcUser className="shrink-0" />
+            <span>{c('Info').ngettext(msgid`${count} user`, `${count} users`, count)}</span>
         </InlineLinkButton>
     );
 };
@@ -306,11 +322,12 @@ const MspCompaniesSection = () => {
                             {pageCompanies.map((company) => {
                                 const isDisabled = company.status === ORGANIZATION_STATE.DISABLED;
                                 const isActive = company.status === ORGANIZATION_STATE.ACTIVE;
+                                const addedManagers = getAddedManagers(company.managers, adminPublicKeys);
                                 const menuActions = [
                                     {
                                         key: 'edit',
                                         text: c('Action').t`Edit`,
-                                        onClick: () => setModal({ mode: 'edit', company }),
+                                        onClick: () => setModal({ mode: 'edit', company, tab: 'general' }),
                                     },
                                     {
                                         key: 'toggle-status',
@@ -328,7 +345,7 @@ const MspCompaniesSection = () => {
                                         <TableCell label={c('Column header').t`Company`}>
                                             <InlineLinkButton
                                                 className="block w-full overflow-hidden text-ellipsis text-nowrap color-norm text-underline text-left"
-                                                onClick={() => setModal({ mode: 'edit', company })}
+                                                onClick={() => setModal({ mode: 'edit', company, tab: 'general' })}
                                             >
                                                 {company.name}
                                             </InlineLinkButton>
@@ -352,12 +369,19 @@ const MspCompaniesSection = () => {
                                         </TableCell>
                                         {isOrganizationOwner && (
                                             <TableCell label={c('Column header').t`Managers`}>
-                                                <ManagersCell
-                                                    managers={company.managers.filter(
-                                                        (manager) => !adminPublicKeys.has(manager.PublicKey)
-                                                    )}
-                                                    onManage={() => setManageManagersCompany(company)}
-                                                />
+                                                {isMspV2 ? (
+                                                    <ManagerCountCell
+                                                        count={addedManagers.length}
+                                                        onManage={() =>
+                                                            setModal({ mode: 'edit', company, tab: 'managers' })
+                                                        }
+                                                    />
+                                                ) : (
+                                                    <ManagerNamesCell
+                                                        managers={addedManagers}
+                                                        onManage={() => setManageManagersCompany(company)}
+                                                    />
+                                                )}
                                             </TableCell>
                                         )}
                                         <TableCell className="md:hidden">
@@ -411,6 +435,8 @@ const MspCompaniesSection = () => {
                 <CompanyModal
                     mode={modal.mode}
                     initial={modal.mode === 'edit' ? modal.company : undefined}
+                    initialTab={modal.mode === 'edit' ? modal.tab : undefined}
+                    canManageManagers={isOrganizationOwner}
                     onSave={handleSave}
                     onClose={() => setModal(null)}
                 />
