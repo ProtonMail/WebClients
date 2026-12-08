@@ -36,6 +36,7 @@ vi.mock('@proton/unleash/useFlag', () => ({
 vi.mock('@proton/shared/lib/helpers/location')
 vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({}) }))
 vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ DisplayName: '', Name: 'member', Email: '' }] }))
+vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
 vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => async () => [] }))
 // The app shell and its headers need the whole app around them
 vi.mock('./__components/DocumentShell', () => ({

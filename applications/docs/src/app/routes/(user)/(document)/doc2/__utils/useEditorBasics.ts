@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useUser } from '@proton/account/user/hooks'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
+import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 
 import { useApplication } from '~/utils/application-context'
@@ -29,19 +30,24 @@ export type EditorBasics = {
   suggestionsEnabled: boolean
   /** Undefined in a public-link session, which has no user settings */
   getUserSettings?: () => Promise<UserSettings>
+  /**
+   * The user's contacts, by which the editor names comment and suggestion authors. Undefined while they load, and in a
+   * public-link session, which has none
+   */
+  contactEmails?: ContactEmail[]
 }
 
 type BasicsEditor = Pick<EditorInvoker, 'setTheme' | 'loadUserSettings' | 'syncProperty'>
 
 /**
  * Gives the editor what /doc gives it before it is initialized: its theme, the user's settings, whether it offers
- * Suggesting, and the user's name, which its presence carries. Sent, not awaited: the bridge delivers them before a later
- * `initializeEditor`. A failure is only logged. Adapted from
+ * Suggesting, the user's name, which its presence carries, and the user's contacts once they have loaded. Sent, not
+ * awaited: the bridge delivers them before a later `initializeEditor`. A failure is only logged. Adapted from
  * `applications/docs/src/app/components/document/DocumentViewer/DocumentViewer.tsx`.
  */
 export function sendEditorBasics(
   editorInvoker: BasicsEditor,
-  { theme, userName, suggestionsEnabled, getUserSettings }: EditorBasics,
+  { theme, userName, suggestionsEnabled, getUserSettings, contactEmails }: EditorBasics,
   logger: LoggerInterface,
 ): void {
   const warnOnFailure = (call: Promise<void>, failure: string) => {
@@ -59,11 +65,17 @@ export function sendEditorBasics(
     'Failed to give the editor the suggestions setting',
   )
   warnOnFailure(editorInvoker.syncProperty('userName', userName), 'Failed to give the editor the user name')
+  if (contactEmails) {
+    warnOnFailure(
+      editorInvoker.syncProperty('contactEmails', contactEmails),
+      'Failed to give the editor the contact emails',
+    )
+  }
 }
 
 /**
- * Keeps an open editor's theme, the user's name, whether it offers Suggesting and whether it draws its word count pill
- * in sync with the app's, once the Loader has given it them. Its first run repeats them, which changes nothing.
+ * Keeps an open editor's theme, the user's name and contacts, whether it offers Suggesting and whether it draws its word
+ * count pill in sync with the app's, once the Loader has given it them. Its first run repeats them, which changes nothing.
  */
 export function useEditorBasicsInSync(
   editorInvoker: BasicsEditor | undefined,
@@ -72,7 +84,8 @@ export function useEditorBasicsInSync(
     userName,
     suggestionsEnabled,
     wordCountEnabled,
-  }: Pick<EditorBasics, 'theme' | 'userName' | 'suggestionsEnabled'> & { wordCountEnabled: boolean },
+    contactEmails,
+  }: Pick<EditorBasics, 'theme' | 'userName' | 'suggestionsEnabled' | 'contactEmails'> & { wordCountEnabled: boolean },
 ) {
   const { logger } = useApplication()
 
@@ -97,4 +110,12 @@ export function useEditorBasicsInSync(
       ?.syncProperty('wordCountEnabled', wordCountEnabled)
       .catch((error) => logger.warn('Failed to give the editor the word count setting', error))
   }, [editorInvoker, logger, wordCountEnabled])
+
+  useEffect(() => {
+    if (contactEmails) {
+      editorInvoker
+        ?.syncProperty('contactEmails', contactEmails)
+        .catch((error) => logger.warn('Failed to give the editor the contact emails', error))
+    }
+  }, [editorInvoker, logger, contactEmails])
 }

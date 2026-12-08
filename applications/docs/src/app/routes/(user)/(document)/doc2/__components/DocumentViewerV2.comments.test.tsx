@@ -57,6 +57,7 @@ vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () =>
 vi.mock('@proton/account/user/hooks', () => ({
   useUser: () => [{ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }],
 }))
+vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
 vi.mock('./DocumentShell', () => ({
   DocumentShell: ({ header, children }: { header: ReactNode; children: ReactNode }) => (
     <>
