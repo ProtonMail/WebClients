@@ -1330,9 +1330,6 @@
       "View my usage": [
         "Kullanımımı görüntüle"
       ],
-      "Visit the ${ LUMO_CODE_NAME } website": [
-        "${ LUMO_CODE_NAME } sitesini ziyaret edin"
-      ],
       "Web search": [
         "İnternet araması"
       ]
@@ -1984,6 +1981,9 @@
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Büyük dosyalarla çalışabilmek için ${ LUMO_SHORT_APP_NAME } Plus sürümüne geçin."
       ],
+      "Upgrade to ${ upgradePlanName } to work with large files.": [
+        "Büyük dosyalarla çalışabilmek için ${ upgradePlanName } sürümüne geçin."
+      ],
       "We're experiencing unusually high demand. If retrying doesn't work, check back in a few minutes or upgrade for priority access to ${ LUMO_SHORT_APP_NAME }.": [
         "Olağandışı yüksek bir talep var. Yeniden denemek işe yaramazsa, birkaç dakika sonra yeniden deneyin veya öncelikli ${ LUMO_SHORT_APP_NAME } erişimi edinmek için tarifenizi yükseltin."
       ],
@@ -2220,6 +2220,9 @@
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "“${ fileName }” dosyasında birden fazla çalışma sayfası var. Sohbet bağlamına eklenecek çalışma sayfalarını seçin."
       ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" çalışmayı hemen durduracak. Bu işlem geri alınamaz."
+      ],
       "${ calculatedCount } number was calculated from your material.": [
         "Materyalinizden ${ calculatedCount } numara hesaplandı.",
         "Materyalinizden ${ calculatedCount } numara hesaplandı."
@@ -2308,8 +2311,9 @@
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
         "PDF dosyalarından oluşan bir klasörü yükleyen, yazıları ayıklayan, ${ LUMO_SHORT_APP_NAME } ile her dosyanın özetlenmesini isteyen ve belge başına bir Markdown özeti yazan bir iş akışı."
       ],
-      "About ${ estimatedDays } days left at current usage": [
-        "Geçerli kullanım düzeyi ile yaklaşık ${ estimatedDays } gün kaldı"
+      "About ${ estimatedDays } day left at current usage": [
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı",
+        "Mevcut kullanım düzeyiyle yaklaşık ${ estimatedDays } gün kaldı"
       ],
       "Access ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME } erişimi"
@@ -2392,8 +2396,8 @@
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "${ storeName } üzerinden satın alınmış. Siparişinizi oradan yönetebilir veya iptal edebilirsiniz."
       ],
-      "Cached input ${ formattedCacheInput } per 1M tokens.": [
-        "1 milyon belirteç başına ön belleğe alınmış girdi ${ formattedCacheInput }."
+      "Bought on the web. Manage it in your ${ BRAND_NAME } account.": [
+        "İnternet üzerinden satın alındı. ${ BRAND_NAME } hesabınızdan yönetin."
       ],
       "characters not shown": [
         "görüntülenmeyen karakterler"
@@ -2586,6 +2590,9 @@
       ],
       "Last 30 days": [
         "Son 30 gün"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "${ formattedMinimum } krediden az"
       ],
       "Less than one day left at current usage": [
         "Geçerli kullanım düzeyiyle bir günden az süre kaldı"
@@ -2800,11 +2807,11 @@
       "Reserved to keep chatting": [
         "Sohbete ilerlemek için ayrıldı"
       ],
-      "Review API spending by member for ${ periodLabel }.": [
-        "${ periodLabel } dönemi için her üyenin API harcamalarını inceleyin."
-      ],
       "Review token usage and balance deductions over time.": [
         "Belirteç kullanımını ve zaman içinde hesap tutarının azalmasını gözden geçirin."
+      ],
+      "Review tokens and balance used by each member for ${ periodLabel }.": [
+        "${ periodLabel } için her üye tarafından kullanılan kodları ve kalan tutarı gözden geçirin."
       ],
       "Run ${ LUMO_CODE_COMMAND } in a folder and ask in plain words.": [
         "Bir klasörde ${ LUMO_CODE_COMMAND } komutunu çalıştırın ve sorunuzu basit bir dille ifade edin."
@@ -2998,8 +3005,8 @@
       "Usage estimate unavailable": [
         "Kullanım öngörüsü kullanılamıyor"
       ],
-      "Usage will appear here after organization members make API requests.": [
-        "Kuruluş üyelerinin gönderdiği API isteklerinin kullanım bilgileri burada görüntülenir."
+      "Usage will appear here after organization members use ${ LUMO_SHORT_APP_NAME }.": [
+        "Kuruluş üyeleri ${ LUMO_SHORT_APP_NAME } kullandıktan sonra kullanım burada görüntülenir."
       ],
       "Use the ${ LUMO_SHORT_APP_NAME } API from your terminal with ${ LUMO_CODE_NAME }, ${ BRAND_NAME }'s coding agent.": [
         "Terminalinizden ${ LUMO_CODE_NAME } ile ${ LUMO_SHORT_APP_NAME } API’sini kullanın. ${ BRAND_NAME } kodlama ajanı."
@@ -3054,6 +3061,9 @@
       ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Kuruluşunuz hesabınız için API erişimine izin vermiyor. Erişim istemek için kuruluş yöneticiniz ile görüşün."
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "Kuruluşunuz API anahtarı oluşturmayı kapattı. Yöneticinizle iletişime geçin."
       ],
       "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
         "Kuruluşunuzun tarifesinde ${ LUMO_SHORT_APP_NAME } bulunmuyor"
@@ -3369,6 +3379,9 @@
       "When balance reaches": [
         "Hesap tutarı şu olduğunda"
       ],
+      "Windows": [
+        "Windows"
+      ],
       "Yearly": [
         "Yıllık"
       ],
@@ -3431,6 +3444,9 @@
       ],
       "upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
         "${ LUMO_SHORT_APP_NAME } Plus tarifesine yükseltin."
+      ],
+      "upgrade to ${ upgradePlanName }.": [
+        "${ upgradePlanName } tarifesine yükselt."
       ]
     },
     "collider_2025: Model capability": {
@@ -3870,6 +3886,9 @@
       "Delete all data": [
         "Tüm verileri silme"
       ],
+      "Delete API key?": [
+        "API anahtarı silinsin mi?"
+      ],
       "Dictation language": [
         "Yazıya dönüştürme dili"
       ],
@@ -3942,8 +3961,8 @@
       "No API usage yet": [
         "Henüz API kullanımı yok"
       ],
-      "No member API usage yet": [
-        "Henüz herhangi bir üyenin API kullanımı yok"
+      "No member usage yet": [
+        "Henüz bir üye kullanımı yok"
       ],
       "No memories yet": [
         "Henüz bir bellek yok"
@@ -4432,6 +4451,9 @@
       "Change style": [
         "Tarzı değiştir"
       ],
+      "Check out business plans": [
+        "Business tarifelerine göz atın"
+      ],
       "Checklist": [
         "Kontrol listesi"
       ],
@@ -4467,6 +4489,9 @@
       ],
       "Collapse ${ skill.name }": [
         "${ skill.name } yeteneğini daralt"
+      ],
+      "Compare all plans": [
+        "Tüm tarifeleri karşılaştır"
       ],
       "Connect": [
         "Bağlan"
@@ -4630,6 +4655,15 @@
       "Generate my report": [
         "Raporumu oluştur"
       ],
+      "Get Basic": [
+        "Basic tarifesini alın"
+      ],
+      "Get Plus": [
+        "Plus tarifesi alın"
+      ],
+      "Get Ultra": [
+        "Ultra tarifesini alın"
+      ],
       "Go to all projects": [
         "Tüm projelere git"
       ],
@@ -4695,6 +4729,9 @@
       ],
       "Manage skills": [
         "Yetenek yönetimi"
+      ],
+      "Manage subscription": [
+        "Abonelik yönetimi"
       ],
       "Markdown": [
         "Markdown"
@@ -4961,6 +4998,9 @@
       "Start a chat": [
         "Bir sohbet başlat"
       ],
+      "Start using ${ planName }": [
+        "${ planName } kullanmaya başlayın"
+      ],
       "Stop": [
         "Durdur"
       ],
@@ -4969,6 +5009,9 @@
       ],
       "Submit": [
         "Gönder"
+      ],
+      "Switch to yearly": [
+        "Yıllık aboneliğe geçin"
       ],
       "Task options": [
         "Görev seçenekleri"
@@ -5011,6 +5054,9 @@
       ],
       "Upgrade to add ${ title }": [
         "${ title } eklemek için tarifenizi yükseltin"
+      ],
+      "Upgrade to Basic": [
+        "Basic tarifesine yükseltin"
       ],
       "Upgrade to Plus": [
         "Plus tarifesine yükselt"
@@ -5241,6 +5287,10 @@
       ]
     },
     "collider_2025:Description": {
+      "${ credits } API credit a month": [
+        "Ayda ${ credits } API kredisi",
+        "Ayda ${ credits } API kredisi"
+      ],
       "Allow this task to use these tools without asking each time.": [
         "Bu görevin her seferinde sormadan bu araçları kullanmasına izin verin."
       ],
@@ -5250,6 +5300,9 @@
       "Catch up on key details and talking points before your next scheduled meeting.": [
         "Sıradaki zamanlanmış görüşmenizden önce önemli ayrıntıları ve tartışılacak konuları gözden geçirin."
       ],
+      "Create API keys and call ${ LUMO_SHORT_APP_NAME } from your own code and tools.": [
+        "API anahtarları oluşturun ve kendi kodunuzdan ve araçlarınızdan ${ LUMO_SHORT_APP_NAME } uygulamasını çağırın."
+      ],
       "Explore fresh angles for content and campaigns that speak to your audience.": [
         "Hedef kitlenizin ilgisini çekecek içerik ve kampanyalar için yeni bakış açıları keşfedin."
       ],
@@ -5258,6 +5311,9 @@
       ],
       "Let ${ LUMO_SHORT_APP_NAME } use selected tools automatically. When off, the task pauses for your approval before using a tool that requires confirmation.": [
         "${ LUMO_SHORT_APP_NAME } tarafından seçilmiş araçları otomatik olarak kullanmasına izin verin. Kapalıyken, onay alınması gereken bir araç kullanılmadan önce görev duraklatılır ve onayınız istenir."
+      ],
+      "Pay-as-you-go API usage after that": [
+        "Bundan sonra API kullanımını kullandıkça öde"
       ],
       "See which ${ MAIL_APP_NAME } emails need a reply and draft responses in your voice.": [
         "Hangi ${ MAIL_APP_NAME } e-postalarının yanıtlanması gerektiğini görün ve kendi tarzınızda yanıt taslakları hazırlayın."
@@ -5510,6 +5566,9 @@
       "No Excel worksheets selected": [
         "Herhangi bir Excel çalışma sayfası seçilmemiş"
       ],
+      "Paid plans are currently unavailable.": [
+        "Ücretli tarifeler şu anda kullanılamıyor."
+      ],
       "PDF export is only supported for documents and presentations.": [
         "Yalnızca belgeler ve sunumlar PDF olarak dışa aktarılabilir."
       ],
@@ -5518,6 +5577,9 @@
       ],
       "Presentation has no slides to export.": [
         "Sunumda dışa aktarılacak bir slayt yok."
+      ],
+      "Price unavailable": [
+        "Fiyat mevcut değil"
       ],
       "Project not found": [
         "Proje bulunamadı"
@@ -5570,6 +5632,9 @@
       "This file could not be read.": [
         "Bu dosya okunamadı."
       ],
+      "This message couldn't be loaded.": [
+        "Bu mesaj yüklenemedi."
+      ],
       "This project has no chats to export.": [
         "Bu projede dışa aktarılacak bir sohbet yok."
       ],
@@ -5578,6 +5643,9 @@
       ],
       "This skill is too large.": [
         "Bu yetenekl çok büyük."
+      ],
+      "Unable to load plans.": [
+        "Tarifeler yüklenemedi."
       ],
       "Update ${ LUMO_SHORT_APP_NAME } Desktop to use read-only connector access for this task.": [
         "Bu görevin salt okunur bağlayıcı erişimini kullanmak için ${ LUMO_SHORT_APP_NAME } bilgisayar uygulamasını güncelleyin."
@@ -5630,6 +5698,9 @@
       ],
       "Priority access & faster responses": [
         "Öncelikli erişim ve daha hızlı yanıt"
+      ],
+      "Skill sets": [
+        "Yetenek setleri"
       ],
       "Unlimited custom ${ LUMO_SHORT_APP_NAME }s": [
         "Sınırsız özel ${ LUMO_SHORT_APP_NAME } sürümü"
@@ -5709,6 +5780,12 @@
       "${ activeSkillCount } skill is turned on, but your plan includes ${ maxActiveSkills }.": [
         "${ activeSkillCount } yetenek açık. Ancak tarifenizde ${ maxActiveSkills } yetenek bulunuyor.",
         "${ activeSkillCount } yetenek açık. Ancak tarifenizde ${ maxActiveSkills } yetenek bulunuyor."
+      ],
+      "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
+        "${ basic } Yetenek setlerini içermez. Yetenek setleri, 2 kat daha fazla Basic kullanımı ve genişletilmiş görüntü oluşturma özelliği için ${ plus } tarifesine yükseltin."
+      ],
+      "${ cadence } · ${ price }": [
+        "${ cadence } · ${ price }"
       ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } / ${ total } sohbet hazırlandı",
@@ -6104,6 +6181,15 @@
       "data points": [
         "veri noktası"
       ],
+      "Decrypting conversation": [
+        "Konuşmanın şifresi çözülüyor"
+      ],
+      "Decrypting message": [
+        "Mesajın şifresi çözülüyor"
+      ],
+      "Decrypting on your device": [
+        "Aygıtınızda şifre çözülüyor"
+      ],
       "Delete a project to create another.": [
         "Başka bir proje oluşturmak için bir projeyi silin."
       ],
@@ -6154,6 +6240,9 @@
       ],
       "Encoded content": [
         "Kodlanmış içerik"
+      ],
+      "Ends on ${ date }.": [
+        "${ date } tarihinde sona eriyor."
       ],
       "Every conversation leaves behind small clues. On their own, they don't say much. Together, they can reveal a surprisingly detailed picture of your life. This report shows what other AI providers can infer from your chats. But unlike them, ${ LUMO_SHORT_APP_NAME } doesn't see your data.": [
         "Her sohbet ardında küçük ipuçları bırakır. Bunlar tek başlarına pek bir şey ifade etmezler. Ancak bir araya geldiklerinde hayatınızla ilgili şaşırtıcı derecede ayrıntılı bir tablo ortaya çıkarabilirler. Bu rapor diğer yapay zeka sağlayıcılarının sohbetlerinizden ne tür çıkarımlarda bulunabileceğini gösterir. Ancak onlardan farklı olarak ${ LUMO_SHORT_APP_NAME } verilerinizi görmez."
@@ -6418,6 +6507,9 @@
       "Paused tasks count toward this limit. Delete a task to create another.": [
         "Duraklatılmış görevler bu sınıra katılır. Başka bir görev oluşturmak için bir görevi silin."
       ],
+      "Pick the plan that fits how you use ${ LUMO_SHORT_APP_NAME }.": [
+        "${ LUMO_SHORT_APP_NAME } kullanımınıza uygun bir tarife seçin."
+      ],
       "Please upload your AI export before continuing.": [
         "İlerlemeden önce lütfen AI dışa aktarma dosyanızı yükleyin."
       ],
@@ -6460,6 +6552,9 @@
       ],
       "Remote image with parameters": [
         "Parametreler ile uzak görsel"
+      ],
+      "Renews automatically on ${ date }.": [
+        "${ date } tarihinde otomatik olarak yenilenir."
       ],
       "Research, analyze data, build decks, design and ship code.": [
         "Araştırma, verileri inceleme, desteler oluşturma, kod tasarlama ve gönderme."
@@ -6532,6 +6627,9 @@
       ],
       "Skill sets aren't included in your plan.": [
         "Yetenek grupları tarifenizde bulunmuyor."
+      ],
+      "Skill sets aren't included in your plan. Upgrade to ${ plus } for Skill sets, more usage and extended image generation.": [
+        "Yetenek setleri tarifenizde bulunmuyor. Yetenek setleri, daha fazla kullanım ve genişletilmiş görüntü oluşturma özellikleri için ${ plus } tarifesine yükseltin."
       ],
       "Skill sets bring several related skills together. They aren't available on your current plan. Upgrade to ${ plan } to add them.": [
         "Yetenek grupları, birkaç ilgili yeteneği bir araya getirir. Geçerli tarifenizde yetenek grupları bulunmuyor. Bunları eklemek için ${ plan } tarifesine yükseltin."
@@ -6809,6 +6907,9 @@
       "Upgrade to ${ ultra } for more Skills, 5x Plus usage, maximum image generation and API access.": [
         "Daha fazla Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
       ],
+      "Upgrade to ${ ultra } for Skill sets, 5x Plus usage, maximum image generation and API access.": [
+        "Yetenek setleri, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine yükseltin."
+      ],
       "Upgrade to ${ ultra } for up to ${ limit } Project, 5x Plus usage, maximum image generation and API access.": [
         "${ limit } projeye kadar 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine geçin.",
         "${ limit } projeye kadar 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi için ${ ultra } tarifesine geçin."
@@ -6820,6 +6921,9 @@
       "Upgrade to ${ ultra } for up to ${ limit } Skill, 5x Plus usage, maximum image generation and API access.": [
         "${ limit } adede kadar Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin.",
         "${ limit } adede kadar Yetenek, 5 kat daha fazla Plus kullanımı, maksimum görüntü oluşturma ve API erişimi elde etmek için ${ ultra } tarifesine yükseltin."
+      ],
+      "Upgrade to ${ upgradePlanName } for more messages.": [
+        "Daha fazla ileti için ${ upgradePlanName } tarifesine yükseltin."
       ],
       "Use / to put it in a folder.": [
         "Bir klasöre koymak için / karakterini kullanın."
@@ -6900,6 +7004,12 @@
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "${ time } zamanındaki ${ versionNumber } / ${ versionCount }. sürümü görüntülüyorsunuz."
       ],
+      "You've used the image generations included in ${ currentPlanName }. Upgrade to ${ upgradePlanName } for more.": [
+        "${ currentPlanName } tarifesinde bulunan tüm görüntü oluşturma kotanızı doldurdunuz. Daha fazlası için ${ upgradePlanName } tarifesine yükseltin."
+      ],
+      "You've used the image generations included in your plan. Upgrade to ${ upgradePlanName } for more.": [
+        "Tarifenizde bulunan görüntü oluşturma kotanızı doldurdunuz. Daha fazlası için ${ upgradePlanName } tarifesine yükseltin."
+      ],
       "Your chat history is still loading. Try again in a moment.": [
         "Sohbet geçmişinizin yüklenmesi sürüyor. Birazdan yeniden deneyin."
       ],
@@ -6952,6 +7062,9 @@
       ],
       "Your skills are folders in ${ path }.": [
         "Yetenekleriniz ${ path } içindeki klasörlerdedir."
+      ],
+      "Your subscription is active. Here's what you just unlocked:": [
+        "Aboneliğiniz etkin. İşte az önce erişiminize açılanlar:"
       ],
       "You’ll receive your data export as a download link to your email. This may take some time depending on the size of your export, and is not available for Business or Enterprise accounts.": [
         "Verileri dışa aktarma dosyanızı e-posta adresinize gönderilen bir indirme bağlantısı ile alacaksınız. Bu işlem, dışa aktarılan verilerinizin boyutuna bağlı olarak biraz zaman alabilir ve Business veya Enterprise hesaplarında kullanılamaz."
@@ -7026,6 +7139,9 @@
       ]
     },
     "collider_2025:Label": {
+      "${ billedAmount } billed yearly": [
+        "${ billedAmount } yıllık faturalanır"
+      ],
       "${ current } of ${ total }": [
         "${ current } / ${ total }"
       ],
@@ -7045,6 +7161,12 @@
       "${ fileCount } file": [
         "${ fileCount } dosya",
         "${ fileCount } dosya"
+      ],
+      "${ price } /month": [
+        "${ price } /ay"
+      ],
+      "${ price }/mo": [
+        "${ price }/ay"
       ],
       "${ progress.indexed }/${ progress.total } file (${ percentage }%)": [
         "${ progress.indexed }/${ progress.total } dosya (%${ percentage })",
@@ -7092,6 +7214,9 @@
       ],
       "Batch File": [
         "Toplu işlem dosyası"
+      ],
+      "Billing cycle": [
+        "Fatura dönemi"
       ],
       "C# File": [
         "C# dosyası"
@@ -7174,6 +7299,9 @@
       "CSV": [
         "CSV"
       ],
+      "Current plan": [
+        "Geçerli tarife"
+      ],
       "Currently disabled by your settings": [
         "Şu anda ayarlarınızdan kapatılmış"
       ],
@@ -7254,6 +7382,10 @@
       ],
       "ESE": [
         "DGD"
+      ],
+      "Every ${ cycle } month": [
+        "Her ${ cycle } ayda bir",
+        "Her ${ cycle } ayda bir"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Her ${ dayName } günü ${ timeLabel } saatinde"
@@ -7513,6 +7645,9 @@
       "NNW": [
         "KKB"
       ],
+      "No payment needed": [
+        "Herhangi bir ödeme gerekmez"
+      ],
       "Not available in ${ LUMO_SHORT_APP_NAME }": [
         "${ LUMO_SHORT_APP_NAME } ile kullanılamaz"
       ],
@@ -7621,6 +7756,9 @@
       "Read only": [
         "Salt okunur"
       ],
+      "Recommended": [
+        "Önerilen"
+      ],
       "Reply to customers": [
         "Müşterileri yanıtla"
       ],
@@ -7725,6 +7863,9 @@
       ],
       "SSW": [
         "GGB"
+      ],
+      "Starting from": [
+        "Başlangıç fiyatı"
       ],
       "Supported formats": [
         "Desteklenen biçimler"
@@ -7854,6 +7995,12 @@
       ],
       "YAML File": [
         "YAML dosyası"
+      ],
+      "Yearly": [
+        "Yıllık"
+      ],
+      "Yearly from your next renewal": [
+        "Sonraki yenilemenizden başlayarak yıllık"
       ],
       "Yesterday": [
         "Dün"
@@ -8444,6 +8591,9 @@
         "${ failedCount } başarısız oldu",
         "${ failedCount } başarısız oldu"
       ],
+      "${ leadingActions } and ${ lastAction }": [
+        "${ leadingActions } ve ${ lastAction }"
+      ],
       "${ resultCount } result": [
         "${ resultCount } sonuç",
         "${ resultCount } sonuç"
@@ -8453,10 +8603,11 @@
         "${ urlCount } adres"
       ],
       "Analysed a file": [
-        "Bir dosya incelendi"
+        "Dosya analiz edildi"
       ],
       "Analysing a file": [
-        "Bir dosya inceleniyor"
+        "Dosya analiz ediliyor",
+        "Dosyalar analiz ediliyor"
       ],
       "Analysing a file...": [
         "Bir dosya inceleniyor..."
@@ -8464,6 +8615,9 @@
       "and ${ more } more": [
         "ve ${ more } diğer",
         "ve ${ more } diğer"
+      ],
+      "Asked for your input": [
+        "Girişiniz istendi"
       ],
       "Chasing down every last detail": [
         "En ince ayrıntısına kadar izini sürüyor"
@@ -8481,7 +8635,7 @@
         "Fiyatlara bakıldı"
       ],
       "Checked the weather": [
-        "Hava durumuna bakıldı"
+        "Hava durumu kontol edildi"
       ],
       "Checked the weather in ${ location }": [
         "${ location } konumundaki hava durumuna bakıldı"
@@ -8501,9 +8655,6 @@
       "Checking prices": [
         "Fiyatlara bakılıyor"
       ],
-      "Checking the weather": [
-        "Hava durumuna bakılıyor"
-      ],
       "Checking the weather in ${ location }...": [
         "${ location } konumundaki hava durumuna bakılıyor..."
       ],
@@ -8516,11 +8667,19 @@
       "Complete": [
         "Tamamlandı"
       ],
+      "Consulted skill instructions": [
+        "Yetenek talimatlarına danışıldı"
+      ],
+      "Consulting skill instructions": [
+        "Yetenek talimatlarına danışılıyor"
+      ],
       "Created an image": [
-        "Bir görsel oluşturuldu"
+        "Görüntü oluşturuldu",
+        "Görüntüler oluşturuldu"
       ],
       "Creating an image": [
-        "Görsel oluşturuluyor"
+        "Görüntü oluşturuluyor",
+        "Görüntüler oluşturuluyor"
       ],
       "Dividend Yield": [
         "Temettü getirisi"
@@ -8531,6 +8690,10 @@
       "Edited ${ path }": [
         "${ path } düzenlendi"
       ],
+      "Edited an image": [
+        "Görüntü düzenlendi",
+        "Görüntüler düzenlendi"
+      ],
       "Edited file": [
         "Düzenlenmiş dosya"
       ],
@@ -8540,11 +8703,12 @@
       "Editing ${ path }...": [
         "${ path } düzenleniyor..."
       ],
+      "Editing an image": [
+        "Görüntü düzenlendi",
+        "Görüntüler düzenlendi"
+      ],
       "Editing file...": [
         "Dosya düzenleniyor..."
-      ],
-      "Editing image": [
-        "Görsel düzenleniyor"
       ],
       "Editing image...": [
         "Görsel düzenleniyor..."
@@ -8560,9 +8724,6 @@
       ],
       "Extracting content from page...": [
         "Sayfa içeriği ayıklanıyor..."
-      ],
-      "Extracting page content": [
-        "Sayfa içeriği çıkarılıyor"
       ],
       "Failed": [
         "Başarısız"
@@ -8585,17 +8746,11 @@
       "files": [
         "dosya"
       ],
-      "Finished your creation": [
-        "Yapıtınız tamamlandı"
-      ],
       "Gathering everything into one cosy pile": [
         "Her şey sıcacık bir yığında toplanıyor"
       ],
       "Generated image": [
         "Oluşturulan görsel"
-      ],
-      "Generating image": [
-        "Görsel oluşturuluyor"
       ],
       "Generating image...": [
         "Görsel oluşturuluyor..."
@@ -8633,11 +8788,9 @@
       "Looked up stock prices": [
         "Hisse fiyatlarına bakıldı"
       ],
-      "Looked up the forecast": [
-        "Hava durumuna bakıldı"
-      ],
       "Looking at your image": [
-        "Görselinize bakılıyor"
+        "Resminize bakılıyor",
+        "Resimlerinize bakılıyor"
       ],
       "Looking at your image...": [
         "Görselinize bakılıyor..."
@@ -8658,7 +8811,8 @@
         "Hisse fiyatlarına bakılıyor..."
       ],
       "Looking up the forecast": [
-        "Hava durumuna bakılıyor"
+        "Hava durumu tahminine bakılıyor",
+        "Hava durumu tahminlerine bakılıyor"
       ],
       "Market Cap": [
         "Piyasa değeri"
@@ -8693,17 +8847,11 @@
       "Prepared questions": [
         "Önceden hazırlanmış sorular"
       ],
-      "Prepared your canvas": [
-        "Tuvaliniz hazırlandı"
-      ],
-      "Preparing questions": [
-        "Soruların hazırlanması"
-      ],
       "Preparing questions...": [
         "Sorular hazırlanıyor..."
       ],
-      "Preparing your canvas": [
-        "Tuvaliniz hazırlanıyor"
+      "Preparing to ask for your input": [
+        "Girişiniz istenmeye hazırlanılıyor"
       ],
       "Price": [
         "Ücret"
@@ -8739,7 +8887,8 @@
         "Bir yeteneği oku"
       ],
       "Read a web page": [
-        "Bir site sayfası okundu"
+        "Web sayfasını oku",
+        "Web sayfalarını oku"
       ],
       "Read file": [
         "Dosyayı oku"
@@ -8753,14 +8902,12 @@
       "Reading a file...": [
         "Bir dosya okunuyor..."
       ],
-      "Reading a skill": [
-        "Bir yetenek okunuyor"
-      ],
       "Reading a skill...": [
         "Bir yetenek okunuyor..."
       ],
       "Reading a web page": [
-        "Bir site sayfasını okumak"
+        "Web sayfası okunuyor",
+        "Web sayfaları okunuyor"
       ],
       "Reading file...": [
         "Dosya okunuyor..."
@@ -8828,9 +8975,6 @@
       "Thinking": [
         "Düşünüyor"
       ],
-      "Thinking...": [
-        "Düşünüyor..."
-      ],
       "This chat": [
         "Bu sohbet"
       ],
@@ -8849,17 +8993,13 @@
       "Updated file": [
         "Güncellenen dosya"
       ],
-      "Updated your image": [
-        "Görseliniz güncellendi"
-      ],
-      "Updating your image": [
-        "Görseliniz güncelleniyor"
-      ],
       "Used a tool": [
-        "Bir araç kullanıldı"
+        "Araç kullanıldı",
+        "Araçlar kullanıldı"
       ],
       "Using a tool": [
-        "Bir araç kullanılıyor"
+        "Araç kullanılıyor",
+        "Araçlar kullanılıyor"
       ],
       "View details": [
         "Ayrıntıları göster"
@@ -8867,20 +9007,17 @@
       "View tool result": [
         "Araç sonucunu görüntüle"
       ],
-      "Worked on an image": [
-        "Bir görsel üzerinde çalışıldı"
+      "Worked in your canvas": [
+        "Tuvalinizde çalışıldı"
       ],
       "Worked through your question": [
         "Sorunuz üzerinde çalışıldı"
       ],
-      "Working on an image": [
-        "Bir görsel üzerinde çalışılıyor"
+      "Working in your canvas": [
+        "Tuvalinizde çalışılıyor"
       ],
       "Working on this": [
         "Bunun üzerinde çalışılıyor"
-      ],
-      "Working on your creation": [
-        "Yapıtınız üzerinde çalışılıyor"
       ],
       "Working through this": [
         "Üzerinde çalışılıyor"
@@ -9088,6 +9225,9 @@
       "Add more Skills with ${ planName }": [
         "${ planName } ile daha fazla Yetenek ekle"
       ],
+      "Add Skill sets with ${ planName }": [
+        "${ planName } ile yetenek setleri ekleyin"
+      ],
       "All chats": [
         "Tüm sohbetler"
       ],
@@ -9123,6 +9263,9 @@
       ],
       "Choose privacy-first AI": [
         "Gizlilik odaklı yapay zekayı seçin"
+      ],
+      "Choose your plan": [
+        "Tarifenizi seçin"
       ],
       "Claude import": [
         "Claude içe aktarma"
@@ -9478,6 +9621,9 @@
       "Start from a template": [
         "Bir kalıp ile başlayın"
       ],
+      "Subscription": [
+        "Abonelik"
+      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "${ LUMO_SHORT_APP_NAME } uygulamasına nasıl çalıştığınızı öğretin"
       ],
@@ -9514,6 +9660,12 @@
       "Untitled Project": [
         "Adlandırılmamış proje"
       ],
+      "Upgrade to ${ planName } for API access": [
+        "API erişimi için ${ planName } tarifesine yükseltin"
+      ],
+      "Upgrade your plan": [
+        "Tarifenizi yükseltin"
+      ],
       "Upload a skill": [
         "Bir yetenek yükle"
       ],
@@ -9528,6 +9680,9 @@
       ],
       "We couldn't read your paper trail": [
         "Veri izinizi okuyamadık"
+      ],
+      "Welcome to ${ planName }": [
+        "${ planName } tarifesine hoş geldiniz"
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
         "${ LUMO_SHORT_APP_NAME } neyi görebilir?"
@@ -9565,6 +9720,9 @@
       "You saw the profile? Now protect the person behind it.": [
         "Profili gördünüz mü? Şimdi de o profilin arkasındaki kişiyi koruyun."
       ],
+      "You've reached your image limit": [
+        "Görüntü sınırınıza ulaştınız"
+      ],
       "You've reached your project limit": [
         "Proje sınırınıza ulaştınız"
       ],
@@ -9576,6 +9734,9 @@
       ],
       "Your image gallery is empty": [
         "Görsel galeriniz boş"
+      ],
+      "Your plan": [
+        "Tarifeniz"
       ],
       "Your recent reports": [
         "Geçmiş raporlarınız"
@@ -11454,6 +11615,9 @@
       "Balance from your previous subscription": [
         "Önceki aboneliğinizden kalan tutar"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Yeni bir doğrulama kodu istemeden önce İstenmeyen kutunuza bakın ve ${ strong } adresinin doğru olduğundan emin olun."
       ],
@@ -12496,6 +12660,9 @@
       "Forces Lite and Max pools to zero so you can preview the model-limit UpsellCard above the composer. Hidden for Plus accounts. Persists across reloads until switched off.": [
         "Lite ve Max modellerinin havuzlarını sıfırlamaya zorlar. Böylece oluşturucu üzerindeki modeli sınırlayan üst sürüm satışı kartının ön izlemesine bakabilirsiniz. Plus hesapları için gizlidir. Kapatılana kadar yeniden yüklemelerde kalır."
       ],
+      "Forces the image pool to zero so you can preview the image limit notice. Persists across reloads until switched off.": [
+        "Görüntü havuzunu sıfıra ayarlar. Böylece görüntü sınırı uyarısını önizleyebilirsiniz. Kapatılana kadar sayfanın yeniden yüklenmesinden sonra da etkin kalır."
+      ],
       "Forces the inline composer banner into \"approaching\" or \"at limit\" state so you can preview it in any context.": [
         "Satır arası oluşturucu başlığını \"yaklaşıyor\" ya da \"sınırda\" durumuna getirir. Böylece herhangi bir bağlamda ön izleme yapabilirsiniz."
       ],
@@ -12507,6 +12674,9 @@
       ],
       "Idle": [
         "Boşta"
+      ],
+      "Image limit upsell": [
+        "Görüntü sınırını yükselt"
       ],
       "IndexedDB available": [
         "IndexedDB kullanılabilir"
@@ -12806,11 +12976,20 @@
       "${ LUMO_SHORT_APP_NAME } Code": [
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
+      "${ LUMO_SHORT_APP_NAME } included in ${ BRAND_NAME } ${ workspacePremium }": [
+        "${ LUMO_SHORT_APP_NAME } ${ BRAND_NAME } ${ workspacePremium } tarifesinde bulunur"
+      ],
+      "${ lumoProfessional } add-on for ${ mailProfessional } and ${ driveProfessional }": [
+        "${ mailProfessional } ve ${ driveProfessional } için ${ lumoProfessional } eklentisi"
+      ],
       "2x Basic usage": [
         "2 kat Basic kullanım"
       ],
       "5x Plus usage": [
         "5 kat Plus kullanım"
+      ],
+      "Admins manage access and API credits": [
+        "Erişimi ve API kredilerini yöneticiler yönetir"
       ],
       "API access, with ${ credits } credit a month": [
         "Ayda ${ credits } kredi ile API erişimi",
@@ -12869,6 +13048,14 @@
       ],
       "For getting more done": [
         "Daha fazlasını yapmak için"
+      ],
+      "For teams and organizations": [
+        "Ekipler ve kuruluşlar için"
+      ]
+    },
+    "lumo_2026:Title": {
+      "${ LUMO_SHORT_APP_NAME } for business": [
+        "Kuruluşlar için ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "mail_signup_2024: Info": {

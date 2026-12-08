@@ -1330,9 +1330,6 @@
       "View my usage": [
         "Visualizza il mio utilizzo"
       ],
-      "Visit the ${ LUMO_CODE_NAME } website": [
-        "Visita il sito web ${ LUMO_CODE_NAME }"
-      ],
       "Web search": [
         "Ricerca web"
       ]
@@ -1906,7 +1903,7 @@
         "Non è stato possibile visualizzare questa presentazione."
       ],
       "Threshold must be a whole amount between ${ formattedMinThreshold } and ${ formattedMaxThreshold }": [
-        "La soglia deve avere un importo totale compreso tra ${ formattedMinThreshold } e ${ formattedMaxThreshold }."
+        "La soglia deve avere un importo totale compreso tra ${ formattedMinThreshold } e ${ formattedMaxThreshold }"
       ],
       "Top-up amount must be a whole amount between ${ formattedMinAmount } and ${ formattedMaxAmount }": [
         "L'importo della ricarica deve essere un importo intero compreso tra ${ formattedMinAmount } e ${ formattedMaxAmount }"
@@ -1983,6 +1980,9 @@
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Passa a ${ LUMO_SHORT_APP_NAME } Plus per lavorare con file di grandi dimensioni."
+      ],
+      "Upgrade to ${ upgradePlanName } to work with large files.": [
+        "Effettua l'upgrade a ${ upgradePlanName } per lavorare con file di grandi dimensioni."
       ],
       "We're experiencing unusually high demand. If retrying doesn't work, check back in a few minutes or upgrade for priority access to ${ LUMO_SHORT_APP_NAME }.": [
         "Stiamo riscontrando una domanda insolitamente elevata. Se un nuovo tentativo non funziona, riprova tra qualche minuto o esegui l'aggiornamento per l'accesso prioritario a ${ LUMO_SHORT_APP_NAME }."
@@ -2220,6 +2220,9 @@
       "\"${ fileName }\" has multiple sheets. Select the sheets to include in the conversation context.": [
         "\"${ fileName }\" contiene più fogli. Seleziona i fogli da includere nel contesto della conversazione."
       ],
+      "\"${ tokenToDelete.Name }\" will stop working immediately. This cannot be undone.": [
+        "\"${ tokenToDelete.Name }\" smetterà di funzionare immediatamente. Quest'operazione non può essere annullata."
+      ],
       "${ calculatedCount } number was calculated from your material.": [
         "È stato calcolato un numero ${ calculatedCount } dal tuo materiale.",
         "Sono stati calcolati ${ calculatedCount } numeri dal tuo materiale."
@@ -2308,8 +2311,9 @@
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
         "Un flusso di lavoro che carica una cartella di PDF, ne estrae il testo, chiede a ${ LUMO_SHORT_APP_NAME } di riassumere ogni file e scrive un riepilogo in Markdown per ogni documento."
       ],
-      "About ${ estimatedDays } days left at current usage": [
-        "Con il consumo attuale, mancano circa ${ estimatedDays } giorni"
+      "About ${ estimatedDays } day left at current usage": [
+        "Circa ${ estimatedDays } giorno rimanente con l'utilizzo attuale",
+        "Circa ${ estimatedDays } giorni rimanenti con l'utilizzo attuale"
       ],
       "Access ${ DRIVE_APP_NAME }": [
         "Accedi a ${ DRIVE_APP_NAME }"
@@ -2392,8 +2396,8 @@
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "Acquistato su ${ storeName }. Gestisci o annulla l'acquisto lì."
       ],
-      "Cached input ${ formattedCacheInput } per 1M tokens.": [
-        "Input memorizzato nella cache ${ formattedCacheInput } ogni 1 milione di token."
+      "Bought on the web. Manage it in your ${ BRAND_NAME } account.": [
+        "Acquistato sul web. Gestiscilo nel tuo account ${ BRAND_NAME }."
       ],
       "characters not shown": [
         "caratteri non visualizzati"
@@ -2586,6 +2590,9 @@
       ],
       "Last 30 days": [
         "Ultimi 30 giorni"
+      ],
+      "less than ${ formattedMinimum } credits": [
+        "meno di ${ formattedMinimum } crediti"
       ],
       "Less than one day left at current usage": [
         "Con il consumo attuale, manca meno di un giorno"
@@ -2800,11 +2807,11 @@
       "Reserved to keep chatting": [
         "Riservato per continuare a chattare"
       ],
-      "Review API spending by member for ${ periodLabel }.": [
-        "Revisione della spesa per l'API per membro per ${ periodLabel }."
-      ],
       "Review token usage and balance deductions over time.": [
         "Esamina l'utilizzo dei token e gli addebiti sul saldo nel corso del tempo."
+      ],
+      "Review tokens and balance used by each member for ${ periodLabel }.": [
+        "Revisiona i token e il saldo utilizzati da ciascun membro per ${ periodLabel }."
       ],
       "Run ${ LUMO_CODE_COMMAND } in a folder and ask in plain words.": [
         "Esegui ${ LUMO_CODE_COMMAND } in una cartella e chiedi in parole semplici."
@@ -2998,8 +3005,8 @@
       "Usage estimate unavailable": [
         "Stima del consumo non disponibile"
       ],
-      "Usage will appear here after organization members make API requests.": [
-        "Le informazioni sull'utilizzo appariranno qui dopo che i membri dell'organizzazione avranno effettuato le richieste API."
+      "Usage will appear here after organization members use ${ LUMO_SHORT_APP_NAME }.": [
+        "L'utilizzo verrà visualizzato qui dopo che i membri dell'organizzazione avranno utilizzato ${ LUMO_SHORT_APP_NAME }."
       ],
       "Use the ${ LUMO_SHORT_APP_NAME } API from your terminal with ${ LUMO_CODE_NAME }, ${ BRAND_NAME }'s coding agent.": [
         "Utilizza l'API ${ LUMO_SHORT_APP_NAME } dal tuo terminale con ${ LUMO_CODE_NAME }, l'agente di codifica di ${ BRAND_NAME }."
@@ -3054,6 +3061,9 @@
       ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "La tua organizzazione non ha autorizzato l'accesso all'API per il tuo account. Contatta l'amministratore della tua organizzazione per richiedere l'accesso."
+      ],
+      "Your organization has turned off API key creation. Contact your administrator.": [
+        "La tua organizzazione ha disattivato la creazione di chiavi API. Contatta il tuo amministratore."
       ],
       "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
         "Il piano della tua organizzazione non include ${ LUMO_SHORT_APP_NAME }"
@@ -3369,6 +3379,9 @@
       "When balance reaches": [
         "Quando il saldo raggiunge"
       ],
+      "Windows": [
+        "Windows"
+      ],
       "Yearly": [
         "Annuale"
       ],
@@ -3431,6 +3444,9 @@
       ],
       "upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
         "passa a ${ LUMO_SHORT_APP_NAME } Plus."
+      ],
+      "upgrade to ${ upgradePlanName }.": [
+        "effettua l'upgrade a ${ upgradePlanName }."
       ]
     },
     "collider_2025: Model capability": {
@@ -3870,6 +3886,9 @@
       "Delete all data": [
         "Elimina tutti i dati"
       ],
+      "Delete API key?": [
+        "Eliminare la chiave API?"
+      ],
       "Dictation language": [
         "Lingua di dettatura"
       ],
@@ -3942,8 +3961,8 @@
       "No API usage yet": [
         "Non è stato ancora effettuato alcun utilizzo dell'API"
       ],
-      "No member API usage yet": [
-        "Non è stato ancora effettuato alcun utilizzo dell'API da parte dei membri"
+      "No member usage yet": [
+        "Ancora nessun utilizzo da parte dei membri"
       ],
       "No memories yet": [
         "Ancora nessun ricordo"
@@ -4432,6 +4451,9 @@
       "Change style": [
         "Cambia stile"
       ],
+      "Check out business plans": [
+        "Dai un'occhiata ai piani aziendali"
+      ],
       "Checklist": [
         "Checklist"
       ],
@@ -4467,6 +4489,9 @@
       ],
       "Collapse ${ skill.name }": [
         "Comprimi ${ skill.name }"
+      ],
+      "Compare all plans": [
+        "Confronta tutti i piani"
       ],
       "Connect": [
         "Connetti"
@@ -4630,6 +4655,15 @@
       "Generate my report": [
         "Genera il mio rapporto"
       ],
+      "Get Basic": [
+        "Ottieni Basic"
+      ],
+      "Get Plus": [
+        "Ottieni Plus"
+      ],
+      "Get Ultra": [
+        "Ottieni Ultra"
+      ],
       "Go to all projects": [
         "Vai a tutti i progetti"
       ],
@@ -4696,8 +4730,11 @@
       "Manage skills": [
         "Gestire le competenze"
       ],
+      "Manage subscription": [
+        "Gestisci abbonamento"
+      ],
       "Markdown": [
-        "Riduzione di prezzo"
+        "Markdown"
       ],
       "Minimize questions": [
         "Riduci a icona le domande"
@@ -4961,6 +4998,9 @@
       "Start a chat": [
         "Avvia una chat"
       ],
+      "Start using ${ planName }": [
+        "Inizia a usare ${ planName }"
+      ],
       "Stop": [
         "Ferma"
       ],
@@ -4969,6 +5009,9 @@
       ],
       "Submit": [
         "Invia"
+      ],
+      "Switch to yearly": [
+        "Passa al piano annuale"
       ],
       "Task options": [
         "Opzioni dell'attività"
@@ -5011,6 +5054,9 @@
       ],
       "Upgrade to add ${ title }": [
         "Aggiorna il piano per aggiungere ${ title }"
+      ],
+      "Upgrade to Basic": [
+        "Effettua l’upgrade a Basic"
       ],
       "Upgrade to Plus": [
         "Effettua l'upgrade a Plus"
@@ -5241,6 +5287,10 @@
       ]
     },
     "collider_2025:Description": {
+      "${ credits } API credit a month": [
+        "${ credits } credito API al mese",
+        "${ credits } crediti API al mese"
+      ],
       "Allow this task to use these tools without asking each time.": [
         "Consenti a questa attività di utilizzare questi strumenti senza chiedere conferma ogni volta."
       ],
@@ -5250,6 +5300,9 @@
       "Catch up on key details and talking points before your next scheduled meeting.": [
         "Informati sui dettagli principali e sugli argomenti da trattare prima della tua prossima riunione in programma."
       ],
+      "Create API keys and call ${ LUMO_SHORT_APP_NAME } from your own code and tools.": [
+        "Crea chiavi API e richiama ${ LUMO_SHORT_APP_NAME } dal tuo codice e dai tuoi strumenti."
+      ],
       "Explore fresh angles for content and campaigns that speak to your audience.": [
         "Scopri nuovi approcci per creare contenuti e campagne che coinvolgano il tuo pubblico."
       ],
@@ -5258,6 +5311,9 @@
       ],
       "Let ${ LUMO_SHORT_APP_NAME } use selected tools automatically. When off, the task pauses for your approval before using a tool that requires confirmation.": [
         "Consenti a ${ LUMO_SHORT_APP_NAME } di utilizzare automaticamente gli strumenti selezionati. Se questa opzione è disattivata, l'attività si interrompe in attesa della tua approvazione prima di utilizzare uno strumento che richiede conferma."
+      ],
+      "Pay-as-you-go API usage after that": [
+        "Utilizzo dell'API con pagamento a consumo a partire da quel momento"
       ],
       "See which ${ MAIL_APP_NAME } emails need a reply and draft responses in your voice.": [
         "Scopri quali email di ${ MAIL_APP_NAME } richiedono una risposta e scrivi le bozze delle risposte nel tuo stile."
@@ -5510,6 +5566,9 @@
       "No Excel worksheets selected": [
         "Nessun foglio di lavoro Excel selezionato"
       ],
+      "Paid plans are currently unavailable.": [
+        "I piani a pagamento non sono attualmente disponibili."
+      ],
       "PDF export is only supported for documents and presentations.": [
         "L'esportazione in formato PDF è supportata solo per documenti e presentazioni."
       ],
@@ -5518,6 +5577,9 @@
       ],
       "Presentation has no slides to export.": [
         "La presentazione non contiene diapositive da esportare."
+      ],
+      "Price unavailable": [
+        "Prezzo non disponibile"
       ],
       "Project not found": [
         "Progetto non trovato"
@@ -5570,6 +5632,9 @@
       "This file could not be read.": [
         "Non è stato possibile leggere questo file."
       ],
+      "This message couldn't be loaded.": [
+        "Impossibile caricare questo messaggio."
+      ],
       "This project has no chats to export.": [
         "Questo progetto non ha chat da esportare."
       ],
@@ -5578,6 +5643,9 @@
       ],
       "This skill is too large.": [
         "Questa skill è troppo ampia."
+      ],
+      "Unable to load plans.": [
+        "Impossibile caricare i progetti."
       ],
       "Update ${ LUMO_SHORT_APP_NAME } Desktop to use read-only connector access for this task.": [
         "Aggiorna ${ LUMO_SHORT_APP_NAME } Desktop in modo che utilizzi l'accesso al connettore in sola lettura per questa attività."
@@ -5630,6 +5698,9 @@
       ],
       "Priority access & faster responses": [
         "Accesso prioritario e risposte più veloci"
+      ],
+      "Skill sets": [
+        "Set di skill"
       ],
       "Unlimited custom ${ LUMO_SHORT_APP_NAME }s": [
         "${ LUMO_SHORT_APP_NAME } personalizzati illimitati"
@@ -5709,6 +5780,12 @@
       "${ activeSkillCount } skill is turned on, but your plan includes ${ maxActiveSkills }.": [
         "${ activeSkillCount } competenza è attiva, ma il tuo piano ne include ${ maxActiveSkills }",
         "${ activeSkillCount } sono attive, ma il tuo piano ne include ${ maxActiveSkills }"
+      ],
+      "${ basic } doesn't include Skill sets. Upgrade to ${ plus } for Skill sets, 2x Basic usage and extended image generation.": [
+        "${ basic } non include il set di skill. Effettua l'upgrade a ${ plus } per i set di skill, un utilizzo doppio rispetto al piano Basic e una generazione d'immagini estesa."
+      ],
+      "${ cadence } · ${ price }": [
+        "${ cadence } · ${ price }"
       ],
       "${ completed } of ${ total } chat prepared": [
         "${ completed } chat di ${ total } preparata",
@@ -6104,6 +6181,15 @@
       "data points": [
         "punti dati"
       ],
+      "Decrypting conversation": [
+        "Sto decriptando la conversazione"
+      ],
+      "Decrypting message": [
+        "Sto decriptando il messaggio"
+      ],
+      "Decrypting on your device": [
+        "Sto decriptando sul tuo dispositivo"
+      ],
       "Delete a project to create another.": [
         "Elimina un progetto per crearne un altro."
       ],
@@ -6154,6 +6240,9 @@
       ],
       "Encoded content": [
         "Contenuto codificato"
+      ],
+      "Ends on ${ date }.": [
+        "Termina il ${ date }."
       ],
       "Every conversation leaves behind small clues. On their own, they don't say much. Together, they can reveal a surprisingly detailed picture of your life. This report shows what other AI providers can infer from your chats. But unlike them, ${ LUMO_SHORT_APP_NAME } doesn't see your data.": [
         "Ogni conversazione lascia dietro dei piccoli indizi. Da soli non dicono molto; tuttavia, se messi insieme, possono descrivere la tua vita privata molto dettagliatamente. Questo report mostra ció che gli altri provider di IA possono dedurre dalle tue chat. Tuttavia ${ LUMO_SHORT_APP_NAME }, a differenza di quelli, non vede i tuoi dati."
@@ -6418,6 +6507,9 @@
       "Paused tasks count toward this limit. Delete a task to create another.": [
         "Anche le attività in pausa vengono conteggiate nel limite. Elimina un'attività per poterne creare un'altra."
       ],
+      "Pick the plan that fits how you use ${ LUMO_SHORT_APP_NAME }.": [
+        "Scegli il piano che meglio si adatta a come utilizzi ${ LUMO_SHORT_APP_NAME }."
+      ],
       "Please upload your AI export before continuing.": [
         "Caricare il file di esportazione IA prima di procedere."
       ],
@@ -6460,6 +6552,9 @@
       ],
       "Remote image with parameters": [
         "Immagine remota con parametri"
+      ],
+      "Renews automatically on ${ date }.": [
+        "Si rinnova automaticamente il ${ date }."
       ],
       "Research, analyze data, build decks, design and ship code.": [
         "Ricerca, analizza dati, crea presentazioni e progetta e distribuisci il codice."
@@ -6532,6 +6627,9 @@
       ],
       "Skill sets aren't included in your plan.": [
         "Gl'insiemi di competenze non sono inclusi nel tuo piano."
+      ],
+      "Skill sets aren't included in your plan. Upgrade to ${ plus } for Skill sets, more usage and extended image generation.": [
+        "I set di skill non sono inclusi nel tuo piano. Effettua l'upgrade a ${ plus } per i set di skill, un maggiore utilizzo e una generazione d'immagini estesa."
       ],
       "Skill sets bring several related skills together. They aren't available on your current plan. Upgrade to ${ plan } to add them.": [
         "I pacchetti di competenze raggruppano diverse competenze correlate. Non sono disponibili nel tuo piano attuale. Passa al piano ${ plan } per aggiungerli."
@@ -6809,6 +6907,9 @@
       "Upgrade to ${ ultra } for more Skills, 5x Plus usage, maximum image generation and API access.": [
         "Passa a ${ ultra } per ottenere più competenze, un utilizzo 5 volte superiore rispetto a Plus, generazione di immagini al massimo delle possibilità e accesso alle API."
       ],
+      "Upgrade to ${ ultra } for Skill sets, 5x Plus usage, maximum image generation and API access.": [
+        "Effettua l'upgrade a ${ ultra } per ottenere i set di skill, un utilizzo 5 volte superiore rispetto al piano Plus, la massima generazione d'immagini e l'accesso API."
+      ],
       "Upgrade to ${ ultra } for up to ${ limit } Project, 5x Plus usage, maximum image generation and API access.": [
         "Passa a ${ ultra } per ottenere fino a ${ limit } progetto, un utilizzo 5 volte superiore rispetto a Plus, generazione di immagini al massimo delle possibilità e accesso alle API.",
         "Passa a ${ ultra } per ottenere fino a ${ limit } progetti, un utilizzo 5 volte superiore rispetto a Plus, generazione di immagini al massimo delle possibilità e accesso alle API."
@@ -6820,6 +6921,9 @@
       "Upgrade to ${ ultra } for up to ${ limit } Skill, 5x Plus usage, maximum image generation and API access.": [
         "Effettua l'upgrade a ${ ultra } per ottenere fino a ${ limit } skill, un utilizzo 5 volte superiore rispetto al piano Plus, la massima generazione d'immagini e l'accesso API.",
         "Effettua l'upgrade a ${ ultra } per ottenere fino a ${ limit } skill, un utilizzo 5 volte superiore rispetto al piano Plus, la massima generazione d'immagini e l'accesso API."
+      ],
+      "Upgrade to ${ upgradePlanName } for more messages.": [
+        "Effettua l'upgrade a ${ upgradePlanName } per più messaggi."
       ],
       "Use / to put it in a folder.": [
         "Usa / per inserirlo in una cartella."
@@ -6900,6 +7004,12 @@
       "You're viewing version ${ versionNumber } of ${ versionCount }, from ${ time }.": [
         "Stai visualizzando la versione ${ versionNumber } di ${ versionCount }, datata ${ time }."
       ],
+      "You've used the image generations included in ${ currentPlanName }. Upgrade to ${ upgradePlanName } for more.": [
+        "Hai utilizzato le generazioni d'immagini incluse in ${ currentPlanName }. Effettua l'upgrade al piano ${ upgradePlanName } per averne di più."
+      ],
+      "You've used the image generations included in your plan. Upgrade to ${ upgradePlanName } for more.": [
+        "Hai esaurito le generazioni d'immagini incluse nel tuo piano. Effettua l'upgrade al piano ${ upgradePlanName } per averne di più."
+      ],
       "Your chat history is still loading. Try again in a moment.": [
         "La cronologia della chat sta ancora caricando. Riprova tra un attimo."
       ],
@@ -6952,6 +7062,9 @@
       ],
       "Your skills are folders in ${ path }.": [
         "Le tue competenze sono organizzate in cartelle all'interno di ${ path }."
+      ],
+      "Your subscription is active. Here's what you just unlocked:": [
+        "Il tuo abbonamento è attivo. Ecco cosa hai appena sbloccato:"
       ],
       "You’ll receive your data export as a download link to your email. This may take some time depending on the size of your export, and is not available for Business or Enterprise accounts.": [
         "Riceverai l'esportazione dei dati come link per il download via email. Ciò potrebbe richiedere del tempo a seconda della dimensione dell'esportazione. Questa funzione non è disponibile per gli account Business o Enterprise."
@@ -7026,6 +7139,9 @@
       ]
     },
     "collider_2025:Label": {
+      "${ billedAmount } billed yearly": [
+        "${ billedAmount } fatturato annualmente"
+      ],
       "${ current } of ${ total }": [
         "${ current } di ${ total }"
       ],
@@ -7045,6 +7161,12 @@
       "${ fileCount } file": [
         "${ fileCount } file",
         "${ fileCount } file"
+      ],
+      "${ price } /month": [
+        "${ price } /mese"
+      ],
+      "${ price }/mo": [
+        "${ price }/mese"
       ],
       "${ progress.indexed }/${ progress.total } file (${ percentage }%)": [
         "${ progress.indexed }/${ progress.total } file (${ percentage }%)",
@@ -7092,6 +7214,9 @@
       ],
       "Batch File": [
         "File batch"
+      ],
+      "Billing cycle": [
+        "Ciclo di fatturazione"
       ],
       "C# File": [
         "File C#"
@@ -7174,6 +7299,9 @@
       "CSV": [
         "CSV"
       ],
+      "Current plan": [
+        "Piano attuale"
+      ],
       "Currently disabled by your settings": [
         "Attualmente disattivato dalle tue impostazioni"
       ],
@@ -7254,6 +7382,10 @@
       ],
       "ESE": [
         "ESE"
+      ],
+      "Every ${ cycle } month": [
+        "Ogni ${ cycle } mese",
+        "Ogni ${ cycle } mesi"
       ],
       "Every ${ dayName } at ${ timeLabel }": [
         "Ogni ${ dayName } alle ${ timeLabel }"
@@ -7460,7 +7592,7 @@
         "Makefile"
       ],
       "Markdown": [
-        "Riduzione di prezzo"
+        "Markdown"
       ],
       "Markdown Document": [
         "Documento in Markdown"
@@ -7512,6 +7644,9 @@
       ],
       "NNW": [
         "NNW"
+      ],
+      "No payment needed": [
+        "Nessun pagamento richiesto"
       ],
       "Not available in ${ LUMO_SHORT_APP_NAME }": [
         "Non disponibile in ${ LUMO_SHORT_APP_NAME }"
@@ -7621,6 +7756,9 @@
       "Read only": [
         "Sola lettura"
       ],
+      "Recommended": [
+        "Consigliato"
+      ],
       "Reply to customers": [
         "Rispondere ai clienti"
       ],
@@ -7725,6 +7863,9 @@
       ],
       "SSW": [
         "SSW"
+      ],
+      "Starting from": [
+        "A partire da"
       ],
       "Supported formats": [
         "Formati Supportati"
@@ -7854,6 +7995,12 @@
       ],
       "YAML File": [
         "File YAML"
+      ],
+      "Yearly": [
+        "Annuale"
+      ],
+      "Yearly from your next renewal": [
+        "Annuale a partire dal prossimo rinnovo"
       ],
       "Yesterday": [
         "Ieri"
@@ -8444,6 +8591,9 @@
         "${ failedCount } fallimento",
         "${ failedCount } fallimenti"
       ],
+      "${ leadingActions } and ${ lastAction }": [
+        "${ leadingActions } e ${ lastAction }"
+      ],
       "${ resultCount } result": [
         "${ resultCount } risultato",
         "${ resultCount } risultati"
@@ -8453,10 +8603,11 @@
         "${ urlCount } URL"
       ],
       "Analysed a file": [
-        "Analisi completata"
+        "Ho analizzato un file"
       ],
       "Analysing a file": [
-        "Analisi del file"
+        "Sto analizzando un file",
+        "Sto analizzando dei file"
       ],
       "Analysing a file...": [
         "Analisi del file..."
@@ -8464,6 +8615,9 @@
       "and ${ more } more": [
         "e ${ more } ancora",
         "e ${ more } ancora"
+      ],
+      "Asked for your input": [
+        "Ho chiesto il tuo input"
       ],
       "Chasing down every last detail": [
         "Ricerca dei dettagli in corso..."
@@ -8481,7 +8635,7 @@
         "Verifica dei prezzi"
       ],
       "Checked the weather": [
-        "Ha controllato il meteo"
+        "Ho controllato il meteo"
       ],
       "Checked the weather in ${ location }": [
         "Ho controllato le previsioni del tempo a ${ location }"
@@ -8501,9 +8655,6 @@
       "Checking prices": [
         "Verifica dei prezzi"
       ],
-      "Checking the weather": [
-        "Controllo del meteo"
-      ],
       "Checking the weather in ${ location }...": [
         "Sto controllando le previsioni del tempo a ${ location }..."
       ],
@@ -8516,11 +8667,19 @@
       "Complete": [
         "Completato"
       ],
+      "Consulted skill instructions": [
+        "Ho consultato le istruzioni delle skill"
+      ],
+      "Consulting skill instructions": [
+        "Sto consultando le istruzioni delle skill"
+      ],
       "Created an image": [
-        "Creata un'immagine"
+        "Ho creato un'immagine",
+        "Ho creato delle immagini"
       ],
       "Creating an image": [
-        "Creazione di un'immagine"
+        "Sto creando un'immagine",
+        "Sto creando delle immagini"
       ],
       "Dividend Yield": [
         "Rendimento da dividendo"
@@ -8531,6 +8690,10 @@
       "Edited ${ path }": [
         "Modificato ${ path }"
       ],
+      "Edited an image": [
+        "Ho modificato un'immagine",
+        "Ho modificato delle immagini"
+      ],
       "Edited file": [
         "File modificato"
       ],
@@ -8540,11 +8703,12 @@
       "Editing ${ path }...": [
         "Modifica di ${ path }..."
       ],
+      "Editing an image": [
+        "Sto modificando un'immagine",
+        "Sto modificando delle immagini"
+      ],
       "Editing file...": [
         "Modifica del file in corso..."
-      ],
-      "Editing image": [
-        "Modifica dell'immagine"
       ],
       "Editing image...": [
         "Modifica dell'immagine in corso..."
@@ -8560,9 +8724,6 @@
       ],
       "Extracting content from page...": [
         "Estrazione del contenuto dalla pagina in corso..."
-      ],
-      "Extracting page content": [
-        "Estrazione del contenuto della pagina"
       ],
       "Failed": [
         "Fallito"
@@ -8585,17 +8746,11 @@
       "files": [
         "file"
       ],
-      "Finished your creation": [
-        "Hai completato la tua creazione"
-      ],
       "Gathering everything into one cosy pile": [
         "Consolidamento delle informazioni"
       ],
       "Generated image": [
         "Immagine generata"
-      ],
-      "Generating image": [
-        "Generazione dell'immagine"
       ],
       "Generating image...": [
         "Generazione dell'immagine in corso..."
@@ -8619,7 +8774,7 @@
         "Riorganizza gli appunti"
       ],
       "Looked at your image": [
-        "Ha guardato la tua immagine"
+        "Ho dato un'occhiata alla tua immagine"
       ],
       "Looked things up online": [
         "Ricerca online completata"
@@ -8633,11 +8788,9 @@
       "Looked up stock prices": [
         "Ho controllato le quotazioni di borsa"
       ],
-      "Looked up the forecast": [
-        "Verifica delle previsioni meteo"
-      ],
       "Looking at your image": [
-        "Analisi della tua immagine"
+        "Sto dando un'occhiata alla tua immagine",
+        "Sto dando un'occhiata alle tue immagini"
       ],
       "Looking at your image...": [
         "Esamino la tua immagine..."
@@ -8658,7 +8811,8 @@
         "Sto controllando le quotazioni delle azioni..."
       ],
       "Looking up the forecast": [
-        "Ricerca delle previsioni meteo"
+        "Sto consultando le previsioni",
+        "Sto consultando le previsioni del meteo"
       ],
       "Market Cap": [
         "Capitalizzazione di mercato"
@@ -8693,17 +8847,11 @@
       "Prepared questions": [
         "Domande preparate"
       ],
-      "Prepared your canvas": [
-        "Prepara la tua tela"
-      ],
-      "Preparing questions": [
-        "Preparazione delle domande"
-      ],
       "Preparing questions...": [
         "Preparazione delle domande..."
       ],
-      "Preparing your canvas": [
-        "Preparazione della tela"
+      "Preparing to ask for your input": [
+        "Mi sto preparando per chiedere il tuo input"
       ],
       "Price": [
         "Prezzo"
@@ -8739,7 +8887,8 @@
         "Leggi una competenza"
       ],
       "Read a web page": [
-        "Lettura di una pagina web"
+        "Ho letto una pagina web",
+        "Ho letto delle pagine web"
       ],
       "Read file": [
         "Leggi file"
@@ -8753,14 +8902,12 @@
       "Reading a file...": [
         "Lettura di un file..."
       ],
-      "Reading a skill": [
-        "Leggere una competenza"
-      ],
       "Reading a skill...": [
         "Leggere una competenza..."
       ],
       "Reading a web page": [
-        "Lettura di una pagina web"
+        "Sto leggendo una pagina web",
+        "Sto leggendo delle pagine web"
       ],
       "Reading file...": [
         "Leggendo i file..."
@@ -8828,9 +8975,6 @@
       "Thinking": [
         "Pensando"
       ],
-      "Thinking...": [
-        "Pensando..."
-      ],
       "This chat": [
         "Questa chat"
       ],
@@ -8849,17 +8993,13 @@
       "Updated file": [
         "File aggiornato"
       ],
-      "Updated your image": [
-        "La tua immagine è stata aggiornata"
-      ],
-      "Updating your image": [
-        "Aggiornamento della tua immagine"
-      ],
       "Used a tool": [
-        "Utilizzato uno strumento"
+        "Ho utilizzato uno strumento",
+        "Ho utilizzato degli strumenti"
       ],
       "Using a tool": [
-        "Utilizzo di uno strumento"
+        "Sto utilizzando uno strumento",
+        "Sto utilizzando degli strumenti"
       ],
       "View details": [
         "Visualizza i dettagli"
@@ -8867,20 +9007,17 @@
       "View tool result": [
         "Visualizza il risultato dello strumento"
       ],
-      "Worked on an image": [
-        "Elaborazione di un'immagine"
+      "Worked in your canvas": [
+        "Ho lavorato nelle tue aree di lavoro"
       ],
       "Worked through your question": [
         "Analisi della domanda completata"
       ],
-      "Working on an image": [
-        "Elaborazione di un'immagine"
+      "Working in your canvas": [
+        "Sto lavorando nelle tue aree di lavoro"
       ],
       "Working on this": [
         "Elaborazione in corso"
-      ],
-      "Working on your creation": [
-        "Lavorare alla tua creazione"
       ],
       "Working through this": [
         "Analisi in corso"
@@ -9088,6 +9225,9 @@
       "Add more Skills with ${ planName }": [
         "Aggiungi più skill con ${ planName }"
       ],
+      "Add Skill sets with ${ planName }": [
+        "Aggiunti set di skill con ${ planName }"
+      ],
       "All chats": [
         "Tutte le conversazioni"
       ],
@@ -9123,6 +9263,9 @@
       ],
       "Choose privacy-first AI": [
         "Scegli un'IA che metta al primo posto la riservatezza"
+      ],
+      "Choose your plan": [
+        "Scegli il tuo piano"
       ],
       "Claude import": [
         "Importa in Claude"
@@ -9478,6 +9621,9 @@
       "Start from a template": [
         "Crea da un modello"
       ],
+      "Subscription": [
+        "Abbonamento"
+      ],
       "Teach ${ LUMO_SHORT_APP_NAME } how you work": [
         "Insegna a ${ LUMO_SHORT_APP_NAME } come lavori"
       ],
@@ -9514,6 +9660,12 @@
       "Untitled Project": [
         "Progetto senza titolo"
       ],
+      "Upgrade to ${ planName } for API access": [
+        "Effettua l'upgrade a ${ planName } per l'accesso all'API"
+      ],
+      "Upgrade your plan": [
+        "Effettua l'upgrade del tuo piano"
+      ],
       "Upload a skill": [
         "Carica una competenza"
       ],
@@ -9528,6 +9680,9 @@
       ],
       "We couldn't read your paper trail": [
         "Non siamo riusciti a leggere la tua traccia digitale"
+      ],
+      "Welcome to ${ planName }": [
+        "Ti diamo il benvenuto a ${ planName }"
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
         "Cosa può vedere ${ LUMO_SHORT_APP_NAME }?"
@@ -9565,6 +9720,9 @@
       "You saw the profile? Now protect the person behind it.": [
         "Hai visto il profilo? Ora proteggi la persona che si cela dietro."
       ],
+      "You've reached your image limit": [
+        "Hai raggiunto il limite d'immagini"
+      ],
       "You've reached your project limit": [
         "Hai raggiunto il limite massimo di progetti."
       ],
@@ -9576,6 +9734,9 @@
       ],
       "Your image gallery is empty": [
         "La tua galleria immagini è vuota"
+      ],
+      "Your plan": [
+        "Il tuo piano"
       ],
       "Your recent reports": [
         "I tuoi rapporti recenti"
@@ -11454,6 +11615,9 @@
       "Balance from your previous subscription": [
         "Saldo del tuo abbonamento precedente"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Prima di richiedere un nuovo codice di verifica, controlla la tua cartella spam e verifica che ${ strong } sia l'indirizzo corretto."
       ],
@@ -11476,7 +11640,7 @@
         "Clicca \"Richiedi nuovo codice\" per ricevere un nuovo codice di verifica al ${ strong }. Se questo numero telefonico è incorretto, clicca su \"Modifica\" per correggerlo."
       ],
       "command output": [
-        "l'output del comando"
+        "output del comando"
       ],
       "Connecting…": [
         "Connessione…"
@@ -12496,6 +12660,9 @@
       "Forces Lite and Max pools to zero so you can preview the model-limit UpsellCard above the composer. Hidden for Plus accounts. Persists across reloads until switched off.": [
         "Imposta i campi “Lite” e “Max” a zero, in modo da poter visualizzare in anteprima l'UpsellCard con i limiti del modello sopra l'editor. Nascosta per gli account Plus. L'impostazione rimane attiva anche dopo il ricaricamento della pagina, finché non viene disattivata."
       ],
+      "Forces the image pool to zero so you can preview the image limit notice. Persists across reloads until switched off.": [
+        "Imposta il pool d'immagini a zero in modo da poter visualizzare in anteprima l'avviso relativo al limite d'immagini. L'opzione rimarrà attiva anche dopo il ricaricamento della pagina fintanto che non verrà disattivata."
+      ],
       "Forces the inline composer banner into \"approaching\" or \"at limit\" state so you can preview it in any context.": [
         "Forza il banner del compositore inline nello stato \"in esaurimento\" o \"al limite\" in modo da poterlo visualizzare in anteprima in qualsiasi contesto."
       ],
@@ -12507,6 +12674,9 @@
       ],
       "Idle": [
         "Inattivo"
+      ],
+      "Image limit upsell": [
+        "Upselling relativo al limite d'immagini"
       ],
       "IndexedDB available": [
         "IndexedDB disponibile"
@@ -12806,11 +12976,20 @@
       "${ LUMO_SHORT_APP_NAME } Code": [
         "Codice ${ LUMO_SHORT_APP_NAME }"
       ],
+      "${ LUMO_SHORT_APP_NAME } included in ${ BRAND_NAME } ${ workspacePremium }": [
+        "${ LUMO_SHORT_APP_NAME } incluso in ${ BRAND_NAME } ${ workspacePremium }"
+      ],
+      "${ lumoProfessional } add-on for ${ mailProfessional } and ${ driveProfessional }": [
+        "Componente aggiuntivo ${ lumoProfessional } per ${ mailProfessional } e ${ driveProfessional }"
+      ],
       "2x Basic usage": [
         "2x Utilizzo di base"
       ],
       "5x Plus usage": [
         "Utilizzo 5x Plus"
+      ],
+      "Admins manage access and API credits": [
+        "Gli amministratori gestiscono l'accesso e i crediti API"
       ],
       "API access, with ${ credits } credit a month": [
         "Accesso all'API, con ${ credits } credito al mese",
@@ -12869,6 +13048,14 @@
       ],
       "For getting more done": [
         "Per fare di più"
+      ],
+      "For teams and organizations": [
+        "Per i team e le organizzazioni"
+      ]
+    },
+    "lumo_2026:Title": {
+      "${ LUMO_SHORT_APP_NAME } for business": [
+        "${ LUMO_SHORT_APP_NAME } per aziende"
       ]
     },
     "mail_signup_2024: Info": {
