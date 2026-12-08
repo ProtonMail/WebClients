@@ -190,6 +190,10 @@ function UploadProgress() {
 - `ParentCancelled` - Parent folder was cancelled
 - `PhotosDuplicate` - Skipped when same photos (content is the same) was found
 
+## Unreadable 0-byte files
+
+A 0-byte file the browser cannot read whole is not offered to upload empty: it is queued as `Failed` with a `FileUnreadableError`, and `retryUpload` leaves it failed. The user adds the file again to upload it.
+
 ## Architecture
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for internal design details.

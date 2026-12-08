@@ -7,17 +7,20 @@ import { UploadDriveClientRegistry } from './UploadDriveClientRegistry';
 import { UploadOrchestrator } from './orchestration/UploadOrchestrator';
 import { useUploadControllerStore } from './store/uploadController.store';
 import { type UploadItemInput, useUploadQueueStore } from './store/uploadQueue.store';
-import type { UploadConflictType, UploadEventSubscriberCallback } from './types';
+import type { FileUploadItem, UploadConflictType, UploadEventSubscriberCallback } from './types';
 import { EmptyFileDecision, type UploadConflictStrategy, UploadStatus } from './types';
 import { type FolderNode, buildFolderStructure } from './utils/buildFolderStructure';
+import { FileUnreadableError, findUnreadableFiles } from './utils/findUnreadableFiles';
 import { hasFolderStructure } from './utils/hasFolderStructure';
 import { isEmptyFolderPlaceholder } from './utils/isEmptyFolderPlaceholder';
 import { isDataTransferList, processDroppedItems } from './utils/processDroppedItems';
-import { uploadLogDebug } from './utils/uploadLogger';
+import { uploadLogDebug, uploadLogError } from './utils/uploadLogger';
 
 type FileQueueEntry = { uploadId: string; abortController: AbortController };
 
 type RootFolderSummary = { folderCount: number; fileCount: number; maxDepth: number };
+
+type FileItemState = Pick<FileUploadItem, 'status' | 'error' | 'allowEmptyFile'>;
 
 /**
  * Public API - thin wrapper around orchestrator
@@ -178,7 +181,19 @@ export class UploadManager {
 
         uploadLogDebug('Upload input resolved', { batchId, fileCount: filesArray.length });
 
-        const isEmptyFile = (f: File) => f.size === 0 && !isEmptyFolderPlaceholder(f);
+        const isZeroByteFile = (f: File) => f.size === 0 && !isEmptyFolderPlaceholder(f);
+        const zeroByteFiles = filesArray.filter(isZeroByteFile);
+        const unreadableFiles = await findUnreadableFiles(zeroByteFiles);
+        if (unreadableFiles.size > 0) {
+            // A fixed error, so Sentry groups every drop under one issue (the counts go in the message).
+            uploadLogError('Unreadable 0-byte files', new Error('Unreadable 0-byte files'), {
+                batchId,
+                zeroByteFileCount: zeroByteFiles.length,
+                unreadableFileCount: unreadableFiles.size,
+            });
+        }
+
+        const isEmptyFile = (f: File) => isZeroByteFile(f) && !unreadableFiles.has(f);
         const emptyFiles = filesArray.filter(isEmptyFile);
         const confirmedEmptyFiles = new Set<File>();
         if (emptyFiles.length > 0 && this.emptyFileResolver) {
@@ -197,6 +212,10 @@ export class UploadManager {
             }
             return true;
         });
+        const getFileItemState = (file: File): FileItemState =>
+            unreadableFiles.has(file)
+                ? { status: UploadStatus.Failed, error: new FileUnreadableError(), allowEmptyFile: false }
+                : { status: UploadStatus.Pending, allowEmptyFile: confirmedEmptyFiles.has(file) };
 
         const hasStructure = hasFolderStructure(filteredFilesArray);
         let queuedUploadIds: string[] = [];
@@ -213,10 +232,9 @@ export class UploadManager {
                         name: file.name,
                         uploadedBytes: 0,
                         clearTextExpectedSize: file.size,
-                        status: UploadStatus.Pending,
                         batchId,
                         isForPhotos,
-                        allowEmptyFile: confirmedEmptyFiles.has(file),
+                        ...getFileItemState(file),
                     }),
                     true
                 )
@@ -235,9 +253,8 @@ export class UploadManager {
                 name: file.name,
                 uploadedBytes: 0,
                 clearTextExpectedSize: file.size,
-                status: UploadStatus.Pending,
                 batchId,
-                allowEmptyFile: confirmedEmptyFiles.has(file),
+                ...getFileItemState(file),
             });
 
             if (!hasStructure) {
@@ -254,7 +271,7 @@ export class UploadManager {
                         ignoredFiles[reason] = (ignoredFiles[reason] ?? 0) + count;
                     }
                     rootFolderSummaries.push(
-                        this.addFolderStructureToQueue(structure.root, parentUid, batchId, confirmedEmptyFiles)
+                        this.addFolderStructureToQueue(structure.root, parentUid, batchId, getFileItemState)
                     );
                 }
             }
@@ -311,7 +328,8 @@ export class UploadManager {
         const queueStore = useUploadQueueStore.getState();
         const item = queueStore.getItem(uploadId);
 
-        if (!item) {
+        // The browser keeps failing the same File: only a new drop or the Upload button recovers it.
+        if (!item || item.error instanceof FileUnreadableError) {
             return;
         }
 
@@ -408,7 +426,7 @@ export class UploadManager {
         structure: FolderNode,
         parentUid: string,
         batchId: string,
-        confirmedEmptyFiles: Set<File>
+        getFileItemState: (file: File) => FileItemState
     ): RootFolderSummary {
         const folderMap = new Map<string, string>();
         const items: UploadItemInput[] = [];
@@ -435,7 +453,7 @@ export class UploadManager {
             folderMap,
             items,
             fileQueue,
-            confirmedEmptyFiles
+            getFileItemState
         );
 
         this.commitFileQueue(items, fileQueue, false);
@@ -456,10 +474,18 @@ export class UploadManager {
      */
     private commitFileQueue(items: UploadItemInput[], fileQueue: FileQueueEntry[], isForPhotos: boolean): void {
         useUploadQueueStore.getState().addItems(items);
+        // An item queued as failed never runs, so nothing would ever remove its controller.
+        const failedIds = new Set(
+            items.filter((item) => item.status === UploadStatus.Failed).map((item) => item.uploadId)
+        );
         useUploadControllerStore
             .getState()
             .setAbortControllers(
-                new Map(fileQueue.map(({ uploadId, abortController }) => [uploadId, abortController]))
+                new Map(
+                    fileQueue
+                        .filter(({ uploadId }) => !failedIds.has(uploadId))
+                        .map(({ uploadId, abortController }) => [uploadId, abortController])
+                )
             );
 
         for (const { uploadId } of fileQueue) {
@@ -480,7 +506,7 @@ export class UploadManager {
         folderMap: Map<string, string>,
         items: UploadItemInput[],
         fileQueue: FileQueueEntry[],
-        confirmedEmptyFiles: Set<File>
+        getFileItemState: (file: File) => FileItemState
     ): void {
         for (const [folderName, subfolder] of node.subfolders) {
             const folderPath = currentPath ? `${currentPath}/${folderName}` : folderName;
@@ -507,7 +533,7 @@ export class UploadManager {
                 folderMap,
                 items,
                 fileQueue,
-                confirmedEmptyFiles
+                getFileItemState
             );
         }
 
@@ -523,9 +549,8 @@ export class UploadManager {
                 name: file.name,
                 uploadedBytes: 0,
                 clearTextExpectedSize: file.size,
-                status: UploadStatus.Pending,
                 batchId,
-                allowEmptyFile: confirmedEmptyFiles.has(file),
+                ...getFileItemState(file),
             });
             fileQueue.push({ uploadId, abortController });
         }
