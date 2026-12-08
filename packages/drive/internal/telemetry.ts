@@ -20,6 +20,20 @@ export type UserPlan = 'free' | 'paid' | 'anonymous' | 'unknown';
 
 const REPORT_ERRORING_USERS_INTERVAL = 5 * 60 * 1000; // 5 minutes
 
+/**
+ * Errors the browser throws when it cannot read a file it handed us: the file was
+ * moved, deleted or changed on disk, or the browser lost access to it.
+ * Checked by name, as a DOMException is not always an instance of Error.
+ */
+const FILE_READ_ERROR_NAMES = new Set(['NotFoundError', 'NotReadableError']);
+
+const isFileReadError = (error: unknown): boolean =>
+    typeof error === 'object' &&
+    error !== null &&
+    'name' in error &&
+    typeof error.name === 'string' &&
+    FILE_READ_ERROR_NAMES.has(error.name);
+
 export function initTelemetry(
     userPlan: UserPlan = 'unknown',
     logHandler: LogHandler,
@@ -123,14 +137,12 @@ export class MetricHandler {
 
     private onUpload(metric: MetricUploadEvent) {
         if (metric.originalError) {
-            // NotReadableError throws some browsers when trying to read a file
-            // which is not available anymore. This is purely user side issue
-            // and thus ignored from metrics.
-            if (
-                metric.originalError instanceof Error &&
-                (metric.originalError.name === 'NotReadableError' || metric.originalError.name === 'NotFoundError')
-            ) {
-                return;
+            // Browsers throw NotFoundError or NotReadableError when the file is not
+            // available anymore (moved, deleted, or access lost). This is the documented
+            // validation_error case "File removed locally before upload finished": counted
+            // in the errors, left out of the success rate and the erroring users.
+            if (isFileReadError(metric.originalError)) {
+                metric.error = 'validation_error';
             }
             // useApi wraps auth errors which SDK doesn't know about.
             if (getIs401Error(metric.originalError)) {

@@ -199,6 +199,33 @@ describe('MetricHandler', () => {
                 expect(captureMessage).not.toHaveBeenCalled();
             });
 
+            it.each(['NotFoundError', 'NotReadableError'])(
+                'should count a %s file read failure as validation_error, outside the success rate',
+                (name) => {
+                    metricHandler.onEvent({
+                        time: new Date(),
+                        event: {
+                            eventName: 'upload',
+                            volumeType: MetricVolumeType.OwnVolume,
+                            uploadedSize: 512,
+                            approximateUploadedSize: 4095,
+                            expectedSize: 1024,
+                            approximateExpectedSize: 4095,
+                            error: 'unknown',
+                            originalError: new DOMException('A requested file could not be found', name),
+                        },
+                    });
+
+                    expect(metrics.drive_sdk_upload_errors_total.increment).toHaveBeenCalledWith({
+                        volumeType: 'own_volume',
+                        type: 'validation_error',
+                    });
+                    expect(metrics.drive_sdk_upload_success_rate_total.increment).not.toHaveBeenCalled();
+                    expect(metrics.drive_sdk_upload_erroring_users_total.increment).not.toHaveBeenCalled();
+                    expect(captureMessage).not.toHaveBeenCalled();
+                }
+            );
+
             it('should report failure metrics for unknown error and capture sentry message', () => {
                 metricHandler.onEvent({
                     time: new Date(),
