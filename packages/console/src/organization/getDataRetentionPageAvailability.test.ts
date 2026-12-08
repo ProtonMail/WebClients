@@ -35,14 +35,11 @@ const getAvailability = ({
     }).dataRetention;
 
 describe('getDataRetentionPageAvailability', () => {
-    it.each([PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY, PLANS.BUNDLE_PRO_2024])(
-        'shows the page to a %s organization',
-        (plan) => {
-            expect(getAvailability({ organization: getOrganization({ PlanName: plan }) })).toBe(true);
-        }
-    );
+    it.each([PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY])('shows the page to a %s organization', (plan) => {
+        expect(getAvailability({ organization: getOrganization({ PlanName: plan }) })).toBe(true);
+    });
 
-    it.each([PLANS.BUNDLE_PRO, PLANS.MAIL_PRO, PLANS.MAIL_BUSINESS, PLANS.PASS_BUSINESS])(
+    it.each([PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_PRO, PLANS.MAIL_PRO, PLANS.MAIL_BUSINESS, PLANS.PASS_BUSINESS])(
         'hides the page from a %s organization',
         (plan) => {
             expect(getAvailability({ organization: getOrganization({ PlanName: plan }) })).toBe(false);
