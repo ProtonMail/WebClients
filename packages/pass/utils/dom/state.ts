@@ -21,3 +21,19 @@ export const waitForPageReady = (): Promise<void> =>
 
         onStateChange();
     });
+
+export const waitForPageVisible = (): Promise<void> =>
+    new Promise<void>((resolve) => {
+        const listeners = createListenerStore();
+
+        const onVisibilityChange = () => {
+            if (document.visibilityState === 'visible') {
+                listeners.removeAll();
+                resolve();
+            }
+        };
+
+        listeners.addListener(document, 'visibilitychange', onVisibilityChange);
+
+        onVisibilityChange();
+    });

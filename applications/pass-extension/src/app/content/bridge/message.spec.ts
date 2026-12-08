@@ -19,10 +19,18 @@ import {
 } from './message';
 
 vi.mock('@proton/pass/utils/string/unique-id', () => ({ uniqueId: vi.fn() }));
-vi.mock('@proton/pass/utils/dom/state', () => ({ waitForPageReady: vi.fn() }));
+vi.mock('@proton/pass/utils/dom/state', async (importOriginal) => ({
+    ...(await importOriginal<typeof domUtils>()),
+    waitForPageReady: vi.fn(),
+}));
 
 const uniqueId = stringUtils.uniqueId as Mock;
 const waitForPageReady = domUtils.waitForPageReady as Mock;
+
+const setPageVisibility = (visibility: DocumentVisibilityState) => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
+    document.dispatchEvent(new Event('visibilitychange'));
+};
 
 describe('Bridge', () => {
     let removeEventListenerSpy: MockInstance, addEventListenerSpy: MockInstance;
@@ -33,6 +41,7 @@ describe('Bridge', () => {
         removeEventListenerSpy = vi.spyOn(window, 'removeEventListener');
         addEventListenerSpy = vi.spyOn(window, 'addEventListener');
         uniqueId.mockImplementation(() => `token-${counter++}`);
+        setPageVisibility('visible');
         vi.useFakeTimers();
     });
 
@@ -141,6 +150,33 @@ describe('Bridge', () => {
                 await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT + 1);
                 await expect(bridge.getState().ready).rejects.toHaveProperty('name', 'BridgeTimeout');
             });
+
+            test('ready state should not time out while the page is hidden', async () => {
+                setPageVisibility('hidden');
+                waitForPageReady.mockReturnValueOnce(Promise.resolve());
+                const bridge = createMessageBridge();
+                bridge.init();
+
+                await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT * 2);
+                setPageVisibility('visible');
+                await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT - 1);
+                window.postMessage({ type: CLIENT_SCRIPT_READY_EVENT });
+
+                await expect(bridge.getState().ready).resolves.toBeUndefined();
+            });
+
+            test('ready state should reject after timeout once a hidden page is shown', async () => {
+                setPageVisibility('hidden');
+                waitForPageReady.mockReturnValueOnce(Promise.resolve());
+                const bridge = createMessageBridge();
+                bridge.init();
+
+                await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT * 2);
+                setPageVisibility('visible');
+                await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT + 1);
+
+                await expect(bridge.getState().ready).rejects.toHaveProperty('name', 'BridgeTimeout');
+            });
         });
 
         describe('sendMessage', () => {
@@ -217,6 +253,40 @@ describe('Bridge', () => {
                 /* next calls should all fail */
                 const nextJob = bridge.sendMessage({ type: 'bridge-message' } as any);
                 await expect(nextJob).resolves.toEqual({ error: 'BridgeDisconnected', message: '', type: 'error' });
+            });
+
+            test('should send a message made while the page is hidden once the content-script is ready', async () => {
+                setPageVisibility('hidden');
+                const bridge = await setupBridge(false);
+                bridge.init();
+
+                const job = bridge.sendMessage({ type: 'bridge-message' } as any);
+                await vi.advanceTimersByTimeAsync(BRIDGE_INIT_TIMEOUT * 2);
+                setPageVisibility('visible');
+                window.postMessage({ type: CLIENT_SCRIPT_READY_EVENT });
+                await bridge.getState().ready;
+
+                window.postMessage({ type: BRIDGE_RESPONSE, token: 'token-0', response: 'response-data' });
+                await expect(job).resolves.toEqual('response-data');
+            });
+
+            test('should not send a message aborted while the page is hidden', async () => {
+                setPageVisibility('hidden');
+                const bridge = await setupBridge(false);
+                bridge.init();
+
+                const ctrl = new AbortController();
+                const job = bridge.sendMessage({ type: 'bridge-message' } as any, { signal: ctrl.signal });
+                ctrl.abort();
+                await expect(job).resolves.toEqual({ error: 'BridgeAbort', message: '', type: 'error' });
+
+                const postMessageSpy = vi.spyOn(window, 'postMessage');
+                setPageVisibility('visible');
+                window.postMessage({ type: CLIENT_SCRIPT_READY_EVENT });
+                await bridge.getState().ready;
+
+                expect(postMessageSpy).not.toHaveBeenCalledWith(expect.objectContaining({ type: BRIDGE_REQUEST }));
+                postMessageSpy.mockRestore();
             });
 
             test('should handle unknown errors', async () => {
