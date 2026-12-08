@@ -8,6 +8,7 @@ import { getDrive, useDrive } from '@proton/drive/sdk'
 import { APPS } from '@proton/shared/lib/constants'
 import config from '~/config'
 import { loggerForSDK } from '~/drive-sdk/logger'
+import { engineForMetrics } from '~/utils/engine'
 import { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
 import { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
@@ -39,6 +40,7 @@ export function useInitializeApplication() {
         cacheConfig: getCacheConfig(),
         getVerificationKey,
         createDocumentNode,
+        engineForMetrics,
       },
     )
 

@@ -28,6 +28,7 @@ import { DocsLoadMark, type DocsLoadMarkName, markDocsLoad } from './loadMarks'
 import { type LockCall, isLocked, isRevealPoint } from './loadingScreen'
 import { LOADER_DOCUMENT_TYPE } from './loaderDocumentType'
 import { getPublicDocumentRole } from './publicLink'
+import { reportLoadTime } from './reportLoadTime'
 import type { useRealtimeClient } from './useRealtimeClient'
 import { countUnreadableUpdate } from './useSessionTelemetry'
 
@@ -336,6 +337,7 @@ class LoaderRun {
     }
     const prefetch = deps.client.prefetchBootstrap(deps.nodeMeta)
     prefetch.confirm()
+    const loadStart = now()
     try {
       const { node, role } = await this.step('node', () => this.readNode(deps))
       if (node.trashTime) {
@@ -360,6 +362,7 @@ class LoaderRun {
           async () => getDocumentRole(await deps.drive.getNodeHierarchy(nodeUid(deps.nodeMeta))),
         ),
       )
+      this.reportLoadTime(loadStart)
       return true
     } finally {
       prefetch.end()
@@ -449,6 +452,14 @@ class LoaderRun {
       }
       return accepted > 0
     })
+  }
+
+  /** v0's load-time metric for a member's open, once its session has opened: skipped without a clock */
+  private reportLoadTime(start: number | undefined) {
+    const end = now()
+    if (start !== undefined && end !== undefined && this.session) {
+      reportLoadTime(start, end, this.session.getBaseState().updates.length)
+    }
   }
 
   /** The node is the last item of its hierarchy, so one read gives both it and the user's role */

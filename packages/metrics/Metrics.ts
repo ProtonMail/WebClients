@@ -5,6 +5,7 @@
  * For more information please consult the documentation
  * https://confluence.protontech.ch/pages/viewpage.action?pageId=121927830
  */
+
 import Counter from './lib/Counter';
 import Histogram from './lib/Histogram';
 import MetricsBase from './lib/MetricsBase';
@@ -28,7 +29,7 @@ import type { HttpsProtonMeDocsDocumentUpdatesSaveErrorTotalV1SchemaJson } from 
 import type { HttpsProtonMeDocsDocumentUpdatesTotalV1SchemaJson } from './types/docs_document_updates_total_v1.schema';
 import type { HttpsProtonMeDocsFailedWebsocketConnectionsTotalV1SchemaJson } from './types/docs_failed_websocket_connections_total_v1.schema';
 import type { HttpsProtonMeDocsHomepageInteractionTotalV1SchemaJson } from './types/docs_homepage_interaction_total_v1.schema';
-import type { HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV2SchemaJson } from './types/docs_open_documents_heartbeat_total_v2.schema';
+import type { HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV3SchemaJson } from './types/docs_open_documents_heartbeat_total_v3.schema';
 import type { HttpsProtonMeDocsPublicSharingCustomPasswordSuccessRateTotalV1SchemaJson } from './types/docs_public_sharing_custom_password_success_rate_total_v1.schema';
 import type { HttpsProtonMeDocsReadonlyModeDocumentsTotalV1SchemaJson } from './types/docs_readonly_mode_documents_total_v1.schema';
 import type { HttpsProtonMeDocsRealtimeDisconnectErrorTotalV2SchemaJson } from './types/docs_realtime_disconnect_error_total_v2.schema';
@@ -46,8 +47,8 @@ import type { HttpsProtonMeDocsSquashesLatencyHistogramV1SchemaJson } from './ty
 import type { HttpsProtonMeDocsSquashesTotalV1SchemaJson } from './types/docs_squashes_total_v1.schema';
 import type { HttpsProtonMeDocsSuggestionsCreatedTotalV1SchemaJson } from './types/docs_suggestions_created_total_v1.schema';
 import type { HttpsProtonMeDocsSuggestionsResolvedTotalV1SchemaJson } from './types/docs_suggestions_resolved_total_v1.schema';
-import type { HttpsProtonMeDocsTimeLoadDocumentHistogramV1SchemaJson } from './types/docs_time_load_document_histogram_v1.schema';
-import type { HttpsProtonMeDocsUsersSuccessRateTotalV1SchemaJson } from './types/docs_users_success_rate_total_v1.schema';
+import type { HttpsProtonMeDocsTimeLoadDocumentHistogramV2SchemaJson } from './types/docs_time_load_document_histogram_v2.schema';
+import type { HttpsProtonMeDocsUsersSuccessRateTotalV2SchemaJson } from './types/docs_users_success_rate_total_v2.schema';
 import type { HttpsProtonMeDriveCryptoSpeedHistogramV1SchemaJson } from './types/drive_crypto_speed_histogram_v1.schema';
 import type { HttpsProtonMeDriveDownloadErroringUsersTotalV1SchemaJson } from './types/drive_download_erroring_users_total_v1.schema';
 import type { HttpsProtonMeDriveDownloadErrorsTotalV2SchemaJson } from './types/drive_download_errors_total_v2.schema';
@@ -261,7 +262,7 @@ class Metrics extends MetricsBase {
 
     public docs_homepage_interaction_total: Counter<HttpsProtonMeDocsHomepageInteractionTotalV1SchemaJson>;
 
-    public docs_open_documents_heartbeat_total: Counter<HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV2SchemaJson>;
+    public docs_open_documents_heartbeat_total: Counter<HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV3SchemaJson>;
 
     public docs_public_sharing_custom_password_success_rate_total: Counter<HttpsProtonMeDocsPublicSharingCustomPasswordSuccessRateTotalV1SchemaJson>;
 
@@ -297,9 +298,9 @@ class Metrics extends MetricsBase {
 
     public docs_suggestions_resolved_total: Counter<HttpsProtonMeDocsSuggestionsResolvedTotalV1SchemaJson>;
 
-    public docs_time_load_document_histogram: Histogram<HttpsProtonMeDocsTimeLoadDocumentHistogramV1SchemaJson>;
+    public docs_time_load_document_histogram: Histogram<HttpsProtonMeDocsTimeLoadDocumentHistogramV2SchemaJson>;
 
-    public docs_users_success_rate_total: Counter<HttpsProtonMeDocsUsersSuccessRateTotalV1SchemaJson>;
+    public docs_users_success_rate_total: Counter<HttpsProtonMeDocsUsersSuccessRateTotalV2SchemaJson>;
 
     public drive_crypto_speed_histogram: Histogram<HttpsProtonMeDriveCryptoSpeedHistogramV1SchemaJson>;
 
@@ -752,8 +753,8 @@ class Metrics extends MetricsBase {
         );
 
         this.docs_open_documents_heartbeat_total =
-            new Counter<HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV2SchemaJson>(
-                { name: 'docs_open_documents_heartbeat_total', version: 2 },
+            new Counter<HttpsProtonMeDocsOpenDocumentsHeartbeatTotalV3SchemaJson>(
+                { name: 'docs_open_documents_heartbeat_total', version: 3 },
                 this.requestService
             );
 
@@ -851,13 +852,13 @@ class Metrics extends MetricsBase {
             this.requestService
         );
 
-        this.docs_time_load_document_histogram = new Histogram<HttpsProtonMeDocsTimeLoadDocumentHistogramV1SchemaJson>(
-            { name: 'docs_time_load_document_histogram', version: 1 },
+        this.docs_time_load_document_histogram = new Histogram<HttpsProtonMeDocsTimeLoadDocumentHistogramV2SchemaJson>(
+            { name: 'docs_time_load_document_histogram', version: 2 },
             this.requestService
         );
 
-        this.docs_users_success_rate_total = new Counter<HttpsProtonMeDocsUsersSuccessRateTotalV1SchemaJson>(
-            { name: 'docs_users_success_rate_total', version: 1 },
+        this.docs_users_success_rate_total = new Counter<HttpsProtonMeDocsUsersSuccessRateTotalV2SchemaJson>(
+            { name: 'docs_users_success_rate_total', version: 2 },
             this.requestService
         );
 

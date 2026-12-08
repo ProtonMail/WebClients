@@ -23,10 +23,12 @@ import {
 } from './loadDocument'
 import { DocsLoadMark } from './loadMarks'
 import { docsLoadMarks, withNodePerformance } from './loadMarksTesting'
+import { reportLoadTime } from './reportLoadTime'
 import { createFrameLoads } from './useDocumentLoader'
 import { countUnreadableUpdate } from './useSessionTelemetry'
 
 vi.mock('./useSessionTelemetry', () => ({ countUnreadableUpdate: vi.fn() }))
+vi.mock('./reportLoadTime', () => ({ reportLoadTime: vi.fn() }))
 
 vi.mock('@proton/shared/lib/env', async () => ({
   ...(await vi.importActual('@proton/shared/lib/env')),
@@ -715,6 +717,34 @@ describe('loadDocument', () => {
       const logged = load.logger.info.mock.calls.filter(([message]) => message === 'Document load step done')
       expect(logged.map(([, { step }]) => step)).toEqual(STEPS)
       expect(logged.every(([, { durationMs }]) => typeof durationMs === 'number')).toBe(true)
+    })
+
+    test("reports a member's load time once, from the node step's start to the bootstrap's end", async () => {
+      const load = startLoad()
+      await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+
+      expect(reportLoadTime).toHaveBeenCalledExactlyOnceWith(
+        expect.any(Number),
+        expect.any(Number),
+        BASE_UPDATES.length,
+      )
+      const [start, end] = vi.mocked(reportLoadTime).mock.calls[0]
+      const measured = (step: LoaderStep) => performance.getEntriesByName(`docs-loader:${step}`, 'measure')[0]
+      expect(start).toBeLessThanOrEqual(measured('node').startTime)
+      expect(end).toBeGreaterThanOrEqual(measured('bootstrap').startTime + measured('bootstrap').duration)
+
+      load.catchUp()
+      load.render()
+      await waitFor(() => expect(load.latest().name).toBe('revealed'))
+      expect(reportLoadTime).toHaveBeenCalledTimes(1)
+    })
+
+    test('reports no load time for a document in the trash, which opens no session', async () => {
+      const load = startLoad({ readHierarchy: async () => hierarchy('Admin', { trashTime: new Date() }) })
+
+      await load.done
+
+      expect(reportLoadTime).not.toHaveBeenCalled()
     })
 
     test("a new run measures afresh, so that the time line holds the latest run's steps only", async () => {
@@ -1488,6 +1518,8 @@ describe('loadDocument through a share link', () => {
         expect(load.deps.sendEditorBasics).toHaveBeenCalledWith(expect.anything(), { hasComments: true })
       }
       expect(load.publicLink.openPrivately).not.toHaveBeenCalled()
+      // As v0's PublicDocLoader, which sends no load time
+      expect(reportLoadTime).not.toHaveBeenCalled()
     })
   })
 

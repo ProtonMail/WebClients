@@ -23,7 +23,7 @@ describe('useOpenDocumentHeartbeat', () => {
     const { unmount } = renderHook(() => useOpenDocumentHeartbeat('public'))
 
     expect(increment).toHaveBeenCalledTimes(1)
-    expect(increment).toHaveBeenCalledWith(expect.objectContaining({ docType: 'public' }))
+    expect(increment).toHaveBeenCalledWith(expect.objectContaining({ docType: 'public', engine: 'v1' }))
     vi.advanceTimersByTime(60_000)
     expect(increment).toHaveBeenCalledTimes(2)
 

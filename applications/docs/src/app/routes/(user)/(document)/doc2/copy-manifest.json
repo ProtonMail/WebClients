@@ -685,6 +685,16 @@
     "notes": "One platform check, retyped, returning a boolean."
   },
   {
+    "doc2": "__utils/reportLoadTime.ts",
+    "doc2Symbol": "bucketForUpdateCount",
+    "kind": "mirror",
+    "source": "packages/docs-core/lib/Util/bucketNumberForUpdateCount.ts",
+    "sourceSymbol": "metricsBucketNumberForUpdateCount",
+    "sourceCommit": "5c1527c1d2b2061962febc638868319bb8205a2f",
+    "copiedIn": "c6b450d2925c20493bf766077513837a637f3e7e",
+    "notes": "The load time's updates buckets (under 100, under 1000, more), so v1's load time is bucketed as v0's."
+  },
+  {
     "doc2": "__utils/resolveOpenAction.ts",
     "kind": "adaptation",
     "source": "applications/docs/src/app/routes/(user)/(document)/doc/page.tsx",
