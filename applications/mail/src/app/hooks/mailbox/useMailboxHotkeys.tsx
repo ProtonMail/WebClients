@@ -23,14 +23,24 @@ import { selectElementID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
 import { APPLY_LOCATION_TYPES } from '../actions/applyLocation/interface';
 import { useApplyLocation } from '../actions/applyLocation/useApplyLocation';
-import { usePermanentDelete } from '../actions/delete/usePermanentDelete';
-import { useMarkAs } from '../actions/markAs/useMarkAs';
-import { MoveAllType, useMoveAllToFolder } from '../actions/move/useMoveAllToFolder';
+import type { usePermanentDeleteAll } from '../actions/delete/usePermanentDeleteAll';
+import type { usePermanentDeleteSelection } from '../actions/delete/usePermanentDeleteSelection';
+import type { useMarkAs } from '../actions/markAs/useMarkAs';
+import type { useMoveAllToFolder } from '../actions/move/useMoveAllToFolder';
+import { MoveAllType } from '../actions/move/useMoveAllToFolder';
 import { useSelectAll } from '../useSelectAll';
 import { useGetElementsFromIDs } from './useElements';
 import { useFolderNavigationHotkeys } from './useFolderNavigationHotkeys';
 
-export interface MailboxHotkeysContext {
+export interface MailboxHotkeysRefs {
+    markAsRef: React.RefObject<ReturnType<typeof useMarkAs>['markAs'] | null>;
+    moveAllRef: React.RefObject<ReturnType<typeof useMoveAllToFolder>['moveAllToFolder'] | null>;
+    deleteAllRef: React.RefObject<ReturnType<typeof usePermanentDeleteAll>['handleDeleteAll'] | null>;
+    deleteSelectionRef: React.RefObject<ReturnType<typeof usePermanentDeleteSelection>['handleDeleteSelection'] | null>;
+    commanderRef: React.RefObject<((status: boolean) => void) | null>;
+}
+
+export interface MailboxHotkeysContext extends MailboxHotkeysRefs {
     labelID: string;
     messageID?: string;
     elementIDs: string[];
@@ -56,7 +66,6 @@ export interface MailboxHotkeysHandlers {
     handleCheckAll: (checked: boolean) => void;
     handleCheckOnlyOne: (ID: string) => void;
     handleCheckRange: (ID: string) => void;
-    showCommander: (status: boolean) => void;
 }
 
 export const useMailboxHotkeys = (
@@ -72,6 +81,11 @@ export const useMailboxHotkeys = (
         location,
         labelDropdownToggleRefProps,
         moveDropdownToggleRefProps,
+        markAsRef,
+        moveAllRef,
+        deleteAllRef,
+        deleteSelectionRef,
+        commanderRef,
     }: MailboxHotkeysContext,
     {
         handleBack,
@@ -85,7 +99,6 @@ export const useMailboxHotkeys = (
         handleCheckAll,
         handleCheckOnlyOne,
         handleCheckRange,
-        showCommander,
     }: MailboxHotkeysHandlers
 ) => {
     const elementID = useMailSelector(selectElementID);
@@ -99,9 +112,6 @@ export const useMailboxHotkeys = (
     const elementIDForList = checkedIDs.length ? undefined : elementID;
     const elementRef = useRef<HTMLDivElement>(null);
     const { applyLocation } = useApplyLocation();
-    const { moveAllToFolder, selectAllMoveModal } = useMoveAllToFolder();
-    const { markAs, selectAllMarkModal } = useMarkAs();
-    const { handleDelete: permanentDelete, deleteAllModal, deleteSelectionModal } = usePermanentDelete(labelID);
 
     // Disable selection shortcut in row mode when consulting an message
     // If no element is selected, it means that the user is on the message list, where we want the shortcut to be enabled
@@ -126,7 +136,7 @@ export const useMailboxHotkeys = (
         e.stopPropagation();
 
         if (selectAll) {
-            await moveAllToFolder({
+            await moveAllRef.current?.({
                 type: MoveAllType.selectAll,
                 elements,
                 sourceLabelID: labelID,
@@ -175,7 +185,7 @@ export const useMailboxHotkeys = (
             ['Meta', 'K'],
             (e) => {
                 e.preventDefault();
-                showCommander(true);
+                commanderRef.current?.(true);
             },
         ],
         [
@@ -311,7 +321,7 @@ export const useMailboxHotkeys = (
                         return;
                     }
                     e.stopPropagation();
-                    await markAs({
+                    await markAsRef.current?.({
                         elements,
                         labelID,
                         status: MARK_AS_STATUS.UNREAD,
@@ -332,7 +342,7 @@ export const useMailboxHotkeys = (
                         return;
                     }
                     e.stopPropagation();
-                    await markAs({
+                    await markAsRef.current?.({
                         elements,
                         labelID,
                         status: MARK_AS_STATUS.READ,
@@ -417,11 +427,13 @@ export const useMailboxHotkeys = (
                     if (!elements.length) {
                         return;
                     }
-                    await permanentDelete(
-                        elements.map((e) => e.ID).filter(isTruthy),
-                        SOURCE_ACTION.SHORTCUTS,
-                        selectAll
-                    );
+                    const ids = elements.map((e) => e.ID).filter(isTruthy);
+                    // Keep in sync with usePermanentDelete (selectAll -> delete all, otherwise delete selection)
+                    if (selectAll) {
+                        await deleteAllRef.current?.(ids, SOURCE_ACTION.SHORTCUTS);
+                    } else {
+                        await deleteSelectionRef.current?.(ids, SOURCE_ACTION.SHORTCUTS);
+                    }
                 }
             },
         ],
@@ -504,13 +516,5 @@ export const useMailboxHotkeys = (
 
     useHotkeys(elementRef, shortcutHandlers);
 
-    return {
-        elementRef,
-        moveAllToFolder,
-        selectAll,
-        deleteAllModal,
-        deleteSelectionModal,
-        selectAllMoveModal,
-        selectAllMarkModal,
-    };
+    return { elementRef, selectAll };
 };
