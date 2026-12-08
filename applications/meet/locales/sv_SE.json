@@ -995,6 +995,24 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Clear whiteboard": [
+        "Rensa whiteboard"
+      ],
+      "Export image": [
+        "Exportera bild"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visa ${ presenterName }s presentationer"
+      ],
+      "View the presentation": [
+        "Visa presentationen"
+      ],
+      "View whiteboard": [
+        "Visa whiteboard"
+      ],
+      "View your presentation": [
+        "Visa din presentation"
       ]
     },
     "Alt": {
@@ -4114,6 +4132,39 @@
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
         "Väntar på att värden ska starta. Du ansluter när värden startar mötet och släpper in dig."
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } startade whiteboarden"
+      ],
+      "A participant is presenting": [
+        "En deltagare presenterar"
+      ],
+      "A participant started the whiteboard": [
+        "En deltagare startade whiteboarden"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Allt på whiteboarden kommer att tas bort för alla i mötet."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Aktivera åtkomst till din kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Aktivera åtkomst till din mikrofon och kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Aktivera åtkomst till din mikrofon för den bästa upplevelsen."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Mötet kommer att avslutas för alla deltagare och whiteboarden kommer att tas bort."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "För att förflytta dig, dra med handverktyget eller håll nere mellanslagstangenten medan du drar."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Du är den sista i mötet. När du lämnar kommer whiteboarden att tas bort."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Du är den sista med whiteboarden. När du lämnar kommer den att tas bort."
       ]
     },
     "Label": {
@@ -4459,6 +4510,12 @@
       ],
       "Uploading ${ file.name }": [
         "Laddar upp ${ file.name }"
+      ],
+      "Fill": [
+        "Fyll"
+      ],
+      "Whiteboard menu": [
+        "Whiteboard-meny"
       ]
     },
     "Link": {
@@ -5329,6 +5386,18 @@
       ],
       "Your changes are not synced yet": [
         "Dina ändringar är inte synkroniserade än"
+      ],
+      "Clear whiteboard?": [
+        "Rensa whiteboard?"
+      ],
+      "End meeting for everyone?": [
+        "Avsluta möte för alla?"
+      ],
+      "Keyboard shortcuts": [
+        "Tangentbordsgenvägar"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Lämna och ta bort whiteboarden?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5442,6 +5511,89 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Öppna i ${ appName } (beta)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } eller ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Pil"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Rita"
+      ],
+      "Ellipse": [
+        "Ellips"
+      ],
+      "Eraser": [
+        "Suddgummi"
+      ],
+      "Frame tool": [
+        "Rutverktyg"
+      ],
+      "Hand": [
+        "Hand"
+      ],
+      "Laser pointer": [
+        "Laserpekare"
+      ],
+      "Line": [
+        "Rad"
+      ],
+      "Rectangle": [
+        "Rektangel"
+      ],
+      "Redo": [
+        "Gör om"
+      ],
+      "Select all": [
+        "Välj alla"
+      ],
+      "Selection": [
+        "Val"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Ångra"
+      ],
+      "Zoom in": [
+        "Zooma in"
+      ],
+      "Zoom out": [
+        "Zooma ut"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Åtgärder"
+      ],
+      "Tools": [
+        "Verktyg"
       ]
     }
   }

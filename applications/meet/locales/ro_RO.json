@@ -1001,6 +1001,24 @@
       ],
       "Zoom out": [
         "Micșorare"
+      ],
+      "Clear whiteboard": [
+        "Golire tablă"
+      ],
+      "Export image": [
+        "Exportare imagine"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Vizionare prezentarea lui ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Vizionare prezentare"
+      ],
+      "View whiteboard": [
+        "Afișare panou de desenare"
+      ],
+      "View your presentation": [
+        "Vizionați-vă prezentarea"
       ]
     },
     "Alt": {
@@ -4139,6 +4157,39 @@
       ],
       "Unsupported file": [
         "Fişier nesuportat"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } a pornit panoul de desenare"
+      ],
+      "A participant is presenting": [
+        "Un participant prezintă"
+      ],
+      "A participant started the whiteboard": [
+        "Un participant a pornit panoul de desenare"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tot ce se află pe panoul de desenare va fi șters pentru toți participanții la ședință."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Trebui să permiteți accesul la cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Trebui să permiteți accesul la microfon și cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Trebui să permiteți accesul la microfon pentru o experiență optimă."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Întâlnirea se va încheia pentru toți participanții, iar panoul de desenare va fi șters."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Pentru a vă deplasa, trageți folosind instrumentul mână sau țineți apăsată tasta Space în timp ce trageți."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sunteți ultimul participant care a rămas cu panoul de desenare. Când veți pleca, acesta va fi șters."
       ]
     },
     "Label": {
@@ -4485,6 +4536,12 @@
       ],
       "Uploading ${ file.name }": [
         "Se încarcă ${ file.name }"
+      ],
+      "Fill": [
+        "Umplere"
+      ],
+      "Whiteboard menu": [
+        "Meniu panou de desenare"
       ]
     },
     "Link": {
@@ -5376,6 +5433,18 @@
       ],
       "Your changes are not synced yet": [
         "Modificările nu sunt încă sincronizate"
+      ],
+      "Clear whiteboard?": [
+        "Goliți tabla?"
+      ],
+      "End meeting for everyone?": [
+        "Încheiați conferința pentru toată lumea?"
+      ],
+      "Keyboard shortcuts": [
+        "Combinații de taste"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Părăsiți și ștergeți panoul de desenare?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5477,6 +5546,89 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Deschidere în ${ appName } (Beta)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } sau ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Săgeată"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Desenare"
+      ],
+      "Ellipse": [
+        "Elipsă"
+      ],
+      "Eraser": [
+        "Radieră"
+      ],
+      "Frame tool": [
+        "Instrument chenar"
+      ],
+      "Hand": [
+        "Mână"
+      ],
+      "Laser pointer": [
+        "Indicator laser"
+      ],
+      "Line": [
+        "Linie"
+      ],
+      "Rectangle": [
+        "Dreptunghi"
+      ],
+      "Redo": [
+        "Refacere"
+      ],
+      "Select all": [
+        "Selectare tot"
+      ],
+      "Selection": [
+        "Selecție"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Anulare"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acțiuni"
+      ],
+      "Tools": [
+        "Instrumente"
       ]
     }
   }

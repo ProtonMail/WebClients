@@ -995,6 +995,24 @@
       ],
       "Zoom out": [
         "Allunyar"
+      ],
+      "Clear whiteboard": [
+        "Neteja la pissarra"
+      ],
+      "Export image": [
+        "Exporta la imatge"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visualitza la presentació de ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Visualitza la presentació"
+      ],
+      "View whiteboard": [
+        "Visualitza la pissarra"
+      ],
+      "View your presentation": [
+        "Visualitzeu la vostra presentació"
       ]
     },
     "Alt": {
@@ -4120,6 +4138,39 @@
       ],
       "Unsupported file": [
         "Fitxer no compatible"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha sortit a la pissarra"
+      ],
+      "A participant is presenting": [
+        "Un participant està presentant"
+      ],
+      "A participant started the whiteboard": [
+        "Un participant ha iniciat la pissarra"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tot el que hi ha a la pissarra s'esborrarà per a tothom a la reunió."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Permeteu l'accés a la càmera per obtenir la millor experiència."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Permeteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Permeteu l'accés al micròfon per obtenir la millor experiència."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La reunió finalitzarà per a tots els participants i s'esborrarà la pissarra."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Per moure-us, arrossegueu amb l'eina de la mà o mantingueu premuda la tecla Espai mentre arrossegueu"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sou l'última persona de la reunió. Quan sortiu, es netejarà la pissarra."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sou l'última persona a la pissarra. Quan sortiu, s'esborrarà."
       ]
     },
     "Label": {
@@ -4465,6 +4516,12 @@
       ],
       "Uploading ${ file.name }": [
         "S'està carregant ${ file.name }"
+      ],
+      "Fill": [
+        "Omple"
+      ],
+      "Whiteboard menu": [
+        "Menú de la pissarra"
       ]
     },
     "Link": {
@@ -5349,6 +5406,18 @@
       ],
       "Your changes are not synced yet": [
         "Els vostres canvis encara no estan sincronitzats"
+      ],
+      "Clear whiteboard?": [
+        "Voleu netejar la pissarra?"
+      ],
+      "End meeting for everyone?": [
+        "Voleu finalitzar la reunió per a tothom?"
+      ],
+      "Keyboard shortcuts": [
+        "Dreceres de teclat"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Voleu sortir i esborrar la pissarra?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5439,7 +5508,7 @@
     },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
-        "Obriu-ho a ${ SHEETS_APP_NAME }"
+        "Obre-ho a ${ SHEETS_APP_NAME }"
       ]
     },
     "sheets_2025:Action": {
@@ -5448,6 +5517,89 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Obriu-ho a ${ appName } (Beta)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Esborra"
+      ],
+      "Shift": [
+        "Majúscules"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Fletxa"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Dibuixa"
+      ],
+      "Ellipse": [
+        "El·lipse"
+      ],
+      "Eraser": [
+        "Esborrador"
+      ],
+      "Frame tool": [
+        "Eina de marc"
+      ],
+      "Hand": [
+        "Mà"
+      ],
+      "Laser pointer": [
+        "Punter làser"
+      ],
+      "Line": [
+        "Línia"
+      ],
+      "Rectangle": [
+        "Rectangle"
+      ],
+      "Redo": [
+        "Refer"
+      ],
+      "Select all": [
+        "Seleccionar-ho tot"
+      ],
+      "Selection": [
+        "Selecció"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Desfer"
+      ],
+      "Zoom in": [
+        "Apropar"
+      ],
+      "Zoom out": [
+        "Allunyar"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Accions"
+      ],
+      "Tools": [
+        "Eines"
       ]
     }
   }

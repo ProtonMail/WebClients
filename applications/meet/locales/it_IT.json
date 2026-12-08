@@ -995,6 +995,24 @@
       ],
       "Zoom out": [
         "Zoom indietro"
+      ],
+      "Clear whiteboard": [
+        "Pulisci la lavagna"
+      ],
+      "Export image": [
+        "Esporta immagine"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visualizza la presentazione di ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Visualizza la presentazione"
+      ],
+      "View whiteboard": [
+        "Visualizza la lavagna"
+      ],
+      "View your presentation": [
+        "Visualizza la tua presentazione"
       ]
     },
     "Alt": {
@@ -4120,6 +4138,39 @@
       ],
       "Unsupported file": [
         "File non supportato"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha avviato la lavagna"
+      ],
+      "A participant is presenting": [
+        "Un partecipante sta presentando"
+      ],
+      "A participant started the whiteboard": [
+        "Un partecipante ha avviato la lavagna"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tutto ciò che è presente sulla lavagna verrà eliminato per tutti i partecipanti alla riunione."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso alla tua fotocamera."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al microfono e alla fotocamera."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al tuo microfono."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La riunione terminerà per tutti i partecipanti e la lavagna verrà eliminata."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Per spostarti, trascina con lo strumento mano, oppure tieni premuto il tasto Spazio mentre trascini"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sei l'ultima persona presente alla riunione. Quando uscirai, la lavagna verrà cancellata."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sei l'ultimo a usare la lavagna. Quando te ne andrai, verrà cancellata."
       ]
     },
     "Label": {
@@ -4465,6 +4516,12 @@
       ],
       "Uploading ${ file.name }": [
         "Caricamento di ${ file.name } in corso"
+      ],
+      "Fill": [
+        "Riempi"
+      ],
+      "Whiteboard menu": [
+        "Menu della lavagna"
       ]
     },
     "Link": {
@@ -5349,6 +5406,18 @@
       ],
       "Your changes are not synced yet": [
         "Le tue modifiche non sono ancora sincronizzate"
+      ],
+      "Clear whiteboard?": [
+        "Pulire la lavagna?"
+      ],
+      "End meeting for everyone?": [
+        "Terminare la riunione per tutti?"
+      ],
+      "Keyboard shortcuts": [
+        "Scorciatoie tastiera"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Uscire ed eliminare la lavagna?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5448,6 +5517,89 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Apri in ${ appName } (Beta)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Freccia"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Diamond": [
+        "Diamante"
+      ],
+      "Draw": [
+        "Traccia"
+      ],
+      "Ellipse": [
+        "Ellisse"
+      ],
+      "Eraser": [
+        "Cancellino"
+      ],
+      "Frame tool": [
+        "Strumento riquadro"
+      ],
+      "Hand": [
+        "Mano"
+      ],
+      "Laser pointer": [
+        "Puntatore laser"
+      ],
+      "Line": [
+        "Linea"
+      ],
+      "Rectangle": [
+        "Rettangolo"
+      ],
+      "Redo": [
+        "Ripristina"
+      ],
+      "Select all": [
+        "Seleziona tutto"
+      ],
+      "Selection": [
+        "Selezione"
+      ],
+      "Text": [
+        "Testo"
+      ],
+      "Undo": [
+        "Annulla"
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Azioni"
+      ],
+      "Tools": [
+        "Strumenti"
       ]
     }
   }

@@ -995,6 +995,24 @@
       ],
       "Zoom out": [
         "Σμίκρυνση"
+      ],
+      "Clear whiteboard": [
+        "Σβήσιμο πίνακα"
+      ],
+      "Export image": [
+        "Εξαγωγή εικόνας"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Δείτε την παρουσίαση του ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Δείτε την παρουσίαση"
+      ],
+      "View whiteboard": [
+        "Προβολή πίνακα"
+      ],
+      "View your presentation": [
+        "Δείτε την παρουσίασή σας"
       ]
     },
     "Alt": {
@@ -4120,6 +4138,39 @@
       ],
       "Unsupported file": [
         "Μη υποστηριζόμενο αρχείο"
+      ],
+      "${ participantName } started the whiteboard": [
+        "Ο ${ participantName } ξεκίνησε τον λευκοπίνακα"
+      ],
+      "A participant is presenting": [
+        "Ένας συμμετέχων παρουσιάζει"
+      ],
+      "A participant started the whiteboard": [
+        "Ένας συμμετέχων ξεκίνησε τον πίνακα"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Ό,τι υπάρχει στον λευκοπίνακα θα διαγραφεί για όλους τους συμμετέχοντες στη σύσκεψη."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στην κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνο και την κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνό σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Η σύσκεψη θα λήξει για όλους τους συμμετέχοντες και ο λευκοπίνακας θα διαγραφεί."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Για να μετακινηθείτε, σύρετε με το εργαλείο χεριού ή κρατήστε πατημένο το πλήκτρο Space ενώ σύρετε."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Είστε ο τελευταίος στη σύσκεψη. Όταν αποχωρήσετε, ο πίνακας θα διαγραφεί."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Είστε ο τελευταίος που έχει τον λευκοπίνακα. Όταν φύγετε, αυτός θα διαγραφεί."
       ]
     },
     "Label": {
@@ -4465,6 +4516,12 @@
       ],
       "Uploading ${ file.name }": [
         "Μεταφόρτωση ${ file.name }"
+      ],
+      "Fill": [
+        "Συμπλήρωση"
+      ],
+      "Whiteboard menu": [
+        "Μενού πίνακα"
       ]
     },
     "Link": {
@@ -5349,6 +5406,18 @@
       ],
       "Your changes are not synced yet": [
         "Οι αλλαγές σας δεν έχουν συγχρονιστεί ακόμα"
+      ],
+      "Clear whiteboard?": [
+        "Καθαρισμός λευκοπίνακα;"
+      ],
+      "End meeting for everyone?": [
+        "Τερματισμός σύσκεψης για όλους;"
+      ],
+      "Keyboard shortcuts": [
+        "Συντομεύσεις πληκτρολογίου"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Έξοδος και διαγραφή του πίνακα;"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5448,6 +5517,89 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Άνοιγμα σε ${ appName }) (Beta)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ή ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Βέλος"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Diamond": [
+        "Ρόμβος"
+      ],
+      "Draw": [
+        "Σχέδιο"
+      ],
+      "Ellipse": [
+        "Έλλειψη"
+      ],
+      "Eraser": [
+        "Γόμα"
+      ],
+      "Frame tool": [
+        "Εργαλείο πλαισίου"
+      ],
+      "Hand": [
+        "Χέρι"
+      ],
+      "Laser pointer": [
+        "Δείκτης λέιζερ"
+      ],
+      "Line": [
+        "Γραμμή"
+      ],
+      "Rectangle": [
+        "Ορθογώνιο"
+      ],
+      "Redo": [
+        "Επανάληψη"
+      ],
+      "Select all": [
+        "Επιλογή όλων"
+      ],
+      "Selection": [
+        "Επιλογή"
+      ],
+      "Text": [
+        "Κείμενο"
+      ],
+      "Undo": [
+        "Αναίρεση"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Ενέργειες"
+      ],
+      "Tools": [
+        "Εργαλεία"
       ]
     }
   }

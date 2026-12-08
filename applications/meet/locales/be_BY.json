@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "прамоўца"
+      ],
+      "Participants": [
+        "Удзельнікі"
       ]
     },
     "Accessibility announcement": {
@@ -204,6 +207,9 @@
       ],
       "${ file.name } ready to send": [
         "${ file.name } гатовы да адпраўкі"
+      ],
+      "${ file.name } attached": [
+        "${ file.name } далучаны"
       ]
     },
     "Action": {
@@ -977,6 +983,30 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "Attach a file": [
+        "Далучыць файл"
+      ],
+      "Cancel upload": [
+        "Скасаваць запампоўванне"
+      ],
+      "Clear whiteboard": [
+        "Ачысціць дошку"
+      ],
+      "Export image": [
+        "Экспартаваць відарыс"
+      ],
+      "Open ${ name }": [
+        "Адкрыць ${ name }"
+      ],
+      "Open whiteboard": [
+        "Адкрыць дошку"
+      ],
+      "Play ${ name }": [
+        "Прайграць файл ${ name }"
+      ],
+      "View whiteboard": [
+        "Паглядзець дошку"
       ]
     },
     "Alt": {
@@ -3897,6 +3927,15 @@
       ],
       "Wait a few minutes in case it’s on our side": [
         "Пачакайце крыху, калі праблема на нашым баку"
+      ],
+      "A participant is presenting": [
+        "Удзельнік прадстаўляе"
+      ],
+      "Ready to send": [
+        "Гатова да адпраўкі"
+      ],
+      "Sent a file": [
+        "Адпраўка файла"
       ]
     },
     "Label": {
@@ -4241,6 +4280,12 @@
       ],
       "Whiteboard": [
         "Дошка"
+      ],
+      "Fill": [
+        "Запоўненыя"
+      ],
+      "Whiteboard menu": [
+        "Меню дошкі"
       ]
     },
     "Link": {
@@ -5118,6 +5163,18 @@
       ],
       "Your changes are not synced yet": [
         "Пакуль вашы змены не сінхранізаваны"
+      ],
+      "End meeting for everyone?": [
+        "Завяршыць сустрэчу для ўсіх?"
+      ],
+      "Keyboard shortcuts": [
+        "Спалучэнні клавіш"
+      ],
+      "Update required": [
+        "Патрабуецца абнаўленне"
+      ],
+      "You’re offline": [
+        "Вы па-за сеткай"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5208,6 +5265,84 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Адкрыць у ${ appName } (бэта-версія)"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Выдаліць"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Стрэлка"
+      ],
+      "Delete": [
+        "Выдаленне"
+      ],
+      "Diamond": [
+        "Дыямент"
+      ],
+      "Draw": [
+        "Маляванне"
+      ],
+      "Ellipse": [
+        "Эліпс"
+      ],
+      "Eraser": [
+        "Гумка"
+      ],
+      "Frame tool": [
+        "Інструмент для рамкі"
+      ],
+      "Hand": [
+        "Рука"
+      ],
+      "Laser pointer": [
+        "Лазерная ўказка"
+      ],
+      "Line": [
+        "Лінія"
+      ],
+      "Rectangle": [
+        "Прамавугольнік"
+      ],
+      "Redo": [
+        "Узнавіць"
+      ],
+      "Select all": [
+        "Выбраць усе"
+      ],
+      "Selection": [
+        "Выбар"
+      ],
+      "Text": [
+        "Тэкст"
+      ],
+      "Undo": [
+        "Адрабіць"
+      ],
+      "Zoom in": [
+        "Павелічэнне"
+      ],
+      "Zoom out": [
+        "Паменшэнне"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Дзеянні"
+      ],
+      "Tools": [
+        "Інструменты"
       ]
     }
   }
