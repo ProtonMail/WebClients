@@ -445,6 +445,9 @@
       "Change configuration": [
         "Αλλαγή διαμόρφωσης"
       ],
+      "Change email": [
+        "Αλλαγή διεύθυνσης ηλεκτρονικού ταχυδρομείου"
+      ],
       "Change keys": [
         "Αλλαγή κλειδιών"
       ],
@@ -1477,6 +1480,9 @@
       "Start live chat": [
         "Ξεκινήστε ζωντανή συνομιλία"
       ],
+      "Start over": [
+        "Ξεκινήστε από την αρχή"
+      ],
       "Start subscription": [
         "Έναρξη συνδρομής"
       ],
@@ -1623,6 +1629,9 @@
       ],
       "Use authentication code": [
         "Χρησιμοποιήστε έναν κωδικό ελέγχου ταυτότητας"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
       ],
       "Use group sending permissions": [
         "Χρήση δικαιωμάτων αποστολής σε ομάδα"
@@ -4202,6 +4211,26 @@
         "Απενεργοποίηση διεύθυνσης;"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Οι διευθύνσεις ιδιωτών χρηστών δεν μπορούν να μετατραπούν. Απενεργοποιήστε τις πριν συνεχίσετε."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Όλες οι διευθύνσεις στο ${ domainName } θα καταστούν εξωτερικές διευθύνσεις. Δε θα μπορούν πλέον να στέλνουν ή να λαμβάνουν μηνύματα ηλεκτρονικού ταχυδρομείου, ενώ η διατερματική κρυπτογράφηση θα απενεργοποιηθεί για αυτές. Οι χρήστες θα μπορούν να εξακολουθήσουν να συνδέονται μέσω SSO."
+      ],
+      "Converting addresses": [
+        "Μετατροπή διευθύνσεων"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Μετατροπή των διευθύνσεων στο ${ domainName } σε εξωτερικές διευθύνσεις."
+      ],
+      "Use domain for SSO only?": [
+        "Χρήση του τομέα μόνο για SSO;"
+      ],
+      "Use for SSO only": [
+        "Χρήση μόνο για SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } για τον πρώτο μήνα. Ανανέωση με ${ regularPrice }/μήνα, ακυρώστε ανά πάσα στιγμή."
@@ -5104,6 +5133,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Ποσό χαμηλότερο από το ελάχιστο. (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Ένας διαχειριστής απέρριψε την επαναφορά του κωδικού πρόσβασης"
+      ],
       "Authentication canceled.": [
         "Ο έλεγχος ταυτότητας ακυρώθηκε."
       ],
@@ -5642,6 +5674,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Τα ανεβασμένα αρχεία δεν είναι έγκυρα ιδιωτικά κλειδιά. Παρακαλούμε βεβαιωθείτε και δοκιμάστε ξανά."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Χρησιμοποιήστε ένα email σε έναν τομέα που έχει ρυθμιστεί για SSO"
+      ],
       "Username must begin with a letter or digit": [
         "Το όνομα χρήστη πρέπει να ξεκινά με ένα γράμμα ή ένα ψηφίο"
       ],
@@ -5696,6 +5731,9 @@
       "You must set a name": [
         "Πρέπει να ορίσετε ένα όνομα"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
+      ],
       "You reached the maximum number of connected addresses": [
         "Φτάσατε τον μέγιστο αριθμό συνδεδεμένων διευθύνσεων"
       ],
@@ -5707,6 +5745,9 @@
       ],
       "Your import will not be processed.": [
         "Η εισαγωγή σας δεν θα υποβληθεί σε επεξεργασία."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Ο οργανισμός σας διαχειρίζεται τον κωδικό πρόσβασής σας. Επικοινωνήστε με τον διαχειριστή σας για να τον επαναφέρετε."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Δεν ήταν δυνατή η επαναφορά του κωδικού πρόσβασής σας. Παρακαλούμε δοκιμάστε ξανά."
@@ -6454,6 +6495,12 @@
         "Κλειδιά ασφαλείας"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Εάν χρησιμοποιείτε περισσότερο από ${ maxReliableSecurityKeyLength } κλειδί ασφαλείας, ενδέχεται να αποτύχει η σύνδεση σε παλαιότερες εκδόσεις του macOS και του iOS, για παράδειγμα στο Safari και τον Firefox. Σε αυτή την περίπτωση, αφαιρέστε τα κλειδιά που δε χρησιμοποιείτε πλέον.",
+        "Εάν χρησιμοποιείτε περισσότερα από ${ maxReliableSecurityKeyLength } κλειδιά ασφαλείας, ενδέχεται να αποτύχει η σύνδεση σε παλαιότερες εκδόσεις του macOS και του iOS, για παράδειγμα στο Safari και τον Firefox. Σε αυτή την περίπτωση, αφαιρέστε τα κλειδιά που δε χρησιμοποιείτε πλέον."
+      ]
+    },
     "file size format": {
       "byte": [
         "byte",
@@ -7154,6 +7201,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } χρηματοδοτείται ανεξάρτητα και λειτουργεί χωρίς διαφημίσεις. Παρακάτω παρατίθενται παραδείγματα για το πώς αυτή η ανεξαρτησία έχει χρησιμοποιηθεί στην πράξη."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "Το ${ BRAND_NAME } είναι απόρρητο που μπορείτε να εμπιστευτείτε, το οποίο διασφαλίζεται από ισχυρή κρυπτογράφηση, κώδικα ανοιχτού κώδικα και Ελβετικούς νόμους περί απορρήτου. Πιστεύουμε ότι κανείς δεν πρέπει να μπορεί να εκμεταλλευτεί τα δεδομένα σας, τελεία και παύλα. Η τεχνολογία και η επιχείρησή μας βασίζονται σε αυτόν τον θεμελιωδώς ισχυρότερο ορισμό της ιδιωτικής ζωής."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "Το ${ BRAND_NAME } δε μοιράζεται ποτέ τις πληροφορίες σας με τρίτους. Τα δεδομένα προέρχονται από τις αναλύσεις του ίδιου του ${ BRAND_NAME } και της Constella Intelligence."
       ],
@@ -7176,6 +7226,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } συγχωνευμένο ημερολόγιο",
         "${ calendarsToBeMergedCount } συγχωνευμένα ημερολόγια"
+      ],
+      "${ count } group": [
+        "${ count } ομάδα",
+        "${ count } ομάδες"
+      ],
+      "${ count } user": [
+        "${ count } χρήστης",
+        "${ count } χρήστες"
+      ],
+      "${ count } user connected": [
+        "${ count } χρήστης συνδέθηκε",
+        "${ count } χρήστες συνδέθηκαν"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } χώρα ενεργοποιημένη",
@@ -7644,6 +7706,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Ποσό χαμηλότερο από το ελάχιστο. (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Ένας διαχειριστής απέρριψε την επαναφορά του κωδικού πρόσβασής σας. Επικοινωνήστε με τον διαχειριστή σας, εάν το πρόβλημα επιμένει."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Ένα ψευδώνυμο ηλεκτρονικού ταχυδρομείου λειτουργεί όπως μια διεύθυνση ηλεκτρονικού ταχυδρομείου, αλλά μειώνει τα ανεπιθύμητα μηνύματα και διατηρεί κρυφή την πραγματική διεύθυνση ηλεκτρονικού ταχυδρομείου και την ταυτότητά σας."
@@ -8553,6 +8618,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Απλώς επιβεβαιώστε την επιλογή σας και εμείς θα κάνουμε τα υπόλοιπα."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Κρατήστε αυτή τη σελίδα ανοιχτή. Μόλις ο διαχειριστής σας δώσει την έγκρισή του, θα μπορέσετε να ορίσετε τον νέο σας κωδικό πρόσβασης."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Διατηρήστε τις πληροφορίες σας πιο ασφαλείς και ιδιωτικές με αυτούς τους οδηγούς και συμβουλές."
       ],
@@ -8843,6 +8911,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Οι ειδοποιήσεις μας δίνουν προτεραιότητα στην ασφάλεια. Εάν δεν αναγνωρίζετε καμία από τις παραβιασμένες πληροφορίες, μπορείτε να αγνοήσετε με ασφάλεια αυτήν την αναφορά."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Πάνω από 100 εκατομμύρια άνθρωποι και επιχειρήσεις έχουν εγγραφεί στο ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8988,6 +9059,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Προωθήστε το ${ mobileConfigArtifact } σε κάθε διαχειριζόμενο Mac χρησιμοποιώντας το MDM σας."
+      ],
+      "Reading connections…": [
+        "Ανάγνωση συνδέσεων…"
       ],
       "Recently used servers:": [
         "Πρόσφατα χρησιμοποιημένοι διακομιστές:"
@@ -9610,6 +9684,9 @@
       "Unverified email address.": [
         "Μη επαληθευμένη διεύθυνση ηλεκτρονικού ταχυδρομείου."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Ενημερώστε τη διεύθυνση ηλεκτρονικού ταχυδρομείου που χρησιμοποιεί ο ${ userName } για να συνδεθεί μέσω SSO, για παράδειγμα μετά από αλλαγή της στον πάροχο ταυτότητας που χρησιμοποιείτε. Η νέα διεύθυνση ηλεκτρονικού ταχυδρομείου προστίθεται επίσης στις διευθύνσεις του."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Αναβαθμίστε οποιαδήποτε στιγμή για να φέρετε τα υπόλοιπα"
       ],
@@ -9976,6 +10053,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Μπορείτε να έχετε μόνο μία παρουσία συνομιλίας ανοιχτή κάθε φορά. Παρακαλούμε κλείστε τις προηγούμενες συνομιλίες πριν ξεκινήσετε μια νέα."
       ],
+      "You can safely close this tab.": [
+        "Μπορείτε να κλείσετε με ασφάλεια αυτήν την καρτέλα."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Μπορείτε να ενεργοποιήσετε τις ειδοποιήσεις, για να λαμβάνετε ειδοποιήσεις όταν φτάνουν νέα email σε αυτόν το φάκελο."
       ],
@@ -10181,6 +10261,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Ο οργανισμός σας έχει απενεργοποιήσει τη δημιουργία προσωπικών διακριτικών πρόσβασης. Ενεργοποιήστε τη δυνατότητα αυτή πριν προσθέσετε λογαριασμούς υπηρεσίας."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Ο οργανισμός σας διαχειρίζεται τον λογαριασμό σας. Κοινοποιήστε αυτόν τον κωδικό επιβεβαίωσης σε έναν διαχειριστή του οργανισμού σας, ώστε να μπορέσει να εγκρίνει την επαναφορά του κωδικού πρόσβασής σας."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Ο οργανισμός σας χρησιμοποιεί ενιαία πρόσβαση (SSO). Πατήστε Σύνδεση για να συνεχίσετε με τον πάροχο SSO σας."
@@ -10473,6 +10556,9 @@
       ],
       "Access tokens": [
         "Διακριτικά πρόσβασης"
+      ],
+      "Access:": [
+        "Πρόσβαση:"
       ],
       "Account credit": [
         "Μονάδες λογαριασμού"
@@ -12196,6 +12282,9 @@
       ],
       "Change password": [
         "Αλλαγή κωδικού πρόσβασης"
+      ],
+      "Change SSO email": [
+        "Αλλαγή email SSO"
       ],
       "Convert to SSO": [
         "Μετατροπή σε SSO"
@@ -17044,6 +17133,9 @@
       "Grant access to users?": [
         "Παραχώρηση πρόσβασης στους χρήστες;"
       ],
+      "If you closed it, start again from the app.": [
+        "Αν το κλείσατε, ξεκινήστε ξανά από την εφαρμογή."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Εάν δεν υποβάλατε εσείς αυτό το αίτημα, ακυρώστε το τώρα."
       ],
@@ -17164,6 +17256,9 @@
       "User details:": [
         "Λεπτομέρειες χρήστη:"
       ],
+      "Verification didn't finish": [
+        "Η επαλήθευση δεν ολοκληρώθηκε"
+      ],
       "Welcome": [
         "Καλώς ήρθατε"
       ],
@@ -17178,6 +17273,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Ο παλιός σας κωδικός πρόσβασης θα γίνει ο **κωδικός πρόσβασης εφεδρείας** σας. Θα μπορείτε να τον χρησιμοποιήσετε για την έγκριση της ενιαίας σύνδεσης (SSO) σε νέες συσκευές στο μέλλον."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Δεν ήταν δυνατή η αποστολή της σύνδεσης του οργανισμού σας στο παράθυρο ${ BRAND_NAME } που τη ζήτησε. Επιστρέψτε σε αυτό το παράθυρο και δοκιμάστε ξανά."
       ],
       "Your SSO configuration will be deleted.": [
         "Η διαμόρφωση SSO θα διαγραφεί."
@@ -18139,11 +18237,17 @@
       "Domain deleted": [
         "Ο τομέας διεγράφη"
       ],
+      "Domain is now used for SSO only": [
+        "Ο τομέας χρησιμοποιείται πλέον μόνο για SSO"
+      ],
       "Invitation resent": [
         "Η πρόσκληση στάλθηκε εκ νέου"
       ],
       "Sessions revoked": [
         "Η συνεδρία ανακλήθηκε"
+      ],
+      "SSO email updated": [
+        "Το email SSO ανανεώθηκε"
       ],
       "User deleted": [
         "Ο χρήστης διαγράφηκε"
@@ -18609,6 +18713,9 @@
       "Are you trying to sign in?": [
         "Προσπαθείτε να συνδεθείτε;"
       ],
+      "Ask your administrator to approve": [
+        "Ζητήστε από τον διαχειριστή σας να εγκρίνει"
+      ],
       "Ask your emergency contacts for help": [
         "Ζητήστε βοήθεια από τις επαφές έκτακτης ανάγκης που έχετε στη διάθεσή σας."
       ],
@@ -18623,9 +18730,6 @@
       ],
       "Block trackers and malware": [
         "Αποκλεισμός ιχνηλατών και κακόβουλου λογισμικού"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Φέρτε το ${ BRAND_NAME } στη δουλειά σας. Κερδίστε πόντους."
       ],
       "Can you access your session in the browser?": [
         "Έχετε πρόσβαση στη συνεδρία σας μέσω του προγράμματος περιήγησης;"
@@ -18674,6 +18778,9 @@
       ],
       "Change second password": [
         "Αλλαγή δεύτερου κωδικού πρόσβασης"
+      ],
+      "Change SSO email": [
+        "Αλλαγή email SSO"
       ],
       "Choose a deployment method": [
         "Επιλέξτε μια μέθοδο ανάπτυξης"
@@ -19186,6 +19293,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Γνωρίζετε κάποια επιχείρηση που θα επωφελούταν από το ${ BRAND_NAME }; Κερδίστε πόντους."
+      ],
       "Language and time": [
         "Γλώσσα και ώρα"
       ],
@@ -19410,6 +19520,9 @@
       ],
       "Report a problem": [
         "Αναφορά προβλήματος"
+      ],
+      "Request denied": [
+        "Το αίτημα απορρίφθηκε"
       ],
       "Request new code": [
         "Αίτηση νέου κωδικού"

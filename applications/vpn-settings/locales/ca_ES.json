@@ -434,7 +434,7 @@
         "Cancel·la la subscripció"
       ],
       "Cancel trial": [
-        "Cancel·lar la prova"
+        "Cancel·la la prova"
       ],
       "Cancel trial and pay": [
         "Cancel·la la prova i paga"
@@ -444,6 +444,9 @@
       ],
       "Change configuration": [
         "Canvia la configuració"
+      ],
+      "Change email": [
+        "Canvia el correu electrònic"
       ],
       "Change keys": [
         "Canvia les claus"
@@ -1477,6 +1480,9 @@
       "Start live chat": [
         "Inicia el xat en directe"
       ],
+      "Start over": [
+        "Comença de nou"
+      ],
       "Start subscription": [
         "Inicia la subscripció"
       ],
@@ -1624,6 +1630,9 @@
       "Use authentication code": [
         "Utilitza el codi d'autenticació"
       ],
+      "Use for SSO only": [
+        "Fes-lo servir només per a l'SSO"
+      ],
       "Use group sending permissions": [
         "Utilitza els permisos d'enviament del grup"
       ],
@@ -1746,7 +1755,7 @@
     },
     "Action: Sheets": {
       "Open in ${ SHEETS_APP_NAME }": [
-        "Obriu-ho a ${ SHEETS_APP_NAME }"
+        "Obre-ho a ${ SHEETS_APP_NAME }"
       ]
     },
     "Addon": {
@@ -2596,7 +2605,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -2663,8 +2672,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Summary": [
         "Resum"
@@ -3853,7 +3862,7 @@
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "Per ${ MEET_APP_NAME }"
+        "Per a ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
@@ -4108,7 +4117,7 @@
         "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
       ],
       "To import via a CSV and VCF file, ensure the file does not exceed ${ MAX_IMPORT_FILE_SIZE_STRING } or ${ maxContactString } contacts. If your file is bigger, please split it into smaller files. ${ learnMoreLink }.": [
         "Per a importar mitjançant un fitxer CSV o VCF, assegureu-vos que no superi ${ MAX_IMPORT_FILE_SIZE_STRING } o ${ maxContactString } contactes. Si és més gran, dividiu-lo en fitxers més petits. ${ learnMoreLink }."
@@ -4200,6 +4209,26 @@
       ],
       "Disable address?": [
         "Voleu desactivar l'adreça?"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "No es poden convertir les adreces dels usuaris privats. Desactiveu-les abans de continuar."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Totes les adreces de ${ domainName } passaran a ser adreces externes. Ja no enviaran ni rebran correu electrònic, i es desactivarà el xifratge d'extrem a extrem per a elles. Els usuaris podran continuar iniciant la sessió amb el SSO."
+      ],
+      "Converting addresses": [
+        "S'estan convertint les adreces"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "S'estan convertint les adreces de ${ domainName } en adreces externes."
+      ],
+      "Use domain for SSO only?": [
+        "Voleu utilitzar el domini només per al SSO?"
+      ],
+      "Use for SSO only": [
+        "Fes-lo servir només per a l'SSO"
       ]
     },
     "dollar_offer": {
@@ -5104,6 +5133,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "L'import és inferior al mínim (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Un administrador ha denegat el restabliment de la contrasenya"
+      ],
       "Authentication canceled.": [
         "S'ha cancel·lat l'autenticació."
       ],
@@ -5642,6 +5674,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Els fitxers carregats no són claus privades vàlides. Verifiqueu-les i torneu-ho a provar."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Feu servir un correu electrònic en un domini configurat per a l'SSO"
+      ],
       "Username must begin with a letter or digit": [
         "El nom d'usuari ha de començar amb una lletra o un dígit."
       ],
@@ -5696,6 +5731,9 @@
       "You must set a name": [
         "Heu d'establir un nom"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
+      ],
       "You reached the maximum number of connected addresses": [
         "Heu arribat al nombre màxim d'adreces connectades"
       ],
@@ -5707,6 +5745,9 @@
       ],
       "Your import will not be processed.": [
         "La vostra importació no es processarà."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "La vostra organització gestiona la vostra contrasenya. Poseu-vos en contacte amb l'administrador per restablir-la."
       ],
       "Your password couldn't be reset. Please try again.": [
         "No s'ha pogut restablir la contrasenya. Torneu-ho a provar."
@@ -6454,6 +6495,12 @@
         "Claus de seguretat"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Amb més d'${ maxReliableSecurityKeyLength } clau de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir.",
+        "Amb més de ${ maxReliableSecurityKeyLength } claus de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir."
+      ]
+    },
     "file size format": {
       "byte": [
         "byte",
@@ -7154,6 +7201,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } es finança de manera independent i funciona sense publicitat. A continuació, es mostren exemples de com s'ha aplicat aquesta independència en la pràctica."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } és privacitat en la qual podeu confiar, garantida per un xifratge fort, de codi obert, i lleis de privacitat suïsses. Creiem que ningú hauria de poder explotar les vostres dades i punt. La nostra tecnologia i el nostre negoci estan basats en aquesta definició fonamentalment més forta de la privacitat."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } mai comparteix la vostra informació amb tercers. Les dades provenen de les anàlisis pròpies de ${ BRAND_NAME } i de Constella Intelligence."
       ],
@@ -7176,6 +7226,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } calendari combinat",
         "${ calendarsToBeMergedCount } calendaris combinats"
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grups"
+      ],
+      "${ count } user": [
+        "${ count } usuari",
+        "${ count } usuaris"
+      ],
+      "${ count } user connected": [
+        "${ count } usuari connectat",
+        "${ count } usuaris connectats"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } país activat",
@@ -7369,7 +7431,7 @@
         "Us queda ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a no perdre l'accés. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la vostra subscripció. ${ learnMoreLink }"
+        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la subscripció. ${ learnMoreLink }"
       ],
       "${ total } user found": [
         "S'ha trobat ${ total } usuari",
@@ -7422,13 +7484,13 @@
         "**Importeu els vostres codis** d'altres aplicacions 2FA, com ara Google Authenticator"
       ],
       "**Invite your friends** to ${ BRAND_NAME } with your referral link.": [
-        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de referència."
+        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de recomanació."
       ],
       "**Sync codes** to all your devices": [
         "**Sincronitzeu els codis** a tots els dispositius"
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "**Ells reben ${ refereeRewardAmount }** en crèdits si es subscriuen."
+        "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."
       ],
       "**This will disable 2-factor authentication.**": [
         "**Això desactivarà l'autenticació de doble factor.**"
@@ -7603,8 +7665,8 @@
         "Tots els vostres canvis es perdran."
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "S'importaran tots els vostres contactes, fins a un límit d'${ maxContact }",
-        "S'importaran tots els vostres contactes, fins a un límit de ${ maxContact }"
+        "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
+        "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
       "Allocated": [
         "Assignat"
@@ -7644,6 +7706,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Import inferior al mínim (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Un administrador ha denegat el restabliment de la contrasenya. Poseu-vos en contacte amb l'administrador si el problema continua."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Un àlies de correu electrònic funciona com una adreça de correu electrònic, però redueix el correu brossa i manté ocultes la vostra adreça de correu electrònic real i la vostra identitat."
@@ -8553,6 +8618,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Només confirmeu la vostra selecció i nosaltres farem la resta."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Mantingueu aquesta pàgina oberta. Un cop l'administrador ho aprovi, podreu establir la nova contrasenya."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Manteniu la vostra informació més segura i privada amb aquestes guies i consells."
       ],
@@ -8843,6 +8911,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Les nostres alertes prioritzen la seguretat. Si no reconeixeu la informació compromesa, podeu ignorar aquest informe amb seguretat."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Més de 100 milions de persones i negocis han creat un compte a ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8988,6 +9059,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Envieu ${ mobileConfigArtifact } a tots els Macs gestionats mitjançant el vostre MDM."
+      ],
+      "Reading connections…": [
+        "S'estan llegint les connexions…"
       ],
       "Recently used servers:": [
         "Servidors utilitzats recentment:"
@@ -9610,6 +9684,9 @@
       "Unverified email address.": [
         "No s'ha verificat l'adreça de correu electrònic."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualitzeu el correu electrònic que utilitza ${ userName } per a iniciar la sessió amb l'SSO, per exemple després que hagi canviat al vostre proveïdor d'identitat. El correu electrònic nou també s'afegeix a les seves adreces."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Milloreu el pla en qualsevol moment per a portar la resta"
       ],
@@ -9976,6 +10053,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Només podeu tenir una instància de xat oberta alhora. Tanqueu les converses anteriors abans de començar-ne una de nova."
       ],
+      "You can safely close this tab.": [
+        "Podeu tancar aquesta pestanya amb seguretat."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Podeu activar les notificacions per obtenir alertes quan arribin missatges de correu electrònic nous en aquesta carpeta."
       ],
@@ -10091,7 +10171,7 @@
         "Rebreu la recompensa en crèdit dos mesos després de finalitzar la prova del vostre amic."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You're now signed in on your TV.": [
@@ -10174,13 +10254,16 @@
         "La vostra informació d'inici de sessió no es desarà quan s'hagi completat la importació."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "La vostra organització ha desactivat la creació de testimonis d'accés personal. Activeu-la abans d'afegir comptes de servei."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "La vostra organització gestiona el vostre compte. Compartiu aquest codi de confirmació amb un administrador de la vostra organització perquè pugui aprovar el restabliment de la contrasenya."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "La vostra organització utilitza un inici de sessió únic (SSO). Premeu Inicia la sessió per a continuar amb el vostre proveïdor SSO."
@@ -10473,6 +10556,9 @@
       ],
       "Access tokens": [
         "Testimonis d'accés"
+      ],
+      "Access:": [
+        "Accés:"
       ],
       "Account credit": [
         "Crèdit del compte"
@@ -11232,7 +11318,7 @@
         "Requereix l'A2F per a tothom"
       ],
       "Require admin approval": [
-        "Requereix aprovació de l'administrador"
+        "Requereix l'aprovació de l'administrador"
       ],
       "Require password check-ins": [
         "Requereix verificacions de contrasenya"
@@ -11743,7 +11829,7 @@
         "Paga la factura"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Privacy policy": [
         "Política de privacitat"
@@ -11942,10 +12028,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accés a l'API, amb ${ credits } crèdit al mes",
@@ -12122,7 +12208,7 @@
         "Compartició de pantalla xifrada d’extrem a extrem i xat efímer durant la trucada"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Els amfitrions poden gravar reunions localment als seus ordinadors"
+        "Els amfitrions poden enregistrar les reunions localment als seus ordinadors"
       ],
       "Includes Meet Professional": [
         "Inclou Meet Professional"
@@ -12150,7 +12236,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -12196,6 +12282,9 @@
       ],
       "Change password": [
         "Canvia la contrasenya"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
       ],
       "Convert to SSO": [
         "Converteix a inici de sessió únic (SSO)"
@@ -13152,7 +13241,7 @@
         "Privadesa il·limitada i més emmagatzematge per a fins a 2 persones."
       ],
       "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
-        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si suprimiu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
+        "Actualment gaudiu d'un preu promocional en almenys una de les vostres subscripcions. Si elimineu el compte, perdreu tots els preus promocionals i no estaran disponibles si en creeu un de nou."
       ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "Esteu gaudint d'un preu promocional al vostre pla actual. Si elimineu el vostre compte, perdreu el preu promocional i no estarà disponible si creeu un compte nou."
@@ -15203,7 +15292,7 @@
         "Comproveu l'accés a les opcions de recuperació"
       ],
       "Complete recovery setup": [
-        "Configuració completa de la recuperació"
+        "La configuració de recuperació està completa"
       ],
       "Critical": [
         "Crític"
@@ -17047,6 +17136,9 @@
       "Grant access to users?": [
         "Voleu atorgar accés als usuaris?"
       ],
+      "If you closed it, start again from the app.": [
+        "Si l'heu tancada, torneu a començar des de l'aplicació."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Si no heu fet aquesta sol·licitud, cancel·leu-la ara."
       ],
@@ -17167,6 +17259,9 @@
       "User details:": [
         "Detalls de l'usuari:"
       ],
+      "Verification didn't finish": [
+        "La verificació no s'ha completat."
+      ],
       "Welcome": [
         "Us donem la benvinguda"
       ],
@@ -17181,6 +17276,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "La contrasenya antiga passarà a ser la **contrasenya de còpia de seguretat**. Podreu utilitzar-la per a autoritzar l'inici de sessió únic (SSO) en dispositius nous en el futur."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "No s'ha pogut tornar a enviar l'inici de sessió de la vostra organització a la finestra de ${ BRAND_NAME } que el demanava. Torneu a aquesta finestra i proveu-ho de nou."
       ],
       "Your SSO configuration will be deleted.": [
         "S'eliminarà la vostra configuració de SSO."
@@ -17480,10 +17578,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Got it": [
         "Entesos"
@@ -17510,7 +17608,7 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -18142,11 +18240,17 @@
       "Domain deleted": [
         "S'ha suprimit el domini"
       ],
+      "Domain is now used for SSO only": [
+        "El domini ara es fa servir només per al SSO"
+      ],
       "Invitation resent": [
         "S'ha reenviat la invitació."
       ],
       "Sessions revoked": [
         "Sessions revocades"
+      ],
+      "SSO email updated": [
+        "S'ha actualitzat el correu electrònic de l'SSO"
       ],
       "User deleted": [
         "Usuari eliminat"
@@ -18612,6 +18716,9 @@
       "Are you trying to sign in?": [
         "Esteu intentant iniciar la sessió?"
       ],
+      "Ask your administrator to approve": [
+        "Demaneu a l'administrador que ho aprovi"
+      ],
       "Ask your emergency contacts for help": [
         "Demaneu ajuda als vostres contactes d'emergència"
       ],
@@ -18626,9 +18733,6 @@
       ],
       "Block trackers and malware": [
         "Bloca els rastrejadors i programaris maliciosos"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Porteu ${ BRAND_NAME } a la feina. Guanyeu crèdits."
       ],
       "Can you access your session in the browser?": [
         "Podeu accedir a la vostra sessió al navegador?"
@@ -18677,6 +18781,9 @@
       ],
       "Change second password": [
         "Canvia la segona contrasenya"
+      ],
+      "Change SSO email": [
+        "Canvia el correu electrònic de l'SSO"
       ],
       "Choose a deployment method": [
         "Tria un mètode de desplegament"
@@ -18730,7 +18837,7 @@
         "Contacteu amb nosaltres"
       ],
       "Continue with free storage": [
-        "Continueu amb l'emmagatzematge gratuït"
+        "Continua amb l'emmagatzematge gratuït"
       ],
       "Continue with partial import?": [
         "Continuar amb la importació parcial?"
@@ -19189,6 +19296,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Coneixeu alguna empresa que es pugui beneficiar de ${ BRAND_NAME }? Guanyeu crèdits."
+      ],
       "Language and time": [
         "Idioma i hora"
       ],
@@ -19413,6 +19523,9 @@
       ],
       "Report a problem": [
         "Notifica un problema"
+      ],
+      "Request denied": [
+        "S'ha denegat la sol·licitud"
       ],
       "Request new code": [
         "Demana un codi nou"
@@ -19746,7 +19859,7 @@
         "Verifiqueu que sou vós"
       ],
       "Verify your password": [
-        "Verifiqueu la vostra contrasenya"
+        "Verifiqueu la contrasenya"
       ],
       "Verify your phrase": [
         "Verifiqueu la frase"
@@ -19933,7 +20046,7 @@
         "Un canvi per part de Gmail està bloquejant que ${ BRAND_NAME } es pugui connectar. Concediu permís per restablir la funcionalitat del correu electrònic"
       ],
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -19978,7 +20091,7 @@
         "Copieu i enganxeu aquest URL al camp ID de l'entitat del proveïdor d'identitat"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+        "Creeu una frase de recuperació per a poder recuperar les dades si oblideu la contrasenya."
       ],
       "Customize import to reduce the number of folders": [
         "Personalitza la importació per reduir el nombre de carpetes"
@@ -20291,7 +20404,7 @@
     },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
-        "Obtingueu un ${ discount }% de descompte al ${ planName }"
+        "Obtingueu un ${ discount }% de descompte a ${ planName }"
       ],
       "Get ${ planName }": [
         "Obtingueu el pla ${ planName }"
@@ -20302,7 +20415,7 @@
         "/mes"
       ],
       "2 TB of storage to share": [
-        "2 TB d'emmagatzematge per compartir"
+        "2 TB d'emmagatzematge per a compartir"
       ],
       "2 user accounts": [
         "2 comptes d'usuari"
@@ -20565,7 +20678,7 @@
         "Això crearà un adreçaa nova de ${ MAIL_APP_NAME }."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "User created": [
         "S'ha creat l'usuari"
@@ -20656,7 +20769,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"

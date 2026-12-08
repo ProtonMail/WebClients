@@ -172,6 +172,9 @@
       "Change configuration": [
         "تغيير التكوين"
       ],
+      "Change email": [
+        "تغيير البريد الإلكتروني"
+      ],
       "Change keys": [
         "تغيير المفاتيح"
       ],
@@ -1120,6 +1123,9 @@
       "Start live chat": [
         "ابدأ الدردشة المباشرة"
       ],
+      "Start over": [
+        "ابدأ من جديد"
+      ],
       "Start subscription": [
         "بدء الاشتراك"
       ],
@@ -1248,6 +1254,9 @@
       ],
       "Use authentication code": [
         "استخدم رمز المصادقة"
+      ],
+      "Use for SSO only": [
+        "يُستخدم لتسجيل الدخول الموحد فقط"
       ],
       "Use group sending permissions": [
         "استخدام أذونات إرسال المجموعة"
@@ -3439,6 +3448,11 @@
         "/مستخدم شهريًا"
       ]
     },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "قم بالترقية لتفعيل ${ DARK_WEB_MONITORING_NAME }"
+      ]
+    },
     "Default display name vcard": {
       "Unknown": [
         "مجهول"
@@ -3755,6 +3769,26 @@
       ],
       "Disable address?": [
         "هل تريد تعطيل العنوان؟"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "لا يمكن تحويل عناوين المستخدمين الخصوصيين. يرجى تعطيلها قبل المتابعة."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "ستصبح جميع العناوين على النطاق ${ domainName } عناوين خارجية. ولن تتمكن بعد ذلك من إرسال رسائل البريد الإلكتروني أو استقبالها، وسيتم تعطيل التشفير التام بين الطرفين لهذه العناوين. وسيظل بإمكان المستخدمين تسجيل الدخول باستخدام SSO"
+      ],
+      "Converting addresses": [
+        "تحويل العناوين"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "تحويل العناوين الموجودة على ${ domainName } إلى عناوين خارجية."
+      ],
+      "Use domain for SSO only?": [
+        "هل يُستخدم النطاق لتسجيل الدخول الموحد فقط؟"
+      ],
+      "Use for SSO only": [
+        "يُستخدم لتسجيل الدخول الموحد فقط"
       ]
     },
     "dollar_offer": {
@@ -4659,6 +4693,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "المبلغ أقل من الحد الأدنى (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "رفض أحد المسؤولين طلب إعادة تعيين كلمة المرور"
+      ],
       "Authentication canceled.": [
         "تم إلغاء المصادقة."
       ],
@@ -5146,6 +5183,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "الملفات التي تم رفعها مفاتيح غير صالحه وغير خاصة. يرجى التحقق والمحاولة مرة أخرى."
       ],
+      "Use an email on a domain configured for SSO": [
+        "استخدم عنوان بريد إلكتروني على نطاق تم إعداده لتسجيل الدخول الموحّد (SSO)"
+      ],
       "Username must begin with a letter or digit": [
         "يجب أن يبدأ اسم المستخدم بحرف أو رقم"
       ],
@@ -5188,6 +5228,9 @@
       "You must set a name": [
         "يجب عليك تعيين اسم"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "تحتاج إلى عنوان بريد إلكتروني من ${ BRAND_NAME } لاستيراد رسائل بريدك الإلكتروني وتقويماتك وجهات اتصالك."
+      ],
       "You reached the maximum number of connected addresses": [
         "لقد بلغت الحد الأقصى لعدد العناوين المرتبطة"
       ],
@@ -5199,6 +5242,9 @@
       ],
       "Your import will not be processed.": [
         "لن تتم معالجة استيرادك."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "تدير مؤسستك كلمة مرورك. تواصل مع المسؤول لإعادة تعيينها."
       ],
       "Zero keys reactivated": [
         "صفر من المفاتيح تم اعادة تفعليه"
@@ -6684,6 +6730,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "تُموّل ${ BRAND_NAME } بشكل مستقل وتعمل بدون إعلانات. فيما يلي أمثلة على كيفية تطبيق هذا الاستقلال عمليًا."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } هي خصوصية يمكنك الوثوق بها، مضمونة بتشفير قوي، وكود مفتوح المصدر، وقوانين خصوصية سويسرية. نعتقد أنه لا ينبغي لأحد أن يكون قادرًا على استغلال بياناتك، على الإطلاق. تعتمد تقنيتنا وأعمالنا على هذا التعريف الأقوى للخصوصية بشكل أساسي."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "لا يشارك ${ BRAND_NAME } معلوماتك أبدًا مع أطراف ثالثة. تأتي البيانات من تحليلات ${ BRAND_NAME } الخاصة و Constella Intelligence."
       ],
@@ -7246,6 +7295,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "المبلغ أقل من الحد الأدنى (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "رفض أحد المسؤولين طلبك لإعادة تعيين كلمة المرور. تواصل مع المسؤول إذا استمرت المشكلة."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "يُشبه البريد الإلكتروني المستعار عنوان البريد الإلكتروني، ويَعمُلُ على تقليل الرسائل المزعجة وإخفاء بريدك وهويتك الحقيقية."
@@ -8079,6 +8131,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "ما عليك سوى تأكيد اختيارك وسنتولى الباقي."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "أبقِ هذه الصفحة مفتوحة. وبمجرد أن يمنحك المسؤول الموافقة، ستتمكن من تعيين كلمة مرورك الجديدة."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "حافظ على معلوماتك أكثر أمانًا وخصوصية مع هذه الإرشادات والنصائح."
       ],
@@ -8117,6 +8172,9 @@
       ],
       "Live chat": [
         "دردشة مباشرة"
+      ],
+      "Load history is still being collected.": [
+        "لا يزال جاريًا جمع سجل الأحمال."
       ],
       "Loading": [
         "التحميل جارٍ"
@@ -8341,6 +8399,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "تعطي تنبيهاتنا الأولوية للسلامة. إذا لم تتعرف على أي من المعلومات المخترقة، يمكنك تجاهل هذا التقرير بأمان."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "سجل أكثر من 100 مليون شخص وشركة في ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8488,6 +8549,9 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "المشاركة العامة للمستندات غير مدعومة بعد."
+      ],
+      "Reading connections…": [
+        "جاري قراءة الاتصالات…"
       ],
       "Recently used servers:": [
         "الخوادم المستخدمة مؤخرًا:"
@@ -8850,6 +8914,9 @@
       "This data recovery method requires a password reset option (email or SMS)": [
         "تتطلب طريقة استرداد البيانات هذه خيار إعادة تعيين كلمة المرور (البريد الإلكتروني أو الرسائل النصية القصيرة)"
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "هذه الميزة غير مدعومة في خطتك. تواصل مع المسؤول لديك للحصول على صلاحية الوصول إليها."
+      ],
       "This file is too large to preview": [
         "هذا الملف كبير جدًا للمعاينة"
       ],
@@ -9074,6 +9141,9 @@
       ],
       "Unverified email address.": [
         "عنوان بريد إلكتروني لم يتم التحقق منه."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "حدّث عنوان البريد الإلكتروني الذي يستخدمه ${ userName } لتسجيل الدخول الموحّد (SSO)، على سبيل المثال بعد تغييره لدى موفّر الهوية الخاص بك. ستتم أيضًا إضافة عنوان البريد الإلكتروني الجديد إلى قائمة عناوين المستخدم."
       ],
       "Upgrade anytime to bring over the rest": [
         "يمكنك الترقية في أي وقت لنقل بقية العناصر."
@@ -9414,6 +9484,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "لا يمكن فتح أكثر من جلسة محادثة واحدة في نفس الوقت. يرجى إغلاق المحادثات السابقة قبل بدء محادثة جديدة."
       ],
+      "You can safely close this tab.": [
+        "يمكنك إغلاق علامة التبويب هذه بأمان."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "يمكنك تشغيل الإشعارات للحصول على التنبيهات عند وصول رسائل البريد الإلكتروني الجديدة في هذا المجلد."
       ],
@@ -9615,6 +9688,9 @@
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "تاريخ الفوترة التالي هو ${ renewalTime }. يمكنك الإلغاء في أي وقت. يرجى الاتصال بالدعم إذا كنت بحاجة إلى تغيير فوري في الخطة."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "تتولى مؤسستك إدارة حسابك. شارك رمز التأكيد هذا مع أحد مسؤولي مؤسستك ليتمكن من الموافقة على إعادة تعيين كلمة مرورك."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "تستخدم مؤسستك تسجيل الدخول الأحادي (SSO). اضغط على تسجيل الدخول للمتابعة مع موفر خدمة SSO الخاص بك."
@@ -9925,6 +10001,9 @@
       "Access tokens": [
         "رموز الوصول"
       ],
+      "Access:": [
+        "وصول:"
+      ],
       "Account holder": [
         "صاحب الحساب"
       ],
@@ -10149,6 +10228,9 @@
       ],
       "Current email": [
         "البريد الإلكتروني الحالي"
+      ],
+      "Current load": [
+        "الحمل الحالي"
       ],
       "Custom domain": [
         "نطاق مخصَّص"
@@ -11541,6 +11623,9 @@
       ],
       "Change password": [
         "تغيير كلمة المرور"
+      ],
+      "Change SSO email": [
+        "تغيير البريد الإلكتروني لتسجيل الدخول الموحد"
       ],
       "Convert to SSO": [
         "التحويل إلى SSO"
@@ -16295,6 +16380,9 @@
       "Grant access to users?": [
         "هل تمنح الوصول للمستخدمين؟"
       ],
+      "If you closed it, start again from the app.": [
+        "إذا أغلقت النافذة، فابدأ من جديد من داخل التطبيق."
+      ],
       "If you didn't make this request, cancel it now.": [
         "إذا لم تقم بهذا الإجراء، قم بإلغائه الآن."
       ],
@@ -16409,6 +16497,9 @@
       "User details:": [
         "تفاصيل المستخدم:"
       ],
+      "Verification didn't finish": [
+        "لم تكتمل عملية التحقق"
+      ],
       "Welcome": [
         "مرحباً"
       ],
@@ -16423,6 +16514,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "ستصبح كلمة مرورك القديمة هي **كلمة المرور الاحتياطية**؛ وستتمكن من استخدامها للمصادقة على تسجيل الدخول الموحد (SSO) في الأجهزة الجديدة مستقبلاً."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "تعذّر إرسال نتيجة تسجيل الدخول إلى مؤسستك إلى نافذة ${ BRAND_NAME } التي طلبتها. عُد إلى تلك النافذة وحاول مرة أخرى."
       ],
       "Your SSO configuration will be deleted.": [
         "سيُحذف تكوين SSO الخاص بك."
@@ -16767,6 +16861,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "بالنسبة لمتجر تطبيقات Apple (Apple App Store): سجّل الدخول إلى حسابك في المتجر، ثم اختر ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "بالنسبة لـ Google Play: سجّل الدخول إلى حسابك في متجر Play، ثم اضغط على ${ subscriptions }."
+      ],
       "Got it": [
         "أحصل عليها"
       ],
@@ -16779,6 +16879,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "إدارة اشتراكك على ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "إدارة اشتراكاتك على Google Play وApple App Store"
+      ],
       "Subscriptions": [
         "الاشتراكات"
       ],
@@ -16787,6 +16890,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "تم شراء خطتك باستخدام تطبيق iOS. لإجراء تغييرات على خطتك أو تحديث تفاصيل الدفع، ستحتاج إلى الانتقال إلى Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "لقد اشتريت خططك باستخدام تطبيقات Android وiOS. لذا، لإجراء تغييرات على خططك أو تحديث تفاصيل الدفع، ستحتاج إلى الانتقال إلى المتجر الذي استخدمته لشراء كل خطة."
       ]
     },
     "subscription downgrading info": {
@@ -17413,11 +17519,17 @@
       "Domain deleted": [
         "تم حذف النطاق"
       ],
+      "Domain is now used for SSO only": [
+        "يُستخدم النطاق الآن لتسجيل الدخول الموحد فقط"
+      ],
       "Invitation resent": [
         "أُعيد إرسال الدعوة"
       ],
       "Sessions revoked": [
         "تم إلغاء الجلسات"
+      ],
+      "SSO email updated": [
+        "تم تحديث البريد الإلكتروني لتسجيل الدخول الموحّد (SSO)"
       ],
       "User deleted": [
         "تم حذف المستخدم"
@@ -17881,6 +17993,9 @@
       "Are you trying to sign in?": [
         "هل تحاول تسجيل الدخول؟"
       ],
+      "Ask your administrator to approve": [
+        "اطلب من المسؤول الموافقة"
+      ],
       "Ask your emergency contacts for help": [
         "اطلب المساعدة من جهات اتصال الطوارئ الخاصة بك"
       ],
@@ -17940,6 +18055,9 @@
       ],
       "Change second password": [
         "تغيير كلمة المرور الثانية"
+      ],
+      "Change SSO email": [
+        "تغيير البريد الإلكتروني لتسجيل الدخول الموحد"
       ],
       "Choose user affiliations": [
         "اختر انتماءات المستخدمين"
@@ -18423,6 +18541,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "هل تعرف نشاطاً تجارياً قد يستفيد من ${ BRAND_NAME }؟ اكسب أرصدة."
+      ],
       "Language and time": [
         "اللغة والوقت"
       ],
@@ -18629,6 +18750,9 @@
       ],
       "Report a problem": [
         "الإبلاغ عن مشكلة"
+      ],
+      "Request denied": [
+        "تم رفض الطلب"
       ],
       "Request new code": [
         "اطلب رمزا جديدًا"

@@ -445,6 +445,9 @@
       "Change configuration": [
         "Modificare configurație"
       ],
+      "Change email": [
+        "Modificare e-mail"
+      ],
       "Change keys": [
         "Modificare cheie"
       ],
@@ -1477,6 +1480,9 @@
       "Start live chat": [
         "Începere conversație live"
       ],
+      "Start over": [
+        "Reluare de la început"
+      ],
       "Start subscription": [
         "Start abonament"
       ],
@@ -1623,6 +1629,9 @@
       ],
       "Use authentication code": [
         "Folosire cod de autentificare"
+      ],
+      "Use for SSO only": [
+        "Folosire doar SSO"
       ],
       "Use group sending permissions": [
         "Folosire permisiuni de trimitere pentru grup"
@@ -4230,6 +4239,26 @@
         "Dezactivați adresa?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresele utilizatorilor privați nu pot fi convertite. Dezactivați-le înainte de a continua."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toate adresele de pe ${ domainName } vor deveni adrese externe. Acestea nu vor mai trimite și nici nu vor mai primi e-mailuri, iar criptarea bilaterală va fi dezactivată pentru ele. Utilizatorii se pot autentifica în continuare folosind SSO."
+      ],
+      "Converting addresses": [
+        "Se convertesc adresele"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Se convertesc adresele de pe ${ domainName } în adrese externe."
+      ],
+      "Use domain for SSO only?": [
+        "Utilizați domeniul exclusiv pentru SSO?"
+      ],
+      "Use for SSO only": [
+        "Folosire doar pentru SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } pentru prima lună. Se reînnoiește cu ${ regularPrice }/lună, puteți anula oricând."
@@ -5140,6 +5169,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Suma este sub minimul acceptat (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Un administrator a respins resetarea parolei."
+      ],
       "Authentication canceled.": [
         "Autentificare anulată."
       ],
@@ -5685,6 +5717,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Fișierele încărcate nu sunt chei private valide. Verificați și reîncercați."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Utilizați o adresă de e-mail de pe un domeniu configurat pentru SSO."
+      ],
       "Username must begin with a letter or digit": [
         "Numele de utilizator trebuie să înceapă cu o literă sau cifră."
       ],
@@ -5739,6 +5774,9 @@
       "You must set a name": [
         "Trebuie specificat un nume"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aveți nevoie de o adresă ${ BRAND_NAME } pentru a vă importa e-mailurile, calendarele și contactele."
+      ],
       "You reached the maximum number of connected addresses": [
         "Ați atins numărul maxim de adrese conectate."
       ],
@@ -5750,6 +5788,9 @@
       ],
       "Your import will not be processed.": [
         "Importarea nu va fi procesată."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Organizația vă gestionează parola. Contactați administratorul pentru a o reseta."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Parola nu a putut fi resetată. Reîncercați."
@@ -6506,6 +6547,13 @@
         "Chei de securitate"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } cheie de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați.",
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } chei de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați.",
+        "Dacă există mai mult de ${ maxReliableSecurityKeyLength } de chei de securitate, autentificarea poate eșua pe versiunile mai vechi de macOS și iOS, de exemplu în Safari și Firefox. În acest caz, eliminați cheile pe care nu le mai utilizați."
+      ]
+    },
     "file size format": {
       "byte": [
         "bait",
@@ -7222,6 +7270,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } este finanțat independent și operează fără publicitate. Mai jos sunt exemple despre cum a fost folosită această independență în practică."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } este confidențialitatea în care puteți avea încredere, asigurată prin criptare puternică, cod cu sursă publică și legi elvețiene privind confidențialitatea. Credem că nimeni nu ar trebui să vă poată exploata datele, punct. Tehnologia și afacerile noastre se bazează pe această definiție fundamental mai puternică a vieții private."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } nu vă partajează niciodată informațiile cu terțe părți. Datele provin din propriile analize ale ${ BRAND_NAME } și din Constella Intelligence."
       ],
@@ -7246,6 +7297,21 @@
         "Calendare îmbinate: ${ calendarsToBeMergedCount }",
         "Calendare îmbinate: ${ calendarsToBeMergedCount }",
         "Calendare îmbinate: ${ calendarsToBeMergedCount }"
+      ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grupuri",
+        "${ count } de grupuri"
+      ],
+      "${ count } user": [
+        "${ count } utilizator",
+        "${ count } utilizatori",
+        "${ count } de utilizatori"
+      ],
+      "${ count } user connected": [
+        "${ count } utilizator conectat",
+        "${ count } utilizatori conectați",
+        "${ count } de utilizatori conectați"
       ],
       "${ countriesCount } country enabled": [
         "Țări activate: ${ countriesCount }",
@@ -7750,6 +7816,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Suma este sub minimul acceptat (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Un administrator a respins resetarea parolei. Contactați administratorul dacă problema persistă."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Un alias de e-mail funcționează ca o adresă de e-mail, dar reduce mesajele nedorite și vă păstrează adresa de e-mail și identitatea reală ascunse."
@@ -8667,6 +8736,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Doar confirmați selecția aleasă, restul se va face automat."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Mențineți această pagină deschisă. După ce administratorul vă aprobă, vă veți putea seta noua parolă."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Păstrați informațiile mai sigure și private cu aceste ghiduri și sfaturi."
       ],
@@ -8959,6 +9031,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Alertele noastre au ca prioritate siguranța. Dacă nu recunoașteți niciuna dintre informațiile divulgate, puteți ignora acest raport."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Peste 100 de milioane de oameni și întreprinderi s-au înscris în ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -9106,6 +9181,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Trimiteți ${ mobileConfigArtifact } către fiecare Mac gestionat folosind MDM-ul."
+      ],
+      "Reading connections…": [
+        "Se citesc conexiunile…"
       ],
       "Recently used servers:": [
         "Servere utilizate recent:"
@@ -9729,6 +9807,9 @@
       "Unverified email address.": [
         "Adresă de e-mail neverificată."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualizați e-mailul pe care ${ userName } îl folosește pentru a se conecta cu SSO, de exemplu după ce s-a modificat în furnizorul dvs. de identitate. Noul e-mail este adăugat și la adresele sale."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Modificați oricând abonamentul pentru a obține și restul"
       ],
@@ -10101,6 +10182,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Puteți avea o singură fereastră de conversații deschisă. Închideți conversațiile anterioare înainte de a deschide alta."
       ],
+      "You can safely close this tab.": [
+        "Puteți închide această filă în siguranță."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puteți activa notificările pentru a primi alerte atunci când apar mesaje noi în acest folder."
       ],
@@ -10311,6 +10395,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Organizația a dezactivat crearea de tokenuri de acces personal. Activați această opțiune înainte de a adăuga conturi de serviciu."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Organizația vă gestionează contul. Comunicați acest cod de confirmare unui administrator din cadrul organizației, pentru ca acesta să poată aproba resetarea parolei."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Organizația dvs. utilizează conectarea unică (SSO). Apăsați pe Conectare pentru a continua cu furnizorul propriu de conectare unică (SSO)."
@@ -10611,6 +10698,9 @@
       ],
       "Access tokens": [
         "Coduri de acces"
+      ],
+      "Access:": [
+        "Accesare:"
       ],
       "Account credit": [
         "Credit cont"
@@ -12351,6 +12441,9 @@
       ],
       "Change password": [
         "Modificare parolă"
+      ],
+      "Change SSO email": [
+        "Modificare e-mail SSO"
       ],
       "Convert to SSO": [
         "Convertire la autentificare unică (SSO)"
@@ -17297,6 +17390,9 @@
       "Grant access to users?": [
         "Permiteți accesul utilizatorilor?"
       ],
+      "If you closed it, start again from the app.": [
+        "Dacă ați închis, luați-o de la capăt din aplicație."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Dacă nu ați efectuat această solicitare, anulați-o acum."
       ],
@@ -17417,6 +17513,9 @@
       "User details:": [
         "Detalii utilizator:"
       ],
+      "Verification didn't finish": [
+        "Verificarea nu s-a finalizat"
+      ],
       "Welcome": [
         "Bun venit"
       ],
@@ -17431,6 +17530,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Vechea parolă va deveni **parola de rezervă**. O veți putea folosi pentru a autoriza autentificarea unică (SSO) pe dispozitive noi."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Autentificarea organizației nu a putut fi trimisă înapoi la fereastra ${ BRAND_NAME } care a solicitat-o. Reveniți la acea fereastră și reîncercați."
       ],
       "Your SSO configuration will be deleted.": [
         "Configurarea pentru autentificarea unică (SSO) va fi ștearsă."
@@ -18416,11 +18518,17 @@
       "Domain deleted": [
         "Domeniu șters"
       ],
+      "Domain is now used for SSO only": [
+        "Domeniul este utilizat acum exclusiv pentru SSO."
+      ],
       "Invitation resent": [
         "Invitația a fost retrimisă."
       ],
       "Sessions revoked": [
         "Sesiuni anulate"
+      ],
+      "SSO email updated": [
+        "E-mail SSO actualizat."
       ],
       "User deleted": [
         "Utilizator șters"
@@ -18893,6 +19001,9 @@
       "Are you trying to sign in?": [
         "Încercați să vă autentificați?"
       ],
+      "Ask your administrator to approve": [
+        "Solicitați administratorului să vă aprobe"
+      ],
       "Ask your emergency contacts for help": [
         "Cereți ajutor de la contactele de urgență"
       ],
@@ -18907,9 +19018,6 @@
       ],
       "Block trackers and malware": [
         "Blocați instrumentele de urmărire și programele malware"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Duceți ${ BRAND_NAME } la serviciu. Câștigați credite."
       ],
       "Can you access your session in the browser?": [
         "Vă puteți accesa sesiunea din navigatorul web?"
@@ -18958,6 +19066,9 @@
       ],
       "Change second password": [
         "Modificare parolă secundară"
+      ],
+      "Change SSO email": [
+        "Modificare e-mail SSO"
       ],
       "Choose a deployment method": [
         "Alegeți o metodă de implementare"
@@ -19474,6 +19585,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Cunoașteți o afacere care ar avea de câștigat de pe urma ${ BRAND_NAME }? Câștigați credite."
+      ],
       "Language and time": [
         "Limba și ora"
       ],
@@ -19698,6 +19812,9 @@
       ],
       "Report a problem": [
         "Raportare problemă"
+      ],
+      "Request denied": [
+        "Solicitare refuzată"
       ],
       "Request new code": [
         "Solicitare cod nou"

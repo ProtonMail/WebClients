@@ -161,6 +161,9 @@
       "Change configuration": [
         "Změnit nastavení"
       ],
+      "Change email": [
+        "Změnit e-mail"
+      ],
       "Change keys": [
         "Změnit klíče"
       ],
@@ -6472,6 +6475,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "Služba ${ BRAND_NAME } je financována nezávisle a funguje bez reklam. Níže uvádíme příklady toho, jak se tato nezávislost uplatňuje v praxi."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } je soukromí, kterému můžete důvěřovat, zajištěné silným šifrováním, otevřeným zdrojovým kódem a švýcarskými zákony o ochraně osobních údajů. Věříme, že nikdo by neměl mít možnost zneužít vaše data, tečka. Naše technologie a podnikání jsou založeny na takto vysoké definici soukromí."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } nikdy nesdílí vaše informace s třetími stranami. Data pocházejí z vlastních analýz ${ BRAND_NAME } a Constella Intelligence."
       ],
@@ -7978,6 +7984,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Prioritou našich upozornění je bezpečnost. Pokud nepoznáváte žádné z uniklých informací, můžete tuto zprávu bez obav ignorovat."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Do služby ${ BRAND_NAME } se zaregistrovalo více než 100 milionů lidí a firem."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -9421,6 +9430,12 @@
       ],
       "${ BRAND_NAME } username": [
         "Uživatelské jméno ${ BRAND_NAME }"
+      ],
+      "${ count } manager": [
+        "${ count } manažér",
+        "${ count } manažéři",
+        "${ count } manažérů",
+        "${ count } manažérů"
       ],
       "${ group.UserCount } user": [
         "${ group.UserCount } uživatel",
@@ -11065,6 +11080,14 @@
       ],
       "Sign in": [
         "Přihlásit se"
+      ]
+    },
+    "member_password_reset": {
+      "${ n } user is waiting for your approval.": [
+        "${ n } uživatel čeká na vaše potvrzení",
+        "${ n } uživaté čekají na vaše potvrzení",
+        "${ n } uživatelů čekají na vaše potvrzení",
+        "${ n } uživatů čekají na vaše potvrzení"
       ]
     },
     "Message": {
@@ -12769,6 +12792,14 @@
       ],
       "Your plan includes a maximum of ${ humanReadableAvailableSpace } more storage.": [
         "Váš tarif zahrnuje maximálně ${ humanReadableAvailableSpace } dalšího úložného prostoru."
+      ]
+    },
+    "organization key reset": {
+      "User (${ n })": [
+        "Uživatel (${ n })",
+        "Uživatelé (${ n })",
+        "Uživatelů (${ n })",
+        "Uživatelů (${ n })"
       ]
     },
     "Organization logo upload": {
@@ -14767,6 +14798,11 @@
       ],
       "to be deleted": [
         "bude smazán"
+      ]
+    },
+    "Service account status": {
+      "Active": [
+        "Aktivní"
       ]
     },
     "Service provider": {

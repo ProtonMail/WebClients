@@ -445,6 +445,9 @@
       "Change configuration": [
         "Ändra konfiguration"
       ],
+      "Change email": [
+        "Ändra e-post"
+      ],
       "Change keys": [
         "Ändra nycklar"
       ],
@@ -1477,6 +1480,9 @@
       "Start live chat": [
         "Starta livechatt"
       ],
+      "Start over": [
+        "Börja om"
+      ],
       "Start subscription": [
         "Starta prenumeration"
       ],
@@ -1623,6 +1629,9 @@
       ],
       "Use authentication code": [
         "Använd autentiseringskod"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
       ],
       "Use group sending permissions": [
         "Använd behörigheter för gruppsändning"
@@ -4024,7 +4033,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "Tillräckligt med plats för åratal av e-post, bilagor och mer."
+        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -4200,6 +4209,26 @@
       ],
       "Disable address?": [
         "Inaktivera adress?"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresser för privata användare kan inte konverteras. Inaktivera dem innan du fortsätter."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alla adresser på ${ domainName } kommer att bli externa adresser. De kommer inte längre att kunna skicka eller ta emot e-post, och end-to-end-kryptering kommer att inaktiveras för dem. Användare kan fortfarande logga in med SSO."
+      ],
+      "Converting addresses": [
+        "Konverterar adresser"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Konverterar adresserna på ${ domainName } till externa adresser."
+      ],
+      "Use domain for SSO only?": [
+        "Använd domän för bara SSO?"
+      ],
+      "Use for SSO only": [
+        "Använd bara för SSO"
       ]
     },
     "dollar_offer": {
@@ -5104,6 +5133,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Belopp under minimum (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "En administratör nekade lösenordsåterställningen."
+      ],
       "Authentication canceled.": [
         "Autentiseringen avbröts."
       ],
@@ -5245,7 +5277,7 @@
         "Ogiltig kod"
       ],
       "Invalid coupon": [
-        "Ogiltig rabattkod"
+        "Ogiltig kupong"
       ],
       "Invalid domain": [
         "Ogiltig domän"
@@ -5642,6 +5674,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Uppladdade filer är inte giltiga privata nycklar. Verifiera och försök igen."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Använd en e-post på en domän konfigurerad för SSO"
+      ],
       "Username must begin with a letter or digit": [
         "Användarnamn måste börja med en bokstav eller siffra"
       ],
@@ -5696,6 +5731,9 @@
       "You must set a name": [
         "Du måste ange ett namn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
+      ],
       "You reached the maximum number of connected addresses": [
         "Du nådde maxantalet av anslutna adresser"
       ],
@@ -5707,6 +5745,9 @@
       ],
       "Your import will not be processed.": [
         "Din import kommer inte att bearbetas."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Din organisation hanterar ditt lösenord. Kontakta din administratör för att återställa det."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Ditt lösenord kunde inte återställas. Försök igen."
@@ -6457,6 +6498,12 @@
         "Säkerhetsnycklar"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Med fler än ${ maxReliableSecurityKeyLength } säkerhetsnyckel kan inloggningen misslyckas på äldre versioner av macOS och iOS, till exempel i Safari och Firefox. Om det händer, ta bort de nycklar du inte längre använder.",
+        "Med fler än ${ maxReliableSecurityKeyLength } säkerhetsnycklar kan inloggningen misslyckas på äldre versioner av macOS och iOS, till exempel i Safari och Firefox. Om det händer, ta bort de nycklar du inte längre använder."
+      ]
+    },
     "file size format": {
       "byte": [
         "byte",
@@ -7157,6 +7204,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } är oberoende finansierat och drivs utan reklam. Nedan visas exempel på hur detta oberoende har använts i praktiken."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } är integritet du kan lita på, säkerställt av stark kryptering, öppen källkod och schweiziska integritetslagar. Vi anser att ingen ska kunna utnyttja din data, punkt. Vår teknologi och verksamhet är baserad på denna fundamentalt starkare definition av integritet."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } delar aldrig din information med tredje part. Data kommer från ${ BRAND_NAME }s egna analyser och Constella Intelligence."
       ],
@@ -7179,6 +7229,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } sammanslagen kalender",
         "${ calendarsToBeMergedCount } sammanslagna kalendrar"
+      ],
+      "${ count } group": [
+        "${ count } grupp",
+        "${ count } grupper"
+      ],
+      "${ count } user": [
+        "${ count } användare",
+        "${ count } användare"
+      ],
+      "${ count } user connected": [
+        "${ count } användare ansluten",
+        "${ count } användare anslutna"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } land aktiverat",
@@ -7648,6 +7710,9 @@
       "Amount below minimum (${ amount }).": [
         "Belopp under minimum (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "En administratör nekade din lösenordsåterställning. Kontakta din administratör om problemet fortsätter."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Ett e-postalias fungerar som en e-postadress, men minskar skräppost och håller din faktiska e-postadress och identitet dold."
       ],
@@ -7722,6 +7787,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo från din tidigare prenumeration"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "Basic-, Plus- eller Visionary-prenumeration krävs"
@@ -8405,7 +8473,7 @@
         "Om möjligt, när du loggar in, använd en enhet eller en webbläsare där du har loggat in tidigare."
       ],
       "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
-        "\nOm uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
+        "Om uppmaningen inte visas, gå till dina kontoinställningar i någon av apparna eller webbläsarna som anges ovan."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Om du har problem med att skapa ditt konto, begär en inbjudan så svarar vi inom en arbetsdag."
@@ -8552,6 +8620,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Bekräfta bara ditt val och vi gör resten."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Håll den här sidan öppen. När din administratör godkänner kan du ställa in ditt nya lösenord."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Håll din information mer säker och privat med dessa guider och tips."
@@ -8843,6 +8914,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Våra varningar prioriterar säkerhet. Om du inte känner igen någon av intrångsinformationen kan du lugnt ignorera denna rapport."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Över 100 miljoner människor och företag har registrerat sig för ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8988,6 +9062,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Distribuera ${ mobileConfigArtifact } till alla hanterade Mac-datorer med hjälp av ditt MDM-system."
+      ],
+      "Reading connections…": [
+        "Läser anslutningar …"
       ],
       "Recently used servers:": [
         "Nyligen använda servrar:"
@@ -9610,6 +9687,9 @@
       "Unverified email address.": [
         "Overifierad e-postadress."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Uppdatera e-postadressen som ${ userName } använder för att logga in med SSO, till exempel efter att den har ändrats hos din identitetsleverantör. Den nya e-postadressen läggs också till i deras adresser."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Uppgradera när som helst för att flytta över resten"
       ],
@@ -9976,6 +10056,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Du kan bara ha en chattinstans öppen åt gången. Stäng tidigare konversationer innan du startar en ny."
       ],
+      "You can safely close this tab.": [
+        "Du kan stänga denna flik säkert."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan slå på aviseringar för att bli uppmärksammad när nya e-postmeddelanden kommer till denna mapp."
       ],
@@ -10181,6 +10264,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Din organisation har inaktiverat skapandet av personliga åtkomstpolletter. Aktivara det innan du lägger till tjänstekonton."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Din organisation hanterar ditt konto. Dela denna bekräftelsekod med en administratör för din organisation så de kan godkänna din lösenordsåterställning."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Din organisation använder enkel inloggning (SSO). Tryck på “Logga in“ för att fortsätta med din SSO-leverantör."
@@ -10473,6 +10559,9 @@
       ],
       "Access tokens": [
         "Åtkomsttoken"
+      ],
+      "Access:": [
+        "Åtkomst:"
       ],
       "Account credit": [
         "Kontokredit"
@@ -12197,6 +12286,9 @@
       "Change password": [
         "Ändra lösenord"
       ],
+      "Change SSO email": [
+        "Ändra SSO e-post"
+      ],
       "Convert to SSO": [
         "Konvertera till SSO"
       ],
@@ -13234,7 +13326,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -13243,7 +13335,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -14575,7 +14667,7 @@
         "Inklusive ${ rate } % moms"
       ],
       "Including ${ rate }% taxes: ${ taxAmountElement }": [
-        "Inklusive ${ rate } % moms: ${ taxAmountElement }"
+        "Inklusive ${ rate }% skatt: ${ taxAmountElement }"
       ],
       "MM/YY": [
         "MM/ÅÅ"
@@ -14614,7 +14706,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Moms ${ rate } %"
+        "Skatter ${ rate }%"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -17050,6 +17142,9 @@
       "Grant access to users?": [
         "Bevilja åtkomst till användare?"
       ],
+      "If you closed it, start again from the app.": [
+        "Om du stängde det, börja igen från appen."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Om du inte gjorde denna begäran, avbryt den nu."
       ],
@@ -17170,6 +17265,9 @@
       "User details:": [
         "Användardetaljer:"
       ],
+      "Verification didn't finish": [
+        "Verifiering avslutades inte"
+      ],
       "Welcome": [
         "Välkommen"
       ],
@@ -17184,6 +17282,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Ditt gamla lösenord blir ditt **reservlösenord**. Du kommer att kunna använda det för att godkänna enkel inloggning (SSO) på nya enheter i framtiden."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Din organisations inloggning kunde inte skickas tillbaka till ${ BRAND_NAME }-fönstret som begärde den. Gå tillbaka till det fönstret och försök igen."
       ],
       "Your SSO configuration will be deleted.": [
         "Din SSO-konfiguration kommer att tas bort."
@@ -18145,11 +18246,17 @@
       "Domain deleted": [
         "Domän borttagen"
       ],
+      "Domain is now used for SSO only": [
+        "Domän används nu bara för SSO"
+      ],
       "Invitation resent": [
         "Inbjudan skickad igen"
       ],
       "Sessions revoked": [
         "Sessioner återkallade"
+      ],
+      "SSO email updated": [
+        "SSO e-post uppdaterad"
       ],
       "User deleted": [
         "Användare borttagen"
@@ -18615,6 +18722,9 @@
       "Are you trying to sign in?": [
         "Försöker du logga in?"
       ],
+      "Ask your administrator to approve": [
+        "Be din administratör att godkänna"
+      ],
       "Ask your emergency contacts for help": [
         "Be dina nödkontakter om hjälp"
       ],
@@ -18629,9 +18739,6 @@
       ],
       "Block trackers and malware": [
         "Blockera spårare och skadlig kod"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Ta med ${ BRAND_NAME } till Work. Tjäna krediter."
       ],
       "Can you access your session in the browser?": [
         "Kan du komma åt din session i webbläsaren?"
@@ -18680,6 +18787,9 @@
       ],
       "Change second password": [
         "Ändra andra lösenord"
+      ],
+      "Change SSO email": [
+        "Ändra SSO e-post"
       ],
       "Choose a deployment method": [
         "Välj en distributionsmetod"
@@ -18936,7 +19046,7 @@
         "Ignorera ändringar?"
       ],
       "Disconnected from Gmail": [
-        "Koppla från Gmail"
+        "Frånkopplad från Gmail"
       ],
       "Domain names": [
         "Domännamn"
@@ -19192,6 +19302,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Känner du ett företag som skulle ha nytta av ${ BRAND_NAME }? Tjäna krediter."
+      ],
       "Language and time": [
         "Språk och tid"
       ],
@@ -19416,6 +19529,9 @@
       ],
       "Report a problem": [
         "Rapportera ett problem"
+      ],
+      "Request denied": [
+        "Begäran nekad"
       ],
       "Request new code": [
         "Begär ny kod"

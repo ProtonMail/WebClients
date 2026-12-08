@@ -175,6 +175,9 @@
       "Change configuration": [
         "Изменить конфигурацию"
       ],
+      "Change email": [
+        "Изменить e-mail"
+      ],
       "Change keys": [
         "Изменить ключи"
       ],
@@ -2184,6 +2187,12 @@
         "${ users } пользователя",
         "${ users } пользователей",
         "${ users } пользователей"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ],
       "Subtotal": [
         "Промежуточный итог"
@@ -6500,6 +6509,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } финансируется независимо и работает без рекламы. Ниже приведены примеры того, как эта независимость применяется на практике."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } - это приватность, которой можно доверять, обеспеченная надежным шифрованием, открытым исходным кодом и швейцарскими законами о защите частной жизни. Мы считаем, что никто не должен иметь возможности использовать ваши данные, и точка. Наши технологии и бизнес основаны на этом принципиально более строгом определении приватности."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } никогда не передает вашу информацию третьим лицам. Данные получены в результате собственного анализа ${ BRAND_NAME } и разведки Constella Intelligence."
       ],
@@ -7931,6 +7943,9 @@
       "No payment is required at this time.": [
         "В данный момент оплата не требуется."
       ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
       "No results found": [
         "Результаты не найдены"
       ],
@@ -8011,6 +8026,9 @@
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Наши предупреждения приоритизируют безопасность. Если вы не узнаёте ничего из скомпрометированных данных, вы можете смело игнорировать этот отчёт."
+      ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "В сервисах ${ BRAND_NAME } зарегистрировалось более 100 миллионов человек."
       ],
       "P2P": [
         "P2P"
@@ -8779,6 +8797,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Номер версии скопирован в буфер обмена"
+      ],
+      "View request": [
+        "Посмотреть запрос"
       ],
       "View VPN session details for your organization.": [
         "Просмотр информации о сеансах VPN для вашей организации."
@@ -12510,6 +12531,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Последний шанс получить скидку 80 % на первый месяц подписки ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
+      ],
       "Last day to save": [
         "Последний день, чтобы сэкономить"
       ],
@@ -12610,6 +12634,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " посетите наш ${ helpCenterLink } или ${ contactSupportLink }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ],
       "Cancel anytime before ${ cancelDate }.": [
         "Отмените в любое время до ${ cancelDate }."
