@@ -14,7 +14,13 @@ export type OptionOptionItem = {
 };
 export type OptionItem = OptionOptionItem | OptionLabelItem;
 
-export const getMailOptions = ({ isAuthenticatorAvailable }: { isAuthenticatorAvailable: boolean }): OptionItem[] => {
+export const getMailOptions = ({
+    isAuthenticatorAvailable,
+    isConsole = false,
+}: {
+    isAuthenticatorAvailable: boolean;
+    isConsole?: boolean;
+}): OptionItem[] => {
     const optionType = 'option' as const;
     const labelType = 'label' as const;
 
@@ -38,6 +44,12 @@ export const getMailOptions = ({ isAuthenticatorAvailable }: { isAuthenticatorAv
             app: APPS.PROTONCALENDAR,
         },
         { type: optionType, value: 'Contacts problem', title: c('Bug category').t`Contacts problem` },
+        isConsole && {
+            type: optionType,
+            value: 'Admin Console problem',
+            title: c('Bug category').t`Admin Console problem`,
+            app: APPS.PROTONCONSOLE,
+        },
         {
             type: optionType,
             value: 'Drive problem',
