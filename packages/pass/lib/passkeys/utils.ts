@@ -4,9 +4,16 @@ import { getClientID } from '@proton/shared/lib/apps/helper';
 import { getBrowser, getDevice } from '@proton/shared/lib/helpers/browser';
 
 import type { PassConfig } from '../../hooks/usePassConfig';
-import type { Passkey } from '../../types/protobuf/item-v1';
+import type { Passkey, PasskeyCreationData } from '../../types/protobuf/item-v1';
 import { getEpoch } from '../../utils/time/epoch';
 import type { PasskeyCreateBridgePayload, SanitizedPasskey } from './types';
+
+export const intoPasskeyCreationData = (config: PassConfig): PasskeyCreationData => ({
+    osName: getBrowser().name ?? '',
+    osVersion: getBrowser().version ?? '',
+    deviceName: getDevice().vendor ?? '',
+    appVersion: `${getClientID(config.APP_NAME)}@${config.APP_VERSION}`,
+});
 
 export const parsePasskey = (passkey: SanitizedPasskey): Passkey => ({
     ...passkey,
@@ -34,10 +41,5 @@ export const sanitizePasskey = (response: WasmGeneratePasskeyResponse, config: P
     note: '',
     credentialId: new Uint8Array(response.credential_id).toBase64(),
     userHandle: new Uint8Array(response.user_handle ?? []).toBase64(),
-    creationData: {
-        osName: getBrowser().name ?? '',
-        osVersion: getBrowser().version ?? '',
-        deviceName: getDevice().vendor ?? '',
-        appVersion: `${getClientID(config.APP_NAME)}@${config.APP_VERSION}`,
-    },
+    creationData: intoPasskeyCreationData(config),
 });

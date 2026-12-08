@@ -18,6 +18,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
+import Core
 import FactoryKit
 import Foundation
 import SwiftUI
@@ -25,6 +26,10 @@ import SwiftUI
 struct LoginCollection: Equatable {
     let matched: [LoginUiModel]
     let notMatched: [LoginUiModel]
+
+    var all: [LoginUiModel] {
+        matched + notMatched
+    }
 
     func getLogin(id: String) -> LoginUiModel? {
         matched.first(where: { $0.id == id }) ?? notMatched.first(where: { $0.id == id })
@@ -38,19 +43,11 @@ struct LoginCollection: Equatable {
 
 enum LoginListViewState: Equatable {
     case loading
-    case loaded
+    case loaded(isEmpty: Bool)
     case error(String)
 
     var isError: Bool {
         if case .error = self {
-            true
-        } else {
-            false
-        }
-    }
-
-    var isLoaded: Bool {
-        if case .loaded = self {
             true
         } else {
             false
@@ -73,13 +70,40 @@ final class LoginListViewModel {
 
     @ObservationIgnored
     @LazyInjected(\ContextContainer.passkeyCredentialRequestParams)
-    private var passkeyCredentialRequestParams
+    private(set) var passkeyCredentialRequestParams
+
+    @ObservationIgnored
+    @LazyInjected(\ContextContainer.passkeyRegistrationRequest)
+    private(set) var passkeyRegistrationRequest
+
+    @ObservationIgnored
+    @LazyInjected(\ContextContainer.hostAppBridge)
+    private var hostAppBridge
+
+    @ObservationIgnored
+    @LazyInjected(\UseCaseContainer.matchUrls)
+    private var matchUrls
+
+    @ObservationIgnored
+    @LazyInjected(\UseCaseContainer.mapServiceIdentifierToURL)
+    private var mapServiceIdentifierToURL
 
     @ObservationIgnored
     @AppStorage(.sortOption)
     private var sortOption = SortOption.default
 
-    var url: String? {
+    var isPasskeyAuthenticationMode: Bool {
+        passkeyCredentialRequestParams != nil
+    }
+
+    var isPasskeyRegistrationMode: Bool {
+        passkeyRegistrationRequest != nil
+    }
+
+    var domain: String? {
+        if let passkeyCredentialRequestParams {
+            return passkeyCredentialRequestParams.relyingPartyIdentifier
+        }
         let identifier = serviceIdentifiers.first?.identifier
         if let identifier,
            let url = URL(string: identifier),
@@ -95,13 +119,15 @@ final class LoginListViewModel {
 
 extension LoginListViewModel {
     func loadLogins() async {
-        guard allLogins.isEmpty || state.isError else { return }
+        if case .loaded = state {
+            return
+        }
         do {
             if state.isError {
                 state = .loading
             }
             allLogins = try await getAllLogins()
-            state = .loaded
+            state = .loaded(isEmpty: allLogins.isEmpty)
         } catch {
             state = .error(error.localizedDescription)
         }
@@ -118,6 +144,7 @@ extension LoginListViewModel {
                 notMatched.append(login)
             }
         }
+        matched.sort { $0.matchScore > $1.matchScore }
         collection = .init(matched: matched, notMatched: notMatched)
     }
 
@@ -131,10 +158,24 @@ extension LoginListViewModel {
 }
 
 private extension LoginListViewModel {
-    @concurrent
     func getAllLogins() async throws -> [LoginUiModel] {
-        try await Task.sleep(for: .seconds(0.5))
-        return .mock
+        let bridgedLogins = try await hostAppBridge.requestLoginItems()
+
+        if isPasskeyRegistrationMode {
+            return bridgedLogins.map { LoginUiModel(bridged: $0, matchScore: 0) }
+        }
+
+        let matchedUrls = serviceIdentifiers.compactMap { mapServiceIdentifierToURL(identifier: $0) }
+        var scores = [String: Int]()
+        for url in matchedUrls {
+            scores.merge(matchUrls(url, with: bridgedLogins), uniquingKeysWith: +)
+        }
+        let rpId = passkeyCredentialRequestParams?.relyingPartyIdentifier
+        return bridgedLogins.map { bridged in
+            // A passkey for the requested relying party ranks above any URL match
+            let hasPasskey = rpId != nil && bridged.passkeys.contains(where: { $0.rpId == rpId })
+            return LoginUiModel(bridged: bridged, matchScore: hasPasskey ? .max : scores[bridged.id] ?? 0)
+        }
     }
 
     func saveSortOption(_ comparator: any SortComparator<LoginUiModel>) {

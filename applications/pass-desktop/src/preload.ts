@@ -94,6 +94,50 @@ const contextBridgeApi: ContextBridgeApi = {
         setKeys: (items) => invoke('sshAgent:setSshKeyItems', items),
         start: () => invoke('sshAgent:start'),
     },
+
+    /* native macOS */
+    macos:
+        BUILD_TARGET === 'darwin'
+            ? {
+                  canEnableAutofillInApp: () => invoke('native-macos:canEnableAutofillInApp'),
+                  enableAutofill: () => invoke('native-macos:enableAutofill'),
+                  indexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
+                  isAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
+                  isAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
+                  notifyHostState: (isUnlocked, passkeysDisabled) =>
+                      invoke('native-macos:notifyHostState', isUnlocked, passkeysDisabled),
+                  openSystemSettings: () => invoke('native-macos:openSystemSettings'),
+
+                  onItemsRequested: (resolve) =>
+                      handler('native-macos:requestItems', ({ requestId }) => {
+                          const items = JSON.stringify(resolve());
+                          return invoke('native-macos:deliverItems', requestId, items);
+                      }),
+
+                  onCredentialsRequested: (resolve) =>
+                      handler('native-macos:requestCredentials', ({ requestId, shareId, itemId }) => {
+                          const creds = resolve(shareId, itemId);
+                          return invoke('native-macos:deliverCredentials', requestId, creds && JSON.stringify(creds));
+                      }),
+
+                  onItemIconRequested: (resolve) =>
+                      handler('native-macos:requestItemIcon', async ({ requestId, shareId, itemId }) => {
+                          const data = await resolve(shareId, itemId).catch(() => null);
+                          return invoke('native-macos:deliverItemIcon', requestId, data);
+                      }),
+
+                  onItemAutofilled: (effect) =>
+                      handler('native-macos:itemAutofilled', ({ shareId, itemId, url }) =>
+                          effect(shareId, itemId, url)
+                      ),
+
+                  onPasskeyCreated: (resolve) =>
+                      handler('native-macos:passkeyCreated', async ({ requestId, shareId, itemId, passkey }) => {
+                          const handled = await resolve(shareId, itemId, passkey).catch(() => false);
+                          return invoke('native-macos:deliverPasskeyCreationResult', requestId, handled);
+                      }),
+              }
+            : null,
 };
 
 contextBridge.exposeInMainWorld('ctxBridge', contextBridgeApi);

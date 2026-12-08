@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 
 import { useInitialValues } from '../../../hooks/items/useInitialValues';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { itemBuilder } from '../../../lib/items/item.builder';
 import { validateIdentityForm } from '../../../lib/validation/identity';
 import type { IdentityItemFormValues } from '../../../types/forms/item';
@@ -19,7 +19,7 @@ export const IdentityNew: FC<ItemNewViewProps<'identity'>> = ({ shareId, folderI
 
         return {
             extraFields: clone?.extraFields ?? [],
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             name: clone?.metadata.name ?? '',
             note: clone?.metadata.note ?? '',
             shareId: options?.shareId ?? shareId,

@@ -24,8 +24,11 @@ public enum AutoFillMode {
     /// Proton Pass is chosen as credential provider in Settings
     case configuration
 
-    /// User picks a proposed item, we need to finalize the autofill process
+    /// User picks a proposed item with UI available (prepareInterfaceToProvideCredential)
     case autoFill(ASCredentialRequest)
+
+    /// User picks a proposed item silently, no UI allowed (provideCredentialWithoutUserInteraction)
+    case autoFillWithoutInteraction(ASCredentialRequest)
 
     /// User wants to manually pick a login to autofill
     /// If `ASPasskeyCredentialRequestParameters` is present, it's about passkey context

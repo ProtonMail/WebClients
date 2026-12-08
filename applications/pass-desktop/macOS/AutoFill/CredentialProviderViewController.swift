@@ -104,11 +104,35 @@ extension CredentialProviderViewController: AutoFillCoordinatorDelegate {
         alert.messageText = title
         alert.informativeText = error.localizedDescription
         alert.alertStyle = .warning
-
         alert.addButton(withTitle: cancelTitle)
-
         if let window = view.window {
             alert.beginSheetModal(for: window) { _ in
+                onCancel()
+            }
+        }
+    }
+
+    // swiftlint:disable:next function_parameter_count
+    func alert(title: String,
+               message: String,
+               primaryButtonTitle: String,
+               onPrimary: @escaping () -> Void,
+               cancelTitle: String,
+               onCancel: @escaping () -> Void) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = message
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: primaryButtonTitle)
+        alert.addButton(withTitle: cancelTitle)
+        guard let window = view.window else {
+            onCancel()
+            return
+        }
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                onPrimary()
+            } else {
                 onCancel()
             }
         }

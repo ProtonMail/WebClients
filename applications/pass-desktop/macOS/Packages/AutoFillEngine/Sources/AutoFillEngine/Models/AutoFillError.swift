@@ -18,10 +18,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
-enum AutoFillError: Error, CustomDebugStringConvertible {
+import Foundation
+import Macro
+
+enum AutoFillError: LocalizedError, CustomDebugStringConvertible {
     case delegateNotSet
     case canNotCompletePasskeyRegistration
-    case recordIdentifierNotFound
     case unknownCredentialRequest
     case itemNotFound(String)
     case notLoginItem(String)
@@ -29,6 +31,13 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
     case noMatchedPasskey(combinedId: String,
                           relyingPartyId: String,
                           userName: String)
+    case xpcProtocolCastFailed
+    case notUTF8String(String)
+    case unknownCombinedId(String)
+    case credentialsNotFound(shareId: String, itemId: String)
+    case failedToParseBase64ImageUrl(shareId: String, itemId: String)
+    case passkeyNotFound(String)
+    case passkeysDisabled
 
     var debugDescription: String {
         switch self {
@@ -37,9 +46,6 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case .canNotCompletePasskeyRegistration:
             "Can not complete passkey registration"
-
-        case .recordIdentifierNotFound:
-            "Record identifier not found"
 
         case .unknownCredentialRequest:
             "Unknown credential request"
@@ -55,6 +61,38 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case let .noMatchedPasskey(combinedId, relyingPartyId, userName):
             "No passkey combined ID \(combinedId), relying party ID \(relyingPartyId), username \(userName)"
+
+        case .xpcProtocolCastFailed:
+            "XPC protocol cast failed"
+
+        case let .notUTF8String(functionName):
+            "Not UTF8 string (\(functionName))"
+
+        case let .unknownCombinedId(id):
+            "Unknown combined ID \(id)"
+
+        case let .credentialsNotFound(shareId, itemId):
+            "Credentials not found shareID \(shareId), itemID \(itemId)"
+
+        case let .failedToParseBase64ImageUrl(shareId, itemId):
+            "Failed to parse Base 64 image URL for shareID \(shareId), itemID \(itemId)"
+
+        case let .passkeyNotFound(keyId):
+            "Passkey not found \(keyId)"
+
+        case .passkeysDisabled:
+            "Passkeys disabled by organization policy"
+        }
+    }
+
+    /// Read by `localizedDescription`. Only user-facing errors are localized, the others show the debug message
+    var errorDescription: String? {
+        switch self {
+        case .passkeysDisabled:
+            #localized("Your organization does not allow saving passkeys.", bundle: .module)
+
+        default:
+            debugDescription
         }
     }
 }

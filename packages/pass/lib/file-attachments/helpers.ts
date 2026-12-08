@@ -55,7 +55,7 @@ export const intoPublicFileDescriptors = async (files: ItemFileOutput[], itemKey
         })
     )(files);
 
-export const filesFormInitializer = ({
+export const fileAttachmentBuilder = ({
     toAdd = [],
     toRemove = [],
     toRestore = [],

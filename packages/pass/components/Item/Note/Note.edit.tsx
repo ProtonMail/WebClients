@@ -6,7 +6,7 @@ import { c } from 'ttag';
 import { MAX_ITEM_NAME_LENGTH, MAX_ITEM_NOTE_LENGTH } from '../../../constants';
 import { useDeobfuscatedValue } from '../../../hooks/useDeobfuscatedValue';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { deobfuscateExtraFields, obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { validateNoteForm } from '../../../lib/validation/note';
@@ -36,7 +36,7 @@ export const NoteEdit: FC<ItemEditViewProps<'note'>> = ({ share, revision, onSub
             name: metadata.name,
             note,
             extraFields: deobfuscateExtraFields(item.extraFields),
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             shareId,
             folderId,
         },

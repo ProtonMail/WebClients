@@ -1,3 +1,4 @@
+import type { ItemId, ShareId } from '../crypto/pass-types';
 import type { SSHKeyItem } from '../data/items';
 import type { Maybe, MaybeNull } from '../utils/index';
 import type { AppState } from '../worker/state';
@@ -9,11 +10,36 @@ import type {
     NativeMessageResponse,
     NativeMessagingInstallReport,
 } from './extension-unlock-with-desktop';
+import type { NativeAutofillCredentials, NativeAutofillLogin, NativePasskeyCreation } from './native-autofill';
 import type { UpdateStore } from './update';
 
 export * from './autotype';
 export * from './extension-unlock-with-desktop';
+export * from './native-autofill';
 export * from './update';
+
+export interface MacOSBridge {
+    canEnableAutofillInApp: () => Promise<boolean>;
+    enableAutofill: () => Promise<void>;
+    indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
+    isAutofillEnabled: () => Promise<boolean>;
+    isAutofillSupported: () => Promise<boolean>;
+    notifyHostState: (isUnlocked: boolean, passkeysDisabled: boolean) => Promise<void>;
+    openSystemSettings: () => Promise<void>;
+
+    /** Native extension requests answered from the renderer. `resolve`
+     * returns the data. `preload.ts` owns the `requestId` and replies
+     * back to the native extension via XPC messaging. */
+    onItemsRequested: (resolve: () => NativeAutofillLogin[]) => () => void;
+    onCredentialsRequested: (
+        resolve: (shareId: ShareId, itemId: ItemId) => MaybeNull<NativeAutofillCredentials>
+    ) => () => void;
+    onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
+    onItemAutofilled: (effect: (shareId: ShareId, itemId: ItemId, url?: MaybeNull<string>) => void) => () => void;
+    onPasskeyCreated: (
+        resolve: (shareId: ShareId, itemId: ItemId, passkey: NativePasskeyCreation) => Promise<boolean>
+    ) => () => void;
+}
 
 export type ContextBridgeApi = {
     windowShow: () => Promise<void>;
@@ -71,6 +97,8 @@ export type ContextBridgeApi = {
         setKeys: (items: SSHKeyItem[]) => Promise<void>;
         start: () => Promise<void>;
     };
+
+    macos: MaybeNull<MacOSBridge>;
 };
 
 export type DesktopTheme = 'dark' | 'light' | 'system';

@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { filesFormInitializer } from '@proton/pass/lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { requestAliasOptions } from '@proton/pass/store/actions/creators/alias';
 import { itemCreate } from '@proton/pass/store/actions/creators/item';
 import { selectAliasLimits } from '@proton/pass/store/selectors/limits';
@@ -70,7 +70,7 @@ export const createAliasService = () => {
                     note: obfuscate(c('Placeholder').t`Used on ${url}`),
                     itemUuid: optimisticId,
                 },
-                files: filesFormInitializer(),
+                files: fileAttachmentBuilder(),
                 content: {},
                 extraFields: [],
                 extraData: {

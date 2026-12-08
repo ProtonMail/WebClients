@@ -22,7 +22,7 @@ import Foundation
 import SwiftUI
 
 public enum SquircleThumbnailData {
-    case icon(Data)
+    case icon(Image)
     case initials(String)
 }
 
@@ -43,31 +43,30 @@ public struct SquircleThumbnail: View {
     }
 
     public var body: some View {
-        ZStack {
-            backgroundColor
-                .clipShape(RoundedRectangle(cornerRadius: height / 2.5, style: .continuous))
+        content
+            .frame(width: height, height: height)
+            .clipShape(RoundedRectangle(cornerRadius: height / 2.5, style: .continuous))
+    }
+}
 
-            switch data {
-            case let .icon(data):
-                let icon = if let image = Image(data: data) {
-                    image
-                } else {
-                    Image(systemName: "questionmark")
-                }
-                icon
-                    .resizable()
-                    .renderingMode(.template)
-                    .scaledToFit()
-                    .foregroundStyle(tintColor)
-                    .padding(.vertical, height / 3.5)
+private extension SquircleThumbnail {
+    @ViewBuilder
+    var content: some View {
+        switch data {
+        case let .icon(icon):
+            icon
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(tintColor)
 
-            case let .initials(string):
+        case let .initials(string):
+            ZStack {
+                backgroundColor
                 Text(string)
                     .font(.system(size: height / 3))
                     .fontWeight(.medium)
                     .foregroundStyle(tintColor)
             }
         }
-        .frame(width: height, height: height)
     }
 }

@@ -6,6 +6,7 @@ import { setupIpcHandlers as client } from './lib/client';
 import { setupIpcHandlers as clipboard } from './lib/clipboard/clipboard.ipc';
 import contextMenu from './lib/context-menu';
 import { setupIpcHandlers as info } from './lib/install-info';
+import { setupIpcHandlers as nativeMacOS } from './lib/native-macos';
 import { setupInstallReportHandler } from './lib/native-messaging/install-report';
 import { nativeMessaging } from './lib/native-messaging/startup';
 import { setupIpcHandlers as navigation } from './lib/navigation';
@@ -31,6 +32,9 @@ export const startup = async (app: Electron.App, ctx: PassElectronContext) => {
     sessionStorage(() => ctx.session);
     client();
     clipboard();
+    if (BUILD_TARGET === 'darwin') {
+        nativeMacOS(() => ctx.window);
+    }
     info();
     theming();
     autotype(() => ctx.window);

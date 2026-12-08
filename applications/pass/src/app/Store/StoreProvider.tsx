@@ -200,7 +200,10 @@ export const StoreProvider: FC<PropsWithChildren> = ({ children }) => {
                     }
 
                     await sshAgent?.sync();
+
+                    core.nativeAutofill?.sync();
                 },
+
                 onSettingsUpdated: async (update) => {
                     await settings.sync(update, authStore.getLocalID());
                     if (update.theme) core.theme.setState(update.theme);

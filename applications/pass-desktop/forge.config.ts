@@ -9,7 +9,7 @@ import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { WebpackPlugin } from '@electron-forge/plugin-webpack';
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'path';
@@ -103,26 +103,63 @@ const bundleMacHost: PackagerHook = async ({ buildPath, platform }) => {
     if (platform === 'darwin') await wrapMacHostInBundle(buildPath);
 };
 
+// Signed macOS builds (CI) with PASS_DESKTOP_AUTOFILL=true: the AutoFill extension and its XPC service are built
+// and Developer ID signed by Xcode (fastlane `build_developer_id`), then copied in before signing. osx-sign leaves
+// them as they are (`ignore`) and the app signature seals them. Without them, the app hides AutoFill at runtime.
+const withAutofill = process.platform === 'darwin' && !!process.env.CI && process.env.PASS_DESKTOP_AUTOFILL === 'true';
+const AUTOFILL_BUNDLES = ['PlugIns/Proton Pass AutoFill.appex', 'XPCServices/Proton Pass XPC Service.xpc'];
+
+const copyAutofillBundles = (appPath: string) => {
+    for (const bundle of AUTOFILL_BUNDLES) {
+        // nosemgrep: path-join-resolve-traversal -- packager staging directory and fixed bundle names, not user input
+        const target = path.join(appPath, 'Contents', bundle);
+        rmSync(target, { recursive: true, force: true });
+        cpSync(path.join(__dirname, 'macOS/build/Proton Pass Extensions.app/Contents', bundle), target, {
+            recursive: true,
+            verbatimSymlinks: true,
+        });
+    }
+};
+
+const bundleAutofill: PackagerHook = async ({ buildPath }) =>
+    // nosemgrep: path-join-resolve-traversal -- packager staging directory and fixed app name, not user input
+    copyAutofillBundles(path.join(buildPath, 'Proton Pass.app'));
+
+const autofillOsxSign = {
+    provisioningProfile: 'signing/DeveloperID.provisionprofile',
+    ignore: (file: string) => /Proton Pass AutoFill\.appex|Proton Pass XPC Service\.xpc/.test(file),
+    optionsForFile: (file: string) => {
+        if (!file.endsWith('Proton Pass.app')) return {};
+        // @electron/universal rewrites every Info.plist when stitching the universal app, which breaks the
+        // Xcode seal of the AutoFill bundles, and packager has no hook between the stitch and signing.
+        // osx-sign asks for the main app's options right before sealing it, after every nested bundle.
+        if (withAutofill) copyAutofillBundles(file);
+        return { entitlements: 'signing/entitlements.plist' };
+    },
+};
+
 const config: ForgeConfig = {
     outDir: process.env.OUTPUT_PATH,
     packagerConfig: {
         asar: true,
         icon: 'assets/logo',
         extraResource: ['assets', ...getExtraResource()],
-        afterCopyExtraResources: [bundleMacHost],
+        afterCopyExtraResources: [bundleMacHost, ...(withAutofill ? [bundleAutofill] : [])],
         appBundleId: 'me.proton.pass.electron',
         executableName: process.platform === 'win32' ? 'ProtonPass' : 'Proton Pass',
         // required for debian, else MakerDeb will incorrectly use name from package.json
         name: 'Proton Pass',
         appCategoryType: 'public.app-category.productivity',
-        osxSign: process.env.CI ? {} : undefined,
+        // Only used on macOS, where CI builds may bundle AutoFill (`withAutofill`)
+        osxSign: process.env.CI ? autofillOsxSign : undefined,
         osxNotarize,
         // @electron/universal refuses identical Mach-O files across the x64/arm64 slices unless whitelisted.
         // The native messaging host is compiled once for both arches, and the webpack plugin maps the same
         // node_modules `.node` files into both bundles (the universal variant is preferred at runtime anyway).
+        // The AutoFill bundles are already universal and copied into both.
         osxUniversal: {
             x64ArchFiles:
-                '{Contents/Helpers/proton_pass_nm_host.app/Contents/MacOS/proton_pass_nm_host,Contents/Resources/app.asar.unpacked/.webpack/main/native_modules/*.node}',
+                '{Contents/Helpers/proton_pass_nm_host.app/Contents/MacOS/proton_pass_nm_host,Contents/Resources/app.asar.unpacked/.webpack/main/native_modules/*.node,Contents/PlugIns/**,Contents/XPCServices/**}',
         },
         // Protocol handler for external login flow
         protocols: [

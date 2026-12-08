@@ -12,7 +12,7 @@ import { useInitialValues } from '../../../hooks/items/useInitialValues';
 import { useAliasForLogin } from '../../../hooks/useAliasForLogin';
 import { useItemDraft } from '../../../hooks/useItemDraft';
 import { usePortal } from '../../../hooks/usePortal';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, getSanitizedUserIdentifiers, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { getSecretOrUri } from '../../../lib/otp/otp';
@@ -69,7 +69,7 @@ export const LoginNew: FC<ItemNewViewProps<'login'>> = ({
             aliasPrefix: '',
             aliasSuffix: undefined,
             extraFields: clone?.extraFields ?? [],
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             itemEmail: clone?.content.itemEmail ?? searchParams.get('email') ?? '',
             itemUsername: clone?.content.itemUsername ?? '',
             mailboxes: [],

@@ -31,13 +31,12 @@
         }
       }
     },
-    "access information stored in Proton Pass" : {
-      "comment" : "Please make sure to make the phrase start in lowercase because the system will prefix this with “Proton Pass is trying to”. No dot at the end is needed, the system takes care of it.",
+    "A passkey will be created for the \"%@\" login." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "access information stored in Proton Pass"
+            "value" : "A passkey will be created for the \"%@\" login."
           }
         }
       }
@@ -78,16 +77,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add more"
-          }
-        }
-      }
-    },
-    "Add new item" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add new item"
           }
         }
       }
@@ -142,16 +131,6 @@
         }
       }
     },
-    "Always ask" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Always ask"
-          }
-        }
-      }
-    },
     "An error occurred" : {
       "localizations" : {
         "en" : {
@@ -188,16 +167,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autofill"
-          }
-        }
-      }
-    },
-    "Autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autofilled"
           }
         }
       }
@@ -242,12 +211,22 @@
         }
       }
     },
-    "Click" : {
+    "Choose a saved passkey to sign-in to %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Click"
+            "value" : "Choose a saved passkey to sign-in to %@"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
@@ -302,12 +281,22 @@
         }
       }
     },
-    "Created" : {
+    "Create passkey" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Created"
+            "value" : "Create passkey"
+          }
+        }
+      }
+    },
+    "Created at" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created at"
           }
         }
       }
@@ -322,62 +311,12 @@
         }
       }
     },
-    "Date & time" : {
+    "Device" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Date & time"
-          }
-        }
-      }
-    },
-    "Date & time + time ago" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date & time + time ago"
-          }
-        }
-      }
-    },
-    "Date & Time Display" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date & Time Display"
-          }
-        }
-      }
-    },
-    "Date Autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Autofilled"
-          }
-        }
-      }
-    },
-    "Date Created" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Created"
-          }
-        }
-      }
-    },
-    "Date Modified" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Modified"
+            "value" : "Device"
           }
         }
       }
@@ -398,16 +337,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
-          }
-        }
-      }
-    },
-    "Double-click" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Double-click"
           }
         }
       }
@@ -532,16 +461,6 @@
         }
       }
     },
-    "In-Page AutoFill" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In-Page AutoFill"
-          }
-        }
-      }
-    },
     "Include numbers" : {
       "localizations" : {
         "en" : {
@@ -582,6 +501,16 @@
         }
       }
     },
+    "Last autofilled at" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last autofilled at"
+          }
+        }
+      }
+    },
     "Memorable" : {
       "localizations" : {
         "en" : {
@@ -592,22 +521,22 @@
         }
       }
     },
-    "Modified" : {
+    "Modified at" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modified"
+            "value" : "Modified at"
           }
         }
       }
     },
-    "No guggestions for %@" : {
+    "No suggestions for %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No guggestions for %@"
+            "value" : "No suggestions for %@"
           }
         }
       }
@@ -642,16 +571,6 @@
         }
       }
     },
-    "One-Time Code AutoFill" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-Time Code AutoFill"
-          }
-        }
-      }
-    },
     "Open Proton Pass" : {
       "localizations" : {
         "en" : {
@@ -668,6 +587,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Other items"
+          }
+        }
+      }
+    },
+    "Pass Version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pass Version"
+          }
+        }
+      }
+    },
+    "Passkey" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passkey"
+          }
+        }
+      }
+    },
+    "Passkey sign-in" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passkey sign-in"
           }
         }
       }
@@ -692,12 +641,22 @@
         }
       }
     },
-    "Please sign in to use Proton Pass AutoFill extension" : {
+    "Please open Proton Pass to use Proton Pass AutoFill extension." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please sign in to use Proton Pass AutoFill extension"
+            "value" : "Please open Proton Pass to use Proton Pass AutoFill extension."
+          }
+        }
+      }
+    },
+    "Please unlock Proton Pass to use Proton Pass AutoFill extension." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please unlock Proton Pass to use Proton Pass AutoFill extension."
           }
         }
       }
@@ -742,6 +701,26 @@
         }
       }
     },
+    "Proton Pass is locked" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass is locked"
+          }
+        }
+      }
+    },
+    "Proton Pass is not running" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proton Pass is not running"
+          }
+        }
+      }
+    },
     "Random" : {
       "localizations" : {
         "en" : {
@@ -762,32 +741,12 @@
         }
       }
     },
-    "Set the interaction for the autofill menu in websites and apps" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set the interaction for the autofill menu in websites and apps"
-          }
-        }
-      }
-    },
     "Settings" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Settings"
-          }
-        }
-      }
-    },
-    "Show Dates" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Dates"
           }
         }
       }
@@ -882,16 +841,6 @@
         }
       }
     },
-    "Time ago" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time ago"
-          }
-        }
-      }
-    },
     "Title" : {
       "localizations" : {
         "en" : {
@@ -942,16 +891,6 @@
         }
       }
     },
-    "Verify your identity before filling verification codes in websites and apps" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verify your identity before filling verification codes in websites and apps"
-          }
-        }
-      }
-    },
     "Version %@" : {
       "localizations" : {
         "en" : {
@@ -992,36 +931,6 @@
         }
       }
     },
-    "When an item was created" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was created"
-          }
-        }
-      }
-    },
-    "When an item was last autofilled" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was last autofilled"
-          }
-        }
-      }
-    },
-    "When an item was last modified" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When an item was last modified"
-          }
-        }
-      }
-    },
     "Word separator" : {
       "localizations" : {
         "en" : {
@@ -1042,12 +951,32 @@
         }
       }
     },
+    "You don't have any logins yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You don't have any logins yet"
+          }
+        }
+      }
+    },
     "You're about to create:" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "You're about to create:"
+          }
+        }
+      }
+    },
+    "Your organization does not allow saving passkeys." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your organization does not allow saving passkeys."
           }
         }
       }

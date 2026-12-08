@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 
 import { useDeobfuscatedItem } from '../../../hooks/useDeobfuscatedItem';
 import { useItemDraft } from '../../../hooks/useItemDraft';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { validateIdentityForm } from '../../../lib/validation/identity';
 import type { IdentityItemFormValues } from '../../../types/forms/item';
 import { obfuscate } from '../../../utils/obfuscate/xor';
@@ -20,7 +20,7 @@ export const IdentityEdit: FC<ItemEditViewProps<'identity'>> = ({ share, revisio
         initialValues: {
             ...content,
             extraFields: [],
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
             name: metadata.name,
             note: metadata.note,
             shareId,

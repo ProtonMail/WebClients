@@ -21,13 +21,8 @@
 import SwiftUI
 
 enum AppStorageKey: String {
-    case autoFillTrigger
     case oneTimeCodeAuthentication
     case copy2FaCode
-    case showLastAutofillDate
-    case showModificationDate
-    case showCreationDate
-    case dateDisplayFormat
     case sortOption
     case passwordType
     case passwordNumberOfCharacters

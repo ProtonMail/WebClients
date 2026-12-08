@@ -30,6 +30,12 @@ final class UseCaseContainer: SharedContainer, AutoRegistering {
     }
 }
 
+private extension UseCaseContainer {
+    var bridge: any HostAppBridgeProtocol {
+        ContextContainer.shared.hostAppBridge()
+    }
+}
+
 extension UseCaseContainer {
     var passwordGenerator: Factory<any RandomPasswordGeneratorProtocol> {
         self { RandomPasswordGenerator() }
@@ -60,10 +66,38 @@ extension UseCaseContainer {
     }
 
     var handleAutoFillAction: Factory<any HandleAutoFillActionUseCase> {
-        self { HandleAutoFillAction() }
+        self { HandleAutoFillAction(bridge: self.bridge,
+                                    resolvePasskeyChallenge: self.resolvePasskeyChallenge(),
+                                    createPasskey: self.createPasskey()) }
     }
 
     var handleCredentialRequest: Factory<any HandleCredentialRequestUseCase> {
-        self { HandleCredentialRequest() }
+        self { HandleCredentialRequest(bridge: self.bridge,
+                                       calculateTotpToken: self.calculateTotpToken(),
+                                       resolvePasskeyChallenge: self.resolvePasskeyChallenge()) }
+    }
+
+    var openHostApp: Factory<any OpenHostAppUseCase> {
+        self { OpenHostApp() }
+    }
+
+    var calculateTotpToken: Factory<any CalculateTotpTokenUseCase> {
+        self { CalculateTotpToken() }
+    }
+
+    var matchUrls: Factory<any MatchUrlsUseCase> {
+        self { MatchUrls() }
+    }
+
+    var mapServiceIdentifierToURL: Factory<any MapServiceIdentifierToURLUseCase> {
+        self { MapServiceIdentifierToURL() }
+    }
+
+    var resolvePasskeyChallenge: Factory<any ResolvePasskeyChallengeUseCase> {
+        self { ResolvePasskeyChallenge() }
+    }
+
+    var createPasskey: Factory<any CreatePasskeyUseCase> {
+        self { CreatePasskey() }
     }
 }

@@ -18,7 +18,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
+import Core
 import Foundation
+
+// swiftlint:disable:next modifier_order
+private nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
 
 private let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
     .day(.twoDigits)
@@ -27,54 +31,64 @@ private let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
     .hour(.twoDigits(amPM: .omitted))
     .minute(.twoDigits)
 
-// swiftlint:disable:next modifier_order
-private nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
+/// Absolute date on the first line, relative one ("2 hours ago") on the second
+func dateString(for date: Date?) -> String? {
+    guard let date, let relative = kRelativeDateFormatter.string(for: date) else { return nil }
+    return "\(date.formatted(kAbsoluteFormatStyle))\n(\(relative))"
+}
 
 struct LoginUiModel: Identifiable, Equatable {
     let id: String
+    let itemId: String
+    let shareId: String
     let title: String
     let emailOrUsername: String
-    /// Matched with the current website URL or not
-    let matched: Bool
+    /// Match score with the current website URL (0 means no match)
+    let matchScore: Int
     let twoFaEnabled: Bool
     let shared: Bool
     let creationDate: Date
-    let creationDateString: String
-    let creationRelativeDateString: String?
+    let creationDateString: String?
     let modificationDate: Date
-    let modificationDateString: String
-    let modificationRelativeDateString: String?
+    let modificationDateString: String?
     let lastAutofilledDate: Date?
     let lastAutofilledDateString: String?
-    let lastAutofilledRelativeDateString: String?
+    let passkeys: [PasskeyUiModel]
 
-    init(id: String,
+    var matched: Bool {
+        matchScore > 0
+    }
+
+    init(itemId: String,
+         shareId: String,
          title: String,
          emailOrUsername: String,
-         matched: Bool,
+         matchScore: Int,
          twoFaEnabled: Bool,
          shared: Bool,
          creationDate: Date,
          modificationDate: Date,
-         lastAutofilledDate: Date?) {
-        self.id = id
+         lastAutofilledDate: Date?,
+         passkeys: [PasskeyUiModel]) {
+        self.itemId = itemId
+        self.shareId = shareId
+        id = shareId + "::" + itemId
         self.title = title
         self.emailOrUsername = emailOrUsername
-        self.matched = matched
+        self.matchScore = matchScore
         self.twoFaEnabled = twoFaEnabled
         self.shared = shared
 
         self.creationDate = creationDate
-        creationDateString = creationDate.formatted(kAbsoluteFormatStyle)
-        creationRelativeDateString = kRelativeDateFormatter.string(for: creationDate)
+        creationDateString = dateString(for: creationDate)
 
         self.modificationDate = modificationDate
-        modificationDateString = modificationDate.formatted(kAbsoluteFormatStyle)
-        modificationRelativeDateString = kRelativeDateFormatter.string(for: modificationDate)
+        modificationDateString = dateString(for: modificationDate)
 
         self.lastAutofilledDate = lastAutofilledDate
-        lastAutofilledDateString = lastAutofilledDate?.formatted(kAbsoluteFormatStyle)
-        lastAutofilledRelativeDateString = kRelativeDateFormatter.string(for: lastAutofilledDate)
+        lastAutofilledDateString = dateString(for: lastAutofilledDate)
+
+        self.passkeys = passkeys
     }
 
     var sortableLastAutofilledDate: Date {
@@ -90,262 +104,19 @@ struct LoginUiModel: Identifiable, Equatable {
     }
 }
 
-// swiftlint:disable multiline_call_arguments multiline_arguments
-extension [LoginUiModel] {
-    static var mock: Self {
-        [
-            LoginUiModel(id: "1", title: "Google", emailOrUsername: "john.smith@gmail.com",
-                         matched: true, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_000_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_100_000),
-                         lastAutofilledDate: nil),
-            LoginUiModel(id: "2", title: "Facebook", emailOrUsername: "sarah.jones@yahoo.com",
-                         matched: true, twoFaEnabled: false, shared: true,
-                         creationDate: .now.addingTimeInterval(-100_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_110_000),
-                         lastAutofilledDate: .now.addingTimeInterval(-10_000)),
-            LoginUiModel(id: "3", title: "Twitter", emailOrUsername: "mike.wilson@outlook.com",
-                         matched: true, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_020_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_120_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_220_000)),
-            LoginUiModel(id: "4", title: "LinkedIn", emailOrUsername: "emily.brown@hotmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_030_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_130_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_230_000)),
-            LoginUiModel(id: "5", title: "Amazon", emailOrUsername: "david.taylor@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_040_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_140_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_240_000)),
-            LoginUiModel(id: "6", title: "Netflix", emailOrUsername: "jessica.anderson@icloud.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_050_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_150_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_250_000)),
-            LoginUiModel(id: "7", title: "Spotify", emailOrUsername: "chris.thomas@proton.me",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_060_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_160_000),
-                         lastAutofilledDate: nil),
-            LoginUiModel(id: "8", title: "GitHub", emailOrUsername: "amanda.jackson@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_070_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_170_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_270_000)),
-            LoginUiModel(id: "9", title: "Dropbox", emailOrUsername: "ryan.white@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_080_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_180_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_280_000)),
-            LoginUiModel(id: "10", title: "Slack", emailOrUsername: "nicole.harris@outlook.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_090_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_190_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_290_000)),
-            LoginUiModel(id: "11", title: "Discord", emailOrUsername: "james.martin@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_100_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_200_000),
-                         lastAutofilledDate: nil),
-            LoginUiModel(id: "12", title: "Instagram", emailOrUsername: "ashley.thompson@hotmail.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_110_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_210_000),
-                         lastAutofilledDate: nil),
-            LoginUiModel(id: "13", title: "PayPal", emailOrUsername: "kevin.garcia@icloud.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_120_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_220_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_320_000)),
-            LoginUiModel(id: "14", title: "Adobe", emailOrUsername: "stephanie.martinez@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_130_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_230_000),
-                         lastAutofilledDate: nil),
-            LoginUiModel(id: "15", title: "Microsoft", emailOrUsername: "brandon.robinson@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_140_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_240_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_340_000)),
-            LoginUiModel(id: "16", title: "Apple", emailOrUsername: "melissa.clark@outlook.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_150_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_250_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_350_000)),
-            LoginUiModel(id: "17", title: "Zoom", emailOrUsername: "joshua.rodriguez@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_160_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_260_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_360_000)),
-            LoginUiModel(id: "18", title: "Notion", emailOrUsername: "lauren.lewis@proton.me",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_170_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_270_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_370_000)),
-            LoginUiModel(id: "19", title: "Figma", emailOrUsername: "andrew.lee@hotmail.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_180_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_280_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_380_000)),
-            LoginUiModel(id: "20", title: "Trello", emailOrUsername: "rachel.walker@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_190_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_290_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_390_000)),
-            LoginUiModel(id: "21", title: "Asana", emailOrUsername: "tyler.hall@icloud.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_200_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_300_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_400_000)),
-            LoginUiModel(id: "22", title: "Jira", emailOrUsername: "megan.allen@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_210_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_310_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_410_000)),
-            LoginUiModel(id: "23", title: "Reddit", emailOrUsername: "justin.young@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_220_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_320_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_420_000)),
-            LoginUiModel(id: "24", title: "Pinterest", emailOrUsername: "hannah.king@outlook.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_230_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_330_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_430_000)),
-            LoginUiModel(id: "25", title: "Twitch", emailOrUsername: "daniel.wright@proton.me",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_240_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_340_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_440_000)),
-            LoginUiModel(id: "26", title: "Steam", emailOrUsername: "olivia.scott@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_250_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_350_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_450_000)),
-            LoginUiModel(id: "27", title: "Epic Games", emailOrUsername: "matthew.green@hotmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_260_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_360_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_460_000)),
-            LoginUiModel(id: "28", title: "PlayStation", emailOrUsername: "samantha.adams@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_270_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_370_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_470_000)),
-            LoginUiModel(id: "29", title: "Xbox", emailOrUsername: "jacob.baker@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_280_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_380_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_480_000)),
-            LoginUiModel(id: "30", title: "Nintendo", emailOrUsername: "elizabeth.nelson@icloud.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_290_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_390_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_490_000)),
-            LoginUiModel(id: "31", title: "Uber", emailOrUsername: "nathan.carter@outlook.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_300_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_400_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_500_000)),
-            LoginUiModel(id: "32", title: "Lyft", emailOrUsername: "victoria.mitchell@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_310_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_410_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_510_000)),
-            LoginUiModel(id: "33", title: "DoorDash", emailOrUsername: "ethan.perez@proton.me",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_320_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_420_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_520_000)),
-            LoginUiModel(id: "34", title: "Grubhub", emailOrUsername: "jennifer.roberts@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_330_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_430_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_530_000)),
-            LoginUiModel(id: "35", title: "Airbnb", emailOrUsername: "alexander.turner@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_340_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_440_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_540_000)),
-            LoginUiModel(id: "36", title: "Booking.com", emailOrUsername: "brittany.phillips@hotmail.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_350_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_450_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_550_000)),
-            LoginUiModel(id: "37", title: "Expedia", emailOrUsername: "nicholas.campbell@icloud.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_360_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_460_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_560_000)),
-            LoginUiModel(id: "38", title: "Delta Airlines", emailOrUsername: "kayla.parker@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_370_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_470_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_570_000)),
-            LoginUiModel(id: "39", title: "United Airlines", emailOrUsername: "zachary.evans@outlook.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_380_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_480_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_580_000)),
-            LoginUiModel(id: "40", title: "Bank of America", emailOrUsername: "christina.edwards@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_390_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_490_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_590_000)),
-            LoginUiModel(id: "41", title: "Chase", emailOrUsername: "benjamin.collins@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_400_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_500_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_600_000)),
-            LoginUiModel(id: "42", title: "Wells Fargo", emailOrUsername: "rebecca.stewart@proton.me",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_410_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_510_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_610_000)),
-            LoginUiModel(id: "43", title: "Venmo", emailOrUsername: "connor.sanchez@hotmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_420_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_520_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_620_000)),
-            LoginUiModel(id: "44", title: "Cash App", emailOrUsername: "allison.morris@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_430_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_530_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_630_000)),
-            LoginUiModel(id: "45", title: "Coinbase", emailOrUsername: "dylan.rogers@icloud.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_440_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_540_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_640_000)),
-            LoginUiModel(id: "46", title: "Robinhood", emailOrUsername: "natalie.reed@yahoo.com",
-                         matched: false, twoFaEnabled: true, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_450_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_550_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_650_000)),
-            LoginUiModel(id: "47", title: "Hulu", emailOrUsername: "austin.cook@gmail.com",
-                         matched: false, twoFaEnabled: false, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_460_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_560_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_660_000)),
-            LoginUiModel(id: "48", title: "HBO Max", emailOrUsername: "morgan.hayes@outlook.com",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_470_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_570_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_670_000)),
-            LoginUiModel(id: "49", title: "Disney+", emailOrUsername: "kyle.bailey@proton.me",
-                         matched: false, twoFaEnabled: false, shared: true,
-                         creationDate: Date(timeIntervalSince1970: 1_700_480_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_580_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_680_000)),
-            LoginUiModel(id: "50", title: "YouTube", emailOrUsername: "courtney.rivera@gmail.com",
-                         matched: false, twoFaEnabled: true, shared: false,
-                         creationDate: Date(timeIntervalSince1970: 1_700_490_000),
-                         modificationDate: Date(timeIntervalSince1970: 1_700_590_000),
-                         lastAutofilledDate: Date(timeIntervalSince1970: 1_700_690_000))
-        ]
+extension LoginUiModel {
+    init(bridged: BridgedLogin, matchScore: Int) {
+        self.init(itemId: bridged.itemId,
+                  shareId: bridged.shareId,
+                  title: bridged.title,
+                  emailOrUsername: bridged.emailOrUsername,
+                  matchScore: matchScore,
+                  twoFaEnabled: bridged.hasTotp,
+                  shared: bridged.shared,
+                  creationDate: Date(timeIntervalSince1970: TimeInterval(bridged.createTime)),
+                  modificationDate: Date(timeIntervalSince1970: TimeInterval(bridged.modifyTime)),
+                  lastAutofilledDate: bridged.lastUseTime > 0 ?
+                      Date(timeIntervalSince1970: TimeInterval(bridged.lastUseTime)) : nil,
+                  passkeys: bridged.passkeys.map { PasskeyUiModel(bridged: $0) })
     }
 }
-
-// swiftlint:enable multiline_call_arguments multiline_arguments

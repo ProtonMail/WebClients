@@ -24,6 +24,7 @@ public enum PassIcon: Sendable {}
 
 public extension PassIcon {
     static let alias = Image(.alias)
+    static let noVaults = Image(.noVaults)
     static let passLogo = Image(.passLogo)
     static let shieldLock = Image(.shieldLock)
 }

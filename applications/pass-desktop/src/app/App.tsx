@@ -30,11 +30,18 @@ import { type AuthStore, createAuthStore, exposeAuthStore } from '@proton/pass/l
 import { exposePassCrypto } from '@proton/pass/lib/crypto';
 import { createPassCrypto } from '@proton/pass/lib/crypto/pass-crypto';
 import { generateKey, importSymmetricKey } from '@proton/pass/lib/crypto/utils/crypto-helpers';
+import { createNativeAutofillService } from '@proton/pass/lib/native-autofill/service';
 import { createNativeMessagingService } from '@proton/pass/lib/native-messaging/native-messaging.desktop';
 import { createConnectivityService } from '@proton/pass/lib/network/connectivity.service';
 import { generateTOTPCode } from '@proton/pass/lib/otp/otp';
 import { QA_SERVICE } from '@proton/pass/lib/qa/service';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
+import { getFirstUrl } from '@proton/pass/lib/urls/utils/autofill';
+import { intoDomainImageHostname } from '@proton/pass/lib/urls/utils/utils';
+import { itemAutofilled, itemEdit } from '@proton/pass/store/actions/creators/item';
+import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
+import { selectOrgPasskeyDisabled, selectOrgTOTPDisabled } from '@proton/pass/store/selectors/organization';
+import { selectCanLoadDomainImages } from '@proton/pass/store/selectors/settings';
 import { pipe } from '@proton/pass/utils/fp/pipe';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';
 import sentry from '@proton/shared/lib/helpers/sentry';
@@ -82,10 +89,17 @@ exposeApi(api);
 exposePassCrypto(createPassCrypto(core, store));
 
 sentry({ config: PASS_CONFIG, sentryConfig: SENTRY_CONFIG });
+
 connectivity.init();
 
 createNativeMessagingService(authStore, respondToDesktopLockMessage);
 reportNativeMessagingInstallOnBoot();
+
+const getDomainImage = async (domain: string, signal?: AbortSignal) => {
+    const url = `${PASS_CONFIG.API_URL}/core/v4/images/logo?Domain=${domain}&Size=32&Mode=light&MaxScaleUpFactor=4`;
+    const res = await imageProxy(url, signal);
+    return imageResponsetoDataURL(res);
+};
 
 const getPassCoreProps = (): PassCoreProviderProps => ({
     config: PASS_CONFIG,
@@ -136,12 +150,7 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
         await window.ctxBridge?.deleteSecret(inferBiometricsStorageKey(store).storageKey);
     },
 
-    getDomainImage: async (domain, signal) => {
-        const url = `${PASS_CONFIG.API_URL}/core/v4/images/logo?Domain=${domain}&Size=32&Mode=light&MaxScaleUpFactor=4`;
-        const res = await imageProxy(url, signal);
-        return imageResponsetoDataURL(res);
-    },
-
+    getDomainImage,
     getLogs: logStore.read,
 
     onLink: (url) => window.open(url, '_blank'),
@@ -159,13 +168,40 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
     isFirstLaunch,
 
     sshAgent,
+    nativeAutofill:
+        BUILD_TARGET === 'darwin'
+            ? createNativeAutofillService({
+                  bridge: window.ctxBridge!,
+                  config: PASS_CONFIG,
+                  datasource: {
+                      getItem: (shareId, itemId) => selectItem<'login'>(shareId, itemId)(store.getState()),
+                      getItems: () => selectVisibleLoginItems(store.getState()),
+                      getItemIcon: async (item) => {
+                          if (!selectCanLoadDomainImages(store.getState())) return;
+                          const domain = intoDomainImageHostname(getFirstUrl(item.data.content.autofillUrls) ?? '');
+                          if (domain) return getDomainImage(domain);
+                      },
+                      getPolicy: () => ({
+                          totpDisabled: selectOrgTOTPDisabled(store.getState()),
+                          passkeyDisabled: selectOrgPasskeyDisabled(store.getState()),
+                      }),
+                      onItemAutofilled: async (item, update) => {
+                          if (update) await store.asyncDispatch(itemEdit, update);
+                          store.dispatch(itemAutofilled(item));
+                      },
+                      savePasskey: async (update) => (await store.asyncDispatch(itemEdit, update)).type === 'success',
+                  },
+              })
+            : null,
 });
+
+const passCoreProps = getPassCoreProps();
 
 export const App = () => {
     useDesktopContextMenu();
 
     return (
-        <PassCoreProvider {...getPassCoreProps()} wasm bridge={window.ctxBridge}>
+        <PassCoreProvider {...passCoreProps} wasm bridge={window.ctxBridge}>
             <ErrorBoundary component={<StandardErrorPage big />}>
                 <NotificationsProvider>
                     <ModalsProvider>

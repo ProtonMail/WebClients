@@ -3,6 +3,7 @@ extern crate napi_derive;
 
 mod autotypes;
 mod clipboards;
+mod macos;
 mod ssh_agent;
 
 #[cfg(windows)]
@@ -105,6 +106,188 @@ pub mod napi_native_messaging {
             .into_iter()
             .map(BrowserInstallReport::from)
             .collect()
+    }
+}
+
+#[napi]
+pub mod native_macos {
+    use napi::tokio;
+
+    use crate::macos::*;
+
+    #[napi]
+    pub fn is_autofill_supported() -> napi::Result<bool> {
+        run_if_macos(|| Ok(activation::is_autofill_supported()))
+    }
+
+    #[napi]
+    pub fn is_autofill_enabled() -> napi::Result<bool> {
+        run_if_macos(|| Ok(activation::is_autofill_enabled()))
+    }
+
+    #[napi]
+    pub fn can_enable_autofill_in_app() -> napi::Result<bool> {
+        run_if_macos(|| Ok(activation::can_enable_autofill_in_app()))
+    }
+
+    // Runs off the Electron main thread: the system enable-AutoFill prompt needs the app's
+    // main thread free, and the Swift side blocks until the user answers it.
+    #[napi]
+    pub async fn enable_autofill() -> napi::Result<()> {
+        run_if_macos_async(|| async {
+            let result = tokio::task::spawn_blocking(activation::enable_autofill)
+                .await
+                .map_err(|e| napi::Error::from_reason(e.to_string()))?;
+            napi_res!(result)
+        })
+        .await
+    }
+
+    #[napi]
+    pub fn index_logins(logins_json: String) -> napi::Result<()> {
+        run_if_macos(|| napi_res!(indexation::index_logins(&logins_json)))
+    }
+
+    // Call when the host app starts (true) or is about to quit (false).
+    #[napi]
+    pub fn notify_host_running(is_running: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::host_state::notify_host_running(is_running);
+            Ok(())
+        })
+    }
+
+    // Call when the vault locks or unlocks, or when the organization passkey policy changes.
+    #[napi]
+    pub fn notify_host_state(is_unlocked: bool, passkeys_disabled: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::host_state::notify_host_state(is_unlocked, passkeys_disabled);
+            Ok(())
+        })
+    }
+
+    // Register a callback fired when the AutoFill extension requests items.
+    // The host should always reply with the full set of logins it has — the
+    // extension does its own matching against the active service identifiers.
+    #[napi]
+    pub fn on_items_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::items::ItemsRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::items::register_items_callback(callback))
+    }
+
+    // Deliver items back to a pending extension request.
+    // Call this inside the onItemsRequested callback with the same requestId.
+    // Pass None/null to deliver an empty result (the extension receives no items).
+    #[napi]
+    pub fn deliver_items(request_id: String, items_json: Option<String>) -> napi::Result<()> {
+        run_if_macos(|| napi_res!(xpc::host_state::deliver_items(&request_id, items_json.as_deref())))
+    }
+
+    // Register a callback fired when the AutoFill extension asks for the secret
+    // material of a single login (after the user picks it from the list).
+    // Reply via `deliver_credentials` with a JSON-encoded `{ password, totpUri, passkeys }`.
+    #[napi]
+    pub fn on_credentials_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::credentials::CredentialsRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::credentials::register_credentials_callback(callback))
+    }
+
+    // Deliver credentials back to a pending extension request.
+    // Call this inside the onCredentialsRequested callback with the same requestId.
+    // Pass None/null to deliver an empty result (the extension receives no credentials).
+    #[napi]
+    pub fn deliver_credentials(request_id: String, credentials_json: Option<String>) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(xpc::host_state::deliver_credentials(
+                &request_id,
+                credentials_json.as_deref()
+            ))
+        })
+    }
+
+    // Register a callback fired when the AutoFill extension requests the favicon image
+    // for a single login. Respond via `deliver_item_icon` with the same requestId.
+    #[napi]
+    pub fn on_item_icon_requested(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::icon::ItemIconRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::icon::register_icon_callback(callback))
+    }
+
+    // Register a callback fired when the AutoFill extension successfully autofills an item.
+    #[napi]
+    pub fn on_item_autofilled(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::autofilled::ItemAutofilledRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::autofilled::register_autofilled_callback(callback))
+    }
+
+    // Register a callback fired when the AutoFill extension creates a new passkey.
+    // The callback receives a `PasskeyCreationRequest` with the full passkey data.
+    // Reply with `deliver_passkey_creation_result` to unblock the Swift caller.
+    #[napi]
+    pub fn on_passkey_created(
+        callback: napi::threadsafe_function::ThreadsafeFunction<xpc::passkey_creation::PasskeyCreationRequest>,
+    ) -> napi::Result<()> {
+        run_if_macos(|| xpc::passkey_creation::register_passkey_creation_callback(callback))
+    }
+
+    // Deliver the passkey creation result back to the waiting Swift caller.
+    // Must be called inside the `onPasskeyCreated` callback with the same requestId.
+    // Pass `true` if the passkey was stored successfully, `false` otherwise.
+    #[napi]
+    pub fn deliver_passkey_creation_result(request_id: String, handled: bool) -> napi::Result<()> {
+        run_if_macos(|| {
+            xpc::passkey_creation::deliver_passkey_creation_result(&request_id, handled);
+            Ok(())
+        })
+    }
+
+    // Deliver the favicon image back to a pending extension request.
+    // Pass None/null to signal that no icon is available and unblock the Swift caller.
+    #[napi]
+    pub fn deliver_item_icon(request_id: String, icon_data_url: Option<String>) -> napi::Result<()> {
+        run_if_macos(|| {
+            napi_res!(xpc::host_state::deliver_item_icon(
+                &request_id,
+                icon_data_url.as_deref()
+            ))
+        })
+    }
+
+    // The Swift bridge is only linked on macOS: the closure must not be compiled in
+    // elsewhere, as its `extern` symbols are missing.
+    #[allow(unused_variables)]
+    fn run_if_macos<R, F>(f: F) -> napi::Result<R>
+    where
+        F: FnOnce() -> napi::Result<R>,
+    {
+        #[cfg(target_os = "macos")]
+        {
+            f()
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            Err(napi::Error::from_reason("Unsupported platform (macOS expected)"))
+        }
+    }
+
+    #[allow(unused_variables)]
+    async fn run_if_macos_async<R, F, Fut>(f: F) -> napi::Result<R>
+    where
+        F: FnOnce() -> Fut,
+        Fut: std::future::Future<Output = napi::Result<R>>,
+    {
+        #[cfg(target_os = "macos")]
+        {
+            f().await
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            Err(napi::Error::from_reason("Unsupported platform (macOS expected)"))
+        }
     }
 }
 

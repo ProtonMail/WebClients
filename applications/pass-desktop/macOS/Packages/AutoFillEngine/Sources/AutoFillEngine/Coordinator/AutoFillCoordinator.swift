@@ -22,17 +22,15 @@ import AuthenticationServices
 import Core
 import DesignSystem
 import FactoryKit
-@preconcurrency import LocalAuthentication
 import Macro
 import SwiftUI
 
 @MainActor
 public final class AutoFillCoordinator<Delegate: AutoFillCoordinatorDelegate> {
-    @AppStorage(.oneTimeCodeAuthentication) private var oneTimeCodeAuthentication = true
     @LazyInjected(\UseCaseContainer.handleAutoFillAction) private var handleAutoFillAction
     @LazyInjected(\UseCaseContainer.handleCredentialRequest) private var handleCredentialRequest
+    @LazyInjected(\ContextContainer.hostAppBridge) private var hostAppBridge
 
-    private let laPolicy = LAPolicy.deviceOwnerAuthentication
     private let context: ASCredentialProviderExtensionContext
     public weak var delegate: Delegate?
 
@@ -47,25 +45,27 @@ public extension AutoFillCoordinator {
         case .configuration:
             showConfigurationView()
 
+        case let .autoFillWithoutInteraction(request):
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                await autofillWithoutInteraction(for: request)
+            }
+
         case let .autoFill(request):
-            if #available(macOS 15.0, *),
-               request is ASOneTimeCodeCredentialRequest,
-               oneTimeCodeAuthentication {
-                authenticateAndPerform { [weak self] in
-                    guard let self else { return }
-                    handle(request)
-                }
-            } else {
-                handle(request)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                await autofill(for: request)
             }
 
         case let .showAllLogins(serviceIdentifiers, passkeyCredentialRequestParams):
             ContextContainer.shared.register(serviceIdentifiers: serviceIdentifiers,
                                              passkeyCredentialRequestParams: passkeyCredentialRequestParams)
-            authenticateAndPerform(showLoginListView)
 
-        case .passkeyRegistration:
-            break
+            showLoginListView()
+
+        case let .passkeyRegistration(request):
+            ContextContainer.shared.register(passkeyRegistrationRequest: request)
+            showLoginListView(isPasskeyRegistration: true)
 
         case .showOneTimeCodes:
             // Show all login items with 2FA set up to let users manually select and autofill 2FA code
@@ -95,54 +95,40 @@ private extension AutoFillCoordinator {
     }
 
     func showConfigurationView() {
-        let view = ConfigurationView(isLoggedIn: .random()) { [weak self] in
+        let view = ConfigurationView(onClose: { [weak self] in
             guard let self else { return }
-            context.cancel(reason: .userCanceled)
-        }
+            cancelAutoFill()
+        })
         showView(view)
     }
 
-    func authenticateAndPerform(_ perform: @escaping @MainActor () -> Void) {
-        var error: NSError?
-        let reason = #localized("access information stored in Proton Pass")
-        let laContext = LAContext()
-        guard laContext.canEvaluatePolicy(laPolicy, error: &error) else {
-            context.cancel(reason: .failed)
-            return
-        }
-
-        laContext.evaluatePolicy(laPolicy, localizedReason: reason) { [weak self] authenticated, authError in
+    func showLoginListView(isPasskeyRegistration: Bool = false) {
+        showHostStatusView { [weak self] state in
             guard let self else { return }
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                if let authError {
-                    if let laError = authError as? LAError,
-                       laError.code == .userCancel {
-                        context.cancel(reason: .userCanceled)
-                    } else {
-                        handle(authError)
-                    }
-                    return
-                }
-                if authenticated {
-                    perform()
-                } else {
-                    context.cancel(reason: .failed)
-                }
+            if isPasskeyRegistration, state.passkeysDisabled {
+                return handle(AutoFillError.passkeysDisabled)
             }
+            let view = LoginListView(onResult: { [weak self] result in
+                guard let self else { return }
+                switch result {
+                case let .success(action):
+                    handle(action)
+
+                case let .failure(error):
+                    handle(error)
+                }
+            })
+            showView(view)
         }
     }
 
-    func showLoginListView() {
-        let view = LoginListView(onResult: { [weak self] result in
-            guard let self else { return }
-            switch result {
-            case let .success(action):
-                handle(action)
-            case let .failure(error):
-                handle(error)
-            }
-        })
+    /// Wait for the host app to be running and unlocked, then call `onUnlocked`
+    func showHostStatusView(onUnlocked: @escaping (HostAppState) -> Void) {
+        let view = HostStatusView(onUnlocked: onUnlocked,
+                                  onClose: { [weak self] in
+                                      guard let self else { return }
+                                      cancelAutoFill()
+                                  })
         showView(view)
     }
 }
@@ -150,6 +136,39 @@ private extension AutoFillCoordinator {
 // MARK: - AutoFill operations
 
 private extension AutoFillCoordinator {
+    func autofillWithoutInteraction(for request: any ASCredentialRequest) async {
+        await withHostAppState { state in
+            if state.isUnlocked {
+                handle(request)
+            } else {
+                context.cancelRequest(withError: ASExtensionError(.userInteractionRequired))
+            }
+        }
+    }
+
+    func autofill(for request: any ASCredentialRequest) async {
+        await withHostAppState { state in
+            if state.isUnlocked {
+                handle(request)
+            } else {
+                // Keep the extension open and fill the selected login once the host is unlocked
+                showHostStatusView { [weak self] _ in
+                    guard let self else { return }
+                    handle(request)
+                }
+            }
+        }
+    }
+
+    func withHostAppState(perform: (HostAppState) async throws -> Void) async {
+        do {
+            let state = try await hostAppBridge.getHostState()
+            try await perform(state)
+        } catch {
+            context.cancel(reason: .failed)
+        }
+    }
+
     func handle(_ request: ASCredentialRequest) {
         perform { [weak self] in
             guard let self else { return }
@@ -160,7 +179,18 @@ private extension AutoFillCoordinator {
     func handle(_ action: AutoFillAction) {
         perform { [weak self] in
             guard let self else { return }
-            try await handleAutoFillAction(context: context, action: action)
+            do {
+                try await handleAutoFillAction(context: context, action: action)
+            } catch {
+                // The host may have quit or locked since the login list was shown: wait for it and retry
+                guard let state = try? await hostAppBridge.getHostState(), !state.isUnlocked else {
+                    throw error
+                }
+                showHostStatusView { [weak self] _ in
+                    guard let self else { return }
+                    handle(action)
+                }
+            }
         }
     }
 
@@ -192,7 +222,11 @@ private extension AutoFillCoordinator {
                        cancelTitle: #localized("Cancel"),
                        onCancel: { [weak self] in
                            guard let self else { return }
-                           context.cancel(reason: .userCanceled)
+                           cancelAutoFill()
                        })
+    }
+
+    func cancelAutoFill() {
+        context.cancel(reason: .userCanceled)
     }
 }

@@ -25,6 +25,7 @@ public extension [Text] {
     var toText: Text {
         var finalText = Text(verbatim: "")
         for text in self {
+            // swiftlint:disable:next shorthand_operator
             finalText = finalText + text
         }
         return finalText

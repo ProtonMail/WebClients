@@ -18,8 +18,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
+import AuthenticationServices
+import Core
+
 enum AutoFillAction {
     case cancel
-    case autofillPassword(LoginUiModel)
-    case associateAndAutofillPassword(LoginUiModel)
+    case autofillPassword(LoginUiModel, associatedUrl: String?)
+    case authenticatePasskey(LoginUiModel, PasskeyUiModel, ASPasskeyCredentialRequestParameters)
+    case registerPasskey(LoginUiModel, any ASCredentialRequest)
 }

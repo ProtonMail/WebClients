@@ -37,7 +37,6 @@ const passDesktopDevDependencies = [
         'webpack.plugins.ts',
         'webpack.options.ts',
         'webpack.rules.ts',
-        'electron-builder.config.js',
     ]),
 ];
 

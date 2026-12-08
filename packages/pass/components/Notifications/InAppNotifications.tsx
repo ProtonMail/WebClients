@@ -14,6 +14,7 @@ import { InAppNotificationDisplayType } from '../../types/api/pass';
 import type { MaybeNull } from '../../types/utils';
 import { useAuthStore } from '../Core/AuthStoreProvider';
 import { useOnline } from '../Core/ConnectivityProvider';
+import { NativeAutofillDiscoveryModal } from '../NativeAutofill/NativeAutofillDiscoveryModal';
 import { InAppNotificationBanner, NotificationBanner } from './InAppNotificationBanner';
 import { InAppNotificationModal } from './InAppNotificationModal';
 import type { InAppNotificationRenderProps } from './WithInAppNotification';
@@ -58,15 +59,18 @@ export const InAppNotifications: FC = () => {
         if (Component) return visible ? <Component dense={EXTENSION_BUILD} notification={notification} /> : null;
     }
 
-    if (!prompt) return null;
-
     return (
-        <NotificationBanner
-            cta={{ disabled: loading, text: prompt.primary.label, onClick: onPrimary }}
-            dense={EXTENSION_BUILD}
-            title={prompt.title}
-            message={prompt.body}
-            onDismiss={dismiss}
-        />
+        <>
+            {prompt && (
+                <NotificationBanner
+                    cta={{ disabled: loading, text: prompt.primary.label, onClick: onPrimary }}
+                    dense={EXTENSION_BUILD}
+                    title={prompt.title}
+                    message={prompt.body}
+                    onDismiss={dismiss}
+                />
+            )}
+            {DESKTOP_BUILD && BUILD_TARGET === 'darwin' && <NativeAutofillDiscoveryModal />}
+        </>
     );
 };

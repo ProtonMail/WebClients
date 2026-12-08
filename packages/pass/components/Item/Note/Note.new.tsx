@@ -7,7 +7,7 @@ import { MAX_ITEM_NAME_LENGTH, MAX_ITEM_NOTE_LENGTH } from '../../../constants';
 import { useInitialValues } from '../../../hooks/items/useInitialValues';
 import { useItemDraft } from '../../../hooks/useItemDraft';
 import { usePortal } from '../../../hooks/usePortal';
-import { filesFormInitializer } from '../../../lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '../../../lib/file-attachments/helpers';
 import { obfuscateExtraFields } from '../../../lib/items/item.obfuscation';
 import { bindOTPSanitizer, sanitizeExtraField } from '../../../lib/items/item.utils';
 import { validateNoteForm } from '../../../lib/validation/note';
@@ -37,7 +37,7 @@ export const NoteNew: FC<ItemNewViewProps<'note'>> = ({ shareId, folderId, onSub
             shareId: options?.shareId ?? shareId,
             folderId: options ? options.folderId : folderId,
             extraFields: clone?.extraFields ?? [],
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
         };
     });
 

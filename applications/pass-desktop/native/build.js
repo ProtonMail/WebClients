@@ -16,23 +16,28 @@ const targets = (() => {
 
 // rustc strips Mach-O binaries with its bundled LLVM objcopy, whose output dyld rejects with
 // "mis-aligned LINKEDIT string pool" since the Xcode 27 linker. Strip with Apple's tool instead.
-const env = process.platform === 'darwin' ? { ...process.env, CARGO_PROFILE_RELEASE_STRIP: 'none' } : process.env;
+// macOS builds link the Swift bridge for AutoFill: its code checks for macOS 14.4 at runtime, but the
+// app must still load on macOS 13, the bridge's deployment target.
+const env =
+    process.platform === 'darwin'
+        ? { ...process.env, CARGO_PROFILE_RELEASE_STRIP: 'none', MACOSX_DEPLOYMENT_TARGET: '13.0' }
+        : process.env;
 
 for (const target of targets) {
     // Ensure rust target
     execSync(`rustup target add ${target}`, { stdio: 'inherit' });
     // Build napi bindings
-    execSync(`npm run build:napi -- --target ${target}`, { stdio: 'inherit', env });
+    execSync(`pnpm run build:napi --target ${target}`, { stdio: 'inherit', env });
     // Build rust host
-    execSync(`npm run build:host -- --target ${target}`, { stdio: 'inherit', env });
+    execSync(`pnpm run build:host --target ${target}`, { stdio: 'inherit', env });
 }
 
 // One build without target to have a /release build for dev
-execSync(`npm run build:host`, { stdio: 'inherit', env });
+execSync(`pnpm run build:host`, { stdio: 'inherit', env });
 
 // napi-rs regenerates index.d.ts with its own formatting, so reformat it to match the
 // committed style right away — otherwise every build shows a diff even with no real change.
-if (!process.env.CI) execSync('npx oxfmt --write index.d.ts', { stdio: 'inherit' });
+if (!process.env.CI) execSync('pnpm exec oxfmt --write index.d.ts', { stdio: 'inherit' });
 
 if (process.platform === 'darwin') {
     // Code sign mode binaries for macos
@@ -47,7 +52,7 @@ if (process.platform === 'darwin') {
     // Saving original built files in artifacts folder
     execSync('cp *.node artifacts');
     // Combine built binaries into one universal binary https://napi.rs/docs/cli/universalize
-    execSync('npm run universalize');
+    execSync('pnpm run universalize');
     if (sign) execSync(`codesign -s ${codesignIdentity} -f *.node`);
     // HACK: @electron-forge/plugin-webpack requires .node files to come from ./node_modules
     execSync('mkdir -p ../node_modules/_forgenative && cp -R *.node ../node_modules/_forgenative');

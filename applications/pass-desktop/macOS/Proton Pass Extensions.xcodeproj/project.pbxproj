@@ -1,559 +1,765 @@
-// !$*UTF8*$!
 {
-	archiveVersion = 1;
-	classes = {
-	};
-	objectVersion = 77;
-	objects = {
+  "archiveVersion" : "1",
+  "classes" : {
 
-/* Begin PBXBuildFile section */
-		53DAB27E2EF5B0E900523764 /* AutoFillEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 53DAB27D2EF5B0E900523764 /* AutoFillEngine */; };
-		53DF69442EE32E5700CF98F0 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53DF69432EE32E5700CF98F0 /* AuthenticationServices.framework */; };
-		53DF694F2EE32E5700CF98F0 /* Proton Pass AutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 53DF69412EE32E5700CF98F0 /* Proton Pass AutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-/* End PBXBuildFile section */
+  },
+  "objects" : {
+    "53A40A422F0340E400DB5517" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper",
+      "name" : "PassRustCore",
+      "path" : "Packages\/PassRustCore",
+      "sourceTree" : "<group>"
+    },
+    "53DAB27D2EF5B0E900523764" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "AutoFillEngine"
+    },
+    "53DAB27E2EF5B0E900523764" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "53DAB27D2EF5B0E900523764"
+    },
+    "53DAB2742EF5B05400523764" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper",
+      "name" : "AutoFillEngine",
+      "path" : "Packages\/AutoFillEngine",
+      "sourceTree" : "<group>"
+    },
+    "53DF693D2EE32E5700CF98F0" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXContainerItemProxy section */
-		53DF694D2EE32E5700CF98F0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 530488672EE32D890085291E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 53DF69402EE32E5700CF98F0;
-			remoteInfo = AutoFill;
-		};
-/* End PBXContainerItemProxy section */
+      ],
+      "isa" : "PBXSourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53DF693E2EE32E5700CF98F0" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+        "53DF69442EE32E5700CF98F0",
+        "53DAB27E2EF5B0E900523764"
+      ],
+      "isa" : "PBXFrameworksBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53DF693F2EE32E5700CF98F0" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXCopyFilesBuildPhase section */
-		53DF69542EE32E5700CF98F0 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				53DF694F2EE32E5700CF98F0 /* Proton Pass AutoFill.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
+      ],
+      "isa" : "PBXResourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53DF694D2EE32E5700CF98F0" : {
+      "containerPortal" : "530488672EE32D890085291E",
+      "isa" : "PBXContainerItemProxy",
+      "proxyType" : "1",
+      "remoteGlobalIDString" : "53DF69402EE32E5700CF98F0",
+      "remoteInfo" : "AutoFill"
+    },
+    "53DF694E2EE32E5700CF98F0" : {
+      "isa" : "PBXTargetDependency",
+      "target" : "53DF69402EE32E5700CF98F0",
+      "targetProxy" : "53DF694D2EE32E5700CF98F0"
+    },
+    "53DF694F2EE32E5700CF98F0" : {
+      "fileRef" : "53DF69412EE32E5700CF98F0",
+      "isa" : "PBXBuildFile",
+      "settings" : {
+        "ATTRIBUTES" : [
+          "RemoveHeadersOnCopy"
+        ]
+      }
+    },
+    "53DF69402EE32E5700CF98F0" : {
+      "buildConfigurationList" : "53DF69512EE32E5700CF98F0",
+      "buildPhases" : [
+        "53DF693D2EE32E5700CF98F0",
+        "53DF693E2EE32E5700CF98F0",
+        "53DF693F2EE32E5700CF98F0"
+      ],
+      "buildRules" : [
 
-/* Begin PBXFileReference section */
-		5304886F2EE32D890085291E /* Proton Pass Extensions.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Proton Pass Extensions.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		53A40A422F0340E400DB5517 /* PassRustCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = PassRustCore; path = Packages/PassRustCore; sourceTree = "<group>"; };
-		53DAB2742EF5B05400523764 /* AutoFillEngine */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = AutoFillEngine; path = Packages/AutoFillEngine; sourceTree = "<group>"; };
-		53DF69412EE32E5700CF98F0 /* Proton Pass AutoFill.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Proton Pass AutoFill.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
-		53DF69432EE32E5700CF98F0 /* AuthenticationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
-		53E40A5E2EF9F18E00349EE3 /* Core */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = Core; path = Packages/Core; sourceTree = "<group>"; };
-		53E451172EF5A40500913067 /* DesignSystem */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = DesignSystem; path = Packages/DesignSystem; sourceTree = "<group>"; };
-/* End PBXFileReference section */
+      ],
+      "dependencies" : [
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		53DF69502EE32E5700CF98F0 /* Exceptions for "AutoFill" folder in "Proton Pass AutoFill" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 53DF69402EE32E5700CF98F0 /* Proton Pass AutoFill */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+      ],
+      "fileSystemSynchronizedGroups" : [
+        "53DF69452EE32E5700CF98F0"
+      ],
+      "isa" : "PBXNativeTarget",
+      "name" : "Proton Pass AutoFill",
+      "packageProductDependencies" : [
+        "53DAB27D2EF5B0E900523764"
+      ],
+      "productName" : "AutoFill",
+      "productReference" : "53DF69412EE32E5700CF98F0",
+      "productType" : "com.apple.product-type.app-extension"
+    },
+    "53DF69412EE32E5700CF98F0" : {
+      "explicitFileType" : "wrapper.app-extension",
+      "includeInIndex" : "0",
+      "isa" : "PBXFileReference",
+      "path" : "Proton Pass AutoFill.appex",
+      "sourceTree" : "BUILT_PRODUCTS_DIR"
+    },
+    "53DF69422EE32E5700CF98F0" : {
+      "children" : [
+        "53DF69432EE32E5700CF98F0"
+      ],
+      "isa" : "PBXGroup",
+      "name" : "Frameworks",
+      "sourceTree" : "<group>"
+    },
+    "53DF69432EE32E5700CF98F0" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper.framework",
+      "name" : "AuthenticationServices.framework",
+      "path" : "System\/Library\/Frameworks\/AuthenticationServices.framework",
+      "sourceTree" : "SDKROOT"
+    },
+    "53DF69442EE32E5700CF98F0" : {
+      "fileRef" : "53DF69432EE32E5700CF98F0",
+      "isa" : "PBXBuildFile"
+    },
+    "53DF69452EE32E5700CF98F0" : {
+      "exceptions" : [
+        "53DF69502EE32E5700CF98F0"
+      ],
+      "isa" : "PBXFileSystemSynchronizedRootGroup",
+      "path" : "AutoFill",
+      "sourceTree" : "<group>"
+    },
+    "53DF69502EE32E5700CF98F0" : {
+      "isa" : "PBXFileSystemSynchronizedBuildFileExceptionSet",
+      "membershipExceptions" : [
+        "Info.plist"
+      ],
+      "target" : "53DF69402EE32E5700CF98F0"
+    },
+    "53DF69512EE32E5700CF98F0" : {
+      "buildConfigurations" : [
+        "53DF69522EE32E5700CF98F0",
+        "53DF69532EE32E5700CF98F0"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    },
+    "53DF69522EE32E5700CF98F0" : {
+      "buildSettings" : {
+        "CODE_SIGN_ENTITLEMENTS" : "AutoFill\/AutoFill.entitlements",
+        "CODE_SIGN_STYLE" : "Automatic",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_FILE" : "AutoFill\/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "Proton Pass AutoFill",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks",
+          "@executable_path\/..\/..\/..\/..\/Frameworks"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET" : "14.4",
+        "MARKETING_VERSION" : "1.33.1",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron.autofill",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS" : "YES",
+        "SKIP_INSTALL" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "53DF69532EE32E5700CF98F0" : {
+      "buildSettings" : {
+        "CODE_SIGN_ENTITLEMENTS" : "AutoFill\/AutoFill.entitlements",
+        "CODE_SIGN_IDENTITY" : "Developer ID Application",
+        "CODE_SIGN_STYLE" : "Manual",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_FILE" : "AutoFill\/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "Proton Pass AutoFill",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks",
+          "@executable_path\/..\/..\/..\/..\/Frameworks"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET" : "14.4",
+        "MARKETING_VERSION" : "1.33.1",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron.autofill",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER" : "Proton Pass Electron AutoFill",
+        "REGISTER_APP_GROUPS" : "YES",
+        "SKIP_INSTALL" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    },
+    "53DF69542EE32E5700CF98F0" : {
+      "buildActionMask" : "2147483647",
+      "dstPath" : "",
+      "dstSubfolderSpec" : "13",
+      "files" : [
+        "53DF694F2EE32E5700CF98F0"
+      ],
+      "isa" : "PBXCopyFilesBuildPhase",
+      "name" : "Embed Foundation Extensions",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53E40A5E2EF9F18E00349EE3" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper",
+      "name" : "Core",
+      "path" : "Packages\/Core",
+      "sourceTree" : "<group>"
+    },
+    "53E451172EF5A40500913067" : {
+      "isa" : "PBXFileReference",
+      "lastKnownFileType" : "wrapper",
+      "name" : "DesignSystem",
+      "path" : "Packages\/DesignSystem",
+      "sourceTree" : "<group>"
+    },
+    "53E586742FA0B4E700644A20" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		530488712EE32D8A0085291E /* Proton Pass Extensions */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Proton Pass Extensions";
-			sourceTree = "<group>";
-		};
-		53DF69452EE32E5700CF98F0 /* AutoFill */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				53DF69502EE32E5700CF98F0 /* Exceptions for "AutoFill" folder in "Proton Pass AutoFill" target */,
-			);
-			path = AutoFill;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+      ],
+      "isa" : "PBXSourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53E586752FA0B4E700644A20" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+        "530A4C012F0AB12300000004"
+      ],
+      "isa" : "PBXFrameworksBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53E586762FA0B4E700644A20" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXFrameworksBuildPhase section */
-		5304886C2EE32D890085291E /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		53DF693E2EE32E5700CF98F0 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				53DF69442EE32E5700CF98F0 /* AuthenticationServices.framework in Frameworks */,
-				53DAB27E2EF5B0E900523764 /* AutoFillEngine in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
+      ],
+      "isa" : "PBXResourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53E586772FA0B4E700644A20" : {
+      "buildConfigurationList" : "53E586882FA0B4E800644A20",
+      "buildPhases" : [
+        "53E586742FA0B4E700644A20",
+        "53E586752FA0B4E700644A20",
+        "53E586762FA0B4E700644A20"
+      ],
+      "buildRules" : [
 
-/* Begin PBXGroup section */
-		530488662EE32D890085291E = {
-			isa = PBXGroup;
-			children = (
-				530488712EE32D8A0085291E /* Proton Pass Extensions */,
-				53DF69452EE32E5700CF98F0 /* AutoFill */,
-				53DAB2742EF5B05400523764 /* AutoFillEngine */,
-				53E40A5E2EF9F18E00349EE3 /* Core */,
-				53E451172EF5A40500913067 /* DesignSystem */,
-				53A40A422F0340E400DB5517 /* PassRustCore */,
-				53DF69422EE32E5700CF98F0 /* Frameworks */,
-				530488702EE32D890085291E /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		530488702EE32D890085291E /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				5304886F2EE32D890085291E /* Proton Pass Extensions.app */,
-				53DF69412EE32E5700CF98F0 /* Proton Pass AutoFill.appex */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		53DF69422EE32E5700CF98F0 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				53DF69432EE32E5700CF98F0 /* AuthenticationServices.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-/* End PBXGroup section */
+      ],
+      "dependencies" : [
 
-/* Begin PBXNativeTarget section */
-		5304886E2EE32D890085291E /* Proton Pass Extensions */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 5304887A2EE32D8B0085291E /* Build configuration list for PBXNativeTarget "Proton Pass Extensions" */;
-			buildPhases = (
-				5304886B2EE32D890085291E /* Sources */,
-				5304886C2EE32D890085291E /* Frameworks */,
-				5304886D2EE32D890085291E /* Resources */,
-				53DF69542EE32E5700CF98F0 /* Embed Foundation Extensions */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				53DF694E2EE32E5700CF98F0 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				530488712EE32D8A0085291E /* Proton Pass Extensions */,
-			);
-			name = "Proton Pass Extensions";
-			packageProductDependencies = (
-			);
-			productName = "Proton Pass Extensions";
-			productReference = 5304886F2EE32D890085291E /* Proton Pass Extensions.app */;
-			productType = "com.apple.product-type.application";
-		};
-		53DF69402EE32E5700CF98F0 /* Proton Pass AutoFill */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 53DF69512EE32E5700CF98F0 /* Build configuration list for PBXNativeTarget "Proton Pass AutoFill" */;
-			buildPhases = (
-				53DF693D2EE32E5700CF98F0 /* Sources */,
-				53DF693E2EE32E5700CF98F0 /* Frameworks */,
-				53DF693F2EE32E5700CF98F0 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				53DF69452EE32E5700CF98F0 /* AutoFill */,
-			);
-			name = "Proton Pass AutoFill";
-			packageProductDependencies = (
-				53DAB27D2EF5B0E900523764 /* AutoFillEngine */,
-			);
-			productName = AutoFill;
-			productReference = 53DF69412EE32E5700CF98F0 /* Proton Pass AutoFill.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-/* End PBXNativeTarget section */
+      ],
+      "fileSystemSynchronizedGroups" : [
+        "53E586792FA0B4E800644A20"
+      ],
+      "isa" : "PBXNativeTarget",
+      "name" : "Proton Pass XPC Service",
+      "packageProductDependencies" : [
+        "530A4C012F0AB12300000002"
+      ],
+      "productName" : "XPC Service",
+      "productReference" : "53E586782FA0B4E800644A20",
+      "productType" : "com.apple.product-type.xpc-service"
+    },
+    "53E586782FA0B4E800644A20" : {
+      "explicitFileType" : "wrapper.xpc-service",
+      "includeInIndex" : "0",
+      "isa" : "PBXFileReference",
+      "path" : "Proton Pass XPC Service.xpc",
+      "sourceTree" : "BUILT_PRODUCTS_DIR"
+    },
+    "53E586792FA0B4E800644A20" : {
+      "exceptions" : [
+        "53E586872FA0B4E800644A20"
+      ],
+      "isa" : "PBXFileSystemSynchronizedRootGroup",
+      "path" : "XPC Service",
+      "sourceTree" : "<group>"
+    },
+    "53E586812FA0B4E800644A20" : {
+      "containerPortal" : "530488672EE32D890085291E",
+      "isa" : "PBXContainerItemProxy",
+      "proxyType" : "1",
+      "remoteGlobalIDString" : "53E586772FA0B4E700644A20",
+      "remoteInfo" : "XPC Service"
+    },
+    "53E586822FA0B4E800644A20" : {
+      "isa" : "PBXTargetDependency",
+      "target" : "53E586772FA0B4E700644A20",
+      "targetProxy" : "53E586812FA0B4E800644A20"
+    },
+    "53E586832FA0B4E800644A20" : {
+      "fileRef" : "53E586782FA0B4E800644A20",
+      "isa" : "PBXBuildFile",
+      "settings" : {
+        "ATTRIBUTES" : [
+          "RemoveHeadersOnCopy"
+        ]
+      }
+    },
+    "53E586842FA0B4E800644A20" : {
+      "buildActionMask" : "2147483647",
+      "dstPath" : "$(CONTENTS_FOLDER_PATH)\/XPCServices",
+      "dstSubfolderSpec" : "16",
+      "files" : [
+        "53E586832FA0B4E800644A20"
+      ],
+      "isa" : "PBXCopyFilesBuildPhase",
+      "name" : "Embed XPC Services",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "53E586852FA0B4E800644A20" : {
+      "buildSettings" : {
+        "CODE_SIGN_ENTITLEMENTS" : "XPC Service\/XPC Service.entitlements",
+        "CODE_SIGN_STYLE" : "Automatic",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_FILE" : "XPC Service\/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "XPC Service",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "MACOSX_DEPLOYMENT_TARGET" : "14.4",
+        "MARKETING_VERSION" : "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron.xpcservice",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS" : "YES",
+        "SKIP_INSTALL" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "53E586862FA0B4E800644A20" : {
+      "buildSettings" : {
+        "CODE_SIGN_ENTITLEMENTS" : "XPC Service\/XPC Service.entitlements",
+        "CODE_SIGN_IDENTITY" : "Developer ID Application",
+        "CODE_SIGN_STYLE" : "Manual",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_FILE" : "XPC Service\/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName" : "XPC Service",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "MACOSX_DEPLOYMENT_TARGET" : "14.4",
+        "MARKETING_VERSION" : "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron.xpcservice",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS" : "YES",
+        "SKIP_INSTALL" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    },
+    "53E586872FA0B4E800644A20" : {
+      "isa" : "PBXFileSystemSynchronizedBuildFileExceptionSet",
+      "membershipExceptions" : [
+        "Info.plist"
+      ],
+      "target" : "53E586772FA0B4E700644A20"
+    },
+    "53E586882FA0B4E800644A20" : {
+      "buildConfigurations" : [
+        "53E586852FA0B4E800644A20",
+        "53E586862FA0B4E800644A20"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    },
+    "530A4C012F0AB12300000001" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "Core"
+    },
+    "530A4C012F0AB12300000002" : {
+      "isa" : "XCSwiftPackageProductDependency",
+      "productName" : "Core"
+    },
+    "530A4C012F0AB12300000003" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "530A4C012F0AB12300000001"
+    },
+    "530A4C012F0AB12300000004" : {
+      "isa" : "PBXBuildFile",
+      "productRef" : "530A4C012F0AB12300000002"
+    },
+    "5304886A2EE32D890085291E" : {
+      "buildConfigurations" : [
+        "530488782EE32D8B0085291E",
+        "530488792EE32D8B0085291E"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    },
+    "5304886B2EE32D890085291E" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXProject section */
-		530488672EE32D890085291E /* Project object */ = {
-			isa = PBXProject;
-			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2600;
-				TargetAttributes = {
-					5304886E2EE32D890085291E = {
-						CreatedOnToolsVersion = 26.0;
-					};
-					53DF69402EE32E5700CF98F0 = {
-						CreatedOnToolsVersion = 26.0;
-					};
-				};
-			};
-			buildConfigurationList = 5304886A2EE32D890085291E /* Build configuration list for PBXProject "Proton Pass Extensions" */;
-			developmentRegion = en;
-			hasScannedForEncodings = 0;
-			knownRegions = (
-				en,
-				Base,
-			);
-			mainGroup = 530488662EE32D890085291E;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
-			productRefGroup = 530488702EE32D890085291E /* Products */;
-			projectDirPath = "";
-			projectRoot = "";
-			targets = (
-				5304886E2EE32D890085291E /* Proton Pass Extensions */,
-				53DF69402EE32E5700CF98F0 /* Proton Pass AutoFill */,
-			);
-		};
-/* End PBXProject section */
+      ],
+      "isa" : "PBXSourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5304886C2EE32D890085291E" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
+        "530A4C012F0AB12300000003"
+      ],
+      "isa" : "PBXFrameworksBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5304886D2EE32D890085291E" : {
+      "buildActionMask" : "2147483647",
+      "files" : [
 
-/* Begin PBXResourcesBuildPhase section */
-		5304886D2EE32D890085291E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		53DF693F2EE32E5700CF98F0 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXResourcesBuildPhase section */
+      ],
+      "isa" : "PBXResourcesBuildPhase",
+      "runOnlyForDeploymentPostprocessing" : "0"
+    },
+    "5304886E2EE32D890085291E" : {
+      "buildConfigurationList" : "5304887A2EE32D8B0085291E",
+      "buildPhases" : [
+        "5304886B2EE32D890085291E",
+        "5304886C2EE32D890085291E",
+        "5304886D2EE32D890085291E",
+        "53DF69542EE32E5700CF98F0",
+        "53E586842FA0B4E800644A20"
+      ],
+      "buildRules" : [
 
-/* Begin PBXSourcesBuildPhase section */
-		5304886B2EE32D890085291E /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		53DF693D2EE32E5700CF98F0 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		53DF694E2EE32E5700CF98F0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 53DF69402EE32E5700CF98F0 /* Proton Pass AutoFill */;
-			targetProxy = 53DF694D2EE32E5700CF98F0 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
-/* Begin XCBuildConfiguration section */
-		530488782EE32D8B0085291E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 2SB5Z68H26;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.7;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-			};
-			name = Debug;
-		};
-		530488792EE32D8B0085291E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 2SB5Z68H26;
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.7;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				SDKROOT = macosx;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
-		};
-		5304887B2EE32D8B0085291E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "Proton Pass Extensions/Proton_Pass.entitlements";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2SB5Z68H26;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.33.1;
-				PRODUCT_BUNDLE_IDENTIFIER = me.proton.pass.electron;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		5304887C2EE32D8B0085291E /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "Proton Pass Extensions/Proton_Pass.entitlements";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "3rd Party Mac Developer Application";
-				CODE_SIGN_STYLE = Manual;
-				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 2SB5Z68H26;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.33.1;
-				PRODUCT_BUNDLE_IDENTIFIER = me.proton.pass.electron;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Proton Pass Electron";
-				REGISTER_APP_GROUPS = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		53DF69522EE32E5700CF98F0 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = AutoFill/AutoFill.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 2SB5Z68H26;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AutoFill/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Proton Pass AutoFill";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				MARKETING_VERSION = 1.33.1;
-				PRODUCT_BUNDLE_IDENTIFIER = me.proton.pass.electron.autofill;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				REGISTER_APP_GROUPS = YES;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		53DF69532EE32E5700CF98F0 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = AutoFill/AutoFill.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "3rd Party Mac Developer Application";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = 2SB5Z68H26;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AutoFill/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Proton Pass AutoFill";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				MARKETING_VERSION = 1.33.1;
-				PRODUCT_BUNDLE_IDENTIFIER = me.proton.pass.electron.autofill;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "Proton Pass Electron AutoFill";
-				REGISTER_APP_GROUPS = YES;
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-/* End XCBuildConfiguration section */
-
-/* Begin XCConfigurationList section */
-		5304886A2EE32D890085291E /* Build configuration list for PBXProject "Proton Pass Extensions" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				530488782EE32D8B0085291E /* Debug */,
-				530488792EE32D8B0085291E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		5304887A2EE32D8B0085291E /* Build configuration list for PBXNativeTarget "Proton Pass Extensions" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				5304887B2EE32D8B0085291E /* Debug */,
-				5304887C2EE32D8B0085291E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		53DF69512EE32E5700CF98F0 /* Build configuration list for PBXNativeTarget "Proton Pass AutoFill" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				53DF69522EE32E5700CF98F0 /* Debug */,
-				53DF69532EE32E5700CF98F0 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-/* End XCConfigurationList section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		53DAB27D2EF5B0E900523764 /* AutoFillEngine */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = AutoFillEngine;
-		};
-/* End XCSwiftPackageProductDependency section */
-	};
-	rootObject = 530488672EE32D890085291E /* Project object */;
+      ],
+      "dependencies" : [
+        "53DF694E2EE32E5700CF98F0",
+        "53E586822FA0B4E800644A20"
+      ],
+      "fileSystemSynchronizedGroups" : [
+        "530488712EE32D8A0085291E"
+      ],
+      "isa" : "PBXNativeTarget",
+      "name" : "Proton Pass Extensions",
+      "packageProductDependencies" : [
+        "530A4C012F0AB12300000001"
+      ],
+      "productName" : "Proton Pass Extensions",
+      "productReference" : "5304886F2EE32D890085291E",
+      "productType" : "com.apple.product-type.application"
+    },
+    "5304886F2EE32D890085291E" : {
+      "explicitFileType" : "wrapper.application",
+      "includeInIndex" : "0",
+      "isa" : "PBXFileReference",
+      "path" : "Proton Pass Extensions.app",
+      "sourceTree" : "BUILT_PRODUCTS_DIR"
+    },
+    "5304887A2EE32D8B0085291E" : {
+      "buildConfigurations" : [
+        "5304887B2EE32D8B0085291E",
+        "5304887C2EE32D8B0085291E"
+      ],
+      "defaultConfigurationIsVisible" : "0",
+      "defaultConfigurationName" : "Release",
+      "isa" : "XCConfigurationList"
+    },
+    "5304887B2EE32D8B0085291E" : {
+      "buildSettings" : {
+        "ASSETCATALOG_COMPILER_APPICON_NAME" : "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" : "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS" : "Proton Pass Extensions\/Proton_Pass.entitlements",
+        "CODE_SIGN_STYLE" : "Automatic",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "ENABLE_PREVIEWS" : "YES",
+        "ENABLE_USER_SELECTED_FILES" : "readonly",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_KEY_LSApplicationCategoryType" : "public.app-category.utilities",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET" : "14.0",
+        "MARKETING_VERSION" : "1.33.1",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION" : "MainActor",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "5304887C2EE32D8B0085291E" : {
+      "buildSettings" : {
+        "ASSETCATALOG_COMPILER_APPICON_NAME" : "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" : "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS" : "Proton Pass Extensions\/Proton_Pass.entitlements",
+        "CODE_SIGN_IDENTITY" : "Developer ID Application",
+        "CODE_SIGN_STYLE" : "Manual",
+        "COMBINE_HIDPI_IMAGES" : "YES",
+        "CURRENT_PROJECT_VERSION" : "1",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_APP_SANDBOX" : "YES",
+        "ENABLE_HARDENED_RUNTIME" : "YES",
+        "ENABLE_PREVIEWS" : "YES",
+        "ENABLE_USER_SELECTED_FILES" : "readonly",
+        "GENERATE_INFOPLIST_FILE" : "YES",
+        "INFOPLIST_KEY_LSApplicationCategoryType" : "public.app-category.utilities",
+        "INFOPLIST_KEY_NSHumanReadableCopyright" : "",
+        "LD_RUNPATH_SEARCH_PATHS" : [
+          "$(inherited)",
+          "@executable_path\/..\/Frameworks"
+        ],
+        "MACOSX_DEPLOYMENT_TARGET" : "14.0",
+        "MARKETING_VERSION" : "1.33.1",
+        "PRODUCT_BUNDLE_IDENTIFIER" : "me.proton.pass.electron",
+        "PRODUCT_NAME" : "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER" : "Proton Pass Electron Distribution",
+        "REGISTER_APP_GROUPS" : "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS" : "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY" : "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION" : "MainActor",
+        "SWIFT_EMIT_LOC_STRINGS" : "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY" : "YES",
+        "SWIFT_VERSION" : "5.0"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    },
+    "530488662EE32D890085291E" : {
+      "children" : [
+        "530488712EE32D8A0085291E",
+        "53E586792FA0B4E800644A20",
+        "53DF69452EE32E5700CF98F0",
+        "53DAB2742EF5B05400523764",
+        "53E40A5E2EF9F18E00349EE3",
+        "53E451172EF5A40500913067",
+        "53A40A422F0340E400DB5517",
+        "53DF69422EE32E5700CF98F0",
+        "530488702EE32D890085291E"
+      ],
+      "isa" : "PBXGroup",
+      "sourceTree" : "<group>"
+    },
+    "530488672EE32D890085291E" : {
+      "attributes" : {
+        "BuildIndependentTargetsInParallel" : "1",
+        "LastSwiftUpdateCheck" : "2620",
+        "LastUpgradeCheck" : "2600",
+        "TargetAttributes" : {
+          "53DF69402EE32E5700CF98F0" : {
+            "CreatedOnToolsVersion" : "26.0"
+          },
+          "53E586772FA0B4E700644A20" : {
+            "CreatedOnToolsVersion" : "26.2"
+          },
+          "5304886E2EE32D890085291E" : {
+            "CreatedOnToolsVersion" : "26.0"
+          }
+        }
+      },
+      "buildConfigurationList" : "5304886A2EE32D890085291E",
+      "developmentRegion" : "en",
+      "hasScannedForEncodings" : "0",
+      "isa" : "PBXProject",
+      "knownRegions" : [
+        "en",
+        "Base"
+      ],
+      "mainGroup" : "530488662EE32D890085291E",
+      "minimizedProjectReferenceProxies" : "1",
+      "preferredProjectObjectVersion" : "77",
+      "productRefGroup" : "530488702EE32D890085291E",
+      "projectDirPath" : "",
+      "projectRoot" : "",
+      "targets" : [
+        "5304886E2EE32D890085291E",
+        "53DF69402EE32E5700CF98F0",
+        "53E586772FA0B4E700644A20"
+      ]
+    },
+    "530488702EE32D890085291E" : {
+      "children" : [
+        "5304886F2EE32D890085291E",
+        "53DF69412EE32E5700CF98F0",
+        "53E586782FA0B4E800644A20"
+      ],
+      "isa" : "PBXGroup",
+      "name" : "Products",
+      "sourceTree" : "<group>"
+    },
+    "530488712EE32D8A0085291E" : {
+      "isa" : "PBXFileSystemSynchronizedRootGroup",
+      "path" : "Proton Pass Extensions",
+      "sourceTree" : "<group>"
+    },
+    "530488782EE32D8B0085291E" : {
+      "buildSettings" : {
+        "ALWAYS_SEARCH_USER_PATHS" : "NO",
+        "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" : "YES",
+        "CLANG_ANALYZER_NONNULL" : "YES",
+        "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION" : "YES_AGGRESSIVE",
+        "CLANG_CXX_LANGUAGE_STANDARD" : "gnu++20",
+        "CLANG_ENABLE_MODULES" : "YES",
+        "CLANG_ENABLE_OBJC_ARC" : "YES",
+        "CLANG_ENABLE_OBJC_WEAK" : "YES",
+        "CLANG_WARN__DUPLICATE_METHOD_MATCH" : "YES",
+        "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING" : "YES",
+        "CLANG_WARN_BOOL_CONVERSION" : "YES",
+        "CLANG_WARN_COMMA" : "YES",
+        "CLANG_WARN_CONSTANT_CONVERSION" : "YES",
+        "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS" : "YES",
+        "CLANG_WARN_DIRECT_OBJC_ISA_USAGE" : "YES_ERROR",
+        "CLANG_WARN_DOCUMENTATION_COMMENTS" : "YES",
+        "CLANG_WARN_EMPTY_BODY" : "YES",
+        "CLANG_WARN_ENUM_CONVERSION" : "YES",
+        "CLANG_WARN_INFINITE_RECURSION" : "YES",
+        "CLANG_WARN_INT_CONVERSION" : "YES",
+        "CLANG_WARN_NON_LITERAL_NULL_CONVERSION" : "YES",
+        "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF" : "YES",
+        "CLANG_WARN_OBJC_LITERAL_CONVERSION" : "YES",
+        "CLANG_WARN_OBJC_ROOT_CLASS" : "YES_ERROR",
+        "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" : "YES",
+        "CLANG_WARN_RANGE_LOOP_ANALYSIS" : "YES",
+        "CLANG_WARN_STRICT_PROTOTYPES" : "YES",
+        "CLANG_WARN_SUSPICIOUS_MOVE" : "YES",
+        "CLANG_WARN_UNGUARDED_AVAILABILITY" : "YES_AGGRESSIVE",
+        "CLANG_WARN_UNREACHABLE_CODE" : "YES",
+        "COPY_PHASE_STRIP" : "NO",
+        "DEBUG_INFORMATION_FORMAT" : "dwarf",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_STRICT_OBJC_MSGSEND" : "YES",
+        "ENABLE_TESTABILITY" : "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING" : "YES",
+        "GCC_C_LANGUAGE_STANDARD" : "gnu17",
+        "GCC_DYNAMIC_NO_PIC" : "NO",
+        "GCC_NO_COMMON_BLOCKS" : "YES",
+        "GCC_OPTIMIZATION_LEVEL" : "0",
+        "GCC_PREPROCESSOR_DEFINITIONS" : [
+          "DEBUG=1",
+          "$(inherited)"
+        ],
+        "GCC_WARN_64_TO_32_BIT_CONVERSION" : "YES",
+        "GCC_WARN_ABOUT_RETURN_TYPE" : "YES_ERROR",
+        "GCC_WARN_UNDECLARED_SELECTOR" : "YES",
+        "GCC_WARN_UNINITIALIZED_AUTOS" : "YES_AGGRESSIVE",
+        "GCC_WARN_UNUSED_FUNCTION" : "YES",
+        "GCC_WARN_UNUSED_VARIABLE" : "YES",
+        "LOCALIZATION_PREFERS_STRING_CATALOGS" : "YES",
+        "MACOSX_DEPLOYMENT_TARGET" : "15.7",
+        "MTL_ENABLE_DEBUG_INFO" : "INCLUDE_SOURCE",
+        "MTL_FAST_MATH" : "YES",
+        "ONLY_ACTIVE_ARCH" : "YES",
+        "SDKROOT" : "macosx",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS" : "DEBUG $(inherited)",
+        "SWIFT_OPTIMIZATION_LEVEL" : "-Onone"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Debug"
+    },
+    "530488792EE32D8B0085291E" : {
+      "buildSettings" : {
+        "ALWAYS_SEARCH_USER_PATHS" : "NO",
+        "ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS" : "YES",
+        "CLANG_ANALYZER_NONNULL" : "YES",
+        "CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION" : "YES_AGGRESSIVE",
+        "CLANG_CXX_LANGUAGE_STANDARD" : "gnu++20",
+        "CLANG_ENABLE_MODULES" : "YES",
+        "CLANG_ENABLE_OBJC_ARC" : "YES",
+        "CLANG_ENABLE_OBJC_WEAK" : "YES",
+        "CLANG_WARN__DUPLICATE_METHOD_MATCH" : "YES",
+        "CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING" : "YES",
+        "CLANG_WARN_BOOL_CONVERSION" : "YES",
+        "CLANG_WARN_COMMA" : "YES",
+        "CLANG_WARN_CONSTANT_CONVERSION" : "YES",
+        "CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS" : "YES",
+        "CLANG_WARN_DIRECT_OBJC_ISA_USAGE" : "YES_ERROR",
+        "CLANG_WARN_DOCUMENTATION_COMMENTS" : "YES",
+        "CLANG_WARN_EMPTY_BODY" : "YES",
+        "CLANG_WARN_ENUM_CONVERSION" : "YES",
+        "CLANG_WARN_INFINITE_RECURSION" : "YES",
+        "CLANG_WARN_INT_CONVERSION" : "YES",
+        "CLANG_WARN_NON_LITERAL_NULL_CONVERSION" : "YES",
+        "CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF" : "YES",
+        "CLANG_WARN_OBJC_LITERAL_CONVERSION" : "YES",
+        "CLANG_WARN_OBJC_ROOT_CLASS" : "YES_ERROR",
+        "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER" : "YES",
+        "CLANG_WARN_RANGE_LOOP_ANALYSIS" : "YES",
+        "CLANG_WARN_STRICT_PROTOTYPES" : "YES",
+        "CLANG_WARN_SUSPICIOUS_MOVE" : "YES",
+        "CLANG_WARN_UNGUARDED_AVAILABILITY" : "YES_AGGRESSIVE",
+        "CLANG_WARN_UNREACHABLE_CODE" : "YES",
+        "COPY_PHASE_STRIP" : "NO",
+        "DEBUG_INFORMATION_FORMAT" : "dwarf-with-dsym",
+        "DEVELOPMENT_TEAM" : "2SB5Z68H26",
+        "ENABLE_NS_ASSERTIONS" : "NO",
+        "ENABLE_STRICT_OBJC_MSGSEND" : "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING" : "YES",
+        "GCC_C_LANGUAGE_STANDARD" : "gnu17",
+        "GCC_NO_COMMON_BLOCKS" : "YES",
+        "GCC_WARN_64_TO_32_BIT_CONVERSION" : "YES",
+        "GCC_WARN_ABOUT_RETURN_TYPE" : "YES_ERROR",
+        "GCC_WARN_UNDECLARED_SELECTOR" : "YES",
+        "GCC_WARN_UNINITIALIZED_AUTOS" : "YES_AGGRESSIVE",
+        "GCC_WARN_UNUSED_FUNCTION" : "YES",
+        "GCC_WARN_UNUSED_VARIABLE" : "YES",
+        "LOCALIZATION_PREFERS_STRING_CATALOGS" : "YES",
+        "MACOSX_DEPLOYMENT_TARGET" : "15.7",
+        "MTL_ENABLE_DEBUG_INFO" : "NO",
+        "MTL_FAST_MATH" : "YES",
+        "SDKROOT" : "macosx",
+        "SWIFT_COMPILATION_MODE" : "wholemodule"
+      },
+      "isa" : "XCBuildConfiguration",
+      "name" : "Release"
+    }
+  },
+  "objectVersion" : "77",
+  "rootObject" : "530488672EE32D890085291E"
 }

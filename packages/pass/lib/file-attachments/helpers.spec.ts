@@ -5,7 +5,7 @@ import type { ItemKey } from '../../types/crypto/pass-types';
 import type { FileDescriptor } from '../../types/data/files';
 import { exposePassCrypto } from '../crypto';
 import {
-    filesFormInitializer,
+    fileAttachmentBuilder,
     getExportFileName,
     getFileParts,
     intoFileDescriptors,
@@ -100,9 +100,9 @@ describe('intoFileDescriptors', () => {
     });
 });
 
-describe('filesFormInitializer', () => {
+describe('fileAttachmentBuilder', () => {
     test('should initialize with empty arrays by default', () => {
-        const result = filesFormInitializer();
+        const result = fileAttachmentBuilder();
 
         expect(result).toEqual({
             toAdd: [],
@@ -116,7 +116,7 @@ describe('filesFormInitializer', () => {
         const toRemove = ['2'];
         const toRestore = ['3'];
 
-        const result = filesFormInitializer({ toAdd, toRemove, toRestore });
+        const result = fileAttachmentBuilder({ toAdd, toRemove, toRestore });
 
         expect(result).toEqual({
             toAdd,
@@ -126,7 +126,7 @@ describe('filesFormInitializer', () => {
     });
 
     test('should handle partial values', () => {
-        const result = filesFormInitializer({ toAdd: ['1'] });
+        const result = fileAttachmentBuilder({ toAdd: ['1'] });
 
         expect(result).toEqual({
             toAdd: ['1'],

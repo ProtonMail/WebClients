@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { filesFormInitializer } from '@proton/pass/lib/file-attachments/helpers';
+import { fileAttachmentBuilder } from '@proton/pass/lib/file-attachments/helpers';
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { hasUserIdentifier, matchesLoginPassword } from '@proton/pass/lib/items/item.predicates';
 import { intoLoginItemPreview } from '@proton/pass/lib/items/item.utils';
@@ -58,7 +58,7 @@ const editLogin = (
             lastRevision: currentItem.revision,
             itemId,
             shareId,
-            files: filesFormInitializer(),
+            files: fileAttachmentBuilder(),
         })
         .then((res) => res.type === 'success');
 };
@@ -192,7 +192,7 @@ export const createAutoSaveService = () => {
                         optimisticId: payload.optimisticId,
                         shareId: payload.shareId,
                         folderId: payload.folderId,
-                        files: filesFormInitializer(),
+                        files: fileAttachmentBuilder(),
                     })
                     .then((res) => res.type === 'success');
             }

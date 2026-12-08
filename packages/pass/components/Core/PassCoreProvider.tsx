@@ -28,6 +28,7 @@ export const PassCoreProvider: FC<PropsWithChildren<PassCoreProviderProps>> = ({
     useEffect(() => {
         const client = ['desktop', 'web'].includes(core.endpoint) ? core.endpoint : 'extension';
         document.body.classList.add(`pass-${client}`);
+        void core.nativeAutofill?.init();
 
         if (wasm) {
             preloadPassUI()

@@ -4,12 +4,15 @@ import { join } from 'path';
 import { getAppVersionHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 
+import { native_macos as nativeMacOS } from 'proton-pass-desktop-native';
+
 import config from './app/config';
 import { WINDOWS_APP_ID } from './constants';
 import { handleDeepLink, pickDeepLinkFromArgv } from './lib/auth/deep-link';
 import { authInterceptors } from './lib/auth/interceptors';
 import { migrateSameSiteCookies, upgradeSameSiteCookies } from './lib/cookies';
 import { PLATFORM_CLIENT_ID } from './lib/env';
+import { isNativeAutofillSupported } from './lib/native-macos';
 import { fixSSOUrl } from './lib/sso';
 import { flushAll, installCookieFlush } from './lib/storage/storage.flush';
 import { getTheme } from './lib/theming';
@@ -210,7 +213,9 @@ const cleanup = await startup(app, ctx);
 // Wait for Electron to be initialized
 await app.whenReady();
 
-// Always use system DNS settings
+// Register with the XPC service as early as possible so the AutoFill extension
+// sees isRunning=true before it polls for the first time.
+if (isNativeAutofillSupported()) nativeMacOS.notifyHostRunning(true);
 app.configureHostResolver({
     enableAdditionalDnsQueryTypes: false,
     enableBuiltInResolver: true,
@@ -270,6 +275,7 @@ app.addListener('will-quit', async (event) => {
     if (exiting) return;
     event.preventDefault();
     exiting = true;
+    if (isNativeAutofillSupported()) nativeMacOS.notifyHostRunning(false);
     await cleanup();
     await flushAll(ctx.session);
     app.exit(0);

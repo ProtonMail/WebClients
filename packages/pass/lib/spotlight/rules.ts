@@ -242,3 +242,9 @@ export const createSshAgentInstructionsRules = () =>
         message: SpotlightMessage.SSH_AGENT_INSTRUCTIONS,
         when: (previous) => !previous,
     });
+
+export const createNativeAutofillDiscoveryRule = () =>
+    createSpotlightRule({
+        message: SpotlightMessage.NATIVE_AUTOFILL_DISCOVERY,
+        when: (previous) => !previous,
+    });
