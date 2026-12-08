@@ -5790,6 +5790,9 @@
       ],
       "Some invitations could not be loaded": [
         "Certaines invitations n'ont pas pu être chargées."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
       ]
     },
     "error": {
@@ -15743,6 +15746,12 @@
       ],
       "Your pm.me email is active": [
         "Votre e-mail pm.me est actif."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Cliquez sur ${ driveLogo } pour enregistrer les pièces jointes dans ${ DRIVE_SHORT_APP_NAME }, chiffrées."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nouveau : enregistrez les pièces jointes dans ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

@@ -5790,6 +5790,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Søket samsvarte med for mange resultater. Begrens søket, og prøv på nytt."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
       ]
     },
     "error": {
@@ -13791,7 +13794,7 @@
         "For arbeid eller min bedrift"
       ],
       "Haven't decided yet": [
-        "Har ikke bestemt meg enda"
+        "Har ikke bestemt meg ennå"
       ],
       "How did you hear about ${ BRAND_NAME }?": [
         "Hvordan hørte du om ${ BRAND_NAME }?"
@@ -13809,7 +13812,7 @@
         "Beholde min nåværende e-post, bruke ${ BRAND_NAME } for e-post som trenger ekstra personvern"
       ],
       "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
-        "Behold min nåværende e-post, bruk ${ BRAND_NAME } for nettkontoer og nyhetsbrev"
+        "Beholde min nåværende e-post, bruke ${ BRAND_NAME } for nettkontoer og nyhetsbrev"
       ],
       "Make ${ BRAND_NAME } my main email": [
         "Gjøre ${ BRAND_NAME } til hoved-e-posten min"
@@ -13818,7 +13821,7 @@
         "Sosiale medier eller et forum, f.eks. Instagram eller Reddit"
       ],
       "Switch from my current email to here over time": [
-        "Bytt fra min nåværende e-post til hit over tid"
+        "Bytte fra min nåværende e-post til hit over tid"
       ],
       "This is my first email": [
         "Dette er min første e-post"
@@ -13827,13 +13830,13 @@
         "Bruke den til privat eller sensitiv post"
       ],
       "Use it mostly for sign-ups and accounts": [
-        "Bruk den mest for registreringer og kontoer"
+        "Bruke den mest for registreringer og kontoer"
       ],
       "Which email did you use before?": [
         "Hvilken e-post brukte du før?"
       ],
       "Why did you join ${ MAIL_APP_NAME }?": [
-        "Hvorfor ble du med i ${ MAIL_APP_NAME }?"
+        "Hvorfor valgte du ${ MAIL_APP_NAME }?"
       ],
       "YouTube, a podcast or a creator": [
         "YouTube, en podcast eller en skaper"
@@ -15743,6 +15746,12 @@
       ],
       "Your pm.me email is active": [
         "Din pm.me-e-post er aktiv"
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Klikk på ${ driveLogo } for å lagre e-postvedlegg kryptert i ${ DRIVE_SHORT_APP_NAME }."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nytt: lagre vedlegg i ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

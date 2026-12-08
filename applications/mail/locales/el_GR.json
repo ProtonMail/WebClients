@@ -5790,6 +5790,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Η αναζήτησή σας ταίριαξε με υπερβολικό αριθμό αποτελεσμάτων. Παρακαλούμε περιορίστε την αναζήτησή σας και δοκιμάστε ξανά."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
       ]
     },
     "error": {
@@ -15754,6 +15757,12 @@
       ],
       "Your pm.me email is active": [
         "Το email pm.me σας είναι ενεργό"
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Κάντε κλικ στο ${ driveLogo } για να αποθηκεύσετε τα συνημμένα των μηνυμάτων ηλεκτρονικού ταχυδρομείου στο ${ DRIVE_SHORT_APP_NAME }, κρυπτογραφημένα."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Νέο: αποθήκευση συνημμένων στο ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
