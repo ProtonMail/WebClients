@@ -54,22 +54,29 @@ final class PassXPCHandler: NSObject, PassXPCServiceProtocol {
         reply()
     }
 
-    func notifyHostUnlocked(_ isUnlocked: Bool) {
+    func notifyHostState(isUnlocked: Bool, passkeysDisabled: Bool) {
         guard allowed(.host) else { return }
-        os_log("notifyHostUnlocked(%{public}@)", log: log, type: .info, isUnlocked ? "true" : "false")
-        service.setUnlocked(isUnlocked, from: connection)
+        os_log("notifyHostState(isUnlocked=%{public}@ passkeysDisabled=%{public}@)",
+               log: log,
+               type: .info,
+               isUnlocked ? "true" : "false",
+               passkeysDisabled ? "true" : "false")
+        service.setHostState(isUnlocked: isUnlocked, passkeysDisabled: passkeysDisabled, from: connection)
     }
 
-    func getHostState(withReply reply: (Bool, Bool) -> Void) {
+    func getHostState(withReply reply: (Bool, Bool, Bool) -> Void) {
         guard allowed(.autofillExtension) else {
-            reply(false, false)
+            reply(false, false, false)
             return
         }
-        let (isRunning, isUnlocked) = service.state
-        os_log("getHostState -> isRunning=%{public}@ isUnlocked=%{public}@",
-               log: log, type: .info,
-               isRunning ? "true" : "false", isUnlocked ? "true" : "false")
-        reply(isRunning, isUnlocked)
+        let (isRunning, isUnlocked, passkeysDisabled) = service.state
+        os_log("getHostState -> isRunning=%{public}@ isUnlocked=%{public}@ passkeysDisabled=%{public}@",
+               log: log,
+               type: .info,
+               isRunning ? "true" : "false",
+               isUnlocked ? "true" : "false",
+               passkeysDisabled ? "true" : "false")
+        reply(isRunning, isUnlocked, passkeysDisabled)
     }
 
     func requestItems(withReply reply: @escaping (String?) -> Void) {

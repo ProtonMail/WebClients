@@ -81,7 +81,7 @@ export const NativeAutofillDiscoveryModal: FC = () => {
 
             <ModalTwoFooter className="flex flex-column items-stretch text-center gap-1">
                 <Button color="norm" shape="solid" size="large" fullWidth onClick={onEnable} pill>
-                    {c('Action').t`Enable macOS Autofill`}
+                    {c('Action').t`Enable native macOS autofill`}
                 </Button>
                 <Button color="weak" shape="solid" size="large" onClick={close} pill>
                     {c('Action').t`Not now`}

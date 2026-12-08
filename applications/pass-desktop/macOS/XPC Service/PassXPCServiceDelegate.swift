@@ -66,6 +66,7 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
     private let queue = DispatchQueue(label: "me.proton.pass.electron.xpcservice.state")
     private var _isRunning = false
     private var _isUnlocked = false
+    private var _passkeysDisabled = false
     private var _hostConnectionId: ObjectIdentifier?
     private var _electronProxy: (any ElectronCallbackProtocol)?
     private var _pendingReplies: [String: (String?) -> Void] = [:]
@@ -78,8 +79,9 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
         _ = PeerRole.autofillExtension.requirement
     }
 
-    var state: (isRunning: Bool, isUnlocked: Bool) {
-        queue.sync { (_isRunning, _isUnlocked) }
+    // swiftlint:disable:next large_tuple
+    var state: (isRunning: Bool, isUnlocked: Bool, passkeysDisabled: Bool) {
+        queue.sync { (_isRunning, _isUnlocked, _passkeysDisabled) }
     }
 
     func registerHost(_ conn: NSXPCConnection) {
@@ -88,6 +90,7 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
             _hostConnectionId = connectionId
             _isRunning = true
             _isUnlocked = false
+            _passkeysDisabled = false
             _electronProxy = conn.remoteObjectProxy as? any ElectronCallbackProtocol
         }
         conn.invalidationHandler = { [weak self] in
@@ -95,14 +98,15 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
         }
     }
 
-    func setUnlocked(_ value: Bool, from conn: NSXPCConnection?) {
+    func setHostState(isUnlocked: Bool, passkeysDisabled: Bool, from conn: NSXPCConnection?) {
         let accepted = queue.sync {
             guard let conn, _hostConnectionId == ObjectIdentifier(conn) else { return false }
-            _isUnlocked = value
+            _isUnlocked = isUnlocked
+            _passkeysDisabled = passkeysDisabled
             return true
         }
         if !accepted {
-            os_log("Ignoring unlock state from unregistered connection", log: log, type: .error)
+            os_log("Ignoring host state from unregistered connection", log: log, type: .error)
         }
     }
 
@@ -113,6 +117,7 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
             _hostConnectionId = nil
             _isRunning = false
             _isUnlocked = false
+            _passkeysDisabled = false
             _electronProxy = nil
             // Electron is gone, nobody will ever deliver these
             let pending = (Array(_pendingReplies.values), Array(_pendingBoolReplies.values))

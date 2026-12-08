@@ -18,7 +18,7 @@ import { clientReady } from '../client';
 import { fileAttachmentBuilder } from '../file-attachments/helpers';
 import { sanitizeURL } from '../urls/utils/sanitize';
 import {
-    EMPTY_CREDENTIALS,
+    type NativeAutofillPolicy,
     intoNativeAutofillCredentials,
     intoNativeAutofillLogins,
     intoSanitizedPasskey,
@@ -31,6 +31,7 @@ type NativeAutofillServiceOptions = {
         getItem: (shareId: ShareId, itemId: ItemId) => Maybe<LoginItem>;
         getItems: () => LoginItem[];
         getItemIcon: (item: LoginItem) => Promise<Maybe<string>>;
+        getPolicy: () => NativeAutofillPolicy;
         onItemAutofilled: (item: UniqueItem, update?: ItemEditIntent<'login'>) => void;
         savePasskey: (update: ItemEditIntent<'login'>) => Promise<boolean>;
     };
@@ -51,13 +52,17 @@ export const createNativeAutofillService = ({
     let autofillEnabled = false;
     let lastStatus: Maybe<AppStatus>;
 
-    const onCredentialsRequested = (shareId: ShareId, itemId: ItemId): NativeAutofillCredentials => {
+    const notifyHostState = (status: AppStatus) =>
+        bridge.macos?.notifyHostState(clientReady(status), datasource.getPolicy().passkeyDisabled);
+
+    const onCredentialsRequested = (shareId: ShareId, itemId: ItemId): MaybeNull<NativeAutofillCredentials> => {
         const item = datasource.getItem(shareId, itemId);
         if (!item) logger.error(`[NativeAutofill] item ${logId(itemId)} in ${logId(shareId)} not found`);
-        return item ? intoNativeAutofillCredentials(item) : EMPTY_CREDENTIALS;
+        return item ? intoNativeAutofillCredentials(item, datasource.getPolicy()) : null;
     };
 
-    const onItemsRequested = (): NativeAutofillLogin[] => intoNativeAutofillLogins(datasource.getItems());
+    const onItemsRequested = (): NativeAutofillLogin[] =>
+        intoNativeAutofillLogins(datasource.getItems(), datasource.getPolicy());
 
     const onItemIconRequested = async (shareId: ShareId, itemId: ItemId): Promise<MaybeNull<string>> => {
         const item = datasource.getItem(shareId, itemId);
@@ -100,6 +105,11 @@ export const createNativeAutofillService = ({
         itemId: ItemId,
         passkey: NativePasskeyCreation
     ): Promise<boolean> => {
+        if (datasource.getPolicy().passkeyDisabled) {
+            logger.warn('[NativeAutofill] passkey creation blocked by organization policy');
+            return false;
+        }
+
         const item = datasource.getItem(shareId, itemId);
         if (!item) {
             logger.error(`[NativeAutofill] item ${logId(itemId)} in ${logId(shareId)} not found`);
@@ -127,7 +137,7 @@ export const createNativeAutofillService = ({
                 autofillEnabled = (await bridge.macos?.isAutofillEnabled().catch(() => false)) ?? false;
 
                 AppStateManager.subscribe(({ status }) => {
-                    bridge.macos?.notifyHostUnlocked(clientReady(status));
+                    void notifyHostState(status);
                     /** Every sign-out path ends up `UNAUTHORIZED`: wipe the indexed identities
                      * so they don't keep showing in macOS AutoFill. Locks keep the index. */
                     if (status === AppStatus.UNAUTHORIZED && lastStatus !== status) {
@@ -155,8 +165,9 @@ export const createNativeAutofillService = ({
 
         sync: () => {
             if (enabled) {
+                if (lastStatus) void notifyHostState(lastStatus);
                 const logins = datasource.getItems();
-                void bridge.macos?.indexLogins(intoNativeAutofillLogins(logins));
+                void bridge.macos?.indexLogins(intoNativeAutofillLogins(logins, datasource.getPolicy()));
             }
         },
     };

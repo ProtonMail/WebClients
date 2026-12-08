@@ -24,14 +24,16 @@ export interface MacOSBridge {
     indexLogins: (logins: NativeAutofillLogin[]) => Promise<void>;
     isAutofillEnabled: () => Promise<boolean>;
     isAutofillSupported: () => Promise<boolean>;
-    notifyHostUnlocked: (isUnlocked: boolean) => Promise<void>;
+    notifyHostState: (isUnlocked: boolean, passkeysDisabled: boolean) => Promise<void>;
     openSystemSettings: () => Promise<void>;
 
     /** Native extension requests answered from the renderer. `resolve`
      * returns the data. `preload.ts` owns the `requestId` and replies
      * back to the native extension via XPC messaging. */
     onItemsRequested: (resolve: () => NativeAutofillLogin[]) => () => void;
-    onCredentialsRequested: (resolve: (shareId: ShareId, itemId: ItemId) => NativeAutofillCredentials) => () => void;
+    onCredentialsRequested: (
+        resolve: (shareId: ShareId, itemId: ItemId) => MaybeNull<NativeAutofillCredentials>
+    ) => () => void;
     onItemIconRequested: (resolve: (shareId: ShareId, itemId: ItemId) => Promise<MaybeNull<string>>) => () => void;
     onItemAutofilled: (effect: (shareId: ShareId, itemId: ItemId, url?: MaybeNull<string>) => void) => () => void;
     onPasskeyCreated: (

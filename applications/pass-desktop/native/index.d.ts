@@ -109,7 +109,7 @@ export declare namespace native_macos {
     export function isAutofillEnabled(): boolean;
     export function isAutofillSupported(): boolean;
     export function notifyHostRunning(isRunning: boolean): void;
-    export function notifyHostUnlocked(isUnlocked: boolean): void;
+    export function notifyHostState(isUnlocked: boolean, passkeysDisabled: boolean): void;
     export function onCredentialsRequested(callback: (err: Error | null, arg: CredentialsRequest) => any): void;
     export function onItemAutofilled(callback: (err: Error | null, arg: ItemAutofilledRequest) => any): void;
     export function onItemIconRequested(callback: (err: Error | null, arg: ItemIconRequest) => any): void;

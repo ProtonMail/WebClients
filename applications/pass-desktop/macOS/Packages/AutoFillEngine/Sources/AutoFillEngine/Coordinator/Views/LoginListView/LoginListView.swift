@@ -246,21 +246,21 @@ private extension LoginListView {
 
                   TableColumn("Last autofilled at", value: \.sortableLastAutofilledDate) { login in
                       columnContent(for: login) {
-                          dateText(login.lastAutofilledRelativeDateString)
+                          dateText(login.lastAutofilledDateString)
                       }
                   }
                   .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
 
                   TableColumn("Modified at", value: \.modificationDate) { login in
                       columnContent(for: login) {
-                          dateText(login.modificationRelativeDateString)
+                          dateText(login.modificationDateString)
                       }
                   }
                   .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
 
                   TableColumn("Created at", value: \.creationDate) { login in
                       columnContent(for: login) {
-                          dateText(login.creationRelativeDateString)
+                          dateText(login.creationDateString)
                       }
                   }
                   .width(min: ColumnWidth.dateMin, max: ColumnWidth.dateMax)
@@ -328,8 +328,8 @@ private extension LoginListView {
             })
     }
 
-    func dateText(_ relative: String?) -> some View {
-        Text(verbatim: relative ?? "--")
+    func dateText(_ date: String?) -> some View {
+        Text(verbatim: date ?? "--")
             .foregroundStyle(.secondary)
             .lineLimit(nil)
             .fixedSize(horizontal: false, vertical: true)

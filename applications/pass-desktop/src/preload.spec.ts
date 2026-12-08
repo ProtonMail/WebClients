@@ -60,6 +60,15 @@ describe('MacOS bridge', () => {
         expect(ipcInvoke).toHaveBeenCalledWith(resChannel, requestId, '{"password":"pw"}');
     });
 
+    test('`onCredentialsRequested` forwards `null` when the item is not found', () => {
+        const requestId = uniqueId();
+        const resChannel = XPC_RESPONSE['native-macos:requestCredentials'];
+        macos.onCredentialsRequested(() => null);
+
+        ipcEmit('native-macos:requestCredentials', { requestId, shareId: 's2', itemId: 'i2' });
+        expect(ipcInvoke).toHaveBeenCalledWith(resChannel, requestId, null);
+    });
+
     test('`onItemIconRequested` forwards the `dataURL` image', async () => {
         const requestId = uniqueId();
         const resChannel = XPC_RESPONSE['native-macos:requestItemIcon'];

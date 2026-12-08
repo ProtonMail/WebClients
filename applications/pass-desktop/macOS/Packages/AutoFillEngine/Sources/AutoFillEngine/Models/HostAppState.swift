@@ -21,4 +21,5 @@
 struct HostAppState {
     let isRunning: Bool
     let isUnlocked: Bool
+    let passkeysDisabled: Bool
 }

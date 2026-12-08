@@ -5,8 +5,8 @@ pub fn notify_host_running(is_running: bool) {
     unsafe { swift_ffi::swift_notify_host_running(is_running) }
 }
 
-pub fn notify_host_unlocked(is_unlocked: bool) {
-    unsafe { swift_ffi::swift_notify_host_unlocked(is_unlocked) }
+pub fn notify_host_state(is_unlocked: bool, passkeys_disabled: bool) {
+    unsafe { swift_ffi::swift_notify_host_state(is_unlocked, passkeys_disabled) }
 }
 
 // A `None` payload is delivered as a null pointer, which the

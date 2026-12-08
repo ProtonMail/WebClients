@@ -104,7 +104,8 @@ const contextBridgeApi: ContextBridgeApi = {
                   indexLogins: (logins) => invoke('native-macos:indexLogins', JSON.stringify(logins)),
                   isAutofillEnabled: () => invoke('native-macos:isAutofillEnabled'),
                   isAutofillSupported: () => invoke('native-macos:isAutofillSupported'),
-                  notifyHostUnlocked: (isUnlocked) => invoke('native-macos:notifyHostUnlocked', isUnlocked),
+                  notifyHostState: (isUnlocked, passkeysDisabled) =>
+                      invoke('native-macos:notifyHostState', isUnlocked, passkeysDisabled),
                   openSystemSettings: () => invoke('native-macos:openSystemSettings'),
 
                   onItemsRequested: (resolve) =>
@@ -115,8 +116,8 @@ const contextBridgeApi: ContextBridgeApi = {
 
                   onCredentialsRequested: (resolve) =>
                       handler('native-macos:requestCredentials', ({ requestId, shareId, itemId }) => {
-                          const creds = JSON.stringify(resolve(shareId, itemId));
-                          return invoke('native-macos:deliverCredentials', requestId, creds);
+                          const creds = resolve(shareId, itemId);
+                          return invoke('native-macos:deliverCredentials', requestId, creds && JSON.stringify(creds));
                       }),
 
                   onItemIconRequested: (resolve) =>

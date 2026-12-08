@@ -122,6 +122,7 @@ const copyAutofillBundles = (appPath: string) => {
 };
 
 const bundleAutofill: PackagerHook = async ({ buildPath }) =>
+    // nosemgrep: path-join-resolve-traversal -- packager staging directory and fixed app name, not user input
     copyAutofillBundles(path.join(buildPath, 'Proton Pass.app'));
 
 const autofillOsxSign = {

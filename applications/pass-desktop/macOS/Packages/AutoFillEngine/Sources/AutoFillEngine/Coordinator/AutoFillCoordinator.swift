@@ -65,7 +65,7 @@ public extension AutoFillCoordinator {
 
         case let .passkeyRegistration(request):
             ContextContainer.shared.register(passkeyRegistrationRequest: request)
-            showLoginListView()
+            showLoginListView(isPasskeyRegistration: true)
 
         case .showOneTimeCodes:
             // Show all login items with 2FA set up to let users manually select and autofill 2FA code
@@ -102,9 +102,12 @@ private extension AutoFillCoordinator {
         showView(view)
     }
 
-    func showLoginListView() {
-        showHostStatusView { [weak self] in
+    func showLoginListView(isPasskeyRegistration: Bool = false) {
+        showHostStatusView { [weak self] state in
             guard let self else { return }
+            if isPasskeyRegistration, state.passkeysDisabled {
+                return handle(AutoFillError.passkeysDisabled)
+            }
             let view = LoginListView(onResult: { [weak self] result in
                 guard let self else { return }
                 switch result {
@@ -120,7 +123,7 @@ private extension AutoFillCoordinator {
     }
 
     /// Wait for the host app to be running and unlocked, then call `onUnlocked`
-    func showHostStatusView(onUnlocked: @escaping () -> Void) {
+    func showHostStatusView(onUnlocked: @escaping (HostAppState) -> Void) {
         let view = HostStatusView(onUnlocked: onUnlocked,
                                   onClose: { [weak self] in
                                       guard let self else { return }
@@ -149,7 +152,7 @@ private extension AutoFillCoordinator {
                 handle(request)
             } else {
                 // Keep the extension open and fill the selected login once the host is unlocked
-                showHostStatusView { [weak self] in
+                showHostStatusView { [weak self] _ in
                     guard let self else { return }
                     handle(request)
                 }
@@ -183,7 +186,7 @@ private extension AutoFillCoordinator {
                 guard let state = try? await hostAppBridge.getHostState(), !state.isUnlocked else {
                     throw error
                 }
-                showHostStatusView { [weak self] in
+                showHostStatusView { [weak self] _ in
                     guard let self else { return }
                     handle(action)
                 }

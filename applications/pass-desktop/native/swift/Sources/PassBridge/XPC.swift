@@ -202,7 +202,7 @@ private final class HostConnectionManager {
     private let lock = NSLock()
     private var connection: NSXPCConnection?
     private var shouldReconnect = false
-    private var lastUnlocked: Bool?
+    private var lastState: (isUnlocked: Bool, passkeysDisabled: Bool)?
 
     func connect() {
         let conn: NSXPCConnection? = lock.withLock {
@@ -259,8 +259,8 @@ private final class HostConnectionManager {
             os_log("registerHost reply received from XPC service", log: log, type: .info)
         }
         lock.withLock {
-            if let lastUnlocked {
-                p.notifyHostUnlocked(lastUnlocked)
+            if let lastState {
+                p.notifyHostState(isUnlocked: lastState.isUnlocked, passkeysDisabled: lastState.passkeysDisabled)
             }
         }
     }
@@ -275,15 +275,18 @@ private final class HostConnectionManager {
         conn?.invalidate()
     }
 
-    func notifyUnlocked(_ isUnlocked: Bool) {
+    func notifyState(isUnlocked: Bool, passkeysDisabled: Bool) {
         lock.withLock {
-            lastUnlocked = isUnlocked
+            lastState = (isUnlocked, passkeysDisabled)
             guard let conn = connection else {
-                os_log("notifyUnlocked(%{public}@) ignored — no connection", log: log, type: .error, isUnlocked ? "true" : "false")
+                os_log("notifyState(%{public}@) ignored — no connection",
+                       log: log,
+                       type: .error,
+                       isUnlocked ? "true" : "false")
                 return
             }
-            os_log("notifyUnlocked(%{public}@) sending", log: log, type: .info, isUnlocked ? "true" : "false")
-            proxy(on: conn)?.notifyHostUnlocked(isUnlocked)
+            os_log("notifyState(%{public}@) sending", log: log, type: .info, isUnlocked ? "true" : "false")
+            proxy(on: conn)?.notifyHostState(isUnlocked: isUnlocked, passkeysDisabled: passkeysDisabled)
         }
     }
 
@@ -328,9 +331,9 @@ public func notifyHostRunning(_ isRunning: Bool) {
     }
 }
 
-@_cdecl("swift_notify_host_unlocked")
-public func notifyHostUnlocked(_ isUnlocked: Bool) {
-    HostConnectionManager.shared.notifyUnlocked(isUnlocked)
+@_cdecl("swift_notify_host_state")
+public func notifyHostState(_ isUnlocked: Bool, _ passkeysDisabled: Bool) {
+    HostConnectionManager.shared.notifyState(isUnlocked: isUnlocked, passkeysDisabled: passkeysDisabled)
 }
 
 @_cdecl("swift_deliver_items")

@@ -47,11 +47,13 @@ public func passCodeSigningRequirement(identifier: String, applicationIdentifier
     /// The service watches this connection for invalidation to detect host exit/crash.
     func registerHost(withReply reply: @escaping () -> Void)
 
-    /// Electron calls when the vault locks or unlocks.
-    func notifyHostUnlocked(_ isUnlocked: Bool)
+    /// Electron calls when the vault locks or unlocks, or when the organization passkey policy changes.
+    func notifyHostState(isUnlocked: Bool, passkeysDisabled: Bool)
 
     /// Extension calls to read current host state.
-    func getHostState(withReply reply: @escaping (_ isRunning: Bool, _ isUnlocked: Bool) -> Void)
+    func getHostState(withReply reply: @escaping (_ isRunning: Bool,
+                                                  _ isUnlocked: Bool,
+                                                  _ passkeysDisabled: Bool) -> Void)
 
     /// Extension asks the host to deliver every login it has.
     /// Blocks until Electron delivers items or the host is unreachable.

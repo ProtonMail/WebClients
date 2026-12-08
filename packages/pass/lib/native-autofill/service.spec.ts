@@ -18,11 +18,14 @@ import { itemBuilder } from '../items/item.builder';
 import { sanitizeURL } from '../urls/utils/sanitize';
 import { type NativeAutofillService, createNativeAutofillService } from './service';
 import {
-    EMPTY_CREDENTIALS,
+    type NativeAutofillPolicy,
     intoNativeAutofillCredentials,
     intoNativeAutofillLogins,
     intoSanitizedPasskey,
 } from './utils';
+
+const ALLOW_ALL: NativeAutofillPolicy = { totpDisabled: false, passkeyDisabled: false };
+const DENY_ALL: NativeAutofillPolicy = { totpDisabled: true, passkeyDisabled: true };
 
 type Passkey = Unpack<LoginItem['data']['content']['passkeys']>;
 
@@ -59,6 +62,7 @@ describe('createNativeAutofillService', () => {
         getItem: Mock;
         getItems: Mock;
         getItemIcon: Mock;
+        getPolicy: Mock;
         onItemAutofilled: Mock;
         savePasskey: Mock;
     };
@@ -92,7 +96,7 @@ describe('createNativeAutofillService', () => {
 
         macos = {
             isAutofillSupported: vi.fn(),
-            notifyHostUnlocked: vi.fn(),
+            notifyHostState: vi.fn(),
             onItemsRequested: vi.fn(),
             onCredentialsRequested: vi.fn(),
             onItemIconRequested: vi.fn(),
@@ -108,6 +112,7 @@ describe('createNativeAutofillService', () => {
             getItem: vi.fn(),
             getItems: vi.fn(() => []),
             getItemIcon: vi.fn(),
+            getPolicy: vi.fn(() => ALLOW_ALL),
             onItemAutofilled: vi.fn(),
             savePasskey: vi.fn(),
         };
@@ -126,7 +131,7 @@ describe('createNativeAutofillService', () => {
             expect(macos.onItemIconRequested).not.toHaveBeenCalled();
 
             AppStateManager.setStatus(AppStatus.READY);
-            expect(macos.notifyHostUnlocked).not.toHaveBeenCalled();
+            expect(macos.notifyHostState).not.toHaveBeenCalled();
         });
 
         test('noops when `macos` bridge is unavailable', async () => {
@@ -135,7 +140,7 @@ describe('createNativeAutofillService', () => {
             await service.init();
 
             AppStateManager.setStatus(AppStatus.READY);
-            expect(macos.notifyHostUnlocked).not.toHaveBeenCalled();
+            expect(macos.notifyHostState).not.toHaveBeenCalled();
         });
 
         test('registers bridge listeners when native AutoFill is supported', async () => {
@@ -173,7 +178,7 @@ describe('createNativeAutofillService', () => {
 
             const [payload] = macos.indexLogins.mock.calls[0];
             expect(macos.indexLogins).toHaveBeenCalledTimes(1);
-            expect(payload).toEqual(intoNativeAutofillLogins(items));
+            expect(payload).toEqual(intoNativeAutofillLogins(items, ALLOW_ALL));
         });
     });
 
@@ -181,16 +186,31 @@ describe('createNativeAutofillService', () => {
         test('notifies host `true` on READY status', async () => {
             await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.READY);
-            expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(true);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(true, false);
         });
 
         test('notifies host `false` on non-READY status', async () => {
             await initTestService({ supported: true });
             AppStateManager.setStatus(AppStatus.SESSION_LOCKED);
-            expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(false);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(false, false);
 
             AppStateManager.setStatus(AppStatus.BOOTING);
-            expect(macos.notifyHostUnlocked).toHaveBeenLastCalledWith(false);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(false, false);
+        });
+
+        test('forwards the organization passkey policy', async () => {
+            datasource.getPolicy.mockReturnValue(DENY_ALL);
+            await initTestService({ supported: true });
+            AppStateManager.setStatus(AppStatus.READY);
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(true, true);
+        });
+
+        test('re-sends the host state on sync to pick up policy changes', async () => {
+            const { service } = await initTestService({ supported: true });
+            AppStateManager.setStatus(AppStatus.READY);
+            datasource.getPolicy.mockReturnValue(DENY_ALL);
+            service.sync();
+            expect(macos.notifyHostState).toHaveBeenLastCalledWith(true, true);
         });
 
         test('wipes indexed logins once when signed out', async () => {
@@ -223,7 +243,7 @@ describe('createNativeAutofillService', () => {
             macos.isAutofillEnabled.mockResolvedValue(true);
             await focus();
             expect(macos.indexLogins).toHaveBeenCalledTimes(1);
-            expect(macos.indexLogins).toHaveBeenCalledWith(intoNativeAutofillLogins(items));
+            expect(macos.indexLogins).toHaveBeenCalledWith(intoNativeAutofillLogins(items, ALLOW_ALL));
 
             await focus();
             expect(macos.indexLogins).toHaveBeenCalledTimes(1);
@@ -242,7 +262,7 @@ describe('createNativeAutofillService', () => {
             const itemB = createLogin({ name: 'B', totpUri: 'otpauth://totp/B' });
             datasource.getItems.mockReturnValue([itemA, itemB]);
             const { onItemsRequested } = await initTestService({ supported: true });
-            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB]));
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([itemA, itemB], ALLOW_ALL));
         });
 
         test('returns empty list when no items', async () => {
@@ -256,7 +276,15 @@ describe('createNativeAutofillService', () => {
             const trashed: LoginItem = { ...createLogin({ name: 'trashed' }), state: ItemState.Trashed };
             datasource.getItems.mockReturnValue([active, trashed]);
             const { onItemsRequested } = await initTestService({ supported: true });
-            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active]));
+            expect(onItemsRequested()).toEqual(intoNativeAutofillLogins([active], ALLOW_ALL));
+        });
+
+        test('strips TOTP and passkeys when disabled by organization policy', async () => {
+            const passkey = { keyId: 'key', rpId: 'proton.me' } as Passkey;
+            datasource.getItems.mockReturnValue([createLogin({ totpUri: 'otpauth://totp/X', passkeys: [passkey] })]);
+            datasource.getPolicy.mockReturnValue(DENY_ALL);
+            const { onItemsRequested } = await initTestService({ supported: true });
+            expect(onItemsRequested()).toEqual([expect.objectContaining({ hasTotp: false, passkeys: [] })]);
         });
     });
 
@@ -266,15 +294,25 @@ describe('createNativeAutofillService', () => {
             datasource.getItem.mockReturnValue(item);
             const { onCredsRequested } = await initTestService({ supported: true });
 
-            expect(onCredsRequested(item.shareId, item.itemId)).toEqual(intoNativeAutofillCredentials(item));
+            expect(onCredsRequested(item.shareId, item.itemId)).toEqual(intoNativeAutofillCredentials(item, ALLOW_ALL));
             expect(datasource.getItem).toHaveBeenCalledWith(item.shareId, item.itemId);
         });
 
-        test('returns empty credentials when not found', async () => {
+        test('strips TOTP and passkeys when disabled by organization policy', async () => {
+            const passkey = { keyId: 'key', rpId: 'proton.me', content: 'c2VjcmV0' } as Passkey;
+            const item = createLogin({ password: 'pw', totpUri: 'otpauth://totp/X', passkeys: [passkey] });
+            datasource.getItem.mockReturnValue(item);
+            datasource.getPolicy.mockReturnValue(DENY_ALL);
+            const { onCredsRequested } = await initTestService({ supported: true });
+
+            expect(onCredsRequested(item.shareId, item.itemId)).toEqual({ password: 'pw', totpUri: '', passkeys: [] });
+        });
+
+        test('returns `null` when not found', async () => {
             datasource.getItem.mockReturnValue(undefined);
             const { onCredsRequested } = await initTestService({ supported: true });
 
-            expect(onCredsRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toEqual(EMPTY_CREDENTIALS);
+            expect(onCredsRequested(uniqueId() as ShareId, uniqueId() as ItemId)).toBeNull();
         });
     });
 
@@ -426,6 +464,17 @@ describe('createNativeAutofillService', () => {
             const { onPasskeyCreated } = await initTestService({ supported: true });
 
             await expect(onPasskeyCreated(item.shareId, item.itemId, nativePasskey)).resolves.toBe(false);
+        });
+
+        test('returns false and skips save when passkeys are disabled by organization policy', async () => {
+            datasource.getItem.mockReturnValue(createLogin({ passkeys: [] }));
+            datasource.getPolicy.mockReturnValue(DENY_ALL);
+            const { onPasskeyCreated } = await initTestService({ supported: true });
+
+            await expect(onPasskeyCreated(uniqueId() as ShareId, uniqueId() as ItemId, nativePasskey)).resolves.toBe(
+                false
+            );
+            expect(datasource.savePasskey).not.toHaveBeenCalled();
         });
 
         test('returns false and skips save when item not found', async () => {

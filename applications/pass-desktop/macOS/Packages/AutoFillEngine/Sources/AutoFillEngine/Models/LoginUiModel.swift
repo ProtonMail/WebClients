@@ -22,7 +22,20 @@ import Core
 import Foundation
 
 // swiftlint:disable:next modifier_order
-nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
+private nonisolated(unsafe) let kRelativeDateFormatter = RelativeDateTimeFormatter()
+
+private let kAbsoluteFormatStyle = Date.FormatStyle.dateTime
+    .day(.twoDigits)
+    .month(.abbreviated)
+    .year(.extended())
+    .hour(.twoDigits(amPM: .omitted))
+    .minute(.twoDigits)
+
+/// Absolute date on the first line, relative one ("2 hours ago") on the second
+func dateString(for date: Date?) -> String? {
+    guard let date, let relative = kRelativeDateFormatter.string(for: date) else { return nil }
+    return "\(date.formatted(kAbsoluteFormatStyle))\n(\(relative))"
+}
 
 struct LoginUiModel: Identifiable, Equatable {
     let id: String
@@ -35,11 +48,11 @@ struct LoginUiModel: Identifiable, Equatable {
     let twoFaEnabled: Bool
     let shared: Bool
     let creationDate: Date
-    let creationRelativeDateString: String?
+    let creationDateString: String?
     let modificationDate: Date
-    let modificationRelativeDateString: String?
+    let modificationDateString: String?
     let lastAutofilledDate: Date?
-    let lastAutofilledRelativeDateString: String?
+    let lastAutofilledDateString: String?
     let passkeys: [PasskeyUiModel]
 
     var matched: Bool {
@@ -67,13 +80,13 @@ struct LoginUiModel: Identifiable, Equatable {
         self.shared = shared
 
         self.creationDate = creationDate
-        creationRelativeDateString = kRelativeDateFormatter.string(for: creationDate)
+        creationDateString = dateString(for: creationDate)
 
         self.modificationDate = modificationDate
-        modificationRelativeDateString = kRelativeDateFormatter.string(for: modificationDate)
+        modificationDateString = dateString(for: modificationDate)
 
         self.lastAutofilledDate = lastAutofilledDate
-        lastAutofilledRelativeDateString = kRelativeDateFormatter.string(for: lastAutofilledDate)
+        lastAutofilledDateString = dateString(for: lastAutofilledDate)
 
         self.passkeys = passkeys
     }

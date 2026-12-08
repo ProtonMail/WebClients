@@ -14,6 +14,8 @@ import { intoUserIdentifier } from '../items/item.utils';
 import type { SanitizedPasskey } from '../passkeys/types';
 import { intoPasskeyCreationData } from '../passkeys/utils';
 
+export type NativeAutofillPolicy = { totpDisabled: boolean; passkeyDisabled: boolean };
+
 const intoNativeAutofillPasskeys = (item: ItemRevision<'login'>): NativeAutofillPasskey[] =>
     item.data.content.passkeys.map((passkey) => ({
         keyId: passkey.keyId,
@@ -39,32 +41,32 @@ const intoNativeAutofillCredentialsPasskeys = (item: ItemRevision<'login'>): Nat
         content: passkey.content,
     }));
 
-export const intoNativeAutofillLogins = (items: ItemRevision<'login'>[]): NativeAutofillLogin[] =>
+export const intoNativeAutofillLogins = (
+    items: ItemRevision<'login'>[],
+    policy: NativeAutofillPolicy
+): NativeAutofillLogin[] =>
     items.filter(isActive).map((item) => ({
         shareId: item.shareId,
         itemId: item.itemId,
         title: item.data.metadata.name,
         emailOrUsername: intoUserIdentifier(item),
-        hasTotp: deobfuscate(item.data.content.totpUri).length > 0,
+        hasTotp: !policy.totpDisabled && deobfuscate(item.data.content.totpUri).length > 0,
         shared: isItemShared(item),
         autofillUrls: item.data.content.autofillUrls,
-        passkeys: intoNativeAutofillPasskeys(item),
+        passkeys: policy.passkeyDisabled ? [] : intoNativeAutofillPasskeys(item),
         createTime: item.createTime,
         modifyTime: item.modifyTime,
         lastUseTime: item.lastUseTime ?? 0,
     }));
 
-export const intoNativeAutofillCredentials = (item: ItemRevision<'login'>): NativeAutofillCredentials => ({
+export const intoNativeAutofillCredentials = (
+    item: ItemRevision<'login'>,
+    policy: NativeAutofillPolicy
+): NativeAutofillCredentials => ({
     password: deobfuscate(item.data.content.password),
-    totpUri: deobfuscate(item.data.content.totpUri),
-    passkeys: intoNativeAutofillCredentialsPasskeys(item),
+    totpUri: policy.totpDisabled ? '' : deobfuscate(item.data.content.totpUri),
+    passkeys: policy.passkeyDisabled ? [] : intoNativeAutofillCredentialsPasskeys(item),
 });
-
-export const EMPTY_CREDENTIALS: NativeAutofillCredentials = {
-    password: '',
-    totpUri: '',
-    passkeys: [],
-};
 
 export const intoSanitizedPasskey = (passkey: NativePasskeyCreation, config: PassConfig): SanitizedPasskey => ({
     keyId: passkey.keyId,

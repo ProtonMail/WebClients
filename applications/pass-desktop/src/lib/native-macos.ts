@@ -36,7 +36,7 @@ declare module './ipc' {
         'native-macos:indexLogins': IPCChannel<[string], void>;
         'native-macos:isAutofillEnabled': IPCChannel<[], boolean>;
         'native-macos:isAutofillSupported': IPCChannel<[], boolean>;
-        'native-macos:notifyHostUnlocked': IPCChannel<[boolean], void>;
+        'native-macos:notifyHostState': IPCChannel<[boolean, boolean], void>;
         'native-macos:openSystemSettings': IPCChannel<[], void>;
 
         /** Request: main → renderer (forward an inbound XPC request) */
@@ -129,7 +129,7 @@ export const setupIpcHandlers = (getWindow: () => MaybeNull<BrowserWindow>) => {
     setupIpcHandler('native-macos:enableAutofill', nativeMacOS.enableAutofill);
     setupIpcHandler('native-macos:indexLogins', nativeMacOS.indexLogins);
     setupIpcHandler('native-macos:isAutofillEnabled', nativeMacOS.isAutofillEnabled);
-    setupIpcHandler('native-macos:notifyHostUnlocked', nativeMacOS.notifyHostUnlocked);
+    setupIpcHandler('native-macos:notifyHostState', nativeMacOS.notifyHostState);
     setupIpcHandler('native-macos:openSystemSettings', onOpenSystemSettings);
 
     const bindXPC = createXPCBinder(getWindow);

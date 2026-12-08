@@ -18,7 +18,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Proton Pass. If not, see https://www.gnu.org/licenses/.
 
-enum AutoFillError: Error, CustomDebugStringConvertible {
+import Foundation
+import Macro
+
+enum AutoFillError: LocalizedError, CustomDebugStringConvertible {
     case delegateNotSet
     case canNotCompletePasskeyRegistration
     case unknownCredentialRequest
@@ -34,6 +37,7 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
     case credentialsNotFound(shareId: String, itemId: String)
     case failedToParseBase64ImageUrl(shareId: String, itemId: String)
     case passkeyNotFound(String)
+    case passkeysDisabled
 
     var debugDescription: String {
         switch self {
@@ -75,6 +79,20 @@ enum AutoFillError: Error, CustomDebugStringConvertible {
 
         case let .passkeyNotFound(keyId):
             "Passkey not found \(keyId)"
+
+        case .passkeysDisabled:
+            "Passkeys disabled by organization policy"
+        }
+    }
+
+    /// Read by `localizedDescription`. Only user-facing errors are localized, the others show the debug message
+    var errorDescription: String? {
+        switch self {
+        case .passkeysDisabled:
+            #localized("Your organization does not allow saving passkeys.", bundle: .module)
+
+        default:
+            debugDescription
         }
     }
 }

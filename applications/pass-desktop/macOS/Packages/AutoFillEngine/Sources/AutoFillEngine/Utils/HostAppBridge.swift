@@ -59,7 +59,7 @@ final class HostAppBridge: HostAppBridgeProtocol {
 
                 case let .failure(error) where error.isXPCConnectionError:
                     // The host app's mach service isn't reachable, i.e. the host app isn't running
-                    continuation.resume(returning: .init(isRunning: false, isUnlocked: false))
+                    continuation.resume(returning: .init(isRunning: false, isUnlocked: false, passkeysDisabled: false))
 
                 case let .failure(error):
                     continuation.resume(throwing: error)
@@ -193,8 +193,12 @@ final class HostAppBridge: HostAppBridgeProtocol {
 private extension HostAppBridge {
     func getHostState(completion: @escaping (Result<HostAppState, any Error>) -> Void) {
         withProxy(onSuccess: { proxy, complete in
-            proxy.getHostState { isRunning, isUnlocked in
-                complete { completion(.success(.init(isRunning: isRunning, isUnlocked: isUnlocked))) }
+            proxy.getHostState { isRunning, isUnlocked, passkeysDisabled in
+                complete {
+                    completion(.success(.init(isRunning: isRunning,
+                                              isUnlocked: isUnlocked,
+                                              passkeysDisabled: passkeysDisabled)))
+                }
             }
         }, onError: { error in
             completion(.failure(error))

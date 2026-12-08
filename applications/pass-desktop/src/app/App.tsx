@@ -40,6 +40,8 @@ import { getFirstUrl } from '@proton/pass/lib/urls/utils/autofill';
 import { intoDomainImageHostname } from '@proton/pass/lib/urls/utils/utils';
 import { itemAutofilled, itemEdit } from '@proton/pass/store/actions/creators/item';
 import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
+import { selectOrgPasskeyDisabled, selectOrgTOTPDisabled } from '@proton/pass/store/selectors/organization';
+import { selectCanLoadDomainImages } from '@proton/pass/store/selectors/settings';
 import { pipe } from '@proton/pass/utils/fp/pipe';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';
 import sentry from '@proton/shared/lib/helpers/sentry';
@@ -175,9 +177,14 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
                       getItem: (shareId, itemId) => selectItem<'login'>(shareId, itemId)(store.getState()),
                       getItems: () => selectVisibleLoginItems(store.getState()),
                       getItemIcon: async (item) => {
+                          if (!selectCanLoadDomainImages(store.getState())) return;
                           const domain = intoDomainImageHostname(getFirstUrl(item.data.content.autofillUrls) ?? '');
                           if (domain) return getDomainImage(domain);
                       },
+                      getPolicy: () => ({
+                          totpDisabled: selectOrgTOTPDisabled(store.getState()),
+                          passkeyDisabled: selectOrgPasskeyDisabled(store.getState()),
+                      }),
                       onItemAutofilled: async (item, update) => {
                           if (update) await store.asyncDispatch(itemEdit, update);
                           store.dispatch(itemAutofilled(item));

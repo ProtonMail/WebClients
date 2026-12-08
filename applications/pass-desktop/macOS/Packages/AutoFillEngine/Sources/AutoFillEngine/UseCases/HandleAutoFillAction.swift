@@ -81,11 +81,9 @@ struct HandleAutoFillAction: HandleAutoFillActionUseCase {
         case let .registerPasskey(login, request):
             do {
                 let response = try createPasskey(login: login, request: request)
-                let createdPasskey = try await withTimeout(seconds: 3) {
-                    try await bridge.notifyPasskeyCreated(shareId: login.shareId,
-                                                          itemId: login.itemId,
-                                                          passkey: .init(response))
-                }
+                let createdPasskey = try await bridge.notifyPasskeyCreated(shareId: login.shareId,
+                                                                           itemId: login.itemId,
+                                                                           passkey: .init(response))
                 if createdPasskey {
                     await context.completeRegistrationRequest(using: .init(response))
                 } else {

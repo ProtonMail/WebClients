@@ -157,11 +157,11 @@ pub mod native_macos {
         })
     }
 
-    // Call when the vault is unlocked (true) or locked (false).
+    // Call when the vault locks or unlocks, or when the organization passkey policy changes.
     #[napi]
-    pub fn notify_host_unlocked(is_unlocked: bool) -> napi::Result<()> {
+    pub fn notify_host_state(is_unlocked: bool, passkeys_disabled: bool) -> napi::Result<()> {
         run_if_macos(|| {
-            xpc::host_state::notify_host_unlocked(is_unlocked);
+            xpc::host_state::notify_host_state(is_unlocked, passkeys_disabled);
             Ok(())
         })
     }
