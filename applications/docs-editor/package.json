@@ -21,6 +21,7 @@
   "dependencies": {
     "@lexical/clipboard": "catalog:docs",
     "@lexical/code": "catalog:docs",
+    "@lexical/code-prism": "catalog:docs",
     "@lexical/dragon": "catalog:docs",
     "@lexical/extension": "catalog:docs",
     "@lexical/hashtag": "catalog:docs",
@@ -38,7 +39,7 @@
     "@lexical/text": "catalog:docs",
     "@lexical/utils": "catalog:docs",
     "@lexical/yjs": "catalog:docs",
-    "@proton-docs/docs-editor": "0.36.1",
+    "@proton-docs/docs-editor": "0.39.0",
     "@proton-docs/sheets-editor": "0.12.16",
     "@proton/account": "workspace:^",
     "@proton/app-context": "workspace:^",

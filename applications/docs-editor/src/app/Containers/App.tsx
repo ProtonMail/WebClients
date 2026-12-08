@@ -508,11 +508,11 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
             return selection
           })
 
-          let editorState: SerializedEditorState<SerializedLexicalNode> | null = null
+          let editorState: SerializedEditorState | null = null
           if (selection) {
             editor.update(
               () => {
-                const { nodes } = $generateJSONFromSelectedNodes(editor, selection)
+                const { nodes } = $generateJSONFromSelectedNodes<SerializedLexicalNode>(editor, selection)
                 editorState = getEditorStateFromSerializedNodes(nodes, (error, extra) =>
                   reportErrorToSentry(error, undefined, extra),
                 )
