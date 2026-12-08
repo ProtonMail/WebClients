@@ -26,6 +26,9 @@
     },
     "ignore": ["**/*.d.ts", "**/vendor/**", "packages/oxlint-config/src/optional/**"],
     "ignoreWorkspaces": ["packages/wasm/andromeda"],
+    "compilers": {
+        "scss": true
+    },
     "workspaces": {
         ".": {
             "entry": [],
@@ -49,29 +52,29 @@
                 "src/pages/**/*.{ts,tsx}",
                 "webpack.config.{js,ts}"
             ],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/account-docs": {
             "ignoreDependencies": ["proton-account"]
         },
         "applications/admin": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx,js,jsx}"]
+            "project": ["src/**/*.{ts,tsx,js,jsx,scss}"]
         },
         "applications/authenticator": {
             "entry": ["src/app/main.tsx", "webpack.config.{js,ts}", "webpack.options.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"],
+            "project": ["src/**/*.{ts,tsx,scss}"],
             "ignore": ["src/lib/api/types.ts"],
-            "ignoreDependencies": ["@proton/styles", "tsx"]
+            "ignoreDependencies": ["tsx"]
         },
         "applications/calendar": {
             "entry": ["src/app/index.{ts,tsx}", "src/app/bookings.tsx", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/console": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles", "@unleash/proxy-client-react", "react-router"]
+            "project": ["src/**/*.{ts,tsx,scss}"],
+            "ignoreDependencies": ["@unleash/proxy-client-react", "react-router"]
         },
         "applications/docs": {
             "entry": [
@@ -90,11 +93,11 @@
         },
         "applications/drive": {
             "entry": ["src/app/index.{ts,tsx}", "src/app/urls.tsx", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/inbox-desktop": {
             "entry": ["src/ipc/main.ts", "webpack.main.config.ts", "webpack.renderer.config.ts", "webpack.rules.ts"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/lumo": {
             "ignore": ["src/app/features/plan/useLumoPlanOptions.ts"],
@@ -108,21 +111,21 @@
         },
         "applications/mail": {
             "entry": ["src/app/index.{ts,tsx}", "src/app/eo.tsx", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/meet": {
-            "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}", "src/app/app.scss"],
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/meet-desktop": {
             "entry": ["src/ipc/main.ts", "webpack.main.config.ts", "webpack.renderer.config.ts", "webpack.rules.ts"],
-            "project": ["src/**/*.{ts,tsx}"],
+            "project": ["src/**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["ts-node"]
         },
         "applications/pass": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles", "webextension-polyfill"]
+            "project": ["src/**/*.{ts,tsx,scss}"],
+            "ignoreDependencies": ["webextension-polyfill"]
         },
         "applications/pass-desktop": {
             "entry": [
@@ -133,7 +136,7 @@
                 "webpack.plugins.ts",
                 "webpack.rules.ts"
             ],
-            "project": ["src/**/*.{ts,tsx}"],
+            "project": ["src/**/*.{ts,tsx,scss}"],
             "ignore": ["src/uninstallers/macos/daemon/launcher.ts"],
             "ignoreDependencies": ["electron-builder", "ts-node"]
         },
@@ -160,38 +163,37 @@
                 "webpack.config.{js,ts}",
                 "webpack.options.{js,ts}"
             ],
-            "project": ["src/**/*.{ts,tsx}", "tools/**/*.ts", "vendor/**/*.ts"],
+            "project": ["src/**/*.{ts,tsx,scss}", "tools/**/*.ts", "vendor/**/*.ts"],
             "ignoreDependencies": ["string-replace-loader"]
         },
         "applications/pdf-ui": {
             "entry": [],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/preview-sandbox": {
             "entry": ["src/index.ts", "src/previews/index.ts"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/storybook": {
             "entry": ["src/stories/**/*.stories.{ts,tsx}", "src/stories/**/*.mdx"],
-            "project": ["src/**/*.{ts,tsx,mdx}"]
+            "project": ["src/**/*.{ts,tsx,mdx,scss}"]
         },
         "applications/verify": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}", "src/app/Verify.scss"],
-            "project": ["src/**/*.{ts,tsx}"],
+            "project": ["src/**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["@unleash/proxy-client-react"]
         },
         "applications/vpn-settings": {
             "entry": ["src/app/index.{ts,tsx}", "src/pages/**/*.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "applications/wallet": {
             "entry": ["src/app/index.{ts,tsx}", "webpack.config.{js,ts}"],
-            "project": ["src/**/*.{ts,tsx}"]
+            "project": ["src/**/*.{ts,tsx,scss}"]
         },
         "packages/account": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignore": [
                 "breaches/breachAlertListener.ts",
                 "breaches/breachReportsSlice.ts",
@@ -202,197 +204,192 @@
         },
         "packages/account-recovery": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/account-security": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/activation": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/byoe": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/ai-assistant": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/app-context": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/atoms": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/calendar": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/calendar-settings": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/calendar-video-conferencing": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/challenge": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/chargebee": {
-            "entry": [],
-            "project": ["**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "entry": ["src/style.scss"],
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/colors": {
             "entry": ["tool/tool.ts"],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["ts-loader"]
         },
         "packages/components": {
             "entry": [],
-            "project": ["**/*.{js,jsx,ts,tsx}"]
+            "project": ["**/*.{js,jsx,ts,tsx,scss}"]
         },
         "packages/console": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/contacts": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/cross-storage": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/delegated-access": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/docs-core": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["@proton/raw-images"]
         },
         "packages/docs-proto": {
             "entry": ["lib/index.ts"],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/docs-shared": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/drive": {
             "entry": ["modules/sandbox/createSandboxedLibrary.ts", "modules/sandbox/sandboxed/index.ts"],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/encrypted-search": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/features": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/global-types": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/hooks": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/i18n": {
             "entry": ["scripts/*.mjs"],
-            "project": ["**/*.{js,mjs,ts,tsx}"],
+            "project": ["**/*.{js,mjs,ts,tsx,scss}"],
             "ignore": ["test/input/js/**"]
         },
         "packages/file-icons": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/file-preview": {
             "entry": [],
-            "project": ["**/*.{js,jsx,ts,tsx}"],
+            "project": ["**/*.{js,jsx,ts,tsx,scss}"],
             "ignore": ["iwad/**"]
         },
         "packages/icons": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/key-transparency": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/llm": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/lumo-api-client": {
             "entry": ["e2e/desktop-bridge-harness.ts"],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/lumo-ui": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/lumo-ui/storybook": {
             "entry": ["stories/**/*.mdx"],
-            "project": ["stories/**/*.{ts,tsx,mdx}"],
-            "ignoreDependencies": ["@proton/colors", "@proton/styles"]
+            "project": ["stories/**/*.{ts,tsx,mdx,scss}"]
         },
         "packages/mail": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/mail-composer": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/mail-message": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/mail-renderer": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/mail-settings": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/meet": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/metrics": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["json-schema-to-typescript"]
         },
         "packages/nav": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/offers": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/offers-delivery": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/organization": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/pack": {
             "entry": [
@@ -413,90 +410,89 @@
         },
         "packages/pass": {
             "entry": ["lib/globals/webextension-polyfill.stub.ts"],
-            "project": ["**/*.{js,mjs,ts,tsx}"],
+            "project": ["**/*.{js,mjs,ts,tsx,scss}"],
             "ignore": ["types/protobuf/*-v1.ts", "lib/extension/rules/v*/types.ts"],
             "ignoreDependencies": ["@protobuf-ts/plugin", "core-js", "json-schema-to-typescript", "tsx"]
         },
         "packages/payments": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["@proton/metrics"]
         },
         "packages/payments-hooks": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignoreDependencies": ["@proton/metrics"]
         },
         "packages/payments-ui": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
+            "project": ["**/*.{ts,tsx,scss}"],
             "ignore": ["./examples/utils.ts"],
             "ignoreDependencies": ["@proton/features", "@proton/metrics"]
         },
         "packages/polyfill": {
             "entry": [],
-            "project": ["**/*.{js,ts,tsx}"]
+            "project": ["**/*.{js,ts,tsx,scss}"]
         },
         "packages/oxfmt-config": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/raw-images": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/react-polymorphic-types": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/react-redux-store": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/recovery-kit": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/redux-shared-store": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/redux-shared-store-types": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/redux-utilities": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/safety-review": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"],
-            "ignoreDependencies": ["@proton/styles"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/service-accounts": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/sanitize": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/settings": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/shared": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/sieve": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/stylelint-config-proton": {
             "entry": [],
-            "project": ["**/*.{js,ts,tsx}"],
+            "project": ["**/*.{js,ts,tsx,scss}"],
             "ignoreDependencies": ["stylelint", "stylelint-config-prettier-scss"]
         },
         "packages/styles": {
@@ -506,39 +502,39 @@
         },
         "packages/telemetry-tracker": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/test-api": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/theme": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/types": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/unleash": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/utils": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/vitest-config": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/vpn": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "packages/wallet": {
             "entry": [],
-            "project": ["**/*.{ts,tsx}"]
+            "project": ["**/*.{ts,tsx,scss}"]
         },
         "tests": {
             "entry": [],
@@ -575,7 +571,7 @@
         },
         "utilities/playwright-mocks": {
             "entry": [],
-            "project": ["**/*.ts"]
+            "project": ["**/*.{ts,scss}"]
         },
         "utilities/publish": {
             "entry": [],
@@ -583,10 +579,8 @@
         },
         "utilities/repo-rules": {
             "entry": ["src/**/run.ts", "src/**/*.test.ts"],
-            "project": ["src/**/*.ts"]
+            "project": ["src/**/*.{ts,scss}"]
         },
-        "packages/charts": {
-            "ignoreDependencies": ["@proton/styles"]
-        }
+        "packages/charts": {}
     }
 }
