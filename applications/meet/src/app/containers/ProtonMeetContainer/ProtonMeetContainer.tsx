@@ -59,6 +59,7 @@ import { useMeetingCleanup } from '../../hooks/protonMeetContainer/useMeetingCle
 import { useMeetingConnection } from '../../hooks/protonMeetContainer/useMeetingConnection';
 import { useMeetingInfoHydration } from '../../hooks/protonMeetContainer/useMeetingInfoHydration';
 import { useMlsSession } from '../../hooks/protonMeetContainer/useMlsSession';
+import { useReloadIfNewVersionAvailableOnMount } from '../../hooks/protonMeetContainer/useReloadIfNewVersionAvailableOnMount';
 import { useRoomEventHandlers } from '../../hooks/protonMeetContainer/useRoomEventHandlers';
 import { useMeetingSetup } from '../../hooks/srp/useMeetingSetup';
 import { useAssignHost } from '../../hooks/useAssignHost';
@@ -439,6 +440,8 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         void handleInstantJoin();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useReloadIfNewVersionAvailableOnMount();
 
     useEffect(() => {
         if (!joinedRoom) {
