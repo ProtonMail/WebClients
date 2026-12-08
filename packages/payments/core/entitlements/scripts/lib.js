@@ -175,23 +175,41 @@ function formatOverrides(overrides) {
 }
 
 const ENUM_MEMBER = /^\s+\w+ = '([^']+)',$/;
-const DEPRECATED_TAG = /^\s+\* @deprecated /;
+const SINGLE_LINE_DESCRIPTION = /^\s+\/\*\* (.*) \*\/$/;
+const DEPRECATED_TAG = /^\s+\* @deprecated (.*)$/;
+const DESCRIPTION_LINE = /^\s+\* (.*)$/;
 
-function readEnumMembers(source) {
-    const deprecatedById = new Map();
-    let deprecated = false;
+function statusForDeprecationReason(reason) {
+    return Object.keys(DEPRECATION_REASONS).find((status) => DEPRECATION_REASONS[status] === reason) ?? 'archived';
+}
+
+function readGeneratedFeatures(source) {
+    const features = [];
+    let description = '';
+    let status;
     for (const line of source.split('\n')) {
-        if (DEPRECATED_TAG.test(line)) {
-            deprecated = true;
-            continue;
-        }
         const member = ENUM_MEMBER.exec(line);
         if (member) {
-            deprecatedById.set(member[1], deprecated);
-            deprecated = false;
+            features.push({ id: member[1], description, status });
+            description = '';
+            status = undefined;
+            continue;
+        }
+        const deprecated = DEPRECATED_TAG.exec(line);
+        if (deprecated) {
+            status = statusForDeprecationReason(deprecated[1]);
+            continue;
+        }
+        const singleLine = SINGLE_LINE_DESCRIPTION.exec(line) ?? DESCRIPTION_LINE.exec(line);
+        if (singleLine) {
+            description = singleLine[1];
         }
     }
-    return deprecatedById;
+    return features;
+}
+
+function readEnumMembers(source) {
+    return new Map(readGeneratedFeatures(source).map((feature) => [feature.id, Boolean(feature.status)]));
 }
 
 function summarizeEntitlementChanges(currentSource, nextSource) {
@@ -250,6 +268,7 @@ module.exports = {
     render,
     dropReleaseCandidates,
     formatOverrides,
+    readGeneratedFeatures,
     summarizeEntitlementChanges,
     renderSyncDescription,
 };
