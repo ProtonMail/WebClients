@@ -30,7 +30,7 @@ import {
 import { refetchServiceAccounts } from './slice';
 
 export const useServiceAccounts = () => {
-    // The slice is only in the account app's store, so the shared typed hooks do not know it.
+    // The slice is only in the account and Console apps' stores, so the shared typed hooks do not know it.
     const dispatch =
         baseUseDispatch<
             ThunkDispatch<ServiceAccountsThunkState & EntitlementsState, ProtonThunkArguments, UnknownAction>

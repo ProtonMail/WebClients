@@ -11,6 +11,7 @@ import { getGroupsPageAvailability } from '@proton/console/organization/getGroup
 import { getOrganizationFiltersPageAvailability } from '@proton/console/organization/getOrganizationFiltersPageAvailability';
 import { getOrganizationKeysPageAvailability } from '@proton/console/organization/getOrganizationKeysPageAvailability';
 import { getSecurityPageAvailability } from '@proton/console/organization/getSecurityPageAvailability';
+import { getServiceAccountsPageAvailability } from '@proton/console/organization/getServiceAccountsPageAvailability';
 import { getSharedServersPageAvailability } from '@proton/console/organization/getSharedServersPageAvailability';
 import { getSingleSignOnPageAvailability } from '@proton/console/organization/getSingleSignOnPageAvailability';
 import { getUsersPageAvailability } from '@proton/console/organization/getUsersPageAvailability';
@@ -509,11 +510,12 @@ export const getOrganizationAppRoutes = ({
             text: c('Title').t`Service accounts`,
             to: '/service-accounts',
             icon: IcRobot,
-            available:
-                isServiceAccountsEnabled &&
-                isOrgConfigured &&
-                entitlements.hasServiceAccounts &&
-                permissions['account.service_account.read'],
+            available: getServiceAccountsPageAvailability({
+                organization,
+                entitlements,
+                permissions,
+                isServiceAccountsEnabled,
+            }).serviceAccounts,
             subsections: [
                 {
                     id: 'service-accounts-list',

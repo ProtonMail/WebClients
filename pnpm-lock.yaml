@@ -2095,6 +2095,9 @@ importers:
       '@proton/redux-utilities':
         specifier: workspace:^
         version: link:../../packages/redux-utilities
+      '@proton/service-accounts':
+        specifier: workspace:^
+        version: link:../../packages/service-accounts
       '@proton/settings':
         specifier: workspace:^
         version: link:../../packages/settings
