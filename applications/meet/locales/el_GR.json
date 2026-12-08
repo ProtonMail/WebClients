@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } επισυνημμένο"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } έτοιμο για αποστολή"
+      ],
       "${ name } joined the meeting": [
         "Ο χρήστης ${ name } συμμετείχε στη συνάντηση"
       ],
@@ -252,6 +258,9 @@
       "Assign new host": [
         "Ανάθεση νέου οικοδεσπότη"
       ],
+      "Attach a file": [
+        "Επισύναψη αρχείου"
+      ],
       "Attach screenshot(s)": [
         "Επισύναψη στιγμιότυπου/ων οθόνης"
       ],
@@ -270,6 +279,9 @@
       "Cancel": [
         "Ακύρωση"
       ],
+      "Cancel upload": [
+        "Ακύρωση μεταφόρτωσης"
+      ],
       "Change password": [
         "Αλλαγή κωδικού πρόσβασης"
       ],
@@ -278,6 +290,9 @@
       ],
       "Chat with us": [
         "Επικοινωνήστε μαζί μας"
+      ],
+      "Clear whiteboard": [
+        "Σβήσιμο πίνακα"
       ],
       "Close": [
         "Κλείσιμο"
@@ -348,6 +363,9 @@
       "Desync audio output": [
         "Αποσυγχρονισμός εξόδου ήχου"
       ],
+      "Details": [
+        "Λεπτομέρειες"
+      ],
       "Disable ${ participantName }'s video": [
         "Απενεργοποίηση βίντεο του ${ participantName }"
       ],
@@ -380,6 +398,9 @@
       ],
       "Download": [
         "Λήψη"
+      ],
+      "Download ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
       ],
       "Download app": [
         "Λήψη εφαρμογής"
@@ -426,8 +447,14 @@
       "End meeting for all": [
         "Τερματισμός σύσκεψης για όλους"
       ],
+      "Export image": [
+        "Εξαγωγή εικόνας"
+      ],
       "Fail audio output pin": [
         "Ακίδα εξόδου ήχου σφάλματος"
+      ],
+      "Fit to window": [
+        "Προσαρμογή στο παράθυρο"
       ],
       "Forgot password?": [
         "Ξεχάσατε τον κωδικό πρόσβασης;"
@@ -522,6 +549,9 @@
       "Lower hand": [
         "Κατεβάστε το χέρι"
       ],
+      "Mark as favorite": [
+        "Ορισμός ως αγαπημένο"
+      ],
       "Meeting debug": [
         "Αποσφαλμάτωση σύσκεψης"
       ],
@@ -570,6 +600,15 @@
       "Not now": [
         "Όχι τώρα"
       ],
+      "Open": [
+        "Άνοιγμα"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Άνοιγμα του ${ attachment.name } στο ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Άνοιγμα ${ name }"
+      ],
       "Open link": [
         "Άνοιγμα συνδέσμου"
       ],
@@ -593,6 +632,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Εικόνα-μέσα-σε-εικόνα κατά την κοινή χρήση"
+      ],
+      "Play ${ name }": [
+        "Παίξε ${ name }"
       ],
       "Playing back...": [
         "Αναπαραγωγή..."
@@ -661,6 +703,12 @@
       "Remove ${ name }": [
         "Αφαίρεση ${ name }"
       ],
+      "Remove attachment": [
+        "Αφαίρεση συνημμένου"
+      ],
+      "Remove from favorites": [
+        "Κατάργηση από τα αγαπημένα"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Αφαίρεση αντίδρασης ${ emoji }, ${ identities.length } αντίδραση",
         "Αφαίρεση αντίδρασης ${ emoji }, ${ identities.length } αντιδράσεις"
@@ -686,8 +734,14 @@
       "Reset to defaults": [
         "Επαναφορά προεπιλογών"
       ],
+      "Restore": [
+        "Επαναφορά"
+      ],
       "Resume": [
         "Συνέχεια"
+      ],
+      "Retry": [
+        "Δοκιμάστε ξανά"
       ],
       "Return to dashboard": [
         "Επιστροφή στον πίνακα εργαλείων"
@@ -725,11 +779,23 @@
       "Send reply": [
         "Αποστολή απάντησης"
       ],
+      "Set as album cover": [
+        "Ορισμός ως εξώφυλλο άλμπουμ"
+      ],
       "Settings": [
         "Ρυθμίσεις"
       ],
+      "Share": [
+        "Κοινοποίηση"
+      ],
       "Share screen": [
         "Κοινοποίηση οθόνης"
+      ],
+      "Share via link": [
+        "Κοινοποίηση με σύνδεσμο"
+      ],
+      "Sharing options": [
+        "Επιλογές κοινοποίησης"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Εμφάνιση ${ hiddenReplyCount } προηγούμενης απάντησης",
@@ -744,11 +810,11 @@
       "Show participants": [
         "Εμφάνιση συμμετεχόντων"
       ],
+      "Show preview": [
+        "Εμφάνιση προεπισκόπησης"
+      ],
       "Show timezones": [
         "Εμφάνιση ζωνών ώρας"
-      ],
-      "Show whiteboard": [
-        "Εμφάνιση λευκοπίνακα"
       ],
       "Sign in": [
         "Είσοδος"
@@ -795,9 +861,6 @@
       "Start Recording Track Stats": [
         "Έναρξη Καταγραφής Στατιστικών"
       ],
-      "Start whiteboard": [
-        "Εκκίνηση λευκοπίνακα"
-      ],
       "Start your own meeting": [
         "Ξεκινήστε τη δική σας σύσκεψη"
       ],
@@ -840,6 +903,9 @@
       "The current link will stop working.": [
         "Ο τρέχων σύνδεσμος θα σταματήσει να λειτουργεί."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Εναλλαγή ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Μεταγραφή"
       ],
@@ -848,6 +914,9 @@
       ],
       "Try another method": [
         "Δοκιμάστε μια άλλη μέθοδο"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Παρακαλώ προσπαθήστε να αποθηκεύσετε ξανά. Η αποθήκευση απέτυχε λόγω: ${ saveError }"
       ],
       "Upgrade": [
         "Αναβάθμιση"
@@ -891,11 +960,23 @@
       "View": [
         "Προβολή"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Δείτε την παρουσίαση του ${ presenterName }"
+      ],
       "View invoice": [
         "Προβολή τιμολογίου"
       ],
       "View security details": [
         "Προβολή λεπτομερειών ασφαλείας"
+      ],
+      "View the presentation": [
+        "Δείτε την παρουσίαση"
+      ],
+      "View whiteboard": [
+        "Προβολή πίνακα"
+      ],
+      "View your presentation": [
+        "Δείτε την παρουσίασή σας"
       ],
       "Virtual backgrounds": [
         "Εικονικά φόντα"
@@ -911,6 +992,12 @@
       ],
       "Whiteboard": [
         "Λευκοπίνακας"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
       ]
     },
     "Action for camera": {
@@ -921,6 +1008,11 @@
     "Action for microphone": {
       "Continue without it": [
         "Συνέχιση χωρίς αυτό"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Άνοιγμα με ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2141,6 +2233,9 @@
       "Copying item to a non-folder is not allowed": [
         "Η αντιγραφή στοιχείου σε μη φάκελο δεν επιτρέπεται"
       ],
+      "Could not download the file": [
+        "Δεν ήταν δυνατή η λήψη του αρχείου"
+      ],
       "Could not find an available name": [
         "Δεν ήταν δυνατή η εύρεση ενός διαθέσιμου ονόματος"
       ],
@@ -2158,6 +2253,9 @@
       ],
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
+      ],
+      "Could not upload the file": [
+        "Δεν ήταν δυνατή η μεταφόρτωση του αρχείου"
       ],
       "Couldn’t admit participant. Try again.": [
         "Δεν ήταν δυνατή η προσθήκη συμμετέχοντος. Δοκιμάστε ξανά."
@@ -2255,9 +2353,6 @@
       "Failed to get inviter keys": [
         "Αποτυχία λήψης κλειδιών προσκλητού"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Αποτυχία σύνδεσης στη σύσκεψη. Παρακαλούμε δοκιμάστε ξανά αργότερα."
-      ],
       "Failed to join meeting. Please try again.": [
         "Αποτυχία σύνδεσης στη σύσκεψη. Παρακαλούμε δοκιμάστε ξανά."
       ],
@@ -2266,6 +2361,9 @@
       ],
       "Failed to load the membership data": [
         "Αποτυχία φόρτωσης των δεδομένων συνδρομών"
+      ],
+      "Failed to load the STL preview": [
+        "Αποτυχία φόρτωσης της προεπισκόπησης STL"
       ],
       "Failed to rotate personal meeting link": [
         "Αποτυχία περιστροφής προσωπικού συνδέσμου σύσκεψης"
@@ -2284,6 +2382,9 @@
       ],
       "File has no revision": [
         "Το αρχείο δεν έχει αναθεώρηση"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Δεν είναι δυνατή η επισύναψη αρχείων μεγαλύτερων από ${ maxSize }"
       ],
       "Host not changed. Try again.": [
         "Ο οικοδεσπότης δεν άλλαξε. Προσπαθήστε ξανά."
@@ -2499,6 +2600,9 @@
       "Screen share is not supported on your device": [
         "Η κοινή χρήση οθόνης δεν υποστηρίζεται στη συσκευή σας"
       ],
+      "Send or remove the attached file first": [
+        "Στείλτε ή αφαιρέστε πρώτα το συνημμένο αρχείο"
+      ],
       "Setting not saved. Try again.": [
         "Η ρύθμιση δεν αποθηκεύτηκε. Δοκιμάστε ξανά."
       ],
@@ -2543,6 +2647,9 @@
       ],
       "The email addresses do not match": [
         "Οι διευθύνσεις email δεν ταιριάζουν."
+      ],
+      "The file is empty": [
+        "Το αρχείο είναι κενό"
       ],
       "The host didn’t admit you": [
         "Ο οικοδεσπότης δε σας αποδέχτηκε"
@@ -2604,8 +2711,8 @@
       "This item is not shared": [
         "Αυτό το στοιχείο δεν είναι κοινόχρηστο"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Αυτή η συνάντηση είναι σε παλαιότερη έκδοση, ο διοργανωτής πρέπει να την τερματίσει και να ανανεώσει το Meet για να την επανεκκινήσει με την πιο πρόσφατη έκδοση."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Εάν αυτό δε λειτουργήσει, ο διοργανωτής πρέπει να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Για να κοινοποιήσετε την οθόνη σας, επιτρέψτε το στις ρυθμίσεις του προγράμματος περιήγησής σας και, στη συνέχεια, συμμετάσχετε ξανά στην κλήση."
@@ -2645,6 +2752,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Τα κλειδιά επαλήθευσης για ${ signatureType } δεν είναι διαθέσιμα"
+      ],
+      "Wait for the attached file to be sent": [
+        "Περιμένετε να αποσταλεί το συνημμένο αρχείο"
       ],
       "Waiting room setting not saved. Try again.": [
         "Η ρύθμιση για την αίθουσα αναμονής δεν αποθηκεύτηκε. Δοκιμάστε ξανά."
@@ -2884,11 +2994,20 @@
         "${ count } άτομο έχει πρόσβαση αλλά δε βρίσκεται στην κλήση",
         "${ count } άτομα έχουν πρόσβαση αλλά δε βρίσκονται στην κλήση"
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: εικόνα πλήρους μεγέθους"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: προεπισκόπηση χαμηλής ανάλυσης"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Σχεδον πλήρης σύσκεψη"
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Πλήρης σύσκεψη"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Οι αντιδράσεις με emoji στο ${ LUMO_SHORT_APP_NAME } δεν είναι ακόμα διαθέσιμες για εσάς"
       ],
       "${ maxParticipants } participant limit reached": [
         "Έχει συμπληρωθεί το όριο των ${ maxParticipants } συμμετεχόντων."
@@ -2934,6 +3053,9 @@
       "${ participantName } left": [
         "Ο/Η ${ participantName } αποχώρησε"
       ],
+      "${ participantName } started the whiteboard": [
+        "Ο ${ participantName } ξεκίνησε τον λευκοπίνακα"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (εσείς) παρουσιάζει"
       ],
@@ -2973,11 +3095,17 @@
       "1 reply draft": [
         "1 πρόχειρη απάντηση"
       ],
+      "A participant is presenting": [
+        "Ένας συμμετέχων παρουσιάζει"
+      ],
       "A participant joined": [
         "Ένας συμμετέχων συνδέθηκε"
       ],
       "A participant left": [
         "Ένας συμμετέχων αποχώρησε"
+      ],
+      "A participant started the whiteboard": [
+        "Ένας συμμετέχων ξεκίνησε τον πίνακα"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ένας αριθμός τηλεφώνου μπορεί να χρησιμοποιηθεί μόνο για την επαλήθευση ενός λογαριασμού ${ BRAND_NAME }"
@@ -3003,6 +3131,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Μετά την ενημέρωση, ενδέχεται το Mac σας να ζητήσει κωδικό πρόσβασης. Πληκτρολογήστε τον κωδικό πρόσβασης που χρησιμοποιείτε για να ξεκλειδώσετε το Mac σας και, στη συνέχεια, κάντε κλικ στην επιλογή Να επιτρέπεται πάντα για να παραμείνετε συνδεδεμένοι. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Όλες οι αλλαγές σας θα χαθούν."
+      ],
       "Allow camera access to preview your background": [
         "Επιτρέψτε την πρόσβαση στην κάμερα για προεπισκόπηση του φόντου σας"
       ],
@@ -3018,14 +3149,14 @@
       "Approve participants before they can join": [
         "Εγκρίνετε τους συμμετέχοντες πριν μπορέσουν να συμμετάσχουν"
       ],
+      "Are you sure you want to discard your changes?": [
+        "Θέλετε σίγουρα να απορρίψετε τις αλλαγές σας;"
+      ],
       "Are you sure you want to leave?": [
         "Θέλετε σίγουρα να αποχωρήσετε;"
       ],
       "Are you sure you want to stop recording?": [
         "Είστε σίγουροι ότι θέλετε να διακόψετε την εγγραφή;"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Ζητήστε από τον διοργανωτή να τερματίσει τη σύσκεψη, κάντε ανανέωση στο ${ MEET_APP_NAME } και ξεκινήστε την ξανά."
       ],
       "Ask the host to unlock it so you can join.": [
         "Ζητήστε από τον οικοδεσπότη να το ξεκλειδώσει, ώστε να μπορέσετε να συμμετάσχετε."
@@ -3096,11 +3227,17 @@
       "Connection lost. Reconnecting…": [
         "Χάθηκε η σύνδεση. Επανασύνδεση…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Η σύνδεση χάθηκε. Ο λευκοπίνακας είναι σε κατάσταση μόνο για ανάγνωση μέχρι να επανασυνδεθείτε."
+      ],
       "Copied to clipboard": [
         "Αντιγράφηκε στο πρόχειρο"
       ],
       "Could not access the camera.": [
         "Δεν ήταν δυνατή η πρόσβαση στην κάμερα."
+      ],
+      "Could not load the file": [
+        "Δεν ήταν δυνατή η φόρτωση του αρχείου"
       ],
       "Could not start recording.": [
         "Δεν ήταν δυνατή η εκκίνηση της εγγραφής."
@@ -3207,6 +3344,9 @@
       "Everyone has been disconnected from the call.": [
         "Όλοι έχουν αποσυνδεθεί από την κλήση."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Ό,τι υπάρχει στον λευκοπίνακα θα διαγραφεί για όλους τους συμμετέχοντες στη σύσκεψη."
+      ],
       "Expires in ${ formattedCountdown }": [
         "Λήγει σε ${ formattedCountdown }"
       ],
@@ -3222,6 +3362,9 @@
       "Failed to update meeting schedule": [
         "Αποτυχία ενημέρωσης του προγράμματος σύσκεψης"
       ],
+      "File no longer available": [
+        "Το αρχείο δεν είναι πλέον διαθέσιμο"
+      ],
       "Free meeting": [
         "Δωρεάν σύσκεψη"
       ],
@@ -3234,8 +3377,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Λάβετε έναν ασφαλή σύνδεσμο σύσκεψης και προσθέστε τον στο ημερολόγιό σας"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Λήψη της ${ protonMeet } εφαρμογής για υπολογιστές"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Απολαύστε την καλύτερη εμπειρία με την εφαρμογή για υπολογιστές ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Λήψη της εφαρμογής για υπολογιστές"
       ],
       "Host": [
         "Διακομιστής"
@@ -3294,6 +3443,9 @@
       "Loading ${ appName }": [
         "Φόρτωση ${ appName }"
       ],
+      "Loading attachment": [
+        "Φόρτωση συνημμένου"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Φόρτωση ημερολογίου, παρακαλούμε περιμένετε. Θα μεταφερθείτε στην πλατφόρμα προγραμματισμού Calendly σε μια νέα καρτέλα."
       ],
@@ -3305,6 +3457,9 @@
       ],
       "Loading meetings...": [
         "Φόρτωση συσκέψεων..."
+      ],
+      "Loading preview": [
+        "Φόρτωση προεπισκόπησης"
       ],
       "Loading recordings…": [
         "Φόρτωση ηχογραφήσεων…"
@@ -3492,11 +3647,32 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Παρακαλούμε ${ downloadLink } και εγκαταστήστε την εφαρμογή, στη συνέχεια κάντε ξανά κλικ στο Συμμετοχή μέσα στην εφαρμογή ${ MEET_APP_NAME }."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Παρακαλούμε ζητήστε από τον ιδιοκτήτη να σας προσκαλέσει απευθείας στο έγγραφο."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Παρακαλούμε ενεργοποιήστε την πρόσβαση στο ${ microphoneLinkButton }${ andString }${ cameraLinkButton } για βέλτιστη εμπειρία."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στην κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνο και την κάμερά σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Παρακαλούμε επιτρέψτε την πρόσβαση στο μικρόφωνό σας για την καλύτερη δυνατή εμπειρία."
+      ],
+      "Please open the document to view it.": [
+        "Παρακαλούμε ανοίξτε το έγγραφο για να το δείτε."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Παρακαλούμε ενημερώστε το ${ MEET_APP_NAME } για να συνεχίσετε να χρησιμοποιείτε την εφαρμογή. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Χρησιμοποιήστε άλλο πρόγραμμα περιήγησης ή κατεβάστε το αρχείο."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Παρακαλούμε περιμένετε έως ότου οι αλλαγές σας συγχρονιστούν με τον διακομιστή."
       ],
       "Poor connection": [
         "Κακή σύνδεση"
@@ -3507,17 +3683,35 @@
       "Presenting": [
         "Παρουσιάζοντας"
       ],
+      "Preview failed to be loaded": [
+        "Η φόρτωση της προεπισκόπησης απέτυχε"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται προς το παρόν σε αυτό το πρόγραμμα περιήγησης."
+      ],
+      "Preview for this file type is not supported": [
+        "Η προεπισκόπηση για αυτόν τον τύπο αρχείου δεν υποστηρίζεται"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Η προεπισκόπηση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
       "Preview unavailable": [
         "Η προεπισκόπηση δεν είναι διαθέσιμη"
       ],
       "privacy": [
         "ιδιωτικότητα"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Η δημόσια κοινή χρήση εγγράφων δεν υποστηρίζεται ακόμη."
+      ],
       "Quick reactions": [
         "Γρήγορες αντιδράσεις"
       ],
       "Reactions": [
         "Αντιδράσεις"
+      ],
+      "Ready to send": [
+        "Έτοιμο για αποστολή"
       ],
       "Reconnected": [
         "Επανασυνδέθηκε"
@@ -3564,6 +3758,9 @@
       "Rejecting": [
         "Απόρριψη"
       ],
+      "Restore": [
+        "Επαναφορά"
+      ],
       "Room deleted": [
         "Η αίθουσα διαγράφηκε"
       ],
@@ -3605,6 +3802,9 @@
       ],
       "Selected speaker has disconnected.": [
         "Το επιλεγμένο ηχείο αποσυνδέθηκε."
+      ],
+      "Sent a file": [
+        "Εστάλη αρχείο"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Οι διακομιστές είναι απρόσιτοι. Παρακαλούμε δοκιμάστε ξανά σε λίγα λεπτά"
@@ -3663,6 +3863,12 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Η υπηρεσία υποτιτλισμού χρησιμοποιεί τον ήχο της σύσκεψης. Οι υπότιτλοι είναι ορατοί μόνο σε εσάς και δεν αποθηκεύονται."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Ο αριθμός λήψεων περιλαμβάνει τόσο τις πραγματικές λήψεις όσο και τις εμφανίσεις κατά την προεπισκόπηση αρχείων."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Τα κρυπτογραφημένα δεδομένα είναι ελαφρώς μεγαλύτερα σε μέγεθος λόγω της επιβάρυνσης της κρυπτογράφησης και των υπογραφών, που διασφαλίζουν την προστασία των δεδομένων σας."
+      ],
       "The host has another meeting in progress.": [
         "Ο διοργανωτής έχει άλλη σύσκεψη σε εξέλιξη."
       ],
@@ -3672,8 +3878,14 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Ο διοργανωτής δε βρίσκεται στη σύσκεψη αυτή τη στιγμή. Ο αριθμός των συμμετεχόντων θα συμφωνεί και πάλι μόλις εισέλθει ο διοργανωτής."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Η σύσκεψη θα λήξει για όλους τους συμμετέχοντες και ο λευκοπίνακας θα διαγραφεί."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Ο λευκοπίνακας είναι γεμάτος. Διαγράψτε ορισμένα σχήματα για να προσθέσετε νέα."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Αυτός ο περιηγητής δεν υποστηρίζει προεπισκόπηση αρχείων PDF. Παρακαλούμε κατεβάστε το αρχείο."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει τη διατερματική κρυπτογράφηση που χρησιμοποιεί το ${ MEET_APP_NAME } για την προστασία κάθε σύσκεψης."
@@ -3681,8 +3893,17 @@
       "This conversation started before you joined.": [
         "Αυτή η συζήτηση ξεκίνησε πριν από τη συμμετοχή σας."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για λήψη εδώ. Ανοίξτε το στο ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Αυτό το αρχείο είναι πολύ μεγάλο για προεπισκόπηση"
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Αυτό είναι μια κρυπτογραφημένη συνομιλία από άκρη σε άκρη με προσωρινά μηνύματα, τα οποία εξαφανίζονται στο τέλος της κλήσης."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Αυτό είναι πολύ μεγάλο για να προστεθεί στον λευκοπίνακα. Δοκιμάστε να προσθέσετε λιγότερα ανά φορά."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Αυτός ο σύνδεσμος ανοίγει σε νέα καρτέλα. Συνεχίστε μόνο αν εμπιστεύεστε τον ιστότοπο."
@@ -3695,6 +3916,9 @@
       ],
       "This meeting is being recorded": [
         "Αυτή η συνεδρία καταγράφεται"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Αυτή η σύσκεψη απαιτεί την πιο πρόσφατη έκδοση του ${ MEET_APP_NAME }. Ανανεώστε τη σελίδα και δοκιμάστε ξανά. Αν αυτό δε λειτουργήσει, ζητήστε από τον διοργανωτή να τερματίσει τη σύσκεψη και να την ξεκινήσει ξανά."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Αυτή η σύσκεψη έφτασε στο χρονικό όριο ενός δωρεάν προγράμματος. Αναβαθμίστε για να επεκτείνετε τη διάρκεια της σύσκεψής σας σε μελλοντικές κλήσεις."
@@ -3731,6 +3955,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Για να συμμετάσχετε, χρησιμοποιήστε ένα διαφορετικό πρόγραμμα περιήγησης ή συσκευή, ή την εφαρμογή ${ MEET_APP_NAME } στο τηλέφωνό σας."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Για να μετακινηθείτε, σύρετε με το εργαλείο χεριού ή κρατήστε πατημένο το πλήκτρο Space ενώ σύρετε."
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Για να προγραμματίσετε μια εκδήλωση, θα χρειαστείτε **έναν δωρεάν λογαριασμό ${ BRAND_NAME }** ώστε να μπορέσουμε να αποθηκεύσουμε την εκδήλωση. Αυτό παίρνει μόνο λίγα δευτερόλεπτα."
@@ -3773,6 +4000,12 @@
       ],
       "Unmute microphone": [
         "Κατάργηση σίγασης μικροφώνου"
+      ],
+      "Unsaved changes": [
+        "Μη αποθηκευμένες αλλαγές"
+      ],
+      "Unsupported file": [
+        "Μη υποστηριζόμενο αρχείο"
       ],
       "Upgrade to record your meetings locally.": [
         "Αναβαθμίστε για να καταγράφετε τις συναντήσεις σας τοπικά."
@@ -3890,6 +4123,95 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ο αριθμός τηλεφώνου σας θα χρησιμοποιηθεί μόνο για αυτή την εφάπαξ επαλήθευση."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Είστε ο τελευταίος στη σύσκεψη. Όταν αποχωρήσετε, ο πίνακας θα διαγραφεί."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Είστε ο τελευταίος που έχει τον λευκοπίνακα. Όταν φύγετε, αυτός θα διαγραφεί."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ή ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Βέλος"
+      ],
+      "Delete": [
+        "Διαγραφή"
+      ],
+      "Diamond": [
+        "Ρόμβος"
+      ],
+      "Draw": [
+        "Σχέδιο"
+      ],
+      "Ellipse": [
+        "Έλλειψη"
+      ],
+      "Eraser": [
+        "Γόμα"
+      ],
+      "Frame tool": [
+        "Εργαλείο πλαισίου"
+      ],
+      "Hand": [
+        "Χέρι"
+      ],
+      "Laser pointer": [
+        "Δείκτης λέιζερ"
+      ],
+      "Line": [
+        "Γραμμή"
+      ],
+      "Rectangle": [
+        "Ορθογώνιο"
+      ],
+      "Redo": [
+        "Επανάληψη"
+      ],
+      "Select all": [
+        "Επιλογή όλων"
+      ],
+      "Selection": [
+        "Επιλογή"
+      ],
+      "Text": [
+        "Κείμενο"
+      ],
+      "Undo": [
+        "Αναίρεση"
+      ],
+      "Zoom in": [
+        "Μεγέθυνση"
+      ],
+      "Zoom out": [
+        "Σμίκρυνση"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Ενέργειες"
+      ],
+      "Tools": [
+        "Εργαλεία"
       ]
     },
     "Label": {
@@ -4005,6 +4327,9 @@
       "Download .ics": [
         "Λήψη .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "Λήψη ${ attachment.name }"
+      ],
       "Email address": [
         "Διεύθυνση email"
       ],
@@ -4043,6 +4368,9 @@
       ],
       "everyone": [
         "όλοι"
+      ],
+      "Fill": [
+        "Συμπλήρωση"
       ],
       "Google Calendar": [
         "Ημερολόγιο Google"
@@ -4200,6 +4528,9 @@
       "Uploaded image": [
         "Μεταφορτωμένη εικόνα"
       ],
+      "Uploading ${ file.name }": [
+        "Μεταφόρτωση ${ file.name }"
+      ],
       "Use live camera feed": [
         "Χρήση ζωντανής ροής κάμερας"
       ],
@@ -4223,6 +4554,9 @@
       ],
       "Whiteboard": [
         "Λευκοπίνακας"
+      ],
+      "Whiteboard menu": [
+        "Μενού πίνακα"
       ],
       "Your password (admin)": [
         "Ο κωδικός σας (διαχειριστής)"
@@ -4675,6 +5009,14 @@
         "Αποσύνδεση χωρίς επαναφορά κωδικού πρόσβασης;"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Άνοιγμα σε ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Άνοιγμα σε ${ appName }) (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Αλφαβητικά (A–Ω)"
@@ -4780,6 +5122,9 @@
       "Allow screen recording": [
         "Να επιτρέπεται η ηχογράφηση οθόνης"
       ],
+      "Are you sure you want to close the preview?": [
+        "Είστε βέβαιοι ότι θέλετε να κλείσετε την προεπισκόπηση;"
+      ],
       "Are you sure?": [
         "Είστε σίγουρος/η;"
       ],
@@ -4834,6 +5179,9 @@
       "Chat": [
         "Συνομιλία"
       ],
+      "Clear whiteboard?": [
+        "Καθαρισμός λευκοπίνακα;"
+      ],
       "Constants": [
         "Σταθερές"
       ],
@@ -4860,6 +5208,9 @@
       ],
       "Display": [
         "Προβολή"
+      ],
+      "End meeting for everyone?": [
+        "Τερματισμός σύσκεψης για όλους;"
       ],
       "Epoch": [
         "Εποχή"
@@ -4916,8 +5267,14 @@
         "Συμμετοχή σε σύσκεψη με ${ participantCount } άλλο συμμετέχοντα …",
         "Συμμετοχή σε σύσκεψη με ${ participantCount } άλλους συμμετέχοντες…"
       ],
+      "Keyboard shortcuts": [
+        "Συντομεύσεις πληκτρολογίου"
+      ],
       "Launching Meeting...": [
         "Έναρξη Σύσκεψης..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Έξοδος και διαγραφή του πίνακα;"
       ],
       "Local Participant": [
         "Τοπικός Συμμετέχων"
@@ -4939,9 +5296,6 @@
       ],
       "Meeting locked": [
         "Η σύσκεψη είναι κλειδωμένη"
-      ],
-      "Meeting out of date": [
-        "Εκπρόθεσμη σύσκεψη"
       ],
       "Messaging Layer Security": [
         "Ασφάλεια Επιπέδου Μηνυμάτων"
@@ -4990,6 +5344,9 @@
       ],
       "Preparing your recording…": [
         "Γίνεται προετοιμασία της ηχογράφησης σας…"
+      ],
+      "Preview": [
+        "Προεπισκόπηση"
       ],
       "Publications": [
         "Δημοσιεύσεις"
@@ -5060,8 +5417,17 @@
       "Title": [
         "Τίτλος"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Για να δείτε αυτό το υπολογιστικό φύλλο, κατεβάστε το."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Για να κάνετε προεπισκόπηση αυτού του υπολογιστικού φύλλου, ανοίξτε το στο ${ SHEETS_APP_NAME } ή κάντε λήψη του."
+      ],
       "Two-factor authentication": [
         "Έλεγχος ταυτότητας δύο παραγόντων"
+      ],
+      "Update required": [
+        "Απαιτείται ενημέρωση"
       ],
       "Use your camera?": [
         "Να χρησιμοποιηθεί η κάμερά σας;"
@@ -5086,6 +5452,9 @@
       ],
       "What went wrong?": [
         "Τι πήγε στραβά;"
+      ],
+      "Your changes are not synced yet": [
+        "Οι αλλαγές σας δεν έχουν συγχρονιστεί ακόμα"
       ],
       "Your recording is ready": [
         "Η ηχογράφηση σας είναι έτοιμη"

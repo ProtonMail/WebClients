@@ -237,6 +237,9 @@
       "Deny ${ participantName }": [
         "Отклонить ${ participantName }"
       ],
+      "Details": [
+        "Информация"
+      ],
       "Disable ${ participantName }'s video": [
         "Отключить видео ${ participantName }"
       ],
@@ -306,6 +309,9 @@
       "End meeting for all": [
         "Завершить встречу для всех"
       ],
+      "Fit to window": [
+        "Вписать в окно"
+      ],
       "Forgot password?": [
         "Забыли пароль?"
       ],
@@ -369,6 +375,9 @@
       "Lower hand": [
         "Опустить руку"
       ],
+      "Mark as favorite": [
+        "Отметить как избранное"
+      ],
       "Minimize preview": [
         "Свернуть предпросмотр"
       ],
@@ -398,6 +407,9 @@
       ],
       "Not now": [
         "Не сейчас"
+      ],
+      "Open": [
+        "Открыть"
       ],
       "Open link": [
         "Открыть ссылку"
@@ -456,6 +468,9 @@
       "Reload": [
         "Перезагрузить"
       ],
+      "Remove from favorites": [
+        "Убрать из избранных"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Удалить реакцию ${ emoji }, ${ identities.length } реакция",
         "Удалить реакцию ${ emoji }, ${ identities.length } реакции",
@@ -483,8 +498,14 @@
       "Reset to defaults": [
         "Сбросить по умолчанию"
       ],
+      "Restore": [
+        "Восстановить"
+      ],
       "Resume": [
         "Возобновить"
+      ],
+      "Retry": [
+        "Повторить"
       ],
       "Return to dashboard": [
         "Вернуться на панель управления"
@@ -516,14 +537,29 @@
       "Send reply": [
         "Отправить ответ"
       ],
+      "Set as album cover": [
+        "Сделать обложкой альбома"
+      ],
       "Settings": [
         "Настройки"
+      ],
+      "Share": [
+        "Поделиться"
+      ],
+      "Share via link": [
+        "Поделиться по ссылке"
+      ],
+      "Sharing options": [
+        "Параметры совместного доступа"
       ],
       "Show options": [
         "Показать параметры"
       ],
       "Show participants": [
         "Показать участников"
+      ],
+      "Show preview": [
+        "Показать предпросмотр"
       ],
       "Show timezones": [
         "Показать часовые пояса"
@@ -603,6 +639,9 @@
       "Try another method": [
         "Попробуйте другой способ"
       ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Попробуйте сохранить еще раз. Не удалось сохранить из-за: ${ saveError }"
+      ],
       "Upgrade": [
         "Улучшить"
       ],
@@ -650,6 +689,17 @@
       ],
       "Waiting room enabled": [
         "Зал ожидания включен"
+      ],
+      "Zoom in": [
+        "Увеличить масштаб"
+      ],
+      "Zoom out": [
+        "Уменьшить масштаб"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Открыть в ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -1750,11 +1800,11 @@
       "Failed to decrypt session key": [
         "Не удалось расшифровать ключ сеанса"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Не удалось присоединиться к встрече. Повторите попытку позже."
-      ],
       "Failed to join meeting. Please try again.": [
         "Не удалось присоединиться к встрече. Пожалуйста, попробуйте еще раз."
+      ],
+      "Failed to load the STL preview": [
+        "Не удалось загрузить предварительный просмотр STL"
       ],
       "Failed to rotate personal meeting link": [
         "Не удалось обновить ссылку на личную встречу"
@@ -1812,9 +1862,6 @@
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Минимальная длина для этого поля ${ minimumLength } символов."
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Эта встреча использует старую версию, организатор должен завершить её и обновить Meet, чтобы перезапустить с последней версией."
       ],
       "Try using only letters, numerals, and _.-": [
         "Попробуйте, используя только буквы, цифры и _.-"
@@ -2026,6 +2073,12 @@
       " and ": [
         " и "
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: изображение в полном размере"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: предпросмотр в низком разрешении"
+      ],
       "${ maxParticipants } participant limit reached": [
         "Достигнут лимит в ${ maxParticipants } участн."
       ],
@@ -2080,8 +2133,14 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Номер телефона может быть использован для подтверждения только одного аккаунта ${ BRAND_NAME }"
       ],
+      "All your changes will be lost.": [
+        "Все ваши изменения будут потеряны."
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Анонимный ${ particle } ${ participantNumber }"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Вы уверены, что хотите отменить изменения?"
       ],
       "Are you sure you want to leave?": [
         "Вы уверены, что хотите выйти?"
@@ -2269,6 +2328,9 @@
       "Loading meetings...": [
         "Загрузка встреч..."
       ],
+      "Loading preview": [
+        "Загрузка предпросмотра"
+      ],
       "Loading recordings…": [
         "Загрузка записей…"
       ],
@@ -2392,8 +2454,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Вставьте ссылку ${ MEET_APP_NAME }, чтобы присоединиться к безопасной встрече"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Попросите владельца прямо пригласить вас в документ."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Включите доступ к ${ microphoneLinkButton }${ andString }${ cameraLinkButton } для оптимальной работы."
+      ],
+      "Please open the document to view it.": [
+        "Откройте документ для просмотра."
+      ],
+      "Please use another browser or download the file.": [
+        "Пожалуйста, воспользуйтесь другим браузером или загрузите файл."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Ожидайте пока изменения синхронизируются с сервером."
       ],
       "Poor connection": [
         "Плохое подключение"
@@ -2404,8 +2478,23 @@
       "Presenting": [
         "Выступает"
       ],
+      "Preview failed to be loaded": [
+        "Не удалось загрузить предварительный просмотр"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Предварительный просмотр для этого типа файлов в настоящее время не поддерживается в этом браузере."
+      ],
+      "Preview for this file type is not supported": [
+        "Предварительный просмотр файлов этого типа не поддерживается"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Предпросмотр документов пока не поддерживается."
+      ],
       "privacy": [
         "конфиденциальности"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Публичный обмен документами пока не поддерживается."
       ],
       "Quick reactions": [
         "Быстрые реакции"
@@ -2445,6 +2534,9 @@
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Обновление страницы или ${ link } автоматически решит большую часть проблем."
+      ],
+      "Restore": [
+        "Восстановить"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Запланируйте следующую встречу. Создайте аккаунт, чтобы планировать встречи с помощью своего календаря."
@@ -2500,11 +2592,23 @@
       "Thank you for joining.": [
         "Спасибо за подключение."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Организатор удалил вас из этой встречи. Если это произошло по ошибке, попросите организатора пригласить вас снова."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Браузер не поддерживает предварительный просмотр документов PDF. Пожалуйста, скачайте файл."
+      ],
       "This conversation started before you joined.": [
         "Эта цепочка писем началась до того, как вы присоединились."
+      ],
+      "This file is too large to preview": [
+        "Этот файл слишком большой для предпросмотра"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Это чат со сквозным шифрованием и эфемерными сообщениями, которые исчезают после окончания звонка."
@@ -2559,6 +2663,12 @@
       ],
       "Unmute microphone": [
         "Включить микрофон"
+      ],
+      "Unsaved changes": [
+        "Несохраненные изменения"
+      ],
+      "Unsupported file": [
+        "Неподдерживаемый файл"
       ],
       "Upgrade to record your meetings locally.": [
         "Улучшите тариф, чтобы записывать встречи локально."
@@ -3119,6 +3229,14 @@
         "Выйти без восстановления пароля?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Открыть в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Открыть в ${ appName } (бета)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "По алфавиту (А–Я)"
@@ -3213,6 +3331,9 @@
       "Allow microphone": [
         "Разрешить доступ к микрофону"
       ],
+      "Are you sure you want to close the preview?": [
+        "Вы уверены, что хотите закрыть предпросмотр?"
+      ],
       "Are you sure?": [
         "Вы уверены?"
       ],
@@ -3294,6 +3415,9 @@
         "Подключение к встрече с еще ${ participantCount } участниками…",
         "Подключение к встрече с еще ${ participantCount } участниками…"
       ],
+      "Keyboard shortcuts": [
+        "Сочетания клавиш"
+      ],
       "Launching Meeting...": [
         "Запуск встречи..."
       ],
@@ -3338,6 +3462,9 @@
       ],
       "Preparing your recording…": [
         "Подготовка вашей записи…"
+      ],
+      "Preview": [
+        "Предварительный просмотр"
       ],
       "Publications": [
         "Публикации"
@@ -3396,6 +3523,12 @@
       "Title": [
         "Название"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Чтобы открыть предпросмотр этой электронной таблицы, скачайте её."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Чтобы посмотреть предпросмотр этой электронной таблицы, откройте ее в ${ SHEETS_APP_NAME } или скачайте."
+      ],
       "Two-factor authentication": [
         "Двухфакторная аутентификация"
       ],
@@ -3407,6 +3540,9 @@
       ],
       "What went wrong?": [
         "Что пошло не так?"
+      ],
+      "Your changes are not synced yet": [
+        "Изменения ещё не сохранены"
       ],
       "Your recording is ready": [
         "Ваша запись готова"

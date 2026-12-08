@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } allegato"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } pronto per l'invio"
+      ],
       "${ name } joined the meeting": [
         "${ name } si è unito alla riunione"
       ],
@@ -252,6 +258,9 @@
       "Assign new host": [
         "Assegna un nuovo host"
       ],
+      "Attach a file": [
+        "Allega un file"
+      ],
       "Attach screenshot(s)": [
         "Allega screenshot"
       ],
@@ -270,6 +279,9 @@
       "Cancel": [
         "Annulla"
       ],
+      "Cancel upload": [
+        "Annulla caricamento"
+      ],
       "Change password": [
         "Cambia la password"
       ],
@@ -278,6 +290,9 @@
       ],
       "Chat with us": [
         "Chatta con noi"
+      ],
+      "Clear whiteboard": [
+        "Pulisci la lavagna"
       ],
       "Close": [
         "Chiudi"
@@ -348,6 +363,9 @@
       "Desync audio output": [
         "Simula desincronizzazione output audio"
       ],
+      "Details": [
+        "Dettagli"
+      ],
       "Disable ${ participantName }'s video": [
         "Disattiva il video di ${ participantName }"
       ],
@@ -380,6 +398,9 @@
       ],
       "Download": [
         "Scarica"
+      ],
+      "Download ${ attachment.name }": [
+        "Scarica ${ attachment.name }"
       ],
       "Download app": [
         "Scarica app"
@@ -426,8 +447,14 @@
       "End meeting for all": [
         "Termina la riunione per tutti"
       ],
+      "Export image": [
+        "Esporta immagine"
+      ],
       "Fail audio output pin": [
         "Simula errore pin output audio"
+      ],
+      "Fit to window": [
+        "Adatta alla finestra"
       ],
       "Forgot password?": [
         "Hai dimenticato la password?"
@@ -522,6 +549,9 @@
       "Lower hand": [
         "Abbassa la mano"
       ],
+      "Mark as favorite": [
+        "Segna come preferito"
+      ],
       "Meeting debug": [
         "Debug della riunione"
       ],
@@ -570,6 +600,15 @@
       "Not now": [
         "Non ora"
       ],
+      "Open": [
+        "Apri"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Apri ${ attachment.name } in ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Apri ${ name }"
+      ],
       "Open link": [
         "Apri link"
       ],
@@ -593,6 +632,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Picture-in-picture durante la condivisione"
+      ],
+      "Play ${ name }": [
+        "Riproduci ${ name }"
       ],
       "Playing back...": [
         "In riproduzione..."
@@ -661,6 +703,12 @@
       "Remove ${ name }": [
         "Rimuovi ${ name }"
       ],
+      "Remove attachment": [
+        "Rimuovi allegato"
+      ],
+      "Remove from favorites": [
+        "Rimuovere dai preferiti"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Rimuovi reazione ${ emoji }, ${ identities.length } reazione",
         "Rimuovi reazione ${ emoji }, ${ identities.length } reazioni"
@@ -686,8 +734,14 @@
       "Reset to defaults": [
         "Reimposta ai valori predefiniti"
       ],
+      "Restore": [
+        "Ripristina"
+      ],
       "Resume": [
         "Riprendi"
+      ],
+      "Retry": [
+        "Riprova"
       ],
       "Return to dashboard": [
         "Torna al pannello di controllo"
@@ -725,11 +779,23 @@
       "Send reply": [
         "Invia risposta"
       ],
+      "Set as album cover": [
+        "Imposta come copertina dell'album"
+      ],
       "Settings": [
         "Consenti"
       ],
+      "Share": [
+        "Condividi"
+      ],
       "Share screen": [
         "Condividi schermo"
+      ],
+      "Share via link": [
+        "Condividi con link"
+      ],
+      "Sharing options": [
+        "Opzioni di condivisione"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Mostra ${ hiddenReplyCount } risposta precedenti",
@@ -744,11 +810,11 @@
       "Show participants": [
         "Mostra i partecipanti"
       ],
+      "Show preview": [
+        "Mostra anteprima"
+      ],
       "Show timezones": [
         "Mostra fusi orari"
-      ],
-      "Show whiteboard": [
-        "Mostra lavagna"
       ],
       "Sign in": [
         "Accedi"
@@ -795,9 +861,6 @@
       "Start Recording Track Stats": [
         "Avvia statistiche registrazione traccia"
       ],
-      "Start whiteboard": [
-        "Avvia lavagna"
-      ],
       "Start your own meeting": [
         "Avvia la tua riunione"
       ],
@@ -840,6 +903,9 @@
       "The current link will stop working.": [
         "Il link attuale smetterà di funzionare."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Attiva/disattiva ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Trascrizione"
       ],
@@ -848,6 +914,9 @@
       ],
       "Try another method": [
         "Prova un altro metodo"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Salvataggio non riuscito a causa di: ${ saveError }. Prova a salvare di nuovo. "
       ],
       "Upgrade": [
         "Effettua l'upgrade"
@@ -891,11 +960,23 @@
       "View": [
         "Visualizza"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Visualizza la presentazione di ${ presenterName }"
+      ],
       "View invoice": [
         "Visualizza fattura"
       ],
       "View security details": [
         "Visualizza i dettagli sulla sicurezza"
+      ],
+      "View the presentation": [
+        "Visualizza la presentazione"
+      ],
+      "View whiteboard": [
+        "Visualizza la lavagna"
+      ],
+      "View your presentation": [
+        "Visualizza la tua presentazione"
       ],
       "Virtual backgrounds": [
         "Sfondi virtuali"
@@ -911,6 +992,12 @@
       ],
       "Whiteboard": [
         "Lavagna"
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
       ]
     },
     "Action for camera": {
@@ -921,6 +1008,11 @@
     "Action for microphone": {
       "Continue without it": [
         "Continua senza microfono"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Apri in ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2067,7 +2159,7 @@
         "Impostazione dello sfondo non riuscita. Scegline un altro."
       ],
       "Background limit reached. Remove one to add another.": [
-        "È stato raggiunto il limite di background. Rimuovine uno per aggiungerne un altro."
+        "È stato raggiunto il limite di sfondi. Rimuovine uno per aggiungerne un altro."
       ],
       "Background not added. Check your connection and try again.": [
         "Sfondo non impostato. Verifica la connessione e riprova."
@@ -2141,6 +2233,9 @@
       "Copying item to a non-folder is not allowed": [
         "Non è possibile copiare l'elemento in un elemento che non è una cartella"
       ],
+      "Could not download the file": [
+        "Impossibile scaricare il file"
+      ],
       "Could not find an available name": [
         "Impossibile trovare un nome disponibile"
       ],
@@ -2159,14 +2254,17 @@
       "Could not unlock this item": [
         "Impossibile sbloccare questo elemento."
       ],
+      "Could not upload the file": [
+        "Impossibile caricare il file"
+      ],
       "Couldn’t admit participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t admit participants. Try again.": [
         "Impossibile ammettere partecipanti. Riprova."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Impossibile ammettere partecipante. Riprova."
+        "Impossibile ammettere il partecipante. Riprova."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Impossibile riprodurre la registrazione su questi altoparlanti."
@@ -2255,9 +2353,6 @@
       "Failed to get inviter keys": [
         "Impossibile ottenere le chiavi dell'invitante"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Impossibile partecipare alla riunione. Per favore, riprova più tardi."
-      ],
       "Failed to join meeting. Please try again.": [
         "Impossibile partecipare alla riunione. Riprova."
       ],
@@ -2266,6 +2361,9 @@
       ],
       "Failed to load the membership data": [
         "Impossibile caricare i dati dell'iscrizione"
+      ],
+      "Failed to load the STL preview": [
+        "Impossibile caricare l'anteprima STL"
       ],
       "Failed to rotate personal meeting link": [
         "Impossibile reimpostare il link della riunione personale"
@@ -2285,8 +2383,11 @@
       "File has no revision": [
         "Il file non ha revisioni"
       ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Non è possibile allegare file di dimensioni superiori a ${ maxSize }"
+      ],
       "Host not changed. Try again.": [
-        "Host non cambiato. Riprova."
+        "Organizzatore non cambiato. Riprova."
       ],
       "If you think this was a mistake, try joining again.": [
         "Se ritieni si sia trattato di un errore, prova a entrare di nuovo."
@@ -2499,6 +2600,9 @@
       "Screen share is not supported on your device": [
         "La condivisione dello schermo non è supportata sul tuo dispositivo"
       ],
+      "Send or remove the attached file first": [
+        "Invia o rimuovi prima il file allegato"
+      ],
       "Setting not saved. Try again.": [
         "Impostazione non salvata. Riprova."
       ],
@@ -2544,6 +2648,9 @@
       "The email addresses do not match": [
         "Gli indirizzi email non corrispondono."
       ],
+      "The file is empty": [
+        "Questo file è vuoto"
+      ],
       "The host didn’t admit you": [
         "L'organizzatore non ti ha ammesso"
       ],
@@ -2581,7 +2688,7 @@
         "Non è disponibile alcuna versione di questo file da scaricare"
       ],
       "This file is too large. Pick one under ${ maxMegabytes } MB.": [
-        "Questo file è troppo grande. Scegline uno di dimensioni inferiori ai ${ maxMegabytes } MB."
+        "Questo file è troppo grande. Scegline uno di dimensioni inferiori a ${ maxMegabytes } MB."
       ],
       "This file name is too long. Rename the image and try again.": [
         "Il nome di questo file è troppo lungo. Rinomina l'immagine e riprova."
@@ -2604,17 +2711,17 @@
       "This item is not shared": [
         "Questo elemento non è condiviso"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Questo incontro è su una versione obsoleta, l'organizzatore deve terminarlo e aggiornare Meet per riavviare con l'ultima versione."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
-        "Per condividere lo schermo, concedi l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
+        "Per condividere lo schermo, concedine l'autorizzazione dalle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use them, allow them in your browser settings, then rejoin the call.": [
         "Per utilizzarli, abilitali nelle impostazioni del tuo browser, quindi ricollegati alla chiamata."
       ],
       "To use your camera, allow it in your browser settings, then rejoin the call.": [
-        "Per utilizzare la fotocamera, concedi l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
+        "Per utilizzare la fotocamera, concedine l'autorizzazione nelle impostazioni del tuo browser, quindi riprendi la chiamata."
       ],
       "To use your microphone, allow it in your browser settings, then rejoin the call.": [
         "Per utilizzare il microfono, concedine l'autorizzazione nelle impostazioni del browser, quindi ricollegati alla chiamata."
@@ -2645,6 +2752,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Le chiavi di verifica per ${ signatureType } non sono disponibili"
+      ],
+      "Wait for the attached file to be sent": [
+        "In attesa dell'invio del file allegato"
       ],
       "Waiting room setting not saved. Try again.": [
         "Impostazioni della sala d'attesa non salvate. Riprova."
@@ -2884,11 +2994,20 @@
         "${ count } persona ha accesso, ma non è nella chiamata.",
         "${ count } persone hanno accesso, ma non sono nella chiamata."
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: immagine a grandezza naturale"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: anteprima a bassa risoluzione"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Riunione quasi al completo."
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Riunione al completo."
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Le reazioni emoji di ${ LUMO_SHORT_APP_NAME } non sono ancora disponibili per te"
       ],
       "${ maxParticipants } participant limit reached": [
         "Raggiunto il limite di ${ maxParticipants } partecipanti"
@@ -2934,6 +3053,9 @@
       "${ participantName } left": [
         "${ participantName } è uscito"
       ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha avviato la lavagna"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (tu) sta presentando"
       ],
@@ -2973,11 +3095,17 @@
       "1 reply draft": [
         "1 bozza di risposta"
       ],
+      "A participant is presenting": [
+        "Un partecipante sta presentando"
+      ],
       "A participant joined": [
         "Un partecipante si è unito"
       ],
       "A participant left": [
         "Un partecipante è uscito"
+      ],
+      "A participant started the whiteboard": [
+        "Un partecipante ha avviato la lavagna"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Ogni numero di telefono può essere utilizzato per verificare un unico account ${ BRAND_NAME }"
@@ -3003,6 +3131,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Dopo l'aggiornamento, il Mac potrebbe richiedere una password. Digita la password che utilizzi per sbloccare il Mac, quindi fai clic su “Consenti sempre” per rimanere connesso. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Tutte le modifiche andranno perse."
+      ],
       "Allow camera access to preview your background": [
         "Consenti l'accesso alla fotocamera per l'anteprima dello sfondo"
       ],
@@ -3018,14 +3149,14 @@
       "Approve participants before they can join": [
         "Approvazione dei partecipanti prima dell'accesso"
       ],
+      "Are you sure you want to discard your changes?": [
+        "Sei sicuro di voler annullare le tue modifiche?"
+      ],
       "Are you sure you want to leave?": [
         "Sei sicuro di voler uscire?"
       ],
       "Are you sure you want to stop recording?": [
         "Sei sicuro di voler interrompere la registrazione?"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Chiedi all'organizzatore di terminare la riunione, ricarica ${ MEET_APP_NAME } e riavviala."
       ],
       "Ask the host to unlock it so you can join.": [
         "Chiedi all'organizzatore di sbloccarlo in modo che tu possa unirti."
@@ -3044,6 +3175,9 @@
       ],
       "Background blur initializing": [
         "Inizializzazione della sfocatura dello sfondo"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "In base alla tua richiesta, un assistente IA potrebbe chiederti ulteriori informazioni o fornirti una soluzione prima di trasferirti a un consulente umano. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Prima di richiedere un nuovo codice di verifica, controlla la tua cartella spam e verifica che ${ strong } sia l'indirizzo corretto."
@@ -3093,11 +3227,17 @@
       "Connection lost. Reconnecting…": [
         "Connessione persa. Riconnessione in corso…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Connessione persa. La lavagna rimarrà in modalità di sola lettura finché non si ristabilirà la connessione."
+      ],
       "Copied to clipboard": [
         "Copiato negli appunti"
       ],
       "Could not access the camera.": [
         "Impossibile accedere alla fotocamera."
+      ],
+      "Could not load the file": [
+        "Impossibile caricare il file"
       ],
       "Could not start recording.": [
         "Impossibile avviare la registrazione."
@@ -3204,6 +3344,9 @@
       "Everyone has been disconnected from the call.": [
         "Tutti sono stati disconnessi dalla chiamata."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tutto ciò che è presente sulla lavagna verrà eliminato per tutti i partecipanti alla riunione."
+      ],
       "Expires in ${ formattedCountdown }": [
         "Scade tra ${ formattedCountdown }"
       ],
@@ -3219,6 +3362,9 @@
       "Failed to update meeting schedule": [
         "Impossibile aggiornare la pianificazione della riunione"
       ],
+      "File no longer available": [
+        "File non più disponibile"
+      ],
       "Free meeting": [
         "Incontro gratuito"
       ],
@@ -3231,8 +3377,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Ottieni un link sicuro per la riunione e aggiungilo al tuo calendario"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Scarica l'app desktop ${ protonMeet }"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Scopri la migliore esperienza d'uso con l'app desktop ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Scarica l'app desktop"
       ],
       "Host": [
         "Host"
@@ -3291,6 +3443,9 @@
       "Loading ${ appName }": [
         "Caricamento di ${ appName } in corso"
       ],
+      "Loading attachment": [
+        "Caricamento dell'allegato in corso"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Caricamento del calendario in corso. Verrai reindirizzato alla nostra piattaforma di pianificazione Calendly in una nuova scheda."
       ],
@@ -3302,6 +3457,9 @@
       ],
       "Loading meetings...": [
         "Caricamento riunioni..."
+      ],
+      "Loading preview": [
+        "Caricamento dell'anteprima in corso"
       ],
       "Loading recordings…": [
         "Caricamento registrazioni in corso…"
@@ -3489,11 +3647,32 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Clicca su ${ downloadLink } e installa l'app, quindi clicca nuovamente su “Partecipa” nell'app ${ MEET_APP_NAME }."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Chiedi al proprietario di invitarti direttamente al documento."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Abilita l’accesso al tuo ${ microphoneLinkButton }${ andString }${ cameraLinkButton } per un’esperienza ottimale."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso alla tua fotocamera."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al microfono e alla fotocamera."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Per un'esperienza ottimale, consenti l'accesso al tuo microfono."
+      ],
+      "Please open the document to view it.": [
+        "Apri il documento per visualizzarlo."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Aggiorna ${ MEET_APP_NAME } per continuare a utilizzare l'app. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Usa un altro browser o scarica il file."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Attendi che le tue modifiche siano sincronizzate con il server."
       ],
       "Poor connection": [
         "Connessione debole"
@@ -3504,11 +3683,26 @@
       "Presenting": [
         "Sta presentando"
       ],
+      "Preview failed to be loaded": [
+        "Caricamento dell'anteprima non riuscito"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "L'anteprima per questo tipo di file non è attualmente supportata su questo browser."
+      ],
+      "Preview for this file type is not supported": [
+        "L'anteprima per questo tipo di file non è supportata"
+      ],
+      "Preview of documents is not yet supported.": [
+        "L'anteprima dei documenti non è ancora supportata."
+      ],
       "Preview unavailable": [
         "Anteprima non disponibile"
       ],
       "privacy": [
         "privacy"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "La condivisione pubblica dei documenti non è ancora supportata."
       ],
       "Quick reactions": [
         "Reazioni rapide"
@@ -3516,11 +3710,14 @@
       "Reactions": [
         "Reazioni"
       ],
+      "Ready to send": [
+        "Pronto per l’invio"
+      ],
       "Reconnected": [
         "Riconnesso"
       ],
       "Reconnecting didn’t work. Check your internet connection, then rejoin.": [
-        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati"
+        "Il tentativo di riconnessione non ha funzionato. Verifica la tua connessione internet, quindi ricollegati."
       ],
       "Reconnecting…": [
         "Riconessione in corso..."
@@ -3560,6 +3757,9 @@
       ],
       "Rejecting": [
         "Rifiutato"
+      ],
+      "Restore": [
+        "Ripristina"
       ],
       "Room deleted": [
         "Stanza eliminata"
@@ -3602,6 +3802,9 @@
       ],
       "Selected speaker has disconnected.": [
         "Gli altoparlanti selezionati sono stati disconnessi."
+      ],
+      "Sent a file": [
+        "File inviato"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "I server sono irraggiungibili. Riprova tra qualche minuto"
@@ -3660,6 +3863,12 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Il servizio di sottotitolazione utilizza l'audio della riunione. I sottotitoli sono visibili solo a te e non vengono salvati."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Il conteggio dei download include sia i download effettivi sia le volte in cui i file vengono mostrati in anteprima."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "I dati crittografati sono leggermente più grandi a causa della crittografia e delle firme, che garantiscono la sicurezza dei dati."
+      ],
       "The host has another meeting in progress.": [
         "L'organizzatore ha un'altra riunione in corso."
       ],
@@ -3669,8 +3878,14 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'organizzatore non è presente alla riunione in questo momento. Il conteggio dei partecipanti verrà aggiornato non appena l'organizzatore si unirà."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La riunione terminerà per tutti i partecipanti e la lavagna verrà eliminata."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "La lavagna è piena. Elimina alcune forme per aggiungerne di nuove."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Questo browser non supporta l'anteprima dei documenti PDF. Scarica il file."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Questo browser non supporta la crittografia end-to-end che ${ MEET_APP_NAME } utilizza per proteggere ogni riunione."
@@ -3678,8 +3893,17 @@
       "This conversation started before you joined.": [
         "This conversation started before you joined."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Questo file è troppo grande per essere scaricato qui. Aprilo in ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Questo file è troppo grande per l'anteprima"
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Questa è una chat crittografata end-to-end con messaggi temporanei, che scompaiono alla fine della chiamata."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Questo è troppo lungo per essere scritto sulla lavagna. Prova ad aggiungere meno contenuti alla volta."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Questo link si aprirà in una nuova scheda. Prosegui solo se consideri il sito affidabile."
@@ -3692,6 +3916,9 @@
       ],
       "This meeting is being recorded": [
         "Questa sessione è in fase di registrazione"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Per questa riunione è necessaria la versione più recente di ${ MEET_APP_NAME }. Ricarica la pagina e riprova. Se il problema persiste, chiedi all'organizzatore di terminare la riunione e di riavviarla."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Questa riunione ha raggiunto il limite di tempo previsto da un piano gratuito. Effettua l'upgrade per estendere la durata delle riunioni nelle chiamate future."
@@ -3728,6 +3955,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Per partecipare, utilizza un browser o dispositivo diverso o installa l'app ${ MEET_APP_NAME } sul tuo telefono."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Per spostarti, trascina con lo strumento mano, oppure tieni premuto il tasto Spazio mentre trascini"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Per programmare un evento, ti serve **un account ${ BRAND_NAME } gratuito** in modo da poterlo salvare. Richiede solo pochi secondi."
@@ -3770,6 +4000,12 @@
       ],
       "Unmute microphone": [
         "Riattiva microfono"
+      ],
+      "Unsaved changes": [
+        "Modifiche non salvate"
+      ],
+      "Unsupported file": [
+        "File non supportato"
       ],
       "Upgrade to record your meetings locally.": [
         "Effettua l'upgrade per registrare le tue riunioni localmente."
@@ -3887,6 +4123,95 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Questo numero di telefono verrà utilizzato esclusivamente per questa unica verifica."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sei l'ultima persona presente alla riunione. Quando uscirai, la lavagna verrà cancellata."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sei l'ultimo a usare la lavagna. Quando te ne andrai, verrà cancellata."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Freccia"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Diamond": [
+        "Diamante"
+      ],
+      "Draw": [
+        "Traccia"
+      ],
+      "Ellipse": [
+        "Ellisse"
+      ],
+      "Eraser": [
+        "Cancellino"
+      ],
+      "Frame tool": [
+        "Strumento riquadro"
+      ],
+      "Hand": [
+        "Mano"
+      ],
+      "Laser pointer": [
+        "Puntatore laser"
+      ],
+      "Line": [
+        "Linea"
+      ],
+      "Rectangle": [
+        "Rettangolo"
+      ],
+      "Redo": [
+        "Ripristina"
+      ],
+      "Select all": [
+        "Seleziona tutto"
+      ],
+      "Selection": [
+        "Selezione"
+      ],
+      "Text": [
+        "Testo"
+      ],
+      "Undo": [
+        "Annulla"
+      ],
+      "Zoom in": [
+        "Zoom avanti"
+      ],
+      "Zoom out": [
+        "Zoom indietro"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Azioni"
+      ],
+      "Tools": [
+        "Strumenti"
       ]
     },
     "Label": {
@@ -4002,6 +4327,9 @@
       "Download .ics": [
         "Scarica .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "Scaricamento di ${ attachment.name } in corso"
+      ],
       "Email address": [
         "Indirizzo email"
       ],
@@ -4040,6 +4368,9 @@
       ],
       "everyone": [
         "chiunque"
+      ],
+      "Fill": [
+        "Riempi"
       ],
       "Google Calendar": [
         "Calendario di Google"
@@ -4197,6 +4528,9 @@
       "Uploaded image": [
         "Immagine caricata"
       ],
+      "Uploading ${ file.name }": [
+        "Caricamento di ${ file.name } in corso"
+      ],
       "Use live camera feed": [
         "Usa feed della fotocamera live"
       ],
@@ -4220,6 +4554,9 @@
       ],
       "Whiteboard": [
         "Lavagna"
+      ],
+      "Whiteboard menu": [
+        "Menu della lavagna"
       ],
       "Your password (admin)": [
         "La tua password (admin)"
@@ -4672,6 +5009,14 @@
         "Vuoi uscire dall'account senza reimpostare la password?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Apri in ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Apri in ${ appName } (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Alfabetico (A-Z)"
@@ -4777,6 +5122,9 @@
       "Allow screen recording": [
         "Consenti la registrazione dello schermo"
       ],
+      "Are you sure you want to close the preview?": [
+        "Sei sicuro di voler chiudere l'anteprima?"
+      ],
       "Are you sure?": [
         "Sei sicuro?"
       ],
@@ -4831,6 +5179,9 @@
       "Chat": [
         "Chat"
       ],
+      "Clear whiteboard?": [
+        "Pulire la lavagna?"
+      ],
       "Constants": [
         "Costanti"
       ],
@@ -4857,6 +5208,9 @@
       ],
       "Display": [
         "Schermo"
+      ],
+      "End meeting for everyone?": [
+        "Terminare la riunione per tutti?"
       ],
       "Epoch": [
         "Epoca"
@@ -4913,8 +5267,14 @@
         "Ti stai unendo alla riunione con ${ participantCount } altro partecipante…",
         "Ti stai unendo alla riunione con ${ participantCount } altri partecipanti…"
       ],
+      "Keyboard shortcuts": [
+        "Scorciatoie tastiera"
+      ],
       "Launching Meeting...": [
         "Avvio della riunione in corso..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Uscire ed eliminare la lavagna?"
       ],
       "Local Participant": [
         "Utente Locale"
@@ -4936,9 +5296,6 @@
       ],
       "Meeting locked": [
         "Riunione bloccata"
-      ],
-      "Meeting out of date": [
-        "Riunione non aggiornata"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
@@ -4987,6 +5344,9 @@
       ],
       "Preparing your recording…": [
         "Preparazione della registrazione in corso…"
+      ],
+      "Preview": [
+        "Anteprima"
       ],
       "Publications": [
         "Pubblicazioni"
@@ -5057,14 +5417,23 @@
       "Title": [
         "Titolo"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, scaricalo."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Per visualizzare l'anteprima di questo foglio di calcolo, aprilo in ${ SHEETS_APP_NAME } o scaricalo."
+      ],
       "Two-factor authentication": [
         "Autenticazione a due fattori"
       ],
+      "Update required": [
+        "Aggiornamento richiesto"
+      ],
       "Use your camera?": [
-        "Vuoi usare la fotocamera?"
+        "Utilizzare la fotocamera?"
       ],
       "Use your microphone?": [
-        "Vuoi usare il microfono?"
+        "Utilizzare il microfono?"
       ],
       "Verify it’s you": [
         "Verifica che sia tu"
@@ -5083,6 +5452,9 @@
       ],
       "What went wrong?": [
         "Cosa non ha funzionato?"
+      ],
+      "Your changes are not synced yet": [
+        "Le tue modifiche non sono ancora sincronizzate"
       ],
       "Your recording is ready": [
         "La tua registrazione è pronta"

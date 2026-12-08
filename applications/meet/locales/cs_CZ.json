@@ -237,6 +237,9 @@
       "Deny ${ participantName }": [
         "Zamítnout uživatele ${ participantName }"
       ],
+      "Details": [
+        "Detaily"
+      ],
       "Disable ${ participantName }'s video": [
         "Deaktivovat video uživatele ${ participantName }"
       ],
@@ -306,6 +309,9 @@
       "End meeting for all": [
         "Ukončit schůzku pro všechny"
       ],
+      "Fit to window": [
+        "Přizpůsobit oknu"
+      ],
       "Forgot password?": [
         "Zapomenuté heslo?"
       ],
@@ -369,6 +375,9 @@
       "Lower hand": [
         "Dát ruku dolů"
       ],
+      "Mark as favorite": [
+        "Označit jako oblíbené"
+      ],
       "Minimize preview": [
         "Minimalizovat náhled"
       ],
@@ -398,6 +407,9 @@
       ],
       "Not now": [
         "Nyní ne"
+      ],
+      "Open": [
+        "Otevřít"
       ],
       "Open link": [
         "Otevřít odkaz"
@@ -456,6 +468,9 @@
       "Reload": [
         "Znovu načíst"
       ],
+      "Remove from favorites": [
+        "Odebrat z oblíbených"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Odebrat reakci ${ emoji }, ${ identities.length } reakce",
         "Odebrat reakci ${ emoji }, ${ identities.length } reakce",
@@ -483,8 +498,14 @@
       "Reset to defaults": [
         "Resetovat na výchozí"
       ],
+      "Restore": [
+        "Obnovit"
+      ],
       "Resume": [
         "Pokračovat"
+      ],
+      "Retry": [
+        "Opakovat"
       ],
       "Return to dashboard": [
         "Zpět na ovládací panel"
@@ -516,14 +537,29 @@
       "Send reply": [
         "Odeslat odpověď"
       ],
+      "Set as album cover": [
+        "Nastavit jako obálku alba"
+      ],
       "Settings": [
         "Nastavení"
+      ],
+      "Share": [
+        "Sdílet"
+      ],
+      "Share via link": [
+        "Sdílet přes odkaz"
+      ],
+      "Sharing options": [
+        "Možnosti sdílení"
       ],
       "Show options": [
         "Zobrazit možnosti"
       ],
       "Show participants": [
         "Zobrazit účastníky"
+      ],
+      "Show preview": [
+        "Zobrazit náhled"
       ],
       "Show timezones": [
         "Zobrazit časová pásma"
@@ -603,6 +639,9 @@
       "Try another method": [
         "Zkuste jinou metodu"
       ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Pokuste se znovu uložit. Uložení se nezdařilo z důvodu: ${ saveError }"
+      ],
       "Upgrade": [
         "Přejít na placený tarif"
       ],
@@ -650,6 +689,17 @@
       ],
       "Waiting room enabled": [
         "Čekárna aktivována"
+      ],
+      "Zoom in": [
+        "Přiblížit"
+      ],
+      "Zoom out": [
+        "Oddálit"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otevřít v ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -1750,11 +1800,11 @@
       "Failed to decrypt session key": [
         "Dešifrování klíče relace selhalo"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Připojení ke schůzce selhalo. Zkuste to prosím později."
-      ],
       "Failed to join meeting. Please try again.": [
         "Nepodařilo se připojit ke schůzce. Zkuste to prosím znovu."
+      ],
+      "Failed to load the STL preview": [
+        "Načtení náhledu STL selhalo"
       ],
       "Failed to rotate personal meeting link": [
         "Obnovení odkazu na osobní schůzku selhalo"
@@ -1812,9 +1862,6 @@
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Toto pole musí obsahovat minimálně ${ minimumLength } znaků."
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Tato schůzka běží na starší verzi, hostitel ji musí ukončit a obnovit Meet, aby se restartoval na nejnovější verzi."
       ],
       "Try using only letters, numerals, and _.-": [
         "Zkuste používat pouze písmena, číslice a _.-"
@@ -2026,6 +2073,12 @@
       " and ": [
         " a "
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obrázek v plné velikosti"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: náhled v nízkém rozlišení"
+      ],
       "${ maxParticipants } participant limit reached": [
         "Dosažen limit ${ maxParticipants } účastníků"
       ],
@@ -2080,8 +2133,14 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Telefonní číslo lze použít k ověření pouze jednoho ${ BRAND_NAME } účtu"
       ],
+      "All your changes will be lost.": [
+        "Veškeré vaše změny budou ztraceny."
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anonymní ${ particle } ${ participantNumber }"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Určitě chcete zahodit všechny provedené změny?"
       ],
       "Are you sure you want to leave?": [
         "Opravdu chcete odejít?"
@@ -2269,6 +2328,9 @@
       "Loading meetings...": [
         "Načítání schůzek…"
       ],
+      "Loading preview": [
+        "Načítání náhledu"
+      ],
       "Loading recordings…": [
         "Načítání nahrávek…"
       ],
@@ -2392,8 +2454,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Vložte svůj odkaz ${ MEET_APP_NAME } pro připojení k zabezpečené schůzce"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Prosím, požádejte vlastníka, aby vás přímo pozval k dokumentu."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Povolte prosím přístup k vašemu ${ microphoneLinkButton }${ andString }${ cameraLinkButton } pro nejlepší zážitek."
+      ],
+      "Please open the document to view it.": [
+        "Prosím, otevřete dokument pro jeho zobrazení."
+      ],
+      "Please use another browser or download the file.": [
+        "Použijte jiný prohlížeč nebo si soubor stáhněte."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Počkejte prosím, dokud se vaše změny nesynchronizují se serverem."
       ],
       "Poor connection": [
         "Slabé připojení"
@@ -2404,8 +2478,23 @@
       "Presenting": [
         "Prezentující"
       ],
+      "Preview failed to be loaded": [
+        "Náhled se nepodařilo načíst"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Náhled tohoto typu souboru není v tomto prohlížeči aktuálně podporován."
+      ],
+      "Preview for this file type is not supported": [
+        "Náhled tohoto typu souboru není podporován"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Náhled dokumentů ještě není podporován."
+      ],
       "privacy": [
         "soukromí"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Veřejné sdílení dokumentů ještě není podporováno."
       ],
       "Quick reactions": [
         "Rychlé reakce"
@@ -2448,6 +2537,9 @@
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Obnovením stránky nebo ${ link } se automaticky vyřeší většina problémů."
+      ],
+      "Restore": [
+        "Obnovit"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Naplánujte si schůzku. Vytvořte si účet a plánujte schůzky pomocí svého kalendáře."
@@ -2503,11 +2595,23 @@
       "Thank you for joining.": [
         "Děkujeme, že jste se připojili."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stahování zahrnuje jak skutečná stažení, tak případy, kdy jsou soubory zobrazeny v náhledu."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrovaná data jsou o něco větší kvůli režii šifrování a podpisů, které zajišťují bezpečnost vašich dat."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Pořadatel vás z této schůzky odebral. Pokud se jedná o chybu, požádejte ho o novou pozvánku."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Váš internetový prohlížeč nepodporuje zobrazení PDF dokumentů. Soubor si proto stáhněte."
+      ],
       "This conversation started before you joined.": [
         "Tato konverzace začala předtím, než jste se připojili."
+      ],
+      "This file is too large to preview": [
+        "Tento soubor je pro náhled příliš velký"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Jedná se o chat s koncovým šifrováním a dočasnými zprávami, které zmizí po skončení hovoru."
@@ -2562,6 +2666,12 @@
       ],
       "Unmute microphone": [
         "Zapnout mikrofon"
+      ],
+      "Unsaved changes": [
+        "Neuložené změny"
+      ],
+      "Unsupported file": [
+        "Nepodporovaný soubor"
       ],
       "Upgrade to record your meetings locally.": [
         "Navyšte si účet a nahrávejte své schůzky lokálně."
@@ -3122,6 +3232,14 @@
         "Odhlásit se bez resetování hesla?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otevřít v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otevřít v ${ appName } (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Abecedně (A–Z)"
@@ -3216,6 +3334,9 @@
       "Allow microphone": [
         "Povolit mikrofon"
       ],
+      "Are you sure you want to close the preview?": [
+        "Jste si jisti, že chcete náhled zavřít?"
+      ],
       "Are you sure?": [
         "Jste si jisti?"
       ],
@@ -3297,6 +3418,9 @@
         "Připojování ke schůzce s ${ participantCount } dalšími účastníky…",
         "Připojování ke schůzce s ${ participantCount } dalšími účastníky…"
       ],
+      "Keyboard shortcuts": [
+        "Klávesové zkratky"
+      ],
       "Launching Meeting...": [
         "Spouštím schůzku..."
       ],
@@ -3341,6 +3465,9 @@
       ],
       "Preparing your recording…": [
         "Připravuje se nahrávka…"
+      ],
+      "Preview": [
+        "Náhled"
       ],
       "Publications": [
         "Publikace"
@@ -3399,6 +3526,12 @@
       "Title": [
         "Název"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Chcete-li si tuto tabulku prohlédnout, stáhněte si ji."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Chcete-li si tuto tabulku prohlédnout, otevřete ji v aplikaci ${ SHEETS_APP_NAME } nebo ji stáhněte."
+      ],
       "Two-factor authentication": [
         "Dvoufázové ověření"
       ],
@@ -3410,6 +3543,9 @@
       ],
       "What went wrong?": [
         "Kde se stala chyba?"
+      ],
+      "Your changes are not synced yet": [
+        "Vaše změny zatím nejsou synchronizovány"
       ],
       "Your recording is ready": [
         "Vaše nahrávka je připravena"

@@ -38,11 +38,20 @@
       "microphone on": [
         "мікрафон уключаны"
       ],
+      "Participants": [
+        "Удзельнікі"
+      ],
       "speaking": [
         "прамоўца"
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } далучаны"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } гатовы да адпраўкі"
+      ],
       "${ name } joined the meeting": [
         "${ name } далучыўся да сустрэчы"
       ],
@@ -255,6 +264,9 @@
       "Assign new host": [
         "Прызначыць новага арганізатара"
       ],
+      "Attach a file": [
+        "Далучыць файл"
+      ],
       "Attach screenshot(s)": [
         "Далучыць здымак(-і) экрана"
       ],
@@ -273,6 +285,9 @@
       "Cancel": [
         "Скасаваць"
       ],
+      "Cancel upload": [
+        "Скасаваць запампоўванне"
+      ],
       "Change password": [
         "Змяніць пароль"
       ],
@@ -281,6 +296,9 @@
       ],
       "Chat with us": [
         "Чат з намі"
+      ],
+      "Clear whiteboard": [
+        "Ачысціць дошку"
       ],
       "Close": [
         "Закрыць"
@@ -293,6 +311,9 @@
       ],
       "Close this banner": [
         "Закрыць гэты банер"
+      ],
+      "Close whiteboard": [
+        "Закрыць дошку"
       ],
       "Continue": [
         "Працягнуць"
@@ -342,6 +363,9 @@
       "Desync audio output": [
         "Рассінхранізацыя вываду аўдыя"
       ],
+      "Details": [
+        "Падрабязнасці"
+      ],
       "Disable ${ participantName }'s video": [
         "Адключыць відэа ${ participantName }"
       ],
@@ -374,6 +398,9 @@
       ],
       "Download": [
         "Спампаваць"
+      ],
+      "Download ${ attachment.name }": [
+        "Спампаваць ${ attachment.name }"
       ],
       "Download app": [
         "Спампаваць праграму"
@@ -420,8 +447,14 @@
       "End meeting for all": [
         "Завяршыць сустрэчу для ўсіх"
       ],
+      "Export image": [
+        "Экспартаваць відарыс"
+      ],
       "Fail audio output pin": [
         "Збой кантакту вываду аўдыя"
+      ],
+      "Fit to window": [
+        "Па памеры акна"
       ],
       "Forgot password?": [
         "Забылі пароль?"
@@ -516,6 +549,9 @@
       "Lower hand": [
         "Апусціць руку"
       ],
+      "Mark as favorite": [
+        "Пазначыць як абранае"
+      ],
       "Meeting debug": [
         "Адладка сустрэчы"
       ],
@@ -564,11 +600,23 @@
       "Not now": [
         "Не цяпер"
       ],
+      "Open": [
+        "Адкрыць"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Адкрыць ${ attachment.name } у ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Адкрыць ${ name }"
+      ],
       "Open link": [
         "Адкрыць спасылку"
       ],
       "Open mention from ${ senderName } in chat": [
         "Адкрыць згадванне ад ${ senderName } у чаце"
+      ],
+      "Open whiteboard": [
+        "Адкрыць дошку"
       ],
       "Participants": [
         "Удзельнікі"
@@ -584,6 +632,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Відарыс у відарысе (PiP) пры абагульванні"
+      ],
+      "Play ${ name }": [
+        "Прайграць файл ${ name }"
       ],
       "Playing back...": [
         "Узнаўленне..."
@@ -654,6 +705,12 @@
       "Remove ${ name }": [
         "Выдаліць ${ name }"
       ],
+      "Remove attachment": [
+        "Выдаліць далучэнне"
+      ],
+      "Remove from favorites": [
+        "Выдаліць з абранага"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Выдаліць рэакцыю ${ emoji }, ${ identities.length } рэакцыя",
         "Выдаліць рэакцыю ${ emoji }, ${ identities.length } рэакцыі",
@@ -681,8 +738,14 @@
       "Reset to defaults": [
         "Скінуць да прадвызначаных"
       ],
+      "Restore": [
+        "Аднавіць"
+      ],
       "Resume": [
         "Узнавіць"
+      ],
+      "Retry": [
+        "Паўтарыць"
       ],
       "Return to dashboard": [
         "Вярнуцца ў панэль кіравання"
@@ -720,11 +783,29 @@
       "Send reply": [
         "Адправіць адказ"
       ],
+      "Set as album cover": [
+        "Задаць у якасці вокладкі альбома"
+      ],
       "Settings": [
         "Налады"
       ],
+      "Share": [
+        "Абагуліць"
+      ],
       "Share screen": [
         "Абагуліць экран"
+      ],
+      "Share via link": [
+        "Абагуліць праз спасылку"
+      ],
+      "Sharing options": [
+        "Параметры сумеснага доступу"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Паказаць ${ hiddenReplyCount } больш ранні адказ",
+        "Паказаць ${ hiddenReplyCount } больш раннія адказы",
+        "Паказаць ${ hiddenReplyCount } больш ранніх адказаў",
+        "Паказаць ${ hiddenReplyCount } больш ранніх адказаў"
       ],
       "Show captions": [
         "Паказаць цітры"
@@ -734,6 +815,9 @@
       ],
       "Show participants": [
         "Паказаць удзельнікаў"
+      ],
+      "Show preview": [
+        "Папярэдні прагляд"
       ],
       "Show timezones": [
         "Паказаць часавыя паясы"
@@ -825,6 +909,9 @@
       "The current link will stop working.": [
         "Бягучая спасылка перастане працаваць."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Перайсці да ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Транскрыпцыя"
       ],
@@ -833,6 +920,9 @@
       ],
       "Try another method": [
         "Паспрабуйце іншы спосаб"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Паспрабуйце захаваць яшчэ раз пазней. Не ўдалося выканаць аперацыю з прычыны: ${ saveError }"
       ],
       "Upgrade": [
         "Палепшыць"
@@ -882,6 +972,9 @@
       "View security details": [
         "Паглядзець падрабязнасці бяспекі"
       ],
+      "View whiteboard": [
+        "Паглядзець дошку"
+      ],
       "Virtual backgrounds": [
         "Віртуальныя фоны"
       ],
@@ -893,6 +986,20 @@
       ],
       "Waiting room enabled": [
         "Пакой чакання ўключаны"
+      ],
+      "Whiteboard": [
+        "Дошка"
+      ],
+      "Zoom in": [
+        "Павялічыць"
+      ],
+      "Zoom out": [
+        "Паменшыць"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Адкрыць у ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2095,6 +2202,9 @@
       "Copying item to a non-folder is not allowed": [
         "Капіяванне элементаў па-за межы папкі забаронена"
       ],
+      "Could not download the file": [
+        "Немагчыма спампаваць файл"
+      ],
       "Could not find an available name": [
         "Немагчыма знайсці даступную назву"
       ],
@@ -2112,6 +2222,9 @@
       ],
       "Could not unlock this item": [
         "Немагчыма разблакіраваць гэты элемент"
+      ],
+      "Could not upload the file": [
+        "Немагчыма запампаваць файл"
       ],
       "Couldn’t admit participant. Try again.": [
         "Немагчыма прыняць удзельніка. Паўтарыце спробу."
@@ -2209,9 +2322,6 @@
       "Failed to get inviter keys": [
         "Не ўдалося атрымаць ключы запрашэння"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Не ўдалося далучыцца да сустрэчы. Паўтарыце спробу пазней."
-      ],
       "Failed to join meeting. Please try again.": [
         "Не ўдалося далучыцца да сустрэчы. Паўтарыце спробу."
       ],
@@ -2220,6 +2330,9 @@
       ],
       "Failed to load the membership data": [
         "Не ўдалося загрузіць даныя ўдзелу"
+      ],
+      "Failed to load the STL preview": [
+        "Не ўдалося загрузіць папярэдні прагляд STL"
       ],
       "Failed to rotate personal meeting link": [
         "Не ўдалося зрабіць ратацыю асабістай спасылкі на сустрэчу"
@@ -2280,6 +2393,9 @@
       ],
       "Live captions failed": [
         "Збой інтэрактыўных цітраў"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Збой інтэрактыўных цітраў. Уключыце іх, каб паспрабаваць зноў."
       ],
       "Live captions not updated. Try again.": [
         "Інтэрактыўныя цітры не абноўлены. Паўтарыце спробу."
@@ -2392,6 +2508,9 @@
       "Paste the full meeting link": [
         "Устаўце поўную спасылку на сустрэчу"
       ],
+      "Personal meeting not created.": [
+        "Асабістая сустрэча не створана."
+      ],
       "Photo is already in the target album": [
         "Фатаграфія ўжо знаходзіцца ў мэтавым альбоме"
       ],
@@ -2479,6 +2598,9 @@
       "The email addresses do not match": [
         "Адрасы электроннай пошты не супадаюць"
       ],
+      "The file is empty": [
+        "Файл пусты"
+      ],
       "The host didn’t admit you": [
         "Арганізатар не прыняў вас"
       ],
@@ -2521,9 +2643,6 @@
       "This item is not shared": [
         "Гэты элемент не абагульваецца"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Гэта сустрэча працуе на старой версіі. Арганізатар павінен завяршыць сустрэчу і абнавіць праграму Meet да апошняй версіі."
-      ],
       "Too many server errors, please try again later": [
         "Занадта шмат памылак сервера. Паўтарыце спробу пазней"
       ],
@@ -2556,6 +2675,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Немагчыма адправіць код спраўджання з дапамогай гэтага спосабу."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Не ўдалося адкрыць дошку. Паўтарыце спробу."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Няправільная фраза аднаўлення. Паўтарыце спробу або скарыстайцеся іншым спосабам аднаўлення."
@@ -2622,6 +2744,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -2785,6 +2910,15 @@
         "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім.",
         "У ${ count } асоб ёсць доступ да размовы, але яны не бяруць удзел у ім."
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: відарыс у поўным памеры"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: папярэдні прагляд у нізкай раздзяляльнасці"
+      ],
+      "${ hiddenParticipantTitle }. Meeting almost full": [
+        "${ hiddenParticipantTitle }. Сустрэча амаль запоўнена"
+      ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Сустрэча запоўнена"
       ],
@@ -2866,6 +3000,9 @@
       "1 reply draft": [
         "1 чарнавы адказ"
       ],
+      "A participant is presenting": [
+        "Удзельнік прадстаўляе"
+      ],
       "A participant joined": [
         "Удзельнік далучыўся"
       ],
@@ -2890,6 +3027,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Ваш Mac можа папрасіць увесці пароль пасля абнаўлення. Увядзіце свой бягучы пароль для яго разблакіроўкі, а потым націсніце «Заўсёды дазваляць» (гэта дазволіць заставацца ў сістэме). ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Усе вашы змены будуць страчаны."
+      ],
       "Allow camera access to preview your background": [
         "Дазвольце камеры атрымаць доступ да папярэдняга прагляду фону"
       ],
@@ -2904,6 +3044,9 @@
       ],
       "Approve participants before they can join": [
         "Ухваліце ўдзельнікаў, перад іх далучэннем"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Вы сапраўды хочаце адхіліць змены?"
       ],
       "Are you sure you want to leave?": [
         "Вы ўпэўнены, што хочаце выйсці?"
@@ -2953,8 +3096,14 @@
       "Chat with everyone": [
         "Чат з усімі"
       ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Праверце падключэнне па Wi-Fi або мабільныя даныя, а потым паспрабуйце зноў"
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Націсніце \"Запытаць новы код\", каб атрымаць новы код спраўджання на ${ strong }. Калі нумар тэлефона з'яўляецца няправільным, то неабходна націснуць \"Рэдагаваць\" для яго выпраўлення."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Падключыце камеру або праверце свае сістэмныя налады."
       ],
       "Connection lost": [
         "Падключэнне страчана"
@@ -2967,6 +3116,9 @@
       ],
       "Could not access the camera.": [
         "Не ўдалося атрымаць доступ да камеры."
+      ],
+      "Could not load the file": [
+        "Немагчыма загрузіць файл"
       ],
       "Could not start recording.": [
         "Не ўдалося пачаць запіс."
@@ -3088,6 +3240,9 @@
       "Failed to update meeting schedule": [
         "Не ўдалося абнавіць расклад сустрэчы"
       ],
+      "File no longer available": [
+        "Файл больш недаступны"
+      ],
       "Free meeting": [
         "Бясплатная сустрэча"
       ],
@@ -3154,6 +3309,9 @@
       "Loading ${ appName }": [
         "Загрузка ${ appName }"
       ],
+      "Loading attachment": [
+        "Загрузка далучэнняў"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Пачакайце, адбываецца загрузка календара. Вы будзеце перанакіраваны на нашу платформу планавання Calendly, якая адкрыецца ў новай укладцы."
       ],
@@ -3165,6 +3323,9 @@
       ],
       "Loading meetings...": [
         "Загрузка сустрэч..."
+      ],
+      "Loading preview": [
+        "Загрузка папярэдняга прагляду"
       ],
       "Loading recordings…": [
         "Загрузка запісаў..."
@@ -3313,6 +3474,9 @@
       "Other accounts": [
         "Іншыя ўліковыя запісы"
       ],
+      "Others will see you. You can turn it off anytime.": [
+        "Астатнія будуць бачыць вас. Адключыць гэту функцыю можна ў любы час."
+      ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Нашы сустрэчы, якія зашыфраваны скразным метадам, абараняюць прыватнасць і забяспечваюць сапраўды свабоднае самавыяўленне."
       ],
@@ -3334,8 +3498,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Устаўце сваю спасылку ${ MEET_APP_NAME }, каб далучыцца да бяспечнай сустрэчы"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Папрасіце ўладальніка наўпрост запрасіць вас у дакумент."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Уключыце доступ да вашага ${ microphoneLinkButton }${ andString }${ cameraLinkButton } для паляпшэння працы."
+      ],
+      "Please open the document to view it.": [
+        "Адкрыйце дакумент, каб паглядзець яго."
+      ],
+      "Please use another browser or download the file.": [
+        "Скарыстайцеся іншым браўзерам або спампуйце файл."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Пачакайце, пакуль вашы змены сінхранізуюцца з серверам."
       ],
       "Poor connection": [
         "Нестабільнае падключэнне"
@@ -3346,17 +3522,35 @@
       "Presenting": [
         "Прадстаўляем"
       ],
+      "Preview failed to be loaded": [
+        "Не ўдалося загрузіць папярэдні прагляд"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Папярэдні прагляд для гэтага тыпу файла ў цяперашні час не падтрымліваецца ў гэтым браўзеры."
+      ],
+      "Preview for this file type is not supported": [
+        "Папярэдні прагляд гэтага тыпу файла не падтрымліваецца"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Папярэдні прагляд дакументаў пакуль не падтрымліваецца."
+      ],
       "Preview unavailable": [
         "Папярэдні прагляд недаступны"
       ],
       "privacy": [
         "прыватнасці"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Публічнае абагульванне дакументаў пакуль не падтрымліваецца."
+      ],
       "Quick reactions": [
         "Хуткія рэакцыі"
       ],
       "Reactions": [
         "Рэакцыі"
+      ],
+      "Ready to send": [
+        "Гатова да адпраўкі"
       ],
       "Reconnected": [
         "Перападключана"
@@ -3400,6 +3594,9 @@
       "Rejecting": [
         "Адхіленыя"
       ],
+      "Restore": [
+        "Аднавіць"
+      ],
       "Room deleted": [
         "Пакой выдалены"
       ],
@@ -3438,6 +3635,9 @@
       ],
       "Selected speaker has disconnected.": [
         "Выбраны дынамік адключыўся."
+      ],
+      "Sent a file": [
+        "Адпраўка файла"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Серверы недаступны. Паўтарыце спробу праз некалькі хвілін"
@@ -3487,14 +3687,26 @@
       "Thank you for joining.": [
         "Дзякуй, што далучыліся."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Колькасць спампоўванняў уключае як фактычныя спампоўванні, так і папярэдні прагляд файлаў."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Зашыфраваныя даныя крыху большыя з прычыны службовых даных шыфравання і подпісаў, якія забяспечваюць бяспеку вашых даных."
+      ],
       "The host has another meeting in progress.": [
         "У арганізатара выконваецца іншая сустрэча."
       ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Арганізатар выдаліў вас з гэтай сустрэчы. Папрасіце арганізатара запрасіць вас паўторна, калі лічыце гэта памылкай."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Дадзены браўзер не падтрымлівае папярэдні прагляд дакументаў PDF. Спампуйце файл."
+      ],
       "This conversation started before you joined.": [
         "Гэтая размова пачалася да таго, як вы далучыліся."
+      ],
+      "This file is too large to preview": [
+        "Занадта вялікі файл для папярэдняга прагляду"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Гэты чат зашыфраваны скразным метадам з часовымі паведамленнямі, якія знікаюць у канцы званка."
@@ -3547,6 +3759,18 @@
       "Tomorrow — ${ absoluteDate }": [
         "Заўтра ў ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Паспрабуйце іншую сетку. Напрыклад, хот-спот сваёй мабільнай прылады"
+      ],
+      "Try these:": [
+        "Паспрабуйце гэта:"
+      ],
+      "Turn off any VPN or proxy": [
+        "Выключыце VPN або проксі"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Выключыце пашырэнні для браўзера. Напрыклад, блакіроўшчыкі рэкламы"
+      ],
       "Turn off camera": [
         "Выключыць камеру"
       ],
@@ -3562,6 +3786,12 @@
       "Unmute microphone": [
         "Уключыць мікрафон"
       ],
+      "Unsaved changes": [
+        "Незахаваныя змены"
+      ],
+      "Unsupported file": [
+        "Файл не падтрымліваецца"
+      ],
       "Upgrade to record your meetings locally.": [
         "Палепшыць, каб запісваць сустрэчы лакальна."
       ],
@@ -3576,6 +3806,9 @@
       ],
       "Virtual background initializing": [
         "Ініцыялізацыя віртуальнага фону"
+      ],
+      "Wait a few minutes in case it’s on our side": [
+        "Пачакайце крыху, калі праблема на нашым баку"
       ],
       "Waiting for speech…": [
         "Чаканне маўлення…"
@@ -3666,6 +3899,84 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Выдаліць"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Стрэлка"
+      ],
+      "Delete": [
+        "Выдаленне"
+      ],
+      "Diamond": [
+        "Дыямент"
+      ],
+      "Draw": [
+        "Маляванне"
+      ],
+      "Ellipse": [
+        "Эліпс"
+      ],
+      "Eraser": [
+        "Гумка"
+      ],
+      "Frame tool": [
+        "Інструмент для рамкі"
+      ],
+      "Hand": [
+        "Рука"
+      ],
+      "Laser pointer": [
+        "Лазерная ўказка"
+      ],
+      "Line": [
+        "Лінія"
+      ],
+      "Rectangle": [
+        "Прамавугольнік"
+      ],
+      "Redo": [
+        "Узнавіць"
+      ],
+      "Select all": [
+        "Выбраць усе"
+      ],
+      "Selection": [
+        "Выбар"
+      ],
+      "Text": [
+        "Тэкст"
+      ],
+      "Undo": [
+        "Адрабіць"
+      ],
+      "Zoom in": [
+        "Павелічэнне"
+      ],
+      "Zoom out": [
+        "Паменшэнне"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Дзеянні"
+      ],
+      "Tools": [
+        "Інструменты"
       ]
     },
     "Label": {
@@ -3822,6 +4133,9 @@
       "everyone": [
         "кожныя"
       ],
+      "Fill": [
+        "Запоўненыя"
+      ],
       "Google Calendar": [
         "Каляндар Google"
       ],
@@ -3845,6 +4159,9 @@
       ],
       "Leave meeting options": [
         "Выйсці з параметраў сустрэчы"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ],
       "Library background": [
         "Фон бібліятэкі"
@@ -3975,6 +4292,9 @@
       "Uploaded image": [
         "Запампаваныя відарысы"
       ],
+      "Uploading ${ file.name }": [
+        "Запампоўванне ${ file.name }"
+      ],
       "Use live camera feed": [
         "Выкарыстоўваць жывую трансляцыю з камеры"
       ],
@@ -3995,6 +4315,12 @@
       ],
       "What happened?": [
         "Што здарылася?"
+      ],
+      "Whiteboard": [
+        "Дошка"
+      ],
+      "Whiteboard menu": [
+        "Меню дошкі"
       ],
       "Your password (admin)": [
         "Ваш пароль (admin)"
@@ -4240,6 +4566,9 @@
       "Link copied to clipboard": [
         "Спасылка скапіявана ў буфер абмену"
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Не ўдалося скапіяваць спасылку. Скапіюйце яе з раздзела «Мае пакоі»"
+      ],
       "Room name updated": [
         "Назва пакоя абноўлена"
       ],
@@ -4447,6 +4776,14 @@
         "Выйсці без скідання пароля?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Адкрыць у ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Адкрыць у ${ appName } (бэта-версія)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Па алфавіце (А–Я)"
@@ -4552,11 +4889,17 @@
       "Allow screen recording": [
         "Дазволіць запіс экрана"
       ],
+      "Are you sure you want to close the preview?": [
+        "Вы сапраўды хочаце закрыць папярэдні прагляд?"
+      ],
       "Are you sure?": [
         "Вы ўпэўнены?"
       ],
       "Assign a new host": [
         "Прызначыць новага арганізатара"
+      ],
+      "Audio and video are blocked": [
+        "Аўдыя і відэа заблакіравана"
       ],
       "Audio Output Testing": [
         "Тэсціраванне вываду аўдыя"
@@ -4590,6 +4933,9 @@
       ],
       "Camera is blocked": [
         "Камера заблакіравана"
+      ],
+      "Can’t connect to the call": [
+        "Немагчыма падключыцца да званка"
       ],
       "Can’t join from this browser": [
         "Немагчыма далучыцца з гэтага браўзера"
@@ -4626,6 +4972,9 @@
       ],
       "Display": [
         "Адлюстраванне"
+      ],
+      "End meeting for everyone?": [
+        "Завяршыць сустрэчу для ўсіх?"
       ],
       "Epoch": [
         "Epoch"
@@ -4684,6 +5033,9 @@
         "Далучэнне да сустрэчы з ${ participantCount } іншымі ўдзельнікамі...",
         "Далучэнне да сустрэчы з ${ participantCount } іншымі ўдзельнікамі..."
       ],
+      "Keyboard shortcuts": [
+        "Спалучэнні клавіш"
+      ],
       "Launching Meeting...": [
         "Запуск сустрэчы..."
       ],
@@ -4708,9 +5060,6 @@
       "Meeting locked": [
         "Сустрэча заблакіравана"
       ],
-      "Meeting out of date": [
-        "Сустрэча састарэла"
-      ],
       "Messaging Layer Security": [
         "Messaging Layer Security (MLS)"
       ],
@@ -4723,6 +5072,9 @@
       "MLS members": [
         "Удзельнікі MLS"
       ],
+      "No camera detected": [
+        "Камера не выяўлена"
+      ],
       "No one is waiting": [
         "Ніхто не чакае"
       ],
@@ -4731,6 +5083,9 @@
       ],
       "No screen or window found": [
         "Экран або акно не знойдзены"
+      ],
+      "Open external link": [
+        "Адкрыць знешнюю спасылку"
       ],
       "Participant counts don’t match": [
         "Колькасць удзельнікаў не супадае"
@@ -4749,6 +5104,9 @@
       ],
       "Preparing your recording…": [
         "Падрыхтоўка вашага запісу.."
+      ],
+      "Preview": [
+        "Папярэдні прагляд"
       ],
       "Publications": [
         "Публікацыі"
@@ -4819,8 +5177,20 @@
       "Title": [
         "Загаловак"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Спампуйце гэту электронную табліцу, каб папярэдне прагледзець яе."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Адкрыйце гэту электронную табліцу ў ${ SHEETS_APP_NAME } або спампуйце яе для папярэдняга прагляду."
+      ],
       "Two-factor authentication": [
         "Двухфактарная аўтэнтыфікацыя"
+      ],
+      "Update required": [
+        "Патрабуецца абнаўленне"
+      ],
+      "Use your camera?": [
+        "Выкарыстоўваць камеру?"
       ],
       "Verify it’s you": [
         "Спраўдзіце, што гэта вы"
@@ -4840,8 +5210,14 @@
       "What went wrong?": [
         "Што пайшло не так?"
       ],
+      "Your changes are not synced yet": [
+        "Пакуль вашы змены не сінхранізаваны"
+      ],
       "Your recording is ready": [
         "Ваш запіс гатовы"
+      ],
+      "You’re offline": [
+        "Вы па-за сеткай"
       ]
     },
     "Today icon tooltip in mini calendar": {

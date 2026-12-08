@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "Súbor ${ file.name } je priložený"
+      ],
+      "${ file.name } ready to send": [
+        "Súbor ${ file.name } je pripravený na odoslanie"
+      ],
       "${ name } joined the meeting": [
         "Nový účastník schôdze: ${ name }"
       ],
@@ -258,6 +264,9 @@
       "Assign new host": [
         "Priradiť nového organizátora"
       ],
+      "Attach a file": [
+        "Priložiť súbor"
+      ],
       "Attach screenshot(s)": [
         "Priložiť snímok(ky) obrazovky"
       ],
@@ -275,6 +284,9 @@
       ],
       "Cancel": [
         "Zrušiť"
+      ],
+      "Cancel upload": [
+        "Zrušiť nahrávanie"
       ],
       "Change password": [
         "Zmeniť heslo"
@@ -354,6 +366,9 @@
       "Desync audio output": [
         "Nesúlad zvukového výstupu"
       ],
+      "Details": [
+        "Detaily"
+      ],
       "Disable ${ participantName }'s video": [
         "Deaktivovať video účastníka ${ participantName }"
       ],
@@ -386,6 +401,9 @@
       ],
       "Download": [
         "Stiahnuť"
+      ],
+      "Download ${ attachment.name }": [
+        "Stiahnuť súbor ${ attachment.name }"
       ],
       "Download app": [
         "Stiahnuť aplikáciu"
@@ -432,8 +450,14 @@
       "End meeting for all": [
         "Ukončiť schôdzu pre všetkých"
       ],
+      "Export image": [
+        "Exportovať obrázok"
+      ],
       "Fail audio output pin": [
         "Porucha výstupného konektora zvuku"
+      ],
+      "Fit to window": [
+        "Prispôsobiť oknu"
       ],
       "Forgot password?": [
         "Zabudli ste heslo?"
@@ -528,6 +552,9 @@
       "Lower hand": [
         "Zložiť ruku"
       ],
+      "Mark as favorite": [
+        "Označiť ako obľúbené"
+      ],
       "Meeting debug": [
         "Ladenie schôdze"
       ],
@@ -576,6 +603,15 @@
       "Not now": [
         "Teraz nie"
       ],
+      "Open": [
+        "Otvoriť"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Otvoriť súbor ${ attachment.name } v ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Otvoriť súbor ${ name }"
+      ],
       "Open link": [
         "Otvoriť odkaz"
       ],
@@ -599,6 +635,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Obraz v obraze počas zdieľania"
+      ],
+      "Play ${ name }": [
+        "Prehrať súbor ${ name }"
       ],
       "Playing back...": [
         "Prehrávanie..."
@@ -669,6 +708,12 @@
       "Remove ${ name }": [
         "Odstrániť ${ name }"
       ],
+      "Remove attachment": [
+        "Odstrániť prílohu"
+      ],
+      "Remove from favorites": [
+        "Odobrať z obľúbených"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Odstrániť reakciu ${ emoji }, ${ identities.length } reakcia",
         "Odstrániť reakciu ${ emoji }, ${ identities.length } reakcie",
@@ -696,8 +741,14 @@
       "Reset to defaults": [
         "Resetovať na predvolené"
       ],
+      "Restore": [
+        "Obnoviť"
+      ],
       "Resume": [
         "Pokračovať"
+      ],
+      "Retry": [
+        "Opakovať"
       ],
       "Return to dashboard": [
         "Späť na nástenku."
@@ -735,11 +786,23 @@
       "Send reply": [
         "Odoslať odpoveď"
       ],
+      "Set as album cover": [
+        "Nastaviť ako obal albumu"
+      ],
       "Settings": [
         "Nastavenia"
       ],
+      "Share": [
+        "Zdieľať"
+      ],
       "Share screen": [
         "Zdieľať obrazovku"
+      ],
+      "Share via link": [
+        "Zdieľať cez odkaz"
+      ],
+      "Sharing options": [
+        "Možnosti zdieľania"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Zobraziť ${ hiddenReplyCount } staršiu odpoveď",
@@ -756,11 +819,11 @@
       "Show participants": [
         "Zobraziť účastníkov"
       ],
+      "Show preview": [
+        "Zobraziť náhľad"
+      ],
       "Show timezones": [
         "Zobraziť časové pásma"
-      ],
-      "Show whiteboard": [
-        "Zobraziť tabuľu"
       ],
       "Sign in": [
         "Prihlásiť sa"
@@ -807,9 +870,6 @@
       "Start Recording Track Stats": [
         "Spustiť zaznamenávanie štatistík nahrávok"
       ],
-      "Start whiteboard": [
-        "Spustiť tabuľu"
-      ],
       "Start your own meeting": [
         "Začnite vlastnú schôdzu"
       ],
@@ -852,6 +912,9 @@
       "The current link will stop working.": [
         "Aktuálny odkaz prestane fungovať."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Prepnúť ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Prepis"
       ],
@@ -860,6 +923,9 @@
       ],
       "Try another method": [
         "Skúsiť inú metódu"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Pokúste sa znova uložiť. Uloženie zlyhalo z dôvodu: ${ saveError }"
       ],
       "Upgrade": [
         "Prejsť na platený plán"
@@ -923,6 +989,12 @@
       ],
       "Whiteboard": [
         "Tabuľa"
+      ],
+      "Zoom in": [
+        "Priblížiť"
+      ],
+      "Zoom out": [
+        "Oddialiť"
       ]
     },
     "Action for camera": {
@@ -933,6 +1005,11 @@
     "Action for microphone": {
       "Continue without it": [
         "Pokračovať bez neho"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otvoriť v ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2153,6 +2230,9 @@
       "Copying item to a non-folder is not allowed": [
         "Kopírovanie položky do miesta, ktoré nie je priečinkom, nie je povolené"
       ],
+      "Could not download the file": [
+        "Súbor sa nepodarilo stiahnuť"
+      ],
       "Could not find an available name": [
         "Nepodarilo sa nájsť voľné meno"
       ],
@@ -2170,6 +2250,9 @@
       ],
       "Could not unlock this item": [
         "Túto položku sa nepodarilo odomknúť"
+      ],
+      "Could not upload the file": [
+        "Súbor sa nepodarilo nahrať"
       ],
       "Couldn’t admit participant. Try again.": [
         "Účastníka sa nepodarilo prijať. Skúste to znova."
@@ -2267,9 +2350,6 @@
       "Failed to get inviter keys": [
         "Nepodarilo sa získať kľúče pozývajúceho"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Pripojenie k schôdzi sa nepodarilo. Skúste to znova neskôr, prosím."
-      ],
       "Failed to join meeting. Please try again.": [
         "Pripojenie k schôdzi sa nepodarilo. Skúste to znova, prosím."
       ],
@@ -2278,6 +2358,9 @@
       ],
       "Failed to load the membership data": [
         "Načítanie údajov o členstve zlyhalo"
+      ],
+      "Failed to load the STL preview": [
+        "Načítanie STL náhľadu zlyhalo"
       ],
       "Failed to rotate personal meeting link": [
         "Zlyhala obnova osobného odkazu na schôdzu"
@@ -2296,6 +2379,9 @@
       ],
       "File has no revision": [
         "Súbor nemá žiadnu revíziu"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Súbory väčšie ako ${ maxSize } nie je možné priložiť"
       ],
       "Host not changed. Try again.": [
         "Hostiteľ sa nezmenil. Skúste to znova."
@@ -2513,6 +2599,9 @@
       "Screen share is not supported on your device": [
         "Zdieľanie obrazovky nie je vo vašom zariadení podporované"
       ],
+      "Send or remove the attached file first": [
+        "Najprv odošlite alebo odstráňte priložený súbor"
+      ],
       "Setting not saved. Try again.": [
         "Nastavenie nebolo uložené. Skúste to znova."
       ],
@@ -2557,6 +2646,9 @@
       ],
       "The email addresses do not match": [
         "Emailové adresy sa nezhodujú"
+      ],
+      "The file is empty": [
+        "Súbor je prázdny"
       ],
       "The host didn’t admit you": [
         "Hostiteľ vás neschválil"
@@ -2618,8 +2710,8 @@
       "This item is not shared": [
         "Táto položka nie je zdieľaná"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Táto schôdza je v staršej verzii, hostiteľ ju musí ukončiť a obnoviť Meet, aby sa reštartoval s najnovšou verziou."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, organizátor musí schôdzu ukončiť a znova spustiť."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Ak chcete zdieľať svoju obrazovku, povoľte túto funkciu v nastaveniach prehliadača a potom sa opäť pripojte k hovoru."
@@ -2659,6 +2751,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Overovacie kľúče pre ${ signatureType } nie sú k dispozícii"
+      ],
+      "Wait for the attached file to be sent": [
+        "Počkajte na odoslanie priloženého súboru"
       ],
       "Waiting room setting not saved. Try again.": [
         "Čakáreň nebola uložená. Skúste to znova."
@@ -2912,11 +3007,20 @@
         "${ count } osôb má prístup, ale nie je v hovore",
         "${ count } osôb má prístup, ale nie je v hovore"
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obrázok v plnej veľkosti"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: náhľad v nízkom rozlíšení"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Schôdza je takmer plná"
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Schôdza je plná"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reakcie s emoji ${ LUMO_SHORT_APP_NAME } zatiaľ nemáte k dispozícii"
       ],
       "${ maxParticipants } participant limit reached": [
         "Bol dosiahnutý limit ${ maxParticipants } účastníkov"
@@ -3041,6 +3145,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Po aktualizácii vás Mac môže požiadať o zadanie hesla. Zadajte heslo, ktoré používate na odomknutie Macu, a potom kliknite na možnosť „Vždy povoliť“, aby ste zostali prihlásení. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Všetky vaše zmeny budú stratené."
+      ],
       "Allow camera access to preview your background": [
         "Povoľte kamere prístup k náhľadu vášho pozadia"
       ],
@@ -3056,14 +3163,14 @@
       "Approve participants before they can join": [
         "Schvaľovať účastníkov pred pripojením"
       ],
+      "Are you sure you want to discard your changes?": [
+        "Naozaj chcete zahodiť všetky zmeny?"
+      ],
       "Are you sure you want to leave?": [
         "Naozaj chcete odísť?"
       ],
       "Are you sure you want to stop recording?": [
         "Naozaj chcete ukončiť nahrávanie?"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Požiadajte organizátora, aby ukončil schôdzku, obnovil aplikáciu ${ MEET_APP_NAME } a spustil ju znova."
       ],
       "Ask the host to unlock it so you can join.": [
         "Ak sa chcete pripojiť, požiadajte organizátora o odomknutie."
@@ -3082,6 +3189,9 @@
       ],
       "Background blur initializing": [
         "Spúšťa sa rozostrenie pozadia"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Pred vyžiadaním nového overovacieho kódu skontrolujte priečinok spam a skontrolujte, či je adresa ${ strong } správna."
@@ -3131,11 +3241,17 @@
       "Connection lost. Reconnecting…": [
         "Pripojenie bolo prerušené. Opätovné pripájanie…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Pripojenie sa prerušilo. Tabuľa je len na čítanie, kým sa znova nepripojíte."
+      ],
       "Copied to clipboard": [
         "Skopírované do schránky"
       ],
       "Could not access the camera.": [
         "Nie je možné získať prístup ku kamere."
+      ],
+      "Could not load the file": [
+        "Súbor sa nepodarilo načítať"
       ],
       "Could not start recording.": [
         "Nahrávanie sa nepodarilo spustiť."
@@ -3257,6 +3373,9 @@
       "Failed to update meeting schedule": [
         "Nepodarilo sa aktualizovať čas schôdze"
       ],
+      "File no longer available": [
+        "Súbor už nie je k dispozícii"
+      ],
       "Free meeting": [
         "Bezplatná schôdza"
       ],
@@ -3269,8 +3388,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Získajte bezpečný odkaz na schôdzu a potom ho pridajte do svojho kalendára"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Stiahnuť aplikáciu ${ protonMeet } pre počítač"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Získajte ten najlepší zážitok s desktopovou aplikáciou ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Stiahnuť aplikáciu pre počítač"
       ],
       "Host": [
         "Hostiteľ"
@@ -3329,6 +3454,9 @@
       "Loading ${ appName }": [
         "Načítavanie aplikácie ${ appName }"
       ],
+      "Loading attachment": [
+        "Načítava sa príloha"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Načítanie kalendára, počkajte, prosím. V novej karte budete presmerovaní na našu plánovaciu platformu Calendly."
       ],
@@ -3340,6 +3468,9 @@
       ],
       "Loading meetings...": [
         "Načítavanie schôdzí..."
+      ],
+      "Loading preview": [
+        "Načítanie náhľadu"
       ],
       "Loading recordings…": [
         "Načítavanie nahrávok…"
@@ -3527,11 +3658,23 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Kliknite na ${ downloadLink } a nainštalujte si aplikáciu, prosím. Potom v aplikácii ${ MEET_APP_NAME } opäť kliknite na „Pripojiť sa“."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Požiadajte vlastníka, aby vás do dokumentu priamo pozval."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Na čo najlepší zážitok povoľte prístup k zariadeniam: ${ microphoneLinkButton }${ andString }${ cameraLinkButton }, prosím."
       ],
+      "Please open the document to view it.": [
+        "Ak si chcete dokument pozrieť, otvorte ho, prosím."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Ak chcete aplikáciu naďalej používať, aktualizujte ${ MEET_APP_NAME }, prosím. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Použite iný prehliadač alebo si súbor stiahnite, prosím."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Počkajte prosím, kým sa vaše zmeny nesynchronizujú so serverom."
       ],
       "Poor connection": [
         "Slabé pripojenie"
@@ -3542,17 +3685,35 @@
       "Presenting": [
         "Prezentuje"
       ],
+      "Preview failed to be loaded": [
+        "Náhľad sa nepodarilo načítať"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Náhľad tohto typu súboru nie je v súčasnosti v tomto prehliadači podporovaný."
+      ],
+      "Preview for this file type is not supported": [
+        "Ukážka tohto typu súboru nie je podporovaná"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Náhľady dokumentov zatiaľ nie sú podporované."
+      ],
       "Preview unavailable": [
         "Náhľad nie je k dispozícii"
       ],
       "privacy": [
         "súkromí"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Verejné zdieľanie dokumentov zatiaľ nie je podporované."
+      ],
       "Quick reactions": [
         "Rýchle reakcie"
       ],
       "Reactions": [
         "Reakcie"
+      ],
+      "Ready to send": [
+        "Pripravené na odoslanie"
       ],
       "Reconnected": [
         "Znova pripojené"
@@ -3599,6 +3760,9 @@
       "Rejecting": [
         "Zamietanie"
       ],
+      "Restore": [
+        "Obnoviť"
+      ],
       "Room deleted": [
         "Miestnosť vymazaná"
       ],
@@ -3640,6 +3804,9 @@
       ],
       "Selected speaker has disconnected.": [
         "Vybraný reproduktor sa odpojil."
+      ],
+      "Sent a file": [
+        "Odoslaný súbor"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Servery sú nedostupné. Skúste to prosím o pár minút"
@@ -3698,6 +3865,12 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Služba titulkovania využíva zvuk schôdze. Titulky vidíte iba vy a neukladajú sa."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Počet stiahnutí zahŕňa skutočné stiahnutia aj prípady, keď sú súbory zobrazené v náhľade."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Šifrované údaje sú o trochu väčšie kvôli réžii šifrovania a podpisov, čo zaručuje bezpečnosť vašich údajov."
+      ],
       "The host has another meeting in progress.": [
         "Organizátor má práve inú prebiehajúcu schôdzu."
       ],
@@ -3710,14 +3883,26 @@
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Tabuľa je plná. Ak chcete pridať nové tvary, niektoré vymažte."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Váš internetový prehliadač nepodporuje zobrazenie PDF dokumentov. Súbor si preto stiahnite."
+      ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Tento prehliadač nepodporuje end-to-end šifrovanie, ktoré aplikácia ${ MEET_APP_NAME } používa na ochranu každej schôdze."
       ],
       "This conversation started before you joined.": [
         "Táto konverzácia sa začala ešte predtým, ako ste sa pripojili."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Tento súbor je príliš veľký na stiahnutie tu. Otvorte ho v ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Tento súbor je príliš veľký na zobrazenie náhľadu"
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Toto je end-to-end šifrovaný chat s dočasnými správami, ktoré zmiznú po ukončení hovoru."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Obsah je príliš veľký na pridanie na tabuľu. Skúste naraz pridať menej."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Tento odkaz sa otvorí na novej karte. Pokračujte, iba ak tejto stránke dôverujete."
@@ -3730,6 +3915,9 @@
       ],
       "This meeting is being recorded": [
         "Táto schôdza sa nahráva"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Táto schôdza vyžaduje najnovšiu verziu aplikácie ${ MEET_APP_NAME }. Obnovte stránku a skúste to znova. Ak to nepomôže, požiadajte organizátora o ukončenie a opätovné spustenie schôdze."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Táto schôdzka dosiahla časový limit bezplatného balíka. Prejdite na vyšší balík, aby ste si v budúcnosti mohli predĺžiť dĺžku schôdzí."
@@ -3808,6 +3996,12 @@
       ],
       "Unmute microphone": [
         "Zrušiť stlmenie mikrofónu"
+      ],
+      "Unsaved changes": [
+        "Neuložené zmeny"
+      ],
+      "Unsupported file": [
+        "Nepodporovaný súbor"
       ],
       "Upgrade to record your meetings locally.": [
         "Zvýšte úroveň a nahrávajte svoje schôdze lokálne."
@@ -3927,6 +4121,27 @@
         "Vaše telefónne číslo bude použité iba pre toto jednorazové overenie."
       ]
     },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } alebo ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Select all": [
+        "Vybrať všetko"
+      ],
+      "Text": [
+        "Text"
+      ]
+    },
     "Label": {
       "${ BRAND_NAME } Account password": [
         "Heslo k účtu ${ BRAND_NAME }"
@@ -4041,6 +4256,9 @@
       ],
       "Download .ics": [
         "Stiahnuť .ics"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Sťahuje sa súbor ${ attachment.name }"
       ],
       "Email address": [
         "Emailová adresa"
@@ -4236,6 +4454,9 @@
       ],
       "Uploaded image": [
         "Nahratý obrázok"
+      ],
+      "Uploading ${ file.name }": [
+        "Nahráva sa súbor ${ file.name }"
       ],
       "Use live camera feed": [
         "Použiť živý prenos z kamery"
@@ -4724,6 +4945,14 @@
         "Odhlásiť sa bez obnovenia hesla?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otvoriť v ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otvoriť v ${ appName } (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Abecedne (A–Z)"
@@ -4828,6 +5057,9 @@
       ],
       "Allow screen recording": [
         "Povoliť nahrávanie obrazovky"
+      ],
+      "Are you sure you want to close the preview?": [
+        "Naozaj chcete zatvoriť náhľad?"
       ],
       "Are you sure?": [
         "Ste si istí?"
@@ -4967,6 +5199,9 @@
         "Pripájanie k schôdzi s ${ participantCount } ďalšími účastníkmi…",
         "Pripájanie k schôdzi s ${ participantCount } ďalšími účastníkmi…"
       ],
+      "Keyboard shortcuts": [
+        "Klávesové skratky"
+      ],
       "Launching Meeting...": [
         "Spúšťa sa schôdza..."
       ],
@@ -4990,9 +5225,6 @@
       ],
       "Meeting locked": [
         "Schôdza je zamknutá"
-      ],
-      "Meeting out of date": [
-        "Schôdza je neaktuálna"
       ],
       "Messaging Layer Security": [
         "Messaging Layer Security"
@@ -5041,6 +5273,9 @@
       ],
       "Preparing your recording…": [
         "Pripravuje sa vaša nahrávka…"
+      ],
+      "Preview": [
+        "Náhľad"
       ],
       "Publications": [
         "Publikácie"
@@ -5111,8 +5346,17 @@
       "Title": [
         "Názov"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Pre zobrazenie ukážky tejto tabuľky si ju stiahnite."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Ak chcete zobraziť náhľad tejto tabuľky, otvorte ju v aplikácii ${ SHEETS_APP_NAME } alebo si ju stiahnite."
+      ],
       "Two-factor authentication": [
         "Dvojstupňové overenie"
+      ],
+      "Update required": [
+        "Vyžaduje sa aktualizácia"
       ],
       "Use your camera?": [
         "Použiť kameru?"
@@ -5137,6 +5381,9 @@
       ],
       "What went wrong?": [
         "Čo sa pokazilo?"
+      ],
+      "Your changes are not synced yet": [
+        "Vaše zmeny zatiaľ nie sú synchronizované"
       ],
       "Your recording is ready": [
         "Vaša nahrávka je pripravená."
