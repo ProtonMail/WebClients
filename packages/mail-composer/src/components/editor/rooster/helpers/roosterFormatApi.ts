@@ -153,7 +153,13 @@ export const loadRoosterV9FormatApi = async (): Promise<RoosterFormatApi> => {
         setFontName: formatWith(rooster.setFontName),
         setFontSize: formatWith(rooster.setFontSize),
         setTextColor: formatWith(rooster.setTextColor),
-        setBackgroundColor: formatWith(rooster.setBackgroundColor),
+        // roosterjs 9 setBackgroundColor collapses the selection after the coloured text, roosterjs 8 keeps it selected
+        setBackgroundColor: formatWith((editor, backgroundColor: string) => {
+            editor.focus();
+            rooster.formatSegmentWithContentModel(editor, 'setBackgroundColor', (format) => {
+                format.backgroundColor = backgroundColor;
+            });
+        }),
         setAlignment: formatWith(rooster.setAlignment),
         setDirection: formatWith((editor, direction: DIRECTION) => {
             selectStartWhenNothingSelected(editor);
