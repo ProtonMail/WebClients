@@ -373,6 +373,9 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktivér ${ DARK_WEB_MONITORING_NAME }"
       ],
+      "Enable offline mode": [
+        "Aktivér offline-tilstand"
+      ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktiver dette alias for at modtage mails sendt til dette alias"
       ],
@@ -1059,8 +1062,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } svarede ikke i tide."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } svarer ikke."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "${ provider }-fil kunne ikke fortolkes. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Et biometrisk adgangstjek er allerede i gang."
       ],
       "A desktop unlock check is already in progress.": [
         "Et desktop-adgangstjek er allerede i gang."
@@ -1763,6 +1775,9 @@
         "${ n } element",
         "${ n } elementer"
       ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } beder om at låse op for browserudvidelsen"
+      ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } vil altid være tilgængelig"
       ],
@@ -1844,6 +1859,9 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Adgangstokens, sammen med ${ passCliLink }, giver dig mulighed for at automatisere CI/CD eller give din AI-agent begrænset adgang til det den skal bruge for at køre sit job."
+      ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Tilgå din ${ PASS_SHORT_APP_NAME }-data, hvis du mister internetforbindelsen, eller hvis ${ BRAND_NAME }-serverne ikke kan nås."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Tilføj en betalingsmetode for at sikre, at dit abonnement fortsætter når din prøveperiode slutter."
@@ -2861,6 +2879,9 @@
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Denne funktion er i øjeblikket eksperimentel på Linux. Sørg for, at dit system er opdateret."
       ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Denne funktion understøttes ikke i dit abonnement. Kontakt din administrator for at få adgang."
+      ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Denne funktion kræver, at desktop-appen ${ PASS_APP_NAME } er installeret og kører under opsætningen."
       ],
@@ -2950,6 +2971,9 @@
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Lås ${ PASS_SHORT_APP_NAME } op med din sekundære adgangskode"
+      ],
+      "unlock the browser extension": [
+        "låse op for browserudvidelsen"
       ],
       "Unpinning item...": [
         "Frigør element..."
@@ -3054,6 +3078,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nu bruge din anden adgangskode til at få offline-adgang til ${ PASS_SHORT_APP_NAME }"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "Du kan slå offline-tilstand til når som helst i ${ BRAND_NAME } Pass-indstillinger"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan ikke ændre postkasserne for dette alias"
@@ -4171,7 +4198,7 @@
         "Se oversigt over medlemmer og tilladelser"
       ],
       "Seed Phrase": [
-        "Startfrase"
+        "Seedfrase"
       ],
       "Select a domain": [
         "Vælg et domæne"
