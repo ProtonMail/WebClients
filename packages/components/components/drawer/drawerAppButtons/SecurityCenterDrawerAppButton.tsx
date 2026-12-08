@@ -26,6 +26,8 @@ interface SecurityCenterDrawerAppButtonProps extends Optional<Omit<Props, 'toolt
     showAliasSpotlight?: boolean;
     onAliasSpotlightClose?: () => void;
     onAliasSpotlightDisplayed?: () => void;
+    /** The person opened Security center from the alias spotlight */
+    onSecurityCenterOpenedFromAliasSpotlight?: () => void;
 }
 
 const SecurityCenterDrawerAppButton = ({
@@ -33,6 +35,7 @@ const SecurityCenterDrawerAppButton = ({
     showAliasSpotlight = false,
     onAliasSpotlightClose = noop,
     onAliasSpotlightDisplayed,
+    onSecurityCenterOpenedFromAliasSpotlight,
     ...rest
 }: SecurityCenterDrawerAppButtonProps) => {
     const { toggleDrawerApp } = useDrawer();
@@ -76,6 +79,7 @@ const SecurityCenterDrawerAppButton = ({
                 show={showAliasSpotlight}
                 onClose={onAliasSpotlightClose}
                 onDisplayed={onAliasSpotlightDisplayed}
+                onSecurityCenterOpened={onSecurityCenterOpenedFromAliasSpotlight}
             >
                 <DrawerAppButton
                     tooltipText={c('Title').t`Security center`}
