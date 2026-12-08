@@ -202,6 +202,16 @@ const BASE_RESTRICTIONS: BaseRestriction[] = [
         ],
     },
     {
+        name: 'chart libraries are used only inside @proton/charts',
+        appliesTo: (filename) => !filename.includes('/packages/charts/'),
+        patterns: [
+            {
+                group: ['chart.js', 'chartjs-*', 'react-chartjs-2', 'recharts'],
+                message: 'Draw graphs with a component from `@proton/charts`, or add the one you need there.',
+            },
+        ],
+    },
+    {
         name: 'nothing may import from the mail application',
         patterns: [
             {

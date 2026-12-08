@@ -2,6 +2,7 @@
 
 ## Rules that are not obvious
 
+- **Every graph in the monorepo is drawn here.** `chart.js`, its `chartjs-*` plugins, `react-chartjs-2` and `recharts` may be imported only inside this package; `proton/restricted-imports` fails the lint of any other file that does. A screen that needs a chart this package lacks adds it here, with its story, rather than reaching for a library. `Donut`, `ProgressRing`, `CountdownRing`, `Sparkline`, `TrendChart`, `ComparisonChart`, `HorizontalBarChart` and `VerticalBarChart` are what there is today.
 - **No copy, no colours, no size.** Strings arrive as props or children. A caller says what a series _means_ (`fill: 'critical'`) and `theme.ts` resolves it against the active theme. Height comes from the container, and chart.js redraws when it changes; an unsized one draws at 16:5 rather than not at all.
 - **The theme is read twice**: once during the first render, so a chart is never without colours and nothing downstream branches on their absence, and once a frame later in case the chart mounted before the stylesheet landed. An unchanged second read keeps the same object, so the ordinary case costs no re-render.
 - **Text follows the user's text size.** A canvas does not scale with `rem`, so `useChartFont` reads the root font size the text size setting sets, scales chart.js's 12px by it, and reads it again whenever `<html>` changes. chart.js has no per-chart font default, so every chart hands it to the text it draws: its ticks, its tooltip and the bar readings.

@@ -40,4 +40,9 @@ describe('collectRestrictions', () => {
             '@proton/shared/lib/api/helpers/customConfig'
         );
     });
+
+    it('keeps chart libraries inside @proton/charts', () => {
+        expect(patternGroups('/repo/applications/lumo/src/a.tsx')).toContain('chart.js');
+        expect(patternGroups('/repo/packages/charts/src/a.tsx')).not.toContain('chart.js');
+    });
 });
