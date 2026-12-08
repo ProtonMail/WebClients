@@ -669,6 +669,9 @@ export enum TelemetryMailBYOEInboxCleanupEvents {
     cleanupShown = 'cleanup_shown',
     cleanupClosed = 'cleanup_closed',
     successShown = 'success_shown',
+    aliasSpotlightShown = 'alias_spotlight_shown',
+    aliasSpotlightClicked = 'alias_spotlight_clicked',
+    aliasCreated = 'alias_created',
 }
 
 export enum TelemetryPassExtensionEvents {

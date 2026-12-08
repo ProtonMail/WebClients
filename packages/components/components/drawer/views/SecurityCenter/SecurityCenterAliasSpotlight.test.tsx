@@ -30,13 +30,18 @@ const setup = ({ appInView = undefined as string | undefined, small = false } = 
     });
 };
 
-const renderSpotlight = (show: boolean, onClose = vi.fn(), onDisplayed = vi.fn()) => {
+const renderSpotlight = (show: boolean, onClose = vi.fn(), onDisplayed = vi.fn(), onSecurityCenterOpened = vi.fn()) => {
     const result = render(
-        <SecurityCenterAliasSpotlight show={show} onClose={onClose} onDisplayed={onDisplayed}>
+        <SecurityCenterAliasSpotlight
+            show={show}
+            onClose={onClose}
+            onDisplayed={onDisplayed}
+            onSecurityCenterOpened={onSecurityCenterOpened}
+        >
             <button type="button">Security center</button>
         </SecurityCenterAliasSpotlight>
     );
-    return { ...result, onClose, onDisplayed };
+    return { ...result, onClose, onDisplayed, onSecurityCenterOpened };
 };
 
 const getCreateAliasLink = () => screen.getByRole('button', { name: 'Create an alias' });
@@ -103,13 +108,14 @@ describe('SecurityCenterAliasSpotlight', () => {
         expect(screen.queryByTestId('spotlight-inner')).not.toBeInTheDocument();
     });
 
-    it('Create an alias opens Security center and closes the spotlight', () => {
-        const { onClose } = renderSpotlight(true);
+    it('Create an alias opens Security center, reports it and closes the spotlight', () => {
+        const { onClose, onSecurityCenterOpened } = renderSpotlight(true);
 
         fireEvent.click(getCreateAliasLink());
 
         expect(toggleDrawerApp).toHaveBeenCalledWith({ app: DRAWER_NATIVE_APPS.SECURITY_CENTER });
         expect(openDrawerApp).toHaveBeenCalledTimes(1);
+        expect(onSecurityCenterOpened).toHaveBeenCalledTimes(1);
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
@@ -124,20 +130,50 @@ describe('SecurityCenterAliasSpotlight', () => {
     });
 
     it('the close button closes it without opening Security center', () => {
-        const { onClose } = renderSpotlight(true);
+        const { onClose, onSecurityCenterOpened } = renderSpotlight(true);
 
         fireEvent.click(screen.getByTestId('spotlight-inner-close-button'));
 
         expect(onClose).toHaveBeenCalledTimes(1);
         expect(openDrawerApp).not.toHaveBeenCalled();
+        expect(onSecurityCenterOpened).not.toHaveBeenCalled();
     });
 
-    it('clicking the button it points at closes it', () => {
-        const { onClose } = renderSpotlight(true);
+    it('clicking the button it points at reports Security center opened and closes it', () => {
+        const { onClose, onSecurityCenterOpened } = renderSpotlight(true);
 
         fireEvent.click(screen.getByRole('button', { name: 'Security center' }));
 
+        expect(onSecurityCenterOpened).toHaveBeenCalledTimes(1);
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("clicking the button while Security center is open closes the spotlight but doesn't report an open", () => {
+        setup({ appInView: DRAWER_NATIVE_APPS.SECURITY_CENTER });
+        const { onClose, onSecurityCenterOpened } = renderSpotlight(true);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Security center' }));
+
+        expect(onSecurityCenterOpened).not.toHaveBeenCalled();
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("clicking the button on a small screen closes the spotlight but doesn't report an open", () => {
+        setup({ small: true });
+        const { onClose, onSecurityCenterOpened } = renderSpotlight(true);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Security center' }));
+
+        expect(onSecurityCenterOpened).not.toHaveBeenCalled();
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it("clicking the button doesn't report anything when the spotlight isn't showing", () => {
+        const { onSecurityCenterOpened } = renderSpotlight(false);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Security center' }));
+
+        expect(onSecurityCenterOpened).not.toHaveBeenCalled();
     });
 
     it('clears the request when unmounted while showing', () => {

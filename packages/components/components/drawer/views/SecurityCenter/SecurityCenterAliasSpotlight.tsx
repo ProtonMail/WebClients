@@ -19,6 +19,10 @@ interface Props {
      * Called once the bubble is on screen, so the app can record that it has shown
      */
     onDisplayed?: () => void;
+    /**
+     * Called when the person opens Security center from the bubble: its link, or the button it points at
+     */
+    onSecurityCenterOpened?: () => void;
     children: ReactNode;
 }
 
@@ -27,10 +31,12 @@ interface Props {
  * `Spotlight` instead of going through `useSpotlightShow`: that hook only lets the first spotlight of the page
  * load appear, and this one must appear even if another spotlight already did.
  */
-const SecurityCenterAliasSpotlight = ({ show, onClose, onDisplayed, children }: Props) => {
+const SecurityCenterAliasSpotlight = ({ show, onClose, onDisplayed, onSecurityCenterOpened, children }: Props) => {
     const anchorRef = useRef<HTMLDivElement>(null);
     const { toggleDrawerApp, appInView } = useDrawer();
     const { viewportWidth } = useActiveBreakpoint();
+    // The bubble isn't drawn on small screens, so a click there doesn't come from it
+    const isDisplayed = show && !viewportWidth['<=small'];
 
     // Stable, so the effect below only reruns when `show` changes (the app passes a new `onClose` on every render)
     const closeOnUnmount = useHandler(onClose);
@@ -51,12 +57,17 @@ const SecurityCenterAliasSpotlight = ({ show, onClose, onDisplayed, children }: 
         if (!isAppInView(DRAWER_NATIVE_APPS.SECURITY_CENTER, appInView)) {
             toggleDrawerApp({ app: DRAWER_NATIVE_APPS.SECURITY_CENTER })();
         }
+        onSecurityCenterOpened?.();
         onClose();
     };
 
     // Clicking the Security center button it points at also dismisses the bubble
     const handleSecurityCenterButtonClick = () => {
         if (show) {
+            // appInView is from before the button's toggle, so this is only false when the click opens Security center
+            if (isDisplayed && !isAppInView(DRAWER_NATIVE_APPS.SECURITY_CENTER, appInView)) {
+                onSecurityCenterOpened?.();
+            }
             onClose();
         }
     };
@@ -64,7 +75,7 @@ const SecurityCenterAliasSpotlight = ({ show, onClose, onDisplayed, children }: 
     return (
         <Spotlight
             originalPlacement="left"
-            show={show && !viewportWidth['<=small']}
+            show={isDisplayed}
             onDisplayed={onDisplayed}
             onClose={() => onClose()}
             anchorRef={anchorRef}

@@ -6,6 +6,7 @@ interface LayoutState {
     selectAll: boolean;
     draggingElements: boolean;
     aliasSpotlightDue: boolean;
+    aliasesOpenedFromSpotlight: boolean;
 }
 
 export const layoutInitialState: LayoutState = {
@@ -24,6 +25,11 @@ export const layoutInitialState: LayoutState = {
      * spotlight on the Security center button closes. Kept in memory only, for this visit.
      */
     aliasSpotlightDue: false,
+    /**
+     * True from when the person opens Security center from the alias spotlight until Security center closes, so an
+     * alias they create in between is recorded as coming from the inbox cleanup. Kept in memory only.
+     */
+    aliasesOpenedFromSpotlight: false,
 };
 
 const name = 'layout';
@@ -45,6 +51,9 @@ const layoutSlice = createSlice({
         },
         setAliasSpotlightDue: (state, action: PayloadAction<boolean>) => {
             state.aliasSpotlightDue = action.payload;
+        },
+        setAliasesOpenedFromSpotlight: (state, action: PayloadAction<boolean>) => {
+            state.aliasesOpenedFromSpotlight = action.payload;
         },
     },
 });
