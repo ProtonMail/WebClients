@@ -3,8 +3,6 @@ import { Route, Switch, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import Commander from '@proton/components/components/commander/Commander';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { selectComposersCount } from '@proton/mail-composer/store/composers/composerSelectors';
 import clsx from '@proton/utils/clsx';
 
@@ -15,9 +13,9 @@ import { ResizeHandlePosition } from '../components/list/ResizeHandle';
 import { MailToolbar } from '../components/toolbar/MailToolbar';
 import { ROUTE_ELEMENT } from '../constants';
 import MailboxContainerPlaceholder from '../containers/mailbox/MailboxContainerPlaceholder';
-import { useMailCommander } from '../hooks/commander/useMailCommander';
 import type { ElementsStructure } from '../hooks/mailbox/useElements';
 import { useMailboxFocus } from '../hooks/mailbox/useMailboxFocus';
+import type { MailboxHotkeysRefs } from '../hooks/mailbox/useMailboxHotkeys';
 import { useMailboxHotkeys } from '../hooks/mailbox/useMailboxHotkeys';
 import { useWelcomeFlag } from '../hooks/mailbox/useWelcomeFlag';
 import { DEFAULT_MIN_WIDTH_OF_MAILBOX_LIST } from '../hooks/useResizableUtils';
@@ -25,6 +23,11 @@ import { selectElementID, selectLabelID, selectMessageID } from '../store/elemen
 import { useMailSelector } from '../store/hooks';
 import { RouterElementContainer } from './RouterElementContainer';
 import { useMailboxLayoutProvider } from './components/MailboxLayoutContext';
+import { HotkeyCommanderModal } from './hotkeyModals/HotkeyCommanderModal';
+import { HotkeyDeleteAllModal } from './hotkeyModals/HotkeyDeleteAllModal';
+import { HotkeyDeleteSelectionModal } from './hotkeyModals/HotkeyDeleteSelectionModal';
+import { HotkeyMarkAllModal } from './hotkeyModals/HotkeyMarkAllModal';
+import { HotkeySelectAllMoveModal } from './hotkeyModals/HotkeySelectAllMoveModal';
 import type { MailboxActions, RouterNavigation } from './interface';
 import { useUnreadCategoryCount } from './useUnreadCategoryCount';
 
@@ -77,15 +80,17 @@ const RouterLabelContainerComponent = ({
 
     useCategoryFlagWatcher();
 
-    const [commanderModalProps, showCommander, commanderRender] = useModalState();
+    const markAsRef = useRef<MailboxHotkeysRefs['markAsRef']['current']>(null);
+    const moveAllRef = useRef<MailboxHotkeysRefs['moveAllRef']['current']>(null);
+    const deleteAllRef = useRef<MailboxHotkeysRefs['deleteAllRef']['current']>(null);
+    const deleteSelectionRef = useRef<MailboxHotkeysRefs['deleteSelectionRef']['current']>(null);
+    const commanderRef = useRef<MailboxHotkeysRefs['commanderRef']['current']>(null);
     const welcomeFlag = useWelcomeFlag([labelID, selectedIDs.length]);
 
     const showList = isColumnModeActive || !elementID;
     const showContentPanel = isColumnModeActive || !!elementID;
     const showContentView = showContentPanel && !!elementID;
     const showRightPlaceholder = isColumnModeActive && (!elementID || !!checkedIDs.length);
-
-    const { commanderList } = useMailCommander();
 
     const { focusID, setFocusID, focusLastID, focusFirstID, focusNextID, focusPreviousID } = useMailboxFocus({
         showList,
@@ -94,13 +99,7 @@ const RouterLabelContainerComponent = ({
         loading,
     });
 
-    const {
-        elementRef,
-        deleteSelectionModal: hotkeyDeleteSelectionShortcutModal,
-        deleteAllModal: hotkeyDeleteAllShortcutModal,
-        selectAllMoveModal: hotkeySelectAllMoveModal,
-        selectAllMarkModal: hotkeyMarkAllModal,
-    } = useMailboxHotkeys(
+    const { elementRef } = useMailboxHotkeys(
         {
             labelID,
             messageID,
@@ -113,6 +112,11 @@ const RouterLabelContainerComponent = ({
             location,
             labelDropdownToggleRefProps: labelDropdownToggleRef,
             moveDropdownToggleRefProps: moveDropdownToggleRef,
+            markAsRef,
+            moveAllRef,
+            deleteAllRef,
+            deleteSelectionRef,
+            commanderRef,
         },
         {
             focusLastID,
@@ -126,7 +130,6 @@ const RouterLabelContainerComponent = ({
             handleElement,
             handleCheckAll,
             setFocusID,
-            showCommander,
         }
     );
 
@@ -191,11 +194,11 @@ const RouterLabelContainerComponent = ({
         >
             <MailToolbar placement="list" actions={actions} elementsData={elementsData} />
             <div className="flex flex-1 flex-nowrap">{mailboxColumns}</div>
-            {commanderRender ? <Commander list={commanderList} {...commanderModalProps} /> : null}
-            {hotkeyMarkAllModal}
-            {hotkeySelectAllMoveModal}
-            {hotkeyDeleteAllShortcutModal}
-            {hotkeyDeleteSelectionShortcutModal}
+            <HotkeyCommanderModal commanderRef={commanderRef} />
+            <HotkeyMarkAllModal markAsRef={markAsRef} />
+            <HotkeySelectAllMoveModal moveAllRef={moveAllRef} />
+            <HotkeyDeleteAllModal deleteAllRef={deleteAllRef} />
+            <HotkeyDeleteSelectionModal deleteSelectionRef={deleteSelectionRef} />
         </div>
     );
 };
