@@ -10,10 +10,12 @@ import { useApplication } from '~/utils/application-context'
 import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 import type { CreateDocumentNode } from './useCreateDocumentNode'
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
+import { waitForCreatedNode } from './waitForCreatedNode'
 
 /**
- * Creates a text document in `parent`, or in My files without one, then replaces the URL with the doc2 URL that opens
- * it. Runs once per mount: unmounting during creation leaves the URL alone, even if the document got created.
+ * Creates a text document in `parent`, or in My files without one, waits for Drive to find it, then replaces the URL
+ * with the doc2 URL that opens it. Runs once per mount: unmounting during creation leaves the URL alone, even if the
+ * document got created.
  * Creation goes through doc2's copy of docs-core's `useCreateDocumentNode`, /doc's production path.
  * Adapted from `applications/docs/src/app/routes/(user)/(document)/doc/page.tsx`, its `createNewDocInRoot`.
  */
@@ -34,6 +36,10 @@ export function useCreateDocument(parent: NodeMeta | undefined, createDocumentNo
         return
       }
       const { volumeId, linkId } = await createDocumentNode(folder, name, 'doc')
+      if (signal.aborted) {
+        return
+      }
+      await waitForCreatedNode({ volumeId, linkId }, { signal, logger })
       if (signal.aborted) {
         return
       }

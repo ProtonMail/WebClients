@@ -19,6 +19,7 @@ import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import type { useRealtimeClient } from './useRealtimeClient'
 import type { CreateDocumentNode } from './useCreateDocumentNode'
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
+import { type WaitForCreatedNodeOptions, waitForCreatedNode } from './waitForCreatedNode'
 
 type DocumentNode = Pick<NodeEntity, 'uid' | 'parentUid'>
 
@@ -51,7 +52,8 @@ export function getNewDocumentHref(node: DocumentNode, canOrganize: boolean, loc
 
 /**
  * Creates a document of `documentType` in `getSiblingFolder`, under `name` or the one Drive offers when that is taken,
- * as docs-core `UseCase/CreateNewDocument.ts` and `UseCase/DuplicateDocument.ts` do.
+ * as docs-core `UseCase/CreateNewDocument.ts` and `UseCase/DuplicateDocument.ts` do. Resolves once Drive finds it
+ * (`waitForCreatedNode`), so nothing opens it before.
  */
 export async function createDocumentNextTo(
   node: DocumentNode | undefined,
@@ -59,6 +61,7 @@ export async function createDocumentNextTo(
   createDocumentNode: CreateDocumentNode,
   name: string,
   documentType: DocumentType,
+  options?: WaitForCreatedNodeOptions,
 ): Promise<NodeMeta> {
   const folder = getSiblingFolder(node, canOrganize) ?? (await getMyFilesNodeMeta())
   const availableName = await getDrive().getAvailableName(
@@ -67,6 +70,7 @@ export async function createDocumentNextTo(
     NodeType.File,
   )
   const { volumeId, linkId } = await createDocumentNode(folder, availableName, documentType)
+  await waitForCreatedNode({ volumeId, linkId }, options)
   return { volumeId, linkId }
 }
 
@@ -74,6 +78,7 @@ export async function createSpreadsheet(
   node: DocumentNode,
   canOrganize: boolean,
   createDocumentNode: CreateDocumentNode,
+  options?: WaitForCreatedNodeOptions,
 ): Promise<NodeMeta> {
   return createDocumentNextTo(
     node,
@@ -81,6 +86,7 @@ export async function createSpreadsheet(
     createDocumentNode,
     getDefaultDocumentName('sheet', getPlatformFriendlyDateForFileName()),
     'sheet',
+    options,
   )
 }
 
@@ -98,9 +104,15 @@ export async function duplicateWithState(
     canOrganize,
     createDocumentNode,
     client,
-  }: { node?: DocumentNode; canOrganize?: boolean; createDocumentNode: CreateDocumentNode; client: SeedingClient },
+    ...options
+  }: {
+    node?: DocumentNode
+    canOrganize?: boolean
+    createDocumentNode: CreateDocumentNode
+    client: SeedingClient
+  } & WaitForCreatedNodeOptions,
 ): Promise<NodeMeta> {
-  const copy = await createDocumentNextTo(node, canOrganize ?? false, createDocumentNode, name, 'doc')
+  const copy = await createDocumentNextTo(node, canOrganize ?? false, createDocumentNode, name, 'doc', options)
   await client.seedInitialCommit({ nodeMeta: copy, state })
   return copy
 }

@@ -412,6 +412,8 @@ function renderViewer(
     getNodeHierarchy: mockGetNodeHierarchy,
     getAvailableName: mockGetAvailableName,
     acceptInvitation: mockAcceptInvitation,
+    // The copy Make a copy creates, which Drive finds at once
+    getNode: async (uid: string) => ({ uid }),
   } as unknown as ReturnType<typeof getDrive>)
   mockGetNodeHierarchy.mockImplementation(readHierarchy)
   mockRealtimeClient.createSession.mockReturnValue(fake.session)
