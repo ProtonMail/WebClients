@@ -44,6 +44,9 @@
       "Apply": [
         "Tillämpa"
       ],
+      "Back": [
+        "Tillbaka"
+      ],
       "Bold": [
         "Fet"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Fler alternativ"
       ],
+      "Next": [
+        "Nästa"
+      ],
       "Numbered List": [
         "Nummerlista"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "morot"
+      ],
+      "default": [
+        "standard"
       ],
       "gray": [
         "grå"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } och ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } av ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } skriver …",
         "${ usersTranslation } skriver …"
@@ -428,6 +440,9 @@
       ],
       "Comments": [
         "Kommentarer"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Skonsammare för dina ögon på kvällen. Slå på det i dokumentmenyn under Tema."
       ],
       "Editing": [
         "Redigerar"
@@ -1719,6 +1734,23 @@
         "Visa senaste kalkylblad"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Mörkt"
+      ],
+      "Light": [
+        "Ljus"
+      ],
+      "Sync with system": [
+        "Synkronisera med system"
+      ],
+      "System": [
+        "System"
+      ],
+      "Theme": [
+        "Tema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Justering"
@@ -2823,6 +2855,44 @@
         "Inga rader"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } av ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Lägg till rubriker, filter och bandade rader. Högerklicka på celler › Konvertera till tabell."
+      ],
+      "Back": [
+        "Tillbaka"
+      ],
+      "Close": [
+        "Stäng"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Skonsammare för dina ögon på kvällen. Slå på det i filmenyn, under Tema."
+      ],
+      "Got it": [
+        "Jag förstår"
+      ],
+      "New in Sheets": [
+        "Nyheter i kalkylblad"
+      ],
+      "Next": [
+        "Nästa"
+      ],
+      "Quick stats for your selection": [
+        "Snabb statistik för ditt val"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Markera celler för att se deras summa, genomsnitt och antal längst ner i kalkylbladet."
+      ],
+      "Sheets now has dark mode": [
+        "Kalkylblad har nu mörkt läge"
+      ],
+      "Turn your data into a table": [
+        "Omvandla dina data till en tabell"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Ta bort kommentar"
@@ -2830,13 +2900,16 @@
       "Delete thread": [
         "Ta bort tråd"
       ],
+      "Docs now has dark mode": [
+        "Dokument har nu mörkt läge"
+      ],
       "Language not supported": [
         "Språk stöds inte"
       ],
       "Outline": [
         "Disposition"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Upphöjd text, nedsänkt text och sidbrytningar"
       ]
     },

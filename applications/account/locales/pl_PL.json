@@ -252,6 +252,9 @@
       "Change configuration": [
         "Zmień konfigurację"
       ],
+      "Change email": [
+        "Zmień adres"
+      ],
       "Change keys": [
         "Zmień klucze"
       ],
@@ -902,6 +905,9 @@
       ],
       "Google": [
         "Google"
+      ],
+      "Google Drive": [
+        "Dysk Google"
       ],
       "Got it": [
         "Ok"
@@ -1665,6 +1671,9 @@
       "Test SAML configuration": [
         "Testuj konfigurację SAML"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Top up": [
         "Doładuj"
       ],
@@ -1847,6 +1856,9 @@
       ],
       "Yes": [
         "Tak"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ],
       "Yes, undo": [
         "Tak, cofnij"
@@ -8586,6 +8598,9 @@
       "Actions": [
         "Akcje"
       ],
+      "App": [
+        "Aplikacja"
+      ],
       "Best deal": [
         "Najlepsza oferta"
       ],
@@ -9552,6 +9567,9 @@
       "**${ appName }** is not supported.": [
         "Aplikacja **${ appName }** nie jest obsługiwana."
       ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "Adres **${ emailAddress }** służy również do logowania się na oddzielne konto ${ BRAND_NAME }, poza aplikacją ${ MAIL_APP_NAME }."
+      ],
       "**Enable automatic backups** for peace of mind": [
         "**Włącz automatyczne tworzenie kopii zapasowych**, aby zapewnić sobie spokój ducha"
       ],
@@ -10305,6 +10323,9 @@
       "Do NOT forget this password. If you forget it, you will not be able to manage your organization.": [
         "ZAPAMIĘTAJ to hasło. Jeśli je zapomnisz, nie będziesz w stanie zarządzać organizacją."
       ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
       "Do you want to revoke all other sessions than the current one?": [
         "Czy chcesz unieważnić wszystkie sesje oprócz obecnej?"
       ],
@@ -10832,9 +10853,6 @@
       ],
       "Import mailbox": [
         "Importuj skrzynkę pocztową"
-      ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Importy pokazują jednorazowe transfery wiadomości, kalendarzy lub kontaktów na Twoje konto ${ BRAND_NAME }."
       ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "WAŻNE: Jeśli panel sterowania u rejestratora domeny nie pozwala na dodanie rekordów CNAME kończących się kropką, usuń kropkę na końcu."
@@ -11669,6 +11687,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Aby aktywować adres, zaloguj się do poczty ${ MAIL_APP_NAME }"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Sign-in complete": [
         "Logowanie zakończone"
@@ -14395,6 +14416,9 @@
       "Last name": [
         "Nazwisko"
       ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
+      ],
       "Level for NetShield blocker filtering": [
         "Poziom filtrów NetShield"
       ],
@@ -15234,9 +15258,6 @@
       ],
       "Type": [
         "Typ"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Użyj domyślnej wartości (np. „@”)"
       ],
       "Valid ${ group.name } record found": [
         "Znaleziono prawidłowy rekord ${ group.name }"
@@ -17029,6 +17050,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -17654,6 +17678,11 @@
         "Lista kontrolna odzyskiwania"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "${ Filter.Name } created": [
         "Filtr ${ Filter.Name } został utworzony"
@@ -17883,6 +17912,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
+      ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
       ],
@@ -17994,6 +18026,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -25433,6 +25468,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Signed in successfully!": [
         "Zalogowano!"

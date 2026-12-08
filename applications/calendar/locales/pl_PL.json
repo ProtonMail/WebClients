@@ -464,6 +464,9 @@
       "Go to the next available appointment": [
         "Przejdź do następnego wolnego terminu"
       ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
       "Got it": [
         "Ok"
       ],
@@ -1021,6 +1024,9 @@
       ],
       "Yes, I'll attend": [
         "Tak, będę uczestniczyć"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Nie możesz wysyłać plików vCard zawierających więcej niż ${ maxAttachments } kontakt",
@@ -4712,6 +4718,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikacja"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -5579,6 +5588,9 @@
       "Display events for calendar ${ Name }": [
         "Pokaż wydarzenia kalendarza ${ Name }"
       ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
       "Don’t see anything? Remember to turn off pop-up blockers.": [
         "Nie widzisz nic? Wyłącz blokadę wyskakujących okien."
       ],
@@ -6130,6 +6142,9 @@
       ],
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Udostępnij tę stronę, aby umożliwić innym rezerwowanie terminów w Twoim kalendarzu. Możesz ją znaleźć i edytować w panelu bocznym w sekcji Strony rezerwacji."
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Niektóre rządy blokują lub ograniczają dostęp do niektórych stron internetowych. VPN pomaga ominąć cenzurę, zachowując prywatność użytkownika."
@@ -7182,6 +7197,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Poinformuj innych, jeśli masz problem z terminem, spóźnisz się lub nie możesz poczekać na wydarzenie."
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Location": [
         "Lokalizacja"
@@ -8538,6 +8556,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -8992,6 +9013,11 @@
         "Wsparcie dla ${ n } niestandardowych domen"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Note": {
       "Note:": [
         "Wiadomość:"
@@ -9261,6 +9287,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
+      ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
       ],
@@ -9392,6 +9421,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -12421,6 +12453,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Simplify email distribution": [
         "Uprość wysyłanie poczty"

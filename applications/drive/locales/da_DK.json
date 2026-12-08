@@ -434,6 +434,9 @@
       "Drive Locked": [
         "Drev låst"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Redigér"
       ],
@@ -775,6 +778,9 @@
       ],
       "OK": [
         "Ok"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Åbn"
@@ -1365,6 +1371,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } bruger)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } brugere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikerede server"
       ],
@@ -1388,6 +1397,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME }-licens",
         "${ seats } ${ LUMO_APP_NAME }-licenser"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licens",
@@ -3646,6 +3659,9 @@
       "Failed to get details, please try again later": [
         "Det lykkedes ikke at hente detaljer, prøv igen senere"
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitationsnøgler"
       ],
@@ -3654,6 +3670,12 @@
       ],
       "Failed to load subscription data. Please try again later.": [
         "Kunne ikke indlæse abonnementsdata. Prøv igen senere."
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
       ],
       "Failed to load the STL preview": [
         "Indlæsning af STL-forhåndsvisningen mislykkedes"
@@ -3675,6 +3697,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekræfte invitationen"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
       ],
       "File download failed due to empty response": [
         "Kunne ikke downloade på grund af tomt svar"
@@ -3958,6 +3983,9 @@
       "Some groups could not be deleted": [
         "Nogle grupper kunne ikke slettes"
       ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
       "Some items could not be loaded": [
         "Nogle elementer kunne ikke indlæses"
       ],
@@ -4167,9 +4195,6 @@
       ],
       "We were not able to load the folder contents": [
         "Vi kunne ikke indlæse indholdet af mappen"
-      ],
-      "We're sorry, but free upload is not available right now.": [
-        "Vi beklager, men gratis upload er ikke tilgængelig lige nu."
       ],
       "Wrong billing address": [
         "Forkert faktureringsadresse"
@@ -4575,8 +4600,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noget gik galt ved godkendelsen med din sikkerhedsnøgle. Prøv venligst igen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -5078,6 +5109,9 @@
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "${ appName } har brug for din tilladelse til ${ enableDesktopNotifications }."
       ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } mistede adgangen til din Google Drive. Forbind den igen for at fortsætte importen."
+      ],
       "${ BRAND_NAME } only uses this access for the import. Google never gets access to your ${ BRAND_NAME } account.": [
         "${ BRAND_NAME } bruger kun adgangen til at importere. Google får aldrig adgang til din ${ BRAND_NAME }-konto."
       ],
@@ -5125,6 +5159,9 @@
       "${ contactsLength } contact": [
         "${ contactsLength } kontakt",
         "${ contactsLength } kontakter"
+      ],
+      "${ current } of ${ total }": [
+        "${ current } af ${ total }"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "${ DOCS_APP_NAME } og ${ SHEETS_APP_NAME }-filer kan ikke downloades direkte og vil ikke blive inkluderet i dette download. Du kan downloade de andre filer ved at klikke på 'Fortsæt med at downloade'."
@@ -5375,6 +5412,9 @@
       ],
       "Already in your library": [
         "Allerede i dit bibliotek"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Har du allerede opgraderet? ${ resumeSettingsLink }"
       ],
       "Also try looking in Trash.": [
         "Prøv også at kigge i papirkurven."
@@ -5766,6 +5806,9 @@
       ],
       "Files only (no photos, ${ DOCS_APP_NAME } or ${ SHEETS_APP_NAME }) - up to 100 GB total, 100,000 files, and 50 GB per file": [
         "Kun filer (ingen fotos, ${ DOCS_APP_NAME } eller ${ SHEETS_APP_NAME }) - op til 100 GB i alt, 100.000 filer og 50 GB pr. fil"
+      ],
+      "Find your files": [
+        "Find dine filer"
       ],
       "Folder will not be uploaded": [
         "Mappe vil ikke blive uploadet"
@@ -6407,6 +6450,9 @@
       "Running diagnostics...": [
         "Kører diagnosticering..."
       ],
+      "Runs in the background": [
+        "Kører i baggrunden"
+      ],
       "Saving...": [
         "Gemmer..."
       ],
@@ -6606,6 +6652,9 @@
       "There is nothing to see here": [
         "Der er intet at se her"
       ],
+      "They'll be in a new folder in My files.": [
+        "De vil være i en ny mappe under Mine filer."
+      ],
       "Thinking about this": [
         "Overvejer..."
       ],
@@ -6706,6 +6755,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "For at bekæmpe spam og misbrug bedes du bekræfte, at du er et menneske."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
       ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it's still best to download files only from trusted sources. ": [
         "For at hjælpe med at beskytte dig, kan ${ DRIVE_APP_NAME } scanne dine filer på en måde der respekterer dit privatliv, og blokere skadelige filer. Det er dog stadig bedst kun at downloade filer fra betroede kilder. "
@@ -6904,11 +6956,11 @@
       "We'll send a new verification code to ${ strong }": [
         "Vi vil sende en ny verifikationskode til ${ strong }"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Vi kopierer dine filer fra Google Drive til ${ DRIVE_APP_NAME }."
+      ],
       "Week": [
         "Uge"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Velkommen til ${ DRIVE_APP_NAME }. I de første 10 minutter tæller filer, du uploader, ikke med i din lagerkvote."
       ],
       "What do you want to do?": [
         "Hvad ønsker du at gøre?"
@@ -6998,6 +7050,9 @@
       "You can close the tab or browser in the meantime.": [
         "Du kan lukke fanen eller browseren i mellemtiden."
       ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Du kan lukke dette og fortsætte med at bruge ${ DRIVE_APP_NAME }."
+      ],
       "You can keep up to ${ MAX_CALENDARS_FREE } calendar. Please remove shared calendar links and any ${ BRAND_NAME } user with whom you shared your calendars before you cancel your ${ MAIL_SHORT_APP_NAME } subscription.": [
         "Du kan beholde op til ${ MAX_CALENDARS_FREE } kalender. Fjern venligst delte kalenderlinks og enhver ${ BRAND_NAME } bruger, som du har delt dine kalendere med, før du annullerer dit ${ MAIL_SHORT_APP_NAME }-abonnement.",
         "Du kan beholde op til ${ MAX_CALENDARS_FREE } kalendere. Fjern venligst delte kalenderlinks og enhver ${ BRAND_NAME } bruger, som du har delt dine kalendere med, før du annullerer dit ${ MAIL_SHORT_APP_NAME }-abonnement."
@@ -7011,6 +7066,9 @@
       ],
       "You can open this folder when the import is finished. So far, we've imported ${ importedSize }. We'll email you when it's done.": [
         "Du kan åbne denne mappe når importen er færdig. Vi har hidtil importeret ${ importedSize }. Vi sender dig en e-mail når den er færdig."
+      ],
+      "You can open this folder when the import is finished. We'll email you when it's done.": [
+        "Du kan åbne denne mappe når importen er færdig. Vi sender dig en e-mail når det bliver aktuelt."
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan aktivere notifikationer for at få alarmer, når nye e-mails ankommer i denne mappe."
@@ -7143,6 +7201,12 @@
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Din Google Drive er muligvis tom, eller indeholder kun filer, som ikke understøttes."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Din import er begyndt, men den bliver sat på pause så snart din lagerplads er fuldt. Opgrader for at overføre alle dine filer."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Din import er sat på pause. Opgrader nu for at overføre resten af dine filer."
       ],
       "Your information was found on ${ displayedDate }": [
         "Dine oplysninger blev fundet ${ displayedDate }"
@@ -7283,6 +7347,9 @@
       ],
       "${ albumProgress.added } of ${ albumProgress.total }": [
         "${ albumProgress.added } af ${ albumProgress.total }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } brugernavn"
@@ -8098,6 +8165,9 @@
       "Albums": [
         "Albummer"
       ],
+      "Cancel your import in settings": [
+        "Annuller din import i indstillinger"
+      ],
       "clearing your browser cache": [
         "rydder din browser-cache"
       ],
@@ -8178,6 +8248,9 @@
       ],
       "Resume now": [
         "Genoptag nu"
+      ],
+      "Resume or cancel your import in settings": [
+        "Genoptag eller annuller din import i indstillinger"
       ],
       "settings": [
         "indstillinger"
@@ -9309,11 +9382,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beskyt din planlægning med end-to-end-kryptering. Inkluderer understøttelse af brugerdefinerede kalendere, kalenderdeling og mere."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beskyt dine filer med krypteret skylagring. Omfatter automatisk synkronisering, krypteret fildeling og mere til."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beskyt dine e-mails med end-to-end kryptering. Inkluderer understøttelse af brugerdefinerede e-mail-domæner, 15 e-mail-adresser, ubegrænsede hide-my-email-aliaser, og mere."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få adgang til blokeret indhold, og browse privat. Inkluderer ${ serversAndCountries }, højeste VPN-hastigheder, adgang til verdensomspændende streamingtjenester, malware- og reklamer-blokering, hurtige BitTorrent-downloads og meget mere."
@@ -9618,6 +9697,10 @@
       "${ errors.length } item failed to be trashed": [
         "${ errors.length } element kunne ikke flyttes til papirkurven",
         "${ errors.length } elementer kunne ikke flyttes til papirkurven"
+      ],
+      "${ failedCount } item failed to be recovered": [
+        "${ failedCount } element kunne ikke gendannes",
+        "${ failedCount } elementer kunne ikke gendannes"
       ],
       "${ numberOfItems } copied item moved to trash": [
         "${ numberOfItems } kopieret element flyttet til papirkurven",
@@ -9977,26 +10060,11 @@
       "Skip": [
         "Spring over"
       ],
-      "Skip for now": [
-        "Spring over for nu"
-      ],
       "Try the app": [
         "Prøv appen"
-      ],
-      "Upload file": [
-        "Upload fil"
-      ],
-      "Upload folder": [
-        "Upload mappe"
-      ],
-      "Upload more files": [
-        "Upload flere filer"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minutter"
-      ],
       "Access your files on the go": [
         "Tilgå dine filer på farten"
       ],
@@ -10015,9 +10083,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Foretrækker du ${ DRIVE_APP_NAME } i lyst eller mørkt tema? Vælg det tema der inspirerer dig mest."
       ],
-      "Drag and drop your files here": [
-        "Træk og slip dine filer her"
-      ],
       "Edit documents online": [
         "Rediger dokumenter online"
       ],
@@ -10026,12 +10091,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Hurtigere uploads for store eller mange filer"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Filer, der uploades i dette tidsrum, vil ikke tælle med i din lagerpladsgrænse."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Filer, der uploades nu, vil ikke tælle med i din lagerpladsgrænse."
       ],
       "Final approval in progress": [
         "Endelig godkendelse er i gang"
@@ -10066,23 +10125,14 @@
       "Invite team members": [
         "Invitér teammedlemmer"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Bevar momentum ved at uploade flere filer og bruge den lagerplads, der er inkluderet i dit abonnement."
-      ],
       "Manage access": [
         "Håndtér adgang"
       ],
       "Organize files right from your desktop": [
         "Organisér filer direkte fra din desktop"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Beskyt dine finansielle dokumenter, ID-kort, projektfiler, billeder og mere med end-to-end kryptering."
-      ],
       "Scan the QR code to install the mobile app": [
         "Scan QR-koden for at installere mobil-appen"
-      ],
-      "Secure your files": [
-        "Beskyt dine filer"
       ],
       "Securely share files and folders": [
         "Del filer og mapper på sikker vis"
@@ -10096,17 +10146,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Ejeren skal bekræfte adgang til deling. Du får en e-mail, så snart det er gjort."
       ],
-      "Upload your first file": [
-        "Upload din første fil"
-      ],
       "Work faster, smarter": [
         "Arbejd hurtigere og smartere"
       ],
       "Work together": [
         "Arbejd sammen"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Du har lige sikret dig noget gratis data og beskyttet dine filer med end-to-end kryptering — på rekordtid!"
       ]
     },
     "Onboarding Trial": {
@@ -12249,9 +12293,6 @@
       "${ feature } is now active": [
         "${ feature } er nu aktiv"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } af gratis uploads."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
       ],
@@ -12361,6 +12402,9 @@
       ],
       "Cannot add more addresses": [
         "Kan ikke tilføje flere adresser"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kortbekræftelse"
@@ -12642,9 +12686,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Få mere lagerplads med ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Kom i gang med 10 minutters gratis upload, på husets regning."
-      ],
       "Get the apps": [
         "Hent appsene"
       ],
@@ -12829,6 +12870,9 @@
       "Notes": [
         "Noter"
       ],
+      "Nothing to import": [
+        "Intet at importere"
+      ],
       "Number of downloads": [
         "Antal downloads"
       ],
@@ -12906,9 +12950,6 @@
       ],
       "Re-signing contacts": [
         "Gensignering af kontakter"
-      ],
-      "Ready, set, upload.": [
-        "Klar, parat, upload."
       ],
       "Recommended": [
         "Anbefalet"
@@ -13050,7 +13091,7 @@
         "Sorter filer/mapper"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Start a new import": [
         "Start en ny import"
@@ -13214,9 +13255,6 @@
       "We'd love to hear from you!": [
         "Vi vil meget gerne høre fra dig"
       ],
-      "Welcome offer": [
-        "Velkomsttilbud"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Velkommen til ${ BRAND_NAME } for Business"
       ],
@@ -13268,6 +13306,9 @@
       "Your import is in progress": [
         "Din import er i gang"
       ],
+      "Your import was interrupted": [
+        "Din import blev afbrudt"
+      ],
       "Your plan": [
         "Dit abonnement"
       ],
@@ -13276,9 +13317,6 @@
       ],
       "Your welcome actions": [
         "Dine velkomsthandlinger"
-      ],
-      "You’re off to a great start!": [
-        "Du er kommet godt fra start!"
       ],
       "You’ve got 5 GB of storage": [
         "Du har 5 GB lagerplads"
@@ -13310,6 +13348,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Tilføj denne delte fil på din ${ DRIVE_APP_NAME } til nem adgang senere."
       ],
@@ -13321,6 +13365,9 @@
       ],
       "Change shared item settings": [
         "Skift indstillinger for delte elementer"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
       ],
       "Customize import to reduce the number of folders": [
         "Tilpas import for at reducere antallet af mapper"
@@ -13348,6 +13395,9 @@
       ],
       "Encrypted data with verified digital signature": [
         "Krypterede data med verificeret digital signatur"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail kategoriserer automatisk nogle e-mails som f.eks. Sociale netværk eller Promoveringer. Du kan vælge, hvor du vil importere disse e-mails til."
@@ -13379,6 +13429,9 @@
       "Show side panel": [
         "Vis sidepanel"
       ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
+      ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Systemundermapper vises som separate mapper i ${ MAIL_APP_NAME }"
       ],
@@ -13408,6 +13461,12 @@
       ],
       "We have sent them an invite to access the item.": [
         "Vi har sendt dem en invitation til at tilgå emnet."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {
@@ -13522,6 +13581,71 @@
       ],
       "Replay video": [
         "Afspil video igen"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruger"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et VPN-serverniveau i ${ VPN_APP_NAME } med højere kapacitet: markant færre mennesker deler hver enkelt, og de bruger ${ BRAND_NAME }-ejede IP-adresser. Hurtig tilslutning vælger dem automatisk hvor de er tilgængelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Tilpassede e-maildomæner"
+      ],
+      "Email addresses": [
+        "E-mailadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliasser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Navngivet efter de personer der gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } muligt igennem crowdfunding i 2014. Alle premium ${ BRAND_NAME }-tjenester i ét abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester uden ekstra betaling"
+      ],
+      "Password vaults": [
+        "Bokse til adgangskoder"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versioner"
+      ],
+      "Storage": [
+        "Lagerplads"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reserveret til dig"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Op til ${ limit }"
+      ],
+      "Users": [
+        "Brugere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheder samtidig"
       ]
     },
     "VPN B2B cancellation reason": {

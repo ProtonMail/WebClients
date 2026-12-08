@@ -44,6 +44,9 @@
       "Apply": [
         "적용"
       ],
+      "Back": [
+        "이전"
+      ],
       "Bold": [
         "굵게"
       ],
@@ -172,6 +175,9 @@
       ],
       "More options": [
         "더 많은 옵션"
+      ],
+      "Next": [
+        "다음"
       ],
       "Numbered List": [
         "번호가 매겨진 목록"
@@ -375,6 +381,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } 와(과) ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation }님이 작성 중입니다..."
       ],
@@ -386,6 +395,9 @@
       ],
       "Comments": [
         "댓글"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "밤에 눈이 더 편안합니다. 문서 메뉴의 테마에서 켜세요."
       ],
       "Editing": [
         "편집"
@@ -1245,6 +1257,20 @@
       ],
       "View recent spreadsheets": [
         "최근 스프레드시트 보기"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "다크"
+      ],
+      "Light": [
+        "라이트"
+      ],
+      "System": [
+        "시스템"
+      ],
+      "Theme": [
+        "테마"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu": {
@@ -2156,12 +2182,29 @@
         "표 제목"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } / ${ pages }"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "밤에 눈이 더 편안합니다. 파일 메뉴의 테마에서 켜세요."
+      ],
+      "Sheets now has dark mode": [
+        "시트에 다크 모드가 생겼습니다"
+      ],
+      "Turn your data into a table": [
+        "데이터를 표로 만들기"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "댓글 삭제"
       ],
       "Delete thread": [
         "대화 목록 삭제"
+      ],
+      "Docs now has dark mode": [
+        "문서에 다크 모드가 생겼습니다"
       ],
       "Language not supported": [
         "이 언어는 지원하지 않습니다"

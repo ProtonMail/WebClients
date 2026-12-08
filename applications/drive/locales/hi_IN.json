@@ -761,6 +761,9 @@
       "OK": [
         "ठीक है"
       ],
+      "OneDrive": [
+        "OneDrive"
+      ],
       "Open": [
         "खोलें"
       ],
@@ -4114,9 +4117,6 @@
       "We were not able to load the folder contents": [
         "हम फोल्डर की सामग्री लोड नहीं कर पाए"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "क्षमा करें, लेकिन मुफ्त अपलोड अभी उपलब्ध नहीं है।"
-      ],
       "Wrong billing address": [
         "गलत बिलिंग पता"
       ],
@@ -6830,9 +6830,6 @@
       ],
       "Week": [
         "हफ्ता"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "${ DRIVE_APP_NAME } में आपका स्वागत है, पहले 10 मिनट में आपके अपलोड की गई कोई भी फाइल आपके स्टोरेज कोटा में नहीं गिनी जाएगी।"
       ],
       "What do you want to do?": [
         "क्या करना है?"
@@ -9782,26 +9779,11 @@
       "Skip": [
         "स्किप करें"
       ],
-      "Skip for now": [
-        "अभी के लिए स्किप करें"
-      ],
       "Try the app": [
         "ऐप आज़माएं"
-      ],
-      "Upload file": [
-        "फाइल अपलोड करें"
-      ],
-      "Upload folder": [
-        "फोल्डर अपलोड करें"
-      ],
-      "Upload more files": [
-        "और फाइलें अपलोड करें"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 मिनट"
-      ],
       "Access your files on the go": [
         "चलते-फिरते अपनी फाइलों को एक्सेस करें"
       ],
@@ -9820,9 +9802,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "${ DRIVE_APP_NAME } आपको लाइट मोड में पसंद है या डार्क मोड में? सबसे ज़्यादा प्रेरित करने वाला रंग चुनें।"
       ],
-      "Drag and drop your files here": [
-        "अपनी फाइलें यहां ड्रैग करें और रखें"
-      ],
       "Edit documents online": [
         "दस्तावेज़ ऑनलाइन एडिट करें"
       ],
@@ -9831,12 +9810,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "बड़ी या एक से ज़्यादा फाइलों के लिए तेज़ अपलोड"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "इस दौरान अपलोड की गई फाइलें आपकी स्टोरेज सीमा में नहीं गिनी जाएंगी।"
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "अभी अपलोड की गई फाइलें आपकी स्टोरेज सीमा में नहीं गिनी जाएंगी"
       ],
       "Final approval in progress": [
         "अंतिम स्वीकृति प्रगति पर है"
@@ -9871,23 +9844,14 @@
       "Invite team members": [
         "टीम के सदस्यों को इनवाइट करें"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "अपने प्लान में शामिल स्टोरेज का इस्तेमाल करके और फाइलें अपलोड करें।"
-      ],
       "Manage access": [
         "पहुंच प्रबंधित करें"
       ],
       "Organize files right from your desktop": [
         "अपने डेस्कटॉप से ही फाइलें व्यवस्थित करें"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "शुरु-से-आखिर तक एन्क्रिप्शन से अपने वित्तीय दस्तावेज़, आईडी कार्ड, प्रोजेक्ट फाइलें, तस्वीरें और भी बहुत कुछ सुरक्षित रखें।"
-      ],
       "Scan the QR code to install the mobile app": [
         "मोबाइल ऐप इंस्टॉल करने के लिए QR कोड स्कैन करें"
-      ],
-      "Secure your files": [
-        "अपनी फाइलें सुरक्षित रखें"
       ],
       "Securely share files and folders": [
         "फाइलें और फोल्डर सुरक्षित रूप से शेयर करें"
@@ -9901,17 +9865,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "मालिक को शेयरिंग एक्सेस की पुष्टि करनी होगी। ऐसा होने पर ईमेल मिलेगा।"
       ],
-      "Upload your first file": [
-        "अपना पहला फाइल अपलोड करें"
-      ],
       "Work faster, smarter": [
         "तेज़ और स्मार्ट तरीके से काम करें"
       ],
       "Work together": [
         "साथ मिलकर काम करें"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "आपने अभी-अभी कुछ मुफ्त डेटा पाया और अपनी फाइलों को शुरु-से-आखिर तक एन्क्रिप्शन से सुरक्षित किया － रिकॉर्ड समय में!"
       ]
     },
     "Onboarding Trial": {
@@ -12010,9 +11968,6 @@
       "${ feature } is now active": [
         "${ feature } अब सक्रिय है"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } मुफ्त अपलोड."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } लेखन सहायक"
       ],
@@ -12403,9 +12358,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "${ MAIL_APP_NAME } Plus के साथ अधिक स्टोरेज प्राप्त करें"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "10 मिनट के मुफ्त अपलोड के साथ शुरुआत करें, हमारी तरफ से।"
-      ],
       "Get the apps": [
         "ऐप प्राप्त करें"
       ],
@@ -12667,9 +12619,6 @@
       ],
       "Re-signing contacts": [
         "संपर्कों को फिर से साइन करें"
-      ],
-      "Ready, set, upload.": [
-        "तैयार, शुरू, अपलोड।"
       ],
       "Recommended": [
         "सुझाव"
@@ -12972,9 +12921,6 @@
       "We'd love to hear from you!": [
         "हम आपसे सुनना पसंद करेंगे!"
       ],
-      "Welcome offer": [
-        "स्वागत ऑफर"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Business के लिए ${ BRAND_NAME } में आपका स्वागत है"
       ],
@@ -13034,9 +12980,6 @@
       ],
       "Your welcome actions": [
         "आपका स्वागत एक्शन"
-      ],
-      "You’re off to a great start!": [
-        "आपने शानदार शुरुआत कर दी है!"
       ],
       "You’ve got 5 GB of storage": [
         "आपको स्टोरेज का 5 जीबी मिला है"

@@ -235,6 +235,9 @@
       "Deny ${ participantName }": [
         "უარყავით ${ participantName }"
       ],
+      "Details": [
+        "დეტალები"
+      ],
       "Disable ${ participantName }'s video": [
         "${ participantName }-ის ვიდეოს გამორთვა"
       ],
@@ -304,6 +307,9 @@
       "End meeting for all": [
         "შეხვედრის დასრულება ყველასთვის"
       ],
+      "Fit to window": [
+        "ფანჯარაში ჩატევა"
+      ],
       "Forgot password?": [
         "დაგავიწყდათ პაროლი?"
       ],
@@ -367,6 +373,9 @@
       "Lower hand": [
         "ხელის ჩამოშვება"
       ],
+      "Mark as favorite": [
+        "რჩეულად მონიშვნა"
+      ],
       "Minimize preview": [
         "გადახედვის ჩაკეცვა"
       ],
@@ -396,6 +405,9 @@
       ],
       "Not now": [
         "არა ახლა"
+      ],
+      "Open": [
+        "გახსნა"
       ],
       "Open link": [
         "ბმულის გახსნა"
@@ -452,6 +464,9 @@
       "Reload": [
         "თავიდან ჩატვირთვა"
       ],
+      "Remove from favorites": [
+        "წაშლა რჩეულებიდან"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "რეაქციის წაშლა ${ emoji }, ${ identities.length } რეაქცია",
         "რეაქციის წაშლა ${ emoji }, ${ identities.length } რეაქცია"
@@ -477,8 +492,14 @@
       "Reset to defaults": [
         "ნაგულისხმევ პარამეტრებზე დაბრუნება"
       ],
+      "Restore": [
+        "აღდგენა"
+      ],
       "Resume": [
         "გაგრძელება"
+      ],
+      "Retry": [
+        "თავიდან"
       ],
       "Return to dashboard": [
         "დაბრუნება მართვის პანელზე"
@@ -510,14 +531,29 @@
       "Send reply": [
         "პასუხის გაგზავნა"
       ],
+      "Set as album cover": [
+        "ალბომის ყდად დაყენება"
+      ],
       "Settings": [
         "მორგება"
+      ],
+      "Share": [
+        "გაზიარება"
+      ],
+      "Share via link": [
+        "ბმულით გაზიარება"
+      ],
+      "Sharing options": [
+        "გაზიარების მორგება"
       ],
       "Show options": [
         "პარამეტრების ჩვენება"
       ],
       "Show participants": [
         "მონაწილეების ჩვენება"
+      ],
+      "Show preview": [
+        "გადახედვის ჩვენება"
       ],
       "Show timezones": [
         "დროის სარტყლების ჩვენება"
@@ -597,6 +633,9 @@
       "Try another method": [
         "სხვა მეთოდის ცდა"
       ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "შენახვა კიდევ ერთხელ სცადეთ. შენახვის შეცდომის მიზეზი: ${ saveError }"
+      ],
       "Upgrade": [
         "ტარიფის აწევა"
       ],
@@ -644,6 +683,17 @@
       ],
       "Waiting room enabled": [
         "მოსაცდელი ოთახი ჩართულია"
+      ],
+      "Zoom in": [
+        "გადიდება"
+      ],
+      "Zoom out": [
+        "დაპატარავება"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "${ SHEETS_APP_NAME }-ში გახსნა"
       ]
     },
     "Alt": {
@@ -1739,11 +1789,11 @@
       "Failed to decrypt session key": [
         "სესიის გასაღების გაშიფვრა ჩავარდა"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "შეხვედრაზე შესვლის შეცდომა. მოგვიანებით სცადეთ."
-      ],
       "Failed to join meeting. Please try again.": [
         "შეხვედრაზე შეერთება ვერ მოხერხდა. გთხოვთ, თავიდან სცადოთ."
+      ],
+      "Failed to load the STL preview": [
+        "STL მინიატურის ჩატვირთვა ჩავარდა"
       ],
       "Failed to rotate personal meeting link": [
         "პირადი შეხვედრის ბმულის განახლება ჩავარდა"
@@ -1801,9 +1851,6 @@
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "ეს ველი მოითხოვს, მინიმუმ, ${ minimumLength } სიმბოლოს."
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "ეს შეხვედრა მიმდინარეობს ძველ ვერსიაზე, მასპინძელმა უნდა დაასრულოს იგი და განაახლოს Meet უახლესი ვერსიით თავიდან დასაწყებად."
       ],
       "Try using only letters, numerals, and _.-": [
         "სცადეთ გამოიყენოთ, მხოლოდ, ანბანის სიმბოლოები, ციფრები და _.-"
@@ -2003,6 +2050,12 @@
       " and ": [
         " და "
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: სრული ზომის გამოსახულება"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: დაბალი გაფართოების მინიატურა"
+      ],
       "${ maxParticipants } participant limit reached": [
         "${ maxParticipants } მონაწილის ლიმიტი მიღწეულია"
       ],
@@ -2053,8 +2106,14 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "ტელეფონის ნომერი, მხოლოდ, ერთი ${ BRAND_NAME }-ის ანგარიშის გადასამოწმებლად შეგიძლიათ, გამოიყენოთ"
       ],
+      "All your changes will be lost.": [
+        "ყველა თქვენი ცვლილება დაიკარგება."
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "ანონიმური ${ particle } ${ participantNumber }"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "გნებავთ თქვენი ცვლილებების გაუქმება?"
       ],
       "Are you sure you want to leave?": [
         "ნამდვილად გსურთ გასვლა?"
@@ -2242,6 +2301,9 @@
       "Loading meetings...": [
         "შეხვედრების ჩატვირთვა..."
       ],
+      "Loading preview": [
+        "გადახედვის ჩატვირთვა"
+      ],
       "Loading recordings…": [
         "მიმდინარეობს ჩანაწერების ჩატვირთვა…"
       ],
@@ -2365,8 +2427,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "ჩასვით თქვენი ${ MEET_APP_NAME }-ის ბმული, რომ შეუერთდეთ დაცულ შეხვედრას"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "სთხოვეთ მფლობელს, პირდაპირ მოგიწვიოთ დოკუმენტზე."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "საუკეთესო გამოცდილებისთვის, გთხოვთ, ჩართოთ წვდომა თქვენს ${ microphoneLinkButton }${ andString }${ cameraLinkButton }-თან."
+      ],
+      "Please open the document to view it.": [
+        "გახსენით დოკუმენტი, რომ ნახოთ ის."
+      ],
+      "Please use another browser or download the file.": [
+        "სცადეთ სხვა ბრაუზერი ან ფაილი გადმოწერეთ."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "მოითმინეთ, მიმდინარეობს თქვენი ცვლილებების სერვერთან სინქრონიზაცია."
       ],
       "Poor connection": [
         "ცუდი კავშირი"
@@ -2377,8 +2451,23 @@
       "Presenting": [
         "წარმოგიდგენთ"
       ],
+      "Preview failed to be loaded": [
+        "მინიატურის ჩატვირთვის შეცდომა"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "ამ ფაილის მინიატურის შექმნა, ამჟამად, ამ ბრაუზერში, მხარდაჭერილი არაა."
+      ],
+      "Preview for this file type is not supported": [
+        "ფაილის ამ ტიპისთვის მინიატურის შექმნა მხარდაჭერილი არაა"
+      ],
+      "Preview of documents is not yet supported.": [
+        "დოკუმენტების მინიატურა ჯერ მხარდაჭერილი არაა."
+      ],
       "privacy": [
         "კონფიდენციალობა"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "დოკუმენტების საჯაროდ გაზიარება ჯერ მხარდაჭერილი არაა."
       ],
       "Quick reactions": [
         "სწრაფი რეაქციები"
@@ -2418,6 +2507,9 @@
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "ამ გვერდის განახლება ან ${ link } პრობლემების უმრავლესობას ავტომატურად წყვეტს."
+      ],
+      "Restore": [
+        "აღდგენა"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "დაგეგმეთ თქვენი შემდეგი შეხვედრა. შექმენით ანგარიში, რათა დაგეგმოთ შეხვედრები თქვენი კალენდრის მეშვეობით."
@@ -2473,11 +2565,23 @@
       "Thank you for joining.": [
         "მადლობა შემოერთებისთვის."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "გადმოწერების რიცხვი მოიცავს როგორც მიმდინარე გადმოწერებს, ასევე ფაილების წინასწარ გადახედვის შემთხვევებს."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "დაშიფრული მონაცემები ოდნავ უფრო დიდია დაშიფვრისა და ხელმოწერების ზედმეტი ხარჯის გამო, რაც უზრუნველყოფს თქვენი მონაცემების უსაფრთხოებას."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "მასპინძელმა მოგაცილათ ამ შეხვედრიდან. თუ ეს შეცდომით მოხდა, სთხოვეთ მასპინძელს, რომ თავიდან მოგიწვიოთ."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "ამ ბრაუზერს PDF-ის გადახედვის მხარდაჭერა არ გააჩნია. გადმოწერეთ ფაილი."
+      ],
       "This conversation started before you joined.": [
         "ეს მიმოწერა თქვენს შემოერთებამდე დაიწყო."
+      ],
+      "This file is too large to preview": [
+        "მინიატურისთვის ეს ფაილი მეტისმეტად დიდია"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "ეს არის ბოლოდან ბოლომდე დაშიფრული ჩატი ეფემერული შეტყობინებებით, რომლებიც ქრება ზარის დასრულებისას."
@@ -2532,6 +2636,12 @@
       ],
       "Unmute microphone": [
         "მიკროფონის ხმის ჩართვა"
+      ],
+      "Unsaved changes": [
+        "შეუნახავი ცვლილებები"
+      ],
+      "Unsupported file": [
+        "ფაილის მხარდაჭერა არ არსებობს"
       ],
       "Upgrade to record your meetings locally.": [
         "განაახლეთ პაკეტი თქვენი შეხვედრების ლოკალურად ჩასაწერად."
@@ -3088,6 +3198,14 @@
         "გახვალთ პაროლის შეცვლის გარეშე?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "${ appName }-ში გახსნა"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "გახსნა ${ appName }-ში (ბეტა)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "ანბანის მიხედვით (A–Z)"
@@ -3182,6 +3300,9 @@
       "Allow microphone": [
         "მიკროფონის ნებართვა"
       ],
+      "Are you sure you want to close the preview?": [
+        "დარწმუნებული ბრძანდებით, რომ გნებავთ, დახუროთ მინიატურა?"
+      ],
       "Are you sure?": [
         "დარწმუნებული ბრძანდებით?"
       ],
@@ -3261,6 +3382,9 @@
         "შეხვედრაზე შესვლა კიდევ ${ participantCount } სხვა მონაწილესთან ერთად…",
         "შეხვედრაზე შესვლა კიდევ ${ participantCount } სხვა მონაწილესთან ერთად…"
       ],
+      "Keyboard shortcuts": [
+        "კლავიატურის მალსახმობები"
+      ],
       "Launching Meeting...": [
         "შეხვედრის გაშვება..."
       ],
@@ -3305,6 +3429,9 @@
       ],
       "Preparing your recording…": [
         "თქვენი ჩაწერის მომზადება…"
+      ],
+      "Preview": [
+        "გადახედვა"
       ],
       "Publications": [
         "პუბლიკაციები"
@@ -3363,6 +3490,12 @@
       "Title": [
         "სათაური"
       ],
+      "To preview this spreadsheet, download it.": [
+        "ამ ელცხრილის მინიატურისთვის გადმოწერეთ ის."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "ამ ელცხრილის გადასახედად გახსენით ${ SHEETS_APP_NAME }-ში, ან გადმოწერეთ ის."
+      ],
       "Two-factor authentication": [
         "2FA"
       ],
@@ -3374,6 +3507,9 @@
       ],
       "What went wrong?": [
         "რა გაფუჭდა?"
+      ],
+      "Your changes are not synced yet": [
+        "თქვენი ცვლილებები ჯერ სინქრონიზებული არაა"
       ],
       "Your recording is ready": [
         "თქვენი ჩანაწერი მზადაა"

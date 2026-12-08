@@ -2790,6 +2790,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Tento dokument je príliš veľký na to, aby sa dal skopírovať. Stiahnite si ho, aby ste si uchovali kópiu svojej práce."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "V tomto dokumente sa vyskytol problém a vaše posledné zmeny sa možno neuložili. Ak chcete pokračovať v úpravách, obnovte stránku, prosím."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Toto pole presahuje maximálny počet znakov ${ maximumLength }."
       ],
@@ -3305,6 +3308,9 @@
       "Author is not provided on public link": [
         "Vo verejnom odkaze nie je uvedený autor"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Pred vyžiadaním nového overovacieho kódu skontrolujte priečinok spam a skontrolujte, či je adresa ${ strong } správna."
       ],
@@ -3487,6 +3493,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Všetky zmeny, ktoré vykonáte, sa automaticky a bezpečne uložia do služby Drive."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Všetky skoršie verzie tohto dokumentu sa odstránia a nebude ich možné obnoviť."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Skoršie úpravy všetkých používateľov sa uložia ako vaše."
       ],
       "Everything in ${ planOrAppName }": [
         "Všetko v ${ planOrAppName }"
@@ -3758,6 +3770,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Obnovením stránky alebo ${ link } sa automaticky vyrieši väčšina problémov."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Ani po odstránení starších revízií by tento dokument nebol dosť malý na úpravy. Skopírujte si všetko, čo si chcete ponechať."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Ani po odstránení starších revízií by tento dokument nebol dosť malý na úpravy. Ak si chcete prácu ponechať, stiahnite si kópiu."
+      ],
       "Restored version to": [
         "Verzia obnovená na"
       ],
@@ -3913,6 +3931,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Tento dokument má veľa aktívnych spolupracovníkov. Úpravy v reálnom čase nie sú dočasne k dispozícii. Obnovením zobrazíte najnovšie aktualizácie."
+      ],
+      "This document has no older revisions to remove.": [
+        "Tento dokument nemá žiadne staršie revízie, ktoré by sa dali odstrániť."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Tento dokument dosiahol maximálnu veľkosť, preto ho nie je možné upravovať."
@@ -4135,9 +4156,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Vaše zmeny sa nepodarilo synchronizovať. Drive sa automaticky pokúsi zmeny uložiť. Nezatvárajte webovú stránku, prosím."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Váš súčasný dokument bude nahradený touto verziou."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Váš aktuálny dokument bude nahradený touto verziou. Komentáre a návrhy budú z dokumentu odstránené, ale zostanú prístupné v histórii komentárov."
@@ -4645,6 +4663,18 @@
       ],
       "5x Plus usage": [
         "5-násobné využitie Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Prístup k API s ${ credits } kreditom mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne",
+        "Prístup k API s ${ credits } kreditu mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Prístup k API s ${ credits } kreditom mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditu mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa"
       ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
@@ -7181,6 +7211,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+      ],
       "Got it": [
         "Rozumiem"
       ],
@@ -7193,6 +7229,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Spravujte svoje predplatné na ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Správa predplatného v Google Play a Apple App Store"
+      ],
       "Subscriptions": [
         "Predplatné"
       ],
@@ -7201,6 +7240,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Váš plán bol zakúpený pomocou aplikácie pre iOS. Ak chcete vykonať zmeny vo svojom pláne alebo aktualizovať podrobnosti o platbe, budete musieť prejsť do obchodu Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaše plány boli zakúpené v aplikáciách pre Android a iOS. Ak chcete plány zmeniť alebo aktualizovať platobné údaje, musíte prejsť do obchodu, v ktorom ste jednotlivé plány kúpili."
       ]
     },
     "subscription downgrading info": {
@@ -7314,6 +7356,20 @@
         "Zabezpečte svoje súbory pomocou šifrovaného cloudového úložiska. Zahŕňa históriu verzií, zdieľanie šifrovaných súborov a ďalšie."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Tmavý"
+      ],
+      "Light": [
+        "Svetlý"
+      ],
+      "Sync with system": [
+        "Podľa systému"
+      ],
+      "System": [
+        "Systémový"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } deň",
@@ -7418,6 +7474,9 @@
       ],
       "Decline invitation?": [
         "Odmietnuť pozvanie?"
+      ],
+      "Delete older revisions?": [
+        "Vymazať staršie revízie?"
       ],
       "Delete permanently": [
         "Navždy zmazať"

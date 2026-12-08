@@ -161,6 +161,9 @@
       "Change configuration": [
         "Zmień konfigurację"
       ],
+      "Change email": [
+        "Zmień adres"
+      ],
       "Change keys": [
         "Zmień klucze"
       ],
@@ -1136,6 +1139,9 @@
       "Test SAML configuration": [
         "Testuj konfigurację SAML"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Top up": [
         "Doładuj"
       ],
@@ -1291,6 +1297,9 @@
       ],
       "Yes": [
         "Tak"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ],
       "Your server will be provisioned in the next days": [
         "Serwer zostanie udostępniony w ciągu najbliższych dni"
@@ -5991,6 +6000,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikacja"
+      ],
       "Best deal": [
         "Najlepsza oferta"
       ],
@@ -6493,6 +6505,9 @@
       ],
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "Usługa ${ BRAND_NAME } jest finansowana niezależnie i działa bez reklam. Poniżej znajdują się przykłady tego, jak ta niezależność jest wykorzystywana w praktyce."
+      ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } to prywatność, której możesz zaufać, zapewniona przez silne szyfrowanie, otwarty kod źródłowy i szwajcarskie prawa ochrony danych. Wierzymy, że nikt nie powinien być w stanie wykorzystać Twoich danych i tyle. Nasza technologia i działalność opierają się na tej fundamentalnie silniejszej definicji prywatności."
       ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } nigdy nie udostępnia informacji o użytkownikach stronom trzecim. Dane pochodzą z własnych źródeł ${ BRAND_NAME } i firmy Constella Intelligence."
@@ -7310,6 +7325,9 @@
       "Do NOT forget this password. If you forget it, you will not be able to manage your organization.": [
         "ZAPAMIĘTAJ to hasło. Jeśli je zapomnisz, nie będziesz w stanie zarządzać organizacją."
       ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
       "Do you want to revoke all other sessions than the current one?": [
         "Czy chcesz unieważnić wszystkie sesje oprócz obecnej?"
       ],
@@ -8018,6 +8036,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Priorytetem naszych alertów jest bezpieczeństwo. Jeśli nie rozpoznajesz żadnej informacji, możesz bezpiecznie zignorować ten raport."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Ponad 100 milionów osób i firm zarejestrowało się w ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8314,6 +8335,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "Aby aktywować adres, zaloguj się do poczty ${ MAIL_APP_NAME }"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Sign-in complete": [
         "Logowanie zakończone"
@@ -9983,6 +10007,9 @@
       ],
       "Last name": [
         "Nazwisko"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Level for NetShield blocker filtering": [
         "Poziom filtrów NetShield"
@@ -11817,6 +11844,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -12421,6 +12451,11 @@
         "Lista kontrolna odzyskiwania"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "${ reason } has been disabled": [
         "${ reason } został wyłączony"
@@ -12546,6 +12581,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
+      ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
       ],
@@ -12646,6 +12684,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -17987,6 +18028,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Signed in to another account": [
         "Zalogowano na inne konto"

@@ -608,6 +608,9 @@
       "Change configuration": [
         "Endre konfigurasjon"
       ],
+      "Change email": [
+        "Endre e-post"
+      ],
       "Change keys": [
         "Endre nøkler"
       ],
@@ -2194,6 +2197,9 @@
       ],
       "Start live chat": [
         "Start direkte chat"
+      ],
+      "Start over": [
+        "Begynn forfra"
       ],
       "Start subscription": [
         "Start abonnement"
@@ -7521,6 +7527,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Beløp under minimum (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "En administrator nektet tilbakestillingen av passordet"
+      ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "En ukjent feil oppstod. Oppdater siden og prøv igjen."
       ],
@@ -8547,6 +8556,9 @@
       "You must set a name": [
         "Du må angi et navn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Du trenger å ha en aktiv egendefinert domeneadresse for å generere et SMTP-innsendingstoken."
       ],
@@ -8564,6 +8576,9 @@
       ],
       "Your import will not be processed.": [
         "Importen din blir ikke behandlet."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Organisasjonen administrerer passordet ditt. Kontakt administratoren din for å tilbakestille det."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Passordet ditt kunne ikke tilbakestilles. Prøv igjen."
@@ -9459,6 +9474,12 @@
       ],
       "Security keys": [
         "Sikkerhetsnøkler"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkkel kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker.",
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkler kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker."
       ]
     },
     "file size format": {
@@ -11206,6 +11227,9 @@
       "Amount below minimum (${ amount }).": [
         "Beløp under minimum (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "En administrator nektet tilbakestillingen av passordet. Kontakt administratoren din hvis problemet vedvarer."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Et e-postalias fungerer som en e-postadresse, men reduserer søppelpost og holder den faktiske e-postadressen og identiteten din skjult."
       ],
@@ -12263,8 +12287,8 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Gi din offentlige nøkkel til dine venner, eller publiser den på nettet, slik at alle kan sende deg ende-til-ende-kryptert e-post!"
       ],
-      "Go back to **${ applicationName }** to get a new code and sign in again.": [
-        "Gå tilbake til **${ applicationName }** for å få en ny kode og logg på igjen."
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Gå tilbake til **${ applicationName }** og logg på igjen."
       ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Gå til identitetsleverandøren, hent SAML-metadataene for ${ appName } og importer dem her."
@@ -12454,9 +12478,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Import viser engangsoverføringer av e-post, kalendere, kontakter eller filer til ${ BRAND_NAME }-kontoen din."
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Importer én enkelt overføring av e-poster, kalendere eller kontakter til ${ BRAND_NAME }-kontoen din."
-      ],
       "Import your files and folders": [
         "Importer filene og mappene dine"
       ],
@@ -12580,6 +12601,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Bare bekreft valget ditt og vi vil gjøre resten."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Hold denne siden åpen. Når administratoren din godkjenner det, kan du angi det nye passordet ditt."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Hold informasjonen din sikrere og mer privat med disse veiledningene og tipsene."
@@ -14650,6 +14674,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Du kan kun ha én chat-instans åpen om gangen. Lukk tidligere samtaler før du starter en ny."
       ],
+      "You can safely close this tab.": [
+        "Du kan trygt lukke denne fanen."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan aktivere varsler for å få varsler når det kommer nye e-postmeldinger i denne mappen."
       ],
@@ -14966,6 +14993,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Organisasjonen din har deaktivert opprettelse av personlig tilgangstoken. Aktiver det før du legger til tjenestekontoer."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Organisasjonen administrerer kontoen din. Del denne bekreftelseskoden med en administrator for organisasjonen din, slik at de kan godkjenne tilbakestillingen av passordet ditt."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Organisasjonen bruker enkel pålogging (SSO). Trykk på 'logg på' for å fortsette med SSO-leverandøren."
@@ -17550,8 +17580,8 @@
       "Type": [
         "Type"
       ],
-      "Use default value (e.g. “@”)": [
-        "Bruk standardverdi (f.eks. \"@\")"
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Bruk standardverdi (f.eks. \"@\" eller la den stå tom)"
       ],
       "Valid ${ group.name } record found": [
         "Gyldig ${ group.name }-post funnet"
@@ -25191,6 +25221,9 @@
       "Grant access to users?": [
         "Vil du gi brukere tilgang?"
       ],
+      "If you closed it, start again from the app.": [
+        "Hvis du lukket den, start på nytt fra appen."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Hvis du ikke sendte denne forespørselen, kanseller den nå."
       ],
@@ -25314,6 +25347,9 @@
       "User details:": [
         "Brukerdetaljer:"
       ],
+      "Verification didn't finish": [
+        "Bekreftelsen ble ikke fullført"
+      ],
       "Welcome": [
         "Velkommen"
       ],
@@ -25328,6 +25364,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Ditt gamle passord blir **reservepassordet**. Du vil kunne bruke det til å autorisere enkel pålogging (SSO) på nye enheter i fremtiden."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Innloggingen via organisasjonen din kunne ikke sendes tilbake til ${ BRAND_NAME }-vinduet som ba om den. Gå tilbake til det vinduet og prøv igjen."
       ],
       "Your SSO configuration will be deleted.": [
         "SSO-konfigurasjonen din vil bli slettet."
@@ -27144,6 +27183,9 @@
       "Are you trying to sign in?": [
         "Prøver du å logge på?"
       ],
+      "Ask your administrator to approve": [
+        "Be administratoren om å godkjenne"
+      ],
       "Ask your emergency contacts for help": [
         "Be nødkontaktene dine om hjelp"
       ],
@@ -27176,9 +27218,6 @@
       ],
       "Bridge for ${ platform }": [
         "Bridge for ${ platform }"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Ta med ${ BRAND_NAME } på arbeid. Tjen kreditter."
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Ta med Gmail til ${ MAIL_APP_NAME }"
@@ -28077,6 +28116,9 @@
       "Keyboard shortcuts": [
         "Tastatursnarveier"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Kjenner du en bedrift som kan dra nytte av ${ BRAND_NAME }? Tjen kreditter."
+      ],
       "Labels": [
         "Etiketter"
       ],
@@ -28458,6 +28500,9 @@
       "Reports": [
         "Rapporter"
       ],
+      "Request denied": [
+        "Forespørsel avvist"
+      ],
       "Request new code": [
         "Be om en ny kode"
       ],
@@ -28816,8 +28861,8 @@
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Denne Gmail-kontoen er koblet til en annen ${ BRAND_NAME }-konto"
       ],
-      "This sign-in code is no longer valid": [
-        "Denne påloggingskoden er ikke lenger gyldig"
+      "This sign-in request is no longer valid": [
+        "Denne påloggingsforespørselen er ikke lenger gyldig"
       ],
       "Time zone": [
         "Tidssone"

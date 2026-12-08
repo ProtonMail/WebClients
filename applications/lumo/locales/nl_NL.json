@@ -394,11 +394,17 @@
       "Sign out of all accounts": [
         "Alle accounts uitloggen"
       ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
       "Submit": [
         "Versturen"
       ],
       "Switch or add account": [
         "Account toevoegen of wisselen"
+      ],
+      "Switch to ${ planName }": [
+        "Overstappen naar ${ planName }"
       ],
       "Take a tour": [
         "Volg een rondleiding"
@@ -2021,9 +2027,6 @@
       ],
       "Reserved to keep chatting": [
         "Gereserveerd om te blijven chatten"
-      ],
-      "Review API spending by member for ${ periodLabel }.": [
-        "Bekijk het API-gebruik per lid voor ${ periodLabel }."
       ],
       "Save all your conversations in a chat history only you can see. Sign in or create an account.": [
         "Sla al uw gesprekken op in een gespreksgeschiedenis die alleen u kunt zien. Meld u aan of maak een account aan."
@@ -4522,9 +4525,6 @@
       "Checked prices": [
         "Prijzen gecontroleerd"
       ],
-      "Checked the weather": [
-        "Weer gecontroleerd"
-      ],
       "Checking ${ BRAND_NAME } knowledge": [
         "Kennis van ${ BRAND_NAME } controleren"
       ],
@@ -4534,15 +4534,6 @@
       "Checking prices": [
         "Prijzen controleren"
       ],
-      "Checking the weather": [
-        "Het weer controleren"
-      ],
-      "Created an image": [
-        "Afbeelding gemaakt"
-      ],
-      "Creating an image": [
-        "Een afbeelding maken"
-      ],
       "Dividend Yield": [
         "Divident opbrengst"
       ],
@@ -4551,9 +4542,6 @@
       ],
       "Edited image": [
         "Afbeelding bewerkt"
-      ],
-      "Editing image": [
-        "Afbeelding bewerken"
       ],
       "Editing image...": [
         "Afbeelding bewerken..."
@@ -4570,17 +4558,8 @@
       "Extracting content from page...": [
         "Inhoud van de pagina extraheren..."
       ],
-      "Extracting page content": [
-        "Pagina-inhoud ophalen"
-      ],
-      "Finished your creation": [
-        "Uw creatie is voltooid"
-      ],
       "Generated image": [
         "Gegenereerde afbeelding"
-      ],
-      "Generating image": [
-        "Afbeelding genereren"
       ],
       "Generating image...": [
         "Afbeelding genereren ..."
@@ -4588,20 +4567,11 @@
       "Last updated: ": [
         "Laatst bijgewerkt: "
       ],
-      "Looked at your image": [
-        "Uw afbeelding bekeken"
-      ],
       "Looked things up online": [
         "Dingen online opgezocht"
       ],
       "Looked up market data": [
         "Marktgegevens opgezocht"
-      ],
-      "Looked up the forecast": [
-        "Weersverwachting opgezocht"
-      ],
-      "Looking at your image": [
-        "Uw afbeelding aan het bekijken"
       ],
       "Looking at your image...": [
         "Als ik naar uw foto kijk..."
@@ -4615,9 +4585,6 @@
       "Looking up market data": [
         "Marktgegevens opzoeken"
       ],
-      "Looking up the forecast": [
-        "Weersverwachting opzoeken"
-      ],
       "Market Cap": [
         "Marktkapitalisatie"
       ],
@@ -4630,23 +4597,11 @@
       "Performance comparison": [
         "Prestatievergelijking"
       ],
-      "Prepared your canvas": [
-        "Uw canvas werd voorbereid"
-      ],
-      "Preparing your canvas": [
-        "Uw canvas voorbereiden"
-      ],
       "Price": [
         "Prijs"
       ],
       "Profit Margin": [
         "Winstmarge"
-      ],
-      "Read a web page": [
-        "Een webpagina lezen"
-      ],
-      "Reading a web page": [
-        "Een webpagina lezen"
       ],
       "Revenue TTM": [
         "Omzet TTM"
@@ -4660,38 +4615,14 @@
       "Thinking": [
         "Aan het nadenken"
       ],
-      "Thinking...": [
-        "Denken..."
-      ],
       "Thought this through": [
         "Dit is uitgedacht"
-      ],
-      "Updated your image": [
-        "Uw afbeelding bijgewerkt"
-      ],
-      "Updating your image": [
-        "Uw afbeelding updaten"
-      ],
-      "Used a tool": [
-        "Tool gebruikt"
-      ],
-      "Using a tool": [
-        "Een tool gebruiken"
-      ],
-      "Worked on an image": [
-        "Aan een afbeelding gewerkt"
       ],
       "Worked through your question": [
         "Uw vraag is uitgewerkt"
       ],
-      "Working on an image": [
-        "Werken aan een afbeelding"
-      ],
       "Working on this": [
         "Hieraan wordt gewerkt"
-      ],
-      "Working on your creation": [
-        "Werken aan uw creatie"
       ],
       "Working through this": [
         "Dit aan het uitwerken"
@@ -7066,6 +6997,9 @@
       "No payment is required at this time.": [
         "Er is op dit moment geen betaling vereist."
       ],
+      "No payment is required.": [
+        "Er hoeft niet te worden betaald."
+      ],
       "No results found": [
         "Geen resultaten gevonden"
       ],
@@ -8525,6 +8459,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Ongelimiteerde mappen, labels en filters"
+      ],
+      "Unlimited items": [
+        "Onbeperkt aantal items"
       ],
       "Unlimited labels": [
         "Onbeperkt aantal labels"
@@ -10263,6 +10200,9 @@
       ],
       "Simplify password management": [
         "Vereenvoudig wachtwoordbeheer"
+      ],
+      "Special offer": [
+        "Speciale aanbieding"
       ],
       "Summary": [
         "Overzicht"

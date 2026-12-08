@@ -479,6 +479,9 @@
       "Add notification": [
         "Bildirim ekle"
       ],
+      "Add options": [
+        "Seçenek ekle"
+      ],
       "Add payment method": [
         "Ödeme yöntemi ekle"
       ],
@@ -604,6 +607,9 @@
       ],
       "Change configuration": [
         "Yapılandırmayı değiştir"
+      ],
+      "Change email": [
+        "E-posta adresini değiştir"
       ],
       "Change keys": [
         "Anahtarları değiştir"
@@ -1748,6 +1754,9 @@
       "Recover previous account": [
         "Önceki hesabı geri yükle"
       ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Kurtarma puanı ${ score } / ${ maxScore }, ${ scoreLabel }, ayrıntılara bakın"
+      ],
       "Refer a friend": [
         "Arkadaşınıza önerin"
       ],
@@ -1894,6 +1903,9 @@
       ],
       "Review changes": [
         "Değişiklikleri inceleyin"
+      ],
+      "Review options": [
+        "Seçenekleri gözden geçirin"
       ],
       "Review policies": [
         "İlkeleri gözden geçirin"
@@ -2069,6 +2081,9 @@
       "Set up email forwarding": [
         "E-posta iletmeyi ayarlayın"
       ],
+      "Set up recovery": [
+        "Kurtarmayı kur"
+      ],
       "Set up SSO": [
         "Tek oturum açmayı ayarla"
       ],
@@ -2182,6 +2197,9 @@
       ],
       "Start live chat": [
         "Canlı sohbet başlat"
+      ],
+      "Start over": [
+        "Baştan başla"
       ],
       "Start subscription": [
         "Aboneliği başlat"
@@ -2368,6 +2386,9 @@
       ],
       "Use authentication code": [
         "Kimlik doğrulama kodunu kullanın"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
       ],
       "Use group sending permissions": [
         "Grup gönderim izinleri kullanılsın"
@@ -6024,6 +6045,26 @@
         "Adres kullanımdan kaldırılsın mı?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Gizli kullanıcıların adresleri dönüştürülemez. Devam etmeden önce bunları devre dışı bırakın."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "${ domainName } üzerindeki tüm adresler dış adreslere dönüştürülecek. Artık e-posta göndermeyecek veya almayacaklar ve bunlar için uçtan uca şifreleme kapatılacak. Kullanıcılar tek oturum açma ile oturum açmayı sürdürebilir."
+      ],
+      "Converting addresses": [
+        "Adresler dönüştürülüyor"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "${ domainName } üzerindeki adresler harici adreslere dönüştürülüyor."
+      ],
+      "Use domain for SSO only?": [
+        "Etki alanı yalnızca tek oturum açma için kullanılsın mı?"
+      ],
+      "Use for SSO only": [
+        "Yalnızca tek oturum açma için kullan"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "İlk ay için ${ offerPrice }. Aylık ${ regularPrice } ile yenilenir. İstediğiniz zaman iptal edebilirsiniz."
@@ -7509,6 +7550,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Tutar en az miktarın altında (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Bir yönetici parola sıfırlama talebini reddetti"
+      ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "Bilinmeyen bir sorun çıktı. Lütfen sayfayı yenileyip yeniden deneyin"
       ],
@@ -8439,6 +8483,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Yüklenen dosyalar geçerli kişisel anahtarlar değil. Lütfen doğrulayıp yeniden deneyin."
       ],
+      "Use an email on a domain configured for SSO": [
+        "SSO için yapılandırılmış etki alanındaki e-posta adresini kullanın"
+      ],
       "Username must begin with a letter or digit": [
         "Kullanıcı adı bir harf ya da rakam ile başlamalı"
       ],
@@ -8535,6 +8582,9 @@
       "You must set a name": [
         "Bir ad belirtmelisiniz"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "E-postalarınızı, takvimlerinizi ve kişilerinizi içe aktarmak için bir ${ BRAND_NAME } adresine ihtiyacınız var."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "SMTP gönderim kodu oluşturmak için kullanıma alınmış bir özel etki alanı adresiniz olmalıdır."
       ],
@@ -8552,6 +8602,9 @@
       ],
       "Your import will not be processed.": [
         "İçe aktarma işleminiz yapılmayacak."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Parolanız kuruluşunuz tarafından yönetiliyor. Parolanızı sıfırlamak için yöneticinizle iletişime geçin."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Parolanız sıfırlanamadı. Lütfen yeniden deneyin."
@@ -9447,6 +9500,12 @@
       ],
       "Security keys": [
         "Güvenlik anahtarları"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "${ maxReliableSecurityKeyLength } karakterden uzun güvenlik anahtarlarında, örneğin Safari ve Firefox gibi eski macOS ve iOS sürümlerinde oturum açma başarısız olabilir. Böyle bir durumda artık kullanmadığınız anahtarları silmelisiniz.",
+        "${ maxReliableSecurityKeyLength } karakterden uzun güvenlik anahtarlarında, örneğin Safari ve Firefox gibi eski macOS ve iOS sürümlerinde oturum açma başarısız olabilir. Böyle bir durumda artık kullanmadığınız anahtarları silmelisiniz."
       ]
     },
     "file size format": {
@@ -10588,6 +10647,18 @@
         "${ calendarsToBeMergedCount } birleştirilmiş takvim",
         "${ calendarsToBeMergedCount } birleştirilmiş takvim"
       ],
+      "${ count } group": [
+        "${ count } grup",
+        "${ count } grup"
+      ],
+      "${ count } user": [
+        "${ count } kullanıcı",
+        "${ count } kullanıcı"
+      ],
+      "${ count } user connected": [
+        "${ count } kullanıcı bağlandı",
+        "${ count } kullanıcı bağlandı"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } ülke için kullanıma açıldı",
         "${ countriesCount } ülke için kullanıma açıldı"
@@ -11194,6 +11265,9 @@
       "Amount below minimum (${ amount }).": [
         "Tutar en az miktarın altında (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Bir yönetici parola sıfırlama talebinizi reddetti. Sorun devam ederse yöneticinizle iletişime geçin."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "E-posta takma adı e-posta adresi gibi çalışır. Ancak istenmeyen e-postaları azaltır ve gerçek e-posta adresinizi ve kimliğinizi gizli tutar."
       ],
@@ -11371,6 +11445,9 @@
       ],
       "Balance from your previous subscription": [
         "Önceki aboneliğinizden kalan tutar"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Saat diliminize göre"
@@ -12251,8 +12328,8 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Herkese açık anahtarınızı arkadaşlarınıza verin ya da çevrim içi olarak yayınlayın. Böylece isteyen herkes size uçtan uca şifrelenmiş e-posta gönderebilir!"
       ],
-      "Go back to **${ applicationName }** to get a new code and sign in again.": [
-        "Yeni bir kod almak ve tekrar oturum açmak için **${ applicationName }** uygulamasına geri dönün."
+      "Go back to **${ applicationName }** and sign in again.": [
+        "**${ applicationName }** uygulamasına geri dönün ve tekrar oturum açın."
       ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Kimlik hizmeti sağlayıcınıza gidin, ${ appName } için SAML üst verileri alın ve buradan içe aktarın."
@@ -12442,9 +12519,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "İçe aktarma, ${ BRAND_NAME } hesabınıza yapılan tek seferlik e-posta, takvim, kişi ve dosya aktarımlarını gösterir."
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "E-postaları, takvimleri veya kişileri ${ BRAND_NAME } hesabınıza tek seferlik içe aktarın."
-      ],
       "Import your files and folders": [
         "Dosyalarınızı ve klasörlerinizi içe aktarın"
       ],
@@ -12568,6 +12642,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Yalnızca seçiminizi onaylayın, gerisini biz halledeceğiz."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Bu sayfayı açık tutun. Yönetici onay verdikten sonra yeni parolanızı belirleyebilirsiniz."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Bu rehberler ve ipuçları ile bilgilerinizi daha güvenli ve gizli tutun."
@@ -13205,6 +13282,9 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "${ BRAND_NAME } ile ilgili her konuda yardım almak için bizimle görüşün."
+      ],
+      "Reading connections…": [
+        "Bağlantılar okunuyor…"
       ],
       "Receive notifications for ${ categoryLabel }": [
         "${ categoryLabel } bildirimlerini al"
@@ -14128,6 +14208,9 @@
       "Unverified email address.": [
         "E-posta adresi doğrulanmamış."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "${ userName } kullanıcısının SSO ile oturum açmak için kullandığı e-posta adresini güncelleyin. Örneğin kimlik sağlayıcınızda bu adres değiştiyse. Yeni e-posta adresi kullanıcının adres listesine de eklenir."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Geri kalanını getirmek için istediğiniz zaman tarifenizi yükseltebilirsiniz"
       ],
@@ -14641,6 +14724,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Aynı anda yalnızca bir sohbet kopyası açabilirsiniz. Lütfen yeni bir konuşma başlatmadan önce önceki konuşmaları kapatın."
       ],
+      "You can safely close this tab.": [
+        "Bu sekmeyi güvenle kapatabilirsiniz."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Bu klasöre yeni e-posta iletileri geldiğinde uyarı almak için bildirimleri açabilirsiniz."
       ],
@@ -14957,6 +15043,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Kuruluşunuz kişisel erişim kodu oluşturmayı kullanımdan kaldırmış. Hizmet hesapları eklemeden önce bunu kullanıma alın."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Hesabınız kuruluşunuz tarafından yönetiliyor. Parolanızın sıfırlanmasını onaylayabilmeleri için bu onay kodunu kuruluşunuzun bir yöneticisiyle paylaşın."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Kuruluşunuz tek oturum açma (SSO) kullanıyor. Tek oturum açma hizmeti sağlayıcınızı kullanmak için Oturum aç üzerine basın."
@@ -15734,6 +15823,9 @@
       ],
       "Access tokens": [
         "Erişim kodları"
+      ],
+      "Access:": [
+        "Erişim:"
       ],
       "Account credit": [
         "Hesap kredisi"
@@ -17544,8 +17636,8 @@
       "Type": [
         "Tür"
       ],
-      "Use default value (e.g. “@”)": [
-        "Varsayılan değer kullanılsın (“@” gibi)"
+      "Use default value (e.g. “@” or leave it empty)": [
+        "Varsayılan değeri kullanın (örn. “@” veya boş bırakın)"
       ],
       "Valid ${ group.name } record found": [
         "Geçerli ${ group.name } kaydı bulundu"
@@ -18421,6 +18513,9 @@
       ],
       "Change password": [
         "Parolayı değiştir"
+      ],
+      "Change SSO email": [
+        "SSO e-posta adresini değiştir"
       ],
       "Convert to SSO": [
         "Tek oturum açmaya ekle"
@@ -22576,11 +22671,17 @@
       "Check your access to your recovery options": [
         "Kurtarma seçeneklerine erişebildiğinizi kontrol edin"
       ],
+      "Complete recovery setup": [
+        "Kurtarma kurulumunu tamamla"
+      ],
       "Critical": [
         "Kritik"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "${ BRAND_NAME } hesabınıza erişimin kilitlenmesini engelleyin"
+      ],
+      "Excellent recovery setup": [
+        "Kurtarma kurulumu mükemmel"
       ],
       "How you increased your account protection": [
         "Hesap korumanızı nasıl artırdınız"
@@ -22588,8 +22689,14 @@
       "Inactive recovery options": [
         "Kullanımdan kaldırılmış kurtarma seçenekleri"
       ],
+      "Incomplete recovery setup": [
+        "Kurtarma kurulumu tamamlanmamış"
+      ],
       "Maximum": [
         "En fazla"
+      ],
+      "No recovery options": [
+        "Herhangi bir kurtarma seçeneği yok"
       ],
       "Partial": [
         "Parçalı"
@@ -22606,11 +22713,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Puan: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Sağlam kurtarma kurulumu"
+      ],
       "Strong": [
         "Güçlü"
       ],
       "Take precautions to avoid losing access": [
         "Erişiminizi kaybetmemek için gerekli önlemleri alın"
+      ],
+      "Unsafe recovery setup": [
+        "Güvenli olmayan kurtarma kurulumu"
       ],
       "Weak": [
         "Zayıf"
@@ -25175,6 +25288,9 @@
       "Grant access to users?": [
         "Kullanıcılara erişme izni verilsin mi?"
       ],
+      "If you closed it, start again from the app.": [
+        "Kapattıysanız uygulamadan tekrar başlayın."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Böyle bir istekte bulunmadıysanız iptal edin."
       ],
@@ -25298,6 +25414,9 @@
       "User details:": [
         "Kullanıcı bilgileri:"
       ],
+      "Verification didn't finish": [
+        "Doğrulama tamamlanmadı"
+      ],
       "Welcome": [
         "Hoş geldiniz"
       ],
@@ -25312,6 +25431,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Eski parolanız **yedek parolanız** olacak. Gelecekte yeni aygıtlarda tek oturum açmayı (SSO) ayarlamak için kullanabileceksiniz."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Kuruluşunuzun oturum açma bilgileri, bu bilgileri isteyen ${ BRAND_NAME } penceresine geri gönderilemedi. Lütfen o pencereye geri dönün ve tekrar deneyin."
       ],
       "Your SSO configuration will be deleted.": [
         "Tek oturum açma yapılandırmanız silinecek"
@@ -26507,11 +26629,17 @@
       "Domain deleted": [
         "Etki alanı silindi"
       ],
+      "Domain is now used for SSO only": [
+        "Etki alanı artık yalnızca tek oturum açma için kullanılıyor"
+      ],
       "Invitation resent": [
         "Davet yeniden gönderildi"
       ],
       "Sessions revoked": [
         "Oturumlar kapatıldı"
+      ],
+      "SSO email updated": [
+        "SSO e-posta adresi güncellendi"
       ],
       "User deleted": [
         "Kullanıcı silindi"
@@ -27140,6 +27268,9 @@
       "Are you trying to sign in?": [
         "Oturum açmaya mı çalışıyorsunuz?"
       ],
+      "Ask your administrator to approve": [
+        "Yöneticinizden onay vermesini isteyin"
+      ],
       "Ask your emergency contacts for help": [
         "Acil durum kişilerinizden yardım isteyin"
       ],
@@ -27172,9 +27303,6 @@
       ],
       "Bridge for ${ platform }": [
         "${ platform } için Bridge"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "İiş yerinize ${ BRAND_NAME } getirin. Kredi kazanın."
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Gmail e-postalarınızı ${ MAIL_APP_NAME } üzerine taşıyın"
@@ -27246,6 +27374,9 @@
       ],
       "Change second password": [
         "İkinci parolayı değiştir"
+      ],
+      "Change SSO email": [
+        "SSO e-posta adresini değiştir"
       ],
       "Choose a deployment method": [
         "Bir dağıtım yöntemi seçin"
@@ -28073,6 +28204,9 @@
       "Keyboard shortcuts": [
         "Klavye kısayolları"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "${ BRAND_NAME } ile fayda sağlayacak bir işletme tanıyor musunuz? Kredi kazanın."
+      ],
       "Labels": [
         "Etiketler"
       ],
@@ -28454,6 +28588,9 @@
       "Reports": [
         "Raporlar"
       ],
+      "Request denied": [
+        "İstek reddedildi"
+      ],
       "Request new code": [
         "Yeni kod iste"
       ],
@@ -28812,8 +28949,8 @@
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Bu Gmail hesabı başka bir ${ BRAND_NAME } hesabına bağlı"
       ],
-      "This sign-in code is no longer valid": [
-        "Bu oturum açma kodu artık geçerli değil"
+      "This sign-in request is no longer valid": [
+        "Bu oturum açma isteği artık geçerli değil"
       ],
       "Time zone": [
         "Saat dilimi"

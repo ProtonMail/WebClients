@@ -442,6 +442,9 @@
       "Drive Locked": [
         "Unitate blocată"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Editare"
       ],
@@ -786,6 +789,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Deschidere"
@@ -4242,9 +4248,6 @@
       "We were not able to load the folder contents": [
         "Conținutul folderului nu s-a putut încărca."
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Ne pare rău, dar încărcarea gratuită nu este disponibilă momentan."
-      ],
       "Wrong billing address": [
         "Adresă de facturare incorectă."
       ],
@@ -4282,6 +4285,9 @@
       ],
       "You must set a name": [
         "Trebuie specificat un nume"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aveți nevoie de o adresă ${ BRAND_NAME } pentru a vă importa e-mailurile, calendarele și contactele."
       ],
       "You reached the maximum number of connected addresses": [
         "Ați atins numărul maxim de adrese conectate."
@@ -7131,9 +7137,6 @@
       ],
       "Week": [
         "Săptămâna"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Bun venit la ${ DRIVE_APP_NAME }, pentru primele 10 minute, orice fișier pe care îl încărcați nu se ia în calcul pentru cota de stocare."
       ],
       "What do you want to do?": [
         "Ce doriți să faceți?"
@@ -10339,26 +10342,11 @@
       "Skip": [
         "Omitere"
       ],
-      "Skip for now": [
-        "Omitere momentan"
-      ],
       "Try the app": [
         "Încercați aplicația"
-      ],
-      "Upload file": [
-        "Încărcare fișier"
-      ],
-      "Upload folder": [
-        "Încărcare folder"
-      ],
-      "Upload more files": [
-        "Încărcați mai multe fișiere"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minute"
-      ],
       "Access your files on the go": [
         "Accesați-vă fișierele de pe drum"
       ],
@@ -10377,9 +10365,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Preferați ${ DRIVE_APP_NAME } în mod luminos sau întunecat? Selectați culoarea care vi se potrivește."
       ],
-      "Drag and drop your files here": [
-        "Trageți și plasați fișierele aici"
-      ],
       "Edit documents online": [
         "Editați documentele online"
       ],
@@ -10388,12 +10373,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Încărcări mai rapide pentru fișiere multiple și mari"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Fișierele încărcate acum nu vor conta la limita de stocare."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Fișierele încărcate acum nu vor conta la limita de stocare."
       ],
       "Final approval in progress": [
         "Aprobare finală în desfășurare"
@@ -10428,23 +10407,14 @@
       "Invite team members": [
         "Invitați membrii echipei"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Mențineți ritmul încărcând mai multe fișiere, folosind stocarea inclusă în planul actual."
-      ],
       "Manage access": [
         "Gestionare acces"
       ],
       "Organize files right from your desktop": [
         "Organizați fișierele chiar de pe desktop"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Protejați-vă documentele financiare, ID-urile cardurilor, fișierele proiectelor, fotografiile și multe altele cu criptare bilaterală."
-      ],
       "Scan the QR code to install the mobile app": [
         "Scanați codul QR pentru a instala aplicația mobilă"
-      ],
-      "Secure your files": [
-        "Securizați-vă fișierele"
       ],
       "Securely share files and folders": [
         "Partajați fișiere și foldere securizat"
@@ -10458,17 +10428,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Proprietarul trebuie să confirme accesul la partajare. Veți primi un e-mail după confirmare."
       ],
-      "Upload your first file": [
-        "Încărcați primul fișier"
-      ],
       "Work faster, smarter": [
         "Lucrați mai repede, mai inteligent"
       ],
       "Work together": [
         "Colaborați"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Ați obținut date gratuite și v-ați securizat fișierele cu criptare bilaterală — într-un timp record!"
       ]
     },
     "Onboarding Trial": {
@@ -12729,9 +12693,6 @@
       "${ feature } is now active": [
         "${ feature } este acum activă"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } încărcări gratuite."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Asistent de scriere ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -13134,9 +13095,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Obțineți mai mult spațiu cu ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Începeți cu 10 minute de încărcări gratuite, din partea noastră."
-      ],
       "Get the apps": [
         "Luați aplicațiile"
       ],
@@ -13402,9 +13360,6 @@
       ],
       "Re-signing contacts": [
         "Resemnare contacte"
-      ],
-      "Ready, set, upload.": [
-        "Pregătit, gata, încărcați"
       ],
       "Recommended": [
         "Recomandat"
@@ -13714,9 +13669,6 @@
       "We'd love to hear from you!": [
         "Ne-ar plăcea să avem vești de la tine!"
       ],
-      "Welcome offer": [
-        "Ofertă de bun venit"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Bun venit la ${ BRAND_NAME } for Business"
       ],
@@ -13785,9 +13737,6 @@
       ],
       "Your welcome actions": [
         "Acțiuni de bun venit"
-      ],
-      "You’re off to a great start!": [
-        "Ați început foarte bine!"
       ],
       "You’ve got 5 GB of storage": [
         "Ați primit 5 GiB spațiu de stocare"

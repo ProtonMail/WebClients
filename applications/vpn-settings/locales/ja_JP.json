@@ -112,6 +112,9 @@
       "Add external address": [
         "他のアドレスを追加"
       ],
+      "Add options": [
+        "オプションを追加"
+      ],
       "Add payment method": [
         "お支払い方法を追加"
       ],
@@ -201,6 +204,9 @@
       ],
       "Change configuration": [
         "構成を変更"
+      ],
+      "Change email": [
+        "メールアドレスを変更"
       ],
       "Change keys": [
         "鍵を変更"
@@ -862,6 +868,9 @@
       "Recover data": [
         "データを復元する"
       ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "回復スコア${ maxScore }点中${ score }点、${ scoreLabel }、詳細を表示"
+      ],
       "Refer a friend": [
         "友達を招待"
       ],
@@ -966,6 +975,9 @@
       ],
       "Review changes": [
         "変更を確認"
+      ],
+      "Review options": [
+        "オプションを確認"
       ],
       "Review recovery options": [
         "復旧オプションを確認"
@@ -1086,6 +1098,9 @@
       ],
       "Set up email forwarding": [
         "メール転送の設定"
+      ],
+      "Set up recovery": [
+        "回復設定を行う"
       ],
       "Settings": [
         "設定"
@@ -5874,6 +5889,11 @@
         "セキュリティーキー"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "セキュリティキーが${ maxReliableSecurityKeyLength }個を超えるとSafariやFirefoxなど、古いバージョンのmacOSとiOSでサインインに失敗することがあります。失敗した場合は使用しなくなったキーを削除してください。"
+      ]
+    },
     "file size format": {
       "byte": [
         "バイト"
@@ -6526,6 +6546,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME }は独立して資金を調達しており、広告なしで運営されています。以下は、この独立性が実際にどのように生かされているかの例です。"
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } は信頼できるプライバシーであり、強力な暗号化、オープンソース コード、スイスのプライバシー法によって保証されています。 私たちは、誰もあなたのデータを悪用できないようにすべきだと信じています。 当社のテクノロジーとビジネスは、この根本的により強力なプライバシーの定義に基づいています。"
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } はあなたの情報を第三者と共有しません。データは、${ BRAND_NAME } 独自の分析と Constella Intelligence によるものです。"
       ],
@@ -7008,6 +7031,9 @@
       ],
       "Balance from your previous subscription": [
         "前回の定期購入時の残高"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "お問い合わせ内容に応じて、AIアシスタントが追加情報の確認や解決策の提案を行ってから、担当者におつなぎすることがあります。${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "BASIC 、PLUS または VISIONARY プランが必要です"
@@ -7777,6 +7803,9 @@
       "Live chat": [
         "ライブチャット"
       ],
+      "Load history is still being collected.": [
+        "負荷履歴を収集中です。"
+      ],
       "Loading": [
         "読み込み中"
       ],
@@ -7992,6 +8021,9 @@
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "当社のアラートは安全性を優先しています。侵害された情報を認識できない場合は、このレポートを無視してください。"
+      ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "1億人以上の人々や企業が${ BRAND_NAME }に登録しています。"
       ],
       "P2P": [
         "P2P"
@@ -9719,6 +9751,9 @@
       "Current email": [
         "現在のメール"
       ],
+      "Current load": [
+        "現在の負荷"
+      ],
       "Custom domain": [
         "カスタムドメイン"
       ],
@@ -10873,6 +10908,14 @@
       ],
       "Enable detailed events": [
         "詳細イベントを有効にする"
+      ]
+    },
+    "lumo_2026: feature": {
+      "API access, with ${ credits } credit a month": [
+        "APIアクセス、月${ credits }クレジット"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API アクセス、1ユーザーあたり月${ credits }クレジット"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -13794,11 +13837,17 @@
       "Check your access to your recovery options": [
         "復旧オプションへのアクセスを確認してください"
       ],
+      "Complete recovery setup": [
+        "回復設定を完了"
+      ],
       "Critical": [
         "重大"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "${ BRAND_NAME }アカウントからロックアウトされないようにしましょう"
+      ],
+      "Excellent recovery setup": [
+        "回復設定は万全です"
       ],
       "How you increased your account protection": [
         "アカウント保護の強化状況"
@@ -13806,8 +13855,14 @@
       "Inactive recovery options": [
         "未設定の回復オプション"
       ],
+      "Incomplete recovery setup": [
+        "回復設定が未完了です"
+      ],
       "Maximum": [
         "最大"
+      ],
+      "No recovery options": [
+        "回復オプションなし"
       ],
       "Partial": [
         "一部完了"
@@ -13824,11 +13879,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "スコア: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "回復設定は良好です"
+      ],
       "Strong": [
         "強い"
       ],
       "Take precautions to avoid losing access": [
         "アクセス権の喪失を防ぐために対策を講じてください"
+      ],
+      "Unsafe recovery setup": [
+        "回復設定が安全ではありません"
       ],
       "Weak": [
         "弱い"
@@ -15904,6 +15965,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Storeの場合: Apple App Storeのアカウントにサインインしてから、${ subscriptions }を選択してください。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Playの場合: Play Storeのアカウントにサインインしてから、${ subscriptions }を押してください。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -15916,6 +15983,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "${ subscriptionManager } でサブスクリプションを管理します"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google PlayとApple App Storeでサブスクリプションを管理"
+      ],
       "Subscriptions": [
         "サブスクリプション"
       ],
@@ -15924,6 +15994,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "お客様のプランはiOSアプリを使用して購入されました。そのため、プランの変更やお支払いの詳細を更新するには、Apple App Storeにアクセスする必要があります。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "プランはAndroidアプリとiOSアプリで購入されています。そのため、プランの変更や支払い情報の更新を行うには、それぞれのプランの購入に使用したストアにアクセスする必要があります。"
       ]
     },
     "subscription downgrading info": {

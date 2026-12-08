@@ -352,6 +352,9 @@
       "Add external address": [
         "Agregar una dirección externa"
       ],
+      "Add options": [
+        "Añadir opciones"
+      ],
       "Add payment method": [
         "Añadir método de pago"
       ],
@@ -441,6 +444,9 @@
       ],
       "Change configuration": [
         "Cambiar la configuración"
+      ],
+      "Change email": [
+        "Cambiar la dirección de correo"
       ],
       "Change keys": [
         "Cambiar las claves"
@@ -1159,6 +1165,9 @@
       "Recover previous account": [
         "Recuperar cuenta anterior"
       ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Puntuación de recuperación ${ score } de ${ maxScore }, ${ scoreLabel }, ver detalles"
+      ],
       "Refer a friend": [
         "Referir una amistad"
       ],
@@ -1272,6 +1281,9 @@
       ],
       "Review changes": [
         "Revisar cambios"
+      ],
+      "Review options": [
+        "Revisar opciones"
       ],
       "Review recovery options": [
         "Revisar opciones de recuperación"
@@ -1396,6 +1408,9 @@
       "Set up email forwarding": [
         "Configurar el reenvío de correo electrónico"
       ],
+      "Set up recovery": [
+        "Configurar la recuperación"
+      ],
       "Settings": [
         "Ajustes"
       ],
@@ -1464,6 +1479,9 @@
       ],
       "Start live chat": [
         "Iniciar chat en directo"
+      ],
+      "Start over": [
+        "Volver a comenzar"
       ],
       "Start subscription": [
         "Iniciar suscripción"
@@ -1611,6 +1629,9 @@
       ],
       "Use authentication code": [
         "Usar código de autenticación"
+      ],
+      "Use for SSO only": [
+        "Usar solo para SSO"
       ],
       "Use group sending permissions": [
         "Usar permisos de envío del grupo"
@@ -4190,6 +4211,26 @@
         "¿Deshabilitar dirección?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "No se pueden convertir las direcciones de usuarios privados. Desactívelas antes de continuar."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Todas las direcciones de correo en ${ domainName } se convertirán en direcciones externas. Ya no podrán enviar ni recibir correos electrónicos y se desactivará el cifrado de extremo a extremo para ellas. Los usuarios podrán seguir iniciando sesión mediante SSO."
+      ],
+      "Converting addresses": [
+        "Convirtiendo direcciones"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Convirtiendo las direcciones de ${ domainName } en direcciones externas."
+      ],
+      "Use domain for SSO only?": [
+        "¿Usar el dominio solo para SSO?"
+      ],
+      "Use for SSO only": [
+        "Usar solo para SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } el primer mes. Se renueva por ${ regularPrice }/mes, cancele cuando quiera."
@@ -5092,6 +5133,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Cantidad inferior al mínimo (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Un administrador denegó el restablecimiento de contraseña"
+      ],
       "Authentication canceled.": [
         "Autenticación cancelada."
       ],
@@ -5630,6 +5674,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Los archivos cargados son claves privadas inválidas. Verifique e intente de nuevo."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Use un correo electrónico en un dominio configurado para SSO"
+      ],
       "Username must begin with a letter or digit": [
         "El nombre de usuario debe comenzar con una letra o dígito"
       ],
@@ -5684,6 +5731,9 @@
       "You must set a name": [
         "Debe establecer un nombre"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necesita una dirección de ${ BRAND_NAME } para importar su correo, calendarios y contactos."
+      ],
       "You reached the maximum number of connected addresses": [
         "Alcanzó el número máximo de direcciones conectadas"
       ],
@@ -5695,6 +5745,9 @@
       ],
       "Your import will not be processed.": [
         "No se procesará la importación."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Su organización gestiona su contraseña. Contacte con el administrador para restablecerla."
       ],
       "Your password couldn't be reset. Please try again.": [
         "No se pudo restablecer su contraseña. Intente de nuevo."
@@ -6445,6 +6498,12 @@
         "Claves de seguridad"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Con más de ${ maxReliableSecurityKeyLength } clave de seguridad, el inicio de sesión puede fallar en versiones antiguas de macOS e iOS, por ejemplo, en Safari y Firefox. Si esto ocurre, elimine las claves que ya no use.",
+        "Con más de ${ maxReliableSecurityKeyLength } claves de seguridad, el inicio de sesión puede fallar en versiones antiguas de macOS e iOS, por ejemplo, en Safari y Firefox. Si esto ocurre, elimine las claves que ya no use."
+      ]
+    },
     "file size format": {
       "byte": [
         "byte",
@@ -7145,6 +7204,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } se financia de forma independiente y opera sin publicidad. A continuación se muestran ejemplos de cómo se ha usado esta independencia en la práctica."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } es la privacidad en la que puede confiar, garantizada por un cifrado sólido, código abierto y leyes de privacidad suizas. Creemos que nadie debería de poder explotar los datos. Nuestra tecnología y negocio se basan en esta definición de privacidad fundamentalmente más fuerte."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } nunca comparte su información con terceros. Los datos provienen de los propios análisis de ${ BRAND_NAME } y Constella Intelligence."
       ],
@@ -7167,6 +7229,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } calendario fusionado",
         "${ calendarsToBeMergedCount } calendarios fusionados"
+      ],
+      "${ count } group": [
+        "${ count } grupo",
+        "${ count } grupos"
+      ],
+      "${ count } user": [
+        "${ count } usuario",
+        "${ count } usuarios"
+      ],
+      "${ count } user connected": [
+        "${ count } usuario conectado",
+        "${ count } usuarios conectados"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } país activado",
@@ -7636,6 +7710,9 @@
       "Amount below minimum (${ amount }).": [
         "Cantidad inferior al mínimo (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Un administrador denegó el establecimiento de contraseña. Contacte con el administrador si el problema continúa."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Un alias de correo funciona como una dirección de correo electrónico, pero reduce el spam y mantiene su dirección e identidad real ocultas."
       ],
@@ -7710,6 +7787,9 @@
       ],
       "Balance from your previous subscription": [
         "Balance de la suscripción anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Según su consulta, un asistente de IA podría pedirle más información o proporcionarle una solución antes de transferirle a un asesor humano. ${ learnMoreLink }"
       ],
       "Basic, Plus or Visionary subscription required": [
         "Se requiere suscripción Basic, Plus o Visionary"
@@ -8465,6 +8545,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Importando los datos de ${ fromEmail } a ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando los datos de ${ fromEmail }."
+      ],
       "In the next step, you’ll be able to submit a deposit using a Bitcoin address.": [
         "En el siguiente paso, podrá enviar un depósito con una dirección Bitcoin."
       ],
@@ -8538,6 +8621,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Solo tiene que confirmar la selección y nosotros haremos el resto."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Mantenga esta ventana abierta. Una vez que el administrador apruebe, puede establecer su contraseña nueva."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Mantenga su información más segura y privada con estas guías y consejos."
       ],
@@ -8582,6 +8668,9 @@
       ],
       "Live chat": [
         "Chat en directo"
+      ],
+      "Load history is still being collected.": [
+        "El historial de carga aún se está recopilando."
       ],
       "Loading": [
         "Cargando"
@@ -8825,6 +8914,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nuestras alertas ponen la seguridad en primer lugar. Si no reconoce la información vulnerada, puede ignorar este informe."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Más de 100 millones de personas y negocios se han registrado en ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8970,6 +9062,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Envíe ${ mobileConfigArtifact } a cada Mac gestionada usando su MDM."
+      ],
+      "Reading connections…": [
+        "Leyendo las conexiones…"
       ],
       "Recently used servers:": [
         "Servidores usados recientemente:"
@@ -9592,6 +9687,9 @@
       "Unverified email address.": [
         "Dirección de correo no verificada."
       ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Actualice el correo electrónico que ${ userName } usa para iniciar sesión con SSO, por ejemplo, después de que haya cambiado en su proveedor de identidad. El correo electrónico nuevo también se añadirá a sus direcciones."
+      ],
       "Upgrade anytime to bring over the rest": [
         "Actualice en cualquier momento para importar el resto"
       ],
@@ -9958,6 +10056,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Solo puede tener una instancia de chat abierta a la vez. Cierre las conversaciones anteriores antes de comenzar una nueva."
       ],
+      "You can safely close this tab.": [
+        "Ya puede cerrar esta ventana."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Puede activar las notificaciones para recibir alertas cuando lleguen mensajes nuevos a esta carpeta."
       ],
@@ -10163,6 +10264,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Su organización ha desactivado la creación de tokens de acceso personal. Actívela antes de añadir cuentas de servicios."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Su organización gestiona su cuenta. Comparta este código de confirmación con un administrador de la organización para que pueda aprobar el restablecimiento de su contraseña."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "la organización usa el inicio de sesión único (SSO). Presione iniciar sesión para continuar con el proveedor de SSO."
@@ -10456,6 +10560,9 @@
       "Access tokens": [
         "Tokens de acceso"
       ],
+      "Access:": [
+        "Acceso:"
+      ],
       "Account credit": [
         "Crédito de la cuenta"
       ],
@@ -10704,6 +10811,9 @@
       ],
       "Current email": [
         "Correo electrónico actual"
+      ],
+      "Current load": [
+        "Carga actual"
       ],
       "Custom domain": [
         "Dominio personalizado"
@@ -10957,6 +11067,9 @@
       ],
       "Level for NetShield blocker filtering": [
         "Nivel de filtrado del bloqueador NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Carga de ${ ip }"
       ],
       "Login restrictions": [
         "Restricciones de inicio de sesión"
@@ -11923,6 +12036,14 @@
       "5x Plus usage": [
         "Uso 5 veces superior al plan Plus"
       ],
+      "API access, with ${ credits } credit a month": [
+        "Acceso a la API, con ${ credits } crédito al mes",
+        "Acceso a la API, con ${ credits } créditos al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acceso a la API, con ${ credits } crédito al mes por usuario",
+        "Acceso a la API, con ${ credits } créditos al mes por usuario"
+      ],
       "Everything in Basic, and:": [
         "Todo en Basic y:"
       ],
@@ -12164,6 +12285,9 @@
       ],
       "Change password": [
         "Cambiar contraseña"
+      ],
+      "Change SSO email": [
+        "Cambiar el correo de SSO"
       ],
       "Convert to SSO": [
         "Pasar a la autenticación única (SSO)"
@@ -12935,6 +13059,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Carpetas, etiquetas y filtros ilimitados"
+      ],
+      "Unlimited items": [
+        "Elementos ilimitados"
       ],
       "Unlimited labels": [
         "Etiquetas ilimitadas"
@@ -14681,6 +14808,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Algo salió mal. Error al verificar ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Algo salió mal. Falló la verificación de Google Pay."
       ]
@@ -15164,11 +15294,17 @@
       "Check your access to your recovery options": [
         "Revise el acceso a sus opciones de recuperación."
       ],
+      "Complete recovery setup": [
+        "Configuración de recuperación completa"
+      ],
       "Critical": [
         "Crítico"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "No se quede sin acceso a su cuenta de ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "Configuración de recuperación excelente"
       ],
       "How you increased your account protection": [
         "Cómo incrementó la seguridad de su cuenta"
@@ -15176,8 +15312,14 @@
       "Inactive recovery options": [
         "Opciones de recuperación inactivas"
       ],
+      "Incomplete recovery setup": [
+        "Configuración de recuperación incompleta"
+      ],
       "Maximum": [
         "Máximo"
+      ],
+      "No recovery options": [
+        "No hay opciones de recuperación"
       ],
       "Partial": [
         "Parcial"
@@ -15194,11 +15336,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Puntuación: ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "Configuración de recuperación sólida"
+      ],
       "Strong": [
         "Segura"
       ],
       "Take precautions to avoid losing access": [
         "¡Tome precauciones para evitar pérdida de acceso!"
+      ],
+      "Unsafe recovery setup": [
+        "Configuración de recuperación insegura"
       ],
       "Weak": [
         "Débil"
@@ -15940,6 +16088,9 @@
       "Sign in wasn't successfully completed.": [
         "No se completó el inicio de sesión."
       ],
+      "Sign in with SSO is not available for **${ email }**. Make sure the ownership of **${ domainName }** is still verified and your plan includes SSO, then try again.": [
+        "El inicio de sesión con SSO no está disponible para **${ email }**. Asegúrese de que la propiedad de **${ domainName }** siga verificada y que su plan incluya SSO y luego intente de nuevo."
+      ],
       "Something went wrong": [
         "Hubo un problema."
       ]
@@ -15956,6 +16107,9 @@
       ],
       "Test in progress...": [
         "Prueba en progreso..."
+      ],
+      "To test your SAML configuration, you must verify ownership of the domain **${ domainName }**. This verification can take up to one hour.": [
+        "Para probar su configuración SAML, debe verificar la propiedad del dominio **${ domainName }**. Esta verificación puede tardar hasta una hora."
       ],
       "We received a valid SAML response from your identity provider. SSO is enabled for your organization.": [
         "Recibimos una respuesta SAML válida de su proveedor de identidad. SSO está activado para su organización."
@@ -16982,6 +17136,9 @@
       "Grant access to users?": [
         "¿Otorgar acceso a los usuarios?"
       ],
+      "If you closed it, start again from the app.": [
+        "Si la cierra, comience de nuevo desde la aplicación."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Si no realizó esta solicitud, cancélela ahora."
       ],
@@ -17102,6 +17259,9 @@
       "User details:": [
         "Detalles del usuario:"
       ],
+      "Verification didn't finish": [
+        "La verificación no finalizó"
+      ],
       "Welcome": [
         "Le damos la bienvenida"
       ],
@@ -17116,6 +17276,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Su contraseña anterior se convertirá en la **contraseña de respaldo**. Podrá usarla para autorizar inicios de sesión únicos (SSO) en dispositivos nuevos en el futuro."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "No se pudo enviar el inicio de sesión de su organización a la ventana ${ BRAND_NAME } que lo solicitó. Vuelva a esa ventana e intente de nuevo."
       ],
       "Your SSO configuration will be deleted.": [
         "Se eliminará su configuración de SSO."
@@ -17414,6 +17577,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "En App Store de Apple: inicie sesión en su cuenta de App Store, luego seleccione ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "En Google Play: inicie sesión en su cuenta de Play Store, luego pulse ${ subscriptions }."
+      ],
       "Got it": [
         "Entendido"
       ],
@@ -17426,6 +17595,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gestione la suscripción en ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestione sus suscripciones en Google Play y en la App Store de Apple"
+      ],
       "Subscriptions": [
         "Suscripciones"
       ],
@@ -17434,6 +17606,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "El plan fue comprado usando una aplicación de iOS. Para realizar cambios a el plan o actualizar los datos de pago necesitará ir a la App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Compró sus planes a través de las aplicaciones para Android e iOS. Para modificar sus planes o actualizar los datos de pago, deberá acceder a la tienda que usó para cada plan."
       ]
     },
     "subscription downgrading info": {
@@ -18065,11 +18240,17 @@
       "Domain deleted": [
         "Dominio eliminado"
       ],
+      "Domain is now used for SSO only": [
+        "El dominio solo se usa ahora para SSO"
+      ],
       "Invitation resent": [
         "Invitación reenviada"
       ],
       "Sessions revoked": [
         "Sesiones revocadas"
+      ],
+      "SSO email updated": [
+        "Correo de SSO actualizado"
       ],
       "User deleted": [
         "Usuario eliminado"
@@ -18535,6 +18716,9 @@
       "Are you trying to sign in?": [
         "¿Está intentando iniciar sesión?"
       ],
+      "Ask your administrator to approve": [
+        "Pida al administrador que apruebe"
+      ],
       "Ask your emergency contacts for help": [
         "Solicite ayuda a sus contactos de emergencia"
       ],
@@ -18549,9 +18733,6 @@
       ],
       "Block trackers and malware": [
         "Bloquee rastreadores y malware"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Lleve a ${ BRAND_NAME } al trabajo. Gane créditos."
       ],
       "Can you access your session in the browser?": [
         "¿Puede acceder a su sesión en el navegador?"
@@ -18600,6 +18781,9 @@
       ],
       "Change second password": [
         "Cambiar la segunda contraseña"
+      ],
+      "Change SSO email": [
+        "Cambie el correo de SSO"
       ],
       "Choose a deployment method": [
         "Elija un método de implementación"
@@ -19112,6 +19296,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "¿Conoce alguna empresa que se pueda beneficiar con ${ BRAND_NAME }? Obtenga créditos."
+      ],
       "Language and time": [
         "Idioma y hora"
       ],
@@ -19336,6 +19523,9 @@
       ],
       "Report a problem": [
         "Reportar un problema"
+      ],
+      "Request denied": [
+        "Solicitud denegada"
       ],
       "Request new code": [
         "Solicitar un código nuevo"

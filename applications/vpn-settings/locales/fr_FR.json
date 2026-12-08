@@ -352,6 +352,9 @@
       "Add external address": [
         "Ajouter une adresse externe"
       ],
+      "Add options": [
+        "Ajouter des options"
+      ],
       "Add payment method": [
         "Ajouter un moyen de paiement"
       ],
@@ -441,6 +444,9 @@
       ],
       "Change configuration": [
         "Modifier la configuration"
+      ],
+      "Change email": [
+        "Modifier l'e-mail"
       ],
       "Change keys": [
         "Changer les clés"
@@ -696,6 +702,9 @@
       ],
       "Dismiss": [
         "Annuler"
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
       ],
       "Don't show again": [
         "Ne plus afficher"
@@ -1273,6 +1282,9 @@
       "Review changes": [
         "Examiner les modifications"
       ],
+      "Review options": [
+        "Vérifier les options"
+      ],
       "Review recovery options": [
         "Examiner les options de récupération"
       ],
@@ -1396,6 +1408,9 @@
       "Set up email forwarding": [
         "Configurer le transfert automatique des messages"
       ],
+      "Set up recovery": [
+        "Configurer la récupération"
+      ],
       "Settings": [
         "Paramètres"
       ],
@@ -1464,6 +1479,9 @@
       ],
       "Start live chat": [
         "Démarrer le chat en direct"
+      ],
+      "Start over": [
+        "Recommencer"
       ],
       "Start subscription": [
         "Commencer l'abonnement"
@@ -1611,6 +1629,9 @@
       ],
       "Use authentication code": [
         "Utiliser le code d'authentification"
+      ],
+      "Use for SSO only": [
+        "À utiliser uniquement pour l’authentification unique (SSO)"
       ],
       "Use group sending permissions": [
         "Utiliser les autorisations d'envoi du groupe"
@@ -4190,6 +4211,26 @@
         "Désactiver l’adresse ?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Les adresses des utilisateurs privés ne peuvent pas être converties. Désactivez-les avant de poursuivre."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Toutes les adresses sur ${ domainName } deviendront des adresses externes. Elles ne pourront plus envoyer ni recevoir de emails, et le chiffrement de bout en bout sera désactivé. Les utilisateurs pourront toujours se connecter par authentification unique (SSO)."
+      ],
+      "Converting addresses": [
+        "Conversion d'adresses"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Conversion des adresses sur ${ domainName } en adresses externes."
+      ],
+      "Use domain for SSO only?": [
+        "Utiliser seulement avec l'authentification unique (SSO) ?"
+      ],
+      "Use for SSO only": [
+        "Utiliser seulement avec l'authentification unique (SSO)."
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } le premier mois. Renouvellement à ${ regularPrice }/mois, annulation à tout moment."
@@ -5092,6 +5133,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Le montant est inférieur au minimum (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Un administrateur a refusé la réinitialisation de mot de passe."
+      ],
       "Authentication canceled.": [
         "L'authentification a été annulée."
       ],
@@ -5630,6 +5674,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Les fichiers chargés ne sont pas des clés privées valides. Nous vous invitons à vérifier et réessayer."
       ],
+      "Use an email on a domain configured for SSO": [
+        "Utilisez une adresse e-mail dont le domaine est configuré pour le SSO"
+      ],
       "Username must begin with a letter or digit": [
         "Le nom d'utilisateur doit commencer par une lettre ou un chiffre."
       ],
@@ -5684,6 +5731,9 @@
       "You must set a name": [
         "Vous devez définir un nom."
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
+      ],
       "You reached the maximum number of connected addresses": [
         "Vous avez atteint le nombre maximal d'adresses connectées"
       ],
@@ -5695,6 +5745,9 @@
       ],
       "Your import will not be processed.": [
         "Votre importation ne sera pas traitée."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Votre organisation gère votre mot de passe. Contactez un administrateur pour le réinitialiser."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Votre mot de passe n'a pas pu être réinitialisé. Veuillez réessayer."
@@ -6400,6 +6453,9 @@
       "This will delete all security keys linked to your account.": [
         "Cela supprimera toutes les clés de sécurité liées à votre compte."
       ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Utiliser l'empreinte digitale, le visage, le code PIN ou l'écran de verrouillage de cet appareil."
       ],
@@ -6440,6 +6496,12 @@
       ],
       "Security keys": [
         "Clés de sécurité"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Avec plus de ${ maxReliableSecurityKeyLength } clé de sécurité, il peut être impossible de se connecter sur d'anciennes versions de macOS et d'iOS, par exemple dans Safari et Firefox. Dans ce cas, retirez les clés que vous n'utilisez plus.",
+        "Avec plus de ${ maxReliableSecurityKeyLength } clés de sécurité, il peut être impossible de se connecter sur d'anciennes versions de macOS et d'iOS, par exemple dans Safari et Firefox. Dans ce cas, retirez les clés que vous n'utilisez plus."
       ]
     },
     "file size format": {
@@ -7142,6 +7204,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } est financé de manière indépendante et opère sans publicité. Ci-dessous se trouvent des exemples pratiques de l'utilisation de cette indépendance."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "Vous pouvez faire confiance à ${ BRAND_NAME } pour protéger votre vie privée, grâce à un chiffrement fort, un code open source et la législation suisse en matière de protection des données. Nous pensons que personne ne devrait pouvoir exploiter vos données. Notre technologie et notre activité reposent sur cette définition fondamentalement plus forte de la protection de la vie privée"
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } ne partage jamais vos informations avec des tiers. Les données proviennent de la propre analyse de ${ BRAND_NAME } et de Constella Intelligence."
       ],
@@ -7164,6 +7229,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } calendrier fusionné",
         "${ calendarsToBeMergedCount } calendriers fusionnés"
+      ],
+      "${ count } group": [
+        "${ count } groupe",
+        "${ count } groupes"
+      ],
+      "${ count } user": [
+        "${ count } utilisateur",
+        "${ count } utilisateurs"
+      ],
+      "${ count } user connected": [
+        "${ count } utilisateur connecté",
+        "${ count } utilisateurs connectés"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } pays activé",
@@ -7632,6 +7709,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Montant inférieur au minimum de (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Un administrateur a refusé votre réinitialisation de mot de passe. Contactez un administrateur si le problème persiste."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Un alias d'adresse e-mail fonctionne comme une adresse e-mail. Il réduit toutefois le nombre de spams et permet de ne pas divulguer votre véritable adresse e-mail et identité."
@@ -8541,6 +8621,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Confirmez simplement votre sélection et nous ferons le reste."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Veuillez garder cette page ouverte. Lorsqu'un administrateur approuvera, vous pourrez définir votre nouveau mot de passe."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Renforcez la sécurité et la confidentialité de vos informations avec ces conseils."
       ],
@@ -8585,6 +8668,9 @@
       ],
       "Live chat": [
         "chat en direct"
+      ],
+      "Load history is still being collected.": [
+        "L'historique de charge est en cours de collecte."
       ],
       "Loading": [
         "Chargement"
@@ -8828,6 +8914,9 @@
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Nos alertes privilégient la sécurité. Si vous ne reconnaissez pas les informations compromises, vous pouvez ignorer ce rapport."
       ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Plus de 100 millions de personnes et d'entreprises ont choisi ${ BRAND_NAME }."
+      ],
       "P2P": [
         "P2P"
       ],
@@ -8973,6 +9062,9 @@
       ],
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "Déployez ${ mobileConfigArtifact } sur tous les Mac gérés via votre solution MDM."
+      ],
+      "Reading connections…": [
+        "Lecture des connexions en cours"
       ],
       "Recently used servers:": [
         "Serveurs récemment utilisés :"
@@ -9568,6 +9660,9 @@
       "Unfortunately there is no recovery method available for this account.": [
         "Il n'y a malheureusement pas de méthode de récupération disponible pour ce compte."
       ],
+      "UnionPay logo": [
+        "Logo UnionPay"
+      ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "ID unique généré par votre fournisseur d'identité. Il s'agit généralement d'une URL qui comporte le nom de votre fournisseur d'identité (par ex. https://idp.exemple.fr/XXXXX)."
       ],
@@ -9591,6 +9686,9 @@
       ],
       "Unverified email address.": [
         "L'adresse e-mail n'a pas été vérifiée."
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Mettre à jour l'e-mail que ${ userName } utilise pour se connecter par SSO, par exemple après un changement dans le fournisseur d'identité. Le nouvel e-mail est aussi ajouté dans ses adresses."
       ],
       "Upgrade anytime to bring over the rest": [
         "Changer d'abonnement à tout moment pour transférer le reste"
@@ -9874,6 +9972,9 @@
       "Writing assistant": [
         "Assistant d'écriture"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
+      ],
       "X": [
         "X"
       ],
@@ -9954,6 +10055,9 @@
       ],
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Vous ne pouvez avoir qu'une seule session de chat ouverte à la fois. Veuillez fermer les conversations précédentes avant d'en ouvrir une nouvelle."
+      ],
+      "You can safely close this tab.": [
+        "Vous pouvez fermer cet onglet en toute sécurité."
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Vous pouvez activer les notifications pour recevoir des alertes quand de nouveaux messages arrivent dans ce dossier."
@@ -10160,6 +10264,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Votre organisation a désactivé la création de jetons d'accès personnels. Activez-la avant d'ajouter des comptes de service."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Votre organisation gère votre compte. Partagez ce code de confirmation avec un administrateur de votre organisation pour qu'il puisse approuver votre réinitialisation de mot de passe."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Votre organisation utilise une authentification unique (SSO). Appuyez sur Se connecter pour continuer avec votre fournisseur d'authentification unique (SSO)."
@@ -10452,6 +10559,9 @@
       ],
       "Access tokens": [
         "Jetons d'accès"
+      ],
+      "Access:": [
+        "Accès :"
       ],
       "Account credit": [
         "Crédit de compte"
@@ -10957,6 +11067,9 @@
       ],
       "Level for NetShield blocker filtering": [
         "Niveau pour le blocage par filtrage NetShield"
+      ],
+      "Load of ${ ip }": [
+        "Charge de ${ ip }"
       ],
       "Login restrictions": [
         "Restrictions de connexion"
@@ -11492,6 +11605,11 @@
         "Veuillez ajouter l'enregistrement TXT suivant. Attention : les enregistrements DNS peuvent prendre plusieurs heures pour être mis à jour."
       ]
     },
+    "Label for domain setup": {
+      "Leave field blank": [
+        "Laisser le champ vide"
+      ]
+    },
     "Label for new member": {
       "Admin": [
         "Admin"
@@ -11909,14 +12027,72 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "2x Basic usage": [
         "2x Utilisation basique"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
       ],
       "Includes:": [
         "Inclut :"
       ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
+      ],
       "More usage": [
         "Davantage d'utilisation"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -12109,6 +12285,9 @@
       ],
       "Change password": [
         "Changer le mot de passe"
+      ],
+      "Change SSO email": [
+        "Modifier l'e-mail SSO"
       ],
       "Convert to SSO": [
         "Passer à l'authentification unique (SSO)"
@@ -14187,6 +14366,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -14201,6 +14383,10 @@
       "${ PASS_BASIC_DEVICES } device per user": [
         "${ PASS_BASIC_DEVICES } appareil par utilisateur",
         "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
       ],
       "${ PASS_BASIC_VAULTS } vault": [
         "${ PASS_BASIC_VAULTS } coffre-fort",
@@ -14222,11 +14408,20 @@
       "Advanced account protection": [
         "Protection avancée des comptes"
       ],
+      "Detailed activity logs": [
+        "Journaux d'activité détaillés"
+      ],
       "Enterprise policies": [
         "Politiques de l'entreprise"
       ],
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ],
       "No reporting": [
         "Aucun rapport"
@@ -15099,11 +15294,17 @@
       "Check your access to your recovery options": [
         "Vérifiez si vous avez accès à vos options de récupération"
       ],
+      "Complete recovery setup": [
+        "La configuration de récupération est complète"
+      ],
       "Critical": [
         "Critique"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Ne risquez pas de ne plus pouvoir accéder à votre compte ${ BRAND_NAME }"
+      ],
+      "Excellent recovery setup": [
+        "La configuration de récupération est excellente"
       ],
       "How you increased your account protection": [
         "Comment vous avez amélioré la protection de votre compte"
@@ -15111,8 +15312,14 @@
       "Inactive recovery options": [
         "Options de récupération inactive"
       ],
+      "Incomplete recovery setup": [
+        "La configuration de récupération est incomplète"
+      ],
       "Maximum": [
         "Maximum"
+      ],
+      "No recovery options": [
+        "Aucune option de récupération"
       ],
       "Partial": [
         "Partiel"
@@ -15129,11 +15336,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "Score : ${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "La configuration de récupération est solide"
+      ],
       "Strong": [
         "Fort"
       ],
       "Take precautions to avoid losing access": [
         "Évitez toute perte de données en prenant quelques précautions."
+      ],
+      "Unsafe recovery setup": [
+        "La configuration de récupération n'est pas sécurisée"
       ],
       "Weak": [
         "Faible"
@@ -16926,6 +17139,9 @@
       "Grant access to users?": [
         "Voulez-vous autoriser l'accès aux utilisateurs ?"
       ],
+      "If you closed it, start again from the app.": [
+        "Si vous l'avez fermée, recommencez depuis l'application."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Si vous n'êtes pas à l'origine de cette demande, annulez-la maintenant."
       ],
@@ -17046,6 +17262,9 @@
       "User details:": [
         "Informations sur l’utilisateur :"
       ],
+      "Verification didn't finish": [
+        "La vérification ne s'est pas terminée."
+      ],
       "Welcome": [
         "Bienvenue"
       ],
@@ -17060,6 +17279,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Votre ancien mot de passe deviendra votre **mot de passe de secours**. Vous pourrez l'utiliser à l'avenir pour autoriser l'authentification unique (SSO) sur de nouveaux appareils."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "La connexion de votre organisation n'a pas pu être redirigée vers la fenêtre ${ BRAND_NAME } qui en avait besoin. Retournez sur cette fenêtre-là et réessayez."
       ],
       "Your SSO configuration will be deleted.": [
         "La configuration de votre authentification unique (SSO) sera supprimée."
@@ -18021,11 +18243,17 @@
       "Domain deleted": [
         "Le domaine a été supprimé."
       ],
+      "Domain is now used for SSO only": [
+        "Désormais ce domaine n'est utilisé que pour l’authentification unique (SSO)"
+      ],
       "Invitation resent": [
         "L'invitation a été envoyée à nouveau."
       ],
       "Sessions revoked": [
         "Les sessions ont été révoquées."
+      ],
+      "SSO email updated": [
+        "L'e-mail SSO a été mis à jour."
       ],
       "User deleted": [
         "L'utilisateur a été supprimé."
@@ -18491,6 +18719,9 @@
       "Are you trying to sign in?": [
         "Tentez-vous de vous connecter ?"
       ],
+      "Ask your administrator to approve": [
+        "Demandez à votre administrateur d'approuver"
+      ],
       "Ask your emergency contacts for help": [
         "Demandez de l'aide à vos contacts d'urgence"
       ],
@@ -18505,9 +18736,6 @@
       ],
       "Block trackers and malware": [
         "Bloquez les logiciels malveillants et traqueurs"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Exploitez ${ BRAND_NAME }. Gagnez des crédits."
       ],
       "Can you access your session in the browser?": [
         "Pouvez-vous accéder à votre session dans le navigateur ?"
@@ -18556,6 +18784,9 @@
       ],
       "Change second password": [
         "Changer le second mot de passe"
+      ],
+      "Change SSO email": [
+        "Modifier l'e-mail SSO"
       ],
       "Choose a deployment method": [
         "Choisissez une méthode de déploiement"
@@ -19068,6 +19299,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Vous connaissez une entreprise qui pourrait tirer profit de ${ BRAND_NAME } ? Recevez des crédits."
+      ],
       "Language and time": [
         "Langue et heure"
       ],
@@ -19292,6 +19526,9 @@
       ],
       "Report a problem": [
         "Signaler un bug"
+      ],
+      "Request denied": [
+        "Demande refusée"
       ],
       "Request new code": [
         "Demander un nouveau code"
@@ -20516,8 +20753,14 @@
       ]
     },
     "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } par utilisateur"
+      ],
       "${ meet }, ${ lumo } and Scribe included": [
         "${ meet }, ${ lumo } et Scribe inclus"
+      ],
+      "${ storage } shared": [
+        "${ storage } partagé"
       ],
       "${ visionaryStorage } storage": [
         "${ visionaryStorage } d'espace de stockage"
@@ -20567,6 +20810,9 @@
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
       ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
+      ],
       "New services at no extra cost, and early access to what we build next.": [
         "Nouveaux services sans aucun surcoût, et accès anticipé aux prochaines fonctionnalités."
       ],
@@ -20591,6 +20837,12 @@
       "Subscribers only": [
         "Abonnés uniquement"
       ],
+      "Ultra servers": [
+        "Serveurs Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Serveurs Ultra, réservés pour vous"
+      ],
       "Unlimited": [
         "Unlimited"
       ],
@@ -20599,6 +20851,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "VPN devices at once": [
+        "appareils VPN en même temps"
       ],
       "Your plan": [
         "Votre abonnement"

@@ -255,6 +255,9 @@
       "Change configuration": [
         "更改配置"
       ],
+      "Change email": [
+        "更換電子郵件"
+      ],
       "Change keys": [
         "變更金鑰"
       ],
@@ -1629,6 +1632,9 @@
       "Start live chat": [
         "開始即時聊天"
       ],
+      "Start over": [
+        "重新開始"
+      ],
       "Start subscription": [
         "開始訂閱"
       ],
@@ -1676,6 +1682,9 @@
       ],
       "Test SAML configuration": [
         "測SAML的配置"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
       ],
       "Top up": [
         "充值"
@@ -1863,6 +1872,9 @@
       "Yes": [
         "是"
       ],
+      "Yes, it was me": [
+        "對，就是我"
+      ],
       "Yes, undo": [
         "確定，請復原"
       ],
@@ -1976,6 +1988,9 @@
       ],
       "Domains": [
         "網域"
+      ],
+      "Managed Service Provider": [
+        "代管服務供應商"
       ],
       "Servers": [
         "伺服器"
@@ -6535,6 +6550,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "金額不得低於 (${ minimumAmount })。"
       ],
+      "An administrator denied the password reset": [
+        "管理員已拒絕重設密碼"
+      ],
       "Authentication canceled.": [
         "驗證已取消。"
       ],
@@ -10485,6 +10503,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "將您的公開金鑰給予您的好友，或將其發佈到線上，如此一來每個人都可以向您傳送端對端加密的電子郵件！"
       ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "回到 **${ applicationName }** 再登入。"
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "請前往您的身分提供者，取得 ${ appName } 的 SAML 中繼資料並在此匯入。"
       ],
@@ -10637,9 +10658,6 @@
       ],
       "Import mailbox": [
         "匯入郵箱"
-      ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "匯入功能可將電子郵件、行事曆或聯絡人一次性轉移至您的 ${ BRAND_NAME } 帳號。"
       ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "重要事項：若您的 DNS 不允許 CNAME 以「.」 (英文句點) 結尾，您可以移除這個句點。"
@@ -14931,9 +14949,6 @@
       ],
       "Type": [
         "類型"
-      ],
-      "Use default value (e.g. “@”)": [
-        "使用預設值（例如「@」）"
       ],
       "Valid ${ group.name } record found": [
         "發現有效的 ${ group.name } 記錄"
@@ -24513,6 +24528,9 @@
       "Reports": [
         "報告"
       ],
+      "Request denied": [
+        "要求遭拒"
+      ],
       "Request new code": [
         "重新傳送驗證碼"
       ],
@@ -24674,6 +24692,9 @@
       ],
       "Sign out": [
         "登出"
+      ],
+      "Sign-in blocked": [
+        "已阻擋登入"
       ],
       "Signed in successfully!": [
         "成功登入！"

@@ -859,6 +859,9 @@
       "Least read": [
         "Minst lest"
       ],
+      "Let's go": [
+        "La os komme i gang"
+      ],
       "Load": [
         "Last"
       ],
@@ -5767,6 +5770,9 @@
       "You must set a name": [
         "Du må angi et navn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
+      ],
       "You reached the maximum number of connected addresses": [
         "Du har nådd det maksimale antallet tilkoblede adresser"
       ],
@@ -6595,9 +6601,6 @@
       "App": [
         "App"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Før ${ MAIL_APP_NAME }, hvilken e-posttjeneste brukte du mest?"
-      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -6612,6 +6615,9 @@
       ],
       "Hardware not compatible": [
         "Maskinvare ikke kompatibel"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Hjelp med å forme ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Passordet slutter med"
@@ -6642,9 +6648,6 @@
       ],
       "Username": [
         "Brukernavn"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Hva er hovedgrunnen til at du ble med i ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7091,9 +7094,6 @@
         "${ currentProgress } ut av ${ totalProgress }",
         "${ currentProgress } ut av ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } av ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } kl. ${ formattedTime }"
       ],
@@ -7248,6 +7248,9 @@
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } fil vedlagt",
         "${ pureAttachmentsCount } filer vedlagt"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } raske spørsmål om hva som brakte deg hit. Svarene dine styrer hva vi bygger videre."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } e-post forrige måned",
@@ -7494,9 +7497,6 @@
         "Alle kontaktene dine blir importert, opptil en grense på ${ maxContact }.",
         "Alle kontaktene dine blir importert, opptil en grense på ${ maxContact }."
       ],
-      "Almost done": [
-        "Nesten ferdig"
-      ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
       ],
@@ -7614,9 +7614,6 @@
       "Awaiting transaction": [
         "Avventer transaksjon"
       ],
-      "Back": [
-        "Tilbake"
-      ],
       "Background color": [
         "Bakgrunnsfarge"
       ],
@@ -7692,20 +7689,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Chat med ${ LUMO_SHORT_APP_NAME } for å søke, lese, organisere og skrive utkast til e-postene dine."
       ],
-      "Checked Proton support": [
-        "Sjekket brukerstøtten til Proton"
+      "Checked ${ BRAND_NAME } support": [
+        "Sjekket kundestøtten til ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Sjekker kontakt ${ progress } av ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Velg en plan som fungerer best for deg."
-      ],
-      "Choose all that apply.": [
-        "Velg alt som passer."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Velg en. Det hjelper oss å forbedre ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Velg tjenesten du vil koble til"
@@ -7879,9 +7870,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy logo"
-      ],
-      "Dismiss": [
-        "Avvis"
       ],
       "Do you remember your password?": [
         "Husker du passordet ditt?"
@@ -8205,17 +8193,17 @@
       "Here's what happens when you continue:": [
         "Her er hva som skjer når du fortsetter:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hei Lumo, ta en titt på hva jeg får mest av i innboksen min, og på mappene og filtrene jeg allerede har. Foreslå hvordan jeg kan holde det organisert: hva som bør endres ved de jeg har, og hva som er verdt å legge til av nytt. Gå gjennom planen med meg først, og ikke flytt på noe før jeg sier ja."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, ta en titt på hva jeg får mest av i innboksen min, og på mappene og filtrene jeg allerede har. Foreslå hvordan jeg kan holde det organisert: hva som bør endres ved de jeg har, og hva som er verdt å legge til av nytt. Gå gjennom planen med meg først, og ikke flytt på noe før jeg sier ja."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hei, Lumo! Jeg skal bort en stund og vil konfigurere et automatisk svar i mellomtiden. Spør meg om datoene og hva som skal stå i svaret, og vis meg meldingen før du slår dette på."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, jeg skal bort en stund og vil konfigurere et automatisk svar i mellomtiden. Spør meg om datoene og hva som skal stå i svaret, og vis meg meldingen før du slår dette på."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hei Lumo, søk gjennom e-postene mine fra de siste 7 dagene og fortell meg hvilke som faktisk trenger svar fra meg. Gi meg én linje om hva hver av dem ber om, og utelat alt jeg kan se bort fra"
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, søk gjennom e-postene mine fra de siste 7 dagene og fortell meg hvilke som faktisk trenger svar fra meg. Gi meg én linje om hva hver av dem ber om, og utelat alt jeg kan se bort fra"
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hei Lumo, vis meg hvordan du kan hjelpe meg med postkassen min. Hva slags ting kan jeg be deg om å gjøre, og hva kan du ikke hjelpe med?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, vis meg hvordan du kan hjelpe meg med postkassen min. Hva slags ting kan jeg be deg om å gjøre, og hva kan du ikke hjelpe med?"
       ],
       "Hide original message": [
         "Skjul opprinnelig melding"
@@ -8551,9 +8539,6 @@
       "newsletter": [
         "nyhetsbrev"
       ],
-      "Next": [
-        "Neste"
-      ],
       "Next time you sign in to your other account": [
         "Neste gang du logger på den andre kontoen din"
       ],
@@ -8667,9 +8652,6 @@
       ],
       "On public WiFi networks": [
         "På offentlige Wi-Fi-nettverk"
-      ],
-      "One last step": [
-        "Ett siste trinn"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "En eller flere av de betrodde nøklene dine ble merket \"kompromittert\" av eieren. Vi anbefaler at du \"ikke stoler på\" disse nøklene."
@@ -8857,6 +8839,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "Offentlig deling av dokumenter støttes enda ikke."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Spørsmål ${ questionNumber } av ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Rask undersøkelse"
       ],
       "Quickly spot": [
         "Identifiser raskt"
@@ -9180,9 +9168,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Begynn å dele det med kontakter og bruk det til nettjenester."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Begynn å bruke ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Bruk en kortere og mer fengende versjon av e-postadressen din."
@@ -13595,6 +13580,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } betyr at du ikke lenger blir fulgt over internett."
       ],
+      "A friend, family member or colleague": [
+        "En venn, et familiemedlem eller en kollega"
+      ],
+      "A review or article": [
+        "En anmeldelse eller artikkel"
+      ],
+      "A search engine or app store": [
+        "En søkemotor eller appbutikk"
+      ],
       "Activate premium features": [
         "Aktiver premiumfunksjoner"
       ],
@@ -13606,6 +13600,12 @@
       ],
       "Advanced encryption": [
         "Avansert kryptering"
+      ],
+      "AI tools": [
+        "KI-verktøy"
+      ],
+      "An online ad": [
+        "En nettannonse"
       ],
       "Android": [
         "Android"
@@ -13621,6 +13621,15 @@
       ],
       "browser": [
         "nettleser"
+      ],
+      "Choose all that apply": [
+        "Velg alt som passer"
+      ],
+      "Choose one": [
+        "Velg en"
+      ],
+      "Choose up to three": [
+        "Velg opptil tre"
       ],
       "Choose your inbox layout": [
         "Velg oppsett for innboksen"
@@ -13649,8 +13658,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "For tilgang til e-post når som helst og optimalisert mobilopplevelse, last ned vår ${ mobileAppAppStoreLink }- eller ${ mobileAppGooglePlayLink }-app."
       ],
+      "For work or my business": [
+        "For arbeid eller min bedrift"
+      ],
       "Get notified if your password is compromised.": [
         "Bli varslet hvis passordet ditt er kompromittert."
+      ],
+      "Haven't decided yet": [
+        "Har ikke bestemt meg ennå"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Hvordan hørte du om ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Hvordan planlegger du å bruke ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Jeg vil ikke bruke Big Tech lenger"
@@ -13658,8 +13679,8 @@
       "I need a new email address": [
         "Jeg trenger en ny e-postadresse"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Jeg bruker andre Proton-apper, eller vil ha dem alle på ett sted"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Jeg bruker andre ${ BRAND_NAME }-apper, eller vil ha dem alle på ett sted"
       ],
       "I want an inbox without ads or spam": [
         "Jeg vil ha en innboks uten annonser eller søppelpost"
@@ -13673,8 +13694,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Bare utforsking"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Beholde min nåværende e-post, bruke ${ BRAND_NAME } for e-post som trenger ekstra personvern"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Beholde min nåværende e-post, bruke ${ BRAND_NAME } for nettkontoer og nyhetsbrev"
+      ],
       "Let's get started": [
         "La oss komme i gang"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Gjøre ${ BRAND_NAME } til hoved-e-posten min"
       ],
       "Make the most of your paid plan.": [
         "Få mest mulig ut av den betalte planen din."
@@ -13703,23 +13736,44 @@
       "Set a display name": [
         "Angi et visningsnavn"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Sosiale medier eller et forum, f.eks. Instagram eller Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Begynn å bruke ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Bruk en kortere og mer fengende versjon av e-postadressen din."
       ],
+      "Switch from my current email to here over time": [
+        "Bytte fra min nåværende e-post til hit over tid"
+      ],
       "Tell us in a few words": [
         "Fortell oss med noen få ord"
       ],
+      "This is my first email": [
+        "Dette er min første e-post"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Velg et visningsnavn for å komme i gang. Dette er hva folk vil se når du sender en e-post, inviterer dem til et arrangement eller deler en fil."
+      ],
+      "Use it for private or sensitive mail": [
+        "Bruke den til privat eller sensitiv post"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Bruke den mest for registreringer og kontoer"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Velkommen til ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Der personvern er standard."
+      ],
+      "Which email did you use before?": [
+        "Hvilken e-post brukte du før?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Hvorfor valgte du ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Du er klar!"
@@ -13732,6 +13786,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Domenet og abonnementet ditt er klart til bruk."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, en podcast eller en skaper"
       ]
     },
     "Onboarding Proton": {
@@ -15609,6 +15666,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Sjekk ut hva som er inkludert i abonnementet ditt og begynn å kose deg over fordelene."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Klikk på ${ driveLogo } for å lagre e-postvedlegg kryptert i ${ DRIVE_SHORT_APP_NAME }."
+      ],
       "Discover your subscription benefits": [
         "Oppdag abonnementsfordelene dine"
       ],
@@ -15617,6 +15677,9 @@
       ],
       "Keep your inbox this tidy": [
         "Hold innboksen din så ryddig"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nytt: lagre vedlegg i ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Planlegg sending"

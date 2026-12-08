@@ -453,6 +453,9 @@
       "Go to settings": [
         "Открыть настройки"
       ],
+      "Google Drive": [
+        "Google Диск"
+      ],
       "Got it": [
         "Понятно"
       ],
@@ -635,6 +638,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Открыть"
@@ -1640,6 +1646,12 @@
         "${ users } пользователя",
         "${ users } пользователей",
         "${ users } пользователей"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ],
       "Subtotal": [
         "Промежуточный итог"
@@ -5254,6 +5266,9 @@
       "No payment is required at this time.": [
         "В данный момент оплата не требуется."
       ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
       "No results found": [
         "Результаты не найдены"
       ],
@@ -5739,6 +5754,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Номер версии скопирован в буфер обмена"
+      ],
+      "View request": [
+        "Посмотреть запрос"
       ],
       "Visa Secure logo": [
         "Логотип Visa Secure"
@@ -8429,6 +8447,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Последний шанс получить скидку 80 % на первый месяц подписки ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
+      ],
       "Last day to save": [
         "Последний день, чтобы сэкономить"
       ],
@@ -8529,6 +8550,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " посетите наш ${ helpCenterLink } или ${ contactSupportLink }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ],
       "Cancel anytime before ${ cancelDate }.": [
         "Отмените в любое время до ${ cancelDate }."
@@ -9018,6 +9042,9 @@
       ],
       "Anytown": [
         "Любой город"
+      ],
+      "Ask anything…": [
+        "Спросите что угодно…"
       ],
       "Choose password": [
         "Выбрать пароль"

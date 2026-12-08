@@ -940,6 +940,12 @@
         "${ users } пользователей",
         "${ users } пользователей"
       ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
+      ],
       "Subtotal": [
         "Промежуточный итог"
       ],
@@ -4025,9 +4031,6 @@
       "Checked prices": [
         "Проверка цен"
       ],
-      "Checked the weather": [
-        "Проверил погоду"
-      ],
       "Checking ${ BRAND_NAME } knowledge": [
         "Проверка базы знаний ${ BRAND_NAME }"
       ],
@@ -4037,15 +4040,6 @@
       "Checking prices": [
         "Проверка цен"
       ],
-      "Checking the weather": [
-        "Проверка погоды"
-      ],
-      "Created an image": [
-        "Создано изображение"
-      ],
-      "Creating an image": [
-        "Создание изображения"
-      ],
       "Dividend Yield": [
         "Дивидендная доходность"
       ],
@@ -4054,9 +4048,6 @@
       ],
       "Edited image": [
         "Измененное изображение"
-      ],
-      "Editing image": [
-        "Редактирование изображения"
       ],
       "Editing image...": [
         "Изменение изображения..."
@@ -4073,14 +4064,8 @@
       "Extracting content from page...": [
         "Извлечение содержимого страницы..."
       ],
-      "Extracting page content": [
-        "Извлечение содержимого страницы"
-      ],
       "Generated image": [
         "Сгенерированное изображение"
-      ],
-      "Generating image": [
-        "Генерация изображения"
       ],
       "Generating image...": [
         "Генерация изображения..."
@@ -4088,20 +4073,11 @@
       "Last updated: ": [
         "Последнее обновление: "
       ],
-      "Looked at your image": [
-        "Проанализировано ваше изображение"
-      ],
       "Looked things up online": [
         "Поиск информации в интернете"
       ],
       "Looked up market data": [
         "Поиск рыночных данных"
-      ],
-      "Looked up the forecast": [
-        "Поиск прогноза погоды"
-      ],
-      "Looking at your image": [
-        "Анализирую ваше изображение"
       ],
       "Looking at your image...": [
         "Изучение вашего изображения..."
@@ -4114,9 +4090,6 @@
       ],
       "Looking up market data": [
         "Поиск рыночных данных"
-      ],
-      "Looking up the forecast": [
-        "Поиск прогноза погоды"
       ],
       "Market Cap": [
         "Рыночная капитализация"
@@ -4142,14 +4115,8 @@
       "Profit Margin": [
         "Маржа прибыли"
       ],
-      "Read a web page": [
-        "Прочитана веб-страница"
-      ],
       "Reading a chat...": [
         "Чтение чата..."
-      ],
-      "Reading a web page": [
-        "Чтение веб-страницы"
       ],
       "Revenue TTM": [
         "Выручка (TTM)"
@@ -4163,35 +4130,14 @@
       "Thinking": [
         "Думает"
       ],
-      "Thinking...": [
-        "Размышление..."
-      ],
       "This chat": [
         "Этот чат"
       ],
       "Thought this through": [
         "Вопрос полностью проработан"
       ],
-      "Updated your image": [
-        "Изображение обновлено"
-      ],
-      "Updating your image": [
-        "Обновление вашего изображения"
-      ],
-      "Used a tool": [
-        "Использован инструмент"
-      ],
-      "Using a tool": [
-        "Использование инструмента"
-      ],
-      "Worked on an image": [
-        "Работа над изображением"
-      ],
       "Worked through your question": [
         "Проработал ваш вопрос"
-      ],
-      "Working on an image": [
-        "Работа над изображением"
       ],
       "Working on this": [
         "Работаю над этим"
@@ -6210,6 +6156,9 @@
       "No payment is required at this time.": [
         "В данный момент оплата не требуется."
       ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
       "No results found": [
         "Результаты не найдены"
       ],
@@ -8073,6 +8022,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " посетите наш ${ helpCenterLink } или ${ contactSupportLink }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ],
       "Cancel anytime before ${ cancelDate }.": [
         "Отмените в любое время до ${ cancelDate }."

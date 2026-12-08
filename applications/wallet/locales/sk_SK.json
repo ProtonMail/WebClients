@@ -2928,6 +2928,9 @@
       "Balance from your previous subscription": [
         "Zostatok z vášho predchádzajúceho predplatného"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "V závislosti od vašej požiadavky vás môže asistent AI požiadať o ďalšie informácie alebo vám ponúknuť riešenie ešte predtým, ako vás prepojí so živým pracovníkom podpory. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Pred vyžiadaním nového overovacieho kódu skontrolujte priečinok spam a skontrolujte, či je adresa ${ strong } správna."
       ],
@@ -3771,6 +3774,18 @@
       ],
       "5x Plus usage": [
         "5-násobné využitie Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Prístup k API s ${ credits } kreditom mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne",
+        "Prístup k API s ${ credits } kreditu mesačne",
+        "Prístup k API s ${ credits } kreditmi mesačne"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Prístup k API s ${ credits } kreditom mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditu mesačne na používateľa",
+        "Prístup k API s ${ credits } kreditmi mesačne na používateľa"
       ],
       "Everything in Basic, and:": [
         "Všetko z plánu Basic a navyše:"
@@ -5166,6 +5181,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Niečo sa pokazilo. Overenie pomocou ${ IDEAL_WERO_BRAND_NAME } zlyhalo."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Niečo sa pokazilo. Overenie Google Pay zlyhalo."
       ]
@@ -5700,6 +5718,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Store: prihláste sa do svojho účtu v Apple App Store a potom vyberte ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Play: prihláste sa do svojho účtu v Obchode Google Play a potom stlačte ${ subscriptions }."
+      ],
       "Got it": [
         "Rozumiem"
       ],
@@ -5712,6 +5736,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Spravujte svoje predplatné na ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Správa predplatného v Google Play a Apple App Store"
+      ],
       "Subscriptions": [
         "Predplatné"
       ],
@@ -5720,6 +5747,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Váš plán bol zakúpený pomocou aplikácie pre iOS. Ak chcete vykonať zmeny vo svojom pláne alebo aktualizovať podrobnosti o platbe, budete musieť prejsť do obchodu Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Vaše plány boli zakúpené v aplikáciách pre Android a iOS. Ak chcete plány zmeniť alebo aktualizovať platobné údaje, musíte prejsť do obchodu, v ktorom ste jednotlivé plány kúpili."
       ]
     },
     "subscription downgrading info": {

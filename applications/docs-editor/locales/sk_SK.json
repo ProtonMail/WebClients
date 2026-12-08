@@ -44,6 +44,9 @@
       "Apply": [
         "Použiť"
       ],
+      "Back": [
+        "Späť"
+      ],
       "Bold": [
         "Tučné"
       ],
@@ -182,6 +185,9 @@
       "More options": [
         "Ďalšie možnosti"
       ],
+      "Next": [
+        "Ďalej"
+      ],
       "Numbered List": [
         "Číslovaný zoznam"
       ],
@@ -270,6 +276,9 @@
       ],
       "carrot": [
         "mrkva"
+      ],
+      "default": [
+        "predvolené"
       ],
       "gray": [
         "sivá"
@@ -416,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } a ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } píše...",
         "${ usersTranslation } píšu...",
@@ -430,6 +442,9 @@
       ],
       "Comments": [
         "Komentáre"
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "V noci šetrí oči. Zapnete ho v ponuke dokumentu v časti „Motív“."
       ],
       "Editing": [
         "Upravuje"
@@ -1725,6 +1740,23 @@
         "Zobraziť nedávne tabuľky"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Tmavý"
+      ],
+      "Light": [
+        "Svetlý"
+      ],
+      "Sync with system": [
+        "Podľa systému"
+      ],
+      "System": [
+        "Systémový"
+      ],
+      "Theme": [
+        "Motív"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Zarovnanie"
@@ -2833,6 +2865,44 @@
         "Bez riadkov"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } z ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Pridajte hlavičky, filtre a striedavo podfarbené riadky. Kliknite pravým tlačidlom na bunky › Konvertovať na tabuľku"
+      ],
+      "Back": [
+        "Späť"
+      ],
+      "Close": [
+        "Zavrieť"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "V noci šetrí oči. Zapnete ho v ponuke Súbor v časti „Motív“."
+      ],
+      "Got it": [
+        "Rozumiem"
+      ],
+      "New in Sheets": [
+        "Novinky v Sheets"
+      ],
+      "Next": [
+        "Ďalej"
+      ],
+      "Quick stats for your selection": [
+        "Rýchla štatistika pre výber"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Vyberte bunky a v dolnej časti hárka sa zobrazí ich súčet, priemer a počet."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets má teraz tmavý režim"
+      ],
+      "Turn your data into a table": [
+        "Premeňte údaje na tabuľku"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Vymazať komentár"
@@ -2840,13 +2910,16 @@
       "Delete thread": [
         "Vymazať vlákno"
       ],
+      "Docs now has dark mode": [
+        "Docs má teraz tmavý režim"
+      ],
       "Language not supported": [
         "Jazyk nie je podporovaný"
       ],
       "Outline": [
         "Okraje"
       ],
-      "Superscript, subscript and page breaks": [
+      "Superscript, subscript, and page breaks": [
         "Horný index, dolný index a zalomenia strán"
       ]
     },

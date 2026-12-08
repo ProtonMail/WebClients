@@ -479,6 +479,9 @@
       "Add notification": [
         "Benachrichtigung hinzufügen"
       ],
+      "Add options": [
+        "Optionen hinzufügen"
+      ],
       "Add payment method": [
         "Zahlungsmethode hinzufügen"
       ],
@@ -604,6 +607,9 @@
       ],
       "Change configuration": [
         "Konfiguration ändern"
+      ],
+      "Change email": [
+        "E-Mail-Adresse ändern"
       ],
       "Change keys": [
         "Schlüssel ändern"
@@ -1610,6 +1616,9 @@
       "No thanks": [
         "Nein danke"
       ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
       "No, thanks": [
         "Nein, danke"
       ],
@@ -1729,6 +1738,9 @@
       ],
       "Recover previous account": [
         "Vorheriges Konto wiederherstellen"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "Wiederherstellungswert: ${ score } von ${ maxScore }, ${ scoreLabel }, Details anzeigen"
       ],
       "Refer a friend": [
         "Wirb einen Freund"
@@ -1874,8 +1886,14 @@
       "Review changes": [
         "Änderungen prüfen"
       ],
+      "Review options": [
+        "Optionen anzeigen"
+      ],
       "Review recovery options": [
         "Wiederherstellungsoptionen prüfen"
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ],
       "Revoke": [
         "Widerrufen"
@@ -2042,6 +2060,9 @@
       "Set up email forwarding": [
         "E-Mail-Weiterleitung einrichten"
       ],
+      "Set up recovery": [
+        "Wiederherstellung einrichten"
+      ],
       "Set up SSO": [
         "SSO einrichten"
       ],
@@ -2149,6 +2170,9 @@
       ],
       "Start live chat": [
         "Live-Chat starten"
+      ],
+      "Start over": [
+        "Von vorne beginnen"
       ],
       "Start subscription": [
         "Abonnement starten"
@@ -2335,6 +2359,9 @@
       ],
       "Use authentication code": [
         "Authentifizierungscode verwenden"
+      ],
+      "Use for SSO only": [
+        "Nur für SSO verwenden"
       ],
       "Use group sending permissions": [
         "Verwende Gruppensenderechte"
@@ -5985,6 +6012,26 @@
         "Adresse deaktivieren?"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adressen privater Nutzer können nicht umgewandelt werden. Deaktiviere diese, bevor du fortfährst."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alle Adressen auf ${ domainName } werden zu externen Adressen. Es können dann keine E-Mails mehr gesendet oder empfangen werden, und die Ende-zu-Ende-Verschlüsselung wird für diese Adressen deaktiviert. Nutzer können sich weiterhin über SSO anmelden."
+      ],
+      "Converting addresses": [
+        "Adressen werden umgewandelt"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Die Adressen unter ${ domainName } werden in externe Adressen umgewandelt."
+      ],
+      "Use domain for SSO only?": [
+        "Domain ausschließlich für SSO verwenden?"
+      ],
+      "Use for SSO only": [
+        "Nur für SSO verwenden"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "${ offerPrice } für den ersten Monat. Erneuert sich für ${ regularPrice }/Monat, jederzeit kündbar."
@@ -7464,6 +7511,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Mindestbetrag unterschritten (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "Ein Administrator hat die Anfrage zum Zurücksetzen des Passworts abgelehnt."
+      ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "Ein unbekannter Fehler ist aufgetreten. Lade die Seite neu und versuche es erneut."
       ],
@@ -8451,6 +8501,9 @@
       "You must set a name": [
         "Du musst einen Namen eingeben"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Du benötigst eine aktive benutzerdefinierte Domain, um einen SMTP-Übermittlungstoken zu generieren."
       ],
@@ -8468,6 +8521,9 @@
       ],
       "Your import will not be processed.": [
         "Dein Import wird nicht verarbeitet."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Dein Passwort wird von deiner Organisation verwaltet. Wende dich an deinen Administrator, um es zurücksetzen zu lassen."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Das Passwort konnte nicht zurückgesetzt werden. Bitte versuche es erneut."
@@ -9365,6 +9421,12 @@
         "Sicherheitsschlüssel"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Mit mehr als ${ maxReliableSecurityKeyLength } Sicherheitsschlüsseln kann die Anmeldung unter älteren Versionen von macOS und iOS fehlschlagen, beispielsweise in Safari und Firefox. Entferne in diesem Fall die Schlüssel, die du nicht mehr verwendest.",
+        "Mit mehr als ${ maxReliableSecurityKeyLength } Sicherheitsschlüsseln kann die Anmeldung unter älteren Versionen von macOS und iOS fehlschlagen, beispielsweise in Safari und Firefox. Entferne in diesem Fall die Schlüssel, die du nicht mehr verwendest."
+      ]
+    },
     "file size format": {
       "byte": [
         "Byte",
@@ -10024,6 +10086,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10704,6 +10769,10 @@
         "${ remainingAddresses.length } weitere Adresse",
         "${ remainingAddresses.length } weitere Adressen"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
       "${ resultsCount } result found": [
         "${ resultsCount } Ergebnis gefunden",
         "${ resultsCount } Ergebnisse gefunden"
@@ -10868,8 +10937,14 @@
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "Ein Name, mit dem du erkennen kannst, wo es im Einsatz ist, damit du es später leicht widerrufen oder verlängern kannst."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Eine Telefonnummer kann nur zum Verifizieren eines ${ BRAND_NAME }-Kontos verwendet werden."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Ein Benutzer ist ein Konto, das mit einem einzigen Benutzernamen, einem Postfach und einer Person verbunden ist."
@@ -11082,6 +11157,9 @@
       "Amount below minimum (${ amount }).": [
         "Mindestbetrag unterschritten (${ amount })."
       ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Ein Administrator hat die Anfrage zum Zurücksetzen deines Passworts abgelehnt. Wende dich an deinen Administrator, falls das Problem weiterhin besteht."
+      ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Ein E-Mail-Alias funktioniert wie eine E-Mail-Adresse, verhindert aber Spam und hält deine tatsächliche E-Mail-Adresse und Identität verborgen."
       ],
@@ -11259,6 +11337,9 @@
       ],
       "Balance from your previous subscription": [
         "Guthaben von deinem vorherigen Abonnement"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Basierend auf deiner Zeitzone"
@@ -12121,6 +12202,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Gieb deinen öffentlichen Schlüssel deinen Freunden oder veröffentlich ihn online, damit dir jeder eine durchgehend verschlüsselte E-Mail senden kann!"
       ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Zurück zu **${ applicationName }** und erneut anmelden."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Gehe zu deinem Identitätsanbieter, besorge die SAML-Metadaten für ${ appName } und importiere sie hier."
       ],
@@ -12303,9 +12387,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Mit der Importfunktion können E-Mails, Kalender, Kontakte oder Dateien einmalig in dein ${ BRAND_NAME }-Konto übertragen werden."
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Importiere E-Mails, Kalender oder Kontakte einmalig in dein ${ BRAND_NAME }-Konto und zeige sie an."
-      ],
       "Import your files and folders": [
         "Importiere deine Dateien und Ordner"
       ],
@@ -12426,6 +12507,9 @@
       ],
       "Just confirm your selection and we'll do the rest.": [
         "Bestätige einfach deine Auswahl und wir übernehmen den Rest."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Lass diese Seite geöffnet. Sobald dein Administrator die Freigabe erteilt hat, kannst du dein neues Passwort festlegen."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Mit diesen Anleitungen und Tipps kannst du deine Daten schützen."
@@ -12687,6 +12771,9 @@
       ],
       "No countries enabled": [
         "Keine Länder aktiviert"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
       ],
       "No folder selected": [
         "Kein Ordner ausgewählt"
@@ -13284,6 +13371,9 @@
       "Signup link no longer valid": [
         "Der Link zum Anmelden ist nicht mehr gültig"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
       "Smart Routed through a different country.": [
         "Verbindung über Smart Routing durch ein anderes Land umgeleitet."
       ],
@@ -13614,6 +13704,9 @@
       "This service is not available to users signing in with single sign-on.": [
         "Dieser Dienst steht Benutzern, die sich mit Single Sign-On anmelden, nicht zur Verfügung."
       ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "Dieser Anmeldelink ist abgelaufen, wurde widerrufen oder bereits verwendet. Bitte wende dich an deinen Ansprechpartner bei ${ BRAND_NAME }, um einen neuen Link zu erhalten."
       ],
@@ -13883,6 +13976,9 @@
       ],
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Eindeutige ID, generiert von deinem Identitätsanbieter, normalerweise in Form einer URL, die den Namen des Identitätsanbieters enthält (z.B. https://idp.beispiel.com/XXXXX)."
+      ],
+      "Unknown app": [
+        "Unbekannte App"
       ],
       "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
         "Solange du dich nicht von deinem Konto abmeldest oder dein Passwort änderst, bleibt deine Sitzung aktiv. Sitzungen laufen nach 60 Tagen Inaktivität aus."
@@ -14719,6 +14815,9 @@
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "Dein nächster Abrechnungstermin ist der ${ renewalTime }. Eine Kündigung ist jederzeit möglich. Bitte wende dich an den Support, wenn du eine sofortige Änderung deines Abonnements wünschst."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Dein Konto wird von deiner Organisation verwaltet. Teile diesen Bestätigungscode einem Administrator deiner Organisation mit, damit dieser das Zurücksetzen deines Passworts genehmigen kann."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Deine Organisation verwendet Single Sign-on (SSO). Klicke auf \"Anmelden\", um mit deinem SSO-Anbieter fortzufahren."
@@ -17293,9 +17392,6 @@
       ],
       "Type": [
         "Typ"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Standardwert verwenden (z. B. “@”)"
       ],
       "Valid ${ group.name } record found": [
         "Gültiger ${ group.name }-Eintrag gefunden"
@@ -21589,6 +21685,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ein Fehler ist aufgetreten. Die Überprüfung von ${ IDEAL_WERO_BRAND_NAME } ist fehlgeschlagen."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Etwas ist schiefgelaufen. Die Google Pay-Verifizierung ist fehlgeschlagen."
       ]
@@ -22290,11 +22389,17 @@
       "Check your access to your recovery options": [
         "Überprüfe, ob du Zugriff auf deine Wiederherstellungsoptionen hast"
       ],
+      "Complete recovery setup": [
+        "Vollständig eingerichtete Kontowiederherstellung"
+      ],
       "Critical": [
         "Kritisch"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "Verliere den Zugriff auf dein ${ BRAND_NAME }-Konto nicht."
+      ],
+      "Excellent recovery setup": [
+        "Hervorragend eingerichtete Kontowiederherstellung"
       ],
       "How you increased your account protection": [
         "So hast du den Schutz deines Kontos erhöht"
@@ -22302,8 +22407,14 @@
       "Inactive recovery options": [
         "Inaktive Wiederherstellungsoption"
       ],
+      "Incomplete recovery setup": [
+        "Unvollständig eingerichtete Kontowiederherstellung"
+      ],
       "Maximum": [
         "Maximum"
+      ],
+      "No recovery options": [
+        "Keine Wiederherstellungsoptionen"
       ],
       "Partial": [
         "Teilweise"
@@ -22325,6 +22436,9 @@
       ],
       "Take precautions to avoid losing access": [
         "Vorkehrungen treffen, um einen Zugriffsverlust zu vermeiden"
+      ],
+      "Unsafe recovery setup": [
+        "Unsicher eingerichtete Kontowiederherstellung"
       ],
       "Weak": [
         "Schwach"
@@ -26203,6 +26317,9 @@
       "Domain deleted": [
         "Domain gelöscht"
       ],
+      "Domain is now used for SSO only": [
+        "Domain wird nun ausschließlich für SSO verwendet"
+      ],
       "Invitation resent": [
         "Einladung erneut gesendet"
       ],
@@ -26830,6 +26947,9 @@
       "Are you trying to sign in?": [
         "Versuchen Sie, sich anzumelden?"
       ],
+      "Ask your administrator to approve": [
+        "Bitte deinen Administrator, die Anfrage zu genehmigen"
+      ],
       "Ask your emergency contacts for help": [
         "Bitte deine Notfallkontakte um Hilfe"
       ],
@@ -26862,9 +26982,6 @@
       ],
       "Bridge for ${ platform }": [
         "Bridge für ${ platform }"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Nimm ${ BRAND_NAME } mit zur Arbeit. Verdiene dir Guthaben."
       ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Bringe dein Gmail nach ${ MAIL_APP_NAME }"
@@ -27742,6 +27859,9 @@
       "Keyboard shortcuts": [
         "Tastaturkürzel"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Kennst du ein Unternehmen, das von ${ BRAND_NAME } profitieren könnte? Verdiene Guthaben."
+      ],
       "Labels": [
         "Kategorien"
       ],
@@ -28120,6 +28240,9 @@
       "Reports": [
         "Berichte"
       ],
+      "Request denied": [
+        "Anfrage abgelehnt"
+      ],
       "Request new code": [
         "Neuen Code anfordern"
       ],
@@ -28471,6 +28594,9 @@
       ],
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "Dieses Gmail-Konto ist bereits mit einem anderen ${ BRAND_NAME }-Konto verknüpft."
+      ],
+      "This sign-in request is no longer valid": [
+        "Diese Anmeldeanfrage ist nicht mehr gültig"
       ],
       "Time zone": [
         "Zeitzone"

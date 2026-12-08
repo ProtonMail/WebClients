@@ -2538,7 +2538,7 @@
         "Felaktigt andra lösenord. Försök igen."
       ],
       "Invalid coupon": [
-        "Ogiltig rabattkod"
+        "Ogiltig kupong"
       ],
       "Invalid URL": [
         "Ogiltig URL"
@@ -2751,6 +2751,9 @@
       ],
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Det här dokumentet är för stort för att koiera. Ladda ned det för att behåla en kopia av ditt arbete."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Ett problem uppstod med det här dokumentet, och dina senaste ändringar kanske inte har sparats. Uppdatera sidan för att fortsätta redigera."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Detta fält överskrider det maximala antalet ${ maximumLength } tecken."
@@ -3243,6 +3246,9 @@
       "Author is not provided on public link": [
         "Författare är inte angiven på offentlig länk"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Innan du begär en ny verifieringskod, kontrollera din skräppostmapp och kontrollera att ${ strong } är rätt adress."
       ],
@@ -3423,6 +3429,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Alla dina ändringar autosparas säkert till Drive."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Alla tidigare versioner av det här dokumentet kommer att tas bort och kan inte återställas."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Allas tidigare redigeringar kommer att sparas som dina."
       ],
       "Everything in ${ planOrAppName }": [
         "Allt i ${ planOrAppName }"
@@ -3692,6 +3704,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Uppdatera sidan eller ${ link } kommer automatiskt att lösa de flesta problemen."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Att ta bort äldre versioner skulle inte göra det här dokumentet tillräckligt litet för att redigera. Kopiera allt arbete du behöver för att behålla det."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Att ta bort äldre versioner skulle inte göra det här dokumentet tillräckligt litet för att redigera. Ladda ned en kopia för att behålla ditt arbete."
+      ],
       "Restored version to": [
         "Återställ version till"
       ],
@@ -3845,6 +3863,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Det här dokumentet har många aktiva medarbetare. Realtidsredigering är tillfälligt otillgänglig. Uppdatera för att visa de senaste uppdateringarna."
+      ],
+      "This document has no older revisions to remove.": [
+        "Det finns inga äldre versioner att ta bort från det här dokumentet."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Det här dokumentet har nått sin maxstorlek, så det kan inte redigeras."
@@ -4065,9 +4086,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Dina ändringar misslyckades att synkroniseras. Drive kommer försöka spara ändringarna automatiskt. Stäng inte webbsidan."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Ditt nuvarande dokument kommer att ersättas med den här versionen."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Ditt nuvarande dokument kommer att ersättas med denna version. Kommentarer och förslag kommer att tas bort från dokumentet men förblir åtkomliga i kommentarshistoriken."
@@ -5354,7 +5372,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -5363,7 +5381,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -7104,6 +7122,20 @@
         "Säkra dina filer med krypterad molnlagring. Inkluderar versionshistorik, krypterad fildelning och mer."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Mörkt"
+      ],
+      "Light": [
+        "Ljus"
+      ],
+      "Sync with system": [
+        "Synkronisera med system"
+      ],
+      "System": [
+        "System"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } dag",
@@ -7200,6 +7232,9 @@
       ],
       "Decline invitation?": [
         "Avböj inbjudan?"
+      ],
+      "Delete older revisions?": [
+        "Ta bort äldre versioner?"
       ],
       "Delete permanently": [
         "Ta bort permanent"

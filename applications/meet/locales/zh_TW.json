@@ -180,6 +180,9 @@
       "Chat with us": [
         "與我們往來對話"
       ],
+      "Clear whiteboard": [
+        "清空白板"
+      ],
       "Close": [
         "關閉"
       ],
@@ -233,6 +236,9 @@
       ],
       "Deny ${ participantName }": [
         "拒絕 ${ participantName }"
+      ],
+      "Details": [
+        "詳細資訊"
       ],
       "Disable ${ participantName }'s video": [
         "停用 ${ participantName } 的視訊"
@@ -303,6 +309,9 @@
       "End meeting for all": [
         "為所有人結束會議"
       ],
+      "Fit to window": [
+        "貼齊視窗邊沿"
+      ],
       "Forgot password?": [
         "忘記密碼?"
       ],
@@ -366,6 +375,9 @@
       "Lower hand": [
         "取消舉手"
       ],
+      "Mark as favorite": [
+        "標記為最愛"
+      ],
       "Minimize preview": [
         "最小化預覽"
       ],
@@ -395,6 +407,9 @@
       ],
       "Not now": [
         "現在不要"
+      ],
+      "Open": [
+        "開啟"
       ],
       "Open link": [
         "開啟檢視"
@@ -450,6 +465,9 @@
       "Reload": [
         "重新載入"
       ],
+      "Remove from favorites": [
+        "從我的最愛移除"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "移除反應 ${ emoji }，共有 ${ identities.length } 個反應"
       ],
@@ -474,8 +492,14 @@
       "Reset to defaults": [
         "重設為預設值"
       ],
+      "Restore": [
+        "還原"
+      ],
       "Resume": [
         "繼續"
+      ],
+      "Retry": [
+        "重試"
       ],
       "Return to dashboard": [
         "返回儀表板"
@@ -507,14 +531,29 @@
       "Send reply": [
         "傳送回覆"
       ],
+      "Set as album cover": [
+        "設定相簿封面"
+      ],
       "Settings": [
         "各項設定"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "透過連結分享"
+      ],
+      "Sharing options": [
+        "分享可用選項"
       ],
       "Show options": [
         "顯示選項"
       ],
       "Show participants": [
         "顯示參與者"
+      ],
+      "Show preview": [
+        "顯示預覽"
       ],
       "Show timezones": [
         "顯示時區"
@@ -591,11 +630,17 @@
       "The current link will stop working.": [
         "目前的連結將停止運作。"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Try again": [
         "再試一次"
       ],
       "Try another method": [
         "嘗試其它驗證方式"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "嘗試再次儲存。儲存失敗原因：${ saveError }"
       ],
       "Upgrade": [
         "升級"
@@ -636,6 +681,9 @@
       "View invoice": [
         "查看帳單"
       ],
+      "View whiteboard": [
+        "顯示白板"
+      ],
       "Waiting room": [
         "等候室"
       ],
@@ -644,6 +692,17 @@
       ],
       "Waiting room enabled": [
         "等候室已啟用"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "縮小"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "於 ${ SHEETS_APP_NAME } 開啟"
       ]
     },
     "Alt": {
@@ -1784,11 +1843,11 @@
       "Failed to decrypt session key": [
         "解密工作階段金鑰失敗"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "加入會議失敗。請稍後再試。"
-      ],
       "Failed to join meeting. Please try again.": [
         "無法加入會議。請再試一次。"
+      ],
+      "Failed to load the STL preview": [
+        "無法載入 STL 預覽"
       ],
       "Failed to rotate personal meeting link": [
         "無法輪換個人會議連結"
@@ -1921,9 +1980,6 @@
       ],
       "This item is not shared": [
         "此項目未被共享"
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "此會議使用較舊版本，主持人必須結束此會議並重新整理 Meet，以使用最新版本重新開始。"
       ],
       "Too many server errors, please try again later": [
         "太多伺服器錯誤，請稍後再試"
@@ -2135,6 +2191,12 @@
       " and ": [
         " 及 "
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整大小圖片"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：低解析度預覽"
+      ],
       "${ maxParticipants } participant limit reached": [
         "已達 ${ maxParticipants } 位參與者限制"
       ],
@@ -2183,8 +2245,14 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "電話號碼僅能用於驗證一組 ${ BRAND_NAME } 帳號"
       ],
+      "All your changes will be lost.": [
+        "一切您所作的變更將會消失。"
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "匿名 ${ particle } ${ participantNumber }"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "您確定要捨棄所作的變更嗎？"
       ],
       "Are you sure you want to leave?": [
         "您確定要離開嗎？"
@@ -2372,6 +2440,9 @@
       "Loading meetings...": [
         "正在載入會議……"
       ],
+      "Loading preview": [
+        "正在載入預覽"
+      ],
       "Loading recordings…": [
         "正在載入錄影…"
       ],
@@ -2495,8 +2566,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "貼上您的 ${ MEET_APP_NAME } 連結以加入安全會議"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "請詢問擁有者直接邀請至文件。"
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "請啟用您 ${ microphoneLinkButton }${ andString }${ cameraLinkButton } 的存取權以獲得最佳體驗。"
+      ],
+      "Please open the document to view it.": [
+        "請開啟文件以瀏覽。"
+      ],
+      "Please use another browser or download the file.": [
+        "請使用其他瀏覽器或下載檔案。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "請等待您的變更與伺服器同步。"
       ],
       "Poor connection": [
         "連線品質不佳"
@@ -2507,8 +2590,23 @@
       "Presenting": [
         "正在簡報"
       ],
+      "Preview failed to be loaded": [
+        "連結載入失敗"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "目前不支援在這個瀏覽器中預覽這個類型的檔案。"
+      ],
+      "Preview for this file type is not supported": [
+        "不支援預覽此檔案類型"
+      ],
+      "Preview of documents is not yet supported.": [
+        "預覽分享尚未支援。"
+      ],
       "privacy": [
         "隱私"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "公開分享尚未支援。"
       ],
       "Quick reactions": [
         "快速反應"
@@ -2548,6 +2646,9 @@
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "重新整理此頁面或${ link }將自動解決大部分問題。"
+      ],
+      "Restore": [
+        "還原"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "安排您的下次會議。建立一個帳號，以便使用您的行事曆安排會議。"
@@ -2603,11 +2704,23 @@
       "Thank you for joining.": [
         "感謝您的加入。"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下載數量包含實際下載與預覽檔案時的實體。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "因為加密與簽章的開銷，加密後的資料會較大，保證了您資料的安全。"
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "主持人已將您從此會議中移除。如果這是個錯誤，請要求主持人再次邀請您。"
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "此瀏覽器不支援預覽 PDF 文件。請下載該檔案。"
+      ],
       "This conversation started before you joined.": [
         "此對話在您加入前便已開始。"
+      ],
+      "This file is too large to preview": [
+        "此檔案太大無法預覽"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "這是一個端對端加密的聊天，並含有在通話結束時便會消失的臨時訊息。"
@@ -2662,6 +2775,12 @@
       ],
       "Unmute microphone": [
         "取消靜音麥克風"
+      ],
+      "Unsaved changes": [
+        "未儲存的變更"
+      ],
+      "Unsupported file": [
+        "不支援的檔案"
       ],
       "Upgrade to record your meetings locally.": [
         "升級以在本機錄製您的會議。"
@@ -2731,6 +2850,52 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "您的手機號碼只會用於此一次性驗證。"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "ctrl"
+      ],
+      "Delete": [
+        "刪除"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "箭頭"
+      ],
+      "Delete": [
+        "刪除"
+      ],
+      "Line": [
+        "線"
+      ],
+      "Rectangle": [
+        "長方形"
+      ],
+      "Redo": [
+        "重做"
+      ],
+      "Select all": [
+        "選取全部"
+      ],
+      "Selection": [
+        "選擇"
+      ],
+      "Undo": [
+        "復原"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "縮小"
       ]
     },
     "Label": {
@@ -2844,6 +3009,9 @@
       ],
       "Every year": [
         "每年"
+      ],
+      "Fill": [
+        "填入"
       ],
       "Google Calendar": [
         "Google 行事曆"
@@ -3236,6 +3404,14 @@
         "登出而不重設密碼？"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "於 ${ appName } 開啟"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "於 ${ appName } (測驗)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "字母順序 (A-Z)"
@@ -3330,6 +3506,9 @@
       "Allow microphone": [
         "允許使用麥克風"
       ],
+      "Are you sure you want to close the preview?": [
+        "您確定要關閉預覽嗎？"
+      ],
       "Are you sure?": [
         "您確定嗎？"
       ],
@@ -3408,6 +3587,9 @@
       "Joining meeting with ${ participantCount } other participant…": [
         "正在與其他 ${ participantCount } 位參與者一起加入會議…"
       ],
+      "Keyboard shortcuts": [
+        "鍵盤快速鍵"
+      ],
       "Launching Meeting...": [
         "正在啟動會議……"
       ],
@@ -3452,6 +3634,9 @@
       ],
       "Preparing your recording…": [
         "正在準備您的錄影…"
+      ],
+      "Preview": [
+        "預覽"
       ],
       "Publications": [
         "論文發表"
@@ -3513,6 +3698,12 @@
       "Title": [
         "標題"
       ],
+      "To preview this spreadsheet, download it.": [
+        "若要預覽此試算表，請下載它。"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "若要預覽此試算表， 於 ${ SHEETS_APP_NAME } 開啟並下載它。"
+      ],
       "Two-factor authentication": [
         "兩步驟驗證"
       ],
@@ -3524,6 +3715,9 @@
       ],
       "What went wrong?": [
         "發生了什麼問題？"
+      ],
+      "Your changes are not synced yet": [
+        "您的變更尚未同步"
       ],
       "Your recording is ready": [
         "您的錄影已就緒"

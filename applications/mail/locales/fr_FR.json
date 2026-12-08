@@ -480,6 +480,9 @@
       "Dismiss": [
         "Annuler"
       ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
       "Display navigation bar": [
         "Afficher la barre de navigation"
       ],
@@ -684,6 +687,9 @@
       "Go to label": [
         "Afficher le label"
       ],
+      "Go to my mailing lists": [
+        "Accéder à mes listes de diffusion"
+      ],
       "Go to next page": [
         "Aller à la page suivante"
       ],
@@ -852,6 +858,9 @@
       ],
       "Least read": [
         "Les moins lus"
+      ],
+      "Let's go": [
+        "C'est parti"
       ],
       "Load": [
         "Charger"
@@ -5116,11 +5125,20 @@
       "Failed to encrypt attachment. Please try again.": [
         "La pièce jointe n'a pas pu être chiffrée. Nous vous invitons à réessayer."
       ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
       "Failed to load subscription data. Please try again later.": [
         "Les données d'abonnement n'ont pas pu être chargées. Veuillez réessayer plus tard."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
       ],
       "Failed to load the STL preview": [
         "Le chargement de l’aperçu STL n'a pas abouti."
@@ -5130,6 +5148,9 @@
       ],
       "Failed to verify invitation": [
         "L'invitation n'a pas pu être vérifiée."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
       ],
       "File download failed due to empty response": [
         "Impossible de télécharger le fichier : la réponse est vide"
@@ -5494,6 +5515,9 @@
       "Some groups could not be deleted": [
         "Certains groupes n'ont pas pu être supprimés."
       ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
       "Some items could not be loaded": [
         "Certains éléments n'ont pas pu être chargés"
       ],
@@ -5745,6 +5769,9 @@
       ],
       "You must set a name": [
         "Vous devez définir un nom."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
       ],
       "You reached the maximum number of connected addresses": [
         "Vous avez atteint le nombre maximal d'adresses connectées"
@@ -6180,6 +6207,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -6571,9 +6601,6 @@
       "App": [
         "Application"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Avant ${ MAIL_APP_NAME }, quel e-mail utilisiez-vous le plus ?"
-      ],
       "Contacts": [
         "Contacts"
       ],
@@ -6588,6 +6615,9 @@
       ],
       "Hardware not compatible": [
         "Le matériel n'est pas compatible."
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Aidez à façonner ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Le mot de passe se termine par"
@@ -6618,9 +6648,6 @@
       ],
       "Username": [
         "Nom d'utilisateur"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Quelle est la raison principale pour avoir rejoint ${ MAIL_APP_NAME } ?"
       ]
     },
     "Hint": {
@@ -7067,9 +7094,6 @@
         "${ currentProgress } sur ${ totalProgress }",
         "${ currentProgress } sur ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } sur ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } à ${ formattedTime }"
       ],
@@ -7224,6 +7248,9 @@
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } fichier joint",
         "${ pureAttachmentsCount } fichiers joints"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } questions rapides sur ce qui vous amène. Vos réponses guident ce que nous développerons ensuite."
       ],
       "${ receivedMessagesCount } email last month": [
         "${ receivedMessagesCount } message le mois dernier",
@@ -7470,9 +7497,6 @@
         "Tous vos contacts seront importés, dans la limite de ${ maxContact }",
         "Tous vos contacts seront importés, dans la limite de ${ maxContact }"
       ],
-      "Almost done": [
-        "Presque terminé"
-      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7590,9 +7614,6 @@
       "Awaiting transaction": [
         "Transaction en attente"
       ],
-      "Back": [
-        "Précédent"
-      ],
       "Background color": [
         "Couleur d'arrière-plan"
       ],
@@ -7671,20 +7692,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Discutez avec ${ LUMO_SHORT_APP_NAME } pour rechercher, lire, organiser et rédiger vos messages."
       ],
-      "Checked Proton support": [
-        "J'ai consulté le support de Proton"
+      "Checked ${ BRAND_NAME } support": [
+        "Le support de ${ BRAND_NAME } a été vérifié."
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Vérification des contacts en cours : ${ progress } de ${ max }"
       ],
       "Choose a plan that works best for you.": [
         "Choisissez l'abonnement qui vous convient le mieux."
-      ],
-      "Choose all that apply.": [
-        "Choisissez tout ce qui s'applique."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "En choisir un(e). Cela nous aide à améliorer ${ MAIL_APP_NAME }"
       ],
       "Choose your service to connect with": [
         "Choisissez votre service pour vous connecter"
@@ -7858,9 +7873,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Logo Discover ProtectBuy"
-      ],
-      "Dismiss": [
-        "Fermer"
       ],
       "Do you remember your password?": [
         "Vous souvenez-vous de votre mot de passe ?"
@@ -8184,17 +8196,17 @@
       "Here's what happens when you continue:": [
         "Voici ce qui se passe lorsque vous continuez :"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Salut Lumo, regardes ce que je reçois le plus dans la messagerie, ainsi que dans les dossiers et les filtres. Puis suggère-moi comment la garder organisée : lesquels changer et quoi de nouveau à ajouter. Expliques moi l'idée avant, et ne changes rien avant mon accord."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, regarde ce que je reçois le plus dans ma boite de réception, ainsi que les dossiers et les filtres que j'ai déjà, puis propose-moi comment la garder organisée : ce qu'il faudrait modifier dans l'existant et ce qu'il serait utile d'ajouter. Présente-moi d'abord le plan, et ne déplace rien tant que je n'ai pas dit oui."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Salut Lumo, je vais être indisponible et je veux configurer une réponse automatique d'absence. Demande-moi les dates et le contenu, puis montre-moi le message avant de l'activer."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Salut ${ LUMO_SHORT_APP_NAME }, je vais m'absenter et je veux configurer une réponse automatique d'absence. Demande-moi les dates et le contenu, puis montre-moi le message avant de l'activer."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Salut Lumo, recherche mes messages des 7 derniers jours et dis-moi lesquels ont vraiment besoin d'une réponse de ma part. Résume-les en une ligne chacun, et exclus ce qui n'est pas essentiel."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, fouille mes messages des 7 derniers jours et indique-moi lesquels nécessitent vraiment une réponse de ma part. Résume en une ligne ce que chacun demande, sans mentionner ceux que je peux ignorer."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Salut Lumo, explique-moi comment tu peux m'aider avec ma messagerie. Quels types de tâches puis-je te demander, et quelles sont les limites de ton aide ?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, explique-moi comment tu peux m'aider avec ma messagerie. Quels types de tâches puis-je te demander, et quelles sont les limites de ton aide ?"
       ],
       "Hide original message": [
         "Masquer le message d'origine"
@@ -8530,9 +8542,6 @@
       "newsletter": [
         "newsletter"
       ],
-      "Next": [
-        "Suivant"
-      ],
       "Next time you sign in to your other account": [
         "La prochaine fois que vous vous connectez à votre autre compte"
       ],
@@ -8646,9 +8655,6 @@
       ],
       "On public WiFi networks": [
         "Sur les réseaux wifi publics"
-      ],
-      "One last step": [
-        "Une dernière étape"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Une ou plusieurs de vos clés de confiance ont été marquées comme « compromises » par leur propriétaire. Nous vous recommandons de ne plus faire confiance à ces clés."
@@ -8836,6 +8842,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "Le partage public de documents n'est pas encore pris en charge."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Question ${ questionNumber } sur ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Enquête rapide"
       ],
       "Quickly spot": [
         "Repérez rapidement"
@@ -9159,9 +9171,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Commencez à la partager avec vos contacts et utilisez-la pour les services en ligne."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Commencer à utiliser ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Utilisez une version courte et percutante de votre adresse e-mail."
@@ -9555,6 +9564,9 @@
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "L'accès aux capacités de stockage dans ce navigateur n'est pas possible. Nous avons besoin de cet accès pour activer la recherche de contenu dans les messages."
       ],
+      "UnionPay logo": [
+        "Logo UnionPay"
+      ],
       "Unknown app": [
         "Application inconnue"
       ],
@@ -9807,6 +9819,9 @@
       ],
       "writing assistant iframe": [
         "cadre intégré pour assistant d'écriture"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
       ],
       "Yearly": [
         "Chaque année"
@@ -11981,14 +11996,72 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "2x Basic usage": [
         "2x Utilisation basique"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
       ],
       "Includes:": [
         "Inclut :"
       ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
+      ],
       "More usage": [
         "Davantage d'utilisation"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     },
     "Mail import summary": {
@@ -13518,6 +13591,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } : vous ne serez plus suivi sur internet."
       ],
+      "A friend, family member or colleague": [
+        "Une connaissance, un proche ou un collègue"
+      ],
+      "A review or article": [
+        "Une revue ou article"
+      ],
+      "A search engine or app store": [
+        "Un moteur de recherche un magasin d'applications"
+      ],
       "Activate premium features": [
         "Fonctionnalités premium"
       ],
@@ -13529,6 +13611,12 @@
       ],
       "Advanced encryption": [
         "Chiffrement avancé"
+      ],
+      "AI tools": [
+        "Outils IA"
+      ],
+      "An online ad": [
+        "Une publicité en ligne"
       ],
       "Android": [
         "Android"
@@ -13544,6 +13632,15 @@
       ],
       "browser": [
         "navigateur"
+      ],
+      "Choose all that apply": [
+        "Sélectionnez toutes celles qui s'appliquent"
+      ],
+      "Choose one": [
+        "Choisissez-en une"
+      ],
+      "Choose up to three": [
+        "Choisissez-en jusqu'à trois"
       ],
       "Choose your inbox layout": [
         "Choisissez la disposition de votre boite de réception"
@@ -13572,8 +13669,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Pour un accès à vos e-mails à tout moment et une expérience mobile optimisée, téléchargez notre application sur l'${ mobileAppAppStoreLink } ou sur le ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Pour mon travail ou mon entreprise"
+      ],
       "Get notified if your password is compromised.": [
         "Recevez une notification si votre mot de passe est compromis."
+      ],
+      "Haven't decided yet": [
+        "Je n'ai pas encore décidé"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Comment avez-vous connu ${ BRAND_NAME } ?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Comment comptez-vous utiliser ${ MAIL_APP_NAME } ?"
       ],
       "I don't want to use Big Tech anymore": [
         "Je ne souhaite plus utiliser les géants de la tech."
@@ -13581,8 +13690,8 @@
       "I need a new email address": [
         "J'ai besoin d'une nouvelle adresse e-mail."
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "J'utilise d'autres applications Proton ou souhaite les regrouper toutes au même endroit."
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "J'utilise d'autres applications ${ BRAND_NAME } ou je souhaite toutes les retrouver au même endroit"
       ],
       "I want an inbox without ads or spam": [
         "Je souhaite une boîte de réception sans publicités ni indésirables/spams."
@@ -13596,8 +13705,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "J'explore pour l'instant"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Garder mon e-mail actuel, utiliser ${ BRAND_NAME } pour les e-mails nécessitant plus de confidentialité"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Garder mon adresse e-mail actuelle et utiliser ${ BRAND_NAME } pour mes comptes en ligne et mes newsletters"
+      ],
       "Let's get started": [
         "Allons-y !"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Faire de ${ BRAND_NAME } ma messagerie principale"
       ],
       "Make the most of your paid plan.": [
         "Profitez pleinement de votre abonnement payant."
@@ -13626,23 +13747,44 @@
       "Set a display name": [
         "Définir un nom d'affichage"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Réseau social ou forum, par exemple Instagram ou Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Commencez à utiliser ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Utilisez une version courte et percutante de votre adresse e-mail."
       ],
+      "Switch from my current email to here over time": [
+        "Passer progressivement de ma messagerie actuelle à celle-ci"
+      ],
       "Tell us in a few words": [
         "Expliquez-nous en quelques mots."
       ],
+      "This is my first email": [
+        "Il s'agit de ma première adresse e-mail."
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Pour commencer, choisissez un nom d'affichage. C'est le nom que les gens verront quand vous leur enverrez un message, quand vous les inviterez à un événement ou quand vous partagerez un fichier avec eux."
+      ],
+      "Use it for private or sensitive mail": [
+        "Pour vos e-mails privés ou sensibles"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Principalement pour les inscriptions et les comptes"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Bienvenue dans ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "La confidentialité par défaut"
+      ],
+      "Which email did you use before?": [
+        "Quel e-mail avez-vous utilisé précédemment ?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Pourquoi avez-vous rejoint ${ MAIL_APP_NAME } ?"
       ],
       "You are all set!": [
         "Et voilà !"
@@ -13655,6 +13797,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Votre domaine et votre abonnement sont prêts à être utilisés."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast ou un créateur"
       ]
     },
     "Onboarding Proton": {
@@ -13922,6 +14067,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -13932,6 +14080,10 @@
       "${ PASS_BASIC_DEVICES } device per user": [
         "${ PASS_BASIC_DEVICES } appareil par utilisateur",
         "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
@@ -13951,6 +14103,12 @@
       ],
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ],
       "No reporting": [
         "Aucun rapport"
@@ -15519,6 +15677,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Découvrez ce qui est inclus dans votre abonnement et commencez à profiter des avantages."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Cliquez sur ${ driveLogo } pour enregistrer les pièces jointes dans ${ DRIVE_SHORT_APP_NAME }, chiffrées."
+      ],
       "Discover your subscription benefits": [
         "Découvrez les avantages de votre abonnement"
       ],
@@ -15527,6 +15688,9 @@
       ],
       "Keep your inbox this tidy": [
         "Gardez votre boîte de réception bien rangée"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nouveau : enregistrez les pièces jointes dans ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Programmer l'envoi"
@@ -18042,6 +18206,12 @@
       ]
     },
     "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } par utilisateur"
+      ],
+      "${ storage } shared": [
+        "${ storage } partagé"
+      ],
       "10 years": [
         "10 ans"
       ],
@@ -18063,6 +18233,9 @@
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
       ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
+      ],
       "Password vaults": [
         "Coffre-fort de mot de passe"
       ],
@@ -18078,6 +18251,12 @@
       "Subscribers only": [
         "Abonnés uniquement"
       ],
+      "Ultra servers": [
+        "Serveurs Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Serveurs Ultra, réservés pour vous"
+      ],
       "Unlimited": [
         "Unlimited"
       ],
@@ -18086,6 +18265,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "VPN devices at once": [
+        "appareils VPN en même temps"
       ]
     },
     "VPN B2B cancellation reason": {

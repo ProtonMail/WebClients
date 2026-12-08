@@ -638,6 +638,9 @@
       "No, I won't attend": [
         "참여하지 않음"
       ],
+      "No, it wasn't me": [
+        "아뇨, 제가 아니였어요."
+      ],
       "No, thanks": [
         "아니요, 괜찮아요"
       ],
@@ -1018,6 +1021,9 @@
       ],
       "Yes, I'll attend": [
         "참여함"
+      ],
+      "Yes, it was me": [
+        "네, 저였어요."
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "vCard 파일을 ${ maxAttachments }개 이상 연락처로 보낼 수 없습니다"
@@ -4586,6 +4592,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "앱"
+      ],
       "Contacts": [
         "연락처"
       ],
@@ -4609,6 +4618,9 @@
       ],
       "Security Center": [
         "보안 센터"
+      ],
+      "Time": [
+        "시간"
       ],
       "Username": [
         "사용자 이름"
@@ -5093,6 +5105,9 @@
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "재택 근무시에는 안전한 연결이 필수적입니다. VPN이 사이버 위협으로부터 기업의 데이터를 보호하고 작업을 비공개로 유지합니다."
       ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "회원님의 ${ BRAND_NAME } 계정 비밀번호를 사용하여 로그인이 시도되었습니다. 만약 본인이 맞는 경우 계속 진행하세요."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "사용자는 단일 사용자 이름, 사서함 및 사람과 연결된 계정입니다."
       ],
@@ -5200,6 +5215,9 @@
       ],
       "Balance from your previous subscription": [
         "이전 구독에서의 잔고"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "사용자의 시간대에 기반함"
@@ -5912,6 +5930,9 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "다른 사람들이 회원님의 캘린더에 시간을 예약할 수 있도록 이 페이지를 공유하세요. 예약 페이지 아래 사이드바에서 찾아서 편집할 수 있습니다."
       ],
+      "Sign-in approved": [
+        "로그인 승인됨"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "일부 정부는 특정 웹사이트에 대한 접근을 차단하거나 제한합니다. VPN이 사용자의 활동과 신원을 비공개로 유지하면서 검열을 우회하는 데 도움을 드립니다."
       ],
@@ -6038,6 +6059,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "즉 ISP와 방문한 웹사이트가 사용자의 개인 정보를 온라인 활동과 연관지을 수 없다는 것이죠."
       ],
+      "This sign-in request is no longer pending": [
+        "로그인 요청이 더 이상 대기 중이지 않습니다."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 위치와 검색 기록을 기기에 연결하는 데 사용할 수 있습니다."
       ],
@@ -6092,6 +6116,9 @@
       "Try new ${ BRAND_NAME } features, updates and products before they are released to the public. This will reload the application": [
         "출시되지 않은 새로운 ${ BRAND_NAME } 기능, 업데이트, 제품들을 사용해보세요. 설정시 애플리케이션이 새로고침됩니다"
       ],
+      "Unknown app": [
+        "알 수 없는 앱"
+      ],
       "Upgrade anytime to bring over the rest": [
         "언제든지 업그레이드하여 남은 메일을 모두 가져오세요"
       ],
@@ -6118,6 +6145,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "버전 넘버를 클립보드에 복사했습니다"
+      ],
+      "View request": [
+        "요청 보기"
       ],
       "Visa Secure logo": [
         "Visa Secure 로고"
@@ -6939,6 +6969,9 @@
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "일정 충돌이 있거나, 늦어지거나, 이벤트를 기다릴 수 없는 경우 다른 사람들에게 알려보세요."
+      ],
+      "Let our AI help with this request": [
+        "이 요청에 대해 Lumo AI에게 물어보세요"
       ],
       "Location": [
         "위치"
@@ -8199,6 +8232,9 @@
       "Unlimited folders, labels, and filters": [
         "무제한 폴더, 라벨, 그리고 필터"
       ],
+      "Unlimited items": [
+        "무제한 항목"
+      ],
       "Unlimited labels": [
         "무제한 라벨"
       ],
@@ -9408,6 +9444,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "문제가 발생했습니다. ${ IDEAL_WERO_BRAND_NAME } 확인에 실패했습니다."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "문제가 발생했습니다. Google Pay 인증에 실패했습니다."
       ]
@@ -11312,6 +11351,9 @@
       "Are you sure?": [
         "확실하신가요?"
       ],
+      "Are you trying to sign in?": [
+        "로그인을 시도하고 계신가요?"
+      ],
       "Auto-deletion is active": [
         "자동 삭제가 이제 활성 상태입니다."
       ],
@@ -11836,6 +11878,9 @@
       ],
       "Sign out": [
         "로그아웃"
+      ],
+      "Sign-in blocked": [
+        "로그인 차단됨"
       ],
       "Simplify email distribution": [
         "이메일 배포 간소화하기"

@@ -105,6 +105,9 @@
       "Cancel": [
         "Annuler"
       ],
+      "Clear application data": [
+        "Effacer les données de l'application"
+      ],
       "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
         "Cette action retire toutes les données associées à cette application. L'application va se fermer et vous devrez vous reconnecter pour l'utiliser."
       ]
@@ -165,8 +168,14 @@
       ]
     },
     "Screen share permission": {
+      "Allow screen recording": [
+        "Autoriser l'enregistrement de l'écran"
+      ],
       "Cancel": [
         "Annuler"
+      ],
+      "Open System Settings": [
+        "Ouvrir les paramètres système"
       ],
       "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
         "Pour partager votre écran, autorisez Proton Meet dans Réglages Système > Confidentialité et sécurité > Enregistrement de l'écran et audio du système."
@@ -182,6 +191,9 @@
       "Close": [
         "Fermer"
       ],
+      "Display ${ screenNumber }": [
+        "Écran ${ screenNumber }"
+      ],
       "Entire screen": [
         "Écran entier"
       ],
@@ -194,14 +206,23 @@
       "Just one app": [
         "Une seule application"
       ],
+      "No windows available to share": [
+        "Aucune fenêtre n'est disponible pour le partage."
+      ],
       "Share": [
         "Partager"
+      ],
+      "Share system audio": [
+        "Partager l'audio système"
       ],
       "Share your screen": [
         "Partager votre écran"
       ],
       "Show advanced options": [
         "Afficher les options avancées"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "Les participants voient uniquement cette application, même si vous changez de fenêtre."
       ],
       "Viewers see your entire screen, including apps and notifications.": [
         "Les participants voient tout votre écran, y compris les applications et les notifications."

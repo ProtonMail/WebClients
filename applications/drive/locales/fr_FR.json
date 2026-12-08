@@ -383,6 +383,9 @@
       "Dismiss": [
         "Annuler"
       ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
       "Display navigation bar": [
         "Afficher la barre de navigation"
       ],
@@ -433,6 +436,9 @@
       ],
       "Drive Locked": [
         "Disque verrouillé"
+      ],
+      "Dropbox": [
+        "Dropbox"
       ],
       "Edit": [
         "Modifier"
@@ -778,6 +784,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Ouvrir"
@@ -3668,6 +3677,9 @@
       "Failed to get details, please try again later": [
         "Les informations n'ont pas pu être récupérées. Veuillez réessayer plus tard."
       ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
@@ -3676,6 +3688,12 @@
       ],
       "Failed to load subscription data. Please try again later.": [
         "Les données d'abonnement n'ont pas pu être chargées. Veuillez réessayer plus tard."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
       ],
       "Failed to load the STL preview": [
         "Le chargement de l’aperçu STL n'a pas abouti."
@@ -3697,6 +3715,9 @@
       ],
       "Failed to verify invitation": [
         "L'invitation n'a pas pu être vérifiée."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
       ],
       "File download failed due to empty response": [
         "Impossible de télécharger le fichier : la réponse est vide"
@@ -3980,6 +4001,9 @@
       "Some groups could not be deleted": [
         "Certains groupes n'ont pas pu être supprimés."
       ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
       "Some items could not be loaded": [
         "Certains éléments n'ont pas pu être chargés"
       ],
@@ -4190,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Nous n'avons pas pu charger le contenu du dossier."
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Nous sommes désolés, l'importation gratuite n'est pas disponible pour le moment."
-      ],
       "Wrong billing address": [
         "L'adresse de facturation n'est pas correct."
       ],
@@ -4229,6 +4250,9 @@
       ],
       "You must set a name": [
         "Vous devez définir un nom."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
       ],
       "You reached the maximum number of connected addresses": [
         "Vous avez atteint le nombre maximal d'adresses connectées"
@@ -4616,6 +4640,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -6857,6 +6884,9 @@
       "Unfortunately, it appears that the file or some of its data cannot be decrypted.": [
         "Il n'est malheureusement pas possible de déchiffrer le fichier ou certaines de ses données."
       ],
+      "UnionPay logo": [
+        "Logo UnionPay"
+      ],
       "Unknown app": [
         "Application inconnue"
       ],
@@ -7009,9 +7039,6 @@
       "Week": [
         "Semaine"
       ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Bienvenue dans ${ DRIVE_APP_NAME }. Pendant les 10 premières minutes, les fichiers que vous importez ne sont pas pris en compte dans votre quota de stockage."
-      ],
       "What do you want to do?": [
         "Que voulez-vous faire ?"
       ],
@@ -7054,6 +7081,9 @@
       ],
       "Writing assistant": [
         "Assistant d'écriture"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
       ],
       "Yes": [
         "Oui"
@@ -8400,14 +8430,72 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "2x Basic usage": [
         "2x Utilisation basique"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
       ],
       "Includes:": [
         "Inclut :"
       ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
+      ],
       "More usage": [
         "Davantage d'utilisation"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     },
     "Mail import summary": {
@@ -10139,26 +10227,11 @@
       "Skip": [
         "Ignorer"
       ],
-      "Skip for now": [
-        "Passer pour le moment"
-      ],
       "Try the app": [
         "Essayer l'application"
-      ],
-      "Upload file": [
-        "Téléverser un fichier"
-      ],
-      "Upload folder": [
-        "Importer un dossier"
-      ],
-      "Upload more files": [
-        "Importer d'autres fichiers"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minutes"
-      ],
       "Access your files on the go": [
         "Accédez à vos fichiers où que vous soyez"
       ],
@@ -10177,9 +10250,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Préférez-vous ${ DRIVE_APP_NAME } avec un thème clair ou sombre ? Choisissez la couleur qui vous inspire le plus."
       ],
-      "Drag and drop your files here": [
-        "Glissez-Déposez vos fichiers ici"
-      ],
       "Edit documents online": [
         "Éditer des documents en ligne"
       ],
@@ -10188,12 +10258,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Des importations plus rapides de vos fichiers, quelle que soit leur taille ou leur nombre."
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Les fichiers importés pendant cette période ne seront pas comptabilisés dans votre limite d'espace de stockage."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Les fichiers importés maintenant ne seront pas comptabilisés dans votre limite d\"espace de stockage."
       ],
       "Final approval in progress": [
         "L'approbation finale est en cours."
@@ -10228,23 +10292,14 @@
       "Invite team members": [
         "Inviter des membres de l'équipe"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Poursuivez sur votre lancée en important plus de fichiers grâce à l'espace de stockage inclus dans votre abonnement."
-      ],
       "Manage access": [
         "Gérer l'accès"
       ],
       "Organize files right from your desktop": [
         "Organisez vos fichiers directement depuis votre bureau"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Protégez vos documents financiers, cartes d'identité, fichiers de projet, photos et bien plus encore grâce à un chiffrement de bout en bout."
-      ],
       "Scan the QR code to install the mobile app": [
         "Scannez le QR code pour installer l'application mobile"
-      ],
-      "Secure your files": [
-        "Sécurisez vos fichiers"
       ],
       "Securely share files and folders": [
         "Partagez en toute sécurité vos fichiers et dossiers"
@@ -10258,17 +10313,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Le propriétaire doit confirmer l'accès au partage. Vous recevrez un e-mail une fois que ce sera fait."
       ],
-      "Upload your first file": [
-        "Importez votre premier fichier"
-      ],
       "Work faster, smarter": [
         "Travaillez plus rapidement et plus efficacement"
       ],
       "Work together": [
         "Travaillez ensemble"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Vous avez récupéré de données gratuites et sécurisé vos fichiers avec le chiffrement de bout en bout — en un temps record !"
       ]
     },
     "Onboarding Trial": {
@@ -10397,6 +10446,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -10407,6 +10459,10 @@
       "${ PASS_BASIC_DEVICES } device per user": [
         "${ PASS_BASIC_DEVICES } appareil par utilisateur",
         "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
@@ -10426,6 +10482,12 @@
       ],
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ],
       "No reporting": [
         "Aucun rapport"
@@ -12462,9 +12524,6 @@
       "${ feature } is now active": [
         "La fonction ${ feature } est maintenant active."
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } d'importations gratuites."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistant d'aide à la rédaction ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -12861,9 +12920,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Obtenez plus d'espace de stockage avec ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Bénéficiez de 10 minutes d'importations gratuites, offertes."
-      ],
       "Get the apps": [
         "Obtenir les applications"
       ],
@@ -13128,9 +13184,6 @@
       ],
       "Re-signing contacts": [
         "Nouvelle signature des contacts"
-      ],
-      "Ready, set, upload.": [
-        "À vos marques, prêts, importez."
       ],
       "Recommended": [
         "Recommandé"
@@ -13439,9 +13492,6 @@
       "We'd love to hear from you!": [
         "N'hésitez pas à nous donner votre avis !"
       ],
-      "Welcome offer": [
-        "Offre de bienvenue"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Bienvenue dans ${ BRAND_NAME } for Business"
       ],
@@ -13510,9 +13560,6 @@
       ],
       "Your welcome actions": [
         "Vos tâches de bienvenue"
-      ],
-      "You’re off to a great start!": [
-        "Vous avez pris un excellent départ !"
       ],
       "You’ve got 5 GB of storage": [
         "Vous avez 5 Go d'espace de stockage."
@@ -13780,6 +13827,12 @@
       ]
     },
     "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } par utilisateur"
+      ],
+      "${ storage } shared": [
+        "${ storage } partagé"
+      ],
       "10 years": [
         "10 ans"
       ],
@@ -13801,6 +13854,9 @@
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
       ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
+      ],
       "Password vaults": [
         "Coffre-fort de mot de passe"
       ],
@@ -13816,6 +13872,12 @@
       "Subscribers only": [
         "Abonnés uniquement"
       ],
+      "Ultra servers": [
+        "Serveurs Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Serveurs Ultra, réservés pour vous"
+      ],
       "Unlimited": [
         "Unlimited"
       ],
@@ -13824,6 +13886,9 @@
       ],
       "Users": [
         "Utilisateurs"
+      ],
+      "VPN devices at once": [
+        "appareils VPN en même temps"
       ]
     },
     "VPN B2B cancellation reason": {

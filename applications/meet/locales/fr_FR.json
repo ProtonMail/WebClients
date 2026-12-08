@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } joint"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } prêt pour l'envoi"
+      ],
       "${ name } joined the meeting": [
         "${ name } a rejoint la réunion"
       ],
@@ -54,6 +60,9 @@
       ],
       "${ name } lowered their hand": [
         "${ name } a baissé la main."
+      ],
+      "${ name } mentioned you: ${ message }": [
+        "${ name } a fait mention de vous : ${ message }"
       ],
       "${ name } raised their hand": [
         "${ name } a levé la main"
@@ -66,6 +75,10 @@
       ],
       "${ name }: ${ message }": [
         "${ name } : ${ message }"
+      ],
+      "${ suggestionCount } mention suggestion available": [
+        "${ suggestionCount } suggestion de mention disponible",
+        "${ suggestionCount } suggestions de mention disponibles"
       ],
       "A participant joined the meeting": [
         "Un participant a rejoint la réunion"
@@ -88,14 +101,44 @@
       "Background removed": [
         "Arrière-plan supprimé"
       ],
+      "Beach landscape background applied": [
+        "Arrière-plan de paysage balnéaire appliqué"
+      ],
       "Blurred background applied": [
         "Arrière-plan flou appliqué"
+      ],
+      "Blurred office background applied": [
+        "Arrière-plan de bureau flou appliqué"
       ],
       "Connection lost. Reconnecting…": [
         "La connexion a été perdue. Reconnexion en cours…"
       ],
+      "Dark ${ BRAND_NAME } background applied": [
+        "Arrière-plan sombre ${ BRAND_NAME } appliqué"
+      ],
       "Disconnected from the meeting": [
         "Déconnecté de la réunion"
+      ],
+      "Library background applied": [
+        "Arrière-plan bibliothèque appliqué"
+      ],
+      "Light ${ BRAND_NAME } background applied": [
+        "Arrière-plan clair ${ BRAND_NAME } appliqué"
+      ],
+      "Live captions allowed for this meeting": [
+        "Les sous-titres en direct sont autorisés pour cette réunion"
+      ],
+      "Live captions turned off": [
+        "Le sous-titrage en direct a été désactivé"
+      ],
+      "Live captions turned off for this meeting": [
+        "Les sous-titres en direct ont été désactivés pour cette réunion"
+      ],
+      "Live captions turned on": [
+        "Le sous-titrage en direct a été activé"
+      ],
+      "Mountain landscape background applied": [
+        "Arrière-plan de paysage montagneux appliqué"
       ],
       "New chat message: ${ message }": [
         "Nouveau message de chat : ${ message }"
@@ -157,13 +200,23 @@
       "You have been muted by the host": [
         "L'organisateur vous a rendu muet."
       ],
+      "You were mentioned: ${ message }": [
+        "Vous avez reçu une mention : ${ message }"
+      ],
       "Your camera has been turned off by the host": [
         "Votre caméra a été désactivée par l'hôte."
+      ],
+      "Your own background applied": [
+        "Arrière-plan personnel appliqué"
       ]
     },
     "Action": {
       "${ BRAND_NAME } shop": [
         "Boutique ${ BRAND_NAME }"
+      ],
+      "${ newMentionCount } new mention": [
+        "${ newMentionCount } nouvelle mention",
+        "${ newMentionCount } nouvelles mentions"
       ],
       "${ newMessageCount } new": [
         "${ newMessageCount } nouveau",
@@ -174,6 +227,9 @@
       ],
       "Add another account": [
         "Ajouter un autre compte"
+      ],
+      "Add your own background": [
+        "Ajoutez votre propre arrière-plan"
       ],
       "Admit ${ participantName }": [
         "Admettre ${ participantName }"
@@ -202,6 +258,9 @@
       "Assign new host": [
         "Désigner un nouvel hôte"
       ],
+      "Attach a file": [
+        "Joindre un fichier"
+      ],
       "Attach screenshot(s)": [
         "Joindre une ou plusieurs captures d’écran"
       ],
@@ -220,6 +279,9 @@
       "Cancel": [
         "Annuler"
       ],
+      "Cancel upload": [
+        "Annuler l'importation"
+      ],
       "Change password": [
         "Changer le mot de passe"
       ],
@@ -228,6 +290,9 @@
       ],
       "Chat with us": [
         "Discutez avec nous"
+      ],
+      "Clear whiteboard": [
+        "Effacer le tableau blanc"
       ],
       "Close": [
         "Fermer"
@@ -246,6 +311,12 @@
       ],
       "Continue": [
         "Continuer"
+      ],
+      "Continue without it": [
+        "Continuer sans"
+      ],
+      "Continue without them": [
+        "Continuer sans"
       ],
       "Copy address": [
         "Copier l'adresse"
@@ -289,6 +360,12 @@
       "Deny ${ participantName }": [
         "Refuser ${ participantName }"
       ],
+      "Desync audio output": [
+        "Désynchroniser la sortie audio"
+      ],
+      "Details": [
+        "Détails"
+      ],
       "Disable ${ participantName }'s video": [
         "Désactiver la vidéo de ${ participantName }"
       ],
@@ -304,8 +381,14 @@
       "Dismiss": [
         "Annuler"
       ],
+      "Dismiss new mentions": [
+        "Ignorer les nouvelles mentions"
+      ],
       "Dismiss new messages": [
         "Fermer les nouveaux messages"
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
       ],
       "Don't show this again": [
         "Ne plus afficher"
@@ -315,6 +398,9 @@
       ],
       "Download": [
         "Télécharger"
+      ],
+      "Download ${ attachment.name }": [
+        "Télécharger ${ attachment.name }"
       ],
       "Download app": [
         "Télécharger l'application"
@@ -360,6 +446,15 @@
       ],
       "End meeting for all": [
         "Mettre fin à la réunion"
+      ],
+      "Export image": [
+        "Exporter l'image"
+      ],
+      "Fail audio output pin": [
+        "Échouer la fixation de la sortie audio"
+      ],
+      "Fit to window": [
+        "Ajuster à la fenêtre"
       ],
       "Forgot password?": [
         "Mot de passe oublié ?"
@@ -448,8 +543,14 @@
       "Lock meeting": [
         "Verrouiller la réunion"
       ],
+      "Log audio output state": [
+        "Journaliser l'état de sortie audio"
+      ],
       "Lower hand": [
         "Baisser la main"
+      ],
+      "Mark as favorite": [
+        "Marquer comme favori"
       ],
       "Meeting debug": [
         "Débogage de la réunion"
@@ -499,11 +600,23 @@
       "Not now": [
         "Plus tard"
       ],
+      "Open": [
+        "Ouvrir"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Ouvrir ${ attachment.name } dans ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Ouvrir ${ name }"
+      ],
       "Open link": [
         "Ouvrir le lien"
       ],
       "Open mention from ${ senderName } in chat": [
         "Ouvrir la mention de ${ senderName } dans le chat"
+      ],
+      "Open whiteboard": [
+        "Ouvrir le tableau blanc"
       ],
       "Participants": [
         "Participants"
@@ -520,6 +633,12 @@
       "Picture-in-picture while sharing": [
         "Picture-in-picture pendant le partage"
       ],
+      "Play ${ name }": [
+        "Lire ${ name }"
+      ],
+      "Playing back...": [
+        "Restitution en cours"
+      ],
       "Playing sound...": [
         "Lecture du son en cours"
       ],
@@ -534,6 +653,9 @@
       ],
       "Raise hand": [
         "Lever la main"
+      ],
+      "Re-apply audio output": [
+        "Réappliquer la sortie audio"
       ],
       "React with ${ emoji }": [
         "Réagir avec ${ emoji }"
@@ -550,6 +672,9 @@
       ],
       "Recording": [
         "Enregistrement en cours"
+      ],
+      "Recording your microphone...": [
+        "Enregistrement de votre microphone en cours"
       ],
       "Refer a friend": [
         "Parrainer un ami"
@@ -578,6 +703,12 @@
       "Remove ${ name }": [
         "Retirer ${ name }"
       ],
+      "Remove attachment": [
+        "Retirer les pièces jointes"
+      ],
+      "Remove from favorites": [
+        "Retirer des favoris"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Retirer la réaction ${ emoji }, ${ identities.length } réaction",
         "Retirer la réaction ${ emoji }, ${ identities.length } réactions"
@@ -603,8 +734,14 @@
       "Reset to defaults": [
         "Revenir aux paramètres par défaut"
       ],
+      "Restore": [
+        "Restaurer"
+      ],
       "Resume": [
         "Reprendre"
+      ],
+      "Retry": [
+        "Réessayer"
       ],
       "Return to dashboard": [
         "Revenir au tableau de bord"
@@ -642,11 +779,27 @@
       "Send reply": [
         "Envoyer la réponse"
       ],
+      "Set as album cover": [
+        "Définir en tant que couverture d'album"
+      ],
       "Settings": [
         "Paramètres"
       ],
+      "Share": [
+        "Partager"
+      ],
       "Share screen": [
         "Partager l'écran"
+      ],
+      "Share via link": [
+        "Partager avec un lien"
+      ],
+      "Sharing options": [
+        "Options de partage"
+      ],
+      "Show ${ hiddenReplyCount } earlier reply": [
+        "Montrer ${ hiddenReplyCount } réponse précédente",
+        "Montrer ${ hiddenReplyCount } réponses précédentes"
       ],
       "Show captions": [
         "Afficher les sous-titres"
@@ -656,6 +809,9 @@
       ],
       "Show participants": [
         "Voir les participants"
+      ],
+      "Show preview": [
+        "Afficher un aperçu"
       ],
       "Show timezones": [
         "Afficher les fuseaux horaires"
@@ -668,6 +824,9 @@
       ],
       "Sign out of all accounts": [
         "Se déconnecter de tous les comptes"
+      ],
+      "Simulate output device loss": [
+        "Simuler la perte d'appareil audio"
       ],
       "Simulate reconnection": [
         "Simuler une reconnexion"
@@ -690,6 +849,9 @@
       "Start meeting": [
         "Démarrer la réunion"
       ],
+      "Start meeting in browser": [
+        "Démarrer la réunion dans le navigateur"
+      ],
       "Start new meeting": [
         "Démarrer une nouvelle réunion"
       ],
@@ -698,9 +860,6 @@
       ],
       "Start Recording Track Stats": [
         "Démarrer l'enregistrement des statistiques de suivi"
-      ],
-      "Start whiteboard": [
-        "Démarrer le tableau blanc"
       ],
       "Start your own meeting": [
         "Lancez votre propre réunion"
@@ -744,6 +903,9 @@
       "The current link will stop working.": [
         "Le lien actuel cessera de fonctionner."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Afficher ou masquer ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Transcription"
       ],
@@ -752,6 +914,9 @@
       ],
       "Try another method": [
         "Essayer une autre méthode"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Réessayez d'enregistrer. L'enregistrement n'a pas abouti pour la raison suivante : ${ saveError }"
       ],
       "Upgrade": [
         "Changer d'abonnement"
@@ -795,8 +960,23 @@
       "View": [
         "Afficher"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Voir la présentation de ${ presenterName }"
+      ],
       "View invoice": [
         "Voir la facture"
+      ],
+      "View security details": [
+        "Voir les informations de sécurité"
+      ],
+      "View the presentation": [
+        "Voir la présentation"
+      ],
+      "View whiteboard": [
+        "Voir le tableau blanc"
+      ],
+      "View your presentation": [
+        "Voir votre présentation"
       ],
       "Virtual backgrounds": [
         "Arrière-plans virtuels"
@@ -812,6 +992,27 @@
       ],
       "Whiteboard": [
         "Tableau blanc"
+      ],
+      "Zoom in": [
+        "Zoom avant"
+      ],
+      "Zoom out": [
+        "Zoom arrière"
+      ]
+    },
+    "Action for camera": {
+      "Continue without it": [
+        "Continuer sans"
+      ]
+    },
+    "Action for microphone": {
+      "Continue without it": [
+        "Continuer sans"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Ouvrir dans ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -1945,8 +2146,38 @@
       "An error occurred": [
         "Une erreur s’est produite."
       ],
+      "Background blur failed. Turn it off and on again.": [
+        "Le flou d'arrière-plan n'a pas pu être appliqué. Désactivez-le, puis réactivez-le."
+      ],
+      "Background blur isn’t supported in this browser": [
+        "Ce navigateur ne prend pas en charge le flou d'arrière-plan"
+      ],
+      "Background effects aren’t supported in this browser": [
+        "Ce navigateur ne prend pas en charge les effets d'arrière-plan"
+      ],
+      "Background failed. Pick it again.": [
+        "L'arrière-plan n'a pas pu être appliqué. Sélectionnez-le à nouveau."
+      ],
+      "Background limit reached. Remove one to add another.": [
+        "Le nombre maximum d'arrière-plans a été atteint. Retirez-en un pour en ajouter un autre."
+      ],
+      "Background not added. Check your connection and try again.": [
+        "L'arrière-plan n'a pas été ajouté. Vérifiez votre connexion et réessayez."
+      ],
+      "Background not added. Try again.": [
+        "L'arrière-plan n'a pas pu être ajouté. Veuillez réessayer."
+      ],
       "Background not removed. Check your connection and try again.": [
         "L'arrière-plan n'a pas été retiré. Vérifiez votre connexion et réessayez."
+      ],
+      "Background not removed. Try again.": [
+        "L'arrière-plan n'a pas pu être retiré. Veuillez réessayer."
+      ],
+      "Background not saved in this browser.": [
+        "L'arrière-plan n'a pas été enregistré dans ce navigateur."
+      ],
+      "Backgrounds didn’t load. You can’t add new ones right now.": [
+        "Les arrière-plans n'ont pas pu être chargés. Vous ne pouvez pas en ajouter de nouveaux pour le moment."
       ],
       "Bookmark password is not available": [
         "La mise en épingle d'un mot de passe n'est pas disponible."
@@ -1978,8 +2209,20 @@
       "Cannot verify who uploaded this file": [
         "L'auteur de cet import n'a pas pu être vérifié."
       ],
+      "Caption language not changed. Try again.": [
+        "La langue des sous-titres n'a pas été modifiée. Veuillez réessayer."
+      ],
       "Character limit reached. Remove some text to add a mention.": [
         "La limite de caractères est atteinte. Retirez du texte pour ajouter une mention."
+      ],
+      "Character limit reached. Remove some text to add an emoji.": [
+        "La limite de caractères est atteinte. Retirez du texte pour ajouter un émoji."
+      ],
+      "Chat unavailable. Refresh the page to use it again.": [
+        "La discussion n'est pas disponible. Actualisez la page pour pouvoir l'utiliser à nouveau."
+      ],
+      "Check your audio settings and try again.": [
+        "Vérifiez vos paramètres audio et réessayez."
       ],
       "Connection lost. Captions will start again when you’re reconnected.": [
         "Connexion perdue. Les sous-titres reprendront une fois la connexion rétablie."
@@ -1989,6 +2232,9 @@
       ],
       "Copying item to a non-folder is not allowed": [
         "Vous ne pouvez pas copier d'élément dans un élément qui n'est pas un dossier."
+      ],
+      "Could not download the file": [
+        "Le fichier n'a pas pu être téléchargé."
       ],
       "Could not find an available name": [
         "Aucun nom disponible n'a pu être trouvé."
@@ -2008,6 +2254,30 @@
       "Could not unlock this item": [
         "Cet élément n'a pas pu être déverrouillé."
       ],
+      "Could not upload the file": [
+        "Le fichier n'a pas pu être importé."
+      ],
+      "Couldn’t admit participant. Try again.": [
+        "Le participant n'a pas pu être admis. Veuillez réessayer."
+      ],
+      "Couldn’t admit participants. Try again.": [
+        "Les participants n’ont pas pu être admis. Veuillez réessayer."
+      ],
+      "Couldn’t deny participant. Try again.": [
+        "Le participant n'a pas pu être refusé. Veuillez réessayer."
+      ],
+      "Couldn’t play the recording on this speaker.": [
+        "L’enregistrement n’a pas pu être lu sur ce haut-parleur."
+      ],
+      "Couldn’t play the test sound on this speaker.": [
+        "Le son de test n’a pas pu être lu sur ce haut-parleur."
+      ],
+      "Couldn’t prepare the recording": [
+        "L'enregistrement n'a pas pu être préparé."
+      ],
+      "Couldn’t start the microphone test.": [
+        "Le test du microphone n'a pas pu démarrer."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Vous ne pouvez pas créer de document dans un élément qui n'est pas un dossier."
       ],
@@ -2022,6 +2292,9 @@
       ],
       "Domain not available, try again later": [
         "Le domaine n'est pas disponible, réessayez plus tard."
+      ],
+      "Download failed. Try again.": [
+        "Le téléchargement n'a pas abouti. Veuillez réessayer."
       ],
       "Email is not valid": [
         "L'adresse e-mail n'est pas valide."
@@ -2074,14 +2347,23 @@
       "Failed to decrypt session key": [
         "Le déchiffrement de la clé de session n'a pas abouti."
       ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Impossible de rejoindre la réunion. Veuillez réessayer plus tard."
-      ],
       "Failed to join meeting. Please try again.": [
         "Impossible de rejoindre la réunion. Veuillez réessayer."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to load the STL preview": [
+        "Le chargement de l’aperçu STL n'a pas abouti."
       ],
       "Failed to rotate personal meeting link": [
         "Échec du renouvellement du lien de réunion personnelle"
@@ -2089,11 +2371,26 @@
       "Failed to verify invitation": [
         "L'invitation n'a pas pu être vérifiée."
       ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
+      ],
+      "Feedback not sent. Try again.": [
+        "Le commentaire n'a pas été envoyé. Veuillez réessayer."
+      ],
       "File download failed due to empty response": [
         "Impossible de télécharger le fichier : la réponse est vide"
       ],
       "File has no revision": [
         "Le fichier n'a aucune révision."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Les fichiers plus volumineux que ${ maxSize } ne peuvent pas être mis en pièces jointes."
+      ],
+      "Host not changed. Try again.": [
+        "L'hôte n'a pas été modifié. Veuillez réessayer."
+      ],
+      "If you think this was a mistake, try joining again.": [
+        "Si vous pensez qu'il s'agit d'une erreur, essayez de rejoindre à nouveau la réunion."
       ],
       "Image preview not found": [
         "L'aperçu de l'image n'a pas été trouvé."
@@ -2125,11 +2422,56 @@
       "Link removed": [
         "Le lien a été supprimé"
       ],
+      "Live captions didn’t start. Turn them on to try again.": [
+        "Les sous-titres en temps réel ne se sont pas lancés. Veuillez les activer pour réessayer."
+      ],
+      "Live captions failed": [
+        "Le sous-titrage en direct n'a pas fonctionné"
+      ],
+      "Live captions failed. Turn them on to try again.": [
+        "Un problème est survenu avec les sous-titres en temps réel. Activez-les pour réessayer."
+      ],
+      "Live captions not updated. Try again.": [
+        "Les sous-titres en direct n'ont pas pu être mis à jour. Veuillez réessayer."
+      ],
+      "Live captions paused": [
+        "Le sous-titrage en direct est mis en pause"
+      ],
+      "Live captions stopped. Turn them on to try again.": [
+        "Les sous-titres en temps réel se sont arrêtés. Activez-les pour réessayer."
+      ],
       "Meeting full": [
         "La réunion est complète"
       ],
+      "Meeting link not found": [
+        "Le lien de la réunion n'a pas été trouvé."
+      ],
+      "Meeting not created. Try again.": [
+        "La réunion n'a pas été créée. Veuillez réessayer."
+      ],
+      "Meeting not locked. Try again.": [
+        "La réunion n'est pas verrouillée. Veuillez réessayer."
+      ],
+      "Meeting not unlocked. Try again.": [
+        "La réunion n'est pas déverrouillée. Veuillez réessayer."
+      ],
+      "Meeting not updated. Try again.": [
+        "La réunion n'a pas été mise à jour. Veuillez réessayer."
+      ],
+      "Message not sent. Check your connection and try again.": [
+        "Le message n'a pas été envoyé. Vérifiez votre connexion et réessayez."
+      ],
+      "Message too long. Remove some text and try again.": [
+        "Le message est trop long. Raccourcissez-le et réessayez."
+      ],
       "Microphone blocked": [
         "Le microphone est bloqué"
+      ],
+      "Microphone blocked. Allow it in your browser settings.": [
+        "Le microphone est bloqué. Autorisez-le dans les paramètres de votre navigateur."
+      ],
+      "Microphone didn’t start. Try turning it on again.": [
+        "Le microphone n'a pas démarré. Essayez de le réactiver."
       ],
       "Microphone not detected": [
         "Le microphone n'est pas détecté"
@@ -2159,8 +2501,14 @@
       "Name must not be empty": [
         "Le nom ne doit pas être vide."
       ],
+      "No camera detected": [
+        "Aucune caméra détectée"
+      ],
       "No file data was received. Please try again.": [
         "Aucune donnée de fichier n'a été reçue. Veuillez réessayer."
+      ],
+      "No microphone detected": [
+        "Aucun microphone n'a été détecté"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
         "La suppression du bruit n'a pas pu être chargée pour le test du microphone. L'enregistrement est donc lu sans elle."
@@ -2177,8 +2525,14 @@
       "Not enough storage space to record. Free up space and try again.": [
         "Espace de stockage insuffisant pour enregistrer. Libérez de l'espace et réessayez."
       ],
+      "Not sent. Check your connection.": [
+        "Non envoyé. Vérifiez votre connexion."
+      ],
       "Only admins can convert external invitations": [
         "Seuls les administrateurs peuvent convertir des invitations externes."
+      ],
+      "Only part of the meeting was recorded.": [
+        "Seule une partie de la réunion a été enregistrée."
       ],
       "Operation aborted": [
         "Opération annulée"
@@ -2192,11 +2546,32 @@
       "Passwords do not match": [
         "Les mots de passe ne correspondent pas."
       ],
+      "Paste the full meeting link": [
+        "Collez le lien de réunion intégral"
+      ],
+      "Personal meeting not created.": [
+        "La réunion personnelle n'a pas été créée."
+      ],
       "Photo is already in the target album": [
         "La photo se trouve déjà dans l'album indiqué."
       ],
       "Photo not found": [
         "La photo est introuvable"
+      ],
+      "Pick a JPEG, PNG or WebP image.": [
+        "Choisissez une image JPEG, PNG ou WebP."
+      ],
+      "Picture-in-picture failed. Try again.": [
+        "Le mode picture-in-picture n'a pas pu être activé. Veuillez réessayer."
+      ],
+      "Reaction not sent. Try again.": [
+        "La réaction n'a pas été envoyée. Veuillez réessayer."
+      ],
+      "Recording didn’t start. Try again.": [
+        "L'enregistrement n'a pas démarré. Veuillez réessayer."
+      ],
+      "Recording not deleted. Try again.": [
+        "L'enregistrement n'a pas pu être supprimé. Veuillez réessayer."
       ],
       "Recording stopped because it could not be saved. We kept it up to this point.": [
         "L'enregistrement s'est arrêté car il ne pouvait pas être enregistré. Nous l'avons conservé jusqu'à ce point."
@@ -2213,11 +2588,23 @@
       "Request timed out": [
         "La requête a expiré."
       ],
+      "Room name not updated. Try again.": [
+        "Le nom de la pièce n'a pas été mis à jour. Réessayez."
+      ],
+      "Room not deleted. Try again.": [
+        "La salle n'a pas été supprimée. Veuillez réessayer."
+      ],
       "Screen share is not supported on mobile browsers": [
         "Le partage d'écran n'est pas pris en charge sur les navigateurs mobiles"
       ],
       "Screen share is not supported on your device": [
         "Le partage d'écran n'est pas pris en charge sur votre appareil"
+      ],
+      "Send or remove the attached file first": [
+        "Vous devez d'abord envoyer ou retirer le fichier joint."
+      ],
+      "Setting not saved. Try again.": [
+        "Le paramètre n'est pas enregistré. Veuillez réessayer."
       ],
       "Signature is missing": [
         "La signature est manquante"
@@ -2240,11 +2627,17 @@
       "Some file parts failed to upload. Please try again.": [
         "Des parties de fichier n'ont pas pu être importées. Veuillez réessayer."
       ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
       "Some items could not be loaded": [
         "Certains éléments n'ont pas pu être chargés"
       ],
       "Something went wrong": [
         "Une erreur s'est produite."
+      ],
+      "Something went wrong while saving it.": [
+        "Une erreur s'est produite lors de l'enregistrement."
       ],
       "Something went wrong, please ${ refresh } in order to proceed. If you still see this error message please contact our ${ supportTeam }.": [
         "Une erreur s'est produite, nous vous invitons à ${ refresh } pour continuer. Si ce message d'erreur s'affiche toujours, contactez notre ${ supportTeam }."
@@ -2254,6 +2647,12 @@
       ],
       "The email addresses do not match": [
         "Les adresses e-mail ne correspondent pas."
+      ],
+      "The file is empty": [
+        "Le fichier est vide"
+      ],
+      "The host didn’t admit you": [
+        "L'hôte n'a pas accepté votre demande"
       ],
       "The host didn’t admit you in time. Send a new request to join.": [
         "L'hôte n'a pas accepté votre demande à temps. Envoyez une nouvelle demande pour participer."
@@ -2269,6 +2668,9 @@
       ],
       "The uploaded file does not match the original. Please try again.": [
         "Le fichier importé ne correspond pas à l'original. Veuillez réessayer."
+      ],
+      "This emoji can’t be used as a reaction. Pick another one.": [
+        "Cet émoji ne peut pas être utilisé comme réaction. Choisissez-en un autre."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."
@@ -2294,6 +2696,9 @@
       "This file version could not be uploaded": [
         "Cette version de fichier n'a pas pu être importée."
       ],
+      "This image can’t be opened. Pick another one.": [
+        "Cette image ne peut pas être ouverte. Choisissez-en une autre."
+      ],
       "This image is too big. Pick one up to ${ maxEdge } pixels wide and tall.": [
         "Cette image est trop grande. Choisissez-en une d'au maximum ${ maxEdge } pixels de largeur et de hauteur."
       ],
@@ -2306,8 +2711,8 @@
       "This item is not shared": [
         "Cet élément n’est pas partagé"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Cette réunion utilise une version plus ancienne, l'organisateur doit y mettre fin et actualiser Meet pour redémarrer avec la dernière version."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Cette réunion a besoin de la version de ${ MEET_APP_NAME }. Actualisez la page et réessayez. Si cela ne fonctionne pas, l'hôte doit mettre fin à la réunion et la redémarrer."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Pour partager votre écran, autorisez le partage dans les paramètres de votre navigateur, puis revenez dans l'appel."
@@ -2330,6 +2735,9 @@
       "Try using only letters, numerals, and _.-": [
         "Essayez d'utiliser uniquement des lettres, des chiffres et ces signes : _ . -"
       ],
+      "Turn live captions off and on again.": [
+        "Désactivez puis réactivez les sous-titres en temps réel."
+      ],
       "Unknown error": [
         "Erreur inconnue"
       ],
@@ -2345,8 +2753,17 @@
       "Verification keys for ${ signatureType } are not available": [
         "Les clés de vérification pour ${ signatureType } ne sont pas disponibles."
       ],
+      "Wait for the attached file to be sent": [
+        "Veuillez patienter jusqu'à l'envoi du fichier joint."
+      ],
+      "Waiting room setting not saved. Try again.": [
+        "Le paramètre de la salle d'attente n'a pas pu être enregistré. Veuillez réessayer."
+      ],
       "We couldn’t send a verification code using this method.": [
         "Nous n'avons pas pu envoyer le code de vérification en utilisant cette méthode."
+      ],
+      "Whiteboard could not be opened. Try again.": [
+        "Le tableau blanc n'a pas pu être ouvert. Nous vous invitons à réessayer."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "La phrase de récupération n'est pas correcte. Réessayez ou utilisez une autre méthode de récupération."
@@ -2359,6 +2776,9 @@
       ],
       "You can only upload a new version to a file": [
         "Vous ne pouvez mettre à jour un fichier qu'avec une nouvelle version"
+      ],
+      "You can send feedback only for meetings you joined.": [
+        "Vous pouvez envoyer des commentaires uniquement pour les réunions auxquelles vous avez participé."
       ],
       "You can update a public link for your own files only": [
         "Vous pouvez uniquement mettre à jour les liens publics pour vos propres fichiers."
@@ -2433,6 +2853,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -2571,11 +2994,20 @@
         "${ count } personne a accès à la conférence, mais n'y participent pas",
         "${ count } personnes ont accès à la conférence, mais n'y participent pas"
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName } : image en taille réelle"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName } : aperçu en basse résolution"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Réunion presque au complet"
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Réunion au complet"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Les réactions par émoji ne sont pas encore disponibles pour vous avec ${ LUMO_SHORT_APP_NAME }."
       ],
       "${ maxParticipants } participant limit reached": [
         "La limite de ${ maxParticipants } participants a été atteinte."
@@ -2621,6 +3053,9 @@
       "${ participantName } left": [
         "${ participantName } est parti"
       ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } a démarré le tableau blanc."
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (vous) est en train de présenter"
       ],
@@ -2636,6 +3071,9 @@
       "${ replyCount } reply": [
         "${ replyCount } réponse",
         "${ replyCount } réponses"
+      ],
+      "${ senderNameNode } mentioned you": [
+        "${ senderNameNode } a fait mention de vous"
       ],
       "${ spotlightParticipantName } is the active speaker": [
         "${ spotlightParticipantName } est l'intervenant actuel"
@@ -2657,11 +3095,17 @@
       "1 reply draft": [
         "1 brouillon de réponse"
       ],
+      "A participant is presenting": [
+        "Un participant est en train de présenter."
+      ],
       "A participant joined": [
         "Un participant a rejoint"
       ],
       "A participant left": [
         "Un participant est parti"
+      ],
+      "A participant started the whiteboard": [
+        "Un participant a démarré le tableau blanc."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un numéro de téléphone ne peut être utilisé que pour vérifier un seul compte ${ BRAND_NAME }."
@@ -2687,6 +3131,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Après avoir effectué la mise à jour, votre Mac pourrait demander un mot de passe. Saisissez le mot de passe que vous utilisez pour déverrouiller votre Mac, puis cliquez Toujours Autoriser pour rester connecté. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Toutes vos modifications seront perdues."
+      ],
       "Allow camera access to preview your background": [
         "Autorisez l'accès à la caméra pour prévisualiser votre arrière-plan"
       ],
@@ -2702,14 +3149,14 @@
       "Approve participants before they can join": [
         "Approuver les participants avant qu'ils puissent joindre"
       ],
+      "Are you sure you want to discard your changes?": [
+        "Voulez-vous vraiment abandonner vos modifications ?"
+      ],
       "Are you sure you want to leave?": [
         "Voulez-vous vraiment quitter ?"
       ],
       "Are you sure you want to stop recording?": [
         "Voulez-vous vraiment arrêter l'enregistrement ?"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Demandez à l'hôte de mettre fin à la réunion, d'actualiser ${ MEET_APP_NAME } et de la redémarrer."
       ],
       "Ask the host to unlock it so you can join.": [
         "Demandez à l'hôte de la déverrouiller pour que vous puissiez rejoindre."
@@ -2747,6 +3194,9 @@
       "Camera effects": [
         "Effets de caméra"
       ],
+      "Camera is starting": [
+        "La caméra démarre"
+      ],
       "Captions on": [
         "Sous-titres activés"
       ],
@@ -2756,8 +3206,20 @@
       "Chat with everyone": [
         "Discuter avec tout le monde"
       ],
+      "Check that you copied the full meeting link and try again.": [
+        "Vérifiez que le lien de la réunion a été copié en entier, puis réessayez."
+      ],
+      "Check your Wi-Fi or mobile data, then try again.": [
+        "Vérifiez votre connexion Wi-Fi ou vos données mobiles, puis réessayez."
+      ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "Cliquez sur Demander un nouveau code pour envoyer un nouveau code de vérification à ${ strong }. Si ce numéro de téléphone n'est pas correct, cliquez sur Modifier pour le corriger."
+      ],
+      "Connect a camera or check your system settings.": [
+        "Connectez une caméra ou vérifiez les paramètres système."
+      ],
+      "Connect a microphone or check your system settings.": [
+        "Connectez un microphone ou vérifiez les paramètres système."
       ],
       "Connection lost": [
         "La connexion est perdue"
@@ -2765,11 +3227,17 @@
       "Connection lost. Reconnecting…": [
         "La connexion a été perdue. Reconnexion en cours…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "La connexion a été perdue. Le tableau blanc est en lecture seule jusqu'à votre reconnexion."
+      ],
       "Copied to clipboard": [
         "Copié dans le presse-papiers"
       ],
       "Could not access the camera.": [
         "Impossible d'accéder à la caméra."
+      ],
+      "Could not load the file": [
+        "Le fichier n'a pas pu être chargé."
       ],
       "Could not start recording.": [
         "L'enregistrement n'a pas pu démarrer."
@@ -2876,6 +3344,12 @@
       "Everyone has been disconnected from the call.": [
         "Tout le monde a été déconnecté de l'appel."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Ce qui se trouve sur le tableau blanc sera supprimé pour tout le monde dans la réunion."
+      ],
+      "Expires in ${ formattedCountdown }": [
+        "Expire dans ${ formattedCountdown }"
+      ],
       "Failed to apply background blur": [
         "Impossible d'appliquer le flou d'arrière-plan"
       ],
@@ -2887,6 +3361,9 @@
       ],
       "Failed to update meeting schedule": [
         "La mise à jour de la réunion n'a pas abouti."
+      ],
+      "File no longer available": [
+        "Le fichier n'est plus disponible"
       ],
       "Free meeting": [
         "Réunion gratuite"
@@ -2900,8 +3377,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Obtenez un lien de réunion sécurisé puis ajoutez-le à votre calendrier"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Téléchargez l'application de bureau ${ protonMeet }"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Obtenez la meilleure expérience avec l'application de bureau ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Téléchargez l'application de bureau"
       ],
       "Host": [
         "Hôte"
@@ -2960,6 +3443,9 @@
       "Loading ${ appName }": [
         "Chargement de ${ appName }"
       ],
+      "Loading attachment": [
+        "Chargement de la pièce jointe en cours"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Veuillez patienter : le calendrier est en cours de chargement. Vous serez redirigé vers notre plateforme de programmation Calendly dans un nouvel onglet."
       ],
@@ -2971,6 +3457,9 @@
       ],
       "Loading meetings...": [
         "Chargement des réunions..."
+      ],
+      "Loading preview": [
+        "Chargement de l'aperçu"
       ],
       "Loading recordings…": [
         "Chargement des enregistrements en cours…"
@@ -3035,6 +3524,9 @@
       "Member": [
         "Membre"
       ],
+      "Mention from ${ senderName }": [
+        "Mention de ${ senderName }"
+      ],
       "Message actions": [
         "Actions des messages"
       ],
@@ -3046,6 +3538,9 @@
       ],
       "Microphone effects": [
         "Effets du microphone"
+      ],
+      "Microphone is starting": [
+        "Le microphone démarre."
       ],
       "More options": [
         "Plus d'options"
@@ -3095,6 +3590,9 @@
       "No speaker detected": [
         "Aucun haut-parleur détecté"
       ],
+      "notify everyone here": [
+        "notifier tout le monde ici"
+      ],
       "Now using ${ first } and ${ second }.": [
         "${ first } et ${ second } sont désormais utilisés."
       ],
@@ -3110,8 +3608,17 @@
       "Only meetings you created appear here": [
         "Seules les réunions que vous avez créées apparaissent ici"
       ],
+      "Open the window you want to share, then try again.": [
+        "Ouvrez la fenêtre que vous souhaitez partager, puis réessayez."
+      ],
       "Other accounts": [
         "Autres comptes"
+      ],
+      "Others will hear you. You can turn it off anytime.": [
+        "Les autres vous entendront. Vous pouvez le désactiver à tout moment."
+      ],
+      "Others will see you. You can turn it off anytime.": [
+        "Les autres vous verront. Vous pouvez la désactiver à tout moment."
       ],
       "Our end-to-end encrypted meetings protect privacy and empower truly free expression.": [
         "Nos réunions chiffrées de bout-en-bout protègent la confidentialité des données et favorisent une expression véritablement libre."
@@ -3121,6 +3628,9 @@
       ],
       "Participant": [
         "Participant"
+      ],
+      "Participant counts don’t match": [
+        "Le nombre de participants ne correspond pas."
       ],
       "Participants can turn live captions on. Turn on your own under Display.": [
         "Les participants peuvent activer le sous-titrage en direct. Vous pouvez l'activer vous-même dans les paramètres d'affichage."
@@ -3137,11 +3647,32 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Veuillez ${ downloadLink } et installer l'application, puis cliquez à nouveau sur Rejoindre dans l'application ${ MEET_APP_NAME }."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Veuillez demander au propriétaire de vous inviter directement au document."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Veuillez activer l'accès à votre ${ microphoneLinkButton }${ andString }${ cameraLinkButton } pour une expérience optimale."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Veuillez activer l'accès à votre caméra pour une expérience optimale."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Veuillez activer l'accès à votre microphone et votre caméra pour une expérience optimale."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Veuillez activer l'accès à votre microphone pour une expérience optimale."
+      ],
+      "Please open the document to view it.": [
+        "Veuillez ouvrir le document pour l'afficher."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Veuillez mettre à jour ${ MEET_APP_NAME } pour continuer à utiliser l'application. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Nous vous invitons à utiliser un autre navigateur ou à télécharger le fichier."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Veuillez attendre que vos modifications soient synchronisées avec le serveur."
       ],
       "Poor connection": [
         "Connexion médiocre"
@@ -3152,17 +3683,35 @@
       "Presenting": [
         "Présente"
       ],
+      "Preview failed to be loaded": [
+        "L'aperçu n'a pas pu être chargé."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La prévisualisation de ce type de fichier n'est pas encore possible avec ce navigateur."
+      ],
+      "Preview for this file type is not supported": [
+        "La prévisualisation de ce type de fichier n'est pas prise en charge."
+      ],
+      "Preview of documents is not yet supported.": [
+        "L'aperçu des documents n'est pas encore pris en charge."
+      ],
       "Preview unavailable": [
         "Aperçu non disponible"
       ],
       "privacy": [
         "confidentialité"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Le partage public de documents n'est pas encore pris en charge."
+      ],
       "Quick reactions": [
         "Réactions rapides"
       ],
       "Reactions": [
         "Réactions"
+      ],
+      "Ready to send": [
+        "Prêt pour l'envoi"
       ],
       "Reconnected": [
         "Reconnecté"
@@ -3209,6 +3758,9 @@
       "Rejecting": [
         "Refus"
       ],
+      "Restore": [
+        "Restauration"
+      ],
       "Room deleted": [
         "La salle a été supprimée"
       ],
@@ -3251,6 +3803,9 @@
       "Selected speaker has disconnected.": [
         "Le haut-parleur sélectionné s’est déconnecté."
       ],
+      "Sent a file": [
+        "Un fichier a été envoyé"
+      ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Les serveurs sont inaccessibles, nous vous invitons à réessayer dans quelques minutes."
       ],
@@ -3275,6 +3830,9 @@
       "Sign in": [
         "Se connecter"
       ],
+      "Something went wrong. Please try again.": [
+        "Une erreur s'est produite. Veuillez réessayer."
+      ],
       "Sort by": [
         "Trier par"
       ],
@@ -3293,6 +3851,9 @@
       "support team": [
         "équipe support"
       ],
+      "System Settings → Privacy & Security → Screen Recording": [
+        "Réglages Système → Confidentialité et sécurité → Enregistrement de l'écran"
+      ],
       "Thank you for hosting a premium meeting.": [
         "Merci d'avoir organisé une réunion premium."
       ],
@@ -3301,6 +3862,12 @@
       ],
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Le service de sous-titrage utilise l'audio de la réunion. Les sous-titres sont visibles uniquement pour vous et ne sont pas sauvegardés."
+      ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Le nombre de téléchargements comprend les téléchargements et les prévisualisations de fichiers."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les données chiffrées sont légèrement plus volumineuses en raison du chiffrement et des signatures, qui garantissent la sécurité de vos données."
       ],
       "The host has another meeting in progress.": [
         "L'hôte a une autre réunion en cours."
@@ -3311,8 +3878,14 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'hôte n'est pas présent dans la réunion pour le moment. Le nombre de participants s'affichera à nouveau correctement dès que l'hôte se joindra à la réunion."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La réunion se terminera pour tous les participants, et le tableau blanc sera supprimé."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Le tableau blanc est plein. Supprimez des formes pour en ajouter de nouvelles."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Ce navigateur ne prend pas en charge l'aperçu des documents PDF. Téléchargez le fichier."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Ce navigateur ne prend pas en charge le chiffrement de bout en bout que ${ MEET_APP_NAME } utilise pour protéger chaque réunion."
@@ -3320,8 +3893,17 @@
       "This conversation started before you joined.": [
         "Cette conversation a commencé avant votre arrivée."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Le fichier est trop large pour être téléchargé ici. Ouvrez-le dans ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Ce fichier est trop volumineux pour afficher un aperçu."
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Ceci est un chat chiffré de bout en bout avec des messages éphémères, qui disparaissent à la fin de l'appel."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Le contenu copié est trop volumineux pour être ajouté au tableau blanc. Essayez d’en ajouter moins à la fois."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Ce lien s'ouvre dans un nouvel onglet. Ne continuez que si vous faites confiance au site."
@@ -3329,8 +3911,14 @@
       "This meeting has a time limit. This call will disconnect soon.": [
         "Cette réunion a une limite de temps. Cet appel sera bientôt déconnecté."
       ],
+      "This meeting has a waiting room": [
+        "Cette réunion a une salle d'attente."
+      ],
       "This meeting is being recorded": [
         "Cette réunion est en cours d'enregistrement"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Cette réunion a besoin de la version de ${ MEET_APP_NAME }. Actualisez la page et réessayez. Si cela ne fonctionne pas, demandez à l'hôte de mettre fin à la réunion et de la redémarrer."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Cette réunion a atteint la limite de durée prévue dans le forfait gratuit. Passez à un forfait supérieur pour prolonger la durée de vos prochaines réunions."
@@ -3368,6 +3956,9 @@
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Pour participer, utilisez un autre navigateur ou appareil, ou l'application ${ MEET_APP_NAME } sur votre téléphone."
       ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Pour vous déplacer, glissez avec l'outil main, ou maintenez Espace tout en glissant."
+      ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Pour planifier un événement, vous aurez besoin d'un **compte ${ BRAND_NAME } gratuit** afin que nous puissions enregistrer l'événement. Cela ne prend que quelques secondes."
       ],
@@ -3380,8 +3971,17 @@
       "Tomorrow — ${ absoluteDate }": [
         "Demain — ${ absoluteDate }"
       ],
+      "Try another network, like your phone’s hotspot": [
+        "Essayez un autre réseau, comme le point d'accès de votre téléphone"
+      ],
       "Try these:": [
         "Essayez ceux-ci :"
+      ],
+      "Turn off any VPN or proxy": [
+        "Désactivez tout VPN ou proxy"
+      ],
+      "Turn off browser extensions, like ad blockers": [
+        "Désactivez les extensions de navigateur, comme les bloqueurs de publicités"
       ],
       "Turn off camera": [
         "Éteindre la caméra"
@@ -3401,6 +4001,12 @@
       "Unmute microphone": [
         "Réactiver le microphone"
       ],
+      "Unsaved changes": [
+        "Les modifications ne sont pas enregistrées."
+      ],
+      "Unsupported file": [
+        "Le fichier n'est pas pris en charge."
+      ],
       "Upgrade to record your meetings locally.": [
         "Changer d'abonnement pour enregistrer vos réunions localement."
       ],
@@ -3416,6 +4022,9 @@
       "Virtual background initializing": [
         "Initialisation de l'arrière-plan virtuel en cours"
       ],
+      "Wait a few minutes in case it’s on our side": [
+        "Patientez quelques minutes, le problème vient peut-être de notre côté."
+      ],
       "Waiting for speech…": [
         "En attente de parole…"
       ],
@@ -3424,6 +4033,9 @@
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
         "En attente du démarrage par l'hôte. Vous rejoindrez la réunion quand l'hôte l'aura démarrée et vous aura admis."
+      ],
+      "Waiting since ${ receivedTime }": [
+        "En attente depuis ${ receivedTime }"
       ],
       "Warning": [
         "Attention"
@@ -3461,6 +4073,9 @@
       "You can now return to the application to continue": [
         "Vous pouvez maintenant revenir à l'application pour continuer."
       ],
+      "You can save up to ${ max } of your own backgrounds.": [
+        "Vous pouvez enregistrer jusqu'à ${ max } de vos propres arrière-plans."
+      ],
       "You have too many meetings in progress": [
         "Vous avez trop de réunions en cours"
       ],
@@ -3494,14 +4109,109 @@
       "Your always available meeting room": [
         "Votre salle de réunion toujours disponible"
       ],
+      "Your camera is still starting": [
+        "Votre caméra est encore en cours de démarrage."
+      ],
       "Your email will only be used for this one-time verification.": [
         "Votre adresse e-mail ne sera utilisée que pour cette vérification unique."
       ],
       "Your meeting is ready": [
         "Votre réunion est prête"
       ],
+      "Your microphone is still starting": [
+        "Votre microphone est encore en cours de démarrage."
+      ],
       "Your phone number will only be used for this one-time verification.": [
         "Votre numéro de téléphone ne sera utilisé que pour cette vérification."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Vous êtes la dernière personne présente dans cette réunion. Lorsque vous la quitterez, le tableau blanc sera supprimé."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Vous êtes la dernière personne sur le tableau blanc. Lorsque vous le quitterez, il sera supprimé."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Supprimer"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ou ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Flèche"
+      ],
+      "Delete": [
+        "Supprimer"
+      ],
+      "Diamond": [
+        "Losange"
+      ],
+      "Draw": [
+        "Dessiner"
+      ],
+      "Ellipse": [
+        "Ellipse"
+      ],
+      "Eraser": [
+        "Gomme"
+      ],
+      "Frame tool": [
+        "Outil cadre"
+      ],
+      "Hand": [
+        "Main"
+      ],
+      "Laser pointer": [
+        "Pointeur laser"
+      ],
+      "Line": [
+        "Ligne"
+      ],
+      "Rectangle": [
+        "Rectangle"
+      ],
+      "Redo": [
+        "Rétablir"
+      ],
+      "Select all": [
+        "Tout sélectionner"
+      ],
+      "Selection": [
+        "Sélection"
+      ],
+      "Text": [
+        "Texte"
+      ],
+      "Undo": [
+        "Annuler"
+      ],
+      "Zoom in": [
+        "Zoom avant"
+      ],
+      "Zoom out": [
+        "Zoom arrière"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Actions"
+      ],
+      "Tools": [
+        "Outils"
       ]
     },
     "Label": {
@@ -3539,14 +4249,23 @@
       "Audio": [
         "Audio"
       ],
+      "Audio: ${ microphoneLabel }": [
+        "Audio : ${ microphoneLabel }"
+      ],
       "Authenticator app": [
         "Application d'authentification"
       ],
       "Auto-detect": [
         "Détection automatique"
       ],
+      "Beach landscape background": [
+        "Arrière-plan de paysage balnéaire"
+      ],
       "Blurred (next)": [
         "Flou (suivant)"
+      ],
+      "Blurred office background": [
+        "Arrière-plan de bureau flou"
       ],
       "Browser": [
         "Navigateur"
@@ -3584,6 +4303,9 @@
       "Created": [
         "Créé"
       ],
+      "Dark ${ BRAND_NAME } background": [
+        "Arrière-plan sombre ${ BRAND_NAME }"
+      ],
       "Debug": [
         "Déboguer"
       ],
@@ -3604,6 +4326,9 @@
       ],
       "Download .ics": [
         "Télécharger le .ics"
+      ],
+      "Downloading ${ attachment.name }": [
+        "Téléchargement en cours ${ attachment.name } "
       ],
       "Email address": [
         "Adresse e-mail"
@@ -3644,6 +4369,9 @@
       "everyone": [
         "tout le monde"
       ],
+      "Fill": [
+        "Remplir"
+      ],
       "Google Calendar": [
         "Calendrier Google"
       ],
@@ -3671,6 +4399,15 @@
       "Let our AI help with this request": [
         "Permettez à notre IA vous aider sur cette demande"
       ],
+      "Library background": [
+        "Arrière-plan bibliothèque"
+      ],
+      "Light ${ BRAND_NAME } background": [
+        "Arrière-plan clair ${ BRAND_NAME }"
+      ],
+      "Live caption agent": [
+        "Agent de sous-titrage en direct"
+      ],
       "Live captions": [
         "Sous-titres en temps réel"
       ],
@@ -3697,6 +4434,9 @@
       ],
       "More options": [
         "Plus d'options"
+      ],
+      "Mountain landscape background": [
+        "Arrière-plan de paysage montagneux"
       ],
       "Muted": [
         "Muet"
@@ -3788,6 +4528,9 @@
       "Uploaded image": [
         "Image importée"
       ],
+      "Uploading ${ file.name }": [
+        "Importation de ${ file.name } en cours"
+      ],
       "Use live camera feed": [
         "Utiliser le flux vidéo en direct"
       ],
@@ -3803,11 +4546,17 @@
       "Video": [
         "Vidéo"
       ],
+      "Video: ${ cameraLabel }": [
+        "Vidéo : ${ cameraLabel }"
+      ],
       "What happened?": [
         "Que s'est-il passé ?"
       ],
       "Whiteboard": [
         "Tableau blanc"
+      ],
+      "Whiteboard menu": [
+        "Menu du tableau blanc"
       ],
       "Your password (admin)": [
         "Votre mot de passe (admin)"
@@ -4049,6 +4798,9 @@
       "Link copied to clipboard": [
         "Le lien a été copié dans le presse-papiers."
       ],
+      "Link couldn’t be copied. Copy it from My rooms.": [
+        "Le lien n’a pas pu être copié. Copiez-le depuis Mes salles."
+      ],
       "Room created, but the link couldn’t be copied. Copy it from My rooms.": [
         "La salle a bien été créée, mais le lien n'a pas pu être copié. Copiez-le depuis Mes salles."
       ],
@@ -4257,6 +5009,14 @@
         "Se déconnecter sans faire la réinitialisation du mot de passe ?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Ouvrir dans ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Ouvrir dans ${ appName } (Bêta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Ordre alphabétique (A–Z)"
@@ -4362,11 +5122,20 @@
       "Allow screen recording": [
         "Autoriser l’enregistrement de l’écran"
       ],
+      "Are you sure you want to close the preview?": [
+        "Voulez-vous vraiment fermer la fenêtre d'aperçu ?"
+      ],
       "Are you sure?": [
         "Êtes-vous sûr ?"
       ],
       "Assign a new host": [
         "Désigner un nouvel hôte"
+      ],
+      "Audio and video are blocked": [
+        "L'audio et la vidéo sont bloqués."
+      ],
+      "Audio Output Testing": [
+        "Essai de sortie audio"
       ],
       "Available Cameras": [
         "Caméras disponibles"
@@ -4398,14 +5167,29 @@
       "Camera is blocked": [
         "La caméra est bloquée."
       ],
+      "Can’t connect to the call": [
+        "Vous n'avez pas pu vous connecter à l'appel."
+      ],
+      "Can’t join from this browser": [
+        "Rejoindre n'est pas possible depuis ce navigateur."
+      ],
       "Captcha": [
         "Captcha"
       ],
       "Chat": [
         "Discussion"
       ],
+      "Clear whiteboard?": [
+        "Effacer le tableau blanc ?"
+      ],
       "Constants": [
         "Constantes"
+      ],
+      "Couldn’t join the meeting": [
+        "Vous n'avez pas pu rejoindre la réunion."
+      ],
+      "Couldn’t start the meeting": [
+        "La réunion n'a pas pu être lancée."
       ],
       "Create new room": [
         "Créer une nouvelle salle"
@@ -4425,6 +5209,9 @@
       "Display": [
         "Affichage"
       ],
+      "End meeting for everyone?": [
+        "Mettre fin à la réunion pour tout le monde ?"
+      ],
       "Epoch": [
         "Epoch"
       ],
@@ -4433,6 +5220,9 @@
       ],
       "Error at epoch ${ log.epoch }": [
         "Erreur epoch ${ log.epoch }"
+      ],
+      "Firefox can’t record your screen": [
+        "Firefox ne peut pas enregistrer votre écran."
       ],
       "Help and feedback": [
         "Aide et commentaires"
@@ -4467,6 +5257,9 @@
       "Join meeting": [
         "Rejoindre la réunion"
       ],
+      "Join request expired": [
+        "L'invitation a expiré"
+      ],
       "Joined at epoch ${ log.epoch }": [
         "Rejoint à epoch ${ log.epoch }"
       ],
@@ -4474,8 +5267,14 @@
         "Rejoindre la réunion avec ${ participantCount } autre participant…",
         "Rejoindre la réunion avec ${ participantCount } autres participants…"
       ],
+      "Keyboard shortcuts": [
+        "Raccourcis clavier"
+      ],
       "Launching Meeting...": [
         "Lancement de la réunion..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Quitter et supprimer le tableau blanc ?"
       ],
       "Local Participant": [
         "Participant local"
@@ -4510,11 +5309,26 @@
       "MLS members": [
         "Membres MLS"
       ],
+      "No camera detected": [
+        "Aucune caméra détectée"
+      ],
+      "No microphone detected": [
+        "Aucun microphone n'a été détecté"
+      ],
       "No one is waiting": [
         "Personne n'attend"
       ],
       "No results found": [
         "Aucun résultat n'a été trouvé."
+      ],
+      "No screen or window found": [
+        "Aucun écran ou fenêtre n'a été trouvé."
+      ],
+      "Open external link": [
+        "Ouvrir le lien externe"
+      ],
+      "Participant counts don’t match": [
+        "Le nombre de participants ne correspond pas."
       ],
       "Participants": [
         "Participants"
@@ -4530,6 +5344,9 @@
       ],
       "Preparing your recording…": [
         "Préparation de votre enregistrement en cours"
+      ],
+      "Preview": [
+        "Aperçu"
       ],
       "Publications": [
         "Publications"
@@ -4560,6 +5377,9 @@
       ],
       "Schedule a meeting": [
         "Planifier une réunion"
+      ],
+      "Screen share failed": [
+        "L'écran n'a pas été partagé."
       ],
       "Screen share is blocked": [
         "Le partage d'écran est bloqué."
@@ -4597,11 +5417,23 @@
       "Title": [
         "Titre"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Pour prévisualiser cette feuille de calcul, téléchargez-la."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Pour prévisualiser cette feuille de calcul, ouvrez-la dans ${ SHEETS_APP_NAME } ou téléchargez-la."
+      ],
       "Two-factor authentication": [
         "Authentification à deux facteurs"
       ],
+      "Update required": [
+        "Une mise à jour est nécessaire."
+      ],
       "Use your camera?": [
         "Utiliser votre caméra ?"
+      ],
+      "Use your microphone?": [
+        "Utiliser votre microphone ?"
       ],
       "Verify it’s you": [
         "Vérifiez que c'est bien vous"
@@ -4612,11 +5444,17 @@
       "Virtual backgrounds": [
         "Arrière-plans virtuels"
       ],
+      "Waiting for the host": [
+        "En attente de l'hôte"
+      ],
       "Waiting room": [
         "Salle d'attente"
       ],
       "What went wrong?": [
         "Qu'est-ce qui s'est mal passé ?"
+      ],
+      "Your changes are not synced yet": [
+        "Vos modifications ne sont pas encore synchronisées."
       ],
       "Your recording is ready": [
         "Votre enregistrement est prêt"
@@ -4636,6 +5474,12 @@
       ],
       "Instant AI assistance, human expert on hand!": [
         "Une assistance IA immédiate, avec un expert à votre disposition !"
+      ],
+      "People currently connected to the meeting": [
+        "Personnes actuellement connectées à la réunion"
+      ],
+      "People included in meeting's MLS group": [
+        "Personnes incluses dans le groupe MLS de la réunion"
       ],
       "Recurring meeting": [
         "Réunion récurrente"

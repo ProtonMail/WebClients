@@ -657,6 +657,9 @@
       "Go to label": [
         "라벨로 이동"
       ],
+      "Go to my mailing lists": [
+        "메일링 리스트로 이동"
+      ],
       "Go to next page": [
         "다음 페이지로 이동"
       ],
@@ -815,6 +818,9 @@
       ],
       "Least read": [
         "가장 적게 읽음"
+      ],
+      "Let's go": [
+        "시작하기"
       ],
       "Load": [
         "불러오기"
@@ -1035,6 +1041,9 @@
       "No, I won't attend": [
         "참여하지 않음"
       ],
+      "No, it wasn't me": [
+        "아뇨, 제가 아니였어요."
+      ],
       "Not now": [
         "다음에"
       ],
@@ -1055,6 +1064,12 @@
       ],
       "Open debug menu": [
         "디버그 매뉴 열기"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME }에서 열기"
+      ],
+      "Open Mailing lists": [
+        "메일링 목록 열기"
       ],
       "Open navigation": [
         "탐색 열기"
@@ -1551,6 +1566,9 @@
       "Trust": [
         "신뢰"
       ],
+      "Trust key": [
+        "키 신뢰"
+      ],
       "Trust public key": [
         "공개 키 신뢰하기"
       ],
@@ -1734,6 +1752,9 @@
       "Yes, I'll attend": [
         "참여함"
       ],
+      "Yes, it was me": [
+        "네, 저였어요."
+      ],
       "Yes, organize it": [
         "정리하기"
       ],
@@ -1762,6 +1783,11 @@
     "action": {
       "Search messages": [
         "메시지 검색"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "키 신뢰"
       ]
     },
     "Action: rename folder": {
@@ -4223,8 +4249,14 @@
       "Let's you instantly add meeting links to your event invitations.": [
         "이벤트 초대장에 화상 회의 링크를 즉시 추가할 수 있습니다."
       ],
+      "Lightweight model for everyday tasks": [
+        "일상적인 작업을 위한 가벼운 모델"
+      ],
       "Merging contacts... This may take a few minutes. When the process is completed, you can close this modal.": [
         "연락처 병합 중... 몇 분 정도 소요될 수 있습니다. 처리가 완료되면, 이 모달을 닫을 수 있습니다."
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "더 나은 분류를 위해 올바른 카테고리로 이메일을 이동하세요."
       ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
         "${ senderEmailAddress }을(를) 포함한 ${ otherSendersCount }개 주소로부터 새로운 이메일이 전송될 수 없으며, 영구 삭제됩니다."
@@ -4865,6 +4897,9 @@
       "Could not unlock this item": [
         "이 항목을 잠금 해제할 수 없음"
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "${ DRIVE_APP_NAME }에 첨부 파일을 저장할 수 없습니다. 다시 시도하세요."
+      ],
       "Creating documents in non-folders is not allowed": [
         "폴더가 없는 곳에 문서를 생성하는 것이 허용되지 않습니다."
       ],
@@ -5143,6 +5178,9 @@
       ],
       "Not a valid number": [
         "유효하지 않은 번호"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "이 첨부 파일을 저장하기에 충분한 ${ DRIVE_SHORT_APP_NAME } 저장공간이 없습니다. ${ DRIVE_SHORT_APP_NAME } 저장공간을 비우거나 관리자에게 저장공간을 업그레이드하도록 요청하십시오."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "연락처 중 하나에 이메일 주소가 없어요 : ${ noEmailsContactNamesList } "
@@ -6381,8 +6419,8 @@
       ]
     },
     "Header": {
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "${ MAIL_APP_NAME } 전에 어떤 이메일을 가장 많이 사용하셨나요?"
+      "App": [
+        "앱"
       ],
       "Contacts": [
         "연락처"
@@ -6419,6 +6457,9 @@
       ],
       "Tell us more": [
         "더 알려주세요"
+      ],
+      "Time": [
+        "시간"
       ],
       "Username": [
         "사용자 이름"
@@ -6843,9 +6884,6 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ currentProgress } / ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ steps }단계 중 ${ currentStep }단계"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } ${ formattedTime }"
       ],
@@ -7071,11 +7109,17 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "전화번호는 오직 하나의 ${ BRAND_NAME } 계정의 인증에만 사용할 수 있습니다"
       ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "예전 메일 검색부터 답장 초안 작성까지, 메일함에서 지원되는 기능과 제한되는 기능을 간략히 살펴보세요."
+      ],
       "A request to unsubscribe from this mailing list will be sent to the sender of the newsletter and automatically processed.": [
         "이 메일링 리스트의 구독 취소 요청은 뉴스레터 발송자에게 전송되어 자동으로 처리됩니다."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "재택 근무시에는 안전한 연결이 필수적입니다. VPN이 사이버 위협으로부터 기업의 데이터를 보호하고 작업을 비공개로 유지합니다."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "회원님의 ${ BRAND_NAME } 계정 비밀번호를 사용하여 로그인이 시도되었습니다. 만약 본인이 맞는 경우 계속 진행하세요."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "사용자는 단일 사용자 이름, 사서함 및 사람과 연결된 계정입니다."
@@ -7175,9 +7219,6 @@
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "최대 ${ maxContact }개까지 연락처가 불러오기됩니다."
-      ],
-      "Almost done": [
-        "거의 끝났어요"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey 로고"
@@ -7296,6 +7337,12 @@
       "Balance from your previous subscription": [
         "이전 구독에서의 잔고"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "질문에 따라 AI 어시스턴트가 상담원에게 연결하기 전에 추가 정보를 요청하거나 해결 방법을 안내할 수 있습니다. ${ learnMoreLink }"
+      ],
+      "Based only on which emails you've opened.": [
+        "회원님이 열었던 항목에 한해 기반합니다."
+      ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "기본 탐색 및 작업은 키보드 단축키 활성화 여부에 관계없이 계속 사용할 수 있어요."
       ],
@@ -7356,8 +7403,8 @@
       "Change your theme": [
         "테마 변경"
       ],
-      "Checked Proton support": [
-        "Proton 지원 확인됨"
+      "Checked ${ BRAND_NAME } support": [
+        "${ BRAND_NAME } 지원 확인됨"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "연락처 확인 중 ${ max } 중 ${ progress }..."
@@ -7421,6 +7468,9 @@
       ],
       "Copy your referral link": [
         "나의 추천인 링크를 공유하세요"
+      ],
+      "Couldn't save": [
+        "저장하지 못했습니다"
       ],
       "Country code": [
         "국가 코드"
@@ -7529,9 +7579,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy 로고"
-      ],
-      "Dismiss": [
-        "닫기"
       ],
       "Do you remember your password?": [
         "비밀번호가 기억 나시나요?"
@@ -7689,6 +7736,9 @@
       "Encrypt message": [
         "메시지 암호화"
       ],
+      "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
+        "${ DRIVE_SHORT_APP_NAME }에 암호화하여 저장하는 중입니다. 이 이메일을 나가도 계속됩니다."
+      ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "데스크톱 앱으로 더 빠르고 집중된 이메일 경험을 즐겨보세요."
       ],
@@ -7823,15 +7873,6 @@
       ],
       "here": [
         "여기"
-      ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Lumo야! 내 메일함에 가장 많이 들어오는 메일과 지금 있는 폴더, 필터를 살펴보고 어떻게 정리하면 좋을지 제안해 줘. 기존에 있는 것 중 뭘 바꿔야 하고, 새로 추가하면 좋은 것도 알려줘. 계획을 먼저 말해 주고, 내가 승인하기 전에는 아무것도 이동하지 마!"
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Lumo야! 나중에 자리를 비우게 될 것 같아서 자리 비움 자동 응답을 설정하고 싶어. 기간이 언제부터 언제까지인지, 뭐라고 보낼지 물어봐 줄래? 그리고 기능을 켜기 전에 메시지 내용부터 보여줘."
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Lumo야! 메일함 관리에서 내가 어떻게 도와줄 수 있는지 알려줘. 어떤 일을 요청할 수 있고, 어떤 것은 도와줄 수 없어?"
       ],
       "Hide original message": [
         "처음 메시지 숨기기"
@@ -8145,6 +8186,9 @@
       "Move here": [
         "여기로 이동"
       ],
+      "Move their past emails to Archive. You can still search them.": [
+        "이전 메일을 보관함으로 이동합니다. 검색으로 언제든 다시 찾을 수 있습니다."
+      ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "새 폴더의 이름을 지정하고 넣고 싶은 상위 폴더를 선택하세요. 상위 폴더를 선택하지 않으면, 이 새 폴더는 최상위 폴더로 생성됩니다."
       ],
@@ -8153,9 +8197,6 @@
       ],
       "newsletter": [
         "뉴스레터"
-      ],
-      "Next": [
-        "다음"
       ],
       "No action selected": [
         "선택한 액션 없음"
@@ -8246,6 +8287,9 @@
       ],
       "Not supported by this browser": [
         "이 브라우저에서 사용할 수 없음"
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "회원님의 다른 ${ BRAND_NAME } 계정에 대한 변경 사항은 없습니다."
       ],
       "Number of dedicated servers in the organization": [
         "조직의 전용 서버 수"
@@ -8442,6 +8486,9 @@
       "Public sharing of documents is not yet supported.": [
         "문서의 공개 공유가 아직 지원되지 않습니다."
       ],
+      "Quick survey": [
+        "간단 설문"
+      ],
       "Quickly spot": [
         "빠르게 파악하기"
       ],
@@ -8567,6 +8614,9 @@
       ],
       "Saved at ${ dateString }": [
         "${ dateString }에 저장됨"
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ DRIVE_SHORT_APP_NAME }에 저장했습니다"
       ],
       "Saved yesterday": [
         "어제 저장됨"
@@ -8696,6 +8746,9 @@
       ],
       "Show original message": [
         "처음 메시지 보기"
+      ],
+      "Sign-in approved": [
+        "로그인 승인됨"
       ],
       "Snooze emails": [
         "이메일 방해금지"
@@ -8997,6 +9050,9 @@
       "This sender's public key has not been trusted yet.": [
         "이 발신자의 공개 키는 아직 신뢰되지 않았습니다."
       ],
+      "This sign-in request is no longer pending": [
+        "로그인 요청이 더 이상 대기 중이지 않습니다."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "이 고유 코드는 웹사이트와 ISP(인터넷 서비스 제공업체)에서 위치와 검색 기록을 기기에 연결하는 데 사용할 수 있습니다."
       ],
@@ -9096,6 +9152,9 @@
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "이 브라우저에서 브라우저 저장소에 접근할 수 없습니다. 메시지 내용 검색을 사용하려면 권한이 필요합니다."
       ],
+      "Unknown app": [
+        "알 수 없는 앱"
+      ],
       "Unlock message": [
         "메시지 잠금 해제"
       ],
@@ -9186,6 +9245,9 @@
       "Upload picture": [
         "사진 업로드"
       ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "${ announced.name } 파일을 ${ DRIVE_SHORT_APP_NAME }에 업로드하고 있습니다"
+      ],
       "Uppercase and lowercase letters": [
         "대소문자"
       ],
@@ -9215,6 +9277,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "버전 넘버를 클립보드에 복사했습니다"
+      ],
+      "View request": [
+        "요청 보기"
       ],
       "Visa Secure logo": [
         "Visa Secure 로고"
@@ -9501,6 +9566,9 @@
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
         "매 ${ renewCycle }개월마다 ${ renewAmountStr }(으)로 청구됩니다. 언제든지 취소할 수 있습니다."
       ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "앞으로 로그인에 사용됩니다. 그 외 변경사항은 없습니다."
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "${ MAX_SYNC_PAID_USER } Gmail 주소에 대한 전달이 활성화됨. 다른 전달을 추가하려면 먼저 그 중 하나를 비활성화하십시오."
       ],
@@ -9512,6 +9580,9 @@
       ],
       "You've reached the maximum number of booking pages available in your plan.": [
         "사용자 플랜의 사용 가능한 최대 수의 예약 페이지에 도달했습니다."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name }(으)로부터 구독 취소되었습니다."
       ],
       "Your ${ BRAND_NAME } account is currently suspended. After 28 days, emails will no longer be delivered to your inbox, your Drive sharing links will be blocked, and you will not be able to upload new files. To resume normal service, please pay any overdue invoices.": [
         "고객님의 ${ BRAND_NAME } 계정이 정지되었습니다. 28일 뒤, 받은 편지함으로 이메일이 더 이상 전달되지 않으며, Drive 공유 링크가 잠기며, 더 이상 새로운 파일을 업로드 할 수 없습니다. 서비스를 계속 사용하려면, 기한이 지난 청구서를 결제해주세요."
@@ -9551,6 +9622,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Gmail이 이 ${ MAIL_APP_NAME } 주소에 연결됩니다"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Gmail 뉴스레터가 개인 메일과 나뉘어 발신자별로 묶입니다. 한곳에서 읽고 유지하거나 중단하세요."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "사용자의 하드웨어가 로컬에서 글쓰기 도우미를 실행하는 것을 지원하지 않습니다. 서버에서 실행해 보세요."
@@ -10493,6 +10567,9 @@
       "Layout": [
         "레이아웃"
       ],
+      "Let our AI help with this request": [
+        "이 요청에 대해 Lumo AI에게 물어보세요"
+      ],
       "Location": [
         "위치"
       ],
@@ -10531,6 +10608,9 @@
       ],
       "Message:": [
         "메시지:"
+      ],
+      "Model": [
+        "모델"
       ],
       "Move ${ sidebarElementName }": [
         "${ sidebarElementName } 이동"
@@ -10606,6 +10686,9 @@
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
         "알림이 비활성화되었습니다. 활성화하려면 브라우저 설정을 변경하십시오."
+      ],
+      "One-time codes": [
+        "일회용 코드"
       ],
       "Operating system": [
         "운영체제"
@@ -12172,6 +12255,9 @@
       "Unlimited folders, labels, and filters": [
         "무제한 폴더, 라벨, 그리고 필터"
       ],
+      "Unlimited items": [
+        "무제한 항목"
+      ],
       "Unlimited labels": [
         "무제한 라벨"
       ],
@@ -12864,6 +12950,9 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle }는 인터넷을 통해 더 이상 추적되지 않음을 뜻합니다."
       ],
+      "A friend, family member or colleague": [
+        "친구, 가족 구성원 및 동료"
+      ],
       "Activate premium features": [
         "프리미엄 기능 활성화"
       ],
@@ -12876,8 +12965,14 @@
       "Advanced encryption": [
         "고급 암호화"
       ],
+      "An online ad": [
+        "온라인 광고"
+      ],
       "Android": [
         "Android"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "기타 비공개 이메일 서비스 (예: Tuta)"
       ],
       "Anytime, anywhere access": [
         "언제 어디서나 접근하기"
@@ -12912,8 +13007,14 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "언제든지 이메일에 접근하고 최적화된 모바일 경험을 위해, ${ mobileAppAppStoreLink } 또는 ${ mobileAppGooglePlayLink } 앱을 다운로드하세요."
       ],
+      "For work or my business": [
+        "업무나 나의 비즈니스를 위해"
+      ],
       "Get notified if your password is compromised.": [
         "비밀번호가 유출되면 알림을 받아보세요."
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "${ BRAND_NAME }에 대해 들어보신 적 있나요?"
       ],
       "Industry-leading spam protection": [
         "업계 최고 수준의 스팸 보호"
@@ -12933,6 +13034,15 @@
       "Next": [
         "다음"
       ],
+      "None, this is my first email": [
+        "아니요, 이것은 제 첫 이메일입니다."
+      ],
+      "Others (tell us)": [
+        "기타 (저희에게 알려주세요)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook 또는 Hotmail"
+      ],
       "Protection from trackers": [
         "트래커로부터 보호"
       ],
@@ -12947,6 +13057,9 @@
       ],
       "Start using the shorter, catchier version of your email address.": [
         "더 짧고 매력있는 이메일 주소를 사용하세요."
+      ],
+      "This is my first email": [
+        "제 첫 이메일입니다"
       ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "시작하려면 나의 계정이 타인에게 표시될 이름을 선택하세요. 이메일을 보내거나 이벤트에 초대 및 파일을 공유할 때 상대방 사용자에게 표시됩니다."
@@ -13501,6 +13614,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "문제가 발생했습니다. ${ IDEAL_WERO_BRAND_NAME } 확인에 실패했습니다."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "문제가 발생했습니다. Google Pay 인증에 실패했습니다."
       ]
@@ -15307,6 +15423,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\"이(가) ${ DRIVE_APP_NAME }에 저장되었습니다"
+      ],
       "${ count } conversation deleted": [
         "${ count }개의 대화가 삭제되었습니다"
       ],
@@ -15381,6 +15500,9 @@
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant disabled": [
         "${ LUMO_SHORT_APP_NAME } AI 어시스턴트 비활성화 됨"
+      ],
+      "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
+        "${ LUMO_SHORT_APP_NAME } AI 어시스턴트 활성화 됨"
       ],
       "Address copied to clipboard": [
         "주소가 클립보드에 복사되었습니다"
@@ -15898,6 +16020,9 @@
       ],
       "Are you sure?": [
         "확실하신가요?"
+      ],
+      "Are you trying to sign in?": [
+        "로그인을 시도하고 계신가요?"
       ],
       "Attachments": [
         "첨부파일"
@@ -16694,6 +16819,9 @@
       "Sign out": [
         "로그아웃"
       ],
+      "Sign-in blocked": [
+        "로그인 차단됨"
+      ],
       "Simplify email distribution": [
         "이메일 배포 간소화하기"
       ],
@@ -16879,6 +17007,9 @@
       ],
       "Your free trial has ended": [
         "무료 체험 기간이 종료되었습니다."
+      ],
+      "Your inbox just got lighter": [
+        "더 가벼워진 나의 받은 편지함"
       ],
       "Your inbox, automatically organized": [
         "자동으로 정리되는 받은 편지함"
@@ -17250,6 +17381,9 @@
       ],
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "첨부 파일의 서명을 인증하는 데 실패했습니다.\n첨부 파일을 다운로드할 수는 있지만, 파일이 위조되었을 수 있습니다."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "첨부 파일의 서명 인증에 실패했습니다. ${ DRIVE_APP_NAME }에 계속 저장 가능하나, 승인되지 않았을 가능성이 있습니다."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "연락처 데이터가 손상되어 표시가 불가능 합니다."

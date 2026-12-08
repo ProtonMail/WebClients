@@ -288,6 +288,9 @@
       "Deny ${ participantName }": [
         "拒绝 ${ participantName }"
       ],
+      "Details": [
+        "详细信息"
+      ],
       "Disable ${ participantName }'s video": [
         "禁用 ${ participantName } 的视频"
       ],
@@ -359,6 +362,9 @@
       ],
       "End meeting for all": [
         "为所有人结束会议"
+      ],
+      "Fit to window": [
+        "适应窗口大小"
       ],
       "Forgot password?": [
         "忘记密码？"
@@ -435,6 +441,9 @@
       "Lower hand": [
         "放下"
       ],
+      "Mark as favorite": [
+        "标记为收藏"
+      ],
       "Meeting timer": [
         "会议计时器"
       ],
@@ -470,6 +479,9 @@
       ],
       "Not now": [
         "以后再说"
+      ],
+      "Open": [
+        "检查"
       ],
       "Open link": [
         "打开链接"
@@ -549,6 +561,9 @@
       "Remove ${ name }": [
         "移除 ${ name }"
       ],
+      "Remove from favorites": [
+        "从收藏夹中删除"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "移除回应 ${ emoji }，${ identities.length } 个回应"
       ],
@@ -573,8 +588,14 @@
       "Reset to defaults": [
         "重置为默认值"
       ],
+      "Restore": [
+        "恢复"
+      ],
       "Resume": [
         "继续"
+      ],
+      "Retry": [
+        "重试"
       ],
       "Return to dashboard": [
         "返回仪表盘"
@@ -612,14 +633,29 @@
       "Send reply": [
         "发送回复"
       ],
+      "Set as album cover": [
+        "设置为专辑封面"
+      ],
       "Settings": [
         "设置"
+      ],
+      "Share": [
+        "分享"
+      ],
+      "Share via link": [
+        "通过链接分享"
+      ],
+      "Sharing options": [
+        "共享选项"
       ],
       "Show options": [
         "显示选项"
       ],
       "Show participants": [
         "显示参与者"
+      ],
+      "Show preview": [
+        "显示预览"
       ],
       "Show timezones": [
         "显示时区"
@@ -705,11 +741,17 @@
       "The current link will stop working.": [
         "当前链接将失效！"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "切换 ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Try again": [
         "重试"
       ],
       "Try another method": [
         "更换验证方式"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "保存失败，请重试。失败原因：${ saveError }"
       ],
       "Upgrade": [
         "升级账户"
@@ -767,6 +809,17 @@
       ],
       "Waiting room enabled": [
         "等候室已启用"
+      ],
+      "Zoom in": [
+        "放大"
+      ],
+      "Zoom out": [
+        "缩小"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "在 ${ SHEETS_APP_NAME } 中打开"
       ]
     },
     "Alt": {
@@ -1999,11 +2052,11 @@
       "Failed to get inviter keys": [
         "获取邀请人密钥失败"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "加入会议失败，请稍后重试。"
-      ],
       "Failed to join meeting. Please try again.": [
         "加入会议失败，请重试。"
+      ],
+      "Failed to load the STL preview": [
+        "加载 STL 预览失败"
       ],
       "Failed to rotate personal meeting link": [
         "轮换个人会议链接失败"
@@ -2187,9 +2240,6 @@
       ],
       "This item is not shared": [
         "此项目未共享"
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "此会议使用的是旧版本，主持人必须结束会议并刷新 Meet 以使用最新版本重新开始。"
       ],
       "Too many server errors, please try again later": [
         "服务器错误过多，请稍后重试"
@@ -2428,6 +2478,12 @@
       " and ": [
         "和"
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }：完整图像"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }：小图预览"
+      ],
       "${ maxParticipants } participant limit reached": [
         "已达到 ${ maxParticipants } 名参与者上限"
       ],
@@ -2500,6 +2556,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "更新后，您的 Mac 可能会要求输入密码。请输入您用于解锁 Mac 的密码，然后点击“始终允许”以保持登录状态。 ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "您的所有改动都将丢失。"
+      ],
       "Allow camera access to preview your background": [
         "允许访问摄像头以预览您的背景"
       ],
@@ -2511,6 +2570,9 @@
       ],
       "Approve participants before they can join": [
         "参与者需要得到批准才能加入"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "确定要放弃修改吗？"
       ],
       "Are you sure you want to leave?": [
         "您确定要离开吗？"
@@ -2737,6 +2799,9 @@
       "Loading meetings...": [
         "正在加载会议..."
       ],
+      "Loading preview": [
+        "正在载入预览"
+      ],
       "Loading recordings…": [
         "正在加载录制内容…"
       ],
@@ -2878,8 +2943,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "粘贴您的 ${ MEET_APP_NAME } 链接以加入安全会议"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "请让所有者直接邀请您加入文档。"
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "请启用对 ${ microphoneLinkButton }${ andString }${ cameraLinkButton } 的访问权限，以获得最佳体验。"
+      ],
+      "Please open the document to view it.": [
+        "请打开文档查看。"
+      ],
+      "Please use another browser or download the file.": [
+        "请使用其他浏览器或下载文件。"
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "请稍候，数据正在与服务器同步。"
       ],
       "Poor connection": [
         "连接质量差"
@@ -2890,11 +2967,26 @@
       "Presenting": [
         "正在演示"
       ],
+      "Preview failed to be loaded": [
+        "预览加载失败"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "此浏览器当前不支持此文件类型的预览。"
+      ],
+      "Preview for this file type is not supported": [
+        "此文件类型暂不支持预览"
+      ],
+      "Preview of documents is not yet supported.": [
+        "暂不支持文档预览。"
+      ],
       "Preview unavailable": [
         "无法预览"
       ],
       "privacy": [
         "私密"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "暂不支持公开分享。"
       ],
       "Quick reactions": [
         "快速回应"
@@ -2937,6 +3029,9 @@
       ],
       "Rejecting": [
         "正在拒绝"
+      ],
+      "Restore": [
+        "还原"
       ],
       "Run your live camera through the custom background processor. Upload an image to use as the background.": [
         "通过自定义背景处理器运行实时摄像头画面，请上传一张图片作为背景。"
@@ -2995,11 +3090,23 @@
       "Thank you for joining.": [
         "感谢加入！"
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "下载次数是在线预览和实际下载的总次数。"
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "由于加密和签名的开销，加密后的数据会稍大一些，但这能确保数据的安全。"
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "会议主持已将您移出本次会议。若该操作有误，请联系会议主持以再次邀请您。"
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "您目前使用的浏览器不支持查看 PDF 文件，请下载后打开。"
+      ],
       "This conversation started before you joined.": [
         "会话在您加入之前就已开始！"
+      ],
+      "This file is too large to preview": [
+        "此文件太大，无法预览"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "这是一个端到端加密的聊天，消息为临时性质，通话结束后将自动消失。"
@@ -3060,6 +3167,12 @@
       ],
       "Unmute microphone": [
         "取消麦克风静音"
+      ],
+      "Unsaved changes": [
+        "更改未保存"
+      ],
+      "Unsupported file": [
+        "不支持文件"
       ],
       "Upgrade to record your meetings locally.": [
         "升级以在本地录制您的会议。"
@@ -3727,6 +3840,14 @@
         "登出而不重置密码？"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "在 ${ appName } 中打开"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "在 ${ appName } (Beta) 中打开"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "按字母顺序 (A–Z)"
@@ -3828,6 +3949,9 @@
       ],
       "Allow microphone": [
         "允许使用麦克风"
+      ],
+      "Are you sure you want to close the preview?": [
+        "确定要关闭预览吗？"
       ],
       "Are you sure?": [
         "是否确定？"
@@ -3934,6 +4058,9 @@
       "Joining meeting with ${ participantCount } other participant…": [
         "正在加入会议，还有其他 ${ participantCount } 名参与者…"
       ],
+      "Keyboard shortcuts": [
+        "键盘快捷键"
+      ],
       "Launching Meeting...": [
         "正在启动会议..."
       ],
@@ -3981,6 +4108,9 @@
       ],
       "Preparing your recording…": [
         "正在准备您的录制…"
+      ],
+      "Preview": [
+        "预览"
       ],
       "Publications": [
         "发布内容"
@@ -4045,6 +4175,12 @@
       "Title": [
         "标题"
       ],
+      "To preview this spreadsheet, download it.": [
+        "要预览此电子表格，请先下载"
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "要预览此电子表格，请在 ${ SHEETS_APP_NAME } 中打开或下载它。"
+      ],
       "Two-factor authentication": [
         "双因素身份验证"
       ],
@@ -4065,6 +4201,9 @@
       ],
       "What went wrong?": [
         "哪里出了问题？"
+      ],
+      "Your changes are not synced yet": [
+        "您的改动尚未同步"
       ],
       "Your recording is ready": [
         "您的录制已准备就绪"

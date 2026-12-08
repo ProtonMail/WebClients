@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Laufwerk gesperrt"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Bearbeiten"
       ],
@@ -773,11 +776,17 @@
       "No sensitive data": [
         "Keine sensiblen Daten"
       ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
       "Not now": [
         "Nicht jetzt"
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Öffnen"
@@ -940,6 +949,9 @@
       ],
       "Retry failed items": [
         "Fehlgeschlagene Einträge erneut versuchen"
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ],
       "Run diagnostics": [
         "Diagnose ausführen"
@@ -4196,9 +4208,6 @@
       "We were not able to load the folder contents": [
         "Der Ordnerinhalt konnte nicht geladen werden"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Es tut uns leid, aber das kostenlose Hochladen ist derzeit nicht verfügbar."
-      ],
       "Wrong billing address": [
         "Ungültige Rechnungsadresse"
       ],
@@ -4235,6 +4244,9 @@
       ],
       "You must set a name": [
         "Du musst einen Namen eingeben"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
       ],
       "You reached the maximum number of connected addresses": [
         "Die maximale Anzahl an verbundenen Adressen wurde erreicht"
@@ -4783,6 +4795,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5269,6 +5284,10 @@
         "${ providerFoldersNumLocalized } Kategorie in Gmail gefunden",
         "${ providerFoldersNumLocalized } Kategorien in Gmail gefunden"
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal }/${ providerCalendars.length } Kalender",
         "${ selectedCalendarsTotal }/${ providerCalendars.length } Kalendern"
@@ -5345,6 +5364,9 @@
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "30-Tage-Geld-zurück-Garantie: Kündige innerhalb von 30 Tagen nach dem Kauf und wende dich an unseren ${ customerSupportLink }, um eine Rückerstattung zu erhalten."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "Eine neue Version von ${ DRIVE_APP_NAME } ist verfügbar. Bitte lade neu, um die Suche weiter nutzen zu können."
       ],
@@ -5359,6 +5381,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Eine sichere Verbindung ist unerlässlich, wenn du auswärts arbeitest. Ein VPN schützt Unternehmensdaten vor Cyber-Bedrohungen und hält deine Arbeit privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Ein Benutzer ist ein Konto, das mit einem einzigen Benutzernamen, einem Postfach und einer Person verbunden ist."
@@ -5494,6 +5519,9 @@
       ],
       "Balance from your previous subscription": [
         "Guthaben von deinem vorherigen Abonnement"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "Da ${ DRIVE_APP_NAME } Ende-zu-Ende verschlüsselt ist, haben wir keinen Zugriff auf deine Dateien und können sie auch nicht für dich entschlüsseln. Um dein Laufwerk nach einem Zurücksetzen des Passworts zu entsperren, benötigst du eine der folgenden Optionen:"
@@ -6158,6 +6186,9 @@
       "No contacts added yet": [
         "Noch keine Kontakte hinzugefügt"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
+      ],
       "No email address": [
         "Keine E-Mail-Adresse"
       ],
@@ -6568,6 +6599,9 @@
       "Signature check will be ignored": [
         "Signaturprüfung wird ignoriert"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Einige Regierungen blockieren oder beschränken den Zugang zu bestimmten Websites. Ein VPN hilft, die Zensur zu umgehen und gleichzeitig deine Aktivitäten und deine Identität geheim zu halten."
       ],
@@ -6706,6 +6740,9 @@
       "This month": [
         "Diesen Monat"
       ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Dieser eindeutige Code kann von Webseiten und ISPs (Internetdiensteanbietern) verwendet werden, um deinen Standort und deinen Browserverlauf mit deinem Gerät zu verknüpfen."
       ],
@@ -6816,6 +6853,9 @@
       ],
       "UnionPay logo": [
         "Union Pay-Logo"
+      ],
+      "Unknown app": [
+        "Unbekannte App"
       ],
       "Unknown date": [
         "Unbekanntes Datum"
@@ -6962,9 +7002,6 @@
       ],
       "Week": [
         "Woche"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Willkommen bei ${ DRIVE_APP_NAME }. In den ersten 10 Minuten zählen die von dir hochgeladenen Dateien nicht zu deinem Speicherplatzkontingent."
       ],
       "What do you want to do?": [
         "Was möchtest du tun?"
@@ -10115,26 +10152,11 @@
       "Skip": [
         "Überspringen"
       ],
-      "Skip for now": [
-        "Vorerst überspringen"
-      ],
       "Try the app": [
         "App ausprobieren"
-      ],
-      "Upload file": [
-        "Datei hochladen"
-      ],
-      "Upload folder": [
-        "Ordner hochladen"
-      ],
-      "Upload more files": [
-        "Weitere Dateien hochladen"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 Minuten"
-      ],
       "Access your files on the go": [
         "Zugriff auf deine Dateien von unterwegs aus"
       ],
@@ -10153,9 +10175,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Bevorzugst du ${ DRIVE_APP_NAME } im hellen oder dunklen Modus? Wähle die Farbe, die dich am meisten inspiriert."
       ],
-      "Drag and drop your files here": [
-        "Zieh deine Dateien per Drag-and-drop hierhin"
-      ],
       "Edit documents online": [
         "Dokumente online bearbeiten"
       ],
@@ -10164,12 +10183,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Schnelleres Hochladen großer oder mehrerer Dateien"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "In dieser Zeit hochgeladene Dateien zählen nicht auf dein Speicherlimit."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Jetzt hochgeladene Dateien zählen nicht auf dein Speicherlimit"
       ],
       "Final approval in progress": [
         "Endgültige Genehmigung in Bearbeitung"
@@ -10204,23 +10217,14 @@
       "Invite team members": [
         "Teammitglieder einladen"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Bleib dran, indem du weitere Dateien hochlädst und so den in deinem Abonnement enthaltenen Speicher nutzt."
-      ],
       "Manage access": [
         "Zugriff verwalten"
       ],
       "Organize files right from your desktop": [
         "Dateien direkt von deinem Desktop verwalten"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Schütze deine Finanzdokumente, Ausweise, Projektdateien, Fotos und vieles mehr mit Ende-zu-Ende-Verschlüsselung."
-      ],
       "Scan the QR code to install the mobile app": [
         "Den QR-Code scannen, um die mobile App zu installieren"
-      ],
-      "Secure your files": [
-        "Schütze deine Dateien"
       ],
       "Securely share files and folders": [
         "Dateien und Ordner sicher teilen"
@@ -10234,17 +10238,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Der Besitzer muss den geteilten Zugang bestätigen. Sobald dies erledigt wurde, wirst du eine E-Mail erhalten."
       ],
-      "Upload your first file": [
-        "Lade deine erste Datei hoch"
-      ],
       "Work faster, smarter": [
         "Arbeite schneller und effizienter"
       ],
       "Work together": [
         "Zusammenarbeiten"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Du hast dir gerade kostenlosen Speicherplatz gesichert und deine Dateien mit Ende-zu-Ende-Verschlüsselung geschützt – in Rekordzeit."
       ]
     },
     "Onboarding Trial": {
@@ -10701,6 +10699,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ein Fehler ist aufgetreten. Die Überprüfung von ${ IDEAL_WERO_BRAND_NAME } ist fehlgeschlagen."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Etwas ist schiefgelaufen. Die Google Pay-Verifizierung ist fehlgeschlagen."
       ]
@@ -12448,9 +12449,6 @@
       "${ feature } is now active": [
         "${ feature } ist jetzt aktiv"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } kostenlose Uploads."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } Schreibassistent"
       ],
@@ -12847,9 +12845,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Mehr Speicherplatz mit ${ MAIL_APP_NAME } Plus erhalten"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Starte mit 10 Minuten kostenlosem Hochladen, das geht auf uns."
-      ],
       "Get the apps": [
         "Apps herunterladen"
       ],
@@ -13111,9 +13106,6 @@
       ],
       "Re-signing contacts": [
         "Kontakte neu signieren"
-      ],
-      "Ready, set, upload.": [
-        "Auf die Plätze, fertig, hochladen."
       ],
       "Recommended": [
         "Empfohlen"
@@ -13422,9 +13414,6 @@
       "We'd love to hear from you!": [
         "Wir würden uns freuen, von dir zu hören."
       ],
-      "Welcome offer": [
-        "Willkommensangebot"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Willkommen bei ${ BRAND_NAME } for Business"
       ],
@@ -13484,9 +13473,6 @@
       ],
       "Your welcome actions": [
         "Deine Begrüßungsaktionen"
-      ],
-      "You’re off to a great start!": [
-        "Das ist doch mal ein toller Start!"
       ],
       "You’ve got 5 GB of storage": [
         "Du hast 5 GB Speicherplatz"

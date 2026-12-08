@@ -6514,9 +6514,6 @@
       ]
     },
     "Header": {
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Перед ${ MAIL_APP_NAME }, якою електронною поштою ви користувалися найчастіше?"
-      ],
       "Contacts": [
         "Контакти"
       ],
@@ -6555,9 +6552,6 @@
       ],
       "Username": [
         "Ім'я користувача"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Яка головна причина, через яку ви приєдналися до ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7020,9 +7014,6 @@
         "${ currentProgress } з ${ totalProgress }",
         "${ currentProgress } з ${ totalProgress }",
         "${ currentProgress } з ${ totalProgress }"
-      ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } з ${ steps }"
       ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } о ${ formattedTime }"
@@ -7639,9 +7630,6 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Спілкуйтеся з ${ LUMO_SHORT_APP_NAME }, щоб шукати, читати, упорядковувати та створювати чернетки своїх електронних листів."
       ],
-      "Checked Proton support": [
-        "Перевірено службою підтримки Proton"
-      ],
       "Checking contact ${ progress } of ${ max }...": [
         "Перевірка контактів ${ progress } з ${ max }..."
       ],
@@ -8097,15 +8085,6 @@
       ],
       "here": [
         "тут"
-      ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Привіт, Lumo, перегляньте, чого найбільше надходить до моєї поштової скриньки, а також які в мене вже є теки й фільтри, а потім запропонуйте, як підтримувати порядок: що змінити в наявних і що нового варто додати. Спочатку розкажіть мені план і нічого не переміщуйте, доки я не скажу «так»."
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Привіт, Lumo, я від’їжджаю і хочу налаштувати автовідповідь «поза офісом». Запитай мене про дати та про те, що в ній має бути сказано, а потім покажи мені повідомлення, перш ніж ти її ввімкнеш."
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Привіт, Lumo, проведи мене через те, як ти можеш допомогти мені з моєю поштовою скринькою. Які види речей я можу попросити тебе зробити та з чим ти не можеш допомогти?"
       ],
       "Hide original message": [
         "Приховати оригінальне повідомлення"

@@ -681,6 +681,9 @@
       "Go to label": [
         "ラベルへ移動"
       ],
+      "Go to my mailing lists": [
+        "メーリングリストに移動"
+      ],
       "Go to next page": [
         "次のページに移動"
       ],
@@ -1816,6 +1819,11 @@
     "action": {
       "Search messages": [
         "メッセージを検索"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "信頼された鍵"
       ]
     },
     "Action: rename folder": {
@@ -6501,9 +6509,6 @@
       "App": [
         "アプリ"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "${ MAIL_APP_NAME }を使い始める前、最もよく使用していたメールサービスは何ですか。"
-      ],
       "Contacts": [
         "連絡先"
       ],
@@ -6518,6 +6523,9 @@
       ],
       "Hardware not compatible": [
         "ハードウェアと互換性がありません"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME }の改善にご協力ください"
       ],
       "Password ends with": [
         "パスワードの末尾"
@@ -6548,9 +6556,6 @@
       ],
       "Username": [
         "ユーザー名"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "${ MAIL_APP_NAME }を利用する主な理由は？"
       ]
     },
     "Hint": {
@@ -6972,9 +6977,6 @@
       "${ currentProgress } out of ${ totalProgress }": [
         "${ totalProgress } のうち ${ currentProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } / ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } の ${ formattedTime }"
       ],
@@ -7103,6 +7105,9 @@
       ],
       "${ pureAttachmentsCount } file attached": [
         "${ pureAttachmentsCount } 件の添付ファイル"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length }個の簡単な質問です。ご利用のきっかけを教えてください。回答は今後の開発の参考にさせていただきます。"
       ],
       "${ receivedMessagesCount } email last month": [
         "先月受信した${ receivedMessagesCount }件のメール"
@@ -7326,9 +7331,6 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "${ maxContact } の制限まで、すべての連絡先がインポートされます"
       ],
-      "Almost done": [
-        "あと少しです"
-      ],
       "American Express SafeKey logo": [
         "American Express SafeKey ロゴ"
       ],
@@ -7443,14 +7445,14 @@
       "Awaiting transaction": [
         "取引待ち"
       ],
-      "Back": [
-        "戻る"
-      ],
       "Background color": [
         "背景色"
       ],
       "Balance from your previous subscription": [
         "前回の定期購入時の残高"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "お問い合わせ内容に応じて、AIアシスタントが追加情報の確認や解決策の提案を行ってから、担当者におつなぎすることがあります。${ learnMoreLink }"
       ],
       "Based only on which emails you've opened.": [
         "開封したメールのみに基づいています。"
@@ -7518,20 +7520,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "${ LUMO_SHORT_APP_NAME } とチャットして、メールの検索、閲覧、整理、下書きを作成できます。"
       ],
-      "Checked Proton support": [
-        "Proton サポートを確認しました"
+      "Checked ${ BRAND_NAME } support": [
+        "${ BRAND_NAME }のサポートを確認しました"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "${ max } のうち ${ progress } の連絡先を確認しています..."
       ],
       "Choose a plan that works best for you.": [
         "お客様に最適なプランをお選びください。"
-      ],
-      "Choose all that apply.": [
-        "複数選択可"
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "一つ選びましょう。${ MAIL_APP_NAME }をよりよくするために役立ちます。"
       ],
       "Choose your service to connect with": [
         "接続するサービスを選択してください"
@@ -7704,9 +7700,6 @@
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy ロゴ"
       ],
-      "Dismiss": [
-        "閉じる"
-      ],
       "Do you remember your password?": [
         "パスワードを覚えていますか？"
       ],
@@ -7866,6 +7859,9 @@
       "Encrypt message": [
         "メッセージを暗号化"
       ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "${ count } 個のファイルを暗号化して ${ DRIVE_SHORT_APP_NAME } に保存しています。このメールを閉じても処理は続行されます。"
+      ],
       "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
         "${ DRIVE_SHORT_APP_NAME }へ暗号化・保存中です。このメール画面を閉じても続行されます。"
       ],
@@ -8013,17 +8009,17 @@
       "Here's what happens when you continue:": [
         "続行すると、次の処理が行われます:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Lumo、受信トレイにどんなメールが一番多く届いているか、それと既存のフォルダーやフィルターを確認して、受信トレイを整理するための提案をして。今ある設定のどこを変更すべきか、新しく追加するとよいものがあれば教えて。まずは計画を説明してね。私が同意するまでは何も移動しないで。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "${ LUMO_SHORT_APP_NAME }、受信トレイに最も多く届いているメールと、すでにあるフォルダーやフィルターを確認して、整理を保つ方法を提案してください。既存のものについて変えるべき点と、新たに追加する価値のあるものを教えてください。まずプランを説明してください。私が承認するまで何も移動しないでください。"
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hey Lumo、旅行に行くから不在通知を設定して。日付とメッセージの内容を確認して、有効にする前にメッセージを見せてくれ。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "${ LUMO_SHORT_APP_NAME }、不在にするので不在時の自動返信を設定したいです。日程と本文を私に確認してから有効にする前にメッセージを見せてください。"
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Lumo、ここ7日間に届いたメールを検索して、実際に返信が必要なものを教えてください。何についての依頼なのかを1行ずつ簡潔にまとめて、対応不要なものは除外してください。"
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "${ LUMO_SHORT_APP_NAME }、ここ7日間に届いたメールを検索して、実際に返信が必要なものを教えてください。何についての依頼なのかを1行ずつ簡潔にまとめて、対応不要なものは除外してください。"
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hey Lumo、私のメールボックスについて何を手伝ってくれるのか教えて。どんなことを頼めるの？どんなことは手伝ってくれないの？"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "${ LUMO_SHORT_APP_NAME }、あなたがメールボックスをどのように手伝えるのか教えてください。どんなことを頼めますか。また、手伝えないことは何ですか。"
       ],
       "Hide original message": [
         "元のメッセージを非表示"
@@ -8358,9 +8354,6 @@
       "newsletter": [
         "ニュースレター"
       ],
-      "Next": [
-        "次へ"
-      ],
       "Next time you sign in to your other account": [
         "次回、別のアカウントにサインインするとき"
       ],
@@ -8474,9 +8467,6 @@
       ],
       "On public WiFi networks": [
         "公共のWiFiネットワーク上にて"
-      ],
-      "One last step": [
-        "最後のステップ"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "相手から「漏洩」と判断された鍵があります。対象の鍵の信頼を解除することを推奨します。"
@@ -8663,6 +8653,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "ドキュメントの公開共有はまだサポートされていません。"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "質問 ${ questionNumber }/${ questionCount }"
+      ],
+      "Quick survey": [
+        "簡単なアンケート"
       ],
       "Quickly spot": [
         "すばやく見つける"
@@ -11747,6 +11743,14 @@
         "${ reason } を有効にする"
       ]
     },
+    "lumo_2026: feature": {
+      "API access, with ${ credits } credit a month": [
+        "APIアクセス、月${ credits }クレジット"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API アクセス、1ユーザーあたり月${ credits }クレジット"
+      ]
+    },
     "Mail import summary": {
       "Import all messages from ${ itemsToImportCount } folder and label them as": [
         "${ itemsToImportCount } フォルダーからすべてのメッセージをインポートし、それらを次のようにラベル付けします"
@@ -11955,6 +11959,9 @@
       ],
       "How to import emails from Yahoo": [
         "Yahoo からメールをインポートする方法"
+      ],
+      "Re-sign contact": [
+        "連絡先を再署名"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -13224,6 +13231,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } は、お客様がこれ以上インターネット上で追いかけ回されないようにします。"
       ],
+      "A friend, family member or colleague": [
+        "友人、家族、同僚"
+      ],
+      "A review or article": [
+        "レビューや記事"
+      ],
+      "A search engine or app store": [
+        "検索エンジンまたはアプリストア"
+      ],
       "Activate premium features": [
         "プレミアム機能を有効にする"
       ],
@@ -13235,6 +13251,12 @@
       ],
       "Advanced encryption": [
         "高度な暗号化"
+      ],
+      "AI tools": [
+        "AIツール"
+      ],
+      "An online ad": [
+        "オンライン広告"
       ],
       "Android": [
         "Android"
@@ -13250,6 +13272,15 @@
       ],
       "browser": [
         "ブラウザ"
+      ],
+      "Choose all that apply": [
+        "当てはまるものをすべて選択してください"
+      ],
+      "Choose one": [
+        "1つ選択してください"
+      ],
+      "Choose up to three": [
+        "最大3つまで選択してください"
       ],
       "Choose your inbox layout": [
         "メールボックス画面の表示"
@@ -13278,8 +13309,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "メールと最適化されたモバイルエクスペリエンスへいつでもアクセスするためには、 ${ mobileAppAppStoreLink } または ${ mobileAppGooglePlayLink } アプリをダウンロードしてください。"
       ],
+      "For work or my business": [
+        "仕事または事業用"
+      ],
       "Get notified if your password is compromised.": [
         "パスワードの安全性が損なわれた場合に通知を受け取る"
+      ],
+      "Haven't decided yet": [
+        "まだ決めていません"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "${ BRAND_NAME }をどこで知りましたか?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }をどのように利用する予定ですか？"
       ],
       "I don't want to use Big Tech anymore": [
         "もう大手テクノロジー企業のサービスを使いたくない"
@@ -13287,8 +13330,8 @@
       "I need a new email address": [
         "新しいメールアドレスが必要です"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Protonの他のアプリを使っている、またはすべてを1か所にまとめたい"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "他の${ BRAND_NAME }アプリも使っている、またはすべてを1か所にまとめたい"
       ],
       "I want an inbox without ads or spam": [
         "広告や迷惑メールのない受信トレイが欲しい"
@@ -13302,8 +13345,17 @@
       "iOS": [
         "iOS"
       ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "今のメールはそのまま使い、より高いプライバシーが必要なメールには${ BRAND_NAME }を使う"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "現在のメールは残し、${ BRAND_NAME }はオンラインアカウントやニュースレターに使う"
+      ],
       "Let's get started": [
         "始めましょう"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME }をメインのメールにする"
       ],
       "Make the most of your paid plan.": [
         "有料プランを最大限に活用してください。"
@@ -13332,23 +13384,44 @@
       "Set a display name": [
         "表示名を設定する"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "SNSやフォーラム(例:Instagram、Reddit)"
+      ],
       "Start using ${ BRAND_NAME }": [
         "${ BRAND_NAME }を使い始めましょう"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "より短く、覚えやすいメールアドレスを使い始めましょう。"
       ],
+      "Switch from my current email to here over time": [
+        "今のメールから少しずつこちらに切り替える"
+      ],
       "Tell us in a few words": [
         "簡単に教えてください"
       ],
+      "This is my first email": [
+        "これは最初のメールです"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "利用開始の前に、表示名を設定してください。あなたがメール送信した人や予定に招待した人、ファイルを共有した人に表示されます。"
+      ],
+      "Use it for private or sensitive mail": [
+        "プライベートなメールや機密性の高いメールに使う"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "主にサインアップやアカウントに使用"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } へようこそ"
       ],
       "Where privacy is default.": [
         "プライバシーが最初から組み込まれている場所。"
+      ],
+      "Which email did you use before?": [
+        "以前はどのメールを使っていましたか?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }を利用しようと思ったきっかけは何ですか？"
       ],
       "You are all set!": [
         "準備完了です！"
@@ -13361,6 +13434,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "ドメインとサブスクリプションを使用する準備ができました。"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube、ポッドキャスト、クリエイター"
       ]
     },
     "Onboarding Proton": {
@@ -15193,6 +15269,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "サブスクリプションに含まれているものをチェックして、特典を楽しみましょう。"
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "${ driveLogo }をクリックするとメールの添付ファイルを暗号化して${ DRIVE_SHORT_APP_NAME }に保存できます。"
+      ],
       "Discover your subscription benefits": [
         "サブスクリプションの特典をご覧ください"
       ],
@@ -15201,6 +15280,9 @@
       ],
       "Keep your inbox this tidy": [
         "受信トレイをすっきり保つ"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "新機能: 添付ファイルを${ DRIVE_APP_NAME }に保存"
       ],
       "Schedule send": [
         "送信予約"
@@ -15398,6 +15480,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Apple App Storeの場合: Apple App Storeのアカウントにサインインしてから、${ subscriptions }を選択してください。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Google Playの場合: Play Storeのアカウントにサインインしてから、${ subscriptions }を押してください。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -15410,6 +15498,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "${ subscriptionManager } でサブスクリプションを管理します"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Google PlayとApple App Storeでサブスクリプションを管理"
+      ],
       "Subscriptions": [
         "サブスクリプション"
       ],
@@ -15418,6 +15509,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "お客様のプランはiOSアプリを使用して購入されました。そのため、プランの変更やお支払いの詳細を更新するには、Apple App Storeにアクセスする必要があります。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "プランはAndroidアプリとiOSアプリで購入されています。そのため、プランの変更や支払い情報の更新を行うには、それぞれのプランの購入に使用したストアにアクセスする必要があります。"
       ]
     },
     "subscription downgrading info": {
@@ -16743,6 +16837,9 @@
       ],
       "Insert contacts": [
         "連絡先を挿入"
+      ],
+      "Insert image": [
+        "画像を挿入"
       ],
       "Invalid verification code": [
         "無効な検証コードです"

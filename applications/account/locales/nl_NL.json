@@ -275,6 +275,9 @@
       "Change configuration": [
         "Configuratie wijzigen"
       ],
+      "Change email": [
+        "E-mailadres wijzigen"
+      ],
       "Change keys": [
         "Wijzig sleutels"
       ],
@@ -1439,6 +1442,9 @@
       "Review recovery options": [
         "Herstelopties bekijken"
       ],
+      "review your active sessions": [
+        "bekijk uw actieve sessies"
+      ],
       "Revoke": [
         "Intrekken"
       ],
@@ -1679,6 +1685,9 @@
       "Spam": [
         "Spam"
       ],
+      "Special Offer": [
+        "Speciale Aanbieding"
+      ],
       "Start free trial": [
         "Start gratis proefperiode"
       ],
@@ -1720,6 +1729,9 @@
       ],
       "Switch or add account": [
         "Account toevoegen of wisselen"
+      ],
+      "Switch to ${ planName }": [
+        "Overstappen naar ${ planName }"
       ],
       "Switch to free plan": [
         "Schakel over naar het gratis abonnement"
@@ -8978,6 +8990,9 @@
       "Status": [
         "Status"
       ],
+      "Time": [
+        "Tijd"
+      ],
       "User": [
         "Gebruiker"
       ],
@@ -9869,6 +9884,9 @@
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Een telefoonnummer kan gebruikt worden ter verificatie van één ${ BRAND_NAME } account"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Er is een poging gedaan om in te loggen op uw ${ BRAND_NAME }-account met uw wachtwoord. Bevestig dat u dit zelf heeft gedaan om door te gaan."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Een gebruiker is een account geassocieerd met een enkele gebruikersnaam, mailbox en persoon"
@@ -11148,9 +11166,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "Importeren toont eenmalige overdrachten van e-mail, agenda's, contacten of bestanden naar uw ${ BRAND_NAME }-account."
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Importeer eenmalige overdrachten van e-mails, agenda’s of contactpersonen naar uw ${ BRAND_NAME }-account."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "BELANGRIJK: Als uw DNS-console CNAME waarden niet toestaat te eindigen met een punt, kunt u de laatste stip in de CNAME waarden verwijderen."
       ],
@@ -11502,6 +11517,9 @@
       ],
       "No payment is required at this time.": [
         "Er is op dit moment geen betaling vereist."
+      ],
+      "No payment is required.": [
+        "Er hoeft niet te worden betaald."
       ],
       "No results found": [
         "Geen resultaten gevonden"
@@ -13128,7 +13146,7 @@
         "U zult niet in staat zijn om vergrendelde gegevens te herstellen met behulp van uw gedownloade herstelbestanden. Hiermee schakelt u ook de op toestel-gebaseerde herstelfunctie uit."
       ],
       "You'll choose a new username": [
-        "Je kiest een nieuwe gebruikersnaam"
+        "U kiest een nieuwe gebruikersnaam"
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "U ontvangt het tegoed 1 maand nadat uw vriend(in) zich abonneert op een jaarlijks abonnement, en 2 maanden nadat zij zich abonneren op een maandelijks abonnement."
@@ -15670,9 +15688,6 @@
       "Type": [
         "Type"
       ],
-      "Use default value (e.g. “@”)": [
-        "Gebruik standaardwaarde (bijvoorbeeld “@”)"
-      ],
       "Valid ${ group.name } record found": [
         "Geldig ${ group.name } record gevonden"
       ]
@@ -17423,6 +17438,9 @@
       "Unlimited folders, labels, and filters": [
         "Ongelimiteerde mappen, labels en filters"
       ],
+      "Unlimited items": [
+        "Onbeperkt aantal items"
+      ],
       "Unlimited labels": [
         "Onbeperkt aantal labels"
       ],
@@ -18369,6 +18387,9 @@
       ],
       "**Add a payment method** to keep using all of the features after your trial ends.": [
         "**Voeg een betaalmethode toe** om na afloop van uw proefperiode gebruik te kunnen blijven maken van alle functies."
+      ],
+      "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
+        "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
@@ -24479,9 +24500,6 @@
       "Bridge for ${ platform }": [
         "Bridge voor ${ platform }"
       ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Neem ${ BRAND_NAME } mee naar het werk. Verdien credits."
-      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Voeg uw Gmail toe aan ${ MAIL_APP_NAME }"
       ],
@@ -25820,6 +25838,9 @@
       "Spam, block, and allow lists": [
         "Spam, blokkeer en accepteer lijsten"
       ],
+      "Special offer": [
+        "Speciale aanbieding"
+      ],
       "Special Offer": [
         "Speciale aanbieding"
       ],
@@ -25843,6 +25864,9 @@
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Verbeter uw veiligheid op al uw apparaten met ${ passPlusPlanName }. ${ upgradeButton }"
+      ],
+      "Subscribe to ${ planTitle }": [
+        "Abonneren op ${ planTitle }"
       ],
       "Subscription": [
         "Abonnement"

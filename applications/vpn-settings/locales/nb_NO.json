@@ -445,6 +445,9 @@
       "Change configuration": [
         "Endre konfigurasjon"
       ],
+      "Change email": [
+        "Endre e-post"
+      ],
       "Change keys": [
         "Endre nøkler"
       ],
@@ -1476,6 +1479,9 @@
       ],
       "Start live chat": [
         "Start direkte chat"
+      ],
+      "Start over": [
+        "Begynn forfra"
       ],
       "Start subscription": [
         "Start abonnement"
@@ -5104,6 +5110,9 @@
       "Amount below minimum (${ minimumAmount }).": [
         "Beløp under minimum (${ minimumAmount })."
       ],
+      "An administrator denied the password reset": [
+        "En administrator nektet tilbakestillingen av passordet"
+      ],
       "Authentication canceled.": [
         "Autentisering avbrutt"
       ],
@@ -5696,6 +5705,9 @@
       "You must set a name": [
         "Du må angi et navn"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
+      ],
       "You reached the maximum number of connected addresses": [
         "Du har nådd det maksimale antallet tilkoblede adresser"
       ],
@@ -5707,6 +5719,9 @@
       ],
       "Your import will not be processed.": [
         "Importen din blir ikke behandlet."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Organisasjonen administrerer passordet ditt. Kontakt administratoren din for å tilbakestille det."
       ],
       "Your password couldn't be reset. Please try again.": [
         "Passordet ditt kunne ikke tilbakestilles. Prøv igjen."
@@ -6454,6 +6469,12 @@
         "Sikkerhetsnøkler"
       ]
     },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkkel kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker.",
+        "Med flere enn ${ maxReliableSecurityKeyLength } sikkerhetsnøkler kan innloggingen mislykkes i eldre versjoner av macOS og iOS, for eksempel i Safari og Firefox. Hvis det skjer, fjern nøklene du ikke lenger bruker."
+      ]
+    },
     "file size format": {
       "byte": [
         "byte",
@@ -7154,6 +7175,9 @@
       "${ BRAND_NAME } is independently funded and operates without advertising. Below are examples of how this independence has been used in practice.": [
         "${ BRAND_NAME } er uavhengig finansiert og opererer uten reklame. Nedenfor finner du eksempler på hvordan denne uavhengigheten har blitt brukt i praksis."
       ],
+      "${ BRAND_NAME } is privacy you can trust, ensured by strong encryption, open-source code, and Swiss privacy laws. We believe nobody should be able to exploit your data, period. Our technology and business are based upon this fundamentally stronger definition of privacy.": [
+        "${ BRAND_NAME } er personvern du kan klarére, sikret av sterk kryptering, åpen kildekode og sveitsiske personvernlover. Vi mener at ingen skal kunne utnytte dataene dine, punktum. Vår teknologi og virksomhet er basert på denne fundamentalt sterkere definisjonen av personvern."
+      ],
       "${ BRAND_NAME } never shares your information with third parties. Data comes from ${ BRAND_NAME }'s own analyses and Constella Intelligence.": [
         "${ BRAND_NAME } deler aldri informasjonen din med tredjeparter. Data kommer fra ${ BRAND_NAME }s egne analyser og Constella Etterretning."
       ],
@@ -7644,6 +7668,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "Beløp under minimum (${ amount })."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "En administrator nektet tilbakestillingen av passordet. Kontakt administratoren din hvis problemet vedvarer."
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "Et e-postalias fungerer som en e-postadresse, men reduserer søppelpost og holder den faktiske e-postadressen og identiteten din skjult."
@@ -8550,6 +8577,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Bare bekreft valget ditt og vi vil gjøre resten."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Hold denne siden åpen. Når administratoren din godkjenner det, kan du angi det nye passordet ditt."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Hold informasjonen din sikrere og mer privat med disse veiledningene og tipsene."
       ],
@@ -8836,6 +8866,9 @@
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Våre varsler prioriterer sikkerhet. Hvis du ikke gjenkjenner noe av informasjonen som er brutt, kan du trygt ignorere denne rapporten."
+      ],
+      "Over 100 million people and businesses have signed up for ${ BRAND_NAME }.": [
+        "Over 100 millioner mennesker og bedrifter har meldt seg på ${ BRAND_NAME }."
       ],
       "P2P": [
         "P2P"
@@ -9970,6 +10003,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "Du kan kun ha én chat-instans åpen om gangen. Lukk tidligere samtaler før du starter en ny."
       ],
+      "You can safely close this tab.": [
+        "Du kan trygt lukke denne fanen."
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Du kan aktivere varsler for å få varsler når det kommer nye e-postmeldinger i denne mappen."
       ],
@@ -10175,6 +10211,9 @@
       ],
       "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
         "Organisasjonen din har deaktivert opprettelse av personlig tilgangstoken. Aktiver det før du legger til tjenestekontoer."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Organisasjonen administrerer kontoen din. Del denne bekreftelseskoden med en administrator for organisasjonen din, slik at de kan godkjenne tilbakestillingen av passordet ditt."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "Organisasjonen bruker enkel pålogging (SSO). Trykk på 'logg på' for å fortsette med SSO-leverandøren."
@@ -17027,6 +17066,9 @@
       "Grant access to users?": [
         "Vil du gi brukere tilgang?"
       ],
+      "If you closed it, start again from the app.": [
+        "Hvis du lukket den, start på nytt fra appen."
+      ],
       "If you didn't make this request, cancel it now.": [
         "Hvis du ikke sendte denne forespørselen, kanseller den nå."
       ],
@@ -17147,6 +17189,9 @@
       "User details:": [
         "Brukerdetaljer:"
       ],
+      "Verification didn't finish": [
+        "Bekreftelsen ble ikke fullført"
+      ],
       "Welcome": [
         "Velkommen"
       ],
@@ -17161,6 +17206,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "Ditt gamle passord blir **reservepassordet**. Du vil kunne bruke det til å autorisere enkel pålogging (SSO) på nye enheter i fremtiden."
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "Innloggingen via organisasjonen din kunne ikke sendes tilbake til ${ BRAND_NAME }-vinduet som ba om den. Gå tilbake til det vinduet og prøv igjen."
       ],
       "Your SSO configuration will be deleted.": [
         "SSO-konfigurasjonen din vil bli slettet."
@@ -18580,6 +18628,9 @@
       "Are you trying to sign in?": [
         "Prøver du å logge på?"
       ],
+      "Ask your administrator to approve": [
+        "Be administratoren om å godkjenne"
+      ],
       "Ask your emergency contacts for help": [
         "Be nødkontaktene dine om hjelp"
       ],
@@ -18594,9 +18645,6 @@
       ],
       "Block trackers and malware": [
         "Blokkér sporere og skadelig programvare"
-      ],
-      "Bring ${ BRAND_NAME } to Work. Earn credits.": [
-        "Ta med ${ BRAND_NAME } på arbeid. Tjen kreditter."
       ],
       "Can you access your session in the browser?": [
         "Har du tilgang til økten din i nettleseren?"
@@ -19157,6 +19205,9 @@
       "IP": [
         "IP"
       ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "Kjenner du en bedrift som kan dra nytte av ${ BRAND_NAME }? Tjen kreditter."
+      ],
       "Language and time": [
         "Språk og tid"
       ],
@@ -19381,6 +19432,9 @@
       ],
       "Report a problem": [
         "Rapporter et problem"
+      ],
+      "Request denied": [
+        "Forespørsel avvist"
       ],
       "Request new code": [
         "Be om en ny kode"

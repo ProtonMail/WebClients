@@ -237,6 +237,9 @@
       "Deny ${ participantName }": [
         "Odmów: ${ participantName }"
       ],
+      "Details": [
+        "Szczegóły"
+      ],
       "Disable ${ participantName }'s video": [
         "Wyłącz wideo użytkownika ${ participantName }"
       ],
@@ -306,6 +309,9 @@
       "End meeting for all": [
         "Zakończ spotkanie dla wszystkich"
       ],
+      "Fit to window": [
+        "Dopasuj do okna"
+      ],
       "Forgot password?": [
         "Nie pamiętasz hasła?"
       ],
@@ -369,6 +375,9 @@
       "Lower hand": [
         "Opuść rękę"
       ],
+      "Mark as favorite": [
+        "Dodaj do ulubionych"
+      ],
       "Minimize preview": [
         "Minimalizuj podgląd"
       ],
@@ -401,6 +410,9 @@
       ],
       "Not now": [
         "Nie teraz"
+      ],
+      "Open": [
+        "Otwórz"
       ],
       "Open link": [
         "Otwórz link"
@@ -459,6 +471,9 @@
       "Reload": [
         "Odśwież"
       ],
+      "Remove from favorites": [
+        "Usuń z ulubionych"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Usuń reakcję ${ emoji }, ${ identities.length } reakcja",
         "Usuń reakcję ${ emoji }, ${ identities.length } reakcje",
@@ -486,8 +501,14 @@
       "Reset to defaults": [
         "Przywróć domyślne"
       ],
+      "Restore": [
+        "Przywróć"
+      ],
       "Resume": [
         "Wznów"
+      ],
+      "Retry": [
+        "Spróbuj ponownie"
       ],
       "Return to dashboard": [
         "Powrót do pulpitu"
@@ -519,14 +540,29 @@
       "Send reply": [
         "Wyślij odpowiedź"
       ],
+      "Set as album cover": [
+        "Ustaw jako okładkę albumu"
+      ],
       "Settings": [
         "Ustawienia"
+      ],
+      "Share": [
+        "Udostępnij"
+      ],
+      "Share via link": [
+        "Udostępnij przez link"
+      ],
+      "Sharing options": [
+        "Opcje udostępniania"
       ],
       "Show options": [
         "Pokaż opcje"
       ],
       "Show participants": [
         "Pokaż uczestników"
+      ],
+      "Show preview": [
+        "Pokaż podgląd"
       ],
       "Show timezones": [
         "Pokaż strefy czasowe"
@@ -603,11 +639,17 @@
       "The current link will stop working.": [
         "Obecny link przestanie działać."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Try again": [
         "Spróbuj ponownie"
       ],
       "Try another method": [
         "Użyj innej metody"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Spróbuj zapisać ponownie. Zapisanie nie powiodło się: ${ saveError }"
       ],
       "Upgrade": [
         "Ulepsz"
@@ -656,6 +698,17 @@
       ],
       "Waiting room enabled": [
         "Poczekalnia włączona"
+      ],
+      "Zoom in": [
+        "Powiększ"
+      ],
+      "Zoom out": [
+        "Pomniejsz"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Otwórz w ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -1754,11 +1807,11 @@
       "Failed to decrypt session key": [
         "Nie udało się odszyfrować klucza sesji"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Nie udało się dołączyć do spotkania. Spróbuj ponownie później."
-      ],
       "Failed to join meeting. Please try again.": [
         "Nie udało się dołączyć do spotkania. Spróbuj ponownie."
+      ],
+      "Failed to load the STL preview": [
+        "Nie udało się załadować podglądu STL"
       ],
       "Failed to rotate personal meeting link": [
         "Nie udało się zmienić osobistego linku do spotkania"
@@ -1822,9 +1875,6 @@
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Pole musi zawierać co najmniej ${ minimumLength } znaków."
-      ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "To spotkanie działa w starszej wersji, gospodarz musi je zakończyć i odświeżyć Meet, aby uruchomić je ponownie w najnowszej wersji."
       ],
       "Try using only letters, numerals, and _.-": [
         "Użyj tylko liter, cyfr i znaków _.-"
@@ -2036,6 +2086,12 @@
       " and ": [
         " i "
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: obraz w pełnym rozmiarze"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: podgląd w niskiej rozdzielczości"
+      ],
       "${ maxParticipants } participant limit reached": [
         "Osiągnięto limit ${ maxParticipants } uczestników"
       ],
@@ -2090,8 +2146,14 @@
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Numer telefonu może zostać użyty do weryfikacji tylko jednego konta ${ BRAND_NAME }"
       ],
+      "All your changes will be lost.": [
+        "Wszystkie zmiany zostaną utracone."
+      ],
       "Anonymous ${ particle } ${ participantNumber }": [
         "Anonimowy ${ particle } ${ participantNumber }"
+      ],
+      "Are you sure you want to discard your changes?": [
+        "Czy na pewno chcesz odrzucić wprowadzone zmiany?"
       ],
       "Are you sure you want to leave?": [
         "Czy na pewno chcesz wyjść?"
@@ -2285,6 +2347,9 @@
       "Loading meetings...": [
         "Ładowanie spotkań…"
       ],
+      "Loading preview": [
+        "Ładowanie podglądu"
+      ],
       "Loading recordings…": [
         "Ładowanie nagrań…"
       ],
@@ -2408,8 +2473,20 @@
       "Paste your ${ MEET_APP_NAME } link to join a secure meeting": [
         "Wklej link ${ MEET_APP_NAME }, aby dołączyć do bezpiecznego spotkania"
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Poproś właściciela o bezpośrednie udostępnienie dokumentu."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Aby uzyskać jak najlepsze wrażenia, włącz dostęp do ${ microphoneLinkButton }${ andString }${ cameraLinkButton }."
+      ],
+      "Please open the document to view it.": [
+        "Otwórz dokument, aby go zobaczyć."
+      ],
+      "Please use another browser or download the file.": [
+        "Użyj innej przeglądarki lub pobierz plik."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Poczekaj na synchronizację zmian z serwerem."
       ],
       "Poor connection": [
         "Słabe połączenie"
@@ -2420,8 +2497,23 @@
       "Presenting": [
         "Prezentowanie"
       ],
+      "Preview failed to be loaded": [
+        "Załadowanie podglądu nie powiodło się"
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Podgląd tego pliku nie jest obsługiwany w tej przeglądarce."
+      ],
+      "Preview for this file type is not supported": [
+        "Podgląd dla tego typu pliku nie jest obsługiwany"
+      ],
+      "Preview of documents is not yet supported.": [
+        "Podgląd dokumentu nie jest obsługiwany."
+      ],
       "privacy": [
         "prywatności"
+      ],
+      "Public sharing of documents is not yet supported.": [
+        "Publiczne udostępnianie dokumentów nie jest obsługiwane."
       ],
       "Quick reactions": [
         "Szybkie reakcje"
@@ -2461,6 +2553,9 @@
       ],
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Odświeżenie strony lub ${ link } rozwiąże automatycznie większość problemów."
+      ],
+      "Restore": [
+        "Przywróć"
       ],
       "Schedule your next meeting. Create an account to schedule meetings with your calendar.": [
         "Zaplanuj swoje następne spotkanie. Utwórz konto, aby planować spotkania za pomocą kalendarza."
@@ -2516,11 +2611,23 @@
       "Thank you for joining.": [
         "Dziękujemy za dołączenie."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Liczba pobrań obejmuje rzeczywiste pobrania i podgląd plików."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Zaszyfrowane dane zajmują więcej miejsca ze względu na proces szyfrowania oraz podpisy zapewniające bezpieczeństwo danych."
+      ],
       "The host has removed you from this meeting. If this was a mistake, ask the host to invite you again.": [
         "Właściciel spotkania usunął Cię z tego spotkania. Jeśli to pomyłka, poproś właściciela o ponowne zaproszenie."
       ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Ta przeglądarka nie obsługuje podglądu dokumentów PDF. Pobierz plik."
+      ],
       "This conversation started before you joined.": [
         "Ten wątek rozpoczął się przed Twoim dołączeniem."
+      ],
+      "This file is too large to preview": [
+        "Plik jest zbyt duży do podglądu"
       ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "To jest w pełni zaszyfrowany czat z tymczasowymi wiadomościami, które znikają po zakończeniu połączenia."
@@ -2575,6 +2682,12 @@
       ],
       "Unmute microphone": [
         "Wyłącz wyciszenie mikrofonu"
+      ],
+      "Unsaved changes": [
+        "Niezapisane zmiany"
+      ],
+      "Unsupported file": [
+        "Plik jest nieobsługiwany"
       ],
       "Upgrade to record your meetings locally.": [
         "Ulepsz plan, aby nagrywać swoje spotkania lokalnie."
@@ -2781,6 +2894,9 @@
       ],
       "Leave meeting options": [
         "Opcje opuszczenia spotkania"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Manage recordings": [
         "Zarządzaj nagraniami"
@@ -3141,6 +3257,14 @@
         "Wylogować się bez resetowania hasła?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otwórz w ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otwórz w ${ appName } (beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Alfabetycznie (A–Z)"
@@ -3235,6 +3359,9 @@
       "Allow microphone": [
         "Zezwól na mikrofon"
       ],
+      "Are you sure you want to close the preview?": [
+        "Czy na pewno chcesz zamknąć podgląd?"
+      ],
       "Are you sure?": [
         "Czy na pewno?"
       ],
@@ -3316,6 +3443,9 @@
         "Dołączanie do spotkania z ${ participantCount } innymi uczestnikami…",
         "Dołączanie do spotkania z ${ participantCount } innego uczestnika…"
       ],
+      "Keyboard shortcuts": [
+        "Skróty klawiszowe"
+      ],
       "Launching Meeting...": [
         "Uruchamianie spotkania..."
       ],
@@ -3360,6 +3490,9 @@
       ],
       "Preparing your recording…": [
         "Przygotowywanie nagrania…"
+      ],
+      "Preview": [
+        "Podgląd"
       ],
       "Publications": [
         "Publikacje"
@@ -3421,6 +3554,12 @@
       "Title": [
         "Tytuł"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, pobierz go."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Aby wyświetlić podgląd tego arkusza kalkulacyjnego, otwórz go w ${ SHEETS_APP_NAME } lub pobierz."
+      ],
       "Two-factor authentication": [
         "Uwierzytelnianie dwustopniowe"
       ],
@@ -3432,6 +3571,9 @@
       ],
       "What went wrong?": [
         "Co poszło nie tak?"
+      ],
+      "Your changes are not synced yet": [
+        "Zmiany nie zostały zsynchronizowane"
       ],
       "Your recording is ready": [
         "Twoje nagranie jest gotowe"

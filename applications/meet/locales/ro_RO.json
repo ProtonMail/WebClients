@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "${ file.name } s-a atașat"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } este gata de trimis"
+      ],
       "${ name } joined the meeting": [
         "${ name } s-a alăturat conferinței"
       ],
@@ -255,6 +261,9 @@
       "Assign new host": [
         "Desemnare gazdă nouă"
       ],
+      "Attach a file": [
+        "Atașare fișier"
+      ],
       "Attach screenshot(s)": [
         "Atașare capturi de ecran"
       ],
@@ -273,6 +282,9 @@
       "Cancel": [
         "Anulare"
       ],
+      "Cancel upload": [
+        "Anulare încărcare"
+      ],
       "Change password": [
         "Modificare parolă"
       ],
@@ -281,6 +293,9 @@
       ],
       "Chat with us": [
         "Conversați cu noi"
+      ],
+      "Clear whiteboard": [
+        "Golire tablă"
       ],
       "Close": [
         "Închidere"
@@ -351,6 +366,9 @@
       "Desync audio output": [
         "Decalare ieșire audio"
       ],
+      "Details": [
+        "Detalii"
+      ],
       "Disable ${ participantName }'s video": [
         "Dezactivare video pentru ${ participantName }"
       ],
@@ -383,6 +401,9 @@
       ],
       "Download": [
         "Descărcare"
+      ],
+      "Download ${ attachment.name }": [
+        "Descărcare ${ attachment.name }"
       ],
       "Download app": [
         "Descărcare aplicație"
@@ -429,8 +450,14 @@
       "End meeting for all": [
         "Încheiere conferință pentru toți"
       ],
+      "Export image": [
+        "Exportare imagine"
+      ],
       "Fail audio output pin": [
         "Conexiune ieșire audio eșuată"
+      ],
+      "Fit to window": [
+        "Potrivire la fereastră"
       ],
       "Forgot password?": [
         "Ați uitat parola?"
@@ -525,6 +552,9 @@
       "Lower hand": [
         "Mâna coborâtă"
       ],
+      "Mark as favorite": [
+        "Marcare ca favorită"
+      ],
       "Meeting debug": [
         "Depanare conversație"
       ],
@@ -573,6 +603,15 @@
       "Not now": [
         "Nu acum"
       ],
+      "Open": [
+        "Deschidere"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Deschidere ${ attachment.name } în ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Deschidere ${ name }"
+      ],
       "Open link": [
         "Deschidere legătură web"
       ],
@@ -596,6 +635,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Imagine-în-imagine la partajare"
+      ],
+      "Play ${ name }": [
+        "Redare ${ name }"
       ],
       "Playing back...": [
         "Se redă..."
@@ -665,6 +707,12 @@
       "Remove ${ name }": [
         "Eliminare ${ name }"
       ],
+      "Remove attachment": [
+        "Eliminare atașament"
+      ],
+      "Remove from favorites": [
+        "Eliminare din favorite"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Eliminare reacție ${ emoji }, ${ identities.length } reacție",
         "Eliminare reacție ${ emoji }, ${ identities.length } reacții",
@@ -691,8 +739,14 @@
       "Reset to defaults": [
         "Resetare la valori implicite"
       ],
+      "Restore": [
+        "Restaurare"
+      ],
       "Resume": [
         "Reluare"
+      ],
+      "Retry": [
+        "Reîncercare"
       ],
       "Return to dashboard": [
         "Înapoi la panoul de control"
@@ -730,11 +784,23 @@
       "Send reply": [
         "Trimitere răspuns"
       ],
+      "Set as album cover": [
+        "Setare ca o copertă de album"
+      ],
       "Settings": [
         "Setări"
       ],
+      "Share": [
+        "Partajare"
+      ],
       "Share screen": [
         "Partajare ecran"
+      ],
+      "Share via link": [
+        "Partajare prin legătură web"
+      ],
+      "Sharing options": [
+        "Opțiuni de partajare"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Afișare răspunsuri anterioare: ${ hiddenReplyCount }",
@@ -750,11 +816,11 @@
       "Show participants": [
         "Afișare participanți"
       ],
+      "Show preview": [
+        "Afișare previzualizare"
+      ],
       "Show timezones": [
         "Afișare fusuri orare"
-      ],
-      "Show whiteboard": [
-        "Afișare panou de desenare"
       ],
       "Sign in": [
         "Autentificare"
@@ -801,9 +867,6 @@
       "Start Recording Track Stats": [
         "Pornire înregistrare statistici urmărire"
       ],
-      "Start whiteboard": [
-        "Pornire panou de desenare"
-      ],
       "Start your own meeting": [
         "Începeți propria conferință"
       ],
@@ -846,6 +909,9 @@
       "The current link will stop working.": [
         "Legătura web curentă nu va mai funcționa."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Comutare ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Transcriere"
       ],
@@ -854,6 +920,9 @@
       ],
       "Try another method": [
         "Încercaţi o altă metodă"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Reîncercați salvarea. Aceasta a eșuat deoarece: ${ saveError }"
       ],
       "Upgrade": [
         "Modificare"
@@ -897,11 +966,23 @@
       "View": [
         "Afișare"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Vizionare prezentarea lui ${ presenterName }"
+      ],
       "View invoice": [
         "Afișare factură"
       ],
       "View security details": [
         "Afișare detalii de securitate"
+      ],
+      "View the presentation": [
+        "Vizionare prezentare"
+      ],
+      "View whiteboard": [
+        "Afișare panou de desenare"
+      ],
+      "View your presentation": [
+        "Vizionați-vă prezentarea"
       ],
       "Virtual backgrounds": [
         "Fundaluri virtuale"
@@ -917,6 +998,12 @@
       ],
       "Whiteboard": [
         "Panou de desenare"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
       ]
     },
     "Action for camera": {
@@ -927,6 +1014,11 @@
     "Action for microphone": {
       "Continue without it": [
         "Continuare fără el"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Deschidere în ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2147,6 +2239,9 @@
       "Copying item to a non-folder is not allowed": [
         "Copierea articolului într-un alt folder nu este permisă."
       ],
+      "Could not download the file": [
+        "Fișierul nu s-a putut descărca."
+      ],
       "Could not find an available name": [
         "Nu s-a găsit un nume disponibil."
       ],
@@ -2164,6 +2259,9 @@
       ],
       "Could not unlock this item": [
         "Nu s-a putut debloca acest articol."
+      ],
+      "Could not upload the file": [
+        "Fișierul nu s-a putut încărca."
       ],
       "Couldn’t admit participant. Try again.": [
         "Participantul nu s-a putut admite. Reîncercați."
@@ -2261,9 +2359,6 @@
       "Failed to get inviter keys": [
         "Eșuare obținere cheie a celui care a invitat."
       ],
-      "Failed to join meeting. Please try again later.": [
-        "Nu s-a putut alătura ședinței. Reîncercați mai târziu."
-      ],
       "Failed to join meeting. Please try again.": [
         "Eșuare participare la conferință. Reîncercați."
       ],
@@ -2272,6 +2367,9 @@
       ],
       "Failed to load the membership data": [
         "Încărcarea datelor de membru a eșuat."
+      ],
+      "Failed to load the STL preview": [
+        "Nu s-a putut încărca examinarea STL."
       ],
       "Failed to rotate personal meeting link": [
         "Nu s-a putut roti legătura web a conferinței personale."
@@ -2290,6 +2388,9 @@
       ],
       "File has no revision": [
         "Fișierul nu are nicio revizie."
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "Fișierele mai mari de ${ maxSize } nu pot fi atașate"
       ],
       "Host not changed. Try again.": [
         "Gazdă neschimbată. Reîncercați."
@@ -2506,6 +2607,9 @@
       "Screen share is not supported on your device": [
         "Partajarea ecranului nu este acceptată pe acest dispozitiv."
       ],
+      "Send or remove the attached file first": [
+        "Trimiteți sau eliminați mai întâi fișierul atașat"
+      ],
       "Setting not saved. Try again.": [
         "Setarea nu a fost salvată. Reîncercați."
       ],
@@ -2550,6 +2654,9 @@
       ],
       "The email addresses do not match": [
         "Adresele de e-mail nu se potrivesc."
+      ],
+      "The file is empty": [
+        "Fișierul este gol"
       ],
       "The host didn’t admit you": [
         "Gazda nu v-a admis."
@@ -2611,8 +2718,8 @@
       "This item is not shared": [
         "Acest articol nu este partajat."
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Această conferință este pe o versiune mai veche, gazda trebuie să o încheie și să împrospăteze Meet pentru a reporni cu cea mai recentă versiune."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, gazda trebuie să încheie conferința și să o repornească."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Pentru a partaja ecranul, permiteți acest lucru din setările navigatorului web, apoi reveniți în apel."
@@ -2652,6 +2759,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Cheile de verificare pentru ${ signatureType } nu sunt disponibile."
+      ],
+      "Wait for the attached file to be sent": [
+        "Așteptați trimiterea fișierului atașat."
       ],
       "Waiting room setting not saved. Try again.": [
         "Setarea pentru sala de așteptare nu a fost salvată. Reîncercați."
@@ -2898,11 +3008,20 @@
         "${ count } persoane au acces, dar nu sunt în apel.",
         "${ count } de persoane au acces, dar nu sunt în apel."
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imagine completă"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: pictogramă cu rezoluție mică"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Conferință aproape plină."
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. Conferință plină."
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Reacțiile cu emoticoane în ${ LUMO_SHORT_APP_NAME } nu vă sunt încă disponibile."
       ],
       "${ maxParticipants } participant limit reached": [
         "A fost atinsă limita de participanți: ${ maxParticipants }."
@@ -2950,6 +3069,9 @@
       "${ participantName } left": [
         "${ participantName } a plecat."
       ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } a pornit panoul de desenare"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (dvs.) prezintă"
       ],
@@ -2992,11 +3114,17 @@
       "1 reply draft": [
         "O ciornă de răspuns"
       ],
+      "A participant is presenting": [
+        "Un participant prezintă"
+      ],
       "A participant joined": [
         "S-a alăturat un participant."
       ],
       "A participant left": [
         "A plecat un participant."
+      ],
+      "A participant started the whiteboard": [
+        "Un participant a pornit panoul de desenare"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un număr de telefon poate fi folosit doar pentru verificarea unui cont ${ BRAND_NAME }."
@@ -3022,6 +3150,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "După actualizare, este posibil ca Mac-ul să solicite o parolă. Introduceți parola pe care o folosiți pentru a debloca Mac-ul, apoi faceți clic pe „Permitere întotdeauna” pentru a păstra conexiunea. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Toate modificările vor fi pierdute."
+      ],
       "Allow camera access to preview your background": [
         "Permiteți accesul camerei pentru examinarea fundalului"
       ],
@@ -3037,14 +3168,14 @@
       "Approve participants before they can join": [
         "Aprobare participanți înainte de participare"
       ],
+      "Are you sure you want to discard your changes?": [
+        "Renunțați la modificări?"
+      ],
       "Are you sure you want to leave?": [
         "Sigur doriți să ieșiți?"
       ],
       "Are you sure you want to stop recording?": [
         "Sigur opriți înregistrarea?"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Solicitați gazdei să încheie conferința, împrospătați ${ MEET_APP_NAME } și reporniți-o."
       ],
       "Ask the host to unlock it so you can join.": [
         "Solicitați gazdei să deblocheze accesul, ca să puteți participa."
@@ -3115,11 +3246,17 @@
       "Connection lost. Reconnecting…": [
         "Conexiune pierdută. Se reconectează…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "Conexiune pierdută. Panoul de desenare este în mod citire până la reconectare."
+      ],
       "Copied to clipboard": [
         "Copiat în memorie."
       ],
       "Could not access the camera.": [
         "Nu s-a putut accesa camera."
+      ],
+      "Could not load the file": [
+        "Fișierul nu s-a putut încărca."
       ],
       "Could not start recording.": [
         "Nu s-a putut porni înregistrarea."
@@ -3226,6 +3363,9 @@
       "Everyone has been disconnected from the call.": [
         "Toată lumea a fost deconectată de la apel."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tot ce se află pe panoul de desenare va fi șters pentru toți participanții la ședință."
+      ],
       "Expires in ${ formattedCountdown }": [
         "Expiră peste ${ formattedCountdown }"
       ],
@@ -3241,6 +3381,9 @@
       "Failed to update meeting schedule": [
         "Actualizarea planificării conferinței a eșuat."
       ],
+      "File no longer available": [
+        "Fișierul nu mai este disponibil"
+      ],
       "Free meeting": [
         "Conferință gratuită"
       ],
@@ -3253,8 +3396,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Obțineți o legătură web securizată pentru conferință, apoi adăugați-o în calendarul personal."
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Luați aplicația ${ protonMeet } pentru desktop"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Bucurați-vă de cea mai bună experiență cu aplicația desktop ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Luați aplicația desktop"
       ],
       "Host": [
         "Gazdă"
@@ -3313,6 +3462,9 @@
       "Loading ${ appName }": [
         "Se încarcă ${ appName }"
       ],
+      "Loading attachment": [
+        "Se încarcă atașamentul"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "Calendarul se încarcă, așteptați. Pagina se va redirecționa către platforma noastră de planificări Calendly într-o filă nouă."
       ],
@@ -3324,6 +3476,9 @@
       ],
       "Loading meetings...": [
         "Conferințele se încarcă..."
+      ],
+      "Loading preview": [
+        "Se încarcă previzualizarea"
       ],
       "Loading recordings…": [
         "Se încarcă înregistrările…"
@@ -3511,11 +3666,32 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Trebuie să ${ downloadLink } și să instalați aplicația, apoi să apăsați din nou pe „Participare” în aplicația ${ MEET_APP_NAME }."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Solicitați proprietarului să vă invite direct la document."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Activați accesul la ${ microphoneLinkButton }${ andString }${ cameraLinkButton } pentru cea mai bună experiență."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Trebui să permiteți accesul la cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Trebui să permiteți accesul la microfon și cameră pentru o experiență optimă."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Trebui să permiteți accesul la microfon pentru o experiență optimă."
+      ],
+      "Please open the document to view it.": [
+        "Deschideți documentul pentru a-l vedea."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Actualizați ${ MEET_APP_NAME } pentru a o utiliza în continuare. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Folosiți alt tip de navigator web sau descărcați fișierul."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Așteptați până când modificările se sincronizează cu serverul."
       ],
       "Poor connection": [
         "Conexiune slabă"
@@ -3526,17 +3702,35 @@
       "Presenting": [
         "Prezentare"
       ],
+      "Preview failed to be loaded": [
+        "Examinarea nu a putut fi încărcată."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "Examinarea pentru acest tip de fișier nu este suportată de acest navigator web."
+      ],
+      "Preview for this file type is not supported": [
+        "Examinarea acestui tip de fișier nu este suportată."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Examinarea documentelor nu este încă implementată."
+      ],
       "Preview unavailable": [
         "Examinare indisponibilă"
       ],
       "privacy": [
         "confidențialitate"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Partajarea publică a documentelor nu este încă implementată."
+      ],
       "Quick reactions": [
         "Reacții rapide"
       ],
       "Reactions": [
         "Reacții"
+      ],
+      "Ready to send": [
+        "Gata de trimis"
       ],
       "Reconnected": [
         "Reconectat"
@@ -3583,6 +3777,9 @@
       "Rejecting": [
         "Se respinge"
       ],
+      "Restore": [
+        "Restaurare"
+      ],
       "Room deleted": [
         "Sală ștearsă"
       ],
@@ -3624,6 +3821,9 @@
       ],
       "Selected speaker has disconnected.": [
         "Difuzorul selectat a fost deconectat."
+      ],
+      "Sent a file": [
+        "S-a trimis un fișier"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Serverele nu sunt accesibile. Mai încercați peste câteva minute."
@@ -3682,6 +3882,12 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "Serviciul de subtitrare utilizează sunetul din cadrul conferinței. Subtitrările sunt vizibile doar pentru dumneavoastră și nu sunt salvate."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Numărul de descărcări include atât descărcările reale, cât și cazuri când fișierele sunt examinate."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Datele criptate ocupă puțin mai mult spațiu datorită criptării și a semnăturilor, ceea ce asigură securitatea acestora."
+      ],
       "The host has another meeting in progress.": [
         "Gazda are o altă conferință în desfășurare."
       ],
@@ -3691,8 +3897,14 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "Gazda nu este în conferință în acest moment. Numărul de participanți va corespunde din nou atunci când gazda se va alătura."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Întâlnirea se va încheia pentru toți participanții, iar panoul de desenare va fi șters."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "Panoul de desenare este plin. Ștergeți unele forme pentru a adăuga altele."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Acest navigator nu acceptă previzualizarea documentelor PDF. Descărcați fișierul."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Acest navigator web nu acceptă criptarea bilaterală pe care ${ MEET_APP_NAME } o utilizează pentru a proteja fiecare conferință."
@@ -3700,8 +3912,17 @@
       "This conversation started before you joined.": [
         "Această conversație a început înainte de a vă alătura."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Acest fișier este prea mare pentru a fi descărcat aici. Deschideți-l în ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Acest fișier este prea mare pentru a fi examinat."
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Aceasta este o conversație criptată bilateral cu mesaje efemere, care dispar la sfârșitul apelului."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Acesta este prea mare pentru a fi adăugat pe panoul de desenare. Încercați să adăugați mai puțin deodată."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Această legătură web se deschide într-o filă nouă. Continuați doar dacă aveți încredere în site."
@@ -3714,6 +3935,9 @@
       ],
       "This meeting is being recorded": [
         "Această conferință este înregistrată."
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Această conferință necesită cea mai recentă versiune a ${ MEET_APP_NAME }. Reîncărcați pagina și reîncercați. Dacă nu funcționează, solicitați gazdei să încheie conferința și să o repornească."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Această conferință a atins limita de timp a unui abonament gratuit. Modificați planul pentru a prelungi durata conferințelor în apelurile viitoare."
@@ -3750,6 +3974,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Pentru a vă alătura, folosiți un alt navigator web ori dispozitiv sau aplicația ${ MEET_APP_NAME } de pe telefon."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Pentru a vă deplasa, trageți folosind instrumentul mână sau țineți apăsată tasta Space în timp ce trageți."
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Pentru a programa un eveniment, veți avea nevoie de **un cont gratuit ${ BRAND_NAME }** pentru a putea salva evenimentul. Acest lucru durează doar câteva secunde."
@@ -3792,6 +4019,12 @@
       ],
       "Unmute microphone": [
         "Activare microfon"
+      ],
+      "Unsaved changes": [
+        "Modificări nesalvate"
+      ],
+      "Unsupported file": [
+        "Fişier nesuportat"
       ],
       "Upgrade to record your meetings locally.": [
         "Schimbați-vă tipul planului pentru a putea înregistra local conferințele."
@@ -3909,6 +4142,95 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Numărul de telefon va fi folosit doar pentru această verificare unică."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sunteți ultima persoană rămasă în ședință. Când veți pleca, panoul de desenare va fi șters."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sunteți ultimul participant care a rămas cu panoul de desenare. Când veți pleca, acesta va fi șters."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } sau ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Săgeată"
+      ],
+      "Delete": [
+        "Ștergere"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Desenare"
+      ],
+      "Ellipse": [
+        "Elipsă"
+      ],
+      "Eraser": [
+        "Radieră"
+      ],
+      "Frame tool": [
+        "Instrument chenar"
+      ],
+      "Hand": [
+        "Mână"
+      ],
+      "Laser pointer": [
+        "Indicator laser"
+      ],
+      "Line": [
+        "Linie"
+      ],
+      "Rectangle": [
+        "Dreptunghi"
+      ],
+      "Redo": [
+        "Refacere"
+      ],
+      "Select all": [
+        "Selectare tot"
+      ],
+      "Selection": [
+        "Selecție"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Anulare"
+      ],
+      "Zoom in": [
+        "Mărire"
+      ],
+      "Zoom out": [
+        "Micșorare"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acțiuni"
+      ],
+      "Tools": [
+        "Instrumente"
       ]
     },
     "Label": {
@@ -4025,6 +4347,9 @@
       "Download .ics": [
         "Descărcare .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "Se descarcă ${ attachment.name }"
+      ],
       "Email address": [
         "Adresă e-mail"
       ],
@@ -4063,6 +4388,9 @@
       ],
       "everyone": [
         "toți"
+      ],
+      "Fill": [
+        "Umplere"
       ],
       "Google Calendar": [
         "Calendar Google"
@@ -4220,6 +4548,9 @@
       "Uploaded image": [
         "Imagine încărcată"
       ],
+      "Uploading ${ file.name }": [
+        "Se încarcă ${ file.name }"
+      ],
       "Use live camera feed": [
         "Folosire sursă cameră live"
       ],
@@ -4243,6 +4574,9 @@
       ],
       "Whiteboard": [
         "Panou de desenare"
+      ],
+      "Whiteboard menu": [
+        "Meniu panou de desenare"
       ],
       "Your password (admin)": [
         "Parola dvs. (administrator)"
@@ -4701,6 +5035,14 @@
         "Vă deconectați fără a vă reseta parola?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Deschidere în ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Deschidere în ${ appName } (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Alfabetic (A–Z)"
@@ -4806,6 +5148,9 @@
       "Allow screen recording": [
         "Permitere înregistrare ecran"
       ],
+      "Are you sure you want to close the preview?": [
+        "Închideți examinarea?"
+      ],
       "Are you sure?": [
         "Confirmați?"
       ],
@@ -4860,6 +5205,9 @@
       "Chat": [
         "Conversație"
       ],
+      "Clear whiteboard?": [
+        "Goliți tabla?"
+      ],
       "Constants": [
         "Constante"
       ],
@@ -4886,6 +5234,9 @@
       ],
       "Display": [
         "Afișare"
+      ],
+      "End meeting for everyone?": [
+        "Încheiați conferința pentru toată lumea?"
       ],
       "Epoch": [
         "Epoca"
@@ -4943,8 +5294,14 @@
         "Vă alăturați conferinței cu încă ${ participantCount } participanți…",
         "Vă alăturați conferinței cu încă ${ participantCount } de participanți…"
       ],
+      "Keyboard shortcuts": [
+        "Combinații de taste"
+      ],
       "Launching Meeting...": [
         "Se inițiază conferința..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Părăsiți și ștergeți panoul de desenare?"
       ],
       "Local Participant": [
         "Participant local"
@@ -4966,9 +5323,6 @@
       ],
       "Meeting locked": [
         "Conferință blocată"
-      ],
-      "Meeting out of date": [
-        "Conferință în afara datei"
       ],
       "Messaging Layer Security": [
         "Securitatea stratului de mesagerie"
@@ -5017,6 +5371,9 @@
       ],
       "Preparing your recording…": [
         "Se pregătește înregistrarea…"
+      ],
+      "Preview": [
+        "Examinare"
       ],
       "Publications": [
         "Publicări"
@@ -5087,8 +5444,17 @@
       "Title": [
         "Titlu"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Pentru a examina această foaie de calcul, descărcați-o."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Pentru a examina această foaie de calcul, deschideți-o în ${ SHEETS_APP_NAME } sau descărcați-o."
+      ],
       "Two-factor authentication": [
         "Autentificare cu doi factori"
+      ],
+      "Update required": [
+        "Actualizare necesară"
       ],
       "Use your camera?": [
         "Folosiți camera?"
@@ -5113,6 +5479,9 @@
       ],
       "What went wrong?": [
         "Ce nu a funcționat?"
+      ],
+      "Your changes are not synced yet": [
+        "Modificările nu sunt încă sincronizate"
       ],
       "Your recording is ready": [
         "Înregistrarea este pregătită"

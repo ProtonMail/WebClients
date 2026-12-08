@@ -284,6 +284,9 @@
       "Change configuration": [
         "Ubah konfigurasi"
       ],
+      "Change email": [
+        "Ubah email"
+      ],
       "Change keys": [
         "Ubah kunci"
       ],
@@ -10474,9 +10477,6 @@
       "Import mailbox": [
         "Impor kotak surat"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Impor menampilkan transfer satu kali untuk email, kalender, atau kontak ke akun ${ BRAND_NAME }."
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "PENTING: Apabila konsol DNS Anda tidak mengizinkan nilai CNAME yang diakhiri dengan tanda titik, Anda dapat menghapus tanda titik terakhir pada nilai CNAME yang bersangkutan."
       ],
@@ -14746,9 +14746,6 @@
       ],
       "Type": [
         "Jenis"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Gunakan nilai bawaan (mis. \"@\")"
       ],
       "Valid ${ group.name } record found": [
         "Rekam ${ group.name } valid ditemukan"

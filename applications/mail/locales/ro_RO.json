@@ -863,6 +863,9 @@
       "Least read": [
         "Cel mai puțin citit"
       ],
+      "Let's go": [
+        "Să începem!"
+      ],
       "Load": [
         "Încărcare"
       ],
@@ -5818,6 +5821,9 @@
       "You must set a name": [
         "Trebuie specificat un nume"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aveți nevoie de o adresă ${ BRAND_NAME } pentru a vă importa e-mailurile, calendarele și contactele."
+      ],
       "You reached the maximum number of connected addresses": [
         "Ați atins numărul maxim de adrese conectate."
       ],
@@ -6657,9 +6663,6 @@
       "App": [
         "Aplicație"
       ],
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Înainte de ${ MAIL_APP_NAME }, ce fel de furnizor de e-mail ați folosit?"
-      ],
       "Contacts": [
         "Contacte"
       ],
@@ -6674,6 +6677,9 @@
       ],
       "Hardware not compatible": [
         "Dispozitiv incompatibil"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Contribuiți la conturarea ${ MAIL_APP_NAME }"
       ],
       "Password ends with": [
         "Parola se termină cu"
@@ -6704,9 +6710,6 @@
       ],
       "Username": [
         "Nume de utilizator"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Care e motivul principal de a folosi ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -7175,9 +7178,6 @@
         "${ currentProgress } din ${ totalProgress }",
         "${ currentProgress } din ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } din ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } la ${ formattedTime }"
       ],
@@ -7355,6 +7355,9 @@
         "Fișiere atașate: ${ pureAttachmentsCount }",
         "Fișiere atașate: ${ pureAttachmentsCount }",
         "Fișiere atașate: ${ pureAttachmentsCount }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } întrebări rapide despre ce v-a adus aici. Răspunsurile ne ghidează ceea ce vom construi în continuare."
       ],
       "${ receivedMessagesCount } email last month": [
         "Mesaje în ultima lună: ${ receivedMessagesCount }",
@@ -7621,9 +7624,6 @@
         "Vor fi importate toate contactele, până la limita de ${ maxContact }.",
         "Vor fi importate toate contactele, până la limita de ${ maxContact }."
       ],
-      "Almost done": [
-        "Aproape gata"
-      ],
       "American Express SafeKey logo": [
         "Logo American Express SafeKey"
       ],
@@ -7744,9 +7744,6 @@
       "Awaiting transaction": [
         "Se așteaptă tranzacția"
       ],
-      "Back": [
-        "Înapoi"
-      ],
       "Background color": [
         "Culoare fundal"
       ],
@@ -7825,20 +7822,14 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Conversați cu ${ LUMO_SHORT_APP_NAME } pentru a căuta, citi, organiza și schița e-mailuri."
       ],
-      "Checked Proton support": [
-        "Am verificat asistența de la Proton"
+      "Checked ${ BRAND_NAME } support": [
+        "Am verificat asistența ${ BRAND_NAME }"
       ],
       "Checking contact ${ progress } of ${ max }...": [
         "Se verifică contactul ${ progress } din ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Alegeți un plan care vi se potrivește cel mai bine."
-      ],
-      "Choose all that apply.": [
-        "Alege toate care se aplică."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Alegeți una. Ne va ajuta să îmbunătățim ${ MAIL_APP_NAME }."
       ],
       "Choose your service to connect with": [
         "Alegeți serviciul cu care doriți să vă conectați"
@@ -8014,9 +8005,6 @@
       ],
       "Discover ProtectBuy logo": [
         "Logo Discover ProtectBuy"
-      ],
-      "Dismiss": [
-        "Înlăturare"
       ],
       "Do you remember your password?": [
         "Vă amintiți parola?"
@@ -8350,17 +8338,17 @@
       "Here's what happens when you continue:": [
         "Iată ce se va întâmpla după ce continuați:"
       ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hei, Lumo, aruncă o privire peste mesajele pe care le primesc cel mai des în cont, precum și peste folderele și filtrele pe care le am deja, apoi propune-mi o modalitate de a le organiza: ce ar trebui schimbat la cele existente și ce elemente noi ar merita adăugate. Explică-mi mai întâi planul și nu muta nimic până nu îmi dau acordul."
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, aruncă o privire peste mesajele pe care le primesc cel mai des în cont, precum și peste folderele și filtrele pe care le am deja, apoi propune-mi o modalitate de a le organiza: ce ar trebui schimbat la cele existente și ce elemente noi ar merita adăugate. Explică-mi mai întâi planul și nu muta nimic până nu îmi dau acordul."
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hei, Lumo, plec și vreau să setez un răspuns automat de tip „nu sunt disponibil”. Întreabă-mă care sunt datele calendaristice și ce ar trebui să conțină, apoi arată-mi mesajul înainte de a-l activa."
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, plec și vreau să setez un răspuns automat de tip „nu sunt disponibil”. Întreabă-mă care sunt datele calendaristice și ce ar trebui să conțină, apoi arată-mi mesajul înainte de a-l activa."
       ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hei Lumo, caută mesajele din ultimele 7 zile și spune-mi care dintre ele necesită într-adevăr un răspuns din partea mea. Spune-mi pe scurt ce se cere în fiecare dintre ele și exclude tot ce pot ignora."
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hei ${ LUMO_SHORT_APP_NAME }, caută mesajele din ultimele 7 zile și spune-mi care dintre ele necesită într-adevăr un răspuns din partea mea. Spune-mi pe scurt ce se cere în fiecare dintre ele și exclude tot ce pot ignora."
       ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hei, Lumo! Explică-mi cum mă poți ajuta cu contul de e-mail. Ce fel de lucruri îți pot cere să faci și cu ce nu mă poți ajuta?"
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Hei, ${ LUMO_SHORT_APP_NAME }, explică-mi cum mă poți ajuta cu contul de e-mail. Ce fel de lucruri îți pot cere să faci și cu ce nu mă poți ajuta?"
       ],
       "Hide original message": [
         "Ascundere mesaj original"
@@ -8697,9 +8685,6 @@
       "newsletter": [
         "buletin informativ"
       ],
-      "Next": [
-        "Înainte"
-      ],
       "Next time you sign in to your other account": [
         "Data viitoare când vă conectați la celălalt cont"
       ],
@@ -8813,9 +8798,6 @@
       ],
       "On public WiFi networks": [
         "Pe rețele Wi-Fi publice"
-      ],
-      "One last step": [
-        "Ultimul pas"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "Una sau mai multe chei de încredere au fost marcate ca fiind „compromise” de către proprietar. Vă recomandăm să „nu aprobați” aceste chei."
@@ -9004,6 +8986,12 @@
       ],
       "Public sharing of documents is not yet supported.": [
         "Partajarea publică a documentelor nu este încă implementată."
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Întrebarea ${ questionNumber } din ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Sondaj rapid"
       ],
       "Quickly spot": [
         "Identificare rapidă"
@@ -9335,9 +9323,6 @@
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Începeți să o partajați contactelor personale și folosiți-l pentru serviciile online."
-      ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Începeți să utilizați ${ MAIL_APP_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Utilizați versiunea mai scurtă și mai atractivă a adresei de e-mail."
@@ -13847,6 +13832,15 @@
       "${ protectionFromTrackersTitle } means no more being followed across the internet.": [
         "${ protectionFromTrackersTitle } înseamnă că nu vi se mai poate urmări activitatea de pe internet."
       ],
+      "A friend, family member or colleague": [
+        "Un prieten, membru de familie sau coleg"
+      ],
+      "A review or article": [
+        "O recenzie sau un articol"
+      ],
+      "A search engine or app store": [
+        "Un motor de căutare sau un magazin de aplicații"
+      ],
       "Activate premium features": [
         "Activați funcțiile speciale"
       ],
@@ -13858,6 +13852,12 @@
       ],
       "Advanced encryption": [
         "Criptarea avansată"
+      ],
+      "AI tools": [
+        "Instrumente AI"
+      ],
+      "An online ad": [
+        "O reclamă online"
       ],
       "Android": [
         "Android"
@@ -13873,6 +13873,15 @@
       ],
       "browser": [
         "navigator web"
+      ],
+      "Choose all that apply": [
+        "Alegeți toate variantele care se aplică"
+      ],
+      "Choose one": [
+        "Alegeți una"
+      ],
+      "Choose up to three": [
+        "Alegeți maxim trei"
       ],
       "Choose your inbox layout": [
         "Alegeți aspectul interfeței"
@@ -13901,8 +13910,20 @@
       "For anytime access to email and optimized mobile experience, download our ${ mobileAppAppStoreLink } or ${ mobileAppGooglePlayLink } app.": [
         "Pentru a accesa oricând contul de e-mail și o experiență mobilă optimizată, descărcați aplicația ${ mobileAppAppStoreLink } sau ${ mobileAppGooglePlayLink }."
       ],
+      "For work or my business": [
+        "Pentru lucru sau afacerea mea"
+      ],
       "Get notified if your password is compromised.": [
         "Primiți notificări dacă vă este compromisă parola."
+      ],
+      "Haven't decided yet": [
+        "Încă nu m-am decis"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Cum ați aflat despre ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Cum intenționați să utilizați ${ MAIL_APP_NAME }?"
       ],
       "I don't want to use Big Tech anymore": [
         "Nu mai vreau să folosesc de la marile companii tehnologice"
@@ -13910,8 +13931,8 @@
       "I need a new email address": [
         "Am nevoie de o nouă adresă de e-mail"
       ],
-      "I use other Proton apps, or want them all in one place": [
-        "Folosesc și alte aplicații Proton sau vreau să le am pe toate într-un singur loc"
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Folosesc alte aplicații ${ BRAND_NAME } sau le vreau pe toate la un loc"
       ],
       "I want an inbox without ads or spam": [
         "Vreau un cont fără reclame sau mesaje nedorite"
@@ -13925,8 +13946,20 @@
       "iOS": [
         "iOS"
       ],
+      "Just exploring for now": [
+        "Deocamdată doar explorez"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Păstrez adresa mea de e-mail actuală; folosesc ${ BRAND_NAME } pentru e-mailurile care necesită un plus de confidențialitate."
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Păstrez e-mailul actual, folosesc ${ BRAND_NAME } pentru conturi online și buletine informative"
+      ],
       "Let's get started": [
         "Sa începem"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Stabilește ${ BRAND_NAME } drept adresa mea principală de e-mail"
       ],
       "Make the most of your paid plan.": [
         "Profitați la maximum de planul plătit."
@@ -13955,23 +13988,44 @@
       "Set a display name": [
         "Setați numele afișat"
       ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Social media sau un forum, ex. Instagram sau Reddit"
+      ],
       "Start using ${ BRAND_NAME }": [
         "Începeți să utilizați ${ BRAND_NAME }"
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Utilizați versiunea mai scurtă și mai atractivă a adresei de e-mail."
       ],
+      "Switch from my current email to here over time": [
+        "Trec în timp, de la adresa mea de e-mail actuală la aceasta"
+      ],
       "Tell us in a few words": [
         "Spuneți-ne în câteva cuvinte"
       ],
+      "This is my first email": [
+        "Acesta este primul meu e-mail"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Pentru a începe, alegeți un nume de afișare. Acesta va fi văzut de cei cărora le trimiteți un e-mail, îi invitați la un eveniment sau le partajați un fișier."
+      ],
+      "Use it for private or sensitive mail": [
+        "Folosești-l pentru corespondență privată sau sensibilă confidențială"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Folosiți-l în principal pentru înscrieri și conturi"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Bun venit la ${ MAIL_APP_NAME }"
       ],
       "Where privacy is default.": [
         "Unde confidențialitatea este implicită."
+      ],
+      "Which email did you use before?": [
+        "Ce tip de e-mail ați folosit înainte?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "De ce v-ați alăturat la ${ MAIL_APP_NAME }?"
       ],
       "You are all set!": [
         "Totul este pregătit!"
@@ -13984,6 +14038,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Domeniul și abonamentul sunt pregătite de utilizare."
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast sau un creator"
       ]
     },
     "Onboarding Proton": {
@@ -15901,6 +15958,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Consultați ce include abonamentul și începeți să vă bucurați de beneficii."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Faceți clic pe ${ driveLogo } pentru a salva atașamentele din e-mail în ${ DRIVE_SHORT_APP_NAME }, într-o formă criptată."
+      ],
       "Discover your subscription benefits": [
         "Descoperiți-vă beneficiile abonamentului"
       ],
@@ -15909,6 +15969,9 @@
       ],
       "Keep your inbox this tidy": [
         "Mențineți-vă contul de e-mail atât de ordonat"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nou: salvați atașamentele în ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Planificare trimitere"

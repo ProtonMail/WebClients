@@ -46,6 +46,12 @@
       ]
     },
     "Accessibility announcement": {
+      "${ file.name } attached": [
+        "S'ha adjuntat ${ file.name }"
+      ],
+      "${ file.name } ready to send": [
+        "${ file.name } està llest per a enviar"
+      ],
       "${ name } joined the meeting": [
         "${ name } s'ha unit a la reunió"
       ],
@@ -252,6 +258,9 @@
       "Assign new host": [
         "Assigna un amfitrió nou"
       ],
+      "Attach a file": [
+        "Adjunta un fitxer"
+      ],
       "Attach screenshot(s)": [
         "Adjunta una o més captures de pantalla"
       ],
@@ -270,6 +279,9 @@
       "Cancel": [
         "Cancel·la"
       ],
+      "Cancel upload": [
+        "Cancel·la la càrrega"
+      ],
       "Change password": [
         "Canvia la contrasenya"
       ],
@@ -278,6 +290,9 @@
       ],
       "Chat with us": [
         "Xategeu amb nosaltres"
+      ],
+      "Clear whiteboard": [
+        "Neteja la pissarra"
       ],
       "Close": [
         "Tanca"
@@ -348,6 +363,9 @@
       "Desync audio output": [
         "Dessincronitza la sortida d'àudio"
       ],
+      "Details": [
+        "Detalls"
+      ],
       "Disable ${ participantName }'s video": [
         "Desactiva el vídeo de ${ participantName }"
       ],
@@ -380,6 +398,9 @@
       ],
       "Download": [
         "Baixa"
+      ],
+      "Download ${ attachment.name }": [
+        "Descarrega ${ attachment.name }"
       ],
       "Download app": [
         "Descarrega l'aplicació"
@@ -426,8 +447,14 @@
       "End meeting for all": [
         "Finalitza la reunió per a tothom"
       ],
+      "Export image": [
+        "Exporta la imatge"
+      ],
       "Fail audio output pin": [
         "Ha fallat el pin de sortida d'àudio"
+      ],
+      "Fit to window": [
+        "Ajusta a la finestra"
       ],
       "Forgot password?": [
         "Heu oblidat la contrasenya?"
@@ -522,6 +549,9 @@
       "Lower hand": [
         "Abaixa la mà"
       ],
+      "Mark as favorite": [
+        "Marca com a favorit"
+      ],
       "Meeting debug": [
         "Depuració de la reunió"
       ],
@@ -570,6 +600,15 @@
       "Not now": [
         "Ara no"
       ],
+      "Open": [
+        "Obre"
+      ],
+      "Open ${ attachment.name } in ${ DRIVE_APP_NAME }": [
+        "Obriu ${ attachment.name } a ${ DRIVE_APP_NAME }"
+      ],
+      "Open ${ name }": [
+        "Obre ${ name }"
+      ],
       "Open link": [
         "Obre l'enllaç"
       ],
@@ -593,6 +632,9 @@
       ],
       "Picture-in-picture while sharing": [
         "Mostra imatge sobre imatge durant la compartició"
+      ],
+      "Play ${ name }": [
+        "Reprodueix ${ name }"
       ],
       "Playing back...": [
         "S'està reproduint..."
@@ -661,6 +703,12 @@
       "Remove ${ name }": [
         "Esborra ${ name }"
       ],
+      "Remove attachment": [
+        "Eliminar el fitxer adjunt"
+      ],
+      "Remove from favorites": [
+        "Suprimeix dels favorits"
+      ],
       "Remove reaction ${ emoji }, ${ identities.length } reaction": [
         "Esborra la reacció ${ emoji }, ${ identities.length } reacció",
         "Esborra la reacció ${ emoji }, ${ identities.length } reaccions"
@@ -686,8 +734,14 @@
       "Reset to defaults": [
         "Restableix els valors predeterminats"
       ],
+      "Restore": [
+        "Restaura"
+      ],
       "Resume": [
         "Continuar"
+      ],
+      "Retry": [
+        "Reintenta"
       ],
       "Return to dashboard": [
         "Torna al tauler de control"
@@ -725,11 +779,23 @@
       "Send reply": [
         "Envia la resposta"
       ],
+      "Set as album cover": [
+        "Estableix com a portada de l'àlbum"
+      ],
       "Settings": [
         "Preferències"
       ],
+      "Share": [
+        "Compartir"
+      ],
       "Share screen": [
         "Comparteix la pantalla"
+      ],
+      "Share via link": [
+        "Comparteix amb un enllaç"
+      ],
+      "Sharing options": [
+        "Opcions de compartició"
       ],
       "Show ${ hiddenReplyCount } earlier reply": [
         "Mostra ${ hiddenReplyCount } resposta anterior",
@@ -744,11 +810,11 @@
       "Show participants": [
         "Mostra els participants"
       ],
+      "Show preview": [
+        "Mostra visualització prèvia"
+      ],
       "Show timezones": [
         "Mostra els fusos horaris"
-      ],
-      "Show whiteboard": [
-        "Mostra la pissarra"
       ],
       "Sign in": [
         "Inicia la sessió"
@@ -795,9 +861,6 @@
       "Start Recording Track Stats": [
         "Inicia l'enregistrament de les estadístiques de pista"
       ],
-      "Start whiteboard": [
-        "Inicia la pissarra"
-      ],
       "Start your own meeting": [
         "Comenceu la vostra pròpia reunió"
       ],
@@ -840,6 +903,9 @@
       "The current link will stop working.": [
         "L'enllaç actual deixarà de funcionar."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Commuta ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Transcription": [
         "Transcripció"
       ],
@@ -848,6 +914,9 @@
       ],
       "Try another method": [
         "Proveu amb un altre mètode"
+      ],
+      "Try to save again. Saving failed due to: ${ saveError }": [
+        "Intenteu tornar a desar. No s'ha pogut desar a causa de: ${ saveError }"
       ],
       "Upgrade": [
         "Millora el pla"
@@ -891,11 +960,23 @@
       "View": [
         "Mostra"
       ],
+      "View ${ presenterName }’s presentation": [
+        "Visualitza la presentació de ${ presenterName }"
+      ],
       "View invoice": [
         "Mostra la factura"
       ],
       "View security details": [
         "Mostra els detalls de seguretat"
+      ],
+      "View the presentation": [
+        "Visualitza la presentació"
+      ],
+      "View whiteboard": [
+        "Visualitza la pissarra"
+      ],
+      "View your presentation": [
+        "Visualitzeu la vostra presentació"
       ],
       "Virtual backgrounds": [
         "Fons virtuals"
@@ -911,6 +992,12 @@
       ],
       "Whiteboard": [
         "Pissarra"
+      ],
+      "Zoom in": [
+        "Apropa"
+      ],
+      "Zoom out": [
+        "Allunyar"
       ]
     },
     "Action for camera": {
@@ -921,6 +1008,11 @@
     "Action for microphone": {
       "Continue without it": [
         "Continua sense micròfon"
+      ]
+    },
+    "Action: Sheets": {
+      "Open in ${ SHEETS_APP_NAME }": [
+        "Obre-ho a ${ SHEETS_APP_NAME }"
       ]
     },
     "Alt": {
@@ -2141,6 +2233,9 @@
       "Copying item to a non-folder is not allowed": [
         "No es permet copiar un element a un element que no sigui una carpeta"
       ],
+      "Could not download the file": [
+        "No s'ha pogut descarregar el fitxer"
+      ],
       "Could not find an available name": [
         "No s'ha pogut trobar cap nom disponible"
       ],
@@ -2158,6 +2253,9 @@
       ],
       "Could not unlock this item": [
         "No s'ha pogut desbloquejar aquest element"
+      ],
+      "Could not upload the file": [
+        "No s'ha pogut carregar el fitxer"
       ],
       "Couldn’t admit participant. Try again.": [
         "No s'ha pogut admetre el participant. Torneu-ho a provar."
@@ -2255,9 +2353,6 @@
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
       ],
-      "Failed to join meeting. Please try again later.": [
-        "No us heu pogut unir a la reunió. Torneu-ho a provar més tard."
-      ],
       "Failed to join meeting. Please try again.": [
         "No us heu pogut unir a la reunió. Torneu-ho a provar."
       ],
@@ -2266,6 +2361,9 @@
       ],
       "Failed to load the membership data": [
         "No s'han pogut carregar les dades d'afiliació"
+      ],
+      "Failed to load the STL preview": [
+        "No s'ha pogut carregar la previsualització STL."
       ],
       "Failed to rotate personal meeting link": [
         "No s'ha pogut renovar l'enllaç de la reunió personal"
@@ -2284,6 +2382,9 @@
       ],
       "File has no revision": [
         "El fitxer no té cap revisió"
+      ],
+      "Files larger than ${ maxSize } cannot be attached": [
+        "No es poden adjuntar fitxers de més de ${ maxSize }"
       ],
       "Host not changed. Try again.": [
         "No s'ha pogut canviar l'amfitrió. Torneu-ho a provar."
@@ -2410,7 +2511,7 @@
         "No s'ha detectat cap micròfon"
       ],
       "Noise cancellation couldn’t load for the microphone test, so the recording plays back without it.": [
-        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa la gravació es reprodueix sense aquesta funció."
+        "No s'ha pogut carregar la cancel·lació de soroll per a la prova del micròfon, per la qual cosa l'enregistrament es reprodueix sense aquesta funció."
       ],
       "Noise cancellation stopped working and was turned off. Turn it back on in audio settings.": [
         "La cancel·lació del soroll ha deixat de funcionar i s'ha desactivat. Torneu-la a activar a les preferències d'àudio."
@@ -2499,6 +2600,9 @@
       "Screen share is not supported on your device": [
         "La compartició de pantalla no és compatible amb el vostre dispositiu"
       ],
+      "Send or remove the attached file first": [
+        "Envieu o elimineu primer el fitxer adjunt"
+      ],
       "Setting not saved. Try again.": [
         "No s'ha desat la preferència. Torneu-ho a provar."
       ],
@@ -2543,6 +2647,9 @@
       ],
       "The email addresses do not match": [
         "Les adreces de correu electrònic no coincideixen."
+      ],
+      "The file is empty": [
+        "El fitxer és buit"
       ],
       "The host didn’t admit you": [
         "L'amfitrió no us ha admès"
@@ -2604,8 +2711,8 @@
       "This item is not shared": [
         "Aquest element no està compartit"
       ],
-      "This meeting is on an older version, the host must end it and refresh Meet to restart with the latest version.": [
-        "Aquesta reunió té lloc en una versió antiga. L'amfitrió ha de finalitzar-la i actualitzar el Meet per reiniciar-la amb la darrera versió."
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, the host must end the meeting and start it again.": [
+        "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, cal que l'amfitrió finalitzi la reunió i la torni a iniciar."
       ],
       "To share your screen, allow it in your browser settings, then rejoin the call.": [
         "Per a compartir la pantalla, permeteu-ho a les preferències del navegador i torneu-vos a unir a la trucada."
@@ -2645,6 +2752,9 @@
       ],
       "Verification keys for ${ signatureType } are not available": [
         "Les claus de verificació per a ${ signatureType } no estan disponibles"
+      ],
+      "Wait for the attached file to be sent": [
+        "Espereu que s'enviï el fitxer adjunt"
       ],
       "Waiting room setting not saved. Try again.": [
         "No s'ha desat la configuració de la sala d'espera. Torneu-ho a provar."
@@ -2884,11 +2994,20 @@
         "${ count } persona hi té accés però no és a la trucada",
         "${ count } persones hi tenen accés però no són a la trucada"
       ],
+      "${ fileName }: full-size image": [
+        "${ fileName }: imatge a mida completa"
+      ],
+      "${ fileName }: low-resolution preview": [
+        "${ fileName }: vista prèvia de baixa resolució"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. La reunió és gairebé plena"
       ],
       "${ hiddenParticipantTitle }. Meeting full": [
         "${ hiddenParticipantTitle }. La reunió és plena"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Les reaccions amb emoticones de ${ LUMO_SHORT_APP_NAME } encara no estan disponibles per a vós"
       ],
       "${ maxParticipants } participant limit reached": [
         "S'ha arribat al límit de ${ maxParticipants } participants"
@@ -2934,6 +3053,9 @@
       "${ participantName } left": [
         "${ participantName } ha marxat"
       ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha sortit a la pissarra"
+      ],
       "${ presenterName } (you) is presenting": [
         "${ presenterName } (vós) està presentant"
       ],
@@ -2973,11 +3095,17 @@
       "1 reply draft": [
         "1 esborrany de resposta"
       ],
+      "A participant is presenting": [
+        "Un participant està presentant"
+      ],
       "A participant joined": [
         "S'ha unit un participant"
       ],
       "A participant left": [
         "Un participant ha marxat"
+      ],
+      "A participant started the whiteboard": [
+        "Un participant ha iniciat la pissarra"
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Un número de telèfon només es pot utilitzar per verificar un sol compte de ${ BRAND_NAME }."
@@ -3003,6 +3131,9 @@
       "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
         "Després de l'actualització, pot ser que el vostre Mac us demani una contrasenya. Escriviu la que feu servir per desbloquejar-lo i, a continuació, feu clic a «Permet sempre» per a mantenir la sessió iniciada. ${ learnMore }"
       ],
+      "All your changes will be lost.": [
+        "Tots els vostres canvis es perdran."
+      ],
       "Allow camera access to preview your background": [
         "Permeteu l'accés a la càmera per a previsualitzar el fons"
       ],
@@ -3018,14 +3149,14 @@
       "Approve participants before they can join": [
         "Aprova els participants abans que puguin unir-s'hi"
       ],
+      "Are you sure you want to discard your changes?": [
+        "N'estás segur que desitges descartar els teus canvis?"
+      ],
       "Are you sure you want to leave?": [
         "Segur que voleu sortir?"
       ],
       "Are you sure you want to stop recording?": [
         "Segur que voleu aturar l'enregistrament?"
-      ],
-      "Ask the host to end the meeting, refresh ${ MEET_APP_NAME } and start it again.": [
-        "Demaneu a l'amfitrió que finalitzi la reunió, actualitzeu ${ MEET_APP_NAME } i torneu-la a iniciar."
       ],
       "Ask the host to unlock it so you can join.": [
         "Demaneu a l'amfitrió que la desbloquegi perquè pugueu unir-vos-hi."
@@ -3096,11 +3227,17 @@
       "Connection lost. Reconnecting…": [
         "S'ha perdut la connexió. S'està tornant a connectar…"
       ],
+      "Connection lost. The whiteboard is read-only until you reconnect.": [
+        "S'ha perdut la connexió. La pissarra és de només lectura fins que us torneu a connectar."
+      ],
       "Copied to clipboard": [
         "S'ha copiat al porta-retalls."
       ],
       "Could not access the camera.": [
         "No s'ha pogut accedir a la càmera."
+      ],
+      "Could not load the file": [
+        "No s'ha pogut carregar el fitxer"
       ],
       "Could not start recording.": [
         "No s'ha pogut iniciar l'enregistrament."
@@ -3207,6 +3344,9 @@
       "Everyone has been disconnected from the call.": [
         "Tothom ha estat desconnectat de la trucada."
       ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tot el que hi ha a la pissarra s'esborrarà per a tothom a la reunió."
+      ],
       "Expires in ${ formattedCountdown }": [
         "Caduca el ${ formattedCountdown }"
       ],
@@ -3222,6 +3362,9 @@
       "Failed to update meeting schedule": [
         "No s'ha pogut actualitzar la programació de la reunió"
       ],
+      "File no longer available": [
+        "El fitxer ja no està disponible"
+      ],
       "Free meeting": [
         "Reunió gratuïta"
       ],
@@ -3234,8 +3377,14 @@
       "Get a secure meeting link then add it to your calendar": [
         "Obteniu un enllaç de reunió segur i afegiu-lo al calendari"
       ],
+      "Get the ${ protonMeet } desktop app": [
+        "Obteniu l'aplicació d'escriptori de ${ protonMeet }"
+      ],
       "Get the best experience with the ${ protonMeet } desktop app": [
         "Obtingueu la millor experiència amb l'aplicació d'escriptori ${ protonMeet }"
+      ],
+      "Get the desktop app": [
+        "Obteniu l'aplicació d'escriptori"
       ],
       "Host": [
         "Amfitrió"
@@ -3294,6 +3443,9 @@
       "Loading ${ appName }": [
         "Carregant ${ appName }"
       ],
+      "Loading attachment": [
+        "S'està carregant el fitxer adjunt"
+      ],
       "Loading calendar, please wait. You will be redirected to our scheduling platform Calendly in a new tab.": [
         "S'està carregant el calendari, espereu. Se us redirigirà a la nostra plataforma de planificació Calendly en una pestanya nova."
       ],
@@ -3305,6 +3457,9 @@
       ],
       "Loading meetings...": [
         "S'estan carregant les reunions..."
+      ],
+      "Loading preview": [
+        "S'està carregant la previsualització"
       ],
       "Loading recordings…": [
         "S'estan carregant els enregistraments…"
@@ -3492,11 +3647,32 @@
       "Please ${ downloadLink } and install the app, then click Join in the ${ MEET_APP_NAME } app again.": [
         "Feu clic a ${ downloadLink } i instal·leu l'aplicació. Després, torneu a fer clic a Uneix-me a l'aplicació ${ MEET_APP_NAME }."
       ],
+      "Please ask the owner to directly invite you to the document.": [
+        "Demaneu al propietari que us convidi directament al document."
+      ],
       "Please enable access to your ${ microphoneLinkButton }${ andString }${ cameraLinkButton } for the best experience.": [
         "Habiliteu l'accés al ${ microphoneLinkButton }${ andString }a la ${ cameraLinkButton } per a una experiència òptima."
       ],
+      "Please enable access to your camera for the best experience.": [
+        "Permeteu l'accés a la càmera per obtenir la millor experiència."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Permeteu l'accés al micròfon i a la càmera per obtenir la millor experiència."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Permeteu l'accés al micròfon per obtenir la millor experiència."
+      ],
+      "Please open the document to view it.": [
+        "Obriu el document per visualitzar-lo."
+      ],
       "Please update ${ MEET_APP_NAME } to keep using the app. ${ downloadUpdate }": [
         "Actualitzeu ${ MEET_APP_NAME } per a continuar utilitzant l'aplicació. ${ downloadUpdate }"
+      ],
+      "Please use another browser or download the file.": [
+        "Utilitzeu un altre navegador o descarregueu el fitxer."
+      ],
+      "Please wait till your changes are synced with the server.": [
+        "Espereu fins que els canvis s'hagin sincronitzat amb el servidor."
       ],
       "Poor connection": [
         "Connexió deficient"
@@ -3507,17 +3683,35 @@
       "Presenting": [
         "Us presentem"
       ],
+      "Preview failed to be loaded": [
+        "La previsualització no s'ha pogut carregar."
+      ],
+      "Preview for this file type is currently not supported on this browser.": [
+        "La vista prèvia per a aquest tipus de fitxer no és compatible actualment amb aquest navegador."
+      ],
+      "Preview for this file type is not supported": [
+        "La previsualització d'aquest tipus de fitxers no és compatible."
+      ],
+      "Preview of documents is not yet supported.": [
+        "Encara no s'admet la previsualització de documents."
+      ],
       "Preview unavailable": [
         "La previsualització no està disponible"
       ],
       "privacy": [
         "privacitat"
       ],
+      "Public sharing of documents is not yet supported.": [
+        "Encara no s'admet l'intercanvi públic de documents."
+      ],
       "Quick reactions": [
         "Reaccions ràpides"
       ],
       "Reactions": [
         "Reaccions"
+      ],
+      "Ready to send": [
+        "Preparat per a enviar"
       ],
       "Reconnected": [
         "Reconnectat"
@@ -3564,6 +3758,9 @@
       "Rejecting": [
         "S'està rebutjant"
       ],
+      "Restore": [
+        "Restaura"
+      ],
       "Room deleted": [
         "S'ha eliminat la sala"
       ],
@@ -3605,6 +3802,9 @@
       ],
       "Selected speaker has disconnected.": [
         "L'altaveu seleccionat s'ha desconnectat."
+      ],
+      "Sent a file": [
+        "S'ha enviat un fitxer"
       ],
       "Servers are unreachable. Please try again in a few minutes": [
         "Servidors inaccessibles. Torneu a provar-ho en uns minuts"
@@ -3663,6 +3863,12 @@
       "The captioning service uses meeting audio. Captions are visible only to you and aren’t saved.": [
         "El servei de subtitulació utilitza l'àudio de la reunió. Els subtítols només són visibles per a vós i no es desen."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "El recompte de descàrregues inclou tant les descàrregues reals com les instàncies en què els fitxers es previsualitzen."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Les dades xifrades són lleugerament més grans a causa de la sobrecàrrega del xifratge i les signatures, els quals garanteixen la seguretat de les vostres dades."
+      ],
       "The host has another meeting in progress.": [
         "L'amfitrió té una altra reunió en curs."
       ],
@@ -3672,8 +3878,14 @@
       "The host isn’t in the meeting right now. The participant counts will match again when the host joins.": [
         "L'amfitrió no és a la reunió en aquest moment. El recompte de participants tornarà a coincidir quan l'amfitrió s'hi uneixi."
       ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La reunió finalitzarà per a tots els participants i s'esborrarà la pissarra."
+      ],
       "The whiteboard is full. Delete some shapes to add new ones.": [
         "La pissarra està plena. Elimineu algunes formes per a afegir-ne de noves."
+      ],
+      "This browser does not support previewing PDF documents. Please download the file.": [
+        "Aquest navegador no suporta la previsualització de documents PDF. Descarregueu-vos l'arxiu."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
         "Aquest navegador no admet el xifratge d'extrem a extrem que utilitza ${ MEET_APP_NAME } per a protegir totes les reunions."
@@ -3681,8 +3893,17 @@
       "This conversation started before you joined.": [
         "Aquesta conversa ha començat abans que us hi uníssiu."
       ],
+      "This file is too large to download here. Open it in ${ DRIVE_APP_NAME }.": [
+        "Aquest fitxer és massa gran per descarregar-lo aquí. Obriu-lo a ${ DRIVE_APP_NAME }."
+      ],
+      "This file is too large to preview": [
+        "Aquest fitxer és massa gran per a previsualitzar-lo."
+      ],
       "This is an end to end encrypted chat with ephemeral messages, which disappear at the end of the call.": [
         "Aquest és un xat xifrat d'extrem a extrem amb missatges efímers, que desapareixen al final de la trucada."
+      ],
+      "This is too large to add to the whiteboard. Try adding less at a time.": [
+        "Això és massa gran per a afegir-ho a la pissarra. Proveu amb menys quantitat a la vegada."
       ],
       "This link opens in a new tab. Only continue if you trust the site.": [
         "Aquest enllaç s'obre en una pestanya nova. Continueu només si confieu en el lloc web."
@@ -3695,6 +3916,9 @@
       ],
       "This meeting is being recorded": [
         "S'està enregistrant aquesta reunió"
+      ],
+      "This meeting needs the latest version of ${ MEET_APP_NAME }. Reload the page and try again. If that doesn’t work, ask the host to end the meeting and start it again.": [
+        "Aquesta reunió necessita la versió més recent de ${ MEET_APP_NAME }. Torneu a carregar la pàgina i proveu-ho de nou. Si no funciona, demaneu a l'amfitrió que finalitzi la reunió i que la torni a iniciar."
       ],
       "This meeting reached the time limit of a free plan. Upgrade to extend your meeting length in future calls.": [
         "Aquesta reunió ha assolit el límit de temps d'un pla gratuït. Milloreu de pla per ampliar la durada de la reunió en futures trucades."
@@ -3731,6 +3955,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Per a unir-vos-hi, utilitzeu un altre navegador o dispositiu, o bé l'aplicació ${ MEET_APP_NAME } del vostre telèfon."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Per moure-us, arrossegueu amb l'eina de la mà o mantingueu premuda la tecla Espai mentre arrossegueu"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Per programar un esdeveniment, necessitareu **un compte gratuït de ${ BRAND_NAME }** perquè puguem desar l'esdeveniment. Només us portarà uns segons."
@@ -3773,6 +4000,12 @@
       ],
       "Unmute microphone": [
         "Activa el micròfon"
+      ],
+      "Unsaved changes": [
+        "Canvis no desats"
+      ],
+      "Unsupported file": [
+        "Fitxer no compatible"
       ],
       "Upgrade to record your meetings locally.": [
         "Milloreu el pla per enregistrar les reunions localment."
@@ -3890,6 +4123,95 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Sou l'última persona de la reunió. Quan sortiu, es netejarà la pissarra."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Sou l'última persona a la pissarra. Quan sortiu, s'esborrarà."
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Esborra"
+      ],
+      "Shift": [
+        "Majúscules"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Fletxa"
+      ],
+      "Delete": [
+        "Elimina"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Dibuixa"
+      ],
+      "Ellipse": [
+        "El·lipse"
+      ],
+      "Eraser": [
+        "Esborrador"
+      ],
+      "Frame tool": [
+        "Eina de marc"
+      ],
+      "Hand": [
+        "Mà"
+      ],
+      "Laser pointer": [
+        "Punter làser"
+      ],
+      "Line": [
+        "Línia"
+      ],
+      "Rectangle": [
+        "Rectangle"
+      ],
+      "Redo": [
+        "Refer"
+      ],
+      "Select all": [
+        "Seleccionar-ho tot"
+      ],
+      "Selection": [
+        "Selecció"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Desfer"
+      ],
+      "Zoom in": [
+        "Apropar"
+      ],
+      "Zoom out": [
+        "Allunyar"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Accions"
+      ],
+      "Tools": [
+        "Eines"
       ]
     },
     "Label": {
@@ -4005,6 +4327,9 @@
       "Download .ics": [
         "Descarrega .ics"
       ],
+      "Downloading ${ attachment.name }": [
+        "S'està descarregant ${ attachment.name } "
+      ],
       "Email address": [
         "Adreça de correu electrònic"
       ],
@@ -4043,6 +4368,9 @@
       ],
       "everyone": [
         "tothom"
+      ],
+      "Fill": [
+        "Omple"
       ],
       "Google Calendar": [
         "Calendari de Google"
@@ -4200,6 +4528,9 @@
       "Uploaded image": [
         "Imatge carregada"
       ],
+      "Uploading ${ file.name }": [
+        "S'està carregant ${ file.name }"
+      ],
       "Use live camera feed": [
         "Utilitza el senyal de la càmera en directe"
       ],
@@ -4223,6 +4554,9 @@
       ],
       "Whiteboard": [
         "Pissarra"
+      ],
+      "Whiteboard menu": [
+        "Menú de la pissarra"
       ],
       "Your password (admin)": [
         "La vostra contrasenya (administrador)"
@@ -4675,6 +5009,14 @@
         "Voleu tancar la sessió sense restablir la contrasenya?"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Obre a ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Obriu-ho a ${ appName } (Beta)"
+      ]
+    },
     "Sort option": {
       "Alphabetical (A–Z)": [
         "Alfabètic (A–Z)"
@@ -4780,6 +5122,9 @@
       "Allow screen recording": [
         "Permet l'enregistrament de la pantalla"
       ],
+      "Are you sure you want to close the preview?": [
+        "Segur que voleu tancar la previsualització?"
+      ],
       "Are you sure?": [
         "N'esteu segur?"
       ],
@@ -4834,6 +5179,9 @@
       "Chat": [
         "Xat"
       ],
+      "Clear whiteboard?": [
+        "Voleu netejar la pissarra?"
+      ],
       "Constants": [
         "Constants"
       ],
@@ -4860,6 +5208,9 @@
       ],
       "Display": [
         "Visualització"
+      ],
+      "End meeting for everyone?": [
+        "Voleu finalitzar la reunió per a tothom?"
       ],
       "Epoch": [
         "Època"
@@ -4916,8 +5267,14 @@
         "Us esteu unint a la reunió amb ${ participantCount } altre participant…",
         "Us esteu unint a la reunió amb ${ participantCount } participants més…"
       ],
+      "Keyboard shortcuts": [
+        "Dreceres de teclat"
+      ],
       "Launching Meeting...": [
         "S'està iniciant la reunió..."
+      ],
+      "Leave and delete the whiteboard?": [
+        "Voleu sortir i esborrar la pissarra?"
       ],
       "Local Participant": [
         "Participant local"
@@ -4939,9 +5296,6 @@
       ],
       "Meeting locked": [
         "S'ha bloquejat la reunió"
-      ],
-      "Meeting out of date": [
-        "La reunió ha caducat"
       ],
       "Messaging Layer Security": [
         "Seguretat de la capa de missatgeria"
@@ -4990,6 +5344,9 @@
       ],
       "Preparing your recording…": [
         "S'està preparant l'enregistrament..."
+      ],
+      "Preview": [
+        "Vista prèvia"
       ],
       "Publications": [
         "Publicacions"
@@ -5060,8 +5417,17 @@
       "Title": [
         "Títol"
       ],
+      "To preview this spreadsheet, download it.": [
+        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+      ],
+      "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
+        "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
+      ],
       "Two-factor authentication": [
         "Autenticació de doble factor"
+      ],
+      "Update required": [
+        "Es requereix una actualització"
       ],
       "Use your camera?": [
         "Voleu utilitzar la càmera?"
@@ -5086,6 +5452,9 @@
       ],
       "What went wrong?": [
         "Què ha anat malament?"
+      ],
+      "Your changes are not synced yet": [
+        "Els vostres canvis encara no estan sincronitzats"
       ],
       "Your recording is ready": [
         "L'enregistrament està a punt"
@@ -5132,7 +5501,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."

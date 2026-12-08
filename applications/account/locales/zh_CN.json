@@ -587,6 +587,9 @@
       "Change configuration": [
         "更改配置"
       ],
+      "Change email": [
+        "更换邮箱"
+      ],
       "Change keys": [
         "更改密码"
       ],
@@ -2293,6 +2296,9 @@
       ],
       "Use authentication code": [
         "使用验证码"
+      ],
+      "Use for SSO only": [
+        "仅用于 SSO"
       ],
       "Use group sending permissions": [
         "使用群组发送权限"
@@ -5879,6 +5885,26 @@
         "禁用地址？"
       ]
     },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "私人用户的地址无法转换，请先停用这些地址再继续。"
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "${ domainName } 上的所有地址都将变为外部地址。这些地址将不再收发邮件，其端到端加密也将关闭。用户仍可通过 SSO 登录。"
+      ],
+      "Converting addresses": [
+        "正在转换地址"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "正在将 ${ domainName } 上的地址转换为外部地址。"
+      ],
+      "Use domain for SSO only?": [
+        "仅将此域名用于 SSO？"
+      ],
+      "Use for SSO only": [
+        "仅用于 SSO"
+      ]
+    },
     "dollar_offer": {
       "${ offerPrice } for the first month. Renews at ${ regularPrice }/month, cancel anytime.": [
         "首月仅需 ${ offerPrice }，后续每月 ${ regularPrice } 续费，可随时取消！"
@@ -8205,6 +8231,9 @@
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "上传的文件不是有效的私钥。请验证并重试。"
       ],
+      "Use an email on a domain configured for SSO": [
+        "使用已配置 SSO 的域名下的邮箱"
+      ],
       "Username must begin with a letter or digit": [
         "用户名必须以字母或数字开头"
       ],
@@ -10295,6 +10324,15 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } 个合并日历"
       ],
+      "${ count } group": [
+        "${ count } 个群组"
+      ],
+      "${ count } user": [
+        "${ count } 位用户"
+      ],
+      "${ count } user connected": [
+        "已连接 ${ count } 位用户"
+      ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } 国家/地区已启用"
       ],
@@ -12029,9 +12067,6 @@
       "Import show one-time transfers of email, calendars, contacts, or files into your ${ BRAND_NAME } account.": [
         "导入是指将邮件、日历、联系人或文件一次性转移到您的 ${ BRAND_NAME } 账户。"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "导入是指将邮件、日历或联系人一次性转移到您的 ${ BRAND_NAME } 账户。"
-      ],
       "Import your files and folders": [
         "导入您的文件和文件夹"
       ],
@@ -12223,6 +12258,9 @@
       ],
       "Live chat": [
         "在线聊天"
+      ],
+      "Load history is still being collected.": [
+        "负载历史记录仍在收集中。"
       ],
       "Loaded content is being protected by our proxy when tracker protection is activated.": [
         "如果同时开启追踪防护，图像将通过我们的代理服务器加载，安全性更高。"
@@ -12751,6 +12789,9 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "如需任何帮助，请联系我们 ${ BRAND_NAME }"
+      ],
+      "Reading connections…": [
+        "正在读取连接…"
       ],
       "Receive notifications for ${ categoryLabel }": [
         "接收关于 ${ categoryLabel } 的通知"
@@ -13606,6 +13647,9 @@
       ],
       "Unverified email address.": [
         "邮箱地址未验证。"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "更新 ${ userName } 用于 SSO 登录的邮箱，例如在其身份提供商中更改邮箱之后。新邮箱也会添加到其地址中。"
       ],
       "Upgrade anytime to bring over the rest": [
         "随时升级以迁移剩余内容"
@@ -15161,6 +15205,9 @@
       "Access tokens": [
         "访问令牌"
       ],
+      "Access:": [
+        "访问权限："
+      ],
       "Account credit": [
         "账户余额"
       ],
@@ -15619,6 +15666,9 @@
       ],
       "Current email": [
         "当前邮箱"
+      ],
+      "Current load": [
+        "当前负载"
       ],
       "Custom domain": [
         "自定义域名"
@@ -16946,9 +16996,6 @@
       "Type": [
         "类型"
       ],
-      "Use default value (e.g. “@”)": [
-        "使用默认值（例如“@”）"
-      ],
       "Valid ${ group.name } record found": [
         "找到有效的 ${ group.name } 记录"
       ]
@@ -17466,6 +17513,12 @@
       "5x Plus usage": [
         "5 倍 Plus 用量"
       ],
+      "API access, with ${ credits } credit a month": [
+        "API 访问权限，每月 ${ credits } 额度"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API 访问权限，每位用户每月 ${ credits } 额度"
+      ],
       "Everything in Basic, and:": [
         "包含基础版的所有功能，以及："
       ],
@@ -17800,6 +17853,9 @@
       ],
       "Change password": [
         "更改密码"
+      ],
+      "Change SSO email": [
+        "更改 SSO 邮箱"
       ],
       "Convert to SSO": [
         "转换为 SSO"
@@ -18742,6 +18798,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "不限量文件夹、标签和筛选规则"
+      ],
+      "Unlimited items": [
+        "无限项目"
       ],
       "Unlimited labels": [
         "标签数量不限"
@@ -21101,6 +21160,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "出现问题，${ IDEAL_WERO_BRAND_NAME } 验证失败。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "出错了，Google Pay 验证失败。"
       ]
@@ -24851,6 +24913,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "对于 Apple App Store：登录您的 Apple App Store 账户，然后选择 ${ subscriptions }。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "对于 Google Play：登录您的 Play 商店账户，然后点击 ${ subscriptions }。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -24863,6 +24931,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "在 ${ subscriptionManager } 管理您的订阅"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "在 Google Play 和 Apple App Store 上管理您的订阅"
+      ],
       "Subscriptions": [
         "订阅"
       ],
@@ -24871,6 +24942,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "您的套餐是通过 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往 Apple App Store 操作。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "您的套餐是通过 Android 和 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往购买各套餐时所用的应用商店。"
       ]
     },
     "subscription downgrading info": {
@@ -25580,11 +25654,17 @@
       "Domain deleted": [
         "域名已删除"
       ],
+      "Domain is now used for SSO only": [
+        "该域名现在仅用于 SSO"
+      ],
       "Invitation resent": [
         "重新发出邀请"
       ],
       "Sessions revoked": [
         "设备已下线"
+      ],
+      "SSO email updated": [
+        "SSO 邮箱已更新"
       ],
       "User deleted": [
         "用户已删除"
@@ -26280,6 +26360,9 @@
       ],
       "Change second password": [
         "修改二级密码"
+      ],
+      "Change SSO email": [
+        "更改 SSO 邮箱"
       ],
       "Choose a deployment method": [
         "选择部署方式"

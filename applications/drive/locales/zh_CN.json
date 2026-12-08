@@ -429,6 +429,9 @@
       "Drive Locked": [
         "云端硬盘已锁定"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "更改"
       ],
@@ -770,6 +773,9 @@
       ],
       "OK": [
         "确定"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "检查"
@@ -4144,9 +4150,6 @@
       "We were not able to load the folder contents": [
         "无法加载文件夹内容"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "很抱歉，免费上传目前不可用。"
-      ],
       "Wrong billing address": [
         "错误的账单地址"
       ],
@@ -6844,9 +6847,6 @@
       "Week": [
         "周"
       ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "欢迎使用 ${ DRIVE_APP_NAME }，在最初的 10 分钟内，您上传的任何文件均不计入存储配额。"
-      ],
       "What do you want to do?": [
         "您希望如何处理？"
       ],
@@ -8206,6 +8206,12 @@
       "5x Plus usage": [
         "5 倍 Plus 用量"
       ],
+      "API access, with ${ credits } credit a month": [
+        "API 访问权限，每月 ${ credits } 额度"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API 访问权限，每位用户每月 ${ credits } 额度"
+      ],
       "Everything in Basic, and:": [
         "包含基础版的所有功能，以及："
       ],
@@ -9026,6 +9032,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "不限量文件夹、标签和筛选规则"
+      ],
+      "Unlimited items": [
+        "无限项目"
       ],
       "Unlimited labels": [
         "标签数量不限"
@@ -9863,26 +9872,11 @@
       "Skip": [
         "跳过"
       ],
-      "Skip for now": [
-        "暂时跳过"
-      ],
       "Try the app": [
         "试用程序"
-      ],
-      "Upload file": [
-        "上传文件"
-      ],
-      "Upload folder": [
-        "上传文件夹"
-      ],
-      "Upload more files": [
-        "上传更多文件"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 分钟"
-      ],
       "Access your files on the go": [
         "随时随地访问您的文件"
       ],
@@ -9901,9 +9895,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "您更喜欢 ${ DRIVE_APP_NAME } 的浅色还是深色模式？请选择最能激发您灵感的颜色。"
       ],
-      "Drag and drop your files here": [
-        "将文件拖放到此处"
-      ],
       "Edit documents online": [
         "在线编辑文档"
       ],
@@ -9912,12 +9903,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "更快上传大文件或多个文件"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "在此期间上传的文件将不计入您的存储空间限额"
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "现在上传的文件将不计入您的存储空间限额"
       ],
       "Final approval in progress": [
         "正在进行最终审批"
@@ -9952,23 +9937,14 @@
       "Invite team members": [
         "邀请团队成员"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "继续使用您套餐内包含的存储空间上传更多文件，保持良好势头。"
-      ],
       "Manage access": [
         "管理访问权限"
       ],
       "Organize files right from your desktop": [
         "直接在桌面整理文件"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "使用端到端加密保护您的财务文档、身份证件、项目文件、照片等。"
-      ],
       "Scan the QR code to install the mobile app": [
         "扫描二维码安装移动应用"
-      ],
-      "Secure your files": [
-        "保护您的文件"
       ],
       "Securely share files and folders": [
         "安全共享文件和文件夹"
@@ -9982,17 +9958,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "所有者需要确认共享访问权限，完成后您将收到邮件通知。"
       ],
-      "Upload your first file": [
-        "上传您的第一个文件"
-      ],
       "Work faster, smarter": [
         "更高效、更智能地工作"
       ],
       "Work together": [
         "协同处理"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "您刚刚以创纪录的速度获得了一些免费空间，并已使用端到端加密保护了您的文件！"
       ]
     },
     "Onboarding Trial": {
@@ -10439,6 +10409,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "出现问题，${ IDEAL_WERO_BRAND_NAME } 验证失败。"
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "出错了，Google Pay 验证失败。"
       ]
@@ -11500,6 +11473,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "对于 Apple App Store：登录您的 Apple App Store 账户，然后选择 ${ subscriptions }。"
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "对于 Google Play：登录您的 Play 商店账户，然后点击 ${ subscriptions }。"
+      ],
       "Got it": [
         "了解"
       ],
@@ -11512,6 +11491,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "在 ${ subscriptionManager } 管理您的订阅"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "在 Google Play 和 Apple App Store 上管理您的订阅"
+      ],
       "Subscriptions": [
         "订阅"
       ],
@@ -11520,6 +11502,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "您的套餐是通过 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往 Apple App Store 操作。"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "您的套餐是通过 Android 和 iOS 应用购买的。因此，如需更改套餐或更新付款信息，您需要前往购买各套餐时所用的应用商店。"
       ]
     },
     "subscription downgrading info": {
@@ -12130,9 +12115,6 @@
       "${ feature } is now active": [
         "${ feature } 已激活"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "免费上传 ${ freeUploadLength } 个文件"
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } 写作助手"
       ],
@@ -12523,9 +12505,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "使用 ${ MAIL_APP_NAME } Plus 获取更多存储空间"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "开始享受 10 分钟的免费上传，由我们买单。"
-      ],
       "Get the apps": [
         "下载应用"
       ],
@@ -12786,9 +12765,6 @@
       ],
       "Re-signing contacts": [
         "重新签署联系人"
-      ],
-      "Ready, set, upload.": [
-        "准备就绪，开始上传。"
       ],
       "Recommended": [
         "推荐"
@@ -13096,9 +13072,6 @@
       "We'd love to hear from you!": [
         "我们期待听到您的反馈！"
       ],
-      "Welcome offer": [
-        "迎新优惠"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "欢迎使用 ${ BRAND_NAME } 商业版"
       ],
@@ -13155,9 +13128,6 @@
       ],
       "Your welcome actions": [
         "您的新人礼包"
-      ],
-      "You’re off to a great start!": [
-        "您拥有了美好的开端！"
       ],
       "You’ve got 5 GB of storage": [
         "您已获得 5 GB 存储空间"

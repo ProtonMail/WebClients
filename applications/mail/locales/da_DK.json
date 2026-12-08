@@ -1096,6 +1096,9 @@
       "Open debug menu": [
         "Åbn fejlfindingsmenu"
       ],
+      "Open Mailing lists": [
+        "Åbn Mailinglister"
+      ],
       "Open navigation": [
         "Åbn navigation"
       ],
@@ -1293,6 +1296,12 @@
       ],
       "Save": [
         "Gem"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Gem ${ name } til ${ DRIVE_APP_NAME }"
+      ],
+      "Save to ${ DRIVE_APP_NAME }": [
+        "Gem til ${ DRIVE_APP_NAME }"
       ],
       "Saving${ ellipsis }": [
         "Gemmer${ ellipsis }"
@@ -1636,6 +1645,10 @@
       "Unsubscribe": [
         "Afmeld abonnement"
       ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Afmeld ${ selectedCount }",
+        "Afmeld ${ selectedCount }"
+      ],
       "Unsubscribed": [
         "Afmeldt"
       ],
@@ -1897,6 +1910,9 @@
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } bruger)",
         "${ LUMO_SHORT_APP_NAME }-skriveassistent (til ${ quantity } brugere)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
       "${ price } per dedicated server": [
         "${ price } per dedikerede server"
       ],
@@ -1920,6 +1936,10 @@
       "${ seats } ${ LUMO_APP_NAME } seat": [
         "${ seats } ${ LUMO_APP_NAME }-licens",
         "${ seats } ${ LUMO_APP_NAME }-licenser"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licens",
@@ -4965,6 +4985,9 @@
       "Could not unlock this item": [
         "Kunne ikke låse op for dette element"
       ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Kunne ikke gemme vedhæftningen til ${ DRIVE_APP_NAME }. Prøv igen."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Oprettelse af dokumenter udenfor mapper er ikke tilladt"
       ],
@@ -5069,11 +5092,20 @@
       "Failed to encrypt attachment. Please try again.": [
         "Kryptering af vedhæftning mislykkedes. Forsøg igen."
       ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
       "Failed to get inviter keys": [
         "Kunne ikke hente invitationsnøgler"
       ],
       "Failed to load subscription data. Please try again later.": [
         "Kunne ikke indlæse abonnementsdata. Prøv igen senere."
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
       ],
       "Failed to load the STL preview": [
         "Indlæsning af STL-forhåndsvisningen mislykkedes"
@@ -5083,6 +5115,9 @@
       ],
       "Failed to verify invitation": [
         "Kunne ikke bekræfte invitationen"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
       ],
       "File download failed due to empty response": [
         "Kunne ikke downloade på grund af tomt svar"
@@ -5250,6 +5285,12 @@
       ],
       "Not a valid number": [
         "Ikke et gyldigt nummer"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Der er ikke nok lagerplads i ${ DRIVE_SHORT_APP_NAME } til at gemme denne vedhæftning. Frigør plads i ${ DRIVE_SHORT_APP_NAME } og prøv igen."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Der er ikke nok lagerplads i ${ DRIVE_SHORT_APP_NAME } til at gemme denne vedhæftning. Frigør plads i ${ DRIVE_SHORT_APP_NAME } eller kontakt din administrator for at få mere lagerplads."
       ],
       "One of the contacts has no email address: ${ noEmailsContactNamesList }": [
         "En af kontakterne har ingen e-mailadresse: ${ noEmailsContactNamesList }",
@@ -5441,8 +5482,14 @@
       "Some groups could not be deleted": [
         "Nogle grupper kunne ikke slettes"
       ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
       "Some items could not be loaded": [
         "Nogle elementer kunne ikke indlæses"
+      ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "Nogle mailinglister kunne ikke afmeldes. Prøv igen for at færdiggøre afmeldingen."
       ],
       "Some of your folder names are unavailable. Please customize the import to edit these names.": [
         "Nogle af dine mappenavne er ikke tilgængelige. Tilpas importen for at redigere disse navne."
@@ -6105,8 +6152,14 @@
       "Something went wrong authenticating with your security key. Please try again.": [
         "Noget gik galt ved godkendelsen med din sikkerhedsnøgle. Prøv venligst igen."
       ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -6509,9 +6562,6 @@
       ]
     },
     "Header": {
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Hvilken e-mail brugte du mest før ${ MAIL_APP_NAME }?"
-      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -6553,9 +6603,6 @@
       ],
       "Username": [
         "Brugernavn"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Hvad den primære årsag til, at du tilsluttede dig ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -6999,9 +7046,6 @@
         "${ currentProgress } ud af ${ totalProgress }",
         "${ currentProgress } ud af ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } af ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } til ${ formattedTime }"
       ],
@@ -7297,6 +7341,13 @@
       "Account successfully updated": [
         "Opdatering af konto lykkedes"
       ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ count } af dine domæner.",
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ count } af dine domæner."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ domainName }. ${ activateLink }"
+      ],
       "Activation in progress": [
         "Aktivering i gang"
       ],
@@ -7380,9 +7431,6 @@
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
         "Alle dine kontakter, op til en grænse på ${ maxContact }, vil blive importeret",
         "Alle dine kontakter, op til en grænse på ${ maxContact }, vil blive importeret"
-      ],
-      "Almost done": [
-        "Næsten færdig"
       ],
       "American Express SafeKey logo": [
         "American Express SafeKey logo"
@@ -7501,14 +7549,14 @@
       "Awaiting transaction": [
         "Afventer transaktion"
       ],
-      "Back": [
-        "Tilbage"
-      ],
       "Background color": [
         "Baggrundsfarve"
       ],
       "Balance from your previous subscription": [
         "Saldo fra dit tidligere abonnement"
+      ],
+      "Based only on which emails you've opened.": [
+        "Baseret udelukkende på de e-mails, som du har åbnet."
       ],
       "Basic navigation and actions remain available regardless of keyboard shortcuts being active or not in the settings.": [
         "Grundlæggende navigation og handlinger forbliver tilgængelige, uanset om tastaturgenveje er aktive eller ej i indstillingerne."
@@ -7573,20 +7621,11 @@
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
         "Chat med ${ LUMO_SHORT_APP_NAME } for at søge, læse, organisere og skrive udkast fra dine e-mails."
       ],
-      "Checked Proton support": [
-        "Ledte i Proton support"
-      ],
       "Checking contact ${ progress } of ${ max }...": [
         "Tjekker kontakt ${ progress } af ${ max }..."
       ],
       "Choose a plan that works best for you.": [
         "Vælg et abonnement, der passer bedst til dig."
-      ],
-      "Choose all that apply.": [
-        "Vælg alle relevante."
-      ],
-      "Choose one. It helps us improve ${ MAIL_APP_NAME }.": [
-        "Vælg en. Det hjælper os med at gøre ${ MAIL_APP_NAME } bedre."
       ],
       "Choose your service to connect with": [
         "Vælg tjenesten du vil forbinde til"
@@ -7758,9 +7797,6 @@
       "Discover ProtectBuy logo": [
         "Discover ProtectBuy logo"
       ],
-      "Dismiss": [
-        "Afvis"
-      ],
       "Do you remember your password?": [
         "Kan du godt huske din adgangskode?"
       ],
@@ -7773,6 +7809,9 @@
       ],
       "Do you want to re-sign the contact details?": [
         "Vil du gensignere kontaktdetaljerne?"
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Vil du alligevel gemme denne vedhæftning?"
       ],
       "Document in foundation-search index": [
         "Dokument i foundation-søgeindeks."
@@ -7918,6 +7957,9 @@
       ],
       "Encrypt message": [
         "Krypter besked"
+      ],
+      "Encrypted": [
+        "Krypteret"
       ],
       "Enjoy a faster, focused emailing experience with the desktop app.": [
         "Få en hurtigere og mere fokuseret e-mailoplevelse med desktop-appen."
@@ -8069,18 +8111,6 @@
       ],
       "Here's what happens when you continue:": [
         "Dette sker når du fortsætter:"
-      ],
-      "Hey Lumo, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Hej Lumo, tag et kig på hvad jeg får mest af i min indbakke, og de mapper og filtre jeg allerede har. Kom med nogle anbefalinger til at holde tingene organiseret: hvad der kan ændres af det jeg allerede har, og hvad der er værd at tilføje. Fortæl mig planen først, og lad være med at flytte noget medmindre jeg siger det."
-      ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Hej Lumo, jeg kommer til at være væk og vil gerne indstille et automatisk svar. Bed mig om datoerne og hvad der skal stå, og vis mig så beskeden før du slår den til."
-      ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hej Lumo, søg efter mine e-mails de seneste 7 dage, og fortæl mig hvilke rent faktisk kræver at jeg svarer. Giv mig én sætning om hvad hver enkelt spørger om, og udelad alt der kan ignoreres."
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hej Lumo, vis mig hvordan du kan hjælpe mig med mine e-mails. Hvilke ting kan jeg bede dig om at gøre, og hvad kan du ikke hjælpe mig med?"
       ],
       "Hide original message": [
         "Skjul oprindelig besked"
@@ -8365,6 +8395,9 @@
       "Message will be sent tomorrow at ${ formattedTime }": [
         "Denne besked bliver sendt i morgen kl. ${ formattedTime }."
       ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "Beskeder i Spam/Papirkurven bliver automatisk slettet efter 30 dage."
+      ],
       "Messages that have been in trash and spam more than 30 days will be automatically deleted.": [
         "Beskeder der har været i papirkurven og spam i mere end 30 dage vil blive slettet automatisk."
       ],
@@ -8398,6 +8431,9 @@
       "Move one-time code emails to Trash on copy": [
         "Flyt e-mails med engangskoder til Papirkurven når der bliver kopieret"
       ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Flyt deres tidligere e-mail til Arkiv. Du kan stadig søge i dem."
+      ],
       "Name your new folder and select the parent folder you want to put it in. If you do not select a parent folder, this new folder will be created as a top level folder.": [
         "Navngiv din nye mappe og vælg den overordnede mappe, du vil placere den i. Hvis du ikke vælger en overordnet mappe, vil denne nye mappe blive oprettet som en topniveaumappe."
       ],
@@ -8406,9 +8442,6 @@
       ],
       "newsletter": [
         "nyhedsbrev"
-      ],
-      "Next": [
-        "Næste"
       ],
       "Next time you sign in to your other account": [
         "Næste gang du logger ind på din anden konto"
@@ -8520,9 +8553,6 @@
       ],
       "On public WiFi networks": [
         "På offentlige WiFi-netværk"
-      ],
-      "One last step": [
-        "Ét sidste trin"
       ],
       "One or more of your trusted keys were marked \"compromised\" by their owner. We recommend that you \"untrust\" these keys.": [
         "En eller flere af dine betroede nøgler er blevet markeret som \"kompromitteret\" af deres ejer. Vi anbefaler, at du ikke længere har tillid til disse nøgler."
@@ -8668,6 +8698,9 @@
       ],
       "Preferences updated": [
         "Præferencer opdateret"
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Tryk ${ shortcut } for at beholde ${ MAIL_APP_NAME } ét klik væk."
       ],
       "Preview failed to be loaded": [
         "Forhåndsvisning kunne ikke indlæses"
@@ -9022,9 +9055,6 @@
       "Start sharing it with contacts and use it for online services.": [
         "Begynd at dele det med dine kontakter, og brug det til onlinetjenester."
       ],
-      "Start using ${ MAIL_APP_NAME }": [
-        "Begynd at bruge ${ MAIL_APP_NAME }"
-      ],
       "Start using the shorter, catchier version of your email address.": [
         "Begynd at bruge den kortere, mere catchy version af din e-mailadresse."
       ],
@@ -9335,6 +9365,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "For at bekæmpe spam og misbrug bedes du bekræfte, at du er et menneske."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "For at hjælpe dig med at huske din adgangskode, beder vi dig om at indtaste den en gang imellem. Vi spørger dig mindre og mindre efterhånden."
       ],
@@ -9545,6 +9578,10 @@
       "We blocked the following advertisers and organizations from seeing when you open this email, what device you’re using, and where you’re located.": [
         "Vi har forhindret følgende annoncører og organisationer i at se, hvornår du åbner denne e-mail, hvilken enhed du bruger, og hvor du befinder dig."
       ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "Vi overførte ${ count } nyhedsbrev og grupperede dem efter afsender. Se hvor ofte hver enkelt sender dig e-mails, og behold, flyt eller afmeld derefter med ét klik.",
+        "Vi overførte ${ count } nyhedsbreve og grupperede dem efter afsender. Se hvor ofte hver enkelt sender dig e-mails, og behold, flyt eller afmeld derefter med ét klik."
+      ],
       "We cannot enable message content search in this browser.": [
         "Vi kan ikke aktivere beskedindholdssøgning i denne browser"
       ],
@@ -9589,6 +9626,9 @@
       ],
       "We'll send a new verification code to ${ strong }": [
         "Vi vil sende en ny verifikationskode til ${ strong }"
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Vi har tilføjet nyhedsbrevene fra din Gmail-import til Mailinglister, grupperet efter afsender. Læs, behold eller afmeld dem fra ét sted."
       ],
       "Web URL": [
         "Webadresse"
@@ -9824,6 +9864,13 @@
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "Der bliver ikke trukket noget hvis du annullerer inden ${ trialEndsOnFormatted }."
       ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du vil ikke modtage e-mails fra ${ count } af dine domæner indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne.",
+        "Du vil ikke modtage e-mails fra ${ count } af dine domæner indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne."
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du vil ikke modtage e-mails fra ${ domainName } indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "Du skrev \"${ attachmentsFoundKeyword }\", men der er ikke tilføjet en vedhæftning. Vil du sende din besked alligevel?"
       ],
@@ -9894,6 +9941,9 @@
       ],
       "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
         "Din Gmail forbindes til denne ${ MAIL_APP_NAME }-adresse"
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Dine nyhedsbreve fra Gmail er nu grupperet efter afsender, væk fra din personlige mail. Læs, behold eller afmeld dem fra ét sted."
       ],
       "Your hardware doesn't support running the writing assistant locally. Try running it on servers.": [
         "Din hardware understøtter ikke at køre skriveassistenten lokalt. Prøv at køre den på en server."
@@ -10281,6 +10331,9 @@
       ],
       "${ boldActive } Move all messages to ${ boldFolderName }": [
         "${ boldActive } Flyt alle meddelelser til ${ boldFolderName }"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } brugernavn"
@@ -11465,6 +11518,9 @@
       ]
     },
     "Link": {
+      "Activate": [
+        "Aktivér"
+      ],
       "Add a gift code": [
         "Tilføj en gavekode"
       ],
@@ -12828,11 +12884,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beskyt din planlægning med end-to-end-kryptering. Inkluderer understøttelse af brugerdefinerede kalendere, kalenderdeling og mere."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beskyt dine filer med krypteret skylagring. Omfatter automatisk synkronisering, krypteret fildeling og mere til."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beskyt dine e-mails med end-to-end kryptering. Inkluderer understøttelse af brugerdefinerede e-mail-domæner, 15 e-mail-adresser, ubegrænsede hide-my-email-aliaser, og mere."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få adgang til blokeret indhold, og browse privat. Inkluderer ${ serversAndCountries }, højeste VPN-hastigheder, adgang til verdensomspændende streamingtjenester, malware- og reklamer-blokering, hurtige BitTorrent-downloads og meget mere."
@@ -13075,6 +13137,23 @@
       "Support for ${ n } custom email domain": [
         "Mulighed for ${ n } brugerdefineret e-mail-domæne",
         "Mulighed for ${ n } brugerdefinerede e-mail-domæner"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail i de seneste 30 dage. Ikke åbnet.",
+        "${ count } e-mails i de seneste 30 dage. Ikke åbnet."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail i de seneste 30 dage. Åbnet ofte.",
+        "${ count } e-mails i de seneste 30 dage. Åbnet ofte."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail i de seneste 30 dage. Åbnet af og til.",
+        "${ count } e-mails i de seneste 30 dage. Åbnet af og til."
+      ],
+      "No emails in the last 30 days.": [
+        "Ingen e-mails i de seneste 30 dage."
       ]
     },
     "ngc_access_banner: action": {
@@ -13346,6 +13425,9 @@
       "Android": [
         "Android"
       ],
+      "Another private email service (e.g. Tuta)": [
+        "En anden privat e-mail tjeneste (f.eks. Tuta)"
+      ],
       "Anytime, anywhere access": [
         "Altid, overalt adgang"
       ],
@@ -13354,6 +13436,9 @@
       ],
       "browser": [
         "browser"
+      ],
+      "Choose your inbox layout": [
+        "Vælg din indbakkes layout"
       ],
       "Clear out deleted and spam emails after 30 days.": [
         "Slet slettede e-mails og spam-e-mails efter 30 dage."
@@ -13382,6 +13467,18 @@
       "Get notified if your password is compromised.": [
         "Bliv underrettet hvis din adgangskode bliver kompromitteret."
       ],
+      "I don't want to use Big Tech anymore": [
+        "Jeg vil ikke bruge Big Tech længere"
+      ],
+      "I need a new email address": [
+        "Jeg har brug for en ny e-mailadresse"
+      ],
+      "I want an inbox without ads or spam": [
+        "Jeg vil have en indbakke uden reklamer eller spam"
+      ],
+      "I want my emails private and secure": [
+        "Jeg vil have at mine e-mails er private og sikre"
+      ],
       "Industry-leading spam protection": [
         "Brancheførende beskyttelse mod spam"
       ],
@@ -13400,6 +13497,15 @@
       "Next": [
         "Næste"
       ],
+      "None, this is my first email": [
+        "Ingen, dette er min første e-mail"
+      ],
+      "Others (tell us)": [
+        "Anden (fortæl os)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook eller Hotmail"
+      ],
       "Protection from trackers": [
         "Beskyttelse mod trackere"
       ],
@@ -13415,6 +13521,9 @@
       "Start using the shorter, catchier version of your email address.": [
         "Begynd at bruge den kortere, mere catchy version af din e-mailadresse."
       ],
+      "Tell us in a few words": [
+        "Fortæl os i korte træk"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "For at komme i gang skal du vælge et visningsnavn. Det er det, folk vil se, når du sender en e-mail, inviterer dem til en begivenhed eller deler en fil."
       ],
@@ -13426,6 +13535,9 @@
       ],
       "You are all set!": [
         "Så er du klar!"
+      ],
+      "You can change this anytime in settings.": [
+        "Du kan til enhver tid ændre dette i indstillinger."
       ],
       "Your domain ${ domain } and ${ subscriptionName } subscription are ready to use.": [
         "Dit domæne ${ domain } og ${ subscriptionName }-abonnement er klar til brug."
@@ -15823,6 +15935,9 @@
       ]
     },
     "Success": {
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" gemt til ${ DRIVE_APP_NAME }"
+      ],
       "${ count } conversation deleted": [
         "${ count } samtale slettet",
         "${ count } samtaler slettet"
@@ -16487,6 +16602,9 @@
       "Block sender": [
         "Bloker afsender"
       ],
+      "Bookmark your shortcut to privacy": [
+        "Opret et bogmærke for din genvej til privatliv"
+      ],
       "Bring your Gmail into ${ MAIL_APP_NAME }": [
         "Flyt din Gmail ind i ${ MAIL_APP_NAME }"
       ],
@@ -16501,6 +16619,9 @@
       ],
       "Cannot create more Booking pages": [
         "Kan ikke oprette flere reservationssider"
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Carbon Copy": [
         "Karbonkopi"
@@ -16789,6 +16910,9 @@
       "Help center": [
         "Hjælp-center"
       ],
+      "Hide this reminder?": [
+        "Skjul denne påmindelse?"
+      ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "Skjul din e-mail med ${ PASS_APP_NAME }"
       ],
@@ -16913,6 +17037,9 @@
       ],
       "Mark messages as unread": [
         "Markér beskeder som ulæste"
+      ],
+      "Meet Mailing lists": [
+        "Mød Mailinglister"
       ],
       "Merge contacts": [
         "Flet kontakter"
@@ -17042,6 +17169,9 @@
       ],
       "No-reply address detected": [
         "Ingen svar-adresse fundet"
+      ],
+      "Not opened in a while": [
+        "Ikke åbnet i et stykke tid"
       ],
       "Notes": [
         "Noter"
@@ -17281,7 +17411,7 @@
         "Udsæt:"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Start a new import": [
         "Start en ny import"
@@ -17432,6 +17562,12 @@
       "You can now create unlimited folders and labels": [
         "Du kan nu oprette ubegrænsede mængder af mapper og etiketter"
       ],
+      "You open these sometimes": [
+        "Du åbner af og til disse"
+      ],
+      "You read these often": [
+        "Du læser disse tit"
+      ],
       "You're in control": [
         "Du har kontrollen"
       ],
@@ -17452,6 +17588,12 @@
       ],
       "Your free trial has ended": [
         "Din gratis prøveperiode er slut"
+      ],
+      "Your Gmail newsletters are here": [
+        "Her er dine nyhedsbreve fra Gmail"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Dine nyhedsbreve fra Gmail – nu lettere at håndtere"
       ],
       "Your inbox, automatically organized": [
         "Din indbakke, automatisk organiseret"
@@ -17492,11 +17634,20 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
       "Automatic indicates that the format in the composer is used to send to this user. Plain text indicates that the message will always be converted to plain text on send.": [
         "Automatisk betyder, at formatet i skrivesessionen benyttes ved afsendelse til denne bruger. Simpel tekst indikerer, at beskeden altid konverteres til simpel tekst ved afsendelse."
       ],
       "Automatically switch between your preferred themes for day and night in sync with your system’s day and night modes": [
         "Skift automatisk mellem dine foretrukne temaer for dag og nat synkront med dit systems dag- og nattilstande"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
       ],
       "Customize import to reduce the number of folders": [
         "Tilpas import for at reducere antallet af mapper"
@@ -17525,6 +17676,9 @@
       "Encrypted data with verified digital signature": [
         "Krypterede data med verificeret digital signatur"
       ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
+      ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail kategoriserer automatisk nogle e-mails som f.eks. Sociale netværk eller Promoveringer. Du kan vælge, hvor du vil importere disse e-mails til."
       ],
@@ -17548,6 +17702,9 @@
       ],
       "Show side panel": [
         "Vis sidepanel"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
       ],
       "System subfolders will show up as separate folders in ${ MAIL_APP_NAME }": [
         "Systemundermapper vises som separate mapper i ${ MAIL_APP_NAME }"
@@ -17584,6 +17741,12 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGP-nøgle version 6"
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {
@@ -17695,6 +17858,71 @@
       ],
       "Replay video": [
         "Afspil video igen"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruger"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et VPN-serverniveau i ${ VPN_APP_NAME } med højere kapacitet: markant færre mennesker deler hver enkelt, og de bruger ${ BRAND_NAME }-ejede IP-adresser. Hurtig tilslutning vælger dem automatisk hvor de er tilgængelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Tilpassede e-maildomæner"
+      ],
+      "Email addresses": [
+        "E-mailadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliasser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Navngivet efter de personer der gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } muligt igennem crowdfunding i 2014. Alle premium ${ BRAND_NAME }-tjenester i ét abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester uden ekstra betaling"
+      ],
+      "Password vaults": [
+        "Bokse til adgangskoder"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versioner"
+      ],
+      "Storage": [
+        "Lagerplads"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reserveret til dig"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Op til ${ limit }"
+      ],
+      "Users": [
+        "Brugere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheder samtidig"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -17832,6 +18060,9 @@
       "The attachment's signature failed verification.\nYou can still download this attachment but it might have been tampered with.": [
         "Vedhæftningens signatur kunne ikke verificeres.\nDu kan stadig downloade denne vedhæftning, men den kan være blevet manipuleret med.",
         "Nogle af vedhæftningernes signaturer kunne ikke verificeres.\nDu kan stadig downloade disse vedhæftede filer, men de kan være blevet manipuleret med."
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Vedhæftningens signatur kunne ikke verificeres. Du kan stadig gemme den til ${ DRIVE_APP_NAME }, men den kan være blevet manipuleret med."
       ],
       "The contact data is corrupted and cannot be displayed.": [
         "Kontaktdata er beskadiget og kan ikke vises."

@@ -681,6 +681,9 @@
       "Google": [
         "Google"
       ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
       "Got it": [
         "Ok"
       ],
@@ -960,6 +963,9 @@
       "Move": [
         "Przenieś"
       ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the left": [
+        "Przesuń ${ LUMO_SHORT_APP_NAME } na lewo"
+      ],
       "Move ${ LUMO_SHORT_APP_NAME } to the right": [
         "Przesuń ${ LUMO_SHORT_APP_NAME } na prawo"
       ],
@@ -1064,6 +1070,9 @@
       ],
       "Open debug menu": [
         "Otwórz menu informacji diagnostycznych"
+      ],
+      "Open Mailing lists": [
+        "Otwórz listy mailingowe"
       ],
       "Open navigation": [
         "Otwórz nawigację"
@@ -1527,6 +1536,9 @@
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
         "Aby bezpiecznie wyszukiwać wiadomości, musimy pobrać ich kopię do przeglądarki. Pierwsze pobieranie może potrwać chwilę."
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Toggle Calendar app": [
         "Przełącz aplikację kalendarza"
       ],
@@ -1733,6 +1745,9 @@
       ],
       "Yes, I'll attend": [
         "Tak, będę uczestniczyć"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ],
       "Yes, organize it": [
         "Tak, zrób porządek"
@@ -6315,8 +6330,8 @@
       ]
     },
     "Header": {
-      "Before ${ MAIL_APP_NAME }, which email did you use most?": [
-        "Przed ${ MAIL_APP_NAME } z jakiej poczty e-mail korzystałeś najczęściej?"
+      "App": [
+        "Aplikacja"
       ],
       "Contacts": [
         "Kontakty"
@@ -6356,9 +6371,6 @@
       ],
       "Username": [
         "Nazwa użytkownika"
-      ],
-      "What's the main reason you joined ${ MAIL_APP_NAME }?": [
-        "Jaki jest główny powód dołączenia do ${ MAIL_APP_NAME }?"
       ]
     },
     "Hint": {
@@ -6840,9 +6852,6 @@
         "${ currentProgress } z ${ totalProgress }",
         "${ currentProgress } z ${ totalProgress }"
       ],
-      "${ currentStep } of ${ steps }": [
-        "${ currentStep } z ${ steps }"
-      ],
       "${ dateString } at ${ formattedTime }": [
         "${ dateString } o ${ formattedTime }"
       ],
@@ -7137,6 +7146,9 @@
       "(No Recipient)": [
         "(brak odbiorcy)"
       ],
+      "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
+        "Adres **${ emailAddress }** służy również do logowania się na oddzielne konto ${ BRAND_NAME }, poza aplikacją ${ MAIL_APP_NAME }."
+      ],
       "**${ total }** result found in ${ labelName }": [
         "Znaleziono **${ total }** wynik w ${ labelName }",
         "Znaleziono **${ total }** wyniki w ${ labelName }",
@@ -7311,6 +7323,9 @@
       "Any subfolders will also be deleted. However, emails stored in the folder ${ nameDeleted } will not be deleted and can be found in All Mail folder.": [
         "Podfoldery również zostaną usunięte. Wiadomości w folderze ${ nameDeleted } nie zostaną usunięte i będą nadal dostępne w folderze Wszystkie wiadomości."
       ],
+      "Apply labels": [
+        "Zastosuj etykiety"
+      ],
       "Apply to future messages": [
         "Zastosuj do przyszłych wiadomości"
       ],
@@ -7461,9 +7476,6 @@
       "Change your theme": [
         "Zmień motyw"
       ],
-      "Checked Proton support": [
-        "Sprawdzono wsparcie Proton"
-      ],
       "Checking contact ${ progress } of ${ max }...": [
         "Sprawdzanie kontaktów... (${ progress } z ${ max })"
       ],
@@ -7526,6 +7538,9 @@
       ],
       "Copy your referral link": [
         "Kopiuj link polecający"
+      ],
+      "Couldn't save": [
+        "Nie można zapisać"
       ],
       "Country code": [
         "Kod kraju"
@@ -7641,8 +7656,8 @@
       "Discover ProtectBuy logo": [
         "Logo Discover ProtectBuy"
       ],
-      "Dismiss": [
-        "Odrzuć"
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
       ],
       "Do you want to download this attachment anyway?": [
         "Czy chcesz pobrać ten załącznik mimo to?",
@@ -7950,15 +7965,6 @@
       "Here is my availability:": [
         "Oto moja dostępność:"
       ],
-      "Hey Lumo, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Cześć, Lumo, wyjeżdżam i chcę ustawić wiadomość o nieobecności. Zapytaj mnie o daty i treść wiadomości, a potem przed włączeniem jej pokaż mi ją."
-      ],
-      "Hey Lumo, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Hej, Lumo, przeszukaj moje wiadomości z ostatnich siedmiu dni i powiedz mi, na które z nich naprawdę muszę odpowiedzieć. Napisz mi w skrócie, o co chodzi w każdej z nich, a te, które mogę zignorować, pomiń."
-      ],
-      "Hey Lumo, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Hej, Lumo, opowiedz mi, jak możesz mi pomóc w zarządzaniu skrzynką pocztową. O jakie rzeczy mogę cię poprosić, a czego nie możesz zrobić?"
-      ],
       "Hide original message": [
         "Ukryj oryginalną wiadomość"
       ],
@@ -8157,6 +8163,9 @@
       "Mark ${ emails } as read": [
         "Oznacz wiadomości (${ emails }) jako odczytane"
       ],
+      "Mark ${ emails } as unread": [
+        "Oznacz wiadomości (${ emails }) jako nieprzeczytane"
+      ],
       "Mark all as read": [
         "Oznacz wszystkie jako przeczytane"
       ],
@@ -8261,9 +8270,6 @@
       ],
       "newsletter": [
         "newsletter"
-      ],
-      "Next": [
-        "Dalej"
       ],
       "No action selected": [
         "Nie wybrano akcji"
@@ -8565,6 +8571,9 @@
         "Sprawdź swoich ${ count } folderów",
         "Sprawdź foldery (${ count })"
       ],
+      "Read your auto-reply": [
+        "Zapoznaj się z automatyczną odpowiedzią"
+      ],
       "Read your display settings": [
         "przeczytane"
       ],
@@ -8612,6 +8621,9 @@
       ],
       "reply": [
         "odpowiedz"
+      ],
+      "reply all": [
+        "odpowiedz wszystkim"
       ],
       "Reporting a message as a phishing attempt will send the message to us, so we can analyze it and improve our filters. This means that we will be able to see the contents of the message in full.": [
         "Zgłoszenie wiadomości jako próby wyłudzenia informacji spowoduje wysłanie jej do nas w celu analizy i ulepszania filtrów antyspamowych. Oznacza to, że będziemy mogli zobaczyć pełną treść wiadomości."
@@ -8681,6 +8693,9 @@
       ],
       "Searched for “${ keyword }”": [
         "Wyszukano „${ keyword }”"
+      ],
+      "Searched the web": [
+        "Przeszukałem internet"
       ],
       "Secure your files with encrypted cloud storage for free, today.": [
         "Zabezpiecz pliki za darmo, za pomocą szyfrowanej przestrzeni dyskowej w chmurze."
@@ -8768,6 +8783,9 @@
       ],
       "Show original message": [
         "Pokaż oryginalną wiadomość"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Snooze emails": [
         "Odłóż wiadomości na później"
@@ -9170,6 +9188,9 @@
       ],
       "Turn off auto-reply": [
         "Wyłącz autorespondera"
+      ],
+      "Turn on your away message": [
+        "Włącz wiadomość o nieobecności"
       ],
       "Unable to access storage capabilities in this browser, we need this access to enable message content search.": [
         "Nie można uzyskać dostępu do funkcji przechowywania w tej przeglądarce. Potrzebujemy tego dostępu, aby umożliwić wyszukiwanie zawartości wiadomości."
@@ -10612,6 +10633,9 @@
       ],
       "Layout": [
         "Widok"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Location": [
         "Lokalizacja"
@@ -12370,6 +12394,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -12824,6 +12851,11 @@
         "Wsparcie dla ${ n } niestandardowych domen"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "${ Filter.Name } created": [
         "Filtr ${ Filter.Name } został utworzony"
@@ -12924,6 +12956,9 @@
       ],
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
       ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
@@ -13074,6 +13109,9 @@
       "Advanced encryption": [
         "Zaawansowane szyfrowanie"
       ],
+      "An online ad": [
+        "Reklama online"
+      ],
       "Android": [
         "Android"
       ],
@@ -13161,8 +13199,14 @@
       "Tell us in a few words": [
         "Opisz to w kilku słowach"
       ],
+      "This is my first email": [
+        "To mój pierwszy email"
+      ],
       "To get started, choose a display name. This is what people will see when you send an email, invite them to an event, or share a file.": [
         "Aby rozpocząć, wybierz nazwę wyświetlaną. To właśnie tę nazwę będą widzieć użytkownicy, gdy wyślesz do nich wiadomość, zaprosisz na wydarzenie lub udostępnisz plik."
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Używaj go głównie do zakładania kont i rejestracji"
       ],
       "Welcome to ${ MAIL_APP_NAME }": [
         "Witaj w ${ MAIL_APP_NAME }"
@@ -13215,6 +13259,9 @@
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -14793,6 +14840,9 @@
     "Snooze info": {
       "Snooze ${ emails }": [
         "Odłóż na później ${ emails }"
+      ],
+      "Snooze ${ emails } until ${ wakeTime }": [
+        "Odłóż ${ emails } do ${ wakeTime }"
       ]
     },
     "Snooze message": {
@@ -17148,6 +17198,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Simplify email distribution": [
         "Uprość wysyłanie poczty"

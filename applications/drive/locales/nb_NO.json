@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Stasjon låst"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Rediger"
       ],
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Åpne"
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Vi klarte ikke å laste innholdet i mappen"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Vi beklager, men gratis opplasting er ikke tilgjengelig akkurat nå."
-      ],
       "Wrong billing address": [
         "Feil faktureringsadresse"
       ],
@@ -4247,6 +4250,9 @@
       ],
       "You must set a name": [
         "Du må angi et navn"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du trenger en ${ BRAND_NAME }-adresse for å importere e-post, kalendere og kontakter."
       ],
       "You reached the maximum number of connected addresses": [
         "Du har nådd det maksimale antallet tilkoblede adresser"
@@ -7029,9 +7035,6 @@
       ],
       "Week": [
         "Uke"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Velkommen til ${ DRIVE_APP_NAME }. De første 10 minuttene teller ikke filer du laster opp mot lagringskvoten din."
       ],
       "What do you want to do?": [
         "Hva ønsker du å gjøre?"
@@ -10210,26 +10213,11 @@
       "Skip": [
         "Hopp over"
       ],
-      "Skip for now": [
-        "Hopp over for nå"
-      ],
       "Try the app": [
         "Prøv appen"
-      ],
-      "Upload file": [
-        "Last opp fil"
-      ],
-      "Upload folder": [
-        "Last opp mappe"
-      ],
-      "Upload more files": [
-        "Last opp flere filer"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minutter"
-      ],
       "Access your files on the go": [
         "Få tilgang til filene dine på farten"
       ],
@@ -10248,9 +10236,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Foretrekker du ${ DRIVE_APP_NAME } i lys eller mørk modus? Velg fargen som inspirerer deg mest."
       ],
-      "Drag and drop your files here": [
-        "Dra og slipp filer her"
-      ],
       "Edit documents online": [
         "Rediger dokumenter på nettet"
       ],
@@ -10259,12 +10244,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Raskere opplastinger for store eller flere filer"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Filer som lastes opp i denne perioden vil ikke telle med i lagringsgrensen."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Filer som lastes opp nå telles ikke med i lagringsgrensen"
       ],
       "Final approval in progress": [
         "Endelig godkjenning pågår"
@@ -10299,23 +10278,14 @@
       "Invite team members": [
         "Inviter medlemmer av teamet"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Hold fremdriften oppe ved å laste opp flere filer ved å bruke lagringsplassen som er inkludert i abonnementet."
-      ],
       "Manage access": [
         "Administrer tilgang"
       ],
       "Organize files right from your desktop": [
         "Organiser filer direkte fra skrivebordet"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Beskytt dine økonomiske dokumenter, ID-kort, prosjektfiler, bilder og mer med ende-til-ende-kryptering."
-      ],
       "Scan the QR code to install the mobile app": [
         "Skann QR-koden for å installere mobilappen"
-      ],
-      "Secure your files": [
-        "Sikre filene dine"
       ],
       "Securely share files and folders": [
         "Del filer og mapper på en sikker måte"
@@ -10329,17 +10299,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Eieren må bekrefte delingstilgang. Du får en e-post når det er gjort."
       ],
-      "Upload your first file": [
-        "Last opp første fil"
-      ],
       "Work faster, smarter": [
         "Arbeid raskere, smartere"
       ],
       "Work together": [
         "Arbeid sammen"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Du har nettopp sikret deg litt gratis data og sikret filene med ende-til-ende-kryptering – på rekordtid!"
       ]
     },
     "Onboarding Trial": {
@@ -12534,9 +12498,6 @@
       "${ feature } is now active": [
         "${ feature } er nå aktiv"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } med gratis opplastinger."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME }-skriveassistent"
       ],
@@ -12933,9 +12894,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Skaff deg mer lagringsplass med ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Kom i gang med 10 minutter med gratis opplastinger, på husets bekostning."
-      ],
       "Get the apps": [
         "Skaff deg appene"
       ],
@@ -13200,9 +13158,6 @@
       ],
       "Re-signing contacts": [
         "Signerer kontakter på nytt"
-      ],
-      "Ready, set, upload.": [
-        "Klar, ferdig, last opp."
       ],
       "Recommended": [
         "Anbefalt"
@@ -13511,9 +13466,6 @@
       "We'd love to hear from you!": [
         "Vi vil gjerne høre fra deg!"
       ],
-      "Welcome offer": [
-        "Velkomsttilbud"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Velkommen til ${ BRAND_NAME } for Business"
       ],
@@ -13582,9 +13534,6 @@
       ],
       "Your welcome actions": [
         "Dine velkomne handlinger"
-      ],
-      "You’re off to a great start!": [
-        "Du er godt i gang!"
       ],
       "You’ve got 5 GB of storage": [
         "Du har fått 5 GB med lagringsplass"

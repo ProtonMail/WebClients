@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Drive kilitlendi"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Düzenle"
       ],
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "Tamam"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Aç"
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Klasör içeriği yüklenemedi"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Ne yazık ki, şu anda ücretsiz yükleme hizmeti sunulmuyor."
-      ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
       ],
@@ -4247,6 +4250,9 @@
       ],
       "You must set a name": [
         "Bir ad belirtmelisiniz"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "E-postalarınızı, takvimlerinizi ve kişilerinizi içe aktarmak için bir ${ BRAND_NAME } adresine ihtiyacınız var."
       ],
       "You reached the maximum number of connected addresses": [
         "Olabilecek en fazla bağlantılı adres sayısına ulaştınız."
@@ -5528,6 +5534,9 @@
       ],
       "Balance from your previous subscription": [
         "Önceki aboneliğinizden kalan tutar"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "${ DRIVE_APP_NAME } uçtan uca şifrelenmiş olduğundan, dosyalarınıza erişemeyiz veya şifrelerini çözemeyiz. Şifreyi yeniledikten sonra Drive kilidini açmak için şunlardan birine sahip olmanız gerekir:"
@@ -7029,9 +7038,6 @@
       ],
       "Week": [
         "Hafta"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "${ DRIVE_APP_NAME } uygulamasına hoş geldiniz. İlk 10 dakika içinde yüklediğiniz dosyalar depolama kotanızdan düşülmez."
       ],
       "What do you want to do?": [
         "Ne yapmak istersiniz?"
@@ -10161,26 +10167,11 @@
       "Skip": [
         "Atla"
       ],
-      "Skip for now": [
-        "Şimdilik atla"
-      ],
       "Try the app": [
         "Uygulamayı dene"
-      ],
-      "Upload file": [
-        "Dosya yükle"
-      ],
-      "Upload folder": [
-        "Klasör yükle"
-      ],
-      "Upload more files": [
-        "Daha fazla dosya yükleyin"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 dakika"
-      ],
       "Access your files on the go": [
         "Yolculuk yaparken dosyalarınıza erişin"
       ],
@@ -10199,9 +10190,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "${ DRIVE_APP_NAME } uygulamasını koyu ya da açık hangi temayla kullanmak istersiniz? Hoşunuza giden rengi seçin."
       ],
-      "Drag and drop your files here": [
-        "Dosyalarınızı sürükleyip buraya bırakın"
-      ],
       "Edit documents online": [
         "Belgeleri çevrim içi düzenleyin"
       ],
@@ -10210,12 +10198,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Büyük ya da çok sayıda dosyayı daha hızlı yükleme"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Bu süre içinde yüklenen dosyalar, depolama alanı sınırınıza katılmayacak."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Şimdi yüklenen dosyalar depolama alanı sınırınızdan sayılmayacak."
       ],
       "Final approval in progress": [
         "Son onay işleniyor"
@@ -10250,23 +10232,14 @@
       "Invite team members": [
         "Takıma üyeler davet edin"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Tarifenizdeki depolama alanını kullanarak daha fazla dosya yükleyerek geçişinizi sürdürün."
-      ],
       "Manage access": [
         "Erişim yönetimi"
       ],
       "Organize files right from your desktop": [
         "Dosyalarınızı doğrudan bilgisayarınızdan düzenleyin"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Mali belgelerinizi, kimlik kartlarınızı, proje dosyalarınızı, fotoğraflarınızı ve diğer bilgilerinizi uçtan uca şifreleme ile koruyun"
-      ],
       "Scan the QR code to install the mobile app": [
         "Mobil uygulamayı kurmak için kare kodu tarayın"
-      ],
-      "Secure your files": [
-        "Dosyalarınızı koruyun"
       ],
       "Securely share files and folders": [
         "Dosyaları ve klasörleri güvenli olarak paylaşın"
@@ -10280,17 +10253,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Sahibi paylaşım erişimi iznini onaylamalıdır. İşlem tamamlandığında bir e-posta alacaksınız."
       ],
-      "Upload your first file": [
-        "İlk dosyanızı yükleyin"
-      ],
       "Work faster, smarter": [
         "Daha hızlı ve akıllıca çalışın"
       ],
       "Work together": [
         "Birlikte çalışın"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Az önce ücretsiz veri hakkı kazandınız ve dosyalarınızı uçtan uca şifrelemeyle rekor sürede korudunuz!"
       ]
     },
     "Onboarding Trial": {
@@ -12497,9 +12464,6 @@
       "${ feature } is now active": [
         "${ feature } etkinleştirildi"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } ücretsiz yükleme."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } yazma yardımcısı"
       ],
@@ -12896,9 +12860,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "${ MAIL_APP_NAME } Plus ile daha fazla depolama alanı edinin"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Bizden 10 dakikalık ücretsiz yükleme süresiyle başlayın."
-      ],
       "Get the apps": [
         "Uygulamaları indirme"
       ],
@@ -13163,9 +13124,6 @@
       ],
       "Re-signing contacts": [
         "Kişiler yeniden imzalanıyor"
-      ],
-      "Ready, set, upload.": [
-        "Hazırla, ayarla, yükle."
       ],
       "Recommended": [
         "Önerilen"
@@ -13474,9 +13432,6 @@
       "We'd love to hear from you!": [
         "Sizden haber almak isteriz!"
       ],
-      "Welcome offer": [
-        "Karşılama teklifi"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "${ BRAND_NAME } for Business uygulamasına hoş geldiniz"
       ],
@@ -13545,9 +13500,6 @@
       ],
       "Your welcome actions": [
         "Karşılama işlemleriniz"
-      ],
-      "You’re off to a great start!": [
-        "Harika bir başlangıç yaptınız!"
       ],
       "You’ve got 5 GB of storage": [
         "5 GB depolama alanı kazandınız"

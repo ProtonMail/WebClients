@@ -352,6 +352,9 @@
       "Next month": [
         "Наступны месяц"
       ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
+      ],
       "No, thanks": [
         "Не, дзякуй"
       ],
@@ -462,6 +465,9 @@
       ],
       "Restoring...": [
         "Аднаўленне..."
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
       ],
       "Save": [
         "Захаваць"
@@ -666,6 +672,9 @@
       ],
       "Word count": [
         "Колькасць слоў"
+      ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
       ]
     },
     "Addon": {
@@ -707,6 +716,9 @@
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } за вылучаны сервер"
@@ -2935,6 +2947,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -3051,6 +3066,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Праграма"
+      ],
       "Domain": [
         "Дамен"
       ],
@@ -3059,6 +3077,9 @@
       ],
       "Password ends with": [
         "Пароль заканчваецца на"
+      ],
+      "Time": [
+        "Час"
       ],
       "Username": [
         "Імя карыстальніка"
@@ -3168,11 +3189,17 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Вы атрымаеце ${ referrerRewardAmount }** у крэдытах за кожнага сябра, які падпішацца."
       ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Даступна новая версія ${ DOCS_APP_NAME }."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Нумар тэлефона можа быць выкарыстаны для спраўджання аднаго ўліковага запісу ${ BRAND_NAME }"
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Бяспечнае падключэнне неабходна пры аддаленай працы. VPN абараняе даныя кампаніі ад кіберпагроз і захоўвае прыватнасць вашай працы."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Карыстальнік - гэта ўліковы запіс, які звязаны з асобным імем карыстальніка, паштовай скрыняй і асобай"
@@ -3392,6 +3419,9 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Кожнае змяненне, якое вы робіце аўтаматычна і бяспечна захоўваецца ў Drive."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Папярэднія рэдагаванні ўсіх карыстальнікаў будуць захаваны як вашы."
       ],
       "Everything in ${ planOrAppName }": [
         "Усё, што ўваходзіць у ${ planOrAppName }"
@@ -3696,6 +3726,9 @@
       "Show table of contents": [
         "Адлюстраваць змест"
       ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Сінхранізацыя некаторых рэдагаванняў займае больш часу, чым чакалася."
       ],
@@ -3762,6 +3795,9 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "Адбылася ўцечка скампраметаваных звестак са старонняга сэрвісу. Гэта не закранула звесткі вашага ўліковага запісу ${ BRAND_NAME }, бо яны зашыфраваны і знаходзяцца ў бяспецы. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Не ўдалося загрузіць файл."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
         "Здаецца, што ўведзены вамі URL-адрас быў няправільна скапіяваны з платформы Slack. Пры капіяванні доўгіх спасылак з дадзенай платформы, націсніце на спасылку правай кнопкай мышы і выберыце \"Капіяваць спасылку\", а не капіюйце скарочаны тэкст URL-адраса наўпрост."
       ],
@@ -3789,6 +3825,9 @@
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Гэты дакумент мае шмат актыўных супрацоўнікаў. Рэдагаванне ў рэжыме рэальнага часу часова недаступна. Абнавіце, каб убачыць апошнія змены."
       ],
+      "This document has no older revisions to remove.": [
+        "У гэтым дакуменце няма старых рэдакцый для выдалення."
+      ],
       "This document may not exist, or we are having issues loading it. Please reload the page and try again.": [
         "Магчыма, што гэты дакумент не існуе або сістэма не змагла яго загрузіць. Перазагрузіце старонку і паўтарыце спробу."
       ],
@@ -3806,6 +3845,9 @@
       ],
       "This message will be presented again later": [
         "Паведамленне будзе паўторна прадэманстравана пазней"
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
       ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Гэты ўнікальны код можа быць выкарыстаны вэб-сайтамі і пастаўшчыком паслуг інтэрнэту (ISP), каб звязаць ваша месцазнаходжанне і гісторыю прагляду старонак на вашай прыладзе."
@@ -3831,6 +3873,9 @@
       "Undo successful": [
         "Адрабленні выкананы"
       ],
+      "Unknown app": [
+        "Невядомая праграма"
+      ],
       "Update recent documents": [
         "Абнаўленне нядаўніх дакументаў"
       ],
@@ -3851,6 +3896,9 @@
       ],
       "View only": [
         "Толькі прагляд"
+      ],
+      "View request": [
+        "Паглядзець запыт"
       ],
       "VPN IP": [
         "IP VPN"
@@ -3989,9 +4037,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Не ўдалося сінхранізаваць вашы змяненні. Drive паспрабуе аўтаматычна захаваць змяненні. Не закрывайце вэб-старонку."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Ваш бягучы дакумент быў заменены гэтай версіяй."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Ваш бягучы дакумент будзе заменены гэтай версіяй. Каментарыі і прапановы будуць выдалены з дакумента, але застануцца даступнымі ў гісторыі каментарыяў."
@@ -4207,6 +4252,9 @@
       ],
       "Integrated 2FA authenticator": [
         "Інтэграваны аўтэнтыфікатар 2ФА"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ],
       "Loading": [
         "Загрузка"
@@ -4493,6 +4541,12 @@
       ],
       "5x Plus usage": [
         "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -5136,6 +5190,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Неабмежаваная колькасць папак, метак і фільтраў"
+      ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
       ],
       "Unlimited labels": [
         "Неабмежаваная колькасць метак"
@@ -7138,6 +7195,20 @@
         "Абараніце свае файлы з дапамогай зашыфраванага воблачнага сховішча. Уключае гісторыю версій, абагульванне зашыфраваных файлаў і іншыя функцыі."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Цёмная"
+      ],
+      "Light": [
+        "Светлая"
+      ],
+      "Sync with system": [
+        "Сінхранізацыя з сістэмай"
+      ],
+      "System": [
+        "Сістэмная"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } дзень",
@@ -7191,6 +7262,9 @@
       ],
       "Are you sure?": [
         "Вы ўпэўнены?"
+      ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
       ],
       "Cancel subscription?": [
         "Скасаваць падпіску?"
@@ -7453,6 +7527,9 @@
       "Sign out": [
         "Выйсці"
       ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
+      ],
       "Simplify email distribution": [
         "Спрашчэнне распаўсюджвання электроннай пошты"
       ],
@@ -7541,6 +7618,9 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Дадаць гэты абагулены файл у свой ${ DRIVE_APP_NAME } для лёгкага доступу да яго ў будучыні."
       ],
@@ -7549,6 +7629,9 @@
       ],
       "Change shared item settings": [
         "Змяніць налады абагуленага элемента"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
       ],
       "Instant AI assistance, human expert on hand!": [
         "Імгненная дапамога ШІ, спецыяліст заўсёды на сувязі!"
@@ -7570,6 +7653,9 @@
       ],
       "We have sent them an invite to access the item.": [
         "Ім адпраўлена запрашэнне, каб яны змаглі атрымаць доступ да элемента."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {

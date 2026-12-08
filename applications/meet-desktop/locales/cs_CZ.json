@@ -101,6 +101,17 @@
         "Služby"
       ]
     },
+    "Clear application data prompt": {
+      "Cancel": [
+        "Zrušit"
+      ],
+      "Clear application data": [
+        "Vyčistit data aplikace"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "Tímto odstraníte všechna data spojená s touto aplikací. Aplikace se zavře a k jejímu opětnému používání se budete se potřebovat znovu přihlásit."
+      ]
+    },
     "Download warning": {
       "A recording is still being saved": [
         "Nahrávka se stále ukládá"
@@ -156,6 +167,67 @@
         "Okno"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "Povolit nahrávání obrazovky"
+      ],
+      "Cancel": [
+        "Zrušit"
+      ],
+      "Open System Settings": [
+        "Otevřít systémové nastavení"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "Pro sdílení obrazovky, povolte Proton Meet v Systémová Nastavení > Soukromí & Zabezpečení > Obrazovka & Systémové Nahrávání Zvuků"
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "Vestavěný"
+      ],
+      "Cancel": [
+        "Zrušit"
+      ],
+      "Close": [
+        "Ukončit"
+      ],
+      "Display ${ screenNumber }": [
+        "Obrazovka ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "Celá obrazovka"
+      ],
+      "External": [
+        "Externí"
+      ],
+      "Hide advanced options": [
+        "Skrýt pokročilé možnosti"
+      ],
+      "Just one app": [
+        "Pouze jedna aplikace"
+      ],
+      "No windows available to share": [
+        "Žádná okna k dispozici pro sdílení"
+      ],
+      "Share": [
+        "Sdílet"
+      ],
+      "Share system audio": [
+        "Sdílet systémové zvuky"
+      ],
+      "Share your screen": [
+        "Sdílet obrazovku"
+      ],
+      "Show advanced options": [
+        "Zobrazit pokročilé možnosti"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "Sledující mohou vydět pouze tuto aplikacy, i když změníte okna."
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "Sledující vidí celou vaši obrazovku, včetně aplikací a oznámení."
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
         "Provedené změny nemusí být uloženy."
@@ -168,6 +240,20 @@
       ],
       "Stay": [
         "Zůstat"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "${ MEET_APP_NAME } aktualizace"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "Byla stažena nová verze ${ MEET_APP_NAME }. Restartujte aplikacy pro aplikování aktualizací."
+      ],
+      "Later": [
+        "Později"
+      ],
+      "Restart": [
+        "Restartovat"
       ]
     }
   }

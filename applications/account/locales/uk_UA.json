@@ -263,6 +263,9 @@
       "Change configuration": [
         "Змінити конфігурацію"
       ],
+      "Change email": [
+        "Змінити електронну пошту"
+      ],
       "Change keys": [
         "Змінити ключі"
       ],
@@ -10976,6 +10979,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Надайте свій відкритий ключ друзям або опублікуйте його онлайн, щоб кожен міг надсилати вам наскрізно зашифровану електронну пошту!"
       ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Поверніться до **${ applicationName }** і увійдіть знову."
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "Перейдіть до свого провайдера ідентифікації, отримайте метадані SAML для ${ appName } та імпортуйте їх тут."
       ],
@@ -11143,9 +11149,6 @@
       ],
       "Import mailbox": [
         "Імпортувати поштову скриньку"
-      ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "Імпорт дозволяє разово перенести електронну пошту, календарі або контакти у ваш обліковий запис ${ BRAND_NAME }."
       ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "ВАЖЛИВО: якщо ваша консоль DNS не допускає, щоб значення CNAME закінчувалися крапкою, ви можете видалити останню крапку в значеннях CNAME."
@@ -15566,9 +15569,6 @@
       ],
       "Type": [
         "Тип"
-      ],
-      "Use default value (e.g. “@”)": [
-        "Використовувати типове значення (наприклад, «@»)"
       ],
       "Valid ${ group.name } record found": [
         "Знайдено дійсний запис ${ group.name }"
@@ -26079,6 +26079,9 @@
       ],
       "This field cannot contain only spaces": [
         "Це поле не може містити лише пробіли"
+      ],
+      "This sign-in request is no longer valid": [
+        "Цей запит на вхід більше не дійсний"
       ],
       "Time zone": [
         "Часовий пояс"

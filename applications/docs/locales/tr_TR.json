@@ -2752,6 +2752,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Bu belge kopyalanamayacak kadar büyük. Çalışmanızın bir kopyasını tutmak için indirin."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Bu belgede bir sorun çıktı ve son değişiklikleriniz kaydedilmemiş olabilir. Düzenlemeyi sürdürmek için lütfen sayfayı yenileyin."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Bu alan için izin verilen en fazla ${ maximumLength } karakter uzunluğu aşıldı."
       ],
@@ -3243,6 +3246,9 @@
       "Author is not provided on public link": [
         "Sahip herkese açık bağlantıda belirtilmemiş"
       ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Sorunuza dayanarak, bir yapay zeka yardımcıs sizi bir insan danışmana aktarmadan önce sizden daha fazla bilgi isteyebilir veya size bir çözüm sunabilir. ${ learnMoreLink }"
+      ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Yeni bir doğrulama kodu istemeden önce İstenmeyen kutunuza bakın ve ${ strong } adresinin doğru olduğundan emin olun."
       ],
@@ -3423,6 +3429,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Yaptığınız değişiklikler otomatik ve güvenli olarak Drive üzerine kaydedilir."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Bu belgenin önceki tüm sürümleri silinecek ve geri yüklenemeyecek."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Herkesin daha önce yaptığı düzenlemeler sizin düzenlemeleriniz olarak kaydedilecek."
       ],
       "Everything in ${ planOrAppName }": [
         "${ planOrAppName } özelliklerinin tümü"
@@ -3692,6 +3704,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Sayfayı yenilemek ya da ${ link } çoğu sorunu otomatik olarak çözer."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Eski sürümleri silmek bu belgenin düzenlenebilecek kadar küçük hale gelmesini sağlamaz. Saklamanız gereken kısımları kopyalayın."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Eski sürümleri silmek bu belgenin düzenlemeye uygun boyuta gelmesini engeller. Çalışmanızı saklamak için bir kopyasını indirin."
+      ],
       "Restored version to": [
         "Şu sürüm geri yüklendi"
       ],
@@ -3845,6 +3863,9 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Bu belge üzerinde çok sayıda kişi çalışıyor. Gerçek zamanlı düzenleyici geçici olarak kullanılamıyor. Güncel durumu görüntülemek için sayfayı yenileyin."
+      ],
+      "This document has no older revisions to remove.": [
+        "Bu belgede kaldırılması gereken daha eski sürümler bulunmuyor."
       ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Bu belge olabilecek en büyük boyuta ulaştığı için düzenlenemez."
@@ -4065,9 +4086,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Değişiklikleriniz eşitlenemedi. Drive değişikliklerinizi otomatik olarak kaydetmeyi deneyecek. Lütfen bu sayfayı kapatmayın."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Geçerli belgeniz bu sürümle değiştirilecek."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Geçerli belgeniz bu sürümle değiştirilecek. Yorumlar ve öneriler belgeden kaldırılacak ancak yorum geçmişinde erişilebilir kalacak."
@@ -7104,6 +7122,20 @@
         "Dosyalarınızı şifrelenmiş bulut depolama alanı ile koruyun. Sürüm geçmişi, şifrelenmiş dosya paylaşımı ve diğer özellikler."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Koyu"
+      ],
+      "Light": [
+        "Açık"
+      ],
+      "Sync with system": [
+        "Sistemle eşitle"
+      ],
+      "System": [
+        "Sistem"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } gün",
@@ -7200,6 +7232,9 @@
       ],
       "Decline invitation?": [
         "Davet reddedilsin mi?"
+      ],
+      "Delete older revisions?": [
+        "Eski sürümler silinsin mi?"
       ],
       "Delete permanently": [
         "Kalıcı olarak sil"

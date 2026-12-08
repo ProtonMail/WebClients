@@ -252,6 +252,9 @@
       "Change configuration": [
         "เปลี่ยนการกำหนดค่า"
       ],
+      "Change email": [
+        "เปลี่ยนอีเมล"
+      ],
       "Change keys": [
         "เปลี่ยนคีย์"
       ],
@@ -10428,9 +10431,6 @@
       "Import mailbox": [
         "นำเข้ากล่องจดหมาย"
       ],
-      "Import show one-time transfers of email, calendars, or contacts into your ${ BRAND_NAME } account.": [
-        "การนำเข้าแสดงการโอนย้ายอีเมล ปฏิทิน หรือผู้ติดต่อแบบครั้งเดียวไปยังบัญชี ${ BRAND_NAME }"
-      ],
       "IMPORTANT: If your DNS console does not allow CNAME values to end with a dot, you can remove the last dot in the CNAME values.": [
         "สำคัญ: หากคอนโซล DNS ของคุณไม่อนุญาตให้ค่า CNAME ลงท้ายด้วยจุด คุณสามารถลบจุดสุดท้ายในค่า CNAME ออกได้"
       ],
@@ -14682,9 +14682,6 @@
       ],
       "Type": [
         "ประเภท"
-      ],
-      "Use default value (e.g. “@”)": [
-        "ใช้ค่าเริ่มต้น (เช่น \"@\")"
       ],
       "Valid ${ group.name } record found": [
         "พบระเบียน ${ group.name } ที่ถูกต้อง"

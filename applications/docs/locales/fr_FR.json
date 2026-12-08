@@ -169,6 +169,9 @@
       "Dismiss": [
         "Annuler"
       ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
       "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
         "passer à un abonnement inférieur à ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
       ],
@@ -2471,6 +2474,9 @@
       "Failed to fetch sharing info": [
         "La récupération des informations de partage n'a pas abouti."
       ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
       "Failed to get inviter keys": [
         "Les clés de l'inviteur n'ont pas pu être récupérées."
       ],
@@ -2482,6 +2488,12 @@
       ],
       "Failed to load recent documents": [
         "Les documents récents n'ont pas pu être chargés"
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
       ],
       "Failed to remove older revisions": [
         "La suppression des anciennes révisions n'a pas abouti."
@@ -2506,6 +2518,9 @@
       ],
       "Failed to verify invitation": [
         "L'invitation n'a pas pu être vérifiée."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
       ],
       "File download failed due to empty response": [
         "Impossible de télécharger le fichier : la réponse est vide"
@@ -2653,6 +2668,9 @@
       "Some file parts failed to upload. Please try again.": [
         "Des parties de fichier n'ont pas pu être importées. Veuillez réessayer."
       ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
       "Some items could not be loaded": [
         "Certains éléments n'ont pas pu être chargés"
       ],
@@ -2736,6 +2754,9 @@
       ],
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Ce document est trop volumineux pour être copié. Téléchargez-le afin de conserver une copie de votre travail."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Un problème est survenu avec ce document ; il est possible que vos dernières modifications n’aient pas été enregistrées. Veuillez actualiser la page pour continuer à travailler sur le document."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Ce champ dépasse le maximum de ${ maximumLength } caractères."
@@ -2946,6 +2967,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -3409,6 +3433,12 @@
       "Every change you make is automatically and securely saved to Drive.": [
         "Chaque changement apporté est enregistré de façon automatique et sécurisée dans Drive."
       ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Toutes les versions antérieures de ce document seront retirées et ne pourront pas être restaurées."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Toutes les modifications précédentes seront enregistrées comme les vôtres."
+      ],
       "Everything in ${ planOrAppName }": [
         "Tout ce qui est inclus dans ${ planOrAppName }"
       ],
@@ -3677,6 +3707,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "Actualisez la page ou ${ link }, cela résoudra automatiquement la plupart des problèmes."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Même sans les anciennes révisions, ce document resterait trop volumineux pour être modifié. Copiez tout ce que vous devez conserver."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Même en retirant les anciennes révisions, ce document resterait trop volumineux pour être modifié. Téléchargez-en une copie pour conserver votre travail."
+      ],
       "Restored version to": [
         "La version a été restaurée à"
       ],
@@ -3831,6 +3867,9 @@
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Ce document compte de nombreux collaborateurs actifs. L'édition en temps réel est temporairement indisponible. Actualisez pour afficher les dernières mises à jour."
       ],
+      "This document has no older revisions to remove.": [
+        "Ce document n'a pas de révision précédente à retirer."
+      ],
       "This document has reached its maximum size, so it can't be edited.": [
         "Ce document a atteint sa taille maximale, il n'est donc plus possible de le modifier."
       ],
@@ -3969,6 +4008,9 @@
       "Writing assistant": [
         "Assistant d'écriture"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
+      ],
       "you": [
         "vous"
       ],
@@ -4047,9 +4089,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "La synchronisation n'a pas abouti. Drive tentera d'enregistrer automatiquement les modifications. Veuillez ne pas fermer cette page web."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Votre document actuel sera remplacé par cette version."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Votre document actuel sera remplacé par cette version. Les commentaires et suggestions seront retirés du document, mais resteront accessibles dans l'historique des commentaires."
@@ -4547,14 +4586,72 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "2x Basic usage": [
         "2x Utilisation basique"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
       ],
       "Includes:": [
         "Inclut :"
       ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
+      ],
       "More usage": [
         "Davantage d'utilisation"
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     },
     "mail_signup_2024: Info": {
@@ -5883,6 +5980,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Info": {
@@ -5893,6 +5993,10 @@
       "${ PASS_BASIC_DEVICES } device per user": [
         "${ PASS_BASIC_DEVICES } appareil par utilisateur",
         "${ PASS_BASIC_DEVICES } appareils par utilisateur"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
       ],
       "${ PASS_BASIC_VAULTS } vault per user": [
         "${ PASS_BASIC_VAULTS } coffre-fort par utilisateur",
@@ -5912,6 +6016,12 @@
       ],
       "File attachments (up to 10GB)": [
         "Fichiers joints (jusqu'à 10 Go)"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ],
       "No reporting": [
         "Aucun rapport"
@@ -7015,6 +7125,20 @@
         "Sécurisez vos fichiers grâce au stockage cloud chiffré. Comprend l'historique des versions, le partage de fichiers chiffrés et de bien d'autres fonctionnalités."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Sombre"
+      ],
+      "Light": [
+        "Clair"
+      ],
+      "Sync with system": [
+        "Synchroniser avec le système"
+      ],
+      "System": [
+        "Système"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } jour",
@@ -7111,6 +7235,9 @@
       ],
       "Decline invitation?": [
         "Refuser l'invitation ?"
+      ],
+      "Delete older revisions?": [
+        "Supprimer les anciennes révisions ?"
       ],
       "Delete permanently": [
         "Supprimer définitivement"

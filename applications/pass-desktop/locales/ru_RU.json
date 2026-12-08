@@ -392,7 +392,7 @@
         "Создание защищенной ссылки..."
       ],
       "Get ${ PASS_APP_NAME }": [
-        "Перейти на тариф ${ PASS_APP_NAME }"
+        "Перейти на ${ PASS_APP_NAME }"
       ],
       "Get mobile and desktop apps": [
         "Скачать мобильные и десктопные приложения"
@@ -564,6 +564,9 @@
       ],
       "Open navigation": [
         "Открыть панель навигации"
+      ],
+      "Open platform selection dropdown": [
+        "Открыть список выбора платформы"
       ],
       "Open the browser again": [
         "Откройте браузер снова"
@@ -916,6 +919,9 @@
       ]
     },
     "Description": {
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } доступен с ${ unlimited }. Улучшите тариф для немедленного доступа."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } доступен в платном тарифе. Улучшите тариф, чтобы получить немедленный доступ."
       ],
@@ -945,6 +951,9 @@
       ],
       "Change your passwords": [
         "Измените ваши пароли"
+      ],
+      "Check if your passwords have been exposed": [
+        "Проверьте, не раскрыты ли ваши пароли"
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
         "Проверка ${ compromised.progress.completed } из ${ compromised.progress.total }"
@@ -1002,6 +1011,9 @@
       ],
       "This account is vulnerable, visit the service and change your password.": [
         "Этот аккаунт уязвим, посетите службу и смените пароль."
+      ],
+      "This login password appears in a data breach. Please visit the service and change the password.": [
+        "Этот логин обнаружен в утечке данных. Перейдите на сайт сервиса и смените пароль."
       ],
       "This login uses the same password as another item.": [
         "Этот логин использует тот же пароль, что и другой элемент."
@@ -1828,7 +1840,7 @@
         "Для доступа к ${ PASS_APP_NAME } всегда потребуется пароль резервной копии ."
       ],
       "Access to ${ PASS_APP_NAME } will always require your extra password.": [
-        "Для доступа к ${ PASS_APP_NAME } всегда потребуется дополнительный пароль ."
+        "Для доступа к ${ PASS_APP_NAME } всегда потребуется дополнительный пароль."
       ],
       "Access to ${ PASS_APP_NAME } will always require your second password.": [
         "Для доступа к ${ PASS_APP_NAME } всегда будет требоваться ваш второй пароль."
@@ -2040,6 +2052,9 @@
       "Didn't receive the code?": [
         "Не получили код?"
       ],
+      "Disabled by your organization": [
+        "Отключено вашей организацией"
+      ],
       "Disabling auto-lock": [
         "Отключение автоматической блокировки"
       ],
@@ -2205,6 +2220,9 @@
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Получите неограниченное количество псевдонимов, наслаждайтесь эксклюзивными функциями и поддержите нас, подписавшись на Pass Plus."
       ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Получите неограниченное количество псевдонимов, пользуйтесь эксклюзивными функциями и откройте все премиальные сервисы ${ BRAND_NAME }, перейдя на ${ unlimited }."
+      ],
       "here": [
         "здесь"
       ],
@@ -2293,7 +2311,7 @@
         "Элемент успешно удален из мониторинга"
       ],
       "Item successfully included in monitoring": [
-        "Элемент успешно включен в мониторинг"
+        "Элемент успешно включён в мониторинг"
       ],
       "Item successfully moved": [
         "Элемент успешно перемещён"
@@ -2804,6 +2822,9 @@
       ],
       "The secure link has been removed": [
         "Защищенная ссылка удалена"
+      ],
+      "The sign in was not confirmed in time.": [
+        "Вход в систему не был вовремя подтверждён."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "Текст, который вы пытаетесь вставить, длиннее разрешенного максимального количества символов ${ maxLength }."
@@ -3956,7 +3977,7 @@
         "Примечания"
       ],
       "Offline mode": [
-        "Офлайновый режим"
+        "Офлайн-режим"
       ],
       "Old-New": [
         "Старый-Новый"
@@ -4525,6 +4546,30 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Расширенная защита аккаунта"
+      ],
+      "Command line interface (CLI)": [
+        "Интерфейс командной строки (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Подробные журналы активности"
+      ],
+      "Enterprise policies": [
+        "Политики организации"
+      ],
+      "Folders and subfolders": [
+        "Папки и подпапки"
+      ],
+      "Group sharing": [
+        "Совместный доступ в рамках группы"
+      ],
+      "SIEM integration": [
+        "Интеграция SIEM"
+      ],
+      "SSH agent": [
+        "SSH-агент"
+      ],
+      "SSO and SCIM": [
+        "SSO и SCIM"
       ]
     },
     "Notification": {
@@ -4680,6 +4725,11 @@
         "Вы можете прикреплять файлы к элементам для лучшей организации"
       ]
     },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "Перейти на ${ planName }"
+      ]
+    },
     "PassOnboardingOffer": {
       "${ plusTitle } Lifetime for ${ plusLifetimePrice }": [
         "Пожизненный тариф ${ plusTitle } за ${ plusLifetimePrice }"
@@ -4816,6 +4866,9 @@
       ]
     },
     "Result": {
+      "Enter a URL to check if it matches the current rule": [
+        "Введите URL, чтобы проверить, соответствует ли он текущему правилу"
+      ],
       "This URL will be blocked from autofill": [
         "Этот URL будет заблокирован для автозаполнения"
       ],
@@ -4959,10 +5012,10 @@
         "Домен успешно проверен. Ваш домен может начать получать электронные письма и создавать псевдонимы"
       ],
       "Items can’t contain more than ${ share.targetMaxMembers } user.": [
-        "Элементы не могут содержать больше, чем ${ share.targetMaxMembers } пользователя.",
-        "Элементы не могут содержать больше, чем ${ share.targetMaxMembers } пользователей",
-        "Элементы не могут содержать больше, чем ${ share.targetMaxMembers } пользователей",
-        "Элементы не могут содержать больше, чем ${ share.targetMaxMembers } пользователей"
+        "Элементы не могут быть доступны более чем ${ share.targetMaxMembers } пользователю.",
+        "Элементы не могут быть доступны более чем ${ share.targetMaxMembers } пользователям.",
+        "Элементы не могут быть доступны более чем ${ share.targetMaxMembers } пользователям.",
+        "Элементы не могут быть доступны более чем ${ share.targetMaxMembers } пользователям."
       ],
       "Mailbox change successfully cancelled": [
         "Изменение почтового ящика успешно отменено"
@@ -5660,7 +5713,7 @@
         "Попробуйте более короткое имя пользователя (максимум ${ n } знаков)"
       ],
       "URL already exists": [
-        "Url уже существует"
+        "URL уже существует"
       ],
       "URL cannot be empty": [
         "URL не может быть пустым"
@@ -5971,6 +6024,9 @@
       ],
       "You've reached the maximum folder nesting level": [
         "Вы достигли максимального уровня вложенности папок"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "Вы достигли максимального количества папок на этом уровне вложенности"
       ],
       "You've reached the maximum number of folders for this vault": [
         "Вы достигли максимального количества папок в этом хранилище"

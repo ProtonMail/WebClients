@@ -349,6 +349,9 @@
       "Next month": [
         "Nächster Monat"
       ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
       "No, thanks": [
         "Nein, danke"
       ],
@@ -459,6 +462,9 @@
       ],
       "Restoring...": [
         "Wird wiederhergestellt ..."
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ],
       "Save": [
         "Speichern"
@@ -2710,6 +2716,9 @@
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Dieses Dokument ist zu groß, um es kopieren zu können. Lade es herunter, um eine Kopie deiner Arbeit zu behalten."
       ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Bei diesem Dokument ist ein Problem aufgetreten, und deine letzten Änderungen wurden möglicherweise nicht gespeichert. Bitte aktualisiere die Seite, um sie weiterhin bearbeiten zu können."
+      ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Das Feld überschreitet die maximale Länge von ${ maximumLength } Zeichen."
       ],
@@ -3023,6 +3032,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -3081,6 +3093,10 @@
       "${ planName } expires today.": [
         "${ planName } läuft heute aus."
       ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
       "${ selection.selectedIds.length } selected": [
         "${ selection.selectedIds.length } ausgewählt",
         "${ selection.selectedIds.length } ausgewählt"
@@ -3113,11 +3129,17 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Du erhältst ${ referrerRewardAmount }** Guthaben für jeden Freund, der abonniert."
       ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Eine Telefonnummer kann nur zum Verifizieren eines ${ BRAND_NAME }-Kontos verwendet werden."
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Eine sichere Verbindung ist unerlässlich, wenn du auswärts arbeitest. Ein VPN schützt Unternehmensdaten vor Cyber-Bedrohungen und hält deine Arbeit privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Ein Benutzer ist ein Konto, das mit einem einzigen Benutzernamen, einem Postfach und einer Person verbunden ist."
@@ -3160,6 +3182,9 @@
       ],
       "Author is not provided on public link": [
         "Urheber wird unter dem öffentlichen Link nicht angegeben"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Bevor du einen neuen Bestätigungscode anforderst, überprüfe deinen Spam-Ordner und stelle sicher, dass ${ strong } die richtige Adresse ist."
@@ -3478,6 +3503,9 @@
       "New": [
         "Neu"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
+      ],
       "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
         "Kein Dokument in der URL angegeben. Zu ${ DRIVE_APP_NAME } zurückkehren und ein Dokument auswählen."
       ],
@@ -3625,6 +3653,9 @@
       "Sign-in approved": [
         "Anmeldung genehmigt"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Für einige Änderungen dauert die Synchronisierung länger als erwartet."
       ],
@@ -3740,6 +3771,9 @@
       "This message will be presented again later": [
         "Diese Nachricht wird später erneut angezeigt"
       ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Dieser eindeutige Code kann von Webseiten und ISPs (Internetdiensteanbietern) verwendet werden, um deinen Standort und deinen Browserverlauf mit deinem Gerät zu verknüpfen."
       ],
@@ -3769,6 +3803,9 @@
       ],
       "Undo successful": [
         "Rückgängig gemacht"
+      ],
+      "Unknown app": [
+        "Unbekannte App"
       ],
       "Update recent documents": [
         "Neue Dokumente aktualisieren"
@@ -3929,9 +3966,6 @@
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Deine Änderungen konnten nicht synchronisiert werden. Drive wird automatisch versuchen, die Änderungen zu speichern. Bitte schließe die Webseite nicht."
-      ],
-      "Your current document will be replaced with this version.": [
-        "Das aktuelle Dokument wird durch diese Version ersetzt."
       ],
       "Your current document will be replaced with this version. Comments and suggestions will be removed from the document but will remain accessible in the comment history.": [
         "Dein aktuelles Dokument wird durch diese Version ersetzt. Kommentare und Vorschläge werden aus dem Dokument entfernt, bleiben aber in der Kommentarhistorie zugänglich."
@@ -6945,6 +6979,20 @@
       ],
       "Secure your files with encrypted cloud storage. Includes version history, encrypted file sharing, and more.": [
         "Sichere deine Dateien mit verschlüsseltem Cloud-Speicher. Beinhaltet Versionsverlauf, verschlüsselte Dateifreigabe und mehr."
+      ]
+    },
+    "Theme option": {
+      "Dark": [
+        "Dunkel"
+      ],
+      "Light": [
+        "Hell"
+      ],
+      "Sync with system": [
+        "Vom System übernehmen"
+      ],
+      "System": [
+        "System"
       ]
     },
     "Time unit": {
