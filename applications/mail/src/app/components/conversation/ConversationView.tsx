@@ -145,9 +145,13 @@ const ConversationView = ({
     }, [inputConversationID]);
 
     // Mark conversation as read when opened and reminded (snooze feature)
+    // The conversation changes (list item, then loaded conversation) while the server still reports the reminder,
+    // so we only mark it once per conversation, otherwise the read request and the counters would run several times
+    const markedRemindedConversationIDRef = useRef<string | undefined>(undefined);
     useEffect(() => {
         const isReminded = isElementReminded(conversation);
-        if (isReminded && conversation) {
+        if (isReminded && conversation && markedRemindedConversationIDRef.current !== conversation.ID) {
+            markedRemindedConversationIDRef.current = conversation.ID;
             void markAs({
                 elements: [conversation],
                 labelID,

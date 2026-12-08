@@ -4,6 +4,7 @@ import type { ModelState } from '@proton/redux-utilities/initialModelState/inter
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
 import type { Folder } from '@proton/shared/lib/interfaces/Folder';
 import type { Label, LabelCount } from '@proton/shared/lib/interfaces/Label';
+import type { Conversation } from '@proton/shared/lib/interfaces/mail/Conversation';
 import type { MessageMetadata } from '@proton/shared/lib/interfaces/mail/Message';
 
 import {
@@ -11,6 +12,7 @@ import {
     markConversationsAsUnread,
     markMessagesAsRead,
     markMessagesAsUnread,
+    rollbackMarkConversationsAsRead,
 } from '../../conversationCountsReducers';
 
 const getInitialState = (value: Draft<ModelState<LabelCount[]>>['value']) => {
@@ -121,6 +123,54 @@ describe('conversationCountsReducers', () => {
                 { LabelID: MAILBOX_LABEL_IDS.TRASH, Unread: 0, Total: 1 },
                 { LabelID: MAILBOX_LABEL_IDS.CATEGORY_NEWSLETTERS, Unread: 0, Total: 1 },
             ]);
+        });
+    });
+
+    describe('rollbackMarkConversationsAsRead', () => {
+        beforeEach(() => {
+            state = getInitialState([
+                { LabelID: MAILBOX_LABEL_IDS.INBOX, Unread: 3, Total: 10 },
+                { LabelID: MAILBOX_LABEL_IDS.ALL_MAIL, Unread: 3, Total: 10 },
+            ]);
+        });
+
+        it('should give back the unread count that marking an unread conversation as read removed', () => {
+            const conversation = {
+                ID: conversationID1,
+                Labels: [
+                    { ID: MAILBOX_LABEL_IDS.INBOX, ContextNumUnread: 1 },
+                    { ID: MAILBOX_LABEL_IDS.ALL_MAIL, ContextNumUnread: 1 },
+                ],
+            } as Conversation;
+            const action = {
+                type: 'test',
+                payload: { conversations: [conversation], labelID: MAILBOX_LABEL_IDS.INBOX as string },
+            };
+
+            markConversationsAsRead(state, action);
+            expect(state.value?.map((counter) => counter.Unread)).toEqual([2, 2]);
+
+            rollbackMarkConversationsAsRead(state, action);
+            expect(state.value?.map((counter) => counter.Unread)).toEqual([3, 3]);
+        });
+
+        it('should not change the counters for a conversation that was already read', () => {
+            const conversation = {
+                ID: conversationID1,
+                Labels: [
+                    { ID: MAILBOX_LABEL_IDS.INBOX, ContextNumUnread: 0 },
+                    { ID: MAILBOX_LABEL_IDS.ALL_MAIL, ContextNumUnread: 0 },
+                ],
+            } as Conversation;
+            const action = {
+                type: 'test',
+                payload: { conversations: [conversation], labelID: MAILBOX_LABEL_IDS.INBOX as string },
+            };
+
+            markConversationsAsRead(state, action);
+            rollbackMarkConversationsAsRead(state, action);
+
+            expect(state.value?.map((counter) => counter.Unread)).toEqual([3, 3]);
         });
     });
 

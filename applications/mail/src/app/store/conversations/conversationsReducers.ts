@@ -365,11 +365,16 @@ export const markMessagesAsReadPending = (
     const { messages } = action.meta.arg;
 
     messages.forEach((message) => {
+        const conversationState = getConversation(state, message.ConversationID);
+
+        const remindedMessage = conversationState?.Messages?.find((m) => m.ID === message.ID);
+        if (remindedMessage?.DisplaySnoozedReminder) {
+            remindedMessage.DisplaySnoozedReminder = false;
+        }
+
         if (message.Unread === 0) {
             return;
         }
-
-        const conversationState = getConversation(state, message.ConversationID);
 
         if (conversationState) {
             conversationState.Conversation.ContextNumUnread = safeDecreaseCount(
@@ -448,12 +453,21 @@ export const markConversationsAsReadPending = (
     const { conversations, labelID } = action.meta.arg;
 
     conversations.forEach((conversation) => {
+        const conversationState = getConversation(state, conversation.ID);
+
+        if (conversationState?.Conversation.DisplaySnoozedReminder) {
+            conversationState.Conversation.DisplaySnoozedReminder = false;
+        }
+        conversationState?.Messages?.forEach((message) => {
+            if (message.DisplaySnoozedReminder) {
+                message.DisplaySnoozedReminder = false;
+            }
+        });
+
         const conversationLabel = conversation?.Labels?.find((label) => label.ID === labelID);
         if (conversationLabel?.ContextNumUnread === 0) {
             return;
         }
-
-        const conversationState = getConversation(state, conversation.ID);
 
         if (conversationState) {
             conversationState.Conversation.ContextNumUnread = 0;

@@ -6,7 +6,10 @@ import type { Message } from '@proton/shared/lib/interfaces/mail/Message';
 
 import {
     markConversationsAsReadPending,
+    markConversationsAsReadRejected,
+    markConversationsAsUnreadRejected,
     markMessagesAsReadPending,
+    markMessagesAsUnreadRejected,
     markNewsletterElementsAsReadPending,
 } from '../elementsReducers';
 import type { ElementsState } from '../elementsTypes';
@@ -108,6 +111,96 @@ describe('elementsReducers', () => {
                     Labels: [{ ...conversation1?.Labels?.[0], ContextNumUnread: 0 }],
                 },
             });
+        });
+    });
+
+    describe('snooze reminder', () => {
+        it('should clear DisplaySnoozedReminder on an already read conversation', () => {
+            state.elements[conversationID] = {
+                ...conversation1,
+                ContextNumUnread: 0,
+                NumUnread: 0,
+                Labels: [{ ...conversation1?.Labels?.[0], ContextNumUnread: 0 }],
+                DisplaySnoozedReminder: true,
+            } as any;
+            markConversationsAsReadPending(state, {
+                type: 'mailbox/markConversationsAsRead',
+                payload: undefined,
+                meta: { arg: { conversations: [state.elements[conversationID] as Conversation], labelID } },
+            });
+            const element = state.elements[conversationID] as Conversation;
+            expect(element.DisplaySnoozedReminder).toBe(false);
+            expect(element.NumUnread).toBe(0);
+        });
+
+        it('should clear DisplaySnoozedReminder on an already read message', () => {
+            state.elements[messageID1] = { ...message1, Unread: 0, DisplaySnoozedReminder: true } as any;
+            markMessagesAsReadPending(state, {
+                type: 'mailbox/markMessagesAsRead',
+                payload: undefined,
+                meta: { arg: { messages: [message1 as any], conversations: [], labelID } },
+            });
+            expect((state.elements[messageID1] as any).DisplaySnoozedReminder).toBe(false);
+        });
+
+        it('should clear message elements of an already read reminded conversation', () => {
+            state.elements[conversationID] = {
+                ...conversation1,
+                ContextNumUnread: 0,
+                Labels: [{ ...conversation1?.Labels?.[0], ContextNumUnread: 0 }],
+                DisplaySnoozedReminder: true,
+            } as any;
+            state.elements[messageID1] = { ...message1, DisplaySnoozedReminder: true } as any;
+            markConversationsAsReadPending(state, {
+                type: 'mailbox/markConversationsAsRead',
+                payload: undefined,
+                meta: { arg: { conversations: [state.elements[conversationID] as Conversation], labelID } },
+            });
+            expect((state.elements[messageID1] as any).DisplaySnoozedReminder).toBe(false);
+        });
+    });
+
+    describe('snooze reminder rollback', () => {
+        it('should not clear the reminder when rolling back a failed mark as unread', () => {
+            state.elements[conversationID] = { ...conversation1, DisplaySnoozedReminder: true } as any;
+            markConversationsAsUnreadRejected(state, {
+                type: 'mailbox/markConversationsAsUnread/rejected',
+                payload: undefined,
+                meta: { arg: { conversations: [conversation1], labelID } },
+            } as any);
+            expect((state.elements[conversationID] as Conversation).DisplaySnoozedReminder).toBe(true);
+        });
+
+        it('should restore the unread state and the reminder when marking a conversation as read fails', () => {
+            state.elements[conversationID] = { ...conversation1, DisplaySnoozedReminder: true } as any;
+            // What the thunk receives: a copy of the conversation as it was when the user acted
+            const conversationBeforeAction = structuredClone(state.elements[conversationID]) as Conversation;
+            const action = {
+                type: 'mailbox/markConversationsAsRead',
+                payload: undefined,
+                meta: { arg: { conversations: [conversationBeforeAction], labelID } },
+            };
+
+            markConversationsAsReadPending(state, action);
+            const readConversation = state.elements[conversationID] as Conversation;
+            expect(readConversation.ContextNumUnread).toBe(0);
+            expect(readConversation.DisplaySnoozedReminder).toBe(false);
+
+            markConversationsAsReadRejected(state, action as any);
+            const rolledBack = state.elements[conversationID] as Conversation;
+            expect(rolledBack.ContextNumUnread).toBe(1);
+            expect(rolledBack.Labels?.[0].ContextNumUnread).toBe(1);
+            expect(rolledBack.DisplaySnoozedReminder).toBe(true);
+        });
+
+        it('should not clear the message reminder when rolling back a failed mark as unread', () => {
+            state.elements[messageID1] = { ...message1, Unread: 1, DisplaySnoozedReminder: true } as any;
+            markMessagesAsUnreadRejected(state, {
+                type: 'mailbox/markMessagesAsUnread/rejected',
+                payload: undefined,
+                meta: { arg: { messages: [message1 as any], conversations: [], labelID } },
+            } as any);
+            expect((state.elements[messageID1] as any).DisplaySnoozedReminder).toBe(true);
         });
     });
 

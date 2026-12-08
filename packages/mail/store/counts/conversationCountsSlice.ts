@@ -21,6 +21,7 @@ import {
     markConversationsAsUnread,
     markMessagesAsRead,
     markMessagesAsUnread,
+    rollbackMarkConversationsAsRead,
     unlabelConversationsPending,
     unlabelMessagesPending,
 } from './conversationCountsReducers';
@@ -71,7 +72,7 @@ const slice = createSlice({
             markConversationsAsUnread(state, action);
         },
         markConversationsAsReadRejected: (state, action) => {
-            markConversationsAsUnread(state, action);
+            rollbackMarkConversationsAsRead(state, action);
         },
         markConversationsAsUnreadRejected: (state, action) => {
             markConversationsAsRead(state, action);

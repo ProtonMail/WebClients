@@ -632,17 +632,24 @@ export const markMessagesAsReadPending = (
                 showSuccessNotification?: boolean;
             };
         }
-    >
+    >,
+    // Only the real mark-as-read clears the reminder, not the rollback of a failed mark-as-unread
+    clearSnooze = true
 ) => {
     const { messages, conversations } = action.meta.arg;
 
     messages.forEach((message) => {
+        const elementState = state.elements[message.ID];
+
+        // Clear the snooze reminder even if the message is already read
+        if (clearSnooze && elementState && isElementMessage(elementState) && elementState.DisplaySnoozedReminder) {
+            elementState.DisplaySnoozedReminder = false;
+        }
+
         // Already marked as read, do nothing
         if (message.Unread === 0) {
             return;
         }
-
-        const elementState = state.elements[message.ID];
 
         // Update the message selected in element state
         if (elementState && isElementMessage(elementState)) {
@@ -759,21 +766,30 @@ export const markMessagesAsUnreadRejected = (
         ...action,
         payload: undefined,
     };
-    return markMessagesAsReadPending(state, pendingAction);
+    return markMessagesAsReadPending(state, pendingAction, false);
 };
 
 export const markConversationsAsReadPending = (
     state: Draft<ElementsState>,
-    action: PayloadAction<undefined, string, { arg: { conversations: Conversation[]; labelID: string } }>
+    action: PayloadAction<undefined, string, { arg: { conversations: Conversation[]; labelID: string } }>,
+    // Only the real mark-as-read clears the reminder, not the rollback of a failed mark-as-unread
+    clearSnooze = true
 ) => {
     const { conversations, labelID } = action.meta.arg;
+    const remindedConversationIDs = new Set<string>();
 
     conversations.forEach((conversation) => {
+        const elementState = state.elements[conversation.ID];
+
+        if (clearSnooze && elementState && isElementConversation(elementState) && elementState.DisplaySnoozedReminder) {
+            elementState.DisplaySnoozedReminder = false;
+            remindedConversationIDs.add(conversation.ID);
+        }
+
         const conversationLabel = conversation?.Labels?.find((label) => label.ID === labelID);
         if (conversationLabel?.ContextNumUnread === 0) {
             return;
         }
-        const elementState = state.elements[conversation.ID];
 
         // Update the conversation element state
         if (elementState && isElementConversation(elementState)) {
@@ -793,6 +809,19 @@ export const markConversationsAsReadPending = (
             messageElementState.Unread = 0;
         });
     });
+
+    // Single pass over the elements to clear the reminder on the messages of all reminded conversations
+    if (remindedConversationIDs.size) {
+        Object.values(state.elements).forEach((element) => {
+            if (!isElementMessage(element) || !element.DisplaySnoozedReminder) {
+                return;
+            }
+
+            if (remindedConversationIDs.has(element.ConversationID)) {
+                element.DisplaySnoozedReminder = false;
+            }
+        });
+    }
 
     handleBypassFilter(state, conversations, MARK_AS_STATUS.READ, state.params.filter.Unread);
 };
@@ -839,11 +868,29 @@ export const markConversationsAsReadRejected = (
     state: Draft<ElementsState>,
     action: PayloadAction<unknown, string, { arg: { conversations: Conversation[]; labelID: string } }>
 ) => {
-    const pendingAction = {
-        ...action,
-        payload: undefined,
-    };
-    return markConversationsAsUnreadPending(state, pendingAction);
+    const { conversations } = action.meta.arg;
+
+    // The conversations are the ones sent with the request, as they were before the optimistic update.
+    // markConversationsAsUnreadPending can't be used: it does nothing for a conversation that was unread,
+    // which is exactly the one the optimistic update marked as read.
+    conversations.forEach((conversation) => {
+        const elementState = state.elements[conversation.ID];
+        if (!elementState || !isElementConversation(elementState)) {
+            return;
+        }
+
+        elementState.ContextNumUnread = conversation.ContextNumUnread;
+        elementState.NumUnread = conversation.NumUnread;
+        elementState.Labels?.forEach((label) => {
+            const previousLabel = conversation.Labels?.find(({ ID }) => ID === label.ID);
+            if (previousLabel) {
+                label.ContextNumUnread = previousLabel.ContextNumUnread;
+            }
+        });
+        elementState.DisplaySnoozedReminder = conversation.DisplaySnoozedReminder;
+    });
+
+    handleBypassFilter(state, conversations, MARK_AS_STATUS.UNREAD, state.params.filter.Unread);
 };
 
 export const markConversationsAsUnreadRejected = (
@@ -854,7 +901,7 @@ export const markConversationsAsUnreadRejected = (
         ...action,
         payload: undefined,
     };
-    return markConversationsAsReadPending(state, pendingAction);
+    return markConversationsAsReadPending(state, pendingAction, false);
 };
 
 export const resetRetry = (state: Draft<ElementsState>) => {
