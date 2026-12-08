@@ -1,6 +1,7 @@
 /*
  * This file is auto-generated. Do not modify it manually!
  */
+
 import React, { useId } from 'react';
 
 import clsx from '@proton/utils/clsx';
@@ -18,6 +19,7 @@ export const MimeProtonDoc = ({ alt, title, size = 4, className, ...rest }: Mime
                 role="img"
                 viewBox={MIME_ICON_VIEWBOX[asset]}
                 focusable="false"
+                aria-hidden="true"
                 className={clsx(`icon-size-${size}`, className)}
                 {...rest}
             >

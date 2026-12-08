@@ -22,6 +22,7 @@ export const {{iconName}} = ({ alt, title, size = 4, className, ...rest }: MimeI
                 role="img"
                 viewBox={MIME_ICON_VIEWBOX[asset]}
                 focusable="false"
+                aria-hidden="true"
                 className={clsx(`icon-size-${size}`, className)}
                 {...rest}
             >
