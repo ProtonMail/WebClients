@@ -132,7 +132,8 @@ describe('App bridge initialization', () => {
       new Error('Failed to import document due to unsupported file format.'),
       { irrecoverable: true },
     )
-    expect(reportErrorToSentry).toHaveBeenCalledWith(reportUserInterfaceError.mock.calls[0][0])
+    // Sentry gets a fixed English message, never the user's translated one
+    expect(reportErrorToSentry).toHaveBeenCalledWith(new Error('The editor failed to load the document'))
     expect(bridgeState.setEditorConfig).not.toHaveBeenCalled()
     expect(bridgeState.editorConfig.current).toBeNull()
     expect(bridgeState.didSetInitialConfig).toBe(false)

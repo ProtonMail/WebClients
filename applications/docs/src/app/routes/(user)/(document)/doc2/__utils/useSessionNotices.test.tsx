@@ -63,7 +63,11 @@ describe('useSessionNotices', () => {
       type: 'error',
       text: expect.stringContaining('could not be saved'),
     })
-    expect(logger.error).toHaveBeenCalledWith(expect.any(String), invalidation)
+    // A static message, so that Sentry groups these in one issue rather than one per update
+    expect(logger.error).toHaveBeenCalledWith(
+      expect.objectContaining({ message: 'Edit discarded by the realtime SDK' }),
+      { condition: 'divergedFromServer' },
+    )
   })
 
   test.each([

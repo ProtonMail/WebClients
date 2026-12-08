@@ -2,6 +2,7 @@
 import { Availability, AvailabilityTypes } from '@proton/utils/availability'
 
 import { getIsIframe } from '@proton/shared/lib/helpers/browser'
+import { BridgeOriginProvider } from './Bridge/BridgeOriginProvider'
 import { traceError } from '@proton/shared/lib/helpers/sentry'
 
 type DebugLogDetail = {
@@ -34,25 +35,187 @@ const toString = (args: Args): string => {
     .join(' ')
 }
 
-const report = (tag: string, ...args: Args) => {
-  const isMainFrame = !getIsIframe()
+type ReportTags = Record<string, string | number | boolean>
 
-  if (isMainFrame) {
-    const error = args.find((arg) => arg instanceof Error)
-    traceError(error || new Error(toString(args)), {
-      tags: {
-        tag,
-      },
-      ...(error && {
-        extra: {
-          ...args.filter((arg) => !(arg instanceof Error)),
-        },
-      }),
-    })
-  } else {
-    // child frames bubble up the report to parent
-    window.parent.postMessage({ type: '@proton/utils/logs:report', tag, args }, '*')
+/** What an editor frame's report carries to Sentry besides its error */
+type ErrorReportContext = {
+  tags?: ReportTags
+  extra?: Record<string, unknown>
+}
+
+/** An error as it crosses from the editor frame to its parent: what Sentry needs to group it and symbolicate its stack */
+type SerializedError = {
+  name: string
+  message: string
+  stack?: string
+}
+
+/** An editor frame's report, which its parent sends to Sentry */
+const FRAME_REPORT_MESSAGE = '@proton/docs-shared/logs:frameReport'
+
+type FrameReportMessage = {
+  type: typeof FRAME_REPORT_MESSAGE
+  error: SerializedError
+  tags: ReportTags
+  extra: Record<string, unknown>
+}
+
+/** What an editor frame from before `FRAME_REPORT_MESSAGE` posts for its `Logger.error` */
+const LEGACY_FRAME_REPORT_MESSAGE = '@proton/utils/logs:report'
+
+/** The `normalizeDepth` of `@proton/shared`'s Sentry setup: anything deeper in `extra` is dropped there anyway */
+const MAX_EXTRA_DEPTH = 5
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+  if (typeof value !== 'object' || value === null) {
+    return false
   }
+  const prototype = Object.getPrototypeOf(value)
+  return prototype === Object.prototype || prototype === null
+}
+
+/**
+ * What a value is, such as `[object Event]` or `[object String]`, without anything it holds. A class instance gives its
+ * class's name; a plain object's own `constructor` property, which parsed JSON can set to any text, is never read.
+ */
+export const typeOf = (value: unknown): string => {
+  try {
+    const constructor =
+      typeof value === 'object' && value !== null ? Object.getPrototypeOf(value)?.constructor : undefined
+    const name = typeof constructor === 'function' ? constructor.name : undefined
+    return name && /^[\w$]{1,64}$/.test(name) ? `[object ${name}]` : Object.prototype.toString.call(value)
+  } catch {
+    // A proxy's trap may throw
+    return '[object Unknown]'
+  }
+}
+
+/** Whether a value is an Error, also one made in another frame */
+export const isError = (value: unknown): value is Error =>
+  value instanceof Error || Object.prototype.toString.call(value) === '[object Error]'
+
+/**
+ * An Error keeps its message. Any other value sends only its type: its text could be anything, document text included.
+ */
+const serializeError = (error: unknown): SerializedError => {
+  if (isError(error)) {
+    return { name: error.name, message: error.message, stack: error.stack }
+  }
+  return { name: 'Error', message: `Non-Error reported: ${typeOf(error)}` }
+}
+
+/** A copy of `value` that `postMessage` can clone: functions and class instances would throw a `DataCloneError` */
+const toCloneable = (value: unknown, depth = 0): unknown => {
+  if (value === null || ['string', 'number', 'boolean', 'undefined'].includes(typeof value)) {
+    return value
+  }
+  if (isError(value)) {
+    return serializeError(value)
+  }
+  if (depth < MAX_EXTRA_DEPTH && Array.isArray(value)) {
+    return value.map((item) => toCloneable(item, depth + 1))
+  }
+  if (depth < MAX_EXTRA_DEPTH && isPlainObject(value)) {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, toCloneable(item, depth + 1)]))
+  }
+  return typeOf(value)
+}
+
+const deserializeError = ({ name, message, stack }: SerializedError): Error => {
+  const error = new Error(message)
+  error.name = name
+  // Sentry reads the frames from the stack, so the editor's own lines still symbolicate
+  error.stack = stack
+  return error
+}
+
+const isFrameReportMessage = (data: unknown): data is FrameReportMessage =>
+  isPlainObject(data) &&
+  data.type === FRAME_REPORT_MESSAGE &&
+  isPlainObject(data.error) &&
+  typeof data.error.name === 'string' &&
+  typeof data.error.message === 'string' &&
+  (data.error.stack === undefined || typeof data.error.stack === 'string') &&
+  isPlainObject(data.tags) &&
+  Object.values(data.tags).every((tag) => ['string', 'number', 'boolean'].includes(typeof tag)) &&
+  isPlainObject(data.extra)
+
+/**
+ * Reports an error to Sentry. The main frame sends it with its own client. An editor frame has no Sentry client of its
+ * own: it posts the error to its parent, which sends it with its client, so that the user's crash report setting and
+ * the parent's tags (such as `engine`) apply.
+ */
+export const reportError = (error: unknown, context: ErrorReportContext = {}) => {
+  if (!getIsIframe()) {
+    traceError(error, context)
+    return
+  }
+  const message: FrameReportMessage = {
+    type: FRAME_REPORT_MESSAGE,
+    error: serializeError(error),
+    tags: context.tags ?? {},
+    extra: toCloneable(context.extra ?? {}) as Record<string, unknown>,
+  }
+  window.parent.postMessage(message, BridgeOriginProvider.GetClientOrigin())
+}
+
+/** A `Logger.error`'s arguments besides its Error, as Sentry's `extra`: an object, as Sentry discards one that isn't */
+const toExtra = (args: Args): Record<string, unknown> => (args.length > 0 ? { args } : {})
+
+const report = (tag: string, ...args: Args) => {
+  const error = args.find((arg) => arg instanceof Error)
+  reportError(error || new Error(toString(args)), {
+    tags: { tag },
+    ...(error && { extra: toExtra(args.filter((arg) => arg !== error)) }),
+  })
+}
+
+/** Whether a message comes from an editor frame, the only frames whose reports the parent sends */
+const isFromEditorFrame = (event: MessageEvent) =>
+  event.origin === new URL(BridgeOriginProvider.GetEditorOrigin()).origin
+
+let isListeningForFrameReports = false
+
+/** The editor frames' reports a page sends at most, so that an editor failing in a loop can't flood Sentry */
+const MAX_FRAME_REPORTS = 50
+let frameReportCount = 0
+
+/**
+ * Sends the editor frames' reports to Sentry, once for the page however many loggers it has. Done by every main frame
+ * `Logger`.
+ */
+const listenForFrameReports = () => {
+  if (isListeningForFrameReports) {
+    return
+  }
+  isListeningForFrameReports = true
+
+  window.addEventListener('message', (event) => {
+    const { data } = event
+    const isReport =
+      isPlainObject(data) && (data.type === FRAME_REPORT_MESSAGE || data.type === LEGACY_FRAME_REPORT_MESSAGE)
+    if (!isReport || !isFromEditorFrame(event) || frameReportCount >= MAX_FRAME_REPORTS) {
+      return
+    }
+    frameReportCount += 1
+    if (data.type === FRAME_REPORT_MESSAGE) {
+      if (isFrameReportMessage(data)) {
+        // Every report from the editor frame is tagged as the editor's, its Logger's included
+        traceError(deserializeError(data.error), { tags: { ...data.tags, editor: true }, extra: data.extra })
+      } else {
+        traceError(new Error(`${FRAME_REPORT_MESSAGE} message is malformed`), { tags: { tag: 'docs-shared' } })
+      }
+      return
+    }
+    if (typeof data.tag === 'string' && Array.isArray(data.args)) {
+      report(data.tag, ...data.args)
+    } else {
+      report(
+        'docs-shared',
+        new Error(`${LEGACY_FRAME_REPORT_MESSAGE} message does not contain args or is not spreadable`),
+      )
+    }
+  })
 }
 
 /**
@@ -233,25 +396,11 @@ export class Logger implements LoggerInterface {
     // For main frame, we listen to child frames padding over the keyboard event
     if (isMainFrame) {
       window.addEventListener('message', (event) => {
-        if (event.data && event.data.type === '@proton/utils/logs:downloadLogs') {
+        if (event.data?.type === '@proton/utils/logs:downloadLogs' && isFromEditorFrame(event)) {
           this.downloadLogs()
         }
-        if (event.data && event.data.type === '@proton/utils/logs:report') {
-          if (
-            typeof event.data.tag === 'string' &&
-            event.data.args &&
-            event.data.args != null &&
-            typeof event.data.args[Symbol.iterator] === 'function'
-          ) {
-            report(event.data.tag, ...event.data.args)
-          } else {
-            report(
-              this.identifier,
-              new Error('@proton/utils/logs:report message does not contain args or is not spreadable'),
-            )
-          }
-        }
       })
+      listenForFrameReports()
     }
   }
 }

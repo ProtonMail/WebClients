@@ -1164,6 +1164,11 @@ describe('loadDocument', () => {
       await load.done
 
       expect(load.latest()).toEqual({ name: 'failed', reason: 'unreadableUpdate', session: undefined })
+      // A static message, so that Sentry groups these in one issue rather than one per update
+      expect(load.logger.error).toHaveBeenCalledWith(
+        expect.objectContaining({ message: 'Base state DU could not be read' }),
+        { origin: 'baseState' },
+      )
       expect(load.fake.mocks.disconnect).toHaveBeenCalledTimes(1)
       expect(load.fake.listenerCount()).toBe(0)
       // The page's session telemetry gets the session only after bootstrap, so the Loader counts these
