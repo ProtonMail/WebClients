@@ -52,6 +52,14 @@ export function createMenusMessages(): Pick<
       Sort: c('sheets_2025:Spreadsheet context menu').t`Sort`,
       'Sort range A → Z': c('sheets_2025:Spreadsheet context menu').t`Sort range A → Z`,
       'Sort range Z → A': c('sheets_2025:Spreadsheet context menu').t`Sort range Z → A`,
+      // translator: this is used in the context of three strings put together - "Sort table by column | E | (A → Z)", where E is the letter of the column it sorts by (the | symbol is used to show the separation between the different strings), the order of these three strings cannot be changed and they will be separated by spaces
+      'Sort table by column': c('sheets_2025:Spreadsheet context menu (sort submenu)').t`Sort table by column`,
+      // translator: this is used in the context of three strings put together - "Sort filter by column | E | (A → Z)", where E is the letter of the column it sorts by (the | symbol is used to show the separation between the different strings), the order of these three strings cannot be changed and they will be separated by spaces
+      'Sort filter by column': c('sheets_2025:Spreadsheet context menu (sort submenu)').t`Sort filter by column`,
+      // translator: this is used in the context of three strings put together - "Sort table by column | E | (A → Z)", where E is the letter of the column it sorts by (the | symbol is used to show the separation between the different strings), the order of these three strings cannot be changed and they will be separated by spaces
+      '(A → Z)': c('sheets_2025:Spreadsheet context menu (sort submenu)').t`(A → Z)`,
+      // translator: this is used in the context of three strings put together - "Sort table by column | E | (Z → A)", where E is the letter of the column it sorts by (the | symbol is used to show the separation between the different strings), the order of these three strings cannot be changed and they will be separated by spaces
+      '(Z → A)': c('sheets_2025:Spreadsheet context menu (sort submenu)').t`(Z → A)`,
       Filter: c('sheets_2025:Spreadsheet context menu').t`Filter`,
       'Cell value': c('sheets_2025:Spreadsheet context menu').t`Cell value`,
       Insert: c('sheets_2025:Spreadsheet context menu (columns/rows)').t`Insert`,
