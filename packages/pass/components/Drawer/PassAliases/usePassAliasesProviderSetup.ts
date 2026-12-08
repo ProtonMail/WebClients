@@ -20,6 +20,7 @@ import { deriveAliasPrefix } from '../../../lib/alias/alias.utils';
 import { PassErrorCode } from '../../../lib/api/errors';
 import { usePassBridge } from '../../../lib/bridge/PassBridgeProvider';
 import type { PassBridgeAliasItem } from '../../../lib/bridge/types';
+import { logger } from '../../../utils/logger';
 import { filterPassAliases } from './PassAliases.helpers';
 import { PASS_ALIASES_ERROR_STEP, PassAliasesError } from './PassAliasesError';
 import { fetchPassAliases } from './PassAliasesProvider.helpers';
@@ -48,7 +49,13 @@ const pasAliasesModelReducer = (oldReducer: PassAliasesModel, nextReducer: Parti
  */
 let memoisedPassAliasesItems: PassBridgeAliasItem[] | null = null;
 
-export const usePassAliasesSetup = (): PassAliasesProviderReturnedValues => {
+type UsePassAliasesSetupOptions = {
+    onAliasCreated?: () => void;
+};
+
+export const usePassAliasesSetup = ({
+    onAliasCreated,
+}: UsePassAliasesSetupOptions = {}): PassAliasesProviderReturnedValues => {
     const [user] = useUser();
     const [addresses] = useAddresses();
     const authStore = useAuthentication();
@@ -129,6 +136,13 @@ export const usePassAliasesSetup = (): PassAliasesProviderReturnedValues => {
                     });
                 }
             }
+            return;
+        }
+
+        try {
+            onAliasCreated?.();
+        } catch (error) {
+            logger.warn(`[PassAliases] onAliasCreated failed`, error);
         }
     };
 

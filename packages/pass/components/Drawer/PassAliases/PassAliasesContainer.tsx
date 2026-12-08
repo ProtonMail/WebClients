@@ -4,11 +4,15 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 
 const PassAliases = lazy(() => import(/* webpackChunkName: "SecurityCenterPassAliases" */ './PassAliases'));
 
+type PassAliasesContainerProps = {
+    onAliasCreated?: () => void;
+};
+
 /** Lazy load PassAliases main component */
-const PassAliasesContainer = () => {
+const PassAliasesContainer = ({ onAliasCreated }: PassAliasesContainerProps) => {
     return (
         <Suspense fallback={<Loader size="large" />}>
-            <PassAliases />
+            <PassAliases onAliasCreated={onAliasCreated} />
         </Suspense>
     );
 };

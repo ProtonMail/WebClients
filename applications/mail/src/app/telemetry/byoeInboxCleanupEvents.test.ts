@@ -3,6 +3,9 @@ import { initTracker, setTrackerInstance } from '@proton/telemetry-tracker/lib/t
 import { mockTracker } from '@proton/telemetry-tracker/testing';
 
 import {
+    trackAliasCreated,
+    trackAliasSpotlightClicked,
+    trackAliasSpotlightShown,
     trackCleanupClosed,
     trackCleanupShown,
     trackMailingListsSpotlightClicked,
@@ -41,6 +44,9 @@ describe('byoeInboxCleanupEvents', () => {
     it.each([
         { event: 'mailing_lists_spotlight_shown', track: trackMailingListsSpotlightShown },
         { event: 'mailing_lists_spotlight_clicked', track: trackMailingListsSpotlightClicked },
+        { event: 'alias_spotlight_shown', track: trackAliasSpotlightShown },
+        { event: 'alias_spotlight_clicked', track: trackAliasSpotlightClicked },
+        { event: 'alias_created', track: trackAliasCreated },
     ])('sends $event with only the plan', ({ event, track }) => {
         track();
 

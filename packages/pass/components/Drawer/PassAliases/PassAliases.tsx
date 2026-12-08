@@ -136,7 +136,11 @@ const PassAliases = () => {
     );
 };
 
-export default function PassAliasesWrapper() {
+type PassAliasesWrapperProps = {
+    onAliasCreated?: () => void;
+};
+
+export default function PassAliasesWrapper({ onAliasCreated }: PassAliasesWrapperProps) {
     return (
         <ErrorBoundary
             initiative="drawer-security-center"
@@ -178,7 +182,7 @@ export default function PassAliasesWrapper() {
             }}
         >
             <PassBridgeProvider>
-                <PassAliasesProvider>
+                <PassAliasesProvider onAliasCreated={onAliasCreated}>
                     <PassAliases />
                 </PassAliasesProvider>
             </PassBridgeProvider>

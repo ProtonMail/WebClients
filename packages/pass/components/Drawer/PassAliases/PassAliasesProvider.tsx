@@ -4,8 +4,13 @@ import { usePassAliasesSetup } from './usePassAliasesProviderSetup';
 
 const PassAliasesContext = createContext<ReturnType<typeof usePassAliasesSetup> | undefined>(undefined);
 
-export const PassAliasesProvider = ({ children }: { children: React.ReactNode }) => {
-    const passAliasesSetup = usePassAliasesSetup();
+type PassAliasesProviderProps = {
+    children: React.ReactNode;
+    onAliasCreated?: () => void;
+};
+
+export const PassAliasesProvider = ({ children, onAliasCreated }: PassAliasesProviderProps) => {
+    const passAliasesSetup = usePassAliasesSetup({ onAliasCreated });
 
     return <PassAliasesContext.Provider value={passAliasesSetup}>{children}</PassAliasesContext.Provider>;
 };

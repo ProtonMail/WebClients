@@ -6,13 +6,15 @@ import useAllowedProducts from '@proton/components/containers/organization/acces
 import useDrawer from '@proton/components/hooks/drawer/useDrawer';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
+import { DRAWER_NATIVE_APPS } from '@proton/shared/lib/drawer/interfaces';
 import type { OrganizationSettingsAllowedProduct } from '@proton/shared/lib/interfaces/Organization';
+import { mockTracker } from '@proton/telemetry-tracker/testing';
 
 import LumoSidebarButton from '../../components/drawer/LumoSidebarButton';
 import { getStoreWrapper } from '../../helpers/tests/render';
 import { useHasLumoFloatingPanel } from '../../lumo/floating/LumoFloatingPanelProvider';
 import { layoutActions } from '../../store/layout/layoutSlice';
-import { selectAliasSpotlightDue } from '../../store/layout/layoutSliceSelectors';
+import { selectAliasSpotlightDue, selectAliasesOpenedFromSpotlight } from '../../store/layout/layoutSliceSelectors';
 import useMailDrawer from './useMailDrawer';
 
 vi.mock('../../lumo/floating/LumoFloatingPanelProvider', async () => ({
@@ -32,11 +34,15 @@ vi.mock('@proton/features/useFeature', () => ({ __esModule: true, default: vi.fn
 
 const updateFeature = vi.fn();
 
-beforeEach(() => {
+const setAppInView = (appInView: string | undefined) => {
     vi.mocked(useDrawer).mockReturnValue({
-        appInView: undefined,
+        appInView,
         showDrawerSidebar: true,
     } as unknown as ReturnType<typeof useDrawer>);
+};
+
+beforeEach(() => {
+    setAppInView(undefined);
     vi.mocked(useAllowedProducts).mockReturnValue([new Set<OrganizationSettingsAllowedProduct>(), false]);
     vi.mocked(useDisplayFeatureTourDrawerButton).mockReturnValue(false);
     updateFeature.mockReset().mockResolvedValue(undefined);
@@ -114,5 +120,73 @@ describe('useMailDrawer', () => {
         });
 
         expect(selectAliasSpotlightDue(store.getState())).toBe(false);
+    });
+
+    describe('usage telemetry for the alias spotlight', () => {
+        let tracked: ReturnType<typeof mockTracker>;
+
+        const events = () => {
+            return tracked.reports.map(({ event }) => event);
+        };
+
+        beforeEach(() => {
+            tracked = mockTracker();
+        });
+
+        afterEach(() => {
+            tracked.restore();
+        });
+
+        it('records it being shown', () => {
+            const { getSecurityCenterButton } = renderMailDrawer();
+
+            act(() => {
+                getSecurityCenterButton().props.onAliasSpotlightDisplayed();
+            });
+
+            expect(events()).toEqual(['alias_spotlight_shown']);
+        });
+
+        it('records Security center opened from it, and remembers it so a new alias counts', () => {
+            const { store, getSecurityCenterButton } = renderMailDrawer();
+            expect(selectAliasesOpenedFromSpotlight(store.getState())).toBe(false);
+
+            act(() => {
+                getSecurityCenterButton().props.onSecurityCenterOpenedFromAliasSpotlight();
+            });
+
+            expect(events()).toEqual(['alias_spotlight_clicked']);
+            expect(selectAliasesOpenedFromSpotlight(store.getState())).toBe(true);
+        });
+
+        it('keeps remembering it while Security center opens, and forgets it once Security center closes', () => {
+            const { store, getSecurityCenterButton, rerender } = renderMailDrawer();
+
+            act(() => {
+                getSecurityCenterButton().props.onSecurityCenterOpenedFromAliasSpotlight();
+            });
+            setAppInView(DRAWER_NATIVE_APPS.SECURITY_CENTER);
+            rerender();
+
+            expect(selectAliasesOpenedFromSpotlight(store.getState())).toBe(true);
+
+            setAppInView(undefined);
+            rerender();
+
+            expect(selectAliasesOpenedFromSpotlight(store.getState())).toBe(false);
+        });
+
+        it('forgets it when the drawer switches from Security center to another app', () => {
+            setAppInView(DRAWER_NATIVE_APPS.SECURITY_CENTER);
+            const { store, getSecurityCenterButton, rerender } = renderMailDrawer();
+
+            act(() => {
+                getSecurityCenterButton().props.onSecurityCenterOpenedFromAliasSpotlight();
+            });
+            setAppInView(DRAWER_NATIVE_APPS.CONTACTS);
+            rerender();
+
+            expect(selectAliasesOpenedFromSpotlight(store.getState())).toBe(false);
+        });
     });
 });

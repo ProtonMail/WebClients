@@ -69,6 +69,24 @@ const successShown = defineEvent({
     values: { unsubscribed: number() },
 });
 
+const aliasSpotlightShown = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailBYOEInboxCleanupEvents.aliasSpotlightShown,
+    dimensions: { plan },
+});
+
+const aliasSpotlightClicked = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailBYOEInboxCleanupEvents.aliasSpotlightClicked,
+    dimensions: { plan },
+});
+
+const aliasCreated = defineEvent({
+    ...baseEvent,
+    event: TelemetryMailBYOEInboxCleanupEvents.aliasCreated,
+    dimensions: { plan },
+});
+
 export const trackMailingListsSpotlightShown = () => {
     tracker.emit(mailingListsSpotlightShown);
 };
@@ -100,4 +118,18 @@ export const trackCleanupClosed = ({ how, selection, archive, ...values }: BYOEI
 /** With every sender unsubscribed in the window, across all presses */
 export const trackSuccessShown = (unsubscribed: number) => {
     tracker.emit(successShown, { values: { unsubscribed } });
+};
+
+export const trackAliasSpotlightShown = () => {
+    tracker.emit(aliasSpotlightShown);
+};
+
+/** The person opened Security center from the alias spotlight, with "Create an alias" or the button it points at */
+export const trackAliasSpotlightClicked = () => {
+    tracker.emit(aliasSpotlightClicked);
+};
+
+/** An alias created in Security center after the alias spotlight opened it, before Security center closes */
+export const trackAliasCreated = () => {
+    tracker.emit(aliasCreated);
 };

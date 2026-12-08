@@ -8,3 +8,4 @@ export const selectLayoutIsExpanded = createSelector([layout], (layout) => layou
 export const selectSelectAll = createSelector([layout], (layout) => layout.selectAll);
 export const selectDraggingElements = createSelector([layout], (layout) => layout.draggingElements);
 export const selectAliasSpotlightDue = createSelector([layout], (layout) => layout.aliasSpotlightDue);
+export const selectAliasesOpenedFromSpotlight = createSelector([layout], (layout) => layout.aliasesOpenedFromSpotlight);

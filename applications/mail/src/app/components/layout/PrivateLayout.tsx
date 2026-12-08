@@ -29,7 +29,8 @@ import { LumoFloatingPanelProvider } from '../../lumo/floating/LumoFloatingPanel
 import LumoMailProvider from '../../lumo/provider/LumoMailProvider';
 import { useMailDispatch, useMailSelector } from '../../store/hooks';
 import { layoutActions } from '../../store/layout/layoutSlice';
-import { selectLayoutIsExpanded } from '../../store/layout/layoutSliceSelectors';
+import { selectAliasesOpenedFromSpotlight, selectLayoutIsExpanded } from '../../store/layout/layoutSliceSelectors';
+import { trackAliasCreated } from '../../telemetry/byoeInboxCleanupEvents';
 import MailQuickSettings from '../drawer/MailQuickSettings';
 import MailSidebar from '../sidebar/MailSidebar';
 
@@ -47,6 +48,7 @@ const PrivateLayout = ({ children }: Props, ref: Ref<HTMLDivElement>) => {
     const onMailTo = useOnMailTo();
     const isSidebarExpanded = useMailSelector(selectLayoutIsExpanded);
     const hasComposerInFocus = useMailSelector(selectHasFocusedComposer);
+    const aliasesOpenedFromSpotlight = useMailSelector(selectAliasesOpenedFromSpotlight);
 
     const handleContactsCompose = async (emails: Recipient[], attachments: File[]) => {
         await onCompose({
@@ -54,6 +56,13 @@ const PrivateLayout = ({ children }: Props, ref: Ref<HTMLDivElement>) => {
             action: MESSAGE_ACTIONS.NEW,
             referenceMessage: { data: { ToList: emails }, draftFlags: { initialAttachments: attachments } },
         });
+    };
+
+    // Only aliases created after opening Security center from the inbox cleanup's alias spotlight count for it
+    const handleAliasCreated = () => {
+        if (aliasesOpenedFromSpotlight) {
+            trackAliasCreated();
+        }
     };
 
     useEffect(() => {
@@ -90,7 +99,7 @@ const PrivateLayout = ({ children }: Props, ref: Ref<HTMLDivElement>) => {
                 <DrawerApp
                     customAppSettings={<MailQuickSettings />}
                     lumoDrawerView={<DrawerLumoView />}
-                    passAliasesView={<PassAliasesContainer />}
+                    passAliasesView={<PassAliasesContainer onAliasCreated={handleAliasCreated} />}
                     contactsView={
                         <DrawerContactView
                             onCompose={handleContactsCompose}
