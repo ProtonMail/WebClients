@@ -1795,6 +1795,19 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Open Mailing lists": [
+        "Åbn Mailinglister"
+      ],
+      "Save ${ name } to ${ DRIVE_APP_NAME }": [
+        "Gem ${ name } til ${ DRIVE_APP_NAME }"
+      ],
+      "Save to ${ DRIVE_APP_NAME }": [
+        "Gem til ${ DRIVE_APP_NAME }"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Afmeld ${ selectedCount }",
+        "Afmeld ${ selectedCount }"
       ]
     },
     "action": {
@@ -1956,6 +1969,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentpladser"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ]
     },
     "Alert": {
@@ -5719,6 +5739,33 @@
       ],
       "An error occurred": [
         "Der opstod en fejl"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Kunne ikke gemme vedhæftningen til ${ DRIVE_APP_NAME }. Prøv igen."
+      ],
+      "Failed to get invitee keys": [
+        "Kunne ikke hente de inviteredes nøgler"
+      ],
+      "Failed to load the membership": [
+        "Indlæsning af medlemskab mislykkedes"
+      ],
+      "Failed to load the membership data": [
+        "Indlæsning af medlemsdata mislykkedes"
+      ],
+      "Failed to verify membership": [
+        "Bekræftelse af medlemskab mislykkedes"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Der er ikke nok lagerplads i ${ DRIVE_SHORT_APP_NAME } til at gemme denne vedhæftning. Frigør plads i ${ DRIVE_SHORT_APP_NAME } og prøv igen."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "Der er ikke nok lagerplads i ${ DRIVE_SHORT_APP_NAME } til at gemme denne vedhæftning. Frigør plads i ${ DRIVE_SHORT_APP_NAME } eller kontakt din administrator for at få mere lagerplads."
+      ],
+      "Some invitations could not be loaded": [
+        "Nogle invitationer kunne ikke indlæses"
+      ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "Nogle mailinglister kunne ikke afmeldes. Prøv igen for at færdiggøre afmeldingen."
       ]
     },
     "error": {
@@ -6116,6 +6163,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -10042,6 +10095,51 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Du er få klik fra en ryddelig indbakke."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ count } af dine domæner.",
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ count } af dine domæner."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "Aktivér ${ MAIL_APP_NAME } for at begynde at modtage e-mails fra ${ domainName }. ${ activateLink }"
+      ],
+      "Based only on which emails you've opened.": [
+        "Baseret udelukkende på de e-mails, som du har åbnet."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "Vil du alligevel gemme denne vedhæftning?"
+      ],
+      "Encrypted": [
+        "Krypteret"
+      ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "Beskeder i Spam/Papirkurven bliver automatisk slettet efter 30 dage."
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "Flyt deres tidligere e-mail til Arkiv. Du kan stadig søge i dem."
+      ],
+      "Press ${ shortcut } to keep ${ MAIL_APP_NAME } one click away.": [
+        "Tryk ${ shortcut } for at beholde ${ MAIL_APP_NAME } ét klik væk."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "Vi overførte ${ count } nyhedsbrev og grupperede dem efter afsender. Se hvor ofte hver enkelt sender dig e-mails, og behold, flyt eller afmeld derefter med ét klik.",
+        "Vi overførte ${ count } nyhedsbreve og grupperede dem efter afsender. Se hvor ofte hver enkelt sender dig e-mails, og behold, flyt eller afmeld derefter med ét klik."
+      ],
+      "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
+        "Vi har tilføjet nyhedsbrevene fra din Gmail-import til Mailinglister, grupperet efter afsender. Læs, behold eller afmeld dem fra ét sted."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du vil ikke modtage e-mails fra ${ count } af dine domæner indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne.",
+        "Du vil ikke modtage e-mails fra ${ count } af dine domæner indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne."
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du vil ikke modtage e-mails fra ${ domainName } indtil du aktiverer ${ MAIL_APP_NAME }. Du kan gøre dette når som helst i Indstillinger > Domænenavne."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Dine nyhedsbreve fra Gmail er nu grupperet efter afsender, væk fra din personlige mail. Læs, behold eller afmeld dem fra ét sted."
       ]
     },
     "info": {
@@ -11417,6 +11515,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Indbygget tofaktorgodkendelse"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11784,6 +11885,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Du skal genaktivere dine nøgler for at se den opdateret invitation"
+      ],
+      "Activate": [
+        "Aktivér"
       ]
     },
     "Link to calendar event": {
@@ -13118,6 +13222,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan have mere end én administrator. Alle administratorer kan tilføje og administrere brugere, men kun den primære administrator har kontrol over fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -13512,6 +13622,39 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Dit domæne og abonnement er klar til brug."
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "En anden privat e-mail tjeneste (f.eks. Tuta)"
+      ],
+      "Choose your inbox layout": [
+        "Vælg din indbakkes layout"
+      ],
+      "I don't want to use Big Tech anymore": [
+        "Jeg vil ikke bruge Big Tech længere"
+      ],
+      "I need a new email address": [
+        "Jeg har brug for en ny e-mailadresse"
+      ],
+      "I want an inbox without ads or spam": [
+        "Jeg vil have en indbakke uden reklamer eller spam"
+      ],
+      "I want my emails private and secure": [
+        "Jeg vil have at mine e-mails er private og sikre"
+      ],
+      "None, this is my first email": [
+        "Ingen, dette er min første e-mail"
+      ],
+      "Others (tell us)": [
+        "Anden (fortæl os)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook eller Hotmail"
+      ],
+      "Tell us in a few words": [
+        "Fortæl os i korte træk"
+      ],
+      "You can change this anytime in settings.": [
+        "Du kan til enhver tid ændre dette i indstillinger."
       ]
     },
     "Onboarding Proton": {
@@ -16236,6 +16379,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Du har nu opsagt dit abonnement."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\" gemt til ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17364,7 +17510,7 @@
         "Udsæt:"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Start a new import": [
         "Start en ny import"
@@ -17547,6 +17693,33 @@
       ],
       "Your shorter address is now ready": [
         "Din kortere adresse er nu klar"
+      ],
+      "Bookmark your shortcut to privacy": [
+        "Opret et bogmærke for din genvej til privatliv"
+      ],
+      "Captcha": [
+        "Captcha"
+      ],
+      "Hide this reminder?": [
+        "Skjul denne påmindelse?"
+      ],
+      "Meet Mailing lists": [
+        "Mød Mailinglister"
+      ],
+      "Not opened in a while": [
+        "Ikke åbnet i et stykke tid"
+      ],
+      "You open these sometimes": [
+        "Du åbner af og til disse"
+      ],
+      "You read these often": [
+        "Du læser disse tit"
+      ],
+      "Your Gmail newsletters are here": [
+        "Her er dine nyhedsbreve fra Gmail"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "Dine nyhedsbreve fra Gmail – nu lettere at håndtere"
       ]
     },
     "Title header for keys table": {
@@ -17667,6 +17840,27 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGP-nøgle version 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {
@@ -17951,6 +18145,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Din prøveperiode udløber den ${ textDate }. Du vil ikke blive opkrævet, hvis du opsiger før den ${ textDate }. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "Vedhæftningens signatur kunne ikke verificeres. Du kan stadig gemme den til ${ DRIVE_APP_NAME }, men den kan være blevet manipuleret med."
       ]
     },
     "WeekDay": {
@@ -18220,6 +18417,88 @@
       ],
       "Passcode:": [
         "Adgangskode:"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail i de seneste 30 dage. Ikke åbnet.",
+        "${ count } e-mails i de seneste 30 dage. Ikke åbnet."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail i de seneste 30 dage. Åbnet ofte.",
+        "${ count } e-mails i de seneste 30 dage. Åbnet ofte."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail i de seneste 30 dage. Åbnet af og til.",
+        "${ count } e-mails i de seneste 30 dage. Åbnet af og til."
+      ],
+      "No emails in the last 30 days.": [
+        "Ingen e-mails i de seneste 30 dage."
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruger"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et VPN-serverniveau i ${ VPN_APP_NAME } med højere kapacitet: markant færre mennesker deler hver enkelt, og de bruger ${ BRAND_NAME }-ejede IP-adresser. Hurtig tilslutning vælger dem automatisk hvor de er tilgængelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Tilpassede e-maildomæner"
+      ],
+      "Email addresses": [
+        "E-mailadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliasser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Navngivet efter de personer der gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } muligt igennem crowdfunding i 2014. Alle premium ${ BRAND_NAME }-tjenester i ét abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester uden ekstra betaling"
+      ],
+      "Password vaults": [
+        "Bokse til adgangskoder"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versioner"
+      ],
+      "Storage": [
+        "Lagerplads"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reserveret til dig"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Op til ${ limit }"
+      ],
+      "Users": [
+        "Brugere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheder samtidig"
       ]
     }
   }

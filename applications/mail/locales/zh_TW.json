@@ -1745,6 +1745,21 @@
       ],
       "Go to my mailing lists": [
         "前往我的郵寄清單"
+      ],
+      "Let's go": [
+        "開始吧"
+      ],
+      "Open in ${ DRIVE_SHORT_APP_NAME }": [
+        "於 ${ DRIVE_SHORT_APP_NAME } 開啟"
+      ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "變更 ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "從 ${ selectedCount } 取消訂閱？"
+      ],
+      "Yes, it was me": [
+        "對，就是我"
       ]
     },
     "action": {
@@ -1886,6 +1901,9 @@
       ],
       "Writing assistant seats": [
         "撰寫幫手就位"
+      ],
+      "Managed Service Provider": [
+        "代管服務供應商"
       ]
     },
     "Alert": {
@@ -4372,6 +4390,9 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "您已經創建10個別名。${ BRAND_NAME }無限版可獲得無限別名和500GB的儲存容量。"
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "添加它們至您的訂閱，以使用於 ${ MAIL_APP_NAME } 的 ${ LUMO_SHORT_APP_NAME }。"
       ]
     },
     "description": {
@@ -9353,6 +9374,24 @@
       ],
       "Couldn't save": [
         "儲存失敗"
+      ],
+      "${ n } unread message": [
+        "${ n } 則未讀訊息"
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "啟用 ${ MAIL_APP_NAME } 以開始接收於 ${ count } 項的網域。"
+      ],
+      "Quick survey": [
+        "快速問卷調查"
+      ],
+      "Read the open draft": [
+        "閱讀此開啟的草稿"
+      ],
+      "Revise the ${ draft }": [
+        "潤飾此 ${ draft } 稿件"
+      ],
+      "Searched for mail to ${ recipient }": [
+        "搜尋寄送至 ${ recipient } 的電子郵件"
       ]
     },
     "info": {
@@ -10645,6 +10684,12 @@
       ],
       "Built-in 2FA authenticator": [
         "內建雙重驗證驗證器"
+      ],
+      "Model": [
+        "模型"
+      ],
+      "One-time codes": [
+        "一次性代碼"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12631,6 +12676,12 @@
       ],
       "You can change this anytime in settings.": [
         "您隨時都可以在您的設定中變更。"
+      ],
+      "AI tools": [
+        "AI 工具"
+      ],
+      "Choose your inbox layout": [
+        "選擇您的電子郵件信箱版面配置"
       ]
     },
     "Onboarding Proton": {
@@ -15221,6 +15272,9 @@
       ],
       "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
         "「儲存 ${ name } 」至 ${ DRIVE_APP_NAME }"
+      ],
+      "One-time codes disabled": [
+        "單次代碼已停用"
       ]
     },
     "Success notification": {
@@ -16500,6 +16554,9 @@
       ],
       "Insert image": [
         "插入圖像"
+      ],
+      "Sign-in blocked": [
+        "已阻擋登入"
       ]
     },
     "Title header for keys table": {
@@ -17125,6 +17182,22 @@
       ],
       "Passcode:": [
         "數字密碼:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "信任金鑰"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } 則電子郵件在 30 天內。尚未開啟。"
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } 則電子郵件在 30 天內。經常開啟。"
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } 則電子郵件在 30 天內。曾被開啟。"
       ]
     }
   }

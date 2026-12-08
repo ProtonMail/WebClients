@@ -6563,6 +6563,9 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "${ MAIL_APP_NAME }を利用する主な理由は？"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "${ MAIL_APP_NAME }の改善にご協力ください"
       ]
     },
     "Hint": {
@@ -9974,6 +9977,30 @@
       ],
       "You've unsubscribed from ${ name }.": [
         "${ name }の購読を解除しました。"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length }個の簡単な質問です。ご利用のきっかけを教えてください。回答は今後の開発の参考にさせていただきます。"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "${ BRAND_NAME }のサポートを確認しました"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "${ LUMO_SHORT_APP_NAME }、受信トレイに最も多く届いているメールと、すでにあるフォルダーやフィルターを確認して、整理を保つ方法を提案してください。既存のものについて変えるべき点と、新たに追加する価値のあるものを教えてください。まずプランを説明してください。私が承認するまで何も移動しないでください。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "${ LUMO_SHORT_APP_NAME }、不在にするので不在時の自動返信を設定したいです。日程と本文を私に確認してから有効にする前にメッセージを見せてください。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "${ LUMO_SHORT_APP_NAME }、ここ7日間に届いたメールを検索して、実際に返信が必要なものを教えてください。何についての依頼なのかを1行ずつ簡潔にまとめて、対応不要なものは除外してください。"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "${ LUMO_SHORT_APP_NAME }、あなたがメールボックスをどのように手伝えるのか教えてください。どんなことを頼めますか。また、手伝えないことは何ですか。"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "質問 ${ questionNumber }/${ questionCount }"
+      ],
+      "Quick survey": [
+        "簡単なアンケート"
       ]
     },
     "info": {
@@ -13406,6 +13433,78 @@
       ],
       "You can change this anytime in settings.": [
         "これは設定のページでいつでも変更できます。"
+      ],
+      "A friend, family member or colleague": [
+        "友人、家族、同僚"
+      ],
+      "A review or article": [
+        "レビューや記事"
+      ],
+      "A search engine or app store": [
+        "検索エンジンまたはアプリストア"
+      ],
+      "AI tools": [
+        "AIツール"
+      ],
+      "An online ad": [
+        "オンライン広告"
+      ],
+      "Choose all that apply": [
+        "当てはまるものをすべて選択してください"
+      ],
+      "Choose one": [
+        "1つ選択してください"
+      ],
+      "Choose up to three": [
+        "最大3つまで選択してください"
+      ],
+      "For work or my business": [
+        "仕事または事業用"
+      ],
+      "Haven't decided yet": [
+        "まだ決めていません"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "${ BRAND_NAME }をどこで知りましたか?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }をどのように利用する予定ですか？"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "他の${ BRAND_NAME }アプリも使っている、またはすべてを1か所にまとめたい"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "今のメールはそのまま使い、より高いプライバシーが必要なメールには${ BRAND_NAME }を使う"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "現在のメールは残し、${ BRAND_NAME }はオンラインアカウントやニュースレターに使う"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME }をメインのメールにする"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "SNSやフォーラム(例:Instagram、Reddit)"
+      ],
+      "Switch from my current email to here over time": [
+        "今のメールから少しずつこちらに切り替える"
+      ],
+      "This is my first email": [
+        "これは最初のメールです"
+      ],
+      "Use it for private or sensitive mail": [
+        "プライベートなメールや機密性の高いメールに使う"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "主にサインアップやアカウントに使用"
+      ],
+      "Which email did you use before?": [
+        "以前はどのメールを使っていましたか?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }を利用しようと思ったきっかけは何ですか？"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube、ポッドキャスト、クリエイター"
       ]
     },
     "Onboarding Proton": {
@@ -15254,6 +15353,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "実際のメールアドレスの代わりにエイリアスを使用して、ニュースレターを購読しましょう。メールが増えすぎたらエイリアスを無効にできます。"
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "${ driveLogo }をクリックするとメールの添付ファイルを暗号化して${ DRIVE_SHORT_APP_NAME }に保存できます。"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "新機能: 添付ファイルを${ DRIVE_APP_NAME }に保存"
       ]
     },
     "sso": {

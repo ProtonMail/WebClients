@@ -1763,6 +1763,21 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME }에서 열기"
+      ],
+      "Let's go": [
+        "시작하기"
+      ],
+      "No, it wasn't me": [
+        "아뇨, 제가 아니였어요."
+      ],
+      "Open Mailing lists": [
+        "메일링 목록 열기"
+      ],
+      "Trust key": [
+        "키 신뢰"
+      ],
+      "Yes, it was me": [
+        "네, 저였어요."
       ]
     },
     "action": {
@@ -4405,6 +4420,12 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "이미 10개 별칭을 생성했습니다. ${ BRAND_NAME } Unlimited로 무제한 별칭과 500 GB 스토리지를 받아보세요."
+      ],
+      "Lightweight model for everyday tasks": [
+        "일상적인 작업을 위한 가벼운 모델"
+      ],
+      "Move emails to the right category to improve categorization.": [
+        "더 나은 분류를 위해 올바른 카테고리로 이메일을 이동하세요."
       ]
     },
     "description": {
@@ -5611,6 +5632,12 @@
       ],
       "An error occurred": [
         "오류 발생"
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "${ DRIVE_APP_NAME }에 첨부 파일을 저장할 수 없습니다. 다시 시도하세요."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
+        "이 첨부 파일을 저장하기에 충분한 ${ DRIVE_SHORT_APP_NAME } 저장공간이 없습니다. ${ DRIVE_SHORT_APP_NAME } 저장공간을 비우거나 관리자에게 저장공간을 업그레이드하도록 요청하십시오."
       ]
     },
     "error": {
@@ -6437,6 +6464,12 @@
       ],
       "Username": [
         "사용자 이름"
+      ],
+      "App": [
+        "앱"
+      ],
+      "Time": [
+        "시간"
       ]
     },
     "Hint": {
@@ -9695,6 +9728,48 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "${ announced.name } 파일을 ${ DRIVE_SHORT_APP_NAME }에 업로드하고 있습니다"
+      ],
+      "A quick walk through what I can help with in your mailbox, from finding old mail to drafting replies, and what I can't do.": [
+        "예전 메일 검색부터 답장 초안 작성까지, 메일함에서 지원되는 기능과 제한되는 기능을 간략히 살펴보세요."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "회원님의 ${ BRAND_NAME } 계정 비밀번호를 사용하여 로그인이 시도되었습니다. 만약 본인이 맞는 경우 계속 진행하세요."
+      ],
+      "Based only on which emails you've opened.": [
+        "회원님이 열었던 항목에 한해 기반합니다."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "${ BRAND_NAME } 지원 확인됨"
+      ],
+      "Move their past emails to Archive. You can still search them.": [
+        "이전 메일을 보관함으로 이동합니다. 검색으로 언제든 다시 찾을 수 있습니다."
+      ],
+      "Nothing changes in your other ${ BRAND_NAME } account.": [
+        "회원님의 다른 ${ BRAND_NAME } 계정에 대한 변경 사항은 없습니다."
+      ],
+      "Quick survey": [
+        "간단 설문"
+      ],
+      "Sign-in approved": [
+        "로그인 승인됨"
+      ],
+      "This sign-in request is no longer pending": [
+        "로그인 요청이 더 이상 대기 중이지 않습니다."
+      ],
+      "Unknown app": [
+        "알 수 없는 앱"
+      ],
+      "View request": [
+        "요청 보기"
+      ],
+      "You'll use it to sign in from then on. That's the only change.": [
+        "앞으로 로그인에 사용됩니다. 그 외 변경사항은 없습니다."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "${ name }(으)로부터 구독 취소되었습니다."
+      ],
+      "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
+        "Gmail 뉴스레터가 개인 메일과 나뉘어 발신자별로 묶입니다. 한곳에서 읽고 유지하거나 중단하세요."
       ]
     },
     "info": {
@@ -11038,6 +11113,15 @@
       ],
       "Built-in 2FA authenticator": [
         "내장형 2단계 인증기"
+      ],
+      "Let our AI help with this request": [
+        "이 요청에 대해 Lumo AI에게 물어보세요"
+      ],
+      "Model": [
+        "모델"
+      ],
+      "One-time codes": [
+        "일회용 코드"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12300,6 +12384,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "${ BRAND_NAME } 주소나 별칭이 유출되었는지 확인하기 위해 다크 웹을 탐색하며 발견한 것이 있다면 즉시 알려드립니다."
+      ],
+      "Unlimited items": [
+        "무제한 항목"
       ]
     },
     "new_plans: feature highlight": {
@@ -13040,6 +13127,33 @@
       ],
       "Your domain and subscription are ready to use.": [
         "도메인과 구독을 사용할 수 있습니다."
+      ],
+      "A friend, family member or colleague": [
+        "친구, 가족 구성원 및 동료"
+      ],
+      "An online ad": [
+        "온라인 광고"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "기타 비공개 이메일 서비스 (예: Tuta)"
+      ],
+      "For work or my business": [
+        "업무나 나의 비즈니스를 위해"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "${ BRAND_NAME }에 대해 들어보신 적 있나요?"
+      ],
+      "None, this is my first email": [
+        "아니요, 이것은 제 첫 이메일입니다."
+      ],
+      "Others (tell us)": [
+        "기타 (저희에게 알려주세요)"
+      ],
+      "Outlook or Hotmail": [
+        "Outlook 또는 Hotmail"
+      ],
+      "This is my first email": [
+        "제 첫 이메일입니다"
       ]
     },
     "Onboarding Proton": {
@@ -13575,6 +13689,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "문제가 발생했습니다. Google Pay 인증에 실패했습니다."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "문제가 발생했습니다. ${ IDEAL_WERO_BRAND_NAME } 확인에 실패했습니다."
       ]
     },
     "Payments.iDEAL": {
@@ -15687,6 +15804,12 @@
       ],
       "You have successfully canceled your subscription.": [
         "구독을 성공적으로 취소하셨습니다."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "\"${ name }\"이(가) ${ DRIVE_APP_NAME }에 저장되었습니다"
+      ],
+      "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
+        "${ LUMO_SHORT_APP_NAME } AI 어시스턴트 활성화 됨"
       ]
     },
     "Success notification": {
@@ -16972,6 +17095,15 @@
       ],
       "Your shorter address is now ready": [
         "짧은 주소가 준비되었습니다"
+      ],
+      "Are you trying to sign in?": [
+        "로그인을 시도하고 계신가요?"
+      ],
+      "Sign-in blocked": [
+        "로그인 차단됨"
+      ],
+      "Your inbox just got lighter": [
+        "더 가벼워진 나의 받은 편지함"
       ]
     },
     "Title header for keys table": {
@@ -17367,6 +17499,9 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "무료 체험이 ${ textDate }에 종료됩니다. ${ textDate } 이전에 취소시 요금이 청구되지 않습니다. ${ action }"
+      ],
+      "The attachment's signature failed verification. You can still save it to ${ DRIVE_APP_NAME }, but it might have been tampered with.": [
+        "첨부 파일의 서명 인증에 실패했습니다. ${ DRIVE_APP_NAME }에 계속 저장 가능하나, 승인되지 않았을 가능성이 있습니다."
       ]
     },
     "WeekDay": {
@@ -17606,6 +17741,11 @@
       ],
       "Passcode:": [
         "비밀번호:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "키 신뢰"
       ]
     }
   }

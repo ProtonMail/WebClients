@@ -1829,6 +1829,15 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Ouvrir dans ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Dismiss notification": [
+        "Ignorer la notification"
+      ],
+      "Go to my mailing lists": [
+        "Accéder à mes listes de diffusion"
+      ],
+      "Let's go": [
+        "C'est parti"
       ]
     },
     "action": {
@@ -5767,6 +5776,24 @@
       ],
       "An error occurred": [
         "Une erreur s’est produite."
+      ],
+      "Failed to get invitee keys": [
+        "Les clés des invités n'ont pas pu être récupérées."
+      ],
+      "Failed to load the membership": [
+        "L'adhésion n'a pas pu être chargée."
+      ],
+      "Failed to load the membership data": [
+        "Les informations sur les membres n'ont pas pu être chargées."
+      ],
+      "Failed to verify membership": [
+        "L'adhésion des membres n'a pas pu être vérifiée."
+      ],
+      "Some invitations could not be loaded": [
+        "Certaines invitations n'ont pas pu être chargées."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Vous devez avoir une adresse ${ BRAND_NAME } pour importer vos e-mails, calendriers et contacts."
       ]
     },
     "error": {
@@ -6181,6 +6208,9 @@
       ],
       "Still waiting?": [
         "Vous attendez toujours ?"
+      ],
+      "Touch your security key to continue.": [
+        "Touchez votre clé de sécurité pour continuer."
       ]
     },
     "fido2: Label": {
@@ -6622,6 +6652,9 @@
       ],
       "Time": [
         "Heure"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Aidez à façonner ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10225,6 +10258,36 @@
       ],
       "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
         "Votre essai gratuit se terminera dans ${ daysRemainingText }. ${ subscribeLink } avant le ${ trialEndsOnFormatted } pour conserver les avantages de l'abonnement ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } questions rapides sur ce qui vous amène. Vos réponses guident ce que nous développerons ensuite."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Le support de ${ BRAND_NAME } a été vérifié."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, regarde ce que je reçois le plus dans ma boite de réception, ainsi que les dossiers et les filtres que j'ai déjà, puis propose-moi comment la garder organisée : ce qu'il faudrait modifier dans l'existant et ce qu'il serait utile d'ajouter. Présente-moi d'abord le plan, et ne déplace rien tant que je n'ai pas dit oui."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Salut ${ LUMO_SHORT_APP_NAME }, je vais m'absenter et je veux configurer une réponse automatique d'absence. Demande-moi les dates et le contenu, puis montre-moi le message avant de l'activer."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, fouille mes messages des 7 derniers jours et indique-moi lesquels nécessitent vraiment une réponse de ma part. Résume en une ligne ce que chacun demande, sans mentionner ceux que je peux ignorer."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Bonjour ${ LUMO_SHORT_APP_NAME }, explique-moi comment tu peux m'aider avec ma messagerie. Quels types de tâches puis-je te demander, et quelles sont les limites de ton aide ?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Question ${ questionNumber } sur ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Enquête rapide"
+      ],
+      "UnionPay logo": [
+        "Logo UnionPay"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Les accès à l'assistant d'écriture ne sont plus vendus."
       ]
     },
     "info": {
@@ -13713,6 +13776,81 @@
       ],
       "Tell us in a few words": [
         "Expliquez-nous en quelques mots."
+      ],
+      "A friend, family member or colleague": [
+        "Une connaissance, un proche ou un collègue"
+      ],
+      "A review or article": [
+        "Une revue ou article"
+      ],
+      "A search engine or app store": [
+        "Un moteur de recherche un magasin d'applications"
+      ],
+      "AI tools": [
+        "Outils IA"
+      ],
+      "An online ad": [
+        "Une publicité en ligne"
+      ],
+      "Choose all that apply": [
+        "Sélectionnez toutes celles qui s'appliquent"
+      ],
+      "Choose one": [
+        "Choisissez-en une"
+      ],
+      "Choose up to three": [
+        "Choisissez-en jusqu'à trois"
+      ],
+      "For work or my business": [
+        "Pour mon travail ou mon entreprise"
+      ],
+      "Haven't decided yet": [
+        "Je n'ai pas encore décidé"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Comment avez-vous connu ${ BRAND_NAME } ?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Comment comptez-vous utiliser ${ MAIL_APP_NAME } ?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "J'utilise d'autres applications ${ BRAND_NAME } ou je souhaite toutes les retrouver au même endroit"
+      ],
+      "Just exploring for now": [
+        "J'explore pour l'instant"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Garder mon e-mail actuel, utiliser ${ BRAND_NAME } pour les e-mails nécessitant plus de confidentialité"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Garder mon adresse e-mail actuelle et utiliser ${ BRAND_NAME } pour mes comptes en ligne et mes newsletters"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Faire de ${ BRAND_NAME } ma messagerie principale"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Réseau social ou forum, par exemple Instagram ou Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Passer progressivement de ma messagerie actuelle à celle-ci"
+      ],
+      "This is my first email": [
+        "Il s'agit de ma première adresse e-mail."
+      ],
+      "Use it for private or sensitive mail": [
+        "Pour vos e-mails privés ou sensibles"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Principalement pour les inscriptions et les comptes"
+      ],
+      "Which email did you use before?": [
+        "Quel e-mail avez-vous utilisé précédemment ?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Pourquoi avez-vous rejoint ${ MAIL_APP_NAME } ?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, un podcast ou un créateur"
       ]
     },
     "Onboarding Proton": {
@@ -14022,6 +14160,16 @@
       ],
       "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
         "${ passBasicPlanTitle } est gratuit. Votre compte reste actif. Vos mots de passe, clés d'accès et notes sont en sécurité dans votre coffre-fort, prêts pour le remplissage."
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès",
+        "Limite de ${ PASS_BASIC_MAX_USERS } accès"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Pas de ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Aucun politique de gestion"
       ]
     },
     "PassFamilyPlan2024": {
@@ -15596,6 +15744,12 @@
       ],
       "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
         "Abonnez-vous à des newsletters avec un alias à la place de votre vraie adresse. Si vos e-mails s'accumulent, vous n'aurez qu'à le désactiver."
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Cliquez sur ${ driveLogo } pour enregistrer les pièces jointes dans ${ DRIVE_SHORT_APP_NAME }, chiffrées."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nouveau : enregistrez les pièces jointes dans ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
@@ -18145,6 +18299,24 @@
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "Son nom rend hommage aux personnes dont le financement participatif (crowdfunding) a rendu possible ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } en 2014. Tous les services premium de ${ BRAND_NAME } réunis en un seul abonnement."
+      ],
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } par utilisateur"
+      ],
+      "${ storage } shared": [
+        "${ storage } partagé"
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nouveaux services ${ BRAND_NAME } sans frais supplémentaires"
+      ],
+      "Ultra servers": [
+        "Serveurs Ultra"
+      ],
+      "Ultra servers, reserved for you": [
+        "Serveurs Ultra, réservés pour vous"
+      ],
+      "VPN devices at once": [
+        "appareils VPN en même temps"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -18595,6 +18767,9 @@
     "pass_signup_2024: Action": {
       "Confirm downgrade": [
         "Confirmer le passage à un abonnement inférieur"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Conserver ${ passBusinessPlanTitle }"
       ]
     },
     "pass_signup_2024: Title": {
@@ -18611,6 +18786,53 @@
       ],
       "More usage": [
         "Davantage d'utilisation"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "5x Plus usage": [
+        "5x les limites de Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Accès à l'API, avec ${ credits } crédit par mois",
+        "Accès à l'API, avec ${ credits } crédits par mois"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Accès à l'API, avec ${ credits } crédit par mois et par utilisateur",
+        "Accès à l'API, avec ${ credits } crédits par mois et par utilisateur"
+      ],
+      "Everything in Basic, and:": [
+        "Tout ce qui est dans Basic, et :"
+      ],
+      "Everything in Free, and:": [
+        "Tout ce qui est dans Free, et :"
+      ],
+      "Everything in Plus, and:": [
+        "Tout ce qui est dans Plus, et :"
+      ],
+      "Extended image generation": [
+        "Génération d'images étendue"
+      ],
+      "Limited image generation": [
+        "Quantité limitée de générations d'images"
+      ],
+      "Limited messages and chat history": [
+        "Messages et historique des discussions limités"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Accès limité aux compétences, aux projets et aux tâches planifiées"
+      ],
+      "Maximum image generation": [
+        "Quantité maximale de générations d'images"
+      ],
+      "Maximum Skills and Projects": [
+        "Quantité maximale de compétences et projets"
+      ],
+      "More image generation": [
+        "Plus de génération d'images"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Plus de compétences, de projets et de tâches planifiées"
       ]
     },
     "Action Modal": {
@@ -18622,6 +18844,17 @@
     "bf2023: Offers": {
       "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
         "Satisfait ou remboursé, pendant 30 jours : annulez dans les 30 jours suivant votre achat et contactez notre ${ customerSupportLink } pour obtenir un remboursement."
+      ]
+    },
+    "lumo_2026: Info": {
+      "For coding and building": [
+        "Pour coder et construire"
+      ],
+      "For everyday chats": [
+        "Pour les discussions de tous les jours"
+      ],
+      "For getting more done": [
+        "Pour en faire davantage"
       ]
     }
   }

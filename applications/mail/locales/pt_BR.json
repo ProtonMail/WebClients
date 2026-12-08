@@ -1835,6 +1835,9 @@
       ],
       "Open in ${ DRIVE_SHORT_APP_NAME }": [
         "Abrir no ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Let's go": [
+        "Vamos lá"
       ]
     },
     "action": {
@@ -6651,6 +6654,9 @@
       ],
       "Time": [
         "Horário"
+      ],
+      "Help shape ${ MAIL_APP_NAME }": [
+        "Ajude a moldar o ${ MAIL_APP_NAME }"
       ]
     },
     "Hint": {
@@ -10257,6 +10263,33 @@
       ],
       "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
         "Enviando ${ announced.name } para o ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
+        "${ questions.length } perguntas rápidas sobre o que trouxe você até aqui. Suas respostas orientam o que vamos criar a seguir."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Verifiquei o suporte da ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Ei ${ LUMO_SHORT_APP_NAME }, dê uma olhada no que mais recebo na minha caixa de entrada e nas pastas e filtros que já tenho; depois, sugira como manter tudo organizado — o que alterar no que já existe e o que mais valeria a pena adicionar. Explique o plano para mim antes e não mova nada até que eu dê o meu \"ok\"."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Ei ${ LUMO_SHORT_APP_NAME }, vou viajar e quero configurar uma resposta automática de ausência. Pergunte-me as datas e o conteúdo da mensagem e, depois, mostre-me a mensagem antes de ativá-la."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Olá, ${ LUMO_SHORT_APP_NAME }, procure meus e-mails dos últimos 7 dias e me diga quais deles realmente precisam de uma resposta minha. Me dê uma breve descrição do que cada um está pedindo e descarte tudo o que eu puder ignorar."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Ei ${ LUMO_SHORT_APP_NAME }, explique-me como você pode me ajudar com a minha caixa de e-mail. Que tipo de coisas posso pedir para você fazer e com o que você não pode ajudar?"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pergunta ${ questionNumber } de ${ questionCount }"
+      ],
+      "Quick survey": [
+        "Pesquisa rápida"
       ]
     },
     "info": {
@@ -12135,6 +12168,14 @@
       ],
       "More usage": [
         "Mais uso"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ]
     },
     "lumo_2026: Info": {
@@ -13795,6 +13836,81 @@
       ],
       "I want my emails private and secure": [
         "Quero meus e-mails privados e seguros"
+      ],
+      "A friend, family member or colleague": [
+        "Um amigo, familiar ou colega"
+      ],
+      "A review or article": [
+        "Uma avaliação ou artigo"
+      ],
+      "A search engine or app store": [
+        "Um mecanismo de busca ou loja de aplicativos"
+      ],
+      "AI tools": [
+        "Ferramentas de IA"
+      ],
+      "An online ad": [
+        "Um anúncio on-line"
+      ],
+      "Choose all that apply": [
+        "Selecione todas as opções que se aplicam"
+      ],
+      "Choose one": [
+        "Escolha uma"
+      ],
+      "Choose up to three": [
+        "Selecione até três"
+      ],
+      "For work or my business": [
+        "Para trabalho ou meu negócio"
+      ],
+      "Haven't decided yet": [
+        "Não foi decidido ainda"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Como você conheceu a ${ BRAND_NAME }?"
+      ],
+      "How do you plan to use ${ MAIL_APP_NAME }?": [
+        "Como você pretende usar o ${ MAIL_APP_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Uso outros aplicativos da ${ BRAND_NAME } ou quero todos em um só lugar"
+      ],
+      "Just exploring for now": [
+        "Só estou explorando por enquanto"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "Manter meu e-mail atual e usar o ${ BRAND_NAME } para e-mails que precisam de privacidade extra"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Manter meu e-mail atual e usar o ${ BRAND_NAME } para contas on-line e newsletters"
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "Tornar o ${ BRAND_NAME } meu e-mail principal"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "Redes sociais ou um fórum, como Instagram ou Reddit"
+      ],
+      "Switch from my current email to here over time": [
+        "Migrar aos poucos do meu e-mail atual para cá"
+      ],
+      "This is my first email": [
+        "Este é meu primeiro e-mail"
+      ],
+      "Use it for private or sensitive mail": [
+        "Usar para e-mails privados ou confidenciais"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Usar principalmente para cadastros e contas"
+      ],
+      "Which email did you use before?": [
+        "Qual e-mail você usava antes?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "Por que você começou a usar o ${ MAIL_APP_NAME }?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, um podcast ou um criador de conteúdo"
       ]
     },
     "Onboarding Proton": {
@@ -15899,6 +16015,15 @@
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
         "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle suas assinaturas na Google Play e Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
       ]
     },
     "subscription downgrading info": {
