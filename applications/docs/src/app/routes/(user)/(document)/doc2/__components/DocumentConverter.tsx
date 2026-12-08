@@ -66,7 +66,7 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
           )
         },
         createDocument: (node, canOrganize, name) =>
-          createDocumentNextTo(node, canOrganize, createDocumentNode, name, 'doc'),
+          createDocumentNextTo(node, canOrganize, createDocumentNode, name, 'doc', { signal, logger }),
         client,
         trash: trashNode,
         logger,

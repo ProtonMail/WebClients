@@ -47,7 +47,7 @@ export function PublicDocumentCopier({ createDocumentNode }: PublicDocumentCopie
     }
 
     const performCopy = ({ name, yjsData }: PublicDocumentPostMessageDataForCopying) => {
-      duplicateWithState(yjsData, name, { createDocumentNode, client }).then(
+      duplicateWithState(yjsData, name, { createDocumentNode, client, logger }).then(
         (copy) => assignUrl(getDocumentHref(copy, getLocalID())),
         (error) => {
           logger.error('Failed to copy the public document', error)

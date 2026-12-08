@@ -48,6 +48,8 @@ const drive = {
   restoreNodes: vi.fn(),
   getNodeHierarchy: vi.fn(),
   getAvailableName: vi.fn(),
+  // What New spreadsheet and Make a copy create, which Drive finds at once
+  getNode: vi.fn(async (uid: string) => ({ uid })),
 }
 const createDocumentNode = vi.fn()
 const STATE = new Uint8Array([1, 2, 3])

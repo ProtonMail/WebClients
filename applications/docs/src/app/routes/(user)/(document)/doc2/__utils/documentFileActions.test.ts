@@ -1,8 +1,9 @@
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
-import { getDrive } from '@proton/drive/sdk'
+import { ValidationError, getDrive } from '@proton/drive/sdk'
 import { DocsApiError } from '@proton-docs/realtime-sdk'
 
 import {
+  createDocumentNextTo,
   duplicateWithState,
   getDocumentHref,
   getDriveFolderPath,
@@ -11,6 +12,7 @@ import {
   restoreNode,
   trashNode,
 } from './documentFileActions'
+import { CREATED_NODE_RETRY_DELAYS_MS, CreatedNodeNotFoundError } from './waitForCreatedNode'
 
 vi.mock('./getMyFilesNodeMeta', () => ({ getMyFilesNodeMeta: vi.fn() }))
 vi.mock('@proton/drive/sdk', async () => ({ ...(await vi.importActual('@proton/drive/sdk')), getDrive: vi.fn() }))
@@ -20,6 +22,7 @@ const drive = {
   restoreNodes: vi.fn(),
   getNodeHierarchy: vi.fn(),
   getAvailableName: vi.fn(),
+  getNode: vi.fn(),
 }
 const createDocumentNode = vi.fn()
 const client = { seedInitialCommit: vi.fn() }
@@ -46,6 +49,7 @@ describe('documentFileActions', () => {
     drive.getAvailableName.mockImplementation(async (_parentUid: string, name: string) => `${name} (1)`)
     vi.mocked(getMyFilesNodeMeta).mockResolvedValue({ volumeId: 'MYVOLUME', linkId: 'MYFILES' })
     createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'COPY', keys: {} })
+    drive.getNode.mockResolvedValue({ uid: 'VOLUME~COPY' })
     client.seedInitialCommit.mockResolvedValue({ commitId: 'COMMIT' })
   })
   afterEach(() => vi.clearAllMocks())
@@ -74,6 +78,54 @@ describe('documentFileActions', () => {
       nodeMeta: { volumeId: 'VOLUME', linkId: 'COPY' },
       state: STATE,
     })
+  })
+
+  test('duplicateWithState seeds the copy only once Drive finds it (R-774)', async () => {
+    await duplicate({ uid: 'VOLUME~LINK', parentUid: 'VOLUME~PARENT' })
+
+    expect(drive.getNode).toHaveBeenCalledWith('VOLUME~COPY')
+    expect(drive.getNode.mock.invocationCallOrder[0]).toBeLessThan(client.seedInitialCommit.mock.invocationCallOrder[0])
+  })
+
+  describe('createDocumentNextTo, while Drive does not find what it created yet (R-774)', () => {
+    const NOT_FOUND = new ValidationError('Item not found')
+    afterEach(() => vi.useRealTimers())
+
+    test('reads it again, then resolves once Drive finds it', async () => {
+      vi.useFakeTimers()
+      drive.getNode.mockRejectedValueOnce(NOT_FOUND).mockResolvedValueOnce({ uid: 'VOLUME~COPY' })
+      let resolved = false
+      const created = createDocumentNextTo(undefined, false, createDocumentNode, 'Plans', 'doc').then((nodeMeta) => {
+        resolved = true
+        return nodeMeta
+      })
+
+      await vi.advanceTimersByTimeAsync(0)
+      expect(resolved).toBe(false)
+      await vi.advanceTimersByTimeAsync(CREATED_NODE_RETRY_DELAYS_MS[0])
+
+      await expect(created).resolves.toEqual({ volumeId: 'VOLUME', linkId: 'COPY' })
+      expect(drive.getNode).toHaveBeenCalledTimes(2)
+    })
+
+    test('fails the create once Drive still does not find it after every read', async () => {
+      vi.useFakeTimers()
+      drive.getNode.mockRejectedValue(NOT_FOUND)
+      const created = createDocumentNextTo(undefined, false, createDocumentNode, 'Plans', 'doc')
+      const failed = expect(created).rejects.toBeInstanceOf(CreatedNodeNotFoundError)
+
+      await vi.advanceTimersByTimeAsync(CREATED_NODE_RETRY_DELAYS_MS.reduce((sum, delay) => sum + delay, 0))
+
+      await failed
+    })
+  })
+
+  test('duplicateWithState fails, and seeds nothing, when Drive fails to read the copy', async () => {
+    drive.getNode.mockRejectedValue(new Error('Boom'))
+
+    await expect(duplicate({ uid: 'VOLUME~LINK', parentUid: 'VOLUME~PARENT' })).rejects.toThrow('Boom')
+
+    expect(client.seedInitialCommit).not.toHaveBeenCalled()
   })
 
   test('duplicateWithState without a parent folder creates the copy in My files', async () => {

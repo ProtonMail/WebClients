@@ -51,7 +51,11 @@ describe('PublicDocumentCopier', () => {
 
     await sendFrom(DOCS_ORIGIN, { type: 'data-for-copying', doc: { name: 'Plans', yjsData: STATE } })
 
-    expect(duplicateWithState).toHaveBeenCalledWith(STATE, 'Plans', { createDocumentNode, client: mockClient })
+    expect(duplicateWithState).toHaveBeenCalledWith(STATE, 'Plans', {
+      createDocumentNode,
+      client: mockClient,
+      logger: mockLogger,
+    })
     await waitFor(() =>
       expect(assignUrl).toHaveBeenCalledWith('http://docs.localhost/u/1/doc?mode=open&volumeId=VOLUME&linkId=COPY'),
     )

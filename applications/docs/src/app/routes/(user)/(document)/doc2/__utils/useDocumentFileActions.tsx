@@ -149,7 +149,7 @@ export function useDocumentFileActions({
     setIsCreatingSpreadsheet(true)
     // Opened on the click, so no popup blocker stops it after the creation
     const newWindow = getNewWindow()
-    createSpreadsheet(node, canOrganize, createDocumentNode)
+    createSpreadsheet(node, canOrganize, createDocumentNode, { logger })
       .then(
         (nodeMeta) => {
           reportSpreadsheetCreated(api, 'blank')
@@ -190,7 +190,7 @@ export function useDocumentFileActions({
     // Started in a promise, so a getState that throws at once still closes the window and frees the next copy
     return Promise.resolve()
       .then(getState)
-      .then((state) => duplicateWithState(state, copyName, { node, canOrganize, createDocumentNode, client }))
+      .then((state) => duplicateWithState(state, copyName, { node, canOrganize, createDocumentNode, client, logger }))
       .then(
         (copy) => newWindow.handle.location.assign(getDocumentHref(copy, getLocalID())),
         (error) => {
