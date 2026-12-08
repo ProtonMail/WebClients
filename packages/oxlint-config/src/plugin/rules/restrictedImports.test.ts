@@ -8,6 +8,7 @@ const tsxLanguageOptions = { parserOptions: { lang: 'tsx' as const } };
 const appFile = '/repo/applications/account/src/app/Thing.ts';
 const appComponentFile = '/repo/applications/account/src/app/Thing.tsx';
 const driveAppFile = '/repo/applications/drive/src/app/Thing.ts';
+const chartsFile = '/repo/packages/charts/src/charts/Thing.tsx';
 
 const somePackagePath = { name: 'some-package', message: 'Use other-package instead.' };
 const oldHelperPath = { name: 'old-helpers', importNames: ['oldHelper'], message: 'Use newHelper.' };
@@ -119,6 +120,9 @@ ruleTester.run('restricted-imports: base restrictions', rule, {
         { code: `import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';`, filename: appFile },
         { code: `import type { DebouncedFunc } from 'lodash';`, filename: appFile },
         { code: `import debounce from 'lodash/debounce';`, filename: appFile },
+        { code: `import { Chart } from 'chart.js';`, filename: chartsFile },
+        { code: `import { Bar } from 'react-chartjs-2';`, filename: chartsFile },
+        { code: `import { Sparkline } from '@proton/charts/Sparkline';`, filename: appFile },
     ],
     invalid: [
         {
@@ -198,6 +202,22 @@ ruleTester.run('restricted-imports: base restrictions', rule, {
                 },
             ],
         },
+        ...['chart.js', 'chart.js/auto', 'chartjs-adapter-date-fns', 'react-chartjs-2', 'recharts'].map(
+            (importSource) => ({
+                code: `import thing from '${importSource}';`,
+                filename: appFile,
+                errors: [
+                    {
+                        messageId: 'patterns' as const,
+                        data: {
+                            importSource,
+                            customMessage:
+                                ' Draw graphs with a component from `@proton/charts`, or add the one you need there.',
+                        },
+                    },
+                ],
+            })
+        ),
     ],
 });
 
