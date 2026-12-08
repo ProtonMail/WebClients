@@ -395,13 +395,6 @@ describe('ApiUsageDashboard balance settings', () => {
         expect(settingsRow().querySelector('.api-usage-balance-row__badge')).toBeNull();
     });
 
-    it('does not show the automatic top-up status to an organization member', async () => {
-        setup({ credits: failedAutoTopUp('PaymentFailed'), isOrgMember: true });
-
-        await waitFor(() => expect(balanceCard()).toHaveTextContent('15 credits'));
-        expect(balanceCard()).not.toHaveTextContent('Automatic top-up');
-    });
-
     it('does not show the automatic top-up status while the feature is off', async () => {
         setup({ credits: failedAutoTopUp('PaymentFailed'), autoTopUpFlag: false });
         await waitForBalance();

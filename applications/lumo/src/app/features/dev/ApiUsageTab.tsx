@@ -141,9 +141,9 @@ export const ApiUsageTab = () => {
                     <button
                         type="button"
                         className="debug-view-btn debug-view-btn--secondary px-3 py-2 lumo-label-small"
-                        onClick={() => setDebugApiCreditBalance(5)}
+                        onClick={() => setDebugApiCreditBalance(4)}
                     >
-                        ⚠️ {c('lumo: Debug View').t`Low balance ($5)`}
+                        ⚠️ {c('lumo: Debug View').t`Low balance (4 credits)`}
                     </button>
                     <button
                         type="button"

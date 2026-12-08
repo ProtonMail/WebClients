@@ -210,9 +210,20 @@ describe('ApiDocsPage access', () => {
         expect(screen.getByText(panel)).toBeVisible();
     });
 
-    it.each(BOTH_TABS)('asks a member without a seat to request one on %s', (hash) => {
-        renderTab(hash, { hasLumoApi: true, canShowTalkToAdminLumoUpsell: true });
+    it('asks a member without a seat to request one on #api-usage', () => {
+        renderTab('#api-usage', { hasLumoApi: true, canShowTalkToAdminLumoUpsell: true });
         expect(screen.getByText(ASK_FOR_SEAT)).toBeVisible();
+        expect(screen.getByText('Monitor your API usage.')).toBeVisible();
+    });
+
+    it('lets a member without a seat open their keys to revoke them', () => {
+        renderTab('#api-keys', { hasLumoApi: true, canShowTalkToAdminLumoUpsell: true });
+        expect(screen.getByText('API keys panel')).toBeVisible();
+    });
+
+    it('does not open the keys of a user outside an organization without a seat', () => {
+        renderTab('#api-keys', { hasLumoApi: true });
+        expect(screen.queryByText('API keys panel')).not.toBeInTheDocument();
     });
 
     it('tells a member without a seat when the organization has no API access', () => {

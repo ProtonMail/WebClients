@@ -1,4 +1,41 @@
-import { formatTokenCount, getBalanceEstimate, getSpendingLimitSummary, shortDayLabel } from './apiKeysHelpers';
+import {
+    formatDate,
+    formatTokenCount,
+    getBalanceEstimate,
+    getExpiryLabel,
+    getSpendingLimitSummary,
+    shortDayLabel,
+} from './apiKeysHelpers';
+
+describe('getExpiryLabel', () => {
+    const decemberAt = (day: number, hour: number) => new Date(2026, 11, day, hour).getTime() / 1000;
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date(2026, 11, 8, 9));
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+    });
+
+    it('says today for a key expiring later today', () => {
+        expect(getExpiryLabel(decemberAt(8, 21))).toBe('Expires today');
+    });
+
+    it('says tomorrow for any time on the next calendar day', () => {
+        expect(getExpiryLabel(decemberAt(9, 8))).toBe('Expires tomorrow');
+        expect(getExpiryLabel(decemberAt(9, 20))).toBe('Expires tomorrow');
+    });
+
+    it('shows the date from the day after tomorrow', () => {
+        expect(getExpiryLabel(decemberAt(10, 8))).toBe(`Expires ${formatDate(decemberAt(10, 8))}`);
+    });
+
+    it('shows the date of an expired key', () => {
+        expect(getExpiryLabel(decemberAt(8, 8))).toBe(`Expired ${formatDate(decemberAt(8, 8))}`);
+    });
+});
 
 describe('getBalanceEstimate', () => {
     it('counts the whole days the balance lasts at the average daily spend', () => {

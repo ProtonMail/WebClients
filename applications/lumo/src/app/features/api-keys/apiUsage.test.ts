@@ -8,11 +8,13 @@ import {
     isApiAccessOnForEveryone,
     getModelUsage,
     getAverageDailySpend,
-    getUsageDays,
     getCostLabel,
     getApiAccessHint,
-    filterMembersByName,
+    getMemberApiAccess,
+    filterMembersBySearch,
     filterRowsBySource,
+    filterUsageRows,
+    getUsageCsv,
     getPeriodDates,
     isChatHiddenByModelFilter,
     getSourceUsageDays,
@@ -130,15 +132,6 @@ describe('sumUsage', () => {
     });
 });
 
-describe('getUsageDays', () => {
-    it('gives one entry per date, with zeros for days without usage', () => {
-        expect(getUsageDays([row({ Date: '2026-11-02', InputTokens: 3 })], ['2026-11-01', '2026-11-02'])).toEqual([
-            { date: '2026-11-01', inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, cost: 0 },
-            { date: '2026-11-02', inputTokens: 3, cachedInputTokens: 0, outputTokens: 0, cost: 0 },
-        ]);
-    });
-});
-
 describe('getAverageDailySpend', () => {
     it('averages the priced spend over the days, an unpriced row adding nothing', () => {
         expect(
@@ -197,6 +190,46 @@ describe('getModelUsage', () => {
     });
 });
 
+describe('filterUsageRows', () => {
+    it('keeps the rows of the selected source and model', () => {
+        const apiLite = row({ InputTokens: 1 });
+        const apiMax = row({ Model: 'lumo-max', InputTokens: 2 });
+        const chatLite = row({ ClientType: 'frontend', InputTokens: 3 });
+        const rows = [apiLite, apiMax, chatLite];
+
+        expect(filterUsageRows(rows, 'all', 'all')).toEqual(rows);
+        expect(filterUsageRows(rows, 'api', 'lumo-lite')).toEqual([apiLite]);
+        expect(filterUsageRows(rows, 'chat', 'all')).toEqual([chatLite]);
+    });
+});
+
+describe('getUsageCsv', () => {
+    it('has one line per day, source and model with usage, in date order', () => {
+        expect(
+            getUsageCsv(
+                [
+                    row({
+                        Date: '2026-11-02',
+                        InputTokens: 1,
+                        CachedInputTokens: 1,
+                        OutputTokens: 2,
+                        CostMicros: 1_500_000,
+                    }),
+                    row({ Date: '2026-11-01', Model: 'lumo-max', InputTokens: 5, CostMicros: null }),
+                    row({ Date: '2026-11-02', ClientType: 'frontend', InputTokens: 3 }),
+                    row({ Date: '2026-11-02', ClientType: 'lumo_mail', InputTokens: 4 }),
+                ],
+                ['2026-11-01', '2026-11-02', '2026-11-03']
+            ).split('\n')
+        ).toEqual([
+            '"date","source","model","input_tokens","input_cached_tokens","output_tokens","credits_used"',
+            '"2026-11-01","api","lumo-max","5","0","0",""',
+            '"2026-11-02","api","lumo-lite","2","1","2","1.500000"',
+            '"2026-11-02","chat","lumo-lite","7","0","0","0.000000"',
+        ]);
+    });
+});
+
 describe('getPeriodDates', () => {
     const dates = Array.from({ length: 90 }, (_, index) => `day-${index}`);
 
@@ -229,7 +262,12 @@ describe('getApiMemberUsage', () => {
     };
     const members = [
         { ID: 'member-alice', Name: 'Alice', Role: MEMBER_ROLE.ORGANIZATION_ADMIN },
-        { ID: 'member-bob', Name: 'Bob', Role: MEMBER_ROLE.ORGANIZATION_MEMBER },
+        {
+            ID: 'member-bob',
+            Name: 'Bob',
+            Role: MEMBER_ROLE.ORGANIZATION_MEMBER,
+            Addresses: [{ Email: 'robert@example.com' }],
+        },
         { ID: 'member-nameless', Name: '', Role: MEMBER_ROLE.ORGANIZATION_MEMBER },
     ] as Member[];
     const API_BILLED = ['api'];
@@ -253,6 +291,7 @@ describe('getApiMemberUsage', () => {
             name: 'Alice',
             role: 'Admin',
             isCurrentMember: true,
+            emails: [],
             totalTokens: 17,
             cost: 1.5,
             models: [{ model: 'lumo-lite', uncachedInputTokens: 10, cachedInputTokens: 0, outputTokens: 2, cost: 1.5 }],
@@ -416,7 +455,7 @@ describe('getApiMemberUsage', () => {
         expect(getCostLabel(2.5)).toBe('2.5 credits');
     });
 
-    it('filters members by name, ignoring case', () => {
+    it('filters members by name or email address, ignoring case', () => {
         const usage = getApiMemberUsage(
             [
                 { MemberID: 'member-alice', Totals: totals({}), Usage: [] },
@@ -426,15 +465,56 @@ describe('getApiMemberUsage', () => {
             API_BILLED
         );
 
-        expect(filterMembersByName(usage, 'BO').map(({ name }) => name)).toEqual(['Bob']);
+        expect(filterMembersBySearch(usage, 'BO').map(({ name }) => name)).toEqual(['Bob']);
+        expect(filterMembersBySearch(usage, 'ROBERT@EXAMPLE').map(({ name }) => name)).toEqual(['Bob']);
     });
 });
 
 describe('isApiAccessOnForEveryone', () => {
+    const [alice, bob] = getApiMemberUsage(
+        [],
+        [
+            { ID: 'member-alice', Name: 'Alice', State: MEMBER_STATE.STATUS_ENABLED },
+            { ID: 'member-bob', Name: 'Bob', State: MEMBER_STATE.STATUS_ENABLED },
+        ] as Member[],
+        []
+    );
+    const [, invited, disabled] = getApiMemberUsage(
+        [],
+        [
+            { ID: 'member-alice', Name: 'Alice', State: MEMBER_STATE.STATUS_ENABLED },
+            { ID: 'member-invited', Name: 'Ivy', State: MEMBER_STATE.STATUS_INVITED },
+            { ID: 'member-disabled', Name: 'Dan', State: MEMBER_STATE.STATUS_DISABLED },
+        ] as Member[],
+        []
+    );
+
     it('is on only when every member has API access', () => {
-        expect(isApiAccessOnForEveryone({ 'member-alice': true, 'member-bob': true })).toBe(true);
-        expect(isApiAccessOnForEveryone({ 'member-alice': true, 'member-bob': false })).toBe(false);
-        expect(isApiAccessOnForEveryone({})).toBe(false);
+        expect(isApiAccessOnForEveryone([alice, bob], { 'member-alice': true, 'member-bob': true })).toBe(true);
+        expect(isApiAccessOnForEveryone([alice, bob], { 'member-alice': true, 'member-bob': false })).toBe(false);
+        expect(isApiAccessOnForEveryone([alice, bob], {})).toBe(false);
+    });
+
+    it('ignores the members who cannot use the API', () => {
+        expect(
+            isApiAccessOnForEveryone([alice, invited, disabled], {
+                'member-alice': true,
+                'member-invited': false,
+                'member-disabled': false,
+            })
+        ).toBe(true);
+        expect(isApiAccessOnForEveryone([invited, disabled], { 'member-invited': true, 'member-disabled': true })).toBe(
+            false
+        );
+    });
+});
+
+describe('getMemberApiAccess', () => {
+    it('shows every member’s API access as off while the organization has the API off', () => {
+        const enabledByMemberId = { 'member-alice': true, 'member-bob': false };
+
+        expect(getMemberApiAccess(enabledByMemberId, true)).toEqual(enabledByMemberId);
+        expect(getMemberApiAccess(enabledByMemberId, false)).toEqual({ 'member-alice': false, 'member-bob': false });
     });
 });
 

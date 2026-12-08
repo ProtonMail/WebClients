@@ -17,9 +17,10 @@ import { ApiUsageModelStats } from './ApiUsageModelStats';
 import { formatTokenCount } from './apiKeysHelpers';
 import {
     type ApiMemberUsage,
-    filterMembersByName,
+    filterMembersBySearch,
     getApiAccessHint,
     getApiMemberUsage,
+    getMemberApiAccess,
     isApiAccessOnForEveryone,
     getCostLabel,
 } from './apiUsage';
@@ -33,16 +34,18 @@ interface MemberApiAccess {
 }
 
 const EveryoneApiAccessToggle = ({
+    members,
     enabledByMemberId,
     hint,
     onChange,
 }: {
+    members: ApiMemberUsage[];
     enabledByMemberId: Record<string, boolean>;
     hint: string | undefined;
     onChange: (enabled: boolean) => Promise<void>;
 }) => {
     const [loading, withLoading] = useLoading();
-    const isOnForEveryone = isApiAccessOnForEveryone(enabledByMemberId);
+    const isOnForEveryone = isApiAccessOnForEveryone(members, enabledByMemberId);
     return (
         <div className="flex items-center gap-2 shrink-0 w-full md:w-auto" title={hint}>
             <Toggle
@@ -172,7 +175,7 @@ const MemberUsageList = ({
         );
     }
 
-    const matchingMembers = filterMembersByName(members, search);
+    const matchingMembers = filterMembersBySearch(members, search);
 
     return (
         <div className="api-usage-member-list gap-2.5">
@@ -209,10 +212,11 @@ export const ApiUsageMembers = ({
     const membersLumoApi = useMembersLumoApi();
     const [search, setSearch] = useState('');
     const members = getApiMemberUsage(usage.rows, organizationMembers, billedClientTypes);
+    const isOrganizationApiEnabled = !!organization?.Settings.LumoApiEnabled;
     const apiAccess = {
-        enabledByMemberId: membersLumoApi.enabledByMemberId,
+        enabledByMemberId: getMemberApiAccess(membersLumoApi.enabledByMemberId, isOrganizationApiEnabled),
         hint: getApiAccessHint({
-            isOrganizationApiEnabled: !!organization?.Settings.LumoApiEnabled,
+            isOrganizationApiEnabled,
             error: membersLumoApi.error,
         }),
         onChange: membersLumoApi.setApiAccess,
@@ -230,6 +234,7 @@ export const ApiUsageMembers = ({
                 </div>
                 <div className="api-usage-members-actions flex flex-wrap md:flex-nowrap items-center gap-2 w-full md:w-auto">
                     <EveryoneApiAccessToggle
+                        members={members}
                         enabledByMemberId={apiAccess.enabledByMemberId}
                         hint={apiAccess.hint}
                         onChange={membersLumoApi.setApiAccessForEveryone}

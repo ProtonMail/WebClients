@@ -279,12 +279,15 @@ it('should not report success when the lumo-credit purchase fails', async () => 
 
 it('should only accept whole currency units, so the lumo-credit Quantity stays an integer', async () => {
     mockPaymentMethods().noSaved();
+    const germanPaymentStatus = { ...MOCK_PAYMENT_STATUS, CountryCode: 'DE' };
+    mockPaymentStatus(germanPaymentStatus);
 
-    render(<ContextLumoCreditsModal paymentStatus={MOCK_PAYMENT_STATUS} open={true} app={APPS.PROTONLUMO} />);
+    render(<ContextLumoCreditsModal paymentStatus={germanPaymentStatus} open={true} app={APPS.PROTONLUMO} />);
     const otherAmount = await screen.findByTestId('other-amount');
 
     fireEvent.change(otherAmount, { target: { value: '12.34' } });
-    expect(otherAmount).toHaveValue('');
+    expect(await screen.findByText('Enter a whole number')).toBeInTheDocument();
+    await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(0));
 
     fireEvent.change(otherAmount, { target: { value: '12' } });
     await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(1200));
@@ -400,6 +403,49 @@ describe('amount rules', () => {
 
         await waitFor(() => expect(screen.queryByText(minimumBannerText)).not.toBeInTheDocument());
         await waitFor(() => expect(screen.getByTestId('top-up-button')).toBeEnabled());
+    });
+
+    it('should show only the whole-number error for a decimal amount, and the minimum again for an empty or low amount', async () => {
+        mockPaymentMethods().noSaved();
+        const germanPaymentStatus = { ...MOCK_PAYMENT_STATUS, CountryCode: 'DE' };
+        mockPaymentStatus(germanPaymentStatus);
+
+        render(<ContextLumoCreditsModal paymentStatus={germanPaymentStatus} open={true} app={APPS.PROTONLUMO} />);
+        await typeCredits('25');
+        await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(2500));
+
+        await typeCredits('12.34');
+        await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(0));
+
+        expect(screen.getByText('Enter a whole number')).toBeInTheDocument();
+        expect(screen.queryByText(minimumBannerText)).not.toBeInTheDocument();
+        expect(screen.queryByText('No payment is required at this time.')).not.toBeInTheDocument();
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
+
+        await typeCredits('');
+
+        expect(await screen.findByText(minimumBannerText)).toBeInTheDocument();
+        expect(screen.queryByText('Enter a whole number')).not.toBeInTheDocument();
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
+
+        await typeCredits('19');
+
+        expect(await screen.findByText(minimumBannerText)).toBeInTheDocument();
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
+    });
+
+    it('should show only the whole-number error for a decimal amount in the regular credits modal', async () => {
+        mockPaymentMethods().noSaved();
+        const germanPaymentStatus = { ...MOCK_PAYMENT_STATUS, CountryCode: 'DE' };
+        mockPaymentStatus(germanPaymentStatus);
+
+        render(<ContextCreditsModal paymentStatus={germanPaymentStatus} open={true} app={APPS.PROTONMAIL} />);
+        await typeCredits('12.5');
+        await waitFor(() => expect(mockFacadeCalls.at(-1).amount).toBe(0));
+
+        expect(screen.getByText('Enter a whole number')).toBeInTheDocument();
+        expect(screen.queryByText(minimumBannerText)).not.toBeInTheDocument();
+        expect(screen.getByTestId('top-up-button')).toBeDisabled();
     });
 
     it('should keep the regular minimum in the regular credits modal', async () => {

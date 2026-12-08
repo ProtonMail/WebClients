@@ -16,6 +16,7 @@ interface Props {
     disableCurrencySelector: boolean;
     paymentStatus: PaymentStatus;
     presetWholeAmounts?: number[];
+    onOtherAmountInvalid?: (invalid: boolean) => void;
 }
 
 const AmountRow = ({
@@ -27,6 +28,7 @@ const AmountRow = ({
     disableCurrencySelector,
     paymentStatus,
     presetWholeAmounts,
+    onOtherAmountInvalid,
 }: Props) => {
     if (paymentMethodType === PAYMENT_METHOD_TYPES.CASH) {
         return null;
@@ -44,6 +46,7 @@ const AmountRow = ({
                     onChangeCurrency={onChangeCurrency}
                     disableCurrencySelector={disableCurrencySelector}
                     presetWholeAmounts={presetWholeAmounts}
+                    onOtherAmountInvalid={onOtherAmountInvalid}
                 />
             </Field>
         </div>

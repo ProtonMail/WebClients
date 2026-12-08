@@ -84,7 +84,13 @@ export const CreateKeyForm = ({
     };
 
     return (
-        <div className="p-5 border radius-12 lumo-bg-control-fill">
+        <form
+            className="p-5 border radius-12 lumo-bg-control-fill"
+            onSubmit={(e) => {
+                e.preventDefault();
+                void handleCreate();
+            }}
+        >
             <h4 className="api-keys-form-title m-0 mb-4 lumo-title-medium lumo-color-glyph">{c('collider_2025: Title')
                 .t`Create new API key`}</h4>
 
@@ -123,10 +129,10 @@ export const CreateKeyForm = ({
                 <Button shape="outline" color="weak" onClick={onCancel} disabled={isSubmitting}>
                     {c('Action').t`Cancel`}
                 </Button>
-                <Button color="norm" onClick={handleCreate} loading={isSubmitting} disabled={isSubmitting}>
+                <Button color="norm" type="submit" loading={isSubmitting} disabled={isSubmitting}>
                     {c('Action').t`Create key`}
                 </Button>
             </div>
-        </div>
+        </form>
     );
 };

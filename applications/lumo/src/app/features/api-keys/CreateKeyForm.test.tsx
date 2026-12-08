@@ -48,4 +48,16 @@ describe('CreateKeyForm', () => {
         );
         expect(createNotification).toHaveBeenCalledTimes(1);
     });
+
+    it('creates the key when the name field is submitted with Enter', async () => {
+        (useApi as Mock).mockReturnValue(vi.fn().mockResolvedValue({ PersonalAccessToken: { Token: 'secret-token' } }));
+        const onCreated = vi.fn();
+        render(<CreateKeyForm onCancel={vi.fn()} onCreated={onCreated} />);
+        const nameField = screen.getByLabelText('Key name');
+        fireEvent.change(nameField, { target: { value: 'My script' } });
+
+        fireEvent.submit(nameField);
+
+        await waitFor(() => expect(onCreated).toHaveBeenCalledWith('secret-token'));
+    });
 });

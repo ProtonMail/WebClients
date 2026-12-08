@@ -137,7 +137,7 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
     }
 
     return (
-        <div className="flex flex-column gap-5 pt-2">
+        <div className="flex flex-column flex-nowrap gap-5 pt-2">
             <div className="api-usage-metrics gap-2.5">
                 <ApiUsageMetricCard
                     icon="ArrowDownToLine"
@@ -159,7 +159,7 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
                 />
             </div>
 
-            <div className="flex flex-column gap-2">
+            <div className="flex flex-column flex-nowrap gap-2">
                 <div className="flex items-center justify-space-between gap-3">
                     <h4 className="m-0 lumo-label-small lumo-color-glyph">{c('collider_2025: Title')
                         .t`Tokens per day`}</h4>
