@@ -471,6 +471,9 @@
       "Go to settings": [
         "Przejdź do ustawień"
       ],
+      "Google Drive": [
+        "Dysk Google"
+      ],
       "Got it": [
         "Ok"
       ],
@@ -972,6 +975,9 @@
       "Take a tour": [
         "Otwórz przewodnik"
       ],
+      "Toggle ${ LUMO_SHORT_APP_NAME }": [
+        "Przełącz ${ LUMO_SHORT_APP_NAME }"
+      ],
       "Toggle Calendar app": [
         "Przełącz aplikację kalendarza"
       ],
@@ -1088,6 +1094,9 @@
       ],
       "What do I get?": [
         "Co otrzymam?"
+      ],
+      "Yes, it was me": [
+        "Tak, to ja"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Nie możesz wysyłać plików vCard zawierających więcej niż ${ maxAttachments } kontakt",
@@ -4184,6 +4193,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Aplikacja"
+      ],
       "Contacts": [
         "Kontakty"
       ],
@@ -5023,6 +5035,9 @@
       "Discover ProtectBuy logo": [
         "Logo Discover ProtectBuy"
       ],
+      "Do you remember your password?": [
+        "Pamiętasz swoje hasło?"
+      ],
       "Do you still want to upload it?": [
         "Czy nadal chcesz go przesłać?",
         "Czy nadal chcesz je przesłać?",
@@ -5607,6 +5622,9 @@
       ],
       "Shared link not found": [
         "Udostępniony link nie został znaleziony"
+      ],
+      "Sign-in approved": [
+        "Logowanie zatwierdzone"
       ],
       "Signature check will be ignored": [
         "Sprawdzanie podpisu zostanie pominięte"
@@ -6590,6 +6608,9 @@
       ],
       "Last name": [
         "Nazwisko"
+      ],
+      "Let our AI help with this request": [
+        "Niech nasze AI pomoże w tej sprawie"
       ],
       "Location": [
         "Lokalizacja"
@@ -8000,6 +8021,9 @@
       "Unlimited folders, labels, and filters": [
         "Nieograniczona liczba folderów, etykiet i filtrów"
       ],
+      "Unlimited items": [
+        "Nieograniczona liczba elementów"
+      ],
       "Unlimited labels": [
         "Nieograniczona liczba etykiet"
       ],
@@ -8454,6 +8478,11 @@
         "Wsparcie dla ${ n } niestandardowych domen"
       ]
     },
+    "ngc_access_banner: info": {
+      "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
+        "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
     "Notification": {
       "\"${ ellipsedName }\" created successfully": [
         "Pomyślnie utworzono „${ ellipsedName }”"
@@ -8675,6 +8704,9 @@
       "Last chance to get 80% off your first month of ${ plan }.": [
         "Ostatnia szansa, aby uzyskać 80% zniżki na pierwszy miesiąc planu ${ plan }."
       ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "To ostatnia szansa na pierwszy miesiąc abonamentu ${ plan } w tej cenie."
+      ],
       "Last day to save": [
         "Ostatni dzień, aby zaoszczędzić"
       ],
@@ -8775,19 +8807,14 @@
     "Onboarding Action": {
       "Install and continue": [
         "Zainstaluj i kontynuuj"
-      ],
-      "Upload file": [
-        "Prześlij plik"
-      ]
-    },
-    "Onboarding Info": {
-      "Secure your files": [
-        "Zabezpiecz pliki"
       ]
     },
     "Onboarding Trial": {
       " visit our ${ helpCenterLink } or ${ contactSupportLink }.": [
         " odwiedź nasze ${ helpCenterLink } lub ${ contactSupportLink }."
+      ],
+      "**Add a payment method** to keep using all of the features after your trial ends.": [
+        "**Dodaj metodę płatności**, aby móc nadal korzystać ze wszystkich funkcji po zakończeniu okresu próbnego."
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Możesz zrezygnować w dowolnym momencie przed upływem tego terminu.** Możesz korzystać z planu ${ planTitle } bezpłatnie do końca okresu próbnego."
@@ -11556,6 +11583,9 @@
       ],
       "Sign out": [
         "Wyloguj"
+      ],
+      "Sign-in blocked": [
+        "Zablokowano logowanie"
       ],
       "Simplify email distribution": [
         "Uprość wysyłanie poczty"

@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Drive bloqueado"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Editar"
       ],
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Abrir"
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Não foi possível carregar o conteúdo da pasta"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Desculpe, o envio gratuito não está disponível no momento."
-      ],
       "Wrong billing address": [
         "Endereço de cobrança incorreto"
       ],
@@ -5528,6 +5531,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo da sua assinatura anterior"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "Como o ${ DRIVE_APP_NAME } é criptografado de ponta a ponta, não podemos acessar ou descriptografar os seus arquivos para você. Para desbloquear o seu drive após uma redefinição de senha, você deve ter um dos seguintes:"
@@ -7030,9 +7036,6 @@
       "Week": [
         "Semana"
       ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Bem-vindo ao ${ DRIVE_APP_NAME }. Nos primeiros 10 minutos, quaisquer arquivos que você enviar não contarão para sua cota de armazenamento."
-      ],
       "What do you want to do?": [
         "O que você deseja fazer?"
       ],
@@ -8432,6 +8435,14 @@
       ],
       "5x Plus usage": [
         "5x o uso do plano Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acesso à API com um crédito ${ credits } ao mês",
+        "Acesso à API, com ${ credits } créditos por mês"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acesso à API, com ${ credits } crédito por mês por usuário",
+        "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
         "Tudo do plano básico e e:"
@@ -10207,26 +10218,11 @@
       "Skip": [
         "Pular"
       ],
-      "Skip for now": [
-        "Pular por enquanto"
-      ],
       "Try the app": [
         "Experimente o aplicativo"
-      ],
-      "Upload file": [
-        "Enviar arquivo"
-      ],
-      "Upload folder": [
-        "Enviar pasta"
-      ],
-      "Upload more files": [
-        "Enviar mais arquivos"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minutos"
-      ],
       "Access your files on the go": [
         "Acesse seus arquivos em qualquer lugar"
       ],
@@ -10245,9 +10241,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Você prefere o ${ DRIVE_APP_NAME } no modo claro ou escuro? Selecione a cor que mais inspira você."
       ],
-      "Drag and drop your files here": [
-        "Arraste e solte os seus arquivos aqui"
-      ],
       "Edit documents online": [
         "Editar documentos on-line"
       ],
@@ -10256,12 +10249,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Envie mais rápidos para arquivos grandes ou múltiplos arquivos"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Os arquivos enviados durante esse tempo não contarão para o seu limite de armazenamento."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Os arquivos enviados agora não contarão para o seu limite de armazenamento."
       ],
       "Final approval in progress": [
         "Aprovação final em progresso"
@@ -10296,23 +10283,14 @@
       "Invite team members": [
         "Convidar membros da equipe"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Continue aproveitando: envie mais arquivos usando o armazenamento incluído no seu plano."
-      ],
       "Manage access": [
         "Gerenciar acesso"
       ],
       "Organize files right from your desktop": [
         "Organize arquivos diretamente da sua área de trabalho"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Proteja seus documentos financeiros, carteiras de identidade, arquivos de projetos, fotos e muito mais com criptografia de ponta a ponta."
-      ],
       "Scan the QR code to install the mobile app": [
         "Leia o código QR para instalar o aplicativo móvel"
-      ],
-      "Secure your files": [
-        "Proteja seus arquivos"
       ],
       "Securely share files and folders": [
         "Compartilhe arquivos e pastas com segurança"
@@ -10326,17 +10304,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "O proprietário precisa confirmar o acesso de compartilhamento. Você receberá um e-mail quando isso for feito."
       ],
-      "Upload your first file": [
-        "Carregue seu primeiro arquivo"
-      ],
       "Work faster, smarter": [
         "Trabalhe com mais rapidez e inteligência"
       ],
       "Work together": [
         "Trabalhe em conjunto"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Você acabou de obter dados gratuitos e protegeu seus arquivos com criptografia de ponta a ponta － em tempo recorde!"
       ]
     },
     "Onboarding Trial": {
@@ -11892,6 +11864,9 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+      ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
         "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
       ],
@@ -11907,6 +11882,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Gerencie sua assinatura em ${ subscriptionManager }."
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle suas assinaturas na Google Play e Apple App Store"
+      ],
       "Subscriptions": [
         "Assinaturas"
       ],
@@ -11915,6 +11893,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Seu plano foi adquirido usando um aplicativo para iOS. Portanto, para fazer alterações em seu plano ou atualizar seus detalhes de pagamento, você precisará acessar a Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -12540,9 +12521,6 @@
       "${ feature } is now active": [
         "O recurso ${ feature } agora está ativo."
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } envios gratuitos."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -12939,9 +12917,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Obtenha mais armazenamento com ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Comece com 10 minutos de envios gratuitos, por nossa conta."
-      ],
       "Get the apps": [
         "Obtenha os aplicativos"
       ],
@@ -13206,9 +13181,6 @@
       ],
       "Re-signing contacts": [
         "Assinando os contatos novamente"
-      ],
-      "Ready, set, upload.": [
-        "Preparar, apontar, enviar."
       ],
       "Recommended": [
         "Recomendado"
@@ -13517,9 +13489,6 @@
       "We'd love to hear from you!": [
         "Adoraríamos ouvir você!"
       ],
-      "Welcome offer": [
-        "Oferta de boas-vindas"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Boas-vindas ao ${ BRAND_NAME } for Business"
       ],
@@ -13588,9 +13557,6 @@
       ],
       "Your welcome actions": [
         "Suas ações de boas-vindas"
-      ],
-      "You’re off to a great start!": [
-        "Você começou muito bem!"
       ],
       "You’ve got 5 GB of storage": [
         "Você tem 5 GB de armazenamento"

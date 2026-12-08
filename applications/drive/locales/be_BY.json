@@ -447,6 +447,9 @@
       "Drive Locked": [
         "Дыск заблакіраваны"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Рэдагаваць"
       ],
@@ -604,7 +607,7 @@
         "Імпартаваць"
       ],
       "import": [
-        "імпартаванне"
+        "імпартаваць"
       ],
       "Import contacts": [
         "Імпартаваць кантакты"
@@ -783,11 +786,17 @@
       "No sensitive data": [
         "Няма канфідэнцыяльных даных"
       ],
+      "No, it wasn't me": [
+        "Не, гэта быў не я."
+      ],
       "Not now": [
         "Не цяпер"
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Адкрыць"
@@ -945,11 +954,20 @@
       "Restore version": [
         "Аднавіць версію"
       ],
+      "Resume import": [
+        "Узнавіць імпартаванне"
+      ],
+      "Resume in settings": [
+        "Узнавіць у наладах"
+      ],
       "Retry": [
         "Паўтарыць"
       ],
       "Retry failed items": [
         "Паўтарыць элементы са збоем"
+      ],
+      "review your active sessions": [
+        "прагледзьце свае актыўныя сеансы"
       ],
       "Run diagnostics": [
         "Запусціць дыягностыку"
@@ -1302,6 +1320,9 @@
       "Windows 11/10 (x64)": [
         "Windows 11/10 (x64)"
       ],
+      "Yes, it was me": [
+        "Так, гэта быў я."
+      ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Вы не можаце адправіць файлы vCard больш чым ${ maxAttachments } кантакту",
         "Вы не можаце адправіць файлы vCard больш чым ${ maxAttachments } кантактам",
@@ -1389,6 +1410,9 @@
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)",
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME } (для ${ quantity } карыстальнікаў)"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } за вылучаны сервер"
@@ -4247,9 +4271,6 @@
       "We were not able to load the folder contents": [
         "Не ўдалося загрузіць змесціва папкі"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Прабачце, але бясплатная запампоўка ў цяперашні час недаступна."
-      ],
       "Wrong billing address": [
         "Няправільны плацежны адрас"
       ],
@@ -4661,6 +4682,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Нешта пайшло не так з аўтэнтыфікацыяй ключа бяспекі. Паўтарыце спробу."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Гэты браўзер не падтрымлівае ключы бяспекі. Паспрабуйце скарыстацца іншым браўзерам."
       ]
     },
     "fido2: Info": {
@@ -4782,6 +4806,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "Праграма"
+      ],
       "Contacts": [
         "Кантакты"
       ],
@@ -4805,6 +4832,9 @@
       ],
       "Security Center": [
         "Цэнтр бяспекі"
+      ],
+      "Time": [
+        "Час"
       ],
       "Username": [
         "Імя карыстальніка"
@@ -5480,6 +5510,9 @@
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "Бяспечнае падключэнне неабходна пры аддаленай працы. VPN абараняе даныя кампаніі ад кіберпагроз і захоўвае прыватнасць вашай працы."
       ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Была зроблена спроба ўваходу ў ваш уліковы запіс ${ BRAND_NAME } з выкарыстаннем пароля. Пацвердзіце, што гэта вы, каб працягнуць уваход."
+      ],
       "A user is an account associated with a single username, mailbox, and person": [
         "Карыстальнік - гэта ўліковы запіс, які звязаны з асобным імем карыстальніка, паштовай скрыняй і асобай"
       ],
@@ -6059,6 +6092,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Імпартаванне вашых даных з ${ fromEmail } у ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Імпартаванне вашых даных з ${ fromEmail }."
+      ],
       "In progress": [
         "Выконваецца"
       ],
@@ -6075,13 +6111,13 @@
         "Індэкс адсутнічае."
       ],
       "Indexed ${ first }": [
-        "Індэксавана ${ first }"
+        "Праіндэксавана ${ first }"
       ],
       "Indexed ${ first } and ${ second }": [
-        "Індэксавана ${ first }, ${ second }"
+        "Праіндэксавана ${ first }, ${ second }"
       ],
       "Indexed ${ first }, ${ second } and ${ third }": [
-        "Індэксавана ${ first }, ${ second } і ${ third }"
+        "Праіндэксавана ${ first }, ${ second } і ${ third }"
       ],
       "Indexed ${ first }, ${ second }, ${ third } and ${ fourth }": [
         "Праіндэксавана ${ first }, ${ second }, ${ third } і ${ fourth }"
@@ -6596,6 +6632,9 @@
       "Restoring Photos... Please keep the tab open": [
         "Аднаўленне фатаграфій... Не закрывайце ўкладку браўзера"
       ],
+      "Resume or cancel your import": [
+        "Узнавіць або скасаваць ваш імпарт"
+      ],
       "Running diagnostics...": [
         "Выконваецца дыягностыка..."
       ],
@@ -6710,6 +6749,9 @@
       "Shared with you": [
         "Абагулена з вамі"
       ],
+      "Sign-in approved": [
+        "Уваход ухвалены"
+      ],
       "Signature check will be ignored": [
         "Праверка подпісу была праігнаравана"
       ],
@@ -6736,6 +6778,9 @@
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Уключыце наступныя налады VPN, каб заставацца падключанымі без асаблівых намаганняў:"
+      ],
+      "Storage almost full": [
+        "Сховішча амаль запоўнена"
       ],
       "Submit a deposit using the following address or scan the QR code. Your deposit will be reflected in your account after confirmation.": [
         "Адпраўце дэпазіт выкарыстоўваючы наступны адрас або адсканіруйце QR-код. Ваш дэпазіт адлюструецца на вашым рахунку пасля пацвярджэння."
@@ -6860,6 +6905,9 @@
       "This month": [
         "У гэтым месяцы"
       ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Гэты ўнікальны код можа быць выкарыстаны вэб-сайтамі і пастаўшчыком паслуг інтэрнэту (ISP), каб звязаць ваша месцазнаходжанне і гісторыю прагляду старонак на вашай прыладзе."
       ],
@@ -6968,6 +7016,9 @@
       "UnionPay logo": [
         "Лагатып UnionPay"
       ],
+      "Unknown app": [
+        "Невядомая праграма"
+      ],
       "Unknown date": [
         "Невядомая дата"
       ],
@@ -7039,6 +7090,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Нумар версіі паспяхова скапіяваны ў буферу абмену"
+      ],
+      "View request": [
+        "Паглядзець запыт"
       ],
       "Visa Secure logo": [
         "Лагатып Visa Secure"
@@ -7112,11 +7166,11 @@
       "We'll send a new verification code to ${ strong }": [
         "Вам адпраўлены новы код спраўджання на ${ strong }"
       ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Вашы файлы будуць скапіяваны з Google Drive у ${ DRIVE_APP_NAME }."
+      ],
       "Week": [
         "Тыдзень"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Запрашаем у ${ DRIVE_APP_NAME }. На працягу першых 10 хвілін любыя файлы, якія вы запампуеце, не будуць улічвацца пры падліку вашай квоты сховішча."
       ],
       "What do you want to do?": [
         "Што вы хочаце зрабіць?"
@@ -7225,6 +7279,9 @@
       ],
       "You can now return to the application to continue": [
         "Цяпер вы можаце вярнуцца да праграмы, каб працягнуць"
+      ],
+      "You can open this folder when the import is finished. We'll email you when it's done.": [
+        "Вы можаце адкрыць гэту папку пасля завяршэння імпарту. Вам будзе адпраўлены ліст, калі працэс будзе завершаны."
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Вы можаце ўключыць апавяшчэнні, каб атрымліваць абвесткі пра новыя паведамленні электроннай пошты ў гэтай папцы."
@@ -7411,6 +7468,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "Ваш запланаваны тарыфны план пачынаецца ${ renewalTime } і будзе аўтаматычна падаўжацца кожны месяц."
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Месца ў вашым сховішчы амаль скончылася. Імпарт быў прыпынены, каб пакінуць месца для вашых новых лістоў. Вы можаце прымусова працягнуць імпарт і запоўніць астатнюю дыскавую прастору або палепшыць тарыфны план і атрымаць больш месца ў сховішчы."
       ],
       "Your subscription will automatically renew on ${ renewalTime }.": [
         "Ваша падпіска будзе аўтаматычна падоўжана ${ renewalTime }."
@@ -7935,6 +7995,9 @@
       ],
       "Last name": [
         "Прозвішча"
+      ],
+      "Let our AI help with this request": [
+        "Дазвольце нашаму ШІ дапамагчы з гэтым запытам"
       ],
       "Location": [
         "Месцазнаходжанне"
@@ -8515,6 +8578,12 @@
       ],
       "5x Plus usage": [
         "Выкарыстанне 5x Plus"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ],
       "Everything in Basic, and:": [
         "Усе функцыі тарыфнага плана Basic, а таксама:"
@@ -9478,6 +9547,9 @@
       "Unlimited folders, labels, and filters": [
         "Неабмежаваная колькасць папак, метак і фільтраў"
       ],
+      "Unlimited items": [
+        "Неабмежаваная колькасць элементаў"
+      ],
       "Unlimited labels": [
         "Неабмежаваная колькасць метак"
       ],
@@ -10398,26 +10470,11 @@
       "Skip": [
         "Прапусціць"
       ],
-      "Skip for now": [
-        "Прапусціць"
-      ],
       "Try the app": [
         "Паспрабаваць праграму"
-      ],
-      "Upload file": [
-        "Запампаваць файл"
-      ],
-      "Upload folder": [
-        "Запампаваць папку"
-      ],
-      "Upload more files": [
-        "Запампаваць больш файлаў"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 хвілін"
-      ],
       "Access your files on the go": [
         "Атрымлівайце доступ да сваіх файлаў у любым месцы"
       ],
@@ -10436,9 +10493,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Вы аддаяце перавагу светламу або цёмнаму рэжыму ў ${ DRIVE_APP_NAME }? Выберыце колер, які найбольш вас натхняе."
       ],
-      "Drag and drop your files here": [
-        "Перацягніце свае файлы сюды"
-      ],
       "Edit documents online": [
         "Рэдагуйце дакументы ў інтэрнэце"
       ],
@@ -10447,12 +10501,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Хутчэйшае запампоўванне для вялікіх або састаўных файлаў"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Файлы, якія вы цяпер запампавалі, не будуць улічвацца ў агульным памеры вашага сховішча."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Файлы, якія вы цяпер запампавалі, не будуць улічвацца ў агульным памеры вашага сховішча."
       ],
       "Final approval in progress": [
         "Адбываецца фінальнае зацвярджэнне"
@@ -10487,23 +10535,14 @@
       "Invite team members": [
         "Запрасіце ўдзельнікаў каманды"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Захоўвайце дынаміку, запампоўваючы больш файлаў пры дапамозе сховішча, якое ўключана ў ваш тарыфны план."
-      ],
       "Manage access": [
         "Кіруйце доступам"
       ],
       "Organize files right from your desktop": [
         "Арганізоўвайце файлы непасрэдна на сваім працоўным стале"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Абараніце свае фінансавыя дакументы, ідэнтыфікацыйныя карткі, файлы праекта, фатаграфіі і іншыя звесткі з дапамогай скразнога шыфравання."
-      ],
       "Scan the QR code to install the mobile app": [
         "Адсканіруйце QR-код, каб усталяваць мабільную праграму"
-      ],
-      "Secure your files": [
-        "Абараніце свае файлы"
       ],
       "Securely share files and folders": [
         "Бяспечна абагульвайце файлы і папкі"
@@ -10517,17 +10556,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Уладальніку неабходна пацвердзіць абагульванне доступу. Вы атрымаеце ліст, як толькі гэта будзе зроблена."
       ],
-      "Upload your first file": [
-        "Запампуйце свой першы файл"
-      ],
       "Work faster, smarter": [
         "Працуйце хутчэй і разумней"
       ],
       "Work together": [
         "Працуйце разам"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Вы толькі што атрымалі бясплатныя даныя і абаранілі свае файлы з дапамогай скразнога шыфравання. І ўсё гэта зроблена за рэкордны час!"
       ]
     },
     "Onboarding Trial": {
@@ -10995,6 +11028,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Нешта пайшло не так. Збой спраўджання ${ IDEAL_WERO_BRAND_NAME }."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Нешта пайшло не так. Збой спраўджання Google Pay."
       ]
@@ -12733,7 +12769,7 @@
         "Імя"
       ],
       "Import": [
-        "Імпартаванне"
+        "Імпарт"
       ],
       "Last name": [
         "Прозвішча"
@@ -12812,9 +12848,6 @@
       ],
       "${ feature } is now active": [
         "${ feature } цяпер у актыўным стане"
-      ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } бясплатных запамповак."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Памочнік у напісанні ${ LUMO_SHORT_APP_NAME }"
@@ -12896,6 +12929,9 @@
       ],
       "Are you sure?": [
         "Вы ўпэўнены?"
+      ],
+      "Are you trying to sign in?": [
+        "Вы спрабуеце ўвайсці?"
       ],
       "Auto-deletion is active": [
         "Аўтавыдаленне ў актыўным стане"
@@ -13221,9 +13257,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Атрымайце больш сховішча з ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Пачніце з 10 хвілін запампоўвання за наш кошт."
-      ],
       "Get the apps": [
         "Атрымаць праграмы"
       ],
@@ -13491,9 +13524,6 @@
       "Re-signing contacts": [
         "Паўторна падпісаць кантакты"
       ],
-      "Ready, set, upload.": [
-        "На старт, увага, запампаваць!"
-      ],
       "Recommended": [
         "Рэкамендаваны"
       ],
@@ -13616,6 +13646,9 @@
       ],
       "Sign out": [
         "Выйсці"
+      ],
+      "Sign-in blocked": [
+        "Уваход заблакіраваны"
       ],
       "Simplify email distribution": [
         "Спрашчэнне распаўсюджвання электроннай пошты"
@@ -13800,9 +13833,6 @@
       "We'd love to hear from you!": [
         "Нам было б прыемна пачуць гэта!"
       ],
-      "Welcome offer": [
-        "Вітальная прапанова"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Вітаем у ${ BRAND_NAME } for Business"
       ],
@@ -13866,9 +13896,6 @@
       "Your welcome actions": [
         "Вашы прывітальныя дзеянні"
       ],
-      "You’re off to a great start!": [
-        "Выдатны пачатак!"
-      ],
       "You’ve got 5 GB of storage": [
         "Вы атрымалі 5 ГБ сховішча"
       ]
@@ -13899,6 +13926,9 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Дадайце спосаб аднаўлення сваіх даных, каб разблакіраваць іх пры страце пароля."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "Дадаць гэты абагулены файл у свой ${ DRIVE_APP_NAME } для лёгкага доступу да яго ў будучыні."
       ],
@@ -13937,6 +13967,9 @@
       ],
       "Encrypted data with verified digital signature": [
         "Зашыфраваныя даныя з правераным лічбавым подпісам"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Згенерыруйце фразу аднаўлення, каб абараніць свой уліковы запіс ад страты даных."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Пошта Gmail аўтаматычна класіфікуе некаторыя лісты, такія як \"Сацыяльныя\" і \"Рэклама\". Вы можаце выбраць куды імпартаваць гэтыя лісты."
@@ -13997,6 +14030,9 @@
       ],
       "We have sent them an invite to access the item.": [
         "Ім адпраўлена запрашэнне, каб яны змаглі атрымаць доступ да элемента."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
       ]
     },
     "tooltip": {

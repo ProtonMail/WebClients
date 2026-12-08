@@ -166,7 +166,7 @@
         "Cancel·la les transferències"
       ],
       "Cancel trial": [
-        "Cancel·lar la prova"
+        "Cancel·la la prova"
       ],
       "Cancel trial and pay": [
         "Cancel·la la prova i paga"
@@ -436,6 +436,9 @@
       ],
       "Drive Locked": [
         "S'ha bloquejat la unitat"
+      ],
+      "Dropbox": [
+        "Dropbox"
       ],
       "Edit": [
         "Edita"
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "D'acord"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Obre"
@@ -1868,7 +1874,7 @@
         "Emmagatzematge de ${ maxSpaceTB }"
       ],
       "${ numberOfUsers } user": [
-        "Fins a ${ numberOfUsers } usuari",
+        "${ numberOfUsers } usuari",
         "Fins a ${ numberOfUsers } usuaris"
       ],
       "${ planMaxSpace } email storage": [
@@ -1932,8 +1938,8 @@
         "Subtotal"
       ],
       "Subtotal for ${ cycle } month": [
-        "Subtotal per ${ cycle } mes",
-        "Subtotal per ${ cycle } mesos"
+        "Subtotal per a ${ cycle } mes",
+        "Subtotal per a ${ cycle } mesos"
       ],
       "Total": [
         "Total"
@@ -2986,7 +2992,7 @@
     },
     "customer_support.feature.meet": {
       "For ${ MEET_APP_NAME }": [
-        "Per ${ MEET_APP_NAME }"
+        "Per a ${ MEET_APP_NAME }"
       ]
     },
     "customer_support.feature.pass": {
@@ -3128,7 +3134,7 @@
         "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
       ],
       "To ensure highest possible security of your account, set a recovery phrase.": [
         "Per a garantir-vos la màxima seguretat possible del compte, configureu una frase de recuperació."
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "No s'ha pogut carregar el contingut de la carpeta"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "La càrrega gratuïta no està disponible en aquests moments."
-      ],
       "Wrong billing address": [
         "L'adreça de facturació és incorrecta"
       ],
@@ -4247,6 +4250,9 @@
       ],
       "You must set a name": [
         "Heu d'establir un nom"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
       ],
       "You reached the maximum number of connected addresses": [
         "Heu arribat al nombre màxim d'adreces connectades"
@@ -5324,7 +5330,7 @@
         "Us queda ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a no perdre l'accés. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la vostra subscripció. ${ learnMoreLink }"
+        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la subscripció. ${ learnMoreLink }"
       ],
       "${ updated } contact updated successfully.": [
         "${ updated } contacte actualitzat amb èxit.",
@@ -5350,13 +5356,13 @@
         "**Connexió automàtica**: s'obre i es connecta a la VPN tan bon punt encengueu el dispositiu."
       ],
       "**Invite your friends** to ${ BRAND_NAME } with your referral link.": [
-        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de referència."
+        "**Convideu amistats** a ${ BRAND_NAME } amb el vostre enllaç de recomanació."
       ],
       "**Kill switch**: Stops data leaks by blocking your internet if the VPN drops unexpectedly.": [
         "**Interruptor de bloqueig (kill switch)**: atura les filtracions de dades en bloquejar la connexió a Internet si la VPN es desconnecta sobtadament."
       ],
       "**They get ${ refereeRewardAmount }** in credits if they subscribe.": [
-        "**Ells reben ${ refereeRewardAmount }** en crèdits si es subscriuen."
+        "**Ells reben ${ refereeRewardAmount }** en crèdits si se subscriuen."
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**Rebreu ${ referrerRewardAmount }** en crèdits per cada amistat que se subscrigui."
@@ -5442,8 +5448,8 @@
         "Tots els vostres canvis es perdran."
       ],
       "All your contacts will be imported, up to a limit of ${ maxContact }": [
-        "S'importaran tots els vostres contactes, fins a un límit d'${ maxContact }",
-        "S'importaran tots els vostres contactes, fins a un límit de ${ maxContact }"
+        "S'importaran tots els vostres contactes fins a un límit d'${ maxContact }",
+        "S'importaran tots els vostres contactes fins a un límit de ${ maxContact }"
       ],
       "Already in this folder": [
         "Ja és en aquesta carpeta"
@@ -7033,9 +7039,6 @@
       "Week": [
         "Setmana"
       ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Us donem la benvinguda a ${ DRIVE_APP_NAME }. Els primers 10 minuts, tots els fitxers que carregueu no comptaran per a la quota d'emmagatzematge."
-      ],
       "What do you want to do?": [
         "Què voleu fer?"
       ],
@@ -7198,7 +7201,7 @@
         "Rebreu la recompensa en crèdit un mes després que el vostre amic se subscrigui a un pla anual i dos mesos després que ho faci a un pla mensual."
       ],
       "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
-        "Se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
+        "Llavors se us facturarà cada ${ renewCycle } mes a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment.",
         "Llavors se us facturarà cada ${ renewCycle } mesos a ${ renewAmountStr }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "You're about to decline the invitation to join the ${ invitationName } album. If you proceed, you won't be able to access it unless the owner invites you again. Are you sure you want to continue?": [
@@ -7304,7 +7307,7 @@
         "La vostra informació d'inici de sessió no es desarà quan s'hagi completat la importació."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time.": [
-        "La vostra pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
+        "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment."
       ],
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "La pròxima data de facturació és el ${ renewalTime }. Podeu cancel·lar-ho en qualsevol moment. Poseu-vos en contacte amb el servei d'assistència si necessiteu un canvi de pla immediat."
@@ -8321,7 +8324,7 @@
         "Paga la factura"
       ],
       "Pay it": [
-        "Pagueu-ho"
+        "Paga-ho"
       ],
       "Photos": [
         "Fotos"
@@ -8431,10 +8434,10 @@
         "Codi de ${ LUMO_SHORT_APP_NAME }"
       ],
       "2x Basic usage": [
-        "2x l'ús del pla Basic"
+        "2 vegades l'ús del pla Basic"
       ],
       "5x Plus usage": [
-        "5x l'ús del pla Plus"
+        "5 vegades l'ús del pla Plus"
       ],
       "API access, with ${ credits } credit a month": [
         "Accés a l'API, amb ${ credits } crèdit al mes",
@@ -8583,7 +8586,7 @@
         "Compartició de pantalla xifrada d’extrem a extrem i xat efímer durant la trucada"
       ],
       "Hosts can record meetings locally on their computers": [
-        "Els amfitrions poden gravar reunions localment als seus ordinadors"
+        "Els amfitrions poden enregistrar les reunions localment als seus ordinadors"
       ],
       "Meeting recording": [
         "Enregistrament de la reunió"
@@ -8599,7 +8602,7 @@
       ],
       "Up to ${ n } meeting per day": [
         "Fins a ${ n } reunió al dia",
-        "Fins a ${ n } reunions per dia"
+        "Fins a ${ n } reunions al dia"
       ],
       "Up to ${ n } participant": [
         "Fins a ${ n } participant",
@@ -10224,26 +10227,11 @@
       "Skip": [
         "Omet"
       ],
-      "Skip for now": [
-        "Omet per ara"
-      ],
       "Try the app": [
         "Proveu l'aplicació"
-      ],
-      "Upload file": [
-        "Carregueu un fitxer"
-      ],
-      "Upload folder": [
-        "Carrega una carpeta"
-      ],
-      "Upload more files": [
-        "Carregueu més fitxers"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minuts"
-      ],
       "Access your files on the go": [
         "Accediu als vostres fitxers des d'allà on sigueu"
       ],
@@ -10262,9 +10250,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Preferiu ${ DRIVE_APP_NAME } en mode clar o fosc? Seleccioneu el color que més us inspiri."
       ],
-      "Drag and drop your files here": [
-        "Arrossegueu i deixeu anar els fitxers aquí"
-      ],
       "Edit documents online": [
         "Editeu documents en línia"
       ],
@@ -10273,12 +10258,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Càrregues més ràpides per a fitxers grans o per a múltiples fitxers."
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Els fitxers que carregueu durant aquest període no comptaran per al límit d'emmagatzematge."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Els fitxers que carregueu ara no comptaran per al límit d'emmagatzematge"
       ],
       "Final approval in progress": [
         "L'aprovació final està en curs"
@@ -10313,23 +10292,14 @@
       "Invite team members": [
         "Convideu membres de l'equip"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "No perdeu impuls: carregueu més fitxers amb l'emmagatzematge que inclou el vostre pla."
-      ],
       "Manage access": [
         "Gestiona l'accés"
       ],
       "Organize files right from your desktop": [
         "Organitzeu els fitxers directament des de l'escriptori"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Protegiu els documents financers, targetes d'identificació, fitxers de projectes, fotos, etc. amb el xifratge d'extrem a extrem."
-      ],
       "Scan the QR code to install the mobile app": [
         "Escanegeu el codi QR per a instal·lar l'aplicació mòbil"
-      ],
-      "Secure your files": [
-        "Assegureu els vostres fitxers"
       ],
       "Securely share files and folders": [
         "Compartiu de manera segura els vostres fitxers i carpetes"
@@ -10343,17 +10313,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "El propietari ha de confirmar l'accés per a compartir. Rebreu un correu un cop s'hagi fet."
       ],
-      "Upload your first file": [
-        "Carregueu el vostre primer fitxer"
-      ],
       "Work faster, smarter": [
         "Treballeu de manera més ràpida i intel·ligent"
       ],
       "Work together": [
         "Treballeu en equip"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Acabeu d'aconseguir dades gratuïtes i heu protegit els vostres fitxers amb xifratge d'extrem a extrem, tot en un temps rècord!"
       ]
     },
     "Onboarding Trial": {
@@ -11904,10 +11868,10 @@
     },
     "Subscription change warning": {
       "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
-        "A l'App Store d'Apple: inicieu sessió al vostre compte de l'App Store d'Apple i tot seguit seleccioneu ${ subscriptions }."
+        "A l'App Store d'Apple: inicieu la sessió al vostre compte de l'App Store d'Apple i, a continuació, seleccioneu ${ subscriptions }."
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
-        "A Google Play: inicieu sessió al vostre compte de Play Store i tot seguit premeu ${ subscriptions }."
+        "A Google Play: inicieu la sessió al vostre compte de Play Store i, a continuació, premeu ${ subscriptions }."
       ],
       "Got it": [
         "Entesos"
@@ -11934,7 +11898,7 @@
         "El vostre pla es va comprar mitjançant una aplicació d'iOS. Per a fer-hi canvis o actualitzar els detalls del pagament, cal que aneu a l'App Store d'Apple."
       ],
       "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
-        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
+        "Els vostres plans s'han adquirit mitjançant les aplicacions d'Android i d'iOS. Per tant, per a fer-hi canvis o actualitzar les dades de pagament, haureu d'anar a la botiga que heu fet servir per a cada pla."
       ]
     },
     "subscription downgrading info": {
@@ -12560,9 +12524,6 @@
       "${ feature } is now active": [
         "La característica ${ feature } està ara activa."
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "Teniu ${ freeUploadLength } de càrregues gratuïtes."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
@@ -12731,7 +12692,7 @@
         "Contactes"
       ],
       "Continue with free storage": [
-        "Continueu amb l'emmagatzematge gratuït"
+        "Continua amb l'emmagatzematge gratuït"
       ],
       "Continue with partial import?": [
         "Continuar amb la importació parcial?"
@@ -12958,9 +12919,6 @@
       ],
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Aconseguiu més emmagatzematge amb ${ MAIL_APP_NAME } Plus"
-      ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Comenceu amb 10 minuts de càrregues gratuïtes. Convida la casa."
       ],
       "Get the apps": [
         "Aconseguiu les aplicacions"
@@ -13227,9 +13185,6 @@
       "Re-signing contacts": [
         "Tornant a signar contactes"
       ],
-      "Ready, set, upload.": [
-        "Preparats, llestos, carregueu."
-      ],
       "Recommended": [
         "Recomanat"
       ],
@@ -13481,7 +13436,7 @@
         "Verifiqueu que sou vós"
       ],
       "Verify your password": [
-        "Verifiqueu la vostra contrasenya"
+        "Verifiqueu la contrasenya"
       ],
       "Verifying your card...": [
         "S'està verificant la targeta…"
@@ -13537,9 +13492,6 @@
       "We'd love to hear from you!": [
         "Ens encantaria escoltar-vos!"
       ],
-      "Welcome offer": [
-        "Oferta de benvinguda"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Us donem la benvinguda a ${ BRAND_NAME } for Business"
       ],
@@ -13568,7 +13520,7 @@
         "La prova gratuïta de ${ planName } acaba el ${ textDate }"
       ],
       "Your ${ planTitle } subscription has started": [
-        "La vostra subscripció a ${ planTitle } ha començat"
+        "La subscripció a ${ planTitle } ha començat"
       ],
       "Your 3 GB bonus": [
         "La vostra bonificació de 3 GB"
@@ -13609,9 +13561,6 @@
       "Your welcome actions": [
         "Les vostres accions de benvinguda"
       ],
-      "You’re off to a great start!": [
-        "Heu començat molt bé!"
-      ],
       "You’ve got 5 GB of storage": [
         "Teniu 5 GB d'emmagatzematge"
       ]
@@ -13643,7 +13592,7 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -13661,7 +13610,7 @@
         "Canvia les preferències de l'element compartit"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+        "Creeu una frase de recuperació per a poder recuperar les dades si oblideu la contrasenya."
       ],
       "Customize import to reduce the number of folders": [
         "Personalitza la importació per reduir el nombre de carpetes"
@@ -13773,7 +13722,7 @@
     },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
-        "Obtingueu un ${ discount }% de descompte al ${ planName }"
+        "Obtingueu un ${ discount }% de descompte a ${ planName }"
       ],
       "Get ${ planName }": [
         "Obtingueu el pla ${ planName }"
@@ -13784,7 +13733,7 @@
         "/mes"
       ],
       "2 TB of storage to share": [
-        "2 TB d'emmagatzematge per compartir"
+        "2 TB d'emmagatzematge per a compartir"
       ],
       "2 user accounts": [
         "2 comptes d'usuari"
@@ -13838,7 +13787,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."
@@ -13888,7 +13837,7 @@
         "10 anys"
       ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
-        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris en comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament quan estan disponibles."
+        "Una categoria de servidors de ${ VPN_APP_NAME } de més capacitat: molts menys usuaris comparteixen cadascun i utilitzen adreces IP pròpies de ${ BRAND_NAME }. Quick Connect els selecciona automàticament allà on estan disponibles."
       ],
       "Calendars": [
         "Calendaris"

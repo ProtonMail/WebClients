@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Drive låst"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Redigera"
       ],
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Öppna"
@@ -3080,7 +3086,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "Tillräckligt med plats för åratal av e-post, bilagor och mer."
+        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -3750,7 +3756,7 @@
         "Ogiltig kod"
       ],
       "Invalid coupon": [
-        "Ogiltig rabattkod"
+        "Ogiltig kupong"
       ],
       "Invalid email address": [
         "Ogiltig e-postadress"
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Vi kunde inte ladda mappens innehåll"
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Vi beklagar, men gratis uppladdning är inte tillgänglig just nu."
-      ],
       "Wrong billing address": [
         "Fel faktureringsadress"
       ],
@@ -4247,6 +4250,9 @@
       ],
       "You must set a name": [
         "Du måste ange ett namn"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
       ],
       "You reached the maximum number of connected addresses": [
         "Du nådde maxantalet av anslutna adresser"
@@ -5528,6 +5534,9 @@
       ],
       "Balance from your previous subscription": [
         "Saldo från din tidigare prenumeration"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Baserat på din fråga kan en AI-assistent be dig om mer information eller ge dig en lösning innan du överförs till en mänsklig rådgivare. ${ learnMoreLink }"
       ],
       "Because ${ DRIVE_APP_NAME } is end-to-end encrypted, we cannot access or decrypt your files for you. To unlock your drive after a password reset, you must have one of the following:": [
         "Eftersom ${ DRIVE_APP_NAME } är end-to-end-krypterad kan vi inte komma åt eller dekryptera dina filer åt dig. För att låsa upp din Drive efter en lösenordsåterställning måste du ha något av följande:"
@@ -7029,9 +7038,6 @@
       ],
       "Week": [
         "Vecka"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Välkommen till ${ DRIVE_APP_NAME }, för de första 10 minuterna, alla filer du laddas upp räknas inte in i din lagringskvot."
       ],
       "What do you want to do?": [
         "Vad vill du göra?"
@@ -9541,7 +9547,7 @@
         "${ CALENDAR_APP_NAME }: Säkra ditt schema med end-to-end-kryptering. Inkluderar stöd för anpassade kalendrar, kalenderdelning och mer."
       ],
       "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
-        "${ DOCS_APP_NAME } Skapa, redigera och samarbeta kring dokument med end-to-end kryptering."
+        "${ DOCS_APP_NAME }: Skapa, redigera och samarbeta i dokument med end-to-end kryptering."
       ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Säkra dina filer med krypterad molnlagring. Inkluderar automatisk synkronisering, krypterad fildelning och mer."
@@ -9550,7 +9556,7 @@
         "${ MAIL_APP_NAME }: Säkra din e-post med end-to-end-kryptering. Inkluderar stöd för anpassade e-postdomäner, 15 e-postadresser, obegränsat antal hide-my-email-alias och mer."
       ],
       "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
-        "${ SHEETS_APP_NAME } Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering"
+        "${ SHEETS_APP_NAME }: Skapa, redigera och samarbeta i kalkylblad med end-to-end kryptering."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Få åtkomst till blockerat innehåll och surfa privat. Inkluderar ${ serversAndCountries }, högsta VPN-hastigheter, åtkomst till världsomspännande streamingtjänster, blockerare mot skadlig programvara och annonser, snabba BitTorrent-nedladdningar och mer."
@@ -10218,26 +10224,11 @@
       "Skip": [
         "Hoppa över"
       ],
-      "Skip for now": [
-        "Hoppa över just nu"
-      ],
       "Try the app": [
         "Prova appen"
-      ],
-      "Upload file": [
-        "Ladda upp fil"
-      ],
-      "Upload folder": [
-        "Ladda upp mapp"
-      ],
-      "Upload more files": [
-        "Ladda upp fler filer"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 minuter"
-      ],
       "Access your files on the go": [
         "Kom åt dina filer när du är på språng"
       ],
@@ -10256,9 +10247,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Föredrar du ${ DRIVE_APP_NAME } i ljust eller mörkt läge? Välj den färg som inspirerar dig mest."
       ],
-      "Drag and drop your files here": [
-        "Dra och släpp dina filer här"
-      ],
       "Edit documents online": [
         "Redigera dokument online"
       ],
@@ -10267,12 +10255,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Snabbare uppladdningar för stora eller flera filer"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Filer som laddas under den här tiden räknas inte in i din lagringsgräns."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Filer som laddas upp nu räknas inte in i din lagringsgräns"
       ],
       "Final approval in progress": [
         "Slutligt godkännande pågår"
@@ -10307,23 +10289,14 @@
       "Invite team members": [
         "Bjud in teammedlemmar"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Håll farten uppe genom att ladda upp fler filer med hjälp av lagringsutrymmet inkluderat med ditt paket."
-      ],
       "Manage access": [
         "Hantera åtkomst"
       ],
       "Organize files right from your desktop": [
         "Organisera filer direkt från din stationära dator"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Skydda dina finansiella dokument, ID-kort, projektfiler, foton och mer med end-to-end-kryptering."
-      ],
       "Scan the QR code to install the mobile app": [
         "Skanna QR-koden för att installera mobilappen"
-      ],
-      "Secure your files": [
-        "Säkra dina filer"
       ],
       "Securely share files and folders": [
         "Dela filer och mappar säkert"
@@ -10337,17 +10310,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Ägaren måste bekräfta delningsåtkomst. Du kommer få ett e-postmeddelande när det är klart."
       ],
-      "Upload your first file": [
-        "Ladda upp din första fil"
-      ],
       "Work faster, smarter": [
         "Jobba snabbare, smartare"
       ],
       "Work together": [
         "Arbeta tillsammans"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Du har precis knipit åt dig lite gratis data och säkrat dina filer med end-to-end-kryptering – på rekordtid!"
       ]
     },
     "Onboarding Trial": {
@@ -10678,7 +10645,7 @@
         "Inklusive ${ rate } % moms"
       ],
       "Including ${ rate }% taxes: ${ taxAmountElement }": [
-        "Inklusive ${ rate } % moms: ${ taxAmountElement }"
+        "Inklusive ${ rate }% skatt: ${ taxAmountElement }"
       ],
       "MM/YY": [
         "MM/ÅÅ"
@@ -10708,7 +10675,7 @@
         "Moms ${ rate } %"
       ],
       "Taxes ${ rate }%": [
-        "Moms ${ rate } %"
+        "Skatter ${ rate }%"
       ],
       "terms and conditions": [
         "användarvillkor"
@@ -12560,9 +12527,6 @@
       "${ feature } is now active": [
         "${ feature } är nu aktivt"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } av gratis uppladdningar."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } skrivassistent"
       ],
@@ -12851,7 +12815,7 @@
         "Ignorera ändringar?"
       ],
       "Disconnected from Gmail": [
-        "Koppla från Gmail"
+        "Frånkopplad från Gmail"
       ],
       "Downgrade account": [
         "Nedgradera konto"
@@ -12958,9 +12922,6 @@
       ],
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Skaffa mer lagringsutrymme med ${ MAIL_APP_NAME } Plus"
-      ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Kom igång med 10 minuters gratis uppladdningar, som vi bjuder på."
       ],
       "Get the apps": [
         "Skaffa appen"
@@ -13226,9 +13187,6 @@
       ],
       "Re-signing contacts": [
         "Återsignerar kontakter"
-      ],
-      "Ready, set, upload.": [
-        "Klara, färdiga, ladda upp."
       ],
       "Recommended": [
         "Rekommenderad"
@@ -13537,9 +13495,6 @@
       "We'd love to hear from you!": [
         "Vi vill gärna att du hör av dig!"
       ],
-      "Welcome offer": [
-        "Välkomsterbjudande"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Välkommen till ${ BRAND_NAME } för Business"
       ],
@@ -13608,9 +13563,6 @@
       ],
       "Your welcome actions": [
         "Din välkomståtgärd"
-      ],
-      "You’re off to a great start!": [
-        "Du har fått en bra start!"
       ],
       "You’ve got 5 GB of storage": [
         "Du har fått 5 GB lagringsutrymme"

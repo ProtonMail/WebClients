@@ -437,6 +437,9 @@
       "Drive Locked": [
         "Δίσκος κλειδωμένος"
       ],
+      "Dropbox": [
+        "Dropbox"
+      ],
       "Edit": [
         "Επεξεργασία"
       ],
@@ -781,6 +784,9 @@
       ],
       "OK": [
         "ΟΚ"
+      ],
+      "OneDrive": [
+        "OneDrive"
       ],
       "Open": [
         "Άνοιγμα"
@@ -4208,9 +4214,6 @@
       "We were not able to load the folder contents": [
         "Δεν ήταν δυνατή η φόρτωση του περιεχομένου του φακέλου."
       ],
-      "We're sorry, but free upload is not available right now.": [
-        "Λυπούμαστε, αλλά η δωρεάν μεταφόρτωση δεν είναι διαθέσιμη αυτή τη στιγμή."
-      ],
       "Wrong billing address": [
         "Λανθασμένη διεύθυνσης χρέωσης"
       ],
@@ -4247,6 +4250,9 @@
       ],
       "You must set a name": [
         "Πρέπει να ορίσετε ένα όνομα"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Χρειάζεστε μια διεύθυνση ${ BRAND_NAME } για να εισαγάγετε την αλληλογραφία, τα ημερολόγια και τις επαφές σας."
       ],
       "You reached the maximum number of connected addresses": [
         "Φτάσατε τον μέγιστο αριθμό συνδεδεμένων διευθύνσεων"
@@ -7032,9 +7038,6 @@
       ],
       "Week": [
         "Εβδομάδα"
-      ],
-      "Welcome to ${ DRIVE_APP_NAME }, for the first 10 minutes, any files you upload don't count toward your storage quota.": [
-        "Καλώς ήρθατε στο ${ DRIVE_APP_NAME }. Για τα πρώτα 10 λεπτά, τα αρχεία που ανεβάζετε δεν υπολογίζονται στο όριο αποθήκευσης σας."
       ],
       "What do you want to do?": [
         "Τι θέλετε να κάνετε;"
@@ -10164,26 +10167,11 @@
       "Skip": [
         "Παράλειψη"
       ],
-      "Skip for now": [
-        "Αγνοήστε για τώρα"
-      ],
       "Try the app": [
         "Δοκιμάστε την εφαρμογή"
-      ],
-      "Upload file": [
-        "Μεταφόρτωση αρχείου"
-      ],
-      "Upload folder": [
-        "Μεταφόρτωση φακέλου"
-      ],
-      "Upload more files": [
-        "Μεταφόρτωση περισσότερων αρχείων"
       ]
     },
     "Onboarding Info": {
-      "10 minutes": [
-        "10 λεπτά"
-      ],
       "Access your files on the go": [
         "Πρόσβαση στα αρχεία σας εν κινήσει"
       ],
@@ -10202,9 +10190,6 @@
       "Do you prefer ${ DRIVE_APP_NAME } in light or dark mode? Select the color that inspires you the most.": [
         "Προτιμάτε ${ DRIVE_APP_NAME } σε φωτεινή ή σκοτεινή λειτουργία; Επιλέξτε το χρώμα που σας εμπνέει περισσότερο."
       ],
-      "Drag and drop your files here": [
-        "Σύρετε τα αρχεία σας εδώ"
-      ],
       "Edit documents online": [
         "Επεξεργασία εγγράφων online"
       ],
@@ -10213,12 +10198,6 @@
       ],
       "Faster uploads for large or multiple files": [
         "Ταχύτερες μεταφορτώσεις για μεγάλα ή πολλαπλά αρχεία"
-      ],
-      "Files uploaded during this time won’t count towards your storage limit.": [
-        "Τα αρχεία που μεταφορτώθηκαν κατά τη διάρκεια αυτής της περιόδου δε θα υπολογίζονται στο όριο αποθήκευσης σας."
-      ],
-      "Files uploaded now will not count towards your storage limit": [
-        "Τα αρχεία που ανεβάζετε τώρα δε θα υπολογίζονται στο όριο αποθήκευσης σας."
       ],
       "Final approval in progress": [
         "Τελική έγκριση σε εξέλιξη"
@@ -10253,23 +10232,14 @@
       "Invite team members": [
         "Πρόσκληση μελών ομάδας"
       ],
-      "Keep the momentum going by uploading more files using the storage included with your plan.": [
-        "Διατηρήστε τη δυναμική σας ανεβάζοντας περισσότερα αρχεία χρησιμοποιώντας τον αποθηκευτικό χώρο που περιλαμβάνεται στο πακέτο σας."
-      ],
       "Manage access": [
         "Διαχείριση πρόσβασης"
       ],
       "Organize files right from your desktop": [
         "Οργανώστε αρχεία απευθείας από τον υπολογιστή σας"
       ],
-      "Protect your financial documents, ID cards, project files, photos, and more with end-to-end encryption.": [
-        "Προστατέψτε τα οικονομικά έγγραφα, τις ταυτότητες, τα αρχεία έργου, τις φωτογραφίες και πολλά άλλα με διατερματική κρυπτογράφηση."
-      ],
       "Scan the QR code to install the mobile app": [
         "Σαρώστε τον κωδικό QR για να εγκαταστήσετε την εφαρμογή για κινητά"
-      ],
-      "Secure your files": [
-        "Ασφαλίστε τα αρχεία σας"
       ],
       "Securely share files and folders": [
         "Ασφαλής κοινή χρήση αρχείων και φακέλων"
@@ -10283,17 +10253,11 @@
       "The owner needs to confirm sharing access. You'll get an email once it's done.": [
         "Ο κάτοχος πρέπει να επιβεβαιώσει την πρόσβαση κοινής χρήσης. Θα λάβετε ένα μήνυμα ηλεκτρονικού ταχυδρομείου μόλις ολοκληρωθεί."
       ],
-      "Upload your first file": [
-        "Ανεβάστε το πρώτο σας αρχείο"
-      ],
       "Work faster, smarter": [
         "Εργαστείτε πιο γρήγορα, πιο έξυπνα"
       ],
       "Work together": [
         "Συνεργαστείτε"
-      ],
-      "You just snagged some free data and secured your files with end-to-end encryption － in record time!": [
-        "Μόλις αποκτήσατε δωρεάν δεδομένα και ασφαλίσατε τα αρχεία σας με διατερματική κρυπτογράφηση－ σε χρόνο ρεκόρ!"
       ]
     },
     "Onboarding Trial": {
@@ -12500,9 +12464,6 @@
       "${ feature } is now active": [
         "Το ${ feature } είναι πλέον ενεργό"
       ],
-      "${ freeUploadLength } of free uploads.": [
-        "${ freeUploadLength } δωρεάν μεταφορτώσεις."
-      ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } βοηθός γραφής"
       ],
@@ -12899,9 +12860,6 @@
       "Get more storage with ${ MAIL_APP_NAME } Plus": [
         "Αποκτήστε περισσότερο χώρο αποθήκευσης με το ${ MAIL_APP_NAME } Plus"
       ],
-      "Get started with 10 minutes of free uploads, on the house.": [
-        "Ξεκινήστε με 10 λεπτά δωρεάν μεταφορτώσεων, κερασμένα από εμάς."
-      ],
       "Get the apps": [
         "Αποκτήστε τις εφαρμογές"
       ],
@@ -13166,9 +13124,6 @@
       ],
       "Re-signing contacts": [
         "Επανυπογραφή επαφών"
-      ],
-      "Ready, set, upload.": [
-        "Λάβετε θέσεις, έτοιμοι, μεταμορφώστε."
       ],
       "Recommended": [
         "Προτεινόμενο"
@@ -13477,9 +13432,6 @@
       "We'd love to hear from you!": [
         "Θα χαρούμε να ακούσουμε τη γνώμη σας!"
       ],
-      "Welcome offer": [
-        "Προσφορά καλωσορίσματος"
-      ],
       "Welcome to ${ BRAND_NAME } for Business": [
         "Καλώς ορίσατε στο ${ BRAND_NAME } για Business"
       ],
@@ -13548,9 +13500,6 @@
       ],
       "Your welcome actions": [
         "Οι ευπρόσδεκτες ενέργειές σας"
-      ],
-      "You’re off to a great start!": [
-        "Έχετε κάνει μια εξαιρετική αρχή!"
       ],
       "You’ve got 5 GB of storage": [
         "Έχετε 5 GB αποθηκευτικού χώρου"
