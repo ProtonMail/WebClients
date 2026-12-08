@@ -30,6 +30,6 @@ export const getDataRetentionPageAvailability = ({
             // entitlement, which the backend checks.
             isOrgActive &&
             isOrgConfigured &&
-            isOrganizationOneOf(organization, [PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY, PLANS.BUNDLE_PRO_2024]),
+            isOrganizationOneOf(organization, [PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY]),
     };
 };

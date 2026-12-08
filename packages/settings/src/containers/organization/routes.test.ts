@@ -131,19 +131,19 @@ describe('Data retention route', () => {
             ...input,
         }).retentionPolicies.available;
 
-    it.each([PLANS.VISIONARY, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)(
-        'is available to a %s organization',
-        (plan) => {
-            expect(isDataRetentionAvailable(plan)).toBe(true);
-        }
-    );
+    it.each([PLANS.VISIONARY, PLANS.BUNDLE_BIZ_2025] as const)('is available to a %s organization', (plan) => {
+        expect(isDataRetentionAvailable(plan)).toBe(true);
+    });
 
-    it.each([PLANS.MAIL_BUSINESS, PLANS.MAIL_PRO, PLANS.PASS_BUSINESS, PLANS.VPN_BUSINESS] as const)(
-        'is hidden from a %s organization',
-        (plan) => {
-            expect(isDataRetentionAvailable(plan)).toBe(false);
-        }
-    );
+    it.each([
+        PLANS.BUNDLE_PRO_2024,
+        PLANS.MAIL_BUSINESS,
+        PLANS.MAIL_PRO,
+        PLANS.PASS_BUSINESS,
+        PLANS.VPN_BUSINESS,
+    ] as const)('is hidden from a %s organization', (plan) => {
+        expect(isDataRetentionAvailable(plan)).toBe(false);
+    });
 
     it('is hidden from a Visionary organization when the feature flag is off', () => {
         expect(isDataRetentionAvailable(PLANS.VISIONARY, { flags: defaultFlags })).toBe(false);
