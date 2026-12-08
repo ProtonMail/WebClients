@@ -195,6 +195,8 @@ export class DocLoader implements DocLoaderInterface<DocumentState> {
     metrics.docs_time_load_document_histogram.observe({
       Labels: {
         updates: metricsBucketNumberForUpdateCount(documentState.getProperty('baseCommit')?.numberOfMessages() ?? 0),
+        engine: 'v0',
+        docType: documentType,
       },
       Value: timeToLoadInSeconds,
     })

@@ -11,6 +11,7 @@ import {
   type EngineInputs,
   changeEngineSetting,
   chooseEngine,
+  engineForMetrics,
   getPickedEngine,
   getPickedDefaultEngine,
   isEngineOverrideHonoured,
@@ -237,6 +238,23 @@ describe('useEngine', () => {
     expect(setSentryTags).toHaveBeenCalledWith({ engine: 'v1' })
     expect(OpenTracer.trace).toHaveBeenCalledTimes(1)
     expect(OpenTracer.trace).toHaveBeenCalledWith('boot_engine_picked', { engine: 'v1', reason: 'flag' })
+  })
+
+  test('gives the metrics the engine once the load picks it, and tells who waits for it', () => {
+    mockFlagsStatus = { flagsReady: false, flagsError: null }
+    const listener = vi.fn()
+    engineForMetrics.subscribe(listener)
+    const { rerender } = render()
+
+    expect(engineForMetrics.getPicked()).toBeUndefined()
+    expect(listener).not.toHaveBeenCalled()
+
+    mockFlagsStatus = { flagsReady: true, flagsError: null }
+    rerender()
+    rerender()
+
+    expect(engineForMetrics.getPicked()).toBe('v1')
+    expect(listener).toHaveBeenCalledTimes(1)
   })
 
   describe('after a fallback', () => {

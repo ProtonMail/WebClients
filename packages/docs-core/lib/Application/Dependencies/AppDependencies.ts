@@ -36,7 +36,7 @@ import { LoadThreads } from '../../UseCase/LoadThreads'
 import { WebsocketService } from '../../Services/Websockets/WebsocketService'
 import { VerifyMessages } from '../../UseCase/VerifyMessages'
 import type { ImageProxyParams } from '../../Api/Types/ImageProxyParams'
-import { MetricService } from '../../Services/Metrics/MetricService'
+import { MetricService, type EngineForMetrics } from '../../Services/Metrics/MetricService'
 import { GetNode } from '../../UseCase/GetNode'
 import { PublicDocLoader } from '../../Services/DocumentLoader/PublicDocLoader'
 import type { UnleashClient } from '@proton/unleash/UnleashClient'
@@ -67,6 +67,8 @@ export type AppDependenciesOptions = {
   getVerificationKey?: (email: string) => Promise<PublicKeyReference[]>
   createDocumentNode?: CreateDocumentNode
   logger?: LoggerInterface
+  /** The load's engine, for the heartbeat's `engine` label. The private app gives it; without it, `v0` */
+  engineForMetrics?: EngineForMetrics
 }
 
 export class AppDependencies extends DependencyContainer {
@@ -84,6 +86,7 @@ export class AppDependencies extends DependencyContainer {
       getVerificationKey: providedGetVerificationKey,
       createDocumentNode: providedCreateDocumentNode,
       logger: providedLogger,
+      engineForMetrics,
     }: AppDependenciesOptions = {},
   ) {
     super()
@@ -158,7 +161,7 @@ export class AppDependencies extends DependencyContainer {
     })
 
     this.bind(App_TYPES.MetricService, () => {
-      return new MetricService(api, mode)
+      return new MetricService(api, mode, engineForMetrics)
     })
 
     this.bind(App_TYPES.RealtimeEncryptionService, () => {

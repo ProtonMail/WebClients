@@ -37,6 +37,7 @@ import type { DocsStore } from '~/redux-store/store'
 import { extraThunkArguments } from '~/redux-store/thunk'
 import { useSheetsFavicon } from '../../hooks/useSheetsFavicon'
 import TracerLoader from '../../tracer/TracerLoader'
+import { getPickedEngine } from '../../utils/engine'
 import { useIsDarkThemeEnabled } from '../../utils/flags'
 import { AccountDocumentThemeBase } from '../../utils/documentThemeBase'
 import { bootstrapApp } from './__utils/bootstrap'
@@ -116,6 +117,7 @@ function useAppState() {
             critical: report[AvailabilityTypes.CRITICAL] ? 'true' : 'false',
             error: report[AvailabilityTypes.ERROR] ? 'true' : 'false',
             sentry: report[AvailabilityTypes.SENTRY] ? 'true' : 'false',
+            engine: getPickedEngine()?.engine ?? 'v0',
           })
         })
 

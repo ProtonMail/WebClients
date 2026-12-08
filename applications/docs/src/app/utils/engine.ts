@@ -122,6 +122,7 @@ export function resetPickedEngineForTests() {
   picked = undefined
   pickedDefaultEngine = undefined
   tagged = undefined
+  taggedListeners.clear()
 }
 
 function pickEngine(inputs: EngineInputs): EngineChoice {
@@ -200,6 +201,22 @@ export function changeEngineSetting(setting: EngineSetting): boolean {
 
 let tagged: Engine | undefined
 
+const taggedListeners = new Set<() => void>()
+
+/**
+ * The load's engine for the `engine` label of metrics both engines send, given to the signed-in app's Application for
+ * its heartbeat: undefined until the load picks one, as on the homepage and in a spreadsheet, which are v0's.
+ */
+export const engineForMetrics = {
+  getPicked: (): Engine | undefined => tagged,
+  subscribe: (listener: () => void) => {
+    taggedListeners.add(listener)
+    return () => {
+      taggedListeners.delete(listener)
+    }
+  },
+}
+
 /** Tags Sentry's events with the load's engine, and traces the pick once; a fallback's load reports the fallback */
 function tagEngine({ engine, reason }: EngineChoice) {
   if (tagged === engine) {
@@ -207,6 +224,7 @@ function tagEngine({ engine, reason }: EngineChoice) {
   }
   tagged = engine
   setSentryTags({ engine })
+  taggedListeners.forEach((listener) => listener())
   void OpenTracer.trace('boot_engine_picked', { engine, reason })
   if (reason === 'fallback') {
     reportPinnedFallbackOnce()
