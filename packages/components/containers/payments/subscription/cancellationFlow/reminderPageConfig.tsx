@@ -1,6 +1,6 @@
 import { PLANS } from '@proton/payments/core/constants';
-import { type MaybeFreeSubscription, getPlan } from '@proton/payments/core/subscription/helpers';
-import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import { getPlan } from '@proton/payments/core/subscription/helpers';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import { getBundleConfig } from './config/bundle';
@@ -21,12 +21,12 @@ export const getReminderPageConfig = ({
     scribeToLumo = false,
 }: {
     app?: APP_NAMES;
-    subscription: MaybeFreeSubscription;
+    subscription: Subscription;
     scribeToLumo?: boolean;
 }): PlanConfig | null => {
     const plan = getPlan(subscription);
 
-    if (!plan || !isPaidSubscription(subscription)) {
+    if (!plan) {
         return null;
     }
 

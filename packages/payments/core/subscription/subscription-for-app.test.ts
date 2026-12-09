@@ -10,6 +10,7 @@ import {
     appsByProductFlag,
     getProductFlagForApp,
     getSubscriptionForApp,
+    getSubscriptionsCoveringApp,
     isMissingAppProduct,
 } from './subscription-for-app';
 
@@ -149,5 +150,24 @@ describe('isMissingAppProduct', () => {
         expect(
             isMissingAppProduct({ app: APPS.PROTONMAIL, subscriptions, entitlementCatalog: undefined, isFree: false })
         ).toBe(false);
+    });
+});
+
+describe('getSubscriptionsCoveringApp', () => {
+    const subscriptionsWithPlanIds = (...plans: PLANS[]) => plans.map((plan) => buildSubscription(plan, { ID: plan }));
+
+    const coveringIds = (subscriptions: Subscription[], appName: APP_NAMES) =>
+        getSubscriptionsCoveringApp(subscriptions, catalogWithProdProductFlags, appName).map(({ ID }) => ID);
+
+    it('keeps only the subscriptions granting the product flag of the app', () => {
+        const subscriptions = subscriptionsWithPlanIds(PLANS.MAIL, PLANS.LUMO, PLANS.DRIVE, PLANS.BUNDLE);
+
+        expect(coveringIds(subscriptions, APPS.PROTONMAIL)).toEqual([PLANS.MAIL, PLANS.BUNDLE]);
+        expect(coveringIds(subscriptions, APPS.PROTONCALENDAR)).toEqual([PLANS.MAIL, PLANS.BUNDLE]);
+        expect(coveringIds(subscriptions, APPS.PROTONDRIVE)).toEqual([PLANS.DRIVE, PLANS.BUNDLE]);
+    });
+
+    it('returns no subscription for an app without a product flag', () => {
+        expect(coveringIds(subscriptionsWithPlanIds(PLANS.MAIL, PLANS.BUNDLE), APPS.PROTONACCOUNT)).toEqual([]);
     });
 });
