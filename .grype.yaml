@@ -268,13 +268,14 @@ ignore:
           type: npm
           version: 10.2.6
 
-    ## tar@7.5.24 (via node-gyp, cacache, app-builder-lib, @mapbox/node-pre-gyp, @netlify/edge-bundler)
+    ## tar@7.5.24 (via node-gyp, cacache, @mapbox/node-pre-gyp, @netlify/edge-bundler)
     # Accepted risk: patched only in 8.0.0 (8.0.2 for GHSA-7c32-79xj-j3jp), an ESM-only rewrite on web
-    # streams that needs Node.js 22 and drops the v7 callbacks, Node.js streams and sync option. Every
-    # parent, at its latest release (node-gyp 13.1.0, @mapbox/node-pre-gyp 2.0.3, app-builder-lib
-    # 26.18.0, @netlify/edge-bundler 16.2.0), still requires ^7, so an override would break them.
-    # Every advisory needs a crafted archive. Build and dev tooling only (native module builds,
-    # electron-builder, Netlify dev), extracting release archives downloaded from upstream; tar is
+    # streams that needs Node.js 22 and drops the v7 callbacks, Node.js streams and sync option.
+    # @mapbox/node-pre-gyp 2.0.3 and @netlify/edge-bundler 16.2.0, both latest, still require ^7, so
+    # an override would break them. node-gyp moved to tar 8 only in 13.2.0, which needs Node.js
+    # ^22.22.2, while @electron/rebuild 4.2.1 (latest) still asks for node-gyp ^12.
+    # Every advisory needs a crafted archive. Build and dev tooling only (native module builds for
+    # Electron Forge, Netlify dev), extracting release archives downloaded from upstream; tar is
     # never in a production bundle.
     - vulnerability: GHSA-25mm-r35j-6hgm
       reason: >-
@@ -412,6 +413,20 @@ ignore:
     - vulnerability: GHSA-p96f-8xj2-g85p
       reason: >-
           Accepted: PAX size reapplication file smuggling; needs a crafted archive, and build and dev tooling only extracts upstream release archives; patched only in 8.0.0, which no parent release accepts yet.
+      package:
+          name: tar
+          type: npm
+          version: 7.5.24
+    - vulnerability: GHSA-5qxq-cgm8-6j7r
+      reason: >-
+          Accepted: heap exhaustion from a deep symlink linkpath in async extraction; needs a crafted archive, and build and dev tooling only extracts upstream release archives; patched only in 8.0.0, which no parent release accepts yet.
+      package:
+          name: tar
+          type: npm
+          version: 7.5.24
+    - vulnerability: GHSA-343g-5v7x-x325
+      reason: >-
+          Accepted: out-of-memory from an uncapped linkpath in async path reservation; needs a crafted archive, and build and dev tooling only extracts upstream release archives; patched only in 8.0.0, which no parent release accepts yet.
       package:
           name: tar
           type: npm
