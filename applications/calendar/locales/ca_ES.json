@@ -142,7 +142,7 @@
         "Cancel·la la subscripció"
       ],
       "Cancel trial": [
-        "Cancel·lar la prova"
+        "Cancel·la la prova"
       ],
       "Cancel trial and pay": [
         "Cancel·la la prova i paga"
@@ -1627,6 +1627,9 @@
       ],
       "Website access problem": [
         "Problema d'acces a la web"
+      ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
       ]
     },
     "Button": {
@@ -4161,6 +4164,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "La vostra connexió de Zoom ha caducat. Torneu a connectar-vos per continuar."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
       ]
     },
     "error": {
@@ -5206,7 +5212,7 @@
         "Us queda ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a no perdre l'accés. ${ learnMoreLink }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
-        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la vostra subscripció. ${ learnMoreLink }"
+        "Us queden ${ timeRemaining } de la vostra prova. ${ addPaymentMethodLink } per a mantenir la subscripció. ${ learnMoreLink }"
       ],
       "${ updated } contact updated successfully.": [
         "${ updated } contacte actualitzat amb èxit.",
@@ -12606,7 +12612,7 @@
     },
     "Tooltip": {
       "Add a data recovery method to unlock your data if you forget your password.": [
-        "Afegeix un mètode de recuperació de dades per desbloquejar-les si oblideu la contrasenya."
+        "Afegiu un mètode de recuperació de dades per a desbloquejar-les si oblideu la contrasenya."
       ],
       "Add a recovery email or phone so you can reset your password if you forget it.": [
         "Afegiu un correu electrònic o un telèfon de recuperació per a poder restablir la contrasenya si l'oblideu."
@@ -12621,7 +12627,7 @@
         "Canvieu la data d'inici per a anul·lar la selecció"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Creeu una frase de recuperació per poder recuperar les dades si oblideu la contrasenya."
+        "Creeu una frase de recuperació per a poder recuperar les dades si oblideu la contrasenya."
       ],
       "Customize import to reduce the number of folders": [
         "Personalitza la importació per reduir el nombre de carpetes"
@@ -12729,7 +12735,7 @@
     },
     "tryduo2026: Action": {
       "Get ${ discount }% off ${ planName }": [
-        "Obtingueu un ${ discount }% de descompte al ${ planName }"
+        "Obtingueu un ${ discount }% de descompte a ${ planName }"
       ],
       "Get ${ planName }": [
         "Obtingueu el pla ${ planName }"
@@ -12740,7 +12746,7 @@
         "/mes"
       ],
       "2 TB of storage to share": [
-        "2 TB d'emmagatzematge per compartir"
+        "2 TB d'emmagatzematge per a compartir"
       ],
       "2 user accounts": [
         "2 comptes d'usuari"
@@ -12784,7 +12790,7 @@
         "Aquest usuari obtindrà drets d'administrador la pròxima vegada que iniciï la sessió."
       ],
       "Upgrade to a supported plan to use admin roles.": [
-        "Milloreu a un pla compatible per utilitzar rols d'administrador/a."
+        "Milloreu el pla a un de compatible per a utilitzar rols d'administrador."
       ],
       "You can't change your own roles. Ask another admin to change them.": [
         "No podeu canviar els vostres propis rols. Demaneu a un altre administrador que ho faci."

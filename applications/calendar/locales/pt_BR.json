@@ -1127,7 +1127,7 @@
         "${ ips } servidores VPN dedicados"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_APP_NAME }"
+        "Assistente de IA ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuário)",
@@ -1140,11 +1140,11 @@
         "${ LUMO_APP_NAME } licenças"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licenças de assistente de escrita"
+        "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -1163,16 +1163,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença do ${ LUMO_APP_NAME }",
-        "${ seats } licenças do ${ LUMO_APP_NAME }"
+        "${ seats } licença ${ LUMO_APP_NAME }",
+        "${ seats } licenças ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -1273,7 +1273,7 @@
         "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ LUMO_SHORT_APP_NAME } ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
       ]
     },
     "Attached ics file error": {
@@ -1318,10 +1318,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -1542,7 +1542,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -1627,6 +1627,9 @@
       ],
       "Website access problem": [
         "Problema de acesso ao site"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ]
     },
     "Button": {
@@ -4161,6 +4164,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Sua conexão do Zoom expirou. Reconecte-se para continuar."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
       ]
     },
     "error": {
@@ -5139,13 +5145,13 @@
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui ${ BRAND_NAME } assistente de escrita Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência com criptografia de ponta a ponta. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -6696,6 +6702,9 @@
       ],
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "Seu acesso será restringido em breve. ${ subscribeLink } para manter ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefícios ou ${ downgradeLink }."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Com base na sua solicitação, um assistente de IA pode pedir mais informações ou oferecer uma solução antes de transferir você para um atendente humano. ${ learnMoreLink }"
       ]
     },
     "info": {
@@ -7827,7 +7836,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -8185,13 +8194,13 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -11086,6 +11095,15 @@
       ],
       "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
         "Para Google Play: basta iniciar sessão na sua conta da Play Store e pressionar ${ subscriptions }."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Para Apple App Store: inicie a sessão na sua conta da Apple App Store e selecionar ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Controle suas assinaturas na Google Play e Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Seus planos foram adquiridos através dos aplicativos para Android e iOS. Por isso, para fazer alterações nos seus planos ou atualizar os seus dados de pagamento, você precisará acessar a loja que usou para cada plano."
       ]
     },
     "subscription downgrading info": {
@@ -11792,7 +11810,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Account recovery": [
         "Recuperação de conta"

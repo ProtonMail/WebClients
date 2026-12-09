@@ -1190,6 +1190,13 @@
       ],
       "Writing assistant seats": [
         "Skriveassistentpladser"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } plads til ${ LUMO_SHORT_APP_NAME }-skriveassistenten",
+        "${ seats } pladser til ${ LUMO_SHORT_APP_NAME }-skriveassistenten"
       ]
     },
     "Alarm notification": {
@@ -1725,7 +1732,7 @@
     },
     "Calendar sharing access option label": {
       "Edit (view, create or edit event details)": [
-        "Rediger (vis, opret og rediger begivenhedsoplysninger)"
+        "Rediger (vis, opret og rediger begivenhedsdetaljer)"
       ],
       "View (see all event details)": [
         "Vis (se alle detaljer om begivenheden)"
@@ -4139,6 +4146,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Din Zoom-forbindelse er udløbet. Tilslut igen for at fortsætte."
+      ],
+      "Meeting not created. Try again.": [
+        "Mødet er ikke oprettet. Prøv igen."
       ]
     },
     "error": {
@@ -4555,6 +4565,12 @@
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
         "Din browser understøtter ikke sikkerhedsnøgler. Prøv en anden browser."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Anmodningen om sikkerhedsnøglen blev annulleret eller udløb. Prøv igen."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Din enhed kunne ikke gennemføre anmodningen om sikkerhedsnøglen. Prøv igen eller brug en anden login-metode."
       ]
     },
     "fido2: Info": {
@@ -6612,6 +6628,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Du har nået grænsen for reservationspladser (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "For at holde din konto beskyttet, bedes du bekræfte at det virkelig er dig før du fortsætter."
       ]
     },
     "info": {
@@ -7373,6 +7392,9 @@
       ],
       "Built-in 2FA authenticator": [
         "Indbygget tofaktorgodkendelse"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "Adgangskode til ${ BRAND_NAME }-kontoen"
       ]
     },
     "label": {
@@ -8882,6 +8904,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "Du kan have mere end én administrator. Alle administratorer kan tilføje og administrere brugere, men kun den primære administrator har kontrol over fakturering."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede dokumenter."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: Opret, rediger og arbejd sammen på end-to-end-krypterede regneark."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -12234,7 +12262,7 @@
         "Forenkle adgangskodehåndtering"
       ],
       "Special offer": [
-        "Special tilbud"
+        "Særtilbud"
       ],
       "Start a new import": [
         "Start en ny import"
@@ -12385,6 +12413,9 @@
       ],
       "Your shorter address is now ready": [
         "Din kortere adresse er nu klar"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12511,6 +12542,27 @@
       ],
       "Version 6 OpenPGP key": [
         "OpenPGP-nøgle version 6"
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "Tilføj en gendannelsesmetode for at låse op for dine data, hvis du glemmer din adgangskode."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "Tilføj en e-mail eller telefon til gendannelse, så du kan nulstille din adgangskode, hvis du glemmer den."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Opret en gendannelsessætning, så du kan gendanne dine data, hvis du glemmer din adgangskode."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "Generer en gendannelsessætning for at beskytte din konto mod datatab."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Nogle af dine data er låst. Brug en gendannelsesmetode for at låse op for dem."
+      ],
+      "Your recovery file is out of date. Download a new one so you can still recover your data.": [
+        "Din gendannelsesfil er udløbet. Download en ny, så du stadig kan gendanne dine data."
+      ],
+      "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
+        "Din gendannelsessætning er udløbet. Opret en ny, så du stadig kan gendanne dine data."
       ]
     },
     "tooltip": {
@@ -13059,6 +13111,71 @@
       ],
       "This version of Tor Browser is not supported. Please update to the latest ${ stableRelease }": [
         "Denne version af Tor Browser er ikke understøttet. Opdater venligst til den seneste ${ stableRelease }"
+      ]
+    },
+    "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per bruger"
+      ],
+      "${ storage } shared": [
+        "${ storage } delt"
+      ],
+      "10 years": [
+        "10 år"
+      ],
+      "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
+        "Et VPN-serverniveau i ${ VPN_APP_NAME } med højere kapacitet: markant færre mennesker deler hver enkelt, og de bruger ${ BRAND_NAME }-ejede IP-adresser. Hurtig tilslutning vælger dem automatisk hvor de er tilgængelige."
+      ],
+      "Calendars": [
+        "Kalendere"
+      ],
+      "Custom email domains": [
+        "Tilpassede e-maildomæner"
+      ],
+      "Email addresses": [
+        "E-mailadresser"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliasser"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Navngivet efter de personer der gjorde ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } muligt igennem crowdfunding i 2014. Alle premium ${ BRAND_NAME }-tjenester i ét abonnement."
+      ],
+      "New ${ BRAND_NAME } services at no extra cost": [
+        "Nye ${ BRAND_NAME }-tjenester uden ekstra betaling"
+      ],
+      "Password vaults": [
+        "Bokse til adgangskoder"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Calendar, Drive og Pass"
+      ],
+      "Previous versions": [
+        "Tidligere versioner"
+      ],
+      "Storage": [
+        "Lagerplads"
+      ],
+      "Subscribers only": [
+        "Kun abonnenter"
+      ],
+      "Ultra servers": [
+        "Ultra-servere"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultra-servere, reserveret til dig"
+      ],
+      "Unlimited": [
+        "Unlimited"
+      ],
+      "Up to ${ limit }": [
+        "Op til ${ limit }"
+      ],
+      "Users": [
+        "Brugere"
+      ],
+      "VPN devices at once": [
+        "VPN-enheder samtidig"
       ]
     }
   }

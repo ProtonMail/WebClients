@@ -1067,6 +1067,12 @@
       ],
       "Yes, it was me": [
         "Ja, das war ich"
+      ],
+      "No, it wasn't me": [
+        "Nein, das war ich nicht"
+      ],
+      "review your active sessions": [
+        "Überprüfe deine laufenden Sitzungen"
       ]
     },
     "action": {
@@ -1621,6 +1627,9 @@
       ],
       "Website access problem": [
         "Zugriffsproblem auf eine Website"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ]
     },
     "Button": {
@@ -4155,6 +4164,9 @@
       ],
       "Meeting not created. Try again.": [
         "Meeting nicht erstellt. Versuche es erneut."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
       ]
     },
     "error": {
@@ -4769,6 +4781,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } Apps"
       ]
     },
     "ICS event error": {
@@ -6662,6 +6677,31 @@
       ],
       "View request": [
         "Anfrage ansehen"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung.",
+        "${ requestCount } neue Anmeldungen in dein ${ BRAND_NAME } Konto brauchen deine Genehmigungen."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Neue Anmeldung in dein ${ BRAND_NAME } Konto braucht deine Genehmigung."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Es wurde versucht, sich mit deinem Passwort in dein ${ BRAND_NAME }-Konto einzuloggen. Bestätige, dass du es warst, um fortzufahren."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Je nach deiner Anfrage könnte ein KI-Assistent dich um weitere Informationen bitten oder dir eine Lösung anbieten, bevor er dich an einen persönlichen Berater weiterleitet. ${ learnMoreLink }"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Für diese Anmeldung sind keine Geräte- oder Standortdetails verfügbar. Bestätige die Anmeldung nur, wenn du dich gerade anmeldest."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Da jemand anderes dein Passwort kennen könnte, ändere es jetzt und ${ reviewSessions }, um sicherzustellen, dass niemand sonst Zugriff hat."
+      ],
+      "This sign-in request is no longer pending": [
+        "Diese Anmeldeanfrage ist nicht mehr ausstehend"
+      ],
+      "Unknown app": [
+        "Unbekannte App"
       ]
     },
     "info": {
@@ -9784,6 +9824,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Etwas ist schiefgelaufen. Die Google Pay-Verifizierung ist fehlgeschlagen."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Ein Fehler ist aufgetreten. Die Überprüfung von ${ IDEAL_WERO_BRAND_NAME } ist fehlgeschlagen."
       ]
     },
     "Payments.iDEAL": {
@@ -13266,6 +13309,24 @@
       "API access, with ${ credits } credit a month per user": [
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ]
     },
     "lumo_2026: Info": {

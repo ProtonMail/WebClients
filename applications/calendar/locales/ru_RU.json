@@ -1033,6 +1033,9 @@
       ],
       "Yes, it was me": [
         "Да, это я"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ]
     },
     "action": {
@@ -1888,6 +1891,12 @@
         "Итого за ${ cycle } месяца",
         "Итого за ${ cycle } месяцев",
         "Итого за ${ cycle } месяца"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ]
     },
     "Collapsible tooltip": {
@@ -6642,6 +6651,12 @@
       ],
       "Sign-in approved": [
         "Вход подтверждён"
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
+      "View request": [
+        "Посмотреть запрос"
       ]
     },
     "info": {
@@ -9259,6 +9274,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша подписка скоро обновится"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
       ]
     },
     "Offer fearue": {
@@ -9379,6 +9397,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша полная подписка на ${ planTitle } начинается ${ boldEndDate }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ]
     },
     "Option": {
@@ -13256,6 +13277,11 @@
     "Payments.Saved payment method details": {
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay — карта, заканчивающаяся на ${ Last4 }"
+      ]
+    },
+    "Event popover close button": {
+      "Close": [
+        "Закрыть"
       ]
     }
   }
