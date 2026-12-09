@@ -203,7 +203,7 @@ export const useVpnPlusFromFreeUpsells = ({
 };
 
 interface Props extends UpsellsHook {
-    subscription: Subscription;
+    subscription?: Subscription;
 }
 
 const VpnPlusFromFree = ({ subscription, upsells, handleExplorePlans }: Props) => {
@@ -226,7 +226,7 @@ const VpnPlusFromFree = ({ subscription, upsells, handleExplorePlans }: Props) =
                 header={<PlanIconName logo={<PlanIcon planName={plan} />} topLine={PLAN_NAMES[plan]} />}
                 upsellPanels={
                     <>
-                        {subscription && upsells && (
+                        {upsells && (
                             <div className="flex flex-column lg:flex-row gap-4 flex-nowrap mb-4">
                                 <UpsellPanelsV2 upsells={upsells} subscription={subscription} />
                             </div>

@@ -51,14 +51,14 @@ export const getSubscriptionsCoveringApp = (
     );
 };
 
-export const getSubscriptionForApp = (
+export const getSubscriptionWithAppProduct = (
     subscriptions: Subscription[],
     entitlementCatalog: EntitlementCatalog | undefined,
     appName: APP_NAMES
 ): Subscription | undefined => {
     const productFlag = getProductFlagForApp(appName);
     if (!productFlag) {
-        return subscriptions[0];
+        return undefined;
     }
 
     const candidates = subscriptions
@@ -69,13 +69,20 @@ export const getSubscriptionForApp = (
         .filter((candidate) => candidate.productFlags.includes(productFlag));
 
     if (candidates.length === 0) {
-        return subscriptions[0];
+        return undefined;
     }
 
     return candidates.reduce((best, candidate) =>
         candidate.productFlags.length > best.productFlags.length ? candidate : best
     ).subscription;
 };
+
+export const getSubscriptionForApp = (
+    subscriptions: Subscription[],
+    entitlementCatalog: EntitlementCatalog | undefined,
+    appName: APP_NAMES
+): Subscription | undefined =>
+    getSubscriptionWithAppProduct(subscriptions, entitlementCatalog, appName) ?? subscriptions[0];
 
 export const isMissingAppProduct = ({
     app,

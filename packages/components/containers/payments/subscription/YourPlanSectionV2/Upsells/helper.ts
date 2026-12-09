@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extensions/useMultiSubscriptionContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
-import type { PLANS } from '@proton/payments/core/constants';
+import { CYCLE, type PLANS } from '@proton/payments/core/constants';
 import type { FreeSubscription, PlanIDs } from '@proton/payments/core/interface';
 import { getPrice } from '@proton/payments/core/price-helpers';
 import { getMaximumCycleForApp, getPlan, getPlanIDs } from '@proton/payments/core/subscription/helpers';
@@ -160,4 +160,9 @@ export const getDashboardUpsellV2 = ({ plan, openSubscriptionModal, ...rest }: G
             }),
         ...rest,
     });
+};
+
+export const useCanSaveByExtendingPlan = (app: APP_NAMES, subscription: Subscription | undefined) => {
+    const { showSavings } = useSubscriptionPriceComparison(app, subscription);
+    return subscription?.Cycle === CYCLE.MONTHLY && showSavings;
 };

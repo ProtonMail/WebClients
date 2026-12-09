@@ -275,7 +275,7 @@ export const useMeetProfessionalFromFreeUpsells = ({
 };
 
 interface Props extends UpsellsHook {
-    subscription: Subscription;
+    subscription?: Subscription;
     loadingSubscriptionModal: boolean;
     b2bMonthlyUpsells: Upsell[];
     b2bYearlyUpsells: Upsell[];
@@ -298,7 +298,7 @@ const MeetProfessionalFromFree = ({
         <UpsellMultiBox
             upsellPanels={
                 <>
-                    {subscription && upsells && (
+                    {upsells && (
                         <div className="flex flex-column lg:flex-row gap-4 flex-nowrap mb-4">
                             <UpsellPanelsV2 upsells={upsells} subscription={subscription} />
                         </div>
