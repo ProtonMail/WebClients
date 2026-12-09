@@ -5,13 +5,12 @@ import type { ReactNode } from 'react'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
+import type { UserModel } from '@proton/shared/lib/interfaces/User'
 
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import type { ThemeChoice } from '~/utils/editorTheme'
 import { sendEditorBasics, useEditorBasicsInSync, useUserName } from './useEditorBasics'
-
-let mockUser = { DisplayName: 'Alice A.', Name: 'alice', Email: 'alice@example.com' }
-vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [mockUser] }))
 
 const BOB = { ID: 'CONTACT_BOB', Email: 'bob@example.com', Name: 'Bob B.' } as ContactEmail
 const CAROL = { ID: 'CONTACT_CAROL', Email: 'carol@example.com', Name: 'Carol C.' } as ContactEmail
@@ -97,9 +96,9 @@ describe('useUserName', () => {
     [{ DisplayName: '', Name: 'alice', Email: 'alice@example.com' }, 'alice'],
     [{ DisplayName: '', Name: '', Email: 'alice@example.com' }, 'alice@example.com'],
   ])("is the user's name for presence from %j: %s", (user, userName) => {
-    mockUser = user
-
-    const { result } = renderHook(() => useUserName())
+    const { result } = renderHook(() => useUserName(), {
+      wrapper: withDocsSession(createTestDocsSession({ useUser: () => user as UserModel })),
+    })
 
     expect(result.current).toBe(userName)
   })

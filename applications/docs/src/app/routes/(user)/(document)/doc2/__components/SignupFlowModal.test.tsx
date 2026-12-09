@@ -3,17 +3,21 @@ import React, { act } from 'react'
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { setLocation } from '@proton/vitest-config/setLocation'
 import { DOCS_SIGNIN, DOCS_SIGNUP } from '../../../../../utils/urls'
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors'
 
 import { useDocsUrlPublicToken } from '@proton/docs-shared/Hooks/useDocsUrlPublicToken'
+import type { DocsSession } from '~/session/docsSession'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { SignupFlowModal } from './SignupFlowModal'
 import { RedirectAction } from '@proton/docs-shared/DocumentAction'
 
-vi.mock('@proton/app-context/useApi')
-const mockedUseApi = vi.mocked(useApi)
+// The session's API calls the API each test sets, as `useApi()`'s mock returned it
+let mockApi = vi.fn()
+const wrapper = withDocsSession(
+  createTestDocsSession({ api: ((...args: unknown[]) => mockApi(...args)) as unknown as DocsSession['api'] }),
+)
 
 vi.mock('~/components/document/public/telemetry', async () => ({
   ...(await vi.importActual('~/components/document/public/telemetry')),
@@ -89,6 +93,7 @@ describe('SignupFlowModal', () => {
         onClose={() => {}}
         onExit={() => {}}
       />,
+      { wrapper },
     )
     expect(screen.getByTestId('public-share-signup-modal-email')).toBeInTheDocument()
   })
@@ -102,6 +107,7 @@ describe('SignupFlowModal', () => {
         onClose={() => {}}
         onExit={() => {}}
       />,
+      { wrapper },
     )
     const emailInput = screen.getByTestId<HTMLInputElement>('public-share-signup-modal-email')
 
@@ -111,8 +117,7 @@ describe('SignupFlowModal', () => {
   })
 
   it('should handle form submission and API responses correctly', async () => {
-    const mockApi = vi.fn()
-    mockedUseApi.mockReturnValue(mockApi)
+    mockApi = vi.fn()
     mockApi.mockResolvedValue({ Code: 1000 })
 
     render(
@@ -123,6 +128,7 @@ describe('SignupFlowModal', () => {
         onClose={() => {}}
         onExit={() => {}}
       />,
+      { wrapper },
     )
     const emailInput = screen.getByTestId('public-share-signup-modal-email')
     const submitButton = screen.getByText('Continue')
@@ -140,8 +146,7 @@ describe('SignupFlowModal', () => {
   })
 
   it('should redirect to SIGN_IN if email is already used', async () => {
-    const mockApi = vi.fn()
-    mockedUseApi.mockReturnValue(mockApi)
+    mockApi = vi.fn()
     mockApi.mockRejectedValue({ data: { Code: API_CUSTOM_ERROR_CODES.ALREADY_USED, Error: 'test message' } })
 
     render(
@@ -152,6 +157,7 @@ describe('SignupFlowModal', () => {
         onClose={() => {}}
         onExit={() => {}}
       />,
+      { wrapper },
     )
     const emailInput = screen.getByTestId('public-share-signup-modal-email')
     const submitButton = screen.getByText('Continue')
@@ -167,8 +173,7 @@ describe('SignupFlowModal', () => {
   })
 
   it('should display an error message for other API errors', async () => {
-    const mockApi = vi.fn()
-    mockedUseApi.mockReturnValue(mockApi)
+    mockApi = vi.fn()
 
     mockApi.mockRejectedValue({ data: { Code: '123456', Error: 'Some error occurred' } })
 
@@ -180,6 +185,7 @@ describe('SignupFlowModal', () => {
         onClose={() => {}}
         onExit={() => {}}
       />,
+      { wrapper },
     )
     const emailInput = screen.getByTestId('public-share-signup-modal-email')
     const submitButton = screen.getByText('Continue')

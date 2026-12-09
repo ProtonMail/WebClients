@@ -1,11 +1,11 @@
 import { useCallback } from 'react'
 import { c } from 'ttag'
 
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { useNotifications } from '@proton/app-context/useNotifications'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 
@@ -59,14 +59,14 @@ export function usePublicDocumentCopying({
   getName: () => string
   getState: () => Promise<Uint8Array<ArrayBuffer>>
 }) {
-  const { getLocalID } = useAuthentication()
+  const session = useDocsSession()
   const { logger } = useApplication()
   const { createNotification } = useNotifications()
 
   return useCallback(() => {
     // Opened straight at its URL, on the click. A blocked popup leaves this page as it is: the copier must be another
     // window, whose opener this page is.
-    const handle = window.open(getCopierUrl(getLocalID()), '_blank')
+    const handle = window.open(getCopierUrl(session.localId), '_blank')
     if (!handle) {
       logger.warn('The copy window was blocked')
       createNotification({
@@ -95,5 +95,5 @@ export function usePublicDocumentCopying({
       }
     }
     window.addEventListener('message', handleCopierMessage)
-  }, [createNotification, getLocalID, getName, getState, logger])
+  }, [createNotification, session, getName, getState, logger])
 }

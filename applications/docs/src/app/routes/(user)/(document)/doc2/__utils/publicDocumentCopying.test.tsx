@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
 
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { usePublicDocumentCopying } from './publicDocumentCopying'
 
 const mockLogger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
@@ -84,7 +84,7 @@ describe('usePublicDocumentCopying', () => {
 
 function renderCopying({ getState = async () => STATE }: { getState?: () => Promise<Uint8Array<ArrayBuffer>> }) {
   const wrapper = ({ children }: { children: ReactNode }) => (
-    <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>{children}</AuthenticationContext.Provider>
+    <DocsSessionProvider session={createTestDocsSession({ localId: 1 })}>{children}</DocsSessionProvider>
   )
   const { result } = renderHook(() => usePublicDocumentCopying({ getName: () => 'Plans', getState }), { wrapper })
   return result.current

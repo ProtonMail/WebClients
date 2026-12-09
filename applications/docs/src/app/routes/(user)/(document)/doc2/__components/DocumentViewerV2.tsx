@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
-import { useContactEmails } from '@proton/account/contactEmails/hooks'
-import { useGetUserSettings } from '@proton/account/userSettings/hooks'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
@@ -17,6 +13,7 @@ import { useGetFlag } from '@proton/unleash/useGetFlag'
 import type { PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 
 import { EditorFrame } from '~/components/document/EditorFrame'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
@@ -95,11 +92,10 @@ export function DocumentViewerV2({
 }: DocumentViewerV2Props) {
   const { logger, isPublicMode } = useApplication()
   const { APP_VERSION, API_URL } = useConfig()
-  const { UID } = useAuthentication()
-  const api = useApi()
+  const docsSession = useDocsSession()
+  const { uid, api, getUserSettings } = docsSession
   const isFlagEnabled = useGetFlag()
   const client = useRealtimeClient()
-  const getUserSettings = useGetUserSettings()
   const [wordCount, setWordCountInfo] = useWordCountState()
   const [modal, showModal] = useGenericAlertModal()
   const { isDebugMode, toggleDebugMode } = useDebugMode()
@@ -107,7 +103,7 @@ export function DocumentViewerV2({
   const userName = useUserName()
   // Undefined until they load. Adapted from
   // `applications/docs/src/app/routes/(user)/(document)/doc/__components/PrivateHookChangesToEvents.tsx`
-  const [contactEmails] = useContactEmails()
+  const contactEmails = docsSession.useContactEmails()
   const { createNotification } = useNotifications()
   const suggestionsAllowed = useSuggestionsAllowed()
   // Stable, as the Loader builds the bridge with them once: each runs the latest render's code
@@ -137,7 +133,7 @@ export function DocumentViewerV2({
       logger,
     ),
   )
-  const fetchImage = useEvent((url: string) => fetchExternalImageAsBase64(url, { apiUrl: API_URL, uid: UID }))
+  const fetchImage = useEvent((url: string) => fetchExternalImageAsBase64(url, { apiUrl: API_URL, uid }))
   const onPresenceUpdate = useEvent((update: Uint8Array<ArrayBuffer>) => receivePresenceFromEditor(update))
   const getDocumentName = useEvent(() => node && getNodeName(node))
   // The viewer is keyed by the document, so these never change for it

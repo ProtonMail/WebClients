@@ -129,6 +129,7 @@ export default defineConfig({
       appAlias('~/drive-sdk', 'src/app/drive-sdk'),
       appAlias('~/utils', 'src/app/utils'),
       appAlias('~/redux-store', 'src/app/redux-store'),
+      appAlias('~/session', 'src/app/session'),
       appAlias('~/homepage', 'src/app/homepage'),
       appAlias('~/config', 'src/app/config'),
     ],

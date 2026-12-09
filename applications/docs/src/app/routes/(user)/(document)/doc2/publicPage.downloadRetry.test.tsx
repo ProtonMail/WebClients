@@ -4,8 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
-
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { PublicDocumentViewerProps } from './__components/PublicDocumentViewer'
@@ -44,17 +43,16 @@ test('a retry after the download started does not download again', async () => {
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   } as unknown as ApplicationProviderProps['application']
   render(
-    <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
-      <ApplicationProvider application={application}>
-        <MemoryRouter initialEntries={['/doc?mode=open-url-download&token=TOKEN&linkId=LINK']}>
-          <CompatRouter>
-            <DocsUrlContextProvider>
-              <PublicDocumentPageV2 {...({} as PublicLinkHandoff)} />
-            </DocsUrlContextProvider>
-          </CompatRouter>
-        </MemoryRouter>
-      </ApplicationProvider>
-    </AuthenticationContext.Provider>,
+    <ApplicationProvider application={application}>
+      <MemoryRouter initialEntries={['/doc?mode=open-url-download&token=TOKEN&linkId=LINK']}>
+        <CompatRouter>
+          <DocsUrlContextProvider>
+            <PublicDocumentPageV2 {...({} as PublicLinkHandoff)} />
+          </DocsUrlContextProvider>
+        </CompatRouter>
+      </MemoryRouter>
+    </ApplicationProvider>,
+    { wrapper: withDocsSession(createTestDocsSession({ localId: undefined })) },
   )
   expect(mockViewerMounts[0].downloadOnOpen).toBe(true)
 

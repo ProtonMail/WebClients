@@ -6,6 +6,7 @@ import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import { HandshakeInfoVendorType } from '@proton/shared/lib/interfaces/drive/sharing'
 
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { resetPickedEngineForTests } from '~/utils/engine'
 
 import type { PublicLinkV2State, SignedInLink } from '../__utils/usePublicLinkV2'
@@ -48,8 +49,6 @@ vi.mock('@proton/drive/sdk', async () => ({
   getDrive: () => ({}),
   useDrive: () => ({ init: vi.fn() }),
 }))
-vi.mock('@proton/account/user/hooks', () => ({ useGetUser: () => vi.fn() }))
-vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ getLocalID: () => undefined }) }))
 vi.mock('../../../../(public)/__components/PublicAppRootContainer', () => ({
   PublicAppRootContainer: () => <div>public app</div>,
 }))
@@ -58,6 +57,9 @@ vi.mock('@proton/components/containers/app/LoaderPage', () => ({
   default: ({ text }: { text?: string }) => <div>{`Loader page: ${text}`}</div>,
 }))
 vi.mock('../__utils/useOpenDocumentHeartbeat', () => ({ useOpenDocumentHeartbeat: vi.fn() }))
+
+// The visitor is signed out
+const wrapper = withDocsSession(createTestDocsSession({ localId: undefined }))
 
 const QUERY = '?mode=open-url&token=TOKEN&linkId=LINK'
 const SIGNED_IN = { publicDrive: {}, linkInfo: { linkId: 'LINK' } } as unknown as SignedInLink
@@ -178,6 +180,6 @@ function renderAt(pathname: string) {
       </CompatRouter>
     </Router>
   )
-  const result = render(app())
+  const result = render(app(), { wrapper })
   return { rerender: () => result.rerender(app()) }
 }

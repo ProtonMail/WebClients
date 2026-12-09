@@ -2,11 +2,11 @@ import { act, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 
 import { duplicateWithState } from '../__utils/documentFileActions'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { PublicDocumentCopier } from './PublicDocumentCopier'
 
 const mockLogger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
@@ -126,12 +126,11 @@ async function sendFrom(origin: string, data: unknown, source: unknown = window.
 
 function renderCopier() {
   return render(
-    <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>
-      <MemoryRouter>
-        <CompatRouter>
-          <PublicDocumentCopier createDocumentNode={createDocumentNode} />
-        </CompatRouter>
-      </MemoryRouter>
-    </AuthenticationContext.Provider>,
+    <MemoryRouter>
+      <CompatRouter>
+        <PublicDocumentCopier createDocumentNode={createDocumentNode} />
+      </CompatRouter>
+    </MemoryRouter>,
+    { wrapper: withDocsSession(createTestDocsSession({ localId: 1 })) },
   )
 }

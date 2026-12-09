@@ -1,13 +1,12 @@
 import { useState } from 'react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { getClientID } from '@proton/shared/lib/apps/helper'
 import { getAppVersionStr } from '@proton/shared/lib/fetch/headers'
 import { type PrivateNodeMeta, createClient, prefetchBootstrap } from '@proton-docs/realtime-sdk'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
@@ -23,8 +22,7 @@ export function useRealtimeClient() {
   const application = useApplication()
   const config = useConfig()
   const { API_URL, APP_NAME, APP_VERSION } = config
-  const { UID } = useAuthentication()
-  const api = useApi()
+  const { uid, api } = useDocsSession()
   const getMemberAddressKeys = useGetMemberAddressKeys(api)
   const getVerificationKey = useGetVerificationKey(api)
 
@@ -36,7 +34,7 @@ export function useRealtimeClient() {
     const docsApi = {
       baseUrl: API_URL,
       appVersion,
-      uid: UID,
+      uid,
       fetch: createDocsApiFetch(api, API_URL, application.logger),
     }
 

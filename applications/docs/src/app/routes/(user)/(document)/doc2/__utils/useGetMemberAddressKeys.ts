@@ -1,7 +1,5 @@
 import { useCallback } from 'react'
 
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
 import { generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { queryShareMeta } from '@proton/shared/lib/api/drive/share'
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address'
@@ -9,11 +7,12 @@ import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { ShareMeta } from '@proton/shared/lib/interfaces/drive/share'
 import type { DocumentKeys, PrivateNodeMeta } from '@proton-docs/realtime-sdk'
 
+import { useDocsSession } from '~/session/docsSession'
+
 // Adapted from `packages/docs-core/lib/Crypto/useGetMemberAddressKeys.ts`, which doc2 must not import.
 // Like Drive SDK signing keys: the user's member address of the share at the root of the node hierarchy, never the primary address.
 export function useGetMemberAddressKeys(api: Api) {
-  const getAddresses = useGetAddresses()
-  const getAddressKeys = useGetAddressKeys()
+  const { getAddresses, getAddressKeys } = useDocsSession()
 
   return useCallback(
     async ({

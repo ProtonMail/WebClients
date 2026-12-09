@@ -41,6 +41,7 @@ const shared = {
       { find: /^~\/drive-sdk\/(.*)$/, replacement: `${appDir}/drive-sdk/$1` },
       { find: /^~\/utils\/(.*)$/, replacement: `${appDir}/utils/$1` },
       { find: /^~\/redux-store\/(.*)$/, replacement: `${appDir}/redux-store/$1` },
+      { find: /^~\/session\/(.*)$/, replacement: `${appDir}/session/$1` },
       { find: /^~\/homepage$/, replacement: `${appDir}/homepage` },
       { find: /^~\/config$/, replacement: `${appDir}/config` },
     ],

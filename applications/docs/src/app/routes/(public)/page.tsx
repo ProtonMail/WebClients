@@ -23,6 +23,7 @@ import { PublicThemeProvider } from '~/components/PublicThemeProvider'
 import config from '~/config'
 import type { DocsStore } from '~/redux-store/store'
 import { extraThunkArguments } from '~/redux-store/thunk'
+import { BootstrappedDocsSessionProvider } from '~/session/BootstrappedDocsSessionProvider'
 import { bootstrapPublicApp } from './__utils/bootstrap'
 import { PublicAppRootContainer } from './__components/PublicAppRootContainer'
 import { useSheetsFavicon } from '../../hooks/useSheetsFavicon'
@@ -96,7 +97,9 @@ function PublicAppContainer({
             <ErrorBoundary big component={<StandardErrorPage big />}>
               <NotificationsChildren />
               <ModalsChildren />
-              <PublicAppRootContainer session={session} hasReadySession={hasReadySession} />
+              <BootstrappedDocsSessionProvider>
+                <PublicAppRootContainer session={session} hasReadySession={hasReadySession} />
+              </BootstrappedDocsSessionProvider>
             </ErrorBoundary>
           </ApiProvider>
         </EventManagerProvider>

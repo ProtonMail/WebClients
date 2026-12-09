@@ -1,6 +1,4 @@
-import { useUser } from '@proton/account/user/hooks'
 import { Button } from '@proton/atoms/Button/Button'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { getParsedPathWithoutLocalIDBasename } from '@proton/shared/lib/authentication/pathnameHelper'
@@ -11,6 +9,8 @@ import { getPathFromLocation, getUrlWithReturnUrl } from '@proton/shared/lib/hel
 import type { ReactNode } from 'react'
 import { useMemo } from 'react'
 import { c } from 'ttag'
+
+import { useDocsSession } from '~/session/docsSession'
 
 function redirectToAccountSwitcherFromUserApp() {
   const accountSwitchUrl = new URL(getAppHref(SSO_PATHS.SWITCH, APPS.PROTONACCOUNT))
@@ -42,7 +42,7 @@ export type DocumentErrorFallbackProps = {
 }
 
 export function DocumentErrorFallback({ error, actionButton }: DocumentErrorFallbackProps) {
-  const { getLocalID, UID } = useAuthentication()
+  const session = useDocsSession()
 
   const isAccessError = error.code === DocsApiErrorCode.InsufficientPermissions
 
@@ -82,18 +82,18 @@ export function DocumentErrorFallback({ error, actionButton }: DocumentErrorFall
           ) : (
             actionButton
           )}
-          <Button color="norm" onClick={() => window.open(getAppHref('/', APPS.PROTONDRIVE, getLocalID()), '_self')}>
+          <Button color="norm" onClick={() => window.open(getAppHref('/', APPS.PROTONDRIVE, session.localId), '_self')}>
             {c('Action').t`Open ${DRIVE_APP_NAME}`}
           </Button>
         </div>
       </div>
-      {UID && isAccessError && <DocumentErrorSignedInAs />}
+      {session.uid && isAccessError && <DocumentErrorSignedInAs />}
     </div>
   )
 }
 
 function DocumentErrorSignedInAs() {
-  const [user] = useUser()
+  const user = useDocsSession().useUser()
   const initials = getInitials(user.Name || user.Email || '')
 
   return (

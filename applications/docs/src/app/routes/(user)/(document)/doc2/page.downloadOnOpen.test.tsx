@@ -6,9 +6,9 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter, Route, Routes } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { DocumentViewerV2Props } from './__components/DocumentViewerV2'
@@ -128,20 +128,19 @@ describe('DocumentPageV2 with Drive’s Download or mode history', () => {
     } as unknown as ApplicationProviderProps['application']
     render(
       <ConfigContext.Provider value={{ APP_VERSION: '0.0.0' } as ProtonConfig}>
-        <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>
-          <ApplicationProvider application={application}>
-            <MemoryRouter initialEntries={[path]}>
-              <CompatRouter>
-                <DocsUrlContextProvider>
-                  <Routes>
-                    <Route path="/doc" element={<DocumentPageV2 />} />
-                  </Routes>
-                </DocsUrlContextProvider>
-              </CompatRouter>
-            </MemoryRouter>
-          </ApplicationProvider>
-        </AuthenticationContext.Provider>
+        <ApplicationProvider application={application}>
+          <MemoryRouter initialEntries={[path]}>
+            <CompatRouter>
+              <DocsUrlContextProvider>
+                <Routes>
+                  <Route path="/doc" element={<DocumentPageV2 />} />
+                </Routes>
+              </DocsUrlContextProvider>
+            </CompatRouter>
+          </MemoryRouter>
+        </ApplicationProvider>
       </ConfigContext.Provider>,
+      { wrapper: withDocsSession(createTestDocsSession({ localId: 1 })) },
     )
   }
 })

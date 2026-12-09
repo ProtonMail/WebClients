@@ -1,8 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal'
 import { type NodeEntity, splitNodeUid } from '@proton/drive/sdk'
@@ -16,6 +14,7 @@ import { type CommentThread, SeedError } from '@proton-docs/realtime-sdk'
 import { c, msgid } from 'ttag'
 
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useIsSheetsEnabled } from '~/utils/flags'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
@@ -107,8 +106,8 @@ export function useDocumentFileActions({
   commentThreads?: readonly CommentThread[]
 }): DocumentFileActions {
   const { logger } = useApplication()
-  const api = useApi()
-  const { getLocalID } = useAuthentication()
+  const session = useDocsSession()
+  const { api } = session
   const { createNotification } = useNotifications()
   const isSheetsEnabled = useIsSheetsEnabled()
   const { moveItemsModal, showMoveItemsModal } = useMoveItemsModal()
@@ -158,7 +157,7 @@ export function useDocumentFileActions({
     if (!node) {
       return
     }
-    getNewWindow(getNewDocumentHref(node, canOrganize, getLocalID()))
+    getNewWindow(getNewDocumentHref(node, canOrganize, session.localId))
   }
 
   const newSpreadsheet = () => {
@@ -173,7 +172,7 @@ export function useDocumentFileActions({
       .then(
         (nodeMeta) => {
           reportSpreadsheetCreated(api, 'blank')
-          newWindow.handle.location.assign(getSpreadsheetHref(nodeMeta, getLocalID()))
+          newWindow.handle.location.assign(getSpreadsheetHref(nodeMeta, session.localId))
         },
         (error) => {
           newWindow.close()
@@ -217,7 +216,7 @@ export function useDocumentFileActions({
           if (notCopied > 0) {
             leaveNotCopiedCount(copy, notCopied)
           }
-          newWindow.handle.location.assign(getDocumentHref(copy, getLocalID()))
+          newWindow.handle.location.assign(getDocumentHref(copy, session.localId))
         },
         (error) => {
           newWindow.close()
@@ -370,10 +369,10 @@ export function useDocumentFileActions({
         logger.warn('Failed to find the Drive folder of the document, opening the Drive root', error)
         return '/'
       })
-      .then((path) => newWindow.handle.location.assign(getAppHref(path, APPS.PROTONDRIVE, getLocalID())))
+      .then((path) => newWindow.handle.location.assign(getAppHref(path, APPS.PROTONDRIVE, session.localId)))
   }
 
-  const goToDrive = () => assignUrl(getAppHref('/', APPS.PROTONDRIVE, getLocalID()))
+  const goToDrive = () => assignUrl(getAppHref('/', APPS.PROTONDRIVE, session.localId))
 
   return {
     trashState: trash.state,

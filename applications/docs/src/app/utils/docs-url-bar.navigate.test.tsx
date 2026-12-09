@@ -3,12 +3,13 @@ import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 import { setLocation } from '@proton/vitest-config/setLocation'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 
 import { DocsUrlContextProvider, useDocsUrlBar } from './docs-url-bar'
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 
 vi.mock('./flags', () => ({ useIsSheetsEnabled: () => true }))
 vi.mock('@proton/shared/lib/helpers/location')
@@ -58,13 +59,13 @@ describe('navigateToAction', () => {
     setLocation(`${ORIGIN}${path}`)
 
     const wrapper = ({ children }: { children: ReactNode }) => (
-      <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>
+      <DocsSessionProvider session={createTestDocsSession({ localId: 1 })}>
         <MemoryRouter initialEntries={[path]}>
           <CompatRouter>
             <DocsUrlContextProvider>{children}</DocsUrlContextProvider>
           </CompatRouter>
         </MemoryRouter>
-      </AuthenticationContext.Provider>
+      </DocsSessionProvider>
     )
     const { result } = renderHook(() => useDocsUrlBar(), { wrapper })
 

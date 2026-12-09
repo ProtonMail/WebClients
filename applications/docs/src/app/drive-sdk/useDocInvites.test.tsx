@@ -1,12 +1,14 @@
 import type { NotificationsManager } from '@proton/app-context/notifications/manager'
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import { MemberRole, ValidationError, generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE, PROTON_DOCS_SPREADSHEET_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
+
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { sharedLogger } from './logger'
 import { useDocInvitationsStore } from './use-doc-invitations-store'
 import { useDocInvites } from './useDocInvites'
@@ -33,13 +35,14 @@ function emitSharedWithMeUpdated() {
 }
 
 const createNotification = vi.fn()
+const session = createTestDocsSession()
 
 const wrapper = ({ children }: { children: ReactNode }) => (
-  <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
+  <DocsSessionProvider session={session}>
     <NotificationsContext.Provider value={{ createNotification } as unknown as NotificationsManager}>
       {children}
     </NotificationsContext.Provider>
-  </AuthenticationContext.Provider>
+  </DocsSessionProvider>
 )
 
 async function* asyncIteratorFrom<T>(items: T[]): AsyncGenerator<T> {

@@ -31,7 +31,9 @@ When a term has more than one meaning in code, the **Ambiguous** note says which
 - **`DocumentAction`**: the intent parsed from the URL `mode` (`open`, `convert`, `download`, `history`, `new`, `open-url`...). `shared/DocumentAction.ts`.
 - **`RedirectAction`**: what to resume after a public viewer signs in (`Bookmark`, `MakeCopy`). `shared/DocumentAction.ts`.
 - **Bookmark**: a signed-in user saving a publicly shared document to their account. Goes through the Drive SDK's bookmarks (`app/components/document/public/useDocsBookmarks.ts`); Docs has no bookmark model of its own.
-- **Local ID**: the standard Proton account session index (the `/u/{n}` URL segment), from `getLocalID`. Not Docs-specific.
+- **Local ID**: the standard Proton account session index (the `/u/{n}` URL segment): `useDocsSession().localId`, or `getLocalID` in v0. Not Docs-specific.
+- **Bootstrap**: what signs the app in and loads the account before the app renders: `bootstrapApp` (`app/routes/(user)/__utils/bootstrap.ts`) and the providers around the app (`app/routes/(user)/page.tsx`). The public apps have their own (`app/routes/(public)/__utils/bootstrap.ts`). The **lean bootstrap**, on the new account packages, will replace it by providing its own `DocsSession`.
+- **`DocsSession`**: everything the app shell, the homepage and doc2 read from the session a bootstrap made: API, UID, local ID, the account and core events. v0 reads the bootstrap's contexts directly. The Drive SDK, Drive's share and move modals and the account's chrome (user and apps menus, top banners, drawer) aren't in it yet: the app imports them as on main. Read with `useDocsSession()`; the bootstrap provides it with `BootstrappedDocsSessionProvider`. `app/session/`.
 
 ## Client and editor split
 

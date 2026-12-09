@@ -1,9 +1,9 @@
-import useEventManager from '@proton/components/hooks/useEventManager'
 import { getDrive } from '@proton/drive/sdk'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
-import type { EventManager } from '@proton/shared/lib/eventManager/eventManager'
 import type { CoreApiEvent, ProtonDriveClient } from '@protontech/drive-sdk'
 import { useEffect } from 'react'
+
+import { type DocsSession, useDocsSession } from '~/session/docsSession'
 
 type CoreEventListener = () => void
 
@@ -22,12 +22,12 @@ class CoreEventSubscriber {
     this.listeners = new Set()
   }
 
-  initialize(eventManager: EventManager<unknown>) {
+  initialize(subscribeToCoreEvents: DocsSession['subscribeToCoreEvents']) {
     if (this.unsubscribe) {
       throw new Error('Already subscribed. Reset the subscription first!')
     }
 
-    this.unsubscribe = eventManager.subscribe(this.handleEvent.bind(this))
+    this.unsubscribe = subscribeToCoreEvents(this.handleEvent.bind(this))
   }
 
   reset() {
@@ -73,11 +73,11 @@ export function getCoreEventSubscriber() {
  * Mount ONCE in the app.
  */
 export function useCoreEventSubscription() {
-  const coreEventManager = useEventManager()
+  const { subscribeToCoreEvents } = useDocsSession()
 
   useEffect(() => {
     const coreEventSubscriber = getCoreEventSubscriber()
-    coreEventSubscriber.initialize(coreEventManager)
+    coreEventSubscriber.initialize(subscribeToCoreEvents)
     return () => coreEventSubscriber.reset()
-  }, [coreEventManager])
+  }, [subscribeToCoreEvents])
 }

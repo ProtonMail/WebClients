@@ -1,4 +1,3 @@
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import type { DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { DocumentAction, RedirectAction } from '@proton/docs-shared/DocumentAction'
 import OpenTracer from '@proton/docs-shared/Tracer/Module'
@@ -12,6 +11,7 @@ import type { ProtonDocumentType } from '@proton/shared/lib/helpers/mimetype'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 import { useIsSheetsEnabled } from './flags'
+import { useDocsSession } from '~/session/docsSession'
 
 const DocsUrlContext = createContext<{
   searchParams: URLSearchParams
@@ -25,7 +25,7 @@ const DocsUrlContext = createContext<{
 } | null>(null)
 
 export function DocsUrlContextProvider({ children }: { children: React.ReactNode }) {
-  const { getLocalID } = useAuthentication()
+  const session = useDocsSession()
 
   const { pathname, search } = useLocation()
   const searchParams = useMemo(() => new URLSearchParams(search), [search])
@@ -149,7 +149,7 @@ export function DocsUrlContextProvider({ children }: { children: React.ReactNode
       (openAction?.mode === 'create' || openAction?.mode === 'new')
     ) {
       void OpenTracer.trace('boot_docs_url_bar_is_sheets_enabled_false')
-      assignUrl(getAppHref('/', APPS.PROTONDOCS, getLocalID()))
+      assignUrl(getAppHref('/', APPS.PROTONDOCS, session.localId))
       return
     }
   })

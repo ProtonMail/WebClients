@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { NOTIFICATION_DEFAULT_EXPIRATION_TIME } from '@proton/app-context/notifications/constants'
-import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { Button } from '@proton/atoms/Button/Button'
 import { Input } from '@proton/atoms/Input/Input'
@@ -25,6 +24,7 @@ import type { SerializedEditorState } from 'lexical'
 import { c } from 'ttag'
 
 import { BetaFeatureBadge } from '~/components/document/DocumentLayout/DocumentHeader/BetaFeatureBadge'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { downloadJSONFile } from '~/utils/download-json-file'
@@ -64,7 +64,7 @@ function HistoryViewerModalContent({
   removeOlderRevisions,
 }: HistoryViewerModalContentProps) {
   const { logger } = useApplication()
-  const api = useApi()
+  const { api } = useDocsSession()
   const { isDebugMode } = useDebugMode()
   const isODTEnabled = useIsODTEnabled()
 

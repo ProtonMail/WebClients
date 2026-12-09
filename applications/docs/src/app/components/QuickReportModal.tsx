@@ -1,4 +1,3 @@
-import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { Button } from '@proton/atoms/Button/Button'
 import Checkbox from '@proton/components/components/input/Checkbox'
@@ -12,9 +11,6 @@ import type { DocumentType } from '@proton/docs-shared/BasicTypes'
 import { useEffect, useState } from 'react'
 import { c } from 'ttag'
 
-import { useAddresses } from '@proton/account/addresses/hooks'
-import { useUser } from '@proton/account/user/hooks'
-import { useUserSettings } from '@proton/account/userSettings/hooks'
 import { getClientName, getReportInfo } from '@proton/components/helpers/report'
 import { getDrive, MemberRole } from '@proton/drive/sdk'
 import useLoading from '@proton/hooks/useLoading'
@@ -23,6 +19,7 @@ import { reportBug } from '@proton/shared/lib/api/reports'
 import { BRAND_NAME } from '@proton/shared/lib/constants'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import { getDocsReportContextLines } from '~/utils/report-context'
+import { useDocsSession } from '~/session/docsSession'
 
 const DriveEmail = 'drive@proton.me'
 
@@ -47,11 +44,12 @@ function QuickReportModal({
   const [isOpen, setIsOpen] = useState(open)
   const [isSubmittingReport, withSubmittingReport] = useLoading()
 
-  const api = useApi()
+  const session = useDocsSession()
+  const { api } = session
   const { APP_NAME, APP_VERSION, CLIENT_TYPE } = useConfig()
-  const [{ Name = '', Email }] = useUser()
-  const [userSettings] = useUserSettings()
-  const [addresses = []] = useAddresses()
+  const { Name = '', Email } = session.useUser()
+  const userSettings = session.useUserSettings()
+  const addresses = session.useAddresses() ?? []
   const email = Email || addresses[0]?.Email || userSettings?.Email?.Value
 
   const [description, setDescription] = useState('')

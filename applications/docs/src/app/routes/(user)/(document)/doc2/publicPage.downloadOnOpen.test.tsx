@@ -7,13 +7,14 @@ import { CompatRouter } from 'react-router-dom-v5-compat'
 import type { MockInstance } from 'vitest'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { type ProtonDrivePublicLinkClient, generateNodeUid } from '@proton/drive/sdk'
 import { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import { setLocation } from '@proton/vitest-config/setLocation'
 
+import type { DocsSession } from '~/session/docsSession'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { ClientHandler } from './__utils/createClientHandler'
@@ -55,9 +56,8 @@ vi.mock('./__components/BootstrapErrorPage', () => ({
     </div>
   ),
 }))
-// The visitor's addresses, for the title menu's Rename, come from the account store
+// The visitor's addresses, for the title menu's Rename, come from the account
 const mockGetAddresses = vi.fn(async (): Promise<{ Email: string }[]> => [])
-vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => mockGetAddresses }))
 const mockCreateSession = vi.fn()
 vi.mock('./__utils/usePublicRealtimeClient', () => ({
   usePublicRealtimeClient: () => ({ createSession: mockCreateSession }),
@@ -221,18 +221,24 @@ function start(options: { path?: string; user?: object } = {}) {
 
   render(
     <ConfigContext.Provider value={{ APP_VERSION: '0.0.0', API_URL: `${ORIGIN}/api` } as ProtonConfig}>
-      <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
-        <ApplicationProvider application={application}>
-          <MemoryRouter initialEntries={[path]}>
-            <CompatRouter>
-              <DocsUrlContextProvider>
-                <PublicDocumentPageV2 {...handoff} />
-              </DocsUrlContextProvider>
-            </CompatRouter>
-          </MemoryRouter>
-        </ApplicationProvider>
-      </AuthenticationContext.Provider>
+      <ApplicationProvider application={application}>
+        <MemoryRouter initialEntries={[path]}>
+          <CompatRouter>
+            <DocsUrlContextProvider>
+              <PublicDocumentPageV2 {...handoff} />
+            </DocsUrlContextProvider>
+          </CompatRouter>
+        </MemoryRouter>
+      </ApplicationProvider>
     </ConfigContext.Provider>,
+    {
+      wrapper: withDocsSession(
+        createTestDocsSession({
+          localId: undefined,
+          getAddresses: mockGetAddresses as unknown as DocsSession['getAddresses'],
+        }),
+      ),
+    },
   )
   return fake
 }

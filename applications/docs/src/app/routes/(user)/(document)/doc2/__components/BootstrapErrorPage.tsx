@@ -1,8 +1,9 @@
 import { Button } from '@proton/atoms/Button/Button'
-import useApiStatus from '@proton/components/hooks/useApiStatus'
 import { DocsApiErrorCode } from '@proton/docs-shared/DocsApiErrorCode'
 import { DOCS_APP_NAME } from '@proton/shared/lib/constants'
 import { c } from 'ttag'
+
+import { useDocsSession } from '~/session/docsSession'
 
 import { type BootstrapFailure, isRetryableBootstrapFailure } from '../__utils/classifyBootstrapError'
 import { type DocumentError, DocumentErrorFallback } from './DocumentErrorFallback'
@@ -24,8 +25,8 @@ export type BootstrapErrorPageProps = {
  * hands back an error of its own.
  */
 export function BootstrapErrorPage({ failure: classified, onRetry, isPublic }: BootstrapErrorPageProps) {
-  const { appVersionBad } = useApiStatus()
-  const failure = appVersionBad ? 'appOutdated' : classified
+  const isAppOutdated = useDocsSession().useIsAppOutdated()
+  const failure = isAppOutdated ? 'appOutdated' : classified
   let actionButton = null
   if (failure === 'appOutdated') {
     actionButton = (

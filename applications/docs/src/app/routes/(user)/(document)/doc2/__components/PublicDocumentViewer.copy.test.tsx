@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { RedirectAction } from '@proton/docs-shared/DocumentAction'
 import type { ProtonDrivePublicLinkClient } from '@proton/drive/sdk'
 import { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
@@ -21,6 +20,8 @@ import type { PublicLinkHandoff } from '../__utils/publicLink'
 import type { DocumentHeaderV2Props } from './DocumentHeaderV2'
 import type { PublicHeaderOptionsProps } from './PublicHeaderOptions'
 import { PublicDocumentViewer } from './PublicDocumentViewer'
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 
 // The viewer's Create a copy wiring, with the Loader at the status each test gives
 
@@ -57,7 +58,11 @@ vi.mock('./DocumentShell', () => ({
 vi.mock('~/components/document/EditorFrame', () => ({ EditorFrame: () => null }))
 vi.mock('../__utils/usePublicRealtimeClient', () => ({ usePublicRealtimeClient: () => ({}) }))
 const mockGetAddresses = async () => []
-vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => mockGetAddresses }))
+// A visitor signed out: no local ID
+const testSession = createTestDocsSession({
+  localId: undefined,
+  getAddresses: mockGetAddresses,
+})
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => () => false }))
 vi.mock('~/utils/flags', () => ({ useIsDarkThemeEnabled: () => false }))
 const mockCreateNotification = vi.fn((_options: { text: ReactNode }) => 1)
@@ -197,7 +202,7 @@ function viewerElement({
   }
   return (
     <ConfigContext.Provider value={{ APP_VERSION: '0.0.0' } as ProtonConfig}>
-      <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
+      <DocsSessionProvider session={testSession}>
         <ApplicationProvider application={application}>
           <MemoryRouter>
             <CompatRouter>
@@ -207,7 +212,7 @@ function viewerElement({
             </CompatRouter>
           </MemoryRouter>
         </ApplicationProvider>
-      </AuthenticationContext.Provider>
+      </DocsSessionProvider>
     </ConfigContext.Provider>
   )
 }

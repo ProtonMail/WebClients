@@ -1,18 +1,18 @@
 import { act, renderHook } from '@testing-library/react'
 import { useFlagsStatus } from '@unleash/proxy-client-react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import { ColorScheme } from '@proton/theme/constants'
 import { useTheme } from '@proton/theme/ThemeProvider'
 
+import { useDocsSession } from '~/session/docsSession'
 import { readThemeChoice, useReportEditorThemeInUse, useThemeChoice, writeThemeChoice } from './editorTheme'
 
 vi.mock('@proton/shared/lib/helpers/metrics')
 const api = vi.fn() as unknown as Api
-vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }))
+vi.mock('~/session/docsSession', () => ({ useDocsSession: vi.fn() }))
 vi.mock('@unleash/proxy-client-react', () => ({ useFlagsStatus: vi.fn(), useFlag: vi.fn() }))
 vi.mock('@proton/theme/ThemeProvider', () => ({ useTheme: vi.fn() }))
 
@@ -21,7 +21,7 @@ function given({
   flagsError = null as unknown,
   computerDark = false,
 }: { flagsReady?: boolean; flagsError?: unknown; computerDark?: boolean } = {}) {
-  vi.mocked(useApi).mockReturnValue(api)
+  vi.mocked(useDocsSession).mockReturnValue({ api } as ReturnType<typeof useDocsSession>)
   vi.mocked(useFlagsStatus).mockReturnValue({ flagsReady, flagsError })
   vi.mocked(useTheme).mockReturnValue({
     information: { colorScheme: computerDark ? ColorScheme.Dark : ColorScheme.Light },

@@ -1,8 +1,6 @@
 // Tests doc2's copy of docs-core's useCreateDocumentNode, from `packages/docs-core/lib/Crypto/useCreateDocumentNode.spec.ts`.
 import type { Mock } from 'vitest'
 import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto'
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
 import { generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
@@ -14,12 +12,11 @@ import {
   generateNodeKeys,
   sign,
 } from '@proton/shared/lib/keys/driveKeys'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { traceErrorSDK } from './usePublicLinkV2'
 import { useCreateDocumentNode } from './useCreateDocumentNode'
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
 
-vi.mock('@proton/account/addresses/hooks')
-vi.mock('@proton/account/addressKeys/hooks')
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -63,6 +60,8 @@ describe('useCreateDocumentNode', () => {
   let links: unknown[]
   let share: { AddressID: string; Key: string; Passphrase: string; PassphraseSignature: string; Creator: string }
   let verificationStatus: VERIFICATION_STATUS
+  let getAddresses: Mock
+  let getAddressKeys: Mock
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -85,10 +84,10 @@ describe('useCreateDocumentNode', () => {
       return { Document: { LinkID: 'new-document' } }
     })
 
-    vi.mocked(useGetAddresses).mockReturnValue(
-      vi.fn().mockResolvedValue([{ ID: 'address-id', Email: 'me@pm.me', Status: ADDRESS_STATUS.STATUS_ENABLED }]),
-    )
-    vi.mocked(useGetAddressKeys).mockReturnValue(vi.fn().mockResolvedValue([{ privateKey: 'address-key' }]))
+    getAddresses = vi
+      .fn()
+      .mockResolvedValue([{ ID: 'address-id', Email: 'me@pm.me', Status: ADDRESS_STATUS.STATUS_ENABLED }])
+    getAddressKeys = vi.fn().mockResolvedValue([{ privateKey: 'address-key' }])
     vi.mocked(getDrive).mockReturnValue({
       getNodeHierarchy: vi
         .fn()
@@ -125,7 +124,9 @@ describe('useCreateDocumentNode', () => {
   })
 
   const createDocumentNode = (documentType: 'doc' | 'sheet' = 'doc') =>
-    renderHook(() => useCreateDocumentNode(api as unknown as Api)).result.current(parentMeta, 'name', documentType)
+    renderHook(() => useCreateDocumentNode(api as unknown as Api), {
+      wrapper: withDocsSession(createTestDocsSession({ getAddresses, getAddressKeys })),
+    }).result.current(parentMeta, 'name', documentType)
 
   it('unlocks parent key from the root share down, regardless of API link order', async () => {
     await createDocumentNode()
@@ -181,9 +182,7 @@ describe('useCreateDocumentNode', () => {
   })
 
   it('signs with the first address key and unlocks share with all of them', async () => {
-    vi.mocked(useGetAddressKeys).mockReturnValue(
-      vi.fn().mockResolvedValue([{ privateKey: 'primary-key' }, { privateKey: 'other-key' }]),
-    )
+    getAddressKeys = vi.fn().mockResolvedValue([{ privateKey: 'primary-key' }, { privateKey: 'other-key' }])
 
     await createDocumentNode()
 
@@ -257,7 +256,7 @@ describe('useCreateDocumentNode', () => {
   })
 
   it('fails when share address is not own address', async () => {
-    vi.mocked(useGetAddresses).mockReturnValue(vi.fn().mockResolvedValue([]))
+    getAddresses = vi.fn().mockResolvedValue([])
 
     await expect(createDocumentNode()).rejects.toThrow('Address is not available')
   })

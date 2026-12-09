@@ -1,5 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react'
 
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 import { useCreateDocument } from './useCreateDocument'
 import { waitForCreatedNode } from './waitForCreatedNode'
@@ -15,7 +16,12 @@ const NEW = { volumeId: 'VOLUME', linkId: 'NEW' }
 
 function create() {
   const createDocumentNode = vi.fn(async () => ({ ...NEW, keys: {} as never }))
-  return { createDocumentNode, rendered: renderHook(() => useCreateDocument(undefined, createDocumentNode)) }
+  return {
+    createDocumentNode,
+    rendered: renderHook(() => useCreateDocument(undefined, createDocumentNode), {
+      wrapper: withDocsSession(createTestDocsSession()),
+    }),
+  }
 }
 
 describe('useCreateDocument', () => {

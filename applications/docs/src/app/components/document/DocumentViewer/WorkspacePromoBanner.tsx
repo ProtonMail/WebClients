@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { useUser } from '@proton/account/user/hooks'
-import { useUserSettings } from '@proton/account/userSettings/hooks'
 import { Button } from '@proton/atoms/Button/Button'
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike'
 import { IcBriefcase } from '@proton/icons/icons/IcBriefcase'
@@ -12,6 +10,8 @@ import { NEWSLETTER_SUBSCRIPTIONS_BITS } from '@proton/shared/lib/helpers/newsle
 import { getItem, setItem } from '@proton/shared/lib/helpers/storage'
 import clsx from '@proton/utils/clsx'
 import { c } from 'ttag'
+
+import { useDocsSession } from '~/session/docsSession'
 
 const MINIMUM_ACCOUNT_AGE_IN_DAYS = 30
 const WORKSPACE_PROMO_MONTHS = new Set([2, 5, 8, 11])
@@ -72,8 +72,9 @@ export function WorkspacePromoBanner() {
 }
 
 function useWorkspacePromoBanner() {
-  const [user] = useUser()
-  const [userSettings, loadingUserSettings] = useUserSettings()
+  const session = useDocsSession()
+  const user = session.useUser()
+  const userSettings = session.useUserSettings()
   const now = useMemo(() => new Date(), [])
   const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
   const storageKey = `${WORKSPACE_PROMO_STORAGE_KEY_PREFIX}-${user.ID}-${monthKey}`
@@ -90,7 +91,6 @@ function useWorkspacePromoBanner() {
 
   const accountAgeInDays = user.CreateTime ? (now.getTime() - user.CreateTime * 1000) / (24 * 60 * 60 * 1000) : 0
   const shouldShow =
-    !loadingUserSettings &&
     !isDismissed &&
     user.isFree &&
     WORKSPACE_PROMO_MONTHS.has(now.getMonth()) &&

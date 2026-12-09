@@ -1,11 +1,7 @@
 import { getDrive } from '@proton/drive/sdk'
 import { useSharingModal } from '@proton/drive/public/sharingModal'
 import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal'
-import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
-import { useAddresses } from '@proton/account/addresses/hooks'
-import { useContactEmails } from '@proton/account/contactEmails/hooks'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import type { APP_NAMES } from '@proton/shared/lib/constants'
 import { dateLocale } from '@proton/shared/lib/i18n'
@@ -13,12 +9,12 @@ import { addSentryBreadcrumb, getSentryError, traceError } from '@proton/shared/
 import type { TelemetryDocsHomepageEvents } from '@proton/shared/lib/api/telemetry'
 import { type ReactNode, useCallback, useMemo } from 'react'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useBulkMoveEnabled, useBulkTrashEnabled } from '~/utils/flags'
 import { getCoreEventSubscriber } from '~/drive-sdk/core-event-subscriber'
 import { getEventSubscriber } from '~/drive-sdk/event-subscriber'
 import { useHomepageLocalization } from '../__utils/useHomepageLocalization'
-import { useHomepageStorage } from '../__utils/useHomepageStorage'
 import { useHomepageAppVersion } from '../__utils/useHomepageAppVersion'
 import { useHomepageNavigation } from '../__utils/useHomepageNavigation'
 import { useHomepageModule } from '../__utils/useHomepageModule'
@@ -42,14 +38,11 @@ export type HomepageAdapterProps = { children: ReactNode }
 export function HomepageAdapter({ children }: HomepageAdapterProps) {
   const { HomepageDependenciesProvider } = useHomepageModule()
   const application = useApplication()
-  const api = useApi()
+  const session = useDocsSession()
+  const { api, localId } = session
   const { createNotification } = useNotifications()
   const createHomepageNotification = useMemo(() => withNotificationAction(createNotification), [createNotification])
-  const { getLocalID } = useAuthentication()
-  const getAppHrefForUser = useCallback(
-    (path: string, app: APP_NAMES) => getAppHref(path, app, getLocalID()),
-    [getLocalID],
-  )
+  const getAppHrefForUser = useCallback((path: string, app: APP_NAMES) => getAppHref(path, app, localId), [localId])
   const reportHomepageTelemetry = useCallback(
     (event: string) => application.metrics.reportHomepageTelemetry(event as TelemetryDocsHomepageEvents),
     [application],
@@ -61,9 +54,9 @@ export function HomepageAdapter({ children }: HomepageAdapterProps) {
     () => ({ bulkTrash: isBulkTrashEnabled, bulkMove: isBulkMoveEnabled }),
     [isBulkTrashEnabled, isBulkMoveEnabled],
   )
-  const [addresses] = useAddresses()
-  const [contactEmails] = useContactEmails()
-  const storage = useHomepageStorage(getLocalID())
+  const addresses = session.useAddresses()
+  const contactEmails = session.useContactEmails()
+  const storage = session.useHomepageStorage()
   const appVersion = useHomepageAppVersion()
   const navigation = useHomepageNavigation()
   const { invitations, reloadInvitations, loader: invitationsLoader } = useHomepageInvitations()

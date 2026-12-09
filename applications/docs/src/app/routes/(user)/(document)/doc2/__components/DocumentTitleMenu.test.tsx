@@ -6,6 +6,8 @@ import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresCl
 import { type NodeEntity, NodeType, getDrive } from '@proton/drive/sdk'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import type { DocumentRole } from '../__utils/getDocumentRole'
 import { DocumentTitleMenu } from './DocumentTitleMenu'
@@ -42,6 +44,7 @@ vi.mock('@proton/shared/lib/helpers/downloadFile', () => ({
   default: (blob: Blob, filename: string) => mockDownloadFile(blob, filename),
 }))
 vi.mock('@proton/drive/sdk', async () => ({ ...(await vi.importActual('@proton/drive/sdk')), getDrive: vi.fn() }))
+const session = createTestDocsSession()
 
 const getAvailableName = vi.fn()
 const renameNode = vi.fn()
@@ -770,22 +773,24 @@ const application = {
 
 function menuElement(role: DocumentRole, overrides: MenuOverrides = {}) {
   return (
-    <ConfigContext.Provider value={{ APP_VERSION: '1.2.3', APP_NAME: 'proton-docs' } as ProtonConfig}>
-      <ApplicationProvider application={application}>
-        <DocumentTitleMenu
-          node={NODE}
-          role={role}
-          editorInvoker={undefined}
-          exportInvoker={undefined}
-          wordCount={{ isShown: false, setIsShown: vi.fn() }}
-          trashState="not_trashed"
-          isCreatingSpreadsheet={false}
-          isMakingACopy={false}
-          onFileMenuAction={vi.fn()}
-          {...overrides}
-        />
-      </ApplicationProvider>
-    </ConfigContext.Provider>
+    <DocsSessionProvider session={session}>
+      <ConfigContext.Provider value={{ APP_VERSION: '1.2.3', APP_NAME: 'proton-docs' } as ProtonConfig}>
+        <ApplicationProvider application={application}>
+          <DocumentTitleMenu
+            node={NODE}
+            role={role}
+            editorInvoker={undefined}
+            exportInvoker={undefined}
+            wordCount={{ isShown: false, setIsShown: vi.fn() }}
+            trashState="not_trashed"
+            isCreatingSpreadsheet={false}
+            isMakingACopy={false}
+            onFileMenuAction={vi.fn()}
+            {...overrides}
+          />
+        </ApplicationProvider>
+      </ConfigContext.Provider>
+    </DocsSessionProvider>
   )
 }
 

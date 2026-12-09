@@ -1,4 +1,3 @@
-import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { getPublicLinkUrl } from '@proton/docs-shared/URL/getPublicLinkUrl'
 import { getDrive, type MaybeBookmark } from '@proton/drive/sdk'
@@ -11,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { c } from 'ttag'
 
 import { traceErrorSDK } from './usePublicLinkV2'
+import { useDocsSession } from '~/session/docsSession'
 
 interface Props {
   token: string
@@ -27,7 +27,7 @@ interface Props {
  * Save for later resumed after sign-in, which runs while the list loads, still reads Open in Drive.
  */
 export const useDocsBookmarks = ({ token, urlPassword, customPassword, user }: Props) => {
-  const api = useApi()
+  const { api } = useDocsSession()
   const { createNotification } = useNotifications()
   const [bookmarksTokens, setBookmarksTokens] = useState<Set<string>>(new Set())
   const [isLoading, withLoading] = useLoading(false)
