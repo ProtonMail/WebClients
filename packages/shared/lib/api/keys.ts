@@ -22,6 +22,7 @@ export const getKeySalts = () => ({
 interface CreateUserKeyPayload {
     Primary: number;
     PrivateKey: string;
+    PersistPasswordScope?: boolean;
 }
 
 export const createUserKeyRoute = (data: CreateUserKeyPayload) => ({

@@ -82,6 +82,7 @@ interface AddUserKeysProcessArguments {
     isDeviceRecoveryAvailable?: boolean;
     isDeviceRecoveryEnabled?: boolean;
     organizationKey?: CachedOrganizationKey;
+    persistPasswordScope?: boolean;
 }
 
 export const addUserKeysProcess = async ({
@@ -94,6 +95,7 @@ export const addUserKeysProcess = async ({
     organizationKey,
     isDeviceRecoveryAvailable,
     isDeviceRecoveryEnabled,
+    persistPasswordScope,
 }: AddUserKeysProcessArguments) => {
     const { privateKey, privateKeyArmored } = await generateUserKey({
         passphrase,
@@ -104,6 +106,7 @@ export const addUserKeysProcess = async ({
         createUserKeyRoute({
             Primary: 1,
             PrivateKey: privateKeyArmored,
+            PersistPasswordScope: persistPasswordScope,
         })
     );
 

@@ -2,20 +2,17 @@ import { useEffect, useState } from 'react';
 
 import { c } from 'ttag';
 
-import type { RecoveryKitContentProps } from '@proton/account-recovery/recovery/recoveryKit/RecoveryKitContent';
+import { useSaveRecoveryKit } from '@proton/account-recovery/recovery/recoveryKit/useSaveRecoveryKit';
 import { RecoveryKitAction } from '@proton/account/recovery/recoveryKit/RecoveryKitAction';
 import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { generateRecoveryKitData, setRecoveryPhrase } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
+import { generateRecoveryKitData } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
 import type { SafetyReviewAllProps } from '@proton/account/safetyReview/components/interface';
 import type { ExtractRecoveryActionItem } from '@proton/account/safetyReview/recoveryState/recoveryState';
 import { useDispatch } from '@proton/account/store/hooks';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
-import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useTheme } from '@proton/theme/ThemeProvider';
-import noop from '@proton/utils/noop';
 
 import { SafetyReviewCta } from '../../SafetyReviewCta';
 import darkIllustration from '../../assets/recovery-phrase-dark.svg';
@@ -32,8 +29,7 @@ export const DownloadRecoveryPhrase = (props: Props) => {
     const handleError = useErrorHandler();
 
     const [recoveryKitData, setRecoveryKitData] = useState<DeferredMnemonicData | null>(null);
-    const [loading, withLoading] = useLoading();
-    const { createNotification } = useNotifications();
+    const { loading, saveRecoveryKit } = useSaveRecoveryKit({ persistPasswordScope: true, onSent: setRecoveryKitData });
 
     useEffect(() => {
         void (async function initialize() {
@@ -47,32 +43,6 @@ export const DownloadRecoveryPhrase = (props: Props) => {
             }
         })();
     }, []);
-
-    const handleSaveRecoveryKit: RecoveryKitContentProps['onSaveRecoveryKit'] = (type, recoveryKitData) => {
-        const handleSave = async () => {
-            await recoveryKitData.save.handle(type);
-            if (type === 'copy') {
-                createNotification({ text: c('Info').t`Recovery phrase copied to clipboard` });
-            }
-        };
-
-        // If we've already sent the payload for this data we'll just save the kit.
-        if (recoveryKitData.hasSentPayload) {
-            handleSave().catch(noop);
-            return;
-        }
-        void withLoading(
-            (async () => {
-                try {
-                    const newRecoveryKitData = await dispatch(setRecoveryPhrase(recoveryKitData, true));
-                    setRecoveryKitData(newRecoveryKitData);
-                    handleSave().catch(noop);
-                } catch (e) {
-                    handleError(e);
-                }
-            })()
-        );
-    };
 
     return (
         <form
@@ -104,7 +74,7 @@ export const DownloadRecoveryPhrase = (props: Props) => {
             ) : (
                 <RecoveryKitAction
                     recoveryKitData={recoveryKitData}
-                    onSaveRecoveryKit={handleSaveRecoveryKit}
+                    onSaveRecoveryKit={saveRecoveryKit}
                     loading={loading}
                     cardClasses="rounded-lg border border-weak"
                 />

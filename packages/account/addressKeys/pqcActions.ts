@@ -13,6 +13,7 @@ import { addAddressKeysProcess, addUserKeysProcess } from '@proton/shared/lib/ke
 import { getPrimaryAddressKeysForSigning } from '@proton/shared/lib/keys/getPrimaryKey';
 import { getIsDeviceRecoveryEnabled } from '@proton/shared/lib/recoveryFile/deviceRecovery';
 import { getIsRecoveryFileAvailable } from '@proton/shared/lib/recoveryFile/recoveryFile';
+import noop from '@proton/utils/noop';
 
 import { type AddressKeysState, addressKeysThunk } from '../addressKeys/index';
 import { addressesThunk } from '../addresses';
@@ -41,7 +42,8 @@ export const generatePqcAddressKeys = (): ThunkAction<
                 dispatch(addressesThunk()),
             ]);
             const api = getSilentApi(extra.api);
-            await Promise.all(
+            // allSettled: the refresh below must see every key created, also when another address failed
+            const results = await Promise.allSettled(
                 addresses.map(async (address) => {
                     const { ID: addressID } = address;
                     const addressKeys = await dispatch(addressKeysThunk({ addressID }));
@@ -80,15 +82,24 @@ export const generatePqcAddressKeys = (): ThunkAction<
                     ]);
                 })
             );
-
-            await dispatch(addressesThunk({ cache: CacheType.None })); // Ensures address keys is up to date.
+            const failure = results.find((result): result is PromiseRejectedResult => result.status === 'rejected');
+            if (failure) {
+                throw failure.reason;
+            }
         } finally {
+            // Ensures address keys are up to date, also after a failure, so a retry only generates the missing keys
+            await dispatch(addressesThunk({ cache: CacheType.None })).catch(noop);
             extra.eventManager.start();
         }
     };
 };
 
-export const generatePqcUserKey = (): ThunkAction<
+/**
+ * @param persistPasswordScope keep the password scope after the key is created, for a follow-up call that needs it
+ */
+export const generatePqcUserKey = ({
+    persistPasswordScope = false,
+}: { persistPasswordScope?: boolean } = {}): ThunkAction<
     Promise<void>,
     AddressKeysState & UserSettingsState & OrganizationKeyState & KtState & DelegatedAccessState,
     ProtonThunkArguments,
@@ -136,6 +147,7 @@ export const generatePqcUserKey = (): ThunkAction<
                 userKeys,
                 addresses,
                 passphrase: extra.authentication.getPassword(),
+                persistPasswordScope,
             });
             await dispatch(userThunk({ cache: CacheType.None })); // Ensures user keys is up to date.
 
