@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 
 import type { CountryOptions } from '@proton/payments/core/countries';
 
-import type { GatewayGroup, GatewayUser } from '../../../types/Gateway';
+import type { GatewayGroup, GatewayLocation, GatewayUser } from '../../../types/Gateway';
 
 interface GatewaysChartViewContextValue {
     countryOptions: CountryOptions;
@@ -11,6 +11,7 @@ interface GatewaysChartViewContextValue {
     canViewGateways: boolean;
     users: readonly GatewayUser[];
     groups: readonly GatewayGroup[];
+    locations: readonly GatewayLocation[];
     /** How long provisioning a server usually takes, already translated */
     provisioningDuration: string;
 }

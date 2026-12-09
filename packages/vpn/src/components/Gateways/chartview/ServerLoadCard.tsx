@@ -2,109 +2,87 @@ import { useId, useMemo } from 'react';
 
 import { c } from 'ttag';
 
-import { TrendChart } from '@proton/charts/TrendChart';
-import { CountryFlagAndName } from '@proton/components/components/country/CountryFlagAndName';
+import { Button } from '@proton/atoms/Button/Button';
+import { ChartCard } from '@proton/charts/ChartCard';
+import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Meter from '@proton/components/components/progress/Meter';
-import { getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
-import { formatIntlPercent } from '@proton/shared/lib/i18n/formatIntlPercent';
+import { IcArrowsFromCenter } from '@proton/icons/icons/IcArrowsFromCenter';
 
-import type { GatewayLogical, GatewayServer } from '../../../types/Gateway';
-import { useGatewaysChartViewContext } from './GatewaysChartViewContext';
-import { type ReadyServerLoad, type ServerLoad, getServerLoad } from './serverLoad';
-import type { GatewayTimelinesState } from './useGatewayTimelines';
+import { ServerFlagAndPlace } from './ServerFlagAndPlace';
+import { ServerLoadChart, formatLoad } from './ServerLoadChart';
+import { ServerLoadModal, type ServerLoadProps } from './ServerLoadModal';
+import { getServerLoad } from './serverLoad';
+import { DEFAULT_TIMELINE_RANGE } from './timelineRange';
+
+import './ServerLoadCard.scss';
 
 const METER_WIDTH = { '--w-custom': '5rem' };
-
-/** The chart already blanks repeated labels; the first one, for a part-day, would crowd the next. */
-const hideFirstLabel = (label: string, index: number) => (index === 0 ? '' : label);
-
-const LOAD_CHART_PROPS = {
-    valueRange: { min: 0, max: 100 },
-    borderWidth: 1.5,
-    showLatestPoint: true,
-    transformXAxisValue: hideFirstLabel,
-    transformTooltipValue: formatIntlPercent,
-};
-
-const UnknownCurrentLoad = () => (
-    <div className="flex flex-nowrap items-center gap-3">
-        <span className="color-hint text-sm">{c('Label').t`Current load`}</span>
-        <Meter thin aria-hidden="true" className="w-custom" style={METER_WIDTH} />
-        <span className="text-semibold">–</span>
-    </div>
-);
+const CHART_HEIGHT = { '--h-custom': '6.5rem' };
 
 const CurrentLoad = ({ value }: { value: number | null }) => {
     const labelId = useId();
 
-    if (value === null) {
-        return <UnknownCurrentLoad />;
-    }
-
     return (
         <div className="flex flex-nowrap items-center gap-3">
             <span id={labelId} className="color-hint text-sm">{c('Label').t`Current load`}</span>
-            <Meter thin value={value} aria-labelledby={labelId} className="w-custom" style={METER_WIDTH} />
-            <span className="text-semibold">{formatIntlPercent(value)}</span>
+            <Meter
+                thin
+                value={value ?? undefined}
+                aria-labelledby={labelId}
+                aria-hidden={value === null}
+                className="w-custom"
+                style={METER_WIDTH}
+            />
+            <span className="text-semibold">{formatLoad(value)}</span>
         </div>
     );
 };
 
-const ReadyLoadChart = ({ load, ariaLabel }: { load: ReadyServerLoad; ariaLabel: string }) => (
-    <TrendChart
-        {...LOAD_CHART_PROPS}
-        data={load.points}
-        threshold={load.capacityThreshold}
-        fill={{ below: 'primary', above: 'danger' }}
-        showThresholdLabel={false}
-        ariaLabel={ariaLabel}
-    />
-);
-
-const ServerLoadDetails = ({ serverLoad, chartLabel }: { serverLoad: ServerLoad; chartLabel: string }) => {
-    if (serverLoad.status === 'loading') {
-        return (
-            <>
-                <TrendChart {...LOAD_CHART_PROPS} mode="load" ariaLabel={chartLabel} />
-                <UnknownCurrentLoad />
-            </>
-        );
-    }
-
-    if (serverLoad.status === 'collecting') {
-        return <div className="color-weak text-sm">{c('Info').t`Load history is still being collected.`}</div>;
-    }
+export const ServerLoadCard = (props: ServerLoadProps) => {
+    const { server, logical, timelinesState } = props;
+    const [modalProps, openModal, renderModal] = useModalState();
+    const serverLoad = useMemo(
+        () => getServerLoad(timelinesState, server.ID, DEFAULT_TIMELINE_RANGE),
+        [timelinesState, server.ID]
+    );
+    const ip = server.ExitIPv4;
 
     return (
         <>
-            <ReadyLoadChart load={serverLoad} ariaLabel={chartLabel} />
-            <CurrentLoad value={serverLoad.currentLoad} />
+            <div
+                role="presentation"
+                className="server-load-card relative interactive-pseudo-protrude interactive--no-background group-hover-opacity-container rounded-lg h-full cursor-pointer"
+                onClick={() => openModal(true)}
+            >
+                <Button
+                    icon
+                    shape="ghost"
+                    size="small"
+                    className="absolute top-0 right-0 m-3 mouse:group-hover:opacity-100"
+                    aria-label={c('Action').t`Show load history for ${ip}`}
+                >
+                    <IcArrowsFromCenter />
+                </Button>
+                <ChartCard gap={3} className="h-full">
+                    <ChartCard.Row className="grid-align-icon-center gap-x-2">
+                        <ServerFlagAndPlace logical={logical} />
+                        <span className="color-hint text-sm text-ellipsis" title={ip}>
+                            {ip}
+                        </span>
+                    </ChartCard.Row>
+                    <ChartCard.Row>
+                        <div className="w-full h-custom text-sm" style={CHART_HEIGHT}>
+                            <ServerLoadChart serverLoad={serverLoad} ip={ip} />
+                        </div>
+                    </ChartCard.Row>
+                    {serverLoad.status !== 'collecting' && (
+                        <ChartCard.Row>
+                            <CurrentLoad value={serverLoad.status === 'ready' ? serverLoad.currentLoad : null} />
+                        </ChartCard.Row>
+                    )}
+                </ChartCard>
+            </div>
+            {renderModal && <ServerLoadModal {...modalProps} {...props} />}
         </>
-    );
-};
-
-interface Props {
-    logical: GatewayLogical;
-    server: GatewayServer;
-    timelinesState: GatewayTimelinesState;
-}
-
-export const ServerLoadCard = ({ logical, server, timelinesState }: Props) => {
-    const { countryOptions } = useGatewaysChartViewContext();
-    const serverLoad = useMemo(() => getServerLoad(timelinesState, server.ID), [timelinesState, server.ID]);
-
-    const countryName = getLocalizedCountryByAbbr(logical.ExitCountry, countryOptions);
-    const place = logical.City ? `${countryName} - ${logical.City}` : countryName;
-
-    const ip = server.ExitIPv4;
-    /** translator: names a chart of one server's load over time, e.g. "Load of 185.159.157.1" */
-    const chartLabel = c('Label').t`Load of ${ip}`;
-
-    return (
-        <div className="flex flex-column gap-2">
-            <CountryFlagAndName countryCode={logical.ExitCountry} countryName={place} />
-            <span className="user-select">{ip}</span>
-            <ServerLoadDetails serverLoad={serverLoad} chartLabel={chartLabel} />
-        </div>
     );
 };

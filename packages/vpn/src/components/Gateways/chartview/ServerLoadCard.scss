@@ -1,0 +1,21 @@
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/include-media' as im;
+im.$breakpoints: $breakpoints-product;
+im.$media-expressions: $media-expressions;
+
+.server-load-card {
+	transition:
+		transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+	&:hover {
+		transform: translateY(-4px);
+		box-shadow: var(--shadow-lifted);
+	}
+
+	@include im.media('reduced-motion') {
+		&:hover {
+			transform: none;
+		}
+	}
+}
