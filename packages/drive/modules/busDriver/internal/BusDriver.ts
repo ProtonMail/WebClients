@@ -211,6 +211,19 @@ class BusDriver {
     }
 
     /**
+     * Stops every listener and subscription of this instance (see `resetBusDriverForTest`).
+     */
+    dispose(): void {
+        this.listeners.clear();
+        this.driveEventSubscription?.unsubscribeCoreEventManager();
+        this.driveEventSubscription = undefined;
+        for (const { subscription } of this.treeEventSubscriptions.values()) {
+            void subscription.then(({ dispose }) => dispose());
+        }
+        this.treeEventSubscriptions.clear();
+    }
+
+    /**
      * Subscribe to my updates sdk events (Basically user main volume events)
      * @param context - A unique context identifier (e.g., 'trashContainer', 'folderView')
      */
@@ -608,4 +621,12 @@ export function getBusDriver(): BusDriver {
         BusDriverInstance = new BusDriver();
     }
     return BusDriverInstance;
+}
+
+/**
+ * Test only: disposes the singleton so the next `getBusDriver` call creates a fresh instance.
+ */
+export function resetBusDriverForTest(): void {
+    BusDriverInstance?.dispose();
+    BusDriverInstance = null;
 }

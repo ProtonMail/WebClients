@@ -24,6 +24,7 @@ import { LatestEventIdProvider } from './internal/latestEventIdProvider';
 import { initOpenPGPCryptoModule } from './internal/openPGPCryptoModule';
 import { proxyDriveClientWithEventTracking } from './internal/proxyDriveClientWithEventTracking';
 import { proxyDriveClientWithSDKMismatchDetection } from './internal/proxyDriveClientWithSDKMismatchDetection';
+import { sdkClients } from './internal/sdkClients';
 import type { UserPlan } from './internal/telemetry';
 import { initTelemetry } from './internal/telemetry';
 import { useAccount } from './internal/useAccount';
@@ -111,12 +112,10 @@ let config: { baseUrl: string; clientUid: string } | undefined;
 let telemetry: Telemetry<MetricEvent> | undefined;
 
 let driveLatestEventIdProvider: LatestEventIdProvider;
-let driveSingleton: ProtonDriveClient;
 let driveEntitiesCacheSingleton: MemoryCache<string> | undefined;
 let driveCryptoCacheSingleton: ProtonDriveCryptoCache | undefined;
 
 let photosLatestEventIdProvider: LatestEventIdProvider;
-let photosSingleton: ProtonDrivePhotosClient;
 let photosEntitiesCacheSingleton: MemoryCache<string> | undefined;
 
 let loggingSingleton: (LogHandler & { getLogs: () => string[] }) | undefined;
@@ -169,7 +168,7 @@ export function useDrive() {
             // eslint-disable-next-line no-console
             console.debug(`[drive] Configuring ProtonDriveClient ${VERSION}`, { options, config });
 
-            if (driveSingleton) {
+            if (sdkClients.drive) {
                 throw new Error('ProtonDriveClient is already configured. You can only configure it once.');
             }
 
@@ -197,7 +196,7 @@ export function useDrive() {
                 featureFlagProvider,
             });
 
-            driveSingleton = proxyDriveClientWithEventTracking(driveClient, driveLatestEventIdProvider);
+            sdkClients.drive = proxyDriveClientWithEventTracking(driveClient, driveLatestEventIdProvider);
 
             photosLatestEventIdProvider = new LatestEventIdProvider();
             const photosEntitiesCache = new MemoryCache<string>();
@@ -213,12 +212,12 @@ export function useDrive() {
                 telemetry,
                 featureFlagProvider,
             });
-            photosSingleton = proxyDriveClientWithEventTracking(photosClient, photosLatestEventIdProvider);
+            sdkClients.photos = proxyDriveClientWithEventTracking(photosClient, photosLatestEventIdProvider);
             photosEntitiesCacheSingleton = photosEntitiesCache;
 
             if (sdkMismatchDetectionEnabled) {
-                driveSingleton = proxyDriveClientWithSDKMismatchDetection(driveSingleton, 'drive');
-                photosSingleton = proxyDriveClientWithSDKMismatchDetection(photosSingleton, 'photos');
+                sdkClients.drive = proxyDriveClientWithSDKMismatchDetection(sdkClients.drive, 'drive');
+                sdkClients.photos = proxyDriveClientWithSDKMismatchDetection(sdkClients.photos, 'photos');
             }
 
             const stage = getCookie('Tag');
@@ -248,7 +247,7 @@ export function useDrive() {
          *
          * You must call `configure` before to initialize the client.
          */
-        drive: driveSingleton,
+        drive: sdkClients.drive,
 
         /**
          * Returns the logs from the SDK.
@@ -272,7 +271,7 @@ export function useDrive() {
              *
              * This is an experimental feature that might change without a warning.
              */
-            photos: photosSingleton,
+            photos: sdkClients.photos,
 
             /**
              * Create a dedicated search SDK instance with a customizable LatestEventIdProvider
@@ -280,6 +279,9 @@ export function useDrive() {
              * @returns
              */
             createSearchDriveInstance: (params: { latestEventIdProvider: SdkLatestEventIdProvider }) => {
+                if (sdkClients.searchForTest) {
+                    return sdkClients.searchForTest;
+                }
                 if (!driveEntitiesCacheSingleton) {
                     throw new Error('[createSearchDriveInstance] Entity cache required');
                 }
@@ -325,13 +327,13 @@ export { parseAdditionalMetadata } from './modules/extendedAttributes/metadataPa
 export type { AdditionalMetadata, ParsedAdditionalMetadata } from './modules/extendedAttributes/types';
 
 export function getDrive(): ProtonDriveClient {
-    return driveSingleton;
+    return sdkClients.drive;
 }
 
 export function getDriveForPhotos(): ProtonDrivePhotosClient {
-    return photosSingleton;
+    return sdkClients.photos;
 }
 
 export function getDrivePerNodeType(nodeType: NodeType): ProtonDriveClient | ProtonDrivePhotosClient {
-    return nodeType === NodeType.Photo || nodeType === NodeType.Album ? photosSingleton : driveSingleton;
+    return nodeType === NodeType.Photo || nodeType === NodeType.Album ? sdkClients.photos : sdkClients.drive;
 }
