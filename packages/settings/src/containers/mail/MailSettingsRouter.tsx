@@ -116,7 +116,7 @@ const MailSettingsRouter = ({
             <Switch>
                 <Route path={getSectionPath(path, general)}>
                     {loadingAddresses && !Array.isArray(addresses) ? (
-                        <PrivateMainAreaLoading />
+                        <PrivateMainAreaLoading variant={SettingsLayoutVariant.Card} />
                     ) : (
                         <PrivateMainSettingsArea
                             config={general}

@@ -9,6 +9,7 @@ import ErrorBoundary from '../app/ErrorBoundary';
 import BackToMenuButton from './BackToMenuButton';
 import PrivateMainArea from './PrivateMainArea';
 import SubSettingsSection from './SubSettingsSection';
+import { SETTINGS_CARD_MAIN_AREA_CLASS, SETTINGS_CARD_WRAPPER_CLASS } from './constants';
 import { getIsSubsectionAvailable } from './helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from './interface';
 import type { SettingsAreaConfig } from './interface';
@@ -64,14 +65,12 @@ export const PrivateMainSettingsAreaBase = ({
     return (
         <PrivateMainArea
             ref={mainAreaRef}
-            className={clsx(variant === 'card' && 'bg-lowered settings-cards', mainAreaClass)}
+            className={clsx(variant === 'card' && SETTINGS_CARD_MAIN_AREA_CLASS, mainAreaClass)}
         >
             <div
-                className={clsx(
-                    variant === 'card' &&
-                        'w-full p-4 lg:pt-6 xl:pt-12 max-w-custom mx-0 lg:mx-4 xl:mx-6 xxl:mx-14 transition-spacings',
-                    wrapperClass
-                )}
+                // A new wrapper when the layout changes, so the spacing doesn't animate between pages
+                key={variant}
+                className={clsx(variant === 'card' && SETTINGS_CARD_WRAPPER_CLASS, wrapperClass)}
                 style={{ '--max-w-custom': maxWidth, ...style }}
             >
                 <BackToMenuButton />

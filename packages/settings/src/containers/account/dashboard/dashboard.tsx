@@ -16,7 +16,7 @@ import AlsoInYourPlanProtonPass from '@proton/components/containers/account/dash
 import AlsoInYourPlanProtonVPN from '@proton/components/containers/account/dashboard/shared/AlsoInYourPlanSection/products/AlsoInYourPlanProtonVPN';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import type { SettingsAreaConfig } from '@proton/components/containers/layout/interface';
-import { SettingsCardMaxWidth } from '@proton/components/containers/layout/interface';
+import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { UpsellModalTelemetryProvider } from '@proton/components/containers/payments/subscription/UpsellModalTelemetryProvider';
 import BundleUpsellBanner from '@proton/components/containers/payments/subscription/YourPlanSectionV2/Upsells/BundleUpsellBanner';
 import WorkspaceFromFreeBanner2 from '@proton/components/containers/payments/subscription/YourPlanSectionV2/Upsells/meet/WorkspaceFromFreeBanner2';
@@ -36,9 +36,10 @@ const DashboardWrapper = ({ children, config }: PropsWithChildren<Props>) => {
     return (
         <PrivateMainSettingsArea
             config={config}
-            mainAreaClass="bg-lowered settings-cards"
-            wrapperClass="w-full p-4 lg:pt-6 xl:pt-12 max-w-custom mx-0 lg:mx-4 xl:mx-6 xxl:mx-14 transition-spacings"
-            style={{ '--max-w-custom': SettingsCardMaxWidth.Wide }}
+            variant={SettingsLayoutVariant.Card}
+            maxWidth={SettingsCardMaxWidth.Wide}
+            // Unlike other card pages, without `container-section-sticky`
+            wrapperClass=""
         >
             {children}
         </PrivateMainSettingsArea>

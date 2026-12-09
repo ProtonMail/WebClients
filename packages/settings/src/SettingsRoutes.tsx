@@ -1,11 +1,12 @@
 import type { ComponentProps } from 'react';
 import { Suspense, lazy } from 'react';
-import { Redirect, Route, Switch, useLocation } from 'react-router-dom';
+import { Redirect, Route, Switch, matchPath, useLocation } from 'react-router-dom';
 
 import { getTrustedContactRoute } from '@proton/account/delegatedAccess/routes';
 import ContactEmailsProvider from '@proton/components/containers/contacts/ContactEmailsProvider';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
-import { getIsSectionAvailable, getRoutePaths } from '@proton/components/containers/layout/helper';
+import { getIsSectionAvailable, getRoutePaths, getSectionPath } from '@proton/components/containers/layout/helper';
+import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { CancellationReminderSection } from '@proton/components/containers/payments/subscription/cancellationFlow/CancellationReminderSection';
 import { CANCEL_ROUTE } from '@proton/components/containers/payments/subscription/cancellationFlow/helper';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
@@ -147,6 +148,11 @@ export const SettingsRoutes = ({
         })
     );
     const anyMspAppRoute = getRoutePaths(pathPrefix, Object.values(routes.msp.routes));
+    // The only Calendar page with the card layout
+    const isCalendarDesktopPage = !!matchPath(
+        location.pathname,
+        getSectionPath(`/${calendarSlug}`, routes.calendar.routes.desktop)
+    );
 
     const redirect = (() => {
         if (loading) {
@@ -202,12 +208,18 @@ export const SettingsRoutes = ({
                 <CancellationReminderSection app={app} />
             </Route>
             <Route path={`/${mailSlug}`}>
-                <Suspense fallback={<PrivateMainAreaLoading />}>
+                <Suspense fallback={<PrivateMainAreaLoading variant={SettingsLayoutVariant.Card} />}>
                     <MailSettingsRouter mailAppRoutes={routes.mail} redirect={redirect} />
                 </Suspense>
             </Route>
             <Route path={`/${calendarSlug}`}>
-                <Suspense fallback={<PrivateMainAreaLoading />}>
+                <Suspense
+                    fallback={
+                        <PrivateMainAreaLoading
+                            variant={isCalendarDesktopPage ? SettingsLayoutVariant.Card : undefined}
+                        />
+                    }
+                >
                     <ContactEmailsProvider>
                         <CalendarSettingsRouter user={user} calendarAppRoutes={routes.calendar} redirect={redirect} />
                     </ContactEmailsProvider>
@@ -219,12 +231,12 @@ export const SettingsRoutes = ({
                 </Suspense>
             </Route>
             <Route path={`/${driveSlug}`}>
-                <Suspense fallback={<PrivateMainAreaLoading />}>
+                <Suspense fallback={<PrivateMainAreaLoading variant={SettingsLayoutVariant.Card} />}>
                     <DriveSettingsRouter driveAppRoutes={routes.drive} redirect={redirect} />
                 </Suspense>
             </Route>
             <Route path={`/${docsSlug}`}>
-                <Suspense fallback={<PrivateMainAreaLoading />}>
+                <Suspense fallback={<PrivateMainAreaLoading variant={SettingsLayoutVariant.Card} />}>
                     <DocsSettingsRouter docsAppRoutes={routes.docs} redirect={redirect} />
                 </Suspense>
             </Route>
