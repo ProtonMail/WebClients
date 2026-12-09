@@ -8,10 +8,14 @@ import { RoomEvent } from 'livekit-client';
 import { PAGE_SIZE, SMALL_SCREEN_PAGE_SIZE } from '@proton/meet/constants';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetSelector } from '@proton/meet/store/hooks';
-import { selectActiveSpeakerSpotlightIdentity } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
+import {
+    selectActiveSpeakerSpotlightIdentity,
+    selectStageSpeakerIdentities,
+} from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
 import { selectMeetSettings, selectParticipantsWithDisabledVideos } from '@proton/meet/store/slices/settings';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 
+import { useIsNarrowSpeakerLayout } from '../../hooks/useIsNarrowSpeakerLayout';
 import { useParticipantQuality } from '../../hooks/useParticipantQuality';
 import { useStableCallback } from '../../hooks/useStableCallback';
 import type { RegisterCameraTrackFn } from '../../utils/subscriptionManagers/CameraTrackSubscriptionManager';
@@ -35,7 +39,17 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
     const participantsWithDisabledVideos = useMeetSelector(selectParticipantsWithDisabledVideos);
     const participantQuality = useParticipantQuality();
 
-    const spotlightParticipantIdentity = useMeetSelector(selectActiveSpeakerSpotlightIdentity);
+    const isNarrowSpeakerLayout = useIsNarrowSpeakerLayout();
+    const activeSpeakerSpotlightIdentity = useMeetSelector(selectActiveSpeakerSpotlightIdentity);
+    const stageSpeakerIdentities = useMeetSelector(selectStageSpeakerIdentities);
+
+    const spotlightParticipantIdentities = useMemo(() => {
+        if (activeSpeakerSpotlightIdentity === undefined) {
+            return [];
+        }
+
+        return isNarrowSpeakerLayout ? stageSpeakerIdentities : [activeSpeakerSpotlightIdentity];
+    }, [activeSpeakerSpotlightIdentity, isNarrowSpeakerLayout, stageSpeakerIdentities]);
     const { reportMeetError } = useMeetErrorReporting();
 
     const [manager, setManager] = useState(
@@ -47,8 +61,8 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
     }, [manager, disableVideos, participantsWithDisabledVideos, participantQuality]);
 
     useEffect(() => {
-        manager.setSpotlightParticipantIdentity(spotlightParticipantIdentity);
-    }, [manager, spotlightParticipantIdentity]);
+        manager.setSpotlightParticipantIdentities(spotlightParticipantIdentities);
+    }, [manager, spotlightParticipantIdentities]);
 
     // Handle room disconnection - destroy cache and create a new one
     const handleDisconnected = useStableCallback(() => {
@@ -56,7 +70,7 @@ export const CameraTrackSubscriptionManagerProvider = ({ children }: { children:
 
         const newManager = new CameraTrackSubscriptionManager(DEFAULT_CAPACITY, room, reportMeetError);
         newManager.setPolicy({ disableVideos, participantsWithDisabledVideos, participantQuality });
-        newManager.setSpotlightParticipantIdentity(spotlightParticipantIdentity);
+        newManager.setSpotlightParticipantIdentities(spotlightParticipantIdentities);
         newManager.setupReconcileLoop();
         setManager(newManager);
     });

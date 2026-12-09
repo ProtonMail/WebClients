@@ -420,6 +420,7 @@ enum MeetFeatureFlag {
     MeetShowReloadTrackButton = 'MeetShowReloadTrackButton',
     MeetSimulcast = 'MeetSimulcast',
     MeetSoundNotificationsEnabled = 'MeetSoundNotificationsEnabled',
+    MeetSpeakerLayoutFloatingSelfViewTile = 'MeetSpeakerLayoutFloatingSelfViewTile',
     MeetUpsell = 'MeetUpsell',
     MeetUseCachedServerTime = 'MeetUseCachedServerTime',
     MeetUseMessageQueues = 'MeetUseMessageQueues',

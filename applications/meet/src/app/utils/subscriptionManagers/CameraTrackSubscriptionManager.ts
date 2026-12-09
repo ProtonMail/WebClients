@@ -58,7 +58,7 @@ export class CameraTrackSubscriptionManager {
     private disableVideos = false;
     private participantsWithDisabledVideos: string[] = [];
     private participantQuality: VideoQuality | undefined;
-    private spotlightParticipantIdentity: string | undefined;
+    private spotlightParticipantIdentities = new Set<string>();
     private videosPaused = false;
     private trackSidsFailingToUpdate = new Set<string>();
     private reportError?: ReportError;
@@ -100,8 +100,13 @@ export class CameraTrackSubscriptionManager {
         void this.reconcileHeldEntries();
     }
 
-    setSpotlightParticipantIdentity(spotlightParticipantIdentity: string | undefined) {
-        if (spotlightParticipantIdentity === this.spotlightParticipantIdentity) {
+    setSpotlightParticipantIdentities(spotlightParticipantIdentities: string[]) {
+        const nextSpotlightParticipantIdentities = new Set(spotlightParticipantIdentities);
+        const isUnchanged =
+            nextSpotlightParticipantIdentities.size === this.spotlightParticipantIdentities.size &&
+            spotlightParticipantIdentities.every((identity) => this.spotlightParticipantIdentities.has(identity));
+
+        if (isUnchanged) {
             return;
         }
 
@@ -109,7 +114,7 @@ export class CameraTrackSubscriptionManager {
             (entry) => entry.spotlightPinned
         );
 
-        this.spotlightParticipantIdentity = spotlightParticipantIdentity;
+        this.spotlightParticipantIdentities = nextSpotlightParticipantIdentities;
 
         for (const entry of previouslySpotlighted) {
             entry.spotlightPinned = false;
@@ -136,7 +141,7 @@ export class CameraTrackSubscriptionManager {
     }
 
     private isSpotlightIdentity(participantIdentity: string | undefined) {
-        return participantIdentity !== undefined && participantIdentity === this.spotlightParticipantIdentity;
+        return participantIdentity !== undefined && this.spotlightParticipantIdentities.has(participantIdentity);
     }
 
     register(publication: TrackPublication | undefined, participantIdentity?: string, forcePin: boolean = false) {
@@ -617,7 +622,7 @@ export class CameraTrackSubscriptionManager {
         this.disableVideos = false;
         this.participantsWithDisabledVideos = [];
         this.participantQuality = undefined;
-        this.spotlightParticipantIdentity = undefined;
+        this.spotlightParticipantIdentities = new Set();
         this.videosPaused = false;
 
         // Run cleanup through serialization to ensure pending operations complete first

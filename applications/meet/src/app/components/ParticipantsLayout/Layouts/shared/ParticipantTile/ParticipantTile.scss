@@ -4,7 +4,8 @@
 
 .participant-tile-body,
 .screen-share-tile,
-.whiteboard-switch-tile {
+.whiteboard-switch-tile,
+.floating-self-view {
 	&:focus-visible {
 		outline: none;
 
@@ -28,6 +29,10 @@
 
 	&.vertical-video {
 		object-fit: contain;
+	}
+
+	.floating-self-view &.vertical-video {
+		object-fit: cover;
 	}
 }
 

@@ -5,7 +5,7 @@ import { type Participant, RoomEvent } from 'livekit-client';
 
 import { useHandler } from '@proton/hooks/useHandler';
 import { useMeetDispatch } from '@proton/meet/store/hooks';
-import { setActiveSpeakerIdentity } from '@proton/meet/store/slices/participants/participantsSlice';
+import { addActiveSpeakers } from '@proton/meet/store/slices/participants/participantsSlice';
 
 /**
  * Empty payloads are ignored so the last speaker stays on screen instead of emptying out between sentences,
@@ -17,10 +17,12 @@ export const useActiveSpeakerUpdates = () => {
 
     const handleActiveSpeakersChanged = useHandler(
         (activeSpeakers: Participant[]) => {
-            const loudestRemoteSpeaker = activeSpeakers.find((participant) => !participant.isLocal);
+            const remoteSpeakerIdentities = activeSpeakers
+                .filter((participant) => !participant.isLocal)
+                .map((participant) => participant.identity);
 
-            if (loudestRemoteSpeaker) {
-                dispatch(setActiveSpeakerIdentity(loudestRemoteSpeaker.identity));
+            if (remoteSpeakerIdentities.length > 0) {
+                dispatch(addActiveSpeakers(remoteSpeakerIdentities));
             }
         },
         { throttle: 1000 }

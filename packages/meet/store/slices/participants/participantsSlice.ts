@@ -12,7 +12,8 @@ export interface ParticipantsState {
     participantsMap: Record<string, ParticipantEntity>;
     participantDecryptedNameMap: Record<string, string>;
     isFetchingParticipants: boolean;
-    activeSpeakerIdentity: string | null;
+    /** Most recent speaker first. */
+    activeSpeakerIdentities: string[];
 }
 
 export const initialState: ParticipantsState = {
@@ -22,7 +23,7 @@ export const initialState: ParticipantsState = {
     participantsMap: {},
     participantDecryptedNameMap: {},
     isFetchingParticipants: false,
-    activeSpeakerIdentity: null,
+    activeSpeakerIdentities: [],
 };
 
 const slice = createSlice({
@@ -38,8 +39,11 @@ const slice = createSlice({
         setIsGuestAdmin: (state, action: PayloadAction<boolean>) => {
             state.isGuestAdmin = action.payload;
         },
-        setActiveSpeakerIdentity: (state, action: PayloadAction<string>) => {
-            state.activeSpeakerIdentity = action.payload;
+        addActiveSpeakers: (state, action: PayloadAction<string[]>) => {
+            state.activeSpeakerIdentities = [
+                ...action.payload,
+                ...state.activeSpeakerIdentities.filter((identity) => !action.payload.includes(identity)),
+            ];
         },
         mergeParticipantsMap: (state, action: PayloadAction<Record<string, ParticipantEntity>>) => {
             state.participantsMap = { ...state.participantsMap, ...action.payload };
@@ -85,7 +89,7 @@ export const {
     resetParticipantMaps,
     setParticipantAdmin,
     setIsFetchingParticipants,
-    setActiveSpeakerIdentity,
+    addActiveSpeakers,
     resetParticipants,
 } = slice.actions;
 
@@ -110,7 +114,9 @@ export const selectLocalParticipantColorIndex = (state: MeetState) => {
     return state.participants.localParticipantColorIndex;
 };
 
-export const selectActiveSpeakerIdentity = (state: MeetState) => state.participants.activeSpeakerIdentity;
+export const selectActiveSpeakerIdentities = (state: MeetState) => state.participants.activeSpeakerIdentities;
+
+export const selectActiveSpeakerIdentity = (state: MeetState) => state.participants.activeSpeakerIdentities[0] ?? null;
 
 export const selectLocalParticipantIdentity = (state: MeetState) => {
     return state.participants.localParticipantIdentity;

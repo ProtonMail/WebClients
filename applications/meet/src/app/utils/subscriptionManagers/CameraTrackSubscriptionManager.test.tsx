@@ -139,7 +139,7 @@ describe('CameraTrackSubscriptionCache', () => {
         });
     });
 
-    it('setSpotlightParticipantIdentity() should upgrade the spotlight participant and restore the baseline when it changes', async () => {
+    it('setSpotlightParticipantIdentities() should upgrade the spotlight participant and restore the baseline when it changes', async () => {
         const manager = new CameraTrackSubscriptionManager(10, mockRoom);
         manager.setPolicy(lowQualityPolicy);
 
@@ -154,14 +154,14 @@ describe('CameraTrackSubscriptionCache', () => {
             expect(secondPub.videoQuality).toBe(VideoQuality.LOW);
         });
 
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         await waitFor(() => {
             expect(firstPub.videoQuality).toBe(VideoQuality.HIGH);
             expect(secondPub.videoQuality).toBe(VideoQuality.LOW);
         });
 
-        manager.setSpotlightParticipantIdentity('p2');
+        manager.setSpotlightParticipantIdentities(['p2']);
 
         await waitFor(() => {
             expect(firstPub.videoQuality).toBe(VideoQuality.LOW);
@@ -169,7 +169,7 @@ describe('CameraTrackSubscriptionCache', () => {
         });
     });
 
-    it('setSpotlightParticipantIdentity() should leave tracks outside the swap untouched', async () => {
+    it('setSpotlightParticipantIdentities() should leave tracks outside the swap untouched', async () => {
         const manager = new CameraTrackSubscriptionManager(10, mockRoom);
         manager.setPolicy(lowQualityPolicy);
 
@@ -181,7 +181,7 @@ describe('CameraTrackSubscriptionCache', () => {
         manager.register(secondPub, 'p2');
         manager.register(bystanderPub, 'p3');
 
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         await waitFor(() => {
             expect(firstPub.videoQuality).toBe(VideoQuality.HIGH);
@@ -192,7 +192,7 @@ describe('CameraTrackSubscriptionCache', () => {
 
         const bystanderSetEnabledSpy = vi.spyOn(bystanderPub, 'setEnabled');
 
-        manager.setSpotlightParticipantIdentity('p2');
+        manager.setSpotlightParticipantIdentities(['p2']);
 
         await waitFor(() => {
             expect(secondPub.videoQuality).toBe(VideoQuality.HIGH);
@@ -202,10 +202,73 @@ describe('CameraTrackSubscriptionCache', () => {
         expect(bystanderSetEnabledSpy).not.toHaveBeenCalled();
     });
 
+    it('setSpotlightParticipantIdentities() should upgrade every spotlight participant and only downgrade those who leave the spotlight', async () => {
+        const manager = new CameraTrackSubscriptionManager(10, mockRoom);
+        manager.setPolicy(lowQualityPolicy);
+
+        const firstPub = createCameraPublication('track-1');
+        const secondPub = createCameraPublication('track-2');
+        const thirdPub = createCameraPublication('track-3');
+
+        manager.register(firstPub, 'p1');
+        manager.register(secondPub, 'p2');
+        manager.register(thirdPub, 'p3');
+
+        manager.setSpotlightParticipantIdentities(['p1', 'p2']);
+
+        await waitFor(() => {
+            expect(firstPub.videoQuality).toBe(VideoQuality.HIGH);
+            expect(secondPub.videoQuality).toBe(VideoQuality.HIGH);
+            expect(thirdPub.videoQuality).toBe(VideoQuality.LOW);
+        });
+
+        const secondSetVideoQualitySpy = vi.spyOn(secondPub, 'setVideoQuality');
+
+        manager.setSpotlightParticipantIdentities(['p2', 'p3']);
+
+        await waitFor(() => {
+            expect(firstPub.videoQuality).toBe(VideoQuality.LOW);
+            expect(secondPub.videoQuality).toBe(VideoQuality.HIGH);
+            expect(thirdPub.videoQuality).toBe(VideoQuality.HIGH);
+        });
+        expect(secondSetVideoQualitySpy).not.toHaveBeenCalled();
+    });
+
+    it('unregister() should keep every spotlight participant subscribed while they stay in the spotlight', async () => {
+        const manager = new CameraTrackSubscriptionManager(1, mockRoom);
+        manager.setPolicy(lowQualityPolicy);
+        manager.setSpotlightParticipantIdentities(['p1', 'p2']);
+
+        const firstPub = createCameraPublication('track-1');
+        const secondPub = createCameraPublication('track-2');
+
+        manager.register(firstPub, 'p1');
+        manager.register(secondPub, 'p2');
+
+        await waitFor(() => {
+            expect(firstPub.isSubscribed).toBe(true);
+            expect(secondPub.isSubscribed).toBe(true);
+        });
+
+        manager.unregister(firstPub);
+        manager.unregister(secondPub);
+
+        await flushPendingWork();
+        expect(firstPub.isEnabled).toBe(true);
+        expect(secondPub.isEnabled).toBe(true);
+
+        manager.setSpotlightParticipantIdentities(['p2']);
+
+        await waitFor(() => {
+            expect(firstPub.isEnabled).toBe(false);
+        });
+        expect(secondPub.isEnabled).toBe(true);
+    });
+
     it('unregister() should keep the spotlight participant subscribed and release it once the spotlight moves', async () => {
         const manager = new CameraTrackSubscriptionManager(10, mockRoom);
         manager.setPolicy(lowQualityPolicy);
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         const pub = createCameraPublication('track-1');
         manager.register(pub, 'p1');
@@ -221,7 +284,7 @@ describe('CameraTrackSubscriptionCache', () => {
         expect(pub.isSubscribed).toBe(true);
         expect(pub.isEnabled).toBe(true);
 
-        manager.setSpotlightParticipantIdentity('p2');
+        manager.setSpotlightParticipantIdentities(['p2']);
 
         await waitFor(() => {
             expect(pub.isEnabled).toBe(false);
@@ -231,7 +294,7 @@ describe('CameraTrackSubscriptionCache', () => {
     it('maybeEvict() should not evict the spotlight participant when over capacity', async () => {
         const manager = new CameraTrackSubscriptionManager(1, mockRoom);
         manager.setPolicy(lowQualityPolicy);
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         const spotlightPub = createCameraPublication('track-1');
         const otherPub = createCameraPublication('track-2');
@@ -254,7 +317,7 @@ describe('CameraTrackSubscriptionCache', () => {
         expect(spotlightPub.isSubscribed).toBe(true);
     });
 
-    it('setSpotlightParticipantIdentity() should not resume paused videos', async () => {
+    it('setSpotlightParticipantIdentities() should not resume paused videos', async () => {
         const manager = new CameraTrackSubscriptionManager(10, mockRoom);
         manager.setPolicy(lowQualityPolicy);
 
@@ -268,7 +331,7 @@ describe('CameraTrackSubscriptionCache', () => {
         await manager.unsubscribeAllVideos();
         expect(pub.isEnabled).toBe(false);
 
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         await flushPendingWork();
         expect(pub.isEnabled).toBe(false);
@@ -287,7 +350,7 @@ describe('CameraTrackSubscriptionCache', () => {
 
         await manager.unsubscribeAllVideos();
 
-        manager.setSpotlightParticipantIdentity('p1');
+        manager.setSpotlightParticipantIdentities(['p1']);
 
         await flushPendingWork();
         expect(pub.videoQuality).toBe(VideoQuality.LOW);
