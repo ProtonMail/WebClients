@@ -75,6 +75,57 @@ describe('protonClassNames', () => {
         expect(getClassNames()).toEqual(EXPECTED_CLASS_NAMES);
     });
 
+    describe('original classes and mso styles', () => {
+        const NEWSLETTER = [
+            '<div class="wrapper" style="background-color: red; mso-line-height-rule: exactly">',
+            '<table class="layout" style="mso-table-lspace: 0pt"><tbody><tr>',
+            '<td class="header" style="padding: 10px; mso-padding-alt: 10px">',
+            '<h1 class="title" style="mso-ansi-font-size: 24px">Title</h1>',
+            '<p>Text <a class="button" href="https://example.test" style="mso-hide: all">Link</a></p>',
+            '</td></tr></tbody></table></div>',
+        ].join('');
+
+        const selectAll = () => {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            editor.select(range);
+        };
+
+        it('should be needed, as roosterjs 9 drops them otherwise', () => {
+            createEditor(NEWSLETTER, false);
+            editor.formatContentModel(() => true);
+
+            expect(element.querySelector('.wrapper, .layout, .header, .title')).toBeNull();
+            expect(element.innerHTML).not.toContain('mso-');
+        });
+
+        it('should keep them on containers, tables, cells, headings and links when the content is formatted', () => {
+            createEditor(NEWSLETTER);
+            selectAll();
+            toggleBold(editor);
+
+            expect(element.querySelector('b, [style*="font-weight"]')).not.toBeNull();
+            expect(element.querySelector('div.wrapper')?.getAttribute('style')).toContain(
+                'mso-line-height-rule: exactly'
+            );
+            expect(element.querySelector('table.layout')?.getAttribute('style')).toContain('mso-table-lspace: 0pt');
+            expect(element.querySelector('td.header')?.getAttribute('style')).toContain('mso-padding-alt: 10px');
+            expect(element.querySelector('h1.title')?.getAttribute('style')).toContain('mso-ansi-font-size: 24px');
+            expect(element.querySelector('a.button')?.getAttribute('style')).toContain('mso-hide: all');
+        });
+
+        it('should not copy them to the blocks inside or to the text around a link', () => {
+            createEditor(NEWSLETTER);
+            selectAll();
+            toggleBold(editor);
+
+            expect(element.querySelectorAll('.wrapper')).toHaveLength(1);
+            expect(element.querySelectorAll('.header')).toHaveLength(1);
+            expect(element.querySelectorAll('.button')).toHaveLength(1);
+            expect(element.querySelectorAll('[style*="mso-hide"]')).toHaveLength(1);
+        });
+    });
+
     describe('remote images', () => {
         const PROXY_URL = 'https://mail.proton.me/api/core/v4/images?Url=https%3A%2F%2Fexample.test%2Fa.png';
         const REMOTE_IMAGE = `<img src="${PROXY_URL}" proton-src="https://example.test/a.png" alt="Logo">`;

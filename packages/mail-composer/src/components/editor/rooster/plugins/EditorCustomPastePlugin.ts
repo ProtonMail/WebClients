@@ -13,6 +13,7 @@ import { ChangeSource, KnownPasteSourceType, PluginEventType } from 'roosterjs-e
 import { transformLinkify } from '@proton/shared/lib/mail/transformLinkify';
 
 import { EMBEDDABLE_TYPES } from '../../constants';
+import { forgetOriginalStylesOnPaste } from '../helpers/originalStyles';
 import { removeProtonClassNames } from '../helpers/protonClassNames';
 
 /**
@@ -214,6 +215,7 @@ class EditorCustomPastePlugin implements EditorPlugin {
         domToModelOption.processorOverride.form = ignore;
         // roosterjs 8 drops every class on paste, roosterjs 9 keeps the ones protonClassNames preserves
         removeProtonClassNames(fragment);
+        forgetOriginalStylesOnPaste(domToModelOption.additionalFormatParsers);
     }
 
     private handlePasteImage(event: BeforePasteEvent) {

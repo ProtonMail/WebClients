@@ -8,6 +8,8 @@ import type {
     ModelToDomOption,
 } from 'roosterjs-content-model-types';
 
+import { originalStylesFormatAppliers, originalStylesFormatParsers } from './originalStyles';
+
 /**
  * Mail finds the signature, the quote and embedded images by these classes, but the Content Model only keeps
  * classes on links, and unwraps a div that has nothing but a class
@@ -85,9 +87,18 @@ export const getProtonClassNamesDomToModelOption = (
     formatContainerProcessor: ElementProcessor<HTMLElement>
 ): DomToModelOption => ({
     processorOverride: { div: getDivProcessor(formatContainerProcessor) },
-    additionalFormatParsers: { container: [classNameParser], image: [classNameParser, protonAttributesParser] },
+    additionalFormatParsers: {
+        ...originalStylesFormatParsers,
+        container: [classNameParser, ...(originalStylesFormatParsers.container ?? [])],
+        image: [classNameParser, protonAttributesParser, ...(originalStylesFormatParsers.image ?? [])],
+    },
 });
 
+/** `classNameApplier` replaces the class attribute, so the original classes are added after it */
 export const protonClassNamesModelToDomOption: ModelToDomOption = {
-    additionalFormatAppliers: { container: [classNameApplier], image: [classNameApplier, protonAttributesApplier] },
+    additionalFormatAppliers: {
+        ...originalStylesFormatAppliers,
+        container: [classNameApplier, ...(originalStylesFormatAppliers.container ?? [])],
+        image: [classNameApplier, protonAttributesApplier, ...(originalStylesFormatAppliers.image ?? [])],
+    },
 };

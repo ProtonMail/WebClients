@@ -89,4 +89,22 @@ describe.each(Object.keys(createEditors))('pasting HTML with %s', (version) => {
         expect(element.textContent).toContain('Signature');
         expect(element.textContent).toContain('Quote');
     });
+
+    const OFFICE_HTML =
+        '<p class="MsoNormal" style="mso-margin-top-alt: 0">Word</p><table><tbody><tr><td class="xl65" style="mso-number-format: General">Excel</td></tr></tbody></table>';
+
+    it('should drop the classes of pasted Office content', () => {
+        pasteHTML(OFFICE_HTML);
+
+        expect(element.querySelector('.MsoNormal, .xl65')).toBeNull();
+        expect(element.textContent).toContain('Word');
+        expect(element.textContent).toContain('Excel');
+    });
+
+    // roosterjs 8 only drops them from content the clipboard marks as coming from Word
+    it.runIf(version === 'roosterjs 9')('should drop the mso styles of pasted Office content', () => {
+        pasteHTML(OFFICE_HTML);
+
+        expect(element.innerHTML).not.toContain('mso-');
+    });
 });
