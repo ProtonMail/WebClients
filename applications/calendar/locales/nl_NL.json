@@ -1055,6 +1055,24 @@
       ],
       "Switch to ${ planName }": [
         "Overstappen naar ${ planName }"
+      ],
+      "Add a payment method": [
+        "Een betaalmethode toevoegen"
+      ],
+      "Add payment method": [
+        "Betaalmethode toevoegen"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "downgraden naar ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Go to today": [
+        "Naar vandaag gaan"
+      ],
+      "No, it wasn't me": [
+        "Nee, dat was ik niet"
+      ],
+      "Preview logs": [
+        "Logboeken bekijken"
       ]
     },
     "action": {
@@ -1181,6 +1199,16 @@
       ],
       "Writing assistant seats": [
         "Licenties voor schrijfassistent"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Plekken voor de ${ LUMO_SHORT_APP_NAME }-schrijfassistent"
+      ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plek",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plekken"
+      ],
+      "Managed Service Provider": [
+        "Managed Service Provider"
       ]
     },
     "Alarm notification": {
@@ -4116,6 +4144,15 @@
       ],
       "A contact with this email address already exists": [
         "Er bestaat al een contactpersoon met dit e-mailadres"
+      ],
+      "Meeting not created. Try again.": [
+        "Vergadering niet aangemaakt. Probeer het opnieuw."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "U heeft een ${ BRAND_NAME }-adres nodig om uw e-mail, agenda’s en contacten te importeren."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "U heeft het maximale aantal verbonden adressen bereikt."
       ]
     },
     "error": {
@@ -4529,6 +4566,15 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Het verzoek voor de beveiligingssleutel is geannuleerd of verlopen. Probeer het opnieuw."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Deze browser ondersteunt geen beveiligingssleutels. Probeer een andere browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere aanmeldmethode."
       ]
     },
     "fido2: Info": {
@@ -4721,6 +4767,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apps"
       ]
     },
     "ICS event error": {
@@ -6581,6 +6630,64 @@
       ],
       "No payment is required.": [
         "Er hoeft niet te worden betaald."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagen"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om verlies van toegang te voorkomen. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om uw abonnement te behouden. ${ learnMoreLink }"
+      ],
+      "1 device per user": [
+        "1 apparaat per gebruiker"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Een nieuw inlogverzoek voor uw ${ BRAND_NAME }-account heeft uw goedkeuring nodig."
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Op basis van uw vraag kan een AI-assistent u om meer informatie vragen of een oplossing bieden voordat u wordt doorverbonden met een menselijke medewerker. ${ learnMoreLink }"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Uw gegevens worden geïmporteerd van ${ fromEmail }."
+      ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Logboeken helpen ons te begrijpen wat er gebeurde voordat het probleem optrad. Ze bevatten acties in de app en foutmeldingen, maar geen berichtinhoud."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Er zijn geen apparaat- of locatiegegevens beschikbaar voor dit inlogverzoek. Bevestig alleen als u op dit moment inlogt."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Omdat iemand anders mogelijk uw wachtwoord kent, wijzigt u het nu en ${ reviewSessions } om zeker te zijn dat niemand anders toegang heeft."
+      ],
+      "This sign-in request is no longer pending": [
+        "Dit verzoek tot inloggen is niet meer in behandeling."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
+      ],
+      "Unknown app": [
+        "Onbekende app"
+      ],
+      "Writing assistant seats are no longer sold.": [
+        "Schrijfassistent-plekken worden niet langer verkocht."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur met vervaldatum ${ dueDate } ${ payInvoiceLink }"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Uw toegang wordt binnenkort beperkt. ${ subscribeLink } om de voordelen van ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } te behouden of ${ downgradeLink }."
+      ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Uw gratis proefperiode is afgelopen. Abonneer u nu om de toegang van uw team ononderbroken te houden en uw accounts te beveiligen."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Uw gratis proefperiode eindigt over ${ daysRemainingText }. ${ subscribeLink } vóór ${ trialEndsOnFormatted } om uw ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }-voordelen te behouden."
       ]
     },
     "info": {
@@ -7345,6 +7452,9 @@
       ],
       "Zoom meeting": [
         "Zoom-vergadering"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } Account-wachtwoord"
       ]
     },
     "label": {
@@ -7623,11 +7733,55 @@
       ],
       "More usage": [
         "Meer gebruik"
+      ],
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x basisgebruik"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-toegang, met ${ credits } tegoed per maand",
+        "API-toegang, met ${ credits } tegoeden per maand"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-toegang, met ${ credits } tegoed per maand per gebruiker",
+        "API-toegang, met ${ credits } tegoeden per maand per gebruiker"
+      ],
+      "Everything in Basic, and:": [
+        "Alles in Basic, en:"
+      ],
+      "Extended image generation": [
+        "Uitgebreide afbeeldingsgeneratie"
+      ],
+      "Limited image generation": [
+        "Beperkte afbeeldingsgeneratie"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Beperkt aantal skills, projecten en geplande taken"
+      ],
+      "Maximum image generation": [
+        "Maximaal aantal afbeeldingsgeneraties"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximaal aantal skills en projecten"
+      ],
+      "More image generation": [
+        "Meer afbeeldingsgeneratie"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Meer skills, projecten en geplande taken"
       ]
     },
     "lumo_2026: Info": {
       "For coding and building": [
         "Voor coderen en bouwen"
+      ],
+      "For everyday chats": [
+        "Voor dagelijkse chats"
+      ],
+      "For getting more done": [
+        "Om meer gedaan te krijgen"
       ]
     },
     "Mail import summary": {
@@ -8478,6 +8632,10 @@
       ],
       "Unlimited items": [
         "Onbeperkt aantal items"
+      ],
+      "${ n } device": [
+        "${ n } apparaat",
+        "${ n } apparaten"
       ]
     },
     "new_plans: feature highlight": {
@@ -8572,6 +8730,12 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Onbeperkte privacy en meer opslagruimte voor maximaal 2 personen."
+      ],
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } eindigend op ${ Last4 }"
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Voor altijd gratis voor kleine teams om accounts veilig te delen en gebruikers te beheren."
       ]
     },
     "new_plans: label": {
@@ -8812,6 +8976,12 @@
       ],
       "You can have more than one admin. All admins can add and manage users but only the primary admin has control over billing.": [
         "U kunt meerdere beheerders hebben. Alle beheerders kunnen gebruikers toevoegen en beheren, maar alleen de primaire beheerder kan de facturatie beheren."
+      ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde documenten."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde spreadsheets."
       ]
     },
     "new_plans: Upsell attribute": {
@@ -9176,6 +9346,9 @@
       ],
       "Unlimited aliases to protect your identity": [
         "Onbeperkt aliassen om uw identiteit te beschermen"
+      ],
+      "Short @pm.me address": [
+        "Kort @pm.me-adres"
       ]
     },
     "Onboarding": {
@@ -9259,6 +9432,21 @@
       ],
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Bedenkt u zich na de proefperiode?** Annuleer binnen 30 dagen na uw eerste betaling en we betalen de ongebruikte tijd terug."
+      ],
+      "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
+        "**Zodra uw volledige abonnement start...** U kunt nog steeds binnen 30 dagen opzeggen en een evenredige terugbetaling ontvangen."
+      ],
+      "If you continue after your trial,": [
+        "Als u na uw proefperiode doorgaat,"
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "om alle functies te blijven gebruiken nadat uw proefperiode is afgelopen."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "kunt u binnen 30 dagen opzeggen en ontvangt u een evenredige terugbetaling."
       ]
     },
     "Option": {
@@ -9385,6 +9573,42 @@
       ],
       "Team policies": [
         "Team beleid"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } apparaat per gebruiker",
+        "${ PASS_BASIC_DEVICES } apparaten per gebruiker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plek",
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plekken"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } kluis per gebruiker",
+        "${ PASS_BASIC_VAULTS } kluizen per gebruiker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } is gratis. Uw account blijft actief. Uw wachtwoorden, passkeys en notities zijn veilig in uw kluis, klaar om automatisch in te vullen."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Geen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Geen beleidsbeheer"
+      ],
+      "No reporting": [
+        "Geen rapportage"
+      ],
+      "Unlimited devices": [
+        "Onbeperkt aantal apparaten"
+      ],
+      "Unlimited seats": [
+        "Onbeperkt aantal gebruikersplekken"
+      ],
+      "Unlimited vaults": [
+        "Onbeperkt aantal kluizen"
+      ],
+      "You'll lose access to:": [
+        "U verliest de toegang tot:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9611,6 +9835,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Uw abonnement heeft momenteel een bestaande korting. Overstappen naar deze nieuwe promotie betekent dat de bestaande korting niet langer wordt toegepast."
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Door over te stappen gaat u akkoord met onze ${ termsLink }."
       ]
     },
     "Payments.Error": {
@@ -9642,6 +9869,9 @@
     "Payments.error": {
       "Something went wrong. Google Pay verification failed.": [
         "Er ging iets mis. Google Pay verificatie mislukt."
+      ],
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Er is iets misgegaan. De verificatie via ${ IDEAL_WERO_BRAND_NAME } is mislukt."
       ]
     },
     "Payments.iDEAL": {
@@ -9696,6 +9926,12 @@
     "Payments.Saved payment method details": {
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - kaart eindigend op ${ Last4 }"
+      ],
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay – kaart eindigend op ${ Last4 }"
+      ],
+      "Bank transfer - ${ iban }": [
+        "Bankoverschrijving – ${ iban }"
       ]
     },
     "Payments.Sepa": {
@@ -10812,6 +11048,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Uw abonnement was gekocht met een iOS-app. Om wijzigingen te maken of uw betaalgegevens bij te werken, moet u naar de Apple App Store gaan."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Voor de Apple App Store: meld u aan bij uw Apple App Store-account en selecteer vervolgens ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Voor Google Play: meld u aan bij uw Play Store-account en druk vervolgens op ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Beheer uw abonnementen in Google Play en de Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Uw abonnementen zijn aangeschaft via de Android- en iOS-apps. Om wijzigingen aan uw abonnementen aan te brengen of uw betaalgegevens bij te werken, moet u naar de winkel gaan die u voor elk abonnement hebt gebruikt."
       ]
     },
     "subscription downgrading info": {
@@ -12276,6 +12524,9 @@
       ],
       "Subscribe to ${ planTitle }": [
         "Abonneren op ${ planTitle }"
+      ],
+      "Captcha": [
+        "Captcha"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -12553,6 +12804,57 @@
       ],
       "Up to ${ limit }": [
         "Tot ${ limit }"
+      ],
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per gebruiker"
+      ],
+      "${ storage } shared": [
+        "${ storage } gedeeld"
+      ],
+      "10 years": [
+        "10 jaar"
+      ],
+      "Calendars": [
+        "Agenda’s"
+      ],
+      "Custom email domains": [
+        "Eigen e-maildomeinen"
+      ],
+      "Email addresses": [
+        "E-mailadressen"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliassen"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Genoemd naar de crowdfundingsupporters die ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } in 2014 mogelijk maakten. Elke premium ${ BRAND_NAME }-dienst, in één abonnement."
+      ],
+      "Password vaults": [
+        "Wachtwoordkluizen"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Agenda, Drive en Pass"
+      ],
+      "Previous versions": [
+        "Vorige versies"
+      ],
+      "Storage": [
+        "Opslag"
+      ],
+      "Subscribers only": [
+        "Alleen voor abonnees"
+      ],
+      "Ultra servers": [
+        "Ultraservers"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultraservers, speciaal voor u gereserveerd"
+      ],
+      "Users": [
+        "Gebruikers"
+      ],
+      "VPN devices at once": [
+        "VPN-apparaten tegelijk"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -12985,6 +13287,39 @@
       ],
       "Passcode:": [
         "Toegangscode:"
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } Desktop-applicatie"
+      ]
+    },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "Nu proberen"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Downgrade bevestigen"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } behouden"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Downgraden naar ${ passBasicPlanTitle }"
+      ]
+    },
+    "Payment Method": {
+      "Bank Account": [
+        "Bankrekening"
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Het wijzigen van uw factuuradres kan gevolgen hebben voor de belastingen op toekomstige facturen."
       ]
     }
   }

@@ -1232,6 +1232,9 @@
       ],
       "Writing assistant seats": [
         "Ліцэнзій памочніка ў напісанні"
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Ліцэнзіі памочніка ў напісанні ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "Alarm notification": {
@@ -6806,6 +6809,15 @@
       ],
       "View request": [
         "Паглядзець запыт"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Імпартаванне вашых даных з ${ fromEmail }."
+      ],
+      "This sign-in request is no longer pending": [
+        "Гэты запыт на ўваход больш не чакае разгляду"
+      ],
+      "Unknown app": [
+        "Невядомая праграма"
       ]
     },
     "info": {
@@ -7895,6 +7907,12 @@
       ],
       "More usage": [
         "Іншыя варыянты выкарыстання"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Доступ па API з аплатай за ${ credits } крэдыт у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдыты ў месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц",
+        "Доступ па API з аплатай за ${ credits } крэдытаў у месяц"
       ]
     },
     "lumo_2026: Info": {

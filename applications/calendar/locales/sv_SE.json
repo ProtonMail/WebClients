@@ -1627,6 +1627,9 @@
       ],
       "Website access problem": [
         "Problem med åtkomst till webbplats"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ]
     },
     "Button": {
@@ -4155,6 +4158,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Din Zoom-anslutning har löpt ut. Återanslut för att fortsätta."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
       ]
     },
     "error": {
@@ -7245,7 +7251,7 @@
         "Aviseringar"
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
-        "Meddelanden är inaktiverade, för att aktivera dem ändrar du webbläsarinställningarna."
+        "Aviseringar är inaktiverade. För att aktivera dem, ändra webbläsarinställningarna."
       ],
       "On": [
         "På"

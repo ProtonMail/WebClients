@@ -4151,6 +4151,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Tu conexión de Zoom ha expirado. Vuelve a conectarte para continuar."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Necesita una dirección ${ BRAND_NAME } para importar su correo, calendarios y contactos."
       ]
     },
     "error": {
@@ -6683,6 +6686,9 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Has alcanzado el límite de franjas de reserva (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "Importing your data from ${ fromEmail }.": [
+        "Importando tus datos desde ${ fromEmail }."
       ]
     },
     "info": {
@@ -7758,6 +7764,14 @@
       ],
       "More usage": [
         "Uso mayor"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "Acceso a la API, con ${ credits } crédito al mes",
+        "Acceso a la API, con ${ credits } créditos al mes"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "Acceso a la API, con ${ credits } crédito al mes por usuario",
+        "Acceso a la API, con ${ credits } créditos al mes por usuario"
       ]
     },
     "lumo_2026: Info": {
@@ -8620,6 +8634,9 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Escaneamos la red oscura para verificar si tus direcciones o alias de ${ BRAND_NAME } han sido filtrados y alertarte de inmediato si encontramos algo."
+      ],
+      "Unlimited items": [
+        "Elementos ilimitados"
       ]
     },
     "new_plans: feature highlight": {
@@ -11060,6 +11077,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Has comprado tu plan usando una app de iOS. Para realizar cambios a tu plan o actualizar tus datos de pago necesitarás conectarte a la App Store de Apple."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "En App Store de Apple: inicia sesión en tu cuenta de App Store y, después, selecciona ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "En Google Play: inicia sesión en tu cuenta de Play Store y, después, pulsa ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Gestiona tus suscripciones en Google Play y en la App Store de Apple"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Has comprado tus planes desde las aplicaciones de Android e iOS. Para cambiar tus planes o actualizar tus datos de pago, tendrás que ir a la tienda que has usado para cada plan."
       ]
     },
     "subscription downgrading info": {

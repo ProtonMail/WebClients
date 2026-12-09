@@ -1033,6 +1033,9 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Бесплатная пробная версия вашего приложения заканчивается на ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Google Drive": [
+        "Google Диск"
       ]
     },
     "action": {
@@ -1888,6 +1891,12 @@
         "Итого за ${ cycle } месяца",
         "Итого за ${ cycle } месяцев",
         "Итого за ${ cycle } месяца"
+      ],
+      "Amount due after trial": [
+        "Сумма к оплате после пробного периода"
+      ],
+      "Amount due now": [
+        "Сумма к оплате сейчас"
       ]
     },
     "Collapsible tooltip": {
@@ -6636,6 +6645,12 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Вы достигли лимита слотов бронирования (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "No payment is required.": [
+        "Оплата не требуется."
+      ],
+      "View request": [
+        "Посмотреть запрос"
       ]
     },
     "info": {
@@ -9253,6 +9268,9 @@
       ],
       "Your subscription renews soon": [
         "Ваша подписка скоро обновится"
+      ],
+      "Last chance to get your first month of ${ plan } at this price.": [
+        "Последний шанс получить первый месяц на тарифный план ${ plan } по этой цене."
       ]
     },
     "Offer fearue": {
@@ -9373,6 +9391,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "Ваша полная подписка на ${ planTitle } начинается ${ boldEndDate }."
+      ],
+      "Add a payment method": [
+        "Добавьте способ оплаты"
       ]
     },
     "Option": {
@@ -13247,6 +13268,11 @@
       ],
       "Passcode:": [
         "Код доступа:"
+      ]
+    },
+    "Event popover close button": {
+      "Close": [
+        "Закрыть"
       ]
     }
   }
