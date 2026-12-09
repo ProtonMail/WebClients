@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 
 import type { MeetState } from '../../rootReducer';
+import { rootReducer } from '../../rootReducer';
 import { chatAndReactionsReducer, lowerHand, raiseHand } from '../chatAndReactionsSlice';
 import { setSelfView, initialState as settingsInitialState, settingsReducer } from '../settings';
+import { addActiveSpeakers, setLocalParticipantIdentity } from './participantsSlice';
 import {
     removeSortedParticipant,
     resetSortedParticipants,
@@ -15,6 +17,7 @@ import {
     selectPagedIdentities,
     selectParticipantListIdentities,
     selectSortedParticipantIdentities,
+    selectStageSpeakerIdentities,
     setPage,
     setPageSize,
     setSortedParticipantIdentities,
@@ -802,5 +805,90 @@ describe('sortedParticipantsSlice', () => {
 
             expect(selectParticipantListIdentities(store.getState())).toEqual([]);
         });
+    });
+});
+
+describe('selectStageSpeakerIdentities', () => {
+    const createMeetingStore = () => {
+        const store = configureStore({ reducer: rootReducer });
+        store.dispatch(setLocalParticipantIdentity('local'));
+        store.dispatch(setSortedParticipantIdentities(['local', 'alice', 'bob', 'carol']));
+        // Same thunk-aware typing as createStore, for removeSortedParticipant.
+        return store as unknown as ReturnType<typeof createStore>;
+    };
+
+    it('falls back to the spotlight participant before anyone spoke', () => {
+        const store = createMeetingStore();
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['alice']);
+    });
+
+    it('shows the only participant, you, when you are alone', () => {
+        const store = configureStore({ reducer: rootReducer });
+        store.dispatch(setLocalParticipantIdentity('local'));
+        store.dispatch(setSortedParticipantIdentities(['local']));
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['local']);
+    });
+
+    it('shows one speaker until a second one speaks', () => {
+        const store = createMeetingStore();
+
+        store.dispatch(addActiveSpeakers(['bob']));
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob']);
+
+        store.dispatch(addActiveSpeakers(['carol']));
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob', 'carol']);
+    });
+
+    it('keeps the stage tiles in participant order when the two speakers take turns', () => {
+        const store = createMeetingStore();
+
+        store.dispatch(addActiveSpeakers(['carol']));
+        store.dispatch(addActiveSpeakers(['bob']));
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob', 'carol']);
+
+        store.dispatch(addActiveSpeakers(['carol']));
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob', 'carol']);
+    });
+
+    it('drops a speaker who left', () => {
+        const store = createMeetingStore();
+        store.dispatch(addActiveSpeakers(['bob']));
+        store.dispatch(addActiveSpeakers(['carol']));
+
+        store.dispatch(removeSortedParticipant('carol'));
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob']);
+    });
+
+    it('gives the slot of a speaker who left to the previous speaker still present', () => {
+        const store = createMeetingStore();
+        store.dispatch(addActiveSpeakers(['alice']));
+        store.dispatch(addActiveSpeakers(['bob']));
+        store.dispatch(removeSortedParticipant('bob'));
+
+        store.dispatch(addActiveSpeakers(['carol']));
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['alice', 'carol']);
+    });
+
+    it('shows only the two most recent speakers', () => {
+        const store = createMeetingStore();
+        store.dispatch(addActiveSpeakers(['alice']));
+        store.dispatch(addActiveSpeakers(['bob']));
+
+        store.dispatch(addActiveSpeakers(['carol']));
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['bob', 'carol']);
+    });
+
+    it('falls back to the spotlight participant when every speaker left', () => {
+        const store = createMeetingStore();
+        store.dispatch(addActiveSpeakers(['bob']));
+
+        store.dispatch(removeSortedParticipant('bob'));
+
+        expect(selectStageSpeakerIdentities(store.getState())).toEqual(['alice']);
     });
 });

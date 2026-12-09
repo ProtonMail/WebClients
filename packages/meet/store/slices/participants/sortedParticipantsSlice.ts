@@ -13,7 +13,11 @@ import type { MeetState } from '../../rootReducer';
 import { selectRaisedHands } from '../chatAndReactionsSlice';
 import { SpotlightSources, selectIsSpotlightLayout, selectSpotlightSource } from '../layoutSlice';
 import { selectSelfView } from '../settings';
-import { selectActiveSpeakerIdentity, selectLocalParticipantIdentity } from './participantsSlice';
+import {
+    selectActiveSpeakerIdentities,
+    selectActiveSpeakerIdentity,
+    selectLocalParticipantIdentity,
+} from './participantsSlice';
 
 export interface SortedParticipantsState {
     sortedParticipantIdentities: string[];
@@ -235,6 +239,25 @@ export const selectSpotlightParticipantIdentity = createSelector(
 
         return identities.find((identity) => identity !== localParticipantIdentity) ?? localParticipantIdentity;
     }
+);
+
+const MAX_STAGE_SPEAKERS = 2;
+
+export const selectStageSpeakerIdentities = createSelector(
+    [selectActiveSpeakerIdentities, selectSortedParticipantIdentities, selectSpotlightParticipantIdentity],
+    (activeSpeakerIdentities, identities, spotlightParticipantIdentity) => {
+        const presentIdentities = new Set(identities);
+        const stageSpeakerIdentities = activeSpeakerIdentities
+            .filter((identity) => presentIdentities.has(identity))
+            .slice(0, MAX_STAGE_SPEAKERS);
+
+        if (stageSpeakerIdentities.length === 0) {
+            return [spotlightParticipantIdentity];
+        }
+
+        return identities.filter((identity) => stageSpeakerIdentities.includes(identity));
+    },
+    { memoizeOptions: { resultEqualityCheck: shallowEqual } }
 );
 
 export const selectActiveSpeakerSpotlightIdentity = createSelector(
