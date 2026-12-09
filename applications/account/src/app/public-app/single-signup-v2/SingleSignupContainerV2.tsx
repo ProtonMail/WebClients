@@ -81,7 +81,13 @@ import type {
     UserCacheResult,
 } from '../signup/interfaces';
 import { SignupHumanVerification } from '../signup/interfaces';
-import { InvalidProvisioningLinkError, getProvisionedDeal, resolveProvisioning } from '../signup/orgProvisioning';
+import {
+    InvalidProvisioningLinkError,
+    getProvisionedDeal,
+    getProvisionedPlanParameters,
+    getProvisionedSignupParameters,
+    resolveProvisioning,
+} from '../signup/orgProvisioning';
 import { getPlanIDsFromParamsWithForcedAddons } from '../signup/searchParams';
 import { SubscriptionSetupError, handleDone, handleSetupUser, handleSubscribeUser } from '../signup/signupActions';
 import { handleCreateUser } from '../signup/signupActions/handleCreateUser';
@@ -610,7 +616,16 @@ const SingleSignupContainerV2 = ({
             // signup agree on it
             // Read after the requests above, so the flags (requested when the route opened) usually arrived already
             const isPassB2BAutoTrialFlagEnabled = await getIsPassB2BAutoTrialEnabled();
-            const flagSignupParameters = { ...urlSignupParameters, isPassB2BAutoTrialFlagEnabled, offer };
+            // A provisioned deal's subscription only comes from the token lookup.
+            const provisionedSignupParameters = resolvedProvisioning
+                ? getProvisionedSignupParameters(resolvedProvisioning)
+                : {};
+            const flagSignupParameters = {
+                ...urlSignupParameters,
+                ...provisionedSignupParameters,
+                isPassB2BAutoTrialFlagEnabled,
+                offer,
+            };
             const dependencySignupParameters = {
                 ...flagSignupParameters,
                 ...getSignupConfiguration({
@@ -652,24 +667,25 @@ const SingleSignupContainerV2 = ({
 
             const plansMap = getPlansMap(plans, currency, false);
 
-            // Everything a provisioned link reads besides the plan, put together once so pricing, the read-only
+            // Everything a provisioned link reads, plan included, put together once so pricing, the read-only
             // details and the org setup agree.
             const provisionedDeal =
                 resolvedProvisioning && signupParameters.invite?.type === 'provisioning'
                     ? getProvisionedDeal({
                           token: signupParameters.invite.data.token,
                           provisioning: resolvedProvisioning,
-                          urlParams: signupParameters,
                       })
                     : undefined;
 
-            const planParameters = getPlanIDsFromParamsWithForcedAddons({
-                plans,
-                currency,
-                signupParameters: modifiedSignupParameters,
-                defaults,
-                plansMap,
-            });
+            const planParameters = provisionedDeal
+                ? getProvisionedPlanParameters(provisionedDeal, plansMap)
+                : getPlanIDsFromParamsWithForcedAddons({
+                      plans,
+                      currency,
+                      signupParameters: modifiedSignupParameters,
+                      defaults,
+                      plansMap,
+                  });
 
             sendSignupLoadTelemetry({
                 planIDs: planParameters.planIDs,
@@ -822,6 +838,8 @@ const SingleSignupContainerV2 = ({
                 }
             }
             if (provisionedDeal) {
+                // Kept for the rest of the signup, such as signing in, so it stays on the deal's subscription.
+                Object.assign(signupParametersDiff, provisionedSignupParameters);
                 // Pre-fills the org setup step after signup.
                 signupParametersDiff.orgName = provisionedDeal.details.OrganizationName;
             }
@@ -1043,16 +1061,21 @@ const SingleSignupContainerV2 = ({
                 const modelCurrency = model.subscriptionData.currency;
 
                 if (options?.restoreParameters) {
+                    // A provisioned deal's plan can't change, so it's the deal's. Any other plan is rebuilt from the link.
+                    const planIDs = model.provisionedDeal
+                        ? model.provisionedDeal.planIDs
+                        : getPlanIDsFromParamsWithForcedAddons({
+                              plans: model.plans,
+                              currency: model.subscriptionData.currency,
+                              signupParameters,
+                              defaults: signupConfiguration.defaults,
+                              plansMap: model.plansMap,
+                          }).planIDs;
+
                     return {
                         cycle: signupParameters.cycle ?? modelCycle,
                         currency: signupParameters.currency ?? modelCurrency,
-                        planIDs: getPlanIDsFromParamsWithForcedAddons({
-                            plans: model.plans,
-                            currency: model.subscriptionData.currency,
-                            signupParameters,
-                            defaults: signupConfiguration.defaults,
-                            plansMap: model.plansMap,
-                        }).planIDs,
+                        planIDs,
                     };
                 } else {
                     return {

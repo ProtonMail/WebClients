@@ -1277,10 +1277,9 @@ const Step1 = ({
                                     contextProps.availableSignupTypes = new Set([SignupType.External]);
                                 }
 
-                                // A provisioned deal signs up with the admin email the agent negotiated, from the link
-                                // or else the lookup. It is usually on the prospect's own domain, so it is locked.
-                                const provisionedEmail =
-                                    provisioning && (signupParameters.email || provisioning.AdminEmail);
+                                // A provisioned deal signs up with the admin email the agent negotiated. It is usually on
+                                // the prospect's own domain, so it is locked.
+                                const provisionedEmail = provisioning?.AdminEmail;
                                 if (provisionedEmail) {
                                     contextProps.defaultEmail = provisionedEmail;
                                     contextProps.availableSignupTypes = new Set([SignupType.External]);

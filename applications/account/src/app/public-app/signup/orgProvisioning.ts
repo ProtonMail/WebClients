@@ -1,22 +1,25 @@
 import type { FullBillingAddressFlat } from '@proton/payments/core/billing-address/billing-address';
+import type { CYCLE } from '@proton/payments/core/constants';
+import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { HTTP_STATUS_CODE } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
+import { getPlanFromPlanIDs, getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
+import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
 
-import type { SignupParameters2 } from '../single-signup-v2/interface';
+import type { PlanParameters, SignupParameters2 } from '../single-signup-v2/interface';
 
 /**
  * Sales-led organization provisioning.
  *
  * 1. An agent sets up the deal in the Admin Panel, which issues a single-use business signup link with a
  *    `provisioningToken` hash param.
- * 2. The link carries the plan side of the deal (plan, cycle, currency, addons, coupon) as regular signup
- *    query params, parsed like any other signup.
- * 3. The token lookup ({@link resolveProvisioning}) returns the rest: organization, admin, billing and
- *    payment terms.
- * 4. There is no redeem endpoint: the token goes as `ProvisioningToken` on the regular
+ * 2. The token lookup ({@link resolveProvisioning}) returns the whole deal: organization, admin, billing,
+ *    payment terms, and the subscription (cycle, currency, plans with every addon, coupon codes). The deal
+ *    only comes from it: the link carries nothing but the token, and any other param is ignored.
+ * 3. There is no redeem endpoint: the token goes as `ProvisioningToken` on the regular
  *    `payments/v5/subscription` call, and the backend redeems it in that request.
- * 5. The token also goes on `payments/v5/subscription/check`, so the deal's coupon, a whitelist coupon the
+ * 4. The token also goes on `payments/v5/subscription/check`, so the deal's coupon, a whitelist coupon the
  *    prospect isn't on yet, is priced on the estimate.
  */
 
@@ -38,14 +41,18 @@ export interface SignupProvisioning {
     PaymentMethod: ProvisioningPaymentMethod;
     /** Net payment terms in days. 0 means due on receipt. */
     PaymentTermsDays: number;
+    /* The deal's subscription, named as in the subscription requests. */
+    Cycle: CYCLE;
+    Currency: Currency;
+    /** Base plan and every addon, e.g. `{ passbiz2024: 1, '1member-passbiz2024': 4, '1msp-passbiz2024': 1 }`. */
+    Plans: PlanIDs;
+    /** Empty without coupon. */
+    Codes: string[];
 }
-
-/** The signup params the link may carry that overlap with the token lookup. */
-type UrlParams = Pick<SignupParameters2, 'orgName' | 'firstName' | 'lastName' | 'vatNumber' | 'streetAddress' | 'city'>;
 
 // LINK
 
-/** Reads the provisioning token from the link's hash, e.g. `/mail/signup/business?plan=…#provisioningToken=…`. */
+/** Reads the provisioning token from the link's hash, e.g. `/mail/signup/business#provisioningToken=…`. */
 export const getProvisioningToken = (hash: string) =>
     new URLSearchParams(hash.slice(1)).get('provisioningToken') || undefined;
 
@@ -90,25 +97,20 @@ export const resolveProvisioning = async (api: Api, token: string): Promise<Sign
 // DEAL ASSEMBLY
 
 /**
- * Merges the link params into the lookup. A non-empty link param wins over the lookup value; every
- * other field (admin, country, state, postal code, invoice email, taxable, payment terms) comes from the lookup.
+ * The deal's subscription as signup params: a provisioned signup prices and subscribes exactly what was
+ * negotiated.
  */
-const withUrlParams = (provisioning: SignupProvisioning, params: Partial<UrlParams>): SignupProvisioning => {
-    const address = provisioning.BillingAddress;
-
-    return {
-        ...provisioning,
-        OrganizationName: params.orgName || provisioning.OrganizationName,
-        BillingAddress: {
-            ...address,
-            FirstName: params.firstName || address.FirstName,
-            LastName: params.lastName || address.LastName,
-            Address: params.streetAddress || address.Address,
-            City: params.city || address.City,
-            VatId: params.vatNumber || address.VatId,
-        },
-    };
-};
+export const getProvisionedSignupParameters = ({
+    Plans,
+    Cycle,
+    Currency,
+    Codes,
+}: SignupProvisioning): Pick<SignupParameters2, 'preSelectedPlan' | 'cycle' | 'currency' | 'coupon'> => ({
+    preSelectedPlan: getPlanNameFromIDs(Plans),
+    cycle: Cycle,
+    currency: Currency,
+    coupon: Codes[0],
+});
 
 /**
  * Splits the billing address into the `billingAddress` and `vatNumber` the check and subscription calls take.
@@ -130,37 +132,47 @@ const getProvisionedBillingDetails = ({ BillingAddress }: SignupProvisioning) =>
 };
 
 /**
- * Everything a provisioned signup needs beyond the plan, computed once. Its presence makes the signup
- * read-only: the prospect only sets a password, plus card details when paying by card.
+ * Everything a provisioned signup needs, computed once. Its presence makes the signup read-only: the
+ * prospect only sets a password, plus card details when paying by card.
  */
 export interface ProvisionedDeal {
     /** Sent as `ProvisioningToken` on the check, to price the deal's coupon, and on the subscription call to redeem the link. */
     token: string;
-    /** The lookup, with the link params merged in. */
+    /** The lookup as is. */
     details: SignupProvisioning;
     /** Ready for the payments check and subscription calls. */
     billingAddress: ReturnType<typeof getProvisionedBillingDetails>['billingAddress'];
     vatNumber: string | undefined;
     isBankTransfer: boolean;
+    /** Priced and subscribed as is. */
+    planIDs: PlanIDs;
 }
 
 export const getProvisionedDeal = ({
     token,
     provisioning,
-    urlParams,
 }: {
     token: string;
     provisioning: SignupProvisioning;
-    urlParams: Partial<UrlParams>;
 }): ProvisionedDeal => {
-    const details = withUrlParams(provisioning, urlParams);
-    const { billingAddress, vatNumber } = getProvisionedBillingDetails(details);
+    const { billingAddress, vatNumber } = getProvisionedBillingDetails(provisioning);
 
     return {
         token,
-        details,
+        details: provisioning,
         billingAddress,
         vatNumber,
-        isBankTransfer: details.PaymentMethod === ProvisioningPaymentMethod.BankTransfer,
+        isBankTransfer: provisioning.PaymentMethod === ProvisioningPaymentMethod.BankTransfer,
+        planIDs: provisioning.Plans,
     };
+};
+
+/** The plan the signup prices and subscribes: the deal's, never one built from the link. */
+export const getProvisionedPlanParameters = (deal: ProvisionedDeal, plansMap: PlansMap): PlanParameters => {
+    const plan = getPlanFromPlanIDs(plansMap, deal.planIDs);
+    if (!plan) {
+        throw new Error('The base plan of the provisioned deal is not in the plan catalogue');
+    }
+
+    return { defined: true, planIDs: deal.planIDs, plan };
 };

@@ -1,4 +1,5 @@
-import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { createMockModel } from '@proton/payments/testing/signup';
 
 import { SignupMode } from '../single-signup-v2/interface';
 import { getSignupParameters } from '../single-signup-v2/signupParameters';
@@ -7,6 +8,8 @@ import {
     InvalidProvisioningLinkError,
     ProvisioningPaymentMethod,
     getProvisionedDeal,
+    getProvisionedPlanParameters,
+    getProvisionedSignupParameters,
     resolveProvisioning,
 } from './orgProvisioning';
 
@@ -21,6 +24,10 @@ const provisioning: SignupProvisioning = {
     Taxable: true,
     PaymentMethod: ProvisioningPaymentMethod.BankTransfer,
     PaymentTermsDays: 30,
+    Cycle: CYCLE.YEARLY,
+    Currency: 'CHF',
+    Plans: { [PLANS.BUNDLE_PRO_2024]: 1 },
+    Codes: [],
 };
 
 const HASH = `#provisioningToken=${TOKEN}`;
@@ -42,29 +49,8 @@ describe('provisioning signup link', () => {
         expect(parameters.noPromo).toBe(true);
     });
 
-    it('reads a VPN deal on the /vpn path, plan and dedicated servers included', () => {
-        const parameters = getParameters(
-            '?plan=vpnbiz2023&cycle=12&users=6&ips=2',
-            HASH,
-            undefined,
-            '/vpn/signup/business'
-        );
-
-        expect(parameters.invite).toEqual({ type: 'provisioning', data: { token: TOKEN } });
-        expect(parameters).toMatchObject({ preSelectedPlan: PLANS.VPN_BUSINESS, users: 6, ips: 2 });
-    });
-
-    it('reads the plan side of the deal from the query params', () => {
-        const parameters = getParameters('?plan=bundlepro2024&cycle=12&currency=chf&users=25&domains=20&coupon=org_10');
-
-        expect(parameters).toMatchObject({
-            preSelectedPlan: PLANS.BUNDLE_PRO_2024,
-            cycle: CYCLE.YEARLY,
-            currency: 'CHF',
-            users: 25,
-            domains: 20,
-            coupon: 'ORG_10',
-        });
+    it('drops the offer and trial of the link, which the lookup does not override', () => {
+        expect(getParameters('?offer=black-friday&trial=true')).toMatchObject({ offer: undefined, trial: false });
     });
 
     it('leaves the porkbun token alone', () => {
@@ -116,35 +102,10 @@ describe('resolveProvisioning', () => {
 });
 
 describe('getProvisionedDeal', () => {
-    const urlParams = {
-        orgName: 'URL Org',
-        firstName: 'Jane',
-        lastName: 'Doe',
-        vatNumber: 'CHE-URL',
-        streetAddress: 'URL street 1',
-        city: 'URL city',
-    };
-
-    it('reads the fields the link carries from the link', () => {
-        const { details } = getProvisionedDeal({ token: TOKEN, provisioning, urlParams });
-
-        expect(details).toMatchObject({
-            OrganizationName: 'URL Org',
-            BillingAddress: {
-                FirstName: 'Jane',
-                LastName: 'Doe',
-                Address: 'URL street 1',
-                City: 'URL city',
-                VatId: 'CHE-URL',
-            },
-        });
-    });
-
-    it('reads the rest, and what the link left empty, from the lookup', () => {
+    it('takes the whole deal from the lookup', () => {
         const { details } = getProvisionedDeal({
             token: TOKEN,
             provisioning: { ...provisioning, BillingAddress: { ...provisioning.BillingAddress, VatId: 'CHE-STORED' } },
-            urlParams: {},
         });
 
         expect(details).toMatchObject({
@@ -155,19 +116,17 @@ describe('getProvisionedDeal', () => {
         });
     });
 
-    it('puts the link params and the lookup together once', () => {
+    it('splits the billing address for the payment calls', () => {
         const deal = getProvisionedDeal({
             token: TOKEN,
             provisioning: {
                 ...provisioning,
                 BillingAddress: { ...provisioning.BillingAddress, ZipCode: '', VatId: 'CHE123' },
             },
-            urlParams: { firstName: 'Ada' },
         });
 
         expect(deal).toMatchObject({
             token: TOKEN,
-            details: { OrganizationName: 'NewCo AG', BillingAddress: { FirstName: 'Ada' } },
             // Payments takes null for an absent postal code; the VAT id travels on its own.
             billingAddress: { CountryCode: 'CH', ZipCode: null },
             vatNumber: 'CHE123',
@@ -180,9 +139,59 @@ describe('getProvisionedDeal', () => {
         const deal = getProvisionedDeal({
             token: TOKEN,
             provisioning: { ...provisioning, PaymentMethod: ProvisioningPaymentMethod.Card },
-            urlParams: {},
         });
 
         expect(deal.isBankTransfer).toBe(false);
+    });
+});
+
+describe('the plan of the deal', () => {
+    const Plans = {
+        [PLANS.PASS_BUSINESS]: 1,
+        [ADDON_NAMES.MEMBER_PASS_BUSINESS]: 2,
+        [ADDON_NAMES.MSP_PASS_BUSINESS]: 1,
+    };
+    const deal = getProvisionedDeal({ token: TOKEN, provisioning: { ...provisioning, Plans } });
+
+    it('is the plan of the lookup, MSP addons included', () => {
+        expect(deal.planIDs).toEqual(Plans);
+    });
+
+    it('is priced and subscribed as is, with its base plan', () => {
+        const plansMap = createMockModel().plansMap;
+
+        expect(getProvisionedPlanParameters(deal, plansMap)).toEqual({
+            defined: true,
+            planIDs: Plans,
+            plan: plansMap[PLANS.PASS_BUSINESS],
+        });
+    });
+
+    it('fails when its base plan is not in the catalogue', () => {
+        expect(() => getProvisionedPlanParameters(deal, {})).toThrow();
+    });
+});
+
+describe('getProvisionedSignupParameters', () => {
+    const subscription = {
+        Cycle: CYCLE.YEARLY,
+        Currency: 'USD' as const,
+        Plans: { [PLANS.PASS_BUSINESS]: 1, [ADDON_NAMES.MSP_PASS_BUSINESS]: 1 },
+        Codes: ['SALES20'],
+    };
+
+    it("takes the deal's subscription from the lookup", () => {
+        expect(getProvisionedSignupParameters({ ...provisioning, ...subscription })).toEqual({
+            preSelectedPlan: PLANS.PASS_BUSINESS,
+            cycle: CYCLE.YEARLY,
+            currency: 'USD',
+            coupon: 'SALES20',
+        });
+    });
+
+    it('has no coupon for a deal without one', () => {
+        const parameters = getProvisionedSignupParameters({ ...provisioning, ...subscription, Codes: [] });
+
+        expect(parameters).toHaveProperty('coupon', undefined);
     });
 });

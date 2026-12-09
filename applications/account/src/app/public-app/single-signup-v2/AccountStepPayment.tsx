@@ -236,7 +236,8 @@ const AccountStepPayment = ({
             );
         },
         initialBillingAddress: model.initialBillingAddress,
-        initialVatNumber: model.provisionedDeal?.vatNumber ?? signupParameters.vatNumber,
+        // A provisioned deal's VAT number only comes from the token lookup, never the link.
+        initialVatNumber: model.provisionedDeal ? model.provisionedDeal.vatNumber : signupParameters.vatNumber,
         selectedPlanName: selectedPlan?.Name,
         onVatChange: (vatNumber: string) => {
             // Same for the VAT number: the form clears it on mount outside VAT countries or B2B plans.
