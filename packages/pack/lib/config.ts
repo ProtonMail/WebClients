@@ -78,6 +78,8 @@ export const getWebpackOptions = (envArguments: WebpackEnvArguments, extra: Extr
 
     const protonPackOptions: Partial<ProtonPackOptions> = JSON.parse(envArguments.protonPackOptions);
 
+    const fallbackVersion = protonPackOptions.versionScheme === 'semver' ? '5.999.999' : '5.0.999.999';
+
     const appData: WebpackOptions['appData'] = {
         api: protonPackOptions.api || `https://${appName.replaceAll(/proton-|-settings/g, '')}.proton.black`,
         apiProxy: protonPackOptions.apiProxy || false,
@@ -90,7 +92,7 @@ export const getWebpackOptions = (envArguments: WebpackEnvArguments, extra: Extr
         version:
             protonPackOptions.version ||
             getVersionNumberFromTag(process.env.CI_COMMIT_TAG || getGitTagVersion(appName)) ||
-            '5.0.999.999',
+            fallbackVersion,
     };
 
     const buildData: WebpackOptions['buildData'] = {

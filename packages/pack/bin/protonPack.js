@@ -2,7 +2,7 @@
 const fs = require('fs').promises;
 const { execaCommand } = require('execa');
 const path = require('path');
-const { Command } = require('commander');
+const { Command, Option } = require('commander');
 const portfinder = require('portfinder');
 const { styleText } = require('node:util');
 
@@ -23,6 +23,7 @@ const getPort = (basePort) => {
 const addGlobalOptions = (program) => {
     return program
         .option('--appMode <appMode>', '')
+        .addOption(new Option('--versionScheme <versionScheme>', '').choices(['legacy', 'semver']))
         .option('--analyze', '')
         .option('--optimizeAssets', '')
         .option('--babelLoader', '')
