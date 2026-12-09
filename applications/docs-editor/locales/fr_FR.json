@@ -521,6 +521,18 @@
       ],
       "You cannot undo this action.": [
         "Vous ne pouvez pas annuler cette action."
+      ],
+      "Copied by ${ name }": [
+        "Copié par ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copié depuis un autre document. Seule la personne qui l'a copié se porte garante de son auteur et de son heure."
+      ],
+      "Importing document…": [
+        "Importation du document en cours…"
+      ],
+      "Loading document…": [
+        "Chargement du document en cours…"
       ]
     },
     "Label": {
@@ -2919,6 +2931,20 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Le collage d'images provenant d'un site externe n'est pas pris en charge. Téléchargez l'image et utilisez plutôt la fonction « Insérer une image »."
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Trier le filtre par la colonne"
+      ],
+      "Sort table by column": [
+        "Trier la table par la colonne"
       ]
     }
   }

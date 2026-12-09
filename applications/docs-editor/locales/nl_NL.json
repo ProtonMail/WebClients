@@ -300,6 +300,9 @@
       ],
       "slateblue": [
         "leisteenblauw"
+      ],
+      "default": [
+        "standaard"
       ]
     },
     "Confirm": {
@@ -506,6 +509,30 @@
       ],
       "You cannot undo this action.": [
         "U kunt deze actie niet ongedaan maken."
+      ],
+      "${ page } of ${ pages }": [
+        "${ page } van ${ pages }"
+      ],
+      "Copied by ${ name }": [
+        "Gekopieerd door ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Overgenomen uit een ander document. Alleen degene die het heeft overgenomen, staat in voor de auteur en de datum."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Rustiger voor uw ogen 's nachts. Schakel het in via het documentmenu, onder Thema."
+      ],
+      "Importing document…": [
+        "Document importeren…"
+      ],
+      "Loading document…": [
+        "Document laden…"
+      ],
+      "New in Docs": [
+        "Nieuw in Docs"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Schrijf x² en H₂O, of begin overal een nieuwe pagina. U vindt ze onder ⋮ in de werkbalk."
       ]
     },
     "Label": {
@@ -1764,6 +1791,9 @@
       ],
       "Wrapping": [
         "Inpakken"
+      ],
+      "Convert to table": [
+        "Omzetten naar tabel"
       ]
     },
     "sheets_2025:Spreadsheet editor menubar format menu (alignment)": {
@@ -2499,6 +2529,24 @@
       ],
       "Vertical axis title": [
         "Titel van de verticale as"
+      ],
+      "Labels": [
+        "Labels"
+      ],
+      "Level ${ level }": [
+        "Niveau ${ level }"
+      ],
+      "Parent labels": [
+        "Bovenliggende labels"
+      ],
+      "Remove level ${ level }": [
+        "Niveau ${ level } verwijderen"
+      ],
+      "Size": [
+        "Grootte"
+      ],
+      "Use first row as headers": [
+        "Eerste rij als koppen gebruiken"
       ]
     },
     "sheets_2025:Spreadsheet sidebar conditional format dialog": {
@@ -2666,6 +2714,12 @@
       ],
       "Validation rules": [
         "Validatieregels"
+      ],
+      "Add another rule": [
+        "Nog een regel toevoegen"
+      ],
+      "Add rule": [
+        "Regel toevoegen"
       ]
     },
     "sheets_2025:Spreadsheet sidebar dialog": {
@@ -2781,6 +2835,12 @@
       ],
       "Outline": [
         "Overzicht"
+      ],
+      "Docs now has dark mode": [
+        "Docs heeft nu een donkere modus"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Superscript, subscript en pagina-einden"
       ]
     },
     "Warning": {
@@ -2789,6 +2849,102 @@
       ],
       "Pasting remote images is not supported. Download the image and use \"Insert image\" instead.": [
         "Externe afbeeldingen plakken wordt niet ondersteund. Download de afbeelding en gebruik \"afbeelding invoegen\"."
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Filter sorteren op kolom"
+      ],
+      "Sort table by column": [
+        "Tabel sorteren op kolom"
+      ]
+    },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Donker"
+      ],
+      "Light": [
+        "Licht"
+      ],
+      "Sync with system": [
+        "Synchroniseren met systeem"
+      ],
+      "System": [
+        "Systeem"
+      ],
+      "Theme": [
+        "Thema"
+      ]
+    },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Sommige afbeeldingen konden niet worden geplakt. Kopieer de afbeelding zelf, of download haar en plak het bestand."
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tabelstijl"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blauw"
+      ],
+      "Green": [
+        "Groen"
+      ],
+      "Grey": [
+        "Grijs"
+      ],
+      "Orange": [
+        "Oranje"
+      ],
+      "Plain": [
+        "Standaard"
+      ]
+    },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } van ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Voeg koppen, filters en gestreepte rijen toe. Klik met de rechtermuisknop op cellen › Omzetten naar tabel."
+      ],
+      "Back": [
+        "Terug"
+      ],
+      "Close": [
+        "Sluiten"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Rustiger voor uw ogen 's nachts. Schakel het in via het menu Bestand, onder Thema."
+      ],
+      "Got it": [
+        "Begrepen"
+      ],
+      "New in Sheets": [
+        "Nieuw in Sheets"
+      ],
+      "Next": [
+        "Volgende"
+      ],
+      "Quick stats for your selection": [
+        "Snelle statistieken voor uw selectie"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Selecteer cellen om onderaan het blad hun som, gemiddelde en aantal te zien."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets heeft nu een donkere modus"
+      ],
+      "Turn your data into a table": [
+        "Zet uw gegevens om in een tabel"
       ]
     }
   }
