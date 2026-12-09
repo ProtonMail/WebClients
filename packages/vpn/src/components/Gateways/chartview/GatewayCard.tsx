@@ -2,7 +2,9 @@ import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
 import { VisibilityTracker } from '@proton/components/components/visibility/VisibilityTracker';
+import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcServers } from '@proton/icons/icons/IcServers';
+import clsx from '@proton/utils/clsx';
 
 import type { Gateway } from '../../../types/Gateway';
 import { ConnectedUsersPill } from './ConnectedUsersPill';
@@ -17,6 +19,8 @@ import { getLogicalServerPairs } from './getLogicalServerPairs';
 import { useGatewayTimelines } from './useGatewayTimelines';
 
 import './GatewayCard.scss';
+
+const SERVER_GRID_COLUMNS: Record<number, string> = { 1: '', 2: 'xl:grid-cols-2' };
 
 interface Props {
     gateway: Gateway;
@@ -45,7 +49,7 @@ export const GatewayCard = ({ gateway }: Props) => {
                 <div className="flex flex-nowrap items-start gap-2">
                     <div className="flex-1 flex flex-column gap-1">
                         <div className="flex flex-nowrap items-start gap-2 text-lg">
-                            <span className="gateway-card-name-icon flex items-center shrink-0" aria-hidden="true">
+                            <span className="gateway-card-line-icon flex items-center shrink-0" aria-hidden="true">
                                 <IcServers />
                             </span>
                             <h3 className="flex-1 text-lg text-semibold text-ellipsis" title={gateway.Name}>
@@ -63,10 +67,20 @@ export const GatewayCard = ({ gateway }: Props) => {
                 </div>
 
                 {logicalServerPairs.length > 0 && (
-                    <ul className="unstyled">
+                    <ul
+                        className={clsx(
+                            'unstyled m-0 grid gap-3',
+                            SERVER_GRID_COLUMNS[logicalServerPairs.length] ?? 'xl:grid-cols-3'
+                        )}
+                    >
                         {logicalServerPairs.map(({ logical, server }) => (
-                            <li key={server.ID}>
-                                <ServerLoadCard logical={logical} server={server} timelinesState={state} />
+                            <li key={server.ID} className="min-w-0">
+                                <ServerLoadCard
+                                    gatewayName={gateway.Name}
+                                    logical={logical}
+                                    server={server}
+                                    timelinesState={state}
+                                />
                             </li>
                         ))}
                     </ul>
@@ -80,6 +94,16 @@ export const GatewayCard = ({ gateway }: Props) => {
                             `${provisioningCounter} servers are still being set up. This usually takes around ${provisioningDuration}.`,
                             provisioningCounter
                         )}
+                    </p>
+                )}
+
+                {logicalServerPairs.length === 1 && (
+                    <p className="m-0 flex flex-nowrap items-start gap-2 color-weak text-sm">
+                        <span className="gateway-card-line-icon flex items-center shrink-0" aria-hidden="true">
+                            <IcInfoCircle />
+                        </span>
+                        {c('Info')
+                            .t`We highly recommend having multiple servers in different locations to provide redundancy.`}
                     </p>
                 )}
             </Card>

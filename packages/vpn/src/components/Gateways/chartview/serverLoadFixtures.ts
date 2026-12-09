@@ -18,9 +18,10 @@ export const reporting = (averages: (number | null)[], DataSince: number | null 
 
 export const readyWith = (
     servers: GatewayServerTimeline[],
-    CapacityThreshold: number | null = null
+    CapacityThreshold: number | null = null,
+    hours = 3
 ): GatewayTimelinesState => {
-    const Window = { Start: START, End: START + 3 * HOUR_SECONDS, PointSeconds: HOUR_SECONDS };
+    const Window = { Start: START, End: START + hours * HOUR_SECONDS, PointSeconds: HOUR_SECONDS };
 
     return {
         status: 'ready',

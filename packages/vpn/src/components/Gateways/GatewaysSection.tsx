@@ -694,6 +694,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                                 canViewGateways,
                                 users: users ?? [],
                                 groups: groups ?? [],
+                                locations,
                                 provisioningDuration,
                             }}
                         >
