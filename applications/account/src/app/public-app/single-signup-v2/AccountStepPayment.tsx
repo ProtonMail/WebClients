@@ -43,6 +43,7 @@ import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
+import { getIsSignupTrial } from '../signup/helper';
 import { usePaypalFirstSort } from '../signup/usePaypalFirstSort';
 import AccountStepPaymentSummary from './AccountStepPaymentSummary';
 import Guarantee from './Guarantee';
@@ -152,6 +153,12 @@ const AccountStepPayment = ({
     const user = model.session?.resumedSessionResult.User;
 
     const isTrial = model.subscriptionData.checkResult.SubscriptionMode === SubscriptionMode.Trial;
+    const selectionTrial = getIsSignupTrial({
+        signupTrial: signupParameters.trial,
+        planIDs: options.planIDs,
+        isProvisioned: Boolean(model.provisionedDeal),
+        entitlementCatalog: model.entitlementCatalog,
+    });
     const sortNewMethods = usePaypalFirstSort();
     const paymentFacade = usePaymentFacade({
         checkResult: model.subscriptionData.checkResult,
@@ -209,7 +216,7 @@ const AccountStepPayment = ({
             });
         },
         onMethodChanged,
-        isTrial: signupParameters.trial,
+        isTrial: selectionTrial,
         product: app,
         telemetryContext,
     });
@@ -343,7 +350,7 @@ const AccountStepPayment = ({
                             onChangePlanIDs={(planIDs) => handleOptimistic({ planIDs })}
                             audience={isB2B ? Audience.B2B : Audience.B2C}
                             showUsersTooltip
-                            isTrialMode={signupParameters.trial}
+                            isTrialMode={selectionTrial}
                             addonFlags={{
                                 // To avoid convoluted signup UI, we don't show Scribe and Lumo customizers together.
                                 // Remember: Lumo already includes Scribe.

@@ -70,7 +70,7 @@ import useLocationWithoutLocale from '../hooks/useLocationWithoutLocale';
 import type { MetaTags } from '../hooks/useMetaTags';
 import { useMetaTags } from '../hooks/useMetaTags';
 import { cachedPlans, cachedPlansMap } from '../signup/defaultPlans';
-import { getOptimisticDomains, isPorkbunSignup, isReferralSignup } from '../signup/helper';
+import { getIsSignupTrial, getOptimisticDomains, isPorkbunSignup, isReferralSignup } from '../signup/helper';
 import type {
     InviteData,
     SessionData,
@@ -118,6 +118,7 @@ import {
     getSubscriptionDataCycleMapping,
     getTemporarySignupParameters,
     getUserInfo,
+    loadEntitlementCatalog,
 } from './helper';
 import type { OnTriggerModals, SignupModelV2, SignupParameters2 } from './interface';
 import { SignupMode, Steps, isRegularPlanCard } from './interface';
@@ -600,6 +601,7 @@ const SingleSignupContainerV2 = ({
                 { plans, freePlan },
                 { paymentStatus, billingAddress: savedOrDetectedBillingInformation },
                 resolvedProvisioning,
+                entitlementCatalog,
             ] = await Promise.all([
                 getPlans({ api: silentApi, offer }),
                 loadInitialBillingAddress({
@@ -609,6 +611,9 @@ const SingleSignupContainerV2 = ({
                 }),
                 signupParameters.invite?.type === 'provisioning'
                     ? resolveProvisioning(silentApi, signupParameters.invite.data.token)
+                    : undefined,
+                signupParameters.trial
+                    ? loadEntitlementCatalog(getEntitlementCatalog, silentApi, 'single-signup-v2-trial')
                     : undefined,
             ]);
 
@@ -752,6 +757,7 @@ const SingleSignupContainerV2 = ({
                         ValidateBillingAddress: true,
                         VatId: vatNumber,
                         provisioningToken: provisionedDeal?.token,
+                        entitlementCatalog,
                     },
                     toApp: product,
                     availableCycles: signupConfiguration.cycles,
@@ -800,7 +806,12 @@ const SingleSignupContainerV2 = ({
                 build: APP_NAME,
                 product: toApp,
                 context: getTelemetryContext(session),
-                isTrial: dependencyTrial,
+                isTrial: getIsSignupTrial({
+                    signupTrial: dependencyTrial,
+                    planIDs: planParameters.planIDs,
+                    isProvisioned: Boolean(provisionedDeal),
+                    entitlementCatalog,
+                }),
                 initialBillingAddress,
             });
 
@@ -861,6 +872,7 @@ const SingleSignupContainerV2 = ({
                 paymentStatus,
                 subscriptionData: { ...subscriptionData, vatNumber },
                 provisionedDeal,
+                entitlementCatalog,
                 cache: undefined,
                 source: signupParameters.source,
                 loadingDependencies: false,
@@ -985,6 +997,7 @@ const SingleSignupContainerV2 = ({
                     ValidateBillingAddress: true,
                     VatId: undefined,
                     provisioningToken: model.provisionedDeal?.token,
+                    entitlementCatalog: model.entitlementCatalog,
                 },
                 planParameters: model.planParameters!,
                 signupParameters,
@@ -1111,6 +1124,7 @@ const SingleSignupContainerV2 = ({
                     ValidateBillingAddress: true,
                     VatId: undefined,
                     provisioningToken: model.provisionedDeal?.token,
+                    entitlementCatalog: model.entitlementCatalog,
                 },
                 toApp: product,
                 availableCycles: signupConfiguration.cycles,

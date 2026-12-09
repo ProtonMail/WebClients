@@ -3,10 +3,15 @@ import type { Location } from 'history';
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { PLANS } from '@proton/payments/core/constants';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, Cycle, FreeSubscription, PaymentsApi, PlanIDs } from '@proton/payments/core/interface';
 import { hasPlanIDs } from '@proton/payments/core/planIDs';
 import { getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
-import { getAutoCoupon, isModifyingPaidSubscriptionSelection } from '@proton/payments/core/subscription/helpers';
+import {
+    canStartSelfServeTrial,
+    getAutoCoupon,
+    isModifyingPaidSubscriptionSelection,
+} from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
 import { getCroHeaders, getOwnershipVerificationHeaders } from '@proton/shared/lib/fetch/headers';
@@ -16,6 +21,18 @@ import type { HumanVerificationMethodType } from '@proton/shared/lib/interfaces/
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import { SignupHumanVerification } from './interfaces';
 
+export const getIsSignupTrial = ({
+    signupTrial,
+    planIDs,
+    isProvisioned,
+    entitlementCatalog,
+}: {
+    signupTrial: boolean | undefined;
+    planIDs: PlanIDs;
+    isProvisioned: boolean;
+    entitlementCatalog: EntitlementCatalog | undefined;
+}) => Boolean(signupTrial) && (isProvisioned || canStartSelfServeTrial(entitlementCatalog, planIDs));
+
 export async function getSubscriptionPrices({
     paymentsApi,
     planIDs,
@@ -23,13 +40,14 @@ export async function getSubscriptionPrices({
     cycle,
     billingAddress,
     coupon: maybeCoupon,
-    trial,
+    trial: signupTrial,
     ValidateBillingAddress,
     VatId,
     previousEstimation,
     subscription,
     provisioningToken,
     offer,
+    entitlementCatalog,
 }: {
     paymentsApi: PaymentsApi;
     planIDs: PlanIDs;
@@ -45,11 +63,18 @@ export async function getSubscriptionPrices({
     subscription?: Subscription | FreeSubscription;
     /** Prices the coupon of a sales-provisioned deal, which is otherwise refused by the coupon whitelist. */
     provisioningToken?: string;
+    entitlementCatalog?: EntitlementCatalog;
 }): Promise<SubscriptionEstimation> {
     if (!hasPlanIDs(planIDs) || planIDs[PLANS.FREE]) {
         return getFreeCheckResult(currency, cycle);
     }
 
+    const trial = getIsSignupTrial({
+        signupTrial,
+        planIDs,
+        isProvisioned: Boolean(provisioningToken),
+        entitlementCatalog,
+    });
     const coupon = getAutoCoupon({ coupon: maybeCoupon, planIDs, cycle, trial, currency });
 
     const data: CheckSubscriptionData = {

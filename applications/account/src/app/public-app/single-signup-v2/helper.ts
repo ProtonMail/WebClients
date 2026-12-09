@@ -51,7 +51,7 @@ import {
 } from '@proton/payments/core/subscription/purchase-eligibility';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { isFreeSubscription, isValidPlanName } from '@proton/payments/core/type-guards';
-import { tracePaymentError } from '@proton/payments/sentry/capture';
+import { type PaymentsComponent, tracePaymentError } from '@proton/payments/sentry/capture';
 import type { ActiveSession, ResumedSessionResult } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { APPS } from '@proton/shared/lib/constants';
@@ -152,6 +152,7 @@ export const getSubscriptionData = async (
             VatId: options.VatId,
             subscription: options.subscription,
             provisioningToken: options.provisioningToken,
+            entitlementCatalog: options.entitlementCatalog,
         });
     })();
 
@@ -700,14 +701,15 @@ export const getSessionCycle = ({
 
 type GetEntitlementCatalog = (options: { api: Api }) => Promise<EntitlementCatalog>;
 
-const loadEntitlementCatalog = async (
+export const loadEntitlementCatalog = async (
     getEntitlementCatalog: GetEntitlementCatalog,
-    api: Api
+    api: Api,
+    component: PaymentsComponent
 ): Promise<EntitlementCatalog | undefined> => {
     try {
         return await getEntitlementCatalog({ api });
     } catch (error) {
-        tracePaymentError(error, { component: 'single-signup-v2-user-info' });
+        tracePaymentError(error, { component });
         return undefined;
     }
 };
@@ -799,7 +801,9 @@ export const getUserInfo = async ({
         state.payable ? getPaymentMethods(api) : [],
         state.payable && state.admin && state.subscribed ? getSubscription(api, user) : FREE_SUBSCRIPTION,
         state.subscribed ? getOrganization({ api }) : undefined,
-        lumoMultiSubscriptions ? loadEntitlementCatalog(getEntitlementCatalog, api) : undefined,
+        lumoMultiSubscriptions
+            ? loadEntitlementCatalog(getEntitlementCatalog, api, 'single-signup-v2-user-info')
+            : undefined,
     ]);
 
     const multiSubscriptionContext = createMultiSubscriptionContext({

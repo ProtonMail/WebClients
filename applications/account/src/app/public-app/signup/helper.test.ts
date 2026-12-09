@@ -1,6 +1,8 @@
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
-import { CYCLE, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
+import { ADDON_NAMES, CYCLE, FREE_SUBSCRIPTION, PLANS } from '@proton/payments/core/constants';
+import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import type { PaymentsApi } from '@proton/payments/core/interface';
+import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
 import { getBusinessReferralRedirect, getSubscriptionPrices } from './helper';
@@ -162,5 +164,56 @@ describe('getSubscriptionPrices offer', () => {
         const payload = checkSubscription.mock.calls[0][0];
         expect(payload).not.toHaveProperty('Offer');
         expect(payload.CouponCode).toBe('COUPON1');
+    });
+});
+
+describe('getSubscriptionPrices trial', () => {
+    const entitlementCatalog = buildEntitlementCatalog(
+        {
+            [PLANS.BUNDLE_PRO_2024]: [EntitlementName.Business],
+            [PLANS.BUNDLE_BIZ_2025]: [EntitlementName.Business, EntitlementName.LumoCredits],
+            [PLANS.LUMO_BUSINESS]: [EntitlementName.Business, EntitlementName.LumoCredits],
+        },
+        {
+            [ADDON_NAMES.MEMBER_BUNDLE_PRO_2024]: [],
+            [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: [EntitlementName.LumoCredits],
+        }
+    );
+    const baseParams = {
+        currency: 'EUR',
+        cycle: CYCLE.MONTHLY,
+        VatId: undefined,
+        trial: true,
+        entitlementCatalog,
+    } as const;
+
+    it.each([
+        ['Workspace Standard', { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.MEMBER_BUNDLE_PRO_2024]: 2 }, true],
+        ['Workspace Premium', { [PLANS.BUNDLE_BIZ_2025]: 1 }, false],
+        ['Lumo Pro', { [PLANS.LUMO_BUSINESS]: 1 }, false],
+        [
+            'Workspace Standard with the Lumo add-on',
+            { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 1 },
+            false,
+        ],
+    ])('asks for the trial on %s only when it grants no Lumo credits', async (_, planIDs, isTrial) => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+
+        await getSubscriptionPrices({ ...baseParams, paymentsApi, planIDs });
+
+        expect(checkSubscription.mock.calls[0][0].IsTrial).toBe(isTrial ? true : undefined);
+    });
+
+    it('keeps the trial of a provisioned deal on Workspace Premium', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+
+        await getSubscriptionPrices({
+            ...baseParams,
+            paymentsApi,
+            planIDs: { [PLANS.BUNDLE_BIZ_2025]: 1 },
+            provisioningToken: 'token',
+        });
+
+        expect(checkSubscription.mock.calls[0][0].IsTrial).toBe(true);
     });
 });

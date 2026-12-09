@@ -23,7 +23,11 @@ import { emptyEntitlementCatalog } from '@proton/payments/core/entitlements/empt
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, FreeSubscription, PaymentStatus, PaymentsApi } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { isSubscriptionSelectionEqual, shouldPassIsTrial } from '@proton/payments/core/subscription/helpers';
+import {
+    canStartSelfServeTrial,
+    isSubscriptionSelectionEqual,
+    shouldPassIsTrial,
+} from '@proton/payments/core/subscription/helpers';
 import { getPlanIDs } from '@proton/payments/core/subscription/helpers/plan-ids';
 import type { FullPlansMap, Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import {
@@ -51,6 +55,9 @@ import isTruthy from '@proton/utils/isTruthy';
 export type { PlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
 export { getPlanToCheck, getSubscriptionDataFromPlanToCheck } from '@proton/payments/core/subscription/plan-to-check';
 
+export const getIsNewTrial = (planToCheck: PlanToCheck, entitlementCatalog: EntitlementCatalog | undefined) =>
+    Boolean(planToCheck.trial) && canStartSelfServeTrial(entitlementCatalog, planToCheck.planIDs);
+
 /**
  * This is used only for non-critical checks. For example, loading the prices for multiple plans on page loading.
  * Example: there is a coupon and it needs to be checked with different cycles/plans/currencies, etc.
@@ -76,7 +83,12 @@ export const checkMultiplePlans = async ({
 
     const checkSubscriptionData = plansToCheck
         .map((planToCheck) =>
-            getSubscriptionDataFromPlanToCheck({ ...planToCheck, BillingAddress: billingAddress, VatId: undefined })
+            getSubscriptionDataFromPlanToCheck({
+                ...planToCheck,
+                trial: getIsNewTrial(planToCheck, multiSubscriptionContext.entitlementCatalog),
+                BillingAddress: billingAddress,
+                VatId: undefined,
+            })
         )
         .map((datum) =>
             isSubscriptionCheckForbidden(multiSubscriptionContext, {
@@ -116,7 +128,7 @@ export const checkMultiplePlans = async ({
                 computeOptimisticCheckResult(
                     { plansMap, ...planToCheck },
                     getChangedSubscription(multiSubscriptionContext, planToCheck.planIDs),
-                    { isTrial: planToCheck.trial }
+                    { isTrial: getIsNewTrial(planToCheck, multiSubscriptionContext.entitlementCatalog) }
                 )
             );
         } else {

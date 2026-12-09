@@ -65,7 +65,7 @@ import noop from '@proton/utils/noop';
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import { getLocaleTermsURL } from '../helper';
 import SignupSupportDropdown from '../signup/SignupSupportDropdown';
-import { getSubscriptionPrices } from '../signup/helper';
+import { getIsSignupTrial, getSubscriptionPrices } from '../signup/helper';
 import type { SignupCacheResult, SubscriptionData } from '../signup/interfaces';
 import { SignupType } from '../signup/interfaces';
 import { AccountFormDataContextProvider } from '../signupCtx/context/accountData/AccountFormDataContext';
@@ -255,6 +255,12 @@ const Step1 = ({
         ...subscriptionCheckOptions,
         ...model.optimistic,
     };
+    const selectionTrial = getIsSignupTrial({
+        signupTrial,
+        planIDs: options.planIDs,
+        isProvisioned: Boolean(model.provisionedDeal),
+        entitlementCatalog: model.entitlementCatalog,
+    });
 
     const [selectedB2CCurrency, setSelectedB2CCurrency] = useState<Currency>();
 
@@ -308,6 +314,7 @@ const Step1 = ({
             subscription:
                 model.session && getChangedSubscriptionTerm(model.session.multiSubscriptionContext, values.planIDs),
             provisioningToken: model.provisionedDeal?.token,
+            entitlementCatalog: model.entitlementCatalog,
         });
     };
 
@@ -380,7 +387,7 @@ const Step1 = ({
             paymentMethodValue: selectedMethodRef.current?.value,
             build: APP_NAME,
             product: app,
-            isTrial: signupTrial,
+            isTrial: selectionTrial,
             ...nonEmptyOverrides,
         });
     };
@@ -658,7 +665,7 @@ const Step1 = ({
 
     const isPaymentlessTrial = getIsPaymentlessTrial({
         cardless: signupParameters.cardless,
-        isTrial: model.loadingDependencies ? signupTrial : checkTrial,
+        isTrial: model.loadingDependencies ? selectionTrial : checkTrial,
         audience,
         planName: model.loadingDependencies ? (signupParameters.preSelectedPlan ?? defaults.plan) : selectedPlan.Name,
     });
@@ -1027,7 +1034,7 @@ const Step1 = ({
                         app={app}
                         hasPlanSelector={hasPlanSelector}
                         audience={audience}
-                        isSignupTrial={signupTrial}
+                        isSignupTrial={selectionTrial}
                     />
                 )}
 
@@ -1075,12 +1082,13 @@ const Step1 = ({
                                     }}
                                     loading={model.loadingDependencies}
                                     signupParameters={signupParameters}
+                                    entitlementCatalog={model.entitlementCatalog}
                                 />
                                 <div className="flex justify-center lg:justify-end">
                                     <div className="inline-block mt-3 mb-2">{currencySelector}</div>
                                 </div>
                                 <div className={clsx(!showPaymentStep && 'visibility-hidden', 'flex justify-center')}>
-                                    {!signupTrial && <Guarantee />}
+                                    {!selectionTrial && <Guarantee />}
                                 </div>
                             </BoxContent>
                         </Box>
@@ -1242,7 +1250,7 @@ const Step1 = ({
                                     signupParameters.invite?.type === 'porkbun') &&
                                 signupParameters.mode !== SignupMode.MailReferral &&
                                 signupParameters.mode !== SignupMode.PassSimpleLogin &&
-                                !(signupTrial || checkTrial);
+                                !(selectionTrial || checkTrial);
 
                             const inviteProps = (() => {
                                 const contextProps: Partial<
@@ -1563,7 +1571,7 @@ const Step1 = ({
                                 <BoxHeader
                                     step={step++}
                                     title={
-                                        signupTrial
+                                        selectionTrial
                                             ? c('b2b_trials_2025: Header').t`Payment details`
                                             : c('pass_signup_2023: Header').t`Checkout`
                                     }
@@ -1572,7 +1580,7 @@ const Step1 = ({
                             )
                         }
                         <BoxContent>
-                            {signupTrial && (
+                            {selectionTrial && (
                                 <div className="mb-4 text-sm color-weak">
                                     {c('b2b_trials_2025_Info').t`During the trial period, you can have up to 10 users.`}
                                 </div>

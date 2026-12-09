@@ -40,6 +40,7 @@ import { VatReverseChargeNotSupportedError } from '@proton/payments/core/errors'
 import type { Currency, Cycle, FreeSubscription, PaymentsApi, PlanIDs } from '@proton/payments/core/interface';
 import {
     type SubscriptionSelection,
+    canStartSelfServeTrial,
     isModifyingPaidSubscriptionSelection,
     isSubscriptionSelectionEqual,
     shouldPassIsTrial,
@@ -68,6 +69,7 @@ import {
     getAvailablePlansToCheck,
     getEstimationChangeAction,
     getInitialState,
+    getIsNewTrial,
     getLocalizedPlansMapForUser,
     getPlanToCheck,
     getSubscriptionDataFromPlanToCheck,
@@ -196,7 +198,8 @@ export const PaymentsContextProvider = ({
 
     const getIsTrial = (planToCheck: PlanToCheck) => {
         const resolver = isTrialResolverRef.current;
-        return resolver ? resolver(planToCheck.planIDs) : Boolean(planToCheck.trial);
+        const isTrialRequested = resolver ? resolver(planToCheck.planIDs) : Boolean(planToCheck.trial);
+        return isTrialRequested && canStartSelfServeTrial(stateRef.current.entitlementCatalog, planToCheck.planIDs);
     };
 
     const setIsTrialResolver = (resolver: IsTrialResolver | undefined) => {
@@ -227,7 +230,9 @@ export const PaymentsContextProvider = ({
             { plansMap, ...planToCheck },
             getSubscriptionChangedBy(planToCheck.planIDs),
             {
-                isTrial: planToCheck.trial || getShouldPassTrial(planToCheck.planIDs, planToCheck.cycle, true),
+                isTrial:
+                    getIsNewTrial(planToCheck, stateRef.current.entitlementCatalog) ||
+                    getShouldPassTrial(planToCheck.planIDs, planToCheck.cycle, true),
             }
         );
     };
@@ -311,7 +316,9 @@ export const PaymentsContextProvider = ({
                 ValidateBillingAddress: true,
                 BillingAddress: newBillingAddress,
                 VatId: newVatNumber,
-                trial: newPlanToCheck.trial || getShouldPassTrial(newPlanToCheck.planIDs, newPlanToCheck.cycle, true),
+                trial:
+                    getIsNewTrial(newPlanToCheck, stateRef.current.entitlementCatalog) ||
+                    getShouldPassTrial(newPlanToCheck.planIDs, newPlanToCheck.cycle, true),
             });
             if (shouldValidateGuards) {
                 subscriptionData.ValidateGuards = true;
