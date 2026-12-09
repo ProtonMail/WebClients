@@ -98,8 +98,11 @@ const CalendarSettingsRouter = ({ user, calendarAppRoutes, redirect }: Props) =>
 
     useCalendarsInfoListener(allCalendarIDs);
 
+    // Only this page has the card layout
+    const isDesktopPage = !!useRouteMatch(getSectionPath(path, calendarAppRoutes.routes.desktop));
+
     if (loadingAddresses || loadingCalendars || loadingCalendarUserSettings) {
-        return <PrivateMainAreaLoading />;
+        return <PrivateMainAreaLoading variant={isDesktopPage ? SettingsLayoutVariant.Card : undefined} />;
     }
 
     const {

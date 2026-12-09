@@ -116,7 +116,11 @@ const AccountSettingsRouter = ({
         <Switch>
             {getIsSectionAvailable(vpnDashboardV2) && (
                 <Route path={getSectionPath(path, vpnDashboardV2)}>
-                    <SettingsLinkRedirect path={path} rules={[notificationsLinks]}>
+                    <SettingsLinkRedirect
+                        path={path}
+                        rules={[notificationsLinks]}
+                        loadingVariant={SettingsLayoutVariant.Card}
+                    >
                         <DashboardPageLoadTelemetry app={app} />
                         <AutomaticSubscriptionModal />
                         <UpsellModalTelemetryProvider context="account-home">
@@ -141,14 +145,22 @@ const AccountSettingsRouter = ({
             {/* Send them to the right page once the user's plan has loaded. */}
             {getIsSectionAvailable(vpnDashboardV2) && (
                 <Route path={getSectionPath(path, dashboard)}>
-                    <SettingsLinkRedirect path={path} rules={[subscriptionLinks, notificationsLinks]}>
+                    <SettingsLinkRedirect
+                        path={path}
+                        rules={[subscriptionLinks, notificationsLinks]}
+                        loadingVariant={SettingsLayoutVariant.Card}
+                    >
                         {redirect}
                     </SettingsLinkRedirect>
                 </Route>
             )}
             {getIsSectionAvailable(dashboard) && dashboard.id === 'dashboardV2' && (
                 <Route path={getSectionPath(path, dashboard)}>
-                    <SettingsLinkRedirect path={path} rules={[subscriptionLinks, notificationsLinks]}>
+                    <SettingsLinkRedirect
+                        path={path}
+                        rules={[subscriptionLinks, notificationsLinks]}
+                        loadingVariant={SettingsLayoutVariant.Card}
+                    >
                         <DashboardPageLoadTelemetry app={app} />
                         <AutomaticSubscriptionModal />
                         <PaymentsContextProvider>
@@ -159,7 +171,11 @@ const AccountSettingsRouter = ({
             )}
             {getIsSectionAvailable(subscription) && (
                 <Route path={getSectionPath(path, subscription)}>
-                    <SettingsLinkRedirect path={path} rules={[notificationsLinks]}>
+                    <SettingsLinkRedirect
+                        path={path}
+                        rules={[notificationsLinks]}
+                        loadingVariant={SettingsLayoutVariant.Card}
+                    >
                         <AutomaticSubscriptionModal />
                         <UpsellModalTelemetryProvider context="account-home">
                             <PrivateMainSettingsArea

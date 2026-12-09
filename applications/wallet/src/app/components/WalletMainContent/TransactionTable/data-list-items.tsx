@@ -153,7 +153,7 @@ export const SenderOrRecipientDataListItem = ({ tx, loading }: TxDataListItemPro
         <DataListItem
             label={
                 <Skeleton loading={loading} placeholder={<div>{c('Loader').t`Loading send from label`}</div>}>
-                    <div className={clsx('block text-ellipsis', loading && 'skeleton-loader')}>
+                    <div className={clsx('block text-ellipsis', loading && 'skeleton-loader rounded-sm')}>
                         <span>{senderOrRecipientLabel}</span>
                     </div>
                 </Skeleton>
