@@ -8,7 +8,10 @@ interface Props extends ComponentPropsWithoutRef<'div'> {
     thin?: boolean;
     /** whether or not the meter should be squared */
     squared?: boolean;
-    /** add a textual label */
+    /**
+     * Names the meter for screen readers, which announce it with its value; it isn't displayed. A meter needs a name:
+     * this label, `aria-label` or `aria-labelledby`, unless it's `aria-hidden`.
+     */
     label?: string;
     min?: number;
     low?: number;
@@ -76,6 +79,7 @@ export const getMeterColor = (
         }
     }
 
+    // eslint-disable-next-line no-console
     console.error(
         `Misuse of getMeterColor, verify values provided for value (${value}), optimum (${optimum}), min (${min}), max (${max}), low (${low}), high (${high})`
     );
@@ -97,18 +101,19 @@ const Meter = ({
     <div
         id={id}
         className={clsx(['meter-bar', thin && 'is-thin', squared && 'is-squared', className])}
+        // A native <meter> can't be styled like this bar
+        // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
         role="meter"
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}
+        aria-label={label}
         {...rest}
     >
         <div
             className={clsx(['meter-bar-thumb w-custom', `meter-bar-thumb--${getMeterColor(value)}`, 'mr-auto'])}
             style={{ '--w-custom': `${Math.ceil((value / max) * 100)}%` }}
-        >
-            {!rest['aria-labelledby'] && <span className="sr-only">{label || `${value} / ${max}`}</span>}
-        </div>
+        />
     </div>
 );
 
