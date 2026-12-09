@@ -1,7 +1,7 @@
 import type { IDBPDatabase } from 'idb';
 
-import type { Engine, Entry, ExportEvent, Expression } from '@proton/proton-foundation-search';
-import { ExportEventKind, SerDes } from '@proton/proton-foundation-search';
+import type { Engine, Entry, ExportEvent, Expression, ResultSet } from '@proton/proton-foundation-search';
+import { ExportEventKind, Highlighting, SerDes } from '@proton/proton-foundation-search';
 
 import { BlobCache } from '../cache/BlobCache';
 import type { OpenBlobTransaction } from '../crypto/EncryptedBlobTransaction';
@@ -10,6 +10,7 @@ import type { Database } from '../db/schema';
 import { isLoadEvent } from '../utils/eventTypeGuards';
 import { SearchLoop } from './SearchLoop';
 import { createLocalSearchQueryOptions } from './queryOptions';
+import { getResultSetIds } from './resultSets';
 import { generateTimeBuckets } from './timeBuckets';
 
 // The values are the same as what mobile has set in their codebase
@@ -78,41 +79,74 @@ export class IndexReader {
     }
 
     /**
+     * Runs `exp` over the whole index, and sends the ids it finds through `resultCallback`, time bucket by time bucket
+     * for a large result. Frees `exp`.
+     *
      * @param oldestFirst walk the time buckets of a large result set from the oldest to the most recent,
      * so that the results streamed first are the ones listed first in an ascending time sort
+     * @param keep run with `Highlighting.QueryHighlighter` and hand each bucket's result set to `keep`, which takes
+     * ownership of it, right after its ids went to `resultCallback`: the caller grows the search's result set as it
+     * runs, to highlight with. On abort or failure, what it was handed is partial.
      */
     async search(
         exp: Expression,
         resultCallback: (results: string[]) => void,
         abortSignal: AbortSignal,
-        { oldestFirst = false }: { oldestFirst?: boolean } = {}
+        { oldestFirst = false, keep }: { oldestFirst?: boolean; keep?: (results: ResultSet) => void } = {}
     ): Promise<void> {
         performance.mark('search-foundation-start');
-        const blobCache = new BlobCache();
-        const txn = await EncryptedBlobTransaction.start(blobCache, this.db, this.indexKey);
+        const highlighting = keep ? Highlighting.QueryHighlighter : Highlighting.Off;
+        const receive = (results: ResultSet | undefined) => {
+            if (!results) {
+                resultCallback([]);
+                return;
+            }
+            resultCallback(getResultSetIds(results));
+            if (keep) {
+                keep(results);
+            } else {
+                results.free();
+            }
+        };
 
         try {
-            const searchLoop = new SearchLoop(this.engine, txn, exp.clone(), createLocalSearchQueryOptions());
-            const { cardinality, hits } = await searchLoop.runUntilCardinality(abortSignal);
-            if (hits) {
-                resultCallback(hits);
-            } else if (cardinality) {
-                if (cardinality.estimate().atMost <= SMALLISH_CARDINALITY) {
-                    const hits = await searchLoop.continueAfterCardinality(abortSignal);
-                    resultCallback(hits);
-                } else {
-                    const r = cardinality.range();
-                    const range = { high: r.high, low: r.low };
+            await this.withSearchTxn(async (txn) => {
+                const searchLoop = new SearchLoop(
+                    this.engine,
+                    txn,
+                    exp.clone(),
+                    createLocalSearchQueryOptions({ highlighting })
+                );
+                try {
+                    const { cardinality, results } = await searchLoop.runUntilCardinality(abortSignal);
+                    if (results) {
+                        receive(results);
+                    } else if (cardinality) {
+                        if (cardinality.estimate().atMost <= SMALLISH_CARDINALITY) {
+                            receive(await searchLoop.continueAfterCardinality(abortSignal));
+                        } else {
+                            const r = cardinality.range();
+                            const range = { high: r.high, low: r.low };
+                            searchLoop.dispose();
+                            await this.runBucketedSearch(
+                                range,
+                                txn,
+                                exp,
+                                highlighting,
+                                receive,
+                                abortSignal,
+                                oldestFirst
+                            );
+                        }
+                    }
+                } finally {
                     searchLoop.dispose();
-                    await this.runBucketedSearch(range, txn, exp, resultCallback, abortSignal, oldestFirst);
                 }
-            }
+            });
         } finally {
             exp.free();
-            blobCache.free();
         }
 
-        await txn.verify(this.db.transaction('config'));
         performance.measure('search-foundation', 'search-foundation-start');
     }
 
@@ -128,14 +162,49 @@ export class IndexReader {
         abortSignal: AbortSignal
     ): Promise<string[]> {
         const searchLoop = new SearchLoop(this.engine, txn, exp.clone(), createLocalSearchQueryOptions());
-        return searchLoop.runBucketedSearch(range, abortSignal);
+        const results = await searchLoop.runBucketedSearch(range, abortSignal);
+        if (!results) {
+            return [];
+        }
+        try {
+            return getResultSetIds(results);
+        } finally {
+            results.free();
+        }
+    }
+
+    /**
+     * Runs `search` on a blob transaction of its own, and verifies that the index didn't change under it once done.
+     * The one place a search's blob reads are set up: a blob cache shared across searches goes here.
+     *
+     * @param discard frees what `search` returned, when the verification fails
+     */
+    private async withSearchTxn<T>(
+        search: (txn: OpenBlobTransaction) => Promise<T>,
+        discard?: (result: T) => void
+    ): Promise<T> {
+        const blobCache = new BlobCache();
+        try {
+            const txn = await EncryptedBlobTransaction.start(blobCache, this.db, this.indexKey);
+            const result = await search(txn);
+            try {
+                await txn.verify(this.db.transaction('config'));
+            } catch (err) {
+                discard?.(result);
+                throw err;
+            }
+            return result;
+        } finally {
+            blobCache.free();
+        }
     }
 
     private async runBucketedSearch(
         range: { high: bigint; low: bigint },
         txn: OpenBlobTransaction,
         exp: Expression,
-        resultCallback: (results: string[]) => void,
+        highlighting: Highlighting.Off | Highlighting.QueryHighlighter,
+        receive: (results: ResultSet | undefined) => void,
         abortSignal: AbortSignal,
         oldestFirst: boolean
     ) {
@@ -143,16 +212,23 @@ export class IndexReader {
         const buckets = oldestFirst ? [...newestFirstBuckets].reverse() : newestFirstBuckets;
         let anyBucketHadHits = false;
         for (const bucket of buckets) {
-            const searchLoop = new SearchLoop(this.engine, txn, exp.clone(), createLocalSearchQueryOptions());
-            const hits = await searchLoop.runBucketedSearch(bucket, abortSignal);
-            if (hits.length > 0) {
+            const searchLoop = new SearchLoop(
+                this.engine,
+                txn,
+                exp.clone(),
+                createLocalSearchQueryOptions({ highlighting })
+            );
+            const results = await searchLoop.runBucketedSearch(bucket, abortSignal);
+            if (results && !results.isEmpty()) {
                 anyBucketHadHits = true;
-                resultCallback(hits);
+                receive(results);
+            } else {
+                results?.free();
             }
         }
 
         if (!anyBucketHadHits) {
-            resultCallback([]);
+            receive(undefined);
         }
     }
 
