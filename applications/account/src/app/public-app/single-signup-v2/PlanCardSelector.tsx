@@ -7,10 +7,12 @@ import { getPlanTitleWithAddons } from '@proton/components/containers/payments/s
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { getCheckoutUi, getOptimisticCheckout } from '@proton/payments/core/checkout';
 import { CYCLE, ENTERPRISE_PLAN_TITLE, PLANS, TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getRenewCycle } from '@proton/payments/core/renewals';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
+import { canStartSelfServeTrial } from '@proton/payments/core/subscription/helpers';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import { getPlanFromPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
@@ -19,7 +21,7 @@ import clsx from '@proton/utils/clsx';
 import SaveLabel from './SaveLabel';
 import type { SubscriptionDataCycleMapping } from './helper';
 import { getSubscriptionMapping } from './helper';
-import { type PlanCard, type SignupParameters2, isNonInteractivePlanCard } from './interface';
+import { type PlanCard, type SignupParameters2, isNonInteractivePlanCard, isRegularPlanCard } from './interface';
 
 import './PlanCardSelector.scss';
 
@@ -281,6 +283,7 @@ export const PlanCardSelector = ({
     dark,
     loading,
     signupParameters,
+    entitlementCatalog,
 }: {
     subscriptionDataCycleMapping: SubscriptionDataCycleMapping;
     audience?: Audience;
@@ -294,13 +297,18 @@ export const PlanCardSelector = ({
     onSelectedClick?: () => void;
     loading?: boolean;
     signupParameters?: SignupParameters2;
+    entitlementCatalog?: EntitlementCatalog;
 }) => {
     const planCount = planCards.length;
 
     return (
         <div className="plan-card-selector-container mx-auto" data-plan-count={planCount}>
             {planCards.map((planCard) => {
-                const shouldDisplayTrialText = audience === Audience.B2B && signupParameters?.trial;
+                const canPlanCardStartTrial =
+                    !isRegularPlanCard(planCard) ||
+                    canStartSelfServeTrial(entitlementCatalog, { [planCard.plan]: 1, ...planCard.addons });
+                const shouldDisplayTrialText =
+                    audience === Audience.B2B && signupParameters?.trial && canPlanCardStartTrial;
 
                 const subsection = !shouldDisplayTrialText ? (
                     planCard.subsection

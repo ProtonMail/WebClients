@@ -5,6 +5,7 @@ import type { LocationDescriptor } from 'history';
 import type { SelectedProductPlans } from '@proton/components/containers/payments/subscription/PlanSelection';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import type { CYCLE, PLANS } from '@proton/payments/core/constants';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, PaymentStatus, PlanIDs } from '@proton/payments/core/interface';
 import type { SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { ExtensionApp } from '@proton/shared/lib/browser/extension';
@@ -95,6 +96,7 @@ type SubscriptionDataCycleMappingByCurrency = {
 
 export interface SignupModelV2 {
     freePlan: FreePlanDefault;
+    entitlementCatalog: EntitlementCatalog | undefined;
     session: SessionData | undefined;
     inviteData: InviteData | undefined;
     referralData: ReferralData | undefined;
@@ -147,6 +149,7 @@ export interface Options {
     ValidateBillingAddress?: boolean;
     VatId: string | undefined;
     provisioningToken?: string;
+    entitlementCatalog?: EntitlementCatalog;
 }
 
 export interface Upsell {

@@ -39,6 +39,9 @@ import {
     VPN_PASS_PROMOTION_COUPONS,
 } from '../constants';
 import { isRegionalCurrency } from '../currencies';
+import { getEntitlementsPerPlan } from '../entitlements/entitlement-grants';
+import { EntitlementName } from '../entitlements/entitlement-names';
+import { hasGrantedEntitlement } from '../entitlements/helpers';
 import type { EntitlementCatalog } from '../entitlements/interface';
 import type { Currency, FeatureLimitKey, FreeSubscription, PlanIDs } from '../interface';
 import { getSupportedAddons, hasAddonFromPlanIDs, isAddonType } from '../plan/addons';
@@ -241,6 +244,9 @@ export const getCanSubscriptionAccessDuoPlan = (subscription: MaybeFreeSubscript
 
     return hasFree(subscription) || subscription?.Plans?.some(({ Name }) => getCanAccessDuoPlanCondition.has(Name));
 };
+
+export const canStartSelfServeTrial = (entitlementCatalog: EntitlementCatalog | undefined, planIDs: PlanIDs) =>
+    !hasGrantedEntitlement(getEntitlementsPerPlan(entitlementCatalog, planIDs), EntitlementName.LumoCredits);
 
 /**
  * @param downgradeIsTrial - if true, then downgrading from 24/12 months to 1 month is allowed to be a trial

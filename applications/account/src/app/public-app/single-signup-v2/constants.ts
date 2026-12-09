@@ -40,6 +40,7 @@ const defaultUpsell: Upsell = {
 };
 export const defaultSignupModel: SignupModelV2 = {
     session: undefined,
+    entitlementCatalog: undefined,
     domains: [],
     subscriptionData: subscriptionDataCycleMapping[PLANS.FREE][CYCLE.YEARLY],
     subscriptionDataCycleMapping,

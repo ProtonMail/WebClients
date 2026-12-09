@@ -2,12 +2,15 @@ import { USER_ROLES } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
+import { buildEntitlementCatalog } from '../../testing/buildEntitlementCatalog';
 import { buildSubscription } from '../../testing/buildSubscription';
 import { usersWhoCannotReadSubscriptions } from '../../testing/usersWhoCannotReadSubscriptions';
 import { ADDON_NAMES, COUPON_CODES, CYCLE, FREE_SUBSCRIPTION, PLANS, PLAN_NAMES } from '../constants';
+import { EntitlementName } from '../entitlements/entitlement-names';
 import type { PlanIDs } from '../interface';
 import { FREE_PLAN } from './freePlans';
 import {
+    canStartSelfServeTrial,
     getAutoCoupon,
     getCodes,
     getAppliedOffer,
@@ -685,5 +688,38 @@ describe('getAppliedOffer', () => {
 
     it('returns no offer when there is no check result', () => {
         expect(getAppliedOffer(undefined)).toBeUndefined();
+    });
+});
+
+describe('canStartSelfServeTrial', () => {
+    const entitlementCatalog = buildEntitlementCatalog(
+        {
+            [PLANS.BUNDLE_PRO_2024]: [EntitlementName.Business],
+            [PLANS.BUNDLE_BIZ_2025]: [EntitlementName.Business, EntitlementName.LumoCredits],
+            [PLANS.LUMO_BUSINESS]: [EntitlementName.Business, EntitlementName.LumoCredits],
+        },
+        {
+            [ADDON_NAMES.MEMBER_BUNDLE_PRO_2024]: [],
+            [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: [EntitlementName.LumoCredits],
+        }
+    );
+
+    it.each([
+        ['Workspace Standard with members', { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.MEMBER_BUNDLE_PRO_2024]: 4 }],
+        ['Workspace Standard with 0 Lumo seats', { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 0 }],
+    ])('allows the trial on %s', (_, planIDs) => {
+        expect(canStartSelfServeTrial(entitlementCatalog, planIDs)).toBe(true);
+    });
+
+    it.each([
+        ['Lumo Pro', { [PLANS.LUMO_BUSINESS]: 1 }],
+        ['Workspace Premium', { [PLANS.BUNDLE_BIZ_2025]: 1 }],
+        ['Workspace Standard with 1 Lumo seat', { [PLANS.BUNDLE_PRO_2024]: 1, [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 1 }],
+    ])('refuses the trial on %s, which grants Lumo credits', (_, planIDs) => {
+        expect(canStartSelfServeTrial(entitlementCatalog, planIDs)).toBe(false);
+    });
+
+    it('allows the trial when the catalog is not loaded', () => {
+        expect(canStartSelfServeTrial(undefined, { [PLANS.LUMO_BUSINESS]: 1 })).toBe(true);
     });
 });
