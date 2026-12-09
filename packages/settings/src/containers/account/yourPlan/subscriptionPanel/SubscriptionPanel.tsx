@@ -634,7 +634,9 @@ const SubscriptionPanel = ({
 
     return (
         <>
-            {renderLearnMoreModal && <LearnMoreModal {...learnMoreModalProps} />}
+            {renderLearnMoreModal && isPaidSubscription(subscription) && (
+                <LearnMoreModal {...learnMoreModalProps} subscription={subscription} />
+            )}
             <Panel
                 data-testid="current-plan"
                 titleDataTestId="plan-name"

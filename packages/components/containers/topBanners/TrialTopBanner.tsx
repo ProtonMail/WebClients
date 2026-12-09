@@ -135,7 +135,7 @@ const B2BTrialTopBanner = ({ subscription }: { subscription: Subscription }) => 
 
     return (
         <>
-            {renderModal && <LearnMoreModal {...modalProps} />}
+            {renderModal && <LearnMoreModal {...modalProps} subscription={subscription} />}
             <B2BTrialBanner
                 trialEndsOn={trialEndsOn}
                 timeRemaining={<TimeRemaining expiry={trialEndsOn} key="trial-remaining" />}

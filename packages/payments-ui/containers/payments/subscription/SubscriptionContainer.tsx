@@ -1404,6 +1404,7 @@ const SubscriptionContainerInner = ({
                                 taxCountry={billingAddressHook.taxCountry}
                                 vatNumber={billingAddressHook.vatNumber}
                                 subscription={subscription}
+                                changedSubscription={changedSubscription}
                                 showTaxCountry={paymentFacade.showTaxCountry && !model.paymentForbiddenReason.forbidden}
                                 creditCardDetailsRef={creditCardDetailsRef}
                             />

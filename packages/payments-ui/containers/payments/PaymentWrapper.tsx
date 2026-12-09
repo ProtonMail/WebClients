@@ -28,6 +28,7 @@ type Props = ReturnType<typeof usePaymentFacade> & {
     vatNumber?: VatNumberHook;
     loadingBitcoin?: boolean;
     subscription?: Subscription | FreeSubscription;
+    changedSubscription?: Subscription;
     creditCardDetailsRef?: Ref<HTMLDivElement>;
     minCreditAmount?: number;
     minCreditLabel?: string;

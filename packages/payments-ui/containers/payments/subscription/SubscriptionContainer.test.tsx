@@ -439,6 +439,31 @@ describe('SubscriptionContainer with web Mail Plus yearly and web Lumo Plus mont
 
         await expectCheck({ Plans: { [PLANS.BUNDLE]: 1 }, Cycle: CYCLE.MONTHLY, Codes: ['MAILPLUS'] });
     });
+
+    describe('with Mail Plus in trial and nothing due', () => {
+        const mailPlusTrial = { ...webMailPlus, IsTrial: true };
+        const nothingDue = { AmountDue: 0, optimistic: false };
+        const noPaymentRequired = 'No payment is required at this time.';
+
+        it('names no trial when the purchase changes Lumo Plus', async () => {
+            renderCheckout({ ...mailPlusTrial, SecondarySubscriptions: [webLumoPlus] }, PLANS.LUMO, nothingDue);
+            await waitUntilChecked();
+
+            expect(await screen.findByText(noPaymentRequired)).toBeInTheDocument();
+            expect(screen.queryByText(/You have a trial/)).not.toBeInTheDocument();
+            expect(screen.queryAllByTestId(/^payment-method-/)).toHaveLength(0);
+        });
+
+        it('asks for a payment method when the purchase changes the Mail Plus trial', async () => {
+            renderCheckout({ ...webLumoPlus, SecondarySubscriptions: [mailPlusTrial] }, PLANS.MAIL, nothingDue);
+            await waitUntilChecked();
+
+            expect(
+                await screen.findByTestId(`payment-method-${PAYMENT_METHOD_TYPES.CHARGEBEE_CARD}`)
+            ).toBeInTheDocument();
+            expect(screen.queryByText(noPaymentRequired)).not.toBeInTheDocument();
+        });
+    });
 });
 
 describe('SubscriptionContainer subscription guards', () => {

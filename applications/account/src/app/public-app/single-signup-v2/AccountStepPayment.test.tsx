@@ -2,12 +2,23 @@ import { screen, waitFor } from '@testing-library/react';
 
 import ModalsProvider from '@proton/components/containers/modals/Provider';
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
+import { CYCLE, PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
+import type { SavedPaymentMethod } from '@proton/payments/core/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import {
+    buildLumoSubscription,
+    buildMultiSubscriptionContext,
+} from '@proton/payments/testing/buildMultiSubscriptionContext';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { createMockModel, createMockSignupParameters } from '@proton/payments/testing/signup';
 import { apiMock } from '@proton/test-api/vitest/api';
 
 import AccountStepPayment from './AccountStepPayment';
 
-const renderAccountStepPayment = (variant: 'with' | 'without' | 'disabled') => {
+const renderAccountStepPayment = (
+    variant: 'with' | 'without' | 'disabled',
+    customizeModel: (model: ReturnType<typeof createMockModel>) => void = () => {}
+) => {
     const model = createMockModel();
     model.paymentStatus = {
         CountryCode: 'DE',
@@ -22,6 +33,7 @@ const renderAccountStepPayment = (variant: 'with' | 'without' | 'disabled') => {
             Ideal: false,
         },
     };
+    customizeModel(model);
 
     return renderWithProviders(
         <ModalsProvider>
@@ -91,4 +103,55 @@ describe('AccountStepPayment - PaypalFirst experiment', () => {
             expect(screen.getByTestId('payment-method-chargebee-paypal')).not.toBeChecked();
         }
     );
+});
+
+describe('AccountStepPayment - trial of the subscription the purchase changes', () => {
+    const mailPlusTrial = buildSubscription(
+        { planName: PLANS.MAIL, cycle: CYCLE.MONTHLY, currency: 'CHF' },
+        { ID: 'mail-plus-trial', IsTrial: true }
+    );
+    const webLumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'lumo-plus', Cycle: CYCLE.MONTHLY, Currency: 'CHF' });
+    const savedCard = {
+        ID: 'saved-card',
+        Type: PAYMENT_METHOD_TYPES.CHARGEBEE_CARD,
+        Order: 1,
+        Details: { Brand: 'Visa', Last4: '4242', ExpMonth: '01', ExpYear: '2030', Country: 'CH', ZIP: '8000' },
+    } as SavedPaymentMethod;
+    const noPaymentRequired = 'No payment is required at this time.';
+
+    const renderFreePurchase = (
+        subscriptions: [Subscription, ...Subscription[]],
+        plan: PLANS,
+        paymentMethods: SavedPaymentMethod[]
+    ) =>
+        renderAccountStepPayment('disabled', (model) => {
+            const [loaded, ...secondary] = subscriptions;
+            model.subscriptionData.planIDs = { [plan]: 1 };
+            model.subscriptionData.checkResult = {
+                ...model.subscriptionData.checkResult,
+                AmountDue: 0,
+                requestData: { ...model.subscriptionData.checkResult.requestData, Plans: { [plan]: 1 } },
+            };
+            model.session = {
+                resumedSessionResult: { UID: 'uid', User: { Currency: 'CHF' } },
+                subscription: { ...loaded, SecondarySubscriptions: secondary },
+                multiSubscriptionContext: buildMultiSubscriptionContext(subscriptions),
+                paymentMethods,
+            };
+        });
+
+    it('names no trial when the purchase changes Lumo Plus next to a Mail Plus trial', async () => {
+        renderFreePurchase([mailPlusTrial, webLumoPlus], PLANS.LUMO, [savedCard]);
+
+        expect(await screen.findByText(noPaymentRequired)).toBeInTheDocument();
+        expect(screen.queryByText(/You have a trial/)).not.toBeInTheDocument();
+        expect(screen.queryByTestId('chargebee-iframe')).not.toBeInTheDocument();
+    });
+
+    it('asks for a payment method when the purchase changes the Mail Plus trial', async () => {
+        renderFreePurchase([webLumoPlus, mailPlusTrial], PLANS.MAIL, []);
+
+        expect(await screen.findByTestId('chargebee-iframe')).toBeInTheDocument();
+        expect(screen.queryByText(noPaymentRequired)).not.toBeInTheDocument();
+    });
 });

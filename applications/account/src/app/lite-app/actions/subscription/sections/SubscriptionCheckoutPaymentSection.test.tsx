@@ -38,7 +38,23 @@ vi.mock('@proton/payments-ui/containers/payments/subscription/confirm-button/Sub
 }));
 vi.mock('./payment-section/PaymentMethodForm', () => ({
     __esModule: true,
-    default: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+    default: ({
+        children,
+        paymentMethodRequired,
+        changedSubscription,
+    }: {
+        children: React.ReactNode;
+        paymentMethodRequired: boolean;
+        changedSubscription: Subscription | undefined;
+    }) => (
+        <div
+            data-testid="payment-method-form"
+            data-payment-method-required={paymentMethodRequired}
+            data-changed-subscription={changedSubscription?.ID ?? 'none'}
+        >
+            {children}
+        </div>
+    ),
 }));
 vi.mock('./payment-section/PaymentMethodSelector', () => ({
     __esModule: true,
@@ -309,5 +325,84 @@ describe('SubscriptionCheckoutPaymentSection renew notice', () => {
         });
 
         expect(renewNotice).toHaveTextContent('renew notice for mail-plus');
+    });
+});
+
+describe('SubscriptionCheckoutPaymentSection payment method requirement for trials', () => {
+    const mailPlusTrial = buildSubscription(
+        { planName: PLANS.MAIL, cycle: CYCLE.MONTHLY, currency: 'CHF' },
+        { ID: 'mail-plus-trial', IsTrial: true }
+    );
+    const webLumoPlus = buildLumoSubscription(PLANS.LUMO, { ID: 'lumo-plus', Cycle: CYCLE.MONTHLY, Currency: 'CHF' });
+
+    const renderFreeCheckout = ({
+        subscription,
+        multiSubscriptionContext,
+        planName,
+    }: {
+        subscription: Subscription;
+        multiSubscriptionContext: MultiSubscriptionContext;
+        planName: PLANS;
+    }) => {
+        const value = mockPayments([]).getMockImplementation()!();
+        vi.mocked(usePayments).mockReturnValue({
+            ...value,
+            subscription,
+            multiSubscriptionContext,
+            checkoutUi: { planIDs: { [planName]: 1 }, cycle: CYCLE.MONTHLY, planName, currency: 'CHF' },
+        } as PaymentsValue);
+        render(
+            <SubscriptionCheckoutPaymentSection
+                paymentFacade={{ ...paymentFacade, amount: 0 }}
+                subscribing={false}
+                onClose={vi.fn()}
+                renderVisionaryDowngradeWarningText={false}
+            />
+        );
+        return screen.getByTestId('payment-method-form');
+    };
+
+    it('asks for a payment method when the purchase changes the trial subscription', () => {
+        const form = renderFreeCheckout({
+            subscription: { ...webLumoPlus, SecondarySubscriptions: [mailPlusTrial] },
+            multiSubscriptionContext: buildMultiSubscriptionContext([webLumoPlus, mailPlusTrial]),
+            planName: PLANS.MAIL,
+        });
+
+        expect(form).toHaveAttribute('data-payment-method-required', 'true');
+        expect(form).toHaveAttribute('data-changed-subscription', 'mail-plus-trial');
+    });
+
+    it('does not ask for a payment method when the purchase changes a subscription that is not in trial', () => {
+        const form = renderFreeCheckout({
+            subscription: { ...mailPlusTrial, SecondarySubscriptions: [webLumoPlus] },
+            multiSubscriptionContext: buildMultiSubscriptionContext([mailPlusTrial, webLumoPlus]),
+            planName: PLANS.LUMO,
+        });
+
+        expect(form).toHaveAttribute('data-payment-method-required', 'false');
+        expect(form).toHaveAttribute('data-changed-subscription', 'lumo-plus');
+    });
+
+    it('does not ask for a payment method when the purchase starts a new subscription next to the trial', () => {
+        const form = renderFreeCheckout({
+            subscription: mailPlusTrial,
+            multiSubscriptionContext: buildMultiSubscriptionContext([mailPlusTrial]),
+            planName: PLANS.LUMO,
+        });
+
+        expect(form).toHaveAttribute('data-payment-method-required', 'false');
+        expect(form).toHaveAttribute('data-changed-subscription', 'none');
+    });
+
+    it('keeps asking for a payment method when the only subscription is in trial', () => {
+        const form = renderFreeCheckout({
+            subscription: mailPlusTrial,
+            multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(mailPlusTrial),
+            planName: PLANS.LUMO,
+        });
+
+        expect(form).toHaveAttribute('data-payment-method-required', 'true');
+        expect(form).toHaveAttribute('data-changed-subscription', 'mail-plus-trial');
     });
 });

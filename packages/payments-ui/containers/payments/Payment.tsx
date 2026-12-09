@@ -90,6 +90,7 @@ export interface Props {
     loadingBitcoin?: boolean;
     showTaxCountry: boolean;
     subscription?: Subscription | FreeSubscription;
+    changedSubscription?: Subscription;
     creditCardDetailsRef?: Ref<HTMLDivElement>;
     selectedProcessor: PaymentProcessorHook | undefined;
     processingPayment: boolean;
@@ -129,6 +130,7 @@ export const PaymentsNoApi = ({
     loadingBitcoin: loadingBitcoinProp,
     showTaxCountry,
     subscription,
+    changedSubscription,
     startTrial,
     creditCardDetailsRef,
     selectedProcessor,
@@ -209,7 +211,12 @@ export const PaymentsNoApi = ({
     const isPassBasic = !!checkResult?.requestData.Plans[PLANS.PASS_BASIC];
     const paymentMethodRequired = isPassBasic
         ? amount > 0
-        : getPaymentMethodRequired({ amount, startTrial, subscription, savedPaymentMethods });
+        : getPaymentMethodRequired({
+              amount,
+              startTrial,
+              changedSubscription,
+              savedPaymentMethods,
+          });
 
     const taxFields = (
         <TaxFields user={user} taxCountry={taxCountry} vatNumber={vatNumber} subscription={subscription} />
@@ -325,7 +332,7 @@ export const PaymentsNoApi = ({
             {!paymentMethodRequired && (
                 <NoPaymentRequiredNote
                     hasPaymentMethod={!!savedPaymentMethods?.length}
-                    subscription={subscription}
+                    changedSubscription={changedSubscription}
                     taxFields={taxFields}
                     isPassBasic={isPassBasic}
                 />
