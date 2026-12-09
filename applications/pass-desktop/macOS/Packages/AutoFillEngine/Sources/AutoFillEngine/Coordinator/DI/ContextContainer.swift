@@ -36,6 +36,8 @@ final class ContextContainer: SharedContainer, AutoRegistering {
         self.serviceIdentifiers.register { serviceIdentifiers }
         self.passkeyCredentialRequestParams.register { passkeyCredentialRequestParams }
         self.passkeyRegistrationRequest.register { passkeyRegistrationRequest }
+        // Safari keeps the extension process alive: start each request with a fresh icon cache
+        favIconsProvider.reset(.scope)
     }
 }
 
@@ -57,6 +59,6 @@ extension ContextContainer {
     }
 
     var favIconsProvider: Factory<any FavIconsProviderProtocol> {
-        self { FavIconsProvider(bridge: self.hostAppBridge()) }
+        self { FavIconsProvider(bridge: self.hostAppBridge()) }.cached
     }
 }
