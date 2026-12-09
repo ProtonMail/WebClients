@@ -118,6 +118,8 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       reportError: (error, extra) => {
         reportErrorToSentry(error, undefined, extra)
       },
+      // The Sheets editor's usage events are dropped until R-690 forwards them to telemetry
+      reportTelemetry: () => {},
       reportSheetsYjsDriftDetected: (reason) => {
         void clientInvoker.reportSheetsYjsDriftDetected(reason)
       },
