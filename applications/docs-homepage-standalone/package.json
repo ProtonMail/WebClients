@@ -17,14 +17,14 @@
     "dependencies": {
         "@proton/styles": "workspace:^",
         "proton-docs": "workspace:^",
-        "react": "catalog:",
-        "react-dom": "catalog:"
+        "react": "catalog:react19",
+        "react-dom": "catalog:react19"
     },
     "devDependencies": {
         "@proton/oxlint-config": "workspace:^",
         "@types/node": "catalog:",
-        "@types/react": "catalog:",
-        "@types/react-dom": "catalog:",
+        "@types/react": "catalog:react19",
+        "@types/react-dom": "catalog:react19",
         "@typescript/native": "catalog:",
         "@vitejs/plugin-react": "catalog:",
         "@vitest/browser-playwright": "catalog:",

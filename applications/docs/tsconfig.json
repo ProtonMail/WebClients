@@ -1,8 +1,15 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../../tsconfig.react19.json",
   "compilerOptions": {
     "types": ["@proton/types", "global-types-monorepo", "webpack-env", "vitest/globals"],
     "paths": {
+      // tsconfig.react19.json's paths, which this list would otherwise replace
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"],
+      "@reduxjs/toolkit": ["./node_modules/@reduxjs/toolkit"],
+      "react-redux": ["./node_modules/react-redux"],
       // Support import aliases.
       "~/components/*": ["./src/app/components/*"],
       "~/drive-sdk/*": ["./src/app/drive-sdk/*"],

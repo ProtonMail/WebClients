@@ -1,10 +1,11 @@
 import type { Configuration, RuleSetRule } from 'webpack'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 
 import { getIndexChunks } from '@proton/pack/webpack/entries'
+import { getReactResolve } from '@proton/pack/webpack/react'
 
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config'
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config'
@@ -63,6 +64,11 @@ const result = (opts: WebpackEnvArguments): Configuration => {
     ...config.resolve,
     alias: {
       ...config.resolve?.alias,
+      // Docs is on the `react19` catalog
+      ...getReactResolve(__dirname).alias,
+      // One Ariakit, the app's: @proton/docs-shared's otherwise comes in a React 18 copy, whose components (Tooltip)
+      // don't see the providers the app renders them in
+      '@ariakit/react': realpathSync(path.join(__dirname, 'node_modules/@ariakit/react')),
       // Support import aliases.
       '~/components': path.resolve(__dirname, 'src/app/components'),
       '~/drive-sdk': path.resolve(__dirname, 'src/app/drive-sdk'),
@@ -81,6 +87,16 @@ const result = (opts: WebpackEnvArguments): Configuration => {
     test: /\.js$/,
     include: /[\\/]node_modules[\\/]@proton-docs[\\/]/,
     extractSourceMap: true,
+  })
+
+  // react-router-dom-v5-compat is React Router 6 behind v5's API: it imports its own react-router, 6, which the
+  // app's react-router alias (getReactResolve, 5) would replace
+  const v5CompatDir = realpathSync(path.join(__dirname, 'node_modules/react-router-dom-v5-compat'))
+  config.module?.rules?.push({
+    include: v5CompatDir,
+    resolve: {
+      alias: { 'react-router': path.dirname(require.resolve('react-router/package.json', { paths: [v5CompatDir] })) },
+    },
   })
 
   // @ts-expect-error

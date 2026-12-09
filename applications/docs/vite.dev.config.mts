@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
-import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from 'tailwindcss'
 import { type Plugin, defineConfig } from 'vite'
@@ -86,10 +87,27 @@ const protonWebpackCompat = (): Plugin => ({
 
 const appAlias = (name: string, target: string) => ({ find: name, replacement: path.join(appDir, target) })
 
+// react-router-dom-v5-compat is React Router 6 behind v5's API: it imports its own react-router, 6, which the
+// app's react-router (5, deduped below) would replace
+const v5CompatDir = realpathSync(path.join(appDir, 'node_modules/react-router-dom-v5-compat'))
+const reactRouter6 = path.join(
+  path.dirname(createRequire(path.join(v5CompatDir, 'package.json')).resolve('react-router/package.json')),
+  'dist/index.js',
+)
+const v5CompatReactRouter = (): Plugin => ({
+  name: 'v5-compat-react-router',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    return source === 'react-router' && importer && realpathSync(importer).startsWith(v5CompatDir + path.sep)
+      ? reactRouter6
+      : null
+  },
+})
+
 export default defineConfig({
   root: appDir,
   appType: 'custom',
-  plugins: [protonWebpackCompat(), react()],
+  plugins: [protonWebpackCompat(), v5CompatReactRouter(), react()],
   define: {
     ...Object.fromEntries(
       Object.entries(protonConfig).map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)]),
@@ -114,10 +132,24 @@ export default defineConfig({
       appAlias('~/homepage', 'src/app/homepage'),
       appAlias('~/config', 'src/app/config'),
     ],
-    dedupe: ['react', 'react-dom'],
+    // Docs is on the `react19` catalog: shared code gets the app's React and the libraries built against it, as in
+    // tests (packages/vitest-config/src/react.ts, which this file can't import: it brings vitest's types into tsc)
+    dedupe: [
+      'react',
+      'react-dom',
+      'react-router',
+      'react-router-dom',
+      '@unleash/proxy-client-react',
+      '@reduxjs/toolkit',
+      'react-redux',
+      // @proton/docs-shared's Ariakit components (Tooltip) must see the providers the app renders them in
+      '@ariakit/react',
+    ],
   },
   optimizeDeps: {
     entries: ['src/app/index.tsx'],
+    // Dependencies are pre-bundled without the plugins above
+    rolldownOptions: { plugins: [v5CompatReactRouter()] },
     // Its crypto worker is created with `new URL('../worker.ts', import.meta.url)`, which only resolves from source.
     exclude: ['@protontech/crypto'],
   },

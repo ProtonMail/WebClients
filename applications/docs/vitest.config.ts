@@ -3,6 +3,7 @@ import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import { mergeConfig } from 'vitest/config'
 
+import { getReactTestResolve } from '@proton/vitest-config/react'
 import { sharedVitestConfig } from '@proton/vitest-config/shared'
 
 const require = createRequire(import.meta.url)
@@ -30,6 +31,9 @@ const shared = {
   plugins: [react()],
   resolve: {
     ...sharedVitestConfig.resolve,
+    // Docs is on the `react19` catalog. One Ariakit too, the app's: @proton/docs-shared's otherwise comes in a React 18
+    // copy, whose components (Tooltip) don't see the providers the app renders them in
+    dedupe: [...getReactTestResolve(fileURLToPath(new URL('.', import.meta.url))).dedupe!, '@ariakit/react'],
     alias: [
       { find: /^.*\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|md)$/, replacement: fileMock },
       { find: /^.*\.(css|scss|less)$/, replacement: styleMock },
