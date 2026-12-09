@@ -1,8 +1,9 @@
 import { type Session, autoUpdater } from 'electron';
+import { pathToFileURL } from 'node:url';
 
 import { type FeatureFlagsResponse, PassFeature } from '@proton/pass/types/api/features';
 import { UpdateErrorType, UpdateStatus } from '@proton/pass/types/desktop';
-import type { MaybeNull } from '@proton/pass/types/utils';
+import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import noop from '@proton/utils/noop';
 import { semver } from '@proton/utils/semver';
 
@@ -11,8 +12,9 @@ import { msix_updater } from 'proton-pass-desktop-native';
 import config from '../../app/config';
 import logger from '../../utils/logger';
 import { isMac, isWindows } from '../../utils/platform';
-import { userAgent } from '../user-agent';
+import { type UpdateFile, clearUpdateDownloads, downloadUpdate } from './download';
 import { categorizeUpdaterError } from './error.macos';
+import { fetchMacUpdateEntry, writeLocalFeed } from './feed.macos';
 import { calculateUpdateDistribution } from './helpers';
 import { mockDownload } from './mock';
 import { getUpdateBaseUrl, getUpdateStore, initUpdateStore, isUpdateInProgress, setUpdateStore } from './store';
@@ -24,17 +26,13 @@ type RemoteRelease = {
     Version: string;
     RolloutPercentage: number;
     CategoryName: 'Stable' | 'Beta';
-    File?: { Url: string }[];
+    File?: { Url: string; Sha512CheckSum?: string }[];
 };
 
 export type RemoteManifestResponse = { Releases: RemoteRelease[] };
 
 // Mac-only: Windows updates go through the native MSIX binding, not autoUpdater
-const getFeedURL = (isBeta: boolean) => ({
-    url: `${getUpdateBaseUrl()}${isBeta ? '/beta' : ''}/RELEASES.json`,
-    headers: { 'user-agent': userAgent() },
-    serverType: 'json' as const,
-});
+const getFeedURL = (isBeta: boolean) => `${getUpdateBaseUrl()}${isBeta ? '/beta' : ''}/RELEASES.json`;
 
 const getLatestRelease = async (session: Session): Promise<MaybeNull<RemoteRelease>> => {
     const { currentVersion, status: previousStatus } = getUpdateStore();
@@ -112,33 +110,47 @@ const getLatestRelease = async (session: Session): Promise<MaybeNull<RemoteRelea
 
 // don't attempt to update during development — stream the real artifact for progress, skip install
 const mockUpdate = (session: Session, latestRelease: RemoteRelease) => {
-    const url = latestRelease.File?.[0]?.Url;
+    const file = latestRelease.File?.[0];
 
-    if (!url) {
-        logger.log('[Update] Mock: no download URL in manifest');
+    if (!file?.Url || !file.Sha512CheckSum) {
+        logger.log('[Update] Mock: no download URL or checksum in manifest');
         setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.ManifestInvalid });
         return;
     }
 
-    return mockDownload(session, url, latestRelease.Version);
+    return mockDownload(session, { url: file.Url, sha512: file.Sha512CheckSum, version: latestRelease.Version });
 };
 
-// Call native code that will tell windows to update the app
-const windowsUpdate = async (latestRelease: RemoteRelease) => {
-    const url = latestRelease.File?.[0]?.Url;
+const downloadVerifiedUpdate = (session: Session, file: UpdateFile): Promise<Maybe<string>> => {
+    setUpdateStore({ status: UpdateStatus.Downloading, progress: 0 });
 
-    if (!url) {
-        logger.log(`[Update] No url found in the latest release`);
+    return downloadUpdate(session, file, (progress) => setUpdateStore({ progress })).catch((err) => {
+        logger.log('[Update] Download failed', err);
+        setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.DownloadFailed, progress: null });
+        return undefined;
+    });
+};
+
+// Download and verify the package, then call native code that will tell windows to install it
+const windowsUpdate = async (session: Session, latestRelease: RemoteRelease) => {
+    const file = latestRelease.File?.[0];
+
+    if (!file?.Url || !file.Sha512CheckSum) {
+        logger.log(`[Update] No url or checksum found in the latest release`);
         setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.ManifestInvalid });
         return;
     }
 
-    setUpdateStore({ status: UpdateStatus.Downloading, progress: 0 });
+    const path = await downloadVerifiedUpdate(session, {
+        url: file.Url,
+        sha512: file.Sha512CheckSum,
+        version: latestRelease.Version,
+    });
+
+    if (!path) return;
 
     try {
-        await msix_updater.installUpdate(url, (err, progress) => {
-            if (err === null) setUpdateStore({ progress });
-        });
+        await msix_updater.installUpdate(pathToFileURL(path).href, noop);
         setUpdateStore({ status: UpdateStatus.UpdateReady, progress: null });
     } catch (err) {
         logger.log('[Update] Windows install failed', err);
@@ -150,12 +162,37 @@ const windowsUpdate = async (latestRelease: RemoteRelease) => {
     }
 };
 
-// Use Electron auto updater to download
-const macUpdate = async () => {
-    // reset feed url each time to adapt if beta settings changed
+// Download and verify the zip, then let Electron auto updater install it from a local feed
+const macUpdate = async (session: Session, latestRelease: RemoteRelease) => {
+    // read the feed each time to adapt if beta settings changed
     const feedUrl = getFeedURL(getUpdateStore().beta);
-    autoUpdater.setFeedURL(feedUrl);
-    logger.log(`[Update] Set feed url ${feedUrl.url}`);
+    const entry = await fetchMacUpdateEntry(session, feedUrl, latestRelease.Version).catch((err) => {
+        logger.log(`[Update] RELEASES.json fetch failed, url=${feedUrl}`, err);
+    });
+
+    if (!entry?.updateTo?.url || !entry.updateTo.sha512) {
+        logger.log(`[Update] No url or checksum for v=${latestRelease.Version} in ${feedUrl}`);
+        setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.ManifestInvalid });
+        return;
+    }
+
+    const zipPath = await downloadVerifiedUpdate(session, {
+        url: entry.updateTo.url,
+        sha512: entry.updateTo.sha512,
+        version: latestRelease.Version,
+    });
+
+    if (!zipPath) return;
+
+    const localFeedUrl = await writeLocalFeed(entry, zipPath).catch((err) => {
+        logger.log('[Update] Local feed write failed', err);
+        setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.InstallFailed, progress: null });
+    });
+
+    if (!localFeedUrl) return;
+
+    autoUpdater.setFeedURL({ url: localFeedUrl, serverType: 'json' });
+    logger.log(`[Update] Set feed url ${localFeedUrl}`);
 
     autoUpdater.checkForUpdates();
 };
@@ -167,8 +204,8 @@ export const checkForUpdates = async (session: Session): Promise<boolean> => {
     if (getUpdateStore().mockDownload) {
         void mockUpdate(session, latestRelease);
     } else {
-        if (isWindows()) void windowsUpdate(latestRelease);
-        if (isMac()) void macUpdate();
+        if (isWindows()) void windowsUpdate(session, latestRelease);
+        if (isMac()) void macUpdate(session, latestRelease);
     }
     return true;
 };
@@ -211,7 +248,9 @@ export const startUpdater = (session: Session) => {
         setUpdateStore({ status: UpdateStatus.Error, errorType: UpdateErrorType.InstallFailed, progress: null });
     });
 
-    // check for updates right away and keep checking later
-    checkForUpdates(session).catch(noop);
+    // a downloaded update is either installed or stale after a restart: clear it before the first check
+    clearUpdateDownloads()
+        .catch((err) => logger.log('[Update] Failed to clear downloads', err))
+        .finally(() => checkForUpdates(session).catch(noop));
     setInterval(() => checkForUpdates(session), UPDATE_INTERVAL);
 };
