@@ -104,8 +104,18 @@ export default defineConfig({
   resolve: {
     // Sass imports use webpack's `~` prefix for packages.
     alias: [{ find: /^~(.+)/, replacement: '$1' }],
-    // Keeps dependencies such as Jotai on the editor's React, like webpack.config.ts.
-    dedupe: ['react', 'react-dom'],
+    // The editor is on the `react19` catalog: shared code and dependencies such as Jotai get the app's React and the
+    // libraries built against it, as in tests (packages/vitest-config/src/react.ts, which this file can't import: it
+    // brings vitest's types into tsc) and like webpack.config.ts
+    dedupe: [
+      'react',
+      'react-dom',
+      'react-router',
+      'react-router-dom',
+      '@unleash/proxy-client-react',
+      '@reduxjs/toolkit',
+      'react-redux',
+    ],
   },
   // `start:lite` pre-bundles the dependencies in a `vite optimize` process of its own, before the server starts: the
   // bundler holds on to about 1.5 GB of native memory after pre-bundling, which goes away with that process.

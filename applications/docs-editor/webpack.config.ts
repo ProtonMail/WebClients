@@ -2,6 +2,8 @@ import { DefinePlugin, type Configuration } from 'webpack'
 import { config as dotenvConfig } from 'dotenv'
 import path from 'node:path'
 
+import { getReactResolve } from '@proton/pack/webpack/react'
+
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config'
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config'
 
@@ -19,13 +21,13 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   }
   const config = getConfig(webpackOptions)
 
-  // Keep dependencies such as Jotai on the editor's React runtime, including JSX and renderer subpaths.
   config.resolve = {
     ...config.resolve,
     alias: {
       ...config.resolve?.alias,
-      react: path.dirname(require.resolve('react/package.json', { paths: [__dirname] })),
-      'react-dom': path.dirname(require.resolve('react-dom/package.json', { paths: [__dirname] })),
+      // The editor is on the `react19` catalog: shared code and dependencies such as Jotai get the app's React,
+      // including JSX and renderer subpaths
+      ...getReactResolve(__dirname).alias,
     },
   }
 
