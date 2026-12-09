@@ -10,6 +10,7 @@ import {
     appsByProductFlag,
     getProductFlagForApp,
     getSubscriptionForApp,
+    getSubscriptionWithAppProduct,
     getSubscriptionsCoveringApp,
     isMissingAppProduct,
 } from './subscription-for-app';
@@ -97,6 +98,38 @@ describe('getSubscriptionForApp', () => {
 
     it('returns undefined without subscriptions', () => {
         expect(pickSubscription([], APPS.PROTONMAIL)).toBeUndefined();
+    });
+});
+
+describe('getSubscriptionWithAppProduct', () => {
+    const pickSubscriptionWithProduct = (subscriptions: Subscription[], appName: APP_NAMES) =>
+        getSubscriptionWithAppProduct(subscriptions, catalogWithProdProductFlags, appName);
+
+    it('returns the subscription that covers the app when it is not the first one', () => {
+        const [vpn, mail] = subscriptionsFor(PLANS.VPN2024, PLANS.MAIL);
+
+        expect(pickSubscriptionWithProduct([vpn, mail], APPS.PROTONMAIL)).toBe(mail);
+    });
+
+    it('prefers the subscription whose plan covers more products', () => {
+        const [mail, bundle] = subscriptionsFor(PLANS.MAIL, PLANS.BUNDLE);
+
+        expect(pickSubscriptionWithProduct([mail, bundle], APPS.PROTONMAIL)).toBe(bundle);
+    });
+
+    it.each([
+        [APPS.PROTONDRIVE, [PLANS.MAIL, PLANS.VPN2024]],
+        [APPS.PROTONMAIL, [PLANS.VPN2024]],
+        [APPS.PROTONACCOUNT, [PLANS.VPN2024, PLANS.BUNDLE]],
+        [APPS.PROTONMAIL, []],
+    ] as const)('returns undefined in %s with %j, where no subscription covers the app', (appName, plans) => {
+        expect(pickSubscriptionWithProduct(subscriptionsFor(...plans), appName)).toBeUndefined();
+    });
+
+    it('returns undefined while the catalog is not loaded', () => {
+        const subscriptions = subscriptionsFor(PLANS.MAIL);
+
+        expect(getSubscriptionWithAppProduct(subscriptions, undefined, APPS.PROTONMAIL)).toBeUndefined();
     });
 });
 

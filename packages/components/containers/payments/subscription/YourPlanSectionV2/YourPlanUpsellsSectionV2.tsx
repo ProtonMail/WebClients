@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import { c } from 'ttag';
 
@@ -14,7 +14,6 @@ import { useMultiSubscriptionContext } from '@proton/payments-hooks/react-extens
 import { isPaymentsPreloaded, usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
 import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, DEFAULT_CYCLE, PLANS } from '@proton/payments/core/constants';
-import type { FreeSubscription } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import {
     getCanAccessFamilyPlans,
@@ -36,7 +35,12 @@ import {
     hasVisionary,
 } from '@proton/payments/core/subscription/helpers';
 import type { FullPlansMap, Subscription } from '@proton/payments/core/subscription/interface';
+import { canOfferPlanForMissingApp } from '@proton/payments/core/subscription/missing-app-upsell';
 import { isPlanOffered } from '@proton/payments/core/subscription/purchase-eligibility';
+import {
+    getSubscriptionForApp,
+    getSubscriptionWithAppProduct,
+} from '@proton/payments/core/subscription/subscription-for-app';
 import { getTrialInfoForSingleSubscription } from '@proton/payments/core/trials';
 import { checkoutTelemetry } from '@proton/payments/telemetry/telemetry';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
@@ -44,7 +48,6 @@ import humanSize from '@proton/shared/lib/helpers/humanSize';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { FreePlanDefault } from '@proton/shared/lib/payments/plan/interface';
 import { hasPassLifetime } from '@proton/shared/lib/user/helpers';
-import type { VPNDashboardVariant } from '@proton/unleash/UnleashFeatureFlagsVariants';
 import { useVariant } from '@proton/unleash/useVariant';
 import isTruthy from '@proton/utils/isTruthy';
 import noop from '@proton/utils/noop';
@@ -74,7 +77,7 @@ import DrivePlusExtendSubscription, {
     useDrivePlusExtendSubscription,
 } from './Upsells/drive/DrivePlusExtendSubscription';
 import DrivePlusFromFreeBanner from './Upsells/drive/DrivePlusFromFreeBanner';
-import { useSubscriptionPriceComparison } from './Upsells/helper';
+import { useCanSaveByExtendingPlan } from './Upsells/helper';
 import MailPlusExtendSubscription, { useMailPlusExtendSubscription } from './Upsells/mail/MailPlusExtendSubscription';
 import MailPlusFromFree, { useMailPlusFromFreeUpsells } from './Upsells/mail/MailPlusFromFree';
 import MeetAddonBanner from './Upsells/meet/MeetAddonBanner';
@@ -91,7 +94,7 @@ import useIsVisionaryUpsellEnabled from './Upsells/visionary/useIsVisionaryUpsel
 
 export interface UpsellSectionBaseProps {
     app: APP_NAMES;
-    subscription?: Subscription | FreeSubscription;
+    subscription?: Subscription;
 }
 export interface UpsellSectionProps extends UpsellSectionBaseProps {
     user: UserModel;
@@ -101,13 +104,27 @@ export interface UpsellSectionProps extends UpsellSectionBaseProps {
 }
 
 interface GetUpsellSectionProps {
-    subscription?: Subscription | FreeSubscription;
     app: APP_NAMES;
     user: UserModel;
     plansMap: FullPlansMap;
     freePlan: FreePlanDefault;
-    variant: { name?: VPNDashboardVariant | 'disabled' | undefined };
 }
+
+interface UpsellSection {
+    subscription: Subscription | undefined;
+    enabled: boolean;
+    upsells?: Upsell[];
+    element: ReactNode;
+}
+
+const getUpsellSectionForApp = (sections: UpsellSection[], appProductSubscription: Subscription | undefined) => {
+    const enabledSections = sections.filter((section) => section.enabled);
+    const appProductSection =
+        appProductSubscription && enabledSections.find((section) => section.subscription === appProductSubscription);
+    return appProductSection ?? enabledSections[0];
+};
+
+const hasOffers = (hook: UpsellsHook) => hook.upsells.length > 0;
 
 export type UpsellsHook = {
     upsells: Upsell[];
@@ -117,13 +134,14 @@ export type UpsellsHook = {
     user: UserModel;
 };
 
-const groupPlanCycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
+const upsellCycles = [CYCLE.MONTHLY, CYCLE.YEARLY, CYCLE.TWO_YEARS];
 
-const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUpsellSectionProps) => {
-    const [entitlementCatalog] = useEntitlementCatalog();
-    const multiSubscriptionContext = useMultiSubscriptionContext(subscription, entitlementCatalog);
-    const showsDuo = isPlanOffered(multiSubscriptionContext, { [PLANS.DUO]: 1 }, groupPlanCycles);
-    const showsGroupPlans = showsDuo || isPlanOffered(multiSubscriptionContext, { [PLANS.FAMILY]: 1 }, groupPlanCycles);
+const useUpsellSection = ({ app, user, plansMap, freePlan }: GetUpsellSectionProps) => {
+    const multiSubscriptionContext = useMultiSubscriptionContext();
+    const { subscriptions, entitlementCatalog } = multiSubscriptionContext;
+    const isOffered = (plan: PLANS) => isPlanOffered(multiSubscriptionContext, { [plan]: 1 }, upsellCycles);
+    const showsDuo = isOffered(PLANS.DUO);
+    const showsGroupPlans = showsDuo || isOffered(PLANS.FAMILY);
     const isFree = user.isFree;
 
     const vpnVariant = useVariant('VPNDashboard');
@@ -131,23 +149,52 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
     const showVPNAVariant = vpnVariant.name === 'A';
     const showVPNBVariant = vpnVariant.name === 'B';
 
-    // TODO: Review if these checks are required as upsell config will do the app check
-    const hasMailFree = isFree && (app === APPS.PROTONMAIL || app === APPS.PROTONCALENDAR);
-    const hasDriveFree = isFree && app === APPS.PROTONDRIVE;
-    const hasPassFree = isFree && app === APPS.PROTONPASS && !user.hasPassLifetime;
-    const hasVPNFree = isFree && app === APPS.PROTONVPN_SETTINGS;
-    const hasMeetFree = isFree && app === APPS.PROTONMEET;
+    const appSubscription = getSubscriptionForApp(subscriptions, entitlementCatalog, app);
+    const appProductSubscription = getSubscriptionWithAppProduct(subscriptions, entitlementCatalog, app);
+    const findSubscription = (matches: (subscription: Subscription) => boolean) =>
+        appSubscription && matches(appSubscription) ? appSubscription : subscriptions.find(matches);
+    const onlySubscription = subscriptions.length === 1 ? subscriptions[0] : undefined;
 
+    const vpnSubscription = findSubscription(
+        (subscription) => hasDeprecatedVPN(subscription) || hasVPN2024(subscription)
+    );
+    const mailSubscription = findSubscription(hasMail);
+    const passSubscription = findSubscription(hasPass);
+    const passFamilySubscription = findSubscription(hasPassFamily);
+    const driveSubscription = findSubscription(hasDrive);
+    const drive1TBSubscription = findSubscription(hasDrive1TB);
+    const bundleSubscription = findSubscription(hasBundle);
+    const duoSubscription = findSubscription(hasDuo);
+    const familySubscription = findSubscription(hasFamily);
+    const visionarySubscription = findSubscription(hasVisionary);
+    const vpnPassBundleSubscription = findSubscription(hasVPNPassBundle);
     // For users on Ex-Family Unlimited trial, show Unlimited 1m + 12m upsell
-    const exFamilyTrial = getTrialInfoForSingleSubscription(entitlementCatalog, subscription).isFamilyTrial;
+    const exFamilyTrialSubscription = findSubscription(
+        (subscription) => getTrialInfoForSingleSubscription(entitlementCatalog, subscription).isFamilyTrial
+    );
+    const hasOnlyFreeOrPlusOrAllProductsPlans = subscriptions.every(
+        (subscription) => hasFreeOrPlus(subscription) || hasAllProductsB2CPlan(subscription)
+    );
 
-    const isFreeUser = hasMailFree || hasDriveFree || hasPassFree || hasVPNFree || hasMeetFree;
+    const keepOfferedUpsells = (upsells: Upsell[]) => upsells.filter((upsell) => isOffered(upsell.plan));
+    const withOfferedUpsells = <Hook extends UpsellsHook>(hook: Hook): Hook => ({
+        ...hook,
+        upsells: keepOfferedUpsells(hook.upsells),
+    });
+
+    const canUpgradeFromFree = (apps: APP_NAMES[], plan: PLANS) =>
+        apps.includes(app) && canOfferPlanForMissingApp({ app, plan, context: multiSubscriptionContext, isFree });
+
+    const hasMailFree = canUpgradeFromFree([APPS.PROTONMAIL, APPS.PROTONCALENDAR], PLANS.MAIL);
+    const hasDriveFree = canUpgradeFromFree([APPS.PROTONDRIVE], PLANS.DRIVE);
+    const hasPassFree = canUpgradeFromFree([APPS.PROTONPASS], PLANS.PASS) && !user.hasPassLifetime;
+    const hasVPNFree = canUpgradeFromFree([APPS.PROTONVPN_SETTINGS], PLANS.VPN2024);
+    const hasMeetFree = canUpgradeFromFree([APPS.PROTONMEET], PLANS.MEET);
 
     // Allow 24-month plan for VPN app and VPN plans. Update the condition based on requirements
-    const userCanHave24MonthPlan = app === APPS.PROTONVPN_SETTINGS || getHasConsumerVpnPlan(subscription);
+    const userCanHave24MonthPlan = app === APPS.PROTONVPN_SETTINGS || subscriptions.some(getHasConsumerVpnPlan);
 
     const upsellParams = {
-        subscription,
         app,
         plansMap,
         freePlan,
@@ -155,27 +202,54 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
         user,
     };
 
-    const mailPlusFromFreeUpsells = useMailPlusFromFreeUpsells(upsellParams);
-    const vpnPlusFromFreeUpsells = useVpnPlusFromFreeUpsells(upsellParams);
-    const meetProfessionalFromFreeUpsells = useMeetProfessionalFromFreeUpsells(upsellParams);
-    const unlimitedBannerGradientUpsells = useUnlimitedBannerGradientUpsells(upsellParams);
-    const vpnPlusExtendSubscriptionUpsells = useVpnPlusExtendSubscription(upsellParams);
-    const mailPlusExtendSubscriptionUpsells = useMailPlusExtendSubscription(upsellParams);
-    const drivePlusExtendSubscriptionUpsells = useDrivePlusExtendSubscription({
+    const mailPlusFromFreeUpsells = withOfferedUpsells(useMailPlusFromFreeUpsells(upsellParams));
+    const vpnPlusFromFreeUpsells = withOfferedUpsells(useVpnPlusFromFreeUpsells(upsellParams));
+    const meetProfessionalFromFree = useMeetProfessionalFromFreeUpsells(upsellParams);
+    const meetProfessionalFromFreeUpsells = {
+        ...withOfferedUpsells(meetProfessionalFromFree),
+        b2bMonthlyUpsells: keepOfferedUpsells(meetProfessionalFromFree.b2bMonthlyUpsells),
+        b2bYearlyUpsells: keepOfferedUpsells(meetProfessionalFromFree.b2bYearlyUpsells),
+    };
+    const unlimitedBannerGradientUpsells = withOfferedUpsells(useUnlimitedBannerGradientUpsells(upsellParams));
+    const vpnPlusExtendSubscriptionUpsells = withOfferedUpsells(
+        useVpnPlusExtendSubscription({ ...upsellParams, subscription: vpnSubscription })
+    );
+    const mailPlusExtendSubscriptionUpsells = withOfferedUpsells(
+        useMailPlusExtendSubscription({ ...upsellParams, subscription: mailSubscription })
+    );
+    const drivePlusExtendSubscriptionUpsells = withOfferedUpsells(
+        useDrivePlusExtendSubscription({ ...upsellParams, subscription: driveSubscription, planToUpsell: PLANS.DRIVE })
+    );
+    const drivePlusOneTBExtendSubscriptionUpsells = withOfferedUpsells(
+        useDrivePlusExtendSubscription({
+            ...upsellParams,
+            subscription: drive1TBSubscription,
+            planToUpsell: PLANS.DRIVE_1TB,
+        })
+    );
+    const unlimitedBannerExtendSubscriptionUpsells = withOfferedUpsells(
+        useUnlimitedBannerExtendSubscription({ ...upsellParams, subscription: bundleSubscription })
+    );
+    const duoBannerExtendSubscriptionUpsells = useDuoBannerExtendSubscription({
         ...upsellParams,
-        planToUpsell: PLANS.DRIVE,
+        subscription: duoSubscription,
     });
-    const drivePlusOneTBExtendSubscriptionUpsells = useDrivePlusExtendSubscription({
+    const familyBannerExtendSubscriptionUpsells = useFamilyBannerExtendSubscription({
         ...upsellParams,
-        planToUpsell: PLANS.DRIVE_1TB,
+        subscription: familySubscription,
     });
-    const unlimitedBannerExtendSubscriptionUpsells = useUnlimitedBannerExtendSubscription(upsellParams);
-    const duoBannerExtendSubscriptionUpsells = useDuoBannerExtendSubscription(upsellParams);
-    const familyBannerExtendSubscriptionUpsells = useFamilyBannerExtendSubscription(upsellParams);
-    const passPlusFromFreeUpsells = usePassPlusFromFreeUpsells(upsellParams);
-    const passPlusExtendSubscriptionUpsells = usePassPlusExtendSubscription(upsellParams);
-    const passFamilyBannerExtendSubscriptionUpsells = usePassFamilyBannerExtendSubscription(upsellParams);
-    const visionaryExtendSubscriptionUpsells = useVisionaryExtendSubscription(upsellParams);
+    const passPlusFromFreeUpsells = withOfferedUpsells(usePassPlusFromFreeUpsells(upsellParams));
+    const passPlusExtendSubscriptionUpsells = withOfferedUpsells(
+        usePassPlusExtendSubscription({ ...upsellParams, subscription: passSubscription })
+    );
+    const passFamilyBannerExtendSubscriptionUpsells = usePassFamilyBannerExtendSubscription({
+        ...upsellParams,
+        subscription: passFamilySubscription,
+    });
+    const visionaryExtendSubscriptionUpsells = useVisionaryExtendSubscription({
+        ...upsellParams,
+        subscription: visionarySubscription,
+    });
 
     const unlimitedPlanMaxSpace = humanSize({
         bytes: plansMap[PLANS.BUNDLE]?.MaxSpace ?? 536870912000,
@@ -183,34 +257,41 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
         fraction: 0,
     });
 
-    // Check if the user can save money by switching to annual cycle. If not, do not show annual cycle upsell
-    const { showSavings } = useSubscriptionPriceComparison(app, subscription);
-    const canSaveByExtendingPlan = subscription?.Cycle === CYCLE.MONTHLY && showSavings;
+    const canSaveByExtendingBundlePlan = useCanSaveByExtendingPlan(app, bundleSubscription);
+    const canSaveByExtendingDrive1TBPlan = useCanSaveByExtendingPlan(app, drive1TBSubscription);
+    const canSaveByExtendingDrivePlan = useCanSaveByExtendingPlan(app, driveSubscription);
+    const canSaveByExtendingDuoPlan = useCanSaveByExtendingPlan(app, duoSubscription);
+    const canSaveByExtendingFamilyPlan = useCanSaveByExtendingPlan(app, familySubscription);
+    const canSaveByExtendingMailPlan = useCanSaveByExtendingPlan(app, mailSubscription);
+    const canSaveByExtendingPassFamilyPlan = useCanSaveByExtendingPlan(app, passFamilySubscription);
+    const canSaveByExtendingPassPlan = useCanSaveByExtendingPlan(app, passSubscription);
+    const canSaveByExtendingVisionaryPlan = useCanSaveByExtendingPlan(app, visionarySubscription);
 
     const showVisionaryUpsell = useIsVisionaryUpsellEnabled({
         app,
         user,
-        subscription,
+        subscription: onlySubscription,
         visionaryPlan: plansMap[PLANS.VISIONARY],
     });
-    const visionarySubscriberPlan = getVisionaryUpsellSubscriberPlan(subscription);
+    const visionarySubscriberPlan = getVisionaryUpsellSubscriberPlan(onlySubscription);
     const visionaryLayout =
         showVisionaryUpsell && visionarySubscriberPlan
-            ? getVisionaryUpsellLayout(visionarySubscriberPlan, subscription?.Cycle)
+            ? getVisionaryUpsellLayout(visionarySubscriberPlan, onlySubscription?.Cycle)
             : undefined;
     const visionaryCardsProps = {
         app,
         user,
-        subscription: subscription as Subscription,
+        subscription: onlySubscription as Subscription,
         plansMap,
         freePlan,
     };
     const showVisionaryAfterOwnOffer = visionaryLayout === 'ownOfferThenVisionary';
     const visionarySolo = <VisionaryUpsellCards {...visionaryCardsProps} variant="solo" />;
 
-    const upsellSections = [
+    const upsellSections: UpsellSection[] = [
         // Visionary upsell of the VPN dashboard. When it's off, the sections below are shown as before.
         {
+            subscription: onlySubscription,
             enabled: visionaryLayout === 'fullPair',
             element: (
                 <>
@@ -225,13 +306,14 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: onlySubscription,
             enabled: visionaryLayout === 'cycleDealsThenCompactPair',
             upsells: vpnPlusExtendSubscriptionUpsells.upsells,
-            element: (
+            element: onlySubscription && (
                 <>
                     <VpnPlusExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={onlySubscription}
                         {...vpnPlusExtendSubscriptionUpsells}
                     />
                     <VisionaryUpsellCards {...visionaryCardsProps} variant="compact" companion="unlimited" />
@@ -239,23 +321,28 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: onlySubscription,
             enabled: visionaryLayout === 'groupOfferPair',
             element: (
                 <VisionaryUpsellCards
                     {...visionaryCardsProps}
                     variant="compact"
-                    companion={hasDuo(subscription) ? 'family' : 'groupPlans'}
+                    companion={hasDuo(onlySubscription) ? 'family' : 'groupPlans'}
                 />
             ),
         },
         {
-            enabled: showVisionaryAfterOwnOffer && hasBundle(subscription) && canSaveByExtendingPlan,
+            subscription: bundleSubscription,
+            enabled:
+                showVisionaryAfterOwnOffer &&
+                canSaveByExtendingBundlePlan &&
+                hasOffers(unlimitedBannerExtendSubscriptionUpsells),
             upsells: unlimitedBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: bundleSubscription && (
                 <>
                     <UnlimitedBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={bundleSubscription}
                         showUpsellPanels={true}
                         {...unlimitedBannerExtendSubscriptionUpsells}
                     />
@@ -264,24 +351,24 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: showVisionaryAfterOwnOffer && hasBundle(subscription),
-            element: (
+            subscription: bundleSubscription,
+            enabled: showVisionaryAfterOwnOffer && bundleSubscription !== undefined,
+            element: bundleSubscription && (
                 <>
-                    {showsGroupPlans && (
-                        <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
-                    )}
+                    {showsGroupPlans && <ExploreGroupPlansBanner app={app} subscription={bundleSubscription} />}
                     {visionarySolo}
                 </>
             ),
         },
         {
-            enabled: showVisionaryAfterOwnOffer && hasDuo(subscription) && canSaveByExtendingPlan,
+            subscription: duoSubscription,
+            enabled: showVisionaryAfterOwnOffer && canSaveByExtendingDuoPlan,
             upsells: duoBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: duoSubscription && (
                 <>
                     <DuoBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={duoSubscription}
                         showUpsellPanels={true}
                         {...duoBannerExtendSubscriptionUpsells}
                     />
@@ -290,22 +377,24 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: showVisionaryAfterOwnOffer && hasDuo(subscription),
-            element: (
+            subscription: duoSubscription,
+            enabled: showVisionaryAfterOwnOffer && duoSubscription !== undefined,
+            element: duoSubscription && (
                 <>
-                    <FamilyBanner app={app} subscription={subscription as Subscription} />
+                    <FamilyBanner app={app} subscription={duoSubscription} />
                     {visionarySolo}
                 </>
             ),
         },
         {
-            enabled: showVisionaryAfterOwnOffer && hasFamily(subscription) && canSaveByExtendingPlan,
+            subscription: familySubscription,
+            enabled: showVisionaryAfterOwnOffer && canSaveByExtendingFamilyPlan,
             upsells: familyBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: familySubscription && (
                 <>
                     <FamilyBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={familySubscription}
                         showUpsellPanels={true}
                         {...familyBannerExtendSubscriptionUpsells}
                     />
@@ -314,31 +403,34 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: onlySubscription,
             enabled: showVisionaryAfterOwnOffer,
             element: visionarySolo,
         },
         {
-            enabled: isFreeUser && app === APPS.PROTONVPN_SETTINGS && showVPNAVariant,
+            subscription: appSubscription,
+            enabled: hasVPNFree && (showVPNAVariant || (showVPNBVariant && !isFree)),
             upsells: [...vpnPlusFromFreeUpsells.upsells, ...unlimitedBannerGradientUpsells.upsells],
             element: (
                 <>
-                    <VpnPlusFromFree subscription={subscription as Subscription} {...vpnPlusFromFreeUpsells} />
+                    <VpnPlusFromFree subscription={appSubscription} {...vpnPlusFromFreeUpsells} />
                     <UnlimitedBannerGradient
                         app={app}
                         showProductCards={false}
                         showUpsellPanels={false}
-                        subscription={subscription as Subscription}
+                        subscription={appSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                 </>
             ),
         },
         {
-            enabled: isFreeUser && app === APPS.PROTONVPN_SETTINGS && showVPNBVariant,
+            subscription: appSubscription,
+            enabled: hasVPNFree && showVPNBVariant && isFree,
             upsells: [...vpnPlusFromFreeUpsells.upsells, ...unlimitedBannerGradientUpsells.upsells],
             element: (
                 <CurrentPlanInfoWithUpsellSection
-                    subscription={subscription as Subscription}
+                    subscription={appSubscription}
                     app={app}
                     user={user}
                     plansMap={plansMap}
@@ -351,10 +443,9 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: vpnSubscription,
             enabled:
-                (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) &&
-                subscription?.Cycle === CYCLE.YEARLY &&
-                showVPNAVariant,
+                vpnSubscription?.Cycle === CYCLE.YEARLY && showVPNAVariant && hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <>
@@ -363,7 +454,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -371,10 +462,9 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: vpnSubscription,
             enabled:
-                (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) &&
-                subscription?.Cycle === CYCLE.YEARLY &&
-                showVPNBVariant,
+                vpnSubscription?.Cycle === CYCLE.YEARLY && showVPNBVariant && hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <>
@@ -384,7 +474,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showUpsellPanels={false}
                         showDiscoverButton={false}
                         showUpsellHeader={true}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -392,10 +482,11 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: vpnSubscription,
             enabled:
-                (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) &&
-                subscription?.Cycle === CYCLE.TWO_YEARS &&
-                showVPNAVariant,
+                vpnSubscription?.Cycle === CYCLE.TWO_YEARS &&
+                showVPNAVariant &&
+                hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <>
@@ -405,7 +496,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showUpsellPanels={false}
                         showDiscoverButton={false}
                         showUpsellHeader={true}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -413,12 +504,13 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: vpnSubscription,
             enabled:
-                (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) &&
-                subscription?.Cycle === CYCLE.TWO_YEARS &&
-                showVPNBVariant,
+                vpnSubscription?.Cycle === CYCLE.TWO_YEARS &&
+                showVPNBVariant &&
+                hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
-            element: (
+            element: vpnSubscription && (
                 <>
                     <UnlimitedBannerGradient
                         app={app}
@@ -426,31 +518,33 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showUpsellPanels={false}
                         showDiscoverButton={false}
                         showUpsellHeader={true}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
-                    {showsDuo && <DuoBanner app={app} subscription={subscription as Subscription} />}
+                    {showsDuo && <DuoBanner app={app} subscription={vpnSubscription} />}
                 </>
             ),
         },
         {
-            enabled: (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) && showVPNAVariant,
+            subscription: vpnSubscription,
+            enabled: vpnSubscription !== undefined && showVPNAVariant && hasOffers(vpnPlusExtendSubscriptionUpsells),
             upsells: vpnPlusExtendSubscriptionUpsells.upsells,
-            element: (
+            element: vpnSubscription && (
                 <>
                     <VpnPlusExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...vpnPlusExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <UnlimitedBannerPlain app={app} subscription={subscription as Subscription} />
+                    <UnlimitedBannerPlain app={app} subscription={vpnSubscription} />
                 </>
             ),
         },
         {
-            enabled: (hasDeprecatedVPN(subscription) || hasVPN2024(subscription)) && showVPNBVariant,
+            subscription: vpnSubscription,
+            enabled: vpnSubscription !== undefined && showVPNBVariant && hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <>
@@ -460,7 +554,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showUpsellPanels={false}
                         showDiscoverButton={false}
                         showUpsellHeader={true}
-                        subscription={subscription as Subscription}
+                        subscription={vpnSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -468,7 +562,8 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: exFamilyTrial,
+            subscription: exFamilyTrialSubscription,
+            enabled: exFamilyTrialSubscription !== undefined && hasOffers(unlimitedBannerGradientUpsells),
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <UnlimitedBannerGradient
@@ -476,44 +571,47 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                     showProductCards={true}
                     showUpsellPanels={true}
                     gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                    subscription={subscription as Subscription}
+                    subscription={exFamilyTrialSubscription}
                     {...unlimitedBannerGradientUpsells}
                 />
             ),
         },
         {
-            enabled: isFreeUser && (app === APPS.PROTONMAIL || app === APPS.PROTONCALENDAR),
+            subscription: appSubscription,
+            enabled: hasMailFree,
             upsells: [...mailPlusFromFreeUpsells.upsells, ...unlimitedBannerGradientUpsells.upsells],
             element: (
                 <>
-                    <MailPlusFromFree subscription={subscription as Subscription} {...mailPlusFromFreeUpsells} />
+                    <MailPlusFromFree subscription={appSubscription} {...mailPlusFromFreeUpsells} />
                     <UnlimitedBannerGradient
                         app={app}
                         showProductCards={false}
                         showUpsellPanels={false}
-                        subscription={subscription as Subscription}
+                        subscription={appSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                 </>
             ),
         },
         {
-            enabled: hasMail(subscription) && canSaveByExtendingPlan,
+            subscription: mailSubscription,
+            enabled: canSaveByExtendingMailPlan && hasOffers(mailPlusExtendSubscriptionUpsells),
             upsells: mailPlusExtendSubscriptionUpsells.upsells,
-            element: (
+            element: mailSubscription && (
                 <>
                     <MailPlusExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={mailSubscription}
                         {...mailPlusExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <UnlimitedBannerPlain app={app} subscription={subscription as Subscription} />
+                    <UnlimitedBannerPlain app={app} subscription={mailSubscription} />
                 </>
             ),
         },
         {
-            enabled: hasMail(subscription),
+            subscription: mailSubscription,
+            enabled: mailSubscription !== undefined && hasOffers(unlimitedBannerGradientUpsells),
             upsells: mailPlusExtendSubscriptionUpsells.upsells,
             element: (
                 <>
@@ -522,7 +620,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={mailSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -530,38 +628,41 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: isFreeUser && app === APPS.PROTONPASS,
+            subscription: appSubscription,
+            enabled: hasPassFree,
             upsells: [...passPlusFromFreeUpsells.upsells, ...unlimitedBannerGradientUpsells.upsells],
             element: (
                 <>
-                    <PassPlusFromFree subscription={subscription as Subscription} {...passPlusFromFreeUpsells} />
+                    <PassPlusFromFree subscription={appSubscription} {...passPlusFromFreeUpsells} />
                     <UnlimitedBannerGradient
                         app={app}
                         showProductCards={false}
                         showUpsellPanels={false}
-                        subscription={subscription as Subscription}
+                        subscription={appSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                 </>
             ),
         },
         {
-            enabled: hasPass(subscription) && canSaveByExtendingPlan,
+            subscription: passSubscription,
+            enabled: canSaveByExtendingPassPlan && hasOffers(passPlusExtendSubscriptionUpsells),
             upsells: passPlusExtendSubscriptionUpsells.upsells,
-            element: (
+            element: passSubscription && (
                 <>
                     <PassPlusExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={passSubscription}
                         {...passPlusExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <UnlimitedBannerPlain app={app} subscription={subscription as Subscription} />
+                    <UnlimitedBannerPlain app={app} subscription={passSubscription} />
                 </>
             ),
         },
         {
-            enabled: hasPass(subscription),
+            subscription: passSubscription,
+            enabled: passSubscription !== undefined && hasOffers(unlimitedBannerGradientUpsells),
             upsells: passPlusExtendSubscriptionUpsells.upsells,
             element: (
                 <>
@@ -570,7 +671,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={passSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -578,33 +679,36 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasPassFamily(subscription) && canSaveByExtendingPlan,
+            subscription: passFamilySubscription,
+            enabled: canSaveByExtendingPassFamilyPlan,
             upsells: passFamilyBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: passFamilySubscription && (
                 <>
                     <PassFamilyBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={passFamilySubscription}
                         showUpsellPanels={true}
                         {...passFamilyBannerExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <FamilyUpgradeBanner app={app} subscription={subscription as Subscription} />
+                    <FamilyUpgradeBanner app={app} subscription={passFamilySubscription} />
                 </>
             ),
         },
         {
-            enabled: hasPassFamily(subscription),
+            subscription: passFamilySubscription,
+            enabled: passFamilySubscription !== undefined,
             upsells: passFamilyBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: passFamilySubscription && (
                 <>
                     <MeetAddonBanner />
-                    <FamilyUpgradeBanner app={app} subscription={subscription as Subscription} />
+                    <FamilyUpgradeBanner app={app} subscription={passFamilySubscription} />
                 </>
             ),
         },
         {
-            enabled: isFreeUser && app === APPS.PROTONDRIVE,
+            subscription: appSubscription,
+            enabled: hasDriveFree,
             upsells: [...unlimitedBannerGradientUpsells.upsells],
             element: (
                 <>
@@ -615,7 +719,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
                         gridSectionSubTitleCopy={c('Plan description')
                             .t`Privacy suite with premium services and ${unlimitedPlanMaxSpace} of encrypted cloud storage, all in one bundle.`}
-                        subscription={subscription as Subscription}
+                        subscription={appSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <DrivePlusFromFreeBanner />
@@ -623,23 +727,25 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasDrive(subscription) && canSaveByExtendingPlan,
+            subscription: driveSubscription,
+            enabled: canSaveByExtendingDrivePlan && hasOffers(drivePlusExtendSubscriptionUpsells),
             upsells: drivePlusExtendSubscriptionUpsells.upsells,
-            element: (
+            element: driveSubscription && (
                 <>
                     <DrivePlusExtendSubscription
                         app={app}
                         planToUpsell={PLANS.DRIVE}
-                        subscription={subscription as Subscription}
+                        subscription={driveSubscription}
                         {...drivePlusExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <UnlimitedBannerPlain app={app} subscription={subscription as Subscription} />
+                    <UnlimitedBannerPlain app={app} subscription={driveSubscription} />
                 </>
             ),
         },
         {
-            enabled: hasDrive(subscription),
+            subscription: driveSubscription,
+            enabled: driveSubscription !== undefined && hasOffers(unlimitedBannerGradientUpsells),
             upsells: drivePlusExtendSubscriptionUpsells.upsells,
             element: (
                 <>
@@ -648,7 +754,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={driveSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -656,23 +762,25 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasDrive1TB(subscription) && canSaveByExtendingPlan,
+            subscription: drive1TBSubscription,
+            enabled: canSaveByExtendingDrive1TBPlan && hasOffers(drivePlusOneTBExtendSubscriptionUpsells),
             upsells: drivePlusOneTBExtendSubscriptionUpsells.upsells,
-            element: (
+            element: drive1TBSubscription && (
                 <>
                     <DrivePlusExtendSubscription
                         app={app}
                         planToUpsell={PLANS.DRIVE_1TB}
-                        subscription={subscription as Subscription}
+                        subscription={drive1TBSubscription}
                         {...drivePlusOneTBExtendSubscriptionUpsells}
                     />
                     <MeetAddonBanner />
-                    <UnlimitedBannerPlain app={app} subscription={subscription as Subscription} />
+                    <UnlimitedBannerPlain app={app} subscription={drive1TBSubscription} />
                 </>
             ),
         },
         {
-            enabled: hasDrive1TB(subscription),
+            subscription: drive1TBSubscription,
+            enabled: drive1TBSubscription !== undefined && hasOffers(unlimitedBannerGradientUpsells),
             upsells: drivePlusOneTBExtendSubscriptionUpsells.upsells,
             element: (
                 <>
@@ -681,7 +789,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={drive1TBSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -689,39 +797,36 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: isFreeUser && app === APPS.PROTONMEET,
+            subscription: appSubscription,
+            enabled: hasMeetFree,
             upsells: meetProfessionalFromFreeUpsells.upsells,
             element: (
                 <>
-                    <MeetProfessionalFromFree
-                        subscription={subscription as Subscription}
-                        {...meetProfessionalFromFreeUpsells}
-                    />
-                    <WorkspaceBanner />
+                    <MeetProfessionalFromFree subscription={appSubscription} {...meetProfessionalFromFreeUpsells} />
+                    {isOffered(PLANS.BUNDLE_PRO_2024) && <WorkspaceBanner />}
                 </>
             ),
         },
         {
-            enabled:
-                !isFreeUser &&
-                (hasFreeOrPlus(subscription) || hasAllProductsB2CPlan(subscription)) &&
-                app === APPS.PROTONMEET,
+            subscription: appSubscription,
+            enabled: !hasMeetFree && hasOnlyFreeOrPlusOrAllProductsPlans && app === APPS.PROTONMEET,
             upsells: meetProfessionalFromFreeUpsells.upsells,
             element: (
                 <>
                     <MeetAddonBanner />
-                    <WorkspaceBanner />
+                    {isOffered(PLANS.BUNDLE_PRO_2024) && <WorkspaceBanner />}
                 </>
             ),
         },
         {
-            enabled: hasBundle(subscription) && canSaveByExtendingPlan,
+            subscription: bundleSubscription,
+            enabled: canSaveByExtendingBundlePlan && hasOffers(unlimitedBannerExtendSubscriptionUpsells),
             upsells: unlimitedBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: bundleSubscription && (
                 <>
                     <UnlimitedBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={bundleSubscription}
                         showUpsellPanels={true}
                         {...unlimitedBannerExtendSubscriptionUpsells}
                     />
@@ -730,24 +835,24 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasBundle(subscription) && getCanAccessFamilyPlans(subscription),
-            element: (
+            subscription: bundleSubscription,
+            enabled: bundleSubscription !== undefined && getCanAccessFamilyPlans(bundleSubscription),
+            element: bundleSubscription && (
                 <>
                     <MeetAddonBanner />
-                    {showsGroupPlans && (
-                        <ExploreGroupPlansBanner app={app} subscription={subscription as Subscription} />
-                    )}
+                    {showsGroupPlans && <ExploreGroupPlansBanner app={app} subscription={bundleSubscription} />}
                 </>
             ),
         },
         {
-            enabled: hasDuo(subscription) && canSaveByExtendingPlan,
+            subscription: duoSubscription,
+            enabled: canSaveByExtendingDuoPlan,
             upsells: duoBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: duoSubscription && (
                 <>
                     <DuoBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={duoSubscription}
                         showUpsellPanels={true}
                         {...duoBannerExtendSubscriptionUpsells}
                     />
@@ -756,22 +861,24 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasDuo(subscription) && getCanAccessFamilyPlans(subscription),
-            element: (
+            subscription: duoSubscription,
+            enabled: duoSubscription !== undefined && getCanAccessFamilyPlans(duoSubscription),
+            element: duoSubscription && (
                 <>
                     <MeetAddonBanner />
-                    <FamilyBanner app={app} subscription={subscription as Subscription} />
+                    <FamilyBanner app={app} subscription={duoSubscription} />
                 </>
             ),
         },
         {
-            enabled: hasFamily(subscription) && canSaveByExtendingPlan,
+            subscription: familySubscription,
+            enabled: canSaveByExtendingFamilyPlan,
             upsells: familyBannerExtendSubscriptionUpsells.upsells,
-            element: (
+            element: familySubscription && (
                 <>
                     <FamilyBannerExtendSubscription
                         app={app}
-                        subscription={subscription as Subscription}
+                        subscription={familySubscription}
                         showUpsellPanels={true}
                         {...familyBannerExtendSubscriptionUpsells}
                     />
@@ -780,10 +887,11 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
+            subscription: familySubscription,
             enabled:
                 showVPNBVariant &&
-                hasFamily(subscription) &&
-                subscription?.Cycle !== CYCLE.MONTHLY &&
+                familySubscription !== undefined &&
+                familySubscription.Cycle !== CYCLE.MONTHLY &&
                 app === APPS.PROTONVPN_SETTINGS,
             element: (
                 <>
@@ -793,23 +901,26 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
             ),
         },
         {
-            enabled: hasVisionary(subscription) && canSaveByExtendingPlan,
+            subscription: visionarySubscription,
+            enabled: canSaveByExtendingVisionaryPlan,
             upsells: visionaryExtendSubscriptionUpsells.upsells,
-            element: (
+            element: visionarySubscription && (
                 <VisionaryExtendSubscription
                     app={app}
-                    subscription={subscription as Subscription}
+                    subscription={visionarySubscription}
                     showUpsellPanels={true}
                     {...visionaryExtendSubscriptionUpsells}
                 />
             ),
         },
         {
-            enabled: app !== APPS.PROTONVPN_SETTINGS && (hasFamily(subscription) || hasVisionary(subscription)),
+            subscription: familySubscription ?? visionarySubscription,
+            enabled: app !== APPS.PROTONVPN_SETTINGS && (familySubscription ?? visionarySubscription) !== undefined,
             element: <PBSB2BBanner />,
         },
         {
-            enabled: hasVPNPassBundle(subscription),
+            subscription: vpnPassBundleSubscription,
+            enabled: vpnPassBundleSubscription !== undefined,
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
                 <>
@@ -818,7 +929,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showProductCards={true}
                         showUpsellPanels={true}
                         gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                        subscription={subscription as Subscription}
+                        subscription={vpnPassBundleSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                     <MeetAddonBanner />
@@ -827,6 +938,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
         },
         // Upsell for generic free user
         {
+            subscription: undefined,
             enabled: isFree && app === APPS.PROTONACCOUNT,
             upsells: unlimitedBannerGradientUpsells.upsells,
             element: (
@@ -837,7 +949,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                         showUpsellPanels={true}
                         showDiscoverButton={true}
                         showUpsellHeader={true}
-                        subscription={subscription as Subscription}
+                        subscription={appSubscription}
                         {...unlimitedBannerGradientUpsells}
                     />
                 </>
@@ -846,7 +958,8 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
         // This has to remain the last option as users with plan could also have pass lifetime
         // Moving it above will result in incorrect upsell shown to the user.
         {
-            enabled: hasPassLifetime(user),
+            subscription: undefined,
+            enabled: hasPassLifetime(user) && hasOffers(unlimitedBannerGradientUpsells),
             upsells: passPlusExtendSubscriptionUpsells.upsells,
             element: (
                 <UnlimitedBannerGradient
@@ -854,7 +967,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
                     showProductCards={true}
                     showUpsellPanels={true}
                     gridSectionHeaderCopy={c('Title').t`Get complete privacy coverage`}
-                    subscription={subscription as Subscription}
+                    subscription={appSubscription}
                     {...unlimitedBannerGradientUpsells}
                 />
             ),
@@ -864,7 +977,7 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
     const [loading, withLoading] = useLoading(true);
     const payments = usePayments();
 
-    const upsellSection = upsellSections.find((upsell) => upsell.enabled) ?? null;
+    const upsellSection = getUpsellSectionForApp(upsellSections, appProductSubscription);
     const key = upsellSection?.upsells?.map((upsell) => upsell.plan).join('-') ?? '';
     useEffect(() => {
         if (!isPaymentsPreloaded(payments)) {
@@ -876,13 +989,6 @@ const useUpsellSection = ({ subscription, app, user, plansMap, freePlan }: GetUp
 
         withLoading(Promise.all(promises)).catch(noop);
     }, [key, payments.preloaded]);
-
-    if (!subscription) {
-        return {
-            upsellSection: null,
-            loading: true,
-        };
-    }
 
     return {
         upsellSection: upsellSection?.element,
@@ -902,8 +1008,8 @@ export const YourPlanUpsellsSectionV2 = ({ app }: YourPlanSectionV2Props) => {
     const plans = plansResult?.plans;
     const [subscription, loadingSubscription] = useSubscription();
     const { plansMap, plansMapLoading } = usePreferredPlansMap();
+    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
     const freePlan = plansResult?.freePlan || FREE_PLAN;
-    const variant = useVariant('VPNDashboard');
     const [preferredCurrency, loadingCurrency] = useAutomaticCurrency();
     const currentPlanIDs = getPlanIDs(subscription);
     const payments = usePayments();
@@ -912,14 +1018,18 @@ export const YourPlanUpsellsSectionV2 = ({ app }: YourPlanSectionV2Props) => {
 
     const { upsellSection, loading: upsellLoading } = useUpsellSection({
         app,
-        subscription,
         user,
         freePlan,
         plansMap,
-        variant,
     });
 
-    const loading = loadingSubscription || loadingPlans || plansMapLoading || upsellLoading || loadingCurrency;
+    const loading =
+        loadingSubscription ||
+        loadingEntitlementCatalog ||
+        loadingPlans ||
+        plansMapLoading ||
+        upsellLoading ||
+        loadingCurrency;
 
     const hasTrackedPageView = useRef(false);
 

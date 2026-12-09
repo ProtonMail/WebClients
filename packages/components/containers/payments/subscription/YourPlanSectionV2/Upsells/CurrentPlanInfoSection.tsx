@@ -435,7 +435,7 @@ const BundlePlanCard = ({
 };
 
 interface Props {
-    subscription: Subscription;
+    subscription?: Subscription;
     app: APP_NAMES;
     user: UserModel;
     plansMap: FullPlansMap;

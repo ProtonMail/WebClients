@@ -84,7 +84,7 @@ export const useMailPlusFromFreeUpsells = ({ app, plansMap, freePlan, user }: Up
     };
 
     const handleExplorePlans = () => {
-        openSubscriptionModal({
+        void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.PLAN_SELECTION,
         });
     };
@@ -113,7 +113,7 @@ export const useMailPlusFromFreeUpsells = ({ app, plansMap, freePlan, user }: Up
 };
 
 interface Props extends UpsellsHook {
-    subscription: Subscription;
+    subscription?: Subscription;
 }
 
 const MailPlusFromFree = ({ subscription, upsells, handleExplorePlans }: Props) => {
@@ -136,7 +136,7 @@ const MailPlusFromFree = ({ subscription, upsells, handleExplorePlans }: Props) 
                 header={<PlanIconName logo={<PlanIcon planName={plan} />} topLine={PLAN_NAMES[plan]} />}
                 upsellPanels={
                     <>
-                        {subscription && upsells && (
+                        {upsells && (
                             <div className="flex flex-column lg:flex-row gap-4 flex-nowrap mb-4">
                                 <UpsellPanelsV2 upsells={upsells} subscription={subscription} />
                             </div>

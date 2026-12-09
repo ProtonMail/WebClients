@@ -22,6 +22,7 @@ import {
     getVaults,
 } from '@proton/payments-hooks/features/pass';
 import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { usePreferredPlansMap } from '@proton/payments-hooks/ui/hooks/usePreferredPlansMap';
 import { CYCLE, PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getPricePerCycle } from '@proton/payments/core/price-helpers';
@@ -229,7 +230,7 @@ export const useUnlimitedBannerGradientUpsells = ({
     const openSubscriptionModal = useSubscriptionModalRaw();
 
     const handleExplorePlans = () => {
-        openSubscriptionModal({
+        void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.PLAN_SELECTION,
         });
     };
@@ -275,7 +276,7 @@ interface Props extends UpsellsHook {
     showUpsellHeader?: boolean;
     gridSectionHeaderCopy?: string;
     gridSectionSubTitleCopy?: string;
-    subscription: Subscription;
+    subscription?: Subscription;
     app: APP_NAMES;
 }
 
@@ -291,7 +292,6 @@ const UnlimitedBannerGradient = ({
     handleExplorePlans,
     plansMap,
     freePlan,
-    user,
     app,
 }: Props) => {
     const openSubscriptionModal = useSubscriptionModalRaw();
@@ -301,7 +301,7 @@ const UnlimitedBannerGradient = ({
     const planName = PLAN_NAMES[plan];
 
     const handleCTAClick = (cycle: CYCLE, step: SUBSCRIPTION_STEPS) => {
-        openSubscriptionModal({
+        void openSubscriptionModal({
             cycle: cycle,
             plan,
             step: step,
@@ -309,6 +309,7 @@ const UnlimitedBannerGradient = ({
         });
     };
 
+    const { preferredCurrency: currency } = usePreferredPlansMap();
     const headerUpsellCycle = getNormalCycleFromCustomCycle(subscription?.Cycle || CYCLE.MONTHLY);
 
     const headerSubTitle =
@@ -323,12 +324,6 @@ const UnlimitedBannerGradient = ({
         );
 
     const upsellHeader = () => {
-        if (!subscription) {
-            return;
-        }
-
-        const currency = (subscription && subscription.Currency) || user?.Currency || 'USD';
-
         const bundle = getPlanByName(plansResult?.plans ?? [], plan, currency);
         const planPricePerCycle = getPricePerCycle(bundle, headerUpsellCycle) ?? 0;
 
@@ -338,7 +333,7 @@ const UnlimitedBannerGradient = ({
             <div className="flex gap-3 items-center">
                 <Price
                     currency={currency}
-                    suffix={subscription && amount ? c('Suffix').t`/month` : ''}
+                    suffix={amount ? c('Suffix').t`/month` : ''}
                     wrapperClassName="text-semibold"
                     currencyClassName="text-5xl color-primary"
                     amountClassName="text-5xl color-primary"
@@ -355,7 +350,7 @@ const UnlimitedBannerGradient = ({
 
     const { priceDifference } = useSubscriptionPriceComparison(app, subscription, plan);
 
-    const priceString = getSimplePriceString(subscription.Currency, priceDifference);
+    const priceString = getSimplePriceString(currency, priceDifference);
 
     const sectionHeaderCopy = getBoldFormattedText(
         c('Headline').t`Unlock 4 premium privacy services for just **${priceString}** more each month`,
@@ -401,7 +396,6 @@ const UnlimitedBannerGradient = ({
                 contentArea={showProductCards && <UnlimitedProductCards plansMap={plansMap} freePlan={freePlan} />}
                 upsellPanels={
                     showUpsellPanels &&
-                    subscription &&
                     upsells && (
                         <>
                             <div className="flex flex-column lg:flex-row gap-4 flex-nowrap">
