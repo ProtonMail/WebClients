@@ -48,6 +48,7 @@ import { useSpreadsheetEditorMounting } from './useSpreadsheetEditorMounting'
 import { useEditorTheme } from '../Theme/EditorThemeProvider'
 import { DocsAdapter } from './adapters/docs/DocsAdapter'
 import {
+  addCopiedCommentHeader,
   DocsLayoutContainer,
   EditorSystemMode,
   EditorUserMode,
@@ -447,15 +448,20 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
         docState.broadcastPresenceState()
       },
 
-      async exportData(format): Promise<Uint8Array<ArrayBuffer>> {
+      async exportData(format, options): Promise<Uint8Array<ArrayBuffer>> {
         if (editorRef.current) {
           const editorState = editorRef.current.getEditorState().toJSON()
 
           try {
-            const result = await exportDataFromEditorState(editorState, toDocsExportFormat(format), {
-              fetchExternalImageAsBase64: async (url) => bridge.getClientInvoker().fetchExternalImageAsBase64(url),
-              reportError: (error, extra) => reportErrorToSentry(error, undefined, extra),
-            })
+            const result = await exportDataFromEditorState(
+              editorState,
+              toDocsExportFormat(format),
+              {
+                fetchExternalImageAsBase64: async (url) => bridge.getClientInvoker().fetchExternalImageAsBase64(url),
+                reportError: (error, extra) => reportErrorToSentry(error, undefined, extra),
+              },
+              options,
+            )
             return result
           } catch (error) {
             void bridge.getClientInvoker().showGenericAlertModal(c('Error').t`Failed to export document.`)
@@ -475,6 +481,10 @@ export function App({ documentType, systemMode, bridgeState }: AppProps) {
         }
 
         throw new Error('Could not export data for current doc/sheet')
+      },
+
+      async addCopiedCommentHeaders(comments): Promise<string[]> {
+        return comments.map(({ content, type, ...original }) => addCopiedCommentHeader(content, type, original))
       },
 
       async printAsPDF(): Promise<void> {

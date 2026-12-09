@@ -6,7 +6,7 @@ import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 import { MemberRole, type NodeEntity, getDrive } from '@proton/drive/sdk'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
-import { DocsApiError, SeedError } from '@proton-docs/realtime-sdk'
+import { type Comment, type CommentThread, DocsApiError, SeedError } from '@proton-docs/realtime-sdk'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
@@ -53,8 +53,37 @@ const drive = {
 }
 const createDocumentNode = vi.fn()
 const STATE = new Uint8Array([1, 2, 3])
-const client = { seedInitialCommit: vi.fn() }
-const exportInvoker = { exportData: vi.fn() }
+const client = { seedInitialCommit: vi.fn(), copyCommentThreads: vi.fn() }
+const exportInvoker = { exportData: vi.fn(), addCopiedCommentHeaders: vi.fn() }
+
+function comment(id: string, overrides: Partial<Comment> = {}): Comment {
+  return {
+    id,
+    authorAddress: 'alice@proton.me',
+    content: `text of ${id}`,
+    type: 'comment',
+    createTime: 1_772_546_700_000,
+    modifyTime: 1_772_546_700_000,
+    verification: 'verified',
+    isPlaceholder: false,
+    ...overrides,
+  }
+}
+
+function thread(markId: string, overrides: Partial<CommentThread> = {}): CommentThread {
+  return {
+    id: `thread-${markId}`,
+    markId,
+    type: 'comment',
+    state: 'active',
+    createTime: 1_772_546_700_000,
+    modifyTime: 1_772_546_700_000,
+    comments: [comment(`${markId}-1`)],
+    unread: false,
+    isPlaceholder: false,
+    ...overrides,
+  }
+}
 const newWindow = { handle: { location: { assign: vi.fn() } }, close: vi.fn() }
 
 /** A promise to settle from the test, for an action in flight */
@@ -91,9 +120,19 @@ describe('useDocumentFileActions', () => {
     createDocumentNode.mockResolvedValue({ volumeId: 'VOLUME', linkId: 'SHEET', keys: {} })
     client.seedInitialCommit.mockResolvedValue({ commitId: 'COMMIT' })
     exportInvoker.exportData.mockResolvedValue(STATE)
+    exportInvoker.addCopiedCommentHeaders.mockImplementation(async (comments: { content: string }[]) =>
+      comments.map(({ content }) => `headed ${content}`),
+    )
+    client.copyCommentThreads.mockImplementation(async ({ threads }: { threads: CommentThread[] }) => ({
+      copiedMarkIds: threads.map((thread) => thread.markId),
+      failedMarkIds: [],
+    }))
   })
 
-  afterEach(() => vi.clearAllMocks())
+  afterEach(() => {
+    vi.clearAllMocks()
+    localStorage.clear()
+  })
 
   describe('New document', () => {
     test('opens a new window on doc2, creating the document in the same folder', () => {
@@ -354,6 +393,201 @@ describe('useDocumentFileActions', () => {
 
       expect(getNewWindow).not.toHaveBeenCalled()
       expect(exportInvoker.exportData).not.toHaveBeenCalled()
+    })
+
+    describe('with comments', () => {
+      const OPEN_COMMENT = thread('MARK_A', {
+        comments: [
+          comment('A-1'),
+          comment('A-2', { authorAddress: undefined }),
+          comment('A-3', { isPlaceholder: true }),
+        ],
+      })
+      const OPEN_SUGGESTION = thread('MARK_B', {
+        type: 'suggestion',
+        comments: [comment('B-1', { type: 'suggestion', content: '[{"type":"insert","content":"x"}]' })],
+      })
+      const RESOLVED = thread('MARK_C', { state: 'resolved' })
+      const ACCEPTED = thread('MARK_D', { type: 'suggestion', state: 'accepted' })
+      const BEING_CREATED = thread('MARK_E', { isPlaceholder: true })
+
+      function prompt() {
+        return screen.queryByTestId('make-a-copy-prompt')
+      }
+
+      /** Make a copy on a document with `threads`, then its question's answer, from the question's click */
+      async function answer(threads: CommentThread[], withComments: boolean) {
+        const { result } = renderActions({ commentThreads: threads })
+        act(() => result.current.makeACopy())
+        renderModals(result.current)
+        if (withComments) {
+          await userEvent.click(screen.getByTestId('make-a-copy-with-comments'))
+        }
+        await userEvent.click(screen.getByTestId('make-a-copy-confirm'))
+        return result
+      }
+
+      test.each([
+        ['no comments', undefined],
+        ['only resolved, closed or unsaved threads', [RESOLVED, ACCEPTED, BEING_CREATED]],
+      ])('a document with %s copies at once, without asking', async (_case, threads) => {
+        const { result } = renderActions({ commentThreads: threads })
+
+        act(() => result.current.makeACopy())
+
+        expect(getNewWindow).toHaveBeenCalledWith()
+        renderModals(result.current)
+        expect(prompt()).not.toBeInTheDocument()
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(exportInvoker.exportData).toHaveBeenCalledWith('yjs')
+        expect(client.copyCommentThreads).not.toHaveBeenCalled()
+      })
+
+      test('a document with open threads asks first, comments off, and opens nothing until answered', async () => {
+        const { result } = renderActions({ commentThreads: [OPEN_COMMENT] })
+
+        act(() => result.current.makeACopy())
+
+        expect(getNewWindow).not.toHaveBeenCalled()
+        renderModals(result.current)
+        expect(prompt()).toBeInTheDocument()
+        expect(screen.getByTestId('make-a-copy-with-comments')).not.toBeChecked()
+        expect(screen.getByLabelText('Copy comments and suggestions')).toBeInTheDocument()
+      })
+
+      test('Cancel copies nothing', async () => {
+        const { result } = renderActions({ commentThreads: [OPEN_COMMENT] })
+        act(() => result.current.makeACopy())
+        const modals = renderModals(result.current)
+
+        await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+
+        modals.rerender(<>{result.current.modals}</>)
+        expect(prompt()).not.toBeInTheDocument()
+        expect(getNewWindow).not.toHaveBeenCalled()
+        expect(createDocumentNode).not.toHaveBeenCalled()
+      })
+
+      test('answered without comments, copies as without threads', async () => {
+        const result = await answer([OPEN_COMMENT], false)
+
+        expect(getNewWindow).toHaveBeenCalledWith()
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(exportInvoker.exportData).toHaveBeenCalledWith('yjs')
+        expect(exportInvoker.addCopiedCommentHeaders).not.toHaveBeenCalled()
+        expect(client.copyCommentThreads).not.toHaveBeenCalled()
+        expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
+          'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
+        )
+      })
+
+      test('answered with comments, copies the open threads onto the copy, headed, then seeds it keeping their marks', async () => {
+        const result = await answer([OPEN_COMMENT, RESOLVED, OPEN_SUGGESTION, ACCEPTED], true)
+
+        // Opened on the question's click
+        expect(getNewWindow).toHaveBeenCalledWith()
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(exportInvoker.addCopiedCommentHeaders).toHaveBeenCalledWith([
+          { content: 'text of A-1', type: 'comment', authorAddress: 'alice@proton.me', createTime: 1_772_546_700_000 },
+          { content: 'text of A-2', type: 'comment', authorAddress: undefined, createTime: 1_772_546_700_000 },
+          {
+            content: '[{"type":"insert","content":"x"}]',
+            type: 'suggestion',
+            authorAddress: 'alice@proton.me',
+            createTime: 1_772_546_700_000,
+          },
+        ])
+        expect(client.copyCommentThreads).toHaveBeenCalledWith({
+          nodeMeta: { volumeId: 'VOLUME', linkId: 'COPY' },
+          threads: [OPEN_COMMENT, OPEN_SUGGESTION],
+          content: expect.any(Function),
+        })
+        const { content } = client.copyCommentThreads.mock.calls[0][0]
+        expect(content(OPEN_COMMENT.comments[1], OPEN_COMMENT)).toBe('headed text of A-2')
+        expect(content(OPEN_SUGGESTION.comments[0], OPEN_SUGGESTION)).toBe('headed [{"type":"insert","content":"x"}]')
+        // A comment still being created has no header: never copied unheaded, as the copier's own
+        expect(() => content(OPEN_COMMENT.comments[2], OPEN_COMMENT)).toThrow('has no copied header')
+        expect(exportInvoker.exportData).toHaveBeenCalledWith('yjs', { keepMarkIDs: ['MARK_A', 'MARK_B'] })
+        expect(client.seedInitialCommit).toHaveBeenCalledWith({
+          nodeMeta: { volumeId: 'VOLUME', linkId: 'COPY' },
+          state: STATE,
+        })
+        // The threads before the first commit, which a later session loads with the document
+        expect(client.copyCommentThreads.mock.invocationCallOrder[0]).toBeLessThan(
+          client.seedInitialCommit.mock.invocationCallOrder[0],
+        )
+        expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
+          'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
+        )
+        expect(mockCreateNotification).not.toHaveBeenCalled()
+      })
+
+      test("threads that fail to copy, or not saved yet, are left out of the copy and counted in the copy's notice", async () => {
+        client.copyCommentThreads.mockResolvedValue({ copiedMarkIds: ['MARK_A'], failedMarkIds: ['MARK_B'] })
+
+        const result = await answer([OPEN_COMMENT, OPEN_SUGGESTION, BEING_CREATED], true)
+
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(client.copyCommentThreads.mock.calls[0][0].threads).toEqual([OPEN_COMMENT, OPEN_SUGGESTION])
+        expect(exportInvoker.exportData).toHaveBeenCalledWith('yjs', { keepMarkIDs: ['MARK_A'] })
+        expect(newWindow.handle.location.assign).toHaveBeenCalled()
+        // Not here: the copy's window shows it, as it opens
+        expect(mockCreateNotification).not.toHaveBeenCalled()
+
+        renderActions({ node: { ...NODE, uid: 'VOLUME~COPY' } as NodeEntity })
+
+        expect(mockCreateNotification).toHaveBeenCalledTimes(1)
+        expect(mockCreateNotification).toHaveBeenCalledWith({
+          type: 'warning',
+          text: "2 comments or suggestions couldn't be copied, and were left out of the copy.",
+        })
+        renderActions({ node: { ...NODE, uid: 'VOLUME~COPY' } as NodeEntity })
+        expect(mockCreateNotification).toHaveBeenCalledTimes(1)
+      })
+
+      test('a comment whose signature is invalid is copied naming no original author', async () => {
+        const forged = thread('MARK_F', { comments: [comment('F-1', { verification: 'invalid' })] })
+
+        const result = await answer([forged], true)
+
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(exportInvoker.addCopiedCommentHeaders).toHaveBeenCalledWith([
+          { content: 'text of F-1', type: 'comment', authorAddress: undefined, createTime: 1_772_546_700_000 },
+        ])
+      })
+
+      test("an editor that heads fewer comments than it was given fails the copy before it's created", async () => {
+        exportInvoker.addCopiedCommentHeaders.mockResolvedValue([])
+
+        const result = await answer([OPEN_COMMENT], true)
+
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(createDocumentNode).not.toHaveBeenCalled()
+        expect(newWindow.close).toHaveBeenCalled()
+      })
+
+      test("a failure to copy the threads closes the window and shows Make a copy's error modal", async () => {
+        client.copyCommentThreads.mockRejectedValue(new Error('signMessage config is missing'))
+
+        const result = await answer([OPEN_COMMENT], true)
+
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(client.seedInitialCommit).not.toHaveBeenCalled()
+        expect(newWindow.close).toHaveBeenCalled()
+        expect(newWindow.handle.location.assign).not.toHaveBeenCalled()
+        renderModals(result.current)
+        expect(screen.getByRole('dialog', { name: 'Something went wrong', hidden: true })).toBeInTheDocument()
+      })
+
+      test('a failure to head the comments creates nothing', async () => {
+        exportInvoker.addCopiedCommentHeaders.mockRejectedValue(new Error('Editor timed out'))
+
+        const result = await answer([OPEN_COMMENT], true)
+
+        await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
+        expect(createDocumentNode).not.toHaveBeenCalled()
+        expect(newWindow.close).toHaveBeenCalled()
+      })
     })
   })
 
@@ -812,7 +1046,12 @@ const application = {
 } as unknown as ApplicationProviderProps['application']
 
 function renderActions(
-  options: { node?: NodeEntity; role?: DocumentRole; exportInvoker?: typeof exportInvoker | undefined } = {},
+  options: {
+    node?: NodeEntity
+    role?: DocumentRole
+    exportInvoker?: typeof exportInvoker | undefined
+    commentThreads?: CommentThread[]
+  } = {},
 ) {
   const initialProps = { node: 'node' in options ? options.node : NODE, role: options.role ?? 'Admin' }
   const editor = 'exportInvoker' in options ? options.exportInvoker : exportInvoker
@@ -824,6 +1063,7 @@ function renderActions(
         createDocumentNode,
         client,
         exportInvoker: editor,
+        commentThreads: options.commentThreads,
       }),
     {
       initialProps,

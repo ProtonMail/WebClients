@@ -9,6 +9,16 @@ import type { SyncedEditorEvent, SyncedEditorStateValues } from '../State/Synced
 import type { SheetImportData } from '../SheetImportData'
 import type { ThemeChoice } from '../ThemeChoice'
 
+/** A comment Make a copy copies, as `addCopiedCommentHeaders` takes it */
+export type CopiedCommentInput = {
+  content: string
+  type: 'comment' | 'suggestion'
+  /** The original author's address; undefined for an anonymous one */
+  authorAddress: string | undefined
+  /** The original's creation time, epoch ms */
+  createTime: number
+}
+
 export interface ClientRequiresEditorMethods {
   receiveMessage(message: RtsMessagePayload): Promise<void>
   performOpeningCeremony(): Promise<void>
@@ -74,7 +84,19 @@ export interface ClientRequiresEditorMethods {
   handleUnresolveCommentMarkNode(markID: string): Promise<void>
   changeLockedState(locked: boolean): Promise<void>
   broadcastPresenceState(): Promise<void>
-  exportData(format: DataTypesThatDocumentCanBeExportedAs): Promise<Uint8Array<ArrayBuffer>>
+  /**
+   * `options.keepMarkIDs`, for a document's `yjs`: the comment thread marks and suggestions the export keeps, by id.
+   * Without it, it keeps none
+   */
+  exportData(
+    format: DataTypesThatDocumentCanBeExportedAs,
+    options?: { keepMarkIDs?: string[] },
+  ): Promise<Uint8Array<ArrayBuffer>>
+  /**
+   * Each comment's content with the header Make a copy puts on it, naming its original author and time, in order.
+   * Only doc2 calls it
+   */
+  addCopiedCommentHeaders(comments: CopiedCommentInput[]): Promise<string[]>
   getCurrentSelection(format: DataTypesThatDocumentCanBeExportedAs): Promise<string | null>
   printAsPDF(): Promise<void>
   loadUserSettings(settings: UserSettings): Promise<void>

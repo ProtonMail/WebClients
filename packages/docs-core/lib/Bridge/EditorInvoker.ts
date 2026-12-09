@@ -1,4 +1,7 @@
-import type { ClientRequiresEditorMethods } from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
+import type {
+  ClientRequiresEditorMethods,
+  CopiedCommentInput,
+} from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
 import type { ClientToEditorInvokationMessage } from '@proton/docs-shared/Bridge/ClientToEditorMessage'
 import type { EditorToClientReplyMessage } from '@proton/docs-shared/Bridge/EditorToClientMessage'
 import type { PendingMessage } from '@proton/docs-shared/Bridge/PendingMessage'
@@ -108,6 +111,11 @@ export class EditorInvoker implements ClientRequiresEditorMethods {
 
   async exportData(format: DataTypesThatDocumentCanBeExportedAs): Promise<Uint8Array<ArrayBuffer>> {
     return this.invokeEditorMethod('exportData', [format])
+  }
+
+  // Only doc2 makes a copy with comments
+  async addCopiedCommentHeaders(comments: CopiedCommentInput[]): Promise<string[]> {
+    return this.invokeEditorMethod('addCopiedCommentHeaders', [comments])
   }
 
   async getCurrentSelection(format: DataTypesThatDocumentCanBeExportedAs): Promise<string | null> {

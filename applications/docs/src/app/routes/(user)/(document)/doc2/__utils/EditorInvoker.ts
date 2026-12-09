@@ -1,5 +1,8 @@
 import { BridgeOriginProvider } from '@proton/docs-shared/Bridge/BridgeOriginProvider'
-import type { ClientRequiresEditorMethods } from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
+import type {
+  ClientRequiresEditorMethods,
+  CopiedCommentInput,
+} from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
 import type { ClientToEditorInvokationMessage } from '@proton/docs-shared/Bridge/ClientToEditorMessage'
 import { EditorBridgeMessageType } from '@proton/docs-shared/Bridge/EditorBridgeMessageType'
 import type { EditorToClientReplyMessage } from '@proton/docs-shared/Bridge/EditorToClientMessage'
@@ -33,6 +36,7 @@ type EditorMethodsCalledByDoc2 = Pick<
   | 'broadcastPresenceState'
   | 'syncEvent'
   | 'exportData'
+  | 'addCopiedCommentHeaders'
   | 'printAsPDF'
   | 'getCurrentSelection'
   | 'getCurrentEditorState'
@@ -100,8 +104,15 @@ export class EditorInvoker implements EditorMethodsCalledByDoc2 {
     return this.invokeEditorMethod('syncEvent', [event])
   }
 
-  async exportData(format: DataTypesThatDocumentCanBeExportedAs): Promise<Uint8Array<ArrayBuffer>> {
-    return this.invokeEditorMethod('exportData', [format], EDITOR_EXPORT_TIMEOUT_MS)
+  async exportData(
+    format: DataTypesThatDocumentCanBeExportedAs,
+    options?: { keepMarkIDs?: string[] },
+  ): Promise<Uint8Array<ArrayBuffer>> {
+    return this.invokeEditorMethod('exportData', options ? [format, options] : [format], EDITOR_EXPORT_TIMEOUT_MS)
+  }
+
+  async addCopiedCommentHeaders(comments: CopiedCommentInput[]): Promise<string[]> {
+    return this.invokeEditorMethod('addCopiedCommentHeaders', [comments])
   }
 
   // Firefox and Safari answer only once the user closes the print dialog, so this waits for no answer

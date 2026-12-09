@@ -215,7 +215,14 @@ export function DocumentViewerV2({
 
   // Only once revealed does the editor hold the edits RTS replayed and its Lexical editor, which exports need
   const exportInvoker = revealed ? editorInvoker : undefined
-  const fileActions = useDocumentFileActions({ node, role, createDocumentNode, client, exportInvoker })
+  const fileActions = useDocumentFileActions({
+    node,
+    role,
+    createDocumentNode,
+    client,
+    exportInvoker,
+    commentThreads: comments?.threads,
+  })
   const [historyModal, showHistoryModal] = useHistoryViewerModal({
     liveEditorInvoker: exportInvoker,
     locked: isEditorLocked,
