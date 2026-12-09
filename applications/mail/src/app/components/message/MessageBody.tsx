@@ -96,15 +96,23 @@ const MessageBody = ({
     const isBlockquote = blockquote !== '';
     const showButton = !forceBlockquote && isBlockquote && !isContentEmpty;
     const showBlockquote = forceBlockquote || originalMessageMode || isContentEmpty;
+    const messageID = message.data?.ID;
     const highlightedContent = useMemo(
-        () => (!!content && highlightBody ? highlightString(content, true) : content),
+        () =>
+            !!content && highlightBody && messageID
+                ? highlightString({ id: messageID, field: 'body' }, content, true)
+                : content,
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-E4F9FB
         [content, highlightBody]
     );
     const highlightedBlockquote = useMemo(
         () =>
-            !!blockquote && highlightBody
-                ? highlightString(blockquote, !highlightedContent.includes('data-auto-scroll'))
+            !!blockquote && highlightBody && messageID
+                ? highlightString(
+                      { id: messageID, field: 'body' },
+                      blockquote,
+                      !highlightedContent.includes('data-auto-scroll')
+                  )
                 : blockquote,
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-9F9647
         [blockquote, highlightBody]

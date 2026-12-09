@@ -43,6 +43,10 @@ interface Props {
     recipientOrGroup?: RecipientOrGroup;
     customDataTestId?: string;
     hasHeading?: boolean;
+    /**
+     * ID of the message the recipient belongs to, needed to highlight search matches
+     */
+    messageID?: string;
 }
 
 const RecipientItemLayout = ({
@@ -65,6 +69,7 @@ const RecipientItemLayout = ({
     recipientOrGroup,
     customDataTestId,
     hasHeading = false,
+    messageID,
 }: Props) => {
     // When displaying messages sent as Encrypted Outside, this component is used
     // almost in isolation, specifically without the usual mail app (and authenticated
@@ -84,14 +89,21 @@ const RecipientItemLayout = ({
     // However, if recipient has no display name by default, we use the address as display name.
     // In that case the address (that is in the display name) should be highlighted
     const isLabelRecipientAddress = address === `<${label}>`;
-    const canHighlightLabel = !!label && highlightData && (esStatus.esEnabled || isLabelRecipientAddress);
+    const canHighlightLabel =
+        !!label && !!messageID && highlightData && (esStatus.esEnabled || isLabelRecipientAddress);
     const highlightedLabel = useMemo(
-        () => (canHighlightLabel ? highlightNode(label, highlightMetadata) : label),
+        () =>
+            canHighlightLabel && messageID
+                ? highlightNode(label, highlightMetadata, { id: messageID, field: 'address' })
+                : label,
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-8E883D
         [label, highlightData]
     );
     const highlightedAddress = useMemo(
-        () => (!!address && highlightData ? highlightNode(address, highlightMetadata) : address),
+        () =>
+            !!address && !!messageID && highlightData
+                ? highlightNode(address, highlightMetadata, { id: messageID, field: 'address' })
+                : address,
         // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-374618
         [address, highlightData]
     );

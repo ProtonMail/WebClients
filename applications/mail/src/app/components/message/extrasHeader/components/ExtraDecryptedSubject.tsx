@@ -21,7 +21,7 @@ const ExtraDecryptedSubject = ({ message }: Props) => {
         if (!!message.decryption?.decryptedSubject) {
             const { decryptedSubject } = message.decryption;
             if (highlightSubject) {
-                return highlightMetadata(decryptedSubject, true).resultJSX;
+                return highlightMetadata({ id: message.data.ID, field: 'subject' }, decryptedSubject, true).resultJSX;
             }
             return <span>{decryptedSubject}</span>;
         }

@@ -57,6 +57,7 @@ const MailRecipients = ({
                     isOutside={isOutside}
                     onContactDetails={onContactDetails}
                     onContactEdit={onContactEdit}
+                    messageID={message.data?.ID}
                 />
             )}
             {!isLoading && (

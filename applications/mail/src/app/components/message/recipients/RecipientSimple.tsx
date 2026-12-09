@@ -12,9 +12,17 @@ interface Props {
     isOutside?: boolean;
     onContactDetails: (contactID: string) => void;
     onContactEdit: (props: ContactEditProps) => void;
+    messageID?: string;
 }
 
-const RecipientSimple = ({ isLoading, recipientsOrGroup, isOutside, onContactDetails, onContactEdit }: Props) => {
+const RecipientSimple = ({
+    isLoading,
+    recipientsOrGroup,
+    isOutside,
+    onContactDetails,
+    onContactEdit,
+    messageID,
+}: Props) => {
     return (
         <div className="flex flex-nowrap items-center" data-testid="message-header:to">
             <RecipientType label={c('Label Recipient').t`To`}>
@@ -31,6 +39,7 @@ const RecipientSimple = ({ isLoading, recipientsOrGroup, isOutside, onContactDet
                                           isExpanded={false}
                                           onContactDetails={onContactDetails}
                                           onContactEdit={onContactEdit}
+                                          messageID={messageID}
                                           customDataTestId={`recipients:item-${
                                               recipientOrGroup.group
                                                   ? recipientOrGroup.group.group?.Name

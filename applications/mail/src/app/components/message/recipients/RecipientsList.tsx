@@ -15,6 +15,7 @@ interface Props {
     isPrintModal?: boolean;
     onContactDetails: (contactID: string) => void;
     onContactEdit: (props: ContactEditProps) => void;
+    messageID?: string;
 }
 
 const RecipientsList = ({
@@ -26,6 +27,7 @@ const RecipientsList = ({
     isPrintModal,
     onContactDetails,
     onContactEdit,
+    messageID,
 }: Props) => (
     <Fragment>
         {recipientsOrGroup.map((recipientOrGroup, index) => (
@@ -40,6 +42,7 @@ const RecipientsList = ({
                     isExpanded={true}
                     onContactDetails={onContactDetails}
                     onContactEdit={onContactEdit}
+                    messageID={messageID}
                     customDataTestId={`recipients:item-${
                         recipientOrGroup.group
                             ? recipientOrGroup.group.group?.Name

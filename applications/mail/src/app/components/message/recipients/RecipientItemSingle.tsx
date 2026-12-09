@@ -33,6 +33,7 @@ interface Props {
     isExpanded?: boolean;
     customDataTestId?: string;
     hasHeading?: boolean;
+    messageID?: string;
 }
 
 const RecipientItemSingle = ({
@@ -53,6 +54,7 @@ const RecipientItemSingle = ({
     isExpanded = false,
     customDataTestId,
     hasHeading = false,
+    messageID,
 }: Props) => {
     const [uid] = useState(generateUID('dropdown-recipient'));
 
@@ -87,6 +89,7 @@ const RecipientItemSingle = ({
                 )
             }
             showDropdown={showDropdown}
+            messageID={messageID}
             dropdrownAnchorRef={anchorRef}
             dropdownToggle={toggle}
             isDropdownOpen={isOpen}

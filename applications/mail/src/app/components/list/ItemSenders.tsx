@@ -68,7 +68,12 @@ const ItemSenders = ({ element, conversationMode, loading, unread, displayRecipi
                         >
                             <span className="flex-1 text-ellipsis">
                                 {highlightData && (esStatus.esEnabled || isLabelRecipientAddress) // Do not highlight sender field in normal search
-                                    ? highlightMetadata(recipientLabel, unread, true).resultJSX
+                                    ? highlightMetadata(
+                                          { id: element.ID, field: 'address' },
+                                          recipientLabel,
+                                          unread,
+                                          true
+                                      ).resultJSX
                                     : recipientLabel}{' '}
                             </span>
                             {sender.recipient && <ProtonBadgeType recipient={sender.recipient} selected={isSelected} />}
@@ -78,7 +83,8 @@ const ItemSenders = ({ element, conversationMode, loading, unread, displayRecipi
                 return (
                     <span key={`${recipientLabel}-${index}`}>
                         {highlightData && (esStatus.esEnabled || isLabelRecipientAddress) // Do not highlight sender field in normal search
-                            ? highlightMetadata(recipientLabel, unread, true).resultJSX
+                            ? highlightMetadata({ id: element.ID, field: 'address' }, recipientLabel, unread, true)
+                                  .resultJSX
                             : recipientLabel}
                         {sender.recipient && <ProtonBadgeType recipient={sender.recipient} selected={isSelected} />}
                         {!isLastItem && <span className="mr-1">,</span>}

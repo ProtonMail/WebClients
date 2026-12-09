@@ -173,6 +173,7 @@ const HeaderExpanded = ({
         <RecipientItem
             message={message}
             recipientOrGroup={{ recipient: message.data?.Sender }}
+            messageID={message.data?.ID}
             isLoading={!messageLoaded}
             signingPublicKey={showPinPublicKey ? message.verification?.signingPublicKey : undefined}
             attachedPublicKey={showPinPublicKey ? message.verification?.attachedPublicKeys?.[0] : undefined}

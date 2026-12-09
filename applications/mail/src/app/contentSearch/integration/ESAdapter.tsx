@@ -1,6 +1,6 @@
 import { defaultESStatus } from '@proton/encrypted-search/constants';
 import type { ESCallbacks } from '@proton/encrypted-search/models/esCallbacks';
-import type { ESSetResultsList } from '@proton/encrypted-search/models/esFunctions';
+import type { ESSetResultsList, HighlightTarget } from '@proton/encrypted-search/models/esFunctions';
 import type { ESEvent, ESIndexingState, ESStatus, ESTimepoint } from '@proton/encrypted-search/models/interfaces';
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 
@@ -186,11 +186,11 @@ export class ESAdapter implements FunctionsV2 {
         return false;
     }
 
-    highlightString(content: string, _setAutoScroll: boolean) {
+    highlightString(_target: HighlightTarget, content: string, _setAutoScroll: boolean) {
         return content;
     }
 
-    highlightMetadata(metadata: string, _isBold?: boolean, _trim?: boolean) {
+    highlightMetadata(_target: HighlightTarget, metadata: string, _isBold?: boolean, _trim?: boolean) {
         return {
             numOccurrences: 0,
             resultJSX: <span>{metadata}</span>,
