@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'react';
 
-import { getAppHref } from '@proton/shared/lib/apps/helper';
-import {
-    ExtraSessionForkSearchParameters,
-    ForkSearchParameters,
-    ForkType,
-} from '@proton/shared/lib/authentication/fork/constants';
+import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import type { ExtensionMessageResponse, PassInstalledMessage } from '@proton/shared/lib/browser/extension';
 import { sendExtensionMessage } from '@proton/shared/lib/browser/extension';
-import { APPS, SSO_PATHS } from '@proton/shared/lib/constants';
+import { APPS } from '@proton/shared/lib/constants';
 import { isSafari } from '@proton/shared/lib/helpers/browser';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/storage';
-import getRandomString from '@proton/utils/getRandomString';
 
 import { clients } from '../../clients';
 import { Clients } from '../../constants';
+import { type RequestForkOptions, getExtensionForkOptions, requestFork } from '../../lib/auth/fork-request';
 import { getBrowserClient } from '../../lib/extension/utils/browser';
 import type { ToolbarPinState } from '../../types/browser';
 import type { Maybe, MaybeNull } from '../../types/utils';
@@ -40,29 +35,11 @@ const getOnboardingUrl = (url: string) => {
     return `${url}onboarding.html#/welcome`;
 };
 
-const getExtensionForkUrl = (extraParams: Record<string, string>) => {
-    const params = new URLSearchParams({
-        [ForkSearchParameters.App]: APPS.PROTONPASSBROWSEREXTENSION,
-        [ForkSearchParameters.State]: getRandomString(32),
-        [ForkSearchParameters.Independent]: '0',
-        [ForkSearchParameters.Prompt]: 'login',
-        [ForkSearchParameters.PromptBypass]: 'sso',
-        [ForkSearchParameters.PromptType]: 'offline',
-        [ForkSearchParameters.PayloadType]: 'offline',
-        ...extraParams,
-    });
-    return `${getAppHref(SSO_PATHS.AUTHORIZE, APPS.PROTONACCOUNT)}?${params.toString()}`;
-};
+const getExtensionForkUrl = (options: Pick<RequestForkOptions, 'email' | 'forkType'>) =>
+    requestFork(getExtensionForkOptions({ ...options, safari: isSafari() })).url;
 
-export const getLoginUrl = (email: MaybeNull<string>) =>
-    getExtensionForkUrl(email ? { [ExtraSessionForkSearchParameters.Email]: email } : {});
-
-/** Apple store rules: Safari signups stay on the free plan */
-export const getSignupForkUrl = () =>
-    getExtensionForkUrl({
-        [ForkSearchParameters.ForkType]: ForkType.SIGNUP,
-        ...(isSafari() && { [ForkSearchParameters.Plan]: 'free' }),
-    });
+export const getLoginUrl = (email: MaybeNull<string>) => getExtensionForkUrl({ email: email ?? undefined });
+export const getSignupForkUrl = () => getExtensionForkUrl({ forkType: ForkType.SIGNUP });
 
 /** Safari always shows the action icon, and its extension may never answer the
  * probe at all when site permissions are withheld — so settle it here rather

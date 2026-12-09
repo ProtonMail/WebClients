@@ -8,9 +8,9 @@ import { usePassCore } from '@proton/pass/components/Core/PassCoreProvider';
 import { usePassConfig } from '@proton/pass/hooks/usePassConfig';
 import type { RequestForkData, RequestForkOptions } from '@proton/pass/lib/auth/fork';
 import { getStateKey, requestFork } from '@proton/pass/lib/auth/fork';
+import { getExtensionForkOptions } from '@proton/pass/lib/auth/fork-request';
 import browser from '@proton/pass/lib/globals/browser';
-import { ForkType } from '@proton/shared/lib/authentication/fork/constants';
-import { APPS } from '@proton/shared/lib/constants';
+import type { ForkType } from '@proton/shared/lib/authentication/fork/constants';
 import noop from '@proton/utils/noop';
 
 import config from '../../app/config';
@@ -26,12 +26,9 @@ export const useRequestFork = () => {
 
     return useCallback(async ({ data, replace, ...options }: UseRequestForkOptions) => {
         const { url, state } = requestFork({
-            ...options,
+            ...getExtensionForkOptions({ ...options, safari: BUILD_TARGET === 'safari' }),
             host: config.SSO_URL,
-            app: APPS.PROTONPASSBROWSEREXTENSION,
-            hideRememberMe: true,
             independent: data?.type !== 'reauth',
-            plan: BUILD_TARGET === 'safari' && options.forkType === ForkType.SIGNUP ? 'free' : undefined,
         });
 
         if (data) await browser.storage.session.set({ [getStateKey(state)]: JSON.stringify(data) }).catch(noop);
