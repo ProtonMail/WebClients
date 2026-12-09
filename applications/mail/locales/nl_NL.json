@@ -13779,7 +13779,7 @@
         "Nog niet beslist"
       ],
       "How did you hear about ${ BRAND_NAME }?": [
-        "Hoe heeft u over ${ BRAND_NAME } gehoord?"
+        "Hoe hebt u over ${ BRAND_NAME } gehoord?"
       ],
       "How do you plan to use ${ MAIL_APP_NAME }?": [
         "Hoe wilt u ${ MAIL_APP_NAME } gebruiken?"
@@ -18794,6 +18794,16 @@
     "Payments.InfoBanner": {
       "Changing your billing address may affect taxes on future invoices.": [
         "Het wijzigen van uw factuuradres kan gevolgen hebben voor de belastingen op toekomstige facturen."
+      ]
+    },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } Desktop-applicatie"
+      ]
+    },
+    "Payment Method": {
+      "Bank Account": [
+        "Bankrekening"
       ]
     }
   }
