@@ -3,6 +3,7 @@ import isDeepEqual from 'lodash/isEqual';
 
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import createListeners from '@proton/shared/lib/helpers/listeners';
+import generateUID from '@proton/utils/generateUID';
 
 import { sort as sortElements } from '../../helpers/elements';
 import type { DatabaseLock } from '../db/DatabaseLock';
@@ -73,6 +74,8 @@ export class Search {
     private runAgainQueued = false;
     /** how updates read the messages they add or update */
     private updatesMessageCache?: MessageCache;
+    /** what the worker keeps this search's result set under, to highlight its results */
+    private readonly searchId = generateUID('content-search');
 
     constructor(
         private readonly params: NormalizedSearchParams,
@@ -177,15 +180,21 @@ export class Search {
             };
             await this.dbLock.runSearch(() =>
                 worker.search(
+                    this.searchId,
                     this.params,
-                    Comlink.proxy(async (ids) => {
+                    Comlink.proxy(async ({ ids }) => {
                         promises.push(fetchMessagesForIDs(ids));
-                    })
+                    }),
+                    { keepForHighlighting: true }
                 )
             );
             await Promise.all(promises);
         } finally {
             db.close();
+            // disposed while running: the worker kept the set after `dispose` released it
+            if (this.disposed) {
+                this.releaseSearch(worker);
+            }
         }
     }
 
@@ -317,6 +326,12 @@ export class Search {
         }
     }
 
+    private releaseSearch(worker: Comlink.Remote<SearchWorker>) {
+        worker.releaseSearch(this.searchId).catch((err) => {
+            this.logger.error('failed to release the search in the worker', err);
+        });
+    }
+
     private publishResults() {
         if (this.foundResults === undefined) {
             return;
@@ -334,8 +349,20 @@ export class Search {
     /** disposes of all search related resources.
      * after this, none of the event (onResults, onError, onDisposed) callbacks will be called anymore */
     dispose() {
+        if (this.disposed) {
+            return;
+        }
         // TODO: cancel ongoing search, if any
         this.disposed = true;
+        void this.workerPromise
+            .then((result) => {
+                if (result) {
+                    this.releaseSearch(result.worker);
+                }
+            })
+            .catch(() => {
+                // no worker, nothing kept
+            });
         this.unsubscribeFromUpdates?.();
         this.unsubscribeFromUpdates = undefined;
         this.onDisposed.notify();

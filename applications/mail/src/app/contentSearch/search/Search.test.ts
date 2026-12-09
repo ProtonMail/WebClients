@@ -43,11 +43,14 @@ const message = (ID: string, Unread: number): SearchResult => ({ ID, Unread }) a
  * resolves.
  */
 const startedSearch = async (initial: NormalizedSearchParams, messages: SearchResult[]) => {
-    const workerSearch = vi.fn(async (params, callback) => {
+    const workerSearch = vi.fn(async (_searchId, _params, callback, _options?) => {
         const ids = messages.map((m) => m.ID);
-        await callback(ids);
+        await callback({ ids });
     });
-    const worker = { search: workerSearch } as unknown as Comlink.Remote<SearchWorker>;
+    const worker = {
+        search: workerSearch,
+        releaseSearch: vi.fn(async () => {}),
+    } as unknown as Comlink.Remote<SearchWorker>;
     messageCacheMock.readMessages.mockImplementation(
         async (ids: string[]) => new Map(ids.map((id) => [id, messages.find((m) => m.ID === id)]))
     );
@@ -213,13 +216,15 @@ describe('Search updates', () => {
         const order: string[] = [];
         /** what the index holds: the ids the worker finds */
         const index = { ids: ids(initial) };
-        const workerSearch = vi.fn(async (_params, callback) => {
+        const workerSearch = vi.fn(async (_searchId, _params, callback, _options?) => {
             order.push('search');
-            await callback(index.ids);
+            await callback({ ids: index.ids });
             await initialSearchFinished;
         });
+        const releaseSearch = vi.fn(async () => {});
         const worker = {
             search: workerSearch,
+            releaseSearch,
             getExpression: vi.fn(async () => {
                 return 'hello';
             }),
@@ -275,6 +280,7 @@ describe('Search updates', () => {
             cache,
             index,
             workerSearch,
+            releaseSearch,
         };
     };
 
@@ -457,6 +463,19 @@ describe('Search updates', () => {
             expect(ids(search.results)).toEqual(['c', 'b', 'a']);
         });
 
+        it('runs again under the same id, keeping its result set to highlight', async () => {
+            const { reportMissedUpdates, workerSearch } = await started([timed('a', 1)]);
+
+            reportMissedUpdates();
+            await settle();
+
+            expect(workerSearch).toHaveBeenCalledTimes(2);
+            const [first, second] = workerSearch.mock.calls;
+            expect(second[0]).toBe(first[0]);
+            expect(first[3]).toEqual({ keepForHighlighting: true });
+            expect(second[3]).toEqual({ keepForHighlighting: true });
+        });
+
         it('does not run again once disposed', async () => {
             const { search, reportMissedUpdates, workerSearch } = await started([timed('a', 1)]);
 
@@ -465,6 +484,46 @@ describe('Search updates', () => {
             await settle();
 
             expect(workerSearch).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('the result set the worker keeps', () => {
+        it('is released when the search is disposed', async () => {
+            const { search, workerSearch, releaseSearch } = await started([timed('a', 1)]);
+
+            search.dispose();
+            await settle();
+
+            expect(releaseSearch).toHaveBeenCalledWith(workerSearch.mock.calls[0][0]);
+        });
+
+        it('is released once when the search is disposed twice', async () => {
+            const { search, releaseSearch } = await started([timed('a', 1)]);
+
+            search.dispose();
+            search.dispose();
+            await settle();
+
+            expect(releaseSearch).toHaveBeenCalledTimes(1);
+        });
+
+        it('is released again when the search was disposed while running, as the worker kept it after', async () => {
+            const { search, workerSearch, releaseSearch, finishInitialSearch } = searchWithUpdates(
+                [timed('a', 1)],
+                new Map([['a', timed('a', 1)]])
+            );
+            await settle();
+            await settle();
+
+            search.dispose();
+            await settle();
+            expect(releaseSearch).toHaveBeenCalledTimes(1);
+
+            finishInitialSearch();
+            await search.done;
+            await settle();
+            expect(releaseSearch).toHaveBeenCalledTimes(2);
+            expect(releaseSearch).toHaveBeenLastCalledWith(workerSearch.mock.calls[0][0]);
         });
     });
 });
