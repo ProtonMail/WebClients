@@ -56,9 +56,21 @@ export type EncryptedSearchExecution<ESItemMetadata, ESItemContent, ESSearchPara
     minimumItems: number | undefined,
     sendMetricsOnSearch?: boolean
 ) => Promise<boolean>;
-export type HighlightString = (content: string, setAutoScroll: boolean) => string;
+export type HighlightField = 'subject' | 'body' | 'address' | 'oneTimeCode';
+
+/**
+ * The message and field being highlighted, so that highlighting can depend on the matches of that
+ * message rather than only on the search keywords
+ */
+export interface HighlightTarget {
+    id: string;
+    field: HighlightField;
+}
+
+export type HighlightString = (target: HighlightTarget, content: string, setAutoScroll: boolean) => string;
 
 export type HighlightMetadata = (
+    target: HighlightTarget,
     metadata: string,
     isBold?: boolean,
     trim?: boolean
@@ -96,6 +108,7 @@ export interface EncryptedSearchFunctions<ESItemMetadata, ESSearchParameters, ES
      * Insert the <mark></mark> highlighting markdown in a string and returns a string containing it,
      * which then needs to be displayed in the UI. Note that the keywords to highlight are extracted
      * directly with the getSearchParams callback
+     * @param target the message and field the content belongs to
      * @param content the string where to insert the markdown
      * @param setAutoScroll whether to insert the data-auto-scroll attribute to the first istance of
      * the inserted mark tags. The UI should automatically scroll, if possible, to said first tag
@@ -106,6 +119,7 @@ export interface EncryptedSearchFunctions<ESItemMetadata, ESSearchParameters, ES
     /**
      * Inserts the <mark></mark> highlighting markdown in a string and returns directly the JSX node
      * to be used in React
+     * @param target the message and field the metadata belongs to
      * @param metadata the string where to insert the markdown
      * @param isBold specifies whether the text should also be bolded (e.g. in some headers)
      * @param trim specifies whether to substitute the initial portion of the string by an ellipsis

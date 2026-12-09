@@ -31,6 +31,10 @@ interface Props {
     onContactEdit: (props: ContactEditProps) => void;
     customDataTestId?: string;
     hasHeading?: boolean;
+    /**
+     * ID of the message the recipient belongs to, needed to highlight search matches
+     */
+    messageID?: string;
 }
 
 const RecipientItem = ({
@@ -50,12 +54,19 @@ const RecipientItem = ({
     onContactEdit,
     customDataTestId,
     hasHeading = false,
+    messageID,
 }: Props) => {
     const ref = useRef<HTMLButtonElement>(null);
 
     if (isLoading) {
         return (
-            <RecipientItemLayout dropdrownAnchorRef={ref} isLoading showDropdown={showDropdown} isOutside={isOutside} />
+            <RecipientItemLayout
+                dropdrownAnchorRef={ref}
+                isLoading
+                showDropdown={showDropdown}
+                isOutside={isOutside}
+                messageID={messageID}
+            />
         );
     }
 
@@ -91,6 +102,7 @@ const RecipientItem = ({
                     onContactEdit={onContactEdit}
                     customDataTestId={customDataTestId}
                     hasHeading={hasHeading}
+                    messageID={messageID}
                 />
             );
         }
@@ -112,6 +124,7 @@ const RecipientItem = ({
             showDropdown={showDropdown}
             isOutside={isOutside}
             hasHeading={hasHeading}
+            messageID={messageID}
         />
     );
 };

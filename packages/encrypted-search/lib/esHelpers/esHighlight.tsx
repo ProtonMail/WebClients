@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { parseStringToDOM } from '@proton/shared/lib/helpers/dom';
 
 import { DIACRITICS_REGEXP, ES_MAX_INITIAL_CHARS } from '../constants';
-import type { HighlightMetadata } from '../models/esFunctions';
+import type { HighlightMetadata, HighlightTarget } from '../models/esFunctions';
 import { esSentryReport } from './esReporting';
 import { normalizeString } from './esUtils';
 
@@ -381,12 +381,13 @@ export const highlightJSX = (metadata: string, keywords: string[], isBold: boole
  * @param node the react node in which highlight has to be inserted
  * @param highlightMetadata the callback to the highlightMetadata function returned by the
  * ES library
+ * @param target the message and field the node belongs to
  * @returns the highlighted node
  */
-export const highlightNode = (node: ReactNode, highlightMetadata: HighlightMetadata) => {
+export const highlightNode = (node: ReactNode, highlightMetadata: HighlightMetadata, target: HighlightTarget) => {
     const nodeValue = node?.valueOf();
     if (typeof nodeValue === 'string') {
-        return highlightMetadata(nodeValue).resultJSX;
+        return highlightMetadata(target, nodeValue).resultJSX;
     }
     if (
         !!nodeValue &&
@@ -400,7 +401,7 @@ export const highlightNode = (node: ReactNode, highlightMetadata: HighlightMetad
         ) {
             const { children } = props;
             if (Array.isArray(props.children) && children.every((child: any) => typeof child === 'string')) {
-                return highlightMetadata(children.join('')).resultJSX;
+                return highlightMetadata(target, children.join('')).resultJSX;
             }
         }
     }

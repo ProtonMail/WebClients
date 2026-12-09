@@ -79,20 +79,28 @@ const ItemColumnLayout = ({
     const { Subject } = element;
 
     const subjectContent = useMemo(
-        () => (highlightData && Subject ? highlightMetadata(Subject, unread, true).resultJSX : Subject),
-        [Subject, highlightData, highlightMetadata, unread]
+        () =>
+            highlightData && Subject
+                ? highlightMetadata({ id: element.ID, field: 'subject' }, Subject, unread, true).resultJSX
+                : Subject,
+        [Subject, element.ID, highlightData, highlightMetadata, unread]
     );
 
     const code = oneTimeCode?.code;
     const oneTimeCodeContent = useMemo(
-        () => (highlightData && code ? highlightMetadata(code, unread, false).resultJSX : code),
-        [code, highlightData, highlightMetadata, unread]
+        () =>
+            highlightData && code
+                ? highlightMetadata({ id: element.ID, field: 'oneTimeCode' }, code, unread, false).resultJSX
+                : code,
+        [code, element.ID, highlightData, highlightMetadata, unread]
     );
 
     const { resultJSX, numOccurrences } = useMemo(
         () =>
-            body && highlightData ? highlightMetadata(body, unread, true) : { resultJSX: undefined, numOccurrences: 0 },
-        [body, unread, highlightData, highlightMetadata]
+            body && highlightData
+                ? highlightMetadata({ id: element.ID, field: 'body' }, body, unread, true)
+                : { resultJSX: undefined, numOccurrences: 0 },
+        [body, element.ID, unread, highlightData, highlightMetadata]
     );
 
     // translator: This text is displayed in an Encrypted Search context. The user has searched for a specific keyword.

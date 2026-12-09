@@ -13,6 +13,7 @@ interface Props {
     isPrintModal?: boolean;
     onContactDetails: (contactID: string) => void;
     onContactEdit: (props: ContactEditProps) => void;
+    messageID?: string;
 }
 
 const MailRecipientList = ({
@@ -23,6 +24,7 @@ const MailRecipientList = ({
     isPrintModal,
     onContactDetails,
     onContactEdit,
+    messageID,
 }: Props) => {
     const { getRecipientsOrGroups } = useRecipientLabel();
 
@@ -43,6 +45,7 @@ const MailRecipientList = ({
             isPrintModal={isPrintModal}
             onContactDetails={onContactDetails}
             onContactEdit={onContactEdit}
+            messageID={messageID}
         />
     );
 };
