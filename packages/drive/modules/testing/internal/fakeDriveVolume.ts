@@ -1,0 +1,199 @@
+import type { NodeEntity, NodeOrUid } from '@protontech/drive-sdk';
+
+import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '../../../sdk';
+import { NotificationsText } from '../pageObjects';
+import { FakeDriveClient } from './fakeDriveClients';
+import { createFakeSharing } from './fakeSharing';
+import { createMockNodeEntity } from './nodeEntity';
+
+/**
+ * One item of a fake volume, in the shape of the e2e `volumeConfig` (quark), so a migrated e2e test keeps its data.
+ * An item with `children` is a folder.
+ *
+ * NOTE: a hand-made copy of quark's `VolumeConfig` (`@tpe/quark-client`, used by tests/drive). It is not imported
+ * because `@tpe/quark-client` is internal and needs Playwright, while packages/drive is mirrored publicly.
+ * If quark ships its config types as a public, dependency-free package, switch to them.
+ */
+export type FakeVolumeItem = {
+    name: string;
+    mime?: string;
+    state?: 'Trashed';
+    /** File size, as quark takes it: `{ type: 'size', size: '15KB' }`. Without it, a file is 1 KB. */
+    content?: { type: 'empty' } | { type: 'size'; size: string } | { type: 'text'; value: string };
+    /** Shared by public link, as quark takes it: `{ shareUrl: { permission: 'read' } }`. */
+    share?: { shareUrl: FakeShareUrl };
+    children?: Record<string, FakeVolumeItem>;
+};
+export type FakeVolumeConfig = Record<string, FakeVolumeItem>;
+/** A public link, in quark's shape. `expiresIn` is in seconds from now, `0` for an expired link. */
+export type FakeShareUrl = {
+    permission?: 'read' | 'read_write';
+    permissions?: 'read' | 'read_write';
+    expiresIn?: number;
+    password?: string;
+};
+
+const VOLUME_ID = 'volume';
+const uidOf = (node: NodeOrUid) => (typeof node === 'string' ? node : node.uid);
+const nameOf = (node: NodeEntity) => (node.name.ok ? node.name.value : undefined);
+
+const UNITS = ['B', 'KB', 'MB', 'GB'];
+const sizeOf = (content: FakeVolumeItem['content']) => {
+    if (!content) {
+        return 1024;
+    }
+    if (content.type === 'empty') {
+        return 0;
+    }
+    if (content.type === 'text') {
+        return new TextEncoder().encode(content.value).length;
+    }
+    const [, value, unit] = /^([\d.]+)\s*(B|KB|MB|GB)$/.exec(content.size) ?? [];
+    if (!value || !unit) {
+        throw new Error(`Unsupported size ${content.size}`);
+    }
+    return Math.round(Number(value) * 1024 ** UNITS.indexOf(unit));
+};
+
+/**
+ * A fake Drive client serving My files from `config`.
+ * Node uids are `volume~<path of config keys>` (`volume~folder.file2`), the root is `volume~root`.
+ * Moves follow the backend rules and errors, public links are served as the SDK does.
+ * Anything else throws: stub it on `drive` in the test.
+ */
+export const createFakeDriveVolume = (
+    config: FakeVolumeConfig = {},
+    { author = 'user@example.com' }: { author?: string } = {}
+) => {
+    const signedByAuthor: NodeEntity['keyAuthor'] = { ok: true, value: author };
+    const createFolderNode = (fields: Partial<NodeEntity>) =>
+        createMockNodeEntity({
+            keyAuthor: signedByAuthor,
+            nameAuthor: signedByAuthor,
+            type: NodeType.Folder,
+            mediaType: undefined,
+            activeRevision: undefined,
+            ...fields,
+        });
+    const createFileNode = (fields: Partial<NodeEntity>, size: number) => {
+        const node = createMockNodeEntity({ keyAuthor: signedByAuthor, nameAuthor: signedByAuthor, ...fields });
+        const activeRevision = node.activeRevision && {
+            ...node.activeRevision,
+            uid: `${node.uid}~revision`,
+            storageSize: size,
+            contentAuthor: node.keyAuthor,
+        };
+        return { ...node, activeRevision };
+    };
+
+    const root = createFolderNode({
+        uid: `${VOLUME_ID}~root`,
+        name: { ok: true, value: 'root' },
+        deprecatedShareId: 'share',
+    });
+    const nodes = new Map<string, NodeEntity>([[root.uid, root]]);
+    const sharing = createFakeSharing();
+    const { setUrlAccess, withSharing } = sharing;
+
+    const addItems = (items: Record<string, FakeVolumeItem>, parentUid: string, path: string) => {
+        for (const [key, item] of Object.entries(items)) {
+            const itemPath = path ? `${path}.${key}` : key;
+            const fields = {
+                uid: `${VOLUME_ID}~${itemPath}`,
+                parentUid,
+                name: { ok: true, value: item.name },
+                trashTime: item.state === 'Trashed' ? new Date('2024-02-01T00:00:00Z') : undefined,
+            } satisfies Partial<NodeEntity>;
+            const node = item.children
+                ? createFolderNode(fields)
+                : createFileNode(
+                      { ...fields, mediaType: item.mime ?? 'application/octet-stream' },
+                      sizeOf(item.content)
+                  );
+            nodes.set(node.uid, node);
+            if (item.share) {
+                const { permission, permissions, expiresIn, password } = item.share.shareUrl;
+                setUrlAccess(node.uid, {
+                    role: (permission ?? permissions) === 'read_write' ? MemberRole.Editor : MemberRole.Viewer,
+                    customPassword: password,
+                    expiration: expiresIn === undefined ? undefined : new Date(Date.now() + expiresIn * 1000),
+                });
+            }
+            if (item.children) {
+                addItems(item.children, node.uid, itemPath);
+            }
+        }
+    };
+    addItems(config, root.uid, '');
+
+    const getNode = async (node: NodeOrUid) => {
+        const found = nodes.get(uidOf(node));
+        if (!found) {
+            throw new Error(`Unknown node ${uidOf(node)}`);
+        }
+        return withSharing(found);
+    };
+    const childrenOf = (parent: NodeOrUid, type?: NodeType) =>
+        [...nodes.values()]
+            .filter((node) => node.parentUid === uidOf(parent) && !node.trashTime && (!type || node.type === type))
+            .map(withSharing);
+    const findChild = (parentUid: string, name: string | undefined) =>
+        childrenOf(parentUid).find((child) => nameOf(child) === name);
+
+    const drive = new FakeDriveClient();
+    drive.getMyFilesRootFolder = async () => root;
+    drive.getNode = getNode;
+    drive.getNodeHierarchy = async (node) => {
+        const hierarchy = [await getNode(node)];
+        while (hierarchy[0].parentUid) {
+            hierarchy.unshift(await getNode(hierarchy[0].parentUid));
+        }
+        return hierarchy;
+    };
+    drive.iterateNodes = async function* (uids) {
+        for (const uid of uids) {
+            yield await getNode(uid);
+        }
+    };
+    drive.iterateFolderChildren = async function* (parent, filterOptions) {
+        yield* childrenOf(parent, filterOptions?.type);
+    };
+    drive.iterateFolderChildrenNodeUids = async function* (parent, filterOptions) {
+        for (const node of childrenOf(parent, filterOptions?.type)) {
+            yield node.uid;
+        }
+    };
+    const isSelfOrAncestor = async (uid: string, of: string) =>
+        (await drive.getNodeHierarchy(of)).some((node) => node.uid === uid);
+    // Errors of the SDK (non-folder target) and of the move endpoint (2000, 2500), yielded as the SDK does.
+    drive.moveNodes = async function* (uids, newParent) {
+        const target = await getNode(newParent);
+        const newParentUid = target.uid;
+        for (const uid of uids.map(uidOf)) {
+            const node = await getNode(uid);
+            const existing = findChild(newParentUid, nameOf(node));
+            if (target.type !== NodeType.Folder) {
+                yield { uid, ok: false, error: new ValidationError('Moving item to a non-folder is not allowed') };
+            } else if (await isSelfOrAncestor(uid, newParentUid)) {
+                yield { uid, ok: false, error: new ValidationError('Cannot move a folder into a sub-folder', 2000) };
+            } else if (existing) {
+                const error = new NodeWithSameNameExistsValidationError(
+                    NotificationsText.errorSameNameMove,
+                    2500,
+                    existing.uid
+                );
+                yield { uid, ok: false, error };
+            } else {
+                nodes.set(uid, { ...node, parentUid: newParentUid });
+                yield { uid, ok: true };
+            }
+        }
+    };
+    drive.getSharingInfo = async (node) => sharing.getSharingInfo(uidOf(node));
+    drive.shareNode = async (node, settings) => sharing.shareNode((await getNode(node)).uid, settings);
+    drive.unshareNode = async (node, settings) => sharing.unshareNode((await getNode(node)).uid, settings);
+    drive.subscribeToTreeEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
+    drive.subscribeToDriveEvents = async () => ({ dispose: () => {}, getLatestEventId: () => null });
+
+    return { drive, root };
+};

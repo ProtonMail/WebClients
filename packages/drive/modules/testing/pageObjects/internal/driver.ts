@@ -125,7 +125,10 @@ export interface PageActions {
     path(): string;
 }
 
-/** What a page object runs on: implemented for Vitest browser mode (integration tests) and Playwright (e2e tests). */
+/**
+ * What a page object runs on: implemented for Vitest browser mode (integration tests), Playwright (e2e tests) and
+ * happy-dom (component tests, `createDomPageDriver`).
+ */
 export interface PageDriver {
     root: PageRoot;
     expect: PageAssertions;
