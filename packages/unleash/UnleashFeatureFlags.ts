@@ -119,6 +119,7 @@ export enum CommonFeatureFlag {
     GoUnlimitedOffer2025 = 'GoUnlimitedOffer2025',
     InboxBringYourOwnEmail = 'InboxBringYourOwnEmail',
     InboxBringYourOwnEmailCleanup = 'InboxBringYourOwnEmailCleanup',
+    InboxBringYourOwnEmailCleanupExperiment = 'InboxBringYourOwnEmailCleanupExperiment',
     InboxBringYourOwnEmailImportPeriod = 'InboxBringYourOwnEmailImportPeriod',
     InboxBringYourOwnEmailImportPeriodExperiment = 'InboxBringYourOwnEmailImportPeriodExperiment',
     InboxByoeNewMessageReminderClient = 'InboxByoeNewMessageReminderClient',

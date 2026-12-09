@@ -5,6 +5,7 @@ import { FeatureCode } from '@proton/features/interface';
 import { mockUseFeature } from '@proton/features/testing/mockUseFeature';
 import type useFeature from '@proton/features/useFeature';
 import { useFlag } from '@proton/unleash/useFlag';
+import { useVariant } from '@proton/unleash/useVariant';
 
 import useMarkBYOEInboxCleanupDue from './useMarkBYOEInboxCleanupDue';
 
@@ -13,6 +14,22 @@ vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: vi.fn(() => false),
 }));
 const mockUseFlag = useFlag as MockedFunction<typeof useFlag>;
+
+vi.mock('@proton/unleash/useVariant', () => ({
+    __esModule: true,
+    useVariant: vi.fn(() => ({ name: 'disabled', enabled: false })),
+}));
+const mockUseVariant = useVariant as MockedFunction<typeof useVariant>;
+
+const setCleanupExperimentVariant = (name: string) => {
+    mockUseVariant.mockImplementation(
+        (flag) =>
+            ({
+                name: flag === 'InboxBringYourOwnEmailCleanupExperiment' ? name : 'disabled',
+                enabled: true,
+            }) as ReturnType<typeof useVariant>
+    );
+};
 
 describe('useMarkBYOEInboxCleanupDue', () => {
     let mockUpdateCleanup: Mock;
@@ -35,6 +52,7 @@ describe('useMarkBYOEInboxCleanupDue', () => {
                 }) as unknown as ReturnType<typeof useFeature>
         );
         mockUseFlag.mockImplementation((flag) => flag === 'InboxBringYourOwnEmailCleanup');
+        setCleanupExperimentVariant('Treatment');
     });
 
     it('marks the spotlight due as well as the cleanup when import is on', async () => {
@@ -61,6 +79,26 @@ describe('useMarkBYOEInboxCleanupDue', () => {
 
     it('marks neither when the cleanup is switched off', async () => {
         mockUseFlag.mockReturnValue(false);
+        const { result } = renderHook(() => useMarkBYOEInboxCleanupDue());
+
+        await result.current({ importEmails: true });
+
+        expect(mockUpdateCleanup).not.toHaveBeenCalled();
+        expect(mockUpdateSpotlight).not.toHaveBeenCalled();
+    });
+
+    it('marks neither for group A of the A/B test', async () => {
+        setCleanupExperimentVariant('Control');
+        const { result } = renderHook(() => useMarkBYOEInboxCleanupDue());
+
+        await result.current({ importEmails: true });
+
+        expect(mockUpdateCleanup).not.toHaveBeenCalled();
+        expect(mockUpdateSpotlight).not.toHaveBeenCalled();
+    });
+
+    it('marks neither when the A/B test flag is off for the person, though the cleanup is switched on', async () => {
+        setCleanupExperimentVariant('disabled');
         const { result } = renderHook(() => useMarkBYOEInboxCleanupDue());
 
         await result.current({ importEmails: true });
