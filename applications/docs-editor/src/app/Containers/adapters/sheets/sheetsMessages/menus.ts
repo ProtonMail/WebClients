@@ -95,6 +95,9 @@ export function createMenusMessages(): Pick<
       'Sort sheet': c('sheets_2025:Spreadsheet editor menubar data menu').t`Sort sheet`,
       // translator: this is used in the context of three strings put together - "Sort sheet by | column X | (A to Z)" (the | symbol is used to show the separation between the different strings), and it's separate because "column X" needs to be bold, the order of these three strings cannot be changed and they will be separated by spaces
       'Sort sheet by': c('sheets_2025:Spreadsheet editor menubar data menu (sort submenu)').t`Sort sheet by`,
+      'Sort range': c('sheets_2025:Spreadsheet editor menubar data menu').t`Sort range`,
+      // translator: this is used in the context of three strings put together - "Sort range by | column X | (A to Z)" (the | symbol is used to show the separation between the different strings), and it's separate because "column X" needs to be bold, the order of these three strings cannot be changed and they will be separated by spaces
+      'Sort range by': c('sheets_2025:Spreadsheet editor menubar data menu (sort submenu)').t`Sort range by`,
       // translator: this is used in the context of three strings put together - "Sort sheet by | column X | (A to Z)" (the | symbol is used to show the separation between the different strings), and it's separate because "column X" needs to be bold, the order of these three strings cannot be changed and they will be separated by spaces
       '(A to Z)': c('sheets_2025:Spreadsheet editor menubar data menu (sort submenu)').t`(A to Z)`,
       // translator: this is used in the context of three strings put together - "Sort sheet by | column X | (Z to A)" (the | symbol is used to show the separation between the different strings), and it's separate because "column X" needs to be bold, the order of these three strings cannot be changed and they will be separated by spaces

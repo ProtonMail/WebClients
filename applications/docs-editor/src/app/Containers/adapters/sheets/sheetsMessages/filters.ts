@@ -16,6 +16,8 @@ export function createFiltersMessages(): Pick<
       'Sort Z → A': c('sheets_2025:Spreadsheet filter menu').t`Sort Z → A`,
       Apply: c('sheets_2025:Spreadsheet filter menu').t`Apply`,
       Cancel: c('sheets_2025:Spreadsheet filter menu').t`Cancel`,
+      // translator: label read by screen readers for the handle that widens the filter menu when dragged
+      'Resize filter menu': c('sheets_2025:Spreadsheet filter menu').t`Resize filter menu`,
     },
     filterByCondition: {
       'Filter by condition': c('sheets_2025:Spreadsheet filter menu').t`Filter by condition`,
