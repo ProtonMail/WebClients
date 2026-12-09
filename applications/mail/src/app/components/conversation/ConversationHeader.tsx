@@ -27,7 +27,7 @@ const ConversationHeader = ({ className, loading, element, showBackButton = fals
     const subjectElement = useMemo(
         () =>
             !!element?.Subject && highlightSubject ? (
-                highlightMetadata(element.Subject, true).resultJSX
+                highlightMetadata({ id: element.ID, field: 'subject' }, element.Subject, true).resultJSX
             ) : (
                 <span>{element?.Subject}</span>
             ),

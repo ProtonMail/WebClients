@@ -52,6 +52,7 @@ interface Props {
     onContactEdit: (props: ContactEditProps) => void;
     customDataTestId?: string;
     hasHeading?: boolean;
+    messageID?: string;
 }
 
 const MailRecipientItemSingle = ({
@@ -70,6 +71,7 @@ const MailRecipientItemSingle = ({
     onContactEdit,
     customDataTestId,
     hasHeading = false,
+    messageID,
 }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
     const history = useHistory();
@@ -250,6 +252,7 @@ const MailRecipientItemSingle = ({
                 isExpanded={isExpanded}
                 customDataTestId={customDataTestId}
                 hasHeading={hasHeading}
+                messageID={messageID}
             />
             {renderTrustPublicKeyModal && <TrustPublicKeyModal contact={contact} {...trustPublicKeyModalProps} />}
             {blockSenderModal}

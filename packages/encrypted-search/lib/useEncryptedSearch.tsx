@@ -1310,7 +1310,7 @@ export const useEncryptedSearch = <ESItemMetadata extends Object, ESSearchParame
      * the inserted mark tags. The UI should automatically scroll, if possible, to said first tag
      * @returns the string containing the markdown
      */
-    const highlightString: HighlightString = (content, setAutoScroll) => {
+    const highlightString: HighlightString = (_target, content, setAutoScroll) => {
         const { esSearchParams } = getSearchParams();
         if (!esSearchParams) {
             return content;
@@ -1335,7 +1335,7 @@ export const useEncryptedSearch = <ESItemMetadata extends Object, ESSearchParame
      * markdown tag has been added to the given string, while resultJSX is the actual React node to be
      * displayed
      */
-    const highlightMetadata: HighlightMetadata = (metadata, isBold, trim) => {
+    const highlightMetadata: HighlightMetadata = (_target, metadata, isBold, trim) => {
         const noData = {
             numOccurrences: 0,
             resultJSX: <span>{metadata}</span>,

@@ -80,6 +80,7 @@ const HeaderCollapsed = ({
                 <RecipientItem
                     message={message}
                     recipientOrGroup={{ recipient: message.data?.Sender }}
+                    messageID={message.data?.ID}
                     isLoading={!messageLoaded}
                     showDropdown={false}
                     hideAddress={true}

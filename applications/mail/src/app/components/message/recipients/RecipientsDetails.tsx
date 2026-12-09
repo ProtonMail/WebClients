@@ -47,6 +47,7 @@ const RecipientsDetails = ({
                     isPrintModal={isPrintModal}
                     onContactDetails={onContactDetails}
                     onContactEdit={onContactEdit}
+                    messageID={message.data?.ID}
                 />
             ) : (
                 <EORecipientsList list={ToList} isLoading={isLoading} showDropdown={showDropdown} />
@@ -65,6 +66,7 @@ const RecipientsDetails = ({
                     isPrintModal={isPrintModal}
                     onContactDetails={onContactDetails}
                     onContactEdit={onContactEdit}
+                    messageID={message.data?.ID}
                 />
             ) : (
                 <EORecipientsList list={CCList} isLoading={isLoading} showDropdown={showDropdown} />
@@ -83,6 +85,7 @@ const RecipientsDetails = ({
                     isPrintModal={isPrintModal}
                     onContactDetails={onContactDetails}
                     onContactEdit={onContactEdit}
+                    messageID={message.data?.ID}
                 />
             ) : (
                 <EORecipientsList list={BCCList} isLoading={isLoading} showDropdown={showDropdown} />
@@ -94,6 +97,7 @@ const RecipientsDetails = ({
         <RecipientItem
             recipientOrGroup={{}}
             isLoading={isLoading}
+            messageID={message.data?.ID}
             showDropdown={showDropdown}
             isOutside={isOutside}
             onContactDetails={onContactDetails}

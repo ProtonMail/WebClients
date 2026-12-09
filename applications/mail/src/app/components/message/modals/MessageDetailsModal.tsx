@@ -255,6 +255,7 @@ const MessageDetailsModal = ({
                         <RecipientItem
                             recipientOrGroup={{ recipient: sender }}
                             isLoading={!messageLoaded}
+                            messageID={message.data?.ID}
                             onContactDetails={onContactDetails}
                             onContactEdit={onContactEdit}
                         />
