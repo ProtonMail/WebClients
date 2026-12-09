@@ -509,6 +509,12 @@ im.$media-expressions: $media-expressions;
 	&__value {
 		font-variant-numeric: tabular-nums;
 	}
+
+	&__figures {
+		display: flex;
+		flex-wrap: wrap;
+		gap: rem(4) rem(24);
+	}
 }
 
 .api-usage-models-grid {
@@ -562,15 +568,23 @@ im.$media-expressions: $media-expressions;
 
 .api-usage-chart-legend {
 	font: var(--lumo-type-label-small);
+}
 
-	span {
-		&::before {
-			content: '';
-			inline-size: rem(7);
-			block-size: rem(7);
-			border-radius: rem(2);
-			background: var(--swatch);
-		}
+.api-usage-swatch {
+	&::before {
+		content: '';
+		inline-size: rem(9);
+		block-size: rem(9);
+		border-radius: rem(2);
+		background: var(--swatch);
+	}
+
+	&--hatched::before {
+		background: repeating-linear-gradient(
+			-45deg,
+			var(--swatch) 0 4.1px,
+			color-mix(in srgb, var(--swatch) 45%, transparent) 4.1px 5.7px
+		);
 	}
 }
 

@@ -13,6 +13,7 @@ import {
     ARRIVAL,
     COLUMN,
     COLUMNS_SCALE_ID,
+    HATCH,
     LINE,
     SKELETON_LABELS,
     VALUE_AXIS_WIDTH,
@@ -305,12 +306,120 @@ describe('VerticalBarChart line', () => {
     });
 });
 
+interface HatchTile {
+    width: number;
+    fillStyle: string;
+    strokeStyle: string;
+    globalCompositeOperation: string;
+}
+
+const stubHatchTiles = ({ drawsPatterns = true } = {}) => {
+    const tiles: HatchTile[] = [];
+    const patternTransforms: unknown[] = [];
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+        const tile: Record<string, unknown> = {
+            scale: vi.fn(),
+            fillRect: vi.fn(),
+            beginPath: vi.fn(),
+            moveTo: vi.fn(),
+            lineTo: vi.fn(),
+            stroke: vi.fn(() =>
+                tiles.push({
+                    width: this.width,
+                    fillStyle: tile.fillStyle as string,
+                    strokeStyle: tile.strokeStyle as string,
+                    globalCompositeOperation: tile.globalCompositeOperation as string,
+                })
+            ),
+            createPattern: vi.fn(() =>
+                drawsPatterns
+                    ? {
+                          hatchedTile: tiles.length,
+                          setTransform: (transform: unknown) => patternTransforms.push(transform),
+                      }
+                    : null
+            ),
+        };
+        return tile;
+    } as unknown as typeof HTMLCanvasElement.prototype.getContext);
+    return { tiles, patternTransforms };
+};
+
+const hatchedTiles = (colors: unknown[]) => colors.map((color) => (color as { hatchedTile: number }).hatchedTile);
+
 describe('VerticalBarChart shades', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('draws a light series in a lighter shade of its fill', () => {
         render(<VerticalBarChart labels={labels} series={[{ ...series[0], light: true }, series[1]]} />);
 
         expect(datasetColors(0)).toEqual(Array(3).fill(shade(COLOR.info, ALPHA.light)));
         expect(datasetColors(1)).toEqual(Array(3).fill(COLOR.primary));
+    });
+
+    it('stripes a hatched series by cutting see-through stripes out of its fill', () => {
+        const { tiles } = stubHatchTiles();
+
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }, series[1]]} />);
+
+        expect(hatchedTiles(datasetColors(0))).toEqual([1, 2, 3]);
+        expect(tiles).toEqual(
+            Array(3).fill({
+                width: HATCH.size,
+                fillStyle: COLOR.info,
+                strokeStyle: 'rgba(0, 0, 0, 0.55)',
+                globalCompositeOperation: 'destination-out',
+            })
+        );
+        expect(datasetColors(1)).toEqual(Array(3).fill(COLOR.primary));
+    });
+
+    it('draws the stripes at the screen pixel ratio, so they stay sharp', () => {
+        vi.stubGlobal('devicePixelRatio', 2);
+        const { tiles, patternTransforms } = stubHatchTiles();
+
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }]} />);
+
+        expect(tiles.map(({ width }) => width)).toEqual(Array(3).fill(HATCH.size * 2));
+        expect(patternTransforms).toEqual(Array(3).fill({ a: 0.5, d: 0.5 }));
+    });
+
+    it('stripes a hatched series at rest and while hovered, when the columns rest in a tint', () => {
+        const { tiles } = stubHatchTiles();
+
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }]} highlightOnHover />);
+
+        expect(hatchedTiles(datasetAt(0).hoverBackgroundColor as unknown[])).toEqual([1, 2, 3]);
+        expect(hatchedTiles(datasetColors(0))).toEqual([4, 5, 6]);
+        expect(tiles.slice(3).map(({ fillStyle }) => fillStyle)).toEqual(Array(3).fill(shade(COLOR.info, ALPHA.rest)));
+    });
+
+    it('stripes a highlighted column of a hatched series over the highlight colour', () => {
+        const { tiles } = stubHatchTiles();
+
+        render(
+            <VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }]} highlightedIndexes={[1]} />
+        );
+
+        expect(tiles.map(({ fillStyle }) => fillStyle)).toEqual([COLOR.info, COLOR.warning, COLOR.info]);
+    });
+
+    it('keeps a hatched series in its plain fill where the browser cannot draw a pattern', () => {
+        vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }]} />);
+
+        expect(datasetColors(0)).toEqual(Array(3).fill(COLOR.info));
+    });
+
+    it('keeps a hatched series in its plain fill where the browser cannot make a pattern of the tile', () => {
+        stubHatchTiles({ drawsPatterns: false });
+
+        render(<VerticalBarChart labels={labels} series={[{ ...series[0], hatched: true }]} />);
+
+        expect(datasetColors(0)).toEqual(Array(3).fill(COLOR.info));
     });
 
     it('rests the columns in a tint and paints them whole while hovered, when asked', () => {

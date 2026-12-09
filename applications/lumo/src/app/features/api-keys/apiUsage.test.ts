@@ -17,8 +17,10 @@ import {
     getUsageCsv,
     getPeriodDates,
     isChatHiddenByModelFilter,
+    getShownModelUsage,
     getSourceUsageDays,
     getUsageRows,
+    getUsageSourceLabel,
     sumUsage,
 } from './apiUsage';
 
@@ -117,16 +119,17 @@ describe('sumUsage', () => {
                 row({ InputTokens: 15, OutputTokens: 20, CostMicros: 1_500_000 }),
                 row({ InputTokens: 1, OutputTokens: 2, CostMicros: 500_000 }),
             ])
-        ).toEqual({ inputTokens: 16, cachedInputTokens: 0, outputTokens: 22, cost: 2 });
+        ).toEqual({ inputTokens: 16, uncachedInputTokens: 16, cachedInputTokens: 0, outputTokens: 22, cost: 2 });
     });
 
     it('has no cost when a model has no known price', () => {
         expect(sumUsage([row({ CostMicros: null }), row({ CostMicros: 250_000 })]).cost).toBeNull();
     });
 
-    it('counts cached input tokens as input, and apart', () => {
+    it('counts cached input tokens as input, and apart from the uncached input', () => {
         expect(sumUsage([row({ InputTokens: 10, CachedInputTokens: 5 }), row({ InputTokens: 1 })])).toMatchObject({
             inputTokens: 16,
+            uncachedInputTokens: 11,
             cachedInputTokens: 5,
         });
     });
@@ -148,31 +151,75 @@ describe('getAverageDailySpend', () => {
 });
 
 describe('getSourceUsageDays', () => {
-    it('splits each day between API and chat tokens', () => {
+    it('splits each day between API and chat tokens, uncached input apart from cached input', () => {
         const [quietDay, busyDay] = getSourceUsageDays(
             [
-                row({ Date: '2026-11-02', InputTokens: 3, OutputTokens: 1, CostMicros: 1_000_000 }),
-                row({ Date: '2026-11-02', ClientType: 'frontend', InputTokens: 5, OutputTokens: 2 }),
+                row({
+                    Date: '2026-11-02',
+                    InputTokens: 3,
+                    CachedInputTokens: 4,
+                    OutputTokens: 1,
+                    CostMicros: 1_000_000,
+                }),
+                row({
+                    Date: '2026-11-02',
+                    ClientType: 'frontend',
+                    InputTokens: 5,
+                    CachedInputTokens: 6,
+                    OutputTokens: 2,
+                }),
             ],
             ['2026-11-01', '2026-11-02']
         );
 
         expect(quietDay).toEqual({
             date: '2026-11-01',
-            apiInputTokens: 0,
+            apiUncachedInputTokens: 0,
+            apiCachedInputTokens: 0,
             apiOutputTokens: 0,
-            chatInputTokens: 0,
+            chatUncachedInputTokens: 0,
+            chatCachedInputTokens: 0,
             chatOutputTokens: 0,
             cost: 0,
         });
         expect(busyDay).toEqual({
             date: '2026-11-02',
-            apiInputTokens: 3,
+            apiUncachedInputTokens: 3,
+            apiCachedInputTokens: 4,
             apiOutputTokens: 1,
-            chatInputTokens: 5,
+            chatUncachedInputTokens: 5,
+            chatCachedInputTokens: 6,
             chatOutputTokens: 2,
             cost: 1,
         });
+    });
+});
+
+describe('getShownModelUsage', () => {
+    const rows = [
+        row({ Model: 'lumo-lite', InputTokens: 1 }),
+        row({ Model: 'lumo-max', InputTokens: 7, CachedInputTokens: 3 }),
+    ];
+
+    it('has the usage of every priced model when no model is selected', () => {
+        expect(
+            getShownModelUsage(rows, 'all').map(({ model, uncachedInputTokens }) => [model, uncachedInputTokens])
+        ).toEqual([
+            ['lumo-lite', 1],
+            ['lumo-max', 7],
+        ]);
+    });
+
+    it('has only the usage of the selected model', () => {
+        expect(getShownModelUsage(rows, 'lumo-max')).toEqual([
+            { model: 'lumo-max', uncachedInputTokens: 7, cachedInputTokens: 3, outputTokens: 0, cost: 0 },
+        ]);
+    });
+});
+
+describe('getUsageSourceLabel', () => {
+    it('names every source', () => {
+        expect((['all', 'api', 'chat'] as const).map(getUsageSourceLabel)).toEqual(['All sources', 'API', 'Chat']);
     });
 });
 

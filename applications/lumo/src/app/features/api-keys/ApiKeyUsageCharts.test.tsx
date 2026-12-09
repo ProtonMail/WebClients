@@ -3,8 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { ApiKeyUsageExpanded } from './ApiKeyUsageCharts';
 
 vi.mock('./ApiTokenUsageChart', () => ({
-    ApiTokenUsageChart: ({ days }: { days: unknown[] }) => (
-        <div data-testid="token-usage-chart">{JSON.stringify(days)}</div>
+    ApiTokenUsageChart: ({ days, series }: { days: unknown[]; series: { getLabel: () => string }[] }) => (
+        <div data-testid="token-usage-chart" data-series={series.map(({ getLabel }) => getLabel()).join()}>
+            {JSON.stringify(days)}
+        </div>
     ),
 }));
 
@@ -27,7 +29,7 @@ describe('ApiKeyUsageExpanded', () => {
         expect(JSON.parse(screen.getByTestId('token-usage-chart').textContent ?? '')).toEqual([
             { date: '2026-11-09', apiInputTokens: 3, apiOutputTokens: 1 },
         ]);
+        expect(screen.getByTestId('token-usage-chart')).toHaveAttribute('data-series', 'API input,API output');
         expect(screen.getByText('API input')).toBeInTheDocument();
-        expect(screen.queryByText('Chat input')).not.toBeInTheDocument();
     });
 });

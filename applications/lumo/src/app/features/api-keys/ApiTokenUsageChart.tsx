@@ -1,26 +1,24 @@
-import { useCallback, useMemo } from 'react';
+import { Fragment, useCallback, useMemo } from 'react';
 
 import { c } from 'ttag';
 
 import { VerticalBarChart } from '@proton/charts/VerticalBarChart';
 import type { ColumnSeries, TooltipHover } from '@proton/charts/VerticalBarChart.types';
 
-import { TOKEN_SERIES } from './ApiTokenUsageLegend';
+import { type TokenSeries, type TokenSeriesDay, groupTokenSeriesBySource } from './ApiTokenUsageLegend';
 import { formatTokenCount, shortDayLabel } from './apiKeysHelpers';
+import { getUsageSourceLabel } from './apiUsage';
 
-export interface ApiTokenUsageChartDay {
+export type ApiTokenUsageChartDay = TokenSeriesDay & {
     date: string;
-    apiInputTokens: number;
-    apiOutputTokens: number;
-    chatInputTokens?: number;
-    chatOutputTokens?: number;
     cost?: number | null;
-}
+};
 
-const getDayTokens = (day: ApiTokenUsageChartDay) => TOKEN_SERIES.reduce((sum, { key }) => sum + (day[key] ?? 0), 0);
+const getDayTokens = (day: ApiTokenUsageChartDay, series: TokenSeries[]) =>
+    series.reduce((sum, { key }) => sum + (day[key] ?? 0), 0);
 
-const getYAxisMaximum = (days: ApiTokenUsageChartDay[]) => {
-    const peak = Math.max(0, ...days.map(getDayTokens));
+const getYAxisMaximum = (days: ApiTokenUsageChartDay[], series: TokenSeries[]) => {
+    const peak = Math.max(0, ...days.map((day) => getDayTokens(day, series)));
     if (peak === 0) {
         return 1;
     }
@@ -32,27 +30,30 @@ const getYAxisMaximum = (days: ApiTokenUsageChartDay[]) => {
 
 export const ApiTokenUsageChart = ({
     days,
+    series,
     height = 260,
     formatBalance,
 }: {
     days: ApiTokenUsageChartDay[];
+    series: TokenSeries[];
     height?: number;
     formatBalance?: (value: number | null) => string;
 }) => {
     const labels = useMemo(() => days.map((day) => shortDayLabel(day.date)), [days]);
 
-    const series: ColumnSeries[] = useMemo(
+    const columns: ColumnSeries[] = useMemo(
         () =>
-            TOKEN_SERIES.map(({ key, fill, light, getLabel }) => ({
+            series.map(({ key, fill, light, hatched, getLabel }) => ({
                 name: getLabel(),
                 values: days.map((day) => day[key] ?? 0),
                 fill,
                 light,
+                hatched,
             })),
-        [days]
+        [days, series]
     );
 
-    const valueRange = useMemo(() => ({ min: 0, max: getYAxisMaximum(days) }), [days]);
+    const valueRange = useMemo(() => ({ min: 0, max: getYAxisMaximum(days, series) }), [days, series]);
 
     const renderTooltip = useCallback(
         ({ index }: TooltipHover) => {
@@ -64,11 +65,18 @@ export const ApiTokenUsageChart = ({
             return (
                 <div className="api-usage-chart-tooltip flex flex-column gap-1 px-3 py-2.5 border radius-8 lumo-body-small lumo-color-glyph-mid lumo-bg-panel-elevated lumo-elevation-3">
                     <strong>{shortDayLabel(day.date)}</strong>
-                    {TOKEN_SERIES.filter(({ key }) => day[key]).map(({ key, getLabel }) => (
-                        <span key={key}>
-                            {getLabel()}: {formatTokenCount(day[key] ?? 0)}
-                        </span>
-                    ))}
+                    {groupTokenSeriesBySource(series.filter(({ key }) => day[key])).map(
+                        ({ source, series: sourceSeries }) => (
+                            <Fragment key={source ?? 'key'}>
+                                {source && <strong>{getUsageSourceLabel(source)}</strong>}
+                                {sourceSeries.map(({ key, getLabel }) => (
+                                    <span key={key}>
+                                        {getLabel()}: {formatTokenCount(day[key] ?? 0)}
+                                    </span>
+                                ))}
+                            </Fragment>
+                        )
+                    )}
                     {day.cost !== undefined && formatBalance && (
                         <span>
                             {c('collider_2025: Label').t`Balance used`}: {formatBalance(day.cost)}
@@ -77,14 +85,14 @@ export const ApiTokenUsageChart = ({
                 </div>
             );
         },
-        [days, formatBalance]
+        [days, series, formatBalance]
     );
 
     return (
         <div className="w-full h-custom" style={{ '--h-custom': `${height}px` }}>
             <VerticalBarChart
                 labels={labels}
-                series={series}
+                series={columns}
                 valueRange={valueRange}
                 wideColumns
                 transformYAxisValue={formatTokenCount}

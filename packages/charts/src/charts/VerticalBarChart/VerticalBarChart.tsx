@@ -19,6 +19,7 @@ import {
     ARRIVAL,
     COLUMN,
     COLUMNS_SCALE_ID,
+    HATCH,
     LINE,
     NO_LABEL,
     NO_LATEST_POINT,
@@ -37,6 +38,35 @@ const NO_SERIES: ColumnSeries[] = [];
 const NO_HIGHLIGHTS: number[] = [];
 
 const withAlpha = (value: string, alpha: number) => parseColor(value)?.alpha(alpha)?.rgbString() ?? value;
+
+const hatch = (color: string): CanvasPattern | string => {
+    const ratio = window.devicePixelRatio || 1;
+    const tile = document.createElement('canvas');
+    tile.width = HATCH.size * ratio;
+    tile.height = HATCH.size * ratio;
+    const context = tile.getContext('2d');
+    if (!context) {
+        return color;
+    }
+
+    context.scale(ratio, ratio);
+    context.fillStyle = color;
+    context.fillRect(0, 0, HATCH.size, HATCH.size);
+    context.globalCompositeOperation = 'destination-out';
+    context.strokeStyle = `rgba(0, 0, 0, ${HATCH.stripeAlpha})`;
+    context.lineWidth = HATCH.stripeWidth;
+    context.beginPath();
+    // Each stripe overruns the tile by a whole tile, so its line caps fall outside and the corners join seamlessly.
+    [-HATCH.size, 0, HATCH.size].forEach((offset) => {
+        context.moveTo(offset - HATCH.size, 2 * HATCH.size);
+        context.lineTo(offset + 2 * HATCH.size, -HATCH.size);
+    });
+    context.stroke();
+
+    const pattern = context.createPattern(tile, 'repeat');
+    pattern?.setTransform({ a: 1 / ratio, d: 1 / ratio });
+    return pattern ?? color;
+};
 
 export const VerticalBarChart = ({
     mode = 'view',
@@ -81,7 +111,7 @@ export const VerticalBarChart = ({
         const highlighted = new Set(highlightedIndexes);
         const topmost = stack.length - 1;
 
-        const columns = stack.map(({ name, values, fill, light }, stackIndex) => {
+        const columns = stack.map(({ name, values, fill, light, hatched }, stackIndex) => {
             const shade = (index: number) => {
                 if (isLoading) {
                     return colors.border;
@@ -89,9 +119,10 @@ export const VerticalBarChart = ({
                 const color = colors[highlighted.has(index) ? highlightFill : fill];
                 return light ? withAlpha(color, ALPHA.light) : color;
             };
-            const hoverColors = values.map((_value, index) => shade(index));
+            const paint = (color: string) => (hatched ? hatch(color) : color);
+            const hoverColors = values.map((_value, index) => paint(shade(index)));
             const restColors = highlightOnHover
-                ? hoverColors.map((color) => withAlpha(color, ALPHA.rest))
+                ? values.map((_value, index) => paint(withAlpha(shade(index), ALPHA.rest)))
                 : hoverColors;
 
             return {

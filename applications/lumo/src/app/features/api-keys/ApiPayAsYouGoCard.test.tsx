@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
 import { ApiUsageModelStats } from './ApiUsageModelStats';
 
-describe('token prices', () => {
+describe('pay-as-you-go prices and model usage', () => {
     it('lists the pay-as-you-go prices in credits', () => {
         render(<ApiPayAsYouGoCard />);
 
@@ -14,7 +14,7 @@ describe('token prices', () => {
         expect(screen.queryByText(/\$/)).not.toBeInTheDocument();
     });
 
-    it('shows input, cached input and output each with its rate in credits', () => {
+    it('shows a model’s uncached input, cached input, output and balance used, without rates', () => {
         render(
             <ApiUsageModelStats
                 usage={{
@@ -27,12 +27,13 @@ describe('token prices', () => {
             />
         );
 
-        expect(screen.getByRole('group', { name: 'lumo-max' }).textContent).toMatch(
-            /Input2\.6k1\.5 credits per 1M tokens.*Cached input9\.0k0\.3 credits per 1M tokens.*Output35 credits per 1M tokens.*Balance used0\.01 credits/
+        expect(screen.getByRole('group', { name: 'lumo-max' })).toHaveTextContent(
+            'lumo-maxUncached input2.6kCached input9.0kOutput3Balance used0.01 credits'
         );
+        expect(screen.queryByText(/per 1M tokens/)).not.toBeInTheDocument();
     });
 
-    it('shows the cached input of a model without a known price, without rates', () => {
+    it('shows the cached input of a model without a known price', () => {
         render(
             <ApiUsageModelStats
                 usage={{
@@ -46,8 +47,7 @@ describe('token prices', () => {
         );
 
         expect(screen.getByRole('group', { name: 'lumo-next' })).toHaveTextContent(
-            'Input4Cached input20Output1Balance usedNot priced yet'
+            'Uncached input4Cached input20Output1Balance usedNot priced yet'
         );
-        expect(screen.queryByText(/per 1M tokens/)).not.toBeInTheDocument();
     });
 });

@@ -13,11 +13,11 @@ import type { LumoCreditAutoTopUpStatus } from '@proton/payments/core/api/lumoCr
 
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import { useDebugApiCreditBalance, useDebugApiEmptyUsage } from '../../services/apiUsageDebugStore';
-import { API_TOKEN_PRICING_MODEL_IDS, type ApiTokenPricingModelId, formatCredits } from '../api-docs/apiTokenPricing';
+import { type ApiTokenPricingModelId, formatCredits } from '../api-docs/apiTokenPricing';
 import { ApiBalanceSettingsModal, getAutoTopUpSummary } from './ApiBalanceSettingsModal';
 import { ApiPayAsYouGoCard } from './ApiPayAsYouGoCard';
 import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend, getSwatchStyle } from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend, USAGE_TOKEN_SERIES, getSwatchClassName, getSwatchStyle } from './ApiTokenUsageLegend';
 import { ApiUsageMembers } from './ApiUsageMembers';
 import { ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { ApiUsageModelStats } from './ApiUsageModelStats';
@@ -26,14 +26,14 @@ import {
     type UsagePeriod,
     type UsageRow,
     type UsageSource,
-    filterRowsBySource,
     filterUsageRows,
-    getModelUsage,
     getAverageDailySpend,
     getCostLabel,
     getPeriodDates,
+    getShownModelUsage,
     getSourceUsageDays,
     getUsageCsv,
+    getUsageSourceLabel,
     isChatHiddenByModelFilter,
     sumUsage,
 } from './apiUsage';
@@ -49,28 +49,14 @@ const downloadUsageCsv = (csv: string, lastDate: string | undefined) => {
     URL.revokeObjectURL(url);
 };
 
-const getSourceFilterLabel = (source: 'all' | UsageSource) =>
-    ({
-        all: c('collider_2025: Label').t`All sources`,
-        api: c('collider_2025: Label').t`API`,
-        chat: c('collider_2025: Label').t`Chat`,
-    })[source];
-
-const SourceTokenSplit = ({
-    apiTokens,
-    chatTokens,
-    tokenType,
-}: {
-    apiTokens: number;
-    chatTokens: number;
-    tokenType: 'Input' | 'Output';
-}) => (
-    <span className="api-usage-chart-legend flex flex-wrap gap-2">
-        <span className="inline-flex items-center gap-1" style={getSwatchStyle(`api${tokenType}Tokens`)}>
-            {getSourceFilterLabel('api')} {formatTokenCount(apiTokens)}
-        </span>
-        <span className="inline-flex items-center gap-1" style={getSwatchStyle(`chat${tokenType}Tokens`)}>
-            {getSourceFilterLabel('chat')} {formatTokenCount(chatTokens)}
+const InputTokensFigure = ({ tokens, caption, hatched }: { tokens: number; caption: string; hatched: boolean }) => (
+    <span className="flex flex-column gap-0.5">
+        {formatTokenCount(tokens)}
+        <span
+            className={`${getSwatchClassName(hatched)} inline-flex items-center gap-1 lumo-label-small lumo-color-glyph`}
+            style={getSwatchStyle('neutral')}
+        >
+            {caption}
         </span>
     </span>
 );
@@ -90,15 +76,48 @@ const ApiUsageOverviewContent = ({
     selectedSource: 'all' | UsageSource;
     setSelectedSource: (source: 'all' | UsageSource) => void;
 }) => {
-    const totals = sumUsage(rows);
-    const apiTotals = sumUsage(filterRowsBySource(rows, 'api'));
-    const chatTotals = sumUsage(filterRowsBySource(rows, 'chat'));
-    const modelUsage = API_TOKEN_PRICING_MODEL_IDS.map((model) =>
-        getModelUsage(filterRowsBySource(rows, selectedSource), model)
-    );
-    const chartDays = getSourceUsageDays(filterUsageRows(rows, selectedSource, selectedModel), dates);
+    const filteredRows = filterUsageRows(rows, selectedSource, selectedModel);
+    const totals = sumUsage(filteredRows);
+    const series = USAGE_TOKEN_SERIES[selectedSource];
     return (
         <div className="api-usage-overview-content flex flex-column flex-nowrap gap-7">
+            <div className="flex flex-column gap-2">
+                <div className="flex flex-wrap gap-2">
+                    <fieldset className="api-usage-model-filter m-0 api-usage-model-filter--sources flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
+                        <legend className="sr-only">{c('collider_2025: Label').t`Filter token usage by source`}</legend>
+                        {(['all', 'api', 'chat'] as const).map((source) => (
+                            <button
+                                key={source}
+                                type="button"
+                                aria-pressed={selectedSource === source}
+                                onClick={() => setSelectedSource(source)}
+                            >
+                                {getUsageSourceLabel(source)}
+                            </button>
+                        ))}
+                    </fieldset>
+                    <fieldset className="api-usage-model-filter m-0 flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
+                        <legend className="sr-only">{c('collider_2025: Label').t`Filter token usage by model`}</legend>
+                        {(['all', 'lumo-lite', 'lumo-max'] as const).map((model) => (
+                            <button
+                                key={model}
+                                type="button"
+                                aria-pressed={selectedModel === model}
+                                onClick={() => setSelectedModel(model)}
+                            >
+                                {model === 'all' ? c('collider_2025: Label').t`All models` : model}
+                            </button>
+                        ))}
+                    </fieldset>
+                </div>
+                {isChatHiddenByModelFilter(rows, selectedModel, selectedSource) && (
+                    <p className="m-0 lumo-body-small lumo-color-glyph-mid">
+                        {c('collider_2025: Info')
+                            .t`Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.`}
+                    </p>
+                )}
+            </div>
+
             <div className="api-usage-metrics gap-2.5">
                 <ApiUsageMetricCard
                     icon="Coins"
@@ -109,28 +128,27 @@ const ApiUsageOverviewContent = ({
                 <ApiUsageMetricCard
                     icon="ArrowDownToLine"
                     label={c('collider_2025: Label').t`Input tokens`}
-                    value={formatTokenCount(totals.inputTokens)}
-                    hint={c('collider_2025: Info').t`Prompts and context`}
-                    breakdown={
-                        <SourceTokenSplit
-                            apiTokens={apiTotals.inputTokens}
-                            chatTokens={chatTotals.inputTokens}
-                            tokenType="Input"
-                        />
+                    value={
+                        <span className="api-usage-metric__figures">
+                            <InputTokensFigure
+                                tokens={totals.uncachedInputTokens}
+                                caption={c('collider_2025: Label (input tokens)').t`uncached`}
+                                hatched={false}
+                            />
+                            <InputTokensFigure
+                                tokens={totals.cachedInputTokens}
+                                caption={c('collider_2025: Label (input tokens)').t`cached`}
+                                hatched
+                            />
+                        </span>
                     }
+                    hint={c('collider_2025: Info').t`Prompts and context`}
                 />
                 <ApiUsageMetricCard
                     icon="ArrowUpFromLine"
                     label={c('collider_2025: Label').t`Output tokens`}
                     value={formatTokenCount(totals.outputTokens)}
                     hint={c('collider_2025: Info').t`Model responses`}
-                    breakdown={
-                        <SourceTokenSplit
-                            apiTokens={apiTotals.outputTokens}
-                            chatTokens={chatTotals.outputTokens}
-                            tokenType="Output"
-                        />
-                    }
                 />
             </div>
 
@@ -140,59 +158,25 @@ const ApiUsageOverviewContent = ({
                         <h4 className="m-0 lumo-label-small lumo-color-glyph">{c('collider_2025: Title')
                             .t`Token usage`}</h4>
                         <p className="m-0 mt-1 lumo-body-small lumo-color-glyph-mid">
-                            {c('collider_2025: Info').t`Daily usage by token type`}
+                            {c('collider_2025: Info').t`Daily usage by source and token type`}
                         </p>
                         <p className="m-0 lumo-body-small lumo-color-glyph-mid">
                             {c('collider_2025: Info').t`Days are in UTC.`}
                         </p>
                     </div>
-                    <div className="flex flex-column items-start gap-3 md:items-end">
-                        <div className="flex flex-wrap gap-2">
-                            <fieldset className="api-usage-model-filter m-0 api-usage-model-filter--sources flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
-                                <legend className="sr-only">{c('collider_2025: Label')
-                                    .t`Filter token usage by source`}</legend>
-                                {(['all', 'api', 'chat'] as const).map((source) => (
-                                    <button
-                                        key={source}
-                                        type="button"
-                                        aria-pressed={selectedSource === source}
-                                        onClick={() => setSelectedSource(source)}
-                                    >
-                                        {getSourceFilterLabel(source)}
-                                    </button>
-                                ))}
-                            </fieldset>
-                            <fieldset className="api-usage-model-filter m-0 flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
-                                <legend className="sr-only">{c('collider_2025: Label')
-                                    .t`Filter token usage by model`}</legend>
-                                {(['all', 'lumo-lite', 'lumo-max'] as const).map((model) => (
-                                    <button
-                                        key={model}
-                                        type="button"
-                                        aria-pressed={selectedModel === model}
-                                        onClick={() => setSelectedModel(model)}
-                                    >
-                                        {model === 'all' ? c('collider_2025: Label').t`All models` : model}
-                                    </button>
-                                ))}
-                            </fieldset>
-                        </div>
-                        <ApiTokenUsageLegend source={selectedSource} />
-                        {isChatHiddenByModelFilter(rows, selectedModel, selectedSource) && (
-                            <p className="m-0 lumo-body-small lumo-color-glyph-mid">
-                                {c('collider_2025: Info')
-                                    .t`Chat usage isn't broken down by model. Select All models to include it.`}
-                            </p>
-                        )}
-                    </div>
+                    <ApiTokenUsageLegend series={series} />
                 </div>
                 <div className="api-usage-main-chart">
-                    <ApiTokenUsageChart days={chartDays} formatBalance={getCostLabel} />
+                    <ApiTokenUsageChart
+                        days={getSourceUsageDays(filteredRows, dates)}
+                        series={series}
+                        formatBalance={getCostLabel}
+                    />
                 </div>
             </section>
 
             <div className="api-usage-models-grid gap-2.5">
-                {modelUsage.map((usage) => (
+                {getShownModelUsage(filteredRows, selectedModel).map((usage) => (
                     <ApiUsageModelStats key={usage.model} usage={usage} />
                 ))}
             </div>

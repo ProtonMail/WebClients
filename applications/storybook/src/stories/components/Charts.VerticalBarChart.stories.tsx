@@ -54,6 +54,31 @@ const tokenUsage: ColumnSeries[] = [
     },
 ];
 
+/** Uncached input, cached input and output per source: cached input striped over its source's full colour. */
+const cachedTokenUsage: ColumnSeries[] = [
+    { name: 'API uncached input', values: apiTokens, fill: 'primary' },
+    {
+        name: 'API cached input',
+        values: apiTokens.map((value) => Math.round(value * 0.35)),
+        fill: 'primary',
+        hatched: true,
+    },
+    { name: 'API output', values: apiTokens.map((value) => Math.round(value * 0.4)), fill: 'primary', light: true },
+    { name: 'Chat uncached input', values: apiTokens.map((value) => Math.round(value * 0.3)), fill: 'warning' },
+    {
+        name: 'Chat cached input',
+        values: apiTokens.map((value) => Math.round(value * 0.1)),
+        fill: 'warning',
+        hatched: true,
+    },
+    {
+        name: 'Chat output',
+        values: apiTokens.map((value) => Math.round(value * 0.15)),
+        fill: 'warning',
+        light: true,
+    },
+];
+
 const price = [
     182.1, 183.4, 182.9, 184.2, 185.6, 185.1, 186.8, 186.2, 187.9, 189.3, 188.7, 190.2, 191.8, 191.1, 192.6, 194.1,
     193.4, 195.2, 196.8, 196.1, 197.5, 199.2, 198.4, 200.1, 201.7, 201.2, 202.9, 204.4, 203.8, 205.6,
@@ -243,6 +268,21 @@ export const LightShades: Story = {
         docs: {
             description: {
                 story: '`light` draws a series in a lighter shade of its fill, pairing it with the one in the full colour: here input and output tokens of each source.',
+            },
+        },
+    },
+};
+
+export const HatchedSeries: Story = {
+    args: {
+        series: cachedTokenUsage,
+        wideColumns: true,
+        transformTooltipValue: (value) => value.toLocaleString('en-US'),
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: '`hatched` cuts see-through stripes out of a series, telling it apart from another series in the same colour: here cached input, beside uncached input and the lighter output of each source.',
             },
         },
     },
