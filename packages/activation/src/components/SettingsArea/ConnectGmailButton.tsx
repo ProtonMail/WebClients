@@ -12,14 +12,17 @@ import useModalState from '@proton/components/components/modalTwo/useModalState'
 import { hasPaidMail } from '@proton/shared/lib/user/helpers';
 import googleLogo from '@proton/styles/assets/img/import/providers/google.svg';
 
+import type { ConnectBYOEAddressFailure, ConnectBYOEAddressResult } from '../../byoe/connectBYOEAddress.interface';
 import { useBYOEGating } from '../../byoe/useBYOEGating';
+import { useConnectBYOEAddress } from '../../byoe/useConnectBYOEAddress';
 import { getBYOEDisabledNotification } from '../../constants';
 import useBYOEAddressesCounts from '../../hooks/useBYOEAddressesCounts';
-import useSetupGmailBYOEAddress from '../../hooks/useSetupGmailBYOEAddress';
-import type { EASY_SWITCH_SOURCES, TIME_PERIOD } from '../../interface';
+import useMarkBYOEInboxCleanupDue from '../../hooks/useMarkBYOEInboxCleanupDue';
+import type { EASY_SWITCH_SOURCES, ImportToken, TIME_PERIOD } from '../../interface';
 import { setBYOEFlowResult } from '../../logic/byoeFlow/byoeFlow.slice';
 import { useEasySwitchDispatch } from '../../logic/store';
 import { changeCreateLoadingState } from '../../logic/sync/sync.actions';
+import { trackAccountImportBYOEAuthenticated, trackAccountImportBYOEError } from '../../telemetry/accountImportFlow';
 import AddressLinkedToAnotherAccountModal from '../Modals/AddressLinkedToAnotherAccountModal/AddressLinkedToAnotherAccountModal';
 import BYOEConversionModal from '../Modals/BYOEConversionModal/BYOEConversionModal';
 import { ClaimableAddressModal } from '../Modals/ClaimableAddressModal/ClaimableAddressModal';
@@ -75,30 +78,129 @@ const ConnectGmailButton = ({
         { email: string; importEmails: boolean; importPeriod: TIME_PERIOD | undefined } | undefined
     >();
 
-    const { handleBYOEWithImportCallback, handleClaimAddress } = useSetupGmailBYOEAddress({
-        showSuccessModal: (connectedAddress: string, importEmails: boolean) => {
-            easySwitchDispatch(
-                setBYOEFlowResult({
-                    connectedAddress,
-                    isPaid: hasPaidMail(user),
-                    skipImport: !importEmails,
-                })
-            );
-        },
-        showAddressLinkedToAnotherAccountModal: () => {
-            setAddressLinkedToAnotherAccountModalOpen(true);
-        },
-        showClaimableAddressModal: (email: string, importEmails: boolean, importPeriod: TIME_PERIOD | undefined) => {
-            setClaimableAddress({ email, importEmails, importPeriod });
-            setClaimableAddressModalOpen(true);
-        },
-        onComplete: () => {
-            easySwitchDispatch(changeCreateLoadingState('idle'));
-            setSyncModalOpen(false);
-            setExpectedEmailAddress(undefined);
-        },
-        source,
-    });
+    const { connectBYOEAddress, claimBYOEAddress } = useConnectBYOEAddress({ source });
+    const markInboxCleanupDue = useMarkBYOEInboxCleanupDue();
+
+    const onConnectionComplete = () => {
+        easySwitchDispatch(changeCreateLoadingState('idle'));
+        setSyncModalOpen(false);
+        setExpectedEmailAddress(undefined);
+    };
+
+    /** The hook only reports what happened: what the user sees is decided here. */
+    const notifyFailure = (reason: ConnectBYOEAddressFailure) => {
+        switch (reason.type) {
+            case 'already-added':
+                createNotification({ type: 'error', text: c('Error').t`Address is already added to your account` });
+                break;
+            case 'linked-to-another-account':
+                setAddressLinkedToAnotherAccountModalOpen(true);
+                break;
+            case 'convert-failed':
+            case 'create-failed':
+                if (reason.message) {
+                    createNotification({ type: 'error', text: reason.message });
+                }
+                createNotification({
+                    type: 'error',
+                    text:
+                        reason.type === 'convert-failed'
+                            ? c('Error').t`Something went wrong while converting the address`
+                            : c('Error').t`Something went wrong while creating the address`,
+                });
+                break;
+            case 'unknown':
+                if (reason.message) {
+                    createNotification({ type: 'error', text: reason.message });
+                }
+                break;
+            default:
+                // no-access, claimable-address (handled by the caller), token errors (already notified)
+                break;
+        }
+    };
+
+    const handleConnectResult = async (result: ConnectBYOEAddressResult) => {
+        if (result.status === 'failure') {
+            if (result.reason.type === 'claimable-address') {
+                const { email, importEmails, importPeriod } = result.reason;
+                setClaimableAddress({ email, importEmails, importPeriod });
+                setClaimableAddressModalOpen(true);
+            } else {
+                notifyFailure(result.reason);
+            }
+            onConnectionComplete();
+            return;
+        }
+
+        // Not awaited: the success screen must not wait for two feature writes
+        void markInboxCleanupDue({ importEmails: result.importEmails });
+        onConnectionComplete();
+        easySwitchDispatch(
+            setBYOEFlowResult({
+                connectedAddress: result.address.Email,
+                isPaid: hasPaidMail(user),
+                skipImport: !result.importEmails,
+            })
+        );
+    };
+
+    const handleBYOEWithImportCallback = async ({
+        hasError,
+        importEmails,
+        importPeriod,
+        token,
+    }: {
+        hasError: boolean;
+        importEmails: boolean;
+        importPeriod: TIME_PERIOD | undefined;
+        token?: ImportToken;
+    }) => {
+        // The token could not be set up (already notified) or the user has no access to BYOE: close the modal
+        if (!hasAccessToBYOE || hasError || !token) {
+            if (hasAccessToBYOE) {
+                trackAccountImportBYOEError({ errorStep: 'authentication' });
+            }
+            onConnectionComplete();
+            return;
+        }
+
+        trackAccountImportBYOEAuthenticated();
+        const result = await connectBYOEAddress({
+            token,
+            importEmails,
+            importPeriod,
+            isUpsellShown: !hasPaidMail(user) && importEmails,
+        });
+        await handleConnectResult(result);
+    };
+
+    /** Returns whether the claim went through, so the claim modal knows it can close. */
+    const handleClaimAddress = async ({
+        account,
+        importEmails,
+        importPeriod,
+    }: {
+        account: string;
+        importEmails: boolean;
+        importPeriod: TIME_PERIOD | undefined;
+    }): Promise<boolean> => {
+        const result = await claimBYOEAddress({
+            email: account,
+            importEmails,
+            importPeriod,
+            isUpsellShown: !hasPaidMail(user) && importEmails,
+        });
+        // Once the claim itself succeeded, a failure while finalizing the address does not keep the modal open
+        const isClaimed = result.status === 'success' || result.stage === 'finalize';
+        if (result.status === 'failure' && !isClaimed) {
+            notifyFailure(result.reason);
+            onConnectionComplete();
+            return false;
+        }
+        await handleConnectResult(result);
+        return true;
+    };
 
     const handleCloseForwardingModal = (hasError?: boolean) => {
         if (!hasError) {

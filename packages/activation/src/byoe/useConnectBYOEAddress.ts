@@ -5,6 +5,7 @@ import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getApiError, getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { findUserAddress, getIsBYOEAddress } from '@proton/shared/lib/helpers/address';
 import { getEmailParts } from '@proton/shared/lib/helpers/email';
+import { traceError } from '@proton/shared/lib/helpers/sentry';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -40,6 +41,19 @@ import type {
 /** Returns a failure result with the given reason. */
 const fail = (reason: ConnectBYOEAddressFailure): ConnectBYOEAddressFailureResult => {
     return { status: 'failure', reason };
+};
+
+/**
+ * Message to show for an error. Errors that don't come from the API (for example a local key generation
+ * failure) have no API message: they fall back to their own message and are sent to Sentry.
+ */
+const getErrorMessage = (error: unknown): string | undefined => {
+    const apiMessage = getApiErrorMessage(error);
+    if (apiMessage) {
+        return apiMessage;
+    }
+    traceError(error);
+    return error instanceof Error ? error.message : undefined;
 };
 
 /** BYOE is Gmail only for now, so the provider is hardcoded to Google. Outlook will need it as a parameter. */
@@ -106,7 +120,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
                 }
             }
 
-            return fail({ type: 'unknown', message: getApiErrorMessage(error) });
+            return fail({ type: 'unknown', message: getErrorMessage(error) });
         }
     };
 
@@ -121,7 +135,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
                 await dispatch(updateBYOEAddressConnection({ address: existingAddress, type: 'reconnect' }));
                 return { status: 'finalized', address };
             } catch (error) {
-                const message = getApiErrorMessage(error);
+                const message = getErrorMessage(error);
                 return fail({ type: 'convert-failed', message });
             }
         }
@@ -131,7 +145,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
             const address = await dispatch(createBYOEAddress({ emailAddressParts: { Local: local, Domain: domain } }));
             return { status: 'finalized', address };
         } catch (error) {
-            const message = getApiErrorMessage(error);
+            const message = getErrorMessage(error);
             return fail({ type: 'create-failed', message });
         }
     };
@@ -152,32 +166,33 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         importEmails,
         importPeriod,
         isClaimedAddress,
+        isUpsellShown,
     }: {
         existingAddress: Address | undefined;
         account: string;
         importEmails: boolean;
         importPeriod?: TIME_PERIOD;
         isClaimedAddress: boolean;
+        isUpsellShown: boolean;
     }): Promise<ConnectBYOEAddressResult> => {
         const finalized = await finalizeAddress(existingAddress, account);
         if (finalized.status === 'failure') {
             trackAccountImportBYOEError({ errorStep: 'address_creation' });
-            return finalized;
+            return { ...finalized, stage: 'finalize' };
         }
         // Convert or create returned no address
         if (!finalized.address) {
             trackAccountImportBYOEError({ errorStep: 'address_creation' });
-            return fail({ type: 'unknown' });
+            return { ...fail({ type: 'unknown' }), stage: 'finalize' };
         }
 
         void easySwitchDispatch(loadSyncList());
         void easySwitchDispatch(loadImporters());
 
-        // The mobile flow has no upsell modal
         trackAccountImportBYOEFinished({
             hasImportEmails: importEmails,
             importPeriod,
-            isUpsellShown: false,
+            isUpsellShown,
             isClaimedAddress,
         });
 
@@ -188,10 +203,13 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         token,
         importEmails,
         importPeriod,
+        isUpsellShown = false,
     }: {
         token: ImportToken;
         importEmails: boolean;
         importPeriod?: TIME_PERIOD;
+        /** For telemetry: whether the caller shows an upsell after the connection. The mobile flow has none. */
+        isUpsellShown?: boolean;
     }): Promise<ConnectBYOEAddressResult> => {
         if (!hasAccessToBYOE) {
             return fail({ type: 'no-access' });
@@ -218,6 +236,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
             importEmails,
             importPeriod,
             isClaimedAddress: false,
+            isUpsellShown,
         });
     };
 
@@ -229,10 +248,13 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         email,
         importEmails,
         importPeriod,
+        isUpsellShown = false,
     }: {
         email: string;
         importEmails: boolean;
         importPeriod?: TIME_PERIOD;
+        /** For telemetry: whether the caller shows an upsell after the connection. The mobile flow has none. */
+        isUpsellShown?: boolean;
     }): Promise<ConnectBYOEAddressResult> => {
         if (!hasAccessToBYOE) {
             return fail({ type: 'no-access' });
@@ -260,6 +282,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
             importEmails,
             importPeriod,
             isClaimedAddress: true,
+            isUpsellShown,
         });
     };
 

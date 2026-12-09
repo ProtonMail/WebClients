@@ -6,6 +6,7 @@ import { useAddresses } from '@proton/account/addresses/hooks';
 import { buildAddress } from '@proton/account/testing/buildAddress';
 import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
 import { findUserAddress, getIsBYOEAddress } from '@proton/shared/lib/helpers/address';
+import { traceError } from '@proton/shared/lib/helpers/sentry';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { startEasySwitchSignupImportTask } from '../api/api';
@@ -32,6 +33,8 @@ import { useConnectBYOEAddress } from './useConnectBYOEAddress';
  */
 
 const mockEasySwitchDispatch = vi.fn();
+vi.mock('@proton/shared/lib/helpers/sentry', () => ({ traceError: vi.fn() }));
+
 vi.mock('../logic/store', () => ({
     useEasySwitchDispatch: () => mockEasySwitchDispatch,
 }));
@@ -335,7 +338,29 @@ describe('useConnectBYOEAddress', () => {
 
             const outcome = await connect();
 
-            expect(outcome).toEqual({ status: 'failure', reason: { type: 'convert-failed', message: 'Boom' } });
+            expect(outcome).toEqual({
+                status: 'failure',
+                stage: 'finalize',
+                reason: { type: 'convert-failed', message: 'Boom' },
+            });
+        });
+
+        it('should keep the message of a local error and send it to Sentry', async () => {
+            const error = new Error('Key generation failed');
+            mockDispatch.mockRejectedValue(error);
+
+            const outcome = await connect();
+
+            expect(outcome).toMatchObject({ reason: { type: 'create-failed', message: 'Key generation failed' } });
+            expect(traceError).toHaveBeenCalledWith(error);
+        });
+
+        it('should not send api errors to Sentry', async () => {
+            mockDispatch.mockRejectedValue({ data: { Code: 2000, Error: 'Boom' } });
+
+            await connect();
+
+            expect(traceError).not.toHaveBeenCalled();
         });
 
         it('should carry the api message when creating the address fails', async () => {
@@ -343,7 +368,11 @@ describe('useConnectBYOEAddress', () => {
 
             const outcome = await connect();
 
-            expect(outcome).toEqual({ status: 'failure', reason: { type: 'create-failed', message: 'Boom' } });
+            expect(outcome).toEqual({
+                status: 'failure',
+                stage: 'finalize',
+                reason: { type: 'create-failed', message: 'Boom' },
+            });
         });
 
         // Documents the order, shared with the old hook: the import task starts before the address exists
@@ -369,7 +398,7 @@ describe('useConnectBYOEAddress', () => {
 
             const outcome = await connect();
 
-            expect(outcome).toEqual({ status: 'failure', reason: { type: 'unknown' } });
+            expect(outcome).toEqual({ status: 'failure', stage: 'finalize', reason: { type: 'unknown' } });
         });
 
         it('should refresh the sync and importer lists on success only', async () => {
@@ -693,7 +722,16 @@ describe('useConnectBYOEAddress', () => {
             const outcome = await claim();
 
             expect(outcome.status).toBe('failure');
+            expect(outcome).not.toHaveProperty('stage');
             expect(mockDispatch).not.toHaveBeenCalled();
+        });
+
+        it('should flag the finalize stage when the claim went through but the address could not be set up', async () => {
+            mockDispatch.mockResolvedValue(undefined);
+
+            const outcome = await claim();
+
+            expect(outcome).toMatchObject({ status: 'failure', stage: 'finalize' });
         });
     });
 });

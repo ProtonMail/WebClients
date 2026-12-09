@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { type MockedFunction, vi } from 'vitest';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
@@ -9,8 +9,9 @@ import { PRODUCT_BIT } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { useConnectBYOEAddress } from '../../byoe/useConnectBYOEAddress';
 import useBYOEAddressesCounts from '../../hooks/useBYOEAddressesCounts';
-import useSetupGmailBYOEAddress from '../../hooks/useSetupGmailBYOEAddress';
+import useMarkBYOEInboxCleanupDue from '../../hooks/useMarkBYOEInboxCleanupDue';
 import { EASY_SWITCH_SOURCES } from '../../interface';
 import type { Sync } from '../../logic/sync/sync.interface';
 import ConnectGmailButton from './ConnectGmailButton';
@@ -27,20 +28,33 @@ const mockUseUser = useUser as MockedFunction<any>;
 vi.mock('@proton/account/addresses/hooks');
 const mockUseAddresses = useAddresses as MockedFunction<any>;
 
-vi.mock('../../hooks/useSetupGmailBYOEAddress');
-const mockUseSetupGmailBYOEAddress = useSetupGmailBYOEAddress as MockedFunction<any>;
+vi.mock('../../byoe/useConnectBYOEAddress');
+const mockUseConnectBYOEAddress = useConnectBYOEAddress as MockedFunction<any>;
+
+vi.mock('../../hooks/useMarkBYOEInboxCleanupDue');
+const mockUseMarkBYOEInboxCleanupDue = useMarkBYOEInboxCleanupDue as MockedFunction<any>;
+
+const mockConnectBYOEAddress = vi.fn();
+const mockClaimBYOEAddress = vi.fn();
+const mockMarkInboxCleanupDue = vi.fn();
+const mockCreateNotification = vi.fn();
+const mockEasySwitchDispatch = vi.fn();
+let syncModalProps: any;
 
 vi.mock('../../hooks/useBYOEAddressesCounts');
 const mockUseBYOEAddressesCount = useBYOEAddressesCounts as MockedFunction<any>;
 
 vi.mock('../../logic/store', () => ({
-    useEasySwitchDispatch: () => vi.fn(),
+    useEasySwitchDispatch: () => mockEasySwitchDispatch,
 }));
 
 // mocking modals because they contain too many hooks
 vi.mock('../Modals/GmailSyncModal/GmailSyncModal', () => ({
     __esModule: true,
-    default: (props: any) => <div data-testid="GmailSyncModal" {...props} />,
+    default: (props: any) => {
+        syncModalProps = props;
+        return <div data-testid="GmailSyncModal" />;
+    },
 }));
 
 vi.mock('@proton/components/components/upsell/UpsellModal/UpsellModal', () => ({
@@ -61,7 +75,7 @@ vi.mock('@proton/unleash/useFlag', () => ({
 
 vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({
-        createNotification: vi.fn(),
+        createNotification: mockCreateNotification,
     }),
 }));
 
@@ -72,11 +86,13 @@ describe('ConnectGmailButton', () => {
         mockUseFlag.mockReturnValue(false);
         mockUseUser.mockReturnValue([{}, false]);
         mockUseAddresses.mockReturnValue([[], false]);
-        mockUseSetupGmailBYOEAddress.mockReturnValue({
-            isInMaintenance: false,
-            handleSyncCallback: vi.fn(),
-            allSyncs: [],
+        vi.clearAllMocks();
+        mockUseConnectBYOEAddress.mockReturnValue({
+            connectBYOEAddress: mockConnectBYOEAddress,
+            claimBYOEAddress: mockClaimBYOEAddress,
+            connectBYOEAddressWithCode: vi.fn(),
         });
+        mockUseMarkBYOEInboxCleanupDue.mockReturnValue(mockMarkInboxCleanupDue);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
             byoeAddresses: [],
@@ -140,7 +156,6 @@ describe('ConnectGmailButton', () => {
     });
 
     it('should open conversion modal when user is free and has a sync', () => {
-        mockUseSetupGmailBYOEAddress.mockReturnValue({});
         mockUseUser.mockReturnValue([{}, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -185,7 +200,6 @@ describe('ConnectGmailButton', () => {
     });
 
     it('should open conversion modal when paid user has reached sync limit', () => {
-        mockUseSetupGmailBYOEAddress.mockReturnValue({});
         mockUseUser.mockReturnValue([{ Subscribed: PRODUCT_BIT.MAIL, Flags: { 'has-a-byoe-address': true } }, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -203,5 +217,90 @@ describe('ConnectGmailButton', () => {
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
         expect(screen.getByTestId('converstionModal')).toBeInTheDocument();
+    });
+
+    describe('BYOE connection', () => {
+        const openSyncModal = async () => {
+            mockUseUser.mockReturnValue([{}, false]);
+            render(
+                <ModalsProvider>
+                    <ConnectGmailButton source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+                </ModalsProvider>
+            );
+            fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+            await screen.findByTestId('GmailSyncModal');
+        };
+
+        const token = { Account: 'me@gmail.com' } as any;
+
+        it('should mark the cleanup and store the flow result on success', async () => {
+            mockConnectBYOEAddress.mockResolvedValue({
+                status: 'success',
+                address: { Email: 'me@gmail.com' },
+                importEmails: true,
+            });
+            await openSyncModal();
+
+            await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
+
+            expect(mockConnectBYOEAddress).toHaveBeenCalledWith(
+                expect.objectContaining({ token, importEmails: true, isUpsellShown: true })
+            );
+            expect(mockMarkInboxCleanupDue).toHaveBeenCalledWith({ importEmails: true });
+            expect(mockEasySwitchDispatch).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    payload: { connectedAddress: 'me@gmail.com', isPaid: false, skipImport: false },
+                })
+            );
+        });
+
+        it('should not wait for the cleanup to be marked before showing the success modal', async () => {
+            mockConnectBYOEAddress.mockResolvedValue({
+                status: 'success',
+                address: { Email: 'me@gmail.com' },
+                importEmails: true,
+            });
+            mockMarkInboxCleanupDue.mockReturnValue(new Promise(() => {}));
+            await openSyncModal();
+
+            await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
+
+            expect(mockEasySwitchDispatch).toHaveBeenCalledWith(
+                expect.objectContaining({ payload: expect.objectContaining({ connectedAddress: 'me@gmail.com' }) })
+            );
+        });
+
+        it('should not connect when the token failed', async () => {
+            await openSyncModal();
+
+            await act(() => syncModalProps.onBYOECallback({ hasError: true, importEmails: true }));
+
+            expect(mockConnectBYOEAddress).not.toHaveBeenCalled();
+        });
+
+        it('should notify when the address is already added', async () => {
+            mockConnectBYOEAddress.mockResolvedValue({ status: 'failure', reason: { type: 'already-added' } });
+            await openSyncModal();
+
+            await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
+
+            expect(mockCreateNotification).toHaveBeenCalledWith({
+                type: 'error',
+                text: 'Address is already added to your account',
+            });
+            expect(mockMarkInboxCleanupDue).not.toHaveBeenCalled();
+        });
+
+        it('should open the claim modal for a claimable address', async () => {
+            mockConnectBYOEAddress.mockResolvedValue({
+                status: 'failure',
+                reason: { type: 'claimable-address', email: 'me@gmail.com', importEmails: true },
+            });
+            await openSyncModal();
+
+            await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
+
+            expect(mockCreateNotification).not.toHaveBeenCalled();
+        });
     });
 });
