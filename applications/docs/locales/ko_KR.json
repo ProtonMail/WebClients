@@ -636,6 +636,15 @@
       ],
       "Yes, it was me": [
         "네, 저였어요."
+      ],
+      "Add payment method": [
+        "결제 수단 추가"
+      ],
+      "Cancel trial": [
+        "무료 체험 취소"
+      ],
+      "review your active sessions": [
+        "나의 활성 세션 검토"
       ]
     },
     "Addon": {
@@ -2783,6 +2792,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "사용자의 보안 키 인증에 문제가 발생했습니다. 나중에 다시 시도하세요."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "이 브라우저는 해당 보안 키를 지원하지 않습니다. 다른 브라우저에서 다시 시도하십시오."
       ]
     },
     "fido2: Info": {
@@ -2923,6 +2935,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 앱"
       ]
     },
     "Info": {
@@ -3828,6 +3843,21 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "자신의 계정 데이터는 여전히 볼 수 있지만 모든 사용자 계정이 조직에서 제거됩니다."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정에 대한 신규 로그인 시 회원님의 승인이 필요합니다."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "해당 로그인에 대한 기기 및 위치 정보를 사용할 수 없습니다. 본인이 현재 로그인 시도 중인 경우에만 승인하세요."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "만약 누군가 나의 비밀번호를 알고 있는 경우, 나를 제외한 그 누구도 계정에 접근할 수 없도록 지금 즉시 비밀번호를 변경하고 ${ reviewSessions }."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "회원님의 계정을 안전하게 보호하기 위해, 계속하기 전 본인 여부를 확인합니다."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
       ]
     },
     "Label": {
@@ -4106,6 +4136,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ 복호화할 수 없는 이름"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 계정 비밀번호"
       ]
     },
     "Link": {
@@ -5460,6 +5493,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "회원님의 ${ planTitle } 구독이 ${ boldEndDate }에 시작됩니다."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**무료 체험 이후 마음이 바뀌셨나요?** 최초 결제일 30일 내에 취소시 미사용분에 대해 환불해 드립니다."
       ]
     },
     "Page title": {
@@ -5499,6 +5535,9 @@
       ],
       "Team policies": [
         "팀 정책"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
       ]
     },
     "PassFamilyPlan2024": {
@@ -6966,6 +7005,18 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "비밀번호를 잊어버렸을 경우 데이터를 잠금 해제할 수 있도록 데이터 복구 방법을 추가하세요."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "비밀번호 분실 시 재설정할 수 있도록 복구 이메일 또는 복구 휴대폰을 추가하시기 바랍니다."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "비밀번호 분실 시에도 나의 데이터에 계속 접근하려면 복구 키를 생성하세요."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "데이터 접근 권한 상실을 방지하기 위해 복구 키를 생성하여 계정을 보호하세요."
       ]
     },
     "tooltip": {
@@ -7159,6 +7210,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "무료 체험이 ${ textDate }에 종료됩니다. ${ textDate } 이전에 취소시 요금이 청구되지 않습니다. ${ action }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30일 환불 보장: 30일 내에 결제분에 대한 구독 취소 후 환불받기 위해 당사 ${ customerSupportLink }에 문의하세요."
       ]
     }
   }
