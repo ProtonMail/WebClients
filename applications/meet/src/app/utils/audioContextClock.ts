@@ -31,7 +31,8 @@ const startClockWatch = ({ currentTime, atMs }: ClockSample): ClockWatch => ({
 
 export const sampleClock = (
     watch: ClockWatch | undefined,
-    sample: ClockSample
+    sample: ClockSample,
+    frozenAfterMs = FROZEN_CLOCK_MS
 ): { watch: ClockWatch | undefined; transition: ClockTransition } => {
     if (sample.state !== 'running') {
         return { watch: undefined, transition: { type: 'none' } };
@@ -56,7 +57,7 @@ export const sampleClock = (
 
     const carriedWatch = { ...watch, currentTime: sample.currentTime, sampledAtMs: sample.atMs };
 
-    if (!watch.isFrozen && sample.atMs - watch.stillSinceMs >= FROZEN_CLOCK_MS) {
+    if (!watch.isFrozen && sample.atMs - watch.stillSinceMs >= frozenAfterMs) {
         return { watch: { ...carriedWatch, isFrozen: true }, transition: { type: 'froze' } };
     }
 
