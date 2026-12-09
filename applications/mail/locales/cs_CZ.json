@@ -6704,22 +6704,22 @@
         "${ contactsLength } kontaktů"
       ],
       "${ count } email": [
-        "${ count } email",
-        "${ count } emaily",
-        "${ count } emailů",
-        "${ count } emailů"
+        "${ count } e-mail",
+        "${ count } e-maily",
+        "${ count } e-mailů",
+        "${ count } e-mailů"
       ],
       "${ count } email · ${ names }": [
-        "${ count } email → ${ names }",
-        "${ count } emaily → ${ names }",
-        "${ count } emailů → ${ names }",
-        "${ count } emailů → ${ names }"
+        "${ count } e-mail → ${ names }",
+        "${ count } e-maily → ${ names }",
+        "${ count } e-mailů → ${ names }",
+        "${ count } e-mailů → ${ names }"
       ],
       "${ count } email → ${ dest }": [
-        "${ count } email → ${ dest }",
-        "${ count } emaily → ${ dest }",
-        "${ count } emailů → ${ dest }",
-        "${ count } emailů → ${ dest }"
+        "${ count } e-mail → ${ dest }",
+        "${ count } e-maily → ${ dest }",
+        "${ count } e-mailů → ${ dest }",
+        "${ count } e-mailů → ${ dest }"
       ],
       "${ currentProgress } out of ${ totalProgress }": [
         "${ currentProgress } z ${ totalProgress }",
@@ -8264,16 +8264,16 @@
         "Obraťte se na nás pro pomoc s čímkoli od ${ BRAND_NAME }"
       ],
       "Read ${ count } email": [
-        "Přečíst ${ count } email",
-        "Přečíst ${ count } emaily ",
-        "Přečíst ${ count } emailů",
-        "Přečíst ${ count } emailů"
+        "Přečíst ${ count } e-mail",
+        "Přečíst ${ count } e-maily",
+        "Přečíst ${ count } e-mailů",
+        "Přečíst ${ count } e-mailů"
       ],
       "Read ${ count } email on screen": [
-        "Přečíst ${ count } email na obrazovce",
-        "Přečíst ${ count } emaily na obrazovce",
-        "Přečíst ${ count } emailů na obrazovce",
-        "Přečíst ${ count } na obrazovce"
+        "Přečíst ${ count } e-mail na obrazovce",
+        "Přečíst ${ count } e-maily na obrazovce",
+        "Přečíst ${ count } e-mailů na obrazovce",
+        "Přečíst ${ count } e-mailů na obrazovce"
       ],
       "Read ${ count } message in this thread": [
         "Přečíst ${ count } zprávu v tomto vlákně",
@@ -8285,7 +8285,7 @@
         "Přečíst ${ count } otevřený koncept",
         "Přečíst ${ count } otevřené koncepty",
         "Přečíst ${ count } otevřených konceptů",
-        "Přečíst ${ count } otevřených komceptů"
+        "Přečíst ${ count } otevřených konceptů"
       ],
       "Read your ${ count } filter": [
         "Přečtěte ${ count } svůj filtr",
@@ -8483,7 +8483,7 @@
         "Je nám líto, tato zpráva neexistuje, nebo jí již vypršela platnost."
       ],
       "Star emails": [
-        "Označit emaily hvězdičkou"
+        "Označit e-maily"
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Začněte ji sdílet s kontakty a používejte ji pro online služby."
@@ -13215,7 +13215,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Potvrzením tímto opravňujete společnost ${ BRAND_NAME } a Stripe, našeho poskytovatele platebních služeb, k inkasování budoucích plateb za vaše předplatné z tohoto bankovního účtu prostřednictvím přímého inkasa SEPA, a svou banku k odepsání těchto plateb. Vaše první platba je provedena nyní společností ${ IDEAL_WERO_BRAND_NAME }. Váš tarif se automaticky obnovuje, dokud jej nezrušíte; před každým inkasem vás budeme informovat. V případě inkasa prostřednictvím SEPA Direct Debit můžete požádat svou banku o vrácení platby do 8 týdnů od data inkasa, a to v souladu s podmínkami vaší smlouvy s bankou. To se nevztahuje na platbu společnosti ${ IDEAL_WERO_BRAND_NAME }, kterou právě provádíte."
+        "Potvrzením tímto opravňujete společnost ${ BRAND_NAME } a Stripe, našeho poskytovatele platebních služeb, k inkasování budoucích plateb za vaše předplatné z tohoto bankovního účtu prostřednictvím přímého inkasa SEPA, a svou banku k odepsání těchto plateb. Vaše první platba je provedena nyní společností ${ IDEAL_WERO_BRAND_NAME }. Váš tarif se automaticky obnovuje, dokud jej nezrušíte; před každým inkasem vás budeme informovat. U inkasa prostřednictvím SEPA Direct Debit můžete požádat svou banku o vrácení platby do 8 týdnů od data inkasa, a to v souladu s podmínkami vaší smlouvy s bankou. To se nevztahuje na platbu společnosti ${ IDEAL_WERO_BRAND_NAME }, kterou právě provádíte."
       ]
     },
     "Payments.info": {
@@ -14278,10 +14278,10 @@
     },
     "Snooze info": {
       "${ count } email → ${ wakeTime }": [
-        "${ count } email → ${ wakeTime }",
-        "${ count } emaily → ${ wakeTime }",
-        "${ count } emailů → ${ wakeTime }",
-        "${ count } emailů → ${ wakeTime }"
+        "${ count } e-mail → ${ wakeTime }",
+        "${ count } e-maily → ${ wakeTime }",
+        "${ count } e-mailů → ${ wakeTime }",
+        "${ count } e-mailů → ${ wakeTime }"
       ]
     },
     "Snooze message": {

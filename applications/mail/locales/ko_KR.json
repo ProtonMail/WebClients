@@ -1778,6 +1778,27 @@
       ],
       "Yes, it was me": [
         "네, 저였어요."
+      ],
+      "Add payment method": [
+        "결제 수단 추가"
+      ],
+      "Cancel trial": [
+        "무료 체험 취소"
+      ],
+      "Detach": [
+        "분리"
+      ],
+      "Got it, connect my Gmail": [
+        "확인했어요. Gmail과 연결할게요"
+      ],
+      "Learn how this works": [
+        "어떤 방식으로 동작하는지 알아보기"
+      ],
+      "review your active sessions": [
+        "나의 활성 세션 검토"
+      ],
+      "Switch to ${ planName }": [
+        "${ planName }(으)로 전환하기"
       ]
     },
     "action": {
@@ -4426,6 +4447,9 @@
       ],
       "Move emails to the right category to improve categorization.": [
         "더 나은 분류를 위해 올바른 카테고리로 이메일을 이동하세요."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
+        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 구독에 추가하세요."
       ]
     },
     "description": {
@@ -5629,6 +5653,21 @@
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "이 첨부 파일을 저장하기에 충분한 ${ DRIVE_SHORT_APP_NAME } 저장공간이 없습니다. ${ DRIVE_SHORT_APP_NAME } 저장공간을 비우거나 관리자에게 저장공간을 업그레이드하도록 요청하십시오."
+      ],
+      "Cannot send an empty message. Message is not sent.": [
+        "비어있는 메시지는 전송할 수 없습니다. 메시지가 아직 전송되지 않았습니다."
+      ],
+      "Embedded images could not be removed. The message was not switched to plain text.": [
+        "첨부된 이미지는 제거할 수 없습니다. 메시지가 일반 텍스트로 전환되지 않았습니다."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "이 첨부 파일을 저장하기에 충분한 ${ DRIVE_SHORT_APP_NAME } 저장공간이 없습니다. ${ DRIVE_SHORT_APP_NAME } 저장공간을 비우고 다시 시도하세요."
+      ],
+      "Some mailing lists couldn't be unsubscribed. Try again to finish unsubscribing.": [
+        "일부 메일링 리스트는 구독 취소할 수 없습니다. 구독 취소를 마무리하려면 다시 시도해 보세요."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "이메일, 캘린더 및 연락처를 불러오기 위해선 ${ BRAND_NAME } 주소가 필요합니다."
       ]
     },
     "error": {
@@ -6020,6 +6059,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "사용자의 보안 키 인증에 문제가 발생했습니다. 나중에 다시 시도하세요."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "이 브라우저는 해당 보안 키를 지원하지 않습니다. 다른 브라우저에서 다시 시도하십시오."
       ]
     },
     "fido2: Info": {
@@ -6461,6 +6503,9 @@
       ],
       "Time": [
         "시간"
+      ],
+      "Good to know before you connect": [
+        "연결 전 알면 좋은 것들"
       ]
     },
     "Hint": {
@@ -6486,6 +6531,9 @@
       ],
       "SMS": [
         "SMS"
+      ],
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 앱"
       ]
     },
     "ICS event error": {
@@ -9719,6 +9767,57 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Gmail 뉴스레터가 개인 메일과 나뉘어 발신자별로 묶입니다. 한곳에서 읽고 유지하거나 중단하세요."
+      ],
+      "1 device per user": [
+        "사용자 당 1개 기기"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정에 대한 신규 로그인 시 회원님의 승인이 필요합니다."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ domainName }. ${ activateLink }": [
+        "${ MAIL_APP_NAME } 활성화 후 ${ domainName } 도메인에서 이메일 받기를 시작하세요. ${ activateLink }"
+      ],
+      "After updating, your Mac may ask for a password. Type the password you use to unlock your Mac, then click Always Allow to stay signed in. ${ learnMore }": [
+        "업데이트 후 Mac이 비밀번호를 요구할 수 있습니다. Mac 잠금 시 사용하는 비밀번호를 입력한 다음 로그인 상태를 유지하기 위해 항상 허용을 클릭해 주세요. ${ learnMore }"
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "마음이 바뀌셨나요? ${ unsubscribedLink }(에)서 더 확인해 보세요."
+      ],
+      "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
+        "${ LUMO_SHORT_APP_NAME }와 함께 나의 이메일을 검색하고, 읽고, 정리하며 초안을 작성해 보세요."
+      ],
+      "Do you want to save this attachment anyway?": [
+        "이 첨부 파일을 정말 저장하시겠습니까?"
+      ],
+      "Here is my availability:": [
+        "현재 나의 가용성을 확인하세요:"
+      ],
+      "Here's what happens when you continue:": [
+        "계속하면 변경되는 사항에 대해 확인하세요:"
+      ],
+      "Messages in Spam/Trash will automatically be deleted after 30 days.": [
+        "스팸함 및 휴지통 내의 메시지는 30일 후 자동으로 삭제됩니다."
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "해당 로그인에 대한 기기 및 위치 정보를 사용할 수 없습니다. 본인이 현재 로그인 시도 중인 경우에만 승인하세요."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "만약 누군가 나의 비밀번호를 알고 있는 경우, 나를 제외한 그 누구도 계정에 접근할 수 없도록 지금 즉시 비밀번호를 변경하고 ${ reviewSessions }."
+      ],
+      "Tell me when you're away and what you'd like it to say, and you'll see the whole thing before it saves.": [
+        "떠나실 때와 어떤 내용을 원하시는지 알려 주시면, 저장되기 전에 전체를 확인하실 수 있습니다."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "회원님의 계정을 안전하게 보호하기 위해, 계속하기 전 본인 여부를 확인합니다."
+      ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "${ name }(에)서 구독 취소되었습니다. 과거 이메일은 여전히 여기서 확인할 수 있습니다."
+      ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "무료 체험이 종료되었습니다. 팀의 중단 없는 접근과 안전한 계정 보호를 위해 지금 구독하세요."
       ]
     },
     "info": {
@@ -11071,6 +11170,15 @@
       ],
       "One-time codes": [
         "일회용 코드"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 계정 비밀번호"
+      ],
+      "Booking page": [
+        "예약 페이지"
+      ],
+      "Move to Trash": [
+        "휴지통으로 이동"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -12716,6 +12824,9 @@
       ],
       "${ count } email in the last 30 days. Opened sometimes.": [
         "지난 30일 간 ${ count }개 이메일. 가끔 열람함."
+      ],
+      "No emails in the last 30 days.": [
+        "지난 30일간 이메일이 없습니다."
       ]
     },
     "ngc_access_banner: action": {
@@ -13103,6 +13214,60 @@
       ],
       "This is my first email": [
         "제 첫 이메일입니다"
+      ],
+      "A search engine or app store": [
+        "검색 엔진 또는 앱 스토어"
+      ],
+      "AI tools": [
+        "AI 도구"
+      ],
+      "Choose all that apply": [
+        "다중 선택 가능"
+      ],
+      "Choose one": [
+        "하나 선택"
+      ],
+      "Choose your inbox layout": [
+        "나만의 받은 편지함 레이아웃 선택"
+      ],
+      "Haven't decided yet": [
+        "아직 결정하지 못했어요."
+      ],
+      "I don't want to use Big Tech anymore": [
+        "더 이상 빅 테크 기업의 서비스를 이용하고 싶지 않아요."
+      ],
+      "I need a new email address": [
+        "새로운 이메일 주소가 필요해요"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "다른 ${ BRAND_NAME } 앱을 사용하거나, 하나의 장소에서 모두 보고 싶어요."
+      ],
+      "I want an inbox without ads or spam": [
+        "광고 및 스팸 없는 깨끗한 받은 편지함을 원해요."
+      ],
+      "I want my emails private and secure": [
+        "나의 이메일을 비공개로, 안전하게 유지하고 싶어요."
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for mail that needs extra privacy": [
+        "현재 이메일을 유지하고 추가적인 프라이버시 보호를 위해 ${ BRAND_NAME }를 사용해요."
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "현재 이메일을 유지하나, 온라인 계정 및 뉴스레터용으로 ${ BRAND_NAME }을 사용해요."
+      ],
+      "Make ${ BRAND_NAME } my main email": [
+        "${ BRAND_NAME }을 내 기본 이메일로 사용"
+      ],
+      "Social media or a forum, e.g. Instagram or Reddit": [
+        "소셜 미디어 및 포럼 (예: Instagram 또는 Reddit)"
+      ],
+      "Use it for private or sensitive mail": [
+        "비공개 및 민감한 메일에 사용"
+      ],
+      "Which email did you use before?": [
+        "기존에 사용하셨던 이메일 서비스가 무엇인가요?"
+      ],
+      "Why did you join ${ MAIL_APP_NAME }?": [
+        "${ MAIL_APP_NAME }을 어떻게 알고 찾아오셨나요?"
       ]
     },
     "Onboarding Proton": {
@@ -13191,6 +13356,9 @@
       ],
       "Your full ${ planTitle } subscription starts on ${ boldEndDate }.": [
         "회원님의 ${ planTitle } 구독이 ${ boldEndDate }에 시작됩니다."
+      ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**무료 체험 이후 마음이 바뀌셨나요?** 최초 결제일 30일 내에 취소시 미사용분에 대해 환불해 드립니다."
       ]
     },
     "Option": {
@@ -13382,6 +13550,9 @@
       ],
       "Team policies": [
         "팀 정책"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
       ]
     },
     "PassFamilyPlan2024": {
@@ -13607,6 +13778,9 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "구독에 현재 기존 할인이 적용되어 있습니다. 새로운 프로모션으로 변경하면 기존 할인이 더 이상 적용되지 않습니다."
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "이 구독은 현재 완료할 수 없습니다. 다시 시도하세요."
       ]
     },
     "Payments.Error": {
@@ -14914,6 +15088,9 @@
       ],
       "Your pm.me email is active": [
         "pm.me 이메일이 활성 상태입니다"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "신규: 첨부 파일을 ${ DRIVE_APP_NAME }에 저장하기"
       ]
     },
     "sso": {
@@ -17044,6 +17221,21 @@
       ],
       "Your inbox just got lighter": [
         "더 가벼워진 나의 받은 편지함"
+      ],
+      "Hide this reminder?": [
+        "이 리마인더를 가립니까?"
+      ],
+      "Insert a booking page": [
+        "예약 페이지 삽입"
+      ],
+      "Meet Mailing lists": [
+        "메일링 리스트를 만나보세요"
+      ],
+      "Your Gmail newsletters are here": [
+        "회원님의 Gmail 뉴스레터를 여기서 확인하세요"
+      ],
+      "Your Gmail newsletters, now easier to manage": [
+        "나의 Gmail 뉴스레터. 더욱 쉽게 관리하자!"
       ]
     },
     "Title header for keys table": {
@@ -17173,6 +17365,18 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "복구 키가 만료되었습니다. 데이터를 지속적으로 복구할 수 있도록 새로운 복구 키를 생성하십시오."
+      ],
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "비밀번호를 잊어버렸을 경우 데이터를 잠금 해제할 수 있도록 데이터 복구 방법을 추가하세요."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "비밀번호 분실 시 재설정할 수 있도록 복구 이메일 또는 복구 휴대폰을 추가하시기 바랍니다."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "비밀번호 분실 시에도 나의 데이터에 계속 접근하려면 복구 키를 생성하세요."
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "데이터 접근 권한 상실을 방지하기 위해 복구 키를 생성하여 계정을 보호하세요."
       ]
     },
     "tooltip": {
@@ -17686,6 +17890,21 @@
     "Action Modal": {
       "Trust key": [
         "키 신뢰"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30일 환불 보장: 30일 내에 결제분에 대한 구독 취소 후 환불받기 위해 당사 ${ customerSupportLink }에 문의하세요."
+      ]
+    },
+    "BYOE": {
+      "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
+        "신규 이메일을 우선적으로 불러옵니다. 이미 불러온 이메일은 다시 복사되지 않습니다."
+      ]
+    },
+    "Visionary upsell": {
+      "Password vaults": [
+        "비밀번호 금고"
       ]
     }
   }

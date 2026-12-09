@@ -2463,6 +2463,9 @@
       ],
       "Website access problem": [
         "Zugriffsproblem auf eine Website"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ]
     },
     "Button": {
@@ -5790,6 +5793,9 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Nicht genügend Speicherplatz in ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Gib Speicherplatz in ${ DRIVE_SHORT_APP_NAME } frei und versuche es erneut."
       ]
     },
     "error": {
@@ -10210,6 +10216,9 @@
       ],
       "${ questions.length } quick questions about what brought you here. Your answers guide what we build next.": [
         "${ questions.length } kurze Fragen dazu, was dich hierhergeführt hat. Deine Antworten helfen dabei, zu entscheiden, was als Nächstes entwickelt werden sollte."
+      ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du kannst erst dann E-Mails an Adressen mit der Domain ${ domainName } empfangen, wenn ${ MAIL_APP_NAME } aktiviert ist. Die Aktivierung ist jederzeit unter „Einstellungen“ ➜ „Domainnamen“ möglich."
       ]
     },
     "info": {
@@ -12072,6 +12081,24 @@
       ],
       "More usage": [
         "Mehr Nutzung"
+      ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ]
     },
     "lumo_2026: Info": {
@@ -13818,6 +13845,9 @@
       ],
       "Why did you join ${ MAIL_APP_NAME }?": [
         "Warum hast du dich für ${ MAIL_APP_NAME } entschieden?"
+      ],
+      "I need a new email address": [
+        "Ich benötige eine neue E-Mail-Adresse"
       ]
     },
     "Onboarding Proton": {
@@ -15724,6 +15754,12 @@
       ],
       "Your pm.me email is active": [
         "Deine pm.me-E-Mail-Adresse ist aktiv"
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Klicke auf ${ driveLogo }, um E-Mail-Anhänge verschlüsselt in ${ DRIVE_SHORT_APP_NAME } zu speichern."
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Neu: Anhänge in ${ DRIVE_APP_NAME } speichern"
       ]
     },
     "sso": {
@@ -17957,6 +17993,12 @@
       ],
       "Bookmark your shortcut to privacy": [
         "Speichere deine Abkürzung zur Privatsphäre als Lesezeichen"
+      ],
+      "Hide this reminder?": [
+        "Diese Erinnerung ausblenden?"
+      ],
+      "Meet Mailing lists": [
+        "Entdecke Mailinglisten"
       ]
     },
     "Title header for keys table": {

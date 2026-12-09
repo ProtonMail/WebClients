@@ -145,7 +145,7 @@
         "Alla olästa"
       ],
       "All Unstarred": [
-        "Alla ej Stjärnmärkta"
+        "Alla utan stjärna"
       ],
       "Apply": [
         "Tillämpa"
@@ -1586,7 +1586,7 @@
         "Denna helg"
       ],
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
-        "För att söka i din e-post på ett säkert sätt måste vi ladda ner en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
+        "För att söka i din e-post på ett säkert sätt måste vi ladda ned en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Slå på/av ${ LUMO_SHORT_APP_NAME }"
@@ -2033,7 +2033,7 @@
         "Oläst e-post"
       ],
       "Unstar conversation": [
-        "Sluta stjärnmarkera konversation"
+        "Ta bort stjärnmarkering från konversation"
       ],
       "Unstar message": [
         "Sluta stjärnmarkera meddelande"
@@ -2457,6 +2457,9 @@
       ],
       "Website access problem": [
         "Problem med åtkomst till webbplats"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ]
     },
     "Button": {
@@ -8802,7 +8805,7 @@
         "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait for the action to be completed": [
         "Vänta tills åtgärden är slutförd"
@@ -9776,7 +9779,7 @@
         "Vi skickar en ny verifieringskod till ${ strong }"
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Vi har lagt till nyhetsbreven från din Gmail-import i e-postlistor, grupperade efter avsändare. Läs, spara eller avsluta prenumerationen – allt på ett och samma ställe."
+        "Vi har lagt till nyhetsbreven från din Gmail-import i E-postlistor, grupperade efter avsändare. Läs, spara eller avsluta prenumerationen – allt på ett och samma ställe."
       ],
       "Web URL": [
         "Webb-URL"
@@ -11224,7 +11227,7 @@
         "Avisering"
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
-        "Meddelanden är inaktiverade, för att aktivera dem ändrar du webbläsarinställningarna."
+        "Aviseringar är inaktiverade. För att aktivera dem, ändra webbläsarinställningarna."
       ],
       "One-time codes": [
         "Engångskoder"
