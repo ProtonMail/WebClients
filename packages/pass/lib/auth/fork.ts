@@ -5,20 +5,14 @@ import { c } from 'ttag';
 
 import { pullForkSession, setRefreshCookies as refreshTokens, setCookies } from '@proton/shared/lib/api/auth';
 import { getUser } from '@proton/shared/lib/api/user';
-import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { getWelcomeToText } from '@proton/shared/lib/apps/text';
 import { InvalidForkConsumeError } from '@proton/shared/lib/authentication/error';
 import { getForkDecryptedBlob } from '@proton/shared/lib/authentication/fork/blob';
-import {
-    ExtraSessionForkSearchParameters,
-    type ForkPayloadVersion,
-    ForkSearchParameters,
-    type ForkType,
-} from '@proton/shared/lib/authentication/fork/constants';
+import { type ForkPayloadVersion, ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
 import { getValidatedForkType, getValidatedRawKey } from '@proton/shared/lib/authentication/fork/validation';
 import type { PullForkResponse, RefreshSessionResponse } from '@proton/shared/lib/authentication/interface';
 import type { OfflineKey } from '@proton/shared/lib/authentication/offlineKey';
-import { APPS, type APP_NAMES, MAIL_APP_NAME, PASS_APP_NAME, SSO_PATHS } from '@proton/shared/lib/constants';
+import { MAIL_APP_NAME, PASS_APP_NAME } from '@proton/shared/lib/constants';
 import { withAuthHeaders, withUIDHeaders } from '@proton/shared/lib/fetch/headers';
 import { binaryStringToUint8Array } from '@proton/shared/lib/helpers/encoding';
 import type { User } from '@proton/shared/lib/interfaces/User';
@@ -36,30 +30,10 @@ import { QA_SERVICE } from '../qa/service';
 import { AUTH_MODE } from './flags';
 import { LockMode } from './lock/types';
 import type { ReauthActionPayload } from './reauth';
-import { type AuthSession, type AuthSessionVersion, SESSION_VERSION } from './session';
+import { type AuthSession, SESSION_VERSION } from './session';
 import { encodeUserData } from './store.utils';
 
-export type RequestForkOptions = {
-    app: APP_NAMES;
-    email?: string;
-    forkChallenge?: string;
-    forkType?: ForkType;
-    hideRememberMe?: boolean;
-    host?: string;
-    independent?: boolean;
-    localID?: number;
-    payloadType?: 'offline' | 'default';
-    payloadVersion?: AuthSessionVersion;
-    plan?: string;
-    prompt?: 'login';
-    promptBypass?: 'none' | 'sso';
-    promptType?: 'default' | 'offline' | 'offline-bypass';
-};
-
-export type RequestForkResult = {
-    state: string;
-    url: string;
-};
+export { type RequestForkOptions, type RequestForkResult, requestFork } from './fork-request';
 
 export type RequestForkData = {
     type: 'reauth';
@@ -77,64 +51,12 @@ type BaseSession = Pick<AuthSession, BaseSessionKeys>;
 
 export const getStateKey = (state: string) => `f${state}`;
 export const getForkSecretKey = (state: string) => `fs:${state}`;
-const generateForkState = () =>
-    crypto.getRandomValues(new Uint8Array(32)).toBase64({ alphabet: 'base64url', omitPadding: true });
 
 /** The secret never leaves the client until the fork is pulled: `/authorize`
  * only gets its digest, so a leaked selector can't be redeemed on its own. */
 export const generateForkSecret = () => crypto.getRandomValues(new Uint8Array(32)).toHex();
 export const getForkChallenge = async (forkSecret: string) =>
     (await computeSHA256(binaryStringToUint8Array(forkSecret))).toHex();
-
-/** Account `RememberMode.Hidden`: the sign-in page hides "Keep me signed in" */
-const REMEMBER_MODE_HIDDEN = '2';
-
-/** Will compute offline params by default. Only allows by-pass for web.
- * Extension does not support password locking yet, as such force re-auth. */
-export const requestFork = ({
-    app,
-    email,
-    forkChallenge,
-    host = getAppHref('/', APPS.PROTONACCOUNT),
-    forkType,
-    hideRememberMe = false,
-    independent = false,
-    localID,
-    payloadType = 'offline',
-    payloadVersion,
-    plan,
-    /** `login` prompt will force re-auth if no by-pass is set-up */
-    prompt = 'login',
-    /** Default behaviour will by pass re-auth for SSO on login.
-     * When doing an in-app SSO re-auth check (ie: before triggering
-     * a data export), pass `none` to force re-auth. */
-    promptBypass = 'sso',
-    promptType = 'offline',
-}: RequestForkOptions): RequestForkResult => {
-    const searchParams = new URLSearchParams();
-    const state = generateForkState();
-
-    searchParams.append(ForkSearchParameters.App, app);
-    searchParams.append(ForkSearchParameters.State, state);
-    searchParams.append(ForkSearchParameters.Independent, independent ? '1' : '0');
-
-    if (prompt === 'login') {
-        searchParams.append(ForkSearchParameters.Prompt, 'login');
-        searchParams.append(ForkSearchParameters.PromptBypass, promptBypass);
-        searchParams.append(ForkSearchParameters.PromptType, promptType);
-    }
-
-    if (payloadType) searchParams.append(ForkSearchParameters.PayloadType, payloadType);
-    if (payloadVersion === 2) searchParams.append(ForkSearchParameters.PayloadVersion, `${payloadVersion}`);
-    if (localID !== undefined) searchParams.append(ForkSearchParameters.LocalID, `${localID}`);
-    if (localID === undefined && email) searchParams.append(ExtraSessionForkSearchParameters.Email, email);
-    if (forkType) searchParams.append(ForkSearchParameters.ForkType, forkType);
-    if (plan !== undefined) searchParams.append(ForkSearchParameters.Plan, plan);
-    if (forkChallenge) searchParams.append(ForkSearchParameters.ForkChallenge, forkChallenge);
-    if (hideRememberMe) searchParams.append('remember', REMEMBER_MODE_HIDDEN);
-
-    return { state, url: `${host}${SSO_PATHS.AUTHORIZE}?${searchParams.toString()}` };
-};
 
 export type PullForkCall = (payload: ConsumeForkPayload) => Promise<PullForkResponse>;
 export type ConsumedFork = { session: AuthSession; Scopes: string[] };
