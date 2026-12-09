@@ -3,7 +3,7 @@ import { ConnectionError } from 'livekit-client';
 
 import { SECOND } from '@proton/shared/lib/constants';
 
-import { MeetCoreStalledError } from '../../wasm/meetCoreStallRecovery';
+import { MeetCoreStalledError } from '../wasm/meetCoreStallRecovery';
 import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS, runRejoinAttempts } from './rejoinAttempts';
 
 const offlineError = Object.assign(new Error('Offline'), { name: 'OfflineError' });

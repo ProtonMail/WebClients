@@ -21,7 +21,7 @@ import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/
 import { UpsellModalTypes } from '@proton/meet/types/types';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
-import { useMeetingConnection } from '../../hooks/protonMeetContainer/useMeetingConnection';
+import { useMeetingConnection } from '../../meetingConnection/useMeetingConnection';
 import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
@@ -147,7 +147,7 @@ vi.mock('../../hooks/useConnectionHealthCheck', () => ({
 vi.mock('../../hooks/protonMeetContainer/useMlsSession', () => ({
     useMlsSession: () => ({ mlsSetupDone: { current: true }, handleMlsSetup: vi.fn() }),
 }));
-vi.mock('../../hooks/protonMeetContainer/useMeetingConnection', () => ({ useMeetingConnection: vi.fn() }));
+vi.mock('../../meetingConnection/useMeetingConnection', () => ({ useMeetingConnection: vi.fn() }));
 vi.mock('../../hooks/protonMeetContainer/useJoinFlow', () => ({
     useJoinFlow: () => ({ joinMeeting: vi.fn(), joinInstantMeeting: vi.fn(), waitingRoomProviderProps: {} }),
 }));
@@ -361,7 +361,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
         beforeEach(async () => {
             flags.enabled = new Set(enabledFlags);
             const actual = await vi.importActual<{ useMeetingConnection: typeof useMeetingConnection }>(
-                '../../hooks/protonMeetContainer/useMeetingConnection'
+                '../../meetingConnection/useMeetingConnection'
             );
             vi.mocked(useMeetingConnection).mockImplementation(actual.useMeetingConnection);
         });

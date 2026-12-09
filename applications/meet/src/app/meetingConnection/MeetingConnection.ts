@@ -34,11 +34,11 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
-import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
-import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors';
-import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
-import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
-import { leaveMeetingOrRestart } from '../../wasm/meetCoreStallRecovery';
+import { MeetingErrorKind, classifyMeetingError } from '../utils/classifyMeetingError';
+import { MEETING_ENDING_DISCONNECT_REASONS } from '../utils/connectionErrors';
+import { isExpectedApiFailure } from '../utils/isExpectedApiFailure';
+import type { MeetCoreClient } from '../wasm/MeetCoreClient';
+import { leaveMeetingOrRestart } from '../wasm/meetCoreStallRecovery';
 import { ConnectionTelemetry, type RejoinRun } from './ConnectionTelemetry';
 import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {

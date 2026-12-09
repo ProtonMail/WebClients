@@ -39,21 +39,23 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
-import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
-import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
-import type { InitializeDevices } from '../../types';
-import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
-import type { KeyRotationScheduler } from '../../utils/SeamlessKeyRotationScheduler';
-import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
+import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
+import type { MlsErrorNotifications, UseMlsSessionResult } from '../hooks/protonMeetContainer/useMlsSession';
+import { useShowMeetingEnded } from '../hooks/protonMeetContainer/useShowMeetingEnded';
+import { useMeetingAuthentication } from '../hooks/srp/useMeetingAuthentication';
+import type { UseKeyManagementResult } from '../hooks/useKeyManagement';
+import type { UseLiveKitConnectionResult } from '../hooks/useLiveKitConnection';
+import { useStableCallback } from '../hooks/useStableCallback';
+import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../telemetry/meetingLeft';
+import type { InitializeDevices } from '../types';
+import type { ProtonMeetKeyProvider } from '../utils/ProtonMeetKeyProvider';
+import type { KeyRotationScheduler } from '../utils/SeamlessKeyRotationScheduler';
+import { MeetingErrorKind, classifyMeetingError } from '../utils/classifyMeetingError';
 import {
     MEET_CORE_JOIN_TIMEOUT_MS,
     callMeetCoreWithinDeadline,
     leaveMeetingOrRestart,
-} from '../../wasm/meetCoreStallRecovery';
-import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
-import type { UseKeyManagementResult } from '../useKeyManagement';
-import type { UseLiveKitConnectionResult } from '../useLiveKitConnection';
-import { useStableCallback } from '../useStableCallback';
+} from '../wasm/meetCoreStallRecovery';
 import { MeetingConnection, type RejoinStatus } from './MeetingConnection';
 import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {
@@ -63,8 +65,6 @@ import {
     recordAutomaticRejoinRunStart,
 } from './rejoinRunLimit';
 import { useConnectionReactions } from './useConnectionReactions';
-import type { MlsErrorNotifications, UseMlsSessionResult } from './useMlsSession';
-import { useShowMeetingEnded } from './useShowMeetingEnded';
 
 export interface MeetingAccessDetails {
     accessToken: string;

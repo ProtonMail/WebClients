@@ -5,9 +5,9 @@ import type { RejoinFailureReasonDimension } from '@proton/meet/telemetry/events
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 
-import { isConnectionTimeoutError } from '../../utils/connectionErrors';
-import { toMeetCoreErrorEnum } from '../../wasm/meetCoreError';
-import { MeetCoreStalledError } from '../../wasm/meetCoreStallRecovery';
+import { isConnectionTimeoutError } from '../utils/connectionErrors';
+import { toMeetCoreErrorEnum } from '../wasm/meetCoreError';
+import { MeetCoreStalledError } from '../wasm/meetCoreStallRecovery';
 
 export const REJOIN_RETRY_DELAYS_MS = [2 * SECOND, 5 * SECOND, 10 * SECOND, 20 * SECOND];
 

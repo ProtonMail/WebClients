@@ -17,8 +17,8 @@ import { selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { useStableCallback } from '../useStableCallback';
-import { useShowMeetingEnded } from './useShowMeetingEnded';
+import { useShowMeetingEnded } from '../hooks/protonMeetContainer/useShowMeetingEnded';
+import { useStableCallback } from '../hooks/useStableCallback';
 
 export const getMeetingExpiredHostModalType = ({
     isPaidUser,

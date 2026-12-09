@@ -42,6 +42,11 @@ import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import type {
+    ConnectWithMlsResult,
+    MeetingAccessDetails,
+    UseMeetingConnectionResult,
+} from '../../meetingConnection/useMeetingConnection';
 import { type JoinTimer, createJoinTimer, trackJoinSucceeded } from '../../telemetry/joinPerformance';
 import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
 import type { JoinTelemetryDimensions } from '../../telemetry/useJoinTelemetryDimensions';
@@ -56,7 +61,6 @@ import { getUrlWithoutProtocol } from '../telemetry/utils';
 import { useNotifyError } from '../useNotifyError';
 import { useStableCallback } from '../useStableCallback';
 import { useInvalidMeetingLink } from './useInvalidMeetingLink';
-import type { ConnectWithMlsResult, MeetingAccessDetails, UseMeetingConnectionResult } from './useMeetingConnection';
 import { useSessionKey } from './useSessionKey';
 import { useWaitingRoom } from './waitingRoom/useWaitingRoom';
 

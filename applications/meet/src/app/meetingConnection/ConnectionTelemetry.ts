@@ -6,8 +6,8 @@ import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import type { useGetFlag } from '@proton/unleash/useGetFlag';
 
-import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
-import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
+import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../telemetry/meetingLeft';
+import type { MeetCoreClient } from '../wasm/MeetCoreClient';
 
 export interface RejoinRun {
     reason: RejoinReasonInfo;
