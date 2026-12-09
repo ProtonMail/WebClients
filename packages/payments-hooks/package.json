@@ -20,6 +20,7 @@
         "./features/wallet": "./features/wallet.tsx",
         "./invoices/helpers": "./invoices/helpers.ts",
         "./subscription/cancellationReminder/cancellationReminderHelper": "./subscription/cancellationReminder/cancellationReminderHelper.ts",
+        "./subscription/cancellationReminder/useCancellationReminder": "./subscription/cancellationReminder/useCancellationReminder.ts",
         "./subscription/helpers/payment": "./subscription/helpers/payment.ts",
         "./subscription/helpers/subscriptionExpires": "./subscription/helpers/subscriptionExpires.ts",
         "./subscription/plusToPlusHelper": "./subscription/plusToPlusHelper.ts",

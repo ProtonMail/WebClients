@@ -1,8 +1,5 @@
-import { useSubscription } from '@proton/account/subscription/hooks';
-import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
-import type { ReminderFlag } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
-import { shouldOpenReminderModal } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
+import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 
 import NetPromoterScoreModal from '../../containers/netPromoterScore/NetPromoterScoreModal';
 import { npsConfig } from '../../containers/netPromoterScore/config';
@@ -30,12 +27,10 @@ export const useLightLabellingFeatureModal: () => StartupModal = () => {
 export const useCancellationReminderModal: () => StartupModal = () => {
     const [modal, setModal, renderModal] = useModalState();
 
-    const [subscription, subscriptionLoading] = useSubscription();
-    const { feature } = useFeature<ReminderFlag>(FeatureCode.AutoDowngradeReminder);
-    const showReminderModal = shouldOpenReminderModal(subscriptionLoading, subscription, feature);
+    const { subscriptionToRemindAbout, loading } = useCancellationReminder();
 
     return {
-        showModal: showReminderModal,
+        showModal: !loading && subscriptionToRemindAbout !== undefined,
         activateModal: () => setModal(true),
         component: renderModal ? <CancellationReminderModal {...modal} /> : null,
     };

@@ -33,7 +33,12 @@ export enum FeatureCode {
     AlmostAllMail = 'AlmostAllMail',
     AutoAddHolidaysCalendars = 'AutoAddHolidaysCalendars',
     AutoDelete = 'AutoDelete',
+    /**
+     * @deprecated Use AutoDowngradeReminderPerSubscription. This flag is per user, so it can't say which
+     * subscription the reminder is about when the user has several. Removal: P2-3238
+     */
     AutoDowngradeReminder = 'AutoDowngradeReminder',
+    AutoDowngradeReminderPerSubscription = 'AutoDowngradeReminderPerSubscription',
     BlockSenderInToolbar = 'BlockSenderInToolbar',
     BundlePromoShown = 'BundlePromoShown',
     CalendarEncryptedSearch = 'CalendarEncryptedSearch',
