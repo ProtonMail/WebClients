@@ -36,6 +36,21 @@ const getGrantedProductFlags = (
         .map((entitlement) => entitlement.name)
         .filter(isProductFlag);
 
+export const getSubscriptionsCoveringApp = (
+    subscriptions: Subscription[],
+    entitlementCatalog: EntitlementCatalog | undefined,
+    appName: APP_NAMES
+): Subscription[] => {
+    const productFlag = getProductFlagForApp(appName);
+    if (!productFlag) {
+        return [];
+    }
+
+    return subscriptions.filter((subscription) =>
+        getGrantedProductFlags(entitlementCatalog, subscription).includes(productFlag)
+    );
+};
+
 export const getSubscriptionForApp = (
     subscriptions: Subscription[],
     entitlementCatalog: EntitlementCatalog | undefined,

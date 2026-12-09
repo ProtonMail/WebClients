@@ -1,14 +1,9 @@
 import { format, fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { FeatureCode } from '@proton/features/interface';
-import useFeature from '@proton/features/useFeature';
-import type { ReminderFlag } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
-import { markRemindersAsSeen } from '@proton/payments-hooks/subscription/cancellationReminder/cancellationReminderHelper';
+import { useCancellationReminder } from '@proton/payments-hooks/subscription/cancellationReminder/useCancellationReminder';
 import { REACTIVATE_SOURCE } from '@proton/payments-hooks/telemetry/useCancellationTelemetry';
-import { isFreeSubscription } from '@proton/payments/core/type-guards';
 import { dateLocale } from '@proton/shared/lib/i18n';
 import subscriptionEnding from '@proton/styles/assets/img/illustrations/subscription_ending.svg';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -25,29 +20,24 @@ import { StripedList } from '../../../../components/stripedList/StripedList';
 import { getReminderPageConfig } from '../cancellationFlow/reminderPageConfig';
 
 const CancellationReminderModal = (props: ModalProps) => {
-    const [subscription, subscriptionLoading] = useSubscription();
-
-    const { feature, update } = useFeature<ReminderFlag>(FeatureCode.AutoDowngradeReminder);
+    const { subscriptionToRemindAbout, loading, markAsSeen: markRemindersAsSeen } = useCancellationReminder();
 
     const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
 
-    const config = getReminderPageConfig({ subscription, scribeToLumo });
+    const config = subscriptionToRemindAbout
+        ? getReminderPageConfig({ subscription: subscriptionToRemindAbout, scribeToLumo })
+        : null;
 
     const markAsSeen = () => {
-        if (!feature?.Value || Array.isArray(feature.Value)) {
-            return;
-        }
-
-        const newValue = markRemindersAsSeen(feature.Value);
-        void update(newValue);
+        markRemindersAsSeen();
         props?.onClose?.();
     };
 
-    if (!subscription || subscriptionLoading || isFreeSubscription(subscription)) {
+    if (!subscriptionToRemindAbout || loading) {
         return;
     }
 
-    const formattedEndDate = format(fromUnixTime(subscription.PeriodEnd), 'PPP', { locale: dateLocale });
+    const formattedEndDate = format(fromUnixTime(subscriptionToRemindAbout.PeriodEnd), 'PPP', { locale: dateLocale });
 
     return (
         <ModalTwo {...props} onClose={markAsSeen}>
