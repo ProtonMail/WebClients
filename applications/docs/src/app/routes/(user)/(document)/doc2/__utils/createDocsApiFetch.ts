@@ -7,7 +7,7 @@ import { type DocsApiFetch, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 const DOCS_API_TIMEOUT_MS = 120_000
 
 /**
- * The SDK's Docs API fetch over the app's `useApi()`, so its calls get the app's 401 refresh, 429 wait, headers and
+ * The SDK's Docs API fetch over the session's `api`, so its calls get the app's 401 refresh, 429 wait, headers and
  * modals. Every HTTP answer resolves as a `Response`, 4xx and 5xx included; a rejection means no answer came.
  * Adapted from `packages/drive/internal/useHttpClient.ts`, its `fetchJson`, which is not exported.
  */

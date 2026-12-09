@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 
-import { useUser } from '@proton/account/user/hooks'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import type { ThemeChoice } from '~/utils/editorTheme'
 import type { EditorInvoker } from './EditorInvoker'
@@ -15,8 +15,7 @@ import type { EditorInvoker } from './EditorInvoker'
  * `applications/docs/src/app/routes/(user)/(document)/doc/__components/PrivateHookChangesToEvents.tsx`
  */
 export function useUserName(): string {
-  const [user] = useUser()
-  return getUserName(user)
+  return getUserName(useDocsSession().useUser())
 }
 
 export function getUserName(user: Pick<UserModel, 'DisplayName' | 'Name' | 'Email'>): string {

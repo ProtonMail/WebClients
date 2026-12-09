@@ -1,21 +1,17 @@
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
-import { ApiContext } from '@proton/app-context/apiContext'
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import { cleanup, renderHook, waitFor } from '@testing-library/react'
 import type { ComponentProps, ReactNode } from 'react'
 
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider } from '~/utils/application-context'
 
 import { createSdkReporter } from './createSdkReporter'
 import { useRealtimeClient } from './useRealtimeClient'
 
-vi.mock('@proton/account/addresses/hooks')
-vi.mock('@proton/account/addressKeys/hooks')
 const { sdkReporter } = vi.hoisted(() => ({ sdkReporter: { report: () => {} } }))
 vi.mock('./createSdkReporter', () => ({ createSdkReporter: vi.fn(() => sdkReporter) }))
 vi.mock('@proton/drive/sdk', async () => ({
@@ -34,13 +30,18 @@ const application = { logger: { info: vi.fn() } } as unknown as ComponentProps<
   typeof ApplicationProvider
 >['application']
 
+const session = createTestDocsSession({
+  api,
+  uid: 'session-uid',
+  getAddresses,
+  getAddressKeys,
+})
+
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ConfigContext.Provider value={config}>
-    <ApiContext.Provider value={api}>
-      <AuthenticationContext.Provider value={{ UID: 'session-uid' } as any}>
-        <ApplicationProvider application={application}>{children}</ApplicationProvider>
-      </AuthenticationContext.Provider>
-    </ApiContext.Provider>
+    <DocsSessionProvider session={session}>
+      <ApplicationProvider application={application}>{children}</ApplicationProvider>
+    </DocsSessionProvider>
   </ConfigContext.Provider>
 )
 
@@ -52,8 +53,6 @@ beforeEach(() => {
     getNodeHierarchy,
     experimental: { getDocsKey },
   } as unknown as ReturnType<typeof getDrive>)
-  vi.mocked(useGetAddresses).mockReturnValue(getAddresses)
-  vi.mocked(useGetAddressKeys).mockReturnValue(getAddressKeys)
   getNodeHierarchy.mockResolvedValue([
     { uid: generateNodeUid('volume-1', 'shared-folder'), deprecatedShareId: 'root-share-id' },
     { uid: generateNodeUid('volume-1', 'link-1') },

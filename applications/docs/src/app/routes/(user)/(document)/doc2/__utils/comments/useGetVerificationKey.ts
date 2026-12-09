@@ -1,15 +1,14 @@
 import { useCallback } from 'react'
 import type { PublicKeyReference } from '@protontech/crypto'
 import { CryptoProxy } from '@protontech/crypto'
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants'
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email'
 import type { Address } from '@proton/shared/lib/interfaces/Address'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { GetAddressKeys } from '@proton/shared/lib/interfaces/hooks/GetAddressKeys'
 import { splitKeys } from '@proton/shared/lib/keys/keys'
+
+import { useDocsSession } from '~/session/docsSession'
 import { getPublicKeysForEmail } from './getPublicKeysForEmail'
 
 // Copied from `packages/docs-core/lib/Crypto/useGetVerificationKey.ts`, which doc2 must not import.
@@ -17,14 +16,12 @@ type VerificationKeysCallback = () => Promise<PublicKeyReference[]>
 
 // Signature verification keys: own enabled address keys, then API public keys, then own other address keys
 export function useGetVerificationKey(api: Api) {
-  const getAddresses = useGetAddresses()
-  const getAddressKeys = useGetAddressKeys()
-  const { UID } = useAuthentication()
+  const { uid, getAddresses, getAddressKeys } = useDocsSession()
 
   const getVerificationKey = useCallback(
     async (email?: string): Promise<PublicKeyReference[]> => {
       // Not logged in - signatures for public session are not supported
-      if (!email || !UID) {
+      if (!email || !uid) {
         return []
       }
 
@@ -48,7 +45,7 @@ export function useGetVerificationKey(api: Api) {
       }
       return []
     },
-    [api, UID, getAddresses, getAddressKeys],
+    [api, uid, getAddresses, getAddressKeys],
   )
 
   return getVerificationKey

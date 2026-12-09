@@ -1,8 +1,5 @@
 import { useCallback, useState } from 'react'
 
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
-import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { type Author, generateNodeUid } from '@proton/drive/sdk'
 import { getClientID } from '@proton/shared/lib/apps/helper'
@@ -11,6 +8,7 @@ import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address'
 import { canonicalizeInternalEmail } from '@proton/shared/lib/helpers/email'
 import { type DocumentKeys, type PublicNodeMeta, createClient } from '@proton-docs/realtime-sdk'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
@@ -35,7 +33,7 @@ export function usePublicRealtimeClient({
   const application = useApplication()
   const config = useConfig()
   const { API_URL, APP_NAME, APP_VERSION } = config
-  const api = useApi()
+  const { api } = useDocsSession()
   const getDefaultShareAddressKeys = useGetDefaultShareAddressKeys()
   const getVerificationKey = useGetVerificationKey(api)
 
@@ -99,8 +97,7 @@ export function usePublicRealtimeClient({
  * Adapted from `packages/docs-core/lib/Crypto/useGetDefaultShareAddressKeys.ts`, which doc2 must not import.
  */
 function useGetDefaultShareAddressKeys() {
-  const getAddresses = useGetAddresses()
-  const getAddressKeys = useGetAddressKeys()
+  const { getAddresses, getAddressKeys } = useDocsSession()
 
   return useCallback(async (): Promise<Pick<DocumentKeys, 'userAddressPrivateKey' | 'userOwnAddress'>> => {
     // Like legacy, the main volume is created when missing

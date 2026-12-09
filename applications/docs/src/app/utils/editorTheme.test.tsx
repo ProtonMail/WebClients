@@ -11,6 +11,8 @@ import { getThemeMode, readThemeChoice, useDocumentTheme, useThemeChoice, writeT
 
 let isDarkThemeEnabled = true
 vi.mock('./flags', () => ({ useIsDarkThemeEnabled: () => isDarkThemeEnabled }))
+// Reports go nowhere: the session's API is a mock
+vi.mock('~/session/docsSession', () => ({ useDocsSession: () => ({ api: vi.fn() }) }))
 
 afterEach(() => {
   window.localStorage.clear()

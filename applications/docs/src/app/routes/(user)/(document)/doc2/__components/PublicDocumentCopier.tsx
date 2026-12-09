@@ -2,12 +2,12 @@ import { useRef, useState } from 'react'
 import { c } from 'ttag'
 
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 
 import { duplicateWithState, getDocumentHref } from '../__utils/documentFileActions'
@@ -32,7 +32,7 @@ export type PublicDocumentCopierProps = { createDocumentNode: CreateDocumentNode
 export function PublicDocumentCopier({ createDocumentNode }: PublicDocumentCopierProps) {
   const { logger } = useApplication()
   const client = useRealtimeClient()
-  const { getLocalID } = useAuthentication()
+  const session = useDocsSession()
   const [failed, setFailed] = useState(false)
   // One copy per window, whatever the opener sends
   const copyingRef = useRef(false)
@@ -48,7 +48,7 @@ export function PublicDocumentCopier({ createDocumentNode }: PublicDocumentCopie
 
     const performCopy = ({ name, yjsData }: PublicDocumentPostMessageDataForCopying) => {
       duplicateWithState(yjsData, name, { createDocumentNode, client, logger }).then(
-        (copy) => assignUrl(getDocumentHref(copy, getLocalID())),
+        (copy) => assignUrl(getDocumentHref(copy, session.localId)),
         (error) => {
           logger.error('Failed to copy the public document', error)
           setFailed(true)

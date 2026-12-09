@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { c } from 'ttag'
 
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useApi } from '@proton/app-context/useApi'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { Button } from '@proton/atoms/Button/Button'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { AnonymousUserDisplayName } from '@proton/docs-shared/AnonymousUser'
 import { RedirectAction } from '@proton/docs-shared/DocumentAction'
 import { getPublicLinkUrlParams } from '@proton/docs-shared/URL/getPublicLinkUrlParams'
@@ -24,6 +21,7 @@ import type { LoggerInterface } from '@proton/docs-shared/logs'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 
 import { EditorFrame } from '~/components/document/EditorFrame'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
 import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
@@ -107,8 +105,8 @@ export function PublicDocumentViewer({
 }: PublicDocumentViewerProps) {
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
-  const { getLocalID } = useAuthentication()
-  const api = useApi()
+  const docsSession = useDocsSession()
+  const { api } = docsSession
   const isFlagEnabled = useGetFlag()
   const client = usePublicRealtimeClient(handoff)
   const [wordCount, setWordCountInfo] = useWordCountState()
@@ -182,7 +180,7 @@ export function PublicDocumentViewer({
         if (options?.inviteAccepted) {
           markInviteAccepted(nodeMeta, LOADER_DOCUMENT_TYPE)
         }
-        assignUrl(getPrivateDocumentUrl(nodeMeta, getLocalID()))
+        assignUrl(getPrivateDocumentUrl(nodeMeta, docsSession.localId))
       },
       // An anonymous visitor has no invites
       signedIn: handoff.user && {
@@ -439,7 +437,7 @@ export function PublicDocumentViewer({
 
 /** The signed-in visitor's addresses, which tell the documents they created; undefined for an anonymous visitor */
 function useVisitorAddresses(user: PublicDocumentViewerProps['handoff']['user']): string[] | undefined {
-  const getAddresses = useGetAddresses()
+  const { getAddresses } = useDocsSession()
   const { logger } = useApplication()
   const [addresses, setAddresses] = useState<string[]>()
   useEffect(() => {

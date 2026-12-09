@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'
 import * as storage from '@proton/shared/lib/helpers/storage'
@@ -12,6 +11,7 @@ import { useFlagsStatus } from '@unleash/proxy-client-react'
 
 import { useDocumentThemeBase } from './documentThemeBase'
 import { useIsDarkThemeEnabled } from './flags'
+import { useDocsSession } from '~/session/docsSession'
 
 export type { ThemeChoice }
 
@@ -121,7 +121,7 @@ function useShownTheme(): (editorTheme: ThemeChoice) => ShownTheme {
  * the current one does nothing.
  */
 export function useThemeChoice(editor: ThemedEditor): [ThemeChoice, (choice: ThemeChoice) => void] {
-  const api = useApi()
+  const { api } = useDocsSession()
   const choice = useStoredThemeChoice(editor)
   const shownTheme = useShownTheme()
   const pickChoice = useCallback(
@@ -228,7 +228,7 @@ export function useReportEditorThemeInUse({
   product: ThemedEditor
   editorTheme: ThemeChoice
 }) {
-  const api = useApi()
+  const { api } = useDocsSession()
   const setting = useStoredThemeChoice(product)
   const shownTheme = useShownTheme()
   const { flagsReady, flagsError } = useFlagsStatus()

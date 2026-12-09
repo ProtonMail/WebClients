@@ -7,12 +7,13 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter, Route, Routes } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { MemberRole, getDrive } from '@proton/drive/sdk'
 import { setLocation } from '@proton/vitest-config/setLocation'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
+import type { DocsSession } from '~/session/docsSession'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
 import type { ClientHandler } from './__utils/createClientHandler'
@@ -34,13 +35,6 @@ vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }))
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => () => false }))
 vi.mock('~/drive-sdk/event-subscriber', () => ({
   getEventSubscriber: () => ({ initialize: async () => {}, reset: () => {} }),
-}))
-vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({}) }))
-vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ DisplayName: '', Name: 'member', Email: '' }] }))
-vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn(async () => ({})) }))
-vi.mock('@proton/drive/public/moveItemsModal', () => ({
-  useMoveItemsModal: () => ({ moveItemsModal: null, showMoveItemsModal: vi.fn() }),
 }))
 // The app shell and its headers need the whole app around them
 vi.mock('./__components/DocumentShell', () => ({
@@ -128,6 +122,13 @@ vi.mock('~/components/document/EditorFrame', async () => {
 
 const ORIGIN = 'https://docs.proton.dev'
 const getNodeHierarchy = vi.fn()
+const session = createTestDocsSession({
+  uid: 'session-uid',
+  localId: 1,
+  getUserSettings: async () => ({}) as Awaited<ReturnType<DocsSession['getUserSettings']>>,
+  useUser: () => ({ DisplayName: '', Name: 'member', Email: '' }) as ReturnType<DocsSession['useUser']>,
+  useContactEmails: () => undefined,
+})
 
 describe('DocumentPageV2 with mode history', () => {
   let replaceState: MockInstance
@@ -238,20 +239,19 @@ describe('DocumentPageV2 with mode history', () => {
     } as unknown as ApplicationProviderProps['application']
     render(
       <ConfigContext.Provider value={{ APP_VERSION: '0.0.0', API_URL: `${ORIGIN}/api` } as ProtonConfig}>
-        <AuthenticationContext.Provider value={{ getLocalID: () => 1, UID: 'session-uid' } as any}>
-          <ApplicationProvider application={application}>
-            <MemoryRouter initialEntries={[path]}>
-              <CompatRouter>
-                <DocsUrlContextProvider>
-                  <Routes>
-                    <Route path="/doc" element={<DocumentPageV2 />} />
-                  </Routes>
-                </DocsUrlContextProvider>
-              </CompatRouter>
-            </MemoryRouter>
-          </ApplicationProvider>
-        </AuthenticationContext.Provider>
+        <ApplicationProvider application={application}>
+          <MemoryRouter initialEntries={[path]}>
+            <CompatRouter>
+              <DocsUrlContextProvider>
+                <Routes>
+                  <Route path="/doc" element={<DocumentPageV2 />} />
+                </Routes>
+              </DocsUrlContextProvider>
+            </CompatRouter>
+          </MemoryRouter>
+        </ApplicationProvider>
       </ConfigContext.Provider>,
+      { wrapper: withDocsSession(session) },
     )
   }
 })

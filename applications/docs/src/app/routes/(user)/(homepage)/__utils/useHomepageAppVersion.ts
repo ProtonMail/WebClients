@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { useConfig } from '@proton/app-context/useConfig'
 import { getAppVersion } from '@proton/components/helpers/appVersion'
-import useEarlyAccess from '@proton/components/hooks/useEarlyAccess'
+import { versionCookieAtLoad } from '@proton/account/earlyAccess/versionCookie'
 
 import type { HomepageAppVersion } from '~/homepage'
 
@@ -13,17 +13,19 @@ const EARLY_ACCESS_MARKS: Record<string, string> = {
   relaunch: 'δ',
 }
 
-/** The version that Proton's `AppVersion` showed beside the storage, as the homepage's sidebar now shows it. */
+/**
+ * The version that Proton's `AppVersion` showed beside the storage, as the homepage's sidebar now shows it. Its early
+ * access mark comes from the `Tag` cookie as the page loaded, which is what `useEarlyAccess().currentEnvironment` reads.
+ */
 export function useHomepageAppVersion(): HomepageAppVersion {
   const { APP_VERSION } = useConfig()
-  const { currentEnvironment } = useEarlyAccess()
 
   return useMemo(() => {
     const fullVersion = getAppVersion(APP_VERSION)
     return {
       version: fullVersion.split('+')[0],
       fullVersion,
-      earlyAccessMark: currentEnvironment ? EARLY_ACCESS_MARKS[currentEnvironment] : undefined,
+      earlyAccessMark: versionCookieAtLoad ? EARLY_ACCESS_MARKS[versionCookieAtLoad] : undefined,
     }
-  }, [APP_VERSION, currentEnvironment])
+  }, [APP_VERSION])
 }

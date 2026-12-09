@@ -2,9 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 import { c } from 'ttag'
 
-import { useGetUser } from '@proton/account/user/hooks'
 import { Button } from '@proton/atoms/Button/Button'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import LocationErrorBoundary from '@proton/components/containers/app/LocationErrorBoundary'
 import { getDrive, useDrive } from '@proton/drive/sdk'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
@@ -17,6 +15,7 @@ import { loggerForSDK, sharedLogger } from '~/drive-sdk/logger'
 import { PasswordPage } from '../../../../(public)/__components/PasswordPage'
 import { PublicAppRootContainer } from '../../../../(public)/__components/PublicAppRootContainer'
 import { getDocumentTypeFromVendorType } from '../../../../(public)/__utils/useIsPathCorrectForVendorType'
+import { useDocsSession } from '~/session/docsSession'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsUrlContextProvider, replaceLastPathSegment, useDocsUrlBar } from '~/utils/docs-url-bar'
 import { useEngine } from '~/utils/engine'
@@ -96,7 +95,7 @@ function RenderPublicLink({ providerType }: { providerType: ProviderType }) {
 
 // The session may be undefined even when signed in, so the user is loaded here.
 function usePublicUser(providerType: ProviderType) {
-  const getUser = useGetUser()
+  const { getUser } = useDocsSession()
   const isAuthenticated = providerType === 'public-authenticated'
   const [user, setUser] = useState<UserModel>()
   const [isUserReady, setIsUserReady] = useState(!isAuthenticated)
@@ -213,7 +212,7 @@ function PublicDocumentContentV2({
   user?: UserModel
   providerType: ProviderType
 }) {
-  const { getLocalID } = useAuthentication()
+  const { localId: localID } = useDocsSession()
   const { openAction, removeLocalIDFromUrl } = useDocsUrlBar()
   useOpenDocumentHeartbeat('public')
   const application = useMemo(
@@ -223,12 +222,11 @@ function PublicDocumentContentV2({
 
   // As /doc's DocumentViewer once open: the link reopens under a signed-in visitor's account without `/u/<id>/`
   useEffect(() => {
-    const localID = getLocalID()
     const token = openAction && 'token' in openAction ? openAction.token : undefined
     if (localID !== undefined && token && setLocalIDForTokenInCache(token, localID)) {
       removeLocalIDFromUrl()
     }
-  }, [getLocalID, openAction, removeLocalIDFromUrl])
+  }, [localID, openAction, removeLocalIDFromUrl])
 
   return (
     <ApplicationProvider application={application}>

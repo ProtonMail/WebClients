@@ -9,11 +9,15 @@ import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 import { MemberRole, getDrive } from '@proton/drive/sdk'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
+import type { UserModel } from '@proton/shared/lib/interfaces/User'
+import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 import type * as ReactModule from 'react'
 import type { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DebugModeProvider } from '~/utils/debug-mode-context'
 
@@ -29,9 +33,7 @@ const mockRealtimeClient = {
   prefetchBootstrap: () => ({ confirm: () => {}, end: () => {} }),
 }
 vi.mock('../__utils/useRealtimeClient', () => ({ useRealtimeClient: () => mockRealtimeClient }))
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => vi.fn() }))
 vi.mock('@proton/drive/sdk', async () => ({ ...(await vi.importActual('@proton/drive/sdk')), getDrive: vi.fn() }))
-vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ UID: 'session-uid' }) }))
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => () => false }))
 const mockCreateNotification = vi.fn()
 
@@ -53,11 +55,6 @@ vi.mock('~/utils/flags', () => ({ useIsDarkThemeEnabled: () => false }))
 vi.mock('~/drive-sdk/event-subscriber', () => ({
   getEventSubscriber: () => ({ initialize: async () => {}, reset: () => {} }),
 }))
-vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({ Locale: 'fr_FR' }) }))
-vi.mock('@proton/account/user/hooks', () => ({
-  useUser: () => [{ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }],
-}))
-vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
 vi.mock('./DocumentShell', () => ({
   DocumentShell: ({ header, children }: { header: ReactNode; children: ReactNode }) => (
     <>
@@ -70,9 +67,6 @@ vi.mock('./DocumentShell', () => ({
 vi.mock('@proton/components/containers/heading/UserDropdown', () => ({ default: () => <div>User menu</div> }))
 vi.mock('~/components/document/DocumentViewer/WorkspacePromoBanner', () => ({ WorkspacePromoBanner: () => null }))
 vi.mock('./DocumentTitleMenu', () => ({ DocumentTitleMenu: () => <div>Title menu</div> }))
-vi.mock('@proton/drive/public/sharingModal', () => ({
-  useSharingModal: () => ({ sharingModal: null, showSharingModal: vi.fn() }),
-}))
 vi.mock('../__utils/useDocumentFileActions', () => ({
   useDocumentFileActions: () => ({ trashState: 'not_trashed', isCreatingSpreadsheet: false, isMakingACopy: false }),
 }))
@@ -124,6 +118,13 @@ function resetEditor() {
 const ROLES = { Admin: MemberRole.Admin, Editor: MemberRole.Editor, Viewer: MemberRole.Viewer }
 const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() }
 
+const testSession = createTestDocsSession({
+  uid: 'session-uid',
+  getUserSettings: async () => ({ Locale: 'fr_FR' }) as UserSettings,
+  useUser: () => ({ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }) as UserModel,
+  useContactEmails: () => undefined,
+})
+
 function renderViewer(role: DocumentRole, { withComments = true } = {}) {
   const fake = createFakeSession()
   if (!withComments) {
@@ -135,19 +136,21 @@ function renderViewer(role: DocumentRole, { withComments = true } = {}) {
   const viewer = () => (
     <MemoryRouter>
       <CompatRouter>
-        <ConfigContext.Provider
-          value={{ APP_VERSION: '0.0.0', API_URL: 'https://docs.proton.dev/api' } as ProtonConfig}
-        >
-          <ApplicationProvider application={application}>
-            <DebugModeProvider>
-              <DocumentViewerV2
-                nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
-                createDocumentNode={{} as CreateDocumentNode}
-                onRetry={vi.fn()}
-              />
-            </DebugModeProvider>
-          </ApplicationProvider>
-        </ConfigContext.Provider>
+        <DocsSessionProvider session={testSession}>
+          <ConfigContext.Provider
+            value={{ APP_VERSION: '0.0.0', API_URL: 'https://docs.proton.dev/api' } as ProtonConfig}
+          >
+            <ApplicationProvider application={application}>
+              <DebugModeProvider>
+                <DocumentViewerV2
+                  nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
+                  createDocumentNode={{} as CreateDocumentNode}
+                  onRetry={vi.fn()}
+                />
+              </DebugModeProvider>
+            </ApplicationProvider>
+          </ConfigContext.Provider>
+        </DocsSessionProvider>
       </CompatRouter>
     </MemoryRouter>
   )

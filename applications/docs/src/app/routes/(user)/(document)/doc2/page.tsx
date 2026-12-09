@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom-v5-compat'
 
 import { getUrlPassword } from '@proton/docs-shared/URL/getUrlPassword'
-import { useApi } from '@proton/app-context/useApi'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { useFlag } from '@proton/unleash/useFlag'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import { version as realtimeSdkVersion } from '@proton-docs/realtime-sdk'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { DebugModeProvider } from '~/utils/debug-mode-context'
 import { parseOpenAction, useDocsUrlBar } from '~/utils/docs-url-bar'
@@ -26,7 +26,7 @@ import { loggableResolution, resolveOpenAction } from './__utils/resolveOpenActi
 
 export default function DocumentPageV2() {
   const application = useApplication()
-  const createDocumentNode = useCreateDocumentNode(useApi())
+  const createDocumentNode = useCreateDocumentNode(useDocsSession().api)
   const { updateParameters } = useDocsUrlBar()
   // A retry remounts the creator or viewer, which restarts everything it runs
   const [attempt, setAttempt] = useState(0)

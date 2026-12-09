@@ -1,11 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
+import { withDocsSession } from '~/session/testing'
 import { readThemeChoice, writeThemeChoice } from '~/utils/editorTheme'
 import { ThemeMenuRow } from './ThemeMenuRow'
 
 vi.mock('@proton/shared/lib/helpers/metrics')
-vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }))
 
 afterEach(() => {
   window.localStorage.clear()
@@ -18,7 +18,7 @@ async function openSubmenu() {
 
 describe('ThemeMenuRow', () => {
   it('shows Light picked by default', () => {
-    render(<ThemeMenuRow />)
+    render(<ThemeMenuRow />, { wrapper: withDocsSession() })
 
     expect(screen.getByTestId('dropdown-theme')).toHaveTextContent('ThemeLight')
   })
@@ -28,13 +28,13 @@ describe('ThemeMenuRow', () => {
     ['system', 'System'],
   ] as const)('shows the picked theme, %s, on the Theme item', (choice, shown) => {
     writeThemeChoice('docs', choice)
-    render(<ThemeMenuRow />)
+    render(<ThemeMenuRow />, { wrapper: withDocsSession() })
 
     expect(screen.getByTestId('dropdown-theme')).toHaveTextContent(`Theme${shown}`)
   })
 
   it('lists the options in a submenu, with the picked one checked', async () => {
-    render(<ThemeMenuRow />)
+    render(<ThemeMenuRow />, { wrapper: withDocsSession() })
     const options = await openSubmenu()
 
     expect(options.map((option) => option.textContent)).toEqual(['Light', 'Dark', 'Sync with system'])
@@ -42,7 +42,7 @@ describe('ThemeMenuRow', () => {
   })
 
   it('remembers a pick for Docs alone', async () => {
-    render(<ThemeMenuRow />)
+    render(<ThemeMenuRow />, { wrapper: withDocsSession() })
     const options = await openSubmenu()
 
     await userEvent.click(within(options[1]).getByText('Dark'))

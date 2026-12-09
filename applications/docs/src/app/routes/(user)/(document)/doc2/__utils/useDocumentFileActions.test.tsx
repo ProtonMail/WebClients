@@ -8,6 +8,8 @@ import { assignUrl } from '@proton/shared/lib/helpers/location'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
 import { type Comment, type CommentThread, DocsApiError, SeedError } from '@proton-docs/realtime-sdk'
 
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import type { DocumentRole } from './getDocumentRole'
@@ -21,9 +23,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({
   useNotifications: () => ({ createNotification: mockCreateNotification }),
 }))
 const api = vi.fn()
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }))
 vi.mock('~/utils/sheetsTelemetry')
-vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ getLocalID: () => 3 }) }))
 const mockShowMoveItemsModal = vi.fn()
 vi.mock('@proton/drive/public/moveItemsModal', () => ({
   useMoveItemsModal: () => ({ moveItemsModal: <div>Move modal</div>, showMoveItemsModal: mockShowMoveItemsModal }),
@@ -51,6 +51,10 @@ const drive = {
   // What New spreadsheet and Make a copy create, which Drive finds at once
   getNode: vi.fn(async (uid: string) => ({ uid })),
 }
+const session = createTestDocsSession({
+  api,
+  localId: 3,
+})
 const createDocumentNode = vi.fn()
 const STATE = new Uint8Array([1, 2, 3])
 const client = { seedInitialCommit: vi.fn(), copyCommentThreads: vi.fn() }
@@ -1068,7 +1072,9 @@ function renderActions(
     {
       initialProps,
       wrapper: ({ children }: { children: ReactNode }) => (
-        <ApplicationProvider application={application}>{children}</ApplicationProvider>
+        <DocsSessionProvider session={session}>
+          <ApplicationProvider application={application}>{children}</ApplicationProvider>
+        </DocsSessionProvider>
       ),
     },
   )

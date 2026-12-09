@@ -41,6 +41,7 @@ import { getPickedEngine } from '../../utils/engine'
 import { useIsDarkThemeEnabled } from '../../utils/flags'
 import { AccountDocumentThemeBase } from '../../utils/documentThemeBase'
 import { bootstrapApp } from './__utils/bootstrap'
+import { BootstrappedDocsSessionProvider } from '~/session/BootstrappedDocsSessionProvider'
 import { BootLoader } from './__components/BootLoader'
 
 /**
@@ -187,9 +188,11 @@ function RouterDependentContainer({
         <DrawerProvider defaultShowDrawerSidebar={showDrawerSidebar}>
           <ErrorBoundary big component={<StandardErrorPage big />}>
             <DocsThemeInjector />
-            <AccountDocumentThemeBase>
-              <StandardPrivateApp noThemeInjector>{children}</StandardPrivateApp>
-            </AccountDocumentThemeBase>
+            <BootstrappedDocsSessionProvider>
+              <AccountDocumentThemeBase>
+                <StandardPrivateApp noThemeInjector>{children}</StandardPrivateApp>
+              </AccountDocumentThemeBase>
+            </BootstrappedDocsSessionProvider>
           </ErrorBoundary>
         </DrawerProvider>
       </ApiProvider>

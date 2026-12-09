@@ -1,8 +1,6 @@
 import { useCallback } from 'react'
 import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto'
 import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto'
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
 import type { DocumentType, NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { DocumentKeys } from '@proton/docs-shared/CryptoTypes'
 import { generateNodeUid, getDrive, type NodeEntity, splitNodeUid } from '@proton/drive/sdk'
@@ -18,6 +16,7 @@ import { queryShareMeta } from '@proton/shared/lib/api/drive/share'
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address'
 import type { ShareMeta } from '@proton/shared/lib/interfaces/drive/share'
 import type { DecryptedAddressKey } from '@proton/shared/lib/interfaces/Key'
+import { type DocsSession, useDocsSession } from '~/session/docsSession'
 import { useGetVerificationKey } from './comments/useGetVerificationKey'
 import { traceErrorSDK } from './usePublicLinkV2'
 
@@ -50,8 +49,7 @@ type GetVerificationKeys = (email?: string) => Promise<PublicKeyReference[]>
 
 // Parent keys are unlocked from the root share down, and the root share member address signs the document
 export function useCreateDocumentNode(api: Api): CreateDocumentNode {
-  const getAddresses = useGetAddresses()
-  const getAddressKeys = useGetAddressKeys()
+  const { getAddresses, getAddressKeys } = useDocsSession()
   const getVerificationKeys = useGetVerificationKey(api)
 
   return useCallback<CreateDocumentNode>(
@@ -239,8 +237,8 @@ async function getRootShare(api: Api, hierarchy: NodeEntity[]) {
 }
 
 async function getOwnAddressKeys(
-  getAddresses: ReturnType<typeof useGetAddresses>,
-  getAddressKeys: ReturnType<typeof useGetAddressKeys>,
+  getAddresses: DocsSession['getAddresses'],
+  getAddressKeys: DocsSession['getAddressKeys'],
   addressId: string,
 ): Promise<PrimaryAddressKeys> {
   const [addresses, keys] = await Promise.all([getAddresses(), getAddressKeys(addressId)])

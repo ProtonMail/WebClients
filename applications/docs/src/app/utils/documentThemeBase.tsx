@@ -1,9 +1,10 @@
 import { createContext, useContext, useMemo } from 'react'
 import type { ReactNode } from 'react'
 
-import { useUserSettings } from '@proton/account/userSettings/hooks'
 import type { ThemeSetting } from '@proton/theme/themes'
 import { getDefaultThemeSetting, PROTON_DEFAULT_THEME_SETTINGS } from '@proton/theme/themes'
+
+import { useDocsSession } from '~/session/docsSession'
 
 /**
  * The theme a document page puts the choice's mode on, and gives back when it closes: each app's own, never a snapshot
@@ -21,7 +22,7 @@ export type AccountDocumentThemeBaseProps = { children: ReactNode }
 
 /** The signed-in app's: the account's theme, as `ThemeInjector` derives it from the user's settings. */
 export function AccountDocumentThemeBase({ children }: AccountDocumentThemeBaseProps) {
-  const [userSettings] = useUserSettings()
+  const userSettings = useDocsSession().useUserSettings()
   const value = useMemo(
     () =>
       userSettings.Theme && 'Mode' in userSettings.Theme

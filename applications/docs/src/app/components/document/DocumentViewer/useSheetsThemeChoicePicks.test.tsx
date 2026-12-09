@@ -1,21 +1,19 @@
 import { act, renderHook } from '@testing-library/react'
 
-import { useApi } from '@proton/app-context/useApi'
 import { ApplicationEvent } from '@proton/docs-core/Application/ApplicationEvent'
 import { InternalEventBus } from '@proton/docs-shared/Events/InternalEventBus'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { readThemeChoice, writeThemeChoice } from '~/utils/editorTheme'
 
 import { useSheetsThemeChoicePicks } from './useSheetsThemeChoicePicks'
 
 vi.mock('@proton/shared/lib/helpers/metrics')
-vi.mock('@proton/app-context/useApi', () => ({ useApi: vi.fn() }))
 
 beforeEach(() => {
-  vi.mocked(useApi).mockReturnValue(vi.fn() as unknown as Api)
   vi.mocked(sendTelemetryReport).mockClear()
 })
 
@@ -25,7 +23,9 @@ afterEach(() => {
 
 function setup(enabled: boolean) {
   const eventBus = new InternalEventBus()
-  renderHook(() => useSheetsThemeChoicePicks({ eventBus, enabled }))
+  renderHook(() => useSheetsThemeChoicePicks({ eventBus, enabled }), {
+    wrapper: withDocsSession(createTestDocsSession({ api: vi.fn() as unknown as Api })),
+  })
   return (choice: string) =>
     act(() => eventBus.publish({ type: ApplicationEvent.SheetsThemeChoicePicked, payload: choice }))
 }

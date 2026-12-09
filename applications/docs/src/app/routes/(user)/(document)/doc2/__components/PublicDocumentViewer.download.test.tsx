@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import type { ProtonDrivePublicLinkClient } from '@proton/drive/sdk'
 import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
@@ -19,6 +18,8 @@ import { DebugModeProvider } from '~/utils/debug-mode-context'
 import type { LoaderDeps, LoaderStatus } from '../__utils/loadDocument'
 import type { PublicLinkHandoff } from '../__utils/publicLink'
 import { PublicDocumentViewer } from './PublicDocumentViewer'
+import { type DocsSession, DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 
 // The viewer's Download, from the title menu or the editor's, and the telemetry it sends once the file is saved
 
@@ -34,7 +35,6 @@ vi.mock('../__utils/downloadExport', () => ({
   exportAndDownload: (...args: unknown[]) => mockExportAndDownload(...args),
 }))
 const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
 // Its theme.in_use is editorTheme.telemetry.test.tsx's: these tests count the download events
 vi.mock('~/utils/editorTheme', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -57,7 +57,12 @@ vi.mock('./DocumentShell', () => ({
 vi.mock('~/components/document/EditorFrame', () => ({ EditorFrame: () => null }))
 vi.mock('../__utils/usePublicRealtimeClient', () => ({ usePublicRealtimeClient: () => ({}) }))
 const mockGetAddresses = async () => []
-vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => mockGetAddresses }))
+// A visitor signed out: no local ID
+const testSession = createTestDocsSession({
+  api: mockApi as unknown as DocsSession['api'],
+  localId: undefined,
+  getAddresses: mockGetAddresses,
+})
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => () => false }))
 vi.mock('~/utils/flags', () => ({ useIsDarkThemeEnabled: () => false }))
 vi.mock('@proton/app-context/useNotifications', () => ({
@@ -142,7 +147,7 @@ function renderViewer({ user }: { user?: UserModel } = {}) {
   }
   render(
     <ConfigContext.Provider value={{ APP_VERSION: '0.0.0' } as ProtonConfig}>
-      <AuthenticationContext.Provider value={{ getLocalID: () => undefined } as any}>
+      <DocsSessionProvider session={testSession}>
         <ApplicationProvider application={application}>
           <MemoryRouter>
             <CompatRouter>
@@ -152,7 +157,7 @@ function renderViewer({ user }: { user?: UserModel } = {}) {
             </CompatRouter>
           </MemoryRouter>
         </ApplicationProvider>
-      </AuthenticationContext.Provider>
+      </DocsSessionProvider>
     </ConfigContext.Provider>,
   )
   return { logger }

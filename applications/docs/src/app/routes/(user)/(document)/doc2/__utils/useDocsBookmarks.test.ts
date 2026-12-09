@@ -1,10 +1,11 @@
-import { useApi } from '@proton/app-context/useApi'
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { getDrive } from '@proton/drive/sdk'
 import { TelemetryDriveWebFeature, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import { act, renderHook, waitFor } from '@testing-library/react'
+
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { useDocsBookmarks } from './useDocsBookmarks'
 import { traceErrorSDK } from './usePublicLinkV2'
 
@@ -12,7 +13,6 @@ vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
 }))
-vi.mock('@proton/app-context/useApi')
 vi.mock('@proton/app-context/useNotifications')
 vi.mock('./usePublicLinkV2', () => ({ traceErrorSDK: vi.fn() }))
 vi.mock('@proton/shared/lib/helpers/metrics')
@@ -21,6 +21,7 @@ const api = vi.fn()
 const createBookmark = vi.fn()
 const createNotification = vi.fn()
 const user = {} as UserModel
+const wrapper = withDocsSession(createTestDocsSession({ api }))
 
 async function* asyncIteratorFrom<T>(items: T[]): AsyncGenerator<T> {
   for (const item of items) {
@@ -37,13 +38,12 @@ function mockBookmarks(bookmarks: unknown[]) {
 describe('useDocsBookmarks', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(useApi).mockReturnValue(api as any)
     vi.mocked(useNotifications).mockReturnValue({ createNotification } as any)
     mockBookmarks([])
   })
 
   it('reports addToBookmark telemetry after bookmarking', async () => {
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }), { wrapper })
 
     await act(() => result.current.addBookmark())
 
@@ -59,8 +59,9 @@ describe('useDocsBookmarks', () => {
   })
 
   it('passes custom password separately from url password', async () => {
-    const { result } = renderHook(() =>
-      useDocsBookmarks({ token: 'token', urlPassword: 'pass', customPassword: 'custom' }),
+    const { result } = renderHook(
+      () => useDocsBookmarks({ token: 'token', urlPassword: 'pass', customPassword: 'custom' }),
+      { wrapper },
     )
 
     await act(() => result.current.addBookmark())
@@ -76,7 +77,7 @@ describe('useDocsBookmarks', () => {
       { ok: true, value: { uid: 'token' } },
     ])
 
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
 
     await waitFor(() => expect(result.current.isAlreadyBookmarked).toBe(true))
   })
@@ -84,7 +85,7 @@ describe('useDocsBookmarks', () => {
   it('does not mark document as bookmarked when its token is not among loaded bookmarks', async () => {
     mockBookmarks([{ ok: true, value: { uid: 'other' } }])
 
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
 
     await waitFor(() => expect(result.current.isLoading).toBe(true))
     await waitFor(() => expect(result.current.isLoading).toBe(false))
@@ -95,7 +96,7 @@ describe('useDocsBookmarks', () => {
     const iterateBookmarks = vi.fn()
     vi.mocked(getDrive).mockReturnValue({ iterateBookmarks } as any)
 
-    renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }))
+    renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }), { wrapper })
 
     expect(iterateBookmarks).not.toHaveBeenCalled()
   })
@@ -104,6 +105,7 @@ describe('useDocsBookmarks', () => {
     const iterateBookmarks = mockBookmarks([])
     const { result, rerender } = renderHook(useDocsBookmarks, {
       initialProps: { token: 'token', urlPassword: 'pass' } as Parameters<typeof useDocsBookmarks>[0],
+      wrapper,
     })
     expect(iterateBookmarks).not.toHaveBeenCalled()
 
@@ -116,6 +118,7 @@ describe('useDocsBookmarks', () => {
   it('keeps addBookmark stable until its inputs change', () => {
     const { result, rerender } = renderHook(useDocsBookmarks, {
       initialProps: { token: 'token', urlPassword: 'pass' },
+      wrapper,
     })
     const initialAddBookmark = result.current.addBookmark
 
@@ -136,7 +139,7 @@ describe('useDocsBookmarks', () => {
     })
     vi.mocked(getDrive).mockReturnValue({ iterateBookmarks } as any)
 
-    const { unmount } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    const { unmount } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
     expect(iterateBookmarks).toHaveBeenCalled()
     unmount()
     await act(async () => rejectLoad(new Error('aborted')))
@@ -155,7 +158,7 @@ describe('useDocsBookmarks', () => {
         yield { ok: true, value: { uid: 'other' } }
       },
     } as any)
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
 
     await act(() => result.current.addBookmark())
     await act(async () => finishLoad())
@@ -167,7 +170,7 @@ describe('useDocsBookmarks', () => {
   it('treats degraded bookmark as already bookmarked', async () => {
     mockBookmarks([{ ok: false, error: { uid: 'token' } }])
 
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
 
     await waitFor(() => expect(result.current.isAlreadyBookmarked).toBe(true))
   })
@@ -180,7 +183,7 @@ describe('useDocsBookmarks', () => {
       },
     } as any)
 
-    renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }))
+    renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass', user }), { wrapper })
 
     await waitFor(() => expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'error' })))
     expect(traceErrorSDK).toHaveBeenCalledWith(error, 'DocsDriveCompatSDK')
@@ -189,7 +192,7 @@ describe('useDocsBookmarks', () => {
   it('reports and notifies when bookmarking fails, without marking document as bookmarked', async () => {
     const error = new Error('create failed')
     createBookmark.mockRejectedValueOnce(error)
-    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }))
+    const { result } = renderHook(() => useDocsBookmarks({ token: 'token', urlPassword: 'pass' }), { wrapper })
 
     await act(() => result.current.addBookmark())
 

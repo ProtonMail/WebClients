@@ -6,7 +6,6 @@ import ModalTwo from '@proton/components/components/modalTwo/Modal'
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent'
 import ModalTwoFooter from '@proton/components/components/modalTwo/ModalFooter'
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader'
-import { useApi } from '@proton/app-context/useApi'
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo'
 import { useEffect, useState } from 'react'
 
@@ -23,6 +22,7 @@ import { emailValidator } from '@proton/shared/lib/helpers/formValidators'
 import { RedirectAction } from '@proton/docs-shared/DocumentAction'
 import { useDocsUrlPublicToken } from '@proton/docs-shared/Hooks/useDocsUrlPublicToken'
 import { Actions, countActionWithTelemetry } from '~/components/document/public/telemetry'
+import { useDocsSession } from '~/session/docsSession'
 import { redirectToSignIn, redirectToSignUp } from '../__utils/publicRedirects'
 
 /**
@@ -44,7 +44,7 @@ export function SignupFlowModal({
 }: SignupFlowModalProps) {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
-  const api = useApi()
+  const { api } = useDocsSession()
   const { token, linkId } = useDocsUrlPublicToken()
 
   useEffect(() => {

@@ -1,8 +1,4 @@
-import { useGetAddresses } from '@proton/account/addresses/hooks'
-import { useGetAddressKeys } from '@proton/account/addressKeys/hooks'
-import { ApiContext } from '@proton/app-context/apiContext'
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { type ProtonDrivePublicLinkClient, generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { ADDRESS_STATUS } from '@proton/shared/lib/constants'
 import { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'
@@ -10,14 +6,14 @@ import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import { cleanup, renderHook } from '@testing-library/react'
 import type { ComponentProps, ReactNode } from 'react'
 
+import { DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider } from '~/utils/application-context'
 
 import type { PublicLinkHandoff } from './publicLink'
 import { createSdkReporter } from './createSdkReporter'
 import { usePublicRealtimeClient } from './usePublicRealtimeClient'
 
-vi.mock('@proton/account/addresses/hooks')
-vi.mock('@proton/account/addressKeys/hooks')
 const { sdkReporter } = vi.hoisted(() => ({ sdkReporter: { report: () => {} } }))
 vi.mock('./createSdkReporter', () => ({ createSdkReporter: vi.fn(() => sdkReporter) }))
 vi.mock('@proton/drive/sdk', async () => ({
@@ -38,13 +34,18 @@ const application = { logger: { info: vi.fn(), warn: vi.fn() } } as unknown as C
   typeof ApplicationProvider
 >['application']
 
+const session = createTestDocsSession({
+  api,
+  uid: 'share-session-uid',
+  getAddresses,
+  getAddressKeys,
+})
+
 const wrapper = ({ children }: { children: ReactNode }) => (
   <ConfigContext.Provider value={config}>
-    <ApiContext.Provider value={api}>
-      <AuthenticationContext.Provider value={{ UID: 'share-session-uid' } as any}>
-        <ApplicationProvider application={application}>{children}</ApplicationProvider>
-      </AuthenticationContext.Provider>
-    </ApiContext.Provider>
+    <DocsSessionProvider session={session}>
+      <ApplicationProvider application={application}>{children}</ApplicationProvider>
+    </DocsSessionProvider>
   </ConfigContext.Provider>
 )
 
@@ -69,8 +70,6 @@ function render(providerType: PublicLinkHandoff['providerType']) {
 
 beforeEach(() => {
   vi.mocked(getDrive).mockReturnValue({ getMyFilesRootFolder } as unknown as ReturnType<typeof getDrive>)
-  vi.mocked(useGetAddresses).mockReturnValue(getAddresses)
-  vi.mocked(useGetAddressKeys).mockReturnValue(getAddressKeys)
   getSessionInfo.mockReturnValue({ uid: 'share-session-uid', accessToken: 'share-access-token' })
   getDocsKey.mockResolvedValue(documentContentKey)
   getMyFilesRootFolder.mockResolvedValue({ keyAuthor: { ok: true, value: 'Visitor@example.com' } })

@@ -3,16 +3,26 @@ import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 
 import type { BootstrapFailure } from '../__utils/classifyBootstrapError'
+import type { UserModel } from '@proton/shared/lib/interfaces/User'
+
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
+
 import { BootstrapErrorPage } from './BootstrapErrorPage'
+
+const mockApiStatus = { appVersionBad: false }
+const wrapper = withDocsSession(
+  createTestDocsSession({
+    localId: 1,
+    uid: 'uid',
+    useUser: () => ({ Name: 'user', Email: 'user@example.com' }) as UserModel,
+    useIsAppOutdated: () => mockApiStatus.appVersionBad,
+  }),
+)
 
 vi.mock('./DocumentShell', () => ({
   DocumentShell: ({ children }: { children: ReactNode }) => <>{children}</>,
 }))
 vi.mock('./ErrorHeader', () => ({ ErrorHeader: () => null }))
-const mockApiStatus = { appVersionBad: false }
-vi.mock('@proton/components/hooks/useApiStatus', () => ({ default: () => mockApiStatus }))
-vi.mock('@proton/components/hooks/useAuthentication', () => ({ default: () => ({ getLocalID: () => 1, UID: 'uid' }) }))
-vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ Name: 'user', Email: 'user@example.com' }] }))
 
 const buttons = () => screen.getAllByRole('button').map((button) => button.textContent)
 
@@ -44,7 +54,7 @@ describe('BootstrapErrorPage', () => {
       ['Reload', 'Open Proton Drive'],
     ],
   ])('%s shows /doc\'s card titled "%s"', (failure, title, message, expectedButtons) => {
-    render(<BootstrapErrorPage failure={failure} onRetry={vi.fn()} />)
+    render(<BootstrapErrorPage failure={failure} onRetry={vi.fn()} />, { wrapper })
 
     expect(screen.getByTestId('document-load-error')).toHaveTextContent(title)
     expect(screen.getByText(message, { exact: false })).toBeInTheDocument()
@@ -52,7 +62,7 @@ describe('BootstrapErrorPage', () => {
   })
 
   test('no access shows who the user is signed in as, as /doc does', () => {
-    render(<BootstrapErrorPage failure="noAccess" onRetry={vi.fn()} />)
+    render(<BootstrapErrorPage failure="noAccess" onRetry={vi.fn()} />, { wrapper })
 
     expect(screen.getByText('user@example.com')).toBeInTheDocument()
   })
@@ -62,7 +72,7 @@ describe('BootstrapErrorPage', () => {
     (failure) => {
       mockApiStatus.appVersionBad = true
       try {
-        render(<BootstrapErrorPage failure={failure} onRetry={vi.fn()} />)
+        render(<BootstrapErrorPage failure={failure} onRetry={vi.fn()} />, { wrapper })
       } finally {
         mockApiStatus.appVersionBad = false
       }
@@ -78,7 +88,7 @@ describe('BootstrapErrorPage', () => {
     const reload = vi.fn()
     vi.spyOn(window, 'location', 'get').mockReturnValue({ ...window.location, reload })
     const onRetry = vi.fn()
-    render(<BootstrapErrorPage failure="appOutdated" onRetry={onRetry} />)
+    render(<BootstrapErrorPage failure="appOutdated" onRetry={onRetry} />, { wrapper })
 
     await userEvent.click(screen.getByRole('button', { name: 'Refresh the page' }))
 
@@ -90,7 +100,7 @@ describe('BootstrapErrorPage', () => {
     'Reload after %s opens the document again',
     async (failure) => {
       const onRetry = vi.fn()
-      render(<BootstrapErrorPage failure={failure} onRetry={onRetry} />)
+      render(<BootstrapErrorPage failure={failure} onRetry={onRetry} />, { wrapper })
 
       await userEvent.click(screen.getByRole('button', { name: 'Reload' }))
 

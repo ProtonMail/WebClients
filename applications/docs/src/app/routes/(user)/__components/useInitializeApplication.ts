@@ -1,5 +1,3 @@
-import { useApi } from '@proton/app-context/useApi'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { useConfig } from '@proton/app-context/useConfig'
 import { useMemo } from 'react'
 import { Application } from '@proton/docs-core/Application/Application'
@@ -8,15 +6,15 @@ import { getDrive, useDrive } from '@proton/drive/sdk'
 import { APPS } from '@proton/shared/lib/constants'
 import config from '~/config'
 import { loggerForSDK } from '~/drive-sdk/logger'
+import { useDocsSession } from '~/session/docsSession'
 import { engineForMetrics } from '~/utils/engine'
 import { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
 import { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
 import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
 
 export function useInitializeApplication() {
-  const api = useApi()
+  const { api, uid } = useDocsSession()
   const { API_URL } = useConfig()
-  const { UID } = useAuthentication()
   const { init: initializeDriveSDK } = useDrive()
   const unleashClient = useUnleashClient()
   const getCacheConfig = useGetCacheConfig()
@@ -30,7 +28,7 @@ export function useInitializeApplication() {
       undefined,
       {
         apiUrl: API_URL,
-        uid: UID,
+        uid,
       },
       'private',
       config.APP_NAME,

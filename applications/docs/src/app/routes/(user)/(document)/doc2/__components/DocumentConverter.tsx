@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom-v5-compat'
 
-import { useGetAddresses } from '@proton/account/addresses/hooks'
 import { useConfig } from '@proton/app-context/useConfig'
-import useAuthentication from '@proton/components/hooks/useAuthentication'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
 import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
@@ -12,6 +10,7 @@ import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 
 import { EditorFrame } from '~/components/document/EditorFrame'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
 
@@ -39,9 +38,9 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
   const { logger } = useApplication()
   const { APP_VERSION } = useConfig()
   const client = useRealtimeClient()
-  const getAddresses = useGetAddresses()
+  const session = useDocsSession()
+  const { getAddresses } = session
   const isFlagEnabled = useGetFlag()
-  const { getLocalID } = useAuthentication()
   const navigate = useNavigate()
   const theme = useEditorThemeFor('docs')
   const [frame] = useState(createFramePromise)
@@ -80,7 +79,7 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
         if (result.kind === 'spreadsheet') {
           // Replaced, so Back doesn't come here again
           window.location.replace(
-            getDocumentActionUrl({ type: 'sheet', mode: 'convert', ...source }, getLocalID()).toString(),
+            getDocumentActionUrl({ type: 'sheet', mode: 'convert', ...source }, session.localId).toString(),
           )
           return
         }

@@ -5,7 +5,6 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter, Link, Route, Routes, useLocation } from 'react-router-dom-v5-compat'
 
 import { ConfigContext } from '@proton/app-context/configContext'
-import AuthenticationContext from '@proton/components/containers/authentication/authenticationContext'
 import { MemberRole, generateNodeUid, getDrive } from '@proton/drive/sdk'
 import { SupportedProtonDocsMimeTypes } from '@proton/shared/lib/drive/constants'
 import { setLocation } from '@proton/vitest-config/setLocation'
@@ -13,6 +12,8 @@ import { assignUrl } from '@proton/shared/lib/helpers/location'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 
+import type { DocsSession } from '~/session/docsSession'
+import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsNotificationsProvider } from '../../__utils/notifications-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
@@ -34,10 +35,6 @@ vi.mock('@proton/unleash/useFlag', () => ({
   useFlag: (name: string) => name === 'DocsEnableNotificationsOnNewComment' && mockEmailOptInFlag,
 }))
 vi.mock('@proton/shared/lib/helpers/location')
-vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({}) }))
-vi.mock('@proton/account/user/hooks', () => ({ useUser: () => [{ DisplayName: '', Name: 'member', Email: '' }] }))
-vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [undefined, true] }))
-vi.mock('@proton/account/addresses/hooks', () => ({ useGetAddresses: () => async () => [] }))
 // The app shell and its headers need the whole app around them
 vi.mock('./__components/DocumentShell', () => ({
   DocumentShell: ({
@@ -91,8 +88,6 @@ const mockApi = vi.fn(async ({ method, data }: { method: string; data?: Partial<
   return { UserSettings: { ...mockSettings } }
 })
 vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
-// The error page reads the app's API status from the store, which this page's tests don't render
-vi.mock('@proton/components/hooks/useApiStatus', () => ({ default: () => ({ appVersionBad: false }) }))
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: vi.fn(),
@@ -101,6 +96,15 @@ vi.mock('@proton/drive/sdk', async () => ({
 const ORIGIN = 'https://docs.proton.dev'
 
 const createDocumentNode = vi.fn()
+// The session the page runs in
+const session = createTestDocsSession({
+  api: mockApi as unknown as DocsSession['api'],
+  localId: 1,
+  getUserSettings: async () => ({}) as Awaited<ReturnType<DocsSession['getUserSettings']>>,
+  getAddresses: async () => [],
+  useUser: () => ({ DisplayName: '', Name: 'member', Email: '' }) as ReturnType<DocsSession['useUser']>,
+  useContactEmails: () => undefined,
+})
 const getNode = vi.fn()
 const getNodeHierarchy = vi.fn()
 const getMyFilesRootFolder = vi.fn()
@@ -489,35 +493,34 @@ describe('DocumentPageV2', () => {
 
     render(
       <ConfigContext.Provider value={{ APP_VERSION: '0.0.0' } as ProtonConfig}>
-        <AuthenticationContext.Provider value={{ getLocalID: () => 1 } as any}>
-          <ApplicationProvider application={application}>
-            <DocsNotificationsProvider>
-              <MemoryRouter initialEntries={[path]}>
-                <CompatRouter>
-                  <DocsUrlContextProvider>
-                    <LocationDisplay />
-                    <Link to="/recents">Leave</Link>
-                    <Routes>
-                      <Route path="/doc" element={page} />
-                      <Route path="/new" element={page} />
-                      <Route path="/u/1/doc" element={page} />
-                      <Route
-                        path="/recents"
-                        element={
-                          <>
-                            Recents page
-                            <Link to="/doc?mode=open-url&token=TOKEN&linkId=LINK">Public link</Link>
-                          </>
-                        }
-                      />
-                    </Routes>
-                  </DocsUrlContextProvider>
-                </CompatRouter>
-              </MemoryRouter>
-            </DocsNotificationsProvider>
-          </ApplicationProvider>
-        </AuthenticationContext.Provider>
+        <ApplicationProvider application={application}>
+          <DocsNotificationsProvider>
+            <MemoryRouter initialEntries={[path]}>
+              <CompatRouter>
+                <DocsUrlContextProvider>
+                  <LocationDisplay />
+                  <Link to="/recents">Leave</Link>
+                  <Routes>
+                    <Route path="/doc" element={page} />
+                    <Route path="/new" element={page} />
+                    <Route path="/u/1/doc" element={page} />
+                    <Route
+                      path="/recents"
+                      element={
+                        <>
+                          Recents page
+                          <Link to="/doc?mode=open-url&token=TOKEN&linkId=LINK">Public link</Link>
+                        </>
+                      }
+                    />
+                  </Routes>
+                </DocsUrlContextProvider>
+              </CompatRouter>
+            </MemoryRouter>
+          </DocsNotificationsProvider>
+        </ApplicationProvider>
       </ConfigContext.Provider>,
+      { wrapper: withDocsSession(session) },
     )
   }
 })

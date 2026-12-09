@@ -15,6 +15,8 @@ import { TelemetryDocsEditorEvents, TelemetryMeasurementGroups } from '@proton/s
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
+import type { UserModel } from '@proton/shared/lib/interfaces/User'
+import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
 import {
   DocsApiError,
   SeedError,
@@ -28,6 +30,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { CompatRouter } from 'react-router-dom-v5-compat'
 import * as Y from 'yjs'
 
+import { type DocsSession, DocsSessionProvider } from '~/session/docsSession'
+import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DebugModeProvider } from '~/utils/debug-mode-context'
 
@@ -55,15 +59,9 @@ vi.mock('@proton/drive/sdk', async () => ({
 const mockGetNodeHierarchy = vi.fn()
 const mockAcceptInvitation = vi.fn(async (_invitationUid: string) => {})
 const mockGetAvailableName = vi.fn(async (_parentUid: string, name: string) => name)
-vi.mock('@proton/components/hooks/useAuthentication', () => ({
-  default: () => ({ UID: 'session-uid', getLocalID: () => 3 }),
-}))
 vi.mock('@proton/shared/lib/helpers/window', () => ({ getNewWindow: vi.fn() }))
 vi.mock('@proton/docs-shared/getPlatformFriendlyDateForFileName', () => ({
   getPlatformFriendlyDateForFileName: () => '2026-11-10 09.00.00',
-}))
-vi.mock('@proton/drive/public/moveItemsModal', () => ({
-  useMoveItemsModal: () => ({ moveItemsModal: null, showMoveItemsModal: vi.fn() }),
 }))
 const mockIsFlagEnabled = () => false
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => mockIsFlagEnabled }))
@@ -86,14 +84,9 @@ vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }))
 vi.mock('~/drive-sdk/event-subscriber', () => ({
   getEventSubscriber: () => ({ initialize: async () => {}, reset: () => {} }),
 }))
-vi.mock('@proton/account/userSettings/hooks', () => ({ useGetUserSettings: () => async () => ({ Locale: 'fr_FR' }) }))
-vi.mock('@proton/account/user/hooks', () => ({
-  useUser: () => [{ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }],
-}))
 const BOB_CONTACT = { ID: 'CONTACT_BOB', Email: 'bob@example.com', Name: 'Bob B.' } as ContactEmail
 const CAROL_CONTACT = { ID: 'CONTACT_CAROL', Email: 'carol@example.com', Name: 'Carol C.' } as ContactEmail
 let mockContactEmails: ContactEmail[] | undefined = [BOB_CONTACT]
-vi.mock('@proton/account/contactEmails/hooks', () => ({ useContactEmails: () => [mockContactEmails, false] }))
 // The app shell and the header need the whole app around them; the header has its own tests
 vi.mock('./DocumentShell', () => ({
   DocumentShell: ({
@@ -147,7 +140,14 @@ vi.mock('../__utils/getMyFilesNodeMeta', () => ({
   getMyFilesNodeMeta: () => mockGetMyFilesNodeMeta(),
 }))
 const mockApi = vi.fn(async (_request: unknown): Promise<unknown> => ({}))
-vi.mock('@proton/app-context/useApi', () => ({ useApi: () => mockApi }))
+const docsSession = createTestDocsSession({
+  api: mockApi as unknown as DocsSession['api'],
+  uid: 'session-uid',
+  localId: 3,
+  getUserSettings: async () => ({ Locale: 'fr_FR' }) as UserSettings,
+  useUser: () => ({ DisplayName: 'Alice', Name: 'alice', Email: 'alice@example.com' }) as UserModel,
+  useContactEmails: () => mockContactEmails,
+})
 // Its theme.in_use is editorTheme.telemetry.test.tsx's: these tests count the download events
 vi.mock('~/utils/editorTheme', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -424,23 +424,25 @@ function renderViewer(
     const page = (
       <MemoryRouter>
         <CompatRouter>
-          <ConfigContext.Provider
-            value={{ APP_VERSION: '0.0.0', API_URL: 'https://docs.proton.dev/api' } as ProtonConfig}
-          >
-            <ApplicationProvider application={application}>
-              <DebugModeProvider>
-                <DocumentViewerV2
-                  nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
-                  createDocumentNode={mockCreateDocumentNode}
-                  onRetry={onRetry}
-                  downloadOnOpen={downloadOnOpen}
-                  onDownloadedOnOpen={onDownloadedOnOpen}
-                  historyOnOpen={historyOnOpen}
-                  onHistoryOpenedOnOpen={onHistoryOpenedOnOpen}
-                />
-              </DebugModeProvider>
-            </ApplicationProvider>
-          </ConfigContext.Provider>
+          <DocsSessionProvider session={docsSession}>
+            <ConfigContext.Provider
+              value={{ APP_VERSION: '0.0.0', API_URL: 'https://docs.proton.dev/api' } as ProtonConfig}
+            >
+              <ApplicationProvider application={application}>
+                <DebugModeProvider>
+                  <DocumentViewerV2
+                    nodeMeta={{ volumeId: 'VOLUME', linkId: 'LINK' }}
+                    createDocumentNode={mockCreateDocumentNode}
+                    onRetry={onRetry}
+                    downloadOnOpen={downloadOnOpen}
+                    onDownloadedOnOpen={onDownloadedOnOpen}
+                    historyOnOpen={historyOnOpen}
+                    onHistoryOpenedOnOpen={onHistoryOpenedOnOpen}
+                  />
+                </DebugModeProvider>
+              </ApplicationProvider>
+            </ConfigContext.Provider>
+          </DocsSessionProvider>
         </CompatRouter>
       </MemoryRouter>
     )
