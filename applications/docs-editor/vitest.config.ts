@@ -3,6 +3,7 @@ import { createRequire } from 'module'
 import path from 'path'
 import { mergeConfig } from 'vitest/config'
 
+import { getReactTestResolve } from '@proton/vitest-config/react'
 import { sharedVitestConfig } from '@proton/vitest-config/shared'
 
 const require = createRequire(import.meta.url)
@@ -15,6 +16,8 @@ const mocks = path.resolve(__dirname, 'src/__mocks__')
 export default mergeConfig(sharedVitestConfig, {
   plugins: [react()],
   resolve: {
+    // The editor is on the `react19` catalog
+    ...getReactTestResolve(__dirname),
     alias: [
       // Before the generic stylesheet mock: tests mock each editor's stylesheet to check which one loads.
       { find: /^@proton-docs\/docs-editor\/style\.css$/, replacement: path.join(mocks, 'docsEditorStyleMock.js') },
