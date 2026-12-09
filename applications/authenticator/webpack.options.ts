@@ -27,8 +27,6 @@ const options: Partial<ProtonPackOptions> = {
     overlayErrors: false,
     overlayRuntimeErrors: false,
     analyze: false,
-    noLogicalScss: false,
-    optimizeAssets: true,
 };
 
 export const webpackOptions = getWebpackOptions({ protonPackOptions: JSON.stringify(options) }, { appConfig });

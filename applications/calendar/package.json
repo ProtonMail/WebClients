@@ -5,7 +5,7 @@
     "license": "GPL-3.0",
     "author": "test",
     "scripts": {
-        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --appMode=sso",
+        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=sso",
         "check:types": "tsc --checkers 1",
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
@@ -15,7 +15,7 @@
         "i18n:validate:context:web": "proton-i18n validate",
         "lint": "oxlint --quiet",
         "lint:warning": "oxlint",
-        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --appMode=standalone",
+        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone",
         "test": "cross-env TZ=UTC vitest",
         "test:ci": "cross-env TZ=UTC vitest run",
         "test:watch": "pnpm run test --watch"

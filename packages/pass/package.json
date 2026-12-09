@@ -481,7 +481,7 @@
         "generator:openapi": "./utils/openapi/index.ts",
         "i18n:validate": "proton-i18n validate lint-functions",
         "lint": "oxlint --quiet",
-        "start": "proton-pack dev-server --appMode=standalone",
+        "start": "proton-pack dev-server --app-mode=standalone",
         "test": "NODE_NO_WARNINGS=1 vitest",
         "test:ci": "pnpm run test:tz && vitest run",
         "test:tz": "bash -c 'for tz in UTC America/New_York Europe/Paris Asia/Tokyo; do TZ=$tz vitest run utils/time/format.spec.ts || exit 1; done'",

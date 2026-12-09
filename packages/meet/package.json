@@ -84,7 +84,7 @@
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
-        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --appMode=standalone",
+        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone",
         "test": "TZ=UTC vitest",
         "test:ci": "TZ=UTC vitest run",
         "test:ui": "pnpm run test --ui",

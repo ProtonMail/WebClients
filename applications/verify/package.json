@@ -3,7 +3,7 @@
     "description": "Human Verification",
     "license": "GPL-3.0",
     "scripts": {
-        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --appMode=standalone --noLogicalScss",
+        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=standalone --convert-logical-css",
         "check:types": "tsc --checkers 1",
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
@@ -11,7 +11,7 @@
         "i18n:validate": "proton-i18n validate lint-functions",
         "i18n:validate:context:web": "proton-i18n validate",
         "lint": "oxlint --quiet",
-        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --appMode=standalone --noLogicalScss",
+        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone --convert-logical-css",
         "test": "vitest run",
         "test:ci": "vitest run",
         "test:watch": "vitest"

@@ -15,7 +15,7 @@ It compiles each module when the browser first requests it instead of bundling t
 It listens on port 8088, like `pnpm start` behind local-sso's slot 0, and `rte dev` uses it unless you pass `--full`. Differences from `pnpm start`, all in `vite.dev.config.mts`:
 
 - Vite transforms the code (Oxc), not Babel, and runs no type checker.
-- It always runs in `sso` app mode, like `pnpm start` behind local-sso (`pnpm start-all` passes `--appMode=sso`). So there is no standalone mode or `/login` dev page, which `pnpm start` has on its own.
+- It always runs in `sso` app mode, like `pnpm start` behind local-sso (`pnpm start-all` passes `--app-mode=sso`). So there is no standalone mode or `/login` dev page, which `pnpm start` has on its own.
 - The page is a minimal HTML shell instead of `src/app.ejs`: no favicons or meta tags, and no `pre` / `unsupported` browser-support scripts.
 - It only answers requests for `localhost`, IP addresses and `*.proton.dev` hosts, while the webpack dev server answers any host.
 - No autoprefixer or `postcss-logical`, and the order of stylesheets can differ.
