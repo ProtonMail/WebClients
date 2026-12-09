@@ -11,13 +11,14 @@ const meta: Meta<typeof Meter> = {
         max: 100,
         optimum: 0,
         value: 50,
+        label: 'Storage used',
     },
     component: Meter,
     parameters: {
         docs: {
             description: {
                 component:
-                    'A meter component that visually represents a scalar value within a known range. Supports thin variant, squared style, and labeled display.',
+                    "A meter component that visually represents a scalar value within a known range. Supports thin variant and squared style. Every meter needs a name for screen readers, which announce it with its value: a `label`, `aria-label` or `aria-labelledby`, unless it's `aria-hidden` because the value is shown as text next to it.",
             },
         },
     },
@@ -33,9 +34,9 @@ export const Default: Story = {};
 export const DifferentValues: Story = {
     render: () => (
         <>
-            <Meter className="my-4" value={20} />
-            <Meter className="my-4" value={75} />
-            <Meter className="my-4" value={100} />
+            <Meter className="my-4" value={20} label="Mail storage used" />
+            <Meter className="my-4" value={75} label="Drive storage used" />
+            <Meter className="my-4" value={100} label="Pass storage used" />
         </>
     ),
 };
@@ -56,7 +57,7 @@ export const Squared: Story = {
 
 export const WithLabel: Story = {
     args: {
-        label: '50% used',
+        label: 'Your current storage: 50 GB / 100 GB',
         value: 50,
     },
 };
