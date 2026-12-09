@@ -1,7 +1,10 @@
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config';
 
+export type VersionScheme = 'legacy' | 'semver';
+
 export interface ProtonPackOptions {
     version: string;
+    versionScheme: VersionScheme;
     api: string;
     apiProxy: boolean;
     sso: string;
