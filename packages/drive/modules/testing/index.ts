@@ -1,2 +1,9 @@
+export { FakeDriveClient, FakeDrivePhotosClient } from './internal/fakeDriveClients';
+export {
+    type FakeShareUrl,
+    type FakeVolumeConfig,
+    type FakeVolumeItem,
+    createFakeDriveVolume,
+} from './internal/fakeDriveVolume';
 export { createMockNodeEntity } from './internal/nodeEntity';
 export { setDriveClientsForTest } from './internal/setDriveClientsForTest';
