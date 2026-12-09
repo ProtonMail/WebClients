@@ -12,7 +12,6 @@ enum AccountB2BFeatureFlag {
     MembersRemote = 'MembersRemote',
     MspV2 = 'MspV2',
     SsoForPbs = 'SsoForPbs',
-    SsoMemberEmailChange = 'SsoMemberEmailChange',
     SyncOwnerRoleClientKillSwitch = 'SyncOwnerRoleClientKillSwitch',
     UserGroupsGroupOwner = 'UserGroupsGroupOwner',
     UserGroupsScimGroups = 'UserGroupsScimGroups',
