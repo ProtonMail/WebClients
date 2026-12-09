@@ -834,17 +834,11 @@ describe('ChatMessage', () => {
             expect(getValue()).toBe('[lumo_emoji:rocket]');
         });
 
-        it('opens the picker with the Lumo section only when MeetChatLumoEmojis is on', async () => {
+        it('opens the picker with the Lumo section', async () => {
             renderComposer();
 
             await openEmojiPicker();
             expect(emojiMartMocks.latestPickerProps?.custom?.map(({ id }) => id)).toEqual(['lumo']);
-
-            await userEvent.setup().keyboard('{Escape}');
-            unleashMocks.useFlag.mockReturnValue(false);
-
-            await openEmojiPicker();
-            expect(emojiMartMocks.latestPickerProps?.custom).toBeUndefined();
         });
 
         it('mounts a stored draft with its token shown as an image', async () => {

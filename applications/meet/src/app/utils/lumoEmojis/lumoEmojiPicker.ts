@@ -57,20 +57,17 @@ const createLumoCategory = () => {
 let lumoCategory: ReturnType<typeof createLumoCategory> | undefined;
 
 interface LumoEmojiPickerSettings {
-    isLumoEmojisEnabled: boolean;
     showLumoSection: boolean;
 }
 
 export const getLumoEmojiPickerOptions = (
     onSelectText: (text: string) => void,
-    { isLumoEmojisEnabled, showLumoSection }: LumoEmojiPickerSettings
+    { showLumoSection }: LumoEmojiPickerSettings
 ) => ({
-    ...(isLumoEmojisEnabled && {
-        // emoji-mart keeps its categories in module state and only keeps the `custom` categories of the first
-        // picker that opens, so every picker registers the Lumo emojis and only `categories` hides them.
-        custom: [(lumoCategory ??= createLumoCategory())],
-        categories: showLumoSection ? CATEGORY_IDS_WITH_LUMO : NATIVE_CATEGORY_IDS,
-    }),
+    // emoji-mart keeps its categories in module state and only keeps the `custom` categories of the first
+    // picker that opens, so every picker registers the Lumo emojis and only `categories` hides them.
+    custom: [(lumoCategory ??= createLumoCategory())],
+    categories: showLumoSection ? CATEGORY_IDS_WITH_LUMO : NATIVE_CATEGORY_IDS,
     onEmojiSelect: ({ id, native }: EmojiMartSelection) => {
         const text = native ?? lumoEmojiTokenByPickerEmojiId.get(id);
 

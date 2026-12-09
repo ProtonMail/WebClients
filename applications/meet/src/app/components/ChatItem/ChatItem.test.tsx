@@ -186,7 +186,7 @@ const createMockStore = () => {
 
 describe('ChatItem', () => {
     beforeEach(() => {
-        flagMocks.enabledFlags = new Set(['MeetChatLumoEmojis', 'MeetCustomReactions']);
+        flagMocks.enabledFlags = new Set(['MeetCustomReactions']);
         vi.stubGlobal('IntersectionObserver', IntersectionObserverStub);
     });
 
