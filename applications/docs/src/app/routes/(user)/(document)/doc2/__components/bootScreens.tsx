@@ -1,5 +1,7 @@
 import type { DocumentType } from '@proton/docs-shared/BasicTypes'
-import { renderToStaticMarkup } from 'react-dom/server'
+// The edge build: app.ejs's compilation targets the web, where `react-dom/server` is React 19's browser build, which
+// opens a MessageChannel on load that keeps webpack from ever exiting
+import { renderToStaticMarkup } from 'react-dom/server.edge'
 
 import { LOADING_SCREEN_TYPES, LoadingScreenView } from './LoadingScreenView'
 
