@@ -6,7 +6,12 @@ import { ADDON_NAMES, PLANS } from '../constants';
 import { EntitlementName } from '../entitlements/entitlement-names';
 import type { PlanIDs } from '../interface';
 import type { Subscription } from './interface';
-import { appsByProductFlag, getProductFlagForApp, getSubscriptionForApp } from './subscription-for-app';
+import {
+    appsByProductFlag,
+    getProductFlagForApp,
+    getSubscriptionForApp,
+    getSubscriptionsCoveringApp,
+} from './subscription-for-app';
 
 const catalogWithProdProductFlags = buildEntitlementCatalog(
     {
@@ -116,5 +121,24 @@ describe('getProductFlagForApp', () => {
         const mappedApps = Object.values(appsByProductFlag).flat();
 
         expect(new Set(mappedApps).size).toBe(mappedApps.length);
+    });
+});
+
+describe('getSubscriptionsCoveringApp', () => {
+    const subscriptionsWithPlanIds = (...plans: PLANS[]) => plans.map((plan) => buildSubscription(plan, { ID: plan }));
+
+    const coveringIds = (subscriptions: Subscription[], appName: APP_NAMES) =>
+        getSubscriptionsCoveringApp(subscriptions, catalogWithProdProductFlags, appName).map(({ ID }) => ID);
+
+    it('keeps only the subscriptions granting the product flag of the app', () => {
+        const subscriptions = subscriptionsWithPlanIds(PLANS.MAIL, PLANS.LUMO, PLANS.DRIVE, PLANS.BUNDLE);
+
+        expect(coveringIds(subscriptions, APPS.PROTONMAIL)).toEqual([PLANS.MAIL, PLANS.BUNDLE]);
+        expect(coveringIds(subscriptions, APPS.PROTONCALENDAR)).toEqual([PLANS.MAIL, PLANS.BUNDLE]);
+        expect(coveringIds(subscriptions, APPS.PROTONDRIVE)).toEqual([PLANS.DRIVE, PLANS.BUNDLE]);
+    });
+
+    it('returns no subscription for an app without a product flag', () => {
+        expect(coveringIds(subscriptionsWithPlanIds(PLANS.MAIL, PLANS.BUNDLE), APPS.PROTONACCOUNT)).toEqual([]);
     });
 });
