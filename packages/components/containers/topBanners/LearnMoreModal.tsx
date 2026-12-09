@@ -5,12 +5,12 @@ import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useGetPaymentMethods } from '@proton/account/paymentMethods/hooks';
-import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { getPlanTitle } from '@proton/payments/core/subscription/helpers';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import chronometerSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-chronometer.svg';
 import hourglassSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-hourglass.svg';
 import paymentMethodSvg from '@proton/styles/assets/img/onboarding/b2b/img-b2b-payment-method.svg';
@@ -100,11 +100,10 @@ const TrialFeature = ({ description, imgSrc }: { description: ReactNode; imgSrc:
     );
 };
 
-const LearnMoreModal = (props: ModalStateProps) => {
-    const { onClose, onExit, open } = props;
+const LearnMoreModal = ({ subscription, ...modalProps }: ModalStateProps & { subscription: Subscription }) => {
+    const { onClose, onExit, open } = modalProps;
     const { APP_NAME } = useConfig();
     const { cancelSubscription, cancelSubscriptionModals } = useCancelSubscriptionFlow({ app: APP_NAME });
-    const [subscription] = useSubscription();
     const [organization] = useOrganization();
     const [user] = useUser();
     const getPaymentMethods = useGetPaymentMethods();
@@ -114,9 +113,9 @@ const LearnMoreModal = (props: ModalStateProps) => {
         setShowModal(true);
     }, [open]);
 
-    const trialEndsOn = subscription?.PeriodEnd;
+    const trialEndsOn = subscription.PeriodEnd;
     const planTitle = getPlanTitle(subscription);
-    const loading = !subscription || !organization || !user || !trialEndsOn;
+    const loading = !organization || !user;
     const loadingPaymentMethods = hasPaymentMethod === undefined;
 
     useEffect(() => {
@@ -132,7 +131,7 @@ const LearnMoreModal = (props: ModalStateProps) => {
 
     const trialInfo = getTrialInfo(planTitle, !!hasPaymentMethod);
 
-    if (loading || loadingPaymentMethods || trialEndsOn === undefined) {
+    if (loading || loadingPaymentMethods) {
         return null;
     }
 
@@ -151,7 +150,7 @@ const LearnMoreModal = (props: ModalStateProps) => {
     return (
         <>
             {cancelSubscriptionModals}
-            <ModalTwo {...props} rootClassName={clsx(!showModal && 'modal-two--out')}>
+            <ModalTwo {...modalProps} rootClassName={clsx(!showModal && 'modal-two--out')}>
                 <ModalTwoHeader title={title} />
                 <ModalTwoContent>
                     {hasPaymentMethod && (

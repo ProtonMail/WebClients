@@ -33,6 +33,7 @@ import { type DirectDebitProps, SepaDirectDebit } from '@proton/payments-ui/ui/c
 import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import { savedMethodRequires3DS } from '@proton/payments/core/createPaymentToken';
 import type { Currency, PlainPaymentMethodType } from '@proton/payments/core/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
 import { methodMatches } from '@proton/payments/core/type-guards';
 import { isBilledUser } from '@proton/shared/lib/interfaces/User';
 
@@ -86,6 +87,7 @@ const TotalAmountWithDiscount = ({ amountDue, currency, discount }: FooterTotalA
 interface Props {
     paymentFacade: ReturnType<typeof usePaymentFacade>;
     paymentMethodRequired: boolean;
+    changedSubscription: Subscription | undefined;
     vatNumber: ReturnType<typeof useVatNumber> | undefined;
     taxCountry: ReturnType<typeof useTaxCountry>;
 }
@@ -93,6 +95,7 @@ interface Props {
 const PaymentMethodForm = ({
     paymentFacade,
     paymentMethodRequired,
+    changedSubscription,
     children,
     vatNumber,
     taxCountry,
@@ -297,7 +300,7 @@ const PaymentMethodForm = ({
             <div className="mt-4">
                 <NoPaymentRequiredNote
                     hasPaymentMethod={!!methods.savedMethods?.length}
-                    subscription={subscription}
+                    changedSubscription={changedSubscription}
                     taxFields={taxFields}
                 />
                 {children}

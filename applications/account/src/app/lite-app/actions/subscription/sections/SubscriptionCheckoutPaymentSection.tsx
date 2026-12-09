@@ -99,7 +99,7 @@ const SubscriptionCheckoutPaymentSection = ({
     const paymentMethodRequired = getPaymentMethodRequired({
         amount,
         startTrial: isTrial,
-        subscription,
+        changedSubscription,
         savedPaymentMethods: savedMethods,
     });
     const isPaidPlanSelected = hasPlanIDs(planIDs);
@@ -217,6 +217,7 @@ const SubscriptionCheckoutPaymentSection = ({
                 <PaymentMethodForm
                     paymentFacade={paymentFacade}
                     paymentMethodRequired={paymentMethodRequired}
+                    changedSubscription={changedSubscription}
                     vatNumber={billingAddressHook.vatNumber}
                     taxCountry={billingAddressHook.taxCountry}
                 >

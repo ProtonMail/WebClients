@@ -594,12 +594,14 @@ describe('Payment', () => {
         });
 
         describe('trial without a saved payment method', () => {
+            const passBusinessTrial = buildSubscription(PLANS.PASS_BUSINESS, { IsTrial: true });
             const renderTrialCheckout = (plan: PLANS, amount: number) =>
                 renderPayments({
                     method: PAYMENT_METHOD_TYPES.CHARGEBEE_CARD,
                     amount,
                     savedPaymentMethods: [],
-                    subscription: buildSubscription(PLANS.PASS_BUSINESS, { IsTrial: true }),
+                    subscription: passBusinessTrial,
+                    changedSubscription: passBusinessTrial,
                     checkResult: getOptimisticCheckResult({
                         planIDs: { [plan]: 1 },
                         plansMap: PLANS_MAP,

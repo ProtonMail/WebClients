@@ -3,8 +3,10 @@ import { useEffect } from 'react';
 import { act, render, screen } from '@testing-library/react';
 
 import { usePayments } from '@proton/payments-hooks/ui/context/paymentsContext';
-import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
+import { PAYMENT_METHOD_TYPES, PLANS } from '@proton/payments/core/constants';
 import type { PaymentMethodType, SavedPaymentMethod } from '@proton/payments/core/interface';
+import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 
 import PaymentMethodForm from './PaymentMethodForm';
 
@@ -51,7 +53,9 @@ vi.mock('@proton/components/containers/payments/DefaultPaymentMethodMessage', ()
     default: () => <div data-testid="default-payment-method-message" />,
 }));
 vi.mock('@proton/components/containers/payments/subscription/modal-components/NoPaymentRequiredNote', () => ({
-    NoPaymentRequiredNote: () => <div data-testid="no-payment-required" />,
+    NoPaymentRequiredNote: ({ changedSubscription }: { changedSubscription: Subscription | undefined }) => (
+        <div data-testid="no-payment-required" data-changed-subscription={changedSubscription?.ID ?? 'none'} />
+    ),
 }));
 
 const savedCard = {
@@ -97,6 +101,8 @@ const form = ({
     flow = 'subscription',
     discount = -300,
     taxCountry,
+    paymentsContextSubscription,
+    changedSubscription,
 }: {
     selectedMethodValue: PaymentMethodType | undefined;
     savedSelectedMethod?: SavedPaymentMethod;
@@ -104,10 +110,12 @@ const form = ({
     flow?: string;
     discount?: number;
     taxCountry?: { billingAddressValid: boolean };
+    paymentsContextSubscription?: Subscription;
+    changedSubscription?: Subscription;
 }) => {
     vi.mocked(usePayments).mockReturnValue({
         checkoutUi: { couponDiscount: discount, discountPerCycle: 0, checkResult: { AmountDue: 1200 } },
-        subscription: undefined,
+        subscription: paymentsContextSubscription,
     } as unknown as ReturnType<typeof usePayments>);
 
     const paymentFacade = {
@@ -130,6 +138,7 @@ const form = ({
         <PaymentMethodForm
             paymentFacade={paymentFacade}
             paymentMethodRequired={paymentMethodRequired}
+            changedSubscription={changedSubscription}
             vatNumber={undefined}
             taxCountry={taxCountry as any}
         >
@@ -305,5 +314,19 @@ describe('lite PaymentMethodForm without a required payment method', () => {
         const { container } = renderForm({ selectedMethodValue, paymentMethodRequired });
 
         expect(layout(container)).toEqual(['no-payment-required', 'children']);
+    });
+
+    it('describes the subscription the purchase changes, not the payments context subscription', () => {
+        renderForm({
+            selectedMethodValue: undefined,
+            paymentMethodRequired: false,
+            paymentsContextSubscription: buildSubscription(PLANS.LUMO, { ID: 'lumo-plus' }),
+            changedSubscription: buildSubscription(PLANS.MAIL, { ID: 'mail-plus-trial', IsTrial: true }),
+        });
+
+        expect(screen.getByTestId('no-payment-required')).toHaveAttribute(
+            'data-changed-subscription',
+            'mail-plus-trial'
+        );
     });
 });

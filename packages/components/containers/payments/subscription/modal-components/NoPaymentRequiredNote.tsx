@@ -1,19 +1,18 @@
 import { c } from 'ttag';
 
-import type { FreeSubscription } from '@proton/payments/core/interface';
 import { getPlanTitle, isTrial } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 
 interface Props {
-    subscription: Subscription | FreeSubscription | undefined;
+    changedSubscription: Subscription | undefined;
     hasPaymentMethod: boolean;
     taxFields: React.ReactNode;
     isPassBasic?: boolean;
 }
 
-export const NoPaymentRequiredNote = ({ subscription, hasPaymentMethod, taxFields, isPassBasic }: Props) => {
-    const trial = isTrial(subscription);
-    const planTitle = getPlanTitle(subscription);
+export const NoPaymentRequiredNote = ({ changedSubscription, hasPaymentMethod, taxFields, isPassBasic }: Props) => {
+    const trial = isTrial(changedSubscription);
+    const planTitle = getPlanTitle(changedSubscription);
 
     if (isPassBasic) {
         return <div className="mb-4">{c('Info').t`No payment is required.`}</div>;
