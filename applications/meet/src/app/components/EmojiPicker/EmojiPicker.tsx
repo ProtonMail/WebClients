@@ -3,8 +3,6 @@ import { useEffect, useRef } from 'react';
 import data from '@emoji-mart/data';
 import { Picker } from 'emoji-mart';
 
-import { useFlag } from '@proton/unleash/useFlag';
-
 import { getLumoEmojiPickerOptions } from '../../utils/lumoEmojis/lumoEmojiPicker';
 
 import emojiPickerStyles from './EmojiPicker.raw.scss';
@@ -33,11 +31,10 @@ export const EmojiPicker = ({
     showLumoSection = true,
 }: EmojiPickerProps) => {
     const ref = useRef<HTMLDivElement>(null);
-    const isLumoEmojisEnabled = useFlag('MeetChatLumoEmojis');
 
     useEffect(() => {
         const picker = new Picker({
-            ...getLumoEmojiPickerOptions(onEmojiSelect, { isLumoEmojisEnabled, showLumoSection }),
+            ...getLumoEmojiPickerOptions(onEmojiSelect, { showLumoSection }),
             autoFocus,
             set,
             skinTonePosition,
@@ -52,17 +49,7 @@ export const EmojiPicker = ({
         const style = document.createElement('style');
         style.textContent = emojiPickerStyles;
         picker.shadowRoot?.appendChild(style);
-    }, [
-        autoFocus,
-        emojiButtonSize,
-        isLumoEmojisEnabled,
-        showLumoSection,
-        onEmojiSelect,
-        perLine,
-        previewPosition,
-        set,
-        skinTonePosition,
-    ]);
+    }, [autoFocus, emojiButtonSize, showLumoSection, onEmojiSelect, perLine, previewPosition, set, skinTonePosition]);
 
     return <div ref={ref} />;
 };

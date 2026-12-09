@@ -358,7 +358,6 @@ enum MeetFeatureFlag {
     MeetBlurMulticlassPersonConfidenceBoost = 'MeetBlurMulticlassPersonConfidenceBoost',
     MeetBlurPersonConfidenceBoost = 'MeetBlurPersonConfidenceBoost',
     MeetChatFileSharing = 'MeetChatFileSharing',
-    MeetChatLumoEmojis = 'MeetChatLumoEmojis',
     MeetChatMentions = 'MeetChatMentions',
     MeetChatThreads = 'MeetChatThreads',
     MeetClientMetricsLog = 'MeetClientMetricsLog',

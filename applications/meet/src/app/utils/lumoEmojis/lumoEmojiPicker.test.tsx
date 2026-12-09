@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { getLumoEmojiPickerOptions } from './lumoEmojiPicker';
 
-const composerSettings = { isLumoEmojisEnabled: true, showLumoSection: true };
-const reactionSettings = { isLumoEmojisEnabled: true, showLumoSection: false };
+const composerSettings = { showLumoSection: true };
+const reactionSettings = { showLumoSection: false };
 
 const openPicker = () => init({ data, ...getLumoEmojiPickerOptions(vi.fn(), composerSettings) });
 
@@ -32,23 +32,17 @@ describe('getLumoEmojiPickerOptions', () => {
         expect(onSelectText).toHaveBeenCalledWith('[lumo_emoji:rocket]');
     });
 
-    it('leaves the picker without Lumo emojis when the flag is off', () => {
-        const options = getLumoEmojiPickerOptions(vi.fn(), { isLumoEmojisEnabled: false, showLumoSection: true });
-
-        expect(Object.keys(options)).toEqual(['onEmojiSelect']);
-    });
-
-    it('registers the Lumo emojis and shows their section when the flag is on', () => {
+    it('registers the Lumo emojis and shows their section', () => {
         const { custom, categories } = getLumoEmojiPickerOptions(vi.fn(), composerSettings);
 
-        expect(custom?.map(({ id }) => id)).toEqual(['lumo']);
+        expect(custom.map(({ id }) => id)).toEqual(['lumo']);
         expect(categories).toContain('lumo');
     });
 
     it('registers the Lumo emojis but hides their section when the picker leaves it out', () => {
         const { custom, categories } = getLumoEmojiPickerOptions(vi.fn(), reactionSettings);
 
-        expect(custom?.map(({ id }) => id)).toEqual(['lumo']);
+        expect(custom.map(({ id }) => id)).toEqual(['lumo']);
         expect(categories).toContain('people');
         expect(categories).not.toContain('lumo');
     });
@@ -123,7 +117,7 @@ describe('Lumo section images', () => {
         vi.resetModules();
 
         const { getLumoEmojiPickerOptions: getFreshLumoEmojiPickerOptions } = await import('./lumoEmojiPicker');
-        const [lumoCategory] = getFreshLumoEmojiPickerOptions(vi.fn(), composerSettings).custom ?? [];
+        const [lumoCategory] = getFreshLumoEmojiPickerOptions(vi.fn(), composerSettings).custom;
 
         return lumoCategory?.emojis.find(({ id }) => id === 'lumo-rocket')?.skins;
     };
