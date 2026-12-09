@@ -28,6 +28,12 @@ private let log = OSLog(subsystem: "me.proton.pass.electron", category: "xpc-pee
 /// How long a request forwarded to Electron may stay unanswered before the extension gets an empty reply
 private let kPendingReplyTimeout: TimeInterval = 5
 
+private func executableIdentity() -> (dev_t, ino_t)? {
+    var info = stat()
+    guard let path = Bundle.main.executablePath, stat(path, &info) == 0 else { return nil }
+    return (info.st_dev, info.st_ino)
+}
+
 enum PeerRole: String {
     case host = "me.proton.pass.electron"
     case autofillExtension = "me.proton.pass.electron.autofill"
@@ -63,6 +69,7 @@ enum PeerRole: String {
 }
 
 final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
+    private let launchedExecutableIdentity = executableIdentity()
     private let queue = DispatchQueue(label: "me.proton.pass.electron.xpcservice.state")
     private var _isRunning = false
     private var _isUnlocked = false
@@ -164,6 +171,13 @@ final class PassXPCServiceDelegate: NSObject, NSXPCListenerDelegate {
 
     func listener(_ listener: NSXPCListener,
                   shouldAcceptNewConnection conn: NSXPCConnection) -> Bool {
+        // A stale service rejects the new build's clients until killed: exit so launchd relaunches the new binary
+        // on the client's next message (the host retries every second, the extension on its next call).
+        if let launchedExecutableIdentity, let currentExecutableIdentity = executableIdentity(),
+           launchedExecutableIdentity != currentExecutableIdentity {
+            os_log("Executable replaced by another build, exiting", log: log, type: .error)
+            exit(0)
+        }
         guard let role = PeerRole.guess(pid: conn.processIdentifier) else {
             os_log("Rejected XPC connection from unknown peer (pid %d)",
                    log: log, type: .error, conn.processIdentifier)
