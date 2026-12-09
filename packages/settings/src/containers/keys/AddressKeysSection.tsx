@@ -17,10 +17,9 @@ import useModalState from '@proton/components/components/modalTwo/useModalState'
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
-import { useOutgoingAddressForwardings } from '@proton/mail/store/forwarding/hooks';
+import { useActiveOutgoingE2EEForwardings } from '@proton/mail/store/forwarding/hooks';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
-import { ForwardingState, ForwardingType } from '@proton/shared/lib/interfaces/AddressForwarding';
 import { FlagAction } from '@proton/shared/lib/keys/getNewAddressKeyFlags';
 
 import AddressKeysHeaderActions from './AddressKeysHeaderActions';
@@ -43,7 +42,7 @@ const AddressKeysSection = () => {
     const [maybeAddressIndex, setAddressIndex] = useState(-1);
     const keyReactivationRequests = useInactiveKeys();
     const dispatch = useDispatch();
-    const [outgoingAddressForwardings = [], loadingOutgoingAddressForwardings] = useOutgoingAddressForwardings();
+    const [activeOutgoingE2EEForwardings, loadingOutgoingAddressForwardings] = useActiveOutgoingE2EEForwardings();
 
     const addressIndex = maybeAddressIndex === -1 ? 0 : maybeAddressIndex;
 
@@ -76,14 +75,7 @@ const AddressKeysSection = () => {
     const outgoingE2EEForwardings =
         loadingOutgoingAddressForwardings || !Address
             ? []
-            : outgoingAddressForwardings.filter(
-                  ({ Type, ForwarderAddressID, State }) =>
-                      Type === ForwardingType.InternalEncrypted &&
-                      ForwarderAddressID === Address.ID &&
-                      // these states are already inactive and require re-confirmation by the forwardee, so we ignore them
-                      State !== ForwardingState.Outdated &&
-                      State !== ForwardingState.Rejected
-              );
+            : activeOutgoingE2EEForwardings.filter(({ ForwarderAddressID }) => ForwarderAddressID === Address.ID);
     const hasOutgoingE2EEForwardings = outgoingE2EEForwardings.length > 0;
 
     const handleSetPrimaryKeyHelper = async (address: Address, addressKeyID: string) => {

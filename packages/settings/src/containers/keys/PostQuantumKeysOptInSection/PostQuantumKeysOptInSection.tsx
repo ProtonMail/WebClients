@@ -22,7 +22,8 @@ import { querySessions } from '@proton/shared/lib/api/auth';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
 import noop from '@proton/utils/noop';
 
-import PostQuantumOptInModal, { PostQuantumSetupStep } from './PostQuantumOptInModal';
+import PostQuantumOptInModal from './PostQuantumOptInModal';
+import { getPostQuantumResumeStages } from './postQuantumOptInState';
 
 const PostQuantumKeysOptInSection = () => {
     const isMounted = useIsMounted();
@@ -34,7 +35,6 @@ const PostQuantumKeysOptInSection = () => {
     const { createNotification } = useNotifications();
     const [userKeys = [], loadingUserKeys] = useUserKeys();
     const [addresses = [], loadingAddressesKeys] = useAddressesKeys();
-    const [loadingWhileOptin, withLoadingWhileOptin] = useLoading();
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -66,21 +66,12 @@ const PostQuantumKeysOptInSection = () => {
     const id = 'pqc-optin';
     const title = c('Title').t`Post-quantum protection`;
     // handle with key setup issues: allow resuming key generation if we detect a missing account PQC key
-    // or address key. No need to check for PQC key algo since v6 keys can only be imported after opt-in.
-    const needsResumeGeneratePQCAccountKey =
-        !!userSettings.Flags.SupportPgpV6Keys && !!userKeys[0] && !userKeys[0].privateKey.isPrivateKeyV6();
-    const needsResumeGeneratePQCAddressKeys =
-        needsResumeGeneratePQCAccountKey ||
-        (!!userSettings.Flags.SupportPgpV6Keys &&
-            addresses.some(({ keys: addressKeys }) =>
-                addressKeys.every(({ privateKey }) => !privateKey.isPrivateKeyV6())
-            ));
-    let resumeKeyGenerationStep;
-    if (needsResumeGeneratePQCAccountKey) {
-        resumeKeyGenerationStep = PostQuantumSetupStep.IN_PROGRESS_ACCOUNT_KEY;
-    } else if (needsResumeGeneratePQCAddressKeys) {
-        resumeKeyGenerationStep = PostQuantumSetupStep.IN_PROGRESS_ADDRESS_KEYS;
-    }
+    // or address key
+    const resumeStages = getPostQuantumResumeStages({
+        supportsV6Keys: !!userSettings.Flags.SupportPgpV6Keys,
+        userKeys,
+        addresses,
+    });
 
     const handleLinkClick = () => {
         const hash = document.location.hash;
@@ -123,7 +114,7 @@ const PostQuantumKeysOptInSection = () => {
                     description: (
                         <>
                             {c('Info').t`Support for post-quantum keys is enabled for your account.`}
-                            {resumeKeyGenerationStep && (
+                            {resumeStages && (
                                 <>
                                     <br />
                                     {c('Info')
@@ -132,23 +123,14 @@ const PostQuantumKeysOptInSection = () => {
                             )}
                         </>
                     ),
-                    action: loadingWhileOptin ? (
-                        <Loader />
-                    ) : (
-                        resumeKeyGenerationStep && (
-                            <Button
-                                shape="outline"
-                                onClick={() =>
-                                    showOptInModal({
-                                        resumeKeyGenerationStep,
-                                        withLoadingWhileInProgress: withLoadingWhileOptin,
-                                    })
-                                }
-                                data-testid="postQuantumResumeKeyGeneration"
-                            >
-                                {c('Action').t`Generate missing keys`}
-                            </Button>
-                        )
+                    action: resumeStages && (
+                        <Button
+                            shape="outline"
+                            onClick={() => showOptInModal({ resumeStages })}
+                            data-testid="postQuantumResumeKeyGeneration"
+                        >
+                            {c('Action').t`Generate missing keys`}
+                        </Button>
                     ),
                 })}
             {!isEnabled &&
@@ -157,11 +139,7 @@ const PostQuantumKeysOptInSection = () => {
                     description: c('Info')
                         .t`Protect your account from quantum computing threats with quantum-resistant cryptographic keys.`,
                     action: (
-                        <Button
-                            shape="outline"
-                            onClick={() => showOptInModal({ withLoadingWhileInProgress: withLoadingWhileOptin })}
-                            data-testid="postQuantumOptIn"
-                        >
+                        <Button shape="outline" onClick={() => showOptInModal({})} data-testid="postQuantumOptIn">
                             {c('Action').t`Enable post-quantum protection`}
                         </Button>
                     ),

@@ -1,8 +1,15 @@
+import { generateKeySalt } from '@protontech/crypto/srp';
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { CacheType } from '@proton/redux-utilities/interface';
-import { reactivateMnemonicPhrase, updateMnemonicPhrase } from '@proton/shared/lib/api/settingsMnemonic';
+import {
+    type SetMnemonicPhrasePayload,
+    reactivateMnemonicPhrase,
+    updateMnemonicPhrase,
+} from '@proton/shared/lib/api/settingsMnemonic';
+import { mnemonicToBase64RandomBytes } from '@proton/shared/lib/mnemonic/bip39Wrapper';
+import { generateMnemonicPayload } from '@proton/shared/lib/mnemonic/helpers';
 
 import type { AddressesState } from '../../addresses';
 import { type UserState, userThunk } from '../../user';
@@ -36,30 +43,53 @@ export const generateRecoveryKitData = (): ThunkAction<
     };
 };
 
-export const setRecoveryPhrase = (
-    recoveryPhraseData: DeferredMnemonicData,
-    persistPasswordScope: boolean = false
-): ThunkAction<Promise<DeferredMnemonicData>, RequiredState, ProtonThunkArguments, UnknownAction> => {
+const sendRecoveryPhrasePayload = (
+    payload: SetMnemonicPhrasePayload,
+    persistPasswordScope: boolean
+): ThunkAction<Promise<void>, RequiredState, ProtonThunkArguments, UnknownAction> => {
     return async (dispatch, getState, extra) => {
         const api = extra.api;
         const createMnemonicData = selectMnemonicData(getState());
 
         if (!createMnemonicData.callReactivateEndpoint) {
-            await api(
-                updateMnemonicPhrase({ ...recoveryPhraseData.payload, PersistPasswordScope: persistPasswordScope })
-            );
+            await api(updateMnemonicPhrase({ ...payload, PersistPasswordScope: persistPasswordScope }));
         } else {
-            await api(
-                reactivateMnemonicPhrase({ ...recoveryPhraseData.payload, PersistPasswordScope: persistPasswordScope })
-            );
+            await api(reactivateMnemonicPhrase({ ...payload, PersistPasswordScope: persistPasswordScope }));
         }
 
         // Update the user's mnemnonic state to the latest
         await dispatch(userThunk({ cache: CacheType.None }));
+    };
+};
+
+export const setRecoveryPhrase = (
+    recoveryPhraseData: DeferredMnemonicData,
+    persistPasswordScope: boolean = false
+): ThunkAction<Promise<DeferredMnemonicData>, RequiredState, ProtonThunkArguments, UnknownAction> => {
+    return async (dispatch) => {
+        await dispatch(sendRecoveryPhrasePayload(recoveryPhraseData.payload, persistPasswordScope));
 
         return {
             ...recoveryPhraseData,
             hasSentPayload: true,
         };
+    };
+};
+
+/**
+ * Re-encrypts the current user keys with a recovery phrase the user already has, e.g. after new user keys were added.
+ */
+export const keepRecoveryPhrase = (
+    recoveryPhrase: string
+): ThunkAction<Promise<void>, RequiredState, ProtonThunkArguments, UnknownAction> => {
+    return async (dispatch, getState, extra) => {
+        const payload = await generateMnemonicPayload({
+            randomBytes: await mnemonicToBase64RandomBytes(recoveryPhrase),
+            salt: generateKeySalt(),
+            userKeys: await dispatch(userKeysThunk()),
+            api: extra.api,
+            username: selectMnemonicData(getState()).username,
+        });
+        await dispatch(sendRecoveryPhrasePayload(payload, false));
     };
 };

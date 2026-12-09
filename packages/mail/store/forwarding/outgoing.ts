@@ -1,4 +1,10 @@
-import { type PayloadAction, type ThunkAction, type UnknownAction, createSlice } from '@reduxjs/toolkit';
+import {
+    type PayloadAction,
+    type ThunkAction,
+    type UnknownAction,
+    createSelector,
+    createSlice,
+} from '@reduxjs/toolkit';
 
 import { serverEvent } from '@proton/account/eventLoop';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -11,7 +17,11 @@ import { queryAllOutgoingForwardings, queryOutgoingForwarding } from '@proton/sh
 import { updateCollectionAsyncV6 } from '@proton/shared/lib/eventManager/updateCollectionAsyncV6';
 import { type UpdateCollectionV6, updateCollectionV6 } from '@proton/shared/lib/eventManager/updateCollectionV6';
 import updateCollection from '@proton/shared/lib/helpers/updateCollection';
-import type { OutgoingAddressForwarding } from '@proton/shared/lib/interfaces/AddressForwarding';
+import {
+    ForwardingState,
+    ForwardingType,
+    type OutgoingAddressForwarding,
+} from '@proton/shared/lib/interfaces/AddressForwarding';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { removeById } from '@proton/utils/removeById';
 import { upsertById } from '@proton/utils/upsertById';
@@ -33,6 +43,17 @@ export const getOutgoingAddressForwarding = async (api: Api, id: string) => {
 };
 
 export const selectOutgoingForwarding = (state: OutgoingAddressForwardingState) => state[name];
+
+/** End-to-end encrypted forwardings that are still active, i.e. that new address keys would break */
+export const selectActiveOutgoingE2EEForwardings = createSelector([selectOutgoingForwarding], ({ value = [] }) =>
+    value.filter(
+        ({ Type, State }) =>
+            Type === ForwardingType.InternalEncrypted &&
+            // these states are already inactive and require re-confirmation by the forwardee, so we ignore them
+            State !== ForwardingState.Outdated &&
+            State !== ForwardingState.Rejected
+    )
+);
 
 const modelThunk = createAsyncModelThunk<Model, OutgoingAddressForwardingState, ProtonThunkArguments>(`${name}/fetch`, {
     miss: ({ extraArgument }) => {

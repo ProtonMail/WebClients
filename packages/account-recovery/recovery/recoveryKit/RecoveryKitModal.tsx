@@ -4,9 +4,8 @@ import { c } from 'ttag';
 
 import { selectMnemonicData } from '@proton/account/recovery/mnemonic';
 import type { DeferredMnemonicData } from '@proton/account/recovery/recoveryKit/generateDeferredMnemonicData';
-import { generateRecoveryKitData, setRecoveryPhrase } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
+import { generateRecoveryKitData } from '@proton/account/recovery/recoveryKit/recoveryPhraseActions';
 import { useDispatch, useSelector } from '@proton/account/store/hooks';
-import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
@@ -15,10 +14,9 @@ import ModalContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import Prompt from '@proton/components/components/prompt/Prompt';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
-import useLoading from '@proton/hooks/useLoading';
-import noop from '@proton/utils/noop';
 
-import { RecoveryKitContent, type RecoveryKitContentProps } from './RecoveryKitContent';
+import { RecoveryKitContent } from './RecoveryKitContent';
+import { useSaveRecoveryKit } from './useSaveRecoveryKit';
 
 interface Props extends Omit<ModalProps<'div'>, 'children' | 'buttons'> {
     onSuccess?: () => void;
@@ -29,8 +27,12 @@ const DownloadRecoveryKitModal = ({ onSuccess, ...rest }: Props) => {
     const handleError = useErrorHandler();
 
     const [recoveryKitData, setRecoveryKitData] = useState<DeferredMnemonicData | null>(null);
-    const [loading, withLoading] = useLoading();
-    const { createNotification } = useNotifications();
+    const { loading, saveRecoveryKit } = useSaveRecoveryKit({
+        onSent: (sentRecoveryKitData) => {
+            setRecoveryKitData(sentRecoveryKitData);
+            onSuccess?.();
+        },
+    });
 
     useEffect(() => {
         void (async function initialize() {
@@ -45,33 +47,6 @@ const DownloadRecoveryKitModal = ({ onSuccess, ...rest }: Props) => {
         })();
     }, []);
 
-    const handleSaveRecoveryKit: RecoveryKitContentProps['onSaveRecoveryKit'] = (type, recoveryKitData) => {
-        const handleSave = async () => {
-            await recoveryKitData.save.handle(type);
-            if (type === 'copy') {
-                createNotification({ text: c('Info').t`Recovery phrase copied to clipboard` });
-            }
-        };
-        // If we've already sent the payload for this data we'll just save the kit.
-        if (recoveryKitData.hasSentPayload) {
-            handleSave().catch(noop);
-            return;
-        }
-        void withLoading(
-            (async () => {
-                try {
-                    const newRecoveryKitData = await dispatch(setRecoveryPhrase(recoveryKitData));
-                    setRecoveryKitData(newRecoveryKitData);
-                    handleSave().catch(noop);
-                    // If it's the first time the onSuccess handler is triggered. Not on subsequent download triggers etc.
-                    onSuccess?.();
-                } catch (e) {
-                    handleError(e);
-                }
-            })()
-        );
-    };
-
     return (
         <Modal size="medium" {...rest}>
             <ModalHeader title={c('Title').t`Download your recovery phrase`} />
@@ -84,7 +59,7 @@ const DownloadRecoveryKitModal = ({ onSuccess, ...rest }: Props) => {
                     <RecoveryKitContent
                         recoveryKitData={recoveryKitData}
                         loading={loading}
-                        onSaveRecoveryKit={handleSaveRecoveryKit}
+                        onSaveRecoveryKit={saveRecoveryKit}
                         continueButton={() => (
                             <Button
                                 color="norm"
