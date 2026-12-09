@@ -82,6 +82,10 @@ enum AdminFeatureFlag {
     UserSecurityModal = 'UserSecurityModal',
 }
 
+enum B2BAdminConsoleFeatureFlag {
+    ConsolePrototypeStyles = 'ConsolePrototypeStyles',
+}
+
 export enum CalendarFeatureFlag {
     CalendarEventsPrefetch = 'CalendarEventsPrefetch',
     CalendarMetrics = 'CalendarMetrics',
@@ -466,6 +470,7 @@ export type FeatureFlag =
     | `${ActivationFeatureFlag}`
     | `${ActivationKillSwitchFlag}`
     | `${AdminFeatureFlag}`
+    | `${B2BAdminConsoleFeatureFlag}`
     | `${CalendarFeatureFlag}`
     | `${CalendarKillSwitchFlag}`
     | `${CommonFeatureFlag}`
