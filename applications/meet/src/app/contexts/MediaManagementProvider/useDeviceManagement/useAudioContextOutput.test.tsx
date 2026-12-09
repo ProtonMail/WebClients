@@ -97,8 +97,14 @@ const setup = ({
     isPlaybackContext = true,
     sinkIdApplied = true,
     setSinkId = null as SetSinkIdMock | null,
+    contextSinkId = undefined as string | undefined,
 } = {}) => {
     const audioContext = createFakeAudioContext(initialState);
+    if (contextSinkId !== undefined) {
+        Object.assign(audioContext, { sinkId: contextSinkId });
+    }
+    const mediaDevices = new EventTarget();
+    Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: mediaDevices });
     const setSinkIdMock = setSinkId ?? createSetSinkIdMock().mockResolvedValue(sinkIdApplied);
     const meetAudioContext = {
         audioContext: audioContext as unknown as AudioContext,
@@ -133,8 +139,11 @@ const setup = ({
         });
     };
 
+    const emitDeviceChange = () => mediaDevices.dispatchEvent(new Event('devicechange'));
+
     return {
         audioContext,
+        emitDeviceChange,
         startAudio,
         setSinkId: setSinkIdMock,
         switchActiveDevice,
@@ -155,6 +164,7 @@ const playbackStatuses = (dispatch: Mock) =>
 describe('useAudioContextOutput', () => {
     beforeEach(() => {
         vi.useFakeTimers();
+        browserMocks.supportsSetSinkId.mockReturnValue(true);
         browserHelpersMocks.isFirefox.mockReturnValue(false);
         unleashMocks.useFlag.mockReturnValue(false);
     });
@@ -259,96 +269,14 @@ describe('useAudioContextOutput', () => {
         expect(switchActiveDevice).not.toHaveBeenCalled();
     });
 
-    it('restarts a context whose clock stopped after an output change, and reports that the clock came back', async () => {
-        const { audioContext, reportMeetError, advance } = setup({
-            initialState: 'running',
-            activeAudioOutputId: 'speakers',
-        });
+    it('does not check the clock of a context that is not the playback context', async () => {
+        const { audioContext, advance } = setup({ initialState: 'running', isPlaybackContext: false });
 
         audioContext.freezeClock();
-        await advance(1_000);
-
-        expect(audioContext.suspend).toHaveBeenCalledTimes(1);
-        expect(audioContext.resume).toHaveBeenCalledTimes(1);
-        expect(reportMeetError).not.toHaveBeenCalled();
-
-        await advance(1_000);
-
-        expect(reportMeetError).toHaveBeenCalledTimes(1);
-        expect(reportMeetError).toHaveBeenCalledWith('Audio context clock stalled after an output change', {
-            level: 'warning',
-            tags: { restartRecoveredClock: 'true' },
-            context: { clockAdvancedSeconds: 0, clockAdvancedAfterRestartSeconds: expect.closeTo(1) },
-        });
-    });
-
-    it('reports that the restart did not bring back a clock that stays stopped', async () => {
-        const { audioContext, reportMeetError, advance } = setup({
-            initialState: 'running',
-            activeAudioOutputId: 'speakers',
-        });
-        audioContext.resume.mockImplementation(async () => audioContext.goTo('running'));
-
-        audioContext.freezeClock();
-        await advance(2_000);
-
-        expect(reportMeetError).toHaveBeenCalledTimes(1);
-        expect(reportMeetError).toHaveBeenCalledWith(
-            'Audio context clock stalled after an output change',
-            expect.objectContaining({ tags: { restartRecoveredClock: 'false' } })
-        );
-    });
-
-    it('reports a failed restart of a stopped clock instead of leaving it unhandled', async () => {
-        const { audioContext, reportMeetError, advance } = setup({
-            initialState: 'running',
-            activeAudioOutputId: 'speakers',
-        });
-        const error = new Error('context closed');
-        audioContext.resume.mockRejectedValueOnce(error);
-
-        audioContext.freezeClock();
-        await advance(2_000);
-
-        expect(reportMeetError).toHaveBeenCalledWith(
-            'Error restarting a stalled audio context',
-            expect.objectContaining({ context: { error } })
-        );
-        expect(reportMeetError).toHaveBeenCalledWith(
-            'Audio context clock stalled after an output change',
-            expect.objectContaining({ tags: { restartRecoveredClock: 'false' } })
-        );
-    });
-
-    it('leaves a context alone when its clock keeps moving after an output change', async () => {
-        const { audioContext, reportMeetError, advance } = setup({
-            initialState: 'running',
-            activeAudioOutputId: 'speakers',
-        });
-
-        await advance(1_000);
+        audioContext.emit('sinkchange');
+        await advance(3_000);
 
         expect(audioContext.suspend).not.toHaveBeenCalled();
-        expect(reportMeetError).not.toHaveBeenCalled();
-    });
-
-    it('leaves a stopped clock to the newer output change when the device changed meanwhile', async () => {
-        const { audioContext, rerender, advance } = setup({
-            initialState: 'running',
-            activeAudioOutputId: 'speakers',
-        });
-
-        audioContext.freezeClock();
-        await advance(500);
-        storeMocks.useMeetSelector.mockReturnValue('jabra');
-        rerender();
-        await advance(500);
-
-        expect(audioContext.suspend).not.toHaveBeenCalled();
-
-        await advance(500);
-
-        expect(audioContext.suspend).toHaveBeenCalledTimes(1);
     });
 
     // Pinning a sink on an idle context hands Chrome a silent echo cancellation reference
@@ -408,7 +336,29 @@ describe('useAudioContextOutput', () => {
 
         expect(reportMeetError).toHaveBeenCalledWith(
             'Audio context stayed suspended after recovery attempts',
-            expect.objectContaining({ tags: { audioContextState: 'suspended' } })
+            expect.objectContaining({ tags: expect.objectContaining({ audioContextState: 'suspended' }) })
+        );
+    });
+
+    it('tells what the context was rendering to when it never came back', async () => {
+        const { audioContext, reportMeetError, advance } = setup({
+            initialState: 'running',
+            contextSinkId: 'speakers',
+        });
+
+        audioContext.goTo('suspended');
+        await advance(10_000);
+
+        expect(reportMeetError).toHaveBeenCalledWith(
+            'Audio context stayed suspended after recovery attempts',
+            expect.objectContaining({
+                tags: {
+                    audioContextState: 'suspended',
+                    visibilityState: 'visible',
+                    audioOutput: 'device',
+                    lastDeviceChange: 'none',
+                },
+            })
         );
     });
 
@@ -702,6 +652,7 @@ describe('useAudioContextOutput', () => {
         const RECOVERED_REPORT = 'Audio context clock recovered after being frozen';
 
         beforeEach(() => {
+            browserMocks.supportsSetSinkId.mockReturnValue(false);
             browserHelpersMocks.isFirefox.mockReturnValue(true);
             unleashMocks.useFlag.mockImplementation((flag: string) => flag === 'MeetFrozenAudioPlaybackBanner');
         });
@@ -724,7 +675,7 @@ describe('useAudioContextOutput', () => {
 
             expect(playbackStatuses(dispatch).at(-1)).toBe('frozen');
             expect(reportMeetError).toHaveBeenCalledTimes(1);
-            expect(reportMeetError).toHaveBeenCalledWith(FROZEN_REPORT, { level: 'warning' });
+            expect(reportMeetError).toHaveBeenCalledWith(FROZEN_REPORT, expect.objectContaining({ level: 'warning' }));
         });
 
         it('does not flag a clock that recovers before 10 seconds', async () => {
@@ -787,7 +738,7 @@ describe('useAudioContextOutput', () => {
         });
 
         it.each([
-            { setting: 'outside Firefox', isFirefox: false, isFlagOn: true },
+            { setting: 'in Safari', isFirefox: false, isFlagOn: true },
             { setting: 'in Firefox with the flag off', isFirefox: true, isFlagOn: false },
         ])(
             'reports a frozen clock and its recovery $setting without marking playback frozen',
@@ -803,8 +754,9 @@ describe('useAudioContextOutput', () => {
                 await advance(CLOCK_SAMPLE_MS);
 
                 expect(playbackStatuses(dispatch)).not.toContain('frozen');
+                expect(audioContext.suspend).not.toHaveBeenCalled();
                 expect(reportMeetError.mock.calls).toEqual([
-                    [FROZEN_REPORT, { level: 'warning' }],
+                    [FROZEN_REPORT, expect.objectContaining({ level: 'warning' })],
                     [
                         RECOVERED_REPORT,
                         { level: 'warning', context: { frozenForMs: FROZEN_CLOCK_MS + CLOCK_SAMPLE_MS } },
@@ -862,6 +814,157 @@ describe('useAudioContextOutput', () => {
 
             expect(playbackStatuses(dispatch)).not.toContain('frozen');
             expect(reportMeetError).not.toHaveBeenCalled();
+        });
+
+        it('reports a state change that ends a freeze, with how long the clock had been frozen', async () => {
+            const { audioContext, reportMeetError, advance, startWatching } = setupRunningWatch();
+
+            await startWatching();
+            audioContext.freezeClock();
+            await advance(FROZEN_CLOCK_MS + 5_000);
+            audioContext.goTo('suspended');
+
+            expect(reportMeetError).toHaveBeenCalledWith('Audio context state changed while its clock was frozen', {
+                level: 'warning',
+                tags: {
+                    audioContextState: 'suspended',
+                    visibilityState: 'visible',
+                    audioOutput: 'unsupported',
+                    lastDeviceChange: 'none',
+                },
+                context: { frozenForMs: FROZEN_CLOCK_MS + 5_000 },
+            });
+        });
+
+        describe('in a browser that can switch the output', () => {
+            beforeEach(() => {
+                browserMocks.supportsSetSinkId.mockReturnValue(true);
+                browserHelpersMocks.isFirefox.mockReturnValue(false);
+            });
+
+            it('restarts the frozen clock through the recovery, and reports the freeze and its end', async () => {
+                const { audioContext, dispatch, startAudio, reportMeetError, advance, startWatching } =
+                    setupRunningWatch();
+                startAudio.mockImplementation(() => audioContext.resume());
+
+                await startWatching();
+                audioContext.freezeClock();
+                await advance(FROZEN_CLOCK_MS);
+
+                expect(audioContext.suspend).toHaveBeenCalledTimes(1);
+
+                await advance(CLOCK_SAMPLE_MS);
+
+                expect(reportMeetError.mock.calls).toEqual([
+                    [
+                        FROZEN_REPORT,
+                        {
+                            level: 'warning',
+                            tags: {
+                                visibilityState: 'visible',
+                                audioOutput: 'unsupported',
+                                lastDeviceChange: 'none',
+                                restartsClock: 'true',
+                            },
+                        },
+                    ],
+                    [
+                        RECOVERED_REPORT,
+                        { level: 'warning', context: { frozenForMs: FROZEN_CLOCK_MS + CLOCK_SAMPLE_MS } },
+                    ],
+                ]);
+                expect(playbackStatuses(dispatch)).toEqual(['running', 'recovering', 'running', 'running']);
+                expect(telemetryMocks.sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.audio_playback_recovered,
+                    { trigger: 'clock_restart', fromState: 'running' }
+                );
+            });
+
+            it('reports a restart that cannot suspend the context instead of leaving it unhandled', async () => {
+                const { audioContext, reportMeetError, advance, startWatching } = setupRunningWatch();
+                const error = new Error('context closed');
+                audioContext.suspend.mockRejectedValueOnce(error);
+
+                await startWatching();
+                audioContext.freezeClock();
+                await advance(FROZEN_CLOCK_MS);
+
+                expect(reportMeetError).toHaveBeenCalledWith('Error restarting a frozen audio context', {
+                    context: { error },
+                });
+            });
+        });
+
+        describe('playback conditions in the report', () => {
+            beforeEach(() => {
+                browserHelpersMocks.isFirefox.mockReturnValue(false);
+            });
+
+            afterEach(() => {
+                Reflect.deleteProperty(document, 'visibilityState');
+            });
+
+            const freezeFor10Seconds = async (rendered: ReturnType<typeof setupRunningWatch>) => {
+                rendered.audioContext.freezeClock();
+                await rendered.advance(FROZEN_CLOCK_MS);
+            };
+
+            it.each([
+                { contextSinkId: '', audioOutput: 'default' },
+                { contextSinkId: 'communications', audioOutput: 'communications' },
+                { contextSinkId: 'speakers', audioOutput: 'device' },
+                { contextSinkId: undefined, audioOutput: 'unsupported' },
+            ])('tells the clock froze on the $audioOutput output', async ({ contextSinkId, audioOutput }) => {
+                const rendered = setupRunningWatch({ contextSinkId });
+
+                await rendered.startWatching();
+                await freezeFor10Seconds(rendered);
+
+                expect(rendered.reportMeetError).toHaveBeenCalledWith(FROZEN_REPORT, {
+                    level: 'warning',
+                    tags: { visibilityState: 'visible', audioOutput, lastDeviceChange: 'none', restartsClock: 'false' },
+                });
+            });
+
+            it('tells that a device change came right before the freeze', async () => {
+                const rendered = setupRunningWatch();
+
+                await rendered.startWatching();
+                rendered.emitDeviceChange();
+                await freezeFor10Seconds(rendered);
+
+                expect(rendered.reportMeetError).toHaveBeenCalledWith(
+                    FROZEN_REPORT,
+                    expect.objectContaining({ tags: expect.objectContaining({ lastDeviceChange: 'within 30 s' }) })
+                );
+            });
+
+            it('tells that the last device change was long before the freeze', async () => {
+                const rendered = setupRunningWatch();
+
+                await rendered.startWatching();
+                rendered.emitDeviceChange();
+                await rendered.advance(60_000);
+                await freezeFor10Seconds(rendered);
+
+                expect(rendered.reportMeetError).toHaveBeenCalledWith(
+                    FROZEN_REPORT,
+                    expect.objectContaining({ tags: expect.objectContaining({ lastDeviceChange: 'over 30 s' }) })
+                );
+            });
+
+            it('tells that the page was hidden when the clock froze', async () => {
+                Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+                const rendered = setupRunningWatch();
+
+                await rendered.startWatching();
+                await freezeFor10Seconds(rendered);
+
+                expect(rendered.reportMeetError).toHaveBeenCalledWith(
+                    FROZEN_REPORT,
+                    expect.objectContaining({ tags: expect.objectContaining({ visibilityState: 'hidden' }) })
+                );
+            });
         });
     });
 

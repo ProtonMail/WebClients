@@ -10,7 +10,6 @@ import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/t
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import { withTimeout } from '@proton/meet/utils/withTimeout';
 import { isFirefox } from '@proton/shared/lib/helpers/browser';
-import { wait } from '@proton/shared/lib/helpers/promise';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { CLOCK_SAMPLE_MS, type ClockWatch, sampleClock } from '../../../utils/audioContextClock';
@@ -24,19 +23,47 @@ const RECOVERY_DELAYS_MS = [250, 500, 1_000, 2_000];
 
 const FALLBACK_TIMEOUT_MS = 5_000;
 
-const CLOCK_CHECK_MS = 1_000;
+const OUTPUT_CHANGE_FROZEN_CLOCK_MS = 2_000;
 
 const STALLED_CLOCK_SECONDS = 0.05;
+
+const RECENT_DEVICE_CHANGE_MS = 30_000;
+
+interface FrozenClock {
+    sinceMs: number;
+    clockTime: number;
+    isRestarted: boolean;
+}
+
+const describeAudioOutput = (audioContext: AudioContext) => {
+    const sinkId = 'sinkId' in audioContext ? audioContext.sinkId : undefined;
+
+    if (typeof sinkId !== 'string') {
+        return 'unsupported';
+    }
+
+    if (sinkId === '' || sinkId === 'default') {
+        return 'default';
+    }
+
+    return sinkId === 'communications' ? 'communications' : 'device';
+};
+
+const describeLastDeviceChange = (lastDeviceChangeAtMs: number | undefined) => {
+    if (lastDeviceChangeAtMs === undefined) {
+        return 'none';
+    }
+
+    const recentLimitSeconds = RECENT_DEVICE_CHANGE_MS / 1_000;
+
+    return Date.now() - lastDeviceChangeAtMs < RECENT_DEVICE_CHANGE_MS
+        ? `within ${recentLimitSeconds} s`
+        : `over ${recentLimitSeconds} s`;
+};
 
 const isSilent = (state: AudioContextState) => state === 'suspended' || state === 'interrupted';
 
 const needsUnblock = (state: AudioContextState) => state === 'suspended';
-
-const measureClockAdvanceSeconds = async (audioContext: AudioContext) => {
-    const startTime = audioContext.currentTime;
-    await wait(CLOCK_CHECK_MS);
-    return audioContext.currentTime - startTime;
-};
 
 /**
  * Applies the active output device to the shared playback AudioContext, and resumes that context when
@@ -92,41 +119,10 @@ export const useAudioContextOutput = ({
         // A pending setSinkId can resolve after the effect re-ran for a newer device
         let isStale = false;
 
-        const restartIfClockStalled = async () => {
-            const { audioContext } = meetAudioContext;
-            const clockAdvancedSeconds = await measureClockAdvanceSeconds(audioContext);
-
-            if (isStale || audioContext.state !== 'running' || clockAdvancedSeconds >= STALLED_CLOCK_SECONDS) {
-                return;
-            }
-
-            meetingLogger.info('Restarting a stalled audio context', { clockAdvancedSeconds });
-
-            try {
-                await audioContext.suspend();
-                await audioContext.resume();
-            } catch (error) {
-                reportMeetError('Error restarting a stalled audio context', { context: { error } });
-            }
-
-            const clockAdvancedAfterRestartSeconds = await measureClockAdvanceSeconds(audioContext);
-
-            reportMeetError('Audio context clock stalled after an output change', {
-                level: 'warning',
-                tags: { restartRecoveredClock: String(clockAdvancedAfterRestartSeconds >= STALLED_CLOCK_SECONDS) },
-                context: { clockAdvancedSeconds, clockAdvancedAfterRestartSeconds },
-            });
-        };
-
         const applyOutput = async () => {
             const isApplied = await meetAudioContext.setSinkId(activeAudioOutputDeviceId);
 
-            if (isStale) {
-                return;
-            }
-
-            if (isApplied) {
-                void restartIfClockStalled();
+            if (isStale || isApplied) {
                 return;
             }
 
@@ -138,7 +134,7 @@ export const useAudioContextOutput = ({
         return () => {
             isStale = true;
         };
-    }, [activeAudioOutputDeviceId, isPlaybackContext, meetAudioContext, fallBackToDefault, reportMeetError]);
+    }, [activeAudioOutputDeviceId, isPlaybackContext, meetAudioContext, fallBackToDefault]);
 
     // Chrome fires 'error' when the device this context renders to goes away. Attached whether or
     // not an output was applied, because recovery cannot wait for the store to be populated.
@@ -175,8 +171,18 @@ export const useAudioContextOutput = ({
         let gaveUpRecoveryAtMs: number | null = null;
         let isRecovering = false;
         let clockWatch: ClockWatch | undefined;
+        let isOutputChangeUnconfirmed = false;
+        let frozenClock: FrozenClock | undefined;
+        let lastRestartClockTime: number | undefined;
+        let lastDeviceChangeAtMs: number | undefined;
 
-        const recover = async () => {
+        const getPlaybackConditionTags = () => ({
+            visibilityState: document.visibilityState,
+            audioOutput: describeAudioOutput(audioContext),
+            lastDeviceChange: describeLastDeviceChange(lastDeviceChangeAtMs),
+        });
+
+        const recover = async (trigger: 'retry' | 'clock_restart' = 'retry') => {
             isRecovering = true;
 
             const fromState = audioContext.state;
@@ -209,7 +215,7 @@ export const useAudioContextOutput = ({
                 dispatch(setAudioPlaybackStatus(needsUnblock(audioContext.state) ? 'blocked' : 'recovering'));
                 reportMeetError('Audio context stayed suspended after recovery attempts', {
                     context: { error: lastError },
-                    tags: { audioContextState: audioContext.state },
+                    tags: { audioContextState: audioContext.state, ...getPlaybackConditionTags() },
                 });
                 gaveUpRecoveryAtMs ??= Date.now();
                 return;
@@ -217,15 +223,16 @@ export const useAudioContextOutput = ({
 
             if (audioContext.state === 'running' && attempts > 0) {
                 sendMeetActionsEvent(TelemetryMeetActionsEvents.audio_playback_recovered, {
-                    trigger: 'retry',
+                    trigger,
                     fromState,
                 });
             }
         };
 
-        const handleStateChange = () => {
-            clockWatch = undefined;
+        const syncPlaybackStatus = () => {
             const { state } = audioContext;
+
+            clockWatch = undefined;
 
             if (state === 'running') {
                 hasBeenRunningRef.current = true;
@@ -258,33 +265,106 @@ export const useAudioContextOutput = ({
             }
         };
 
+        const handleStateChange = () => {
+            if (frozenClock && !frozenClock.isRestarted) {
+                reportMeetError('Audio context state changed while its clock was frozen', {
+                    level: 'warning',
+                    tags: { audioContextState: audioContext.state, ...getPlaybackConditionTags() },
+                    context: { frozenForMs: Date.now() - frozenClock.sinceMs },
+                });
+                frozenClock = undefined;
+            }
+
+            syncPlaybackStatus();
+        };
+
+        const restartClock = () => {
+            meetingLogger.info('Restarting a frozen audio context');
+
+            lastRestartClockTime = audioContext.currentTime;
+            void recover('clock_restart');
+            audioContext.suspend().catch((error: unknown) => {
+                reportMeetError('Error restarting a frozen audio context', { context: { error } });
+            });
+        };
+
         const showsFrozenBanner = isFirefox() && isFrozenAudioPlaybackBannerEnabled;
+
+        const canRestartFrozenClock = supportsSetSinkId();
+
+        const handleFrozenClock = (watch: ClockWatch) => {
+            const isAfterOutputChange = isOutputChangeUnconfirmed;
+            const isFrozenSinceLastRestart =
+                lastRestartClockTime !== undefined && watch.currentTime - lastRestartClockTime < STALLED_CLOCK_SECONDS;
+            const restartsClock = canRestartFrozenClock && !isFrozenSinceLastRestart;
+
+            isOutputChangeUnconfirmed = false;
+            frozenClock = { sinceMs: watch.stillSinceMs, clockTime: watch.currentTime, isRestarted: restartsClock };
+
+            if (showsFrozenBanner) {
+                dispatch(setAudioPlaybackStatus('frozen'));
+            }
+
+            reportMeetError(
+                isAfterOutputChange
+                    ? 'Audio context clock stalled after an output change'
+                    : 'Audio context clock froze while running',
+                {
+                    level: 'warning',
+                    tags: { ...getPlaybackConditionTags(), restartsClock: String(restartsClock) },
+                }
+            );
+
+            if (restartsClock) {
+                restartClock();
+            }
+        };
 
         const watchPlaybackClock = () => {
             const sample = { state: audioContext.state, currentTime: audioContext.currentTime, atMs: Date.now() };
-            const { watch, transition } = sampleClock(clockWatch, sample);
-            clockWatch = watch;
+            const isRunning = sample.state === 'running';
 
-            if (transition.type === 'froze') {
-                if (showsFrozenBanner) {
-                    dispatch(setAudioPlaybackStatus('frozen'));
-                }
-                reportMeetError('Audio context clock froze while running', { level: 'warning' });
-                return;
+            if (isRunning && clockWatch && sample.currentTime > clockWatch.currentTime) {
+                isOutputChangeUnconfirmed = false;
             }
 
-            if (transition.type === 'unfroze') {
+            if (isRunning && frozenClock && sample.currentTime > frozenClock.clockTime) {
                 dispatch(setAudioPlaybackStatus('running'));
                 reportMeetError('Audio context clock recovered after being frozen', {
                     level: 'warning',
-                    context: { frozenForMs: transition.frozenForMs },
+                    context: { frozenForMs: sample.atMs - frozenClock.sinceMs },
                 });
+                frozenClock = undefined;
             }
+
+            const { watch, transition } = sampleClock(
+                clockWatch,
+                sample,
+                isOutputChangeUnconfirmed ? OUTPUT_CHANGE_FROZEN_CLOCK_MS : undefined
+            );
+            clockWatch = watch;
+
+            if (transition.type === 'froze' && watch) {
+                handleFrozenClock(watch);
+            }
+        };
+
+        const handleDeviceChange = () => {
+            lastDeviceChangeAtMs = Date.now();
+        };
+
+        const handleSinkChange = () => {
+            isOutputChangeUnconfirmed = true;
         };
 
         handleStateChange();
 
         audioContext.addEventListener('statechange', handleStateChange);
+        navigator.mediaDevices.addEventListener('devicechange', handleDeviceChange);
+
+        if (isPlaybackContext) {
+            audioContext.addEventListener('sinkchange', handleSinkChange);
+        }
 
         const clockInterval = isPlaybackContext ? setInterval(watchPlaybackClock, CLOCK_SAMPLE_MS) : undefined;
 
@@ -292,6 +372,8 @@ export const useAudioContextOutput = ({
             isMounted = false;
             clearInterval(clockInterval);
             audioContext.removeEventListener('statechange', handleStateChange);
+            audioContext.removeEventListener('sinkchange', handleSinkChange);
+            navigator.mediaDevices.removeEventListener('devicechange', handleDeviceChange);
         };
     }, [meetAudioContext, isPlaybackContext, isFrozenAudioPlaybackBannerEnabled, room, reportMeetError, dispatch]);
 };

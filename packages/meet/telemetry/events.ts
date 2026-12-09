@@ -125,7 +125,10 @@ export interface MeetActionsDimensions {
     [Actions.meeting_details_opened]: NoDimensions;
     [Actions.connection_lost_modal_shown]: NoDimensions;
     [Actions.connection_lost_modal_answered]: { action: 'rejoin' | 'leave'; outcome: SuccessOutcome };
-    [Actions.audio_playback_recovered]: { trigger: 'retry' | 'user_tap'; fromState: AudioContextState };
+    [Actions.audio_playback_recovered]: {
+        trigger: 'retry' | 'user_tap' | 'clock_restart';
+        fromState: AudioContextState;
+    };
 }
 
 export interface MeetActionsValues {
