@@ -895,6 +895,10 @@ describe('Step1 - provisioned signup', () => {
         Taxable: true,
         PaymentMethod: ProvisioningPaymentMethod.BankTransfer,
         PaymentTermsDays: 30,
+        Cycle: CYCLE.YEARLY,
+        Currency: 'CHF',
+        Plans: { [PLANS.BUNDLE_PRO_2024]: 1 },
+        Codes: [],
     };
 
     it('should sign up with the locked admin email instead of a Proton address', async () => {
@@ -907,7 +911,7 @@ describe('Step1 - provisioned signup', () => {
         renderStep1({
             model: {
                 ...createMockModel(),
-                provisionedDeal: getProvisionedDeal({ token: 'token', provisioning, urlParams: {} }),
+                provisionedDeal: getProvisionedDeal({ token: 'token', provisioning }),
             },
             signupConfiguration,
             signupParameters,
@@ -919,21 +923,22 @@ describe('Step1 - provisioned signup', () => {
         expect(document.querySelector('#username')).not.toBeInTheDocument();
     });
 
-    it("should prefer the link's email over the lookup's admin email", async () => {
+    it("should ignore the link's email for the lookup's admin email", async () => {
         const signupParameters = createMockSignupParameters();
         signupParameters.mode = SignupMode.Invite;
         signupParameters.invite = { type: 'provisioning', data: { token: 'token' } };
-        signupParameters.email = 'admin@acme.com';
+        signupParameters.email = 'tampered@example.com';
 
         renderStep1({
             model: {
                 ...createMockModel(),
-                provisionedDeal: getProvisionedDeal({ token: 'token', provisioning, urlParams: {} }),
+                provisionedDeal: getProvisionedDeal({ token: 'token', provisioning }),
             },
             signupParameters,
             mode: SignupMode.Invite,
         });
 
-        expect(await screen.findByDisplayValue('admin@acme.com')).toHaveAttribute('readonly');
+        expect(await screen.findByDisplayValue('jane@acme.com')).toHaveAttribute('readonly');
+        expect(screen.queryByDisplayValue('tampered@example.com')).not.toBeInTheDocument();
     });
 });

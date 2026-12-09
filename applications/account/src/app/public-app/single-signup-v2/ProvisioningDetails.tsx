@@ -7,6 +7,7 @@ import { planOffersAddonAtSignup } from '@proton/payments/core/addon/addons';
 import { ADDON_PREFIXES, type CYCLE } from '@proton/payments/core/constants';
 import { getCountryByAbbrMap } from '@proton/payments/core/countries';
 import type { Currency, PlanIDs } from '@proton/payments/core/interface';
+import { hasAddonFromPlanIDs } from '@proton/payments/core/plan/addons';
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { getPlanNameFromIDs } from '@proton/shared/lib/payments/plan/helpers';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
@@ -78,6 +79,7 @@ export const ProvisioningDetails = ({ provisioning, planIDs, plansMap, cycle, cu
     const planName = getPlanNameFromIDs(planIDs);
     const showDomains = !!planName && planOffersAddonAtSignup(planName, ADDON_PREFIXES.DOMAIN);
     const showVpnServers = !!planName && planOffersAddonAtSignup(planName, ADDON_PREFIXES.IP);
+    const isMsp = hasAddonFromPlanIDs(ADDON_PREFIXES.MSP, planIDs);
     const contact = [BillingAddress.FirstName, BillingAddress.LastName].filter(Boolean).join(' ');
     const address = [
         BillingAddress.Address,
@@ -94,6 +96,7 @@ export const ProvisioningDetails = ({ provisioning, planIDs, plansMap, cycle, cu
                 <Row label={c('Label').t`Organization size`}>{selectedPlan.getTotalUsers()}</Row>
                 {showDomains && <Row label={c('Label').t`Custom email domains`}>{domains}</Row>}
                 {showVpnServers && <Row label={c('Label').t`Dedicated VPN servers`}>{vpnServers}</Row>}
+                {isMsp && <Row label={c('Label').t`Managed service provider (MSP)`}>{c('Label').t`Yes`}</Row>}
             </BoxContent>
 
             <div className="mt-12">

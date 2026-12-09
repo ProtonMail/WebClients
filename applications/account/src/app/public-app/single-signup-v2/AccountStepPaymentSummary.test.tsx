@@ -1293,3 +1293,36 @@ describe('AccountStepPaymentSummary - Regression Tests', () => {
         });
     });
 });
+
+describe('AccountStepPaymentSummary - MSP addon', () => {
+    it('lists the MSP addon of a provisioned deal with its price', async () => {
+        const model = createMockModel();
+        const memberAddon = model.plansMap[ADDON_NAMES.MEMBER_PASS_BUSINESS]!;
+        model.plansMap = {
+            ...model.plansMap,
+            [ADDON_NAMES.MSP_PASS_BUSINESS]: {
+                ...memberAddon,
+                Name: ADDON_NAMES.MSP_PASS_BUSINESS,
+                Title: 'Pass Professional MSP',
+                MaxMembers: 0,
+                Pricing: { '1': 1299, '12': 11988, '24': 21578 },
+                DefaultPricing: { '1': 1299, '12': 11988, '24': 21578 },
+            },
+        };
+        model.subscriptionData.planIDs = { [PLANS.PASS_BUSINESS]: 1, [ADDON_NAMES.MSP_PASS_BUSINESS]: 1 };
+
+        renderAccountStepPaymentSummary(
+            model,
+            {},
+            mockPlans.find((p) => p.Name === PLANS.PASS_BUSINESS)!
+        );
+
+        await waitFor(() => {
+            expect(screen.getByText(/Summary/i)).toBeInTheDocument();
+        });
+
+        const row = screen.getByTestId(`addons.${ADDON_NAMES.MSP_PASS_BUSINESS}`);
+        expect(row.textContent).toContain('Managed Service Provider');
+        expect(row.textContent).toContain(getSimplePriceString(model.subscriptionData.currency, 1299));
+    });
+});
