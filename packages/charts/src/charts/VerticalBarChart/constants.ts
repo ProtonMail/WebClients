@@ -28,6 +28,14 @@ export const ALPHA = {
     area: 0.16,
 } as const;
 
+/** The tile a hatched series repeats: one rising stripe, corner to corner, cut part-way out of the fill. */
+export const HATCH = {
+    size: 8,
+    stripeWidth: 1.6,
+    /** How much of the fill a stripe cuts away, letting what is behind the chart show through. */
+    stripeAlpha: 0.55,
+} as const;
+
 export const COLUMNS_SCALE_ID = 'columns';
 
 export const NO_LATEST_POINT = -1;

@@ -11,12 +11,18 @@ import {
     type UsageMemberRow,
     getInputTokens,
 } from '../../remote/usage';
-import { API_TOKEN_CREDITS_PER_MILLION, formatCredits } from '../api-docs/apiTokenPricing';
+import {
+    API_TOKEN_CREDITS_PER_MILLION,
+    API_TOKEN_PRICING_MODEL_IDS,
+    type ApiTokenPricingModelId,
+    formatCredits,
+} from '../api-docs/apiTokenPricing';
 
 export type UsageRow = UsageEntry & { Date: string };
 
 type ApiUsageTotals = {
     inputTokens: number;
+    uncachedInputTokens: number;
     cachedInputTokens: number;
     outputTokens: number;
     cost: number | null;
@@ -33,6 +39,13 @@ export type ApiModelUsage = {
 export type UsageSource = 'api' | 'chat';
 
 const getUsageSource = (clientType: string): UsageSource => (clientType === 'api' ? 'api' : 'chat');
+
+export const getUsageSourceLabel = (source: 'all' | UsageSource) =>
+    ({
+        all: c('collider_2025: Label').t`All sources`,
+        api: c('collider_2025: Label').t`API`,
+        chat: c('collider_2025: Label').t`Chat`,
+    })[source];
 
 export const filterRowsBySource = (rows: UsageRow[], source: 'all' | UsageSource) =>
     source === 'all' ? rows : rows.filter((row) => getUsageSource(row.ClientType) === source);
@@ -84,6 +97,7 @@ export const sumUsage = (rows: UsageEntry[]): ApiUsageTotals => {
     const costMicros = sumCostMicros(rows);
     return {
         inputTokens: rows.reduce((sum, row) => sum + getInputTokens(row), 0),
+        uncachedInputTokens: rows.reduce((sum, row) => sum + row.InputTokens, 0),
         cachedInputTokens: rows.reduce((sum, row) => sum + (row.CachedInputTokens ?? 0), 0),
         outputTokens: rows.reduce((sum, row) => sum + row.OutputTokens, 0),
         cost: costMicros === null ? null : costMicros / CREDIT_MICROS,
@@ -91,16 +105,16 @@ export const sumUsage = (rows: UsageEntry[]): ApiUsageTotals => {
 };
 
 export const getModelUsage = (usage: UsageEntry[], model: string): ApiModelUsage => {
-    const entries = usage.filter((entry) => entry.Model === model);
-    const { cachedInputTokens, outputTokens, cost } = sumUsage(entries);
-    return {
-        model,
-        uncachedInputTokens: entries.reduce((sum, entry) => sum + entry.InputTokens, 0),
-        cachedInputTokens,
-        outputTokens,
-        cost,
-    };
+    const { uncachedInputTokens, cachedInputTokens, outputTokens, cost } = sumUsage(
+        usage.filter((entry) => entry.Model === model)
+    );
+    return { model, uncachedInputTokens, cachedInputTokens, outputTokens, cost };
 };
+
+export const getShownModelUsage = (rows: UsageRow[], selectedModel: 'all' | ApiTokenPricingModelId) =>
+    (selectedModel === 'all' ? API_TOKEN_PRICING_MODEL_IDS : [selectedModel]).map((model) =>
+        getModelUsage(rows, model)
+    );
 
 export const getAverageDailySpend = (rows: UsageRow[], dayCount: number) =>
     dayCount === 0 ? 0 : rows.reduce((sum, row) => sum + (row.CostMicros ?? 0), 0) / CREDIT_MICROS / dayCount;
@@ -112,9 +126,11 @@ export const getSourceUsageDays = (rows: UsageRow[], dates: string[]) =>
         const chat = sumUsage(filterRowsBySource(dayRows, 'chat'));
         return {
             date,
-            apiInputTokens: api.inputTokens,
+            apiUncachedInputTokens: api.uncachedInputTokens,
+            apiCachedInputTokens: api.cachedInputTokens,
             apiOutputTokens: api.outputTokens,
-            chatInputTokens: chat.inputTokens,
+            chatUncachedInputTokens: chat.uncachedInputTokens,
+            chatCachedInputTokens: chat.cachedInputTokens,
             chatOutputTokens: chat.outputTokens,
             cost: sumUsage(dayRows).cost,
         };

@@ -11,6 +11,8 @@ export interface ColumnSeries {
     fill: FillColor;
     /** Whether the series is drawn in a lighter shade of its fill, to pair it with one drawn in the full colour. */
     light?: boolean;
+    /** Whether the series is striped, to tell it apart from one drawn in the same fill. */
+    hatched?: boolean;
 }
 
 export interface LineSeries {

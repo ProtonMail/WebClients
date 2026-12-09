@@ -7,6 +7,7 @@ import { useMembers } from '@proton/account/members/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { useApi } from '@proton/app-context/useApi';
+import { fillColorVariable } from '@proton/charts/palette';
 import { MOCK_LUMO_CREDIT_RESPONSE } from '@proton/payments/testing/lumo-credit';
 import { MEMBER_ROLE } from '@proton/shared/lib/constants';
 import { MEMBER_STATE } from '@proton/shared/lib/interfaces/Member';
@@ -20,9 +21,17 @@ vi.mock('@proton/account/paymentStatus/hooks');
 vi.mock('@proton/app-context/useApi');
 vi.mock('@proton/app-context/useConfig', () => ({ useConfig: () => ({ APP_NAME: 'proton-lumo' }) }));
 vi.mock('./ApiTokenUsageChart', () => ({
-    ApiTokenUsageChart: ({ days }: { days: { apiInputTokens: number; chatInputTokens?: number }[] }) => (
-        <div data-testid="token-usage-chart" data-days={days.length}>
-            {days.reduce((sum, day) => sum + day.apiInputTokens + (day.chatInputTokens ?? 0), 0)}
+    ApiTokenUsageChart: ({ days, series }: { days: Record<string, number>[]; series: { key: string }[] }) => (
+        <div data-testid="token-usage-chart" data-days={days.length} data-series={series.map(({ key }) => key).join()}>
+            {days.reduce(
+                (sum, day) =>
+                    sum +
+                    day.apiUncachedInputTokens +
+                    day.apiCachedInputTokens +
+                    day.chatUncachedInputTokens +
+                    day.chatCachedInputTokens,
+                0
+            )}
         </div>
     ),
 }));
@@ -191,17 +200,61 @@ describe('ApiUsageDashboard outside the balance amount', () => {
 
         expect(useApiUsageSummary).toHaveBeenCalledWith('self');
         expect(getMetric('Balance used')).toBe('Balance used7.5 creditsEstimated spend');
-        expect(getMetric('Input tokens')).toContain('4.0M');
-        expect(getMetric('Output tokens')).toContain('3.0M');
+        expect(getMetric('Input tokens')).toBe('Input tokens3.5Muncached500.0kcachedPrompts and context');
+        expect(getMetric('Output tokens')).toBe('Output tokens3.0MModel responses');
         expect(screen.getByTestId('token-usage-chart')).toHaveAttribute('data-days', '30');
         expect(screen.getByRole('group', { name: 'lumo-max' })).toHaveTextContent('4.5 credits');
-        expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(/Input1\.5M.*Cached input500\.0k/);
+        expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
+            /Uncached input1\.5M.*Cached input500\.0k/
+        );
     });
 
-    it('says the days of the chart are UTC days', () => {
+    it('swatches the uncached and cached input figures in a neutral colour, cached hatched', () => {
         setup();
 
+        expect(screen.getByText('uncached').style.getPropertyValue('--swatch')).toBe(fillColorVariable('neutral'));
+        expect(screen.getByText('cached').style.getPropertyValue('--swatch')).toBe(fillColorVariable('neutral'));
+        expect(screen.getByText('uncached')).toHaveClass('api-usage-swatch');
+        expect(screen.getByText('uncached')).not.toHaveClass('api-usage-swatch--hatched');
+        expect(screen.getByText('cached')).toHaveClass('api-usage-swatch', 'api-usage-swatch--hatched');
+    });
+
+    it('says the chart shows daily usage by source and token type, in UTC days', () => {
+        setup();
+
+        expect(screen.getByText('Daily usage by source and token type')).toBeInTheDocument();
         expect(screen.getByText('Days are in UTC.')).toBeInTheDocument();
+    });
+
+    it('puts the source and model filters above the usage cards', () => {
+        setup();
+
+        for (const filter of ['Filter token usage by source', 'Filter token usage by model']) {
+            expect(
+                screen
+                    .getByRole('group', { name: filter })
+                    .compareDocumentPosition(screen.getAllByText('Balance used')[0])
+            ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+        }
+    });
+
+    it('charts and lists by source the uncached input, cached input and output of the selected source', () => {
+        setup();
+        const legend = () => document.querySelector('.api-usage-chart-legend')?.textContent;
+
+        expect(screen.getByTestId('token-usage-chart')).toHaveAttribute(
+            'data-series',
+            'apiUncachedInputTokens,apiCachedInputTokens,apiOutputTokens,chatUncachedInputTokens,chatCachedInputTokens,chatOutputTokens'
+        );
+        expect(legend()).toBe('APIUncached inputCached inputOutputChatUncached inputCached inputOutput');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Chat' }));
+
+        expect(screen.getByTestId('token-usage-chart')).toHaveAttribute(
+            'data-series',
+            'chatUncachedInputTokens,chatCachedInputTokens,chatOutputTokens'
+        );
+        expect(legend()).toBe('ChatUncached inputCached inputOutput');
     });
 
     it('updates the usage for the selected period', () => {
@@ -262,13 +315,64 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByTestId('token-usage-chart').textContent?.replace(/\s+/g, ' ')).toMatch(/^50000$/);
     });
 
-    it('splits the input and output tokens between API and chat', () => {
+    it('adds the API and chat input and output tokens, without splitting them by source', () => {
         setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 0, 'frontend')] } });
 
-        expect(getMetric('Input tokens')).toContain('4.7M');
-        expect(getMetric('Input tokens')).toContain('API 4.0M');
-        expect(getMetric('Input tokens')).toContain('Chat 700.0k');
-        expect(getMetric('Output tokens')).toContain('Chat 200.0k');
+        expect(getMetric('Input tokens')).toBe('Input tokens4.2Muncached500.0kcachedPrompts and context');
+        expect(getMetric('Output tokens')).toBe('Output tokens3.2MModel responses');
+    });
+
+    it('scopes the usage cards to the selected source and model', () => {
+        setup({
+            usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 2_000_000, 'frontend')] },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Chat' }));
+
+        expect(getMetric('Balance used')).toBe('Balance used2 creditsEstimated spend');
+        expect(getMetric('Input tokens')).toBe('Input tokens700.0kuncached0cachedPrompts and context');
+        expect(getMetric('Output tokens')).toBe('Output tokens200.0kModel responses');
+
+        fireEvent.click(screen.getByRole('button', { name: 'API' }));
+        fireEvent.click(screen.getByRole('button', { name: 'lumo-max' }));
+
+        expect(getMetric('Balance used')).toBe('Balance used4.5 creditsEstimated spend');
+        expect(getMetric('Input tokens')).toBe('Input tokens2.0Muncached0cachedPrompts and context');
+        expect(getMetric('Output tokens')).toBe('Output tokens1.0MModel responses');
+    });
+
+    it('shows only the selected model’s usage', () => {
+        setup();
+
+        fireEvent.click(screen.getByRole('button', { name: 'lumo-max' }));
+
+        expect(screen.queryByRole('group', { name: 'lumo-lite' })).not.toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'lumo-max' }).textContent).toMatch(
+            /Uncached input2\.0M.*Balance used4\.5 credits/
+        );
+    });
+
+    it('says above the usage cards that a model filter leaves some chat usage out of them, and counts the rest', () => {
+        setup({
+            usage: {
+                rows: [
+                    ...usageRows,
+                    usageRow('day-89', 'lumo-chat-internal', 700_000, 0, 0, 'frontend'),
+                    usageRow('day-89', 'lumo-max', 300_000, 0, 0, 'frontend'),
+                ],
+            },
+        });
+        const note =
+            "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.";
+
+        expect(screen.queryByText(note)).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'lumo-max' }));
+
+        expect(screen.getByText(note).compareDocumentPosition(screen.getAllByText('Balance used')[0])).toBe(
+            Node.DOCUMENT_POSITION_FOLLOWING
+        );
+        expect(getMetric('Input tokens')).toBe('Input tokens2.3Muncached0cachedPrompts and context');
     });
 
     it('counts only the selected source in the model usage', () => {
@@ -276,12 +380,12 @@ describe('ApiUsageDashboard outside the balance amount', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'API' }));
         expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
-            /Input1\.5M.*Balance used3 credits/
+            /Uncached input1\.5M.*Balance used3 credits/
         );
 
         fireEvent.click(screen.getByRole('button', { name: 'Chat' }));
         expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
-            /Input700\.0k.*Balance used2 credits/
+            /Uncached input700\.0k.*Balance used2 credits/
         );
     });
 
@@ -502,7 +606,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(details).toHaveAttribute('aria-expanded', 'true');
         const liteUsage = within(alice).getByRole('group', { name: 'lumo-lite' });
         expect(liteUsage.textContent?.replace(/\s+/g, ' ')).toMatch(
-            /Input600\.0k.*Cached input200\.0k.*Output25\.0k.*Balance used1 credit(?!s)/
+            /Uncached input600\.0k.*Cached input200\.0k.*Output25\.0k.*Balance used1 credit(?!s)/
         );
         expect(within(alice).getByRole('group', { name: 'lumo-max' })).toHaveTextContent('Not priced yet');
 

@@ -8,7 +8,7 @@ import type { TooltipHover } from '@proton/charts/VerticalBarChart.types';
 import { LumoIcon } from '../../components/LumoIcon/LumoIcon';
 import type { TokenUsageState } from '../../hooks/usePersonalAccessTokenUsage';
 import { ApiTokenUsageChart } from './ApiTokenUsageChart';
-import { ApiTokenUsageLegend } from './ApiTokenUsageLegend';
+import { ApiTokenUsageLegend, KEY_TOKEN_SERIES } from './ApiTokenUsageLegend';
 import { ApiUsageMetricCard } from './ApiUsageMetricCard';
 import { GHOST_DATA, formatTokenCount, shortDayLabel } from './apiKeysHelpers';
 
@@ -163,7 +163,7 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
                 <div className="flex items-center justify-space-between gap-3">
                     <h4 className="m-0 lumo-label-small lumo-color-glyph">{c('collider_2025: Title')
                         .t`Tokens per day`}</h4>
-                    <ApiTokenUsageLegend source="api" />
+                    <ApiTokenUsageLegend series={KEY_TOKEN_SERIES} />
                 </div>
                 <div className="api-usage-main-chart">
                     <ApiTokenUsageChart
@@ -172,6 +172,7 @@ export const ApiKeyUsageExpanded = ({ usage }: { usage: TokenUsageState }) => {
                             apiInputTokens: day.InputTokenCount,
                             apiOutputTokens: day.OutputTokenCount,
                         }))}
+                        series={KEY_TOKEN_SERIES}
                         height={228}
                     />
                 </div>
