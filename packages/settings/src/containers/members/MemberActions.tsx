@@ -261,7 +261,6 @@ const MemberActions = ({
 }: Props) => {
     const [loading, withLoading] = useLoading();
     const isAccountSettingsUserDisableEnabled = useFlag('AccountSettingsUserDisableFE');
-    const isSSOEmailChangeEnabled = useFlag('SsoMemberEmailChange');
     const isUserDisabled = getIsMemberDisabled(member);
 
     const list = [
@@ -344,15 +343,14 @@ const MemberActions = ({
                 void withLoading(onAttachSSO(member));
             },
         },
-        isSSOEmailChangeEnabled &&
-            canChangeSSOEmail && {
-                key: 'changeSSOEmail',
-                text: c('Member action').t`Change SSO email`,
-                disabled: isOrganizationDelinquent,
-                onClick: () => {
-                    onChangeSSOEmail(member);
-                },
+        canChangeSSOEmail && {
+            key: 'changeSSOEmail',
+            text: c('Member action').t`Change SSO email`,
+            disabled: isOrganizationDelinquent,
+            onClick: () => {
+                onChangeSSOEmail(member);
             },
+        },
         canDetachSSO && {
             key: 'detachSSO',
             text: c('Member action').t`Detach from SSO`,
