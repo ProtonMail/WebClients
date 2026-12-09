@@ -19,7 +19,9 @@ import { MailDelegate } from './indexation/worker/MailDelegate';
 import { EngineWrapper } from './indexation/worker/wrapper';
 import { IndexReader } from './search/IndexReader';
 import { SearchLoop } from './search/SearchLoop';
+import { SearchSession } from './search/SearchSession';
 import { buildQuery } from './search/query';
+import { getResultSetIds } from './search/resultSets';
 import { initContentSearchWasm } from './testing/initContentSearchWasm';
 
 const makeMessage = (
@@ -215,6 +217,72 @@ describe('EngineWrapper + IndexReader roundtrip', () => {
                 )
             ).rejects.toThrow();
             expect(bucketedSearchSpy).toHaveBeenCalledTimes(2);
+        });
+
+        it('hands every bucket to keep, which combine into one result set', async () => {
+            const ids = await writeMatchingMessages((index) => {
+                return BASE_TIME + (index % 3) * BUCKET_SIZE_SECONDS;
+            });
+            const kept = searchEngine.resultSet();
+
+            try {
+                await new IndexReader(db, key, searchEngine).search(
+                    buildQuery(query({ keyword: 'routing' })),
+                    () => {},
+                    new AbortController().signal,
+                    {
+                        keep: (results) => {
+                            kept.extend(results);
+                        },
+                    }
+                );
+
+                expect(bucketedSearchSpy.mock.calls.length).toBeGreaterThan(1);
+                expect(getResultSetIds(kept).sort()).toEqual(ids.sort());
+            } finally {
+                kept.free();
+            }
+        });
+
+        it('finds the results of the batches already sent while the search runs', async () => {
+            await writeMatchingMessages((index) => {
+                return BASE_TIME + (index % 3) * BUCKET_SIZE_SECONDS;
+            });
+            const session = new SearchSession(searchEngine.resultSet(), buildQuery(query({ keyword: 'routing' })));
+            const sent: string[] = [];
+            const foundWhileRunning: boolean[] = [];
+
+            try {
+                await new IndexReader(db, key, searchEngine).search(
+                    buildQuery(query({ keyword: 'routing' })),
+                    (batch) => {
+                        if (sent.length > 0) {
+                            foundWhileRunning.push(
+                                sent.every((id) => {
+                                    return session.find(id) !== undefined;
+                                })
+                            );
+                        }
+                        sent.push(...batch);
+                    },
+                    new AbortController().signal,
+                    {
+                        keep: (results) => {
+                            session.extend(results);
+                        },
+                    }
+                );
+
+                expect(foundWhileRunning.length).toBeGreaterThan(0);
+                expect(foundWhileRunning.every(Boolean)).toBe(true);
+                expect(
+                    sent.every((id) => {
+                        return session.find(id) !== undefined;
+                    })
+                ).toBe(true);
+            } finally {
+                session.free();
+            }
         });
     });
 
