@@ -5,33 +5,39 @@ import { useNotifications } from '@proton/app-context/useNotifications'
 import useAuthentication from '@proton/components/hooks/useAuthentication'
 import { useGenericAlertModal } from '@proton/docs-shared/components/GenericAlert'
 import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal'
-import type { NodeEntity } from '@proton/drive/sdk'
+import { type NodeEntity, splitNodeUid } from '@proton/drive/sdk'
+import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
 import { getNewWindow } from '@proton/shared/lib/helpers/window'
-import { SeedError } from '@proton-docs/realtime-sdk'
-import { c } from 'ttag'
+import { type CommentThread, SeedError } from '@proton-docs/realtime-sdk'
+import { c, msgid } from 'ttag'
 
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { useApplication } from '~/utils/application-context'
 import { useIsSheetsEnabled } from '~/utils/flags'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
+import { MakeACopyPrompt } from '../__components/MakeACopyPrompt'
 import { TrashedDocumentModal } from '../__components/TrashedDocumentModal'
 import {
-  type SeedingClient,
+  type CopyingClient,
+  type CopyingEditor,
   createSpreadsheet,
+  duplicateWithComments,
   duplicateWithState,
+  getCopyableThreads,
   getDocumentHref,
   getDriveFolderPath,
   getNewDocumentHref,
   getSpreadsheetHref,
   isInsufficientPermissionsError,
+  leaveNotCopiedCount,
   restoreNode,
+  takeNotCopiedCount,
   trashNode,
 } from './documentFileActions'
-import type { EditorInvoker } from './EditorInvoker'
 import { canOrganizeDocument, type DocumentRole } from './getDocumentRole'
 import { getNodeName } from './getNodeName'
 import type { AlertProps } from './useStopFollowUps'
@@ -50,7 +56,8 @@ export type DocumentFileActions = {
   newSpreadsheet: () => void
   /**
    * Copies what the editor holds into a new document, next to this one when the user may organize it and in My files
-   * otherwise, and opens that in doc2 in a new window
+   * otherwise, and opens that in doc2 in a new window. On a document with open comments or suggestions, it first asks
+   * whether the copy keeps them
    */
   makeACopy: () => void
   /**
@@ -65,7 +72,7 @@ export type DocumentFileActions = {
   moveToTrash: () => void
   /** Opens the document's Drive folder in a new window, or the Drive root when it can't be found */
   openProtonDrive: () => void
-  /** The move modal, the trashed modal and Make a copy's error modal */
+  /** The move modal, the trashed modal, and Make a copy's question and error modal */
   modals: ReactNode
 }
 
@@ -88,13 +95,16 @@ export function useDocumentFileActions({
   createDocumentNode,
   client,
   exportInvoker,
+  commentThreads,
 }: {
   node: NodeEntity | undefined
   role: DocumentRole
   createDocumentNode: CreateDocumentNode
-  /** Seeds the copy Make a copy creates */
-  client: SeedingClient
-  exportInvoker: Pick<EditorInvoker, 'exportData'> | undefined
+  /** Seeds the copy Make a copy creates, and copies comment threads onto it */
+  client: CopyingClient
+  exportInvoker: CopyingEditor | undefined
+  /** The session's comment threads, which Make a copy may copy; undefined without comments */
+  commentThreads?: readonly CommentThread[]
 }): DocumentFileActions {
   const { logger } = useApplication()
   const api = useApi()
@@ -121,6 +131,7 @@ export function useDocumentFileActions({
   const creatingSpreadsheetRef = useRef(false)
   const [isMakingACopy, setIsMakingACopy] = useState(false)
   const makingACopyRef = useRef(false)
+  const [isAskingToCopyComments, setIsAskingToCopyComments] = useState(false)
 
   // Each read of the node from Drive wins, also one that says what the state says already: after an Undo whose Drive
   // event never came, the node still reads trashed, and a later trash elsewhere must show the modal. A trash or
@@ -133,6 +144,15 @@ export function useDocumentFileActions({
         : { state: trashed ? 'trashed' : 'not_trashed', trashedInSession: trashed && trash.trashedInSession },
     )
   }, [node])
+
+  // A copy Make a copy just opened here says how many threads it left out
+  const linkId = node && splitNodeUid(node.uid).nodeId
+  useEffect(() => {
+    const notCopied = linkId ? takeNotCopiedCount(linkId) : 0
+    if (notCopied > 0) {
+      createNotification({ type: 'warning', text: getNotCopiedText(notCopied) })
+    }
+  }, [linkId, createNotification])
 
   const newDocument = () => {
     if (!node) {
@@ -172,10 +192,12 @@ export function useDocumentFileActions({
 
   /**
    * Make a copy's run, for what the editor holds and for a revision: one at a time, named as /doc names a copy, next to
-   * this document when the user may organize it and in My files otherwise. A failure closes the window and shows the
-   * error modal.
+   * this document when the user may organize it and in My files otherwise. `duplicate` creates the copy under the name
+   * it is given; a failure closes the window and shows the error modal.
    */
-  const copyIntoNewWindow = (getState: () => Promise<Uint8Array<ArrayBuffer>>): Promise<void> => {
+  const copyIntoNewWindow = (
+    duplicate: (copyName: string) => Promise<{ copy: NodeMeta; notCopied: number }>,
+  ): Promise<void> => {
     const name = node && getNodeName(node)
     if (!node || !name || makingACopyRef.current) {
       return Promise.resolve()
@@ -187,12 +209,16 @@ export function useDocumentFileActions({
     // The name /doc gives a copy, untranslated as there. Mirrors `packages/docs-core/lib/UseCase/DuplicateDocument.ts`,
     // its `executePrivate`
     const copyName = `${name} (copy ${getPlatformFriendlyDateForFileName()})`
-    // Started in a promise, so a getState that throws at once still closes the window and frees the next copy
-    return Promise.resolve()
-      .then(getState)
-      .then((state) => duplicateWithState(state, copyName, { node, canOrganize, createDocumentNode, client, logger }))
+    // Started in a promise, so a duplicate that throws at once still closes the window and frees the next copy
+    return Promise.resolve(copyName)
+      .then(duplicate)
       .then(
-        (copy) => newWindow.handle.location.assign(getDocumentHref(copy, getLocalID())),
+        ({ copy, notCopied }) => {
+          if (notCopied > 0) {
+            leaveNotCopiedCount(copy, notCopied)
+          }
+          newWindow.handle.location.assign(getDocumentHref(copy, getLocalID()))
+        },
         (error) => {
           newWindow.close()
           logger.error('Failed to make a copy of the document', error)
@@ -206,13 +232,67 @@ export function useDocumentFileActions({
       })
   }
 
-  const makeACopy = () => {
+  const copyState = (getState: () => Promise<Uint8Array<ArrayBuffer>>) =>
+    copyIntoNewWindow(async (copyName) => ({
+      copy: await duplicateWithState(await getState(), copyName, {
+        node,
+        canOrganize,
+        createDocumentNode,
+        client,
+        logger,
+      }),
+      notCopied: 0,
+    }))
+
+  const makeACopyWithoutComments = () => {
     if (exportInvoker) {
-      void copyIntoNewWindow(() => exportInvoker.exportData('yjs'))
+      void copyState(() => exportInvoker.exportData('yjs'))
     }
   }
 
-  const makeACopyOfRevision = (state: Uint8Array<ArrayBuffer>) => copyIntoNewWindow(async () => state)
+  // From the question's click, so the copy's window opens on it
+  const makeACopyWithComments = () => {
+    const threads = commentThreads ?? []
+    const copyable = getCopyableThreads(threads)
+    // The open threads the Docs API doesn't have yet, still being created, stay behind as the failed ones do
+    const left = threads.filter((thread) => thread.state === 'active' && thread.isPlaceholder).length
+    if (exportInvoker) {
+      void copyIntoNewWindow(async (copyName) => {
+        const { copy, notCopied } = await duplicateWithComments(copyName, {
+          node,
+          canOrganize,
+          createDocumentNode,
+          client,
+          logger,
+          editor: exportInvoker,
+          threads: copyable,
+        })
+        return { copy, notCopied: notCopied + left }
+      })
+    }
+  }
+
+  const makeACopy = () => {
+    if (!exportInvoker || !node || makingACopyRef.current) {
+      return
+    }
+    if (getCopyableThreads(commentThreads).length > 0) {
+      setIsAskingToCopyComments(true)
+    } else {
+      makeACopyWithoutComments()
+    }
+  }
+
+  const answerCopyComments = (withComments: boolean) => {
+    setIsAskingToCopyComments(false)
+    if (withComments) {
+      makeACopyWithComments()
+    } else {
+      makeACopyWithoutComments()
+    }
+  }
+
+  const makeACopyOfRevision = (state: Uint8Array<ArrayBuffer>) => copyState(async () => state)
 
   const moveToFolder = () => {
     if (node && canOrganize) {
@@ -310,6 +390,9 @@ export function useDocumentFileActions({
       <>
         {moveItemsModal}
         {copyFailedModal}
+        {isAskingToCopyComments && (
+          <MakeACopyPrompt open onConfirm={answerCopyComments} onCancel={() => setIsAskingToCopyComments(false)} />
+        )}
         {node && (
           <TrashedDocumentModal
             documentTitle={getNodeName(node) ?? ''}
@@ -323,6 +406,15 @@ export function useDocumentFileActions({
       </>
     ),
   }
+}
+
+/** The notice of a Make a copy with comments that left some threads behind (R-536) */
+function getNotCopiedText(count: number): string {
+  return c('Info').ngettext(
+    msgid`${count} comment or suggestion couldn't be copied, and was left out of the copy.`,
+    `${count} comments or suggestions couldn't be copied, and were left out of the copy.`,
+    count,
+  )
 }
 
 // Copied from `packages/docs-core/lib/AuthenticatedDocController/AuthenticatedDocController.ts`, its `duplicateDocument`:

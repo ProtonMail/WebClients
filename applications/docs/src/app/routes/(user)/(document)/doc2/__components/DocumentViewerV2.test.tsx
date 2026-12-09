@@ -920,6 +920,8 @@ describe('DocumentViewerV2', () => {
         createDocumentNode: mockCreateDocumentNode,
         client: mockRealtimeClient,
         exportInvoker: undefined,
+        // The session's threads, which Make a copy may copy
+        commentThreads: [],
       }),
     )
   })
