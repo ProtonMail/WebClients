@@ -95,7 +95,7 @@ export default defineConfig({
       Object.entries(protonConfig).map(([key, value]) => [`process.env.${key}`, JSON.stringify(value)]),
     ),
     'process.env.DOCS_SHEETS_KEY': JSON.stringify(process.env.DOCS_SHEETS_KEY),
-    // What `pnpm start-all` (local-sso) passes to `pnpm start`, which overrides the script's own `--appMode=standalone`.
+    // What `pnpm start-all` (local-sso) passes to `pnpm start`, which overrides the script's own `--app-mode=standalone`.
     WEBPACK_APP_MODE: JSON.stringify('sso'),
     WEBPACK_PUBLIC_PATH: JSON.stringify('/'),
     WEBPACK_FEATURE_FLAGS: JSON.stringify(''),

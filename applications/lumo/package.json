@@ -5,7 +5,7 @@
     "license": "GPL-3.0",
     "main": "index.html",
     "scripts": {
-        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --appMode=sso --prependAsyncCss",
+        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=sso --prepend-async-css",
         "check:types": "tsc --checkers 1",
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
@@ -13,7 +13,7 @@
         "i18n:validate": "proton-i18n validate lint-functions",
         "i18n:validate:context:web": "proton-i18n validate",
         "lint": "oxlint --quiet",
-        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --appMode=standalone --no-error-logs --prependAsyncCss",
+        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone --no-error-logs --prepend-async-css",
         "test": "vitest run --silent",
         "test:ci": "vitest run --silent",
         "test:watch": "vitest"

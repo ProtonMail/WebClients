@@ -22,9 +22,8 @@ export interface ProtonPackOptions {
     overlayWarnings: boolean;
     overlayErrors: boolean;
     overlayRuntimeErrors: boolean;
-    noLogicalScss: boolean;
+    convertLogicalCss: boolean;
     analyze: boolean;
-    optimizeAssets: boolean;
     handleSupportAndErrors: boolean;
     benchmarkBuild: boolean;
     prependAsyncCss: boolean;
@@ -77,7 +76,6 @@ export interface WebpackOptions {
     overlayRuntimeErrors: boolean;
     noLogicalScss: boolean;
     analyze: boolean;
-    optimizeAssets: boolean;
     handleSupportAndErrors: boolean;
     appData: AppData;
     buildData: BuildData;

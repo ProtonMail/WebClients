@@ -196,7 +196,7 @@ textarea[dir='auto'] {
 }
 
 // Override subscription modal sizing in lumo to ensure correct width
-// This compensates for CSS loading order issues caused by --prependAsyncCss
+// This compensates for CSS loading order issues caused by --prepend-async-css
 .subscription-modal--medium-width {
 	--size: #{rem(900)} !important;
 	--margin: #{rem(24)} !important;

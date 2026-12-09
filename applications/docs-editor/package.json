@@ -2,7 +2,7 @@
   "name": "proton-docs-editor",
   "description": "Editor for Proton Docs.",
   "scripts": {
-    "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --appMode=sso --babelLoader --noLogicalScss",
+    "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=sso --babel-loader --convert-logical-css",
     "check:types": "tsc --checkers 1",
     "format:check": "oxfmt --check",
     "format:write": "oxfmt --write",
@@ -12,7 +12,7 @@
     "i18n:validate:context:web": "proton-i18n validate",
     "lint": "oxlint --quiet",
     "lint:warning": "oxlint",
-    "start": "cross-env TS_NODE_TRANSPILE_ONLY=true TS_NODE_IGNORE_DIAGNOSTICS=5011 TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --appMode=standalone --babelLoader --noLogicalScss",
+    "start": "cross-env TS_NODE_TRANSPILE_ONLY=true TS_NODE_IGNORE_DIAGNOSTICS=5011 TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone --babel-loader --convert-logical-css",
     "start:lite": "vite optimize --config vite.dev.config.mts --logLevel warn && vite --config vite.dev.config.mts",
     "test": "vitest run",
     "test:ci": "vitest run",
