@@ -153,4 +153,68 @@ describe('roosterFormatApi with roosterjs 9', () => {
         editor.dispose();
         element.remove();
     });
+
+    describe('clearFormat on a line whose color roosterjs 9 moved up to the paragraph', () => {
+        let element: HTMLDivElement;
+        let editor: EditorAdapter;
+
+        const selectText = (start = 0, end = 'colour test'.length) => {
+            const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
+            const range = document.createRange();
+            range.setStart(text, start);
+            range.setEnd(text, end);
+            editor.select(range);
+        };
+        const redTexts = () =>
+            [...element.querySelectorAll<HTMLElement>('[style*="color"]')]
+                .filter((node) => node.style.color === 'rgb(237, 65, 57)')
+                .map((node) => node.textContent);
+
+        beforeEach(async () => {
+            element = document.createElement('div');
+            document.body.append(element);
+            editor = new EditorAdapter(element);
+            const api = await loadRoosterV9FormatApi();
+            editor.setContent('<div>colour test</div>');
+            selectText();
+            api.setTextColor(editor, '#ED4139');
+            // A clear with only the caret in the line normalizes the paragraph, which moves the color up to it
+            selectText('colour test'.length);
+            api.clearFormat(editor);
+        });
+
+        afterEach(() => {
+            editor.dispose();
+            element.remove();
+        });
+
+        it('removes the color from the selected line', async () => {
+            const api = await loadRoosterV9FormatApi();
+            selectText();
+
+            api.clearFormat(editor);
+
+            expect(redTexts()).toEqual([]);
+            expect(element.textContent).toBe('colour test');
+        });
+
+        it('keeps the color of the text outside the selection', async () => {
+            const api = await loadRoosterV9FormatApi();
+            selectText('colour '.length);
+
+            api.clearFormat(editor);
+
+            expect(redTexts()).toEqual(['colour ']);
+        });
+
+        it('brings the color back with one undo', async () => {
+            const api = await loadRoosterV9FormatApi();
+            selectText();
+            api.clearFormat(editor);
+
+            editor.undo();
+
+            expect(redTexts()).toEqual(['colour test']);
+        });
+    });
 });

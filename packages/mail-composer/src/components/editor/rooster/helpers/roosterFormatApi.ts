@@ -122,9 +122,10 @@ const selectLinkAtCaret = (editor: EditorAdapter) => {
 };
 
 export const loadRoosterV9FormatApi = async (): Promise<RoosterFormatApi> => {
-    const [rooster, { unquoteSelectedBlocks }] = await Promise.all([
+    const [rooster, { unquoteSelectedBlocks }, { moveParagraphFormatToSegments }] = await Promise.all([
         import(/* webpackChunkName: "roosterjs-v9" */ 'roosterjs-content-model-api'),
         import(/* webpackChunkName: "roosterjs-v9" */ './unquoteSelectedBlocks'),
+        import(/* webpackChunkName: "roosterjs-v9" */ './moveParagraphFormatToSegments'),
     ]);
     const format =
         (apply: (editor: EditorAdapter) => void): Format =>
@@ -148,7 +149,10 @@ export const loadRoosterV9FormatApi = async (): Promise<RoosterFormatApi> => {
                 rooster.toggleBlockQuote(editor);
             }
         }),
-        clearFormat: format(rooster.clearFormat),
+        clearFormat: format((editor) => {
+            moveParagraphFormatToSegments(editor);
+            rooster.clearFormat(editor);
+        }),
         removeLink: format(rooster.removeLink),
         setFontName: formatWith(rooster.setFontName),
         setFontSize: formatWith(rooster.setFontSize),
