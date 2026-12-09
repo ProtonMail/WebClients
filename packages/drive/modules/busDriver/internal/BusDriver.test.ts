@@ -1,7 +1,9 @@
 import type { NodeEntity } from '@protontech/drive-sdk';
 import type { MockInstance } from 'vitest';
 
-import { getBusDriver } from './BusDriver';
+import type { EventManager } from '@proton/shared/lib/eventManager/eventManager';
+
+import { getBusDriver, resetBusDriverForTest } from './BusDriver';
 import type {
     AcceptInvitationsEvent,
     BusDriverClient,
@@ -39,6 +41,7 @@ vi.mock('../../../sdk', () => ({
     getDrive: vi.fn(() => ({
         subscribeToTreeEvents: mockSubscribeToTreeEvents,
     })),
+    getDriveForPhotos: vi.fn(() => ({})),
     DriveEventType: {
         NodeCreated: 'NodeCreated',
         NodeUpdated: 'NodeUpdated',
@@ -574,5 +577,31 @@ describe('BusDriver', () => {
 
             await (eventBus as any).handleSdkEvent(mockDriveEvent, mockDriveClient);
         });
+    });
+});
+
+describe('resetBusDriverForTest', () => {
+    it('makes the next getBusDriver call create a fresh instance', () => {
+        const previous = getBusDriver();
+
+        resetBusDriverForTest();
+
+        expect(getBusDriver()).not.toBe(previous);
+        expect(getBusDriver()).toBe(getBusDriver());
+    });
+
+    it('stops the subscriptions of the previous instance', async () => {
+        const unsubscribe = vi.fn();
+        const coreEventManager = { subscribe: vi.fn(() => unsubscribe) } as unknown as EventManager<unknown>;
+        const previous = getBusDriver();
+        const listener = vi.fn();
+        previous.subscribe(BusDriverEventName.TRASHED_NODES, listener);
+        await previous.subscribeSdkDriveEvents('test', coreEventManager);
+
+        resetBusDriverForTest();
+
+        expect(unsubscribe).toHaveBeenCalledTimes(1);
+        await previous.emit({ type: BusDriverEventName.TRASHED_NODES, uids: ['1'] }, mockDriveClient);
+        expect(listener).not.toHaveBeenCalled();
     });
 });
