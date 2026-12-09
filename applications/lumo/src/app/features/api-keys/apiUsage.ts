@@ -73,17 +73,18 @@ export const getPeriodDates = (dates: string[], period: UsagePeriod) => dates.sl
 export const getBilledClientTypes = (clientTypes: BilledClientType[]) =>
     clientTypes.filter(({ Billed }) => Billed).map(({ ClientType }) => ClientType);
 
-const withBilledCost = (entry: UsageEntry, billedClientTypes: string[]): UsageEntry => ({
-    ...entry,
-    CostMicros: billedClientTypes.includes(entry.ClientType) ? entry.CostMicros : 0,
-});
+const filterBilledUsage = (usage: UsageEntry[], billedClientTypes: string[]) =>
+    usage.filter(({ ClientType }) => billedClientTypes.includes(ClientType));
 
 export const getUsageRows = (days: UsageDay[], clientTypes: BilledClientType[]): UsageRow[] => {
     const billedClientTypes = getBilledClientTypes(clientTypes);
     return days.flatMap((day) =>
-        day.Usage.map((entry) => ({ ...withBilledCost(entry, billedClientTypes), Date: day.Date }))
+        filterBilledUsage(day.Usage, billedClientTypes).map((entry) => ({ ...entry, Date: day.Date }))
     );
 };
+
+export const shouldShowChatUsage = (isChatBilled: boolean, rows: UsageRow[]) =>
+    isChatBilled || filterRowsBySource(rows, 'chat').length > 0;
 
 const CREDIT_MICROS = 1_000_000;
 
@@ -168,8 +169,6 @@ export type ApiMemberUsage = {
     models: ApiModelUsage[];
 };
 
-const toCredits = (costMicros: number | null) => (costMicros === null ? null : costMicros / CREDIT_MICROS);
-
 const getMemberName = (memberId: string | null, member: Member | undefined) => {
     if (memberId === null) {
         return c('collider_2025: Label').t`Former members`;
@@ -199,18 +198,12 @@ const getAccessUnavailableReason = (member: Member | undefined) => {
     return undefined;
 };
 
-const NO_USAGE: UsageMemberRow['Totals'] = {
-    TokensIn: 0,
-    TokensInCached: 0,
-    TokensGenerated: 0,
-    ApiCalls: 0,
-    CostMicros: 0,
-};
+type MemberUsageRow = Pick<UsageMemberRow, 'MemberID' | 'Usage'>;
 
-const getIdleMemberRows = (rows: UsageMemberRow[], members: Member[]): UsageMemberRow[] =>
+const getIdleMemberRows = (rows: MemberUsageRow[], members: Member[]): MemberUsageRow[] =>
     members
         .filter(({ ID }) => !rows.some(({ MemberID }) => MemberID === ID))
-        .map(({ ID }) => ({ MemberID: ID, Totals: NO_USAGE, Usage: [] }));
+        .map(({ ID }) => ({ MemberID: ID, Usage: [] }));
 
 const getMemberModelUsage = (usage: UsageEntry[]) =>
     [...new Set(usage.map(({ Model }) => Model))].map((model) => getModelUsage(usage, model));
@@ -219,10 +212,13 @@ export const getApiMemberUsage = (
     rows: UsageMemberRow[],
     members: Member[],
     billedClientTypes: string[]
-): ApiMemberUsage[] =>
-    [...rows, ...getIdleMemberRows(rows, members)].map(({ MemberID, Totals, Usage }) => {
+): ApiMemberUsage[] => {
+    const billedRows = rows
+        .map(({ MemberID, Usage }) => ({ MemberID, Usage: filterBilledUsage(Usage, billedClientTypes) }))
+        .filter(({ Usage }) => Usage.length > 0);
+    return [...billedRows, ...getIdleMemberRows(billedRows, members)].map(({ MemberID, Usage }) => {
         const member = members.find(({ ID }) => ID === MemberID);
-        const billedUsage = Usage.map((entry) => withBilledCost(entry, billedClientTypes));
+        const { inputTokens, outputTokens, cost } = sumUsage(Usage);
         return {
             id: MemberID ?? 'former-members',
             name: getMemberName(MemberID, member),
@@ -230,11 +226,12 @@ export const getApiMemberUsage = (
             isCurrentMember: member !== undefined,
             emails: member?.Addresses?.map(({ Email }) => Email) ?? [],
             accessUnavailableReason: getAccessUnavailableReason(member),
-            totalTokens: Totals.TokensIn + Totals.TokensInCached + Totals.TokensGenerated,
-            cost: toCredits(sumCostMicros(billedUsage)),
-            models: getMemberModelUsage(billedUsage),
+            totalTokens: inputTokens + outputTokens,
+            cost,
+            models: getMemberModelUsage(Usage),
         };
     });
+};
 
 export const filterMembersBySearch = (members: ApiMemberUsage[], search: string) =>
     members.filter((member) =>

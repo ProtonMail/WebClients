@@ -49,13 +49,7 @@ vi.mock('./useMembersLumoApi');
 vi.mock('@proton/account/members/hooks');
 vi.mock('@proton/account/organization/hooks');
 
-const memberTotals = (tokensIn: number) => ({
-    TokensIn: tokensIn,
-    TokensInCached: 0,
-    TokensGenerated: 0,
-    ApiCalls: 1,
-    CostMicros: 0,
-});
+const noTotals = { TokensIn: 0, TokensInCached: 0, TokensGenerated: 0, ApiCalls: 0, CostMicros: 0 };
 const organizationMembers = [
     { ID: 'member-alice', Name: 'Alice', Role: MEMBER_ROLE.ORGANIZATION_ADMIN, State: MEMBER_STATE.STATUS_ENABLED },
     { ID: 'member-bob', Name: 'Bob', Role: MEMBER_ROLE.ORGANIZATION_MEMBER, State: MEMBER_STATE.STATUS_ENABLED },
@@ -77,14 +71,14 @@ const modelUsage = (
 const memberUsageRows = [
     {
         MemberID: 'member-alice',
-        Totals: memberTotals(1_000_000),
+        Totals: noTotals,
         Usage: [
             { ...modelUsage('lumo-lite', 600_000, 25_000, 1_000_000), CachedInputTokens: 200_000 },
             modelUsage('lumo-max', 400_000, 0, null),
         ],
     },
-    { MemberID: 'member-bob', Totals: memberTotals(500_000), Usage: [] },
-    { MemberID: null, Totals: memberTotals(100_000), Usage: [] },
+    { MemberID: 'member-bob', Totals: noTotals, Usage: [] },
+    { MemberID: null, Totals: noTotals, Usage: [modelUsage('lumo-lite', 100_000, 0, 0)] },
 ];
 
 const setApiAccess = vi.fn();
@@ -112,11 +106,14 @@ const usageRows = [
     usageRow('day-40', 'lumo-lite', 9_000_000, 0, 10_000_000),
 ];
 
+const chatClientTypes = ['api', 'frontend', 'lumo_mail', 'scribe'];
+
 const setup = ({
     isOrgAdmin = false,
     isOrgMember = false,
     creditResponse = new Promise(() => {}),
     showAutoTopUp = false,
+    isChatBilled = false,
     usage = {},
     memberUsage = {},
     isLoadingMembers = false,
@@ -129,6 +126,7 @@ const setup = ({
     isOrgMember?: boolean;
     creditResponse?: Promise<unknown>;
     showAutoTopUp?: boolean;
+    isChatBilled?: boolean;
     usage?: {
         isLoading?: boolean;
         error?: boolean;
@@ -172,7 +170,14 @@ const setup = ({
     });
     (useMembers as Mock).mockReturnValue([members, isLoadingMembers]);
     (usePaymentStatus as Mock).mockReturnValue([{ CountryCode: 'DE', VendorStates: {} }, false]);
-    render(<ApiUsageDashboard isOrgAdmin={isOrgAdmin} isOrgMember={isOrgMember} showAutoTopUp={showAutoTopUp} />);
+    render(
+        <ApiUsageDashboard
+            isOrgAdmin={isOrgAdmin}
+            isOrgMember={isOrgMember}
+            showAutoTopUp={showAutoTopUp}
+            isChatBilled={isChatBilled}
+        />
+    );
 };
 
 const getMetric = (label: string) => screen.getAllByText(label)[0].parentElement?.textContent;
@@ -227,7 +232,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('puts the source and model filters above the usage cards', () => {
-        setup();
+        setup({ isChatBilled: true });
 
         for (const filter of ['Filter token usage by source', 'Filter token usage by model']) {
             expect(
@@ -239,7 +244,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('charts and lists by source the uncached input, cached input and output of the selected source', () => {
-        setup();
+        setup({ isChatBilled: true });
         const legend = () => document.querySelector('.api-usage-chart-legend')?.textContent;
 
         expect(screen.getByTestId('token-usage-chart')).toHaveAttribute(
@@ -281,6 +286,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     it('charts only the selected source, chat being every client but the API', () => {
         setup({
             usage: {
+                billedClientTypes: chatClientTypes,
                 rows: [
                     ...usageRows,
                     usageRow('day-89', 'lumo-lite', 600_000, 100_000, 0, 'frontend'),
@@ -301,6 +307,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     it('charts the chat usage of the selected model only', () => {
         setup({
             usage: {
+                billedClientTypes: chatClientTypes,
                 rows: [
                     ...usageRows,
                     usageRow('day-89', 'lumo-lite', 600_000, 0, 0, 'frontend'),
@@ -316,7 +323,12 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('adds the API and chat input and output tokens, without splitting them by source', () => {
-        setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 0, 'frontend')] } });
+        setup({
+            usage: {
+                billedClientTypes: chatClientTypes,
+                rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 0, 'frontend')],
+            },
+        });
 
         expect(getMetric('Input tokens')).toBe('Input tokens4.2Muncached500.0kcachedPrompts and context');
         expect(getMetric('Output tokens')).toBe('Output tokens3.2MModel responses');
@@ -324,7 +336,10 @@ describe('ApiUsageDashboard outside the balance amount', () => {
 
     it('scopes the usage cards to the selected source and model', () => {
         setup({
-            usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 2_000_000, 'frontend')] },
+            usage: {
+                billedClientTypes: chatClientTypes,
+                rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 200_000, 2_000_000, 'frontend')],
+            },
         });
 
         fireEvent.click(screen.getByRole('button', { name: 'Chat' }));
@@ -355,6 +370,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     it('says above the usage cards that a model filter leaves some chat usage out of them, and counts the rest', () => {
         setup({
             usage: {
+                billedClientTypes: chatClientTypes,
                 rows: [
                     ...usageRows,
                     usageRow('day-89', 'lumo-chat-internal', 700_000, 0, 0, 'frontend'),
@@ -376,7 +392,12 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('counts only the selected source in the model usage', () => {
-        setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 2_000_000, 'frontend')] } });
+        setup({
+            usage: {
+                billedClientTypes: chatClientTypes,
+                rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 2_000_000, 'frontend')],
+            },
+        });
 
         fireEvent.click(screen.getByRole('button', { name: 'API' }));
         expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
@@ -387,6 +408,35 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByRole('group', { name: 'lumo-lite' }).textContent).toMatch(
             /Uncached input700\.0k.*Balance used2 credits/
         );
+    });
+
+    it('shows no chat when the plan does not bill it and there is no chat usage', () => {
+        setup();
+
+        expect(screen.queryByRole('button', { name: 'Chat' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('group', { name: 'Filter token usage by source' })).not.toBeInTheDocument();
+        expect(screen.getByTestId('token-usage-chart')).toHaveAttribute(
+            'data-series',
+            'apiUncachedInputTokens,apiCachedInputTokens,apiOutputTokens'
+        );
+    });
+
+    it('keeps chat shown for chat usage outside the selected period', () => {
+        setup({
+            usage: {
+                billedClientTypes: chatClientTypes,
+                rows: [...usageRows, usageRow('day-40', 'lumo-lite', 100_000, 0, 0, 'frontend')],
+            },
+        });
+
+        expect(screen.getByRole('button', { name: 'Chat' })).toBeInTheDocument();
+    });
+
+    it('shows chat at zero when the plan bills it, before any chat usage', () => {
+        setup({ isChatBilled: true });
+
+        expect(screen.getByRole('button', { name: 'Chat' })).toBeInTheDocument();
+        expect(screen.getByTestId('token-usage-chart').getAttribute('data-series')).toContain('chatOutputTokens');
     });
 
     it('does not price the balance used when a model has no known price', () => {
@@ -446,7 +496,12 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('exports only the usage of the selected source and model', async () => {
-        setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 0, 'frontend')] } });
+        setup({
+            usage: {
+                billedClientTypes: chatClientTypes,
+                rows: [...usageRows, usageRow('day-89', 'lumo-lite', 700_000, 0, 0, 'frontend')],
+            },
+        });
 
         fireEvent.click(screen.getByRole('button', { name: 'API' }));
         fireEvent.click(screen.getByRole('button', { name: 'lumo-lite' }));
@@ -488,7 +543,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByText('Member usage')).toBeInTheDocument();
         expect(useApiUsageMembers).toHaveBeenLastCalledWith('day-60', 'day-89');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Admin');
-        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('1.0M');
+        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('1.2M');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Not priced yet');
         expect(screen.getByText('Bob').closest('article')).toHaveTextContent('Member');
         expect(screen.getByText('Former members')).toBeInTheDocument();
@@ -719,7 +774,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
                     rows: [
                         {
                             MemberID: 'member-bob',
-                            Totals: memberTotals(500_000),
+                            Totals: noTotals,
                             Usage: [modelUsage('lumo-max', 500_000, 0, 1_250_000, 'frontend')],
                         },
                     ],

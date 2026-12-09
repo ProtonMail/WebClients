@@ -35,6 +35,7 @@ import {
     getUsageCsv,
     getUsageSourceLabel,
     isChatHiddenByModelFilter,
+    shouldShowChatUsage,
     sumUsage,
 } from './apiUsage';
 import { useApiUsageSummary } from './useApiUsageSummary';
@@ -68,6 +69,7 @@ const ApiUsageOverviewContent = ({
     setSelectedModel,
     selectedSource,
     setSelectedSource,
+    showChatUsage,
 }: {
     rows: UsageRow[];
     dates: string[];
@@ -75,27 +77,31 @@ const ApiUsageOverviewContent = ({
     setSelectedModel: (model: 'all' | ApiTokenPricingModelId) => void;
     selectedSource: 'all' | UsageSource;
     setSelectedSource: (source: 'all' | UsageSource) => void;
+    showChatUsage: boolean;
 }) => {
     const filteredRows = filterUsageRows(rows, selectedSource, selectedModel);
     const totals = sumUsage(filteredRows);
-    const series = USAGE_TOKEN_SERIES[selectedSource];
+    const series = USAGE_TOKEN_SERIES[showChatUsage ? selectedSource : 'api'];
     return (
         <div className="api-usage-overview-content flex flex-column flex-nowrap gap-7">
             <div className="flex flex-column gap-2">
                 <div className="flex flex-wrap gap-2">
-                    <fieldset className="api-usage-model-filter m-0 api-usage-model-filter--sources flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
-                        <legend className="sr-only">{c('collider_2025: Label').t`Filter token usage by source`}</legend>
-                        {(['all', 'api', 'chat'] as const).map((source) => (
-                            <button
-                                key={source}
-                                type="button"
-                                aria-pressed={selectedSource === source}
-                                onClick={() => setSelectedSource(source)}
-                            >
-                                {getUsageSourceLabel(source)}
-                            </button>
-                        ))}
-                    </fieldset>
+                    {showChatUsage && (
+                        <fieldset className="api-usage-model-filter m-0 api-usage-model-filter--sources flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
+                            <legend className="sr-only">{c('collider_2025: Label')
+                                .t`Filter token usage by source`}</legend>
+                            {(['all', 'api', 'chat'] as const).map((source) => (
+                                <button
+                                    key={source}
+                                    type="button"
+                                    aria-pressed={selectedSource === source}
+                                    onClick={() => setSelectedSource(source)}
+                                >
+                                    {getUsageSourceLabel(source)}
+                                </button>
+                            ))}
+                        </fieldset>
+                    )}
                     <fieldset className="api-usage-model-filter m-0 flex items-center gap-0.5 radius-8 lumo-bg-control-fill">
                         <legend className="sr-only">{c('collider_2025: Label').t`Filter token usage by model`}</legend>
                         {(['all', 'lumo-lite', 'lumo-max'] as const).map((model) => (
@@ -442,6 +448,7 @@ export const ApiUsageDashboard = ({
     canChargeAutoTopUp = true,
     showAutoTopUp = false,
     canTopUp = true,
+    isChatBilled = false,
 }: {
     isOrgAdmin: boolean;
     isOrgMember: boolean;
@@ -449,6 +456,7 @@ export const ApiUsageDashboard = ({
     canChargeAutoTopUp?: boolean;
     showAutoTopUp?: boolean;
     canTopUp?: boolean;
+    isChatBilled?: boolean;
 }) => {
     const { APP_NAME } = useConfig();
     const [paymentStatus, paymentStatusLoading] = usePaymentStatus();
@@ -541,6 +549,7 @@ export const ApiUsageDashboard = ({
                 <ApiUsageOverview
                     rows={periodRows}
                     hasAnyUsage={usageRows.length > 0}
+                    showChatUsage={shouldShowChatUsage(isChatBilled, usageRows)}
                     dates={periodDates}
                     selectedModel={selectedModel}
                     setSelectedModel={setSelectedModel}

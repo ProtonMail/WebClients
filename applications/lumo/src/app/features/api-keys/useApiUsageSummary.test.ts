@@ -13,7 +13,7 @@ describe('useApiUsageSummary', () => {
         vi.useRealTimers();
     });
 
-    it('reads the usage of every client of the last 90 UTC days in the given scope without notifying on failure', async () => {
+    it('reads the billed usage of the last 90 UTC days in the given scope without notifying on failure', async () => {
         vi.useFakeTimers({ now: new Date('2026-11-09T23:30:00Z'), toFake: ['Date'] });
         const entry = {
             ClientType: 'api',
@@ -44,10 +44,7 @@ describe('useApiUsageSummary', () => {
             silence: true,
         });
         expect(result.current).toMatchObject({
-            rows: [
-                { ...entry, Date: '2026-11-09' },
-                { ...chatEntry, Date: '2026-11-09', CostMicros: 0 },
-            ],
+            rows: [{ ...entry, Date: '2026-11-09' }],
             billedClientTypes: ['api'],
             error: false,
         });

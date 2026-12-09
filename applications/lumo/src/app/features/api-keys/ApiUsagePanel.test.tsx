@@ -34,6 +34,7 @@ const renderedProps = ({
     autoTopUpFlag = true,
     canBuyLumoCredits = true,
     hasLumoCredits = true,
+    isLumoApiB2B = false,
 }: {
     Role?: USER_ROLES;
     member?: { Subscriber?: MEMBER_SUBSCRIBER };
@@ -41,8 +42,9 @@ const renderedProps = ({
     autoTopUpFlag?: boolean;
     canBuyLumoCredits?: boolean;
     hasLumoCredits?: boolean;
+    isLumoApiB2B?: boolean;
 } = {}) => {
-    (useEntitlementChecksForOrgAndUser as Mock).mockReturnValue([{ hasLumoCredits }, false]);
+    (useEntitlementChecksForOrgAndUser as Mock).mockReturnValue([{ hasLumoCredits, isLumoApiB2B }, false]);
     (useCanBuyLumoCredits as Mock).mockReturnValue(canBuyLumoCredits);
     (useFlag as Mock).mockImplementation((name: string) => name === 'LumoAllowAutomaticCreditTopUps' && autoTopUpFlag);
     (useLumoPlan as Mock).mockReturnValue({ isOrgAdmin: false, userIsMember: false });
@@ -56,6 +58,10 @@ const renderedProps = ({
 describe('ApiUsagePanel', () => {
     it('lets the primary administrator manage the balance', () => {
         expect(renderedProps()).toMatchObject({ canManageBalance: true, canChargeAutoTopUp: true });
+    });
+
+    it.each([true, false])('bills chat when the Lumo API business check is %s', (isLumoApiB2B) => {
+        expect(renderedProps({ isLumoApiB2B }).isChatBilled).toBe(isLumoApiB2B);
     });
 
     it.each([true, false])('shows the automatic top-up when its flag is %p', (autoTopUpFlag) => {
