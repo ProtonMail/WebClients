@@ -4,7 +4,7 @@
     "license": "GPL-3.0",
     "author": "",
     "scripts": {
-        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=sso --convert-logical-css",
+        "build:web": "cross-env NODE_ENV=production TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack build --app-mode=sso",
         "check:types": "tsc --checkers 1",
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
@@ -14,7 +14,7 @@
         "i18n:validate": "proton-i18n validate lint-functions",
         "i18n:validate:context:web": "proton-i18n validate",
         "lint": "oxlint --quiet",
-        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone --convert-logical-css",
+        "start": "cross-env TS_NODE_PROJECT=\"../../tsconfig.webpack.json\" proton-pack dev-server --app-mode=standalone",
         "test": "TZ=UTC vitest",
         "test:ci": "pnpm run test --run",
         "test:ui": "pnpm run test --ui",
