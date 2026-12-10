@@ -5,6 +5,7 @@ import { type Configuration, ProvidePlugin } from 'webpack';
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config';
 import { getConfig } from '@proton/pack/webpack.config';
 import { addDevEntry, getIndexChunks } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 
@@ -43,6 +44,8 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         ...config,
         resolve: {
             ...config.resolve,
+            // Wallet is on the `react19` catalog
+            alias: { ...getReactResolve(__dirname).alias, ...config.resolve?.alias },
             extensions: ['.js', '.tsx', '.ts', '.wasm'], // ... is there to include default extensions for proper building of type script web workers.
             fallback: {
                 ...config.resolve?.fallback,

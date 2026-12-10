@@ -3,6 +3,7 @@ import path from 'path';
 import wasm from 'vite-plugin-wasm';
 import { mergeConfig } from 'vitest/config';
 
+import { getReactTestResolve } from '@proton/vitest-config/react';
 import { sharedVitestConfig } from '@proton/vitest-config/shared';
 
 export default mergeConfig(sharedVitestConfig, {
@@ -15,7 +16,9 @@ export default mergeConfig(sharedVitestConfig, {
                 /**
                  * Declare TS node_modules to transform
                  */
-                inline: ['@protontech/crypto'],
+                // qrcode.react is only installed next to @proton/components, with React 18: inlined, its React import
+                // goes through the dedupe below and gets Wallet's React 19
+                inline: ['@protontech/crypto', 'qrcode.react'],
             },
         },
         setupFiles: './vitest.setup.ts',
@@ -25,6 +28,8 @@ export default mergeConfig(sharedVitestConfig, {
         maxWorkers: process.env.CI ? 2 : undefined,
     },
     resolve: {
+        // Wallet is on the `react19` catalog
+        ...getReactTestResolve(__dirname),
         alias: {
             'proton-wallet': path.resolve(__dirname, './src/app'),
         },
