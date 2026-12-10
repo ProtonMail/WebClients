@@ -36,6 +36,7 @@ export const BYOEAddressRow = ({ address, sync }: Props) => {
             </TableCell>
             <TableCell className="easy-switch-table-actions">
                 <Button
+                    size="small"
                     onClick={() => {
                         goToSettings('/identity-addresses#addresses', APPS.PROTONMAIL);
                     }}

@@ -257,7 +257,8 @@ const ConnectGmailButton = ({
                 disabled={disabled}
                 data-testid="ProviderButton:googleCardForward"
             >
-                {showIcon && <img src={googleLogo} alt="" />}
+                {/* Same size as the other provider logos, so the buttons and their placeholders match */}
+                {showIcon && <img src={googleLogo} alt="" width={16} height={16} />}
                 {buttonText}
             </Button>
 

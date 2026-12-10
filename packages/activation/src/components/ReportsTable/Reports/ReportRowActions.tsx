@@ -56,11 +56,14 @@ const ReportRowActions = ({ reportSummaryID, rollbackState, product, provider, a
     return (
         <div className="inline-flex gap-1">
             {rollbackState === ApiReportRollbackState.CAN_ROLLBACK && !loadingDeleteRecord && (
-                <Button onClick={() => showRollbackModal(true)}>{c('Action').t`Undo import`}</Button>
+                <Button size="small" onClick={() => showRollbackModal(true)}>
+                    {c('Action').t`Undo import`}
+                </Button>
             )}
 
             {importFolder && rollbackState !== ApiReportRollbackState.ROLLED_BACK && (
                 <Button
+                    size="small"
                     onClick={() =>
                         goToApp(getDriveNodePath(importFolder.volumeID, importFolder.linkID), APPS.PROTONDRIVE, true)
                     }
@@ -72,6 +75,7 @@ const ReportRowActions = ({ reportSummaryID, rollbackState, product, provider, a
             )}
 
             <Button
+                size="small"
                 onClick={() => showDeleteModal(true)}
                 loading={loadingDeleteRecord}
                 data-testid="ReportsTable:deleteReport"

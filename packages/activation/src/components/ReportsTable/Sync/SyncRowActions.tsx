@@ -99,6 +99,7 @@ const SyncRowActions = ({ syncItem }: Props) => {
         <>
             {syncItem.state === ApiSyncState.ACTIVE ? (
                 <Button
+                    size="small"
                     onClick={handleClickDelete}
                     loading={loadingApiChange}
                     data-testid="ReportsTable:deleteForward"
@@ -109,7 +110,7 @@ const SyncRowActions = ({ syncItem }: Props) => {
                 </Button>
             ) : (
                 <>
-                    <Button onClick={toggle} ref={anchorRef} loading={loadingConfig} icon shape="ghost">
+                    <Button size="small" onClick={toggle} ref={anchorRef} loading={loadingConfig} icon shape="ghost">
                         <IcThreeDotsVertical alt={c('Action').t`More options`} />
                     </Button>
 

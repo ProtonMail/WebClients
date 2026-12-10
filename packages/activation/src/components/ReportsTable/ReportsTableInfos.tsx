@@ -28,7 +28,7 @@ const ReportsTableInfos = () => {
     return (
         <>
             {importErrors.includes('storageLimit') && (
-                <Banner className="mb-4" variant="warning" icon={<IcInfoCircle />}>
+                <Banner variant="warning" icon={<IcInfoCircle />}>
                     <div className="color-norm">
                         {c('Info').t`An import is paused because your storage is almost full.`}
                         <br />
@@ -37,7 +37,7 @@ const ReportsTableInfos = () => {
                 </Banner>
             )}
             {importErrors.includes('authConnection') && (
-                <Banner className="mb-4" variant="warning" icon={<IcInfoCircle />}>
+                <Banner variant="warning" icon={<IcInfoCircle />}>
                     <div className="color-norm">
                         {c('Info').t`An import is paused because the connection to your email provider was lost.`}
                         <br />
@@ -46,7 +46,7 @@ const ReportsTableInfos = () => {
                 </Banner>
             )}
             {importErrors.includes('delayedImport') && (
-                <Banner className="mb-4" variant="warning" icon={<IcInfoCircle />}>
+                <Banner variant="warning" icon={<IcInfoCircle />}>
                     <div className="color-norm">
                         {c('Info').ngettext(
                             msgid`Import from ${accounts} is temporarily delayed due to a bandwidth limit.`,

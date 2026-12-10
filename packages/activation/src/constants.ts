@@ -80,9 +80,6 @@ export const getGenericLimitReached = (): CreateNotificationOptions => {
     };
 };
 
-export const EASY_SWITCH_TABLE_CLASS_NAME =
-    'simple-table--border-weak simple-table--border-lines-rounded easy-switch-table';
-
 export type ProviderDisplay = {
     getName: () => string;
     logo: string;

@@ -5,20 +5,29 @@ import { c } from 'ttag';
 import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 import type { FeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
+import clsx from '@proton/utils/clsx';
 
+import { SettingsCardBody } from '../../containers/account/SettingsCardSection';
 import { PrivateMainSettingsAreaBase } from '../../containers/layout/PrivateMainSettingsArea';
-import type { SettingsAreaConfig } from '../../containers/layout/interface';
+import type { SettingsAreaConfig, SettingsCardMaxWidth } from '../../containers/layout/interface';
+import { SettingsLayoutVariant } from '../../containers/layout/interface';
 
 interface Props {
     config: SettingsAreaConfig;
     maintenanceFlag: FeatureFlag;
     isSubsection?: boolean;
     children: ReactNode;
+    /** Match the layout of the page in maintenance */
+    variant?: SettingsLayoutVariant;
+    maxWidth?: SettingsCardMaxWidth;
 }
 
-const MaintenanceLayout = () => {
+const MaintenanceLayout = ({ card = false }: { card?: boolean }) => {
     return (
-        <div className="max-w-custom border rounded-xl p-8 rounded-xl text-center" style={{ '--max-w-custom': '24em' }}>
+        <div
+            className={clsx('text-center', card ? 'py-4' : 'max-w-custom border rounded-xl p-8')}
+            style={card ? undefined : { '--max-w-custom': '24em' }}
+        >
             <img
                 src={errorImg}
                 alt={c('Maintenance mode').t`This feature is temporarily unavailable`}
@@ -31,20 +40,40 @@ const MaintenanceLayout = () => {
     );
 };
 
-const SettingsMaintenanceLayoutWrapper = ({ config, isSubsection, children, maintenanceFlag }: Props) => {
+const SettingsMaintenanceLayoutWrapper = ({
+    config,
+    isSubsection,
+    children,
+    maintenanceFlag,
+    variant = SettingsLayoutVariant.Default,
+    maxWidth,
+}: Props) => {
     const isInMaintenance = useFlag(maintenanceFlag);
 
     if (isInMaintenance) {
-        return (
-            <>
-                {isSubsection ? (
-                    <MaintenanceLayout />
-                ) : (
-                    <PrivateMainSettingsAreaBase title={config.text} description={config.description}>
-                        <MaintenanceLayout />
-                    </PrivateMainSettingsAreaBase>
-                )}
-            </>
+        const isCard = variant === SettingsLayoutVariant.Card;
+        const maintenance = isCard ? (
+            // The card fills its parent's height, so it needs a parent sized by its content
+            <div>
+                <SettingsCardBody>
+                    <MaintenanceLayout card />
+                </SettingsCardBody>
+            </div>
+        ) : (
+            <MaintenanceLayout />
+        );
+
+        return isSubsection ? (
+            maintenance
+        ) : (
+            <PrivateMainSettingsAreaBase
+                title={config.text}
+                description={config.description}
+                variant={variant}
+                maxWidth={maxWidth}
+            >
+                {maintenance}
+            </PrivateMainSettingsAreaBase>
         );
     }
 
