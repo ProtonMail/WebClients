@@ -1193,9 +1193,6 @@
       "Open navigation": [
         "Buka navigasi"
       ],
-      "Open recovery settings": [
-        "Buka pengaturan pemulihan"
-      ],
       "Open settings": [
         "Buka pengaturan"
       ],
@@ -2456,106 +2453,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Ruang penyimpanan terbagi antar seluruh layanan ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "11.11"
-      ],
-      "Get the deal": [
-        "Dapatkan penawaran"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/bulan"
-      ],
-      "15 GB storage": [
-        "15 GB penyimpanan"
-      ],
-      "2 individual accounts": [
-        "2 akun individu"
-      ],
-      "2 TB of secure storage": [
-        "2 TB penyimpanan aman"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB penyimpanan: 40x lebih besar dari paket saat ini"
-      ],
-      "3 TB of secure storage": [
-        "3 TB penyimpanan aman"
-      ],
-      "500 GB of secure storage": [
-        "500 GB penyimpanan aman"
-      ],
-      "6 individual accounts": [
-        "6 akun individu"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autentikator 2FA terintegrasi"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Diskon dihitung berdasarkan harga bulanan standar. Langganan Anda akan diperpanjang dengan tarif tahunan standar saat siklus tagihan berakhir."
-      ],
-      "Online document editor": [
-        "Editor dokumen online"
-      ],
-      "Recover previous file versions": [
-        "Pulihkan versi file sebelumnya"
-      ],
-      "Stronger protection against cyber threats": [
-        "Perlindungan lebih kuat terhadap ancaman siber"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Folder, label, dan filter tanpa batas"
-      ],
-      "Use your own email domain": [
-        "Gunakan domain email Anda sendiri"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, dan ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, dan ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, dan ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Promo besar-besaran tahun ini"
-      ],
-      "Black Friday": [
-        "11.11"
-      ],
-      "for 12 months": [
-        "untuk 12 bulan"
-      ],
-      "Last chance to save big": [
-        "Kesempatan terakhir untuk hemat besar"
-      ],
-      "Protect your entire tribe": [
-        "Lindungi seluruh keluarga Anda"
-      ],
-      "Protection for two in a single plan": [
-        "Perlindungan untuk dua orang dalam satu paket"
       ]
     },
     "Billing cycle": {
@@ -7036,12 +6933,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Nama folder terlalu panjang. Mohon pilih nama lain."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Kunci-kunci yang ada dalam file pemulihan Anda tidak dapat diverifikasi. Silakan hubungi layanan dukungan."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Kunci dalam file pemulihan Anda tidak dapat divalidasi. Silakan unggah satu per satu untuk informasi lebih lanjut."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Nama label tidak valid. Silakan pilih nama lain."
@@ -18910,16 +18801,6 @@
         "Tingkatkan ke ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Tidak dapat membuat kunci. Untuk mengaktifkan perlindungan pasca-kuantum, penyelesaian pembuatan kunci enkripsi pasca-kuantum baru harus dilakukan.\n\n${ goToSettingsLink } dan pilih 'Buat kunci yang hilang'."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Tidak dapat membuat kunci alamat. Untuk mengaktifkan perlindungan pasca-kuantum, penyelesaian pembuatan kunci enkripsi pasca-kuantum baru untuk setiap alamat harus dilakukan.\n\n${ goToSettingsLink } dan pilih 'Buat kunci yang hilang'."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Semua aplikasi ${ BRAND_NAME } harus diperbarui**: kunci baru tidak akan berfungsi pada versi aplikasi yang lebih lama."
@@ -18948,12 +18829,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Silakan coba lagi. Apabila hal ini tidak berhasil, hubungi tim layanan dukungan kami."
-      ],
-      "Post-quantum protection": [
-        "Perlindungan pasca-kuantum"
-      ],
-      "Post-quantum protection is enabled": [
-        "Perlindungan pasca-kuantum diaktifkan"
       ]
     },
     "pqc-optin: Action": {
@@ -18962,14 +18837,6 @@
       ],
       "Got it": [
         "Mengerti"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Jangan lupa untuk menghasilkan data pemulihan yang baru."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Perlindungan pasca-kuantum diaktifkan."
       ]
     },
     "pqc-optin: Progress status": {
@@ -23233,9 +23100,6 @@
       ],
       "Billing cycle": [
         "Siklus tagihan"
-      ],
-      "Black Friday": [
-        "11.11"
       ],
       "Block trackers and malware": [
         "Blokir pelacak dan malware"

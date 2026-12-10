@@ -175,9 +175,6 @@
       "Get the apps": [
         "Ottieni le app"
       ],
-      "Get the deal": [
-        "Approfitta dell'offerta"
-      ],
       "Get verification code": [
         "Invia il codice di verifica"
       ],
@@ -945,6 +942,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema nella console di amministrazione"
       ],
       "Application problem": [
         "Problema con l'applicazione"
@@ -2380,9 +2380,6 @@
       ],
       "Could not grant access to the organization key": [
         "Impossibile concedere l'accesso alla chiave dell'organizzazione"
-      ],
-      "Domain not available, try again later": [
-        "Dominio non disponibile, riprovare più tardi"
       ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "La modifica dell'indirizzo di fatturazione non è al momento disponibile. Per favore riprova più tardi."
@@ -5783,9 +5780,6 @@
       ],
       "Billing cycle": [
         "Ciclo di fatturazione"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Annulla l'abbonamento a ${ MAIL_SHORT_APP_NAME }"

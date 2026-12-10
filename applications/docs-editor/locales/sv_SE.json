@@ -441,6 +441,12 @@
       "Comments": [
         "Kommentarer"
       ],
+      "Copied by ${ name }": [
+        "Kopierat av ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Kopierat från ett annat dokument. Endast den person som kopierade det går i god för dess upphovsperson och tidpunkt."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Skonsammare för dina ögon på kvällen. Slå på det i dokumentmenyn under Tema."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Markering"
       ],
+      "Importing document…": [
+        "Importerar dokument..."
+      ],
       "Importing Excel file...": [
         "Importerar Excel-fil …"
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Laddar"
+      ],
+      "Loading document…": [
+        "Laddar dokument..."
       ],
       "Loading emoji…": [
         "Laddar emoji …"
@@ -1389,6 +1401,20 @@
         "höger"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Ö)"
+      ],
+      "(Z → A)": [
+        "(Ö → A)"
+      ],
+      "Sort filter by column": [
+        "Sortera på kolumn"
+      ],
+      "Sort table by column": [
+        "Sortera tabell efter kolumn"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Tillämpa"
@@ -1616,6 +1642,9 @@
       "Remove filter": [
         "Ta bort filter"
       ],
+      "Sort range": [
+        "Sortera intervall"
+      ],
       "Sort sheet": [
         "Sortera kalkylblad"
       ],
@@ -1632,6 +1661,9 @@
       ],
       "column ${ columnLetter }": [
         "kolumn ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Sortera intervall efter"
       ],
       "Sort sheet by": [
         "Sortera kalkylblad efter"
@@ -2220,6 +2252,9 @@
       ],
       "Paste": [
         "Klistra in"
+      ],
+      "Resize filter menu": [
+        "Ändra storlek på filtermeny"
       ],
       "Select all": [
         "Markera alla"

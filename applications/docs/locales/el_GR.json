@@ -862,106 +862,6 @@
         "Ο χώρος αποθήκευσης μοιράζεται μεταξύ όλων των ${ BRAND_NAME } υπηρεσιών."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Αποκτήστε την προσφορά"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/μήνα"
-      ],
-      "15 GB storage": [
-        "15 GB αποθήκευσης"
-      ],
-      "2 individual accounts": [
-        "2 ατομικοί λογαριασμοί"
-      ],
-      "2 TB of secure storage": [
-        "2 TB ασφαλούς αποθήκευσης"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB αποθήκευσης: 40x το τρέχον πρόγραμμά σας"
-      ],
-      "3 TB of secure storage": [
-        "3 TB ασφαλούς αποθήκευσης"
-      ],
-      "500 GB of secure storage": [
-        "500 GB ασφαλούς αποθήκευσης"
-      ],
-      "6 individual accounts": [
-        "6 ατομικοί λογαριασμοί"
-      ],
-      "Built-in 2FA authenticator": [
-        "Ενσωματωμένη εφαρμογή ταυτοποίησης δύο παραγόντων"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Οι εκπτώσεις βασίζονται στην τυπική μηνιαία τιμολόγηση. Η συνδρομή σας θα ανανεωθεί με την τυπική ετήσια χρέωση όταν λήξει ο κύκλος χρέωσης."
-      ],
-      "Online document editor": [
-        "Online επεξεργαστής εγγράφων"
-      ],
-      "Recover previous file versions": [
-        "Ανάκτηση προηγούμενων εκδόσεων αρχείων"
-      ],
-      "Stronger protection against cyber threats": [
-        "Ισχυρότερη προστασία από τις απειλές στον κυβερνοχώρο"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
-      ],
-      "Use your own email domain": [
-        "Χρησιμοποιήστε τον δικό σας τομέα email"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Οι μεγαλύτερες εκπτώσεις της χρονιάς"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "για 12 μήνες"
-      ],
-      "Last chance to save big": [
-        "Τελευταία ευκαιρία για μεγάλη εξοικονόμηση"
-      ],
-      "Protect your entire tribe": [
-        "Προστατέψτε ολόκληρη τη φυλή σας"
-      ],
-      "Protection for two in a single plan": [
-        "Προστασία για δύο άτομα σε ένα ενιαίο πλάνο"
-      ]
-    },
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } Εφαρμογή Επιφάνειας Εργασίας"
@@ -970,6 +870,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } πρόβλημα"
+      ],
+      "Admin Console problem": [
+        "Πρόβλημα στην Κονσόλα Διαχείρισης"
       ],
       "Application problem": [
         "Πρόβλημα εφαρμογής"
@@ -2414,9 +2317,6 @@
       "Device not found": [
         "Η συσκευή δε βρέθηκε"
       ],
-      "Domain not available, try again later": [
-        "Ο τομέας δεν είναι διαθέσιμος, δικομάστε ξανά αργότερα"
-      ],
       "Email is not valid": [
         "Η διεύθυνση email δεν είναι έγκυρη"
       ],
@@ -3121,6 +3021,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Η τεχνολογία κρυπτογράφησης του ${ BRAND_NAME } σημαίνει ότι κανείς δεν μπορεί να έχει πρόσβαση στον κωδικό πρόσβασής σας - ούτε καν εμείς."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "Δεν ήταν δυνατή η αντιγραφή ${ count } σχολίου ή πρότασης και έμεινε εκτός αντιγράφου.",
+        "Δεν ήταν δυνατή η αντιγραφή ${ count } σχολίων ή προτάσεων και έμειναν εκτός αντιγράφου."
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } ημέρα",
         "${ daysRemaining } ημέρες"
@@ -3625,6 +3529,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ωχ! Αυτό το υπολογιστικό φύλλο δεν μπορεί να αποθηκεύσει τις πιο πρόσφατες επεξεργασίες σας, επομένως έχουμε διακόψει την επεξεργασία για να αποτρέψουμε την απώλεια της εργασίας σας."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Τα ανοιχτά σχόλια και προτάσεις αντιγράφονται στο όνομά σας, δείχνοντας για το καθένα τον αρχικό του συγγραφέα, ο οποίος δεν μπορεί να επαληθευτεί."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Ανοίξτε τον οδηγό για προτεινόμενες ενέργειες και χρήσιμους συνδέσμους."
@@ -4233,6 +4140,9 @@
       ],
       "Continue cancelling": [
         "Συνέχεια ακύρωσης"
+      ],
+      "Copy comments and suggestions": [
+        "Αντιγραφή σχολίων και προτάσεων"
       ],
       "Could you please let us know which provider?": [
         "Θα μπορούσατε να μας γνωστοποιήσετε τον πάροχο;"
@@ -7325,6 +7235,9 @@
       ],
       "Limited availability": [
         "Περιορισμένη διαθεσιμότητα"
+      ],
+      "Make a copy": [
+        "Κάντε ένα αντίγραφο"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
         "Δημιουργήστε ένα αντίγραφο στο ${ DRIVE_APP_NAME } σας"

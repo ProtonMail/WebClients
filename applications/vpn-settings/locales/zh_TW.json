@@ -41,6 +41,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 商店"
       ],
+      "24h": [
+        "24 小時"
+      ],
+      "30d": [
+        "30天"
+      ],
+      "7d": [
+        "7天"
+      ],
       "activate": [
         "啟用"
       ],
@@ -1748,106 +1757,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "儲存空間於全部的 ${ BRAND_NAME } 服務。"
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "黑色星期五特惠活動"
-      ],
-      "Get the deal": [
-        "取得優惠"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/月"
-      ],
-      "15 GB storage": [
-        "15 GB 儲存空間"
-      ],
-      "2 individual accounts": [
-        "2 個獨立帳號"
-      ],
-      "2 TB of secure storage": [
-        "2 TB 安全儲存空間"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB 儲存空間：為您目前方案的 40 倍"
-      ],
-      "3 TB of secure storage": [
-        "3 TB 安全儲存空間"
-      ],
-      "500 GB of secure storage": [
-        "500 GB 安全儲存空間"
-      ],
-      "6 individual accounts": [
-        "6 個獨立帳號"
-      ],
-      "Built-in 2FA authenticator": [
-        "內建雙重驗證程式"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "折扣以標準月費為準。您的訂閱將在帳單週期結束時以標準年費續訂。"
-      ],
-      "Online document editor": [
-        "線上文件編輯器"
-      ],
-      "Recover previous file versions": [
-        "復原先前的檔案版本"
-      ],
-      "Stronger protection against cyber threats": [
-        "針對網路威脅的更強大保護"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "資料夾、標籤與篩選器無上限"
-      ],
-      "Use your own email domain": [
-        "使用您專屬的電子郵件網域"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "進階版 ${ DRIVE_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "進階版 ${ DRIVE_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "進階版 ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "進階版 ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "進階版 ${ PASS_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "全年力度最大的優惠活動"
-      ],
-      "Black Friday": [
-        "黑色星期五特惠活動"
-      ],
-      "for 12 months": [
-        "為期 12 個月"
-      ],
-      "Last chance to save big": [
-        "把握最後優惠機會"
-      ],
-      "Protect your entire tribe": [
-        "守護你的整個圈子"
-      ],
-      "Protection for two in a single plan": [
-        "一份方案守護兩人"
       ]
     },
     "Billing cycle": {
@@ -4538,6 +4447,9 @@
       "Enter 6 digits": [
         "請輸入 6 位驗證碼"
       ],
+      "Enter a whole number": [
+        "請輸入整數"
+      ],
       "Enter your username without the domain (@example.com)": [
         "輸入不包含網域 (@example.com) 的使用者名稱"
       ],
@@ -4867,12 +4779,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "資料夾名稱太長。請選擇其它名稱。"
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "在您帳號救援檔案內的金鑰無法通過驗證。請聯繫我們。"
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "在您帳號救援檔案內的金鑰無法通過驗證。請逐一上載更多資訊。"
       ],
       "The label name is invalid. Please choose a different name.": [
         "此標籤名稱無法使用。請換另一個名稱。"
@@ -8540,6 +8446,9 @@
       "We generated a strong password for you": [
         "我們為您產生了強密碼"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "我們強烈建議在不同的地點擁有多臺伺服器以供復原用。"
+      ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "我們監控暗網，以防您的個人資訊（例如在第三方網站上使用的電子郵件地址或密碼）外洩或遭到入侵。"
       ],
@@ -9241,6 +9150,9 @@
       "Automatic email forwarding": [
         "自動電子郵件轉寄"
       ],
+      "Average load": [
+        "平均負荷"
+      ],
       "Awarded": [
         "獲得獎勵"
       ],
@@ -9735,6 +9647,9 @@
       ],
       "Notification email address": [
         "通知電子郵件地址"
+      ],
+      "Now": [
+        "現在"
       ],
       "Numbers": [
         "數字"
@@ -16428,9 +16343,6 @@
       ],
       "Billing cycle": [
         "繳款單週期"
-      ],
-      "Black Friday": [
-        "黑色星期五"
       ],
       "Block trackers and malware": [
         "遮蔽追蹤器和其他惡意軟體"

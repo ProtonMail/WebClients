@@ -383,6 +383,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-butik"
       ],
+      "24h": [
+        "24h"
+      ],
+      "30d": [
+        "30d"
+      ],
+      "7d": [
+        "7d"
+      ],
       "About ${ name }": [
         "Om ${ name }"
       ],
@@ -1667,9 +1676,6 @@
       "Open navigation": [
         "Öppna navigering"
       ],
-      "Open recovery settings": [
-        "Öppna återställningsinställningar"
-      ],
       "Open settings": [
         "Öppna inställningar"
       ],
@@ -2110,6 +2116,9 @@
       ],
       "Show less": [
         "Visa mindre"
+      ],
+      "Show load history for ${ ip }": [
+        "Visa laddningshistorik för ${ ip }"
       ],
       "Show more": [
         "Visa mer"
@@ -2640,7 +2649,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -3166,106 +3175,6 @@
         "Lagringsutrymme delas mellan alla ${ BRAND_NAME }-tjänster."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/månad"
-      ],
-      "15 GB storage": [
-        "15 GB lagringsutrymme"
-      ],
-      "2 individual accounts": [
-        "2 individuella konton"
-      ],
-      "2 TB of secure storage": [
-        "2 TB säkert lagringsutrymme"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB lagringsutrymme: 40x ditt nuvarande paket"
-      ],
-      "3 TB of secure storage": [
-        "3 TB säkert lagringsutrymme"
-      ],
-      "500 GB of secure storage": [
-        "500 GB säkert lagringsutrymme"
-      ],
-      "6 individual accounts": [
-        "6 individuella konton"
-      ],
-      "Built-in 2FA authenticator": [
-        "Inbyggd 2FA-autentiserare"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
-      ],
-      "Online document editor": [
-        "Dokumentredigerare online"
-      ],
-      "Recover previous file versions": [
-        "Återställ tidigare filversioner"
-      ],
-      "Stronger protection against cyber threats": [
-        "Starkare skydd mot cyberhot"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Obegränsade mappar, etiketter och filter"
-      ],
-      "Use your own email domain": [
-        "Använd din egen e-postdomän"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Årets största rea"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "för 12 månader"
-      ],
-      "Last chance to save big": [
-        "Sista chansen att spara stort"
-      ],
-      "Protect your entire tribe": [
-        "Skydda hela din familj"
-      ],
-      "Protection for two in a single plan": [
-        "Skydd för två i ett enda paket"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Gratis förnyelse"
@@ -3620,6 +3529,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ],
       "Application problem": [
         "Problem med applikation"
@@ -5753,7 +5665,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
+        "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -7714,6 +7626,9 @@
       "Enter 6 digits": [
         "Ange 6 siffror"
       ],
+      "Enter a whole number": [
+        "Ange ett heltal"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Ange ditt användarnamn utan domänen (@example.com)"
       ],
@@ -8185,6 +8100,9 @@
       "Process aborted": [
         "Process avbruten"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Återställningsfiler kan inte användas eftersom ditt konto inte har någon aktiv återställningsfil. Försök med en annan återställningsmetod istället."
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "Tog bort duplicerad mottagare: ${ joinedRecipients }",
         "Tog bort duplicerade mottagare: ${ joinedRecipients }"
@@ -8227,6 +8145,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "Session löpt ut. Uppdatera sidan."
+      ],
+      "Sign in again to create your address": [
+        "Logga in igen för att skapa din adress"
       ],
       "Signature is missing": [
         "Signatur saknas"
@@ -8330,12 +8251,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Mappnamnet är för långt. Välj ett annat namn."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Nycklarna i din återställningsfil kan inte valideras. Kontakta support."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Nycklarna i dina återställningsfiler kan inte valideras. Ladda upp individuellt för mer information."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Etikettnamnet är ogiltigt. Välj ett annat namn."
       ],
@@ -8372,11 +8287,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "Den uppladdade filen matchar inte originalet. Försök igen."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Den uppladdade filen är inte en återställningsfil eller en privat nyckel. Kontrollera filen och försök igen."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Det finns för många mappar i ditt externa konto. Anpassa importen för att ta bort vissa mappar."
       ],
       "There was an error, please try again.": [
         "Det var ett fel, försök igen."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Dessa återställningsfiler matchar inte ditt kontos nuvarande återställningsdata. De kan vara föråldrade eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Denna kod eller länk är inte längre giltig. Försök igen."
@@ -8428,6 +8349,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Denna fras kan inte återställa ditt konto. Du kan generera en ny för att säkerställa att ditt konto kan återställas i framtiden."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Denna återställningsfil matchar inte ditt kontos nuvarande återställningsdata. Den kan vara föråldrad eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
       ],
       "This service account no longer exists.": [
         "Det här servicekontot existerar inte längre."
@@ -8527,6 +8451,9 @@
       ],
       "Wrong billing address": [
         "Fel faktureringsadress"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Fel återställningsfras. Försök igen eller skapa en ny."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Fel återställningsfras. Försök igen eller använd en annan återställningsmetod."
@@ -11008,8 +10935,8 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Enbart din telefon för återställning låter dig inte återställa dina krypterade data** efter att du återställt ditt lösenord."
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Din återställningsfras och återställningsfil kommer att ogiltigförklaras:** Du kan generera ny återställningsdata senare."
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Din återställningsfras och din återställningsfil kommer att ogiltigförklaras:** du kan generera nya vid ett senare tillfälle."
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Mer",
@@ -13212,7 +13139,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -14417,6 +14344,9 @@
       ],
       "We generated a strong password for you": [
         "Vi genererade ett starkt lösenord åt dig"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Vi rekommenderar starkt att ha flera servrar på olika platser för att tillhandahålla redundans."
       ],
       "We just sent you a new link.": [
         "Vi har precis skickat en ny länk till dig."
@@ -15797,6 +15727,9 @@
       "10 VPN devices": [
         "10 VPN-enheter"
       ],
+      "12 words, separated by spaces": [
+        "12 ord, separerade med mellanslag"
+      ],
       "15 extra email addresses": [
         "15 extra e-postadresser"
       ],
@@ -16054,6 +15987,9 @@
       ],
       "Autosuggest": [
         "Föreslå automatiskt"
+      ],
+      "Average load": [
+        "Genomsnittlig belastning"
       ],
       "Awarded": [
         "Belönades"
@@ -16758,6 +16694,9 @@
       "Managed Companies": [
         "Hanterade företag"
       ],
+      "Managed service provider (MSP)": [
+        "Managed Service Providers(MSP)"
+      ],
       "Managers": [
         "Managers"
       ],
@@ -16902,6 +16841,9 @@
       "Notifications": [
         "Aviseringar"
       ],
+      "Now": [
+        "Nu"
+      ],
       "Numbers": [
         "Siffror"
       ],
@@ -16991,6 +16933,9 @@
       ],
       "Payment terms": [
         "Betalningsvillkor"
+      ],
+      "Peak load": [
+        "Toppbelastning"
       ],
       "Pending": [
         "Väntande"
@@ -17937,6 +17882,9 @@
       ],
       "Reactivate subscription": [
         "Återaktivera prenumeration"
+      ],
+      "Recovery settings": [
+        "Återställningsinställningar"
       ],
       "Request an invite": [
         "Begär en inbjudan"
@@ -22441,13 +22389,13 @@
       ]
     },
     "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Kunde inte generera nycklar. För att aktivera postkvantumskydd behöver du slutföra genereringen av dina nya postkvantums-krypteringsnycklar.\n\n${ goToSettingsLink } och välj \"Generera saknade nycklar\"."
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Det gick inte att generera nycklar. För att aktivera postkvantskydd måste du slutföra genereringen av dina nya postkvantkrypteringsnycklar."
       ]
     },
     "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Kunde inte generera adressnycklar. För att aktivera postkvantumskydd behöver du slutföra genereringen av dina nya postkvantums-krypteringsnycklar för varje adress.\n\n${ goToSettingsLink } och välj \"Generera saknade nycklar\"."
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Kunde inte generera adressnycklar. För att aktivera postkvant skydd måste du slutföra genereringen av dina nya postkvanta krypteringsnycklar för varje adress."
       ]
     },
     "PQC compatibility warning": {
@@ -22461,6 +22409,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } och välj 'Generera saknade nycklar'."
+      ],
       "Couldn't enable post-quantum protection": [
         "Kunde inte aktivera post-kvantumskydd"
       ],
@@ -22473,17 +22424,26 @@
       "Enabling post-quantum protection...": [
         "Aktiverar post-kvantumskydd …"
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Ange din återställningsfras för att fortsätta använda den med dina nya nycklar. Om du hoppar över detta måste du skapa en ny."
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Gå till ${ encryptionAndKeysSettingsTitle }"
+      ],
+      "I don't have it, create a new one": [
+        "Jag har ingen, skapa en ny"
+      ],
+      "Keep recovery phrase": [
+        "Behåll återställningsfras"
+      ],
+      "Keep your current recovery phrase?": [
+        "Behåll din nuvarande återställningsfras?"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Försök igen. Om det inte fungerar, kontakta vårt kundsupportteam."
       ],
-      "Post-quantum protection": [
-        "Post-kvantumskydd"
-      ],
-      "Post-quantum protection is enabled": [
-        "Post-kvantumskydd är aktiverat"
+      "Post-quantum protection is on": [
+        "Post-kvantskydd är på"
       ]
     },
     "pqc-optin: Action": {
@@ -22495,11 +22455,11 @@
       ]
     },
     "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Glöm inte att generera nya återställningsdata."
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Ditt konto är nu skyddat av kvantresistenta krypteringsnycklar."
       ],
-      "Post-quantum protection is enabled.": [
-        "Post-kvantumskydd är aktiverat."
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Din återställningsfras kunde inte uppdateras. Ställ in en ny i ${ recoverySettingsLink }."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22511,6 +22471,9 @@
       ],
       "Opting into post-quantum protection": [
         "Aktivering av post-kvantumskydd"
+      ],
+      "Updating recovery phrase": [
+        "Uppdaterar återställningsfras"
       ]
     },
     "Primary timezone": {
@@ -27310,9 +27273,6 @@
       "Billing periods": [
         "Faktureringsperioder"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Blockera spårare och skadlig kod"
       ],
@@ -28275,6 +28235,9 @@
       ],
       "Manage passwords & vaults": [
         "Hantera lösenord & valv"
+      ],
+      "Managers": [
+        "Managers"
       ],
       "Messages": [
         "Meddelanden"

@@ -62,6 +62,9 @@
       "Add a date": [
         "Datum toevoegen"
       ],
+      "Add a payment method": [
+        "Een betaalmethode toevoegen"
+      ],
       "Add account": [
         "Account toevoegen"
       ],
@@ -97,6 +100,9 @@
       ],
       "Add notification": [
         "Melding toevoegen"
+      ],
+      "Add payment method": [
+        "Betaalmethode toevoegen"
       ],
       "Add phone number": [
         "Telefoonnummer toevoegen"
@@ -353,6 +359,9 @@
       "Done": [
         "Klaar"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "downgraden naar ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Downloaden"
       ],
@@ -440,9 +449,6 @@
       "Get the apps": [
         "De apps downloaden"
       ],
-      "Get the deal": [
-        "Pak deze deal"
-      ],
       "Get the writing assistant": [
         "Verkrijg de schrijfassistent"
       ],
@@ -469,6 +475,9 @@
       ],
       "Go to the next available appointment": [
         "Ga naar de volgende beschikbare afspraak"
+      ],
+      "Go to today": [
+        "Naar vandaag gaan"
       ],
       "Google Drive": [
         "Google Drive"
@@ -653,6 +662,9 @@
       "No, I won't attend": [
         "Nee, ik zal niet deelnemen"
       ],
+      "No, it wasn't me": [
+        "Nee, dat was ik niet"
+      ],
       "No, thanks": [
         "Nee, bedankt"
       ],
@@ -682,6 +694,9 @@
       ],
       "Preview contact": [
         "Contact tonen"
+      ],
+      "Preview logs": [
+        "Logboeken bekijken"
       ],
       "Previous": [
         "Vorige"
@@ -1125,6 +1140,9 @@
         "${ LUMO_SHORT_APP_NAME } schrijfassistent (voor ${ quantity } gebruiker)",
         "${ LUMO_SHORT_APP_NAME } schrijfassistent (voor ${ quantity } gebruikers)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Plekken voor de ${ LUMO_SHORT_APP_NAME }-schrijfassistent"
+      ],
       "${ price } per dedicated server": [
         "${ price } per toegewijde server"
       ],
@@ -1149,6 +1167,10 @@
         "${ seats } ${ LUMO_APP_NAME } plaats",
         "${ seats } ${ LUMO_APP_NAME } plaatsen"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plek",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plekken"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licentie",
         "${ seats } ${ MEET_APP_NAME } licenties"
@@ -1166,6 +1188,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Managed Service Provider": [
+        "Managed Service Provider"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
         "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
@@ -1370,106 +1395,6 @@
         "Opslagruimte wordt gedeeld binnen alle ${ BRAND_NAME }-diensten."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Pak deze deal"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/maand"
-      ],
-      "15 GB storage": [
-        "15 GB opslag"
-      ],
-      "2 individual accounts": [
-        "2 individuele accounts"
-      ],
-      "2 TB of secure storage": [
-        "2 TB veilige opslag"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB opslag: 40x uw huidige abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB veilige opslag"
-      ],
-      "500 GB of secure storage": [
-        "500 GB veilige opslag"
-      ],
-      "6 individual accounts": [
-        "6 individuele accounts"
-      ],
-      "Built-in 2FA authenticator": [
-        "Ingebouwde 2FA-verificatie"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "De kortingen zijn gebaseerd op de standaard maandprijs. Wanneer de factureringsperiode afloopt, wordt uw abonnement verlengd tegen het standaard jaartarief ."
-      ],
-      "Online document editor": [
-        "Online document editor"
-      ],
-      "Recover previous file versions": [
-        "Herstel vorige bestandsversies"
-      ],
-      "Stronger protection against cyber threats": [
-        "Sterkere bescherming tegen cyberdreigingen"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Ongelimiteerde aantallen mappen, labels en filters"
-      ],
-      "Use your own email domain": [
-        "Gebruik uw eigen e-maildomein"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Het grootste koopfeest van het jaar"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "voor 12 maanden"
-      ],
-      "Last chance to save big": [
-        "Laatste kans om flink te besparen"
-      ],
-      "Protect your entire tribe": [
-        "Bescherm uw hele stam"
-      ],
-      "Protection for two in a single plan": [
-        "Bescherming voor twee in één abonnement"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } maand",
@@ -1507,9 +1432,17 @@
         "Jaarlijks"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } Desktop-applicatie"
+      ]
+    },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } probleem"
+      ],
+      "Admin Console problem": [
+        "Probleem met de beheerconsole"
       ],
       "Application problem": [
         "Applicatieprobleem"
@@ -3808,6 +3741,9 @@
       "Location is required": [
         "Locatie is verplicht"
       ],
+      "Meeting not created. Try again.": [
+        "Vergadering niet aangemaakt. Probeer het opnieuw."
+      ],
       "Merge at least ${ calendarsToFixCount } calendar with an existing ${ BRAND_NAME } calendar": [
         "Minstens ${ calendarsToFixCount } agenda samenvoegen met een bestaande ${ BRAND_NAME }-agenda",
         "Minstens ${ calendarsToFixCount } agenda's samenvoegen met bestaande ${ BRAND_NAME }-agenda's"
@@ -4110,6 +4046,12 @@
       ],
       "You must set a name": [
         "U moet een naam instellen"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "U heeft een ${ BRAND_NAME }-adres nodig om uw e-mail, agenda’s en contacten te importeren."
+      ],
+      "You reached the maximum number of connected addresses": [
+        "U heeft het maximale aantal verbonden adressen bereikt."
       ],
       "Your import will not be processed.": [
         "Uw import zal niet worden verwerkt."
@@ -4529,6 +4471,15 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Het verzoek voor de beveiligingssleutel is geannuleerd of verlopen. Probeer het opnieuw."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Deze browser ondersteunt geen beveiligingssleutels. Probeer een andere browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere inlogmethode."
       ]
     },
     "fido2: Info": {
@@ -4707,6 +4658,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5071,6 +5025,10 @@
         "${ contactsLength } contact",
         "${ contactsLength } contacten"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagen"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } en ${ lastItem }"
       ],
@@ -5149,6 +5107,12 @@
       "${ storage } storage": [
         "${ storage } opslag"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om verlies van toegang te voorkomen. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om uw abonnement te behouden. ${ learnMoreLink }"
+      ],
       "${ updated } contact updated successfully.": [
         "${ updated } contact bijgewerkt.",
         "${ updated } contacten bijgewerkt."
@@ -5181,6 +5145,9 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**U krijgt ${ referrerRewardAmount }** aan credits voor elke vriend die zich abonneert."
       ],
+      "1 device per user": [
+        "1 apparaat per gebruiker"
+      ],
       "1 vault per user": [
         "1 kluis per gebruiker"
       ],
@@ -5195,6 +5162,9 @@
       ],
       "A cancellation email will be sent to the event participants. Would you like to delete this event?": [
         "Een annuleringsmail wordt verstuurd naar de deelnemers aan de afspraak. Wilt u deze afspraak verwijderen?"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Een nieuw inlogverzoek voor uw ${ BRAND_NAME }-account heeft uw goedkeuring nodig."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Een telefoonnummer kan gebruikt worden ter verificatie van één ${ BRAND_NAME } account"
@@ -5321,6 +5291,9 @@
       ],
       "Balance from your previous subscription": [
         "Balans van uw vorige abonnement"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Op basis van uw vraag kan een AI-assistent u om meer informatie vragen of een oplossing bieden voordat u wordt doorverbonden met een menselijke medewerker. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Gebaseerd op uw tijdzone"
@@ -5666,6 +5639,9 @@
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Het importeren van uw gegevens van ${ fromEmail } naar ${ toEmail }."
       ],
+      "Importing your data from ${ fromEmail }.": [
+        "Uw gegevens worden geïmporteerd van ${ fromEmail }."
+      ],
       "In restrictive countries": [
         "In restrictieve landen"
       ],
@@ -5753,6 +5729,9 @@
       "Location": [
         "Locatie"
       ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Logboeken helpen ons te begrijpen wat er gebeurde voordat het probleem optrad. Ze bevatten acties in de app en foutmeldingen, maar geen berichtinhoud."
+      ],
       "Low Priority": [
         "Lage Prioriteit"
       ],
@@ -5806,6 +5785,9 @@
       ],
       "No contacts added yet": [
         "Nog geen contactpersonen toegevoegd"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Er zijn geen apparaat- of locatiegegevens beschikbaar voor dit inlogverzoek. Bevestig alleen als u op dit moment inlogt."
       ],
       "No email address": [
         "Geen e-mailadres"
@@ -6043,6 +6025,9 @@
       "Sign-in approved": [
         "Inloggen goedgekeurd"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Omdat iemand anders mogelijk uw wachtwoord kent, wijzigt u het nu en ${ reviewSessions } om zeker te zijn dat niemand anders toegang heeft."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Sommige regeringen blokkeren of beperken de toegang tot bepaalde websites. Een VPN helpt censuur te omzeilen en uw activiteit en identiteit privé te houden."
       ],
@@ -6170,6 +6155,9 @@
       "This means that your ISP and the websites you visit can’t connect your personal information with your online activity.": [
         "Dit betekent dat uw internetprovider en de websites die u bezoekt, uw persoonlijke gegevens niet kunnen koppelen aan uw online activiteiten."
       ],
+      "This sign-in request is no longer pending": [
+        "Dit verzoek tot inloggen is niet meer in behandeling."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Deze unieke code kan worden gebruikt door websites en ISP's (internet service providers) om uw locatie en browsegeschiedenis te koppelen aan uw apparaat"
       ],
@@ -6193,6 +6181,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "Bevestig dat u een natuurlijk persoon bent, om spam en misbruik tegen te gaan."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Om u te helpen uw wachtwoord te onthouden, vragen wij u dit periodiek in te voeren. We vragen u in de loop van de tijd minder."
@@ -6229,6 +6220,9 @@
       ],
       "UnionPay logo": [
         "Union Pay-logo"
+      ],
+      "Unknown app": [
+        "Onbekende app"
       ],
       "Upgrade anytime to bring over the rest": [
         "Upgrade op elk gewenst moment om de rest over te brengen"
@@ -6365,6 +6359,9 @@
       "Writing assistant": [
         "Schrijfassistent"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Plekken voor de schrijfassistent worden niet langer verkocht."
+      ],
       "Yearly": [
         "Jaarlijks"
       ],
@@ -6427,6 +6424,12 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "Je hebt een trial ${ planTitle } abonnement. Er is geen betaling vereist op dit moment. Uw abonnement wordt automatisch verlengd aan het einde van de proefperiode."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur met vervaldatum ${ dueDate } ${ payInvoiceLink }"
+      ],
       "You have reactivated your keys and events linked to the following calendars can now be decrypted.": [
         "U hebt uw sleutels opnieuw geactiveerd. Afspraken gekoppeld aan de volgende kalenders kunnen nu gedecodeerd worden."
       ],
@@ -6485,6 +6488,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Uw ${ plan }-abonnement zal worden vervangen door ${ PASS_SHORT_APP_NAME } Lifetime. Het resterende saldo van uw abonnement zal aan uw account worden toegevoegd. ${ PASS_SHORT_APP_NAME } levenslange deal heeft geen verlengingsprijs, het is een eenmalige betaling voor levenslange toegang tot ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Uw toegang wordt binnenkort beperkt. ${ subscribeLink } om de voordelen van ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } te behouden of ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Uw account heeft minstens één onbetaalde factuur. Uw toegang wordt binnenkort beperkt. ${ payInvoiceLink }"
       ],
@@ -6515,11 +6521,17 @@
       "Your files will be encrypted and then saved": [
         "Uw bestanden worden versleuteld en vervolgens opgeslagen"
       ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "Uw gratis proefperiode is afgelopen. Abonneer u nu om de toegang van uw team ononderbroken te houden en uw accounts te beveiligen."
+      ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "Uw gratis proefversie werd succesvol omgezet naar een ${ cycle }-maands abonnement. Uw verlengingsdatum is ${ nextBillingDate }."
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Uw gratis proefversie werd succesvol omgezet naar een maandelijks abonnement. Uw verlengingsdatum is ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Uw gratis proefperiode eindigt over ${ daysRemainingText }. ${ subscribeLink } vóór ${ trialEndsOnFormatted } om uw ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }-voordelen te behouden."
       ],
       "Your information was found on ${ displayedDate }": [
         "Uw informatie is gevonden op ${ displayedDate }"
@@ -6771,6 +6783,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } Account-wachtwoord"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } gebruikersnaam"
       ],
@@ -7606,8 +7621,25 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x basisgebruik"
+      ],
       "5x Plus usage": [
         "5 × Plus gebruik"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-toegang, met ${ credits } tegoed per maand",
+        "API-toegang, met ${ credits } tegoeden per maand"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-toegang, met ${ credits } tegoed per maand per gebruiker",
+        "API-toegang, met ${ credits } tegoeden per maand per gebruiker"
+      ],
+      "Everything in Basic, and:": [
+        "Alles in Basic, en:"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -7615,11 +7647,32 @@
       "Everything in Plus, and:": [
         "Alles in het Plus Plan, en:"
       ],
+      "Extended image generation": [
+        "Uitgebreide afbeeldingsgeneratie"
+      ],
       "Includes:": [
         "Omvat:"
       ],
+      "Limited image generation": [
+        "Beperkte afbeeldingsgeneratie"
+      ],
       "Limited messages and chat history": [
         "Gelimiteerde berichten en gespreksgechiedenis"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Beperkt aantal skills, projecten en geplande taken"
+      ],
+      "Maximum image generation": [
+        "Maximaal aantal afbeeldingsgeneraties"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximaal aantal skills en projecten"
+      ],
+      "More image generation": [
+        "Meer afbeeldingsgeneratie"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Meer skills, projecten en geplande taken"
       ],
       "More usage": [
         "Meer gebruik"
@@ -7628,6 +7681,12 @@
     "lumo_2026: Info": {
       "For coding and building": [
         "Voor coderen en bouwen"
+      ],
+      "For everyday chats": [
+        "Voor dagelijkse chats"
+      ],
+      "For getting more done": [
+        "Om meer gedaan te krijgen"
       ]
     },
     "Mail import summary": {
@@ -8036,6 +8095,10 @@
       "${ n } custom email domain": [
         "${ n } aangepast e-maildomein",
         "${ n } aangepaste e-maildomeinen"
+      ],
+      "${ n } device": [
+        "${ n } apparaat",
+        "${ n } apparaten"
       ],
       "${ n } email address": [
         "${ n } e-mailadres",
@@ -8510,6 +8573,9 @@
       ]
     },
     "new_plans: info": {
+      "${ Brand } ending in ${ Last4 }": [
+        "${ Brand } eindigend op ${ Last4 }"
+      ],
       "1 TB of cloud storage that lets you store, sync and share files easily. Secured by end-to-end encryption.": [
         "1 TB cloudopslag die u makkelijk bestanden laat opslaan, synchroniseren en delen. Beveiligd met end-to-end versleuteling."
       ],
@@ -8542,6 +8608,9 @@
       ],
       "For next-level password management and identity protection.": [
         "Voor wachtwoordbeheer en identiteitsbescherming op een hoger niveau."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Voor altijd gratis voor kleine teams om accounts veilig te delen en gebruikers te beheren."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Eenmaal betalen, beveilig uw wachtwoorden en identiteit voor altijd."
@@ -8602,11 +8671,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beveilig uw agenda met end-to-end versleuteling. Dit is inclusief ondersteuning voor aangepaste agenda's, agenda-delen en meer."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde documenten."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beveilig uw bestanden met versleutelde cloud-opslag. Inclusief automatisch synchroniseren, versleutelde bestandsdeling en meer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beveilig uw e-mails met end-to-end versleuteling. Dit is inclusief ondersteuning voor eigen e-mail domeinen, 15 e-mailadressen, ongelimiteerde hide-my-email aliassen en meer."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde spreadsheets."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Krijg toegang tot geblokkeerde inhoud en browse privé. Dit is inclusief ${ serversAndCountries }, hoogste VPN-snelheden, toegang tot wereldwijde streaming services, malware en advertentie-blokkers, snelle BitTorrent downloads en meer."
@@ -8849,6 +8924,11 @@
       "Support for ${ n } custom email domain": [
         "Ondersteuning voor ${ n } aangepast e-maildomein",
         "Ondersteuning voor ${ n } aangepaste e-maildomeinen"
+      ]
+    },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "Nu proberen"
       ]
     },
     "ngc_access_banner: info": {
@@ -9168,6 +9248,9 @@
       "Plus": [
         "Plus"
       ],
+      "Short @pm.me address": [
+        "Kort @pm.me-adres"
+      ],
       "Storage": [
         "Opslag"
       ],
@@ -9224,6 +9307,12 @@
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Bedenkt u zich na de proefperiode?** Annuleer binnen 30 dagen na uw eerste betaling en we betalen de ongebruikte tijd terug."
+      ],
+      "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
+        "**Zodra uw volledige abonnement start...** U kunt nog steeds binnen 30 dagen opzeggen en een evenredige terugbetaling ontvangen."
+      ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
       ],
@@ -9242,11 +9331,20 @@
       "help center": [
         "helpcentrum"
       ],
+      "If you continue after your trial,": [
+        "Als u na uw proefperiode doorgaat,"
+      ],
       "If you need help,": [
         "Als u hulp nodig heeft,"
       ],
       "Once your full subscription starts...": [
         "Zodra uw volledig abonnement ingaat..."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "om alle functies te blijven gebruiken nadat uw proefperiode is afgelopen."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "kunt u binnen 30 dagen opzeggen en ontvangt u een evenredige terugbetaling."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Kunt u nog steeds annuleren binnen 30 dagen en pro-rata terugbetaling krijgen."
@@ -9366,10 +9464,33 @@
         "${ upsellPlanTitle }-abonnement"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Downgrade bevestigen"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } behouden"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } gebruikersaccount",
         "${ n } gebruikersaccounts"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } apparaat per gebruiker",
+        "${ PASS_BASIC_DEVICES } apparaten per gebruiker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plek",
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plekken"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } kluis per gebruiker",
+        "${ PASS_BASIC_VAULTS } kluizen per gebruiker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } is gratis. Uw account blijft actief. Uw wachtwoorden, passkeys en notities zijn veilig in uw kluis, klaar om automatisch in te vullen."
       ],
       "Activity log": [
         "Activiteitenlog"
@@ -9383,8 +9504,34 @@
       "File attachments (up to 10GB)": [
         "Bestandsbijlagen (tot 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Geen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Geen beleidsbeheer"
+      ],
+      "No reporting": [
+        "Geen rapportage"
+      ],
       "Team policies": [
         "Team beleid"
+      ],
+      "Unlimited devices": [
+        "Onbeperkt aantal apparaten"
+      ],
+      "Unlimited seats": [
+        "Onbeperkt aantal gebruikersplekken"
+      ],
+      "Unlimited vaults": [
+        "Onbeperkt aantal kluizen"
+      ],
+      "You'll lose access to:": [
+        "U verliest de toegang tot:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Downgraden naar ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9436,6 +9583,11 @@
         "U heeft toegang nodig tot de organisatiesleutel om deze bewerking uit te voeren."
       ]
     },
+    "Payment Method": {
+      "Bank Account": [
+        "Bankrekening"
+      ]
+    },
     "Payment method option": {
       "Apple Pay": [
         "Apple Pay"
@@ -9476,6 +9628,9 @@
       ],
       "Billing Country": [
         "Land van facturering"
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Door over te stappen gaat u akkoord met onze ${ termsLink }."
       ],
       "Card number": [
         "Kaartnummer"
@@ -9640,6 +9795,9 @@
       ]
     },
     "Payments.error": {
+      "Something went wrong. ${ IDEAL_WERO_BRAND_NAME } verification failed.": [
+        "Er is iets misgegaan. De verificatie via ${ IDEAL_WERO_BRAND_NAME } is mislukt."
+      ],
       "Something went wrong. Google Pay verification failed.": [
         "Er ging iets mis. Google Pay verificatie mislukt."
       ]
@@ -9655,6 +9813,11 @@
       ],
       "Credits will be added to your balance": [
         "Tegoed wordt toegevoegd aan uw saldo."
+      ]
+    },
+    "Payments.InfoBanner": {
+      "Changing your billing address may affect taxes on future invoices.": [
+        "Het wijzigen van uw factuuradres kan gevolgen hebben voor de belastingen op toekomstige facturen."
       ]
     },
     "Payments.ModificationWarning": {
@@ -9694,6 +9857,12 @@
       ]
     },
     "Payments.Saved payment method details": {
+      "Apple Pay - card ending in ${ Last4 }": [
+        "Apple Pay – kaart eindigend op ${ Last4 }"
+      ],
+      "Bank transfer - ${ iban }": [
+        "Bankoverschrijving – ${ iban }"
+      ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - kaart eindigend op ${ Last4 }"
       ]
@@ -10792,6 +10961,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Voor de Apple App Store: log in bij uw Apple App Store-account en selecteer vervolgens ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Voor Google Play: log in bij uw Play Store-account en druk vervolgens op ${ subscriptions }."
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -10804,6 +10979,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Beheer uw abonnement op ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Beheer uw abonnementen in Google Play en de Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnementen"
       ],
@@ -10812,6 +10990,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Uw abonnement was gekocht met een iOS-app. Om wijzigingen te maken of uw betaalgegevens bij te werken, moet u naar de Apple App Store gaan."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Uw abonnementen zijn aangeschaft via de Android- en iOS-apps. Om wijzigingen aan uw abonnementen aan te brengen of uw betaalgegevens bij te werken, moet u naar de winkel gaan die u voor elk abonnement hebt gebruikt."
       ]
     },
     "subscription downgrading info": {
@@ -11596,9 +11777,6 @@
       "Birthday": [
         "Geboortedatum"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Calendar": [
         "Agenda"
       ],
@@ -11616,6 +11794,9 @@
       ],
       "Cannot create more Booking pages": [
         "Kan niet meer boekingspagina's aanmaken."
+      ],
+      "Captcha": [
+        "Captcha"
       ],
       "Card verification": [
         "Kaartverificatie"
@@ -12542,17 +12723,68 @@
       ]
     },
     "Visionary upsell": {
+      "${ devicesPerUser } per user": [
+        "${ devicesPerUser } per gebruiker"
+      ],
+      "${ storage } shared": [
+        "${ storage } gedeeld"
+      ],
+      "10 years": [
+        "10 jaar"
+      ],
       "A higher-capacity tier of ${ VPN_APP_NAME } servers: far fewer people share each one, and they use ${ BRAND_NAME }-owned IP addresses. Quick Connect picks them automatically where available.": [
         "Een hoger capaciteitsniveau van ${ VPN_APP_NAME } servers: veel minder mensen delen deze en gebruiken ${ BRAND_NAME }-eigendom IP-adressen. Quick Connect kiest ze automatisch waar beschikbaar."
       ],
+      "Calendars": [
+        "Agenda’s"
+      ],
+      "Custom email domains": [
+        "Eigen e-maildomeinen"
+      ],
+      "Email addresses": [
+        "E-mailadressen"
+      ],
+      "Hide-my-email aliases": [
+        "Hide-my-email-aliassen"
+      ],
+      "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
+        "Genoemd naar de crowdfundingsupporters die ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } in 2014 mogelijk maakten. Elke premium ${ BRAND_NAME }-dienst, in één abonnement."
+      ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "Nieuwe ${ BRAND_NAME } diensten zonder extra kosten"
+      ],
+      "Password vaults": [
+        "Wachtwoordkluizen"
+      ],
+      "Premium Mail, Calendar, Drive and Pass": [
+        "Premium Mail, Agenda, Drive en Pass"
+      ],
+      "Previous versions": [
+        "Vorige versies"
+      ],
+      "Storage": [
+        "Opslag"
+      ],
+      "Subscribers only": [
+        "Alleen voor abonnees"
+      ],
+      "Ultra servers": [
+        "Ultraservers"
+      ],
+      "Ultra servers, reserved for you": [
+        "Ultraservers, speciaal voor u gereserveerd"
       ],
       "Unlimited": [
         "Ongelimiteerd"
       ],
       "Up to ${ limit }": [
         "Tot ${ limit }"
+      ],
+      "Users": [
+        "Gebruikers"
+      ],
+      "VPN devices at once": [
+        "VPN-apparaten tegelijk"
       ]
     },
     "VPN B2B cancellation reason": {

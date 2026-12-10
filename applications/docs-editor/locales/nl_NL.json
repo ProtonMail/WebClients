@@ -277,6 +277,9 @@
       "carrot": [
         "wortel"
       ],
+      "default": [
+        "standaard"
+      ],
       "gray": [
         "grijs"
       ],
@@ -422,6 +425,9 @@
       "${ allTypersExceptLast } and ${ lastTyper }": [
         "${ allTypersExceptLast } en ${ lastTyper }"
       ],
+      "${ page } of ${ pages }": [
+        "${ page } van ${ pages }"
+      ],
       "${ usersTranslation } is typing...": [
         "${ usersTranslation } is aan het typen...",
         "${ usersTranslation } zijn aan het typen..."
@@ -435,6 +441,15 @@
       "Comments": [
         "Reacties"
       ],
+      "Copied by ${ name }": [
+        "Gekopieerd door ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Overgenomen uit een ander document. Alleen degene die het heeft overgenomen, staat in voor de auteur en het tijdstip."
+      ],
+      "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
+        "Rustiger voor uw ogen ’s nachts. Schakel het in via het documentmenu, onder Thema."
+      ],
       "Editing": [
         "Bewerken"
       ],
@@ -446,6 +461,9 @@
       ],
       "Highlight": [
         "Markeer"
+      ],
+      "Importing document…": [
+        "Document importeren…"
       ],
       "Importing Excel file...": [
         "Excel bestand importeren..."
@@ -459,6 +477,9 @@
       "Loading": [
         "Laden"
       ],
+      "Loading document…": [
+        "Document laden…"
+      ],
       "Loading emoji…": [
         "Emoji laden…"
       ],
@@ -467,6 +488,9 @@
       ],
       "New": [
         "Nieuw"
+      ],
+      "New in Docs": [
+        "Nieuw in Docs"
       ],
       "No comments": [
         "Geen reacties"
@@ -503,6 +527,9 @@
       ],
       "Viewing": [
         "Bekijken"
+      ],
+      "Write x² and H₂O, or start a new page anywhere. Find them under ⋮ in the toolbar.": [
+        "Schrijf x² en H₂O, of begin overal een nieuwe pagina. U vindt ze onder ⋮ in de werkbalk."
       ],
       "You cannot undo this action.": [
         "U kunt deze actie niet ongedaan maken."
@@ -1374,6 +1401,20 @@
         "rechts"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Filter sorteren op kolom"
+      ],
+      "Sort table by column": [
+        "Tabel sorteren op kolom"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Toepassen"
@@ -1719,6 +1760,23 @@
         "Bekijk recente spreadsheets"
       ]
     },
+    "sheets_2025:Spreadsheet editor menubar file menu (theme)": {
+      "Dark": [
+        "Donker"
+      ],
+      "Light": [
+        "Licht"
+      ],
+      "Sync with system": [
+        "Synchroniseren met systeem"
+      ],
+      "System": [
+        "Systeem"
+      ],
+      "Theme": [
+        "Thema"
+      ]
+    },
     "sheets_2025:Spreadsheet editor menubar format menu": {
       "Alignment": [
         "Uitlijning"
@@ -1740,6 +1798,9 @@
       ],
       "Conditional formatting": [
         "Voorwaardelijke opmaak"
+      ],
+      "Convert to table": [
+        "Omzetten naar tabel"
       ],
       "Font size": [
         "Lettertypegrootte"
@@ -2225,6 +2286,11 @@
         "Meer rijen onderaan"
       ]
     },
+    "sheets_2025:Spreadsheet image paste": {
+      "Some images couldn't be pasted. Copy the image itself, or download it and paste the file.": [
+        "Sommige afbeeldingen konden niet worden geplakt. Kopieer de afbeelding zelf, of download haar en plak het bestand."
+      ]
+    },
     "sheets_2025:Spreadsheet insert link dialog": {
       "Apply": [
         "Toepassen"
@@ -2464,11 +2530,23 @@
       "Horizontal axis title": [
         "Titel van de horizontale as"
       ],
+      "Labels": [
+        "Labels"
+      ],
+      "Level ${ level }": [
+        "Niveau ${ level }"
+      ],
       "Name": [
         "Naam"
       ],
+      "Parent labels": [
+        "Bovenliggende labels"
+      ],
       "Range": [
         "Bereik"
+      ],
+      "Remove level ${ level }": [
+        "Niveau ${ level } verwijderen"
       ],
       "Save": [
         "Opslaan"
@@ -2493,6 +2571,12 @@
       ],
       "Show data in hidden rows and columns": [
         "Gegevens weergeven in verborgen rijen en kolommen"
+      ],
+      "Size": [
+        "Grootte"
+      ],
+      "Use first row as headers": [
+        "Eerste rij als koppen gebruiken"
       ],
       "Value": [
         "Waarde"
@@ -2634,6 +2718,12 @@
       "Add another range": [
         "Voeg een bereik toe"
       ],
+      "Add another rule": [
+        "Nog een regel toevoegen"
+      ],
+      "Add rule": [
+        "Regel toevoegen"
+      ],
       "Allow blanks": [
         "Sta legen velden toe"
       ],
@@ -2749,6 +2839,28 @@
         "Tabeltitel"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tabelstijl"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blauw"
+      ],
+      "Green": [
+        "Groen"
+      ],
+      "Grey": [
+        "Grijs"
+      ],
+      "Orange": [
+        "Oranje"
+      ],
+      "Plain": [
+        "Standaard"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 kolom"
@@ -2769,6 +2881,44 @@
         "Geen rijen"
       ]
     },
+    "sheets_2025:Spreadsheet whats new": {
+      "${ page } of ${ pages }": [
+        "${ page } van ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Voeg koppen, filters en gestreepte rijen toe. Klik met de rechtermuisknop op cellen › Omzetten naar tabel."
+      ],
+      "Back": [
+        "Terug"
+      ],
+      "Close": [
+        "Sluiten"
+      ],
+      "Easier on your eyes at night. Turn it on in the File menu, under Theme.": [
+        "Rustiger voor uw ogen ’s nachts. Schakel het in via het menu Bestand, onder Thema."
+      ],
+      "Got it": [
+        "Begrepen"
+      ],
+      "New in Sheets": [
+        "Nieuw in Sheets"
+      ],
+      "Next": [
+        "Volgende"
+      ],
+      "Quick stats for your selection": [
+        "Snelle statistieken voor uw selectie"
+      ],
+      "Select cells to see their sum, average, and count at the bottom of the sheet.": [
+        "Selecteer cellen om onderaan het blad hun som, gemiddelde en aantal te zien."
+      ],
+      "Sheets now has dark mode": [
+        "Sheets heeft nu een donkere modus"
+      ],
+      "Turn your data into a table": [
+        "Zet uw gegevens om in een tabel"
+      ]
+    },
     "Title": {
       "Delete comment": [
         "Reactie verwijderen"
@@ -2776,11 +2926,17 @@
       "Delete thread": [
         "Gesprek verwijderen"
       ],
+      "Docs now has dark mode": [
+        "Docs heeft nu een donkere modus"
+      ],
       "Language not supported": [
         "Taal wordt niet ondersteund"
       ],
       "Outline": [
         "Overzicht"
+      ],
+      "Superscript, subscript, and page breaks": [
+        "Superscript, subscript en pagina-einden"
       ]
     },
     "Warning": {

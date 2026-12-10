@@ -40,11 +40,17 @@
       "Activate recovery": [
         "Herstel activeren"
       ],
+      "Add a payment method": [
+        "Een betaalmethode toevoegen"
+      ],
       "Add account": [
         "Account toevoegen"
       ],
       "Add another account": [
         "Voeg een account toe"
+      ],
+      "Add payment method": [
+        "Betaalmethode toevoegen"
       ],
       "Add people or groups to share": [
         "Voeg personen of groepen toe om te delen"
@@ -166,6 +172,9 @@
       "Dismiss notification": [
         "Melding sluiten"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "downgraden naar ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Downloaden"
       ],
@@ -208,6 +217,9 @@
       "Export this version (as docx)": [
         "Exporteer deze versie (als docx)"
       ],
+      "Export this version (as odt)": [
+        "Deze versie exporteren (als odt)"
+      ],
       "Export this version (as xlsx)": [
         "Exporteer deze versie (als xlsx)"
       ],
@@ -243,6 +255,9 @@
       ],
       "Go to ${ planOrAppName }": [
         "Ga naar ${ planOrAppName }"
+      ],
+      "Go to today": [
+        "Naar vandaag gaan"
       ],
       "Got it": [
         "Begrepen"
@@ -334,6 +349,9 @@
       "Next month": [
         "Volgende maand"
       ],
+      "No, it wasn't me": [
+        "Nee, dat was ik niet"
+      ],
       "No, thanks": [
         "Nee, bedankt"
       ],
@@ -358,11 +376,17 @@
       "Open navigation": [
         "Navigatie openen"
       ],
+      "OpenDocument Text (.odt)": [
+        "OpenDocument Text (.odt)"
+      ],
       "PDF (.pdf)": [
         "PDF (.pdf)"
       ],
       "Plain Text (.txt)": [
         "Platte Tekst (.txt)"
+      ],
+      "Preview logs": [
+        "Logboeken bekijken"
       ],
       "Previous month": [
         "Vorige maand"
@@ -559,6 +583,9 @@
       "Toggle debug mode": [
         "Foutopsporingsmodus in-/uitschakelen"
       ],
+      "Toggle subfolders of ${ itemName }": [
+        "Submappen van ${ itemName } in- of uitklappen"
+      ],
       "Trashing...": [
         "Verplaatsen naar de prullenbak..."
       ],
@@ -675,6 +702,9 @@
         "${ LUMO_SHORT_APP_NAME } schrijfassistent (voor ${ quantity } gebruiker)",
         "${ LUMO_SHORT_APP_NAME } schrijfassistent (voor ${ quantity } gebruikers)"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
+        "Plekken voor de ${ LUMO_SHORT_APP_NAME }-schrijfassistent"
+      ],
       "${ price } per dedicated server": [
         "${ price } per toegewijde server"
       ],
@@ -699,6 +729,10 @@
         "${ seats } ${ LUMO_APP_NAME } plaats",
         "${ seats } ${ LUMO_APP_NAME } plaatsen"
       ],
+      "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plek",
+        "${ seats } ${ LUMO_SHORT_APP_NAME }-schrijfassistent-plekken"
+      ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licentie",
         "${ seats } ${ MEET_APP_NAME } licenties"
@@ -716,6 +750,9 @@
       ],
       "Domains": [
         "Domeinen"
+      ],
+      "Managed Service Provider": [
+        "Managed Service Provider"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
         "Organisaties met de add-on ‘Managed Service Provider’ kunnen dochterorganisaties aanmaken en beheren."
@@ -825,109 +862,17 @@
         "Opslagruimte wordt gedeeld binnen alle ${ BRAND_NAME }-diensten."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Pak deze deal"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/maand"
-      ],
-      "15 GB storage": [
-        "15 GB opslag"
-      ],
-      "2 individual accounts": [
-        "2 individuele accounts"
-      ],
-      "2 TB of secure storage": [
-        "2 TB veilige opslag"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB opslag: 40x uw huidige abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB veilige opslag"
-      ],
-      "500 GB of secure storage": [
-        "500 GB veilige opslag"
-      ],
-      "6 individual accounts": [
-        "6 individuele accounts"
-      ],
-      "Built-in 2FA authenticator": [
-        "Ingebouwde 2FA-verificatie"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "De kortingen zijn gebaseerd op de standaard maandprijs. Wanneer de factureringsperiode afloopt, wordt uw abonnement verlengd tegen het standaard jaartarief ."
-      ],
-      "Online document editor": [
-        "Online document editor"
-      ],
-      "Recover previous file versions": [
-        "Herstel vorige bestandsversies"
-      ],
-      "Stronger protection against cyber threats": [
-        "Sterkere bescherming tegen cyberdreigingen"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Ongelimiteerde aantallen mappen, labels en filters"
-      ],
-      "Use your own email domain": [
-        "Gebruik uw eigen e-maildomein"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } en ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Het grootste koopfeest van het jaar"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "voor 12 maanden"
-      ],
-      "Last chance to save big": [
-        "Laatste kans om flink te besparen"
-      ],
-      "Protect your entire tribe": [
-        "Bescherm uw hele stam"
-      ],
-      "Protection for two in a single plan": [
-        "Bescherming voor twee in één abonnement"
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } Desktop-applicatie"
       ]
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } probleem"
+      ],
+      "Admin Console problem": [
+        "Probleem met de beheerconsole"
       ],
       "Application problem": [
         "Applicatieprobleem"
@@ -2306,6 +2251,9 @@
       "An error occurred while creating a new document. Please try again.": [
         "Er is een fout opgetreden tijdens het aanmaken van een nieuw document. Probeer het opnieuw."
       ],
+      "Because this document was in a shared folder, only the folder owner can restore it": [
+        "Omdat dit document in een gedeelde map stond, kan alleen de eigenaar van de map het herstellen."
+      ],
       "Bookmark password is not available": [
         "Wachtwoord voor bladwijzer is niet beschikbaar"
       ],
@@ -2369,9 +2317,6 @@
       "Device not found": [
         "Apparaat niet gevonden"
       ],
-      "Domain not available, try again later": [
-        "Domein niet beschikbaar, probeer het later opnieuw"
-      ],
       "Email is not valid": [
         "E-mailadres is ongeldig"
       ],
@@ -2426,6 +2371,9 @@
       "Failed to fetch sharing info": [
         "Fout bij het ophalen van informatie over delen"
       ],
+      "Failed to get invitee keys": [
+        "Kan de sleutels van de genodigden niet ophalen"
+      ],
       "Failed to get inviter keys": [
         "Kan uitnodigingssleutels niet ophalen"
       ],
@@ -2437,6 +2385,12 @@
       ],
       "Failed to load recent documents": [
         "Kan recente documenten niet laden"
+      ],
+      "Failed to load the membership": [
+        "Kan de lidmaatschapsgegevens niet laden"
+      ],
+      "Failed to load the membership data": [
+        "Kan de lidmaatschapsgegevens niet laden"
       ],
       "Failed to remove older revisions": [
         "Oudere revisies kunnen niet worden verwijderd"
@@ -2461,6 +2415,9 @@
       ],
       "Failed to verify invitation": [
         "Kan de uitnodiging niet verifiëren"
+      ],
+      "Failed to verify membership": [
+        "Kan het lidmaatschap niet verifiëren"
       ],
       "File download failed due to empty response": [
         "Het downloaden van bestanden is mislukt vanwege een leeg antwoord"
@@ -2608,8 +2565,17 @@
       "Some file parts failed to upload. Please try again.": [
         "Sommige bestandsdelen konden niet worden geüpload. Probeer het opnieuw."
       ],
+      "Some invitations could not be loaded": [
+        "Sommige uitnodigingen konden niet worden geladen"
+      ],
       "Some items could not be loaded": [
         "Sommige items konden niet worden geladen"
+      ],
+      "Some of the document could not be read, so your changes can't be saved.": [
+        "Een deel van het document kon niet worden gelezen, dus uw wijzigingen kunnen niet worden opgeslagen."
+      ],
+      "Some of your recent changes could not be saved, so editing is disabled. Copy any work you need, then reload.": [
+        "Een deel van uw recente wijzigingen kon niet worden opgeslagen, dus bewerken is uitgeschakeld. Kopieer het werk dat u nodig heeft en laad de pagina opnieuw."
       ],
       "Some trashed documents could not be loaded": [
         "Sommige in de prullenbak geplaatste documenten konden niet worden geladen"
@@ -2629,6 +2595,24 @@
       "The address might be misspelled": [
         "Het adres is mogelijk verkeerd gespeld"
       ],
+      "The comment thread wasn't deleted.": [
+        "De discussie over de opmerking is niet verwijderd."
+      ],
+      "The comment thread wasn't reopened.": [
+        "De opmerkingenthread is niet opnieuw geopend."
+      ],
+      "The comment thread wasn't reopened: it was deleted.": [
+        "De discussie over de opmerking is niet heropend: ze is verwijderd."
+      ],
+      "The comment thread wasn't resolved.": [
+        "De discussie over de opmerking is niet opgelost."
+      ],
+      "The comment thread wasn't resolved: it was deleted.": [
+        "De discussie over de opmerking is niet opgelost: ze is verwijderd."
+      ],
+      "The comment wasn't deleted.": [
+        "De opmerking is niet verwijderd."
+      ],
       "The document you are trying to convert is too large. This may occur if the document has a large number of images or other media. Please try again with a smaller document.": [
         "Het document dat u probeert te converteren is te groot. Dit kan gebeuren als het document een groot aantal afbeeldingen of andere media heeft. Probeer het opnieuw met een kleiner document."
       ],
@@ -2641,11 +2625,35 @@
       "The link to your item failed to be deleted": [
         "De link naar uw item kon niet worden verwijderd"
       ],
+      "The suggestion wasn't accepted.": [
+        "De suggestie is niet geaccepteerd."
+      ],
+      "The suggestion wasn't accepted: its thread was deleted.": [
+        "De suggestie is niet geaccepteerd: de bijbehorende discussie is verwijderd."
+      ],
+      "The suggestion wasn't rejected.": [
+        "De suggestie is niet afgewezen."
+      ],
+      "The suggestion wasn't rejected: its thread was deleted.": [
+        "De suggestie is niet afgewezen: de bijbehorende thread is verwijderd."
+      ],
+      "The suggestion wasn't restored.": [
+        "De suggestie is niet hersteld."
+      ],
+      "The suggestion wasn't restored: its thread was deleted.": [
+        "De suggestie is niet hersteld: de bijbehorende thread is verwijderd."
+      ],
       "The uploaded file does not match the original. Please try again.": [
         "Het geüploade bestand komt niet overeen met het origineel. Probeer het opnieuw."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
         "Er is een fout opgetreden bij het verwerken van wijzigingen in het document. Laad de pagina opnieuw en probeer het nogmaals."
+      ],
+      "This document is too large to copy. Download it to keep a copy of your work.": [
+        "Dit document is te groot om te kopiëren. Download het om een kopie van uw werk te bewaren."
+      ],
+      "This document ran into a problem, and your latest changes may not be saved. Please refresh the page to keep editing.": [
+        "Dit document heeft een probleem ondervonden en uw laatste wijzigingen zijn mogelijk niet opgeslagen. Vernieuw de pagina om door te kunnen gaan met bewerken."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "Dit veld overschrijdt het maximum ${ maximumLength } tekens."
@@ -2676,6 +2684,9 @@
       ],
       "This item is not shared": [
         "Dit item is niet gedeeld"
+      ],
+      "This version could not be loaded. Close the history and try again.": [
+        "Deze versie kon niet worden geladen. Sluit de geschiedenis en probeer het opnieuw."
       ],
       "Too many server errors, please try again later": [
         "Te veel serverfouten. Probeer het later opnieuw"
@@ -2723,7 +2734,7 @@
         "We hebben problemen met het synchroniseren van uw document. Laad de pagina opnieuw."
       ],
       "We couldn't check whether you can take it out of trash.": [
-        "We kunnen niet controleren of u het uit de prullenbak kunt halen."
+        "We konden niet controleren of u het uit de prullenbak kunt halen."
       ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "We konden dit bestand niet importeren in ${ SHEETS_APP_NAME }. U kunt proberen de inhoud te kopiëren en te plakken in een nieuwe ${ SHEETS_APP_NAME }."
@@ -2755,8 +2766,26 @@
       "You do not have access to this shared item": [
         "U heeft geen toegang tot dit gedeelde item"
       ],
+      "Your comment wasn't saved.": [
+        "Uw opmerking is niet opgeslagen."
+      ],
+      "Your edit to a comment wasn't saved.": [
+        "Uw bewerking van een opmerking is niet opgeslagen."
+      ],
+      "Your edit wasn't saved: the comment or its thread was deleted.": [
+        "Uw bewerking is niet opgeslagen: de opmerking of de bijbehorende thread is verwijderd."
+      ],
       "Your last change is too large to save, so editing is disabled. Copy any work you need, then reload.": [
         "Uw laatste wijziging is te groot om op te slaan, dus bewerken is uitgeschakeld. Kopieer het werk dat je nodig hebt en laad de pagina opnieuw."
+      ],
+      "Your reply wasn't saved.": [
+        "Uw antwoord is niet opgeslagen."
+      ],
+      "Your reply wasn't saved: the comment thread was deleted.": [
+        "Uw antwoord is niet opgeslagen: de discussie over de opmerking is verwijderd."
+      ],
+      "Your suggestion wasn't saved, so no one can accept or reject it.": [
+        "Uw suggestie is niet opgeslagen, dus niemand kan deze accepteren of afwijzen."
       ],
       "⚠️ Undecryptable device": [
         "⚠️ Onversleutelbaar apparaat"
@@ -2815,6 +2844,15 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "Er is iets misgegaan bij het authenticeren met uw beveiligingssleutel. Probeer het opnieuw."
+      ],
+      "The security key request was cancelled or timed out. Please try again.": [
+        "Het verzoek voor de beveiligingssleutel is geannuleerd of verlopen. Probeer het opnieuw."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "Deze browser ondersteunt geen beveiligingssleutels. Probeer een andere browser."
+      ],
+      "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
+        "Uw apparaat kon het verzoek voor de beveiligingssleutel niet voltooien. Probeer het opnieuw of gebruik een andere inlogmethode."
       ]
     },
     "fido2: Info": {
@@ -2948,6 +2986,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME }-apps"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -2980,6 +3021,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }'s versleutelingstechnologie betekent dat niemand toegang heeft tot uw wachten - zelfs wij niet."
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dagen"
+      ],
       "${ DOCS_APP_NAME } lets you collaborate in real-time with end-to-end encryption for complete privacy. Create a copy to start editing, or ask the owner for edit access.": [
         "${ DOCS_APP_NAME } laat u real-time samenwerken met end-to-end versleuteling voor volledige privacy. Maak een kopie om te beginnen met bewerken of vraag de eigenaar toegang tot bewerken."
       ],
@@ -3010,6 +3055,12 @@
         "${ selection.selectedIds.length } geselecteerd",
         "${ selection.selectedIds.length } geselecteerd"
       ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om verlies van toegang te voorkomen. ${ learnMoreLink }"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Nog ${ timeRemaining } in uw proefperiode. ${ addPaymentMethodLink } om uw abonnement te behouden. ${ learnMoreLink }"
+      ],
       "${ VPN_APP_NAME } is masking your IP address, so websites can’t identify you.": [
         "${ VPN_APP_NAME } maskeert uw IP-adres, zodat websites u niet kunnen identificeren."
       ],
@@ -3031,6 +3082,15 @@
       ],
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "**U krijgt ${ referrerRewardAmount }** aan credits voor elke vriend die zich abonneert."
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "Een nieuw inlogverzoek voor uw ${ BRAND_NAME }-account heeft uw goedkeuring nodig."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available.": [
+        "Er is een nieuwe versie van ${ DOCS_APP_NAME } beschikbaar."
+      ],
+      "A new version of ${ DOCS_APP_NAME } is available. Refresh the page to open the document.": [
+        "Er is een nieuwe versie van ${ DOCS_APP_NAME } beschikbaar. Vernieuw de pagina om het document te openen."
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "Een telefoonnummer kan gebruikt worden ter verificatie van één ${ BRAND_NAME } account"
@@ -3055,6 +3115,9 @@
       ],
       "Accept/decline": [
         "Accepteren/weigeren"
+      ],
+      "Accepting invitation…": [
+        "Uitnodiging accepteren…"
       ],
       "Ad targeting": [
         "Advertentie doelwit"
@@ -3082,6 +3145,9 @@
       ],
       "Author is not provided on public link": [
         "De auteur wordt niet vermeld op de openbare link"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Op basis van uw vraag kan een AI-assistent u om meer informatie vragen of een oplossing bieden voordat u wordt doorverbonden met een menselijke medewerker. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Controleer uw spammap en of ${ strong } het correcte e-mailadres is voordat u een nieuwe verificatiecode aanvraagt."
@@ -3119,6 +3185,9 @@
       "characters without spaces": [
         "tekens zonder spaties"
       ],
+      "Checking invitations…": [
+        "Uitnodigingen controleren…"
+      ],
       "Choose a plan that works best for you.": [
         "Kies een abonnement dat het beste bij u past."
       ],
@@ -3134,11 +3203,17 @@
       "Converting document...": [
         "Document converteren..."
       ],
+      "Converting document…": [
+        "Document converteren…"
+      ],
       "Copied to clipboard": [
         "Gekopieerd naar het klembord"
       ],
       "Copy your referral link": [
         "Kopieer uw doorverwijslink"
+      ],
+      "Copy “${ version }” to clipboard": [
+        "“${ version }” naar klembord kopiëren"
       ],
       "Country code": [
         "Landcode"
@@ -3152,6 +3227,9 @@
       ],
       "Create end-to-end encrypted documents and spreadsheets.": [
         "Maak end-to-end versleutelde documenten en spreadsheets."
+      ],
+      "Create the copy you asked for.": [
+        "Maak de gevraagde kopie."
       ],
       "Creating new document...": [
         "Nieuw document maken..."
@@ -3207,6 +3285,9 @@
       "Email hosting is only available for domains you already own. Domain registration is not currently available through ${ BRAND_NAME }. You can host email for domains registered on any domain registrar.": [
         "E-mailhosting is enkel beschikbaar voor domeinen die u al bezit. Domeinregistratie is momenteel niet beschikbaar via ${ BRAND_NAME }. U kan e-mails hosten voor domeinen geregistreerd bij elke domeinregistrar."
       ],
+      "Encrypted": [
+        "Versleuteld"
+      ],
       "End-to-end encrypted": [
         "End-to-end versleuteld"
       ],
@@ -3234,6 +3315,9 @@
       "Enter your own password (as trusted contact).": [
         "Voer uw eigen wachtwoord in (als vertrouwd contact)."
       ],
+      "Error converting document: ${ errorMessage }": [
+        "Fout bij het converteren van het document: ${ errorMessage }"
+      ],
       "Error loading document: ${ errorDetail }": [
         "Fout bij laden document ${ errorDetail }"
       ],
@@ -3245,6 +3329,12 @@
       ],
       "Every change you make is automatically and securely saved to Drive.": [
         "Elke wijziging die u maakt wordt automatisch en veilig opgeslagen op Drive."
+      ],
+      "Every earlier version of this document will be removed, and can’t be restored.": [
+        "Alle eerdere versies van dit document worden verwijderd en kunnen niet worden hersteld."
+      ],
+      "Everyone’s earlier edits will be saved as yours.": [
+        "Eerdere bewerkingen van iedereen worden opgeslagen als de uwe."
       ],
       "Everything in ${ planOrAppName }": [
         "Alles van ${ planOrAppName }"
@@ -3372,8 +3462,14 @@
       "Loading...": [
         "Laden..."
       ],
+      "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
+        "Logboeken helpen ons te begrijpen wat er gebeurde voordat het probleem optrad. Ze bevatten acties in de app en foutmeldingen, maar geen berichtinhoud."
+      ],
       "Looks like you're offline. The document can not be edited while you are offline. Please check your device's connectivity.": [
         "Het lijkt erop dat u offline bent. Het document kan niet worden bewerkt terwijl u offline bent. Controleer de verbinding van uw apparaat."
+      ],
+      "Looks like you're offline. You can keep editing: your changes are saved once you are back online.": [
+        "U lijkt offline te zijn. U kunt blijven bewerken: uw wijzigingen worden opgeslagen zodra u weer online bent."
       ],
       "Low Priority": [
         "Lage Prioriteit"
@@ -3399,6 +3495,12 @@
       ],
       "New": [
         "Nieuw"
+      ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "Er zijn geen apparaat- of locatiegegevens beschikbaar voor dit inlogverzoek. Bevestig alleen als u op dit moment inlogt."
+      ],
+      "No document supplied in URL. Return to ${ DRIVE_APP_NAME } and select a document.": [
+        "Geen document opgegeven in de URL. Ga terug naar ${ DRIVE_APP_NAME } en selecteer een document."
       ],
       "No recent documents match your search.": [
         "Er komen geen recente documenten overeen met uw zoekopdracht."
@@ -3502,6 +3604,12 @@
       "Refreshing the page or ${ link } will automatically resolve most issues.": [
         "De pagina vernieuwen of ${ link } zal de meeste problemen vanzelf oplossen."
       ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Copy any work you need to keep it.": [
+        "Als oudere revisies worden verwijderd, wordt dit document nog niet klein genoeg om te bewerken. Kopieer het werk dat u wilt bewaren."
+      ],
+      "Removing older revisions wouldn’t make this document small enough to edit. Download a copy to keep your work.": [
+        "Als oudere revisies worden verwijderd, wordt dit document nog niet klein genoeg om te bewerken. Download een kopie om uw werk te bewaren."
+      ],
       "Restored version to": [
         "Versie hersteld naar"
       ],
@@ -3553,11 +3661,20 @@
       "Sign-in approved": [
         "Inloggen goedgekeurd"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Omdat iemand anders mogelijk uw wachtwoord kent, wijzigt u het nu en ${ reviewSessions } om zeker te zijn dat niemand anders toegang heeft."
+      ],
       "Some edits are taking longer to sync than expected.": [
         "Sommige bewerkingen duren langer om te synchroniseren dan verwacht."
       ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Sommige regeringen blokkeren of beperken de toegang tot bepaalde websites. Een VPN helpt censuur te omzeilen en uw activiteit en identiteit privé te houden."
+      ],
+      "Some of the document could not be read, so it can't be edited.": [
+        "Een deel van het document kon niet worden gelezen, dus het kan niet worden bewerkt."
+      ],
+      "Some of the document's content could not be read.": [
+        "Een deel van de inhoud van het document kon niet worden gelezen."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
         "Sommige websites en streaming services blokkeren de inhoud per regio. Een VPN stelt u in staat om deze beperkingen te omzeilen en toegang tot het internet te krijgen."
@@ -3606,7 +3723,7 @@
         "Het document kon niet aangemaakt worden."
       ],
       "The document could not be loaded.": [
-        "Het document kon niet geladen worden."
+        "Het document kon niet worden geladen."
       ],
       "The editor could not be loaded.": [
         "Kan de editor niet laden."
@@ -3614,8 +3731,11 @@
       "The exposed information was leaked from a third-party service. Your ${ BRAND_NAME } Account information remains secure and encrypted. ${ learnMoreLink }": [
         "De gelekte informatie werd gelekt door een dienst van een derde partij. Uw ${ BRAND_NAME } accountinformatie blijft veilig en versleuteld. ${ learnMoreLink }"
       ],
+      "The file could not be loaded.": [
+        "Het bestand kon niet worden geladen."
+      ],
       "The URL you entered seems to have been copied from Slack incorrectly. When copying long links from Slack, right click the link, then choose \"Copy link\" rather than copying the truncated URL text directly.": [
-        "De URL die u hebt ingevoerd, lijkt onjuist van Slack te zijn gekopieerd. Wanneer u lange links van Slack kopieert, klik dan met de rechtermuisknop op de link en kies 'Link kopiëren' in plaats van de afgekorte URL-tekst direct te kopiëren."
+        "De URL die u hebt ingevoerd, lijkt onjuist van Slack te zijn gekopieerd. Wanneer u lange koppelingen van Slack kopieert, klikt u met de rechtermuisknop op de koppeling en kiest u “Link kopiëren”, in plaats van de afgekorte URL-tekst rechtstreeks te kopiëren."
       ],
       "There are no documents in the trash.": [
         "Er zijn geen documenten in de prullenbak."
@@ -3623,8 +3743,17 @@
       "This action will delete the link and revoke access for all users.": [
         "Deze actie verwijdert de link en trekt de toegang voor alle gebruikers in."
       ],
+      "This document can't be edited right now.": [
+        "Dit document kan momenteel niet worden bewerkt."
+      ],
+      "This document does not exist, or it was deleted.": [
+        "Dit document bestaat niet of is verwijderd."
+      ],
       "This document has grown too large to edit. You can remove older revisions to continue editing.": [
         "Dit document is te groot geworden om te bewerken. U kunt oudere versies verwijderen om verder te bewerken."
+      ],
+      "This document has grown too large, and your latest changes couldn’t be saved. Copy any work you need to keep it.": [
+        "Dit document is te groot geworden en uw laatste wijzigingen konden niet worden opgeslagen. Kopieer het werk dat u wilt bewaren."
       ],
       "This document has grown too large, and your latest changes couldn’t be saved. Download a copy to keep your work.": [
         "Dit document is te groot geworden en uw laatste wijzigingen konden niet worden opgeslagen. Download een kopie om uw werk te bewaren."
@@ -3634,6 +3763,12 @@
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Dit document heeft veel actieve medewerkers. Realtime bewerken is tijdelijk niet beschikbaar. Vernieuw om de laatste updates te bekijken."
+      ],
+      "This document has no older revisions to remove.": [
+        "Dit document heeft geen oudere revisies om te verwijderen."
+      ],
+      "This document has reached its maximum size, so it can't be edited.": [
+        "Dit document heeft de maximale grootte bereikt, dus het kan niet worden bewerkt."
       ],
       "This document may not exist, or we are having issues loading it. Please reload the page and try again.": [
         "Dit document bestaat mogelijk niet of we ondervinden problemen bij het laden. Herlaad de pagina en probeer het opnieuw."
@@ -3653,6 +3788,9 @@
       "This message will be presented again later": [
         "Dit bericht zal later opnieuw worden gepresenteerd"
       ],
+      "This sign-in request is no longer pending": [
+        "Dit verzoek tot inloggen is niet meer in behandeling."
+      ],
       "This unique code can be used by websites and ISPs (internet service providers) to link your location and browsing history to your device": [
         "Deze unieke code kan worden gebruikt door websites en ISP's (internet service providers) om uw locatie en browsegeschiedenis te koppelen aan uw apparaat"
       ],
@@ -3661,6 +3799,12 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "Bevestig dat u een natuurlijk persoon bent, om spam en misbruik tegen te gaan."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Om uw account veilig te houden, bevestigt u eerst dat u het echt bent voordat u doorgaat."
+      ],
+      "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
+        "Om het probleem op te lossen, wordt foutopsporingsinformatie geüpload naar uw Drive en veilig gedeeld met het ${ BRAND_NAME }-supportteam. Deze kan bestandsinhoud bevatten. U kunt het delen op elk moment stoppen en de gedeelde gegevens worden verwijderd nadat de beoordeling is afgerond."
       ],
       "To help you remember your password, we'll ask you to enter it periodically. We ask you less over time.": [
         "Om u te helpen uw wachtwoord te onthouden, vragen wij u dit periodiek in te voeren. We vragen u in de loop van de tijd minder."
@@ -3676,6 +3820,9 @@
       ],
       "Undo successful": [
         "Ongedaan maken is gelukt"
+      ],
+      "Unknown app": [
+        "Onbekende app"
       ],
       "Update recent documents": [
         "Recente documenten bijwerken"
@@ -3725,6 +3872,9 @@
       "What do you want to do?": [
         "Wat wilt u doen?"
       ],
+      "What you wrote:": [
+        "Wat u schreef:"
+      ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
         "Wanneer het dialoogvenster wordt geopend, verander de \"bestemming\" in \"Opslaan als PDF\" en druk dan op Opslaan."
       ],
@@ -3755,6 +3905,9 @@
       "Writing assistant": [
         "Schrijfassistent"
       ],
+      "Writing assistant seats are no longer sold.": [
+        "Plekken voor de schrijfassistent worden niet langer verkocht."
+      ],
       "you": [
         "u"
       ],
@@ -3782,6 +3935,12 @@
       "You don't have access": [
         "U hebt geen toegang."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur ${ payInvoiceLink }"
+      ],
+      "You have an open invoice on ${ dueDate } ${ payInvoiceLink }": [
+        "U heeft een openstaande factuur met vervaldatum ${ dueDate } ${ payInvoiceLink }"
+      ],
       "You may not have the necessary permissions to view it with your selected account. Try a different account or contact the owner for access.": [
         "U heeft mogelijk niet de benodigde rechten om het te bekijken met uw geselecteerde account. Probeer een ander account of neem contact op met de eigenaar voor toegang."
       ],
@@ -3793,6 +3952,9 @@
       ],
       "You won't be charged if you cancel before ${ trialEndsOnFormatted }.": [
         "U wordt niets in rekening gebracht als u annuleert voor ${ trialEndsOnFormatted }."
+      ],
+      "You won’t be able to share \"${ fileName }\" after changing your access to viewer. The owner or an editor with sharing access can restore your edit access. You can’t undo this change yourself.": [
+        "U kunt “${ fileName }” niet meer delen nadat u uw toegang hebt gewijzigd naar kijker. De eigenaar of een bewerker met deelrechten kan uw bewerkingstoegang herstellen. U kunt deze wijziging zelf niet ongedaan maken."
       ],
       "You'll receive the credit reward 1 month after your friend subscribes to a yearly plan, and 2 months after they subscribe to a monthly plan.": [
         "U ontvangt het tegoed 1 maand nadat uw vriend(in) zich abonneert op een jaarlijks abonnement, en 2 maanden nadat zij zich abonneren op een maandelijks abonnement."
@@ -3809,6 +3971,9 @@
       ],
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Uw ${ plan }-abonnement zal worden vervangen door ${ PASS_SHORT_APP_NAME } Lifetime. Het resterende saldo van uw abonnement zal aan uw account worden toegevoegd. ${ PASS_SHORT_APP_NAME } levenslange deal heeft geen verlengingsprijs, het is een eenmalige betaling voor levenslange toegang tot ${ PASS_SHORT_APP_NAME }."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Uw toegang wordt binnenkort beperkt. ${ subscribeLink } om de voordelen van ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } te behouden of ${ downgradeLink }."
       ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Uw account heeft minstens één onbetaalde factuur. Uw toegang wordt binnenkort beperkt. ${ payInvoiceLink }"
@@ -3833,6 +3998,9 @@
       ],
       "Your email will only be used for this one-time verification.": [
         "Uw e-mailadres wordt alleen gebruikt voor deze eenmalige verificatie."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Uw gratis proefperiode eindigt over ${ daysRemainingText }. ${ subscribeLink } vóór ${ trialEndsOnFormatted } om uw ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }-voordelen te behouden."
       ],
       "Your information was found on ${ displayedDate }": [
         "Uw informatie is gevonden op ${ displayedDate }"
@@ -3888,6 +4056,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } Account-wachtwoord"
+      ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } gebruikersnaam"
       ],
@@ -4000,7 +4171,7 @@
         "E-mailadres"
       ],
       "Enable email notifications": [
-        "Email meldingen inschakelen"
+        "E-mailmeldingen inschakelen"
       ],
       "Expiry": [
         "Vervaldatum"
@@ -4019,6 +4190,12 @@
       ],
       "Include application logs in bug report": [
         "Applicatie logs toevoegen aan het foutenrapport"
+      ],
+      "Include debug information": [
+        "Foutopsporingsinformatie opnemen"
+      ],
+      "Include document name in notification": [
+        "Documentnaam opnemen in melding"
       ],
       "Include message and file name in invite email": [
         "Bericht- en bestandsnaam opnemen in uitnodigingsmail"
@@ -4093,10 +4270,10 @@
         "Wachtwoord tonen"
       ],
       "Select ${ document.name }": [
-        "Selecteer ${ document.name }"
+        "${ document.name } selecteren"
       ],
       "Select all": [
-        "Selecteer alles"
+        "Alles selecteren"
       ],
       "Selected": [
         "Geselecteerd"
@@ -4306,8 +4483,25 @@
       ]
     },
     "lumo_2026: feature": {
+      "${ LUMO_SHORT_APP_NAME } Code": [
+        "${ LUMO_SHORT_APP_NAME } Code"
+      ],
+      "2x Basic usage": [
+        "2x basisgebruik"
+      ],
       "5x Plus usage": [
         "5 × Plus gebruik"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-toegang, met ${ credits } tegoed per maand",
+        "API-toegang, met ${ credits } tegoeden per maand"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-toegang, met ${ credits } tegoed per maand per gebruiker",
+        "API-toegang, met ${ credits } tegoeden per maand per gebruiker"
+      ],
+      "Everything in Basic, and:": [
+        "Alles in Basic, en:"
       ],
       "Everything in Free, and:": [
         "Alles in het Free Plan, en:"
@@ -4315,11 +4509,32 @@
       "Everything in Plus, and:": [
         "Alles in het Plus Plan, en:"
       ],
+      "Extended image generation": [
+        "Uitgebreide afbeeldingsgeneratie"
+      ],
       "Includes:": [
         "Omvat:"
       ],
+      "Limited image generation": [
+        "Beperkte afbeeldingsgeneratie"
+      ],
       "Limited messages and chat history": [
         "Gelimiteerde berichten en gespreksgechiedenis"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Beperkt aantal skills, projecten en geplande taken"
+      ],
+      "Maximum image generation": [
+        "Maximaal aantal afbeeldingsgeneraties"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximaal aantal skills en projecten"
+      ],
+      "More image generation": [
+        "Meer afbeeldingsgeneratie"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Meer skills, projecten en geplande taken"
       ],
       "More usage": [
         "Meer gebruik"
@@ -4328,6 +4543,12 @@
     "lumo_2026: Info": {
       "For coding and building": [
         "Voor coderen en bouwen"
+      ],
+      "For everyday chats": [
+        "Voor dagelijkse chats"
+      ],
+      "For getting more done": [
+        "Om meer gedaan te krijgen"
       ]
     },
     "mail_signup_2024: Info": {
@@ -4490,6 +4711,10 @@
       "${ n } custom email domain": [
         "${ n } aangepast e-maildomein",
         "${ n } aangepaste e-maildomeinen"
+      ],
+      "${ n } device": [
+        "${ n } apparaat",
+        "${ n } apparaten"
       ],
       "${ n } email address": [
         "${ n } e-mailadres",
@@ -4997,6 +5222,9 @@
       "For next-level password management and identity protection.": [
         "Voor wachtwoordbeheer en identiteitsbescherming op een hoger niveau."
       ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Voor altijd gratis voor kleine teams om accounts veilig te delen en gebruikers te beheren."
+      ],
       "Pay once, secure your passwords and identity forever.": [
         "Eenmaal betalen, beveilig uw wachtwoorden en identiteit voor altijd."
       ],
@@ -5043,11 +5271,17 @@
       "${ CALENDAR_APP_NAME }: Secure your schedule with end-to-end encryption. Includes support for custom calendars, calendar sharing, and more.": [
         "${ CALENDAR_APP_NAME }: Beveilig uw agenda met end-to-end versleuteling. Dit is inclusief ondersteuning voor aangepaste agenda's, agenda-delen en meer."
       ],
+      "${ DOCS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted docs.": [
+        "${ DOCS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde documenten."
+      ],
       "${ DRIVE_APP_NAME }: Secure your files with encrypted cloud storage. Includes automatic sync, encrypted file sharing, and more.": [
         "${ DRIVE_APP_NAME }: Beveilig uw bestanden met versleutelde cloud-opslag. Inclusief automatisch synchroniseren, versleutelde bestandsdeling en meer."
       ],
       "${ MAIL_APP_NAME }: Secure your emails with end-to-end encryption. Includes support for custom email domains, 15 email addresses, unlimited hide-my-email aliases, and more.": [
         "${ MAIL_APP_NAME }: Beveilig uw e-mails met end-to-end versleuteling. Dit is inclusief ondersteuning voor eigen e-mail domeinen, 15 e-mailadressen, ongelimiteerde hide-my-email aliassen en meer."
+      ],
+      "${ SHEETS_APP_NAME }: Create, edit, and collaborate on end-to-end encrypted sheets.": [
+        "${ SHEETS_APP_NAME }: maak, bewerk en werk samen aan end-to-end-versleutelde spreadsheets."
       ],
       "${ VPN_APP_NAME }: Access blocked content and browse privately. Includes ${ serversAndCountries }, highest VPN speeds, access to worldwide streaming services, malware and ad-blocker, fast BitTorrent downloads, and more.": [
         "${ VPN_APP_NAME }: Krijg toegang tot geblokkeerde inhoud en browse privé. Dit is inclusief ${ serversAndCountries }, hoogste VPN-snelheden, toegang tot wereldwijde streaming services, malware en advertentie-blokkers, snelle BitTorrent downloads en meer."
@@ -5292,6 +5526,11 @@
         "Ondersteuning voor ${ n } aangepaste e-maildomeinen"
       ]
     },
+    "ngc_access_banner: action": {
+      "Try it now": [
+        "Nu proberen"
+      ]
+    },
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "U heeft nu toegang tot de nieuwe ${ CALENDAR_APP_NAME }. ${ link }"
@@ -5341,11 +5580,17 @@
       "Because this document was in a shared folder, only the folder owner can restore it": [
         "Omdat dit document in een gedeelde map stond, kan enkel de eigenaar van de map het herstellen."
       ],
+      "Document deleted permanently": [
+        "Document definitief verwijderd"
+      ],
       "Document moved to trash": [
         "Document verplaatst naar prullenbak"
       ],
       "Document restored from trash": [
         "Document hersteld uit prullenbak"
+      ],
+      "Failed to apply file. Check the file and try again.": [
+        "Kan het bestand niet toepassen. Controleer het bestand en probeer het opnieuw."
       ],
       "Failed to delete document": [
         "Verwijderen van document mislukt"
@@ -5364,6 +5609,9 @@
       ],
       "Failed to restore document": [
         "Herstellen van document mislukt"
+      ],
+      "Failed to save for later": [
+        "Bewaren voor later is mislukt"
       ],
       "Failed to submit report": [
         "Rapport indienen mislukt"
@@ -5532,6 +5780,9 @@
       "Plus": [
         "Plus"
       ],
+      "Short @pm.me address": [
+        "Kort @pm.me-adres"
+      ],
       "Storage": [
         "Opslag"
       ],
@@ -5552,6 +5803,12 @@
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**Annuleer op elk moment vóór die datum.** U kunt ${ planTitle } tot het einde van de proefperiode gratis blijven gebruiken."
       ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**Bedenkt u zich na de proefperiode?** Annuleer binnen 30 dagen na uw eerste betaling en we betalen de ongebruikte tijd terug."
+      ],
+      "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
+        "**Zodra uw volledige abonnement start...** U kunt nog steeds binnen 30 dagen opzeggen en een evenredige terugbetaling ontvangen."
+      ],
       "Add a payment method": [
         "Voeg een betaalmethode toe"
       ],
@@ -5570,11 +5827,20 @@
       "help center": [
         "helpcentrum"
       ],
+      "If you continue after your trial,": [
+        "Als u na uw proefperiode doorgaat,"
+      ],
       "If you need help,": [
         "Als u hulp nodig heeft,"
       ],
       "Once your full subscription starts...": [
         "Zodra uw volledig abonnement ingaat..."
+      ],
+      "to keep using all of the features after your trial ends.": [
+        "om alle functies te blijven gebruiken nadat uw proefperiode is afgelopen."
+      ],
+      "you can cancel within 30 days and get a pro-rata refund.": [
+        "kunt u binnen 30 dagen opzeggen en ontvangt u een evenredige terugbetaling."
       ],
       "You can still cancel within 30 days and get a pro-rata refund.": [
         "Kunt u nog steeds annuleren binnen 30 dagen en pro-rata terugbetaling krijgen."
@@ -5608,10 +5874,33 @@
         "Veilig delen van kluizen, items en links"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Downgrade bevestigen"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "${ passBusinessPlanTitle } behouden"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } gebruikersaccount",
         "${ n } gebruikersaccounts"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } apparaat per gebruiker",
+        "${ PASS_BASIC_DEVICES } apparaten per gebruiker"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plek",
+        "Limiet van ${ PASS_BASIC_MAX_USERS } plekken"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } kluis per gebruiker",
+        "${ PASS_BASIC_VAULTS } kluizen per gebruiker"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } is gratis. Uw account blijft actief. Uw wachtwoorden, passkeys en notities zijn veilig in uw kluis, klaar om automatisch in te vullen."
       ],
       "Activity log": [
         "Activiteitenlog"
@@ -5625,8 +5914,34 @@
       "File attachments (up to 10GB)": [
         "Bestandsbijlagen (tot 10GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Geen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Geen beleidsbeheer"
+      ],
+      "No reporting": [
+        "Geen rapportage"
+      ],
       "Team policies": [
         "Team beleid"
+      ],
+      "Unlimited devices": [
+        "Onbeperkt aantal apparaten"
+      ],
+      "Unlimited seats": [
+        "Onbeperkt aantal gebruikersplekken"
+      ],
+      "Unlimited vaults": [
+        "Onbeperkt aantal kluizen"
+      ],
+      "You'll lose access to:": [
+        "U verliest de toegang tot:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Downgraden naar ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -5684,6 +5999,9 @@
       ],
       "Amount due after trial on ${ formattedDate }": [
         "Verschuldigd bedrag na de proefversie op ${ formattedDate }"
+      ],
+      "By switching, you agree to our ${ termsLink }.": [
+        "Door over te stappen gaat u akkoord met onze ${ termsLink }."
       ],
       "Renewal pricing subject to change according to ${ termsAndConditionsLink }.": [
         "Bij vernieuwing zijn prijswijziging volgen volgende ${ termsAndConditionsLink }."
@@ -6563,6 +6881,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "Voor de Apple App Store: log in bij uw Apple App Store-account en selecteer vervolgens ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "Voor Google Play: log in bij uw Play Store-account en druk vervolgens op ${ subscriptions }."
+      ],
       "Got it": [
         "Begrepen"
       ],
@@ -6575,6 +6899,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Beheer uw abonnement op ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Beheer uw abonnementen in Google Play en de Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnementen"
       ],
@@ -6583,6 +6910,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Uw abonnement was gekocht met een iOS-app. Om wijzigingen te maken of uw betaalgegevens bij te werken, moet u naar de Apple App Store gaan."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Uw abonnementen zijn aangeschaft via de Android- en iOS-apps. Om wijzigingen aan uw abonnementen aan te brengen of uw betaalgegevens bij te werken, moet u naar de winkel gaan die u voor elk abonnement hebt gebruikt."
       ]
     },
     "subscription downgrading info": {
@@ -6692,6 +7022,20 @@
         "Beveilig uw bestanden met versleutelde cloudopslag. Inclusief versiegeschiedenis, versleuteld bestanden delen en meer."
       ]
     },
+    "Theme option": {
+      "Dark": [
+        "Donker"
+      ],
+      "Light": [
+        "Licht"
+      ],
+      "Sync with system": [
+        "Synchroniseren met systeem"
+      ],
+      "System": [
+        "Systeem"
+      ]
+    },
     "Time unit": {
       "${ ceilDays } day": [
         "${ ceilDays } dag",
@@ -6744,6 +7088,9 @@
       "Cancel subscription?": [
         "Abonnement opzeggen?"
       ],
+      "Captcha": [
+        "Captcha"
+      ],
       "Change access to viewer?": [
         "Toegang wijzigen naar kijker?"
       ],
@@ -6785,6 +7132,9 @@
       ],
       "Decline invitation?": [
         "Uitnodiging afwijzen?"
+      ],
+      "Delete older revisions?": [
+        "Oudere revisies verwijderen?"
       ],
       "Delete permanently": [
         "Permanent verwijderen"
@@ -6875,6 +7225,9 @@
       ],
       "Limited availability": [
         "Beperkte beschikbaarheid"
+      ],
+      "Make a copy": [
+        "Een kopie maken"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
         "Maak een kopie naar uw ${ DRIVE_APP_NAME }"
@@ -7126,6 +7479,9 @@
       "Some of your data is locked. Use a recovery method to unlock it.": [
         "Sommige van uw gegevens zijn vergrendeld. Gebruik een herstelmethode om deze te ontgrendelen."
       ],
+      "This link has expired. Please extend expiration date": [
+        "Deze koppeling is verlopen. Verleng de vervaldatum."
+      ],
       "Unless they are deciphered, encrypted passwords remain secure even if they are exposed.": [
         "Tenzij ze worden ontcijferd, blijven versleutelde wachtwoorden veilig, zelfs als ze worden blootgesteld."
       ],
@@ -7330,8 +7686,14 @@
       ]
     },
     "Warning": {
+      "A change from another editor could not be read and is missing from this page.": [
+        "Een wijziging van een andere bewerker kon niet worden gelezen en ontbreekt op deze pagina."
+      ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Rapporten zijn niet versleuteld met end-to-end-versleuteling, stuur geen gevoelige informatie."
+      ],
+      "Some of the document could not be read, so editing is disabled.": [
+        "Een deel van het document kon niet worden gelezen, dus bewerken is uitgeschakeld."
       ],
       "The date and time settings on your device are out of sync. ${ learnMore }": [
         "De datum- en tijdinstellingen op uw apparaat zijn niet meer gesynchroniseerd. ${ learnMore }"

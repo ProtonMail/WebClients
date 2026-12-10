@@ -669,9 +669,6 @@
       "Get the browser extension": [
         "Obtingueu l'extensió del navegador"
       ],
-      "Get the deal": [
-        "Obteniu l’oferta"
-      ],
       "Get the writing assistant": [
         "Obtén l'assistent d'escriptura"
       ],
@@ -730,7 +727,7 @@
         "Amaga"
       ],
       "Hide ${ title }": [
-        "Amagar ${ title }"
+        "Amaga ${ title }"
       ],
       "Hide advanced PGP settings": [
         "Amagueu la configuració avançada del PGP"
@@ -1767,7 +1764,7 @@
         "Mostra els detalls del contacte"
       ],
       "View guide": [
-        "Veure la guia"
+        "Mostra la guia"
       ],
       "View headers": [
         "Mostra les capçaleres"
@@ -2234,106 +2231,6 @@
         "L'espai d'emmagatzematge està compartit entre tots els serveis de ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Obtén l'oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mes"
-      ],
-      "15 GB storage": [
-        "15 GB d'emmagatzematge"
-      ],
-      "2 individual accounts": [
-        "2 comptes individuals"
-      ],
-      "2 TB of secure storage": [
-        "2 TB d'emmagatzematge segur"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB d'emmagatzematge: 40 vegades el vostre pla actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB d'emmagatzematge segur"
-      ],
-      "500 GB of secure storage": [
-        "500 GB d'emmagatzematge segur"
-      ],
-      "6 individual accounts": [
-        "6 comptes individuals"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador 2FA integrat"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
-      ],
-      "Online document editor": [
-        "Editor de documents en línia"
-      ],
-      "Recover previous file versions": [
-        "Recuperar versions anteriors del fitxer"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protecció més forta contra amenaces cibernètiques"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Carpetes, etiquetes i filtres il·limitats"
-      ],
-      "Use your own email domain": [
-        "Utilitzeu el vostre propi domini de correu electrònic"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Les rebaixes més grans de l'any"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "per 12 mesos"
-      ],
-      "Last chance to save big": [
-        "Última oportunitat per estalviar molt"
-      ],
-      "Protect your entire tribe": [
-        "Protegiu tota la vostra tribu"
-      ],
-      "Protection for two in a single plan": [
-        "Protecció per a dos en un sol pla"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } mes",
@@ -2379,6 +2276,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema amb ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
       ],
       "Application problem": [
         "Problema d’aplicació"
@@ -4340,7 +4240,7 @@
         "Ajudeu el vostre equip a emmagatzemar de manera segura les contrasenyes d'informació confidencial de l'empresa i dels clients."
       ],
       "High-performance model for complex tasks": [
-        "Model d'alt rendiment per tasques complexes"
+        "Model d'alt rendiment per a tasques complexes"
       ],
       "It looks like the contact list you are importing contains some groups. Please review how these groups should be imported.": [
         "Sembla que la llista de contactes que esteu important conté alguns grups. Reviseu com s'han d'importar aquests grups."
@@ -4411,7 +4311,7 @@
         "Per a connectar fins a ${ MAX_SYNC_PAID_USER } adreces de Gmail, milloreu el pla a ${ planName }."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
@@ -4498,7 +4398,7 @@
         "Ja teniu una adreça de Gmail que es reenvia a ${ MAIL_APP_NAME }. Connecteu-la a continuació per a enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
       ],
       "You already have Gmail addresses forwarding to ${ MAIL_APP_NAME }. Connect one below to send and receive emails directly from ${ MAIL_APP_NAME }.": [
-        "Ja teniu adreces de Gmail que es reenvien a ${ MAIL_APP_NAME }. Connecteu-ne una a continuació per enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
+        "Ja teniu adreces de Gmail que es reenvien a ${ MAIL_APP_NAME }. Connecteu-ne una a continuació per a enviar i rebre correus electrònics directament des de ${ MAIL_APP_NAME }."
       ],
       "You can import events in iCal format (ICS file). The file should have a maximum size of ${ MAX_IMPORT_FILE_SIZE_STRING } and have up to ${ MAX_IMPORT_EVENTS_STRING } events. If your file is bigger, please split it into smaller files.": [
         "Pots importar esdeveniments en format iCal (fitxer ICS).\nEl fitxer ha de tenir una mida màxima de ${ MAX_IMPORT_FILE_SIZE_STRING } i tenir fins a ${ MAX_IMPORT_EVENTS_STRING } esdeveniments. Si el fitxer és més gran, dividiu-lo en fitxers més petits."
@@ -5019,7 +4919,7 @@
         "No s'ha pogut desbloquejar aquest element"
       ],
       "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
-        "No s'ha pogut desar el fitxer adjunt a ${ DRIVE_APP_NAME }. Torneu-ho a provar."
+        "No s'ha pogut desar l'adjunt a ${ DRIVE_APP_NAME }. Torneu-ho a provar."
       ],
       "Creating documents in non-folders is not allowed": [
         "No es permet crear documents dins d'elements que no siguin carpetes"
@@ -5771,7 +5671,7 @@
         "Heu d'establir un nom"
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
-        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
+        "Necessiteu una adreça de ${ BRAND_NAME } per a importar el correu electrònic, els calendaris i els contactes."
       ],
       "You reached the maximum number of connected addresses": [
         "Heu arribat al nombre màxim d'adreces connectades"
@@ -5884,7 +5784,7 @@
         "S'ha produït un error carregant el fitxer. No s'ha seleccionat cap fitxer."
       ],
       "Your file ${ formattedFilename } contains more than ${ maxContactString } contacts.": [
-        "El vostre fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
+        "El fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
       ],
       "Your file ${ formattedFilename } has no contacts to be imported.": [
         "El vostre fitxer ${ formattedFilename } no conté contactes per importar."
@@ -9598,7 +9498,7 @@
         "Actualitza el filtre ${ filter }"
       ],
       "Update this filter": [
-        "Actualitzar aquest filtre"
+        "Actualitza aquest filtre"
       ],
       "Updating message content search...": [
         "S'està actualitzant la cerca del contingut del missatge..."
@@ -9740,7 +9640,7 @@
         "Utilitzem 3-D Secure per protegir els vostres pagaments."
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per continuar."
+        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per a completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per a continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Us redireccionarem a PayPal en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu bloquejadors emergents, inhabiliteu-los per continuar."
@@ -9895,7 +9795,7 @@
         "Rebeu una notificació si la vostra contrasenya o altres dades han estat filtrades des d'un servei de tercers."
       ],
       "You have ${ totalLabel } in your inbox.": [
-        "Teniu ${ totalLabel } a la vostra safata d'entrada."
+        "Teniu ${ totalLabel } a la safata d'entrada."
       ],
       "You have **${ count } conversation** in your ${ categoryLabel } category": [
         "Teniu **${ count } conversa** a la categoria ${ categoryLabel }",
@@ -10564,7 +10464,7 @@
         "Arxiva també"
       ],
       "Always label sender's emails": [
-        "Etiqueteu sempre els correus electrònics del remitent"
+        "Etiqueta sempre els correus electrònics del remitent"
       ],
       "Always move sender's emails": [
         "Mou sempre els correus electrònics d'aquest remitent"
@@ -10747,7 +10647,7 @@
         "Context total"
       ],
       "Continue cancelling": [
-        "Continueu amb la cancel·lació"
+        "Continua amb la cancel·lació"
       ],
       "Conversation grouping": [
         "Agrupació de conversa"
@@ -10873,7 +10773,7 @@
         "Habilita el filtre"
       ],
       "Encrypt": [
-        "Xifratge"
+        "Xifra"
       ],
       "Encrypt emails": [
         "Xifrar correus electrònics"
@@ -11068,7 +10968,7 @@
         "Ubicació"
       ],
       "Log performance": [
-        "Registres de rendiment"
+        "Registra el rendiment"
       ],
       "Long tasks (≥ 50 ms)": [
         "Tasques llargues (≥ 50 ms)"
@@ -11257,13 +11157,13 @@
         "Principal"
       ],
       "Primary - Anything that needs your attention, plus emails from disabled categories": [
-        "Primari: tot allò que necessiti la vostra atenció, a més dels correus electrònics de les categories desactivades"
+        "Principal: tot allò que necessiti la vostra atenció, a més dels correus electrònics de les categories desactivades"
       ],
       "Promotions": [
         "Promocions"
       ],
       "Promotions - Deals, offers, and marketing emails": [
-        "Promocions: ofertes, descomptes i correus electrònics de màrqueting"
+        "Promocions: Ofertes, descomptes i correus electrònics de màrqueting"
       ],
       "Proration": [
         "Prorrateig"
@@ -11287,7 +11187,7 @@
         "Destinatari"
       ],
       "Refresh logs": [
-        "Actualitzar els registres"
+        "Actualitza els registres"
       ],
       "Region": [
         "Regió"
@@ -11350,7 +11250,7 @@
         "Mida:"
       ],
       "Skip feedback": [
-        "Ometre els comentaris"
+        "Omet els comentaris"
       ],
       "Social": [
         "Social"
@@ -12175,7 +12075,7 @@
         "Una reunió activa alhora"
       ],
       "Screen-sharing": [
-        "Compartir pantalla"
+        "Compartició de pantalla"
       ],
       "Unlimited meetings per day": [
         "Reunions il·limitades per dia"
@@ -12473,10 +12373,10 @@
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -13598,7 +13498,7 @@
         "Una ressenya o un article"
       ],
       "A search engine or app store": [
-        "Un cercador o una botiga d'aplicacions"
+        "Un motor de cerca o una botiga d'aplicacions"
       ],
       "Activate premium features": [
         "Característiques prèmium"
@@ -13769,7 +13669,7 @@
         "Per a començar, trieu un nom per a mostrar. Això és el que les persones veuran quan els envieu un correu electrònic, les convideu a un esdeveniment o compartiu un fitxer amb elles."
       ],
       "Use it for private or sensitive mail": [
-        "Fer-lo servir per a correu privat o sensible"
+        "Fes-lo servir per a correu privat o sensible"
       ],
       "Use it mostly for sign-ups and accounts": [
         "El faig servir sobretot per a registres i comptes"
@@ -14012,7 +13912,7 @@
         "Permanent"
       ],
       "Remind me later": [
-        "Recordeu-m'ho més tard"
+        "Recorda-m'ho més tard"
       ],
       "Repeat daily": [
         "Repeteix diàriament"
@@ -14359,7 +14259,7 @@
         "Aviat se us redirigirà a PayPal per verificar el vostre pagament."
       ],
       "You will soon be redirected to verify your payment.": [
-        "Aviat se us redirigirà per verificar el vostre pagament."
+        "Aviat se us redirigirà per a verificar el pagament."
       ],
       "Your payment is still being processed": [
         "Encara s'està processant el pagament."
@@ -14710,7 +14610,7 @@
         "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Escriure una carta de presentació per a unes pràctiques”"
       ],
       "Tell ${ subject } what to write. Example: “Write a follow-up email to a client”": [
-        "Digueu-li a ${ subject } què ha d'escriure. Exemple: “Escriure un correu electrònic de seguiment a un client”"
+        "Digueu-li a ${ subject } què ha d'escriure. Exemple: «Escriu un correu electrònic de seguiment a un client»"
       ],
       "Text": [
         "Text"
@@ -15405,7 +15305,7 @@
         "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Obriu-ho a ${ appName } (Beta)"
+        "Obre-ho a ${ appName } (Beta)"
       ]
     },
     "Signature verification warning": {
@@ -15678,7 +15578,7 @@
         "Consulteu què inclou la vostra subscripció i comenceu a gaudir dels avantatges."
       ],
       "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
-        "Cliqueu a ${ driveLogo } per desar els fitxers adjunts del correu electrònic a ${ DRIVE_SHORT_APP_NAME }, xifrats."
+        "Cliqueu a ${ driveLogo } per a desar els adjunts del correu electrònic a ${ DRIVE_SHORT_APP_NAME }, xifrats."
       ],
       "Discover your subscription benefits": [
         "Descobriu els avantatges de la vostra subscripció"
@@ -15690,7 +15590,7 @@
         "Manteniu la safata d'entrada així d'endreçada"
       ],
       "New: save attachments to ${ DRIVE_APP_NAME }": [
-        "Novetat: deseu els fitxers adjunts a ${ DRIVE_APP_NAME }"
+        "Novetat: deseu els adjunts a ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Programa l'enviament"
@@ -16928,9 +16828,6 @@
       "Birthday": [
         "Aniversari"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Blind Carbon Copy": [
         "Còpia de carbó oculta"
       ],
@@ -17938,7 +17835,7 @@
         "Els vostres butlletins de Gmail ara més fàcils de gestionar"
       ],
       "Your inbox just got lighter": [
-        "La vostra safata d'entrada ara és més lleugera"
+        "La safata d'entrada ara és més lleugera"
       ],
       "Your inbox, automatically organized": [
         "La vostra safata d'entrada, organitzada automàticament"

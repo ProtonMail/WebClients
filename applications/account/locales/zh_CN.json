@@ -1610,9 +1610,6 @@
       "Open navigation": [
         "打开导航栏"
       ],
-      "Open recovery settings": [
-        "打开恢复设置"
-      ],
       "Open settings": [
         "打开设置"
       ],
@@ -3054,106 +3051,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "存储空间在所有 ${ BRAND_NAME } 服务之间共享"
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "黑色星期五特惠活动"
-      ],
-      "Get the deal": [
-        "获取优惠"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/月"
-      ],
-      "15 GB storage": [
-        "15 GB 存储空间"
-      ],
-      "2 individual accounts": [
-        "2 个独立帐户"
-      ],
-      "2 TB of secure storage": [
-        "2 TB 安全存储空间"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB 存储空间：当前套餐的 40 倍"
-      ],
-      "3 TB of secure storage": [
-        "3 TB 安全存储空间"
-      ],
-      "500 GB of secure storage": [
-        "500 GB 安全存储空间"
-      ],
-      "6 individual accounts": [
-        "6 个独立帐户"
-      ],
-      "Built-in 2FA authenticator": [
-        "内置双重验证器"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "折扣基于标准月度价格。结算周期结束时，您的订阅将按标准年度费率续订。"
-      ],
-      "Online document editor": [
-        "在线文档编辑器"
-      ],
-      "Recover previous file versions": [
-        "恢复先前的文件版本"
-      ],
-      "Stronger protection against cyber threats": [
-        "针对网络威胁的更强有力保护"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "无限文件夹、标签和筛选器"
-      ],
-      "Use your own email domain": [
-        "使用您专属的电子邮件域名"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "高级版 ${ DRIVE_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "高级版 ${ DRIVE_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "高级版 ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME }、${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "高级版 ${ MAIL_SHORT_APP_NAME }、${ PASS_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "高级版 ${ PASS_SHORT_APP_NAME }、${ MAIL_SHORT_APP_NAME }、${ DRIVE_SHORT_APP_NAME } 和 ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "全年力度最大的优惠活动"
-      ],
-      "Black Friday": [
-        "黑色星期五特惠活动"
-      ],
-      "for 12 months": [
-        "为期 12 个月"
-      ],
-      "Last chance to save big": [
-        "限时超值优惠，抓紧最后时机"
-      ],
-      "Protect your entire tribe": [
-        "保护您的整个家庭"
-      ],
-      "Protection for two in a single plan": [
-        "单个套餐为两人提供保护"
       ]
     },
     "Billing cycle": {
@@ -8102,12 +7999,6 @@
       "The folder name is too long. Please choose a different name.": [
         "文件夹名称过长，请重新填写。"
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "无法验证您恢复文件中的密钥，请联系支持人员。"
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "无法验证您恢复文件中的密钥，请单独上传以获取更多信息。"
-      ],
       "The label name is invalid. Please choose a different name.": [
         "标签名称无效，请更改。"
       ],
@@ -10635,9 +10526,6 @@
       ],
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**重置密码后，仅凭密保手机将无法恢复加密数据！**"
-      ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**您的恢复助记词和恢复文件将失效：** 您稍后可生成新的恢复数据。"
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } 更多"
@@ -21613,16 +21501,6 @@
         "升级至 ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "无法生成密钥！若要激活后量子保护，您需要完成新后量子加密密钥的生成。\n\n${ goToSettingsLink }，然后选择“生成缺失的密钥”。"
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "无法生成地址密钥！若要激活后量子保护，您需要为每个地址完成新后量子加密密钥的生成。\n\n${ goToSettingsLink }，然后选择“生成缺失的密钥”。"
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**您必须更新所有 ${ BRAND_NAME } 应用**：您的新密钥将无法在旧版本应用上使用。"
@@ -21651,12 +21529,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "请重试！如果问题仍然存在，请联系我们的客户支持团队。"
-      ],
-      "Post-quantum protection": [
-        "后量子保护"
-      ],
-      "Post-quantum protection is enabled": [
-        "后量子保护已启用"
       ]
     },
     "pqc-optin: Action": {
@@ -21665,14 +21537,6 @@
       ],
       "Got it": [
         "明白"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "别忘了生成新的恢复数据"
-      ],
-      "Post-quantum protection is enabled.": [
-        "后量子保护已启用"
       ]
     },
     "pqc-optin: Progress status": {
@@ -26291,9 +26155,6 @@
       ],
       "Billing periods": [
         "计费周期"
-      ],
-      "Black Friday": [
-        "黑色星期五"
       ],
       "Block trackers and malware": [
         "拦截跟踪器和恶意软件"

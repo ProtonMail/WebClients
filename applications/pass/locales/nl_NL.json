@@ -163,6 +163,9 @@
       "Collapse": [
         "Inklappen"
       ],
+      "Collapse Pass Monitor alerts": [
+        "Pass Monitor-meldingen samenvouwen"
+      ],
       "Confirm": [
         "Bevestigen"
       ],
@@ -352,6 +355,9 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "${ DARK_WEB_MONITORING_NAME } inschakelen"
       ],
+      "Enable offline mode": [
+        "Offlinemodus inschakelen"
+      ],
       "Enable this alias to receive emails sent to this alias": [
         "Schakel deze alias in om e-mails te ontvangen die naar deze alias verzonden worden"
       ],
@@ -360,6 +366,9 @@
       ],
       "Expand": [
         "Uitklappen"
+      ],
+      "Expand Pass Monitor alerts": [
+        "Pass Monitor-meldingen uitvouwen"
       ],
       "Export": [
         "Exporteren"
@@ -400,11 +409,17 @@
       "Go back": [
         "Ga terug"
       ],
+      "Go to today": [
+        "Naar vandaag gaan"
+      ],
       "Got it": [
         "Begrepen"
       ],
       "Hide": [
         "Verberg"
+      ],
+      "Hide passwords": [
+        "Wachtwoorden verbergen"
       ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "Hoe exporteer ik mijn gegevens van ${ PROVIDER_INFO_MAP[form.values.provider].title }?"
@@ -541,8 +556,14 @@
       "OK": [
         "OK"
       ],
+      "Open item": [
+        "Item openen"
+      ],
       "Open navigation": [
         "Navigatie openen"
+      ],
+      "Open platform selection dropdown": [
+        "Dropdown voor platformselectie openen"
       ],
       "Open the browser again": [
         "Open de browser opnieuw"
@@ -606,6 +627,9 @@
       ],
       "Remove member": [
         "Lid verwijderen"
+      ],
+      "Remove passkey": [
+        "Passkey verwijderen"
       ],
       "Rename": [
         "Hernoem"
@@ -712,6 +736,9 @@
       "Show more": [
         "Meer weergeven"
       ],
+      "Sign in in the app instead": [
+        "Log in plaats daarvan in de app in"
+      ],
       "Sign in with ${ BRAND_NAME }": [
         "Log in met ${ BRAND_NAME }"
       ],
@@ -745,6 +772,9 @@
       ],
       "To mailbox": [
         "Naar mailbox"
+      ],
+      "Toggle section": [
+        "Sectie in-/uitschakelen"
       ],
       "Transfer aliases": [
         "Transfer aliassen"
@@ -852,6 +882,17 @@
         "Kluis"
       ]
     },
+    "Browser": {
+      "${ appName } Desktop application": [
+        "${ appName } Desktop-applicatie"
+      ]
+    },
+    "Bulk action info": {
+      "Moving an item to another vault will erase its secure links.": [
+        "Als u een item naar een andere kluis verplaatst, worden de beveiligde koppelingen ervan gewist.",
+        "Als u items naar een andere kluis verplaatst, worden hun beveiligde koppelingen gewist."
+      ]
+    },
     "Button": {
       "More info": [
         "Meer informatie"
@@ -871,6 +912,13 @@
       ]
     },
     "Description": {
+      "${ count } more": [
+        "${ count } meer",
+        "${ count } meer"
+      ],
+      "${ DARK_WEB_MONITORING_NAME } is available with ${ unlimited }. Upgrade for immediate access.": [
+        "${ DARK_WEB_MONITORING_NAME } is beschikbaar met ${ unlimited }. Upgrade voor directe toegang."
+      ],
       "${ DARK_WEB_MONITORING_NAME } is available with a paid plan. Upgrade for immediate access.": [
         "${ DARK_WEB_MONITORING_NAME } is beschikbaar met een betaald abonnement. Upgrade om direct toegang te krijgen."
       ],
@@ -899,8 +947,14 @@
       "Change your passwords": [
         "Uw wachtwoorden wijzigen"
       ],
+      "Check if you're reusing passwords": [
+        "Controleer of u wachtwoorden hergebruikt"
+      ],
       "Check if your passwords have been exposed": [
         "Controleer of uw wachtwoorden openbaar zijn gemaakt"
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
+        "Controleren van ${ compromised.progress.completed } van ${ compromised.progress.total }"
       ],
       "Create unique passwords": [
         "Maak unieke wachtwoorden"
@@ -959,6 +1013,9 @@
       "This login password appears in a data breach. Please visit the service and change the password.": [
         "Dit aanmeldwachtwoord komt voor bij een datalek. Bezoek de service en wijzig het wachtwoord."
       ],
+      "This login uses the same password as another item.": [
+        "Deze login gebruikt hetzelfde wachtwoord als een ander item."
+      ],
       "This service offers 2FA. Enable it for added account security.": [
         "Deze service biedt 2FA aan. Schakel het in voor extra accountveiligheid."
       ],
@@ -984,8 +1041,17 @@
       ]
     },
     "Error": {
+      "${ PASS_APP_NAME } did not respond in time.": [
+        "${ PASS_APP_NAME } reageerde niet op tijd."
+      ],
+      "${ PASS_APP_NAME } is not responding.": [
+        "${ PASS_APP_NAME } reageert niet."
+      ],
       "${ provider } file could not be parsed. ${ errorDetail }": [
         "${ provider }-bestand kon niet worden verwerkt. ${ errorDetail }"
+      ],
+      "A biometric unlock check is already in progress.": [
+        "Er is al een biometrische ontgrendelingscontrole bezig."
       ],
       "A desktop unlock check is already in progress.": [
         "Er wordt al een controle uitgevoerd om de desktop te ontgrendelen."
@@ -1019,6 +1085,9 @@
       ],
       "Authentication failed. Confirm your second password in order to proceed with the export": [
         "Authenticatie mislukt. Bevestig uw extra wachtwoord om verder te gaan met de export"
+      ],
+      "Biometric authentication cancelled.": [
+        "Biometrische verificatie geannuleerd."
       ],
       "Biometric authentication failed.": [
         "Biometrische authenticatie mislukt."
@@ -1169,6 +1238,10 @@
       "Failed to delete email address from monitoring": [
         "Verwijderen van e-mailadres van monitoring mislukt"
       ],
+      "Failed to delete folder": [
+        "Map verwijderen mislukt",
+        "Mappen verwijderen mislukt"
+      ],
       "Failed to delete selected items": [
         "Fout bij het verwijderen van geselecteerde items"
       ],
@@ -1201,6 +1274,9 @@
       ],
       "Failed to move all items from \"${ payload.content.name }\"": [
         "Het verplaatsen van alle items van \"${ payload.content.name }\" mislukt"
+      ],
+      "Failed to move folder": [
+        "Map verplaatsen mislukt"
       ],
       "Failed to move items": [
         "Items verplaatsen mislukt"
@@ -1256,6 +1332,9 @@
       "Failed to update domain name.": [
         "Domeinnaam bijwerken mislukt."
       ],
+      "Failed to update folder": [
+        "Kan de map niet bijwerken"
+      ],
       "Failed to update monitoring settings": [
         "Bijwerken van monitoringinstellingen mislukt"
       ],
@@ -1277,11 +1356,17 @@
       "Failed updating monitoring status for this email address": [
         "Bijwerken van de monitoring status voor dit e-mail adres mislukt"
       ],
+      "Failed updating monitoring status for this item": [
+        "Kan de monitoringstatus van dit item niet bijwerken"
+      ],
       "File could not be parsed": [
         "Bestand kon niet verwerkt worden"
       ],
       "File does not match expected format": [
         "Bestand komt niet overeen met verwacht formaat"
+      ],
+      "Folder name does not match": [
+        "Mapnaam komt niet overeen"
       ],
       "Import failed for vault \"${ vaultData.name }\": ${ errorMessage }": [
         "Importeren mislukt voor kluis \"${ vaultData.name }\": ${ errorMessage }"
@@ -1420,6 +1505,9 @@
       ],
       "This field requires a minimum of ${ minimumLength } characters.": [
         "Dit veld vereist een minimum van ${ minimumLength } tekens."
+      ],
+      "This invite is no longer available": [
+        "Deze uitnodiging is niet meer beschikbaar"
       ],
       "Too many failed attempts. Please sign in again.": [
         "Te veel mislukte pogingen. Log opnieuw in."
@@ -1615,6 +1703,12 @@
         "${ forwardedEmailsCount } doorgestuurd",
         "${ forwardedEmailsCount } doorgestuurd"
       ],
+      "${ grantsByShareId.size } selected": [
+        "${ grantsByShareId.size } geselecteerd"
+      ],
+      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
+        "${ importantBold } Dit voorkomt niet dat kijkers wachtwoorden op andere manieren kunnen ophalen."
+      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } wil een item delen met een groep die u beheert."
       ],
@@ -1631,6 +1725,9 @@
       "${ n } item": [
         "${ n } item",
         "${ n } items"
+      ],
+      "${ PASS_APP_NAME } wants to unlock the browser extension": [
+        "${ PASS_APP_NAME } wil de browserextensie ontgrendelen"
       ],
       "${ PASS_APP_NAME } will always be accessible": [
         "${ PASS_APP_NAME } zal altijd toegankelijk zijn"
@@ -1714,6 +1811,9 @@
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Met toegangstokens, gebruikt in combinatie met ${ passCliLink }, kunt u CI/CD automatiseren of uw AI-agent toegang geven tot wat hij nodig heeft om zijn werk uit te voeren."
       ],
+      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
+        "Krijg toegang tot uw ${ PASS_SHORT_APP_NAME }-gegevens als u geen internetverbinding hebt of als de servers van ${ BRAND_NAME } onbereikbaar zijn."
+      ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Voeg een betaalmethode toe zodat uw abonnement doorloopt wanneer uw proefperiode afloopt."
       ],
@@ -1728,6 +1828,9 @@
       ],
       "After successfully importing your data, you may delete the CSV file containing your passwords for security.": [
         "Na het importeren van uw gegevens kunt u het CSV-bestand verwijderen dat uw wachtwoorden voor beveiliging bevat."
+      ],
+      "Alert restored": [
+        "Melding hersteld"
       ],
       "Alias successfully disabled. You will no longer receive emails sent to ${ item.aliasEmail }": [
         "Alias is met succes uitgeschakeld. U zult geen e-mails meer ontvangen verzonden naar ${ item.aliasEmail }"
@@ -1846,14 +1949,26 @@
       "Canceled by user": [
         "Geannuleerd door gebruiker"
       ],
+      "Check ignored": [
+        "Genegeerde controleren"
+      ],
+      "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
+        "Controleren van ${ compromised.progress.completed } van ${ compromised.progress.total } wachtwoorden"
+      ],
       "Choose how you want to sign in": [
         "Kies uw loginmethode"
+      ],
+      "Choose vaults for \"${ token.Name }\" and set Viewer or Editor for each. Manager access (if any) is shown read-only.": [
+        "Kies kluizen voor “${ token.Name }” en stel voor elke kluis Lezer of Bewerker in. Beheerderstoegang (indien aanwezig) wordt alleen-lezen getoond."
       ],
       "Confirm your extra password to proceed with its removal.": [
         "Bevestig uw extra wachtwoord om verder te gaan met de verwijdering ervan."
       ],
       "Congratulations, your access has been confirmed": [
         "Gefeliciteerd, uw toegang werd bevestigd"
+      ],
+      "Contact your admin to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Neem contact op met uw beheerder om toegangstokens te maken en ${ PASS_APP_NAME } programmatisch te gebruiken."
       ],
       "Copied to clipboard": [
         "Gekopieerd naar het klembord"
@@ -1885,6 +2000,9 @@
       "Created item": [
         "Item aangemaakt"
       ],
+      "CSV offers a convenient format to view your data. However due to its simplicity, some data will not be included (custom fields, folder structure etc.). For a complete export, we recommend using a different format.": [
+        "CSV biedt een handig formaat om uw gegevens te bekijken. Vanwege de eenvoud worden echter sommige gegevens niet opgenomen (aangepaste velden, mapstructuur enz.). Voor een volledige export raden we aan een ander formaat te gebruiken."
+      ],
       "Current version": [
         "Huidige versie"
       ],
@@ -1905,6 +2023,9 @@
       ],
       "Didn't receive the code?": [
         "Geen code ontvangen?"
+      ],
+      "Disabled by your organization": [
+        "Uitgeschakeld door uw organisatie"
       ],
       "Disabling auto-lock": [
         "Automatisch vergrendelen uitschakelen"
@@ -2023,8 +2144,23 @@
       "Failed updating your vault organization": [
         "Het updaten van uw kluisorganisatie is mislukt."
       ],
+      "Field hidden. You can still autofill it.": [
+        "Veld verborgen. U kunt het nog steeds automatisch invullen."
+      ],
       "Fill in the CSV with your data": [
         "Vul de CSV in met uw gegevens"
+      ],
+      "Folder \"${ payload.folder.name }\" created": [
+        "Map “${ payload.folder.name }” aangemaakt"
+      ],
+      "Folder \"${ payload.folder.name }\" moved": [
+        "Map “${ payload.folder.name }” verplaatst"
+      ],
+      "Folder deleted": [
+        "Map verwijderd"
+      ],
+      "Folder renamed to \"${ payload.folder.name }\"": [
+        "Map hernoemd naar “${ payload.folder.name }”"
       ],
       "Follow those steps to import your data with a generic CSV:": [
         "Volg deze stappen om uw gegevens te importeren met een algemeen CSV-bestand:"
@@ -2042,6 +2178,9 @@
       "Forwarding address copied to clipboard. Send an email to this address and ${ Email } will receive it.": [
         "Doorstuuradres naar klembord gekopieerd. Verstuur een e-mail naar dit adres en ${ Email } zal het ontvangen."
       ],
+      "Full data sync to improve app performance. Thank you for your patience.": [
+        "Volledige gegevenssynchronisatie om de prestaties van de app te verbeteren. Bedankt voor uw geduld."
+      ],
       "Generated passwords will be stored for a period of ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.": [
         "Gegenereerde wachtwoorden worden opgeslagen voor een periode van ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week.",
         "Gegenereerde wachtwoorden worden opgeslagen voor een periode van ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } weken."
@@ -2051,6 +2190,9 @@
       ],
       "Get unlimited aliases, enjoy exclusive features, and support us by subscribing to Pass Plus.": [
         "Krijg ongelimiteerde aliassen, geniet van exclusieve functies, en ondersteun ons door te abonneren op Pass Plus."
+      ],
+      "Get unlimited aliases, enjoy exclusive features, and unlock all premium ${ BRAND_NAME } services by upgrading to ${ unlimited }.": [
+        "Krijg onbeperkte aliassen, geniet van exclusieve functies en ontgrendel alle premiumdiensten van ${ BRAND_NAME } door te upgraden naar ${ unlimited }."
       ],
       "Here's how it works:": [
         "Zo werkt het:"
@@ -2066,6 +2208,9 @@
       ],
       "Import the CSV file below.": [
         "Importeer het CSV-bestand hieronder."
+      ],
+      "Important:": [
+        "Belangrijk:"
       ],
       "Imported on ${ date }": [
         "Geïmporteerd op ${ date }"
@@ -2099,6 +2244,9 @@
       ],
       "invites you to access items in": [
         "nodigt u uit met toegang tot items in"
+      ],
+      "iOS and Android Apps": [
+        "iOS- en Android-apps"
       ],
       "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
         "Het lijkt erop dat u al bent aangemeld bij ${ PASS_APP_NAME }. Als u probeert in te loggen met een ander account, log dan eerst uit bij de extensie."
@@ -2195,6 +2343,9 @@
       "Moving all items from \"${ payload.content.name }\"": [
         "Alle items uit \"${ payload.content.name }\" verplaatsen"
       ],
+      "Moving an item to another vault will erase its secure links.": [
+        "Als u een item naar een andere kluis verplaatst, worden de beveiligde koppelingen ervan gewist."
+      ],
       "Moving items": [
         "Items verplaatsen"
       ],
@@ -2225,6 +2376,9 @@
       "No SSH keys found in ${ PASS_SHORT_APP_NAME }. Create SSH key items to use with the agent.": [
         "Geen SSH-sleutels gevonden in ${ PASS_SHORT_APP_NAME }. Maak SSH-sleutelitems aan om te gebruiken met de agent."
       ],
+      "No vault access": [
+        "Geen toegang tot kluis"
+      ],
       "No vaults available.": [
         "Geen kluizen beschikbaar."
       ],
@@ -2249,11 +2403,40 @@
       "Online access to ${ PASS_APP_NAME } will require a PIN code. You'll be logged out after 3 failed attempts.": [
         "Online-toegang tot ${ PASS_APP_NAME } vereist een PIN-code. U wordt uitgelogd na 3 mislukte pogingen."
       ],
+      "Only ${ count } item in \"${ folderName }\" will be moved. Items in subfolders will not be moved.": [
+        "Er wordt slechts ${ count } item in “${ folderName }” verplaatst. Items in submappen worden niet verplaatst.",
+        "Er worden slechts ${ count } items in “${ folderName }” verplaatst. Items in submappen worden niet verplaatst."
+      ],
+      "Only ${ count } item will be moved. Items in folders will not be moved.": [
+        "Er wordt slechts ${ count } item verplaatst. Items in mappen worden niet verplaatst.",
+        "Er worden slechts ${ count } items verplaatst. Items in mappen worden niet verplaatst."
+      ],
+      "Only aliases are shown": [
+        "Alleen aliassen worden getoond"
+      ],
+      "Only cards are shown": [
+        "Alleen kaarten worden weergegeven"
+      ],
+      "Only custom items are shown": [
+        "Alleen aangepaste items worden getoond"
+      ],
+      "Only identities are shown": [
+        "Alleen identiteiten worden getoond"
+      ],
+      "Only logins are shown": [
+        "Alleen logins worden getoond"
+      ],
+      "Only notes are shown": [
+        "Alleen notities worden weergegeven"
+      ],
       "Only tokens that expired in the last 30 days are shown. Older tokens are automatically deleted.": [
         "Alleen tokens die in de afgelopen 30 dagen zijn verlopen, worden weergegeven. Oudere tokens worden automatisch verwijderd."
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "Open uw Safari-instellingen voor de extensie en controleer of site toelatingen zijn ingeschakeld voor ${ BRAND_NAME }-domeinen"
+      ],
+      "Optional. Choose vaults and set a role for each: Viewer is read-only; Editor can create, edit, and delete items but cannot share vaults or manage members. You can change this later.": [
+        "Optioneel. Kies kluizen en stel voor elke kluis een rol in: Kijker is alleen-lezen; Bewerker kan items aanmaken, bewerken en verwijderen, maar kan geen kluizen delen of leden beheren. U kunt dit later wijzigen."
       ],
       "Our alerts prioritize safety. If you don’t recognize any of the breached information, you can safely ignore this report.": [
         "Onze waarschuwingen geven prioriteit aan veiligheid. Als u de geschonden informatie niet herkent, kunt u dit rapport gerust negeren."
@@ -2266,6 +2449,9 @@
       ],
       "Pass Plus trial": [
         "Proton Pass Plus-proefversie"
+      ],
+      "Password hidden. You can still autofill it.": [
+        "Wachtwoord verborgen. U kunt het nog steeds automatisch invullen."
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Wachtwoordvergrendeling succesvol geregistreerd. Gebruik het om ${ PASS_APP_NAME } te ontgrendelen"
@@ -2463,6 +2649,9 @@
       "Restoring trashed items...": [
         "Verwijderde items herstellen..."
       ],
+      "Scan to download": [
+        "Scannen om te downloaden"
+      ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
         "Scan om ${ PASS_APP_NAME } te downloaden voor iOS en Android"
       ],
@@ -2514,6 +2703,9 @@
       "Shared item invitation": [
         "Uitnodiging gedeeld item"
       ],
+      "Sign in and confirm in the browser window that just opened. ${ PASS_APP_NAME } will pick up automatically once you're done.": [
+        "Log in en bevestig in het browservenster dat zojuist is geopend. ${ PASS_APP_NAME } gaat automatisch verder zodra u klaar bent."
+      ],
       "Sign in to your account": [
         "Inloggen bij uw account"
       ],
@@ -2553,6 +2745,9 @@
       "Suggested": [
         "Voorgesteld"
       ],
+      "Switch to another folder or create an item in this folder": [
+        "Ga naar een andere map of maak een item in deze map"
+      ],
       "Switch to another vault or create an item in this vault": [
         "Wissel naar een andere kluis of maak een item aan in deze kluis"
       ],
@@ -2586,6 +2781,9 @@
       "The extra password will be required to use ${ PASS_APP_NAME }. It acts as an additional password on top of your ${ BRAND_NAME } password.": [
         "Het extra wachtwoord is nodig om ${ PASS_APP_NAME } te gebruiken. Het werkt als een extra wachtwoord bovenop uw ${ BRAND_NAME } wachtwoord."
       ],
+      "The folder is already here": [
+        "De map staat hier al"
+      ],
       "The following ${ totalIgnored } item could not be imported:": [
         "Het volgende ${ totalIgnored } item kon niet geïmporteerd worden:",
         "De volgende ${ totalIgnored } items konden niet geïmporteerd worden:"
@@ -2595,6 +2793,9 @@
       ],
       "The secure link has been removed": [
         "De beveiligde link is verwijderd"
+      ],
+      "The sign in was not confirmed in time.": [
+        "Het inloggen is niet op tijd bevestigd."
       ],
       "The text you're trying to paste is longer than the maximum allowed length of ${ maxLength } characters.": [
         "De tekst die u probeert te plakken is langer dan de maximaal toegelaten lengte van ${ maxLength } tekens."
@@ -2610,6 +2811,12 @@
       ],
       "This feature is currently experimental on Linux. Please ensure your system is up-to-date.": [
         "Dit is momenteel een experimentele functie op Linux. Zorg ervoor dat uw systeem up-to-date is."
+      ],
+      "This feature is not supported in your plan. Contact your admin to gain access.": [
+        "Deze functie wordt niet ondersteund in uw abonnement. Neem contact op met uw beheerder om toegang te krijgen."
+      ],
+      "This feature is not supported in your plan. Upgrade to unlock it for your organization.": [
+        "Deze functie wordt niet ondersteund in uw abonnement. Upgrade om deze voor uw organisatie te ontgrendelen."
       ],
       "This feature requires the ${ PASS_APP_NAME } desktop app to be installed and running during setup.": [
         "Deze functie vereist dat de desktop-app ${ PASS_APP_NAME } is geïnstalleerd en actief is tijdens de installatie."
@@ -2680,6 +2887,9 @@
       "Unconfigured": [
         "Niet geconfigureerd"
       ],
+      "Unlimited aliases, 2FA, dark web monitor": [
+        "Onbeperkt aantal aliassen, 2FA, dark-webmonitor"
+      ],
       "Unlimited hide-my-email aliases and advanced alias management": [
         "Onbeperkt hide-my-email aliassen en geavanceerd alias beheer"
       ],
@@ -2697,6 +2907,9 @@
       ],
       "Unlock ${ PASS_SHORT_APP_NAME } with your second password": [
         "Ontgrendel ${ PASS_SHORT_APP_NAME } met uw extra wachtwoord"
+      ],
+      "unlock the browser extension": [
+        "de browserextensie ontgrendelen"
       ],
       "Unpinning item...": [
         "Item losmaken..."
@@ -2718,6 +2931,9 @@
       ],
       "Upgrade to a paid plan to create multiple vaults.": [
         "Upgrade naar een betalend abonnement om meerdere kluizen aan te maken."
+      ],
+      "Upgrade your plan to create access tokens and use ${ PASS_APP_NAME } programmatically.": [
+        "Upgrade uw abonnement om toegangstokens te maken en ${ PASS_APP_NAME } programmatisch te gebruiken."
       ],
       "User's access removed": [
         "Toegang van verbruiker verwijderd"
@@ -2753,6 +2969,12 @@
       "Viewer": [
         "Bekijken"
       ],
+      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
+        "Lezers kunnen wachtwoorden nog steeds automatisch invullen, maar zien ze niet in ${ PASS_APP_NAME }. Dit ontmoedigt toevallig meekijken en verkleint het risico op onbedoelde openbaarmaking."
+      ],
+      "Viewers can still autofill. Editors and admins always see passwords.": [
+        "Kijkers kunnen nog steeds automatisch invullen. Bewerkers en beheerders zien altijd wachtwoorden."
+      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "We hebben moeite met het synchroniseren van gegevens naar uw lokale opslag. Zorg ervoor dat u voldoende schijfruimte heeft voor ${ PASS_SHORT_APP_NAME } om soepel te werken."
       ],
@@ -2771,6 +2993,9 @@
       ],
       "When enabled, you can still access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
         "Wanneer ingeschakeld, heeft u nog steeds toegang tot uw ${ PASS_SHORT_APP_NAME }-gegevens als u de internetverbinding verliest of als de servers van ${ BRAND_NAME } onbereikbaar zijn."
+      ],
+      "When moving items between vaults we will preserve up to the last 50 modifications performed to each item.": [
+        "Bij het verplaatsen van items tussen kluizen bewaren we maximaal de laatste 50 wijzigingen van elk item."
       ],
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Bij het verzenden van een e-mail van deze alias wordt ${ emailSender } weergegeven als afzender."
@@ -2792,6 +3017,9 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "U kunt nu uw tweede wachtwoord gebruiken om ${ PASS_SHORT_APP_NAME } offline te openen"
+      ],
+      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
+        "U kunt de offlinemodus op elk moment inschakelen in de instellingen van ${ BRAND_NAME } Pass."
       ],
       "You cannot change the mailboxes for this alias.": [
         "U kan het postvak IN voor deze alias niet veranderen."
@@ -2881,6 +3109,12 @@
       ],
       "Your information was found on ${ displayedDate }": [
         "Uw informatie is gevonden op ${ displayedDate }"
+      ],
+      "Your organization does not allow using 2FA codes stored in ${ PASS_APP_NAME }": [
+        "Uw organisatie staat het gebruik van tweestapsverificatiecodes die zijn opgeslagen in ${ PASS_APP_NAME } niet toe."
+      ],
+      "Your organization does not allow using passkeys stored in ${ PASS_APP_NAME }": [
+        "Uw organisatie staat het gebruik van in ${ PASS_APP_NAME } opgeslagen passkeys niet toe"
       ],
       "Your organization requires you to secure your access to ${ PASS_APP_NAME }": [
         "Uw organisatie vereist dat u uw toegang tot ${ PASS_APP_NAME } beveiligen"
@@ -3077,6 +3311,9 @@
       "All items": [
         "Alle items"
       ],
+      "Allow viewers to see passwords": [
+        "Lezers toestaan wachtwoorden te zien"
+      ],
       "Alphabetical": [
         "Alfabetisch"
       ],
@@ -3164,6 +3401,9 @@
       "Company": [
         "Bedrijf"
       ],
+      "Confirm folder name": [
+        "Mapnaam bevestigen"
+      ],
       "Confirm vault name": [
         "Bevestig naam van kluis"
       ],
@@ -3193,6 +3433,9 @@
       ],
       "Create a custom item": [
         "Maak een aangepast item"
+      ],
+      "Create a folder": [
+        "Map aanmaken"
       ],
       "Create a hide-my-email alias": [
         "Maak een Hide-my-email-alias"
@@ -3290,6 +3533,9 @@
       "Email or username": [
         "E-mailadres of gebruikersnaam"
       ],
+      "Email suggestions": [
+        "Suggesties per e-mail"
+      ],
       "Empty trash": [
         "Prullenbak leegmaken"
       ],
@@ -3358,6 +3604,9 @@
       ],
       "Folder": [
         "Map"
+      ],
+      "Folders": [
+        "Mappen"
       ],
       "For a one-off sharing": [
         "Voor eenmalig delen"
@@ -3448,6 +3697,9 @@
       ],
       "Imported on : ": [
         "Geïmporteerd op: "
+      ],
+      "In the past week": [
+        "In de afgelopen week"
       ],
       "Include numbers": [
         "Nummers toevoegen"
@@ -4201,6 +4453,33 @@
     "new_plans: feature": {
       "Advanced account protection": [
         "Geavanceerde accountbeveiliging"
+      ],
+      "Command line interface (CLI)": [
+        "Opdrachtregelinterface (CLI)"
+      ],
+      "Detailed activity logs": [
+        "Gedetailleerde activiteitslogboeken"
+      ],
+      "Enterprise policies": [
+        "Enterprise-beleid"
+      ],
+      "File attachment": [
+        "Bestandsbijlage"
+      ],
+      "Folders and subfolders": [
+        "Mappen en submappen"
+      ],
+      "Group sharing": [
+        "Delen met groepen"
+      ],
+      "SIEM integration": [
+        "SIEM-integratie"
+      ],
+      "SSH agent": [
+        "SSH-agent"
+      ],
+      "SSO and SCIM": [
+        "SSO en SCIM"
       ]
     },
     "Notification": {
@@ -4354,6 +4633,11 @@
         "U kunt bestanden toevoegen aan items voor een betere organisatie"
       ]
     },
+    "pass_upsell_2026: Action": {
+      "Get ${ planName }": [
+        "${ planName } nemen"
+      ]
+    },
     "PassOnboardingOffer": {
       "${ plusTitle } Lifetime for ${ plusLifetimePrice }": [
         "${ plusTitle } Levenslang voor ${ plusLifetimePrice }"
@@ -4425,6 +4709,9 @@
       "Enter username": [
         "Vul gebruikersnaam in"
       ],
+      "Folder name": [
+        "Mapnaam"
+      ],
       "Full Name": [
         "Volledige naam"
       ],
@@ -4451,6 +4738,9 @@
       ],
       "Please describe the problem and include any error messages": [
         "Beschrijf het probleem alstublieft en vermeld ook eventuele foutmeldingen"
+      ],
+      "Retype \"${ name }\" to confirm deletion": [
+        "Typ “${ name }” opnieuw om het verwijderen te bevestigen"
       ],
       "Search ${ pluralItemType } in ${ vaultName }": [
         "Zoek ${ pluralItemType } in ${ vaultName }"
@@ -4683,6 +4973,9 @@
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
       ],
+      "Access tokens are not included in your plan": [
+        "Toegangstokens zijn niet inbegrepen in uw abonnement"
+      ],
       "Access tokens require ${ PASS_APP_NAME } Plus": [
         "Voor toegangstokens is ${ PASS_APP_NAME } Plus vereist"
       ],
@@ -4782,11 +5075,17 @@
       "Create contact": [
         "Contact aanmaken"
       ],
+      "Create folder in \"${ vaultName }\"": [
+        "Map aanmaken in “${ vaultName }”"
+      ],
       "Create new access token": [
         "Maak een nieuw toegangstoken"
       ],
       "Create PIN code": [
         "Pincode aanmaken"
+      ],
+      "Create subfolder in \"${ folderName }\"": [
+        "Submap aanmaken in “${ folderName }”"
       ],
       "Created": [
         "Aangemaakt"
@@ -4822,11 +5121,17 @@
       "Delete domain": [
         "Domein verwijderen"
       ],
+      "Delete folder \"${ name }\"?": [
+        "Map “${ name }” verwijderen?"
+      ],
       "Delete mailbox": [
         "Mailbox verwijderen"
       ],
       "Delete this item?": [
         "Dit item verwijderen?"
+      ],
+      "Delete vault \"${ name }\"?": [
+        "Kluis “${ name }” verwijderen?"
       ],
       "Did you know?": [
         "Wist u dat?"
@@ -4845,6 +5150,9 @@
       ],
       "Domain ownership verification": [
         "Domeineigendom verificatie"
+      ],
+      "Enable offline mode": [
+        "Offlinemodus inschakelen"
       ],
       "Encrypted import": [
         "Versleutelde import"
@@ -4876,6 +5184,9 @@
       "Folder options": [
         "Mapopties"
       ],
+      "Get mobile and desktop apps": [
+        "Mobiele en desktopapps downloaden"
+      ],
       "Get mobile apps": [
         "Download mobiele apps"
       ],
@@ -4884,6 +5195,9 @@
       ],
       "Hidden vaults": [
         "Verborgen kluizen"
+      ],
+      "Hide passwords from viewers?": [
+        "Wachtwoorden verbergen voor kijkers?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-aliassen"
@@ -4957,15 +5271,31 @@
       "Minicalendar": [
         "Mini-agenda"
       ],
+      "Missing 2FA": [
+        "2FA ontbreekt"
+      ],
       "Modified": [
         "Gewijzigd"
       ],
       "Move \"${ folderName }\" to": [
         "Verplaats \"${ folderName }\" naar"
       ],
+      "Move ${ count } item to ${ target }": [
+        "${ count } item naar ${ target } verplaatsen",
+        "${ count } items naar ${ target } verplaatsen"
+      ],
       "Move ${ trashedItemsCount } item to trash?": [
         "${ trashedItemsCount } item naar prullenbak verplaatsen?",
         "${ trashedItemsCount } items naar prullenbak verplaatsen?"
+      ],
+      "Move all items to \"${ target }\"?": [
+        "Alle items naar “${ target }” verplaatsen?"
+      ],
+      "Move all items?": [
+        "Alle items verplaatsen?"
+      ],
+      "Move item to \"${ target }\"": [
+        "Item verplaatsen naar “${ target }”"
       ],
       "MX record": [
         "MX-record"
@@ -5000,6 +5330,9 @@
       "No shared secure links": [
         "Geen gedeelde beveiligde links"
       ],
+      "Not included in your plan": [
+        "Niet inbegrepen in uw abonnement"
+      ],
       "Open pagination": [
         "Paginering openen"
       ],
@@ -5008,6 +5341,9 @@
       ],
       "Our welcome gift to you": [
         "Ons welkomstgeschenk voor u"
+      ],
+      "Pass Monitor": [
+        "Pass Monitor"
       ],
       "Passkey": [
         "Toegangssleutel"
@@ -5061,6 +5397,9 @@
       "Remove secure link?": [
         "Beveiligde koppeling verwijderen?"
       ],
+      "Rename folder": [
+        "Map hernoemen"
+      ],
       "Reset history for this item?": [
         "Historiek van dit item resetten"
       ],
@@ -5076,6 +5415,9 @@
       "Reused ${ count } time": [
         "${ count } keer hergebruikt",
         "${ count } keer hergebruikt"
+      ],
+      "Reused password": [
+        "Hergebruikt wachtwoord"
       ],
       "Reused passwords": [
         "Hergebruikte wachtwoorden"
@@ -5115,6 +5457,9 @@
       ],
       "Shared via": [
         "Gedeeld via"
+      ],
+      "Sign in timed out": [
+        "Time-out bij inloggen"
       ],
       "Signing you in": [
         "U wordt ingelogd"
@@ -5158,6 +5503,9 @@
       "Unlock ${ brandNameJSX }": [
         "Ontgrendel ${ brandNameJSX }"
       ],
+      "Unlock Pass Plus": [
+        "Pass Plus ontgrendelen"
+      ],
       "Unverified": [
         "Niet geverifieerd"
       ],
@@ -5166,6 +5514,15 @@
       ],
       "Upgrade to check for compromised passwords": [
         "Upgrade om te controleren op gecompromitteerde wachtwoorden"
+      ],
+      "Upgrade to check for inactive 2FAs": [
+        "Upgrade om te controleren op inactieve 2FA’s"
+      ],
+      "Upgrade to check for reused passwords": [
+        "Upgrade om te controleren op hergebruikte wachtwoorden"
+      ],
+      "Upgrade your plan": [
+        "Upgrade uw abonnement"
       ],
       "URL matching": [
         "URL-overeenkomst"
@@ -5211,6 +5568,9 @@
       ],
       "Your exposed information": [
         "Uw blootgestelde informatie"
+      ],
+      "Your folder is empty": [
+        "Uw map is leeg"
       ],
       "Your new access token": [
         "Uw nieuwe toegangstoken"
@@ -5321,11 +5681,17 @@
       "A description of the problem is required": [
         "Een beschrijving van het probleem is vereist"
       ],
+      "Access token created, but some vault permissions could not be applied. Use Manage vault access to try again.": [
+        "Toegangstoken gemaakt, maar sommige kluismachtigingen konden niet worden toegepast. Gebruik Kluistoegang beheren om het opnieuw te proberen."
+      ],
       "Addresses already invited.": [
         "Adressen reeds uitgenodigd."
       ],
       "Aliases in trash will continue forwarding emails.": [
         "Aliassen in de prullenbak worden doorgestuurd naar e-mails."
+      ],
+      "All items in this folder including its subfolders will be deleted. You cannot undo this action.": [
+        "Alle items in deze map, inclusief de submappen, worden verwijderd. U kunt deze actie niet ongedaan maken."
       ],
       "All your trashed items will be permanently deleted. You cannot undo this action.": [
         "Al uw weggegooide items worden permanent verwijderd. U kunt deze actie niet ongedaan maken."
@@ -5410,6 +5776,9 @@
       "Failed to load breaches.": [
         "Kon inbreuken niet laden."
       ],
+      "Folder name is required": [
+        "Mapnaam is vereist"
+      ],
       "Identity could not be confirmed": [
         "Identiteit kon niet worden bevestigd"
       ],
@@ -5440,6 +5809,9 @@
       ],
       "Move to trash": [
         "Verplaats naar prullenbak"
+      ],
+      "Moving the folder here would exceed the maximum folder nesting level": [
+        "Als u de map hierheen verplaatst, wordt het maximale nestniveau van mappen overschreden"
       ],
       "No items": [
         "Geen items"
@@ -5540,6 +5912,9 @@
       "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
         "Kan niet inloggen bij ${ PASS_APP_NAME }. ${ additionalMessage }"
       ],
+      "Vault \"${ name }\" and all its items will be permanently deleted. You cannot undo this action.": [
+        "Kluis “${ name }” en alle bijbehorende items worden permanent verwijderd. U kunt dit niet ongedaan maken."
+      ],
       "Vault name is required": [
         "Kluisnaam is vereist"
       ],
@@ -5575,6 +5950,15 @@
       ],
       "You will no longer have access to this vault. To join it again, you will need a new invitation.": [
         "U zult geen toegang meer hebben tot deze kluis. Om opnieuw deel te nemen, heeft u een nieuwe uitnodiging nodig."
+      ],
+      "You've reached the maximum folder nesting level": [
+        "U heeft het maximale nestingsniveau van mappen bereikt"
+      ],
+      "You've reached the maximum number of folders at this level": [
+        "U heeft het maximale aantal mappen op dit niveau bereikt"
+      ],
+      "You've reached the maximum number of folders for this vault": [
+        "U heeft het maximale aantal mappen voor deze kluis bereikt"
       ],
       "Your administrator needs to create a vault for you before you can create items": [
         "Uw beheerder moet een kluis aanmaken voor u voordat u items kunt aanmaken"

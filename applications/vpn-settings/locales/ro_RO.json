@@ -295,6 +295,15 @@
       "${ BRAND_NAME } shop": [
         "Magazin ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 z"
+      ],
+      "7d": [
+        "7 z"
+      ],
       "About ${ name }": [
         "Despre ${ name }"
       ],
@@ -1432,6 +1441,9 @@
       "Show all": [
         "Arată tot"
       ],
+      "Show load history for ${ ip }": [
+        "Afișează istoricul încărcării pentru ${ ip }"
+      ],
       "Show more": [
         "Afișare mai mult"
       ],
@@ -2235,106 +2247,6 @@
         "Spațiul de stocare este partajat între toate serviciile ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Obțineți oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/lună"
-      ],
-      "15 GB storage": [
-        "15 GB de stocare"
-      ],
-      "2 individual accounts": [
-        "2 conturi individuale"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de stocare securizată"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB spațiu de stocare: de 40x mai mult față de planul actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de stocare securizată"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de stocare securizată"
-      ],
-      "6 individual accounts": [
-        "6 conturi individuale"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autentificator 2FA încorporat"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Reducerile se calculează față de prețul lunar standard. Abonamentul dvs. se va reînnoi la tariful anual standard atunci când se încheie ciclul de facturare."
-      ],
-      "Online document editor": [
-        "Editor de documente online"
-      ],
-      "Recover previous file versions": [
-        "Recuperați versiunile anterioare ale fișierelor"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protecție mai puternică împotriva amenințărilor cibernetice"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Număr nelimitat de foldere, etichete și filtre"
-      ],
-      "Use your own email domain": [
-        "Utilizați propriul domeniu de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Cea mai mare promoție a anului"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "pentru 12 luni"
-      ],
-      "Last chance to save big": [
-        "Ultima șansă pentru o reducere mare"
-      ],
-      "Protect your entire tribe": [
-        "Protejați-vă întreaga familie"
-      ],
-      "Protection for two in a single plan": [
-        "Protecție pentru două persoane într-un singur plan"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Reînnoire gratuită"
@@ -2497,6 +2409,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problemă ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problemă consolă administrator"
       ],
       "Application problem": [
         "Problemă aplicație"
@@ -5236,6 +5151,9 @@
       "Enter 6 digits": [
         "Introduceți 6 cifre"
       ],
+      "Enter a whole number": [
+        "Introduceți un număr întreg"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Introduceți numele de utilizator fără domeniu (@exemplu.com)."
       ],
@@ -5516,6 +5434,9 @@
       "Process aborted": [
         "Proces abandonat"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Fișierele de recuperare nu pot fi utilizate, deoarece contul nu are niciun fișier de recuperare activ. Încercați o altă metodă de recuperare."
+      ],
       "Request timed out": [
         "Solicitarea a expirat"
       ],
@@ -5603,12 +5524,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Numele folderului este prea lung. Alegeți alt nume."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Cheile din fișierul de recuperare nu pot fi validate. Contactați serviciul de asistență."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Cheile din fișierele de recuperare nu pot fi validate. Încărcați-le individual pentru mai multe informații."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Numele etichetei nu este valid. Alegeți alt nume."
       ],
@@ -5636,11 +5551,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "Totalul nu a putut fi calculat. Modificați suma pentru a reîncerca."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Fișierul încărcat nu este un fișier de recuperare sau o cheie privată. Verificați fișierul și reîncercați."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Aveți prea multe foldere în contul extern. Modificați opțiunile de importare pentru a șterge unele foldere."
       ],
       "There was an error, please try again.": [
         "A apărut o eroare. Reîncercați."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aceste fișiere de recuperare nu corespund datelor actuale de recuperare ale contului. Este posibil să fie învechite sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Acest cod sau legătură web nu mai este valid. Reîncercați."
@@ -5671,6 +5592,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Această frază nu vă poate recupera contul. Puteți genera una nouă pentru a vă asigura că acesta poate fi recuperat în viitor."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Acest fișier de recuperare nu se potrivește cu datele actuale de recuperare ale contului. Poate fi învechit sau să aparțină unui alt cont. Încercați o altă metodă de recuperare."
       ],
       "This service account no longer exists.": [
         "Acest cont de serviciu nu mai există."
@@ -9954,6 +9878,9 @@
       "We generated a strong password for you": [
         "Vi s-a generat o parolă puternică"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Vă recomandăm cu tărie utilizarea mai multor servere în locuri diferite, pentru a asigura redundanța."
+      ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "Monitorizăm internetul ascuns pentru cazurile în care informațiile personale (cum ar fi o adresă de e-mail sau o parolă folosită pe un site terță parte) vă sunt divulgate sau compromise."
       ],
@@ -10798,6 +10725,9 @@
       "Automatic email forwarding": [
         "Transferare automată mesaje"
       ],
+      "Average load": [
+        "Încărcare medie"
+      ],
       "Awarded": [
         "Acreditat"
       ],
@@ -11322,6 +11252,9 @@
       "Notification email address": [
         "Adresă de e-mail pentru notificări"
       ],
+      "Now": [
+        "Acum"
+      ],
       "Numbers": [
         "Cifre"
       ],
@@ -11378,6 +11311,9 @@
       ],
       "Payment method": [
         "Metoda de plată"
+      ],
+      "Peak load": [
+        "Încărcare de vârf"
       ],
       "Pending": [
         "În așteptare"
@@ -19012,9 +18948,6 @@
       ],
       "Billing cycle": [
         "Ciclu de facturare"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Blocați instrumentele de urmărire și programele malware"

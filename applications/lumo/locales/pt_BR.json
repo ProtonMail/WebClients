@@ -199,9 +199,6 @@
       "Get the apps": [
         "Obtenha os aplicativos"
       ],
-      "Get the deal": [
-        "Obtenha a oferta"
-      ],
       "Get verification code": [
         "Obter código de verificação"
       ],
@@ -508,7 +505,7 @@
         "${ ips } servidores VPN dedicados"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_APP_NAME }"
+        "Assistente de IA ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuário)",
@@ -518,14 +515,14 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } licenças"
+        "Licenças ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licenças de assistente de escrita"
+        "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -544,16 +541,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença do ${ LUMO_APP_NAME }",
-        "${ seats } licenças do ${ LUMO_APP_NAME }"
+        "${ seats } licença ${ LUMO_APP_NAME }",
+        "${ seats } licenças ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -602,7 +599,7 @@
         "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ LUMO_SHORT_APP_NAME } ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
       ]
     },
     "b2b_trials_2025_Info": {
@@ -616,10 +613,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -686,106 +683,6 @@
         "O espaço de armazenamento é compartilhado entre todos os serviços da ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveitar a oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mês"
-      ],
-      "15 GB storage": [
-        "15 GB de armazenamento"
-      ],
-      "2 individual accounts": [
-        "2 contas individuais"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de armazenamento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de armazenamento: 40x o seu plano atual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de armazenamento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de armazenamento seguro"
-      ],
-      "6 individual accounts": [
-        "6 contas individuais"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador A2F integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
-      ],
-      "Online document editor": [
-        "Editor de documentos on-line"
-      ],
-      "Recover previous file versions": [
-        "Recupere versões anteriores de arquivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Proteção mais forte contra ameaças cibernéticas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Pastas, marcadores e filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Use o seu próprio domínio de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "A maior promoção do ano"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "por 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última chance de economizar muito"
-      ],
-      "Protect your entire tribe": [
-        "Proteja toda a sua tribo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteção para duas pessoas em um único plano"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } mês",
@@ -830,7 +727,10 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -1096,7 +996,7 @@
         "Fechar"
       ],
       "Collapse ${ LUMO_SHORT_APP_NAME }": [
-        "Ocultar o ${ LUMO_SHORT_APP_NAME }"
+        "Recolher ${ LUMO_SHORT_APP_NAME }"
       ],
       "Connectors": [
         "Conectores"
@@ -1117,7 +1017,7 @@
         "Criações"
       ],
       "Custom ${ LUMO_SHORT_APP_NAME }s": [
-        "${ LUMO_SHORT_APP_NAME } personalizados"
+        "${ LUMO_SHORT_APP_NAME }s personalizados"
       ],
       "Dark": [
         "Escuro"
@@ -1141,7 +1041,7 @@
         "Exportar CSV"
       ],
       "Fix with ${ LUMO_SHORT_APP_NAME }": [
-        "Corrigir com o ${ LUMO_SHORT_APP_NAME }"
+        "Corrigir com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Generate from chats": [
         "Gerar a partir de bate-papos"
@@ -1150,7 +1050,7 @@
         "Gerar fluxo de trabalho"
       ],
       "Get ${ LUMO_SHORT_APP_NAME } Plus": [
-        "Obtenha o ${ LUMO_SHORT_APP_NAME } Plus"
+        "Obtenha ${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "Get started": [
         "Começar a usar"
@@ -1396,7 +1296,7 @@
     },
     "collider_2025: Characteristic": {
       "${ LUMO_SHORT_APP_NAME }'s code is fully open source, so anyone can independently verify that it's private and secure—and that we never use your data to train the model.": [
-        "O código do ${ LUMO_SHORT_APP_NAME } é totalmente de código aberto, para que qualquer pessoa possa verificar de forma independente que ele é privado e seguro — e que nós nunca usamos seus dados para treinar o modelo."
+        "O código de ${ LUMO_SHORT_APP_NAME } é totalmente aberto, para que qualquer pessoa possa verificar de forma independente que ele é privado e seguro — e que seus dados nunca são usados para treinar o modelo."
       ],
       "1 TB cloud storage": [
         "1 TB de armazenamento em nuvem"
@@ -1441,10 +1341,10 @@
         "Conexões VPN"
       ],
       "We keep no logs of what you ask, or what ${ LUMO_SHORT_APP_NAME } replies. Your chats can't be seen, shared, or used to profile you. ${ LUMO_SHORT_APP_NAME } saves nothing on our servers.": [
-        "Não mantemos registros do que você pergunta ou do que o ${ LUMO_SHORT_APP_NAME } responde. Seus bate-papos não podem ser vistos, compartilhados nem usados para criar seu perfil. O ${ LUMO_SHORT_APP_NAME } não salva nada em nossos servidores."
+        "Não mantemos registros das suas perguntas ou do que ${ LUMO_SHORT_APP_NAME } responde. Seus bate-papos não podem ser vistos, compartilhados nem usados para criar seu perfil. ${ LUMO_SHORT_APP_NAME } não salva nada em nossos servidores."
       ],
       "Your data isn't shared with advertisers, governments, or anyone else. ${ LUMO_SHORT_APP_NAME } is a European service subject to GDPR, so you can delete your data anytime.": [
-        "Seus dados não são compartilhados com anunciantes, governos ou qualquer outra pessoa. O ${ LUMO_SHORT_APP_NAME } é um serviço europeu sujeito ao GDPR, para que você possa excluir seus dados a qualquer momento."
+        "Seus dados não são compartilhados com anunciantes, governos ou qualquer outra pessoa. ${ LUMO_SHORT_APP_NAME } é um serviço europeu sujeito ao GDPR, para que você possa excluir seus dados a qualquer momento."
       ]
     },
     "collider_2025: Characteristic Title": {
@@ -1488,7 +1388,7 @@
         "resumiu mensagens antigas"
       ],
       "Summary ${ LUMO_SHORT_APP_NAME } uses for new replies": [
-        "Resumo que o ${ LUMO_SHORT_APP_NAME } usa nas novas respostas"
+        "Resumo que ${ LUMO_SHORT_APP_NAME } usa nas novas respostas"
       ],
       "Tool calls trimmed": [
         "Chamadas de ferramentas reduzidas"
@@ -1509,7 +1409,7 @@
         "escreveu um resumo da conversa"
       ],
       "Your chat history above is unchanged. ${ LUMO_SHORT_APP_NAME } uses the summary below when replying — scroll up anytime to read the original messages.": [
-        "Seu histórico de conversas acima permanece intacto. O ${ LUMO_SHORT_APP_NAME } usa o resumo abaixo para responder. Role para cima a qualquer momento para ler as mensagens originais."
+        "Seu histórico de bate-papo acima continua igual. ${ LUMO_SHORT_APP_NAME } usa o resumo abaixo para responder — role para cima para rever as mensagens originais."
       ]
     },
     "collider_2025: Context": {
@@ -1592,10 +1492,10 @@
         "${ apertusArticleLink } é um modelo de IA totalmente aberto, desenvolvido na Suíça em parceria com as principais universidades suíças. É mais adequado para tarefas cotidianas mais simples."
       ],
       "${ LUMO_SHORT_APP_NAME } references your saved memories to tailor responses — communication style, expertise, recurring tools, and long-running projects.": [
-        "O ${ LUMO_SHORT_APP_NAME } faz referência às suas memórias salvas para personalizar as respostas — estilo de comunicação, especialidade, ferramentas recorrentes e projetos de longa duração."
+        "${ LUMO_SHORT_APP_NAME } consulta suas memórias salvas para personalizar as respostas — estilo de comunicação, áreas de especialização, ferramentas recorrentes e projetos de longo prazo."
       ],
       "${ LUMO_SHORT_APP_NAME } will review chat-based memories and suggest merging duplicates and related entries. You'll see a preview and can approve or discard the changes before anything is replaced. Memories you wrote yourself are left unchanged.": [
-        "O ${ LUMO_SHORT_APP_NAME } revisará as memórias baseadas em conversas e sugerirá mesclar entradas duplicadas e relacionadas. Você verá uma prévia e poderá aprovar ou descartar as alterações antes de qualquer substituição. As memórias que você escreveu serão mantidas."
+        "${ LUMO_SHORT_APP_NAME } analisará as memórias baseadas em bate-papos e sugerirá a mesclagem de entradas duplicadas e relacionadas. Uma prévia será exibida para aprovar ou descartar as alterações antes que qualquer item seja substituído. As memórias escritas manualmente permaneceram inalteradas."
       ],
       "Add connectors, manage credentials, and set tool approval policies.": [
         "Adicione conectores, gerencie credenciais e defina políticas de aprovação de ferramentas."
@@ -1619,10 +1519,10 @@
         "Configure as preferências do aplicativo, os atalhos de teclado e as atualizações na janela de configurações da área de trabalho."
       ],
       "Connect an app or local folder so ${ LUMO_SHORT_APP_NAME } can help you find information, catch up on emails, and work with your files.": [
-        "Conecte um app ou uma pasta local para que o ${ LUMO_SHORT_APP_NAME } possa ajudar você a encontrar informações, colocar os e-mails em dia e trabalhar com seus arquivos."
+        "Conecte um app ou uma pasta local para que ${ LUMO_SHORT_APP_NAME } possa ajudar você a encontrar informações, colocar os e-mails em dia e trabalhar com seus arquivos."
       ],
       "Create a key to integrate ${ LUMO_SHORT_APP_NAME } with your scripts and tools.": [
-        "Crie uma chave para integrar o ${ LUMO_SHORT_APP_NAME } aos seus scripts e ferramentas."
+        "Crie uma chave para integrar ${ LUMO_SHORT_APP_NAME } aos seus scripts e ferramentas."
       ],
       "Create and revoke keys for your own programmatic access. Each key is shown only once.": [
         "Crie e revogue chaves para seu próprio acesso programático. Cada chave é exibida apenas uma vez."
@@ -1640,7 +1540,7 @@
         "Receba notificações quando ${ LUMO_SHORT_APP_NAME } concluir uma tarefa ou precisar da sua aprovação. Altere isso a qualquer momento nas Configurações."
       ],
       "Give ${ LUMO_SHORT_APP_NAME } access to your emails, messages, and files through connections that run locally on your device.": [
-        "Dê ao ${ LUMO_SHORT_APP_NAME } acesso aos seus e-mails, mensagens e arquivos por meio de conexões executadas localmente no seu dispositivo."
+        "Permita que ${ LUMO_SHORT_APP_NAME } acesse seus e-mails, mensagens e arquivos por meio de conexões executadas localmente no seu dispositivo."
       ],
       "High-performance model for complex tasks": [
         "Modelo de alto desempenho para tarefas complexas"
@@ -1661,13 +1561,13 @@
         "Última atualização em ${ formattedDate }"
       ],
       "Learn more about how to use ${ LUMO_SHORT_APP_NAME }": [
-        "Saiba mais sobre como usar o ${ LUMO_SHORT_APP_NAME }"
+        "Saiba mais sobre como usar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Let ${ LUMO_SHORT_APP_NAME } generate charts when they help explain an answer.": [
-        "Permita que o ${ LUMO_SHORT_APP_NAME } gere gráficos quando eles ajudarem a explicar uma resposta."
+        "Permite que ${ LUMO_SHORT_APP_NAME } gere gráficos quando eles ajudarem a explicar uma resposta."
       ],
       "Let ${ LUMO_SHORT_APP_NAME } open documents, code, and web pages in a canvas beside your chat. Change this for individual chats in Tools.": [
-        "Permita que o ${ LUMO_SHORT_APP_NAME } abra documentos, códigos e páginas da web em uma área de trabalho ao lado do seu bate-papo. Altere essa configuração para bate-papos individuais em Ferramentas."
+        "Permite que ${ LUMO_SHORT_APP_NAME } abra documentos, códigos e páginas da web em uma área de trabalho ao lado do seu bate-papo. Altere essa configuração para bate-papos individuais em Ferramentas."
       ],
       "Lightweight model for everyday tasks": [
         "Modelo leve para tarefas diárias"
@@ -1676,7 +1576,7 @@
         "As memórias são armazenadas criptografadas, apenas você pode acessá-las."
       ],
       "Memory lets ${ LUMO_SHORT_APP_NAME } remember stable preferences and context across general chats so you don't have to repeat yourself.": [
-        "A memória permite que o ${ LUMO_SHORT_APP_NAME } se lembre de preferências e contextos estáveis em chats gerais, para que você não precise se repetir."
+        "A memória permite que ${ LUMO_SHORT_APP_NAME } se lembre de preferências estáveis e do contexto entre bate-papos gerais para evitar repetições da sua parte."
       ],
       "More room for your ideas, projects, and everyday tasks. Upgrade for higher limits and unlimited projects and skills.": [
         "Mais espaço para suas ideias, projetos e tarefas do dia a dia. Mude para um plano superior para ter limites maiores e projetos e habilidades ilimitados."
@@ -1733,7 +1633,7 @@
         "Isso remove as memórias geradas a partir dos seus chats. As memórias que você mesmo adicionou serão mantidas."
       ],
       "This will permanently remove all saved memories. ${ LUMO_SHORT_APP_NAME } will no longer use them in future chats.": [
-        "Isso removerá permanentemente todas as memórias salvas. O ${ LUMO_SHORT_APP_NAME } não as usará mais em chats futuros."
+        "Isso removerá permanentemente todas as memórias salvas. ${ LUMO_SHORT_APP_NAME } deixará de usá-las em bate-papos futuros."
       ],
       "Try the new fully open, Swiss-made AI model developed with leading Swiss research institutions.": [
         "Experimente o novo modelo de IA, totalmente aberto e desenvolvido com instituições de pesquisa suíças de ponta."
@@ -1742,13 +1642,13 @@
         "Desativar a memória excluirá permanentemente todas as ${ memories.length } memórias salvas. Você poderá ativar a memória mais tarde, mas as memórias excluídas não poderão ser recuperadas."
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
-        "O que o ${ LUMO_SHORT_APP_NAME } pode consultar ao responder. Cada projeto pode alterar essas configurações para seus próprios bate-papos."
+        "O que ${ LUMO_SHORT_APP_NAME } pode consultar ao responder. Cada projeto pode alterar essas opções para seus próprios bate-papos."
       ],
       "Whether ${ LUMO_SHORT_APP_NAME } can also look up files from other projects.": [
-        "Se o ${ LUMO_SHORT_APP_NAME } também pode pesquisar arquivos de outros projetos."
+        "Se ${ LUMO_SHORT_APP_NAME } também pode pesquisar arquivos de outros projetos."
       ],
       "Which other chats can ${ LUMO_SHORT_APP_NAME } look up. Ghost chats are never searched.": [
-        "Quais outros bate-papos o ${ LUMO_SHORT_APP_NAME } pode pesquisar? Bate-papos inativos nunca são pesquisados."
+        "Quais outros bate-papos ${ LUMO_SHORT_APP_NAME } pode consultar. Bate-papos fantasma nunca são pesquisados."
       ],
       "Work with ${ MAIL_APP_NAME }, local folders, Slack, and more.": [
         "Trabalhe com ${ MAIL_APP_NAME }, pastas locais, Slack e muito mais."
@@ -1876,13 +1776,13 @@
         "Ocorreu um erro. Tente novamente."
       ],
       "That's a lot of files for ${ LUMO_SHORT_APP_NAME } to juggle. Remove some from this chat before uploading new ones to keep things purring.": [
-        "São muitos arquivos para o ${ LUMO_SHORT_APP_NAME } processar. Remova alguns deste chat antes de enviar novos para manter tudo funcionando perfeitamente."
+        "Arquivo demais para ${ LUMO_SHORT_APP_NAME } segurar no malabarismo. Remova alguns deste bate-papo antes de enviar novos para manter as garras firmes."
       ],
       "That's a lot of files for ${ LUMO_SHORT_APP_NAME } to juggle. Remove some from this project before uploading new ones to keep things purring.": [
-        "São muitos arquivos para o ${ LUMO_SHORT_APP_NAME } gerenciar. Remova alguns deste projeto antes de enviar novos para manter tudo funcionando perfeitamente."
+        "Arquivo demais para ${ LUMO_SHORT_APP_NAME } segurar no malabarismo. Remova alguns deste projeto antes de enviar novos para manter as garras firmes."
       ],
       "That's all the projects ${ LUMO_SHORT_APP_NAME } can keep purring at once. Delete one before creating a new one.": [
-        "Esse é o número máximo de projetos que o ${ LUMO_SHORT_APP_NAME } consegue manter ativos ao mesmo tempo. Exclua um antes de criar um novo."
+        "Esse é o máximo de projetos que ${ LUMO_SHORT_APP_NAME } consegue segurar nas patas ao mesmo tempo. Exclua um antes de criar outro."
       ],
       "The provided URL is invalid.": [
         "O URL fornecido é inválido."
@@ -1891,13 +1791,13 @@
         "Não foi possível analisar a resposta. A saída bruta é apresentada abaixo."
       ],
       "This chat is full to the whiskers. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring.": [
-        "Este chat está cheio até os bigodes. Inicie um novo chat para manter o ${ LUMO_SHORT_APP_NAME } funcionando perfeitamente."
+        "Este bate-papo está sem espaço nem para um cochilo. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ronronando."
       ],
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Essa conversa está muito longa para continuar. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando bem e ágil."
+        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
       ],
       "This project is full to the whiskers. Delete a conversation to make room for a new one and keep ${ LUMO_SHORT_APP_NAME } purring.": [
-        "Este projeto está cheio até os bigodes. Exclua uma conversa para abrir espaço para uma nova e manter o ${ LUMO_SHORT_APP_NAME } funcionando perfeitamente."
+        "Este projeto está sem espaço nem para um cochilo. Exclua uma conversa para abrir lugar a uma nova e manter ${ LUMO_SHORT_APP_NAME } ronronando."
       ],
       "This slide deck couldn't be read.": [
         "Não foi possível ler esta apresentação de slides."
@@ -1921,10 +1821,10 @@
         "Suas conversas não podem ser salvas no momento. Tudo o que você escrever será perdido se você recarregar a página."
       ],
       "Your existing ${ LUMO_SHORT_APP_NAME } data can't be decrypted with your current account keys. If you recover your previous keys it will become available again. You can keep using ${ LUMO_SHORT_APP_NAME } normally.": [
-        "Seus dados existentes do ${ LUMO_SHORT_APP_NAME } não podem ser descriptografados com as chaves atuais da conta. Se você recuperar as chaves anteriores, os dados ficarão disponíveis novamente. Você pode continuar usando o ${ LUMO_SHORT_APP_NAME } normalmente."
+        "Seus dados existentes de ${ LUMO_SHORT_APP_NAME } não podem ser descriptografados com as chaves atuais da conta. Se você recuperar as chaves anteriores, os dados ficarão disponíveis novamente. Você pode continuar usando ${ LUMO_SHORT_APP_NAME } normalmente."
       ],
       "Your existing ${ LUMO_SHORT_APP_NAME } data could not be decrypted with your available account keys. Recover your account keys, then retry.": [
-        "Não foi possível descriptografar seus dados existentes do ${ LUMO_SHORT_APP_NAME } com as chaves de conta disponíveis. Recupere as chaves da conta e tente novamente."
+        "Não foi possível descriptografar seus dados existentes de ${ LUMO_SHORT_APP_NAME } com suas chaves de conta disponíveis. Recupere suas chaves de conta e tente novamente."
       ],
       "Your settings couldn't be loaded, so what you see may be out of date. Reload the page to try again.": [
         "Não foi possível carregar suas configurações, então o que você vê pode estar desatualizado. Recarregue a página para tentar novamente."
@@ -1958,7 +1858,7 @@
         "Se tentar novamente não funcionar, volte em alguns minutos. Enquanto isso, estamos fazendo o possível para garantir que sua experiência seja a melhor possível."
       ],
       "If retrying doesn't work, check back later or consider upgrading to ${ LUMO_SHORT_APP_NAME } Plus to jump to the front of the line during peak times.": [
-        "Se tentar novamente não funcionar, volte mais tarde ou considere fazer upgrade para o ${ LUMO_SHORT_APP_NAME } Plus para ter prioridade durante os horários de pico."
+        "Se tentar novamente não funcionar, volte mais tarde ou considere fazer upgrade para ${ LUMO_SHORT_APP_NAME } Plus para ter prioridade durante os horários de pico."
       ],
       "Please try asking a different question or making a different request.": [
         "Tente fazer uma pergunta ou uma solicitação diferente."
@@ -1997,7 +1897,7 @@
         "Sua solicitação não foi enviada ou não pôde ser concluída. Tente enviá-la novamente."
       ],
       "Your request was queued but the connection was interrupted. This usually happens when ${ LUMO_SHORT_APP_NAME } is experiencing high demand. Please try again.": [
-        "Sua solicitação foi para a fila, mas a conexão foi interrompida. Isso geralmente acontece quando o ${ LUMO_SHORT_APP_NAME } está com alta demanda. Tente novamente."
+        "Sua solicitação foi colocada na fila, mas a conexão foi interrompida. Isso geralmente acontece quando ${ LUMO_SHORT_APP_NAME } enfrenta alta demanda. Tente novamente."
       ]
     },
     "collider_2025: Error Title": {
@@ -2032,10 +1932,10 @@
         "Você atingiu um limite de modelo"
       ],
       "You've reached your ${ LUMO_SHORT_APP_NAME } 2.0 Lite limit": [
-        "Você atingiu o limite do ${ LUMO_SHORT_APP_NAME } 2.0 Lite"
+        "O limite do modelo ${ LUMO_SHORT_APP_NAME } 2.0 Lite foi atingido"
       ],
       "You've reached your ${ LUMO_SHORT_APP_NAME } 2.0 Max limit": [
-        "Você atingiu o limite do ${ LUMO_SHORT_APP_NAME } 2.0 Max"
+        "O limite do modelo ${ LUMO_SHORT_APP_NAME } 2.0 Max foi atingido"
       ],
       "You've reached your Apertus 1.5 limit": [
         "Você atingiu seu limite do Apertus 1.5"
@@ -2175,7 +2075,7 @@
         "agora"
       ],
       "Review it in ${ LUMO_SHORT_APP_NAME } before sharing to Slack.": [
-        "Revise no ${ LUMO_SHORT_APP_NAME } antes de compartilhar no Slack."
+        "Revise em ${ LUMO_SHORT_APP_NAME } antes de compartilhar no Slack."
       ],
       "Stays on this device": [
         "Permanece neste dispositivo"
@@ -2268,21 +2168,21 @@
         "${ LUMO_CODE_NAME } lê seu projeto, realiza alterações, executa comandos e testes, e explica o que fez. Pede permissão antes de agir, e suas interações são criptografadas ao serem enviadas para ${ LUMO_SHORT_APP_NAME }. Acesse utilizando um plano que inclua a API de ${ LUMO_SHORT_APP_NAME }."
       ],
       "${ LUMO_SHORT_APP_NAME } can process a limited amount of information per conversation. This shows what's currently using that space. When it fills up, older messages are summarized — not deleted — so you can keep chatting. Your full chat history stays in the conversation.": [
-        "O ${ LUMO_SHORT_APP_NAME } pode processar uma quantidade limitada de informações por conversa. Aqui você vê o que está ocupando esse espaço. Quando ele se esgota, as mensagens antigas são resumidas, não excluídas, para você continuar conversando. O histórico completo permanece na conversa."
+        "${ LUMO_SHORT_APP_NAME } pode processar uma quantidade limitada de informações por conversa. Aqui aparece o que está usando esse espaço no momento. Quando ele enche, as mensagens mais antigas são resumidas — não excluídas — para que o bate-papo continue. Seu histórico completo permanece na conversa."
       ],
       "${ LUMO_SHORT_APP_NAME } can search ${ searchableFiles } of ${ totalFiles } file in this folder. Link a smaller folder to include the rest.": [
-        "O ${ LUMO_SHORT_APP_NAME } pode pesquisar ${ searchableFiles } de ${ totalFiles } arquivo nesta pasta. Vincule uma pasta menor para incluir o restante.",
-        "O ${ LUMO_SHORT_APP_NAME } pode pesquisar ${ searchableFiles } de ${ totalFiles } arquivos nesta pasta. Vincule uma pasta menor para incluir o restante."
+        "${ LUMO_SHORT_APP_NAME } pode pesquisar ${ searchableFiles } de ${ totalFiles } arquivo nesta pasta. Vincule uma pasta menor para incluir o restante.",
+        "${ LUMO_SHORT_APP_NAME } pode pesquisar ${ searchableFiles } de ${ totalFiles } arquivos nesta pasta. Vincule uma pasta menor para incluir o restante."
       ],
       "${ LUMO_SHORT_APP_NAME } never runs your functions. When the model wants one, the response ends with ${ toolCallsReason } and lists the calls with their JSON-encoded arguments. Run them, then repeat the request with the assistant message you received and one ${ toolRole } message per call, matched by ${ toolCallId }. Send the same tools again, and loop until the model stops asking.": [
-        "O ${ LUMO_SHORT_APP_NAME } nunca executa suas funções. Quando o modelo quiser uma, a resposta termina com ${ toolCallsReason } e lista as chamadas com seus argumentos codificados em JSON. Execute-as e, em seguida, repita a solicitação com a mensagem do assistente que você recebeu e uma mensagem ${ toolRole } por chamada, associada por ${ toolCallId }. Envie as mesmas ferramentas novamente e repita até que o modelo pare de pedir."
+        "${ LUMO_SHORT_APP_NAME } nunca executa suas funções. Quando o modelo quiser uma, a resposta termina com ${ toolCallsReason } e lista as chamadas com seus argumentos codificados em JSON. Execute-as e, em seguida, repita a solicitação com a mensagem do assistente que você recebeu e uma mensagem ${ toolRole } por chamada, associada por ${ toolCallId }. Envie as mesmas ferramentas novamente e repita até que o modelo pare de pedir."
       ],
       "${ LUMO_SHORT_APP_NAME } runs these tools and the model carries on with its answer in the same request, so you implement nothing. Enable each one by name in tools, as an object such as ${ nameOnlyTool }: a bare string is rejected.": [
         "${ LUMO_SHORT_APP_NAME } executa essas ferramentas e o modelo continua a resposta na mesma solicitação, então você não precisa implementar nada. Ative cada uma pelo nome nas ferramentas, como um objeto no formato ${ nameOnlyTool }: uma string simples será rejeitada."
       ],
       "${ onDemandCount } large file is read on demand: ${ LUMO_SHORT_APP_NAME } looks up the parts it needs instead of loading it all.": [
-        "${ onDemandCount } arquivo grande é lido sob demanda: o ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo.",
-        "${ onDemandCount } arquivos grandes são lidos sob demanda: o ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo."
+        "${ onDemandCount } arquivo grande é lido sob demanda: ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo.",
+        "${ onDemandCount } arquivos grandes são lidos sob demanda: ${ LUMO_SHORT_APP_NAME } consulta as partes necessárias em vez de carregar tudo."
       ],
       "${ planName } doesn't include ${ LUMO_SHORT_APP_NAME }": [
         "${ planName } não inclui ${ LUMO_SHORT_APP_NAME }"
@@ -2309,7 +2209,7 @@
         "Um agente de programação para o seu terminal, criado por ${ BRAND_NAME } ${ LUMO_SHORT_APP_NAME }"
       ],
       "A workflow that uploads a folder of PDFs, extracts text, asks ${ LUMO_SHORT_APP_NAME } to summarize each file, and writes one Markdown summary per document.": [
-        "Um fluxo de trabalho que envia uma pasta de PDFs, extrai o texto, pede para o ${ LUMO_SHORT_APP_NAME } resumir cada arquivo e grava um resumo em Markdown por documento."
+        "Um fluxo de trabalho que envia uma pasta de PDFs, extrai o texto, pede que ${ LUMO_SHORT_APP_NAME } resuma cada arquivo e gera um resumo em Markdown por documento."
       ],
       "About ${ estimatedDays } day left at current usage": [
         "Cerca de ${ estimatedDays } dia restante com o uso atual",
@@ -2354,6 +2254,9 @@
       "API calls": [
         "Chamadas de API"
       ],
+      "API key creation is turned off for your organization.": [
+        "A criação de API está desativada na sua organização."
+      ],
       "API key management is not available for your account at the moment.": [
         "O gerenciamento de chaves de API não está disponível para sua conta no momento."
       ],
@@ -2364,13 +2267,16 @@
         "Pergunte qualquer coisa ao ${ LUMO_SHORT_APP_NAME }"
       ],
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
-        "Peça ao administrador da sua organização para atribuir uma licença do ${ LUMO_SHORT_APP_NAME } à sua conta para usar a API."
+        "Peça ao administrador da sua organização para atribuir uma licença ${ LUMO_SHORT_APP_NAME } à sua conta para usar a API."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "Peça ao administrador da sua organização para atribuir uma licença ${ LUMO_SHORT_APP_NAME } à sua conta para criar chaves de API."
       ],
       "Ask your organization's admin to assign you a seat.": [
         "Peça para seu administrador da sua organização que atribuía sua licença."
       ],
       "Assign a ${ LUMO_SHORT_APP_NAME } seat to create a personal API key.": [
-        "Atribua uma licença do ${ LUMO_SHORT_APP_NAME } para criar uma chave de API pessoal."
+        "Atribua uma licença ${ LUMO_SHORT_APP_NAME } para criar uma chave de API pessoal."
       ],
       "Attached files": [
         "Arquivos anexados"
@@ -2391,7 +2297,7 @@
         "Tenha cuidado com domínios desconhecidos ou subdomínios excessivos"
       ],
       "Besides standard chunks, a streamed response can contain ${ toolCallEvent } events when a server-side tool call starts and ${ toolResultEvent } events when it finishes, paired by id. ${ LUMO_SHORT_APP_NAME } has already run those tools: use the events to show progress or sources. Calls to your own functions only arrive in ${ toolCallsDelta }. Skip any event you do not recognise.": [
-        "Além dos chunks padrão, uma resposta em streaming pode conter eventos ${ toolCallEvent } quando uma chamada de ferramenta no servidor começa e eventos ${ toolResultEvent } quando ela termina, pareados por id. O ${ LUMO_SHORT_APP_NAME } já executou essas ferramentas: use os eventos para mostrar o progresso ou as fontes. Chamadas para suas próprias funções chegam apenas em ${ toolCallsDelta }. Ignore qualquer evento que você não reconheça."
+        "Além dos chunks padrão, uma resposta em streaming pode conter eventos ${ toolCallEvent } quando uma chamada de ferramenta no servidor começa e eventos ${ toolResultEvent } quando ela termina, pareados por id. ${ LUMO_SHORT_APP_NAME } já executou essas ferramentas: use os eventos para mostrar o progresso ou as fontes. Chamadas para suas próprias funções chegam apenas em ${ toolCallsDelta }. Ignore qualquer evento que você não reconheça."
       ],
       "Bought on ${ storeName }. Manage or cancel it there.": [
         "Comprado na ${ storeName }. Gerencie ou cancele por lá."
@@ -2407,9 +2313,6 @@
       ],
       "Chat expiring very soon": [
         "Chat expirando muito em breve"
-      ],
-      "Chat usage isn't broken down by model. Select All models to include it.": [
-        "O uso do bate-papo não é detalhado por modelo. Selecione Todos os modelos para incluí-lo."
       ],
       "Check this is the site you expect to visit": [
         "Verifique se este é o site que você espera visitar"
@@ -2447,11 +2350,14 @@
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "As ferramentas personalizadas são funções no seu próprio código, descritas no formato de função da OpenAI ${ functionTool }. Você pode combiná-las com ferramentas do lado do servidor em uma única solicitação."
       ],
-      "Daily usage by token type": [
-        "Uso diário por tipo de token"
+      "Daily usage by source and token type": [
+        "Uso diário por fonte e tipo de token"
       ],
       "Data needed: ${ missing }": [
         "Dados necessários: ${ missing }"
+      ],
+      "Days are in UTC.": [
+        "Dias estão em UTC."
       ],
       "Describe a workflow in plain language and get a graph plus runnable code. Sign in to use this feature.": [
         "Descreva um fluxo de trabalho em linguagem simples e obtenha um gráfico com código executável. Faça login para usar este recurso."
@@ -2501,11 +2407,14 @@
       "Excluded": [
         "Excluído"
       ],
-      "Expired ": [
-        "Expirado "
+      "Expired ${ date }": [
+        "Expirado ${ date }"
       ],
-      "Expires ": [
-        "Expira "
+      "Expires ${ date }": [
+        "Expira ${ date }"
+      ],
+      "Expires today": [
+        "Expira hoje"
       ],
       "Expires tomorrow": [
         "Expira amanhã"
@@ -2544,7 +2453,7 @@
         "Contas gratuitas mantêm o histórico de conversas por 7 dias. Fale com o seu administrador para manter esta conversa."
       ],
       "Free accounts keep chat history for 7 days. This chat is past that window and will be permanently deleted unless you upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
-        "As contas gratuitas mantêm o histórico de bate-papo por 7 dias. Este bate-papo já ultrapassou esse prazo e será excluído permanentemente, a menos que você faça o upgrade para o ${ LUMO_SHORT_APP_NAME } Plus."
+        "As contas Free mantêm o histórico de bate-papo por 7 dias. Este bate-papo já ultrapassou esse prazo e será excluído permanentemente, a menos que você faça o upgrade para ${ LUMO_SHORT_APP_NAME } Plus."
       ],
       "Free space": [
         "Espaço livre"
@@ -2562,7 +2471,7 @@
         "Gerando…"
       ],
       "Given a topic, use ${ LUMO_SHORT_APP_NAME } to outline sub-questions, answer each in turn, and merge the answers into a single structured brief.": [
-        "Dado um tópico, use o ${ LUMO_SHORT_APP_NAME } para esboçar subperguntas, responder a cada uma delas por vez e mesclar as respostas em um único documento estruturado."
+        "Dado um tema, use ${ LUMO_SHORT_APP_NAME } para listar subperguntas, responder a cada uma e consolidar tudo em um único resumo estruturado."
       ],
       "High load": [
         "Carga alta"
@@ -2577,7 +2486,7 @@
         "No código gerado, use Authorization: Bearer, model \"auto\", stream: true e análise segura de nulos (null-safe) de choices[].delta (delta pode ser nulo; apenas anexe o conteúdo da string)."
       ],
       "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Inativa. Não pode usar a API do ${ LUMO_APP_NAME }."
+        "Inativa. Não pode usar a API de ${ LUMO_APP_NAME }."
       ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Receba uma mensagem do cliente, classifique a urgência e o tópico com ${ LUMO_SHORT_APP_NAME }, determine se é necessário escaloná-la e, em seguida, redija uma resposta ou a encaminhe para um atendente humano."
@@ -2598,7 +2507,7 @@
         "Menos de um dia restante com o uso atual"
       ],
       "Load two versions of a policy, ask ${ LUMO_SHORT_APP_NAME } to list differences and risks, then produce a short recommendation for which version to adopt.": [
-        "Carregue duas versões de uma política, solicite ao ${ LUMO_SHORT_APP_NAME } que liste as diferenças e os riscos e, em seguida, elabore uma recomendação sucinta sobre qual versão adotar."
+        "Carregue duas versões de uma política, peça a ${ LUMO_SHORT_APP_NAME } para listar diferenças e riscos e gere uma recomendação curta de qual versão adotar."
       ],
       "Loading": [
         "Carregando"
@@ -2642,14 +2551,14 @@
       "Monitor your API balance, tokens, and spending controls.": [
         "Monitore seu saldo da API, tokens e controles de gastos."
       ],
-      "Monitor your API usage and organization balance status.": [
-        "Monitore o uso da API e o status do saldo da organização."
+      "Monitor your API token usage.": [
+        "Monitore seu uso de token da API."
+      ],
+      "Monitor your API usage.": [
+        "Monitore seu uso de API."
       ],
       "Monitor your balance, usage, spending controls, and access.": [
         "Monitore seu saldo, uso, controles de gastos e acesso."
-      ],
-      "Monitor your organization's API balance and token usage.": [
-        "Monitore o saldo de API e uso de tolen na sua organização"
       ],
       "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
         "Limite de gastos mensais atingido. As recargas automáticas estão pausadas até o próximo mês."
@@ -2745,7 +2654,7 @@
         "A exportação em PDF falhou. A visualização de impressão foi aberta. Escolha “Salvar como PDF” na janela de impressão."
       ],
       "Pending invitation. Can't use the ${ LUMO_APP_NAME } API until they accept.": [
-        "Convite pendente. Não posso usar o ${ LUMO_APP_NAME } até que o convite seja aceito."
+        "Convite pendente. Não é possível usar a API do ${ LUMO_APP_NAME } até que o convite seja aceito."
       ],
       "Please share what you expected": [
         "Compartilhe o que você esperava"
@@ -2784,7 +2693,7 @@
         "Esgotou"
       ],
       "Read a batch of text files, extract people, organizations, and dates with ${ LUMO_SHORT_APP_NAME }, then emit a CSV of entities per file.": [
-        "Ler um lote de arquivos de texto, extrair pessoas, organizações e datas com o ${ LUMO_SHORT_APP_NAME } e depois gerar um CSV de entidades por arquivo."
+        "Leia um lote de arquivos de texto, extraia pessoas, organizações e datas com ${ LUMO_SHORT_APP_NAME } e gere um CSV com as entidades por arquivo."
       ],
       "Relevant files will be automatically retrieved based on your questions.": [
         "Os arquivos relevantes serão recuperados automaticamente com base em suas perguntas."
@@ -2829,7 +2738,7 @@
         "Nota de segurança: nunca inclua chaves de API no código do lado do cliente. Use variáveis de ambiente e um proxy do lado do servidor em ambiente de produção."
       ],
       "Send images as ${ imageUrlPart } content parts holding a base64 data URL (PNG, JPEG, GIF or WebP); remote URLs are not supported. Every image gets an ID, which the image tools take. To choose it, put one ${ imageMarker } marker per image in the text of the same message: markers are matched to images by position. Images without a marker get a generated ID. To keep working on an image ${ LUMO_SHORT_APP_NAME } generated, send it back in the assistant message that produced it, with the id from its ${ imageDataEvent } event. Keep to 10 images or fewer per request.": [
-        "Envie imagens como partes de conteúdo ${ imageUrlPart } contendo uma data URL em base64 (PNG, JPEG, GIF ou WebP); URLs remotas não são compatíveis. Cada imagem recebe um ID, que é usado pelas ferramentas de imagem. Para escolhê-lo, coloque um marcador ${ imageMarker } por imagem no texto da mesma mensagem: os marcadores são associados às imagens pela posição. Imagens sem marcador recebem um ID gerado. Para continuar trabalhando em uma imagem gerada pelo ${ LUMO_SHORT_APP_NAME }, envie-a de volta na mensagem do assistente que a produziu, com o id do respectivo evento ${ imageDataEvent }. Limite-se a no máximo 10 imagens por solicitação."
+        "Envie imagens como partes de conteúdo ${ imageUrlPart } contendo um URL de dados em base64 (PNG, JPEG, GIF ou WebP); URLs remotos não são compatíveis. Cada imagem recebe um ID, aceito pelas ferramentas de imagem. Para escolhê-lo, insira um marcador ${ imageMarker } por imagem no texto da mesma mensagem: os marcadores são associados às imagens por posição. Imagens sem marcador recebem um ID gerado. Para continuar trabalhando em uma imagem gerada por ${ LUMO_SHORT_APP_NAME }, envie-a de volta na mensagem do assistente que a gerou, com o ID do evento ${ imageDataEvent }. Limite a 10 imagens ou menos por solicitação."
       ],
       "Shared by ${ file.sharedBy }": [
         "Compartilhado por ${ file.sharedBy }"
@@ -2859,7 +2768,7 @@
         "Inicie sessão para gerar fluxos de trabalho com ${ LUMO_SHORT_APP_NAME }."
       ],
       "Sign in to view API usage and balance for ${ LUMO_SHORT_APP_NAME }.": [
-        "Entre para ver o uso e o saldo da API do ${ LUMO_SHORT_APP_NAME }."
+        "Inicie sessão para ver o uso e o saldo da API de ${ LUMO_SHORT_APP_NAME }."
       ],
       "Slide ${ slideNumber }": [
         "Slide ${ slideNumber }"
@@ -2886,10 +2795,10 @@
         "Informar o idioma que você fala ajuda o ditado a transcrever sua voz com precisão."
       ],
       "The ${ LUMO_APP_NAME } API is turned off for your organization.": [
-        "A API do ${ LUMO_APP_NAME } está desativada na sua organização."
+        "A API de ${ LUMO_APP_NAME } está desativada na sua organização."
       ],
       "The ${ LUMO_SHORT_APP_NAME } API gives you programmatic access to language models with ${ BRAND_NAME }'s privacy architecture built in. No data training on your requests. No tracking.": [
-        "A API do ${ LUMO_SHORT_APP_NAME } oferece a você acesso programático a modelos de linguagem com a arquitetura de privacidade integrada da ${ BRAND_NAME }. Sem treinamento de dados com as suas solicitações. Sem rastreamento."
+        "A API de ${ LUMO_SHORT_APP_NAME } oferece a você acesso programático a modelos de linguagem com a arquitetura de privacidade integrada da ${ BRAND_NAME }. Sem treinamento de dados com as suas solicitações. Sem rastreamento."
       ],
       "There was an error processing this file.": [
         "Houve um erro ao processar este arquivo."
@@ -2907,19 +2816,19 @@
         "Este chat ultrapassou o período de retenção gratuita e será excluído permanentemente. Fale com seu administrador para mantê-lo."
       ],
       "This chat will be removed in 2 days. Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to keep it.": [
-        "Este chat será removido em 2 dias. Faça o upgrade para o ${ LUMO_SHORT_APP_NAME } Plus para mantê-lo."
+        "Este bate-papo será removido em 2 dias. Faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus para mantê-lo."
       ],
       "This chat will be removed today unless you upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
-        "Este chat será removido hoje, a menos que você faça upgrade para o ${ LUMO_SHORT_APP_NAME } Plus."
+        "Este bate-papo será removido hoje, a menos que você faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus."
       ],
       "This chat will be removed tomorrow unless you upgrade to ${ LUMO_SHORT_APP_NAME } Plus.": [
-        "Este chat será removido amanhã, a menos que você faça upgrade para o ${ LUMO_SHORT_APP_NAME } Plus."
+        "Este bate-papo será removido amanhã, a menos que você faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus."
       ],
       "This conversation contains many images. ${ LUMO_SHORT_APP_NAME } will only see the most recent ${ MAX_IMAGES_PER_REQUEST } images.": [
-        "Esta conversa contém muitas imagens. O ${ LUMO_SHORT_APP_NAME } verá apenas as ${ MAX_IMAGES_PER_REQUEST } imagens mais recentes."
+        "Esta conversa contém muitas imagens. ${ LUMO_SHORT_APP_NAME } verá apenas as ${ MAX_IMAGES_PER_REQUEST } imagens mais recentes."
       ],
       "This conversation contains many PDF pages with images. ${ LUMO_SHORT_APP_NAME } will only see the most recent ${ MAX_PDF_PAGE_IMAGES_PER_REQUEST } of them, but still reads the full text of every PDF.": [
-        "Esta conversa contém muitas páginas de PDF com imagens. O ${ LUMO_SHORT_APP_NAME } verá apenas as ${ MAX_PDF_PAGE_IMAGES_PER_REQUEST } mais recentes, mas continuará lendo o texto completo de todos os PDFs."
+        "Esta conversa contém muitas páginas de PDF com imagens. ${ LUMO_SHORT_APP_NAME } verá apenas as ${ MAX_PDF_PAGE_IMAGES_PER_REQUEST } mais recentes, mas continuará lendo o texto completo de todos os PDFs."
       ],
       "This conversation's full history is also shared by default to help us improve even further. You can opt out on the next dialog.": [
         "O histórico completo desta conversa também é compartilhado por padrão para nos ajudar a melhorar ainda mais. Você pode desativar isso na próxima janela."
@@ -2943,10 +2852,10 @@
         "Para continuar uma conversa em streaming, adicione as chamadas de ferramenta do servidor às mensagens que você enviar em seguida: uma mensagem do assistente com o texto transmitido antes das chamadas e o respectivo ${ toolCallsField } (argumentos como string JSON), uma mensagem ${ toolRole } por resultado (conteúdo como string JSON) e, depois, o texto transmitido após os resultados como outra mensagem do assistente."
       ],
       "To get ${ LUMO_SHORT_APP_NAME }, ask your organization's admin to add ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }.": [
-        "Para ter o ${ LUMO_SHORT_APP_NAME }, peça ao administrador da sua organização para adicionar o ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }."
+        "Para ter ${ LUMO_SHORT_APP_NAME }, peça ao administrador da sua organização para adicionar ${ PLAN_NAMES[PLANS.LUMO_BUSINESS] }."
       ],
       "To get a ${ LUMO_SHORT_APP_NAME } plan, please ask your family admin.": [
-        "Para obter um plano do ${ LUMO_SHORT_APP_NAME }, peça ao seu administrador da família."
+        "Para obter um plano de ${ LUMO_SHORT_APP_NAME }, peça ao seu administrador da família."
       ],
       "To get started, please open ${ DRIVE_APP_NAME } to set up your secure storage.": [
         "Para começar, abra ${ DRIVE_APP_NAME } para configurar o armazenamento seguro."
@@ -2979,7 +2888,7 @@
         "Faça upgrade para ter chats ilimitados, projetos, envios de arquivos maiores e muito mais."
       ],
       "Upload files or add them from ${ DRIVE_APP_NAME } to give ${ LUMO_SHORT_APP_NAME } context. ${ LUMO_SHORT_APP_NAME } creations from this chat will appear here.": [
-        "Envie arquivos ou adicione-os do ${ DRIVE_APP_NAME } para dar contexto ao ${ LUMO_SHORT_APP_NAME }. As criações do ${ LUMO_SHORT_APP_NAME } nesta conversa aparecerão aqui."
+        "Envie arquivos ou adicione-os do ${ DRIVE_APP_NAME } para dar contexto a ${ LUMO_SHORT_APP_NAME }. As criações de ${ LUMO_SHORT_APP_NAME } neste bate-papo aparecerão aqui."
       ],
       "Upload from your computer": [
         "Enviar do seu computador"
@@ -3024,7 +2933,7 @@
         "Quando você envia um feedback, sua solicitação e esta resposta são encaminhadas à ${ BRAND_NAME } para análise e aprimoramento."
       ],
       "With ${ BRAND_NAME }, the first time you run ${ LUMO_CODE_COMMAND }.": [
-        "Com ${ BRAND_NAME }, na primeira vez que executar ${ LUMO_CODE_COMMAND }."
+        "Com a ${ BRAND_NAME }, na primeira vez que executar ${ LUMO_CODE_COMMAND }."
       ],
       "You are about to visit an external website:": [
         "Você está prestes a visitar um site externo:"
@@ -3057,7 +2966,7 @@
         "Suas memórias já estão bem organizadas."
       ],
       "Your organization already has ${ LUMO_SHORT_APP_NAME }": [
-        "Sua organização já tem o ${ LUMO_SHORT_APP_NAME }"
+        "Sua organização já tem ${ LUMO_SHORT_APP_NAME }"
       ],
       "Your organization has not allowed API access for your account. Contact your organization administrator to request access.": [
         "Sua organização não permitiu o acesso à API para sua conta. Entre em contato com o administrador da organização para solicitar acesso."
@@ -3066,7 +2975,7 @@
         "Sua organização desativou a criação de chave de API. Entre em contato com seu administrador."
       ],
       "Your organization's plan doesn't include ${ LUMO_SHORT_APP_NAME }": [
-        "O plano da sua organização não inclui o ${ LUMO_SHORT_APP_NAME }"
+        "O plano da sua organização não inclui ${ LUMO_SHORT_APP_NAME }"
       ],
       "Your plan doesn't include API access.": [
         "Seu plano não inclui acesso à API"
@@ -3117,9 +3026,6 @@
       ],
       "${ contextLength } context": [
         "Contexto de ${ contextLength }"
-      ],
-      "${ formattedAmount } per 1M tokens": [
-        "${ formattedAmount } por 1M de tokens"
       ],
       "Added": [
         "Adicionado"
@@ -3174,12 +3080,6 @@
       ],
       "Chat": [
         "Bate-papo"
-      ],
-      "Chat input": [
-        "Entrada do chat"
-      ],
-      "Chat output": [
-        "Resposta do chat"
       ],
       "Code language": [
         "Linguagem de programação"
@@ -3291,9 +3191,6 @@
       ],
       "Optional": [
         "Opcional"
-      ],
-      "Organization API balance": [
-        "Saldo da API da organização"
       ],
       "Other": [
         "Outros"
@@ -3646,7 +3543,7 @@
         "Um novo espaço para suas criações"
       ],
       "Documents, code, and web pages now open in a canvas beside your chat. Ask ${ LUMO_SHORT_APP_NAME } for changes, compare versions, and download your work.": [
-        "Documentos, códigos e páginas da web agora abrem em uma área de edição ao lado da conversa. Peça alterações ao ${ LUMO_SHORT_APP_NAME }, compare versões e baixe seu trabalho."
+        "Documentos, códigos e páginas da web agora abrem em uma tela ao lado do seu bate-papo. Peça alterações a ${ LUMO_SHORT_APP_NAME }, compare versões e baixe seu trabalho."
       ],
       "Settings": [
         "Configurações"
@@ -3683,17 +3580,11 @@
       "Expiring soon": [
         "Expirando em breve"
       ],
-      "Organization API requests are paused. Contact your organization administrator to top up the balance.": [
-        "As solicitações à API da organização estão pausadas. Entre em contato com o administrador para adicionar créditos ao saldo."
-      ],
       "The last payment did not go through.": [
         "O último pagamento não foi concluído."
       ],
       "Your API balance is running low. Top up your balance to avoid interruptions.": [
         "Seu saldo da API está acabando. Adicione créditos para evitar interrupções."
-      ],
-      "Your organization API balance is running low. Contact your organization administrator to avoid interruptions.": [
-        "O saldo da API da sua organização está acabando. Entre em contato com o administrador para evitar interrupções."
       ]
     },
     "collider_2025: Store name": {
@@ -3770,7 +3661,7 @@
         "${ LUMO_SHORT_APP_NAME } Business"
       ],
       "${ LUMO_SHORT_APP_NAME } Desktop settings": [
-        "Configurações do ${ LUMO_SHORT_APP_NAME } para computador"
+        "Configurações de ${ LUMO_SHORT_APP_NAME } para computador"
       ],
       "${ LUMO_SHORT_APP_NAME } Free": [
         "${ LUMO_SHORT_APP_NAME } Free"
@@ -3779,7 +3670,7 @@
         "${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "${ LUMO_SHORT_APP_NAME }, included in ${ planName }": [
-        "${ LUMO_SHORT_APP_NAME }, incluído no ${ planName }"
+        "${ LUMO_SHORT_APP_NAME }, incluso em ${ planName }"
       ],
       "${ LUMO_SHORT_APP_NAME }, included in your business plan": [
         "${ LUMO_SHORT_APP_NAME }, incluído no seu plano empresarial"
@@ -3807,6 +3698,9 @@
       ],
       "API overview": [
         "Visão geral da API"
+      ],
+      "API usage": [
+        "Uso de API"
       ],
       "API usage & balance": [
         "Uso e saldo da API"
@@ -3905,7 +3799,7 @@
         "Começando"
       ],
       "Go further with ${ LUMO_SHORT_APP_NAME } Plus": [
-        "Vá além com o ${ LUMO_SHORT_APP_NAME } Plus"
+        "Vá além com ${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "Got a minute?": [
         "Tem um minuto?"
@@ -3932,13 +3826,13 @@
         "Faça sua primeira solicitação"
       ],
       "Meet ${ LUMO_SHORT_APP_NAME } for desktop": [
-        "Conheça o ${ LUMO_SHORT_APP_NAME } para computador"
+        "Conheça ${ LUMO_SHORT_APP_NAME } para computador"
       ],
       "Meet Apertus 1.5": [
         "Conheça Apertus 1.5"
       ],
       "Meet the ${ LUMO_SHORT_APP_NAME } desktop app": [
-        "Conheça o aplicativo do ${ LUMO_SHORT_APP_NAME } para computador"
+        "Conheça o aplicativo ${ LUMO_SHORT_APP_NAME } para computador"
       ],
       "Member usage": [
         "Uso de membro"
@@ -3989,7 +3883,7 @@
         "Personaliza os bate-papos gerais"
       ],
       "Project chats in Recent": [
-        "Bate-papos do projeto em Recentes"
+        "Bate-papos de projetos em Recentes"
       ],
       "Project files": [
         "Arquivos de projeto"
@@ -4073,7 +3967,7 @@
         "Pesquisa na web"
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
-        "O que o ${ LUMO_SHORT_APP_NAME } consegue ver?"
+        "O que ${ LUMO_SHORT_APP_NAME } consegue ver?"
       ],
       "Workflow Builder": [
         "Construtor de fluxo de trabalho"
@@ -4105,17 +3999,17 @@
     },
     "collider_2025: Tooltip": {
       "${ LUMO_SHORT_APP_NAME } updates chat-based memories every ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } messages. ${ promptsUntilAutoSave } message left until the next update.": [
-        "O ${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas no chat a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens. Resta ${ promptsUntilAutoSave } mensagem até a próxima atualização.",
-        "O ${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas no chat a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens. Restam ${ promptsUntilAutoSave } mensagens até a próxima atualização."
+        "${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas em bate-papo a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens. Resta ${ promptsUntilAutoSave } mensagem para a próxima atualização.",
+        "${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas em bate-papo a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens. Restam ${ promptsUntilAutoSave } mensagens até a próxima atualização."
       ],
       "Contact your admin to upgrade": [
         "Entre em contato com seu administrador para fazer upgrade"
       ],
       "Every ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } messages in general chats, ${ LUMO_SHORT_APP_NAME } extracts short excerpts and adds new chat-based memories in the background.": [
-        "A cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens em chats gerais, o ${ LUMO_SHORT_APP_NAME } extrai pequenos trechos e adiciona novas memórias baseadas no chat em segundo plano."
+        "A cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens em bate-papos gerais, ${ LUMO_SHORT_APP_NAME } extrai pequenos trechos e adiciona novas memórias baseadas no chat em segundo plano."
       ],
       "When enabled, ${ LUMO_SHORT_APP_NAME } updates chat-based memories every ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } messages in general chats. Only short excerpts are sent.": [
-        "Quando ativada, o ${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas no chat a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens em chats gerais. Apenas trechos curtos são enviados."
+        "Quando ativada, ${ LUMO_SHORT_APP_NAME } atualiza as memórias baseadas em bate-papos a cada ${ MEMORY_AUTO_SAVE_PROMPT_THRESHOLD } mensagens em bate-papos gerais. Apenas trechos curtos são enviados."
       ]
     },
     "collider_2025: Top nav link": {
@@ -4231,7 +4125,7 @@
         "Seu histórico de bate-papo é limitado a 7 dias. Converse com seu administrador para histórico de bate-papo estendido e outros recursos premium."
       ],
       "Your chat history is limited to 7 days. Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for unlimited history and other premium features.": [
-        "Seu histórico de bate-papo é limitado a 7 dias. Faça upgrade para o ${ LUMO_SHORT_APP_NAME } Plus para ter histórico ilimitado e outros recursos premium."
+        "Seu histórico de bate-papo é limitado a 7 dias. Faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus para ter histórico ilimitado e outros recursos premium."
       ]
     },
     "collider_2025: Upsell Title": {
@@ -4248,10 +4142,10 @@
         "Obter ${ BRAND_NAME } Workspace"
       ],
       "Get ${ LUMO_SHORT_APP_NAME } Business": [
-        "Obtenha o ${ LUMO_SHORT_APP_NAME } Business"
+        "Obtenha ${ LUMO_SHORT_APP_NAME } Business"
       ],
       "Get ${ LUMO_SHORT_APP_NAME } Plus": [
-        "Obtenha o ${ LUMO_SHORT_APP_NAME } Plus"
+        "Obtenha ${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "Get ${ LUMO_SHORT_APP_NAME } Pro": [
         "Obtenha o ${ LUMO_SHORT_APP_NAME } Pro"
@@ -4260,7 +4154,7 @@
         "Fazer upgrade"
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus": [
-        "Fazer upgrade para o ${ LUMO_SHORT_APP_NAME } Plus"
+        "Fazer upgrade para ${ LUMO_SHORT_APP_NAME } Plus"
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Pro": [
         "Fazer upgrade para ${ LUMO_SHORT_APP_NAME } Pro"
@@ -4268,7 +4162,7 @@
     },
     "collider_2025: Warning": {
       "${ LUMO_SHORT_APP_NAME }'s a busy cat": [
-        "O ${ LUMO_SHORT_APP_NAME } é muito ocupado"
+        "${ LUMO_SHORT_APP_NAME } está com a agenda cheia de miados"
       ],
       "Automatic top-up needs a card or PayPal set as default payment method with automatic payments on.": [
         "A recarga automática exige um cartão ou PayPal como forma de pagamento padrão, com pagamentos automáticos ativados."
@@ -4280,14 +4174,14 @@
         "Falha ao indexar o arquivo para pesquisa: ${ processingResult.message }"
       ],
       "Long conversations can slow down responses. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring.": [
-        "Conversas longas podem tornar as respostas mais lentas. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando sem problemas."
+        "Conversas longas podem deixar as respostas mais lentas. Inicie um novo bate-papo para ${ LUMO_SHORT_APP_NAME } continuar sempre caindo de pé."
       ],
       "Suspicious: ${ urlParts.subdomainCount } subdomain": [
         "Suspeito: ${ urlParts.subdomainCount } subdomínio",
         "Suspeito: ${ urlParts.subdomainCount } subdomínios"
       ],
       "That's a lot of files for ${ LUMO_SHORT_APP_NAME } to juggle. Remove some before uploading new ones to keep things purring.": [
-        "São muitos arquivos para o ${ LUMO_SHORT_APP_NAME } processar. Remova alguns antes de enviar novos para manter tudo funcionando perfeitamente."
+        "Arquivo demais para ${ LUMO_SHORT_APP_NAME } segurar no malabarismo. Remova alguns antes de enviar novos para manter as garras firmes."
       ],
       "This chat expires in 2 days": [
         "Este chat expira em 2 dias"
@@ -4311,7 +4205,7 @@
         "Essa conversa está ficando longa"
       ],
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Esta conversa está longa demais para continuar. Inicie um novo chat para manter o ${ LUMO_SHORT_APP_NAME } funcionando perfeitamente e responsivo."
+        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
       ],
       "This is the only time you'll see this key. Copy it now.": [
         "Esta é a única vez que você verá esta chave. Copie-a agora."
@@ -4320,7 +4214,7 @@
         "Este projeto está ficando cheio"
       ],
       "Tidying away files you no longer need keeps ${ LUMO_SHORT_APP_NAME } purring.": [
-        "Organizar os arquivos que você não precisa mais mantém o ${ LUMO_SHORT_APP_NAME } funcionando perfeitamente."
+        "Desafogar os arquivos que não estão mais em uso evita que ${ LUMO_SHORT_APP_NAME } dê aquelas arranhadas."
       ],
       "Too many files to juggle": [
         "Muitos arquivos para processar"
@@ -4332,7 +4226,7 @@
         "Estamos com um tráfego acima do normal, então as respostas podem ser um pouco mais lentas que o normal. ${ signInLink } para um acesso mais rápido."
       ],
       "We're experiencing higher than usual traffic, so responses may be a bit slower than usual. Upgrade to ${ LUMO_SHORT_APP_NAME } Plus for priority access during peak times.": [
-        "Estamos com um tráfego acima do normal, então as respostas podem ser um pouco mais lentas. Faça upgrade para o ${ LUMO_SHORT_APP_NAME } Plus para ter acesso prioritário durante os horários de pico."
+        "Estamos com um tráfego acima do normal, então as respostas podem ser um pouco mais lentas. Faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus para ter acesso prioritário durante os horários de pico."
       ],
       "Your balance of ${ formattedBalance } has reached the threshold, so saving will top up ${ formattedAmount } right away.": [
         "Seu saldo de ${ formattedBalance } atingiu o limite, então, ao salvar, será feita imediatamente uma recarga de ${ formattedAmount }."
@@ -4527,7 +4421,7 @@
         "Criar cartão compartilhável"
       ],
       "Create with ${ LUMO_SHORT_APP_NAME }": [
-        "Criar com o ${ LUMO_SHORT_APP_NAME }"
+        "Criar com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Dark": [
         "Escuro"
@@ -4593,7 +4487,7 @@
         "Rascunho"
       ],
       "Draft with ${ LUMO_SHORT_APP_NAME }": [
-        "Crie um rascunho com o ${ LUMO_SHORT_APP_NAME }"
+        "Crie um rascunho com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Edit": [
         "Editar"
@@ -4692,7 +4586,7 @@
         "Melhorar"
       ],
       "Improve with ${ LUMO_SHORT_APP_NAME }": [
-        "Melhorar com o ${ LUMO_SHORT_APP_NAME }"
+        "Aprimorar com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Inline code": [
         "Código embutido"
@@ -5310,7 +5204,7 @@
         "Receba as últimas notícias e novidades sobre os assuntos que interessam a você."
       ],
       "Let ${ LUMO_SHORT_APP_NAME } use selected tools automatically. When off, the task pauses for your approval before using a tool that requires confirmation.": [
-        "Permita que o ${ LUMO_SHORT_APP_NAME } use as ferramentas selecionadas automaticamente. Quando esta opção está desativada, a tarefa pausa para pedir sua aprovação antes de usar uma ferramenta que exige confirmação."
+        "Permite que ${ LUMO_SHORT_APP_NAME } use as ferramentas selecionadas automaticamente. Quando esta opção está desativada, a tarefa pausa para pedir sua aprovação antes de usar uma ferramenta que exige confirmação."
       ],
       "Pay-as-you-go API usage after that": [
         "Depois disso, uso da API com pagamento por uso"
@@ -5330,7 +5224,7 @@
     },
     "collider_2025:Disclaimer": {
       "Continuing shares these details with your email app, which may save or sync the draft before you send it. ${ LUMO_SHORT_APP_NAME } does not send the email. Only continue if you trust the recipients and are comfortable sharing this information.": [
-        "Ao continuar, você compartilha estes detalhes com seu aplicativo de e-mail, que pode salvar ou sincronizar o rascunho antes do envio. O ${ LUMO_SHORT_APP_NAME } não envia o e-mail. Só continue se confiar nos destinatários e estiver de acordo com o compartilhamento destas informações."
+        "Ao continuar, você compartilha estes detalhes com seu aplicativo de e-mail, que pode salvar ou sincronizar o rascunho antes do envio. ${ LUMO_SHORT_APP_NAME } não envia o e-mail. Só continue se confiar nos destinatários e concordar com o compartilhamento destas informações."
       ],
       "Email links can contain unexpected recipients or sensitive information. Check all recipients, including CC and BCC, and any prefilled message.": [
         "Links de e-mail podem conter destinatários inesperados ou informações confidenciais. Confira todos os destinatários, incluindo CC e CCO, e qualquer mensagem preenchida previamente."
@@ -5357,10 +5251,10 @@
         "${ file } deve ter um nome e uma descrição no cabeçalho YAML."
       ],
       "${ LUMO_SHORT_APP_NAME } could not write the skill. Try again.": [
-        "O ${ LUMO_SHORT_APP_NAME } não conseguiu criar a habilidade. Tente novamente."
+        "${ LUMO_SHORT_APP_NAME } não conseguiu criar a habilidade. Tente novamente."
       ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
-        "O ${ LUMO_SHORT_APP_NAME } precisa de armazenamento de banco de dados local (IndexedDB) para funcionar, mas ele não está disponível neste navegador. Isso pode acontecer quando cookies ou dados de sites são bloqueados, na navegação privada ou com o Modo de Bloqueio ativado. Permita os dados de sites para este site e recarregue a página."
+        "${ LUMO_SHORT_APP_NAME } precisa de armazenamento em banco de dados local (IndexedDB) para funcionar, mas esse recurso não está disponível neste navegador. Isso pode ocorrer quando cookies ou dados de sites estão bloqueados, durante a navegação privada ou quando o modo de isolamento está ativado. Permita o acesso aos dados deste site e atualize a página."
       ],
       "${ projectName } has reached its limit of chats or files.": [
         "${ projectName } atingiu o limite de conversas ou arquivos."
@@ -5375,7 +5269,7 @@
         "Uma habilidade pode conter no máximo ${ MAX_SKILL_FILE_COUNT } arquivos."
       ],
       "Add a description so ${ LUMO_SHORT_APP_NAME } knows when to use this skill": [
-        "Adicione uma descrição para o ${ LUMO_SHORT_APP_NAME } saber quando usar esta habilidade"
+        "Adicione uma descrição para ${ LUMO_SHORT_APP_NAME } saber quando usar esta habilidade"
       ],
       "Add a name": [
         "Adicionar um nome"
@@ -5648,7 +5542,7 @@
         "Não foi possível carregar os planos"
       ],
       "Update ${ LUMO_SHORT_APP_NAME } Desktop to use read-only connector access for this task.": [
-        "Atualize o ${ LUMO_SHORT_APP_NAME } Desktop para usar conectores com acesso somente de leitura nesta tarefa."
+        "Atualize ${ LUMO_SHORT_APP_NAME } Desktop para usar o acesso somente leitura de conectores nesta tarefa."
       ],
       "Use ${ maxLength } characters or fewer": [
         "Use ${ maxLength } caracteres ou menos"
@@ -5703,7 +5597,7 @@
         "Conjuntos de habilidade"
       ],
       "Unlimited custom ${ LUMO_SHORT_APP_NAME }s": [
-        "Personalizações de ${ LUMO_SHORT_APP_NAME }s ilimitadas"
+        "${ LUMO_SHORT_APP_NAME }s personalizados ilimitados"
       ],
       "Unlimited projects": [
         "Projetos ilimitados"
@@ -5813,31 +5707,31 @@
         "${ lineCount } linhas"
       ],
       "${ LUMO_SHORT_APP_NAME } and edits change the latest version.": [
-        "O ${ LUMO_SHORT_APP_NAME } e as edições alteram a versão mais recente."
+        "${ LUMO_SHORT_APP_NAME } e as edições alteram a versão mais recente."
       ],
       "${ LUMO_SHORT_APP_NAME } is a private AI. Your conversations are encrypted and never used to train AI models.": [
         "O ${ LUMO_SHORT_APP_NAME } é uma IA privada. Suas conversas são criptografadas e nunca são usadas para treinar modelos de IA."
       ],
       "${ LUMO_SHORT_APP_NAME } is end-to-end encrypted and never used for training, profiling, or advertising.": [
-        "${ LUMO_SHORT_APP_NAME } é criptografada de ponta a ponta e nunca é usada para treinamento, criação de perfis ou publicidade."
+        "${ LUMO_SHORT_APP_NAME } é criptografado de ponta a ponta e nunca é usado para treinamento, criação de perfis ou publicidade."
       ],
       "${ LUMO_SHORT_APP_NAME } is writing your skill…": [
-        "${ LUMO_SHORT_APP_NAME }está escrevendo sua habilidade…"
+        "${ LUMO_SHORT_APP_NAME } está escrevendo sua habilidade…"
       ],
       "${ LUMO_SHORT_APP_NAME } looks through this project's files. It can also look through the files of your other projects that are searchable.": [
-        "O ${ LUMO_SHORT_APP_NAME } consulta os arquivos deste projeto. Ele também pode consultar os arquivos dos seus outros projetos que permitem buscas."
+        "${ LUMO_SHORT_APP_NAME } consulta os arquivos deste projeto e também pode buscar nos arquivos de outros projetos pesquisáveis."
       ],
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to keep your conversations on this device, but it isn't available here.": [
-        "O ${ LUMO_SHORT_APP_NAME } precisa de armazenamento de banco de dados local (IndexedDB) para manter suas conversas neste dispositivo, mas ele não está disponível aqui."
+        "${ LUMO_SHORT_APP_NAME } precisa de armazenamento de banco de dados local (IndexedDB) para manter suas conversas neste dispositivo, mas isso não está disponível aqui."
       ],
       "${ LUMO_SHORT_APP_NAME } remembers your preferences, so each conversation can build on the last. It can also handle longer chats and larger documents.": [
-        "O ${ LUMO_SHORT_APP_NAME } lembra das suas preferências, para que cada conversa possa aproveitar a anterior. Ele também pode lidar com chats mais longos e documentos maiores."
+        "${ LUMO_SHORT_APP_NAME } lembra das suas preferências para que cada conversa possa aproveitar a anterior, e também pode lidar com bate-papos mais longos e documentos maiores."
       ],
       "${ LUMO_SHORT_APP_NAME } uses the skills you add here automatically.": [
         "${ LUMO_SHORT_APP_NAME } usa automaticamente as habilidades adicionadas aqui."
       ],
       "${ LUMO_SHORT_APP_NAME } uses these every time it runs your task.": [
-        "O ${ LUMO_SHORT_APP_NAME } usa estes recursos sempre que executa sua tarefa."
+        "${ LUMO_SHORT_APP_NAME } usa estes recursos sempre que executa sua tarefa."
       ],
       "${ name } completed.": [
         "${ name } concluído."
@@ -5924,7 +5818,7 @@
         "Adicione uma letra ou um número ao nome para acionar esta habilidade com /"
       ],
       "Add a skill to tailor how ${ LUMO_SHORT_APP_NAME } helps you. Type / in any chat to use it.": [
-        "Adicione uma habilidade para personalizar a ajuda do ${ LUMO_SHORT_APP_NAME }. Digite / em qualquer conversa para usá-la."
+        "Adicione uma habilidade para personalizar como ${ LUMO_SHORT_APP_NAME } ajuda. Digite / em qualquer bate-papo para usá-la."
       ],
       "Added": [
         "Adicionado"
@@ -5945,7 +5839,7 @@
         "Os agentes transformam um bate-papo em um assistente especializado com suas próprias instruções."
       ],
       "AIs from Big Tech are built on harvesting your data. But ${ LUMO_SHORT_APP_NAME } is different. It was created by the scientists behind innovative, privacy-first services like ${ MAIL_APP_NAME } and ${ VPN_APP_NAME }. And it's owned by a Swiss nonprofit, whose mission is to advance privacy and never make money from user data.": [
-        "As IAs das Big Techs são criadas com base na coleta dos seus dados. Mas o ${ LUMO_SHORT_APP_NAME } é diferente. Ele foi criado pelos cientistas por trás de serviços inovadores e focados em privacidade como o ${ MAIL_APP_NAME } e o ${ VPN_APP_NAME }. Além disso, pertence a uma organização sem fins lucrativos suíça, cuja missão é promover a privacidade e nunca lucrar com os dados dos usuários."
+        "As IAs das Big Techs são construídas para coletar dados dos usuários. Mas ${ LUMO_SHORT_APP_NAME } é diferente. Surgiu do trabalho dos cientistas por trás de serviços inovadores e focados em privacidade, como o ${ MAIL_APP_NAME } e o ${ VPN_APP_NAME }. Além disso, pertence a uma instituição suíça sem fins lucrativos, cuja missão é promover a privacidade e nunca ganhar dinheiro com dados de usuários."
       ],
       "All available skills are added.": [
         "Todas as habilidades disponíveis foram adicionadas."
@@ -5963,7 +5857,7 @@
         "Quase pronto…"
       ],
       "Already have it? Open the ${ LUMO_SHORT_APP_NAME } desktop app and go to Customize › Connectors.": [
-        "Já tem o aplicativo? Abra o ${ LUMO_SHORT_APP_NAME } para desktop e vá para Personalizar › Conectores."
+        "Já tem o aplicativo? Abra ${ LUMO_SHORT_APP_NAME } Desktop e vá para Personalizar › Conectores."
       ],
       "Also works for this category": [
         "Também funciona para esta categoria"
@@ -5996,16 +5890,16 @@
         "Faça uma pergunta para começar. Sua conversa é privada."
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add skill sets.": [
-        "Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para adicionar conjuntos de habilidades."
+        "Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para adicionar conjuntos de habilidades."
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more projects.": [
-        "Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para criar mais projetos."
+        "Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para criar mais projetos."
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to create more scheduled tasks.": [
-        "Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para criar mais tarefas agendadas."
+        "Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para criar mais tarefas agendadas."
       ],
       "Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to turn on more.": [
-        "Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para ativar mais habilidades."
+        "Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para ativar mais."
       ],
       "Asks to run a local program": [
         "Solicita a execução de um programa local"
@@ -6020,10 +5914,10 @@
         "Evite incluir nomes, endereços, dados financeiros ou outras informações de identificação quando não forem essenciais."
       ],
       "Back in ${ LUMO_SHORT_APP_NAME }, drop the .zip on this page or click ${ chooseFiles }.": [
-        "De volta ao ${ LUMO_SHORT_APP_NAME }, solte o .zip nesta página ou clique em ${ chooseFiles }."
+        "De volta em ${ LUMO_SHORT_APP_NAME }, solte o arquivo .zip nesta página ou clique em ${ chooseFiles }."
       ],
       "Back in ${ LUMO_SHORT_APP_NAME }, drop the file on this page or click ${ chooseFiles }.": [
-        "De volta ao ${ LUMO_SHORT_APP_NAME }, solte o arquivo nesta página ou clique em ${ chooseFiles }."
+        "De volta em ${ LUMO_SHORT_APP_NAME }, solte o arquivo nesta página ou clique em ${ chooseFiles }."
       ],
       "Binary file, ${ size }. It cannot be shown here.": [
         "Arquivo binário, ${ size }. Não pode ser exibido aqui."
@@ -6095,7 +5989,7 @@
         "Escolha os conectores que esta tarefa pode usar. Desmarque um conector para removê-lo do agendamento. Você pode alterar isso a qualquer momento nas configurações da tarefa."
       ],
       "Claude and ChatGPT use the same skill format as ${ LUMO_SHORT_APP_NAME }: a folder with a SKILL.md file. Download your skills there, then add them here.": [
-        "O Claude e o ChatGPT usam o mesmo formato de habilidade que o ${ LUMO_SHORT_APP_NAME }: uma pasta com um arquivo SKILL.md. Baixe suas habilidades de lá e depois adicione-as aqui."
+        "O Claude e o ChatGPT usam o mesmo formato de habilidade que ${ LUMO_SHORT_APP_NAME }: uma pasta com um arquivo SKILL.md. Baixe suas habilidades de lá e depois adicione-as aqui."
       ],
       "Click Settings → Data controls": [
         "Clique em Configurações → Controles de dados"
@@ -6113,7 +6007,7 @@
         "Código· ${ langLabel }"
       ],
       "Connect ${ MAIL_APP_NAME }, your files, Jira, Linear and more, so ${ LUMO_SHORT_APP_NAME } can work with the things you already use.": [
-        "Conecte ${ MAIL_APP_NAME }, seus arquivos, Jira, Linear e mais, para que ${ LUMO_SHORT_APP_NAME } possa trabalhar com as coisas que você já usa."
+        "Conecte o ${ MAIL_APP_NAME }, seus arquivos, Jira, Linear e mais, para que ${ LUMO_SHORT_APP_NAME } possa trabalhar com as coisas que você já usa."
       ],
       "Connect and enable the selected connectors before allowing access, or uncheck them.": [
         "Conecte e ative os conectores selecionados antes de permitir o acesso ou desmarque-os."
@@ -6164,13 +6058,13 @@
         "Criação"
       ],
       "Creations and images ${ LUMO_SHORT_APP_NAME } made in your chats.": [
-        "Criações e imagens do ${ LUMO_SHORT_APP_NAME } feitas nos seus bate-papos"
+        "Criações e imagens que ${ LUMO_SHORT_APP_NAME } gerou nos seus bate-papos."
       ],
       "Current chat:": [
         "Bate-papo atual:"
       ],
       "Custom ${ LUMO_SHORT_APP_NAME }s are now Skills": [
-        "Os ${ LUMO_SHORT_APP_NAME }s personalizados agora são Habilidades"
+        "${ LUMO_SHORT_APP_NAME }s personalizados agora são habilidades"
       ],
       "Customize › Skills": [
         "Personalização › Habilidades"
@@ -6197,7 +6091,7 @@
         "Descreve a tarefa e ${ LUMO_SHORT_APP_NAME } fará um rascunho da habilidade para você"
       ],
       "Describe the task and when ${ LUMO_SHORT_APP_NAME } should use it. ${ LUMO_SHORT_APP_NAME } drafts the name, description and instructions, and you can review everything before saving.": [
-        "Descreva a tarefa e quando o ${ LUMO_SHORT_APP_NAME } deve usá-la. O ${ LUMO_SHORT_APP_NAME } cria um rascunho do nome, da descrição e das instruções, e você pode revisar tudo antes de salvar."
+        "Descreva a tarefa e quando ${ LUMO_SHORT_APP_NAME } deve usá-la. ${ LUMO_SHORT_APP_NAME } elabora um rascunho do nome, da descrição e das instruções, e tudo pode ser revisado antes de salvar."
       ],
       "Discover what Big Tech AI could piece together about you from your chat history — and get a privacy score you can share.": [
         "Descubra o que a IA das Big Techs poderia deduzir sobre você a partir do seu histórico de conversas — e obtenha uma pontuação de privacidade que você pode compartilhar."
@@ -6230,7 +6124,7 @@
         "Solte habilidades, conjuntos de habilidades ou plugins aqui"
       ],
       "Each skill set brings together related skills. Use them with / in any chat, or let ${ LUMO_SHORT_APP_NAME } pick the right one for you.": [
-        "Cada conjunto reúne habilidades relacionadas. Use-as com / em qualquer conversa ou deixe o ${ LUMO_SHORT_APP_NAME } escolher a mais adequada para você."
+        "Cada conjunto reúne habilidades relacionadas. Use-as com / em qualquer bate-papo ou deixe ${ LUMO_SHORT_APP_NAME } escolher a mais adequada para você."
       ],
       "Edited by hand": [
         "Editado manualmente"
@@ -6245,13 +6139,13 @@
         "Termina em ${ date }."
       ],
       "Every conversation leaves behind small clues. On their own, they don't say much. Together, they can reveal a surprisingly detailed picture of your life. This report shows what other AI providers can infer from your chats. But unlike them, ${ LUMO_SHORT_APP_NAME } doesn't see your data.": [
-        "Toda conversa deixa pequenas pistas. Isoladas, elas dizem pouco. Juntas, podem revelar um retrato surpreendentemente detalhado da sua vida. Este relatório mostra o que outros provedores de IA podem inferir das suas conversas. Mas, ao contrário deles, o ${ LUMO_SHORT_APP_NAME } não vê seus dados."
+        "Cada conversa deixa pequenos rastros para trás. Isolados, eles não dizem muito. Juntos, podem revelar um retrato surpreendentemente detalhado da sua vida. Este relatório mostra o que outros provedores de IA conseguem inferir a partir das suas conversas. Mas, ao contrário deles, ${ LUMO_SHORT_APP_NAME } não vê os seus dados."
       ],
       "Every conversation with the big AI providers leaves a digital paper trail. Your job. Your health. Your relationships. Even where you live.": [
         "Toda conversa com os grandes provedores de IA deixa um rastro digital. Seu trabalho. Sua saúde. Seus relacionamentos. Até onde você mora."
       ],
       "Every file is checked for hidden text, attempts to override instructions, keys and risky commands. ${ LUMO_SHORT_APP_NAME } can read the scripts in a skill but never runs them.": [
-        "Todos os arquivos são verificados em busca de texto oculto, tentativas de substituir instruções, chaves e comandos arriscados. O ${ LUMO_SHORT_APP_NAME } pode ler os scripts de uma habilidade, mas nunca os executa."
+        "Todos os arquivos são verificados em busca de texto oculto, tentativas de substituir instruções, chaves e comandos arriscados. ${ LUMO_SHORT_APP_NAME } pode ler os scripts de uma habilidade, mas nunca os executa."
       ],
       "Example prompts shown when a conversation begins.": [
         "Prompts de exemplo exibidos quando uma conversa começa."
@@ -6326,8 +6220,8 @@
         "Na janela pop-up, clique em Confirmar exportação"
       ],
       "Includes ${ scriptCount } script. ${ LUMO_SHORT_APP_NAME } can read it but won't run it.": [
-        "Inclui ${ scriptCount } script. O ${ LUMO_SHORT_APP_NAME } pode lê-lo, mas não o executará.",
-        "Inclui ${ scriptCount } scripts. O ${ LUMO_SHORT_APP_NAME } pode lê-los, mas não os executará."
+        "Inclui ${ scriptCount } script. ${ LUMO_SHORT_APP_NAME } pode lê-lo, mas não o executará.",
+        "Inclui ${ scriptCount } scripts. ${ LUMO_SHORT_APP_NAME } pode lê-los, mas não os executará."
       ],
       "Inferences drawn only from your prompts — grouped by life area.": [
         "Inferências extraídas apenas dos seus prompts — agrupadas por área da vida."
@@ -6355,7 +6249,7 @@
         "Saiba mais sobre como funciona o conhecimento do projeto"
       ],
       "Lets ${ LUMO_SHORT_APP_NAME } find what you discussed before, such as a decision or a figure from an earlier chat.": [
-        "Permite que o ${ LUMO_SHORT_APP_NAME } encontre o que você discutiu antes, como uma decisão ou um valor de uma conversa anterior."
+        "Permite que ${ LUMO_SHORT_APP_NAME } encontre o que você discutiu antes, como uma decisão ou um valor de uma conversa anterior."
       ],
       "Link files from ${ DRIVE_APP_NAME } or upload from your computer.": [
         "Vincule arquivos do ${ DRIVE_APP_NAME } ou envie do seu computador."
@@ -6469,7 +6363,7 @@
         "Nenhuma execução da tarefa ainda."
       ],
       "Notifications are off for ${ LUMO_SHORT_APP_NAME }. ": [
-        "As notificações estão desativadas para o ${ LUMO_SHORT_APP_NAME }. "
+        "As notificações estão desativadas para ${ LUMO_SHORT_APP_NAME }. "
       ],
       "On iPhone or iPad, open Settings → Apps → Safari and make sure \"Block All Cookies\" is turned off, then reload.": [
         "No iPhone ou iPad, abra Ajustes → Apps → Safari e certifique-se de que a opção \"Bloquear Todos os Cookies\" esteja desativada e, em seguida, recarregue a página."
@@ -6581,7 +6475,7 @@
         "Gerencie uma pequena empresa e decida o que criar a seguir."
       ],
       "Runs on an available computer while ${ LUMO_SHORT_APP_NAME } is open. Computers in the same timezone share one run for each occurrence.": [
-        "Executa em um computador disponível enquanto o ${ LUMO_SHORT_APP_NAME } estiver aberto. Computadores no mesmo fuso horário compartilham uma execução por ocorrência."
+        "Executa em um computador disponível enquanto ${ LUMO_SHORT_APP_NAME } estiver aberto. Computadores no mesmo fuso horário compartilham uma execução por ocorrência."
       ],
       "Saving as ${ formatLabel }. Browse to the ${ DRIVE_SHORT_APP_NAME } folder you want to use, then click \"Save here\".": [
         "Salvando como ${ formatLabel }. Navegue até a pasta do ${ DRIVE_SHORT_APP_NAME } que deseja usar e clique em \"Salvar aqui\"."
@@ -6591,7 +6485,7 @@
         "Pesquisando ${ pendingSearchCount } criações a mais…"
       ],
       "See what Big Tech AI knows about you. Made with ${ LUMO_SHORT_APP_NAME }.": [
-        "Veja o que a IA da Big Tech sabe sobre você. Feito com o ${ LUMO_SHORT_APP_NAME }."
+        "Veja o que a IA da Big Tech sabe sobre você. Feito com ${ LUMO_SHORT_APP_NAME }."
       ],
       "Select all that apply.": [
         "Selecione todos que se aplicam."
@@ -6603,7 +6497,7 @@
         "Definido para este projeto."
       ],
       "Set up regular tasks, then leave the rest to ${ LUMO_SHORT_APP_NAME }.": [
-        "Configure tarefas recorrentes e deixe o resto com o ${ LUMO_SHORT_APP_NAME }."
+        "Configure tarefas recorrentes e deixe o resto com ${ LUMO_SHORT_APP_NAME }."
       ],
       "Sets up ${ connectorCount } connector: ${ connectorNames }. Nothing connects until you set it up in ${ LUMO_SHORT_APP_NAME } Desktop.": [
         "Configura ${ connectorCount } conector: ${ connectorNames }. A conexão só é feita após você configurá-lo no ${ LUMO_SHORT_APP_NAME } Desktop.",
@@ -6740,7 +6634,7 @@
         "Esta alteração transforma sua habilidade em um conjunto de habilidades. Seu plano atual não oferece conjuntos de habilidades. Faça upgrade para ${ plan } para salvá-lo."
       ],
       "This conversation is nearly full. ${ LUMO_SHORT_APP_NAME } may summarize earlier messages to keep replying — nothing is removed from your chat history.": [
-        "Esta conversa está quase cheia. O ${ LUMO_SHORT_APP_NAME } pode resumir mensagens anteriores para continuar respondendo. Nada é removido do histórico."
+        "Esta conversa está quase cheia. ${ LUMO_SHORT_APP_NAME } pode resumir as mensagens anteriores para continuar respondendo — nada é removido do seu histórico de bate-papo."
       ],
       "This is why it matters: once inferred, these details can power targeting, profiling, and decisions about you — often without transparency or consent.": [
         "Por isso, é importante: depois de inferidos, esses detalhes podem ser usados para direcionar conteúdo, traçar perfis e tomar decisões sobre você, muitas vezes sem transparência ou consentimento."
@@ -6761,7 +6655,7 @@
         "Esta habilidade não existe mais."
       ],
       "This skill set works best with these kinds of tools. ${ LUMO_SHORT_APP_NAME } only uses the connectors you add yourself.": [
-        "Este conjunto de habilidades funciona melhor com estes tipos de ferramentas. O ${ LUMO_SHORT_APP_NAME } usa apenas os conectores que você adiciona."
+        "Esse conjunto de habilidades funciona melhor com estes tipos de ferramentas. ${ LUMO_SHORT_APP_NAME } usa apenas os conectores adicionados manualmente."
       ],
       "This usually happens when:": [
         "Isso geralmente acontece quando:"
@@ -6791,7 +6685,7 @@
         "Ative esta habilidade para usá-la em uma conversa"
       ],
       "Turn some skills off before turning on others, or ask your administrator for a ${ LUMO_SHORT_APP_NAME } seat.": [
-        "Desative algumas habilidades antes de ativar outras ou peça ao administrador uma licença do ${ LUMO_SHORT_APP_NAME }."
+        "Desative algumas habilidades antes de ativar outras ou peça ao administrador uma licença ${ LUMO_SHORT_APP_NAME }."
       ],
       "Turn some skills off before turning on others, or upgrade to keep them all.": [
         "Desative algumas habilidades antes de ativar outras ou faça upgrade para manter todas ativadas."
@@ -6803,10 +6697,10 @@
         "Desative algumas habilidades para ativar outras."
       ],
       "Turned-off skills stay saved but ${ LUMO_SHORT_APP_NAME } won't use them.": [
-        "As habilidades desativadas continuam salvas, mas o ${ LUMO_SHORT_APP_NAME } não as usará."
+        "As habilidades desativadas continuam salvas, mas ${ LUMO_SHORT_APP_NAME } não as usará."
       ],
       "Turning off the skill set turns off all of its skills. ${ LUMO_SHORT_APP_NAME } won't use them, but they stay saved.": [
-        "Desativar o conjunto de habilidades desativa todas as habilidades dele. O ${ LUMO_SHORT_APP_NAME } não as usará, mas elas continuarão salvas."
+        "Desativar o conjunto de habilidades desativa todas as habilidades dele. ${ LUMO_SHORT_APP_NAME } não as usará, mas elas continuarão salvas."
       ],
       "Type @filename to ask questions about a specific file": [
         "Digite @nomedoarquivo para fazer perguntas sobre um arquivo específico"
@@ -6833,7 +6727,7 @@
         "Faça upgrade para ${ plan } para usar até ${ plusLimit } habilidades e conjuntos de habilidades, desbloquear modelos avançados de IA e muito mais."
       ],
       "Upgrade to ${ PLAN_NAMES[PLANS.LUMO] } to create unlimited custom ${ LUMO_SHORT_APP_NAME }s, unlock advanced AI models, and more.": [
-        "Faça upgrade para o ${ PLAN_NAMES[PLANS.LUMO] } para criar ${ LUMO_SHORT_APP_NAME } personalizados ilimitados, desbloquear modelos avançados de IA e muito mais."
+        "Faça upgrade para ${ PLAN_NAMES[PLANS.LUMO] } para criar ${ LUMO_SHORT_APP_NAME } personalizados ilimitados, desbloquear modelos avançados de IA e muito mais."
       ],
       "Upgrade to ${ PLAN_NAMES[PLANS.LUMO] } to create unlimited projects, unlock advanced AI models, and more.": [
         "Faça upgrade para ${ PLAN_NAMES[PLANS.LUMO] } e crie projetos ilimitados, desbloqueie modelos avançados de IA e muito mais."
@@ -6932,7 +6826,7 @@
         "Use o modelo Max para trabalhos complexos ou o modelo Lite para tarefas cotidianas. Escolha o modo Rápido para respostas rápidas ou o modo Pensamento para perguntas mais difíceis."
       ],
       "Using ${ DRIVE_APP_NAME } lets ${ LUMO_SHORT_APP_NAME } work with larger files.": [
-        "Usar o ${ DRIVE_APP_NAME } permite que o ${ LUMO_SHORT_APP_NAME } funcione com arquivos maiores."
+        "Usar o ${ DRIVE_APP_NAME } permite que ${ LUMO_SHORT_APP_NAME } trabalhe com arquivos maiores."
       ],
       "v${ versionNumber }": [
         "v${ versionNumber }"
@@ -6954,10 +6848,10 @@
         "Página web · HTML"
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up from this project's chats. Follows your general settings unless changed here.": [
-        "O que o ${ LUMO_SHORT_APP_NAME } pode consultar nas conversas deste projeto. Segue suas configurações gerais, a menos que você altere aqui."
+        "O que ${ LUMO_SHORT_APP_NAME } pode consultar nas conversas deste projeto. Segue suas configurações gerais, a menos que você altere aqui."
       ],
       "When answering in this project, ${ LUMO_SHORT_APP_NAME } can look things up in your past chats and files. These settings decide how far it looks. What you don't change here follows your general settings.": [
-        "Ao responder neste projeto, o ${ LUMO_SHORT_APP_NAME } pode consultar suas conversas e arquivos anteriores. Estas configurações definem o alcance da busca. O que você não alterar aqui seguirá suas configurações gerais."
+        "Ao responder neste projeto, ${ LUMO_SHORT_APP_NAME } pode consultar suas conversas e arquivos anteriores. Estas configurações definem o alcance da busca. O que você não alterar aqui seguirá suas configurações gerais."
       ],
       "When this task ran.": [
         "Quando esta tarefa foi executada."
@@ -6969,7 +6863,7 @@
         "Funciona para esta categoria"
       ],
       "Works in ${ LUMO_SHORT_APP_NAME } Desktop only": [
-        "Funciona somente no ${ LUMO_SHORT_APP_NAME } Desktop"
+        "Funciona somente em ${ LUMO_SHORT_APP_NAME } Desktop"
       ],
       "Write, plan, and learn with ready-made sets of skills.": [
         "Escreva, planeje e aprenda com conjuntos de habilidades prontos para usar."
@@ -6984,7 +6878,7 @@
         "Você pode adicionar vários de uma vez."
       ],
       "You decide what ${ LUMO_SHORT_APP_NAME } does on its own and what needs your OK": [
-        "Você decide o que ${ LUMO_SHORT_APP_NAME } faz por conta própria e o que precisa da sua aprovação"
+        "Decida o que ${ LUMO_SHORT_APP_NAME } faz por conta própria e o que precisa da sua aprovação"
       ],
       "You don't have any other projects yet.": [
         "Você ainda não tem outros projetos."
@@ -7014,8 +6908,8 @@
         "Seu histórico de chats ainda está carregando. Tente novamente em instantes."
       ],
       "Your current plan includes ${ maxActiveSkills } skill and doesn't support skill sets. Ask your organization's administrator for a ${ LUMO_SHORT_APP_NAME } seat to add them. Browse previews to see what they can do.": [
-        "Seu plano atual inclui ${ maxActiveSkills } habilidade e não oferece suporte a conjuntos de habilidades. Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para adicioná-los. Explore as prévias para ver o que eles podem fazer.",
-        "Seu plano atual inclui ${ maxActiveSkills } habilidades e não oferece suporte a conjuntos de habilidades. Peça ao administrador da sua organização uma licença do ${ LUMO_SHORT_APP_NAME } para adicioná-los. Explore as prévias para ver o que eles podem fazer."
+        "Seu plano atual inclui ${ maxActiveSkills } habilidade e não oferece suporte a conjuntos de habilidades. Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para adicioná-los. Explore as prévias para ver o que eles podem fazer.",
+        "Seu plano atual inclui ${ maxActiveSkills } habilidades e não oferece suporte a conjuntos de habilidades. Peça ao administrador da sua organização uma licença ${ LUMO_SHORT_APP_NAME } para adicioná-los. Explore as prévias para ver o que eles podem fazer."
       ],
       "Your current plan includes ${ maxActiveSkills } skill and doesn't support skill sets. Upgrade to ${ PLAN_NAMES[PLANS.LUMO] } to add skill sets. Browse previews to see what they can do.": [
         "Seu plano atual inclui ${ maxActiveSkills } habilidade e não oferece suporte a conjuntos de habilidades. Faça upgrade para ${ PLAN_NAMES[PLANS.LUMO] } para adicionar conjuntos de habilidades. Explore as prévias para ver o que eles podem fazer.",
@@ -7040,10 +6934,10 @@
         "Seu aplicativo de e-mail padrão abrirá um rascunho com estes detalhes. Revise-os antes de continuar."
       ],
       "Your export is encrypted in transit and processed without being stored on ${ LUMO_SHORT_APP_NAME }'s servers.": [
-        "Sua exportação é criptografada durante a transferência e processada sem ser armazenada nos servidores do ${ LUMO_SHORT_APP_NAME }."
+        "Sua exportação é criptografada durante a transferência e processada sem ser armazenada nos servidores de ${ LUMO_SHORT_APP_NAME }."
       ],
       "Your files are large. ${ LUMO_SHORT_APP_NAME } may summarize earlier messages to make room — your chat history will stay in this conversation.": [
-        "Seus arquivos são grandes. O ${ LUMO_SHORT_APP_NAME } pode resumir mensagens anteriores para liberar espaço. O histórico permanecerá nesta conversa."
+        "Seus arquivos são grandes. ${ LUMO_SHORT_APP_NAME } pode resumir mensagens anteriores para liberar espaço — O histórico de bate-bapo permanecerá nesta conversa."
       ],
       "Your information is zero-access encrypted": [
         "Sua informação é criptografada com acesso zero"
@@ -7442,7 +7336,7 @@
         "Da ${ BRAND_NAME }"
       ],
       "From Custom ${ LUMO_SHORT_APP_NAME }s": [
-        "De ${ LUMO_SHORT_APP_NAME } personalizados"
+        "De ${ LUMO_SHORT_APP_NAME }s personalizados"
       ],
       "Generated image": [
         "Imagem gerada"
@@ -7472,7 +7366,7 @@
         "Arquivo Go"
       ],
       "Go to ${ LUMO_SHORT_APP_NAME } homepage": [
-        "Ir para a página de início do ${ LUMO_SHORT_APP_NAME }"
+        "Ir para a página inicial de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Gradle File": [
         "Arquivo Gradle"
@@ -7565,7 +7459,7 @@
         "Empréstimos e contratações"
       ],
       "Liking ${ LUMO_SHORT_APP_NAME }?": [
-        "Gostando do ${ LUMO_SHORT_APP_NAME }?"
+        "Curtindo ${ LUMO_SHORT_APP_NAME }?"
       ],
       "Link address": [
         "Endereço do link"
@@ -7970,7 +7864,7 @@
         "O que a IA sabe sobre mim"
       ],
       "What should ${ LUMO_SHORT_APP_NAME } do each time?": [
-        "O que o ${ LUMO_SHORT_APP_NAME } deve fazer a cada execução?"
+        "O que ${ LUMO_SHORT_APP_NAME } deve fazer a cada execução?"
       ],
       "What should this skill do?": [
         "O que esta habilidade deve fazer?"
@@ -8083,10 +7977,10 @@
         "Adicionar um iniciador de conversa"
       ],
       "Add instructions about the tone, style, and persona you want ${ LUMO_SHORT_APP_NAME } to adopt.": [
-        "Adicione instruções sobre o tom, estilo e personalidade que você deseja que o ${ LUMO_SHORT_APP_NAME } adote."
+        "Adicione instruções sobre o tom, o estilo e a persona que ${ LUMO_SHORT_APP_NAME } deve adotar."
       ],
       "Add instructions about the tone, style, and persona you want ${ LUMO_SHORT_APP_NAME } to adopt. These instructions will apply to all chats in this project.": [
-        "Adicione instruções sobre o tom, estilo e persona que você deseja que o ${ LUMO_SHORT_APP_NAME } adote. Estas instruções se aplicarão a todos os bate-papos neste projeto."
+        "Adicione instruções sobre o tom, estilo e persona que você deseja que ${ LUMO_SHORT_APP_NAME } adote. Essas instruções se aplicarão a todos os bate-papos neste projeto."
       ],
       "Add one step per line, in order.": [
         "Adicione um passo por linha, em ordem."
@@ -8104,13 +7998,13 @@
         "Conectores"
       ],
       "Describe the role, scope, and behavior you want ${ LUMO_SHORT_APP_NAME } to adopt.": [
-        "Descreva a função, o escopo e o comportamento que você deseja que o ${ LUMO_SHORT_APP_NAME } adote."
+        "Descreva a função, o escopo e o comportamento desejados que ${ LUMO_SHORT_APP_NAME } deve adotar."
       ],
       "Describe what ${ LUMO_SHORT_APP_NAME } should achieve with this skill.": [
         "Descreva o que ${ LUMO_SHORT_APP_NAME } deve concretizar com esta habilidade."
       ],
       "Describe what the skill should do, and when ${ LUMO_SHORT_APP_NAME } should use it": [
-        "Descreva o que a habilidade deve fazer e quando o ${ LUMO_SHORT_APP_NAME } deve usá-la"
+        "Descreva o que a habilidade deve fazer e quando ${ LUMO_SHORT_APP_NAME } deve usá-la"
       ],
       "Describe what you would like to update...": [
         "Descreva o que gostaria de atualizar..."
@@ -8603,7 +8497,8 @@
         "${ urlCount } URLs"
       ],
       "Analysed a file": [
-        "Analisado um arquivo"
+        "Analisado um arquivo",
+        "Analisado arquivos"
       ],
       "Analysing a file": [
         "Analisando um arquivo",
@@ -8635,7 +8530,8 @@
         "Preços verificados"
       ],
       "Checked the weather": [
-        "Verificou o tempo"
+        "Verificou o tempo",
+        "Verificou as previsões meteorológicas"
       ],
       "Checked the weather in ${ location }": [
         "Verificado o tempo em ${ location }"
@@ -8774,7 +8670,8 @@
         "Dando um trato nas notas"
       ],
       "Looked at your image": [
-        "Olhei para sua imagem"
+        "Olhei para sua imagem",
+        "Olhei para suas imagens"
       ],
       "Looked things up online": [
         "Pesquisei na internet"
@@ -9088,7 +8985,7 @@
     },
     "collider_2025:Subline": {
       "Custom ${ LUMO_SHORT_APP_NAME }s turn a chat into a focused assistant with its own instructions. Pick one from the composer to start a conversation with it.": [
-        "${ LUMO_SHORT_APP_NAME }s personalizados transformam um chat em um assistente focado com suas próprias instruções. Escolha um no compositor para iniciar uma conversa."
+        "${ LUMO_SHORT_APP_NAME }s personalizados transformam um bate-papo em um assistente focado com suas próprias instruções. Escolha um no compositor para iniciar uma conversa."
       ],
       "Projects help you keep related chats, files, and instructions in one place. They make it easy to stay organized and reuse context across chats.": [
         "Os projetos ajudam você a manter bate-papos, arquivos e instruções relacionados em um só lugar. Eles facilitam a organização e a reutilização do contexto entre os bate-papos."
@@ -9202,7 +9099,7 @@
         "${ LUMO_SHORT_APP_NAME } não pode iniciar"
       ],
       "${ LUMO_SHORT_APP_NAME } needs these tools to run \"${ taskName }\"": [
-        "O ${ LUMO_SHORT_APP_NAME } precisa destas ferramentas para executar \"${ taskName }\""
+        "${ LUMO_SHORT_APP_NAME } precisa destas ferramentas para executar \"${ taskName }\""
       ],
       "A plugin": [
         "Um complemento"
@@ -9277,7 +9174,7 @@
         "Conectores e ferramentas"
       ],
       "Create a custom ${ LUMO_SHORT_APP_NAME }": [
-        "Criar ${ LUMO_SHORT_APP_NAME } personalizados"
+        "Criar um ${ LUMO_SHORT_APP_NAME } personalizado"
       ],
       "Create a skill": [
         "Criar uma habilidade"
@@ -9328,7 +9225,7 @@
         "Baixar como"
       ],
       "Draft with ${ LUMO_SHORT_APP_NAME }": [
-        "Crie um rascunho com o ${ LUMO_SHORT_APP_NAME }"
+        "Crie um rascunho com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Edit custom ${ LUMO_SHORT_APP_NAME }": [
         "Editar ${ LUMO_SHORT_APP_NAME } personalizados"
@@ -9355,7 +9252,7 @@
         "Todo dia"
       ],
       "Explore images created with ${ LUMO_SHORT_APP_NAME }": [
-        "Explore imagens criadas com o ${ LUMO_SHORT_APP_NAME }"
+        "Explore as imagens criadas com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Export conversation": [
         "Exportar conversa"
@@ -9436,7 +9333,7 @@
         "Memória"
       ],
       "More custom ${ LUMO_SHORT_APP_NAME }s with ${ PLAN_NAMES[PLANS.LUMO] }": [
-        "Mais ${ LUMO_SHORT_APP_NAME } personalizados com ${ PLAN_NAMES[PLANS.LUMO] }"
+        "Mais ${ LUMO_SHORT_APP_NAME }s personalizados com ${ PLAN_NAMES[PLANS.LUMO] }"
       ],
       "More options": [
         "Mais opções"
@@ -9445,7 +9342,7 @@
         "Mais possibilidades com conjuntos de habilidades"
       ],
       "More Projects with ${ PLAN_NAMES[PLANS.LUMO] }": [
-        "Mais Projetos com ${ PLAN_NAMES[PLANS.LUMO] }"
+        "Mais projetos com ${ PLAN_NAMES[PLANS.LUMO] }"
       ],
       "More scheduled tasks with ${ plan }": [
         "Mais tarefas agendadas com o ${ plan }"
@@ -9457,7 +9354,7 @@
         "Mover para projeto"
       ],
       "Move your skills to ${ LUMO_SHORT_APP_NAME }": [
-        "Mova suas habilidades para o ${ LUMO_SHORT_APP_NAME }"
+        "Mova suas habilidades para ${ LUMO_SHORT_APP_NAME }"
       ],
       "Moving from Claude or ChatGPT?": [
         "Movendo do Claude ou ChatGPT?"
@@ -9520,7 +9417,7 @@
         "Recentes"
       ],
       "Refine with ${ LUMO_SHORT_APP_NAME }": [
-        "Refinar com o ${ LUMO_SHORT_APP_NAME }"
+        "Refinar com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Remove all files?": [
         "Remover todos os arquivos?"
@@ -9631,7 +9528,7 @@
         "Modelos ocultos"
       ],
       "That's why we built ${ LUMO_SHORT_APP_NAME }: To bring you all the benefits of AI, without compromising your privacy and data security.": [
-        "Por isso criamos o ${ LUMO_SHORT_APP_NAME }: para trazer a você todos os benefícios da IA, sem comprometer sua privacidade e a segurança dos seus dados."
+        "Por isso criamos ${ LUMO_SHORT_APP_NAME }: para trazer a você todos os benefícios da IA, sem comprometer sua privacidade e a segurança dos seus dados."
       ],
       "The AI that respects your privacy": [
         "A IA que respeita sua privacidade"
@@ -9685,7 +9582,7 @@
         "Bem-vindo ao ${ planName }"
       ],
       "What can ${ LUMO_SHORT_APP_NAME } see?": [
-        "O que o ${ LUMO_SHORT_APP_NAME } consegue ver?"
+        "O que ${ LUMO_SHORT_APP_NAME } consegue ver?"
       ],
       "What do you want to create today?": [
         "O que você quer criar hoje?"
@@ -10954,9 +10851,6 @@
       "Device not found": [
         "Dispositivo não encontrado"
       ],
-      "Domain not available, try again later": [
-        "Domínio indisponível. Tente novamente mais tarde."
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "A edição do endereço de cobrança não está disponível no momento. Tente novamente mais tarde."
       ],
@@ -10965,6 +10859,9 @@
       ],
       "Enter 6 digits": [
         "Insira 6 dígitos"
+      ],
+      "Enter a whole number": [
+        "Informe um número inteiro"
       ],
       "Enter your username without the domain (@example.com)": [
         "Insira seu nome de usuário sem o domínio (@example.com)"
@@ -11516,13 +11413,13 @@
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui ${ BRAND_NAME } assistente de escrita Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência com criptografia de ponta a ponta. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -11963,7 +11860,7 @@
         "Esta conversa leu ${ read }, que pode conter instruções ocultas. A aprovação permite que ela altere arquivos no seu computador."
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data outside ${ LUMO_SHORT_APP_NAME }.": [
-        "Esta conversa leu ${ read }, que pode conter instruções ocultas. A aprovação pode enviar dados para fora do ${ LUMO_SHORT_APP_NAME }."
+        "Esta conversa leu ${ read }, que pode conter instruções ocultas. Aprovar pode enviar dados para fora de ${ LUMO_SHORT_APP_NAME }."
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Esta conversa leu ${ read }, que pode conter instruções ocultas. A aprovação pode enviar dados para ${ destination }."
@@ -11999,7 +11896,7 @@
         "descrições de ferramentas de um conector adicionado"
       ],
       "Top up your ${ LUMO_SHORT_APP_NAME } API balance. API usage is deducted from this balance.": [
-        "Adicione créditos ao seu saldo da API do ${ LUMO_SHORT_APP_NAME }. O uso da API é descontado deste saldo."
+        "Adicione créditos ao seu saldo da API de ${ LUMO_SHORT_APP_NAME }. O uso da API é descontado deste saldo."
       ],
       "Total conversations:": [
         "Total de conversas:"
@@ -12225,7 +12122,7 @@
         "Braga"
       ],
       "Anything else ${ LUMO_SHORT_APP_NAME } should know about you?": [
-        "Mais alguma coisa que o ${ LUMO_SHORT_APP_NAME } deva saber sobre você?"
+        "Mais alguma coisa que ${ LUMO_SHORT_APP_NAME } deva saber sobre você?"
       ],
       "Attach screenshot(s)": [
         "Anexar captura(s) de tela"
@@ -12345,7 +12242,7 @@
         "Ocultar senha"
       ],
       "How should ${ LUMO_SHORT_APP_NAME } behave?": [
-        "Como o ${ LUMO_SHORT_APP_NAME } deve se comportar?"
+        "Como ${ LUMO_SHORT_APP_NAME } deve se comportar?"
       ],
       "IBAN": [
         "IBAN"
@@ -12447,7 +12344,7 @@
         "O que aconteceu?"
       ],
       "What should ${ LUMO_SHORT_APP_NAME } call you?": [
-        "Como o ${ LUMO_SHORT_APP_NAME } deve chamar você?"
+        "Como ${ LUMO_SHORT_APP_NAME } deve chamar você?"
       ],
       "Why would you like to cancel?": [
         "Porque você gostaria de cancelar?"
@@ -12696,8 +12593,8 @@
       "Locked": [
         "Bloqueado"
       ],
-      "Low balance ($5)": [
-        "Saldo baixo ($5)"
+      "Low balance (4 credits)": [
+        "Saldo baixo (4 créditos)"
       ],
       "max": [
         "máx."
@@ -12977,7 +12874,7 @@
         "${ LUMO_SHORT_APP_NAME } Code"
       ],
       "${ LUMO_SHORT_APP_NAME } included in ${ BRAND_NAME } ${ workspacePremium }": [
-        "${ LUMO_SHORT_APP_NAME } incluindo no ${ BRAND_NAME } ${ workspacePremium }"
+        "${ LUMO_SHORT_APP_NAME } incluso em ${ BRAND_NAME } ${ workspacePremium }"
       ],
       "${ lumoProfessional } add-on for ${ mailProfessional } and ${ driveProfessional }": [
         "Complemento ${ lumoProfessional } para ${ mailProfessional } e ${ driveProfessional }"
@@ -13069,7 +12966,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -13202,13 +13099,13 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -15205,7 +15102,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Account restricted": [
         "Conta restrita"
@@ -15236,9 +15133,6 @@
       ],
       "Billing cycle": [
         "Ciclo de faturamento"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Cancelar assinatura do ${ MAIL_SHORT_APP_NAME }"

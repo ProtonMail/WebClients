@@ -669,9 +669,6 @@
       "Get the browser extension": [
         "Hol dir die Browsererweiterung"
       ],
-      "Get the deal": [
-        "Jetzt zugreifen"
-      ],
       "Get the writing assistant": [
         "Hol dir den Schreibassistenten"
       ],
@@ -2234,106 +2231,6 @@
         "Der Speicherplatz wird von allen ${ BRAND_NAME }-Services gemeinsam genutzt."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Deal sichern"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/Monat"
-      ],
-      "15 GB storage": [
-        "15 GB Speicher"
-      ],
-      "2 individual accounts": [
-        "2 individuelle Konten"
-      ],
-      "2 TB of secure storage": [
-        "2 TB sicherer Speicher"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB Speicher: 40 Mal so viel wie dein aktuelles Abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB sicherer Speicher"
-      ],
-      "500 GB of secure storage": [
-        "500 GB sicherer Speicher"
-      ],
-      "6 individual accounts": [
-        "6 individuelle Konten"
-      ],
-      "Built-in 2FA authenticator": [
-        "Integrierter 2FA-Authenticator"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Die Rabatte basieren auf dem üblichen Monatspreis. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum Standard-Jahrestarif."
-      ],
-      "Online document editor": [
-        "Online-Dokumenteneditor"
-      ],
-      "Recover previous file versions": [
-        "Stelle frühere Dateiversionen wieder her"
-      ],
-      "Stronger protection against cyber threats": [
-        "Stärkerer Schutz vor Cyberbedrohungen"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Unbegrenzte Anzahl von Ordnern, Kategorien und Filtern"
-      ],
-      "Use your own email domain": [
-        "Nutze deine eigene E-Mail-Domain"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Der größte Sale des Jahres"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "für 12 Monate"
-      ],
-      "Last chance to save big": [
-        "Letzte Chance auf satte Ersparnisse"
-      ],
-      "Protect your entire tribe": [
-        "Schütze deine ganze Gemeinschaft"
-      ],
-      "Protection for two in a single plan": [
-        "Schutz für zwei Personen in einem einzigen Tarif"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } Monat",
@@ -2379,6 +2276,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } Problem"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ],
       "Application problem": [
         "Anwendungsproblem"
@@ -5318,6 +5218,9 @@
       ],
       "Not a valid number": [
         "Keine gültige Zahl"
+      ],
+      "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } and try again.": [
+        "Nicht genügend Speicherplatz in ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Gib Speicherplatz in ${ DRIVE_SHORT_APP_NAME } frei und versuche es erneut."
       ],
       "Not enough ${ DRIVE_SHORT_APP_NAME } storage to save this attachment. Free up space in ${ DRIVE_SHORT_APP_NAME } or contact your administrator to get more storage.": [
         "Nicht genügend Speicherplatz auf ${ DRIVE_SHORT_APP_NAME }, um diesen Anhang zu speichern. Schaffen Sie Speicherplatz in ${ DRIVE_SHORT_APP_NAME } oder wenden Sie sich an Ihren Administrator, um mehr Speicherplatz zu erhalten."
@@ -9995,6 +9898,9 @@
         "Du erhaltest keine E-Mails an ${ count } deiner Domains bis du ${ MAIL_APP_NAME } aktivierst. Du kannst das jederzeit in Einstellungen > Domain Name ändern.",
         "Du erhaltest keine E-Mails an ${ count } deiner Domains bis du ${ MAIL_APP_NAME } aktivierst. Du kannst das jederzeit in Einstellungen > Domain Name ändern."
       ],
+      "You won't receive emails at ${ domainName } until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Du kannst erst dann E-Mails an Adressen mit der Domain ${ domainName } empfangen, wenn ${ MAIL_APP_NAME } aktiviert ist. Die Aktivierung ist jederzeit unter „Einstellungen“ ➜ „Domainnamen“ möglich."
+      ],
       "You wrote “${ attachmentsFoundKeyword }”, but no attachment has been added. Do you want to send your message anyway?": [
         "Deine Nachricht enthält das Schlüsselwort „${ attachmentsFoundKeyword }“, es wurde jedoch kein Anhang hinzugefügt. Möchtest du deine Nachricht trotzdem senden?"
       ],
@@ -12004,6 +11910,15 @@
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
       ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
       "Extended image generation": [
         "Erweiterte Bildgenerierung"
       ],
@@ -12016,11 +11931,20 @@
       "Limited messages and chat history": [
         "Begrenzte Nachrichten und Chatverlauf"
       ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
       "Maximum image generation": [
         "Maximale Bildgenerierung"
       ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
       "More image generation": [
         "Mehr Bildgenerierung"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ],
       "More usage": [
         "Mehr Nutzung"
@@ -13659,6 +13583,9 @@
       ],
       "I don't want to use Big Tech anymore": [
         "Ich möchte Big Tech nicht mehr verwenden"
+      ],
+      "I need a new email address": [
+        "Ich benötige eine neue E-Mail-Adresse"
       ],
       "I use other ${ BRAND_NAME } apps, or want them all in one place": [
         "Ich nutze weitere Apps von ${ BRAND_NAME } oder möchte alles an einem Ort haben"
@@ -15647,6 +15574,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Sieh dir an, was in deinem Abonnement enthalten ist, und genieße die Vorteile."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Klicke auf ${ driveLogo }, um E-Mail-Anhänge verschlüsselt in ${ DRIVE_SHORT_APP_NAME } zu speichern."
+      ],
       "Discover your subscription benefits": [
         "Entdecke die Vorteile deines Abonnements"
       ],
@@ -15655,6 +15585,9 @@
       ],
       "Keep your inbox this tidy": [
         "Halte deinen Posteingang weiterhin so aufgeräumt"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Neu: Anhänge in ${ DRIVE_APP_NAME } speichern"
       ],
       "Schedule send": [
         "Senden planen"
@@ -16892,9 +16825,6 @@
       "Birthday": [
         "Geburtsdatum"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Blind Carbon Copy": [
         "Blindkopie"
       ],
@@ -17209,6 +17139,9 @@
       "Help center": [
         "Hilfezentrum"
       ],
+      "Hide this reminder?": [
+        "Diese Erinnerung ausblenden?"
+      ],
       "Hide your email with ${ PASS_APP_NAME }": [
         "Verstecke deine E-Mail-Adresse mit ${ PASS_APP_NAME }"
       ],
@@ -17337,6 +17270,9 @@
       ],
       "Mark messages as unread": [
         "Nachrichten als ungelesen markieren"
+      ],
+      "Meet Mailing lists": [
+        "Entdecke Mailinglisten"
       ],
       "Merge contacts": [
         "Kontakte zusammenführen"

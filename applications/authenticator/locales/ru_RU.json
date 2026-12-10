@@ -562,9 +562,6 @@
       ]
     },
     "Error": {
-      "Authentication error": [
-        "Ошибка аутентификации"
-      ],
       "Incorrect backup password. Please try again.": [
         "Неверный пароль резервной копии. Попробуйте еще раз."
       ],
@@ -576,9 +573,6 @@
       ],
       "Request timed out": [
         "Время запроса истекло"
-      ],
-      "Something went wrong": [
-        "Что-то пошло не так"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Неправильная фраза для восстановления пароля. Попробуйте снова или используйте другой метод восстановления."
@@ -596,20 +590,11 @@
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
         "Для включения сквозной шифрованной синхронизации между устройствами требуется аккаунт ${ BRAND_NAME }."
       ],
-      "Identity confirmed": [
-        "Личные данные подтверждены"
-      ],
       "Internet connection lost": [
         "Подключение к Интернету потеряно"
       ],
-      "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Похоже, вы уже вошли в ${ PASS_APP_NAME }. Если вы пытаетесь войти с другого аккаунта, пожалуйста, сначала выйдите из расширения."
-      ],
       "Loading": [
         "Загрузка"
-      ],
-      "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Более чем просто менеджер паролей, ${ PASS_APP_NAME } защищает ваш пароль и ваш личный адрес электронной почты с помощью псевдонимов электронной почты. Работая на технологии, лежащей в основе ${ MAIL_APP_NAME }, ваши данные защищены конечным шифрованием и доступны только вам."
       ],
       "Protect your accounts with an extra layer of security.": [
         "Защитите свои аккаунты дополнительным уровнем безопасности."
@@ -625,9 +610,6 @@
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "Вы достигли максимально разрешенной длины в ${ maxLength } символов."
-      ],
-      "You may close this tab.": [
-        "Вы можете закрыть эту вкладку."
       ]
     },
     "Label": {
@@ -719,9 +701,6 @@
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
         "Это создаст незашифрованную резервную копию и сбросит приложение для устранения ошибки миграции. Вам потребуется импортировать данные из файла резервной копии после завершения сброса. Удалите файл резервной копии по окончании."
-      ],
-      "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Не могу войти в ${ PASS_APP_NAME }. ${ additionalMessage }"
       ]
     }
   }

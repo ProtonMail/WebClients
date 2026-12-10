@@ -295,6 +295,15 @@
       "${ BRAND_NAME } shop": [
         "Botiga de ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24h"
+      ],
+      "30d": [
+        "30d"
+      ],
+      "7d": [
+        "7d"
+      ],
       "About ${ name }": [
         "Quant a ${ name }"
       ],
@@ -353,7 +362,7 @@
         "Afegeix una adreça externa"
       ],
       "Add options": [
-        "Afegiu opcions"
+        "Afegeix opcions"
       ],
       "Add payment method": [
         "Afegeix un mètode de pagament"
@@ -740,7 +749,7 @@
         "Descarrega el fitxer de recuperació"
       ],
       "Download recovery kit": [
-        "Descarregueu el paquet de recuperació"
+        "Descarrega el paquet de recuperació"
       ],
       "Download updated file": [
         "Descarrega el fitxer actualitzat"
@@ -1431,6 +1440,9 @@
       ],
       "Show all": [
         "Mostra-ho tot"
+      ],
+      "Show load history for ${ ip }": [
+        "Mostra l'historial de càrrega de ${ ip }"
       ],
       "Show more": [
         "Mostrar més"
@@ -2221,106 +2233,6 @@
         "L'espai d'emmagatzematge està compartit entre tots els serveis de ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Obtén l'oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mes"
-      ],
-      "15 GB storage": [
-        "15 GB d'emmagatzematge"
-      ],
-      "2 individual accounts": [
-        "2 comptes individuals"
-      ],
-      "2 TB of secure storage": [
-        "2 TB d'emmagatzematge segur"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB d'emmagatzematge: 40 vegades el vostre pla actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB d'emmagatzematge segur"
-      ],
-      "500 GB of secure storage": [
-        "500 GB d'emmagatzematge segur"
-      ],
-      "6 individual accounts": [
-        "6 comptes individuals"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador 2FA integrat"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Els descomptes es basen en el preu mensual estàndard. La vostra subscripció es renovarà a la tarifa anual estàndard quan finalitzi el cicle de facturació."
-      ],
-      "Online document editor": [
-        "Editor de documents en línia"
-      ],
-      "Recover previous file versions": [
-        "Recuperar versions anteriors del fitxer"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protecció més forta contra amenaces cibernètiques"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Carpetes, etiquetes i filtres il·limitats"
-      ],
-      "Use your own email domain": [
-        "Utilitzeu el vostre propi domini de correu electrònic"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } Prèmium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Les rebaixes més grans de l'any"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "per 12 mesos"
-      ],
-      "Last chance to save big": [
-        "Última oportunitat per estalviar molt"
-      ],
-      "Protect your entire tribe": [
-        "Protegiu tota la vostra tribu"
-      ],
-      "Protection for two in a single plan": [
-        "Protecció per a dos en un sol pla"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Renovació gratuïta"
@@ -2476,6 +2388,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema amb ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
       ],
       "Application problem": [
         "Problema d’aplicació"
@@ -4114,7 +4029,7 @@
         "Això podria passar si s'han suprimit els permisos o s'ha canviat la contrasenya."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
@@ -5198,6 +5113,9 @@
       "Enter 6 digits": [
         "Introduïu 6 dígits"
       ],
+      "Enter a whole number": [
+        "Introduïu un número sencer"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Introduïu el vostre nom d'usuari sense el domini (@exemple.cat)"
       ],
@@ -5476,6 +5394,9 @@
       "Process aborted": [
         "Procés anul·lat"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No es poden fer servir els fitxers de recuperació perquè el vostre compte no en té cap d'actiu. Proveu un altre mètode de recuperació."
+      ],
       "Request timed out": [
         "La sol·licitud ha caducat"
       ],
@@ -5560,12 +5481,6 @@
       "The folder name is too long. Please choose a different name.": [
         "El nom de la carpeta és massa llarg. Trieu-ne un de diferent."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "No es poden validar les claus del fitxer de recuperació. Contacteu amb el suport."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "No es poden validar les claus dels fitxers de recuperació. Carregueu-los individualment per a obtenir més informació."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "El nom de l'etiqueta no és vàlid. Escolliu-ne un altre."
       ],
@@ -5593,11 +5508,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "No s'ha pogut calcular el total. Modifiqueu l'import i torneu-ho a intentar."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El fitxer carregat no és un fitxer de recuperació ni una clau privada. Reviseu el fitxer i torneu-ho a provar."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Hi ha massa carpetes al vostre compte extern. Personalitzeu la importació per eliminar algunes carpetes."
       ],
       "There was an error, please try again.": [
         "Hi ha hagut un error, torneu-ho a provar."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aquests fitxers de recuperació no coincideixen amb les dades de recuperació actuals del vostre compte. Potser estan desactualitzats o pertanyen a un altre compte. Proveu un altre mètode de recuperació."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Aquest codi o enllaç ja no és vàlid. Torneu-ho a provar."
@@ -5628,6 +5549,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Aquesta frase no pot recuperar el vostre compte. En podeu generar una de nova per a assegurar-vos que el compte es pugui recuperar en el futur."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Aquest fitxer de recuperació no coincideix amb les dades de recuperació actuals del vostre compte. Potser està desactualitzat o pertany a un altre compte. Proveu un altre mètode de recuperació."
       ],
       "This service account no longer exists.": [
         "Aquest compte de servei ja no existeix."
@@ -5732,7 +5656,7 @@
         "Heu d'establir un nom"
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
-        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
+        "Necessiteu una adreça de ${ BRAND_NAME } per a importar el correu electrònic, els calendaris i els contactes."
       ],
       "You reached the maximum number of connected addresses": [
         "Heu arribat al nombre màxim d'adreces connectades"
@@ -5822,7 +5746,7 @@
         "S'ha produït un error carregant el fitxer. No s'ha seleccionat cap fitxer."
       ],
       "Your file ${ formattedFilename } contains more than ${ maxContactString } contacts.": [
-        "El vostre fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
+        "El fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
       ],
       "Your file ${ formattedFilename } has no contacts to be imported.": [
         "El vostre fitxer ${ formattedFilename } no conté contactes per importar."
@@ -6395,7 +6319,7 @@
         "Aquest navegador no admet claus de seguretat. Proveu amb un altre navegador."
       ],
       "This security key is already registered to your account.": [
-        "Aquest dispositiu de seguretat ja està registrat al vostre compte."
+        "Aquesta clau de seguretat ja està registrada al vostre compte."
       ],
       "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
         "El vostre dispositiu no ha pogut completar la sol·licitud de clau de seguretat. Torneu-ho a provar o registreu la clau des d'un altre dispositiu."
@@ -6497,8 +6421,8 @@
     },
     "fido2: Warning": {
       "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
-        "Amb més d'${ maxReliableSecurityKeyLength } clau de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir.",
-        "Amb més de ${ maxReliableSecurityKeyLength } claus de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, elimineu les claus que ja no feu servir."
+        "Amb més d'${ maxReliableSecurityKeyLength } clau de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, esborreu les claus que ja no feu servir.",
+        "Amb més de ${ maxReliableSecurityKeyLength } claus de seguretat, iniciar sessió pot fallar en versions anteriors de macOS i iOS, per exemple a Safari i Firefox. Si passa, esborreu les claus que ja no feu servir."
       ]
     },
     "file size format": {
@@ -7318,7 +7242,7 @@
         "${ n } adreces"
       ],
       "${ nameElement } will be removed from your allow list.": [
-        "S'eliminarà ${ nameElement } de la vostra llista d'autoritzats."
+        "S'esborrarà ${ nameElement } de la vostra llista d'autoritzats."
       ],
       "${ nameElement } will be removed from your block list.": [
         "S'eliminarà ${ nameElement } de la vostra llista de bloquejats."
@@ -8619,7 +8543,7 @@
         "Només confirmeu la vostra selecció i nosaltres farem la resta."
       ],
       "Keep this page open. Once your administrator approves, you can set your new password.": [
-        "Mantingueu aquesta pàgina oberta. Un cop l'administrador ho aprovi, podreu establir la nova contrasenya."
+        "Manteniu aquesta pàgina oberta. Un cop l'administrador ho aprovi, podreu establir la contrasenya nova."
       ],
       "Keep your info more secure and private with these guides and tips.": [
         "Manteniu la vostra informació més segura i privada amb aquestes guies i consells."
@@ -9571,16 +9495,16 @@
         "Per a habilitar la VPN sempre activa, el perfil de dispositiu ha d'arribar a ${ policiesPath } en tots els dispositius — el client de ${ VPN_APP_NAME } el detecta i l'aplica automàticament. ${ learnMore }."
       ],
       "To ensure the highest possible security of your account, disable **Recovery by email**.": [
-        "Per garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per correu electrònic**."
+        "Per a garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per correu electrònic**."
       ],
       "To ensure the highest possible security of your account, disable **Recovery by phone**.": [
-        "Per garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per telèfon**."
+        "Per a garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per telèfon**."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
         "Per garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per correu electrònic** desactivada."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
-        "Per garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per telèfon** desactivada."
+        "Per a garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per telèfon** desactivada."
       ],
       "To fight spam and abuse, please verify you are human.": [
         "Per lluitar contra el correu brossa i l'abús, verifiqueu que sou humà."
@@ -9831,6 +9755,9 @@
       "We generated a strong password for you": [
         "Us hem generat una contrasenya forta"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Us recomanem fermament que tingueu diversos servidors en diferents ubicacions per proporcionar redundància."
+      ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "Monitorem el web fosc per a detectar casos en què la vostra informació personal (com ara una adreça de correu electrònic o una contrasenya utilitzada en un lloc de tercers) es filtra o es compromet."
       ],
@@ -9859,7 +9786,7 @@
         "Utilitzem 3-D Secure per protegir els vostres pagaments."
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per continuar."
+        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per a completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per a continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Us redireccionarem a PayPal en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu bloquejadors emergents, inhabiliteu-los per continuar."
@@ -10656,6 +10583,9 @@
       "Automatic email forwarding": [
         "Reenviament automàtic de correu electrònic"
       ],
+      "Average load": [
+        "Càrrega mitjana"
+      ],
       "Awarded": [
         "Premiat"
       ],
@@ -10774,7 +10704,7 @@
         "Contactes"
       ],
       "Continue cancelling": [
-        "Continueu amb la cancel·lació"
+        "Continua amb la cancel·lació"
       ],
       "Copy": [
         "Copia"
@@ -11179,6 +11109,9 @@
       "Notification email address": [
         "Adreça de correu electrònic de notificació"
       ],
+      "Now": [
+        "Ara"
+      ],
       "Numbers": [
         "Números"
       ],
@@ -11235,6 +11168,9 @@
       ],
       "Payment method": [
         "Forma de pagament"
+      ],
+      "Peak load": [
+        "Punt de càrrega màxima"
       ],
       "Pending": [
         "Pendent"
@@ -11394,7 +11330,7 @@
         "URL d'inici de sessió únic"
       ],
       "Skip feedback": [
-        "Ometre els comentaris"
+        "Omet els comentaris"
       ],
       "Spam": [
         "Correu brossa"
@@ -12226,7 +12162,7 @@
         "Xat d'IA privat (${ LUMO_SHORT_APP_NAME })"
       ],
       "Screen-sharing": [
-        "Compartir pantalla"
+        "Compartició de pantalla"
       ],
       "Secure mail and calendar": [
         "Correu i calendari segurs"
@@ -12359,7 +12295,7 @@
         "Voleu aprovar les sol·licituds?"
       ],
       "Deny": [
-        "Denegar"
+        "Denega"
       ],
       "Enter the confirmation code shown on the user's screen.": [
         "Introduïu el codi de confirmació que es mostra a la pantalla de l'usuari."
@@ -12625,10 +12561,10 @@
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -13668,7 +13604,7 @@
         "Llista de verificació de recuperació"
       ],
       "Reminders to keep your recovery methods up to date.": [
-        "Recordatoris perquè mantingueu actualitzats els vostres mètodes de recuperació"
+        "Recordatoris perquè mantingueu actualitzats els mètodes de recuperació"
       ]
     },
     "ngc_access_banner: action": {
@@ -14769,7 +14705,7 @@
         "Aviat se us redirigirà a PayPal per verificar el vostre pagament."
       ],
       "You will soon be redirected to verify your payment.": [
-        "Aviat se us redirigirà per verificar el vostre pagament."
+        "Aviat se us redirigirà per a verificar el pagament."
       ],
       "Your payment is still being processed": [
         "Encara s'està processant el pagament."
@@ -15001,7 +14937,7 @@
         "Introduïu un nom"
       ],
       "Enter email address, name, or contact group": [
-        "Introduïu una adreça electrònica, un nom o un grup de contactes"
+        "Introduïu una adreça de correu electrònic, un nom o un grup de contactes"
       ],
       "Enter name or email address": [
         "Introduïu un nom o una adreça electrònica"
@@ -16750,7 +16686,7 @@
         "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Obriu-ho a ${ appName } (Beta)"
+        "Obre-ho a ${ appName } (Beta)"
       ]
     },
     "Signup": {
@@ -18728,9 +18664,6 @@
       "Billing cycle": [
         "Cicle de facturació"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Bloca els rastrejadors i programaris maliciosos"
       ],
@@ -19058,7 +18991,7 @@
         "Descàrrega d'aplicacions de ${ DRIVE_APP_NAME }"
       ],
       "Download apps": [
-        "Descarregueu les aplicacions"
+        "Descarrega les aplicacions"
       ],
       "Download your recovery phrase": [
         "Descarregueu la frase de recuperació"

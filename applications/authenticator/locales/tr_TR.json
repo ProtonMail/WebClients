@@ -555,9 +555,6 @@
       ]
     },
     "Error": {
-      "Authentication error": [
-        "Kimlik doğrulayıcı sorunu"
-      ],
       "Incorrect backup password. Please try again.": [
         "Yedek parola yanlış. Lütfen yeniden deneyin."
       ],
@@ -569,9 +566,6 @@
       ],
       "Request timed out": [
         "İstek zaman aşımına uğradı"
-      ],
-      "Something went wrong": [
-        "Bir sorun çıktı"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Kurtarma ifadesi yanlış. Yeniden deneyin ya da başka bir kurtarma yöntemi kullanın."
@@ -589,20 +583,11 @@
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
         "Aygıtlar arasında uçtan uca şifrelenmiş eşitlemeyi açmak için bir ${ BRAND_NAME } hesabı gereklidir."
       ],
-      "Identity confirmed": [
-        "Kimlik onaylandı"
-      ],
       "Internet connection lost": [
         "İnternet bağlantısı kesildi"
       ],
-      "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Görünüşe göre ${ PASS_APP_NAME } uygulamasında zaten oturum açmışsınız. Farklı bir hesapla oturum açmaya çalışıyorsanız, lütfen önce eklentideki oturumunuzu kapatın."
-      ],
       "Loading": [
         "Yükleniyor"
-      ],
-      "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Bir parola yöneticisinden daha fazlası. ${ PASS_APP_NAME } parolalarınızı ve takma e-posta adresleri ile e-posta adresinizi korur. ${ MAIL_APP_NAME } ile aynı teknolojiyi kullandığından, verileriniz uçtan uca şifreleme ile korunur ve yalnızca sizin tarafınızdan erişilebilir."
       ],
       "Protect your accounts with an extra layer of security.": [
         "Hesaplarınızı bir ek güvenlik katmanıyla koruyun."
@@ -618,9 +603,6 @@
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "İzin verilen en fazla ${ maxLength } karakter sayısına ulaştınız."
-      ],
-      "You may close this tab.": [
-        "Bu sekmeyi kapatabilirsiniz."
       ]
     },
     "Label": {
@@ -702,9 +684,6 @@
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
         "Bu işlem şifrelenmemiş bir yedek oluşturacak ve aktarım sorununu çözmek için uygulamayı sıfırlayacak. Sıfırlama tamamlandıktan sonra verilerinizi yedek dosyasından geri yüklemeniz gerekecek. İşlem tamamlandığında yedek dosyasını silin."
-      ],
-      "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "${ PASS_APP_NAME } oturumu açılamadı. ${ additionalMessage }"
       ]
     }
   }

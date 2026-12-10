@@ -68,6 +68,15 @@
       "${ BRAND_NAME } shop": [
         "متجر ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24 ساعة"
+      ],
+      "30d": [
+        "30 يوماً"
+      ],
+      "7d": [
+        "7 أيام"
+      ],
       "Accept": [
         "قبول"
       ],
@@ -1205,9 +1214,6 @@
       "Open navigation": [
         "فتح قائمة التنقل"
       ],
-      "Open recovery settings": [
-        "فتح إعدادات الاسترداد"
-      ],
       "Open settings": [
         "افتح الإعدادات"
       ],
@@ -1609,6 +1615,9 @@
       ],
       "Show less": [
         "إظهار أقل"
+      ],
+      "Show load history for ${ ip }": [
+        "عرض سجل التحميل لـ ${ ip }"
       ],
       "Show more": [
         "عرض المزيد"
@@ -2613,106 +2622,6 @@
         "مساحة التخزين مشتركة عبر جميع خدمات ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "الجمعة البيضاء"
-      ],
-      "Get the deal": [
-        "احصل على الصفقة"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/ شهر"
-      ],
-      "15 GB storage": [
-        "سعة تخزين 15 جيجابايت"
-      ],
-      "2 individual accounts": [
-        "حسابان فرديان"
-      ],
-      "2 TB of secure storage": [
-        "تيرابايتان من التخزين الآمن"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "سعة تخزين 200 جيجابايت: تعادل 40 ضعف سعة خطتك الحالية"
-      ],
-      "3 TB of secure storage": [
-        "3 تيرابايت من التخزين الآمن"
-      ],
-      "500 GB of secure storage": [
-        "500 جيجابايت من التخزين الآمن"
-      ],
-      "6 individual accounts": [
-        "6 حسابات فردية"
-      ],
-      "Built-in 2FA authenticator": [
-        "أداة مدمجة للمصادقة الثنائية (2FA)"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "تعتمد الخصومات على الأسعار الشهرية القياسية. سيتم تجديد اشتراكك بالسعر السنوي القياسي عند انتهاء دورة الفوترة."
-      ],
-      "Online document editor": [
-        "محرر مستندات عبر الإنترنت"
-      ],
-      "Recover previous file versions": [
-        "استعادة الإصدارات السابقة للملف"
-      ],
-      "Stronger protection against cyber threats": [
-        "حماية أقوى ضد التهديدات السيبرانية"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "عدد غير محدود من المجلدات والتصنيفات وعوامل التصفية"
-      ],
-      "Use your own email domain": [
-        "استخدم نطاق بريدك الإلكتروني الخاص"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "ميزات Premium في ${ DRIVE_SHORT_APP_NAME } و${ MAIL_SHORT_APP_NAME } و${ PASS_SHORT_APP_NAME } و${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "ميزات Premium في ${ DRIVE_SHORT_APP_NAME } و${ MAIL_SHORT_APP_NAME } و${ PASS_SHORT_APP_NAME } و${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "إصدارات Premium من ${ MAIL_SHORT_APP_NAME } و${ PASS_SHORT_APP_NAME } و${ DRIVE_SHORT_APP_NAME } و${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "ميزات Premium في ${ MAIL_SHORT_APP_NAME } و${ PASS_SHORT_APP_NAME } و${ DRIVE_SHORT_APP_NAME } و${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "إصدارات Premium من ${ PASS_SHORT_APP_NAME } و${ MAIL_SHORT_APP_NAME } و${ DRIVE_SHORT_APP_NAME } و${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "أكبر تخفيضات في العام"
-      ],
-      "Black Friday": [
-        "الجمعة البيضاء"
-      ],
-      "for 12 months": [
-        "لمدة 12 شهراً"
-      ],
-      "Last chance to save big": [
-        "الفرصة الأخيرة لتحقيق توفير كبير"
-      ],
-      "Protect your entire tribe": [
-        "احمِ قبيلتك بأكملها"
-      ],
-      "Protection for two in a single plan": [
-        "حماية لشخصين في خطة واحدة"
-      ]
-    },
     "Billing cycle": {
       "Renews automatically on ${ subscriptionManagerName }": [
         "يُجدد تلقائيًا على ${ subscriptionManagerName }"
@@ -3036,6 +2945,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "مشكلة في ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "مشكلة في وحدة تحكم الإدارة"
       ],
       "Application problem": [
         "مشكلة في التطبيق"
@@ -7286,6 +7198,9 @@
       "Process aborted": [
         "تم الغاء العملية"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "لا يمكن استخدام ملفات الاسترداد؛ إذ لا يتوفر لدى حسابك أي ملف استرداد نشط. يرجى تجربة طريقة استرداد أخرى."
+      ],
       "Removed duplicate recipients: ${ joinedRecipients }": [
         "تمت إزالة المستلمين المكررين: ${ joinedRecipients }",
         "تمت ازالة المستلم المكرر: ${ joinedRecipients }",
@@ -7313,6 +7228,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "انتهت صلاحية الجلسة. يُرجى تحديث الصفحة."
+      ],
+      "Sign in again to create your address": [
+        "سجّل الدخول مجدداً لإنشاء عنوانك"
       ],
       "Signature not verified": [
         "التوقيع غير مؤكد"
@@ -7383,12 +7301,6 @@
       "The folder name is too long. Please choose a different name.": [
         "اسم هذا المجلد طويل للغاية. رجاءً اختر اسمًا آخر."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "لا يمكن التحقق من صحة المفاتيح الموجودة في ملف الاسترداد. يرجى الاتصال بالدعم."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "لا يمكن التحقق من صحة المفاتيح الموجودة في ملفات الاسترداد. رجاءً قم برفعها بشكل فردي لمزيد من المعلومات."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "اسم التسمية غير صالح. يرجى اختيار اسم مختلف."
       ],
@@ -7407,11 +7319,17 @@
       "The session has expired. Please sign in again.": [
         "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "الملف الذي تم تحميله ليس ملف استرداد أو مفتاحاً خاصاً. يرجى التحقق من الملف والمحاولة مجدداً."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "هناك الكثير من المجلدات في حسابك الخارجي. الرجاء تخصيص الاستيراد لحذف بعض المجلدات."
       ],
       "There was an error, please try again.": [
         "حدث خطأ، يُرجى المحاولة مرة أخرى."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "لا تتطابق ملفات الاسترداد هذه مع بيانات الاسترداد الحالية لحسابك. قد تكون هذه الملفات قديمة أو تابعة لحساب آخر. يُرجى تجربة طريقة استرداد أخرى."
       ],
       "This field exceeds the maximum of ${ maximumLength } characters.": [
         "يتجاوز هذا الحقل الحد الأقصى البالغ ${ maximumLength } حرفًا."
@@ -7436,6 +7354,9 @@
       ],
       "This message may contain some links URL that cannot be properly opened by your current browser.": [
         "قد تحتوي هذه الرسالة على بعض روابط URL التي لا يمكن فتحها بشكل صحيح بواسطة متصفحك الحالي."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "لا يتطابق ملف الاسترداد هذا مع بيانات الاسترداد الحالية لحسابك. قد يكون الملف قديماً أو خاصاً بحساب آخر؛ لذا يرجى تجربة طريقة استرداد أخرى."
       ],
       "To create non-private user accounts and access their accounts, you'll need to restore your administrator privileges.": [
         "لإنشاء حسابات مستخدمين غير خاصة والوصول إليها، ستحتاج إلى استعادة امتيازاتك الإدارية."
@@ -12927,6 +12848,9 @@
       "We generated a strong password for you": [
         "لقد أنشأنا لك كلمة مرور قوية"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "نوصي بشدة بتوفير خوادم متعددة في مواقع مختلفة لضمان التكرارية (وجود أبدال احتياطية)."
+      ],
       "We just sent you a new link.": [
         "لقد أرسلنا لك رابطًا جديدًا للتو."
       ],
@@ -14457,6 +14381,9 @@
       "Autosuggest": [
         "اقتراح تلقائي"
       ],
+      "Average load": [
+        "متوسط الحمل"
+      ],
       "Awarded": [
         "ممنوح"
       ],
@@ -15098,6 +15025,9 @@
       "Manage categories": [
         "إدارة الفئات"
       ],
+      "Managed service provider (MSP)": [
+        "مزوّد الخدمات المُدارة (MSP)"
+      ],
       "Mark as": [
         "علِّم"
       ],
@@ -15236,6 +15166,9 @@
       "Notifications": [
         "الإشعارات"
       ],
+      "Now": [
+        "الآن"
+      ],
       "Numbers": [
         "الأرقام"
       ],
@@ -15316,6 +15249,9 @@
       ],
       "Payment method": [
         "طريقة الدفع"
+      ],
+      "Peak load": [
+        "الحمل الأقصى"
       ],
       "Pending": [
         "معلق"
@@ -20486,16 +20422,6 @@
         "الترقية إلى ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "تعذر توليد المفاتيح. لتفعيل الحماية بعد الكمومية، سيلزم إنهاء توليد مفاتيح التشفير بعد الكمومية الجديدة.\n\n${ goToSettingsLink } وتحديد 'توليد المفاتيح المفقودة'."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "تعذر توليد مفاتيح العناوين. لتفعيل الحماية بعد الكمومية، سيلزم إنهاء توليد مفاتيح تشفير بعد كمومية جديدة لكل عنوان.\n\n${ goToSettingsLink } وتحديد 'توليد المفاتيح المفقودة'."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**يجب تحديث جميع تطبيقات ${ BRAND_NAME }**: لن تعمل المفاتيح الجديدة على إصدارات التطبيقات الأقدم."
@@ -20524,12 +20450,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "يرجى المحاولة مجددًا. في حال عدم نجاح ذلك، يرجى الاتصال بفريق دعم العملاء."
-      ],
-      "Post-quantum protection": [
-        "حماية ما بعد الكم"
-      ],
-      "Post-quantum protection is enabled": [
-        "تم تفعيل حماية ما بعد الكم"
       ]
     },
     "pqc-optin: Action": {
@@ -20538,14 +20458,6 @@
       ],
       "Got it": [
         "فهمت"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "لا تنسَ إنشاء بيانات استرداد جديدة."
-      ],
-      "Post-quantum protection is enabled.": [
-        "تم تفعيل حماية ما بعد الكم."
       ]
     },
     "pqc-optin: Progress status": {
@@ -25324,9 +25236,6 @@
       "Billing cycle": [
         "دورة الفوترة"
       ],
-      "Black Friday": [
-        "الجمعة البيضاء"
-      ],
       "Block trackers and malware": [
         "حظر المتتبعات والبرامج الضارة"
       ],
@@ -26171,6 +26080,9 @@
       ],
       "Manage files across devices on Windows, Mac, Android, and iOS.": [
         "إدارة الملفات عبر الأجهزة على أنظمة Windows و Mac و Android و iOS."
+      ],
+      "Managers": [
+        "المديرون"
       ],
       "Messages": [
         "الرسائل"

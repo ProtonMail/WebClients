@@ -175,9 +175,6 @@
       "Get the apps": [
         "Skaff deg appene"
       ],
-      "Get the deal": [
-        "Skaff deg tilbudet"
-      ],
       "Get verification code": [
         "Få verifiseringskode"
       ],
@@ -2381,9 +2378,6 @@
       "Could not grant access to the organization key": [
         "Kunne ikke gi tilgang til organisasjonsnøkkelen"
       ],
-      "Domain not available, try again later": [
-        "Domenet er ikke tilgjengelig. Prøv igjen senere."
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Redigering av faktureringsadresse er ikke tilgjengelig for øyeblikket. Prøv igjen senere."
       ],
@@ -2877,6 +2871,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanse fra ditt forrige abonnement"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Ut fra henvendelsen din kan en KI-assistent be deg om mer informasjon eller gi deg en løsning før du blir satt over til en menneskelig rådgiver. ${ learnMoreLink }"
       ],
       "Before requesting a new verification code, check your spam folder and check that ${ strong } is the correct address.": [
         "Før du ber om en ny verifiseringskode, sjekk søppelpostmappen din og sjekk at ${ strong } er riktig adresse."
@@ -5760,9 +5757,6 @@
       ],
       "Billing cycle": [
         "Faktureringssyklus"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Avbryt ${ MAIL_SHORT_APP_NAME }-abonnement"

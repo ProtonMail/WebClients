@@ -441,6 +441,12 @@
       "Comments": [
         "Commentaires"
       ],
+      "Copied by ${ name }": [
+        "Copié par ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copié depuis un autre document. Seule la personne qui l'a copié se porte garante de son auteur et de son heure."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Reposant pour vos yeux la nuit. Activez-le dans le menu du document, sous Thème"
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Surligner"
       ],
+      "Importing document…": [
+        "Importation du document en cours…"
+      ],
       "Importing Excel file...": [
         "Importation du fichier Excel..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Chargement"
+      ],
+      "Loading document…": [
+        "Chargement du document en cours…"
       ],
       "Loading emoji…": [
         "Chargement des émojis en cours…"
@@ -1387,6 +1399,20 @@
       ],
       "right": [
         "droite"
+      ]
+    },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Trier le filtre par la colonne"
+      ],
+      "Sort table by column": [
+        "Trier la table par la colonne"
       ]
     },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {

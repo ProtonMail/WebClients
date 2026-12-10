@@ -1188,6 +1188,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problème avec ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Admin Console problem": [
+        "Problème de console administrateur"
+      ],
       "Application problem": [
         "Problème d'application"
       ],
@@ -2289,9 +2292,6 @@
       ],
       "Device not found": [
         "L'appareil est introuvable."
-      ],
-      "Domain not available, try again later": [
-        "Le domaine n'est pas disponible, réessayez plus tard."
       ],
       "Download failed. Try again.": [
         "Le téléchargement n'a pas abouti. Veuillez réessayer."

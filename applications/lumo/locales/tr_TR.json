@@ -199,9 +199,6 @@
       "Get the apps": [
         "Uygulamaları edinin"
       ],
-      "Get the deal": [
-        "Tekliften yararlanın"
-      ],
       "Get verification code": [
         "Doğrulama kodu alın"
       ],
@@ -686,106 +683,6 @@
         "Depolama alanı tüm ${ BRAND_NAME } hizmetleri arasında paylaşılır."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "Get the deal": [
-        "Fırsatı yakala"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/ay"
-      ],
-      "15 GB storage": [
-        "15 GB depolama alanı"
-      ],
-      "2 individual accounts": [
-        "2 bireysel hesap"
-      ],
-      "2 TB of secure storage": [
-        "2 TB güvenli depolama alanı"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB depolama alanı: Mevcut tarifenizin 40 katı"
-      ],
-      "3 TB of secure storage": [
-        "3 TB güvenli depolama alanı"
-      ],
-      "500 GB of secure storage": [
-        "500 GB güvenli depolama alanı"
-      ],
-      "6 individual accounts": [
-        "6 bireysel hesap"
-      ],
-      "Built-in 2FA authenticator": [
-        "Yerleşik iki faktörlü kimlik doğrulayıcı"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "İndirimler, standart aylık fiyatlandırmaya göre hesaplanmıştır. Aboneliğiniz, fatura dönemi bittiğinde standart yıllık ücret üzerinden yenilenir."
-      ],
-      "Online document editor": [
-        "Çevrim içi belge düzenleyici"
-      ],
-      "Recover previous file versions": [
-        "Önceki dosya sürümlerini kurtarın"
-      ],
-      "Stronger protection against cyber threats": [
-        "Siber tehditlere karşı daha güçlü koruma"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Sınırsız sayıda klasör, etiket ve filtre"
-      ],
-      "Use your own email domain": [
-        "Kendi e-posta etki alanınızı kullanın"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Yılın en büyük indirimi"
-      ],
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "for 12 months": [
-        "12 aylık"
-      ],
-      "Last chance to save big": [
-        "Büyük tasarruf için son fırsat"
-      ],
-      "Protect your entire tribe": [
-        "Kabilenizi koruyun"
-      ],
-      "Protection for two in a single plan": [
-        "Tek bir tarife ile iki kişilik koruma"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } ay",
@@ -831,6 +728,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } sorunu"
+      ],
+      "Admin Console problem": [
+        "Yönetici Konsolu sorunu"
       ],
       "Application problem": [
         "Uygulama sorunu"
@@ -2354,6 +2254,9 @@
       "API calls": [
         "API çağrıları"
       ],
+      "API key creation is turned off for your organization.": [
+        "Kuruluşunuz için API anahtarı oluşturma özelliği kapatıldı."
+      ],
       "API key management is not available for your account at the moment.": [
         "Hesabınızda şu anda API anahtarı yönetimi kullanılamıyor."
       ],
@@ -2365,6 +2268,9 @@
       ],
       "Ask your organization administrator to assign a ${ LUMO_SHORT_APP_NAME } seat to your account to use the API.": [
         "API kullanabilmek için kuruluş yöneticinizden hesabınıza ${ LUMO_SHORT_APP_NAME } koltuğu atamasını isteyin."
+      ],
+      "Ask your organization administrator to assign you a ${ LUMO_SHORT_APP_NAME } seat to create API keys.": [
+        "API anahtarları oluşturmak için kuruluş yöneticinizden size bir ${ LUMO_SHORT_APP_NAME } koltuğu tahsis etmesini isteyin."
       ],
       "Ask your organization's admin to assign you a seat.": [
         "Kuruluşunuzun yöneticisinden size bir lisans atamasını isteyin."
@@ -2408,9 +2314,6 @@
       "Chat expiring very soon": [
         "Sohbetin geçerlilik süresi çok yakında dolacak"
       ],
-      "Chat usage isn't broken down by model. Select All models to include it.": [
-        "Sohbet kullanımı modele göre ayrılmaz. Katılacak tüm modelleri seçin."
-      ],
       "Check this is the site you expect to visit": [
         "Bunun ziyaret etmeyi beklediğiniz site olduğundan emin olun"
       ],
@@ -2447,11 +2350,14 @@
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "Özel araçlar kendi kodunuzdaki işlevlerdir ve OpenAI işlev biçimi olan ${ functionTool } ile tanımlanırlar. Bunları tek bir istek içinde sunucu tarafı araçlarla bir arada kullanabilirsiniz."
       ],
-      "Daily usage by token type": [
-        "Belirteç türüne göre günlük kullanım"
+      "Daily usage by source and token type": [
+        "Kaynak ve token türüne göre günlük kullanım"
       ],
       "Data needed: ${ missing }": [
         "Gerekli veriler: ${ missing }"
+      ],
+      "Days are in UTC.": [
+        "Günler UTC saat dilimindedir."
       ],
       "Describe a workflow in plain language and get a graph plus runnable code. Sign in to use this feature.": [
         "Bir iş akışını sade bir dille tarif edin ve karşılığında bir çizelge ile çalıştırılabilir bir kod alın. Bu özelliği kullanmak için oturum açın."
@@ -2501,11 +2407,14 @@
       "Excluded": [
         "Katılmayan"
       ],
-      "Expired ": [
-        "Geçerlilik süresi dolmuş "
+      "Expired ${ date }": [
+        "${ date } tarihinde sona erdi"
       ],
-      "Expires ": [
-        "Geçerlilik sonu "
+      "Expires ${ date }": [
+        "Süre sonu: ${ date }"
+      ],
+      "Expires today": [
+        "Bu gün sona eriyor"
       ],
       "Expires tomorrow": [
         "Geçerlilik süresi yarın doluyor"
@@ -2642,14 +2551,14 @@
       "Monitor your API balance, tokens, and spending controls.": [
         "API hesabınızdaki tutarı, belirteçlerinizi ve harcama denetimlerinizi izleyin."
       ],
-      "Monitor your API usage and organization balance status.": [
-        "API kullanımınızı ve kuruluş hesabınızdaki tutarı izleyin."
+      "Monitor your API token usage.": [
+        "API token kullanımınızı izleyin."
+      ],
+      "Monitor your API usage.": [
+        "API kullanımınızı izleyin."
       ],
       "Monitor your balance, usage, spending controls, and access.": [
         "Hesaptaki tutarı, kullanımınızı, harcama sınırlarınızı ve erişim durumunuzu izleyin."
-      ],
-      "Monitor your organization's API balance and token usage.": [
-        "Kuruluşunuzun API hesap tutarını ve belirteç kullanımını izleyin."
       ],
       "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
         "Aylık harcama sınırı aşıldı. Hesaba otomatik eklemeler sonraki aya kadar duraklatıldı."
@@ -2866,6 +2775,9 @@
       ],
       "slide ${ slideNumber }": [
         "${ slideNumber }. slayt"
+      ],
+      "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.": [
+        "Bazı sohbet kullanım verileri modele göre ayrıştırılmadığından aşağıdaki rakamlara dahil edilmedi. Bunları dahil etmek için Tüm modeller seçeneğini seçin."
       ],
       "Sorted by creation time": [
         "Oluşturulma zamanına göre sıralandı"
@@ -3118,9 +3030,6 @@
       "${ contextLength } context": [
         "${ contextLength } bağlam"
       ],
-      "${ formattedAmount } per 1M tokens": [
-        "1 milyon belirteç başına ${ formattedAmount }"
-      ],
       "Added": [
         "Eklendi"
       ],
@@ -3174,12 +3083,6 @@
       ],
       "Chat": [
         "Sohbet"
-      ],
-      "Chat input": [
-        "Sohbet girişi"
-      ],
-      "Chat output": [
-        "Sohbet çıktısı"
       ],
       "Code language": [
         "Kod dili"
@@ -3292,9 +3195,6 @@
       "Optional": [
         "İsteğe bağlı"
       ],
-      "Organization API balance": [
-        "Kuruluş API hesabındaki tutar"
-      ],
       "Other": [
         "Diğer"
       ],
@@ -3367,6 +3267,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Önbelleğe alınmamış girdi"
+      ],
       "Unknown member": [
         "Üye bilinmiyor"
       ],
@@ -3393,6 +3296,14 @@
       ],
       "Zero-access encryption": [
         "Sıfır erişim şifrelemesi"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "önbelleğe alınmış"
+      ],
+      "uncached": [
+        "önbelleğe alınmamış"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3683,17 +3594,11 @@
       "Expiring soon": [
         "Yakında süresi dolacak"
       ],
-      "Organization API requests are paused. Contact your organization administrator to top up the balance.": [
-        "Kuruluş API istekleri duraklatıldı. Hesabınızdaki tutara ekleme yapması için kuruluş yöneticiniz ile görüşün."
-      ],
       "The last payment did not go through.": [
         "Son ödeme yapılamadı."
       ],
       "Your API balance is running low. Top up your balance to avoid interruptions.": [
         "API hesabınızdaki tutar azalıyor. Kesinti olmaması için hesabınıza ekleme yapın."
-      ],
-      "Your organization API balance is running low. Contact your organization administrator to avoid interruptions.": [
-        "Kuruluşunuzun API hesabındaki tutar azalıyor. Kesintileri önlemek için kuruluş yöneticiniz ile görüşün."
       ]
     },
     "collider_2025: Store name": {
@@ -3807,6 +3712,9 @@
       ],
       "API overview": [
         "API özeti"
+      ],
+      "API usage": [
+        "API kullanımı"
       ],
       "API usage & balance": [
         "API kullanımı ve hesaptaki tutar"
@@ -8603,7 +8511,8 @@
         "${ urlCount } adres"
       ],
       "Analysed a file": [
-        "Dosya analiz edildi"
+        "Dosya analiz edildi",
+        "Dosyalar analiz edildi"
       ],
       "Analysing a file": [
         "Dosya analiz ediliyor",
@@ -8635,7 +8544,8 @@
         "Fiyatlara bakıldı"
       ],
       "Checked the weather": [
-        "Hava durumu kontol edildi"
+        "Hava durumu kontol edildi",
+        "Hava durumu tahminleri kontrol edildi"
       ],
       "Checked the weather in ${ location }": [
         "${ location } konumundaki hava durumuna bakıldı"
@@ -8774,7 +8684,8 @@
         "Notlar yalanarak şekillendiriliyor"
       ],
       "Looked at your image": [
-        "Görselinize bakıldı"
+        "Görselinize bakıldı",
+        "Görsellerinize bakıldı"
       ],
       "Looked things up online": [
         "Çevrim içi bilgilere bakıldı"
@@ -10954,9 +10865,6 @@
       "Device not found": [
         "Aygıt bulunamadı"
       ],
-      "Domain not available, try again later": [
-        "Etki alanı kullanılamıyor. Bir süre sonra yeniden deneyin"
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Fatura adresi şu anda düzenlenemiyor. Lütfen bir süre sonra yeniden deneyin."
       ],
@@ -10965,6 +10873,9 @@
       ],
       "Enter 6 digits": [
         "6 rakam yazın"
+      ],
+      "Enter a whole number": [
+        "Tam sayı yazın"
       ],
       "Enter your username without the domain (@example.com)": [
         "Kullanıcı adınızı etki alanı (@example.com) olmadan yazın"
@@ -12696,8 +12607,8 @@
       "Locked": [
         "Kilitli"
       ],
-      "Low balance ($5)": [
-        "Hesabınızdaki tutar azaldı (5$)"
+      "Low balance (4 credits)": [
+        "Düşük bakiye (4 kredi)"
       ],
       "max": [
         "max"
@@ -15230,9 +15141,6 @@
       ],
       "Billing cycle": [
         "Fatura dönemi"
-      ],
-      "Black Friday": [
-        "Efsane Cuma"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "${ MAIL_SHORT_APP_NAME } aboneliğinizi iptal edin"

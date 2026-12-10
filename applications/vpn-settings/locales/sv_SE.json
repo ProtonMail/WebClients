@@ -295,6 +295,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME }-butik"
       ],
+      "24h": [
+        "24h"
+      ],
+      "30d": [
+        "30d"
+      ],
+      "7d": [
+        "7d"
+      ],
       "About ${ name }": [
         "Om ${ name }"
       ],
@@ -1432,6 +1441,9 @@
       "Show all": [
         "Visa alla"
       ],
+      "Show load history for ${ ip }": [
+        "Visa laddningshistorik för ${ ip }"
+      ],
       "Show more": [
         "Visa mer"
       ],
@@ -1844,7 +1856,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -2221,106 +2233,6 @@
         "Lagringsutrymme delas mellan alla ${ BRAND_NAME }-tjänster."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/månad"
-      ],
-      "15 GB storage": [
-        "15 GB lagringsutrymme"
-      ],
-      "2 individual accounts": [
-        "2 individuella konton"
-      ],
-      "2 TB of secure storage": [
-        "2 TB säkert lagringsutrymme"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB lagringsutrymme: 40x ditt nuvarande paket"
-      ],
-      "3 TB of secure storage": [
-        "3 TB säkert lagringsutrymme"
-      ],
-      "500 GB of secure storage": [
-        "500 GB säkert lagringsutrymme"
-      ],
-      "6 individual accounts": [
-        "6 individuella konton"
-      ],
-      "Built-in 2FA authenticator": [
-        "Inbyggd 2FA-autentiserare"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
-      ],
-      "Online document editor": [
-        "Dokumentredigerare online"
-      ],
-      "Recover previous file versions": [
-        "Återställ tidigare filversioner"
-      ],
-      "Stronger protection against cyber threats": [
-        "Starkare skydd mot cyberhot"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Obegränsade mappar, etiketter och filter"
-      ],
-      "Use your own email domain": [
-        "Använd din egen e-postdomän"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Årets största rea"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "för 12 månader"
-      ],
-      "Last chance to save big": [
-        "Sista chansen att spara stort"
-      ],
-      "Protect your entire tribe": [
-        "Skydda hela din familj"
-      ],
-      "Protection for two in a single plan": [
-        "Skydd för två i ett enda paket"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Gratis förnyelse"
@@ -2476,6 +2388,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ],
       "Application problem": [
         "Problem med applikation"
@@ -4033,7 +3948,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
+        "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -5198,6 +5113,9 @@
       "Enter 6 digits": [
         "Ange 6 siffror"
       ],
+      "Enter a whole number": [
+        "Ange ett heltal"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Ange ditt användarnamn utan domänen (@example.com)"
       ],
@@ -5476,6 +5394,9 @@
       "Process aborted": [
         "Process avbruten"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Återställningsfiler kan inte användas eftersom ditt konto inte har någon aktiv återställningsfil. Försök med en annan återställningsmetod istället."
+      ],
       "Request timed out": [
         "Förfrågan gjorde timeout"
       ],
@@ -5560,12 +5481,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Mappnamnet är för långt. Välj ett annat namn."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Nycklarna i din återställningsfil kan inte valideras. Kontakta support."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Nycklarna i dina återställningsfiler kan inte valideras. Ladda upp individuellt för mer information."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Etikettnamnet är ogiltigt. Välj ett annat namn."
       ],
@@ -5593,11 +5508,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "Det totala antalet kunde inte beräknas. Ändra antalet för att försöka igen."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Den uppladdade filen är inte en återställningsfil eller en privat nyckel. Kontrollera filen och försök igen."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Det finns för många mappar i ditt externa konto. Anpassa importen för att ta bort vissa mappar."
       ],
       "There was an error, please try again.": [
         "Det var ett fel, försök igen."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Dessa återställningsfiler matchar inte ditt kontos nuvarande återställningsdata. De kan vara föråldrade eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Denna kod eller länk är inte längre giltig. Försök igen."
@@ -5628,6 +5549,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Denna fras kan inte återställa ditt konto. Du kan generera en ny för att säkerställa att ditt konto kan återställas i framtiden."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Denna återställningsfil matchar inte ditt kontos nuvarande återställningsdata. Den kan vara föråldrad eller tillhöra ett annat konto. Försök med en annan återställningsmetod istället."
       ],
       "This service account no longer exists.": [
         "Det här servicekontot existerar inte längre."
@@ -9001,7 +8925,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -9834,6 +9758,9 @@
       "We generated a strong password for you": [
         "Vi genererade ett starkt lösenord åt dig"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Vi rekommenderar starkt att ha flera servrar på olika platser för att tillhandahålla redundans."
+      ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "Vi övervakar den mörka webben för tillfällen där din personliga information (som en e-postadress eller ett lösenord som används på en tredjepartswebbplats) läcker ut eller komprometteras."
       ],
@@ -10659,6 +10586,9 @@
       "Automatic email forwarding": [
         "Automatisk vidarebefordran av e-post"
       ],
+      "Average load": [
+        "Genomsnittlig belastning"
+      ],
       "Awarded": [
         "Belönades"
       ],
@@ -11182,6 +11112,9 @@
       "Notification email address": [
         "E-postadress för avisering"
       ],
+      "Now": [
+        "Nu"
+      ],
       "Numbers": [
         "Siffror"
       ],
@@ -11238,6 +11171,9 @@
       ],
       "Payment method": [
         "Betalningsmetod"
+      ],
+      "Peak load": [
+        "Toppbelastning"
       ],
       "Pending": [
         "Väntande"
@@ -18733,9 +18669,6 @@
       ],
       "Billing cycle": [
         "Faktureringscykel"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Blockera spårare och skadlig kod"

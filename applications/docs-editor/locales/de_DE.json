@@ -441,6 +441,12 @@
       "Comments": [
         "Kommentare"
       ],
+      "Copied by ${ name }": [
+        "Kopiert von ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Aus einem anderen Dokument kopiert. Nur die Person, die es kopiert hat, steht für die Angaben zu Urheber und Zeitpunkt ein."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Nachts angenehmer für die Augen. Aktiviere den Dunkelmodus im Menü „Dokument“ unter „Farbschema“."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Hervorheben"
       ],
+      "Importing document…": [
+        "Dokumente werden importiert …"
+      ],
       "Importing Excel file...": [
         "Excel-Datei wird importiert..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Wird geladen"
+      ],
+      "Loading document…": [
+        "Dokument wird geladen …"
       ],
       "Loading emoji…": [
         "Emojis werden geladen …"
@@ -1389,6 +1401,20 @@
         "Rechts"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Filter nach Spalte sortieren"
+      ],
+      "Sort table by column": [
+        "Tabelle nach Spalte sortieren"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Anwenden"
@@ -1772,6 +1798,9 @@
       ],
       "Conditional formatting": [
         "Bedingte Formatierung"
+      ],
+      "Convert to table": [
+        "In Tabelle umwandeln"
       ],
       "Font size": [
         "Schriftgröße"
@@ -2689,6 +2718,12 @@
       "Add another range": [
         "Weiteren Bereich hinzufügen"
       ],
+      "Add another rule": [
+        "Weitere Regel hinzufügen"
+      ],
+      "Add rule": [
+        "Regel hinzufügen"
+      ],
       "Allow blanks": [
         "Leer lassen"
       ],
@@ -2804,6 +2839,28 @@
         "Tabellenüberschrift"
       ]
     },
+    "sheets_2025:Spreadsheet table style menu": {
+      "Table style": [
+        "Tabellenformat"
+      ]
+    },
+    "sheets_2025:Spreadsheet table style menu (style name)": {
+      "Blue": [
+        "Blau"
+      ],
+      "Green": [
+        "Grün"
+      ],
+      "Grey": [
+        "Grau"
+      ],
+      "Orange": [
+        "Orange"
+      ],
+      "Plain": [
+        "Schlicht"
+      ]
+    },
     "sheets_2025:Spreadsheet viewMenu": {
       "1 column": [
         "1 Spalte"
@@ -2827,6 +2884,9 @@
     "sheets_2025:Spreadsheet whats new": {
       "${ page } of ${ pages }": [
         "${ page } von ${ pages }"
+      ],
+      "Add headers, filters, and banded rows. Right-click cells › Convert to table.": [
+        "Füge Kopfzeilen, Filter und abwechselnd eingefärbte Zeilen hinzu. Klicke mit der rechten Maustaste auf die Zellen und wähle „In Tabelle umwandeln“."
       ],
       "Back": [
         "Zurück"

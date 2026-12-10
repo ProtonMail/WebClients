@@ -1187,9 +1187,6 @@
       "Open navigation": [
         "Открыть панель навигации"
       ],
-      "Open recovery settings": [
-        "Открыть настройки восстановления"
-      ],
       "Open settings": [
         "Открыть настройки"
       ],
@@ -2492,106 +2489,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Объём хранилища распределяется между всеми приложениями ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Чёрная пятница"
-      ],
-      "Get the deal": [
-        "Получить скидку"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/месяц"
-      ],
-      "15 GB storage": [
-        "Хранилище на 15 ГБ"
-      ],
-      "2 individual accounts": [
-        "2 отдельных аккаунта"
-      ],
-      "2 TB of secure storage": [
-        "Защищенное хранилище на 2 ТБ"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "Хранилище на 200 ГБ: в 40 раз больше текущего тарифа"
-      ],
-      "3 TB of secure storage": [
-        "Защищенное хранилище на 3 ТБ"
-      ],
-      "500 GB of secure storage": [
-        "Защищенное хранилище на 500 ГБ"
-      ],
-      "6 individual accounts": [
-        "6 отдельных аккаунтов"
-      ],
-      "Built-in 2FA authenticator": [
-        "Встроенная функция двухфакторной аутентификации"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Скидки рассчитываются исходя из стандартной ежемесячной цены. Ваша подписка будет продлена по стандартному годовому тарифу в конце платёжного цикла."
-      ],
-      "Online document editor": [
-        "Онлайн-редактор документов"
-      ],
-      "Recover previous file versions": [
-        "Восстановление предыдущих версий файлов"
-      ],
-      "Stronger protection against cyber threats": [
-        "Более надёжная защита от киберугроз"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Неограниченное количество папок, ярлыков и фильтров"
-      ],
-      "Use your own email domain": [
-        "Собственный домен для электронной почты"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Платные ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } и ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Платные ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Платные ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Платные ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } и ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Платные ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } и ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Крупнейшая распродажа года"
-      ],
-      "Black Friday": [
-        "Чёрная пятница"
-      ],
-      "for 12 months": [
-        "на 12 месяцев"
-      ],
-      "Last chance to save big": [
-        "Последний шанс сэкономить по-крупному"
-      ],
-      "Protect your entire tribe": [
-        "Защитите всех, кто вам дорог"
-      ],
-      "Protection for two in a single plan": [
-        "Защита для двоих в одном тарифе"
       ]
     },
     "Billing cycle": {
@@ -7179,12 +7076,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Имя папки слишком длинное. Пожалуйста, выберите другое имя."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Ключи в вашем файле восстановления не могут быть проверены. Пожалуйста, обратитесь в службу поддержки."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Ключи в ваших файлах восстановления не могут быть проверены. Пожалуйста, загрузите по отдельности для получения дополнительной информации."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Недопустимое название ярлыка. Пожалуйста, выберите другое название."
@@ -19565,16 +19456,6 @@
         "Улучшить до ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Не удалось создать ключи. Чтобы активировать постквантовую защиту, вам потребуется завершить создание новых постквантовых ключей шифрования.\n\n${ goToSettingsLink } and select 'Generate missing keys'."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Не удалось создать ключи адреса. Чтобы активировать постквантовую защиту, вам потребуется завершить создание новых постквантовых ключей шифрования для каждого адреса.\n\n${ goToSettingsLink } и выберите 'Generate missing keys'."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Вы должны обновить все приложения ${ BRAND_NAME }**: ваши новые ключи не будут работать на старых версиях приложений."
@@ -19603,12 +19484,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Пожалуйста, попробуйте еще раз. Если проблема не исчезнет, свяжитесь с нашей службой поддержки клиентов."
-      ],
-      "Post-quantum protection": [
-        "Постквантовая защита"
-      ],
-      "Post-quantum protection is enabled": [
-        "Постквантовая защита включена"
       ]
     },
     "pqc-optin: Action": {
@@ -19617,14 +19492,6 @@
       ],
       "Got it": [
         "Понятно"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Не забудьте создать новые данные восстановления."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Постквантовая защита включена."
       ]
     },
     "pqc-optin: Progress status": {
@@ -24138,9 +24005,6 @@
       ],
       "Billing cycle": [
         "Период оплаты"
-      ],
-      "Black Friday": [
-        "Чёрная пятница"
       ],
       "Block trackers and malware": [
         "Блокируйте трекеры и вредоносные программы"

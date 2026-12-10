@@ -441,6 +441,12 @@
       "Comments": [
         "Kommentarer"
       ],
+      "Copied by ${ name }": [
+        "Kopiert av ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Kopiert fra et annet dokument. Bare personen som kopierte den, går god for forfatteren og tidspunktet."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Lettere for øynene om kvelden. Slå den på i dokumentmenyen, under Tema."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Uthev"
       ],
+      "Importing document…": [
+        "Importerer dokument…"
+      ],
       "Importing Excel file...": [
         "Importerer Excel-fil..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Laster"
+      ],
+      "Loading document…": [
+        "Laster dokument…"
       ],
       "Loading emoji…": [
         "Laster emoji…"
@@ -1389,6 +1401,20 @@
         "høyre"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Å)"
+      ],
+      "(Z → A)": [
+        "(Å → A)"
+      ],
+      "Sort filter by column": [
+        "Sorter filter etter kolonne"
+      ],
+      "Sort table by column": [
+        "Sorter tabell etter kolonne"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Bruk"
@@ -1616,6 +1642,9 @@
       "Remove filter": [
         "Fjern filter"
       ],
+      "Sort range": [
+        "Sorter område"
+      ],
       "Sort sheet": [
         "Sorter ark"
       ],
@@ -1632,6 +1661,9 @@
       ],
       "column ${ columnLetter }": [
         "kolonne ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Sorter område etter"
       ],
       "Sort sheet by": [
         "Sorter ark etter"
@@ -2220,6 +2252,9 @@
       ],
       "Paste": [
         "Lim inn"
+      ],
+      "Resize filter menu": [
+        "Endre størrelse på filtermenyen"
       ],
       "Select all": [
         "Velg alle"

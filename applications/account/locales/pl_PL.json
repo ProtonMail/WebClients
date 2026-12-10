@@ -1167,9 +1167,6 @@
       "Open navigation": [
         "Otwórz nawigację"
       ],
-      "Open recovery settings": [
-        "Otwórz ustawienia odzyskiwania"
-      ],
       "Open settings": [
         "Otwórz ustawienia"
       ],
@@ -2481,106 +2478,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Przestrzeń dyskowa jest dzielona pomiędzy wszystkimi usługami ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Skorzystaj z oferty"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/miesiąc"
-      ],
-      "15 GB storage": [
-        "15 GB przestrzeni dyskowej"
-      ],
-      "2 individual accounts": [
-        "2 indywidualne konta"
-      ],
-      "2 TB of secure storage": [
-        "2 TB bezpiecznej przestrzeni dyskowej"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB przestrzeni dyskowej: 40× więcej niż w obecnym planie"
-      ],
-      "3 TB of secure storage": [
-        "3 TB bezpiecznej przestrzeni dyskowej"
-      ],
-      "500 GB of secure storage": [
-        "500 GB bezpiecznej przestrzeni dyskowej"
-      ],
-      "6 individual accounts": [
-        "6 indywidualnych kont"
-      ],
-      "Built-in 2FA authenticator": [
-        "Wbudowana aplikacja do uwierzytelniania dwustopniowego"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Zniżki są naliczane na podstawie standardowych cen miesięcznych. Twoja subskrypcja odnowi się po standardowej stawce rocznej po zakończeniu cyklu rozliczeniowego."
-      ],
-      "Online document editor": [
-        "Edytor dokumentów online"
-      ],
-      "Recover previous file versions": [
-        "Odzyskuj poprzednie wersje plików"
-      ],
-      "Stronger protection against cyber threats": [
-        "Silniejsza ochrona przed cyberzagrożeniami"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Nieograniczona liczba folderów, etykiet i filtrów"
-      ],
-      "Use your own email domain": [
-        "Możliwość użycia własnej domeny e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } i ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Największa wyprzedaż roku"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "na 12 miesięcy"
-      ],
-      "Last chance to save big": [
-        "Ostatnia szansa na duże oszczędności"
-      ],
-      "Protect your entire tribe": [
-        "Chroń całą swoją społeczność"
-      ],
-      "Protection for two in a single plan": [
-        "Ochrona dla dwóch osób w jednym planie"
       ]
     },
     "Billing cycle": {
@@ -7179,12 +7076,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Nazwa folderu jest zbyt długa. Wpisz krótszą nazwę."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Klucze w pliku odzyskiwania są nieprawidłowe. Skontaktuj się ze wsparciem technicznym."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Klucze w plikach odzyskiwania są nieprawidłowe. Prześlij klucze pojedynczo, aby uzyskać więcej informacji."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Nazwa etykiety jest nieprawidłowa. Wpisz inną nazwę."
@@ -19667,16 +19558,6 @@
         "Ulepsz do planu ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Nie udało się wygenerować kluczy. Aby aktywować ochronę postkwantową, musisz dokończyć generowanie nowych postkwantowych kluczy szyfrowania.\n\n${ goToSettingsLink } i wybierz „Generuj brakujące klucze”."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Nie udało się wygenerować kluczy adresów. Aby aktywować ochronę postkwantową, musisz dokończyć generowanie nowych postkwantowych kluczy szyfrowania dla każdego adresu.\n\n${ goToSettingsLink } i wybierz „Generuj brakujące klucze”."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Musisz zaktualizować wszystkie aplikacje ${ BRAND_NAME }**: Twoje nowe klucze nie będą działać na starszych wersjach aplikacji."
@@ -19705,12 +19586,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Spróbuj ponownie. Jeśli to nie zadziała, skontaktuj się z naszym zespołem wsparcia klienta."
-      ],
-      "Post-quantum protection": [
-        "Ochrona postkwantowa"
-      ],
-      "Post-quantum protection is enabled": [
-        "Ochrona postkwantowa jest włączona"
       ]
     },
     "pqc-optin: Action": {
@@ -19719,14 +19594,6 @@
       ],
       "Got it": [
         "Rozumiem"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Nie zapomnij wygenerować nowych danych odzyskiwania."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Ochrona postkwantowa jest włączona."
       ]
     },
     "pqc-optin: Progress status": {
@@ -24226,9 +24093,6 @@
       ],
       "Billing cycle": [
         "Cykl rozliczeniowy"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Zablokuj elementy śledzące i złośliwe oprogramowanie"

@@ -862,106 +862,6 @@
         "Der Speicherplatz wird von allen ${ BRAND_NAME }-Services gemeinsam genutzt."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Deal sichern"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/Monat"
-      ],
-      "15 GB storage": [
-        "15 GB Speicher"
-      ],
-      "2 individual accounts": [
-        "2 individuelle Konten"
-      ],
-      "2 TB of secure storage": [
-        "2 TB sicherer Speicher"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB Speicher: 40 Mal so viel wie dein aktuelles Abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB sicherer Speicher"
-      ],
-      "500 GB of secure storage": [
-        "500 GB sicherer Speicher"
-      ],
-      "6 individual accounts": [
-        "6 individuelle Konten"
-      ],
-      "Built-in 2FA authenticator": [
-        "Integrierter 2FA-Authenticator"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Die Rabatte basieren auf dem üblichen Monatspreis. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum Standard-Jahrestarif."
-      ],
-      "Online document editor": [
-        "Online-Dokumenteneditor"
-      ],
-      "Recover previous file versions": [
-        "Stelle frühere Dateiversionen wieder her"
-      ],
-      "Stronger protection against cyber threats": [
-        "Stärkerer Schutz vor Cyberbedrohungen"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Unbegrenzte Anzahl von Ordnern, Kategorien und Filtern"
-      ],
-      "Use your own email domain": [
-        "Nutze deine eigene E-Mail-Domain"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Der größte Sale des Jahres"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "für 12 Monate"
-      ],
-      "Last chance to save big": [
-        "Letzte Chance auf satte Ersparnisse"
-      ],
-      "Protect your entire tribe": [
-        "Schütze deine ganze Gemeinschaft"
-      ],
-      "Protection for two in a single plan": [
-        "Schutz für zwei Personen in einem einzigen Tarif"
-      ]
-    },
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } Desktopanwendung"
@@ -970,6 +870,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } Problem"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ],
       "Application problem": [
         "Anwendungsproblem"
@@ -2414,9 +2317,6 @@
       "Device not found": [
         "Gerät nicht gefunden"
       ],
-      "Domain not available, try again later": [
-        "Domain nicht verfügbar. Bitte versuche es später noch einmal."
-      ],
       "Email is not valid": [
         "E-Mail-Adresse ungültig"
       ],
@@ -3067,6 +2967,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }'s Verschlüsselungstechnologie bedeutet, dass keiner Zugriff auf dein Passwort hat - nicht einmal wir."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "${ count } Kommentar oder Vorschlag konnte nicht kopiert werden und wurde daher nicht in die Kopie übernommen.",
+        "${ count } Kommentare oder Vorschläge konnten nicht kopiert werden und wurden daher nicht in die Kopie übernommen."
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } Tag",
         "${ daysRemaining } Tage"
@@ -3532,6 +3436,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Hoppla! Diese Tabelle kann deine letzten Änderungen nicht speichern. Deshalb haben wir die Bearbeitung pausiert, damit deine Arbeit nicht verloren geht."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Offene Kommentare und Vorschläge werden in deinem Namen kopiert. Dabei wird jeweils der ursprüngliche Verfasser angezeigt, dessen Identität jedoch nicht verifiziert werden kann."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Öffne die Anleitung für empfohlene Aktionen und hilfreiche Links."
@@ -4114,6 +4021,9 @@
       "Continue cancelling": [
         "Kündigung fortsetzen"
       ],
+      "Copy comments and suggestions": [
+        "Kommentare und Vorschläge kopieren"
+      ],
       "Could you please let us know which provider?": [
         "Kannst du uns bitte mitteilen, welcher Anbieter das ist?"
       ],
@@ -4477,6 +4387,15 @@
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
       ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
       "Extended image generation": [
         "Erweiterte Bildgenerierung"
       ],
@@ -4489,11 +4408,20 @@
       "Limited messages and chat history": [
         "Begrenzte Nachrichten und Chatverlauf"
       ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
       "Maximum image generation": [
         "Maximale Bildgenerierung"
       ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
       "More image generation": [
         "Mehr Bildgenerierung"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ],
       "More usage": [
         "Mehr Nutzung"
@@ -7181,6 +7109,9 @@
       ],
       "Limited availability": [
         "Begrenzte Verfügbarkeit"
+      ],
+      "Make a copy": [
+        "Eine Kopie erstellen"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
         "Eine Kopie in deinem ${ DRIVE_APP_NAME } erstellen"

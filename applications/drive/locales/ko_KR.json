@@ -84,6 +84,9 @@
       "Add note": [
         "메모 추가"
       ],
+      "Add payment method": [
+        "결제 수단 추가"
+      ],
       "Add people or groups to share": [
         "공유하려면 사람 및 그룹을 추가하세요."
       ],
@@ -152,6 +155,9 @@
       ],
       "Cancel transfers": [
         "전송 취소"
+      ],
+      "Cancel trial": [
+        "무료 체험 취소"
       ],
       "Cancel trial and pay": [
         "무료 체험 취소 및 바로 결제"
@@ -351,6 +357,9 @@
       "Deselect all": [
         "선택 해제"
       ],
+      "Detach": [
+        "분리"
+      ],
       "Details": [
         "세부사항"
       ],
@@ -410,6 +419,9 @@
       ],
       "Drive Locked": [
         "Drive 잠김"
+      ],
+      "Dropbox": [
+        "Dropbox"
       ],
       "Edit": [
         "편집"
@@ -497,9 +509,6 @@
       ],
       "Get the apps": [
         "앱 다운로드"
-      ],
-      "Get the deal": [
-        "혜택 얻기"
       ],
       "Get the writing assistant": [
         "글쓰기 도우미 시작하기"
@@ -903,6 +912,9 @@
       "Retry failed items": [
         "실패된 항목 다시 시도"
       ],
+      "review your active sessions": [
+        "나의 활성 세션 검토"
+      ],
       "Run diagnostics": [
         "진단 실행"
       ],
@@ -1106,6 +1118,9 @@
       ],
       "Switch or add account": [
         "계정 전환 및 추가"
+      ],
+      "Switch to ${ planName }": [
+        "${ planName }(으)로 전환하기"
       ],
       "Take a tour": [
         "둘러보기"
@@ -1479,6 +1494,11 @@
         "프리미엄 암호 관리자"
       ]
     },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30일 환불 보장: 30일 내에 결제분에 대한 구독 취소 후 환불받기 위해 당사 ${ customerSupportLink }에 문의하세요."
+      ]
+    },
     "bf2023: Title": {
       "Offer unavailable": [
         "제안 사용 불가"
@@ -1506,106 +1526,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "스토리지 공간은 모든 ${ BRAND_NAME } 서비스에 공유됩니다."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "블랙프라이데이"
-      ],
-      "Get the deal": [
-        "혜택 받기"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/월"
-      ],
-      "15 GB storage": [
-        "15GB 저장공간"
-      ],
-      "2 individual accounts": [
-        "개별 계정 2개"
-      ],
-      "2 TB of secure storage": [
-        "2TB 보안 저장공간"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200GB 저장공간: 현재 요금제의 40배"
-      ],
-      "3 TB of secure storage": [
-        "3TB 보안 저장공간"
-      ],
-      "500 GB of secure storage": [
-        "500GB 보안 저장공간"
-      ],
-      "6 individual accounts": [
-        "개별 계정 6개"
-      ],
-      "Built-in 2FA authenticator": [
-        "내장형 2단계 인증 기능"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "할인율은 정상 월 요금 기준입니다. 청구 주기가 종료되면 정상 연간 요금으로 갱신됩니다."
-      ],
-      "Online document editor": [
-        "온라인 문서 편집기"
-      ],
-      "Recover previous file versions": [
-        "이전 파일 버전 복구"
-      ],
-      "Stronger protection against cyber threats": [
-        "사이버 위협 차단 및 보안 강화"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "무제한 폴더, 라벨 및 필터"
-      ],
-      "Use your own email domain": [
-        "자체 이메일 도메인 사용"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "프리미엄 ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "프리미엄 ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "프리미엄 ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "프리미엄 ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "프리미엄 ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "연중 최대 세일"
-      ],
-      "Black Friday": [
-        "블랙프라이데이"
-      ],
-      "for 12 months": [
-        "12개월"
-      ],
-      "Last chance to save big": [
-        "마지막 역대급 할인 기회"
-      ],
-      "Protect your entire tribe": [
-        "온 가족을 보호하세요"
-      ],
-      "Protection for two in a single plan": [
-        "하나의 요금제로 두 사람 보호"
       ]
     },
     "Billing cycle option": {
@@ -4125,6 +4045,9 @@
       "You must set a name": [
         "이름을 반드시 설정해야 합니다"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "이메일, 캘린더 및 연락처를 불러오기 위해선 ${ BRAND_NAME } 주소가 필요합니다."
+      ],
       "You reached the maximum number of connected addresses": [
         "연결 가능한 주소 개수를 초과했습니다"
       ],
@@ -4488,6 +4411,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "사용자의 보안 키 인증에 문제가 발생했습니다. 나중에 다시 시도하세요."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "이 브라우저는 해당 보안 키를 지원하지 않습니다. 다른 브라우저에서 다시 시도하십시오."
       ]
     },
     "fido2: Info": {
@@ -4651,6 +4577,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 앱"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -5163,8 +5092,14 @@
       "**You get ${ referrerRewardAmount }** in credits for every friend that subscribes.": [
         "회원님 또한 구독하는 친구 한 명당 **${ referrerRewardAmount } 크레딧**을 받게 됩니다."
       ],
+      "1 device per user": [
+        "사용자 당 1개 기기"
+      ],
       "1 vault per user": [
         "사용자 당 금고 1개"
+      ],
+      "A new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ BRAND_NAME } 계정에 대한 신규 로그인 시 회원님의 승인이 필요합니다."
       ],
       "A new version of ${ DRIVE_APP_NAME } is available. Please reload to continue using search.": [
         "${ DRIVE_APP_NAME }의 새로운 버전을 사용할 수 있습니다. 계속 검색하려면 새로고침하세요."
@@ -5958,6 +5893,9 @@
       "No contacts added yet": [
         "아직 추가된 연락처가 없습니다"
       ],
+      "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
+        "해당 로그인에 대한 기기 및 위치 정보를 사용할 수 없습니다. 본인이 현재 로그인 시도 중인 경우에만 승인하세요."
+      ],
       "No email address": [
         "이메일 주소 없음"
       ],
@@ -6366,6 +6304,9 @@
       "Signature check will be ignored": [
         "서명 확인이 무시됩니다"
       ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "만약 누군가 나의 비밀번호를 알고 있는 경우, 나를 제외한 그 누구도 계정에 접근할 수 없도록 지금 즉시 비밀번호를 변경하고 ${ reviewSessions }."
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "일부 정부는 특정 웹사이트에 대한 접근을 차단하거나 제한합니다. VPN이 사용자의 활동과 신원을 비공개로 유지하면서 검열을 우회하는 데 도움을 드립니다."
       ],
@@ -6557,6 +6498,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "스팸과 남용의 방지를 위해 사람임을 확인해 주세요."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "회원님의 계정을 안전하게 보호하기 위해, 계속하기 전 본인 여부를 확인합니다."
       ],
       "To help protect you, ${ DRIVE_APP_NAME } can scan your files in a privacy-preserving manner and block malicious files. However, it's still best to download files only from trusted sources. ": [
         "사용자를 보호하는데 도움이 되도록 ${ DRIVE_APP_NAME }가 개인정보를 보호하는 방식으로 파일을 스캔하고 멀웨어 파일을 차단합니다. 여전히 신뢰된 출처에서만 파일을 다운로드해야 합니다. "
@@ -6876,6 +6820,9 @@
       "You have a trial ${ planTitle } subscription. No payment is required at this time. Your subscription will be automatically renewed at the end of the trial period.": [
         "${ planTitle } 체험판 구독이 있습니다. 현재는 결제 수단이 필요 없습니다. 사용자의 구독이 무료 체험 종료일에 자동 갱신됩니다."
       ],
+      "You have an open invoice ${ payInvoiceLink }": [
+        "${ payInvoiceLink }에 대한 활성 청구서가 있습니다"
+      ],
       "You may be redirected to your bank’s website.": [
         "은행 웹사이트로 리다이렉트 됩니다."
       ],
@@ -6966,6 +6913,9 @@
       "Your files will be encrypted and then saved.": [
         "파일이 암호화된 후 저장됩니다."
       ],
+      "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
+        "무료 체험이 종료되었습니다. 팀의 중단 없는 접근과 안전한 계정 보호를 위해 지금 구독하세요."
+      ],
       "Your free trial was successfully converted to a ${ cycle }-month subscription. Your renewal date is ${ nextBillingDate }.": [
         "무료 체험이 성공적으로 ${ cycle }개월 구독으로 전환되었습니다. 회원님의 구독 갱신일은 ${ nextBillingDate }입니다."
       ],
@@ -6974,6 +6924,9 @@
       ],
       "Your Google Drive may be empty or contain only files that are not supported.": [
         "Google Drive 저장공간이 비어있거나 지원되지 않는 파일로 구성되어 있습니다."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "불러오기가 시작되었습니다. 저장 공간이 가득 채워지는 경우 불러오기는 중단됩니다. 모든 파일을 불러오려면 지금 업그레이드하세요."
       ],
       "Your information was found on ${ displayedDate }": [
         "${ displayedDate }에 사용자의 정보가 발견되었습니다."
@@ -7111,6 +7064,9 @@
       ],
       "${ albumProgress.added } of ${ albumProgress.total }": [
         "${ albumProgress.total }개 중 ${ albumProgress.added }개"
+      ],
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 계정 비밀번호"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 사용자 이름"
@@ -9340,6 +9296,9 @@
       "${ errors.length } item failed to be trashed": [
         "${ errors.length }개 항목을 휴지통으로 이동할 수 없습니다"
       ],
+      "${ failedCount } item failed to be recovered": [
+        "${ failedCount }개 항목을 복구할 수 없습니다"
+      ],
       "${ numberOfItems } copied item moved to trash": [
         "${ numberOfItems }개의 복사된 항목이 휴지통으로 이동되었습니다"
       ],
@@ -9787,6 +9746,9 @@
       "**Cancel anytime before then.** You’ll be able to use ${ planTitle } until the trial ends, free of charge.": [
         "**해당 날짜 전에 언제든지 취소하세요.** 무료 체험 종료일 전까지 별도 청구 없이 ${ planTitle }을(를) 계속 사용할 수 있습니다."
       ],
+      "**Changed your mind after the trial?** Cancel within 30 days of your first payment and we’ll refund the unused time.": [
+        "**무료 체험 이후 마음이 바뀌셨나요?** 최초 결제일 30일 내에 취소시 미사용분에 대해 환불해 드립니다."
+      ],
       "**Once your full subscription starts...** You can still cancel within 30 days and get a prorated refund.": [
         "**정식 구독이 시작된 후에도...** 30일 내에 구독 취소 시 사용량에 비례하여 환불 받을 수 있습니다."
       ],
@@ -9900,6 +9862,9 @@
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n }개 사용자 계정"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle }은(는) 무료입니다. 계정은 활성 상태로 계속 유지됩니다. 비밀번호, 패스키, 메모 등이 금고 내에 안전하게 유지되며 자동 완성할 수 있습니다."
       ],
       "Activity log": [
         "활동 로그"
@@ -10113,6 +10078,9 @@
       ],
       "This payment method will become your new default for all future renewals.": [
         "이 결제 수단이 향후 모든 갱신에 대한 새로운 결제 기본값으로 설정됩니다."
+      ],
+      "This subscription can’t be completed right now. Please try again.": [
+        "이 구독은 현재 완료할 수 없습니다. 다시 시도하세요."
       ],
       "Timeout exceeded": [
         "응답 시간 초과"
@@ -11950,9 +11918,6 @@
       "Birthday": [
         "생일"
       ],
-      "Black Friday": [
-        "블랙 프라이데이"
-      ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "${ MAIL_SHORT_APP_NAME } 구독 취소"
       ],
@@ -12427,6 +12392,9 @@
       "Notes": [
         "메모"
       ],
+      "Nothing to import": [
+        "불러올 항목이 없습니다"
+      ],
       "Number of downloads": [
         "다운로드 횟수"
       ],
@@ -12898,6 +12866,12 @@
       ]
     },
     "Tooltip": {
+      "Add a data recovery method to unlock your data if you forget your password.": [
+        "비밀번호를 잊어버렸을 경우 데이터를 잠금 해제할 수 있도록 데이터 복구 방법을 추가하세요."
+      ],
+      "Add a recovery email or phone so you can reset your password if you forget it.": [
+        "비밀번호 분실 시 재설정할 수 있도록 복구 이메일 또는 복구 휴대폰을 추가하시기 바랍니다."
+      ],
       "Add this shared file to your ${ DRIVE_APP_NAME } for easy access later.": [
         "추후 간편하게 접근할 수 있도록 내 ${ DRIVE_APP_NAME }에 공유된 파일을 추가하세요."
       ],
@@ -12909,6 +12883,9 @@
       ],
       "Change shared item settings": [
         "공유된 항목 설정 변경"
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "비밀번호 분실 시에도 나의 데이터에 계속 접근하려면 복구 키를 생성하세요."
       ],
       "Customize import to reduce the number of folders": [
         "폴더 수를 줄이기 위해 가져오기를 사용자 정의하세요"
@@ -12936,6 +12913,9 @@
       ],
       "Encrypted data with verified digital signature": [
         "인증된 디지털 서명이 포함된 암호화된 데이터"
+      ],
+      "Generate a recovery phrase to protect your account against data loss.": [
+        "데이터 접근 권한 상실을 방지하기 위해 복구 키를 생성하여 계정을 보호하세요."
       ],
       "Gmail automatically categorizes some emails like Social or Promotions. You can select where to import these emails to.": [
         "Gmail은 자동으로 일부 이메일을 소셜 및 프로모션 등으로 카테코리화 합니다. 이 이메일을 어디에 불러올지 선택하실 수 있습니다."
@@ -13113,6 +13093,11 @@
       ],
       "Replay video": [
         "영상 다시 보기"
+      ]
+    },
+    "Visionary upsell": {
+      "Password vaults": [
+        "비밀번호 금고"
       ]
     },
     "VPN B2B cancellation reason": {
