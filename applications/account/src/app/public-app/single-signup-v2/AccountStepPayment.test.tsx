@@ -15,10 +15,9 @@ import { apiMock } from '@proton/test-api/vitest/api';
 
 import AccountStepPayment from './AccountStepPayment';
 
-const renderAccountStepPayment = (
-    variant: 'with' | 'without' | 'disabled',
-    customizeModel: (model: ReturnType<typeof createMockModel>) => void = () => {}
-) => {
+type Model = ReturnType<typeof createMockModel>;
+
+const createModel = (customizeModel: (model: Model) => void = () => {}) => {
     const model = createMockModel();
     model.paymentStatus = {
         CountryCode: 'DE',
@@ -34,39 +33,47 @@ const renderAccountStepPayment = (
         },
     };
     customizeModel(model);
-
-    return renderWithProviders(
-        <ModalsProvider>
-            <AccountStepPayment
-                cta="Pay"
-                accountStepPaymentRef={{ current: undefined }}
-                api={apiMock}
-                model={model}
-                options={model.subscriptionData}
-                selectedPlan={model.plans[0]}
-                loadingPaymentDetails={false}
-                loadingSignup={false}
-                onPay={vi.fn()}
-                onValidate={vi.fn()}
-                isFormValid
-                withLoadingSignup={vi.fn()}
-                defaultMethod={undefined}
-                handleOptimistic={vi.fn()}
-                onBillingAddressChange={vi.fn()}
-                signupParameters={createMockSignupParameters()}
-                showRenewalNotice={false}
-                app={undefined}
-                paymentsApi={{} as any}
-                onVatNumberChange={vi.fn()}
-                telemetryContext={{} as any}
-                onMethodChanged={vi.fn()}
-                couponConfig={undefined}
-                renewalNotice={null}
-            />
-        </ModalsProvider>,
-        { preloadedState: { staticExperiments: { PaypalFirst: variant } } }
-    );
+    return model;
 };
+
+const getAccountStepPayment = (model: Model) => (
+    <ModalsProvider>
+        <AccountStepPayment
+            cta="Pay"
+            accountStepPaymentRef={{ current: undefined }}
+            api={apiMock}
+            model={model}
+            options={model.subscriptionData}
+            selectedPlan={model.plans[0]}
+            loadingPaymentDetails={false}
+            loadingSignup={false}
+            onPay={vi.fn()}
+            onValidate={vi.fn()}
+            isFormValid
+            withLoadingSignup={vi.fn()}
+            defaultMethod={undefined}
+            handleOptimistic={vi.fn()}
+            onBillingAddressChange={vi.fn()}
+            signupParameters={createMockSignupParameters()}
+            showRenewalNotice={false}
+            app={undefined}
+            paymentsApi={{} as any}
+            onVatNumberChange={vi.fn()}
+            telemetryContext={{} as any}
+            onMethodChanged={vi.fn()}
+            couponConfig={undefined}
+            renewalNotice={null}
+        />
+    </ModalsProvider>
+);
+
+const renderAccountStepPayment = (
+    variant: 'with' | 'without' | 'disabled',
+    customizeModel: (model: Model) => void = () => {}
+) =>
+    renderWithProviders(getAccountStepPayment(createModel(customizeModel)), {
+        preloadedState: { staticExperiments: { PaypalFirst: variant } },
+    });
 
 const getMethodRadios = async () => {
     await screen.findByTestId('payment-method-chargebee-paypal');
@@ -103,6 +110,21 @@ describe('AccountStepPayment - PaypalFirst experiment', () => {
             expect(screen.getByTestId('payment-method-chargebee-paypal')).not.toBeChecked();
         }
     );
+
+    it('selects PayPal in the "with" variant when it becomes available after the first render', async () => {
+        const { rerender } = renderAccountStepPayment('with', (model) => {
+            model.subscriptionData.checkResult.AmountDue = 50;
+        });
+        await screen.findByTestId('chargebee-iframe');
+        expect(screen.queryByTestId('payment-method-chargebee-paypal')).not.toBeInTheDocument();
+
+        rerender(getAccountStepPayment(createModel()));
+
+        const radios = await getMethodRadios();
+        expect(radios[0]).toHaveAttribute('data-testid', 'payment-method-chargebee-paypal');
+        await waitFor(() => expect(screen.getByTestId('payment-method-chargebee-paypal')).toBeChecked());
+        expect(screen.getByTestId('payment-method-chargebee-card')).not.toBeChecked();
+    });
 });
 
 describe('AccountStepPayment - trial of the subscription the purchase changes', () => {

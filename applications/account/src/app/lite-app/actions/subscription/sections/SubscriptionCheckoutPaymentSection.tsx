@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect } from 'react';
+import type { FormEvent } from 'react';
 
 import { c } from 'ttag';
 
@@ -79,17 +79,6 @@ const SubscriptionCheckoutPaymentSection = ({
     });
 
     const { createNotification } = useNotifications();
-
-    useEffect(() => {
-        if (paymentsLoading) {
-            return;
-        }
-        const selectedMethod = methods.allMethods.find((otherMethod) => otherMethod.value === selectedMethodValue);
-        const firstMethod = methods.allMethods[0];
-        if (!selectedMethod && firstMethod) {
-            methods.selectMethod(firstMethod.value);
-        }
-    }, [paymentsLoading, methods.allMethods.length]);
 
     if (!subscription) {
         return null;
