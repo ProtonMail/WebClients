@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import TerserPlugin from 'terser-webpack-plugin';
@@ -11,6 +12,10 @@ const getAssetsLoaders = require('@proton/pack/webpack/assets.loader');
 
 function getAbsolutePath(value) {
     return dirname(require.resolve(join(value, 'package.json')));
+}
+
+function getOwnCopy(name) {
+    return realpathSync(join(import.meta.dirname, '../node_modules', name));
 }
 
 /** @type { import('@storybook/react-webpack5').StorybookConfig } */
@@ -96,6 +101,18 @@ export default {
             ],
             resolve: {
                 ...config.resolve,
+                // Storybook is on the `react19` catalog: shared packages would otherwise load the React 18 installed
+                // next to them, and their own copies of React Router with their own router context
+                alias: {
+                    ...config.resolve.alias,
+                    react: getOwnCopy('react'),
+                    'react-dom': getOwnCopy('react-dom'),
+                    'react-router-dom': getOwnCopy('react-router-dom'),
+                    // The one react-router-dom uses, which shared packages also import directly
+                    'react-router': dirname(
+                        require.resolve('react-router/package.json', { paths: [getOwnCopy('react-router-dom')] })
+                    ),
+                },
                 fallback: {
                     ...config.resolve.fallback,
                     // For some reason storybook brings in openpgp as a dependency and we need to
