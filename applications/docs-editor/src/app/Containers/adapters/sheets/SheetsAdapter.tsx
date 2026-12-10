@@ -25,6 +25,7 @@ import { useResolvedAppPlatform } from './utils/use-resolved-app-platform'
 import { createSheetsFileMenuActions } from './utils/create-sheets-file-menu-actions'
 import { toCollaboratorCursorNavigationDestination } from './utils/collaborator-cursor-navigation-adapter'
 import { toStoredSheetsActionType } from './utils/sheets-action-adapter'
+import { toHostSheetsTelemetry } from './utils/sheetsTelemetryAdapter'
 import { useSheetsFeatureFlags } from './utils/use-sheets-feature-flags'
 import { useSheetsTheme } from './utils/useSheetsTheme'
 import type { SheetsEditorSource } from './sheets-editor-source'
@@ -118,8 +119,16 @@ export function SheetsAdapter({ children, clientInvoker, sheetsEditor }: SheetsA
       reportError: (error, extra) => {
         reportErrorToSentry(error, undefined, extra)
       },
-      // The Sheets editor's usage events are dropped until R-690 forwards them to telemetry
-      reportTelemetry: () => {},
+      reportTelemetry: (report) => {
+        const telemetry = toHostSheetsTelemetry(report)
+        if (!telemetry) {
+          return
+        }
+        const { event, dimensions } = telemetry
+        void clientInvoker
+          .editorReportingSheetsTelemetry(event, dimensions)
+          .catch((error) => reportErrorToSentry(error))
+      },
       reportSheetsYjsDriftDetected: (reason) => {
         void clientInvoker.reportSheetsYjsDriftDetected(reason)
       },

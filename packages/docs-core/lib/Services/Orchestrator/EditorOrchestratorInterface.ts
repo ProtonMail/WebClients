@@ -11,7 +11,7 @@ import type { SuggestionSummaryType } from '@proton/docs-shared/SuggestionType'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
-import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { TelemetryDocsEditorEvents, TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 export interface EditorOrchestratorInterface {
@@ -23,6 +23,10 @@ export interface EditorOrchestratorInterface {
   editorReportingError(error: string, extraInfo: { irrecoverable?: boolean; lockEditor?: boolean }): void
   editorReportingEvent(event: EditorEvent, data: EditorEventData[EditorEvent]): Promise<void>
   editorReportingTelemetry(event: TelemetryDocsEditorEvents): Promise<void>
+  editorReportingSheetsTelemetry(
+    event: TelemetryDocsSheetsEditorEvents,
+    dimensions: Record<string, string>,
+  ): Promise<void>
   getTypersExcludingSelf(threadId: string): string[]
   createComment(content: string, threadID: string): Promise<CommentInterface | undefined>
   beganTypingInThread(threadID: string): void

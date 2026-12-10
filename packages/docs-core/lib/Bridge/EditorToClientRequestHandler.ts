@@ -20,7 +20,7 @@ import type { CustomWindow } from '../Application/Window'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
-import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { TelemetryDocsEditorEvents, TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 declare const window: CustomWindow
@@ -57,6 +57,13 @@ export class EditorToClientRequestHandler implements EditorRequiresClientMethods
 
   async editorReportingTelemetry(event: TelemetryDocsEditorEvents): Promise<void> {
     return this.docOrchestrator.editorReportingTelemetry(event)
+  }
+
+  async editorReportingSheetsTelemetry(
+    event: TelemetryDocsSheetsEditorEvents,
+    dimensions: Record<string, string>,
+  ): Promise<void> {
+    return this.docOrchestrator.editorReportingSheetsTelemetry(event, dimensions)
   }
 
   async getTypersExcludingSelf(threadId: string): Promise<string[]> {

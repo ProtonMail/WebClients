@@ -11,7 +11,7 @@ import type { DataTypesThatDocumentCanBeExportedAs } from '../ExportableDataType
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '../SheetsPatchesType'
 import type { SheetsActionType } from '../SheetsActionType'
-import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { TelemetryDocsEditorEvents, TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { ThemeChoice } from '../ThemeChoice'
 
 export type FileMenuAction =
@@ -63,6 +63,11 @@ export interface EditorRequiresClientMethods {
   editorRequestsPropagationOfUpdate(message: RtsMessagePayload, debugSource: BroadcastSource): Promise<void>
   editorReportingEvent(event: EditorEvent, data: EditorEventData[EditorEvent]): Promise<void>
   editorReportingTelemetry(event: TelemetryDocsEditorEvents): Promise<void>
+  /** A usage event of the Sheets editor, with its dimensions (`@proton-docs/sheets-editor`'s `SheetsEditorTelemetryReport`) */
+  editorReportingSheetsTelemetry(
+    event: TelemetryDocsSheetsEditorEvents,
+    dimensions: Record<string, string>,
+  ): Promise<void>
 
   getTypersExcludingSelf(threadId: string): Promise<string[]>
   createComment(content: string, threadID: string): Promise<CommentInterface | undefined>

@@ -1,4 +1,5 @@
 import type { InternalEventBusInterface } from '@proton/docs-shared/Events/InternalEventBusInterface'
+import { TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 
 import type { EditorOrchestratorInterface } from '../Services/Orchestrator/EditorOrchestratorInterface'
 import { EditorToClientRequestHandler } from './EditorToClientRequestHandler'
@@ -47,5 +48,25 @@ describe('EditorToClientRequestHandler.openLink', () => {
     '',
   ])("doesn't open %j", (url) => {
     expect(openedUrls(url)).toEqual([])
+  })
+})
+
+describe('EditorToClientRequestHandler.editorReportingSheetsTelemetry', () => {
+  it("passes the Sheets editor's event and its dimensions on to the orchestrator", async () => {
+    const editorReportingSheetsTelemetry = vi.fn(async () => {})
+    const handler = new EditorToClientRequestHandler(
+      document.createElement('iframe'),
+      { editorReportingSheetsTelemetry } as unknown as EditorOrchestratorInterface,
+      {} as InternalEventBusInterface,
+    )
+
+    await handler.editorReportingSheetsTelemetry(TelemetryDocsSheetsEditorEvents.feature_used, { feature: 'sort' })
+
+    expect(editorReportingSheetsTelemetry).toHaveBeenCalledExactlyOnceWith(
+      TelemetryDocsSheetsEditorEvents.feature_used,
+      {
+        feature: 'sort',
+      },
+    )
   })
 })

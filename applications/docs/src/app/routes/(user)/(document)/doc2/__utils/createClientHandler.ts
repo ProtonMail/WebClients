@@ -181,6 +181,8 @@ export function createClientHandler({
       }
     },
     editorReportingTelemetry: async () => {},
+    // doc2 opens text documents only
+    editorReportingSheetsTelemetry: async () => {},
     reportWordCount: async (wordCount) => onWordCount(wordCount),
     updateFrameSize: (size) => {
       editorFrame.style.setProperty('--print-min-height', `${size}px`)

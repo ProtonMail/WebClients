@@ -6,6 +6,7 @@ import type {
   TelemetryDocsEditorEvents,
   TelemetryDocsEvents,
   TelemetryDocsHomepageEvents,
+  TelemetryDocsSheetsEditorEvents,
 } from '@proton/shared/lib/api/telemetry'
 import { TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import type { SuggestionSummaryType } from '@proton/docs-shared/SuggestionType'
@@ -169,6 +170,17 @@ export class MetricService {
       api: this.api,
       measurementGroup: TelemetryMeasurementGroups.docsEditor,
       event,
+      delay: false,
+    })
+  }
+
+  /** The Sheets editor's own usage events, which carry their dimensions (`spreadsheet.opened`, `feature.used`…) */
+  reportSheetsEditorTelemetry(event: TelemetryDocsSheetsEditorEvents, dimensions: Record<string, string>): void {
+    void sendTelemetryReport({
+      api: this.api,
+      measurementGroup: TelemetryMeasurementGroups.docsSheetsEditor,
+      event,
+      dimensions,
       delay: false,
     })
   }

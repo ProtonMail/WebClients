@@ -23,7 +23,7 @@ import type { ErrorInfo } from 'react'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
-import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { TelemetryDocsEditorEvents, TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
 /** Allows the editor to invoke methods on the client */
@@ -45,6 +45,13 @@ export class ClientInvoker implements EditorRequiresClientMethods {
 
   async editorReportingTelemetry(event: TelemetryDocsEditorEvents): Promise<void> {
     return this.invokeClientMethod('editorReportingTelemetry', [event])
+  }
+
+  async editorReportingSheetsTelemetry(
+    event: TelemetryDocsSheetsEditorEvents,
+    dimensions: Record<string, string>,
+  ): Promise<void> {
+    return this.invokeClientMethod('editorReportingSheetsTelemetry', [event, dimensions])
   }
 
   async getTypersExcludingSelf(threadId: string): Promise<string[]> {

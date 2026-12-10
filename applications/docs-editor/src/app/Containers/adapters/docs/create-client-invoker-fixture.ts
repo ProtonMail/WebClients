@@ -22,6 +22,7 @@ export function createClientInvokerFixture(): EditorRequiresClientMethods {
     editorRequestsPropagationOfUpdate: vi.fn(async () => {}),
     editorReportingEvent: vi.fn(async () => {}),
     editorReportingTelemetry: vi.fn(async () => {}),
+    editorReportingSheetsTelemetry: vi.fn(async () => {}),
     handleAwarenessStateUpdate: vi.fn(async () => {}),
     openLink: vi.fn(async () => {}),
     reportUserInterfaceError: vi.fn(async () => {}),

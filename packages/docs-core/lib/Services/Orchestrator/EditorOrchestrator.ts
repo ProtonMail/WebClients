@@ -24,7 +24,7 @@ import { getUnleashReadyPromise } from '@proton/unleash/getUnleashReadyPromise'
 import type { SheetsPatchesType } from '@proton/docs-shared/SheetsPatchesType'
 import metrics from '@proton/metrics/metricsInstance'
 import type { SheetsActionType } from '@proton/docs-shared/SheetsActionType'
-import type { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { TelemetryDocsEditorEvents, TelemetryDocsSheetsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import type { MetricService } from '../Metrics/MetricService'
 import type { ThemeChoice } from '@proton/docs-shared/ThemeChoice'
 
@@ -97,6 +97,13 @@ export class EditorOrchestrator implements EditorOrchestratorInterface {
 
   async editorReportingTelemetry(event: TelemetryDocsEditorEvents): Promise<void> {
     this.metricService.reportEditorTelemetry(event)
+  }
+
+  async editorReportingSheetsTelemetry(
+    event: TelemetryDocsSheetsEditorEvents,
+    dimensions: Record<string, string>,
+  ): Promise<void> {
+    this.metricService.reportSheetsEditorTelemetry(event, dimensions)
   }
 
   public provideEditorInvoker(editorInvoker: ClientRequiresEditorMethods): void {
