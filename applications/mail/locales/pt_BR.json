@@ -669,9 +669,6 @@
       "Get the browser extension": [
         "Obtenha a extensão do navegador"
       ],
-      "Get the deal": [
-        "Obtenha a oferta"
-      ],
       "Get the writing assistant": [
         "Obter assistente de escrita"
       ],
@@ -998,10 +995,10 @@
         "Mover"
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the left": [
-        "Mover o ${ LUMO_SHORT_APP_NAME } para à esquerda"
+        "Mover ${ LUMO_SHORT_APP_NAME } para à esquerda"
       ],
       "Move ${ LUMO_SHORT_APP_NAME } to the right": [
-        "Mover o ${ LUMO_SHORT_APP_NAME } para à direita"
+        "Mover ${ LUMO_SHORT_APP_NAME } para à direita"
       ],
       "Move all to archive": [
         "Mover tudo para o arquivo"
@@ -1592,7 +1589,7 @@
         "Para pesquisar seus e-mails com segurança, precisamos baixar uma cópia de suas mensagens para o navegador. O download inicial pode demorar um pouco."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Toggle Calendar app": [
         "Alternar aplicativo de calendário"
@@ -1927,7 +1924,7 @@
         "${ ips } servidores VPN dedicados"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_APP_NAME }"
+        "Assistente de IA ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuário)",
@@ -1937,14 +1934,14 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } licenças"
+        "Licenças ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licenças de assistente de escrita"
+        "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -1963,16 +1960,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença do ${ LUMO_APP_NAME }",
-        "${ seats } licenças do ${ LUMO_APP_NAME }"
+        "${ seats } licença ${ LUMO_APP_NAME }",
+        "${ seats } licenças ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -2111,7 +2108,7 @@
         "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ LUMO_SHORT_APP_NAME } ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
       ]
     },
     "Attached ics file error": {
@@ -2159,10 +2156,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -2234,106 +2231,6 @@
         "O espaço de armazenamento é compartilhado entre todos os serviços da ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveitar a oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mês"
-      ],
-      "15 GB storage": [
-        "15 GB de armazenamento"
-      ],
-      "2 individual accounts": [
-        "2 contas individuais"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de armazenamento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de armazenamento: 40x o seu plano atual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de armazenamento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de armazenamento seguro"
-      ],
-      "6 individual accounts": [
-        "6 contas individuais"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador A2F integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
-      ],
-      "Online document editor": [
-        "Editor de documentos on-line"
-      ],
-      "Recover previous file versions": [
-        "Recupere versões anteriores de arquivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Proteção mais forte contra ameaças cibernéticas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Pastas, marcadores e filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Use o seu próprio domínio de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "A maior promoção do ano"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "por 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última chance de economizar muito"
-      ],
-      "Protect your entire tribe": [
-        "Proteja toda a sua tribo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteção para duas pessoas em um único plano"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } mês",
@@ -2378,7 +2275,10 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -2880,7 +2780,7 @@
     },
     "collider_2025: Error": {
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Essa conversa está muito longa para continuar. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando bem e ágil."
+        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
       ]
     },
     "collider_2025: feature": {
@@ -4417,7 +4317,7 @@
         "Para continuar recebendo e enviando mensagens do Gmail na ${ BRAND_NAME }, reconecte suas contas."
       ],
       "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Para continuar a usar o ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, adicione-o à sua assinatura."
+        "Para continuar a usar ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, adicione-a à sua assinatura."
       ],
       "To continue to use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Para continuar a usar o ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, solicite acesso ao seu administrador."
@@ -4441,7 +4341,7 @@
         "Para começar, dê um nome à sua organização."
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
-        "Para usar o ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, adicione-o à sua assinatura."
+        "Para usar ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, adicione-a à sua assinatura."
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
         "Para usar o ${ LUMO_SHORT_APP_NAME } no ${ MAIL_APP_NAME }, solicite acesso ao seu administrador."
@@ -5769,6 +5669,9 @@
       ],
       "You must set a name": [
         "Você deve especificar um nome"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
       ],
       "You reached the maximum number of connected addresses": [
         "Você atingiu o número máximo de endereços conectados"
@@ -7156,7 +7059,7 @@
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui ${ BRAND_NAME } assistente de escrita Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
@@ -7168,7 +7071,7 @@
         "Painel do ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MAIL_APP_NAME } can protect your business as well.": [
         "${ MAIL_APP_NAME } tambem pode proteger seus negócios."
@@ -7687,7 +7590,7 @@
         "Mudou de ideia? Encontre em ${ unsubscribedLink }."
       ],
       "Chat with ${ LUMO_SHORT_APP_NAME } to search, read, organize and draft your emails.": [
-        "Bate-papo com o ${ LUMO_SHORT_APP_NAME } para pesquisar, ler, organizar e redigir seus e-mails."
+        "Converse com ${ LUMO_SHORT_APP_NAME } para pesquisar, ler, organizar e rascunhar seus e-mails."
       ],
       "Checked ${ BRAND_NAME } support": [
         "Verifiquei o suporte da ${ BRAND_NAME }"
@@ -8194,16 +8097,16 @@
         "Veja o que acontece ao prosseguir:"
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
-        "Ei ${ LUMO_SHORT_APP_NAME }, dê uma olhada no que mais recebo na minha caixa de entrada e nas pastas e filtros que já tenho; depois, sugira como manter tudo organizado — o que alterar no que já existe e o que mais valeria a pena adicionar. Explique o plano para mim antes e não mova nada até que eu dê o meu \"ok\"."
+        "Olá ${ LUMO_SHORT_APP_NAME }, dê uma olhada no que mais recebo na minha caixa de entrada, nas pastas e filtros que já tenho. Depois, sugira como mantê-la organizada: o que alterar no que já existe e o que mais valeria a pena adicionar. Primeiro, explique-me o plano e não mexa em nada até que eu diga que sim."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
-        "Ei ${ LUMO_SHORT_APP_NAME }, vou viajar e quero configurar uma resposta automática de ausência. Pergunte-me as datas e o conteúdo da mensagem e, depois, mostre-me a mensagem antes de ativá-la."
+        "Olá ${ LUMO_SHORT_APP_NAME }, vou viajar e quero configurar uma resposta automática de ausência. Pergunte-me as datas e o que deve estar escrito, depois mostre-me a mensagem antes de ativá-la."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
-        "Olá, ${ LUMO_SHORT_APP_NAME }, procure meus e-mails dos últimos 7 dias e me diga quais deles realmente precisam de uma resposta minha. Me dê uma breve descrição do que cada um está pedindo e descarte tudo o que eu puder ignorar."
+        "Olá ${ LUMO_SHORT_APP_NAME }, pesquise meus e-mails dos últimos 7 dias e me diga quais deles realmente precisam de uma resposta minha. Me dê uma breve descrição do que cada um está pedindo e omita tudo o que eu possa ignorar."
       ],
       "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
-        "Ei ${ LUMO_SHORT_APP_NAME }, explique-me como você pode me ajudar com a minha caixa de e-mail. Que tipo de coisas posso pedir para você fazer e com o que você não pode ajudar?"
+        "Olá ${ LUMO_SHORT_APP_NAME }, explique-me como você pode me ajudar com minha caixa de e-mail. Que tipo de coisas posso te pedir para fazer e com o que você não pode me ajudar?"
       ],
       "Hide original message": [
         "Ocultar mensagem original"
@@ -9342,7 +9245,7 @@
         "Este arquivo é muito grande para visualizar"
       ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Este endereço do Gmail está cadastrado em outra conta ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI e outros). Estamos trabalhando para simplificar essa conexão, mas, por enquanto, você precisará seguir algumas etapas."
+        "Este endereço do Gmail está cadastrado em outra conta da ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI e outros). Estamos trabalhando para simplificar essa conexão, mas por enquanto você precisará seguir algumas etapas."
       ],
       "This invitation is saved in a disabled calendar.": [
         "Este convite está salvo em um calendário desativado."
@@ -10382,7 +10285,7 @@
         "Nova mensagem"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Abrir ${ LUMO_SHORT_APP_NAME } / entrada de foco"
+        "Abrir ${ LUMO_SHORT_APP_NAME } / focar no campo de entrada"
       ],
       "Open command panel": [
         "Abrir painel de comandos"
@@ -10442,7 +10345,7 @@
     },
     "Keyboard shortcut section name": {
       "${ LUMO_SHORT_APP_NAME } shortcuts": [
-        "Atalhos do ${ LUMO_SHORT_APP_NAME }"
+        "Atalhos de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Action shortcuts": [
         "Atalhos de ação"
@@ -10500,10 +10403,10 @@
         "${ length }/${ maxLength } caracteres"
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de IA ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ n } month": [
         "${ n } mês",
@@ -12090,7 +11993,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -12467,13 +12370,13 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -15680,6 +15583,9 @@
       "Check out what's included with your subscription and start enjoying the benefits.": [
         "Descubra o que está incluso na sua assinatura e comece a aproveitar os benefícios."
       ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "Clique em ${ driveLogo } para salvar anexos de e-mail no ${ DRIVE_SHORT_APP_NAME }, de forma criptografada."
+      ],
       "Discover your subscription benefits": [
         "Descubra os benefícios da sua assinatura"
       ],
@@ -15688,6 +15594,9 @@
       ],
       "Keep your inbox this tidy": [
         "Mantenha sua caixa de entrada organizada assim"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Novo: salve anexos no ${ DRIVE_APP_NAME }"
       ],
       "Schedule send": [
         "Agendar envio"
@@ -16364,10 +16273,10 @@
         "${ elementsCount } mensagens removidas dos Favoritos."
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant disabled": [
-        "Assistente de IA do ${ LUMO_SHORT_APP_NAME } desativado"
+        "Assistente de IA ${ LUMO_SHORT_APP_NAME } desativado"
       ],
       "${ LUMO_SHORT_APP_NAME } AI assistant enabled": [
-        "Assistente de IA do ${ LUMO_SHORT_APP_NAME } ativado"
+        "Assistente de IA ${ LUMO_SHORT_APP_NAME } ativado"
       ],
       "Address copied to clipboard": [
         "O endereço foi copiado para a área de transferência"
@@ -16818,7 +16727,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ numMessages } message": [
         "${ numMessages } mensagem",
@@ -16924,9 +16833,6 @@
       ],
       "Birthday": [
         "Data de nascimento"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Blind Carbon Copy": [
         "Com cópia oculta"

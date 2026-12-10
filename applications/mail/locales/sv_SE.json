@@ -145,7 +145,7 @@
         "Alla olästa"
       ],
       "All Unstarred": [
-        "Alla ej Stjärnmärkta"
+        "Alla utan stjärna"
       ],
       "Apply": [
         "Tillämpa"
@@ -622,7 +622,7 @@
         "Färre sökalternativ"
       ],
       "Filter on...": [
-        "Filtrera på …"
+        "Filtrera på..."
       ],
       "Fit to window": [
         "Passa till fönster"
@@ -668,9 +668,6 @@
       ],
       "Get the browser extension": [
         "Skaffa webbläsartillägget"
-      ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
       ],
       "Get the writing assistant": [
         "Skaffa skrivassistenten"
@@ -1589,7 +1586,7 @@
         "Denna helg"
       ],
       "To search your emails securely, we need to download a copy of your messages to your browser. The initial download may take a moment.": [
-        "För att söka i din e-post på ett säkert sätt måste vi ladda ner en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
+        "För att söka i din e-post på ett säkert sätt måste vi ladda ned en kopia av dina meddelanden till din webbläsare. Den initiala nedladdningen kan ta en stund."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Slå på/av ${ LUMO_SHORT_APP_NAME }"
@@ -1996,7 +1993,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -2039,7 +2036,7 @@
         "Oläst e-post"
       ],
       "Unstar conversation": [
-        "Sluta stjärnmarkera konversation"
+        "Ta bort stjärnmarkering från konversation"
       ],
       "Unstar message": [
         "Sluta stjärnmarkera meddelande"
@@ -2234,106 +2231,6 @@
         "Lagringsutrymme delas mellan alla ${ BRAND_NAME }-tjänster."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/månad"
-      ],
-      "15 GB storage": [
-        "15 GB lagringsutrymme"
-      ],
-      "2 individual accounts": [
-        "2 individuella konton"
-      ],
-      "2 TB of secure storage": [
-        "2 TB säkert lagringsutrymme"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB lagringsutrymme: 40x ditt nuvarande paket"
-      ],
-      "3 TB of secure storage": [
-        "3 TB säkert lagringsutrymme"
-      ],
-      "500 GB of secure storage": [
-        "500 GB säkert lagringsutrymme"
-      ],
-      "6 individual accounts": [
-        "6 individuella konton"
-      ],
-      "Built-in 2FA authenticator": [
-        "Inbyggd 2FA-autentiserare"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
-      ],
-      "Online document editor": [
-        "Dokumentredigerare online"
-      ],
-      "Recover previous file versions": [
-        "Återställ tidigare filversioner"
-      ],
-      "Stronger protection against cyber threats": [
-        "Starkare skydd mot cyberhot"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Obegränsade mappar, etiketter och filter"
-      ],
-      "Use your own email domain": [
-        "Använd din egen e-postdomän"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Årets största rea"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "för 12 månader"
-      ],
-      "Last chance to save big": [
-        "Sista chansen att spara stort"
-      ],
-      "Protect your entire tribe": [
-        "Skydda hela din familj"
-      ],
-      "Protection for two in a single plan": [
-        "Skydd för två i ett enda paket"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } månad",
@@ -2379,6 +2276,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ],
       "Application problem": [
         "Problem med applikation"
@@ -4313,7 +4213,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
+        "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -7975,7 +7875,7 @@
         "Varje kod kan endast användas en gång"
       ],
       "Easily manage and unsubscribe from newsletters and mailing lists.": [
-        "Hantera enkelt och avsluta prenumerationer från nyhetsbrev och e-postlistor, "
+        "Hantera och avsluta prenumerationen enkelt på nyhetsbrev och e-postlistor."
       ],
       "Edit ${ contact }": [
         "Redigera ${ contact }"
@@ -8784,7 +8684,7 @@
         "Uppdatera ${ MAIL_APP_NAME } för att fortsätta använda appen ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait for the action to be completed": [
         "Vänta tills åtgärden är slutförd"
@@ -9761,7 +9661,7 @@
         "Vi skickar en ny verifieringskod till ${ strong }"
       ],
       "We've added the newsletters from your Gmail import to Mailing lists, grouped by sender. Read, keep or stop them in one place.": [
-        "Vi har lagt till nyhetsbreven från din Gmail-import i e-postlistor, grupperade efter avsändare. Läs, spara eller avsluta prenumerationen – allt på ett och samma ställe."
+        "Vi har lagt till nyhetsbreven från din Gmail-import i E-postlistor, grupperade efter avsändare. Läs, spara eller avsluta prenumerationen – allt på ett och samma ställe."
       ],
       "Web URL": [
         "Webb-URL"
@@ -11182,7 +11082,7 @@
         "Avisering"
       ],
       "Notifications are disabled, to enable them change the browser settings.": [
-        "Meddelanden är inaktiverade, för att aktivera dem ändrar du webbläsarinställningarna."
+        "Aviseringar är inaktiverade. För att aktivera dem, ändra webbläsarinställningarna."
       ],
       "One-time codes": [
         "Engångskoder"
@@ -15684,7 +15584,7 @@
         "Kolla in vad som är inkluderat i din prenumeration och njut av förmånerna."
       ],
       "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
-        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME }, krypterat."
+        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME } krypterat."
       ],
       "Discover your subscription benefits": [
         "Upptäck dina prenumerationsförmåner"
@@ -16934,9 +16834,6 @@
       "Birthday": [
         "Födelsedag"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Blind Carbon Copy": [
         "Hemlig kopia"
       ],
@@ -17210,7 +17107,7 @@
         "Filter på"
       ],
       "Filter on...": [
-        "Filtrera på …"
+        "Filtrera på..."
       ],
       "Folder options": [
         "Mappalternativ"
