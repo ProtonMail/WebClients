@@ -108,6 +108,6 @@ describe('useWalletPreferences', () => {
             },
         });
 
-        expect(result.current.loadingUserWalletSettings).toBeFalsy();
+        await waitFor(() => expect(result.current.loadingUserWalletSettings).toBeFalsy());
     });
 });

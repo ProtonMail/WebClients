@@ -1,7 +1,7 @@
 import { act } from 'react';
 
 import { generateKey, importKey } from '@protontech/crypto/subtle/aesGcm.ts';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { apiWalletsData } from '@proton/wallet/tests/fixtures/api';
 import { mockUseWalletDispatch } from '@proton/wallet/tests/mocks/useWalletDispatch';
@@ -63,7 +63,7 @@ describe('PassphraseInputModal', () => {
             await fireEvent.click(confirmButton);
         });
 
-        expect(mockSetItem).toHaveBeenCalledTimes(1);
+        await waitFor(() => expect(mockSetItem).toHaveBeenCalledTimes(1));
         expect(mockSetItem).toHaveBeenCalledWith('passphrase_fdb185ad', expect.any(String));
 
         const decryptedStoragePassphrase = await decryptWalletData([mockSetItem.mock.lastCall?.[1] ?? null], key);
