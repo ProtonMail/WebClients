@@ -103,10 +103,8 @@ const bundleMacHost: PackagerHook = async ({ buildPath, platform }) => {
     if (platform === 'darwin') await wrapMacHostInBundle(buildPath);
 };
 
-// Signed macOS builds (CI) with PASS_DESKTOP_AUTOFILL=true: the AutoFill extension and its XPC service are built
-// and Developer ID signed by Xcode (fastlane `build_developer_id`), then copied in before signing. osx-sign leaves
-// them as they are (`ignore`) and the app signature seals them. Without them, the app hides AutoFill at runtime.
-const withAutofill = process.platform === 'darwin' && !!process.env.CI && process.env.PASS_DESKTOP_AUTOFILL === 'true';
+// CI copies in the AutoFill bundles Xcode already signed (fastlane `build_developer_id`); local builds skip them and hide AutoFill.
+const withAutofill = process.platform === 'darwin' && !!process.env.CI;
 const AUTOFILL_BUNDLES = ['PlugIns/Proton Pass AutoFill.appex', 'XPCServices/Proton Pass XPC Service.xpc'];
 
 const copyAutofillBundles = (appPath: string) => {
