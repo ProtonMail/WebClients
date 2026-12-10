@@ -87,21 +87,16 @@ const MiddleEllipsis = ({
     return (
         <Tooltip title={tooltipTitle} originalPlacement="bottom">
             <span
-                aria-label={text}
                 title={displayTitle ? text : undefined}
                 className={clsx(['inline-flex flex-nowrap max-w-full', className])}
                 dir={direction}
                 {...rest}
             >
-                <span ref={ref} className="text-ellipsis text-pre" aria-hidden="true">
+                <span ref={ref} className="text-ellipsis text-pre">
                     {start}
                 </span>
 
-                {end && (
-                    <span className="shrink-0 text-pre" aria-hidden="true">
-                        {end}
-                    </span>
-                )}
+                {end && <span className="shrink-0 text-pre">{end}</span>}
             </span>
         </Tooltip>
     );
