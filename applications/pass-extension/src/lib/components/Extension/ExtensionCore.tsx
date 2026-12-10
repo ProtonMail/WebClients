@@ -145,6 +145,11 @@ const getPassCoreProviderProps = (
                 res.type === 'success' ? res.logs : []
             ),
 
+        getLiteForkSelector: () =>
+            sendMessage.on(messageFactory({ type: WorkerMessageType.AUTH_LITE_FORK }), (res) =>
+                res.type === 'success' && res.ok ? res.selector : null
+            ),
+
         getRatingURL: getWebStoreUrl,
 
         onLink: (url, options) => {

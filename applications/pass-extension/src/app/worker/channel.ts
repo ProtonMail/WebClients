@@ -32,6 +32,7 @@ const WorkerMessageBroker = createMessageBroker({
         WorkerMessageType.ALIAS_CREATE,
         WorkerMessageType.ALIAS_OPTIONS,
         WorkerMessageType.AUTH_CHECK,
+        WorkerMessageType.AUTH_LITE_FORK,
         WorkerMessageType.AUTH_UNLOCK,
         WorkerMessageType.AUTOSAVE_ADD_URL,
         WorkerMessageType.AUTOSAVE_RELATED_LOGINS,

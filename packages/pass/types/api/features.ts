@@ -29,6 +29,7 @@ export enum PassFeature {
     PassIFrameKillswitch = 'PassIFrameKillswitch',
     PassItemCloning = 'PassItemCloning',
     PassLessAggressiveUpsell = 'PassLessAggressiveUpsell',
+    PassLiteUpgrade = 'PassLiteUpgrade',
     PassMonitorPerCheckExclusion = 'PassMonitorPerCheckExclusion',
     PassNavbarUpgradeToAccount = 'PassNavbarUpgradeToAccount',
     PassNewOnboarding = 'PassNewOnboarding',
