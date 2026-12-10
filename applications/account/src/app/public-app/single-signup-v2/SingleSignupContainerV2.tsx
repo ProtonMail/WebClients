@@ -120,7 +120,7 @@ import {
     getUserInfo,
     loadEntitlementCatalog,
 } from './helper';
-import type { OnTriggerModals, SignupModelV2, SignupParameters2 } from './interface';
+import type { OnTriggerModals, SignupConfiguration, SignupModelV2, SignupParameters2 } from './interface';
 import { SignupMode, Steps, isRegularPlanCard } from './interface';
 import type { TelemetryMeasurementData } from './measure';
 import { getPaymentMethodsAvailable, getPlanNameFromSession, getSignupTelemetryData } from './measure';
@@ -135,6 +135,7 @@ import { useGetPassB2BAutoTrialEnabled } from './pass/useGetPassB2BAutoTrialEnab
 import { getSignupConfiguration } from './signupConfiguration';
 import { getSignupParameters } from './signupParameters';
 import { trackSignupAccountCreated, trackSignupPlanSelectionLoaded } from './telemetry/signupFunnelEvents';
+import { useGetSignupConfigurationFlags } from './useGetSignupConfigurationFlags';
 
 const getPorkbunPaymentUrl = ({ data }: { data: Extract<SignupInviteParameters, { type: 'porkbun' }>['data'] }) => {
     return getAppHref(
@@ -214,6 +215,7 @@ const SingleSignupContainerV2 = ({
     const isNewB2BPlanEnabled = useFlag('NewProtonBusinessBundlePlans');
     const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
     const getIsPassB2BAutoTrialEnabled = useGetPassB2BAutoTrialEnabled(toApp);
+    const getSignupConfigurationFlags = useGetSignupConfigurationFlags();
     const getEntitlementCatalog = useGetEntitlementCatalog();
     const signInPath = PublicAppContext.useSelector(selectSignInPath);
     const isLumoPlans2026Enabled = useFlag('LumoPlans2026');
@@ -373,7 +375,6 @@ const SingleSignupContainerV2 = ({
         preload,
         onboarding,
         setupImg,
-        defaults,
         generateMnemonic,
         CustomStep,
     } = signupConfiguration;
@@ -511,14 +512,19 @@ const SingleSignupContainerV2 = ({
             'plansMap' | 'signupConfiguration'
         > & {
             plans: typeof model.plans;
+            signupConfiguration?: SignupConfiguration;
         }
     ) => {
-        const { plans, ...cycleMappingDependencies } = dependencies;
+        const {
+            plans,
+            signupConfiguration: configuration = signupConfiguration,
+            ...cycleMappingDependencies
+        } = dependencies;
         const plansMap = getPlansMap(plans, currency, false);
         const subscriptionDataCycleMapping = await getSubscriptionDataCycleMapping({
             ...cycleMappingDependencies,
             plansMap,
-            signupConfiguration,
+            signupConfiguration: configuration,
         });
 
         return { plansMap, subscriptionDataCycleMapping };
@@ -536,6 +542,8 @@ const SingleSignupContainerV2 = ({
             coupon: signupParameters.coupon,
             offer: signupParameters.offer,
             billingAddress: model.subscriptionData.billingAddress,
+            trial: signupTrial,
+            entitlementCatalog: model.entitlementCatalog,
         });
 
         setModelDiff({
@@ -631,25 +639,25 @@ const SingleSignupContainerV2 = ({
                 isPassB2BAutoTrialFlagEnabled,
                 offer,
             };
+            const dependencySignupConfiguration = getSignupConfiguration({
+                toApp,
+                audience,
+                signupParameters: flagSignupParameters,
+                viewportWidth,
+                theme,
+                model,
+                ...(await getSignupConfigurationFlags()),
+            });
             const dependencySignupParameters = {
                 ...flagSignupParameters,
-                ...getSignupConfiguration({
-                    toApp,
-                    audience,
-                    signupParameters: flagSignupParameters,
-                    viewportWidth,
-                    theme,
-                    model,
-                    isNewB2BPlanEnabled,
-                    isLumoPlans2026Enabled,
-                }).signupParametersOverrides,
+                ...dependencySignupConfiguration.signupParametersOverrides,
             };
             const dependencyTrial = !!dependencySignupParameters.trial;
 
             const currency = getPreferredCurrency({
                 paymentStatus,
                 plans: getAccessiblePlans({
-                    planCards,
+                    planCards: dependencySignupConfiguration.planCards,
                     audience,
                     plans,
                     paramPlanName: dependencySignupParameters.preSelectedPlan,
@@ -666,7 +674,7 @@ const SingleSignupContainerV2 = ({
                 api: silentApi,
             });
 
-            const cycle = modifiedSignupParameters.cycle || defaults.cycle;
+            const cycle = modifiedSignupParameters.cycle || dependencySignupConfiguration.defaults.cycle;
             const invite = modifiedSignupParameters.invite;
             const coupon = modifiedSignupParameters.coupon;
 
@@ -688,7 +696,7 @@ const SingleSignupContainerV2 = ({
                       plans,
                       currency,
                       signupParameters: modifiedSignupParameters,
-                      defaults,
+                      defaults: dependencySignupConfiguration.defaults,
                       plansMap,
                   });
 
@@ -760,10 +768,10 @@ const SingleSignupContainerV2 = ({
                         entitlementCatalog,
                     },
                     toApp: product,
-                    availableCycles: signupConfiguration.cycles,
+                    availableCycles: dependencySignupConfiguration.cycles,
                 }),
                 getSubscriptionDataCycleMapping({
-                    signupConfiguration,
+                    signupConfiguration: dependencySignupConfiguration,
                     paymentsApi,
                     plansMap,
                     // if plan parameters are defined, we assume we won't be showing the plan cards
@@ -771,6 +779,8 @@ const SingleSignupContainerV2 = ({
                     coupon: planParameters.defined ? null : coupon,
                     offer: modifiedSignupParameters.offer,
                     billingAddress: initialBillingAddress,
+                    trial: !planParameters.defined && dependencyTrial,
+                    entitlementCatalog,
                 }),
             ]);
 
@@ -783,6 +793,9 @@ const SingleSignupContainerV2 = ({
                           coupon: planParameters.defined ? null : coupon,
                           offer: modifiedSignupParameters.offer,
                           billingAddress: initialBillingAddress,
+                          trial: !planParameters.defined && dependencyTrial,
+                          entitlementCatalog,
+                          signupConfiguration: dependencySignupConfiguration,
                       });
 
             let session: SessionData | undefined;
@@ -1145,6 +1158,8 @@ const SingleSignupContainerV2 = ({
                           coupon: signupParameters.coupon,
                           offer: signupParameters.offer,
                           billingAddress: model.subscriptionData.billingAddress,
+                          trial: signupTrial,
+                          entitlementCatalog: model.entitlementCatalog,
                       });
 
             setModelDiff({

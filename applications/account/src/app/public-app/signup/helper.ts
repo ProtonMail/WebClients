@@ -1,5 +1,6 @@
 import type { Location } from 'history';
 
+import { PAYMENTS_API_ERROR_CODES } from '@proton/payments/core/api-error-codes';
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import type { BillingAddressExtended } from '@proton/payments/core/billing-address/billing-address';
 import { PLANS } from '@proton/payments/core/constants';
@@ -14,6 +15,7 @@ import {
 } from '@proton/payments/core/subscription/helpers';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import { isPaidSubscription } from '@proton/payments/core/type-guards';
+import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { getCroHeaders, getOwnershipVerificationHeaders } from '@proton/shared/lib/fetch/headers';
 import { getSecondLevelDomain } from '@proton/shared/lib/helpers/url';
 import type { HumanVerificationMethodType } from '@proton/shared/lib/interfaces/HumanVerification';
@@ -33,22 +35,7 @@ export const getIsSignupTrial = ({
     entitlementCatalog: EntitlementCatalog | undefined;
 }) => Boolean(signupTrial) && (isProvisioned || canStartSelfServeTrial(entitlementCatalog, planIDs));
 
-export async function getSubscriptionPrices({
-    paymentsApi,
-    planIDs,
-    currency,
-    cycle,
-    billingAddress,
-    coupon: maybeCoupon,
-    trial: signupTrial,
-    ValidateBillingAddress,
-    VatId,
-    previousEstimation,
-    subscription,
-    provisioningToken,
-    offer,
-    entitlementCatalog,
-}: {
+interface SubscriptionPricesParams {
     paymentsApi: PaymentsApi;
     planIDs: PlanIDs;
     currency: Currency;
@@ -64,17 +51,24 @@ export async function getSubscriptionPrices({
     /** Prices the coupon of a sales-provisioned deal, which is otherwise refused by the coupon whitelist. */
     provisioningToken?: string;
     entitlementCatalog?: EntitlementCatalog;
-}): Promise<SubscriptionEstimation> {
-    if (!hasPlanIDs(planIDs) || planIDs[PLANS.FREE]) {
-        return getFreeCheckResult(currency, cycle);
-    }
+}
 
-    const trial = getIsSignupTrial({
-        signupTrial,
-        planIDs,
-        isProvisioned: Boolean(provisioningToken),
-        entitlementCatalog,
-    });
+export const getCheckSubscriptionData = ({
+    planIDs,
+    currency,
+    cycle,
+    billingAddress,
+    coupon: maybeCoupon,
+    trial,
+    ValidateBillingAddress,
+    VatId,
+    subscription,
+    provisioningToken,
+    offer,
+}: Omit<
+    SubscriptionPricesParams,
+    'paymentsApi' | 'previousEstimation' | 'entitlementCatalog'
+>): CheckSubscriptionData => {
     const coupon = getAutoCoupon({ coupon: maybeCoupon, planIDs, cycle, trial, currency });
 
     const data: CheckSubscriptionData = {
@@ -115,7 +109,41 @@ export async function getSubscriptionPrices({
         data.Offer = offer;
     }
 
-    return paymentsApi.checkSubscription(data, { previousEstimation });
+    return data;
+};
+
+const getIsTrialRefused = (error: unknown) =>
+    getApiError(error).code === PAYMENTS_API_ERROR_CODES.NOT_ELIGIBLE_FOR_TRIAL;
+
+export async function getSubscriptionPrices({
+    paymentsApi,
+    previousEstimation,
+    entitlementCatalog,
+    ...params
+}: SubscriptionPricesParams): Promise<SubscriptionEstimation> {
+    if (!hasPlanIDs(params.planIDs) || params.planIDs[PLANS.FREE]) {
+        return getFreeCheckResult(params.currency, params.cycle);
+    }
+
+    const checkSubscription = (trial: boolean) =>
+        paymentsApi.checkSubscription(getCheckSubscriptionData({ ...params, trial }), { previousEstimation });
+
+    const trial = getIsSignupTrial({
+        signupTrial: params.trial,
+        planIDs: params.planIDs,
+        isProvisioned: Boolean(params.provisioningToken),
+        entitlementCatalog,
+    });
+    if (!trial) {
+        return checkSubscription(false);
+    }
+
+    return checkSubscription(true).catch((error) => {
+        if (!getIsTrialRefused(error)) {
+            throw error;
+        }
+        return checkSubscription(false);
+    });
 }
 
 export const isReferralSignup = (location: Location) => {

@@ -647,6 +647,7 @@ const Step1 = ({
 
     // true iff trial detected through check result (thus the check prefix)
     const checkTrial = options.checkResult.SubscriptionMode === SubscriptionMode.Trial;
+    const isTrialCheckout = !model.loadingDependencies && checkTrial;
 
     const cta = (() => {
         if (mode === SignupMode.MailReferral && selectedPlan.Name !== PLANS.FREE) {
@@ -1034,7 +1035,7 @@ const Step1 = ({
                         app={app}
                         hasPlanSelector={hasPlanSelector}
                         audience={audience}
-                        isSignupTrial={selectionTrial}
+                        isSignupTrial={isTrialCheckout}
                     />
                 )}
 
@@ -1081,14 +1082,12 @@ const Step1 = ({
                                         }
                                     }}
                                     loading={model.loadingDependencies}
-                                    signupParameters={signupParameters}
-                                    entitlementCatalog={model.entitlementCatalog}
                                 />
                                 <div className="flex justify-center lg:justify-end">
                                     <div className="inline-block mt-3 mb-2">{currencySelector}</div>
                                 </div>
                                 <div className={clsx(!showPaymentStep && 'visibility-hidden', 'flex justify-center')}>
-                                    {!selectionTrial && <Guarantee />}
+                                    {!isTrialCheckout && <Guarantee />}
                                 </div>
                             </BoxContent>
                         </Box>
@@ -1250,7 +1249,7 @@ const Step1 = ({
                                     signupParameters.invite?.type === 'porkbun') &&
                                 signupParameters.mode !== SignupMode.MailReferral &&
                                 signupParameters.mode !== SignupMode.PassSimpleLogin &&
-                                !(selectionTrial || checkTrial);
+                                !isTrialCheckout;
 
                             const inviteProps = (() => {
                                 const contextProps: Partial<
@@ -1571,7 +1570,7 @@ const Step1 = ({
                                 <BoxHeader
                                     step={step++}
                                     title={
-                                        selectionTrial
+                                        isTrialCheckout
                                             ? c('b2b_trials_2025: Header').t`Payment details`
                                             : c('pass_signup_2023: Header').t`Checkout`
                                     }
@@ -1580,7 +1579,7 @@ const Step1 = ({
                             )
                         }
                         <BoxContent>
-                            {selectionTrial && (
+                            {isTrialCheckout && (
                                 <div className="mb-4 text-sm color-weak">
                                     {c('b2b_trials_2025_Info').t`During the trial period, you can have up to 10 users.`}
                                 </div>
