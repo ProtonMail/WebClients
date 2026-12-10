@@ -10246,6 +10246,9 @@ importers:
       '@proton/polyfill':
         specifier: workspace:^
         version: link:../polyfill
+      '@proton/test-api':
+        specifier: workspace:^
+        version: link:../test-api
       '@proton/vitest-config':
         specifier: workspace:^
         version: link:../vitest-config

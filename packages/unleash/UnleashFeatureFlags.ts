@@ -119,6 +119,7 @@ export enum CommonFeatureFlag {
     DesktopDownloadApiEnabled = 'DesktopDownloadApiEnabled',
     DisableElectronMail = 'DisableElectronMail',
     DisablePostSubscriptionB2BOnboarding = 'DisablePostSubscriptionB2BOnboarding',
+    DomainDnsLookup = 'DomainDnsLookup',
     EasySwitchB2CForDriveWebSidebarRollout = 'EasySwitchB2CForDriveWebSidebarRollout',
     EventLoopInterval = 'EventLoopInterval',
     ForceReload = 'ForceReload',

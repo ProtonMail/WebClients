@@ -92,6 +92,7 @@
     "devDependencies": {
         "@proton/oxlint-config": "workspace:^",
         "@proton/polyfill": "workspace:^",
+        "@proton/test-api": "workspace:^",
         "@proton/vitest-config": "workspace:^",
         "@testing-library/dom": "catalog:",
         "@testing-library/react": "catalog:",
