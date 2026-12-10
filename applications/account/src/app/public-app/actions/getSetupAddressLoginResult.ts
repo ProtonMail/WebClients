@@ -2,9 +2,8 @@ import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { getRequiresProtonAddressFromAdmin } from '@proton/shared/lib/keys/setupAddress';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
-import type { AuthSession } from '../authSession';
+import type { AuthInterruption, AuthSession } from '../authSession';
 import type { Paths } from '../helper';
-import { hasInterruption } from '../interruptions';
 import type { LoginResult } from './interface';
 
 /**
@@ -16,15 +15,18 @@ export const getSetupAddressLoginResult = ({
     session,
     app,
     paths,
+    completedInterruptions,
 }: {
     session: AuthSession;
     app: APP_NAMES;
     paths: Paths;
+    /** What the session already went through in this sign-in */
+    completedInterruptions: AuthInterruption[];
 }): LoginResult => {
     if (
         !session.data.User.Keys.length &&
         !session.loginPassword &&
-        !hasInterruption(session, 'reauth') &&
+        !completedInterruptions.includes('reauth') &&
         // Only told to ask its administrator, with no keys to create
         !getRequiresProtonAddressFromAdmin(app, session.data.User)
     ) {

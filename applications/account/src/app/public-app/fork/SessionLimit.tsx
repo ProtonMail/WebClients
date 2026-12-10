@@ -1,5 +1,4 @@
-import { useState } from 'react';
-
+import { useMachine } from '@xstate/react';
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -7,19 +6,21 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import { ForkSearchParameters } from '@proton/shared/lib/authentication/fork/constants';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { getNonEmptyErrorMessage } from '@proton/shared/lib/helpers/error';
 import { continueToPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 import signOutDevicesImg from '@proton/styles/assets/img/illustrations/sign-out-devices.svg';
 import signedOutDevicesImg from '@proton/styles/assets/img/illustrations/signed-out-devices.svg';
 
 import { SupportedActions, getAppSearchParam, getSessionLimitReturnUrl } from '../../lite-app/helper';
-import type { AuthSession } from '../authSession';
+import type { AuthSession, OnLoginCallbackResult } from '../authSession';
 import { sanitize } from '../components/purifyMessage';
 import Content from '../layout/Content';
 import Header from '../layout/Header';
 import Layout from '../layout/Layout';
 import Main from '../layout/Main';
 import Text from '../layout/Text';
+import { createSessionLimitActors } from './sessionLimitActors';
+import { selectSubmitting, sessionLimitStateMachine } from './sessionLimitStateMachine';
 
 export type SessionLimitState = {
     app: APP_NAMES;
@@ -78,36 +79,25 @@ export const getSignOutLink = (errorMessage: string) => {
 
 interface Props {
     state: SessionLimitState;
+    api: Api;
     onBack: () => void;
     /** Signs in again with the same session. */
-    onRetry: () => Promise<unknown>;
-    /** Signs out every other session of the user, keeping this page's one. */
-    onSignOutOthers: (token: string) => Promise<unknown>;
+    onRetry: () => Promise<OnLoginCallbackResult>;
     /** Saves the fork before the page leaves for the upgrade. */
     onUpgrade: () => void;
 }
 
-const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Props) => {
+const SessionLimit = ({ state, api, onBack, onRetry, onUpgrade }: Props) => {
     const { app, errorMessage, localID, canPay } = state;
     const { html, token } = getSignOutLink(errorMessage);
-    // The sign-out and the sign-in that follows are separate steps, so the user sees the other devices signed out first.
-    // A sign-in that reaches the limit again comes back with a new state, which asks again.
-    const [signedOutState, setSignedOutState] = useState<SessionLimitState>();
-    const signedOut = signedOutState === state;
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string>();
-
-    const run = async (action: () => Promise<unknown>) => {
-        setError(undefined);
-        setLoading(true);
-        try {
-            await action();
-        } catch (error) {
-            setError(getNonEmptyErrorMessage(error));
-        } finally {
-            setLoading(false);
-        }
-    };
+    const [snapshot, send] = useMachine(
+        sessionLimitStateMachine.provide({
+            actors: createSessionLimitActors({ api, session: state.session, retry: onRetry }),
+        })
+    );
+    const signedOut = snapshot.matches('signedOut');
+    const loading = selectSubmitting(snapshot);
+    const error = snapshot.context.error;
 
     const errorAlert = error && (
         <div className="color-danger text-sm mt-4" role="alert">
@@ -131,7 +121,13 @@ const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Pr
                                 .t`Your other sessions have been ended. You can now continue signing in to ${appName}.`}
                         </Text>
                         {/* The sign-in leaves the page once it's done */}
-                        <Button size="large" color="norm" fullWidth loading={loading} onClick={() => run(onRetry)}>
+                        <Button
+                            size="large"
+                            color="norm"
+                            fullWidth
+                            loading={loading}
+                            onClick={() => send({ type: 'retry.requested' })}
+                        >
                             {loading ? c('Info').t`Signing in` : continueToPlanOrAppNameText(appName)}
                         </Button>
                         {errorAlert}
@@ -160,12 +156,7 @@ const SessionLimit = ({ state, onBack, onRetry, onSignOutOthers, onUpgrade }: Pr
                             fullWidth
                             className="mb-4"
                             loading={loading}
-                            onClick={() =>
-                                run(async () => {
-                                    await onSignOutOthers(token);
-                                    setSignedOutState(state);
-                                })
-                            }
+                            onClick={() => send({ type: 'signOut.requested', token })}
                         >
                             {loading
                                 ? c('Info').t`Signing out of other devices`

@@ -15,7 +15,6 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
 import { type ProtonForkData, SSOType } from '../actions/forkInterface';
-import type { Paths } from '../helper';
 
 type DesktopForkResult = {
     type: 'switch';
@@ -58,7 +57,7 @@ const getProduceDesktopForkParameters = (
     };
 };
 
-export const handleDesktopFork = async ({ api }: { api: Api; paths: Paths }): Promise<DesktopForkResult> => {
+export const handleDesktopFork = async ({ api }: { api: Api }): Promise<DesktopForkResult> => {
     const searchParams = new URLSearchParams(window.location.search);
     const hashParams = new URLSearchParams(window.location.hash.slice(1));
 

@@ -3,7 +3,6 @@ import type { MockedFunction } from 'vitest';
 import { getActiveSessions } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
-import type { Paths } from '../helper';
 import { handleDesktopFork } from './handleDesktopFork';
 
 vi.mock('@proton/shared/lib/authentication/persistedSessionHelper', async () => ({
@@ -14,7 +13,7 @@ const mockGetActiveSessions = getActiveSessions as MockedFunction<typeof getActi
 
 const setup = (search: string, childClientId: string) => {
     window.history.replaceState(null, '', `/desktop/login?${search}#payload=0:ABCD2345::${childClientId}`);
-    return handleDesktopFork({ api: vi.fn() as unknown as Api, paths: {} as Paths });
+    return handleDesktopFork({ api: vi.fn() as unknown as Api });
 };
 
 const getForkParameters = async (search: string, childClientId: string) => {

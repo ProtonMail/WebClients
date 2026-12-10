@@ -14,27 +14,22 @@ import {
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import { type ProtonForkData, SSOType } from '../actions/forkInterface';
-import { getProduceForkLoginResult } from '../actions/getProduceForkLoginResult';
-import type { LoginResult } from '../actions/interface';
 import type { AuthSession } from '../authSession';
-import type { Paths } from '../helper';
 
 type ProtonForkResult =
     | { type: 'invalid' }
-    | { type: 'login'; payload: LoginResult; fork: ProtonForkData }
+    | { type: 'login'; payload: { fork: ProtonForkData; session: AuthSession } }
     | { type: 'switch'; payload: { fork: ProtonForkData; activeSessionsResult: GetActiveSessionsResult } };
 
-const handleActiveSessions = async (
+const handleActiveSessions = (
     activeSessionsResult: GetActiveSessionsResult,
     forkParameters: ProduceForkParametersFull
-) => {
-    return {
-        type: 'switch',
-        payload: { fork: { type: SSOType.Proton, payload: { forkParameters } }, activeSessionsResult },
-    } as const;
-};
+): ProtonForkResult => ({
+    type: 'switch',
+    payload: { fork: { type: SSOType.Proton, payload: { forkParameters } }, activeSessionsResult },
+});
 
-export const handleProtonFork = async ({ api, paths }: { api: Api; paths: Paths }): Promise<ProtonForkResult> => {
+export const handleProtonFork = async ({ api }: { api: Api }): Promise<ProtonForkResult> => {
     const searchParams = new URLSearchParams(window.location.search);
     const forkParameters = getProduceForkParameters(searchParams);
     if (!getRequiredForkParameters(forkParameters)) {
@@ -53,19 +48,10 @@ export const handleProtonFork = async ({ api, paths }: { api: Api; paths: Paths 
     }
 
     try {
-        // Resume session and produce the fork
+        // Resume the session, to produce the fork with it
         const resumedSessionResult = await resumeSession({ api, localID });
-        const session: AuthSession = { data: resumedSessionResult, flow: 'auto-resume' };
-
         const fork: ProtonForkData = { type: SSOType.Proton, payload: { forkParameters } };
-        const loginResult = await getProduceForkLoginResult({
-            api,
-            session,
-            data: fork,
-            paths,
-        });
-
-        return { type: 'login', payload: loginResult, fork };
+        return { type: 'login', payload: { fork, session: { data: resumedSessionResult, flow: 'auto-resume' } } };
     } catch (e: any) {
         if (e instanceof InvalidPersistentSessionError || getIs401Error(e)) {
             const activeSessionsResult = await getActiveSessions({

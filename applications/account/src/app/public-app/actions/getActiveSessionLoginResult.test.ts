@@ -5,19 +5,12 @@ import {
     type GetActiveSessionsResult,
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { APPS } from '@proton/shared/lib/constants';
-import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import { getPaths } from '../helper';
 import { type ProduceForkData, SSOType } from './forkInterface';
 import { getActiveSessionLoginResult } from './getActiveSessionLoginResult';
-import { getProduceForkLoginResult } from './getProduceForkLoginResult';
 
-vi.mock('./getProduceForkLoginResult', () => ({
-    getProduceForkLoginResult: vi.fn(async () => ({ type: 'done', payload: {} })),
-}));
-
-const api = vi.fn() as unknown as Api;
 const session = { remote: { LocalID: 1 } } as unknown as ActiveSession;
 
 const getSessionsResult = (sessions: ActiveSession[]): GetActiveSessionsResult => ({
@@ -28,7 +21,6 @@ const getSessionsResult = (sessions: ActiveSession[]): GetActiveSessionsResult =
 const getResult = ({ sessions, forkState }: { sessions: ActiveSession[]; forkState?: ProduceForkData }) => {
     const initialSearchParams = new URLSearchParams();
     return getActiveSessionLoginResult({
-        api,
         forkState,
         sessionsResult: getSessionsResult(sessions),
         initialSearchParams,
@@ -66,19 +58,14 @@ describe('getActiveSessionLoginResult', () => {
         });
     });
 
-    it.each([
-        { name: 'the session that went through them', UID: 'uid', interruptions: ['reauth', 'desktop-fork-consent'] },
-        { name: 'no other session', UID: 'other', interruptions: undefined },
-    ])('resumes the saved fork with its saved interruptions for $name', async ({ UID, interruptions }) => {
+    it('signs in to the saved fork with the session it resumes', async () => {
         const forkState: ProduceForkData = {
             type: SSOType.Proton,
             payload: { forkParameters: { app: APPS.PROTONPASS } as ProduceForkParametersFull },
         };
         const initialSearchParams = new URLSearchParams();
-        await getActiveSessionLoginResult({
-            api,
+        const result = await getActiveSessionLoginResult({
             forkState,
-            savedInterruptions: { UID, interruptions: ['reauth', 'desktop-fork-consent'] },
             sessionsResult: {
                 type: GetActiveSessionType.AutoPick,
                 session: { UID: 'uid', localID: 1 },
@@ -94,8 +81,9 @@ describe('getActiveSessionLoginResult', () => {
             }),
         });
 
-        expect(getProduceForkLoginResult).toHaveBeenLastCalledWith(
-            expect.objectContaining({ session: expect.objectContaining({ flow: 'auto-resume', interruptions }) })
-        );
+        expect(result).toMatchObject({
+            type: 'produce-fork',
+            payload: { session: { data: { UID: 'uid' }, flow: 'auto-resume' }, data: forkState },
+        });
     });
 });

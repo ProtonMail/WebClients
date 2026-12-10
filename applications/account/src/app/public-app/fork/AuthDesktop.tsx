@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode, useEffect } from 'react';
+import { Fragment, type ReactNode } from 'react';
 
 import { c } from 'ttag';
 
@@ -7,7 +7,6 @@ import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedTex
 import { getApplicationNameWithPlatform } from '@proton/shared/lib/apps/getApplicationNameWithPlatform';
 import { getAppName } from '@proton/shared/lib/apps/helper';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { replaceUrl } from '@proton/shared/lib/helpers/browser';
 import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 
 import type { ProduceDesktopForkParameters } from '../actions/desktopForkInterface';
@@ -45,14 +44,6 @@ const AuthDesktop = ({ state }: { state: AuthDesktopState }) => {
         desktopForkParameters.qrCodePayload.childClientId
     );
     const redirectUrl = desktopForkParameters.redirectUrl;
-
-    useEffect(() => {
-        if (redirectUrl) {
-            // This attempts to do an automatic redirect, but some browsers don't allow it and require
-            // a user interaction. Because of that there is a clickable link as well.
-            replaceUrl(redirectUrl);
-        }
-    }, []);
 
     return (
         <Layout toApp={app} hasDecoration={false}>

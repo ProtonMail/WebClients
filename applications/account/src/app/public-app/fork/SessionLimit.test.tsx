@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 
 import { renderWithProviders } from '@proton/components/testing/renderWithProviders';
 import { APPS } from '@proton/shared/lib/constants';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 
-import type { AuthSession } from '../authSession';
+import { signOutAllExternalSessions } from '../../lite-app/actions/sign-out/api';
+import type { AuthSession, OnLoginCallbackResult } from '../authSession';
 import SessionLimit, { type SessionLimitState, getSignOutLink, getUpgradeUrl } from './SessionLimit';
 
 vi.mock('../../locales', () => vi.importActual('../../locales'));
@@ -76,45 +78,79 @@ describe('SessionLimit', () => {
             "You have reached the maximum number of active sessions. <a href='https://account.proton.me/lite?action=sign-out#token=the-token'>Manage account</a>",
         localID: 3,
         canPay: false,
-        session: {} as AuthSession,
+        session: { data: { UID: 'uid' } } as AuthSession,
     });
 
     const renderPage = (state = getState()) => {
-        const onSignOutOthers = vi.fn(async () => {});
-        const onRetry = vi.fn(async () => {});
-        const props = { onBack: vi.fn(), onRetry, onSignOutOthers, onUpgrade: vi.fn() };
+        const api = vi.fn(async () => ({}));
+        const onRetry = vi.fn(async (): Promise<OnLoginCallbackResult> => ({ state: 'complete' }));
+        const props = { api: api as unknown as Api, onBack: vi.fn(), onRetry, onUpgrade: vi.fn() };
         const { rerender } = renderWithProviders(<SessionLimit state={state} {...props} />);
         return {
-            onSignOutOthers,
+            api,
             onRetry,
             rerender: (next: SessionLimitState) => rerender(<SessionLimit state={next} {...props} />),
         };
     };
 
     it('only signs out on the first step, and signs in once the user continues', async () => {
-        const { onSignOutOthers, onRetry } = renderPage();
+        const { api, onRetry } = renderPage();
         fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
         expect(await screen.findByRole('heading', { name: 'Other devices signed out' })).toBeVisible();
-        expect(onSignOutOthers).toHaveBeenCalledWith('the-token');
+        // With the page's session, which stays signed in
+        expect(api).toHaveBeenCalledWith(
+            expect.objectContaining({
+                ...signOutAllExternalSessions('the-token'),
+                silence: true,
+                headers: expect.objectContaining({ 'x-pm-uid': 'uid' }),
+            })
+        );
         expect(onRetry).not.toHaveBeenCalled();
 
         fireEvent.click(screen.getByRole('button', { name: 'Continue to Proton Pass' }));
         expect(onRetry).toHaveBeenCalledTimes(1);
     });
 
+    it('keeps signing in while a finished sign-in leaves the page, so it is not sent again', async () => {
+        const { onRetry } = renderPage();
+        let finish: (result: OnLoginCallbackResult) => void = () => {};
+        onRetry.mockImplementationOnce(
+            () =>
+                new Promise((resolve) => {
+                    finish = resolve;
+                })
+        );
+        fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Continue to Proton Pass' }));
+        await act(async () => finish({ state: 'complete' }));
+        expect(screen.getByRole('button', { name: /Signing in/ })).toHaveAttribute('aria-busy', 'true');
+    });
+
     it('stays on the first step with the error when the sign-out fails', async () => {
-        const { onSignOutOthers } = renderPage();
-        onSignOutOthers.mockRejectedValueOnce(new Error('Invalid token'));
+        const { api } = renderPage();
+        api.mockRejectedValueOnce(new Error('Invalid token'));
         fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
         expect(await screen.findByRole('alert')).toHaveTextContent('Invalid token');
         expect(screen.getByRole('heading', { name: 'Session limit reached' })).toBeVisible();
     });
 
     it('asks again when the sign-in reaches the limit again', async () => {
-        const { rerender } = renderPage();
+        const { onRetry, rerender } = renderPage();
+        onRetry.mockResolvedValueOnce({ state: 'input' });
         fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
         await screen.findByRole('heading', { name: 'Other devices signed out' });
+        fireEvent.click(screen.getByRole('button', { name: 'Continue to Proton Pass' }));
         rerender(getState());
-        expect(screen.getByRole('heading', { name: 'Session limit reached' })).toBeVisible();
+        expect(await screen.findByRole('heading', { name: 'Session limit reached' })).toBeVisible();
+    });
+
+    it('stays on the second step with the error when the sign-in fails', async () => {
+        const { onRetry } = renderPage();
+        onRetry.mockRejectedValueOnce(new Error('Servers are unreachable'));
+        fireEvent.click(screen.getByRole('button', { name: 'Sign out of all other devices' }));
+        await screen.findByRole('heading', { name: 'Other devices signed out' });
+        fireEvent.click(screen.getByRole('button', { name: 'Continue to Proton Pass' }));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Servers are unreachable');
+        expect(screen.getByRole('heading', { name: 'Other devices signed out' })).toBeVisible();
     });
 });

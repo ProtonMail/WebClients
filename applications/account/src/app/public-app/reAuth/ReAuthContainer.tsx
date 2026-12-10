@@ -23,7 +23,7 @@ import { getAccessTypeFromMask, getSessionAccessTypeMask } from '@proton/shared/
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getInitials } from '@proton/shared/lib/helpers/string';
 
-import type { OnLoginCallback } from '../authSession';
+import type { AuthSession } from '../authSession';
 import SwitchAccountDropdown from '../components/SwitchAccountDropdown';
 import SSOBackupPasswordForm from '../components/password-forms/SSOBackupPasswordForm';
 import UnlockForm from '../components/password-forms/UnlockForm';
@@ -35,7 +35,7 @@ import SupportDropdown from '../layout/SupportDropdown';
 import { usePublicAppAuth } from '../publicAppAuth';
 import { PublicAppContext } from '../state-machine/PublicAppContext';
 import { selectPaths, selectPreAppIntent } from '../state-machine/publicAppStateMachine';
-import { runLogin } from '../state-machine/runLogin';
+import { runLoginRequest } from '../state-machine/runLogin';
 import { createReAuthActors } from './reAuthActors';
 import {
     reAuthStateMachine,
@@ -103,7 +103,7 @@ const ReAuthContainer = ({ state }: { state: ReAuthState }) => {
     const publicApp = PublicAppContext.useActorRef();
     const toApp = PublicAppContext.useSelector(selectPreAppIntent);
     const paths = PublicAppContext.useSelector(selectPaths, isDeepEqual);
-    const onLogin: OnLoginCallback = (session) => runLogin(publicApp, session);
+    const onComplete = (session: AuthSession) => runLoginRequest(publicApp, { type: 'reauth.completed', session });
     const onSwitch = () => publicApp.send({ type: 'switch.requested' });
     const errorHandler = useErrorHandler();
     const normalApi = useApi();
@@ -113,7 +113,7 @@ const ReAuthContainer = ({ state }: { state: ReAuthState }) => {
 
     const [snapshot, send, actorRef] = useMachine(
         reAuthStateMachine.provide({
-            actors: createReAuthActors({ api: uidApi, preSubmit: onPreSubmit, login: onLogin }),
+            actors: createReAuthActors({ api: uidApi, preSubmit: onPreSubmit, complete: onComplete }),
         }),
         { input: state }
     );

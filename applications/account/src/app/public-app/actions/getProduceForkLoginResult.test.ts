@@ -16,10 +16,9 @@ import { type UserModel, UserType } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 import { setLocation } from '@proton/vitest-config/setLocation';
 
-import type { AuthSession } from '../authSession';
+import type { AuthInterruption, AuthSession } from '../authSession';
 import { signOutEphemeralSession } from '../fork/ephemeralSessions';
 import type { Paths } from '../helper';
-import { withInterruption } from '../interruptions';
 import { type ProduceForkData, SSOType } from './forkInterface';
 import { getProduceForkLoginResult } from './getProduceForkLoginResult';
 
@@ -109,6 +108,7 @@ const setup = ({
         data: getForkData(app),
         session: getSession(source, user),
         paths,
+        completedInterruptions: [],
     });
 
 describe('getProduceForkLoginResult', () => {
@@ -188,6 +188,7 @@ describe('getProduceForkLoginResult', () => {
             data: getForkData(APPS.PROTONMAIL),
             session,
             paths,
+            completedInterruptions: [],
         });
 
         expect(result).toMatchObject({ type: 'setup-address', payload: { app: APPS.PROTONMAIL } });
@@ -205,14 +206,19 @@ describe('getProduceForkLoginResult', () => {
         const session = { ...getSession(SessionSource.Proton, { ...externalUser, Keys: [] }), flow: 'switch' as const };
         const data = getForkData(APPS.PROTONMAIL);
 
-        expect(await getProduceForkLoginResult({ api, data, session, paths })).toMatchObject({ type: 'reauth' });
+        expect(
+            await getProduceForkLoginResult({ api, data, session, paths, completedInterruptions: [] })
+        ).toMatchObject({
+            type: 'reauth',
+        });
         // The reauth kept the password
         expect(
             await getProduceForkLoginResult({
                 api,
                 data,
-                session: { ...withInterruption(session, 'reauth'), loginPassword: 'password' },
+                session: { ...session, loginPassword: 'password' },
                 paths,
+                completedInterruptions: ['reauth'],
             })
         ).toMatchObject({ type: 'setup-address' });
         expect(mockProduceFork).not.toHaveBeenCalled();
@@ -259,7 +265,7 @@ describe('getProduceForkLoginResult', () => {
         const api = vi.fn() as unknown as Api;
         const session = getSession(SessionSource.Proton, {});
 
-        const result = await getProduceForkLoginResult({ api, data, session, paths });
+        const result = await getProduceForkLoginResult({ api, data, session, paths, completedInterruptions: [] });
         expect(result).toMatchObject({ type: 'desktop-fork-consent', payload: { app: APPS.PROTONMAIL } });
         expect(result.payload).not.toHaveProperty('location');
         expect(api).not.toHaveBeenCalled();
@@ -268,8 +274,9 @@ describe('getProduceForkLoginResult', () => {
         await getProduceForkLoginResult({
             api,
             data,
-            session: withInterruption(session, 'desktop-fork-consent'),
+            session,
             paths,
+            completedInterruptions: ['desktop-fork-consent'],
         });
         expect(mockProduceFork).toHaveBeenCalled();
     });
@@ -294,6 +301,7 @@ describe('getProduceForkLoginResult', () => {
             data,
             session: getSession(SessionSource.Proton, {}),
             paths,
+            completedInterruptions: [],
         });
 
         expect(result.type === 'fork-redirect-consent').toBe(asks);
@@ -322,6 +330,7 @@ describe('getProduceForkLoginResult', () => {
                 data,
                 session: getSession(SessionSource.Proton, {}),
                 paths,
+                completedInterruptions: [],
             });
 
             expect(api).toHaveBeenCalledWith(
@@ -345,6 +354,7 @@ describe('getProduceForkLoginResult', () => {
                 data,
                 session: getSession(SessionSource.Proton, {}),
                 paths,
+                completedInterruptions: [],
             });
 
             expect(result).toMatchObject({ type: 'desktop-fork-consent', payload: { location: undefined } });
@@ -362,6 +372,7 @@ describe('getProduceForkLoginResult', () => {
                 data,
                 session: getSession(SessionSource.Proton, {}),
                 paths,
+                completedInterruptions: [],
             });
 
             expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'invalid-code' } } });
@@ -373,8 +384,9 @@ describe('getProduceForkLoginResult', () => {
             const result = await getProduceForkLoginResult({
                 api: vi.fn() as unknown as Api,
                 data,
-                session: withInterruption(getSession(SessionSource.Proton, {}), 'desktop-fork-consent'),
+                session: getSession(SessionSource.Proton, {}),
                 paths,
+                completedInterruptions: ['desktop-fork-consent'],
             });
 
             expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'invalid-code' } } });
@@ -389,8 +401,9 @@ describe('getProduceForkLoginResult', () => {
             const result = await getProduceForkLoginResult({
                 api: vi.fn() as unknown as Api,
                 data,
-                session: withInterruption(getSession(SessionSource.Proton, {}), 'desktop-fork-consent'),
+                session: getSession(SessionSource.Proton, {}),
                 paths,
+                completedInterruptions: ['desktop-fork-consent'],
             });
 
             expect(result).toMatchObject({
@@ -407,12 +420,13 @@ describe('getProduceForkLoginResult', () => {
                 forkParameters: { app: APPS.PROTONPASS, state: 'state', prompt: 'login' } as ProduceForkParametersFull,
             },
         };
-        const run = (flow: AuthSession['flow']) =>
+        const run = (flow: AuthSession['flow'], completedInterruptions: AuthInterruption[] = []) =>
             getProduceForkLoginResult({
                 api: vi.fn() as unknown as Api,
                 data,
                 session: { ...getSession(SessionSource.Proton, {}), flow },
                 paths,
+                completedInterruptions,
             });
 
         it.each(['switch', 'auto-resume', 'sign-in-with-another-device'] as const)(
@@ -424,6 +438,10 @@ describe('getProduceForkLoginResult', () => {
 
         it('does not ask to re-authenticate after the password was just entered', async () => {
             expect((await run('login')).type).toBe('done');
+        });
+
+        it('does not ask again once the session re-authenticated', async () => {
+            expect((await run('switch', ['reauth'])).type).toBe('done');
         });
     });
 
@@ -456,12 +474,17 @@ describe('getProduceForkLoginResult', () => {
                 data: { ...session.data, persistedSession: { ...session.data.persistedSession, ephemeral: true } },
             };
         };
-        const run = (data: ProduceForkData, session: AuthSession = getEphemeralSession()) =>
+        const run = (
+            data: ProduceForkData,
+            session: AuthSession = getEphemeralSession(),
+            completedInterruptions: AuthInterruption[] = []
+        ) =>
             getProduceForkLoginResult({
                 api: vi.fn(async () => ({ Selector: 'selector', IP: '1.2.3.4', CountryCode: 'CH' })) as unknown as Api,
                 data,
                 session,
                 paths,
+                completedInterruptions,
             });
 
         it('is signed out once the extension has its session', async () => {
@@ -495,7 +518,7 @@ describe('getProduceForkLoginResult', () => {
             expect((await run(desktopForkData, session)).type).toBe('desktop-fork-consent');
             expect(signOutEphemeralSession).not.toHaveBeenCalled();
 
-            const result = await run(desktopForkData, withInterruption(session, 'desktop-fork-consent'));
+            const result = await run(desktopForkData, session, ['desktop-fork-consent']);
             expect(mockSignInWithAnotherDevicePush).toHaveBeenCalled();
             expect(signOutEphemeralSession).toHaveBeenCalled();
             expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'success' } } });
@@ -504,7 +527,7 @@ describe('getProduceForkLoginResult', () => {
         it('is kept after a failed push to a desktop app, so a reload can try again', async () => {
             mockSignInWithAnotherDevicePush.mockRejectedValueOnce(new Error('Network error'));
 
-            const result = await run(desktopForkData, withInterruption(getEphemeralSession(), 'desktop-fork-consent'));
+            const result = await run(desktopForkData, getEphemeralSession(), ['desktop-fork-consent']);
 
             expect(result).toMatchObject({ type: 'auth-desktop', payload: { result: { type: 'error' } } });
             expect(signOutEphemeralSession).not.toHaveBeenCalled();
@@ -513,9 +536,9 @@ describe('getProduceForkLoginResult', () => {
         it('is signed out after the push of a deep link', async () => {
             vi.mocked(getProduceForkUrl).mockReturnValueOnce(new URL('proton-mail://login#selector=fork'));
             const data = getProtonForkData({ app: APPS.PROTONMAIL, redirectUrl: 'proton-mail://login' });
-            const session = withInterruption(getEphemeralSession(), 'desktop-fork-consent');
+            const session = getEphemeralSession();
 
-            const result = await run(data, session);
+            const result = await run(data, session, ['desktop-fork-consent']);
 
             expect(mockProduceFork).toHaveBeenCalled();
             expect(signOutEphemeralSession).toHaveBeenCalledWith(expect.anything(), session.data.persistedSession);
@@ -538,6 +561,7 @@ describe('getProduceForkLoginResult', () => {
                 data: getProtonForkData({ app: APPS.PROTONVPNBROWSEREXTENSION }),
                 session,
                 paths,
+                completedInterruptions: [],
             });
 
             expect(result).toMatchObject({ type: 'app-switcher', payload: { error: { type: 'unsupported-app' } } });

@@ -24,13 +24,12 @@ import type { AuthExtensionState } from '../fork/AuthExtension';
 import { getIsSignInForAnotherAppOver, signOutEphemeralSession } from '../fork/ephemeralSessions';
 import { produceOAuthFork } from '../fork/oauth';
 import type { Paths } from '../helper';
-import { hasInterruption } from '../interruptions';
 import { getReAuthState } from '../reAuth/reauthContainerState';
-import { type ProduceForkData, SSOType } from './forkInterface';
+import { SSOType } from './forkInterface';
 import { getDeepLinkLoginResult } from './getDeepLinkLoginResult';
 import { getProductDisabledLoginResult } from './getProductDisabledResult';
 import { getSetupAddressLoginResult } from './getSetupAddressLoginResult';
-import type { LoginResult } from './interface';
+import type { ForkSignIn, LoginResult } from './interface';
 
 const getIsProductDisabledResult = (code: number) => {
     return [
@@ -82,18 +81,16 @@ const userAuthenticatedInFlow: Record<AuthFlows, boolean> = {
     'auto-resume': false,
 };
 
-interface ProduceForkOptions {
-    api: Api;
-    data: ProduceForkData;
-    session: AuthSession;
-    paths: Paths;
-}
+/** With the paths of the pages the fork shows. */
+type ProduceForkOptions = ForkSignIn & { api: Api; paths: Paths };
 
+/** The fork's next page: a re-auth or a consent it asks for, or where the handover ended. */
 const getForkLoginResult = async ({
     api: normalApi,
     data,
     session,
     paths,
+    completedInterruptions,
 }: ProduceForkOptions): Promise<LoginResult> => {
     const api = getUIDApi(session.data.UID, normalApi);
 
@@ -106,7 +103,7 @@ const getForkLoginResult = async ({
             !userAuthenticatedInFlow[session.flow] &&
             // The prompt comes from the fork url and does not change between passes, so without this the
             // session would be sent back to reauth every time it comes back through here
-            !hasInterruption(session, 'reauth') &&
+            !completedInterruptions.includes('reauth') &&
             getShouldReAuth(forkParameters, session)
         ) {
             return {
@@ -130,7 +127,7 @@ const getForkLoginResult = async ({
             // Where they're told to ask their administrator
             getRequiresProtonAddressFromAdmin(app, session.data.User)
         ) {
-            return getSetupAddressLoginResult({ session, app, paths });
+            return getSetupAddressLoginResult({ session, app, paths, completedInterruptions });
         }
 
         try {
@@ -167,7 +164,7 @@ const getForkLoginResult = async ({
                     location: ACCOUNT_PATHS.AUTH_DESKTOP,
                 });
 
-                if (!hasInterruption(session, 'desktop-fork-consent')) {
+                if (!completedInterruptions.includes('desktop-fork-consent')) {
                     const { userCode, childClientId } = desktopForkParameters.qrCodePayload;
                     // Where the device showing the code is, for the user to check; the consent works without it
                     let location: ForkCodeLocation | undefined;
@@ -215,7 +212,7 @@ const getForkLoginResult = async ({
                 }
             }
 
-            if (!hasInterruption(session, 'desktop-fork-consent') && redirectUrl?.consent === 'desktop') {
+            if (!completedInterruptions.includes('desktop-fork-consent') && redirectUrl?.consent === 'desktop') {
                 return {
                     type: 'desktop-fork-consent',
                     location: ACCOUNT_PATHS.AUTH_DESKTOP_CONSENT,
@@ -223,7 +220,7 @@ const getForkLoginResult = async ({
                 };
             }
 
-            if (!hasInterruption(session, 'fork-redirect-consent') && redirectUrl?.consent === 'redirect') {
+            if (!completedInterruptions.includes('fork-redirect-consent') && redirectUrl?.consent === 'redirect') {
                 return {
                     type: 'fork-redirect-consent',
                     location: ACCOUNT_PATHS.AUTHORIZE_REDIRECT_CONSENT,
@@ -266,7 +263,7 @@ const getForkLoginResult = async ({
 
     if (data.type === SSOType.OAuth) {
         const { payload } = data;
-        if (!hasInterruption(session, 'oauth-consent')) {
+        if (!completedInterruptions.includes('oauth-consent')) {
             const {
                 Access: { Accepted },
             } = await api<{

@@ -24,7 +24,9 @@ export const getGenerateAddressTitle = () => c('Title').t`Create your ${BRAND_NA
 export type GenerateAddressSubmitPayload = Omit<AddressGenerationPayload, 'preAuthKTVerify'>;
 
 interface Props {
-    onSubmit: (payload: GenerateAddressSubmitPayload) => Promise<void>;
+    onSubmit: (payload: GenerateAddressSubmitPayload) => void;
+    /** The address is being created. */
+    loading: boolean;
     toAppName: string;
     api: Api;
     data: AddressGeneration;
@@ -39,6 +41,7 @@ interface Props {
  */
 const GenerateAddressContent = ({
     onSubmit,
+    loading,
     toAppName,
     api,
     data: { externalEmailAddress: externalEmailAddressValue, claimableAddress, availableDomains, setup },
@@ -47,7 +50,7 @@ const GenerateAddressContent = ({
 }: Props) => {
     const payloadRef = useRef<{ username: string; domain: string; address: string } | null>(null);
     const errorHandler = useErrorHandler();
-    const [loading, withLoading] = useLoading();
+    const [checkingUsername, withCheckingUsername] = useLoading();
     const [usernameError, setUsernameError] = useState<string>();
     const payload = payloadRef.current;
     const [unlockModalProps, setUnlockModalOpen, renderUnlockModal] = useModalState();
@@ -93,14 +96,14 @@ const GenerateAddressContent = ({
             return;
         }
 
-        return onSubmit({
+        onSubmit({
             ...payload,
             setup,
         });
     };
 
     const submit = (username: string, domain: string) => {
-        withLoading(handleSubmit(username, domain)).catch(noop);
+        withCheckingUsername(handleSubmit(username, domain)).catch(noop);
     };
 
     return (
@@ -112,13 +115,13 @@ const GenerateAddressContent = ({
                     {...unlockModalProps}
                     onSuccess={async (result) => {
                         if (result.type === 'srp') {
-                            return onSubmit({
+                            onSubmit({
                                 ...payload,
                                 setup: {
                                     mode: 'setup',
                                     loginPassword: result.credentials.password,
                                 },
-                            }).catch(noop);
+                            });
                         } else {
                             setUnlockModalOpen(false);
                         }
@@ -138,7 +141,7 @@ const GenerateAddressContent = ({
             {!claimableAddress || editing ? (
                 <GenerateAddressForm
                     onSubmit={submit}
-                    loading={loading}
+                    loading={loading || checkingUsername}
                     defaultUsername={payload?.username}
                     availableDomains={availableDomains}
                     error={usernameError}
@@ -147,7 +150,7 @@ const GenerateAddressContent = ({
             ) : (
                 <ClaimInternalAddressForm
                     onSubmit={submit}
-                    loading={loading}
+                    loading={loading || checkingUsername}
                     domain={claimableAddress.domain}
                     username={claimableAddress.username}
                     onEdit={claimableAddress.type === ClaimableAddressType.Any ? onEdit : undefined}

@@ -2,16 +2,13 @@ import { Product } from '@proton/shared/lib/ProductEnum';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
 import type { ProduceForkParametersFull } from '@proton/shared/lib/authentication/fork/produce';
 import { APPS } from '@proton/shared/lib/constants';
-import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { UserType } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
-import type { AppIntent, AuthSession } from '../authSession';
+import type { AppIntent, AuthInterruption, AuthSession } from '../authSession';
 import { getPaths } from '../helper';
 import { type ProduceForkData, SSOType } from './forkInterface';
 import { getLoginResult } from './getLoginResult';
-
-const api = vi.fn() as unknown as Api;
 
 const getSignupUrl = async ({
     appIntent,
@@ -28,7 +25,6 @@ const getSignupUrl = async ({
     } as unknown as AuthSession;
 
     const result = await getLoginResult({
-        api,
         session,
         initialSearchParams,
         preAppIntent,
@@ -82,7 +78,12 @@ describe('getLoginResult address setup', () => {
     const getResult = ({
         forkState,
         session: sessionOverrides,
-    }: { forkState?: ProduceForkData; session?: Partial<AuthSession> } = {}) => {
+        completedInterruptions,
+    }: {
+        forkState?: ProduceForkData;
+        session?: Partial<AuthSession>;
+        completedInterruptions?: AuthInterruption[];
+    } = {}) => {
         const initialSearchParams = new URLSearchParams();
         const session = {
             flow: 'login',
@@ -97,11 +98,11 @@ describe('getLoginResult address setup', () => {
         } as unknown as AuthSession;
 
         return getLoginResult({
-            api,
             session,
             forkState,
             initialSearchParams,
             preAppIntent: APPS.PROTONMAIL,
+            completedInterruptions,
             paths: getPaths({
                 maybeLocalePrefix: '',
                 forkState: undefined,
@@ -125,6 +126,15 @@ describe('getLoginResult address setup', () => {
             type: 'reauth',
             payload: { reAuthType: 'default' },
         });
+    });
+
+    it('does not ask again once the account re-authenticated, such as with its identity provider', async () => {
+        expect(
+            await getResult({
+                session: { flow: 'switch', loginPassword: undefined },
+                completedInterruptions: ['reauth'],
+            })
+        ).toMatchObject({ type: 'setup-address' });
     });
 
     it("leaves the address to a Mail fork, which asks for it after the fork's own reauth", async () => {
@@ -152,6 +162,6 @@ describe('getLoginResult address setup', () => {
             } as unknown as Partial<AuthSession>,
         });
 
-        expect(result).toMatchObject({ type: 'reauth' });
+        expect(result).toMatchObject({ type: 'produce-fork' });
     });
 });

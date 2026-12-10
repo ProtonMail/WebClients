@@ -13,6 +13,7 @@ import ModalFooter from '@proton/components/components/modalTwo/ModalFooter';
 import ModalHeader from '@proton/components/components/modalTwo/ModalHeader';
 import useAuthentication from '@proton/components/hooks/useAuthentication';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
+import useLoading from '@proton/hooks/useLoading';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getToAppName } from '@proton/shared/lib/authentication/apps';
 import { type APP_NAMES, BRAND_NAME, MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -38,6 +39,7 @@ const SetupAddressModal = ({ app, onSuccess, ...rest }: Props) => {
     const errorHandler = useErrorHandler();
     const [generation, setGeneration] = useState<AddressGeneration>();
     const [editing, setEditing] = useState(false);
+    const [loading, withLoading] = useLoading();
     const toAppName = getToAppName(app);
     // Before the form, which the API would refuse to such an account
     const requiresAdmin = getRequiresProtonAddressFromAdmin(app, user);
@@ -80,14 +82,17 @@ const SetupAddressModal = ({ app, onSuccess, ...rest }: Props) => {
                         data={generation}
                         editing={editing}
                         onEdit={() => setEditing(true)}
-                        onSubmit={async (payload) => {
-                            try {
-                                await dispatch(setupExternalUserForProton({ payload, app }));
-                            } catch (error) {
-                                errorHandler(error);
-                                return;
-                            }
-                            onSuccess();
+                        loading={loading}
+                        onSubmit={(payload) => {
+                            void withLoading(async () => {
+                                try {
+                                    await dispatch(setupExternalUserForProton({ payload, app }));
+                                } catch (error) {
+                                    errorHandler(error);
+                                    return;
+                                }
+                                onSuccess();
+                            });
                         }}
                     />
                 ) : (

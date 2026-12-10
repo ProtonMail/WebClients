@@ -33,15 +33,15 @@ const submitPassword = ({
     needsKeys = true,
     passwordMode = SETTINGS_PASSWORD_MODE.ONE_PASSWORD_MODE,
 }: { needsKeys?: boolean; passwordMode?: SETTINGS_PASSWORD_MODE } = {}) => {
-    const login = vi.fn(async () => {});
+    const complete = vi.fn(async () => {});
     const api = vi.fn(async ({ url }: { url: string }) =>
         url === getSettings().url ? { UserSettings: { Password: { Mode: passwordMode } } } : { KeySalts: salts }
     );
-    const actors = createReAuthActors({ api: api as unknown as Api, preSubmit: async () => {}, login });
+    const actors = createReAuthActors({ api: api as unknown as Api, preSubmit: async () => {}, complete });
     const output = toPromise(
         createActor(actors.submitPassword, { input: { state, password: 'password', needsKeys } }).start()
     );
-    return { output, login, api };
+    return { output, complete, api };
 };
 
 describe('submitPassword', () => {
@@ -51,11 +51,11 @@ describe('submitPassword', () => {
     });
 
     it('signs in without unlocking the keys when it does not need them', async () => {
-        const { output, login, api } = submitPassword({ needsKeys: false });
+        const { output, complete, api } = submitPassword({ needsKeys: false });
         await expect(output).resolves.toEqual({ unlockWithSalts: undefined });
         expect(mockSrpAuth).toHaveBeenCalledWith(expect.objectContaining({ credentials: { password: 'password' } }));
         // Kept for the address setup of an account without keys
-        expect(login).toHaveBeenCalledWith({ ...state.session, loginPassword: 'password', interruptions: ['reauth'] });
+        expect(complete).toHaveBeenCalledWith({ ...state.session, loginPassword: 'password' });
         expect(api).not.toHaveBeenCalled();
         expect(mockHandleReAuthKeyPassword).not.toHaveBeenCalled();
     });
@@ -63,18 +63,18 @@ describe('submitPassword', () => {
     it('unlocks the keys with the password in one-password mode, then signs in', async () => {
         const unlocked = { data: { keyPassword: 'key password' } } as unknown as AuthSession;
         mockHandleReAuthKeyPassword.mockResolvedValue(unlocked);
-        const { output, login } = submitPassword();
+        const { output, complete } = submitPassword();
         await expect(output).resolves.toEqual({ unlockWithSalts: undefined });
         expect(mockHandleReAuthKeyPassword).toHaveBeenCalledWith(
             expect.objectContaining({ clearKeyPassword: 'password', salts })
         );
-        expect(login).toHaveBeenCalledWith({ ...unlocked, interruptions: ['reauth'] });
+        expect(complete).toHaveBeenCalledWith(unlocked);
     });
 
     it('asks for the key password in two-password mode', async () => {
-        const { output, login } = submitPassword({ passwordMode: SETTINGS_PASSWORD_MODE.TWO_PASSWORD_MODE });
+        const { output, complete } = submitPassword({ passwordMode: SETTINGS_PASSWORD_MODE.TWO_PASSWORD_MODE });
         await expect(output).resolves.toEqual({ unlockWithSalts: salts });
-        expect(login).not.toHaveBeenCalled();
+        expect(complete).not.toHaveBeenCalled();
     });
 
     it('signs nothing in with a wrong password, which it rejects as an invalid login', async () => {
@@ -85,15 +85,15 @@ describe('submitPassword', () => {
                 Error: 'Incorrect login credentials. Please try again',
             },
         });
-        const { output, login } = submitPassword({ needsKeys: false });
+        const { output, complete } = submitPassword({ needsKeys: false });
         await expect(output).rejects.toBeInstanceOf(InvalidLoginError);
-        expect(login).not.toHaveBeenCalled();
+        expect(complete).not.toHaveBeenCalled();
     });
 });
 
 describe('fetchMethod', () => {
     const fetchMethod = (api: ReturnType<typeof vi.fn>) => {
-        const actors = createReAuthActors({ api: api as unknown as Api, preSubmit: async () => {}, login: vi.fn() });
+        const actors = createReAuthActors({ api: api as unknown as Api, preSubmit: async () => {}, complete: vi.fn() });
         return toPromise(createActor(actors.fetchMethod).start());
     };
 

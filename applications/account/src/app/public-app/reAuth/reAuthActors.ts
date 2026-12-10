@@ -15,7 +15,6 @@ import { SETTINGS_PASSWORD_MODE } from '@proton/shared/lib/interfaces/UserSettin
 import { srpAuth } from '@proton/shared/lib/srp';
 
 import type { AuthSession } from '../authSession';
-import { withInterruption } from '../interruptions';
 import { rethrowCredentialsError } from '../sign-in/steps/credentials/state-machine/credentialsErrors';
 import { handleReAuthKeyPassword } from './reAuthKeyPassword';
 import type { ReAuthState } from './reauthContainerState';
@@ -25,13 +24,12 @@ export interface ReAuthServices {
     api: Api;
     /** Loads the crypto worker before the first request. */
     preSubmit: () => Promise<void>;
-    login: (session: AuthSession) => Promise<unknown>;
+    /** Hands the re-authenticated session back to what asked for the re-auth, a fork or an address setup. */
+    complete: (session: AuthSession) => Promise<unknown>;
 }
 
-export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) => {
-    const loginReAuthenticated = (session: AuthSession) => login(withInterruption(session, 'reauth'));
-
-    const unlockAndLogin = async (state: ReAuthState, keyPassword: string, salts: KeySalt[]) => {
+export const createReAuthActors = ({ api, preSubmit, complete }: ReAuthServices) => {
+    const unlockAndComplete = async (state: ReAuthState, keyPassword: string, salts: KeySalt[]) => {
         const session = await handleReAuthKeyPassword({
             authSession: state.session,
             api,
@@ -39,7 +37,7 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
             clearKeyPassword: keyPassword,
             salts,
         });
-        await loginReAuthenticated(session);
+        await complete(session);
     };
 
     return {
@@ -77,7 +75,7 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
 
             if (!needsKeys) {
                 // Kept in memory for an account without keys, whose address setup protects its new keys with it
-                await loginReAuthenticated({ ...state.session, loginPassword: password });
+                await complete({ ...state.session, loginPassword: password });
                 return { unlockWithSalts: undefined };
             }
 
@@ -87,7 +85,7 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
             ]);
 
             if (UserSettings.Password.Mode === SETTINGS_PASSWORD_MODE.ONE_PASSWORD_MODE) {
-                await unlockAndLogin(state, password, salts);
+                await unlockAndComplete(state, password, salts);
                 return { unlockWithSalts: undefined };
             }
             return { unlockWithSalts: salts };
@@ -96,7 +94,7 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
             async ({ input: { state, keyPassword, salts } }) => {
                 await preSubmit();
                 await wait(500);
-                await unlockAndLogin(state, keyPassword, salts);
+                await unlockAndComplete(state, keyPassword, salts);
             }
         ),
         /**
@@ -117,9 +115,7 @@ export const createReAuthActors = ({ api, preSubmit, login }: ReAuthServices) =>
             });
             return KeySalts;
         }),
-        loginWithIdP: fromPromise<void, ReAuthState>(({ input: state }) =>
-            loginReAuthenticated(state.session).then(() => {})
-        ),
+        completeWithIdP: fromPromise<void, ReAuthState>(({ input: state }) => complete(state.session).then(() => {})),
     };
 };
 

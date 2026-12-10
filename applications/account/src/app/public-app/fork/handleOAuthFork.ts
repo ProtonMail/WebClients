@@ -9,14 +9,11 @@ import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { OAuthClientInfo } from '../../api/oauth';
 import { getOAuthClientInfo } from '../../api/oauth';
 import { type OAuthData, type OAuthForkData, SSOType } from '../actions/forkInterface';
-import { getProduceForkLoginResult } from '../actions/getProduceForkLoginResult';
-import type { LoginResult } from '../actions/interface';
 import type { AuthSession } from '../authSession';
-import type { Paths } from '../helper';
 
 type OAuthForkResult =
     | { type: 'invalid' }
-    | { type: 'login'; payload: LoginResult; fork: OAuthForkData }
+    | { type: 'login'; payload: { fork: OAuthForkData; session: AuthSession } }
     | { type: 'switch'; payload: { fork: OAuthForkData; activeSessionsResult: GetActiveSessionsResult } };
 
 const getProduceOAuthForkParameters = () => {
@@ -32,7 +29,7 @@ const getProduceOAuthForkParameters = () => {
     };
 };
 
-export const handleOAuthFork = async ({ api, paths }: { api: Api; paths: Paths }): Promise<OAuthForkResult> => {
+export const handleOAuthFork = async ({ api }: { api: Api }): Promise<OAuthForkResult> => {
     const { clientID, oaSession, email } = getProduceOAuthForkParameters();
     if (!clientID || !oaSession) {
         return {
@@ -54,15 +51,8 @@ export const handleOAuthFork = async ({ api, paths }: { api: Api; paths: Paths }
     const { session, type } = activeSessionsResult;
 
     if (type === GetActiveSessionType.AutoPick) {
-        const authSession: AuthSession = { data: session, flow: 'auto-resume' };
         const fork: OAuthForkData = { type: SSOType.OAuth, payload: { oauthData } };
-        const loginResult = await getProduceForkLoginResult({
-            api,
-            session: authSession,
-            data: fork,
-            paths,
-        });
-        return { type: 'login', payload: loginResult, fork };
+        return { type: 'login', payload: { fork, session: { data: session, flow: 'auto-resume' } } };
     }
 
     return {
