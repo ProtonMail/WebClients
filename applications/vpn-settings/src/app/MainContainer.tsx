@@ -17,6 +17,7 @@ import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCa
 import { useGroups } from '@proton/account/groups/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { useIsDataRecoveryAvailable } from '@proton/account/recovery/dataRecovery';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSessionRecoveryAvailable } from '@proton/account/recovery/sessionRecoveryHooks';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
@@ -146,6 +147,7 @@ const MainContainerContent: FunctionComponent = () => {
     const isProtonMeetIntegrationEnabled = useFlag('NewScheduleOption');
     const isSsoForPbsEnabled = useFlag('SsoForPbs');
     const isMemberResetEnabled = useFlag('MemberResetLink');
+    const isNonPrivateMemberRecoveryAvailable = getIsNonPrivateMemberRecoveryAvailable(user, isMemberResetEnabled);
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');
     const isAlwaysOnVpnEnabled = useFlag('B2BAlwaysOnEnabled');
 
@@ -182,7 +184,8 @@ const MainContainerContent: FunctionComponent = () => {
         // Delegated access disabled on VPN because 1) it doesn't support the account switcher, and 2) it doesn't get pass scope.
         isDelegatedAccessAvailable: false,
         isNonPrivateDelegatedAccessAvailable: false,
-        isRecoveryScoreBannerAvailable: true,
+        isRecoveryScoreBannerAvailable: !isNonPrivateMemberRecoveryAvailable,
+        isNonPrivateMemberRecoveryAvailable,
     };
 
     const flags: Flags = {

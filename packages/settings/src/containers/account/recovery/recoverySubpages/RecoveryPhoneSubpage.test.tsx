@@ -3,8 +3,10 @@ import type { Mock } from 'vitest';
 
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useUser } from '@proton/account/user/hooks';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 import { useTheme } from '@proton/theme/ThemeProvider';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import RecoveryPhoneSubpage from './RecoveryPhoneSubpage';
 
@@ -12,6 +14,8 @@ vi.mock('@proton/account/recovery/sentinelHooks');
 vi.mock('@proton/account-recovery/recovery/useUpdateAccountRecovery');
 vi.mock('@proton/theme/ThemeProvider');
 vi.mock('@proton/components/hooks/useMyCountry');
+vi.mock('@proton/account/user/hooks');
+vi.mock('@proton/unleash/useFlag');
 vi.mock('@proton/account-recovery/recovery/phone/RecoveryPhone', () => ({
     __esModule: true,
     default: () => {
@@ -30,6 +34,7 @@ const mockUseTheme = useTheme as Mock;
 const mockUseMyCountry = vi.mocked(useMyCountry);
 
 const DESCRIPTION = 'If disabled, Proton will still use your recovery phone to send security notifications.';
+const ENCRYPTED_DATA_INFO = /alone doesn’t allow you to recover your encrypted data/;
 const SENTINEL_DISABLE_WARNING = 'To ensure the highest possible security of your account, disable Recovery by phone.';
 
 // The warning is split across a <strong> element, so match on the paragraph's full text content.
@@ -40,10 +45,16 @@ const matchSentinelDisableWarning = (_content: string, element: Element | null) 
 interface SetupOptions {
     isSentinelUser: boolean;
     hasReset: boolean;
+    isNonPrivateMember?: boolean;
 }
 
-const setup = ({ isSentinelUser, hasReset }: SetupOptions) => {
+const setup = ({ isSentinelUser, hasReset, isNonPrivateMember = false }: SetupOptions) => {
     const onChange = vi.fn();
+    vi.mocked(useUser).mockReturnValue([
+        { Private: isNonPrivateMember ? 0 : 1, Flags: {} } as ReturnType<typeof useUser>[0],
+        false,
+    ] as ReturnType<typeof useUser>);
+    vi.mocked(useFlag).mockReturnValue(true);
     mockUseIsSentinelUser.mockReturnValue([{ isSentinelUser } as ReturnType<typeof useIsSentinelUser>[0], false]);
     mockUseTheme.mockReturnValue({ information: { dark: false } });
     mockUseMyCountry.mockReturnValue('CH');
@@ -101,6 +112,18 @@ describe('RecoveryPhoneSubpage', () => {
         expect(toggle).not.toBeDisabled();
         expect(screen.getByText(DESCRIPTION)).toBeInTheDocument();
         expect(screen.queryByText(matchSentinelDisableWarning)).not.toBeInTheDocument();
+    });
+
+    it('tells a private user the phone alone doesn’t recover their encrypted data', () => {
+        setup({ isSentinelUser: false, hasReset: true });
+
+        expect(screen.getByText(ENCRYPTED_DATA_INFO)).toBeInTheDocument();
+    });
+
+    it('doesn’t show the encrypted data note to a non-private member', () => {
+        setup({ isSentinelUser: false, hasReset: true, isNonPrivateMember: true });
+
+        expect(screen.queryByText(ENCRYPTED_DATA_INFO)).not.toBeInTheDocument();
     });
 
     it('calls the toggle handler when a Sentinel user enables recovery by phone', () => {

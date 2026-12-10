@@ -1,5 +1,6 @@
 import { c, msgid } from 'ttag';
 
+import { useIncomingItems } from '@proton/account/delegatedAccess/shared/incoming/useIncomingItems';
 import { useOutgoingItems } from '@proton/account/delegatedAccess/shared/outgoing/useOutgoingItems';
 import { SkeletonLoader } from '@proton/atoms/SkeletonLoader/SkeletonLoader';
 import SettingsNavItem from '@proton/components/containers/layout/SettingsNavItem';
@@ -12,6 +13,10 @@ import { NavItemStatus } from './NavItemStatus';
 interface Props {
     to: string;
 }
+
+const PeopleCount = ({ count }: { count: number }) => (
+    <span className="color-weak">{c('Status').ngettext(msgid`${count} person`, `${count} people`, count)}</span>
+);
 
 const EmergencyContactsStatus = () => {
     const {
@@ -34,13 +39,21 @@ const EmergencyContactsStatus = () => {
             {count === 0 ? (
                 <StatusBadge status={StatusBadgeStatus.Warning} text={c('Title').t`Add an emergency contact`} />
             ) : (
-                <span className="color-weak">
-                    {c('Status').ngettext(msgid`${count} person`, `${count} people`, count)}
-                </span>
+                <PeopleCount count={count} />
             )}
             <LastChanged date={lastModifiedTime} data-testid="account:emergency-contacts:last-changed-date" />
         </>
     );
+};
+
+const IncomingEmergencyContactsStatus = () => {
+    const { items, loading } = useIncomingItems();
+
+    if (loading) {
+        return <SkeletonLoader width={'3rem'} />;
+    }
+
+    return <PeopleCount count={items.emergencyContacts.length} />;
 };
 
 const EmergencyContacts = ({ to }: Props) => {
@@ -53,6 +66,21 @@ const EmergencyContacts = ({ to }: Props) => {
         >
             <NavItemStatus>
                 <EmergencyContactsStatus />
+            </NavItemStatus>
+        </SettingsNavItem>
+    );
+};
+
+export const IncomingEmergencyContacts = ({ to }: Props) => {
+    return (
+        <SettingsNavItem
+            to={to}
+            icon={IcEmergencyAccess}
+            title={c('Title').t`Emergency access`}
+            tooltip={c('Tooltip').t`People who trust you to request access to their account`}
+        >
+            <NavItemStatus>
+                <IncomingEmergencyContactsStatus />
             </NavItemStatus>
         </SettingsNavItem>
     );

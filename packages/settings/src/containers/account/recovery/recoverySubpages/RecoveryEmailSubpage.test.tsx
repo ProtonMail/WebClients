@@ -3,13 +3,17 @@ import type { Mock } from 'vitest';
 
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useUser } from '@proton/account/user/hooks';
 import { useTheme } from '@proton/theme/ThemeProvider';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import RecoveryEmailSubpage from './RecoveryEmailSubpage';
 
 vi.mock('@proton/account/recovery/sentinelHooks');
 vi.mock('@proton/account-recovery/recovery/useUpdateAccountRecovery');
 vi.mock('@proton/theme/ThemeProvider');
+vi.mock('@proton/account/user/hooks');
+vi.mock('@proton/unleash/useFlag');
 vi.mock('@proton/account-recovery/recovery/email/RecoveryEmail', () => ({
     __esModule: true,
     default: () => {
@@ -37,9 +41,13 @@ const matchSentinelDisableWarning = (_content: string, element: Element | null) 
 interface SetupOptions {
     isSentinelUser: boolean;
     hasReset: boolean;
+    isManagedByOrganization?: boolean;
 }
 
-const setup = ({ isSentinelUser, hasReset }: SetupOptions) => {
+const MANAGED_INFO = 'Your organization manages your recovery email. Contact your administrator to change it.';
+const ENCRYPTED_DATA_INFO = /alone doesn't allow you to recover your encrypted data/;
+
+const setup = ({ isSentinelUser, hasReset, isManagedByOrganization }: SetupOptions) => {
     const onChange = vi.fn();
     mockUseIsSentinelUser.mockReturnValue([{ isSentinelUser } as ReturnType<typeof useIsSentinelUser>[0], false]);
     mockUseTheme.mockReturnValue({ information: { dark: false } });
@@ -62,6 +70,11 @@ const setup = ({ isSentinelUser, hasReset }: SetupOptions) => {
         },
     });
 
+    vi.mocked(useUser).mockReturnValue([
+        { Private: isManagedByOrganization ? 0 : 1, Flags: {} } as ReturnType<typeof useUser>[0],
+        false,
+    ] as ReturnType<typeof useUser>);
+    vi.mocked(useFlag).mockReturnValue(true);
     render(<RecoveryEmailSubpage />);
 
     return { onChange, toggle: document.getElementById('passwordEmailResetToggle') as HTMLInputElement };
@@ -70,6 +83,27 @@ const setup = ({ isSentinelUser, hasReset }: SetupOptions) => {
 describe('RecoveryEmailSubpage', () => {
     afterEach(() => {
         vi.clearAllMocks();
+    });
+
+    it('doesn’t let a member turn off recovery by email that the organization manages', () => {
+        const { toggle } = setup({ isSentinelUser: false, hasReset: true, isManagedByOrganization: true });
+
+        expect(toggle).toBeDisabled();
+        expect(screen.getByText(MANAGED_INFO)).toBeInTheDocument();
+        expect(screen.queryByText(ENCRYPTED_DATA_INFO)).not.toBeInTheDocument();
+    });
+
+    it('lets a member turn on recovery by email that the organization manages', () => {
+        const { toggle } = setup({ isSentinelUser: false, hasReset: false, isManagedByOrganization: true });
+
+        expect(toggle).not.toBeDisabled();
+    });
+
+    it('says nothing about the organization when the email isn’t managed', () => {
+        setup({ isSentinelUser: false, hasReset: true });
+
+        expect(screen.queryByText(MANAGED_INFO)).not.toBeInTheDocument();
+        expect(screen.getByText(ENCRYPTED_DATA_INFO)).toBeInTheDocument();
     });
 
     it('lets a Sentinel user enable recovery by email', () => {

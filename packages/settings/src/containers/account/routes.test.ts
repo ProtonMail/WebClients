@@ -1,4 +1,5 @@
 import { getOrgPermissions } from '@proton/account/userPermissions';
+import type { SubrouteConfig } from '@proton/components/containers/layout/interface';
 import { PLANS } from '@proton/payments/core/constants';
 import { createEntitlementResolverForOrgAndUser } from '@proton/payments/core/entitlements/resolver';
 import { isCancellableOnlyViaSupport } from '@proton/payments/core/subscription/helpers';
@@ -18,7 +19,7 @@ import { buildUser } from '@proton/shared/testing/buildUser';
 
 import type { AccountRecoveryRouterFlags, AccountRouterParams, Flags } from '../../router-params';
 import { defaultFlags } from '../../testing/buildOrganizationRouterParams';
-import { getAccountAppRoutes } from './routes';
+import { getAccountAppRoutes, getRecoverySettings } from './routes';
 
 vi.mock('@proton/payments/core/subscription/helpers', async () => ({
     ...(await vi.importActual('@proton/payments/core/subscription/helpers')),
@@ -37,6 +38,7 @@ const accountRecoveryRouterFlags: AccountRecoveryRouterFlags = {
     isDelegatedAccessAvailable: false,
     isNonPrivateDelegatedAccessAvailable: false,
     isRecoveryScoreBannerAvailable: false,
+    isNonPrivateMemberRecoveryAvailable: false,
 };
 
 type Overrides = Omit<Partial<AccountRouterParams>, 'flags'> & { flags?: Partial<Flags> };
@@ -549,5 +551,66 @@ describe('getAccountAppRoutes', () => {
                 ).toBe(expected);
             }
         );
+    });
+});
+
+describe('getRecoverySettings', () => {
+    const privateFlags: AccountRecoveryRouterFlags = {
+        ...accountRecoveryRouterFlags,
+        isAccountRecoveryAvailable: true,
+        isMnemonicAvailable: true,
+        isSessionRecoveryAvailable: true,
+        isDelegatedAccessAvailable: true,
+        isRecoveryScoreBannerAvailable: true,
+    };
+    const memberFlags: AccountRecoveryRouterFlags = {
+        ...accountRecoveryRouterFlags,
+        isNonPrivateMemberRecoveryAvailable: true,
+        isNonPrivateDelegatedAccessAvailable: true,
+    };
+    const getAvailableIds = (flags: AccountRecoveryRouterFlags) => {
+        const { subrouteGroups } = getRecoverySettings({ accountRecoveryRouterFlags: flags });
+        return Object.values(subrouteGroups).flatMap((group) =>
+            Object.values<SubrouteConfig>(group.subroutes)
+                .filter((subroute) => subroute.available !== false)
+                .map((subroute) => subroute.id)
+        );
+    };
+
+    it('shows a private user their recovery methods', () => {
+        const recovery = getRecoverySettings({ accountRecoveryRouterFlags: privateFlags });
+
+        expect(recovery.available).toBe(true);
+        expect(getAvailableIds(privateFlags)).toEqual([
+            'email',
+            'phone',
+            'recovery-contacts',
+            'phrase',
+            'signed-in-reset',
+            'qr-code',
+            'emergency-contacts',
+        ]);
+    });
+
+    it('shows a member the methods they can use, and what their administrator disabled', () => {
+        const recovery = getRecoverySettings({ accountRecoveryRouterFlags: memberFlags });
+
+        expect(recovery.available).toBe(true);
+        expect(recovery.subrouteGroups.advancedRecovery.title).toBe('Recovery options');
+        expect(getAvailableIds(memberFlags)).toEqual([
+            'email',
+            'phone',
+            'signed-in-reset-disabled-by-administrator',
+            'qr-code-disabled-by-administrator',
+            'incoming-emergency-contacts',
+        ]);
+    });
+
+    it('offers a member the recovery phrase when their organization allows it', () => {
+        expect(getAvailableIds({ ...memberFlags, isMnemonicAvailable: true })).toContain('phrase');
+    });
+
+    it('isn’t available to a member without the member reset', () => {
+        expect(getRecoverySettings({ accountRecoveryRouterFlags }).available).toBe(false);
     });
 });

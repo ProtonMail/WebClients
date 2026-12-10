@@ -167,7 +167,7 @@ const MemberAuthDevicesModal = ({ pendingMemberAuthDevice, ...rest }: Props) => 
                         <IcInfoCircle className="align-text-top" />{' '}
                         {isPasswordReset
                             ? c('member_password_reset')
-                                  .t`Approve only if you've confirmed this request with the user. They'll then set a new password.`
+                                  .t`Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.`
                             : c('sso')
                                   .t`This will sign the user out of their other devices and they will have to create a new backup password.`}
                     </Card>

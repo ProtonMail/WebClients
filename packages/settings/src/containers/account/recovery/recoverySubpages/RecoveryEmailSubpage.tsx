@@ -6,7 +6,9 @@ import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFieldForm';
 import RecoveryEmail from '@proton/account-recovery/recovery/email/RecoveryEmail';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useUser } from '@proton/account/user/hooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
@@ -18,6 +20,7 @@ import getBoldFormattedText from '@proton/components/helpers/getBoldFormattedTex
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import darkIllustration from './assets/recovery-email-dark.svg';
 import illustration from './assets/recovery-email.svg';
@@ -29,6 +32,9 @@ const RecoveryEmailSubpage = () => {
     const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
     const [maybeIsEditingRecoveryEmail, setIsEditingRecoveryEmail] = useState(false);
     const accountRecovery = useUpdateAccountRecovery();
+    const [user] = useUser();
+    const isMemberResetLinkEnabled = useFlag('MemberResetLink');
+    const isManagedByOrganization = getIsNonPrivateMemberRecoveryAvailable(user, isMemberResetLinkEnabled);
 
     const { emailRecovery, loading } = accountRecovery.data;
 
@@ -39,6 +45,7 @@ const RecoveryEmailSubpage = () => {
     // Handles the case where a user focuses the input and clears the value, gets the confirmation modal, and clicks confirm.
     // The change happens outside of the onSubmit handler, so this is an extra guard against that.
     const isEditingEmailAndHasValue = maybeIsEditingRecoveryEmail && !!emailRecovery.value;
+    const isLocked = isManagedByOrganization && !!emailRecovery.value;
 
     return (
         <>
@@ -59,14 +66,16 @@ const RecoveryEmailSubpage = () => {
                         {c('Info')
                             .t`We can use your recovery email to send you a verification code to reset your password, and to contact you if we notice suspicious activity.`}
                     </SettingsDescription.Item>
-                    <SettingsDescription.Item>
-                        {getBoldFormattedText(
-                            c('Info')
-                                .t`**Your recovery email alone doesn't allow you to recover your encrypted data** after you reset your password.`
-                        )}{' '}
-                        <Href key="learn" href={getKnowledgeBaseUrl('/email-sms-recovery')}>{c('Link')
-                            .t`Learn more`}</Href>
-                    </SettingsDescription.Item>
+                    {!isManagedByOrganization && (
+                        <SettingsDescription.Item>
+                            {getBoldFormattedText(
+                                c('Info')
+                                    .t`**Your recovery email alone doesn't allow you to recover your encrypted data** after you reset your password.`
+                            )}{' '}
+                            <Href key="learn" href={getKnowledgeBaseUrl('/email-sms-recovery')}>{c('Link')
+                                .t`Learn more`}</Href>
+                        </SettingsDescription.Item>
+                    )}
                 </SettingsDescription>
                 <DashboardCard>
                     <DashboardCardContent>
@@ -87,7 +96,7 @@ const RecoveryEmailSubpage = () => {
                                 readOnly: !isEditingEmailAndHasValue && !!emailRecovery.value,
                                 placeholder: c('Placeholder').t`example@domain.com`,
                                 onFocus: () => {
-                                    if (!emailRecovery.value) {
+                                    if (!emailRecovery.value || isLocked) {
                                         return;
                                     }
                                     setIsEditingRecoveryEmail(true);
@@ -99,6 +108,7 @@ const RecoveryEmailSubpage = () => {
                                     value={emailRecovery.value}
                                     isVerified={emailRecovery.isVerified}
                                     isEditing={isEditingEmailAndHasValue}
+                                    canEdit={!isLocked}
                                     onEdit={() => setIsEditingRecoveryEmail(true)}
                                     onKeep={() => {
                                         formProps.onReset();
@@ -129,10 +139,17 @@ const RecoveryEmailSubpage = () => {
                                             {...accountRecovery.recoveryEmail.toggleProps}
                                             /* Overridden for new design */
                                             checked={emailRecovery.hasReset}
+                                            disabled={isLocked && emailRecovery.hasReset}
                                         />
                                     }
                                 />
                             </div>
+                        )}
+                        {isLocked && (
+                            <p className="color-weak m-0 mt-4">
+                                {c('Info')
+                                    .t`Your organization manages your recovery email. Contact your administrator to change it.`}
+                            </p>
                         )}
                         {isSentinelUser && !emailRecovery.value && (
                             <SentinelBadge

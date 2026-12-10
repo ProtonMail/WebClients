@@ -19,9 +19,27 @@ import { useTheme } from '@proton/theme/ThemeProvider';
 import darkIllustration from './assets/recovery-emergency-contacts-dark.svg';
 import illustration from './assets/recovery-emergency-contacts.svg';
 
+const IncomingEmergencyContacts = ({ app, hideEmptyHelpText }: { app: APP_NAMES; hideEmptyHelpText: boolean }) => {
+    return (
+        <IncomingDelegatedAccessProvider>
+            <IncomingDelegatedAccessActions app={app} />
+            <IncomingEmergencyContactSettings hideEmptyIncomingHelpText={hideEmptyHelpText} />
+        </IncomingDelegatedAccessProvider>
+    );
+};
+
+export const IncomingEmergencyContactSubpage = ({ app }: { app: APP_NAMES }) => {
+    return (
+        <DashboardGrid>
+            <IncomingEmergencyContacts app={app} hideEmptyHelpText={false} />
+        </DashboardGrid>
+    );
+};
+
 export const EmergencyContactSubpage = ({ app }: { app: APP_NAMES }) => {
     const theme = useTheme();
     const isDarkTheme = theme.information.dark;
+
     return (
         <DashboardGrid>
             <SettingsDescription
@@ -50,10 +68,7 @@ export const EmergencyContactSubpage = ({ app }: { app: APP_NAMES }) => {
                     <OutgoingEmergencyContactSettings />
                 </OutgoingDelegatedAccessProvider>
             </PaymentsContextProvider>
-            <IncomingDelegatedAccessProvider>
-                <IncomingDelegatedAccessActions app={app} />
-                <IncomingEmergencyContactSettings hideEmptyIncomingHelpText={true} />
-            </IncomingDelegatedAccessProvider>
+            <IncomingEmergencyContacts app={app} hideEmptyHelpText={true} />
         </DashboardGrid>
     );
 };
