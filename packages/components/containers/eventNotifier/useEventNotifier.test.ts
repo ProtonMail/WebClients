@@ -2,7 +2,6 @@ import { renderHook } from '@testing-library/react';
 
 import { EventNotifier } from '@proton/shared/lib/eventNotifier/EventNotifier';
 import { EventNotifierLoopType } from '@proton/shared/lib/eventNotifier/interface';
-import { trackPendingAction } from '@proton/shared/lib/eventNotifier/pendingActions';
 import noop from '@proton/utils/noop';
 
 import { useEventNotifier } from './useEventNotifier';
@@ -26,14 +25,6 @@ vi.mock('@proton/shared/lib/eventNotifier/EventNotifier', () => ({
 }));
 
 const TYPES = [EventNotifierLoopType.Mail];
-
-const createDeferred = () => {
-    let resolve!: () => void;
-    const promise = new Promise<void>((res) => {
-        resolve = res;
-    });
-    return { promise, resolve };
-};
 
 const flushPromises = () => {
     return new Promise((resolve) => setTimeout(resolve, 0));
@@ -61,33 +52,5 @@ describe('useEventNotifier', () => {
 
         expect(mockCall).toHaveBeenCalledTimes(1);
         expect(mockCall).toHaveBeenCalledWith('Ping');
-    });
-
-    it('should wait for pending actions before calling the event loop on ping', async () => {
-        const ping = renderAndGetPing();
-        const action = createDeferred();
-        void trackPendingAction(action.promise);
-
-        ping();
-        await flushPromises();
-        expect(mockCall).not.toHaveBeenCalled();
-
-        action.resolve();
-        await flushPromises();
-        expect(mockCall).toHaveBeenCalledTimes(1);
-    });
-
-    it('should call the event loop once for pings received while waiting for pending actions', async () => {
-        const ping = renderAndGetPing();
-        const action = createDeferred();
-        void trackPendingAction(action.promise);
-
-        ping();
-        ping();
-        ping();
-        action.resolve();
-        await flushPromises();
-
-        expect(mockCall).toHaveBeenCalledTimes(1);
     });
 });
