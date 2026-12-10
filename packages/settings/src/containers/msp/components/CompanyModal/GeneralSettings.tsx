@@ -1,17 +1,17 @@
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
-import { Vr } from '@proton/atoms/Vr/Vr';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
-import { IcMinus } from '@proton/icons/icons/IcMinus';
-import { IcPlus } from '@proton/icons/icons/IcPlus';
+import { ButtonNumberInput } from '@proton/components/containers/payments/planCustomizer/ButtonNumberInput';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import LegacyLicensesInput from './LegacyLicensesInput';
 import { useCompanyModalContext } from './context';
 
+const LICENSES_INPUT_ID = 'msp-company-licenses';
+
 const GeneralSettings = () => {
-    const { name, setName, seatsText, setSeatsText, assignedSeats, minSeats } = useCompanyModalContext();
+    const { name, setName, assignedSeats, setAssignedSeats, minSeats } = useCompanyModalContext();
     const isMspV2 = useFlag('MspV2');
 
     return (
@@ -28,42 +28,27 @@ const GeneralSettings = () => {
 
             <div className="flex flex-column gap-2">
                 <div className="flex flex-column gap-1">
-                    <label className="text-semibold">{c('Label').t`Allocated licenses`}</label>
+                    <label className="text-semibold" htmlFor={LICENSES_INPUT_ID}>{c('Label')
+                        .t`Allocated licenses`}</label>
                     <div className="flex items-center gap-4">
-                        <div
-                            className="flex items-center gap-1 p-1 rounded-lg border border-norm w-custom"
-                            style={{ '--w-custom': '8rem' }}
-                        >
-                            <Button
-                                shape="ghost"
-                                icon
-                                size="small"
-                                disabled={assignedSeats <= minSeats}
-                                onClick={() => setSeatsText(String(assignedSeats - 1))}
-                                aria-label={c('Action').t`Decrease licenses`}
-                            >
-                                <IcMinus size={4} />
-                            </Button>
-                            <Vr className="msp-stepper-divider" />
-                            <input
-                                type="number"
+                        {isMspV2 ? (
+                            <ButtonNumberInput
+                                id={LICENSES_INPUT_ID}
+                                value={assignedSeats}
                                 min={minSeats}
-                                value={seatsText}
-                                onChange={(e) => setSeatsText(e.target.value)}
-                                onBlur={() => setSeatsText(String(assignedSeats))}
-                                className="msp-seats-input"
+                                max={Number.MAX_SAFE_INTEGER}
+                                onChange={setAssignedSeats}
+                                decreaseBlockedReasons={[]}
+                                increaseBlockedReasons={[]}
                             />
-                            <Vr className="msp-stepper-divider" />
-                            <Button
-                                shape="ghost"
-                                icon
-                                size="small"
-                                onClick={() => setSeatsText(String(assignedSeats + 1))}
-                                aria-label={c('Action').t`Increase licenses`}
-                            >
-                                <IcPlus size={4} />
-                            </Button>
-                        </div>
+                        ) : (
+                            <LegacyLicensesInput
+                                id={LICENSES_INPUT_ID}
+                                value={assignedSeats}
+                                min={minSeats}
+                                onChange={setAssignedSeats}
+                            />
+                        )}
                         <span>{c('Info').t`${BRAND_NAME} Pass Professional`}</span>
                     </div>
                 </div>

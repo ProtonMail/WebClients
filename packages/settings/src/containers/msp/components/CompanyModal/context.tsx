@@ -10,9 +10,8 @@ interface CompanyModalContextValue {
     isEditing: boolean;
     name: string;
     setName: (name: string) => void;
-    seatsText: string;
-    setSeatsText: (seatsText: string) => void;
     assignedSeats: number;
+    setAssignedSeats: (assignedSeats: number) => void;
     minSeats: number;
     isSubmitting: boolean;
     handleSubmit: () => Promise<void>;
@@ -39,11 +38,9 @@ export const CompanyModalProvider = ({ mode, initial, onSave, children }: Props)
     const isEditing = mode === 'edit' && !!initial;
 
     const [name, setName] = useState(initial?.name ?? '');
-    const [seatsText, setSeatsText] = useState(String(initial?.assignedSeats ?? 1));
-    const [isSubmitting, setIsSubmitting] = useState(false);
-
     const minSeats = Math.max(1, initial?.usedSeats ?? 0);
-    const assignedSeats = Math.max(minSeats, parseInt(seatsText, 10) || minSeats);
+    const [assignedSeats, setAssignedSeats] = useState(Math.max(minSeats, initial?.assignedSeats ?? 1));
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleSubmit = async () => {
         if (isSubmitting || !name.trim() || assignedSeats < minSeats) {
@@ -66,9 +63,8 @@ export const CompanyModalProvider = ({ mode, initial, onSave, children }: Props)
         isEditing,
         name,
         setName,
-        seatsText,
-        setSeatsText,
         assignedSeats,
+        setAssignedSeats,
         minSeats,
         isSubmitting,
         handleSubmit,
