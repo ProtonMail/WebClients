@@ -491,7 +491,7 @@ export const ApiUsageDashboard = ({
             aria-label={c('collider_2025: Title').t`API usage dashboard`}
         >
             <ApiUsageHeader showBalance={showBalance} />
-            {showBalance ? (
+            {showBalance && (
                 <div className="api-usage-account-grid gap-4">
                     <ApiBalanceCard
                         balance={displayedCreditBalance}
@@ -507,8 +507,6 @@ export const ApiUsageDashboard = ({
                     />
                     <ApiPayAsYouGoCard />
                 </div>
-            ) : (
-                <ApiPayAsYouGoCard />
             )}
 
             <section className="api-usage-overview-section w-full min-w-0 border radius-16 lumo-bg-panel">

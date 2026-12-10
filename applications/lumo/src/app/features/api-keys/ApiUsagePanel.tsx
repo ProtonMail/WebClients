@@ -12,6 +12,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { useDebugApiOrganizationMemberView, useDebugApiOrganizationView } from '../../services/apiUsageDebugStore';
 import { ApiUsageDashboard } from './ApiUsageDashboard';
+import { canSeeBalance } from './apiKeysHelpers';
 import { useCanBuyLumoCredits } from './useCanBuyLumoCredits';
 
 import './ApiKeysPanel.scss';
@@ -51,8 +52,7 @@ export const ApiUsagePanel = () => {
     return (
         <ApiUsageDashboard
             isOrgAdmin={effectiveOrgAdmin}
-            // Slim only returns the balance of the subscription the session user pays for.
-            showBalance={!isOrgMember && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER}
+            showBalance={canSeeBalance(isOrgMember, member)}
             canManageBalance={
                 user.canPay && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER && entitlements.hasLumoCredits
             }

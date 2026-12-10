@@ -38,7 +38,7 @@ const StepCard = ({
 interface Props {
     apiBaseUrl: string;
     endpoints: ApiDocEndpoint[];
-    isOrgMember: boolean;
+    showBalance: boolean;
     onManageBalance: () => void;
     onManageKeys: () => void;
     onNav: (id: string) => void;
@@ -49,7 +49,7 @@ interface Props {
 export const ApiDocsOverview = ({
     apiBaseUrl,
     endpoints,
-    isOrgMember,
+    showBalance,
     onManageBalance,
     onManageKeys,
     onNav,
@@ -76,19 +76,19 @@ export const ApiDocsOverview = ({
                 id="api-getting-started-title"
                 title={c('collider_2025: Title').t`Getting started`}
                 description={
-                    isOrgMember
+                    !showBalance
                         ? c('collider_2025: Info').t`Check your access and create a key before your first API request.`
                         : c('collider_2025: Info').t`Add credits and create a key before your first API request.`
                 }
             />
             <div className="api-docs-card-row api-docs-card-row--steps">
-                {isOrgMember ? (
+                {!showBalance ? (
                     <StepCard
                         step={1}
                         title={c('collider_2025: Title').t`Check organization access`}
                         body={c('collider_2025: Info')
-                            .t`Your administrator manages the API credits for your organization.`}
-                        action={c('collider_2025: Action').t`View my usage`}
+                            .t`API credits are managed by the person who pays for your organization's plan.`}
+                        action={c('collider_2025: Action').t`View usage`}
                         onAction={onManageBalance}
                     />
                 ) : (

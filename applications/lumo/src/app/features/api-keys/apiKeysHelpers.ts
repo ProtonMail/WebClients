@@ -3,8 +3,9 @@ import type { PublicKeyReference } from '@protontech/crypto';
 import { differenceInCalendarDays } from 'date-fns';
 import { c, msgid } from 'ttag';
 
-import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { LUMO_SHORT_APP_NAME, MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
 import { dateLocale } from '@proton/shared/lib/i18n';
+import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import type { PersonalAccessToken } from '../../remote/personalAccessToken';
 import { formatCredits } from '../api-docs/apiTokenPricing';
@@ -17,6 +18,10 @@ export const EXPIRATION_OPTIONS = [
 ];
 
 const EXPIRING_SOON_THRESHOLD = 7 * 86400;
+
+/** Slim only returns the balance of the subscription the session user owns. */
+export const canSeeBalance = (isOrgMember: boolean, member: Member | undefined) =>
+    !isOrgMember && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER;
 
 export const getExpirationTimestamp = (days: number) => Math.floor(Date.now() / 1000) + days * 86400;
 
