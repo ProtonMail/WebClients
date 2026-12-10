@@ -45,7 +45,10 @@ export const hasB2CLumoSubscription = (
     context: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>
 ) => context.subscriptions.some((subscription) => isB2CLumoSubscription(context, subscription));
 
-const hasLumoSeatsOutsideB2CLumoPlan = ({ subscriptions, entitlementCatalog }: MultiSubscriptionContext): boolean => {
+const hasLumoSeatsOutsideB2CLumoPlan = ({
+    subscriptions,
+    entitlementCatalog,
+}: Pick<MultiSubscriptionContext, 'subscriptions' | 'entitlementCatalog'>): boolean => {
     return subscriptions.some(
         (subscription) =>
             !isB2CLumoSubscription({ entitlementCatalog }, subscription) &&
@@ -167,16 +170,9 @@ export type LumoTierPlan = (typeof LUMO_TIER_PLANS)[number];
 export const isLumoTierPlan = (planName: string): planName is LumoTierPlan =>
     LUMO_TIER_PLANS.some((tierPlan) => tierPlan === planName);
 
-const LUMO_ADDON_TIER = PLANS.LUMO;
-
 const getLumoTierRank = (subscription: Subscription): number => {
     const planIDs = getPlanIDs(subscription);
-    const tierPlan = LUMO_TIER_PLANS.find((planName) => (planIDs[planName] ?? 0) > 0);
-    if (tierPlan) {
-        return LUMO_TIER_PLANS.indexOf(tierPlan);
-    }
-
-    return hasAddonFromPlanIDs(ADDON_PREFIXES.LUMO, planIDs) ? LUMO_TIER_PLANS.indexOf(LUMO_ADDON_TIER) : -1;
+    return LUMO_TIER_PLANS.findIndex((planName) => (planIDs[planName] ?? 0) > 0);
 };
 
 export const getLumoTierUpgrades = (
@@ -187,7 +183,7 @@ export const getLumoTierUpgrades = (
         return [];
     }
 
-    if (hasMultiUserOrB2BSubscription(context)) {
+    if (hasMultiUserOrB2BSubscription(context) || hasLumoSeatsOutsideB2CLumoPlan(context)) {
         return [];
     }
 
