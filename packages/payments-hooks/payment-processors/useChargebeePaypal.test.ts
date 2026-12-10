@@ -66,7 +66,7 @@ describe('useChargebeePaypal', () => {
 
     it('reports itself as the chargebee paypal processor', () => {
         const { result } = renderPaypal();
-        expect(result.current.meta.type).toBe('chargebee-paypal');
+        expect(result.current.meta.type).toBe(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
     });
 
     it('does nothing until the iframe has loaded', async () => {

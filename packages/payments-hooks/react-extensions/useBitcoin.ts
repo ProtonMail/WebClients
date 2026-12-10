@@ -280,7 +280,7 @@ const useBitcoin = ({
         processingBitcoinToken,
         ...checkStatus,
         meta: {
-            type: 'chargebee-bitcoin',
+            type: PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN,
         },
         ...holders,
         billingAddress,
