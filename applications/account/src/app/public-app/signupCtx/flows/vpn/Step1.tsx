@@ -22,7 +22,7 @@ import { IcServers } from '@proton/icons/icons/IcServers';
 import metrics from '@proton/metrics/metricsInstance';
 import observeApiError from '@proton/metrics/observeApiError';
 import type { WebCoreVpnSingleSignupStep1InteractionTotal } from '@proton/metrics/types/web_core_vpn_single_signup_step1_interaction_total_v1.schema';
-import { sortMethodsBasedOnDevice } from '@proton/payments-ui/client-extensions/useMethods';
+import { combineMethodSorts, sortMethodsBasedOnDevice } from '@proton/payments-ui/client-extensions/useMethods';
 import { usePaymentFacade } from '@proton/payments-ui/client-extensions/usePaymentFacade';
 import PaymentWrapper from '@proton/payments-ui/containers/payments/PaymentWrapper';
 import { useBillingAddress } from '@proton/payments-ui/ui/billing-address/hooks/useBillingAddress';
@@ -379,9 +379,8 @@ const Step1 = ({
     };
 
     const paypalFirstSort = usePaypalFirstSort();
-    // The PayPal first experiment wins, otherwise the mobile checkout preselects the wallet of the device:
-    // Apple Pay on iOS, Google Pay on Android
-    const sortNewMethods = paypalFirstSort ?? (isMobileCheckout ? sortMethodsBasedOnDevice : undefined);
+    const deviceWalletFirstSort = isMobileCheckout ? sortMethodsBasedOnDevice : undefined;
+    const sortNewMethods = combineMethodSorts(paypalFirstSort, deviceWalletFirstSort);
     const isBitcoinEnabled = useFlag('VpnBitcoinPaymentMethod');
     const paymentFacade = usePaymentFacade({
         sortNewMethods,
