@@ -1,4 +1,4 @@
-import { dialog, shell } from "electron";
+import { app, dialog, shell } from "electron";
 import { externalProtocolManager } from "./manager";
 import { mainLogger } from "../log";
 import { MAIL_APP_NAME } from "@proton/shared/lib/constants";
@@ -7,6 +7,7 @@ import { c } from "ttag";
 import noop from "@proton/utils/noop";
 import { sentryReport } from "../sentryReport";
 import { normalizeProtocol, validateUrl } from "./validate";
+import { isMeet } from "../urls/urlTests";
 
 type OpenExternalOptions = {
     url: string;
@@ -51,6 +52,19 @@ async function openExternal({ url, source, requiresUserConfirmation }: OpenExter
 
         if (response !== 0) {
             mainLogger.info("The user canceled the open external url dialog.");
+            return;
+        }
+    }
+
+    if (isMeet(validatedUrl.toString()) && app.getApplicationNameForProtocol("proton-meet://")) {
+        const meetDesktopUrl = `proton-meet://${validatedUrl.host}${validatedUrl.pathname}${validatedUrl.search}${validatedUrl.hash}`;
+        const openedInMeetDesktop = await shell.openExternal(meetDesktopUrl).then(
+            () => true,
+            () => false,
+        );
+
+        if (openedInMeetDesktop) {
+            mainLogger.info("Opened Meet link in Meet Desktop");
             return;
         }
     }

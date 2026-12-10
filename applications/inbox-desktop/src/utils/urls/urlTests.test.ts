@@ -1,4 +1,4 @@
-import { isCalendarCreateBookingURL, isHostAllowed, isSameURL, isURLAllowed, trimLocalID } from "./urlTests";
+import { isCalendarCreateBookingURL, isHostAllowed, isMeet, isSameURL, isURLAllowed, trimLocalID } from "./urlTests";
 
 vi.mock("../config", () => {});
 
@@ -49,6 +49,23 @@ describe("urlTests", () => {
             expect(
                 isSameURL("https://calendar.proton.me/u/0/?action=create-booking", "https://calendar.proton.me/u/0/"),
             ).toBe(true);
+        });
+    });
+
+    describe("isMeet", () => {
+        it("should match the Meet origin derived from the Mail origin", () => {
+            expect(isMeet("https://meet.proton.me/join/id-ABC#pwd-XYZ")).toBe(true);
+            expect(isMeet("https://meet.proton.me")).toBe(true);
+        });
+
+        it("should not match other origins", () => {
+            expect(isMeet("https://mail.proton.me/u/0/inbox")).toBe(false);
+            expect(isMeet("https://meet.proton.me.evil.com/join/id-ABC")).toBe(false);
+            expect(isMeet("http://meet.proton.me/join/id-ABC")).toBe(false);
+        });
+
+        it("should not throw on invalid URLs", () => {
+            expect(isMeet("not a url")).toBe(false);
         });
     });
 

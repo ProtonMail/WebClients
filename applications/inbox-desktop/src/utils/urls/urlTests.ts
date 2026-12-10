@@ -48,6 +48,15 @@ export const isMail = (urlString: string) => {
     }
 };
 
+export const isMeet = (urlString: string) => {
+    try {
+        const url = new URL(urlString);
+        return getAppURL().mail.replace("https://mail.", "https://meet.") === url.origin;
+    } catch (error) {
+        return false;
+    }
+};
+
 const isCalendarHome = (urlString: string) => {
     try {
         const url = new URL(urlString);
