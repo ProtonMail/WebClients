@@ -14,7 +14,7 @@ import './LumoLogoWithTierTag.scss';
 
 export const LOGO_HEIGHT = '18px';
 
-export type LumoTierTag = 'pro' | 'basic' | 'plus' | 'ultra';
+export type LumoTierTag = 'pro' | 'basic' | 'plus' | 'ultra' | 'visionary';
 
 /** Tag labels are plan names, which are not translated. */
 const TIER_TAG_LABELS: Record<LumoTierTag, string> = {
@@ -22,6 +22,7 @@ const TIER_TAG_LABELS: Record<LumoTierTag, string> = {
     basic: 'Basic',
     plus: 'Plus',
     ultra: 'Ultra',
+    visionary: 'Visionary',
 };
 
 export const getLogoSrc = (theme: ThemeTypes) => {
@@ -39,7 +40,7 @@ const getTierTag = (lumoTier: LumoTier, hasLumoSeat: boolean): LumoTierTag | nul
             return 'plus';
         case 'visionary':
             // As before the Lumo 2026 plans: tagged only with a Lumo seat.
-            return hasLumoSeat ? 'plus' : null;
+            return hasLumoSeat ? 'visionary' : null;
         default:
             return null;
     }
@@ -87,7 +88,7 @@ export const LumoLogoWithTierTag = ({ tierTag, height = LOGO_HEIGHT, className, 
                 <span
                     className={clsx(
                         'tier-tag block px-1 py-0.5 radius-4 lumo-label-small',
-                        // Basic, Plus and Ultra share one grey tag (Figma "Web/Logo with plan tag"); only Pro has its own colors.
+                        // Basic, Plus, Ultra and Visionary share one grey tag (Figma "Web/Logo with plan tag"); only Pro has its own colors.
                         resolvedTierTag === 'pro' ? 'pro' : 'plus'
                     )}
                 >
