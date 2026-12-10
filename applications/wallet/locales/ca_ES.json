@@ -175,9 +175,6 @@
       "Get the apps": [
         "Obtén les aplicacions"
       ],
-      "Get the deal": [
-        "Obteniu l’oferta"
-      ],
       "Get verification code": [
         "Obtenir codi de verificació"
       ],
@@ -945,6 +942,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema amb ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
       ],
       "Application problem": [
         "Problema d’aplicació"
@@ -2381,9 +2381,6 @@
       "Could not grant access to the organization key": [
         "No s'ha pogut concedir accés a la clau de l'organització"
       ],
-      "Domain not available, try again later": [
-        "El domini no està disponible, torneu-ho a provar més tard"
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "L'edició de l'adreça de facturació no està disponible en aquests moments. Torneu a provar més tard."
       ],
@@ -3196,7 +3193,7 @@
         "Utilitzem 3-D Secure per protegir els vostres pagaments."
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per continuar."
+        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per a completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per a continuar."
       ],
       "We will redirect you to PayPal in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
         "Us redireccionarem a PayPal en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu bloquejadors emergents, inhabiliteu-los per continuar."
@@ -3419,7 +3416,7 @@
         "Nom de l'empresa"
       ],
       "Continue cancelling": [
-        "Continueu amb la cancel·lació"
+        "Continua amb la cancel·lació"
       ],
       "Copy": [
         "Copia"
@@ -3536,7 +3533,7 @@
         "Signa el missatge"
       ],
       "Skip feedback": [
-        "Ometre els comentaris"
+        "Omet els comentaris"
       ],
       "Start date": [
         "Data d'inici"
@@ -3849,7 +3846,7 @@
         "Una reunió activa alhora"
       ],
       "Screen-sharing": [
-        "Compartir pantalla"
+        "Compartició de pantalla"
       ],
       "Unlimited meetings per day": [
         "Reunions il·limitades per dia"
@@ -3917,10 +3914,10 @@
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } calendar": [
         "${ n } calendari",
@@ -4991,7 +4988,7 @@
         "Aviat se us redirigirà a PayPal per verificar el vostre pagament."
       ],
       "You will soon be redirected to verify your payment.": [
-        "Aviat se us redirigirà per verificar el vostre pagament."
+        "Aviat se us redirigirà per a verificar el pagament."
       ],
       "Your payment is still being processed": [
         "Encara s'està processant el pagament."
@@ -5783,9 +5780,6 @@
       ],
       "Billing cycle": [
         "Cicle de facturació"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Cancel·la la subscripció de ${ MAIL_SHORT_APP_NAME }"

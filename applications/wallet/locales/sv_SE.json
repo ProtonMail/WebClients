@@ -175,9 +175,6 @@
       "Get the apps": [
         "Skaffa apparna"
       ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ],
       "Get verification code": [
         "Skaffa verifieringskod"
       ],
@@ -535,7 +532,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -945,6 +942,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ],
       "Application problem": [
         "Problem med applikation"
@@ -2381,9 +2381,6 @@
       "Could not grant access to the organization key": [
         "Kunde inte bevilja åtkomst till organisationsnyckeln"
       ],
-      "Domain not available, try again later": [
-        "Domän inte tillgänglig, försök igen senare"
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Redigering av faktureringsadress är inte tillgänglig just nu. Försök igen senare."
       ],
@@ -3690,7 +3687,7 @@
         "Laddar meddelande"
       ],
       "Loading send from label": [
-        "Läser in sändning från etikett"
+        "Laddar \"skickad från\" etikett"
       ]
     },
     "Loading": {
@@ -5789,9 +5786,6 @@
       ],
       "Billing cycle": [
         "Faktureringscykel"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Avsluta ${ MAIL_SHORT_APP_NAME }-prenumeration"

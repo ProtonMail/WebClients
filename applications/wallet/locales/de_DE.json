@@ -175,9 +175,6 @@
       "Get the apps": [
         "Apps herunterladen"
       ],
-      "Get the deal": [
-        "Jetzt zugreifen"
-      ],
       "Get verification code": [
         "Verifizierungscode anfordern"
       ],
@@ -945,6 +942,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } Problem"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ],
       "Application problem": [
         "Anwendungsproblem"
@@ -2381,9 +2381,6 @@
       "Could not grant access to the organization key": [
         "Der Zugriff auf den Organisationsschlüssel konnte nicht gewährt werden"
       ],
-      "Domain not available, try again later": [
-        "Domain nicht verfügbar. Bitte versuche es später noch einmal."
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Die Bearbeitung der Rechnungsadresse ist im Moment nicht möglich. Bitte versuche es später noch einmal."
       ],
@@ -3719,6 +3716,15 @@
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
       ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
       "Extended image generation": [
         "Erweiterte Bildgenerierung"
       ],
@@ -3731,11 +3737,20 @@
       "Limited messages and chat history": [
         "Begrenzte Nachrichten und Chatverlauf"
       ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
       "Maximum image generation": [
         "Maximale Bildgenerierung"
       ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
       "More image generation": [
         "Mehr Bildgenerierung"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ],
       "More usage": [
         "Mehr Nutzung"
@@ -5765,9 +5780,6 @@
       ],
       "Billing cycle": [
         "Abrechnungszeitraum"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "${ MAIL_SHORT_APP_NAME }-Abonnement kündigen"

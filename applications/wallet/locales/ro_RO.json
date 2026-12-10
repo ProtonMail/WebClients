@@ -175,9 +175,6 @@
       "Get the apps": [
         "Luați aplicațiile"
       ],
-      "Get the deal": [
-        "Obțineți oferta"
-      ],
       "Get verification code": [
         "Obținere cod de verificare"
       ],
@@ -959,6 +956,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problemă ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problemă consolă administrator"
       ],
       "Application problem": [
         "Problemă aplicație"
@@ -2398,9 +2398,6 @@
       ],
       "Could not grant access to the organization key": [
         "Nu s-a putut acorda acces la cheia organizației."
-      ],
-      "Domain not available, try again later": [
-        "Domeniul nu este disponibil. Reîncercați mai târziu."
       ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "Editarea adresei de facturare nu este disponibilă momentan. Reîncercați mai târziu."
@@ -5870,9 +5867,6 @@
       ],
       "Billing cycle": [
         "Ciclu de facturare"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Anulare abonare ${ MAIL_SHORT_APP_NAME }"
