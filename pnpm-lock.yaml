@@ -12773,8 +12773,8 @@ importers:
         specifier: 'catalog:'
         version: 11.4.1
       gmail-tester:
-        specifier: ^1.5.0
-        version: 1.5.0(encoding@0.1.13)(supports-color@11.0.0)
+        specifier: ^2.1.0
+        version: 2.1.0(supports-color@11.0.0)
       googleapis:
         specifier: 'catalog:'
         version: 131.0.0(encoding@0.1.13)(supports-color@11.0.0)
@@ -15487,6 +15487,10 @@ packages:
     resolution: {integrity: sha512-fSRaBGf6+DYdfQMxedWfnIW8FSYE1LBpgy16jpK1L2vNb1HgeBRRZ+UX4UokNmW7YEAwPdvwkKdYtlkYpH+Aqg==}
     peerDependencies:
       postcss: ^8.0.0
+
+  '@googleapis/gmail@22.1.0':
+    resolution: {integrity: sha512-UAvJaEFxWTHaGPZCAnsObwJ717ZgjJRKUpzqQPtxkL1gPV4SyoWgXJp3EjD0oyEYaAJDS+KdvHt/rRiFYHz4bw==}
+    engines: {node: '>=22.0.0'}
 
   '@hapi/address@5.1.1':
     resolution: {integrity: sha512-A+po2d/dVoY7cYajycYI43ZbYMXukuopIsqCjh5QzsBCipDtdofHntljDlpccMjIfTy6UOkg+5KPriwYch2bXA==}
@@ -21653,10 +21657,6 @@ packages:
     resolution: {integrity: sha512-3CYzex9M9FGQjCGMGyi6/31c8GJbgb0qGyrx5HWxPd0aCwh4cB2YjMb2Xf9UuoogrMrlO9cTqnB5rI5GHZTcUA==}
     engines: {node: '>=0.10.0'}
 
-  arrify@2.0.1:
-    resolution: {integrity: sha512-3duEwti880xqi4eAMN8AyR4a0ByT90zoYdLlevfrvU43vb0YZwZVfxOgxWrLXXXpyugL0hNZc9G6BiB5B3nUug==}
-    engines: {node: '>=8'}
-
   asap@2.0.6:
     resolution: {integrity: sha512-BSHWgDSAiKs50o2Re8ppvp3seVHXSRM44cdSsT9FfNEUUZLOGWVCsiWaRPWM1Znn+mqZ1OfVZ3z3DWEzSp7hRA==}
 
@@ -23840,9 +23840,6 @@ packages:
   fast-stringify@4.0.2:
     resolution: {integrity: sha512-flF4k1RFAfbGyObjk+jyl6bJQkiKQdbp4k6i13A8YI89j6b8pw5rYulnrbIWcjvQDRt2Sn+VQBi0YCxylFNqZQ==}
 
-  fast-text-encoding@1.0.6:
-    resolution: {integrity: sha512-VhXlQgj9ioXCqGstD37E/HBeqEGV/qOD/kmbVG8h5xKBYvM1L3lR1Zn4555cQ8GkYbJa8aJSipLPndE1k6zK2w==}
-
   fast-uri@3.1.9:
     resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
 
@@ -24172,21 +24169,21 @@ packages:
     resolution: {integrity: sha512-HmKyTFGomdAchz4umx8MwBnrnfFmdpwiTyGA4ZOF7rya2Lmgbc9qate4yweInL+0gUBVImhaz12SBGpW3SY4Yg==}
     engines: {node: '>=22.12.0'}
 
-  gaxios@5.1.3:
-    resolution: {integrity: sha512-95hVgBRgEIRQQQHIbnxBXeHbW4TqFk4ZDJW7wmVtvYar72FdhRIo1UGOLS2eRAKCPEdPBWu+M7+A33D9CdX9rA==}
-    engines: {node: '>=12'}
-
   gaxios@6.7.1:
     resolution: {integrity: sha512-LDODD4TMYx7XXdpwxAVRAIAuB0bzv0s+ywFonY46k126qzQHT9ygyoa9tncmOiQmmDrik65UYsEkv3lbfqQ3yQ==}
     engines: {node: '>=14'}
 
-  gcp-metadata@5.3.0:
-    resolution: {integrity: sha512-FNTkdNEnBdlqF2oatizolQqNANMrcqJt6AAYt99B3y1aLLC8Hc5IOBb+ZnnzllodEEf6xMBp6wRcBbc16fa65w==}
-    engines: {node: '>=12'}
+  gaxios@8.3.3:
+    resolution: {integrity: sha512-zqPbbtW5bAOZ8BRjS7bxj5VG7PBY5PwKRxpku9NplLqAPmYMoXExL1KOdaK5fHvwRETu3bPplLEsFGDdUUlrpw==}
+    engines: {node: '>=22'}
 
   gcp-metadata@6.1.0:
     resolution: {integrity: sha512-Jh/AIwwgaxan+7ZUUmRLCjtchyDiqh4KjBJ5tW3plBZb5iL/BPcso8A5DlzeD9qlw0duCamnNdpFjxwaT0KyKg==}
     engines: {node: '>=14'}
+
+  gcp-metadata@9.2.3:
+    resolution: {integrity: sha512-d2OI/dJJ3IIaeOz3c9jvr5j5G5beI5fQzbgilNiWhDKGwvJN9o10Qub70NkbF6PNJSUoNKZ77JKYGz0Fs4+9Lg==}
+    engines: {node: '>=22'}
 
   generate-function@2.3.1:
     resolution: {integrity: sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==}
@@ -24369,42 +24366,37 @@ packages:
   glur@1.1.2:
     resolution: {integrity: sha512-l+8esYHTKOx2G/Aao4lEQ0bnHWg4fWtJbVoZZT9Knxi01pB8C80BR85nONLFwkkQoFRCmXY+BUcGZN3yZ2QsRA==}
 
-  gmail-tester@1.5.0:
-    resolution: {integrity: sha512-UMMHCpgmRceth2eus2N17Xes/rqLrm6BkhhCLFCjxZ9e3Pb7RxyTRHEu5N9IrWM9G4T+QrCbvue5WZYxLCe+/Q==}
+  gmail-tester@2.1.0:
+    resolution: {integrity: sha512-gtIdsLuSg0PefsLqJRS8/WgGaN6GbybKDNsS8mpmQjx6iJJHZEqPuZ+BX4oN5rG6TS1m33ASXyAtQeV+0w72IQ==}
+    engines: {node: '>=22'}
 
   gonzales-pe@4.3.0:
     resolution: {integrity: sha512-otgSPpUmdWJ43VXyiNgEYE4luzHCL2pz4wQ0OnDluC6Eg4Ko3Vexy/SrSynglw/eR+OhkzmqFCZa/OFa/RgAOQ==}
     engines: {node: '>=0.6.0'}
     hasBin: true
 
-  google-auth-library@8.9.0:
-    resolution: {integrity: sha512-f7aQCJODJFmYWN6PeNKzgvy9LI2tYmXnzpNDHEjG5sDNPgGb2FXQyTBnXeSH+PAtpKESFD+LmHw3Ox3mN7e1Fg==}
-    engines: {node: '>=12'}
+  google-auth-library@11.3.4:
+    resolution: {integrity: sha512-RaYCDoeYIIFTRgH8hesSxqLrmtC2l+DB3cSCS/SN1TPGjI2VpPdJmF3bfRLUn8VvP/4I2Af9fsktw2f9SvVSVg==}
+    engines: {node: '>=22'}
 
   google-auth-library@9.14.2:
     resolution: {integrity: sha512-R+FRIfk1GBo3RdlRYWPdwk8nmtVUOn6+BkDomAC46KoU8kzXzE1HLmOasSCbWUByMMAGkknVF0G5kQ69Vj7dlA==}
     engines: {node: '>=14'}
 
-  google-p12-pem@4.0.1:
-    resolution: {integrity: sha512-WPkN4yGtz05WZ5EhtlxNDWPhC4JIic6G8ePitwUWy4l+XPVYec+a0j0Ts47PDtW59y3RwAhUd9/h9ZZ63px6RQ==}
-    engines: {node: '>=12.0.0'}
-    deprecated: Package is no longer maintained
-    hasBin: true
+  google-logging-utils@2.3.0:
+    resolution: {integrity: sha512-LddFcBQB6H6RQKWRuhMSxLZ1SjWe/TkzN128IMBJhDRczZeQLLCZ4sqUbrAeXhcLhosVErU/j2Ba+oi3Snw7zA==}
+    engines: {node: '>=22'}
 
   google-protobuf@3.21.4:
     resolution: {integrity: sha512-MnG7N936zcKTco4Jd2PX2U96Kf9PxygAPKBug+74LHzmHXmceN16MmRcdgZv+DGef/S9YvQAfRsNCn4cjf9yyQ==}
-
-  googleapis-common@6.0.4:
-    resolution: {integrity: sha512-m4ErxGE8unR1z0VajT6AYk3s6a9gIMM6EkDZfkPnES8joeOlEtFEJeF8IyZkb0tjPXkktUfYrE4b3Li1DNyOwA==}
-    engines: {node: '>=12.0.0'}
 
   googleapis-common@7.2.0:
     resolution: {integrity: sha512-/fhDZEJZvOV3X5jmD+fKxMqma5q2Q9nZNSF3kn1F18tpxmA86BcTxAGBQdM0N89Z3bEaIs+HVznSmFJEAmMTjA==}
     engines: {node: '>=14.0.0'}
 
-  googleapis@109.0.1:
-    resolution: {integrity: sha512-x286OtNu0ngzxfGz2XgRs4aMhrwutRCkCE12dh2M1jIZOpOndB7ELFXEhmtxaJ7z3257flKIbiiCJZeBO+ze/Q==}
-    engines: {node: '>=12.0.0'}
+  googleapis-common@9.3.1:
+    resolution: {integrity: sha512-wtv/e7JYgmtpIPcSez2EFD/Wx49DPsRX2rj15D7hTwc7tDsP82dcwoX/I4+zE38mu6S9PcghizzzADLf+ZMunA==}
+    engines: {node: '>=22'}
 
   googleapis@131.0.0:
     resolution: {integrity: sha512-fa4kdkY0VwHDw/04ItpQv2tlvlPIwbh6NjHDoWAVrV52GuaZbYCMOC5Y+hRmprp5HHIMRODmyb2YujlbZSRUbQ==}
@@ -24423,10 +24415,6 @@ packages:
   graphql@16.12.0:
     resolution: {integrity: sha512-DKKrynuQRne0PNpEbzuEdHlYOMksHSUI8Zc9Unei5gTsMNA2/vMpoMz/yKba50pejK56qj98qM0SjYxAKi13gQ==}
     engines: {node: ^12.22.0 || ^14.16.0 || ^16.0.0 || >=17.0.0}
-
-  gtoken@6.1.2:
-    resolution: {integrity: sha512-4ccGpzz7YAr7lxrT2neugmXQ3hP9ho2gcaityLVkiUecAiwiy60Ii8gRbZeOsXV19fYaRjgBSshs8kXw+NKCPQ==}
-    engines: {node: '>=12.0.0'}
 
   gtoken@7.1.0:
     resolution: {integrity: sha512-pCcEwRi+TKpMlxAQObHDQ56KawURgyAf6jtIY046fJ5tIv3zDe/LEIubckAO8fj6JnAxLdmWkUfNyulQ2iKdEw==}
@@ -26539,10 +26527,6 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-forge@1.4.4:
-    resolution: {integrity: sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==}
-    engines: {node: '>= 6.13.0'}
-
   node-gyp-build@4.8.2:
     resolution: {integrity: sha512-IRUxE4BVsHWXkV/SFOut4qTlagw2aM8T5/vnTsmrHJvVoKueJHRc/JaFND7QDDc61kLYUJ6qlZM3sqTSyx2dTw==}
     hasBin: true
@@ -28501,9 +28485,6 @@ packages:
     resolution: {integrity: sha512-7or7YqR3zXwHhiBGj40l9yODyQY146O+hXKaEAfQYQkcvHtMDdX95K96xr50qL9EjXScyYVJb1NIgVE8F0i5cA==}
     engines: {node: '>= 14'}
     hasBin: true
-
-  server-destroy@1.0.1:
-    resolution: {integrity: sha512-rb+9B5YBIEzYcD6x2VKidaa+cqYBJQKnU4oe4E3ANwRRN56yk/ua1YCJT1n21NTS8w6CcOclAKNP3PhdCXKYtQ==}
 
   set-blocking@2.0.0:
     resolution: {integrity: sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw==}
@@ -33248,6 +33229,12 @@ snapshots:
     dependencies:
       postcss: 8.5.34
       purgecss: 8.0.0
+
+  '@googleapis/gmail@22.1.0(supports-color@11.0.0)':
+    dependencies:
+      googleapis-common: 9.3.1(supports-color@11.0.0)
+    transitivePeerDependencies:
+      - supports-color
 
   '@hapi/address@5.1.1':
     dependencies:
@@ -40303,8 +40290,6 @@ snapshots:
 
   arrify@1.0.1: {}
 
-  arrify@2.0.1: {}
-
   asap@2.0.6: {}
 
   asar@3.2.0:
@@ -42762,8 +42747,6 @@ snapshots:
 
   fast-stringify@4.0.2: {}
 
-  fast-text-encoding@1.0.6: {}
-
   fast-uri@3.1.9: {}
 
   fast-uri@4.2.3: {}
@@ -43162,16 +43145,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  gaxios@5.1.3(encoding@0.1.13)(supports-color@11.0.0):
-    dependencies:
-      extend: 3.0.2
-      https-proxy-agent: 5.0.1(supports-color@11.0.0)
-      is-stream: 2.0.1
-      node-fetch: 2.7.0(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
-
   gaxios@6.7.1(encoding@0.1.13)(supports-color@11.0.0):
     dependencies:
       extend: 3.0.2
@@ -43183,12 +43156,12 @@ snapshots:
       - encoding
       - supports-color
 
-  gcp-metadata@5.3.0(encoding@0.1.13)(supports-color@11.0.0):
+  gaxios@8.3.3(supports-color@11.0.0):
     dependencies:
-      gaxios: 5.1.3(encoding@0.1.13)(supports-color@11.0.0)
-      json-bigint: 1.0.0
+      extend: 3.0.2
+      https-proxy-agent: 7.0.6(supports-color@11.0.0)
+      node-fetch: 3.3.2
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   gcp-metadata@6.1.0(encoding@0.1.13)(supports-color@11.0.0):
@@ -43197,6 +43170,14 @@ snapshots:
       json-bigint: 1.0.0
     transitivePeerDependencies:
       - encoding
+      - supports-color
+
+  gcp-metadata@9.2.3(supports-color@11.0.0):
+    dependencies:
+      gaxios: 8.3.3(supports-color@11.0.0)
+      google-logging-utils: 2.3.0
+      json-bigint: 1.0.0
+    transitivePeerDependencies:
       - supports-color
 
   generate-function@2.3.1:
@@ -43405,32 +43386,26 @@ snapshots:
 
   glur@1.1.2: {}
 
-  gmail-tester@1.5.0(encoding@0.1.13)(supports-color@11.0.0):
+  gmail-tester@2.1.0(supports-color@11.0.0):
     dependencies:
-      googleapis: 109.0.1(encoding@0.1.13)(supports-color@11.0.0)
+      '@googleapis/gmail': 22.1.0(supports-color@11.0.0)
       open: 8.4.2
-      server-destroy: 1.0.1
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   gonzales-pe@4.3.0:
     dependencies:
       minimist: 1.2.8
 
-  google-auth-library@8.9.0(encoding@0.1.13)(supports-color@11.0.0):
+  google-auth-library@11.3.4(supports-color@11.0.0):
     dependencies:
-      arrify: 2.0.1
       base64-js: 1.5.1
       ecdsa-sig-formatter: 1.0.11
-      fast-text-encoding: 1.0.6
-      gaxios: 5.1.3(encoding@0.1.13)(supports-color@11.0.0)
-      gcp-metadata: 5.3.0(encoding@0.1.13)(supports-color@11.0.0)
-      gtoken: 6.1.2(encoding@0.1.13)(supports-color@11.0.0)
+      gaxios: 8.3.3(supports-color@11.0.0)
+      gcp-metadata: 9.2.3(supports-color@11.0.0)
+      google-logging-utils: 2.3.0
       jws: 4.0.1
-      lru-cache: 6.0.0
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   google-auth-library@9.14.2(encoding@0.1.13)(supports-color@11.0.0):
@@ -43445,23 +43420,9 @@ snapshots:
       - encoding
       - supports-color
 
-  google-p12-pem@4.0.1:
-    dependencies:
-      node-forge: 1.4.4
+  google-logging-utils@2.3.0: {}
 
   google-protobuf@3.21.4: {}
-
-  googleapis-common@6.0.4(encoding@0.1.13)(supports-color@11.0.0):
-    dependencies:
-      extend: 3.0.2
-      gaxios: 5.1.3(encoding@0.1.13)(supports-color@11.0.0)
-      google-auth-library: 8.9.0(encoding@0.1.13)(supports-color@11.0.0)
-      qs: 6.17.1
-      url-template: 2.0.8
-      uuid: 9.0.1
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
 
   googleapis-common@7.2.0(encoding@0.1.13)(supports-color@11.0.0):
     dependencies:
@@ -43475,12 +43436,15 @@ snapshots:
       - encoding
       - supports-color
 
-  googleapis@109.0.1(encoding@0.1.13)(supports-color@11.0.0):
+  googleapis-common@9.3.1(supports-color@11.0.0):
     dependencies:
-      google-auth-library: 8.9.0(encoding@0.1.13)(supports-color@11.0.0)
-      googleapis-common: 6.0.4(encoding@0.1.13)(supports-color@11.0.0)
+      extend: 3.0.2
+      gaxios: 8.3.3(supports-color@11.0.0)
+      google-auth-library: 11.3.4(supports-color@11.0.0)
+      google-logging-utils: 2.3.0
+      qs: 6.17.1
+      url-template: 2.0.8
     transitivePeerDependencies:
-      - encoding
       - supports-color
 
   googleapis@131.0.0(encoding@0.1.13)(supports-color@11.0.0):
@@ -43498,15 +43462,6 @@ snapshots:
   graceful-fs@4.2.11: {}
 
   graphql@16.12.0: {}
-
-  gtoken@6.1.2(encoding@0.1.13)(supports-color@11.0.0):
-    dependencies:
-      gaxios: 5.1.3(encoding@0.1.13)(supports-color@11.0.0)
-      google-p12-pem: 4.0.1
-      jws: 4.0.1
-    transitivePeerDependencies:
-      - encoding
-      - supports-color
 
   gtoken@7.1.0(encoding@0.1.13)(supports-color@11.0.0):
     dependencies:
@@ -46208,8 +46163,6 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-forge@1.4.4: {}
-
   node-gyp-build@4.8.2: {}
 
   node-gyp@11.5.0(supports-color@11.0.0):
@@ -48726,8 +48679,6 @@ snapshots:
       update-check: 1.5.4
     transitivePeerDependencies:
       - supports-color
-
-  server-destroy@1.0.1: {}
 
   set-blocking@2.0.0: {}
 
