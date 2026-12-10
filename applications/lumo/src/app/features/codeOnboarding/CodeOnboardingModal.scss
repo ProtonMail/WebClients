@@ -1,0 +1,211 @@
+@use 'sass:math';
+@use '~@proton/styles/scss/lib/rem' as *;
+
+// Figma "What's new (Desktop)" (8KuLocdpyvZaokN1GEep1P, 3981:41345): the Lumo Code tour. Same frame
+// as the desktop app tour (DesktopAppOnboardingModal.scss). Colours are Lumo tokens, which match the
+// Figma variables in light (control-fill, control-fill-mid, border-mid) and have dark values.
+
+// 840 wide and 480 tall once the two columns fit (@proton/styles "medium" breakpoint, 910px).
+// Narrower windows get the text column only and grow with it.
+.modal-two-dialog.code-onboarding {
+	--size: #{rem(840)};
+
+	@media (width > 910px) {
+		block-size: rem(480);
+	}
+}
+
+// The Figma frame specifies a 28px title with normal line height.
+.code-onboarding-title.lumo-headline-small {
+	font-size: rem(28);
+	line-height: normal;
+}
+
+// Footer buttons keep their labels on one line; the row wraps instead (long languages).
+.code-onboarding-footer .button {
+	white-space: nowrap;
+}
+
+// Outline buttons draw their border from this variable; two classes to win over .button-outline-weak.
+.code-onboarding .code-onboarding-secondary {
+	--button-default-border-color: var(--lumo-border-mid);
+}
+
+.code-onboarding-close {
+	inset-block-start: rem(12);
+	inset-inline-end: rem(12);
+}
+
+// Step dots: 6px dots, the current one a 20px pill (colours are lumo-bg-* utilities).
+.code-onboarding-dot {
+	inline-size: rem(6);
+	block-size: rem(6);
+	transition: inline-size var(--lumo-duration-200) var(--lumo-easing-standard);
+
+	&--active {
+		inline-size: rem(20);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+// --- Step 1: Lumo Code terminal --------------------------------------------------------------
+// Laid out at the Figma source size (1211 × 766) and scaled to the 360px slot of the design.
+// The terminal is dark in both themes, like a real terminal window.
+
+$terminal-width: 1211;
+$terminal-height: 766;
+$terminal-slot: 360;
+$terminal-scale: math.div($terminal-slot, $terminal-width);
+
+.code-onboarding-terminal-frame {
+	inline-size: rem($terminal-slot);
+	block-size: rem($terminal-height * $terminal-scale);
+}
+
+.code-onboarding-terminal {
+	inline-size: rem($terminal-width);
+	block-size: rem($terminal-height);
+	transform: scale($terminal-scale);
+	transform-origin: 0 0;
+	border-radius: rem(16);
+	background-color: #211d36;
+	color: #8b8b99;
+	font-size: rem(17.8);
+	line-height: rem(25.8);
+	user-select: none;
+}
+
+.code-onboarding-terminal-titlebar {
+	block-size: rem(39);
+	gap: rem(8);
+	padding-inline: rem(16);
+	background-color: #39344b;
+}
+
+.code-onboarding-terminal-light {
+	inline-size: rem(11.6);
+	block-size: rem(11.6);
+
+	&--red {
+		background-color: #ff5f57;
+	}
+
+	&--yellow {
+		background-color: #febc2e;
+	}
+
+	&--green {
+		background-color: #28c840;
+	}
+}
+
+.code-onboarding-terminal-title {
+	color: rgb(255 255 255 / 0.7);
+	font-family: var(--lumo-font-sans, inherit);
+	font-size: rem(14.25);
+	font-weight: 500;
+	line-height: rem(14.25);
+}
+
+.code-onboarding-terminal-body {
+	padding-block: rem(12.5) rem(10.7);
+	padding-inline: rem(21.4);
+}
+
+.code-onboarding-terminal-info {
+	inline-size: rem(780);
+}
+
+.code-onboarding-terminal-cat {
+	padding-block-end: rem(60);
+}
+
+.code-onboarding-terminal-line {
+	white-space: pre;
+	min-block-size: rem(25.8);
+}
+
+.code-onboarding-terminal-rule {
+	block-size: rem(0.9);
+	margin-block-start: rem(12.5);
+	background-color: #8b8b99;
+	opacity: 0.4;
+}
+
+.code-onboarding-terminal-prompt,
+.code-onboarding-terminal-status {
+	margin-block-start: rem(12.5);
+}
+
+.code-onboarding-terminal-cursor {
+	inline-size: rem(10.7);
+	block-size: rem(24);
+	background-color: #e7e5f0;
+}
+
+.code-onboarding-terminal--strong {
+	color: #e7e5f0;
+}
+
+.code-onboarding-terminal--brand {
+	color: #8a6cff;
+}
+
+.code-onboarding-terminal--green {
+	color: #4cc38a;
+}
+
+.code-onboarding-terminal--bold {
+	font-weight: bold;
+}
+
+// --- Step 2: API code block --------------------------------------------------------------------
+// The API docs code block (ApiDocsCodeBlock.scss) at its 700px size, scaled to the 357px slot of the
+// design like the terminal. Lines don't wrap, as in the design; a long translation is cut off.
+
+$api-width: 700;
+$api-height: 277; // 32 tabs + 8 gap + 14 + 11 lines × 19 + 14
+$api-slot: 357;
+$api-scale: math.div($api-slot, $api-width);
+
+.code-onboarding-api-frame {
+	inline-size: rem($api-slot);
+	block-size: rem($api-height * $api-scale);
+}
+
+.code-onboarding-api {
+	inline-size: rem($api-width);
+	transform: scale($api-scale);
+	transform-origin: 0 0;
+	user-select: none;
+}
+
+.code-onboarding-api-tab {
+	padding-block: rem(5);
+	padding-inline: rem(10);
+}
+
+.code-onboarding-api-copy {
+	block-size: rem(32);
+}
+
+.code-onboarding-api-code {
+	padding-block: rem(14);
+	font-size: rem(12);
+	line-height: rem(19);
+	white-space: pre;
+	overflow: hidden;
+}
+
+// --- Step 3: Lumo Ultra card -------------------------------------------------------------------
+
+.code-onboarding-ultra-features {
+	gap: rem(10);
+}
+
+.code-onboarding-ultra-feature {
+	gap: rem(10);
+}

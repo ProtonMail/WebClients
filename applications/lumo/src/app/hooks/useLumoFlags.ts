@@ -43,6 +43,7 @@ import { useFlag } from '@proton/unleash/useFlag';
  * - createScheduleTool: Enable the create-schedule client tool when scheduled tasks are also enabled
  * - desktopOnboardingModal: Show the one-time "Meet Lumo for desktop" introduction (web and mobile)
  * - desktopAppOnboarding: Show the first-launch tour inside the desktop app
+ * - codeOnboardingModal: Show the one-time Lumo Code, API and Ultra tour (web and desktop app, not iOS/Android)
  */
 export const useLumoFlags = () => {
     const imageTools = useFlag('LumoImageTools');
@@ -86,6 +87,7 @@ export const useLumoFlags = () => {
     const resumableGeneration = useFlag('LumoResumableGeneration');
     const desktopOnboardingModal = useFlag('LumoDesktopOnboardingModal');
     const desktopAppOnboarding = useFlag('LumoDesktopAppOnboarding');
+    const codeOnboardingModal = useFlag('LumoCodeOnboardingModal');
 
     return {
         memory,
@@ -129,5 +131,6 @@ export const useLumoFlags = () => {
         resumableGeneration,
         desktopOnboardingModal,
         desktopAppOnboarding,
+        codeOnboardingModal,
     };
 };
