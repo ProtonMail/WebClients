@@ -947,6 +947,9 @@
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
         "사용자의 보안 키 인증에 문제가 발생했습니다. 나중에 다시 시도하세요."
+      ],
+      "This browser doesn't support security keys. Please try a different browser.": [
+        "이 브라우저는 해당 보안 키를 지원하지 않습니다. 다른 브라우저에서 다시 시도하십시오."
       ]
     },
     "fido2: Info": {
@@ -1028,6 +1031,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "${ BRAND_NAME } 앱"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -1126,6 +1132,9 @@
       "To fight spam and abuse, please verify you are human.": [
         "스팸과 남용의 방지를 위해 사람임을 확인해 주세요."
       ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "회원님의 계정을 안전하게 보호하기 위해, 계속하기 전 본인 여부를 확인합니다."
+      ],
       "To remove restrictions, you can upgrade to a paid plan.": [
         "제한을 해제하기 위해 유료 플랜 업그레이드가 가능합니다."
       ],
@@ -1155,6 +1164,9 @@
       ]
     },
     "Label": {
+      "${ BRAND_NAME } Account password": [
+        "${ BRAND_NAME } 계정 비밀번호"
+      ],
       "Authenticator app": [
         "인증 앱"
       ],
