@@ -14,6 +14,8 @@ export type Props = {
     autosizeSkeletonLoader?: boolean;
     skeletonLoaderProps?: SkeletonLoaderProps;
     loader?: ReactElement;
+    /** Replaces the suffix when the backend check applied the coupon of `planToCheck` */
+    couponAppliedSuffix?: string;
 } & Omit<PriceProps, 'children' | 'currency'>;
 
 export const OfferPrice = ({
@@ -21,6 +23,7 @@ export const OfferPrice = ({
     autosizeSkeletonLoader = true,
     skeletonLoaderProps,
     loader,
+    couponAppliedSuffix,
     ...rest
 }: Props) => {
     const payments = usePaymentsPreloaded();
@@ -82,8 +85,19 @@ export const OfferPrice = ({
 
     const loading = priceLoading || groupLoading;
 
+    const isCouponApplied =
+        !!planToCheck.coupon &&
+        !!price &&
+        !price.checkResult.optimistic &&
+        !price.checkResult.error &&
+        price.checkResult.Coupon?.Code?.toUpperCase() === planToCheck.coupon.toUpperCase();
+
     const priceElement = (
-        <Price {...rest} currency={planToCheck.currency}>
+        <Price
+            {...rest}
+            {...(couponAppliedSuffix && isCouponApplied ? { suffix: couponAppliedSuffix } : {})}
+            currency={planToCheck.currency}
+        >
             {value}
         </Price>
     );
