@@ -69,6 +69,7 @@ type AccountProjectFeatureFlag =
     | `${AccountVPNFeatureFlag}`;
 
 enum ActivationFeatureFlag {
+    BYOEFreeTrial = 'BYOEFreeTrial',
     MaintenanceImporter = 'MaintenanceImporter',
 }
 

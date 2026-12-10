@@ -13,6 +13,7 @@ import { hasPaidMail } from '@proton/shared/lib/user/helpers';
 import googleLogo from '@proton/styles/assets/img/import/providers/google.svg';
 
 import type { ConnectBYOEAddressFailure, ConnectBYOEAddressResult } from '../../byoe/connectBYOEAddress.interface';
+import { useBYOEFreeTrial } from '../../byoe/freeTrial/useBYOEFreeTrial';
 import { useBYOEGating } from '../../byoe/useBYOEGating';
 import { useConnectBYOEAddress } from '../../byoe/useConnectBYOEAddress';
 import { getBYOEDisabledNotification } from '../../constants';
@@ -56,6 +57,7 @@ const ConnectGmailButton = ({
     const [addresses] = useAddresses();
 
     const { hasAccessToBYOE, isLoadingGating, checkGating, isInMaintenance } = useBYOEGating();
+    const { isFreeTrialAvailable } = useBYOEFreeTrial();
     const { forwardingList } = useBYOEAddressesCounts();
     const disabled = isLoadingGating || isInMaintenance || !addresses;
 
@@ -75,10 +77,17 @@ const ConnectGmailButton = ({
 
     const [expectedEmailAddress, setExpectedEmailAddress] = useState<string | undefined>();
     const [claimableAddress, setClaimableAddress] = useState<
-        { email: string; importEmails: boolean; importPeriod: TIME_PERIOD | undefined } | undefined
+        | {
+              email: string;
+              importEmails: boolean;
+              importPeriod: TIME_PERIOD | undefined;
+          }
+        | undefined
     >();
 
-    const { connectBYOEAddress, claimBYOEAddress } = useConnectBYOEAddress({ source });
+    const { connectBYOEAddress, claimBYOEAddress } = useConnectBYOEAddress({
+        source,
+    });
     const markInboxCleanupDue = useMarkBYOEInboxCleanupDue();
 
     const onConnectionComplete = () => {
@@ -91,7 +100,10 @@ const ConnectGmailButton = ({
     const notifyFailure = (reason: ConnectBYOEAddressFailure) => {
         switch (reason.type) {
             case 'already-added':
-                createNotification({ type: 'error', text: c('Error').t`Address is already added to your account` });
+                createNotification({
+                    type: 'error',
+                    text: c('Error').t`Address is already added to your account`,
+                });
                 break;
             case 'linked-to-another-account':
                 setAddressLinkedToAnotherAccountModalOpen(true);
@@ -256,6 +268,8 @@ const ConnectGmailButton = ({
                     onBYOECallback={handleBYOEWithImportCallback}
                     source={source}
                     hasAccessToBYOE={hasAccessToBYOE}
+                    // Converting a forwarding to a BYOE address is not part of the free trial
+                    isFreeTrial={isFreeTrialAvailable && !expectedEmailAddress}
                     expectedEmailAddress={expectedEmailAddress}
                     onCloseCallback={() => setExpectedEmailAddress(undefined)}
                     onComplete={onComplete}

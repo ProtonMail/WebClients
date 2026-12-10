@@ -7,6 +7,7 @@ import ModalTwo, { type ModalProps } from '@proton/components/components/modalTw
 import ModalTwoContent from '@proton/components/components/modalTwo/ModalContent';
 import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
+import FreeTrialBYOEModal from '../../../byoe/freeTrial/FreeTrialBYOEModal';
 import { getBYOEFailNotification, getSyncSuccessNotification } from '../../../constants';
 import { useImportPeriodExperiment } from '../../../hooks/useImportPeriodExperiment';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
@@ -42,6 +43,8 @@ interface Props extends ModalProps {
     }) => void;
     noSkip?: boolean;
     hasAccessToBYOE?: boolean;
+    /** Shows the free trial step instead of the regular Add BYOE modal. Only used when the user has access to BYOE. */
+    isFreeTrial?: boolean;
     expectedEmailAddress?: string;
     onCloseCallback?: () => void;
     onComplete?: () => Promise<void>;
@@ -55,6 +58,7 @@ const GmailSyncModal = ({
     reduceHeight,
     noSkip,
     hasAccessToBYOE,
+    isFreeTrial,
     expectedEmailAddress,
     onCloseCallback,
     onComplete,
@@ -106,12 +110,19 @@ const GmailSyncModal = ({
     useEffect(() => {
         // Without access to BYOE this modal only sets up a Gmail forwarding, which is not a BYOE creation
         if (hasAccessToBYOE) {
-            trackAccountImportBYOEStarted({ source, isConversion: !!expectedEmailAddress, variant });
+            trackAccountImportBYOEStarted({
+                source,
+                isConversion: !!expectedEmailAddress,
+                variant,
+            });
         }
     }, []);
 
     const handleBYOEWithImport = (importEmails: boolean, importPeriod?: TIME_PERIOD) => {
-        trackAccountImportBYOESignInClicked({ hasImportEmails: importEmails, importPeriod });
+        trackAccountImportBYOESignInClicked({
+            hasImportEmails: importEmails,
+            importPeriod,
+        });
 
         void triggerOAuthPopup({
             provider: OAUTH_PROVIDER.GOOGLE,
@@ -133,7 +144,12 @@ const GmailSyncModal = ({
                 const payload = res.type.endsWith('fulfilled') ? res?.payload : undefined;
 
                 const hasError = res.type.endsWith('rejected');
-                onBYOECallback({ hasError, importEmails, importPeriod, token: payload });
+                onBYOECallback({
+                    hasError,
+                    importEmails,
+                    importPeriod,
+                    token: payload,
+                });
             },
         });
     };
@@ -149,6 +165,18 @@ const GmailSyncModal = ({
         rest?.onClose?.();
         onCloseCallback?.();
     };
+
+    if (hasAccessToBYOE && isFreeTrial) {
+        // The free trial always imports everything: no import period
+        return (
+            <FreeTrialBYOEModal
+                {...rest}
+                onClose={handleClose}
+                onSubmit={(importEmails) => handleBYOEWithImport(importEmails)}
+                isLoading={loading}
+            />
+        );
+    }
 
     if (hasAccessToBYOE) {
         return (
