@@ -14,8 +14,6 @@ import { isFromWebSignup } from './signupOrigin';
 
 type OnboardingThemeLabel = (typeof ONBOARDING_THEMES)[number]['label'];
 
-export type OnboardingViewLayout = 'row' | 'column';
-
 export enum ONBOARDING_STEPS {
     displayName = 'display_name',
     partner = 'partner',
@@ -26,7 +24,6 @@ export enum ONBOARDING_STEPS {
     desktopApp = 'get_desktop_app',
     mobileApp = 'get_mobile_app',
     themeSelection = 'theme',
-    viewLayout = 'view_layout',
     // One step per survey question, so the drop-off of each one can be told apart
     surveyHeardFrom = 'survey_hear_about',
     surveyPlannedUse = 'survey_usage',
@@ -39,7 +36,6 @@ export enum ONBOARDING_ACTIONS {
     openAppStore = 'open_app_store',
     openPlayStore = 'open_play_store',
     selectTheme = 'select_theme',
-    selectViewLayout = 'select_view_layout',
     startOrgSetup = 'start_org_setup',
     back = 'back',
     toggleSetting = 'toggle_setting',
@@ -102,7 +98,10 @@ const stepLoad = defineEvent({
 const stepInteracted = defineEvent({
     ...baseEvent,
     event: TelemetryMailOnboardingEvents.stepInteracted,
-    dimensions: { ...baseDimensions, action: allowed(Object.values(ONBOARDING_ACTIONS)) },
+    dimensions: {
+        ...baseDimensions,
+        action: allowed(Object.values(ONBOARDING_ACTIONS)),
+    },
 });
 
 /** Same event as `stepInteracted`, for the `toggle_setting` action: which setting, and whether it ends up on */
@@ -127,14 +126,10 @@ const stepCompleted = defineEvent({
 const themeStepCompleted = defineEvent({
     ...baseEvent,
     event: TelemetryMailOnboardingEvents.stepCompleted,
-    dimensions: { ...baseDimensions, theme: allowed(ONBOARDING_THEMES.map(({ label }) => label)) },
-});
-
-/** Same event as `stepCompleted`, the layout step also says which inbox layout the user ends up with */
-const viewLayoutStepCompleted = defineEvent({
-    ...baseEvent,
-    event: TelemetryMailOnboardingEvents.stepCompleted,
-    dimensions: { ...baseDimensions, viewLayout: allowed(['row', 'column']) },
+    dimensions: {
+        ...baseDimensions,
+        theme: allowed(ONBOARDING_THEMES.map(({ label }) => label)),
+    },
 });
 
 const flowFinished = defineEvent({
@@ -206,18 +201,11 @@ const trackThemeStepCompleted = (theme: OnboardingThemeLabel) => {
     tracker.emit(
         themeStepCompleted,
         {
-            dimensions: { flow: 'onboarding', step: ONBOARDING_STEPS.themeSelection, theme },
-            ...withTiming(),
-        },
-        timing
-    );
-};
-
-const trackViewLayoutStepCompleted = (viewLayout: OnboardingViewLayout) => {
-    tracker.emit(
-        viewLayoutStepCompleted,
-        {
-            dimensions: { flow: 'onboarding', step: ONBOARDING_STEPS.viewLayout, viewLayout },
+            dimensions: {
+                flow: 'onboarding',
+                step: ONBOARDING_STEPS.themeSelection,
+                theme,
+            },
             ...withTiming(),
         },
         timing
@@ -282,11 +270,6 @@ export const useOnboardingTracking = () => {
         trackThemeStepCompleted: (theme: OnboardingThemeLabel) => {
             if (!isReplay) {
                 trackThemeStepCompleted(theme);
-            }
-        },
-        trackViewLayoutStepCompleted: (viewLayout: OnboardingViewLayout) => {
-            if (!isReplay) {
-                trackViewLayoutStepCompleted(viewLayout);
             }
         },
         trackSettingToggled: (step: ONBOARDING_STEPS, setting: ONBOARDING_SETTINGS, enabled: boolean) => {

@@ -14,8 +14,6 @@ export const REGULAR_B2C_ONBOARDING_STEPS = [
  * who is neither in a B2B plan nor in a multi-user organization.
  * The themes card is a generic step, it is only shown when `hasGenericWelcomeStep` is true: a user already welcomed
  * in another Proton app sees three cards and is not regular.
- * Users in the view layout experiment see the `choose-view-layout` card, a fifth one, so they are not regular and
- * the two experiments never overlap.
  * Partner sign-ups, paid Mail plans and mobile or Electron users see other cards, so they are not regular.
  */
 export const isRegularB2COnboarding = ({
