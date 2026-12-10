@@ -7,7 +7,7 @@ import { Track } from 'livekit-client';
 
 import useBeforeUnload from '@proton/components/hooks/useBeforeUnload';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
-import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
+import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import { resetMeetingState } from '@proton/meet/store/resetMeetingState';
 import {
     selectIsConnectionLost,
@@ -19,7 +19,11 @@ import {
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
 import { selectMeetingLinkName, selectMeetingPassword } from '@proton/meet/store/slices/currentMeeting';
-import { setMeetingEndedReason } from '@proton/meet/store/slices/meetAppStateSlice';
+import {
+    selectIsHostEndingAtTimeLimit,
+    setIsHostEndingAtTimeLimit,
+    setMeetingEndedReason,
+} from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     selectHasAnotherAdmin,
     selectIsGuestAdmin,
@@ -50,16 +54,14 @@ import { MeetingRecorderProvider } from '../../contexts/MeetingRecorderContext';
 import { WaitingRoomProvider } from '../../contexts/WaitingRoomContext';
 import { useIsRecordingInProgressReceiver } from '../../hooks/bridges/useIsRecordingInProgressReceiver';
 import { useRaiseHandReceiver } from '../../hooks/bridges/useRaiseHandReceiver';
+import { getMeetingExpiredHostModalType } from '../../hooks/protonMeetContainer/useConnectionReactions';
 import { useJoinFlow } from '../../hooks/protonMeetContainer/useJoinFlow';
 import { useMeetingCleanup } from '../../hooks/protonMeetContainer/useMeetingCleanup';
 import { useMeetingConnection } from '../../hooks/protonMeetContainer/useMeetingConnection';
 import { useMeetingInfoHydration } from '../../hooks/protonMeetContainer/useMeetingInfoHydration';
 import { useMlsSession } from '../../hooks/protonMeetContainer/useMlsSession';
 import { useReloadIfNewVersionAvailableOnMount } from '../../hooks/protonMeetContainer/useReloadIfNewVersionAvailableOnMount';
-import {
-    getMeetingExpiredHostModalType,
-    useRoomEventHandlers,
-} from '../../hooks/protonMeetContainer/useRoomEventHandlers';
+import { useRoomEventHandlers } from '../../hooks/protonMeetContainer/useRoomEventHandlers';
 import { getLeaveModalType, useShowMeetingEnded } from '../../hooks/protonMeetContainer/useShowMeetingEnded';
 import { useMeetingSetup } from '../../hooks/srp/useMeetingSetup';
 import { useAssignHost } from '../../hooks/useAssignHost';
@@ -91,6 +93,7 @@ interface ProtonMeetContainerProps {
 
 export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) => {
     const dispatch = useMeetDispatch();
+    const store = useMeetStore();
     const isGuest = useMeetSelector(selectIsGuest);
     const userId = useMeetSelector(selectUserId);
     const { isPaidUser, isSubUser } = useMeetSelector(selectSubscriptionStatus);
@@ -183,7 +186,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     const room = useRoomContext();
 
     const meetingLinkRef = useRef<string | null>(null);
-    const isExpiringRef = useRef(false);
     const { setMeetingEndedModal, showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
 
     useIsRecordingInProgressReceiver();
@@ -257,6 +259,9 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         getQueryParticipantsCount,
         reportMeetError,
         triggerFullReconnectionRef,
+        stopPiP,
+        instantMeetingRef,
+        joinedRoomLoggedRef,
     });
 
     const { cleanupMeeting } = useMeetingCleanup({
@@ -282,12 +287,12 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         instantMeetingRef,
         mlsSetupDone,
         isReconnecting: isRejoinRunning,
-        isExpiringRef,
         meetingLinkRef,
         meetingLinkNameRef,
         triggerFullReconnectionRef,
         cancelReconnection,
         reportMeetError,
+        connectionPath,
     });
 
     const { joinMeeting, joinInstantMeeting, waitingRoomProviderProps } = useJoinFlow({
@@ -301,7 +306,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         accessTokenRef,
         meetingLinkRef,
         meetingLinkNameRef,
-        isExpiringRef,
         joinedRoomLoggedRef,
         isUsingTurnRelay,
         reportMeetError,
@@ -315,13 +319,14 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
     useEffect(() => {
         return () => {
             dispatch(resetMeetingState());
+            dispatch(setIsHostEndingAtTimeLimit(false));
             clearAttachmentStore();
             clearChatUploads();
         };
     }, [dispatch]);
 
     const prepareUpsell = () => {
-        if (isExpiringRef.current) {
+        if (selectIsHostEndingAtTimeLimit(store.getState())) {
             return;
         }
 
@@ -362,13 +367,13 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const handleMeetingExpired = async () => {
         if (isLocalParticipantAdminOrHost || isGuestAdmin) {
-            isExpiringRef.current = true;
+            dispatch(setIsHostEndingAtTimeLimit(true));
             setMeetingEndedModal(getMeetingExpiredHostModalType({ isPaidUser, isSubUser }));
             const meetingEnded = await endMeetingForAll().then(
                 () => true,
                 () => false
             );
-            if (isExpiringRef.current) {
+            if (selectIsHostEndingAtTimeLimit(store.getState())) {
                 sendMeetingLeft('meeting_ended');
                 cleanupMeeting({ meetingEnded });
                 history.push('/dashboard');

@@ -21,6 +21,7 @@ interface MeetAppState {
     invalidMeetingLinkModalOpen: boolean;
     // Raw reason sent by the server on the `room_deleted` topic just before it deletes the room
     meetingEndedReason: MeetingEndedReason | null;
+    isHostEndingAtTimeLimit: boolean;
 }
 
 const initialState: MeetAppState = {
@@ -29,6 +30,7 @@ const initialState: MeetAppState = {
     upsellModalType: null,
     invalidMeetingLinkModalOpen: false,
     meetingEndedReason: null,
+    isHostEndingAtTimeLimit: false,
 };
 
 const slice = createSlice({
@@ -48,11 +50,19 @@ const slice = createSlice({
         setMeetingEndedReason: (state, action: PayloadAction<MeetingEndedReason | null>) => {
             state.meetingEndedReason = action.payload;
         },
+        setIsHostEndingAtTimeLimit: (state, action: PayloadAction<boolean>) => {
+            state.isHostEndingAtTimeLimit = action.payload;
+        },
     },
 });
 
-export const { setPreviousMeeting, setUpsellModalType, setInvalidMeetingLinkModalOpen, setMeetingEndedReason } =
-    slice.actions;
+export const {
+    setPreviousMeeting,
+    setUpsellModalType,
+    setInvalidMeetingLinkModalOpen,
+    setMeetingEndedReason,
+    setIsHostEndingAtTimeLimit,
+} = slice.actions;
 
 export const savePreviousMeeting =
     (link: string | null): ThunkAction<void, MeetState, ProtonThunkArguments, UnknownAction> =>
@@ -78,6 +88,10 @@ export const selectInvalidMeetingLinkModalOpen = (state: MeetState) => {
 
 export const selectMeetingEndedReason = (state: MeetState) => {
     return state.meetAppState.meetingEndedReason;
+};
+
+export const selectIsHostEndingAtTimeLimit = (state: MeetState) => {
+    return state.meetAppState.isHostEndingAtTimeLimit;
 };
 
 export const meetAppStateReducer = { meetAppState: slice.reducer };

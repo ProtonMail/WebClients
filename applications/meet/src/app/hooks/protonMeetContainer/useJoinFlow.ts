@@ -11,6 +11,7 @@ import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { roomJoined, setJoiningInProgress } from '@proton/meet/store/slices/connectionSlice';
 import { setCurrentMeeting } from '@proton/meet/store/slices/currentMeeting';
+import { setIsHostEndingAtTimeLimit } from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     meetingInfoThunk,
     refreshMeetingInfoThunk,
@@ -70,7 +71,6 @@ interface UseJoinFlowParams {
     accessTokenRef: MutableRefObject<string | null>;
     meetingLinkRef: MutableRefObject<string | null>;
     meetingLinkNameRef: MutableRefObject<string>;
-    isExpiringRef: MutableRefObject<boolean>;
     joinedRoomLoggedRef: MutableRefObject<boolean>;
     isUsingTurnRelay: boolean;
     reportMeetError: ReportMeetError;
@@ -206,7 +206,6 @@ export const useJoinFlow = ({
     accessTokenRef,
     meetingLinkRef,
     meetingLinkNameRef,
-    isExpiringRef,
     joinedRoomLoggedRef,
     isUsingTurnRelay,
     reportMeetError,
@@ -855,7 +854,7 @@ export const useJoinFlow = ({
     };
 
     const joinMeeting = async (displayName: string, meetingLinkName: string = urlMeetingLinkName) => {
-        isExpiringRef.current = false;
+        dispatch(setIsHostEndingAtTimeLimit(false));
         meetingLinkNameRef.current = meetingLinkName;
         handleWebRtcUnsupported();
 

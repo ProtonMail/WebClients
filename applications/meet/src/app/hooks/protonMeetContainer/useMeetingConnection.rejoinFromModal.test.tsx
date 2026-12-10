@@ -2,13 +2,15 @@ import { useHistory } from 'react-router-dom';
 
 import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
+import type { UnknownAction } from '@reduxjs/toolkit';
 import { act, renderHook } from '@testing-library/react';
 import { DisconnectReason, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
-import { roomJoined, setReconnectionFailed } from '@proton/meet/store/slices/connectionSlice';
+import { connectionReducer, roomJoined, setReconnectionFailed } from '@proton/meet/store/slices/connectionSlice';
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
+import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
@@ -25,10 +27,18 @@ vi.mock('@proton/meet/store/hooks', () => ({
 const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
 vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (flag: string) => flags.enabled.has(flag) }));
 vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => (flag: string) => flags.enabled.has(flag) }));
+vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    sendMeetConnectionEvent: vi.fn(),
+}));
 vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
 vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
-const mockDispatch = vi.fn();
+const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
+let connectionState = connectionReducer.connection(undefined, roomJoined());
+const mockDispatch = vi.fn((action: UnknownAction) => {
+    connectionState = connectionReducer.connection(connectionState, action);
+});
 const mockGetAccessDetails = vi.fn();
 const mockHandleMlsSetup = vi.fn();
 const mockMeetCoreClient = {
@@ -60,6 +70,15 @@ const createRoomThatEmitsOnDisconnect = () => {
     };
 };
 
+const getRejoinOutcomes = () =>
+    vi
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.rejoin_finished)
+        .map(([, dimensions]) => (dimensions as { outcome: string }).outcome);
+
+const expectRejoinOutcomes = (outcomes: string[]) =>
+    vi.waitFor(() => expect(getRejoinOutcomes()).toEqual(outcomes), { interval: 1 });
+
 const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
     const meetingLinkNameRef = { current: 'meeting-abc' };
     const mlsSetupDone = { current: true };
@@ -69,6 +88,9 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
     });
     const disallowHealthCheck = vi.fn();
     const reportMeetError = vi.fn();
+    const stopPiP = vi.fn().mockResolvedValue(undefined);
+    const joinedRoomLoggedRef = { current: true };
+    const instantMeetingRef = { current: false };
 
     const rendered = renderHook(() => {
         const connection = useMeetingConnection({
@@ -92,29 +114,32 @@ const renderConnectionWithRoomEventHandlers = (getParticipants: Mock) => {
             getQueryParticipantsCount: vi.fn().mockResolvedValue(undefined),
             reportMeetError,
             triggerFullReconnectionRef,
+            stopPiP,
+            instantMeetingRef,
+            joinedRoomLoggedRef,
         });
 
         useRoomEventHandlers({
             joinedRoom: true,
             disallowHealthCheck,
             cleanupMlsState,
-            stopPiP: vi.fn().mockResolvedValue(undefined),
-            joinedRoomLoggedRef: { current: true },
-            instantMeetingRef: { current: false },
+            stopPiP,
+            joinedRoomLoggedRef,
+            instantMeetingRef,
             mlsSetupDone,
             isReconnecting: connection.isReconnecting,
-            isExpiringRef: { current: false },
             meetingLinkRef: { current: 'https://meet/link' },
             meetingLinkNameRef,
             triggerFullReconnectionRef,
             cancelReconnection: connection.cancelReconnection,
             reportMeetError,
+            connectionPath: connection.connectionPath,
         });
 
         return connection;
     });
 
-    return { ...rendered, triggerFullReconnectionRef, mlsSetupDone };
+    return { ...rendered, mlsSetupDone };
 };
 
 let room: ReturnType<typeof createRoomThatEmitsOnDisconnect>;
@@ -127,14 +152,15 @@ const connectionOwnerFlag = [
 beforeEach(() => {
     vi.clearAllMocks();
     room = createRoomThatEmitsOnDisconnect();
+    connectionState = connectionReducer.connection(undefined, roomJoined());
     (useRoomContext as unknown as Mock).mockReturnValue(room);
     (useHistory as unknown as Mock).mockReturnValue({ push: vi.fn() });
     (useMeetDispatch as unknown as Mock).mockReturnValue(mockDispatch);
-    const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
     // No waiting room: the rejoin falls back to these flags when the meeting info request fails
     (useMeetStore as unknown as Mock).mockReturnValue({
         getState: () => ({
             deviceManagement,
+            connection: connectionState,
             meetSettings: { waitingRoomSetting: false },
             meetingInfoModel: { value: { meetingInfo: { ManageWaitingRoom: 0 } } },
             currentMeeting: { meetingPassword: 'pw' },
@@ -189,14 +215,11 @@ describe.each(connectionOwnerFlag)('rejoining after an unexpected LiveKit discon
         ['no reason', undefined],
         ['SERVER_SHUTDOWN', DisconnectReason.SERVER_SHUTDOWN],
     ])('leaves meet-core before joining MLS again after a disconnect with %s', async (_name, reason) => {
-        const { triggerFullReconnectionRef } = renderConnectionWithRoomEventHandlers(
-            vi.fn().mockResolvedValue(undefined)
-        );
-        const performFullReconnection = vi.spyOn(triggerFullReconnectionRef, 'current');
+        renderConnectionWithRoomEventHandlers(vi.fn().mockResolvedValue(undefined));
 
         await act(async () => {
             room.emitDisconnected(reason);
-            await expect(performFullReconnection.mock.results[0]?.value).resolves.toBe('joined');
+            await expectRejoinOutcomes(['success']);
         });
 
         expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
@@ -207,20 +230,19 @@ describe.each(connectionOwnerFlag)('rejoining after an unexpected LiveKit discon
     });
 
     it('stops rejoining after three disconnects in a row, leaves meet-core and shows the Connection lost modal', async () => {
-        const { triggerFullReconnectionRef, mlsSetupDone } = renderConnectionWithRoomEventHandlers(
-            vi.fn().mockResolvedValue(undefined)
-        );
+        const { mlsSetupDone } = renderConnectionWithRoomEventHandlers(vi.fn().mockResolvedValue(undefined));
         mockHandleMlsSetup.mockImplementation(async () => {
             mlsSetupDone.current = true;
             return { key: 'group-key', epoch: 1n };
         });
-        const performFullReconnection = vi.spyOn(triggerFullReconnectionRef, 'current');
         const { emitDisconnected } = room;
+        const expectedOutcomes: string[] = [];
 
-        for (const expectedStatus of ['joined', 'joined', 'joined', 'failed']) {
+        for (const outcome of ['success', 'success', 'success', 'failed']) {
+            expectedOutcomes.push(outcome);
             await act(async () => {
                 emitDisconnected(undefined);
-                await expect(performFullReconnection.mock.results.at(-1)?.value).resolves.toBe(expectedStatus);
+                await expectRejoinOutcomes(expectedOutcomes);
             });
         }
 

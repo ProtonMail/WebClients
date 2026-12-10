@@ -44,8 +44,6 @@ export const useRaiseHandReceiver = () => {
 
         let isListening = true;
         let arrivalCount = 0;
-        // The raised hands are reset right after joinedRoom turns false (useRoomEventHandlers on disconnect,
-        // MeetContainer unmounting after useMeetingCleanup), so packets still decrypting from before must not apply.
         let firstArrivalOfSession = 1;
         let wasJoined = selectJoinedRoom(store.getState());
         let lastEpoch = selectMlsGroupEpoch(store.getState());

@@ -21,7 +21,6 @@ import { resetUiState, setJoinError } from './slices/uiStateSlice';
 import { resetWaitingRoom } from './slices/waitingRoomSlice';
 import { resetWhiteboard } from './slices/whiteboardSlice';
 
-// Single teardown for all per-meeting state.
 export const resetMeetingState =
     (): ThunkAction<void, MeetState, ProtonThunkArguments, UnknownAction> => (dispatch) => {
         dispatch(resetRecordingStatus());

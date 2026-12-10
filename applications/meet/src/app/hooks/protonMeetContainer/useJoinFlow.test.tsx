@@ -5,6 +5,7 @@ import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { setJoiningInProgress } from '@proton/meet/store/slices/connectionSlice';
+import { setIsHostEndingAtTimeLimit } from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     meetingInfoThunk,
     refreshMeetingInfoThunk,
@@ -106,7 +107,6 @@ const createParams = (connectionPath: ConnectionPath): any => ({
     accessTokenRef: { current: null },
     meetingLinkRef: { current: null },
     meetingLinkNameRef: { current: '' },
-    isExpiringRef: { current: false },
     joinedRoomLoggedRef: { current: false },
     isUsingTurnRelay: false,
     reportMeetError: vi.fn(),
@@ -262,6 +262,16 @@ describe('useJoinFlow joinMeeting meeting session', () => {
         expect(meetingInfoThunk).toHaveBeenCalledWith(
             expect.objectContaining({ meetingLinkName: 'instant-abc', silence: true })
         );
+    });
+
+    it('clears a host time-limit ending left from the previous meeting', async () => {
+        const { result } = renderJoinFlow('meeting-abc');
+
+        await act(async () => {
+            await result.current.joinMeeting('Alice');
+        });
+
+        expect(dispatch).toHaveBeenCalledWith(setIsHostEndingAtTimeLimit(false));
     });
 });
 

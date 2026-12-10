@@ -3,7 +3,7 @@ import { useHistory } from 'react-router-dom';
 
 import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
-import { ConnectionState, DisconnectReason, RoomEvent } from 'livekit-client';
+import { type ConnectionState, DisconnectReason, RoomEvent } from 'livekit-client';
 import type { RemoteParticipant } from 'livekit-client';
 
 import { useApi } from '@proton/app-context/useApi';
@@ -12,7 +12,11 @@ import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetDispatch, useMeetStore } from '@proton/meet/store/hooks';
 import { resetChatAndReactions } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { setIsReconnecting, setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
-import { setMeetingEndedReason } from '@proton/meet/store/slices/meetAppStateSlice';
+import {
+    selectIsHostEndingAtTimeLimit,
+    setIsHostEndingAtTimeLimit,
+    setMeetingEndedReason,
+} from '@proton/meet/store/slices/meetAppStateSlice';
 import {
     selectIsGuestAdmin,
     selectIsLocalParticipantAdminOrHost,
@@ -20,8 +24,8 @@ import {
 } from '@proton/meet/store/slices/participants/participantsSlice';
 import { resetUiState } from '@proton/meet/store/slices/uiStateSlice';
 import { selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
+import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { MeetingEndedReasons, UpsellModalTypes } from '@proton/meet/types/types';
-import { SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiError';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -33,35 +37,18 @@ import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors'
 import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
 import { isValidMessageString } from '../../utils/isValidMessageString';
 import { useStableCallback } from '../useStableCallback';
+import {
+    LIVEKIT_RECONNECT_STALL_TIMEOUT_MS,
+    getRejoinReason,
+    isLiveKitReconnecting,
+    shouldRejoinAfterDisconnect,
+} from './MeetingConnection';
+import { getMeetingExpiredHostModalType } from './useConnectionReactions';
 import { useShowMeetingEnded } from './useShowMeetingEnded';
 
 // Topic livekit-ops publishes the deletion reason on, right before deleting the room
 export const ROOM_DELETED_TOPIC = 'room_deleted';
 const MAX_MEETING_ENDED_REASON_LENGTH = 256;
-
-// LiveKit's reconnect loop can stall without ever giving up (e.g. a signal attempt blocked on a hung
-// validate request), leaving the meeting frozen. Past this timeout we stop waiting and rejoin ourselves.
-export const LIVEKIT_RECONNECT_STALL_TIMEOUT_MS = 60 * SECOND;
-
-const isLiveKitReconnecting = (state: ConnectionState | null) =>
-    state === ConnectionState.Reconnecting || state === ConnectionState.SignalReconnecting;
-
-// LiveKit gives no reason (undefined) when it gives up reconnecting
-const shouldRejoinAfterDisconnect = (reason: DisconnectReason | undefined) =>
-    reason !== DisconnectReason.CLIENT_INITIATED && !MEETING_ENDING_DISCONNECT_REASONS.has(reason);
-
-export const getMeetingExpiredHostModalType = ({
-    isPaidUser,
-    isSubUser,
-}: {
-    isPaidUser: boolean;
-    isSubUser: boolean;
-}) => (isPaidUser || isSubUser ? UpsellModalTypes.MeetingExpiredHostPaid : UpsellModalTypes.MeetingExpiredHostFree);
-
-const getRejoinReason = (reason: DisconnectReason | undefined) =>
-    reason === DisconnectReason.STATE_MISMATCH
-        ? RejoinReasonInfo.LivekitStateMismatch
-        : RejoinReasonInfo.WebsocketDisconnected;
 
 interface UseRoomEventHandlersParams {
     joinedRoom: boolean;
@@ -72,12 +59,12 @@ interface UseRoomEventHandlersParams {
     instantMeetingRef: MutableRefObject<boolean>;
     mlsSetupDone: MutableRefObject<boolean>;
     isReconnecting: () => boolean;
-    isExpiringRef: MutableRefObject<boolean>;
     meetingLinkRef: MutableRefObject<string | null>;
     meetingLinkNameRef: MutableRefObject<string>;
     triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
     cancelReconnection: () => void;
     reportMeetError: ReportMeetError;
+    connectionPath: ConnectionPath;
 }
 
 export interface UseRoomEventHandlersResult {
@@ -93,12 +80,12 @@ export const useRoomEventHandlers = ({
     instantMeetingRef,
     mlsSetupDone,
     isReconnecting,
-    isExpiringRef,
     meetingLinkRef,
     meetingLinkNameRef,
     triggerFullReconnectionRef,
     cancelReconnection,
     reportMeetError,
+    connectionPath,
 }: UseRoomEventHandlersParams): UseRoomEventHandlersResult => {
     const room = useRoomContext();
     const dispatch = useMeetDispatch();
@@ -139,8 +126,10 @@ export const useRoomEventHandlers = ({
     const handleConnectionStateChanged = useStableCallback((state: ConnectionState) => {
         setLiveKitConnectionState(state);
 
-        // LiveKit flips between Reconnecting and SignalReconnecting within one recovery, so only
-        // leaving both states ends the timeout.
+        if (connectionPath === 'class') {
+            return;
+        }
+
         if (isLiveKitReconnecting(state)) {
             if (!reconnectStallTimeoutRef.current) {
                 reconnectStallTimeoutRef.current = setTimeout(
@@ -223,10 +212,10 @@ export const useRoomEventHandlers = ({
 
         if (reason === DisconnectReason.ROOM_DELETED) {
             sendMeetingLeft('meeting_ended');
-            if (isExpiringRef.current) {
+            const state = store.getState();
+            if (selectIsHostEndingAtTimeLimit(state)) {
                 history.push('/dashboard');
             } else {
-                const state = store.getState();
                 const isHostAtTimeLimit =
                     meetUpsellEnabled &&
                     meetingEndedReasonRef.current === MeetingEndedReasons.TimeLimitExceeded &&
@@ -238,7 +227,7 @@ export const useRoomEventHandlers = ({
                         : UpsellModalTypes.MeetingEnded
                 );
             }
-            isExpiringRef.current = false;
+            dispatch(setIsHostEndingAtTimeLimit(false));
         } else if (reason === DisconnectReason.PARTICIPANT_REMOVED) {
             sendMeetingLeft('removed');
             showMeetingEnded(UpsellModalTypes.RemovedFromMeeting);
@@ -277,8 +266,10 @@ export const useRoomEventHandlers = ({
 
         room.on(RoomEvent.ConnectionStateChanged, handleConnectionStateChanged);
         room.on(RoomEvent.DataReceived, handleDataReceived);
-        room.on(RoomEvent.Disconnected, handleDisconnected);
-        room.on(RoomEvent.Reconnected, endMeetingIfGoneAfterReconnect);
+        if (connectionPath === 'legacy') {
+            room.on(RoomEvent.Disconnected, handleDisconnected);
+            room.on(RoomEvent.Reconnected, endMeetingIfGoneAfterReconnect);
+        }
 
         return () => {
             clearReconnectStallTimeout();
@@ -291,6 +282,7 @@ export const useRoomEventHandlers = ({
         joinedRoom,
         room,
         dispatch,
+        connectionPath,
         handleConnectionStateChanged,
         handleDataReceived,
         handleDisconnected,
