@@ -19,7 +19,6 @@ import SettingsParagraph from '@proton/components/containers/account/SettingsPar
 import SettingsSectionExtraWide from '@proton/components/containers/account/SettingsSectionExtraWide';
 import IllustrationPlaceholder from '@proton/components/containers/illustration/IllustrationPlaceholder';
 import useErrorHandler from '@proton/components/hooks/useErrorHandler';
-import { IcFileLines } from '@proton/icons/icons/IcFileLines';
 import { IcThreeDotsVertical } from '@proton/icons/icons/IcThreeDotsVertical';
 import { downloadEvents } from '@proton/organization/b2bDashboard/VPN/helpers';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
@@ -30,7 +29,6 @@ import {
     getMspCsvReport,
     getMspDailyUsage,
 } from '@proton/shared/lib/api/msp';
-import { getFormattedMonths } from '@proton/shared/lib/date/date';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type {
     MspBillingPeriod,
@@ -39,33 +37,26 @@ import type {
     MspDailyUsage,
 } from '@proton/shared/lib/interfaces/Msp';
 import emptyRecordsImg from '@proton/styles/assets/img/illustrations/empty-records.svg';
-import clsx from '@proton/utils/clsx';
+import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
-import type { MonthlyRow, SeatDay } from '../types';
+import { formatBillingPeriod } from '../helpers/billingPeriod';
+import type { SeatDay } from '../types';
+import LegacyCurrentCostCard from './LegacyCurrentCostCard';
 import LicensesUsageChart from './LicensesUsageChart';
+import MonthlyCostCard from './MonthlyCostCard';
 
 import './MspCompaniesSection.scss';
 import './MspMonthlyCostsSection.scss';
 
 const PAGE_SIZE = 15;
 
-const MONTHS_SHORT = getFormattedMonths('MMM');
-
-const billingPeriod = ({ month, year }: Pick<MonthlyRow, 'month' | 'year'>): string =>
-    `${MONTHS_SHORT[month]}, ${year}`;
-
-// `BillingPeriod`/`Period` from the API are formatted as "YYYY-MM".
-const formatApiBillingPeriod = (apiBillingPeriod: string): string => {
-    const [year, month] = apiBillingPeriod.split('-').map(Number);
-    return billingPeriod({ month: month - 1, year });
-};
-
 const MspMonthlyCostsSection = () => {
     const api = useApi();
     const handleError = useErrorHandler();
     const [organization] = useOrganization();
     const mspId = organization?.ID;
+    const isMspV2 = useFlag('MspV2');
 
     const [billingSummary, setBillingSummary] = useState<MspBillingSummary>();
     const [billingSummaryLoading, setBillingSummaryLoading] = useState(true);
@@ -142,51 +133,17 @@ const MspMonthlyCostsSection = () => {
             .catch(handleError);
     };
 
-    const stats = [
-        { label: c('Label').t`Billing period`, value: formatApiBillingPeriod(billingSummary.BillingPeriod) },
-        { label: c('Label').t`Managed Companies`, value: String(billingSummary.ManagedCompanies) },
-        { label: c('Label').t`Billable licenses`, value: Math.round(billingSummary.TotalBilledLicenses) },
-        {
-            label: c('Label').t`Cost per license`,
-            value: getSimplePriceString(billingSummary.CostPerLicenseCurrency, billingSummary.CostPerLicense),
-        },
-    ];
-
     return (
         <SettingsSectionExtraWide className="flex flex-column gap-11">
             <div>
                 <SettingsPageTitle className="mt-14">{c('Title').t`Monthly cost`}</SettingsPageTitle>
                 <SettingsParagraph>{c('Info').t`Your total monthly cost for all managed companies.`}</SettingsParagraph>
             </div>
-            {/* ── Current cost card ── */}
-            <div className="border border-norm rounded-lg shadow-norm px-6 py-6 flex flex-column gap-6">
-                <div className="flex flex-column md:flex-row md:items-start md:justify-space-between gap-2">
-                    <div className="flex items-center gap-2">
-                        <IcFileLines className="shrink-0" />
-                        <p className="m-0 text-bold text-lg">{c('Title').t`Current cost`}</p>
-                    </div>
-                    <div className="flex flex-column md:items-end">
-                        <p className="m-0 text-bold text-7xl">
-                            {getSimplePriceString(billingSummary.TotalCostCurrency, billingSummary.TotalCost)}
-                        </p>
-                        <p className="m-0 text-sm color-weak">{c('Label').t`Total cost`}</p>
-                    </div>
-                </div>
-                <div className="grid grid-cols-2 md:flex md:flex-nowrap gap-4 md:gap-8">
-                    {stats.map(({ label, value }, index) => (
-                        <div
-                            key={label}
-                            className={clsx(
-                                'flex flex-column gap-1 md:w-auto md:flex-1',
-                                index === stats.length - 1 && 'md:items-end'
-                            )}
-                        >
-                            <p className="m-0 text-bold">{value}</p>
-                            <p className="m-0 text-sm color-weak">{label}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
+            {isMspV2 ? (
+                <MonthlyCostCard billingSummary={billingSummary} />
+            ) : (
+                <LegacyCurrentCostCard billingSummary={billingSummary} />
+            )}
 
             {/* ── Licenses usage chart ── */}
             <LicensesUsageChart data={seatsHistory} />
@@ -250,7 +207,7 @@ const MspMonthlyCostsSection = () => {
                                             <TableCell label={c('Column header').t`Billing period`}>
                                                 <span className="flex items-center gap-2">
                                                     <span className="text-nowrap">
-                                                        {formatApiBillingPeriod(row.Period)}
+                                                        {formatBillingPeriod(row.Period)}
                                                     </span>
                                                     {row === currentPeriodRow && (
                                                         <span className="msp-status-pill msp-status-pill--info inline-flex items-center justify-center rounded-sm text-uppercase text-normal color-weak">
