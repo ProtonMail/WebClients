@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
 import { createContext, useContext } from 'react'
 
+import type { useDocsNotificationsSettings } from '@proton/components/hooks/docs/useDocsNotificationsSettings'
+import type { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
+import type { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
+import type { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
+import type { useDrive } from '@proton/drive/sdk'
 import type { Address } from '@proton/shared/lib/interfaces/Address'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { ContactEmail } from '@proton/shared/lib/interfaces/contacts/Contact'
@@ -48,8 +53,33 @@ export type DocsSession = {
   /** Whether the API refused a call because this app's version is too old; refreshing the page fixes it */
   useIsAppOutdated: () => boolean
 
+  /**
+   * The function that sets up the app's Drive SDK client (`~/drive-sdk/drive`'s `getDrive()`), as `@proton/drive`'s
+   * `useDrive().init`, which the private app calls once, while `getDrive()` returns undefined. The lean bootstrap's
+   * does nothing: its client is set up already
+   */
+  useInitializeDrive: () => ReturnType<typeof useDrive>['init']
+
+  /**
+   * What v0's docs-core `Application` (`useInitializeApplication`) takes from the bootstrap, to verify signatures, create
+   * documents and cache them: the bootstrap's docs-core hooks. The lean bootstrap's has none, as v0 doesn't run on it
+   */
+  useV0Dependencies: () => V0Dependencies
+
+  /**
+   * The user's Docs email notifications settings, loaded once, and how to change them (`DocsNotificationsProvider`). The
+   * lean bootstrap's are a stand-in that never loads
+   */
+  useDocsNotificationsSettings: () => ReturnType<typeof useDocsNotificationsSettings>
+
   /** Calls `listener` with each event of the account's event loop, if the session has one (the public apps don't). Returns the function that stops it */
   subscribeToCoreEvents: (listener: (event: unknown) => void) => () => void
+}
+
+export type V0Dependencies = {
+  getCacheConfig?: ReturnType<typeof useGetCacheConfig>
+  getVerificationKey?: ReturnType<typeof useGetVerificationKey>
+  createDocumentNode?: ReturnType<typeof useCreateDocumentNode>
 }
 
 const DocsSessionContext = createContext<DocsSession | undefined>(undefined)

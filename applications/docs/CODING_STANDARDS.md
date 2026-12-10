@@ -51,7 +51,7 @@ It is advised not to modify monorepo-wide shared packages e.g. `packages/compone
   ```
 
 - Give every component that takes props a `<ComponentName>Props` type, exported if the component is.
-- Contexts: `createContext<T | undefined>(undefined)`, a `useX()` hook that throws an error naming the missing provider, and an `XProvider` with exported `XProviderProps`. Model: `applications/docs/src/app/utils/application-context.tsx`. Exception: the homepage's `HomepageMessagesProvider` defaults to the English messages, so `useHomepageMessages()` never throws.
+- Contexts: `createContext<T | undefined>(undefined)`, a `useX()` hook that throws an error naming the missing provider, and an `XProvider` with exported `XProviderProps`. Model: `applications/docs/src/app/utils/application-context.tsx`. Exceptions: the homepage's `HomepageMessagesProvider` defaults to the English messages, so `useHomepageMessages()` never throws; `useHomepageChrome()` returns undefined without a `HomepageChromeProvider`, and `HomepageShell` then uses Proton's chrome.
 
 ### Errors
 

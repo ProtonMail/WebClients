@@ -1,4 +1,5 @@
-import { generateInvitationUid, getDrive } from '@proton/drive/sdk'
+import { generateInvitationUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { queryInvitationDetails } from '@proton/shared/lib/api/drive/invitation'
 import { queryUserLinkAccess } from '@proton/shared/lib/api/drive/link'
 import type { SHARE_MEMBER_PERMISSIONS } from '@proton/shared/lib/drive/permissions'

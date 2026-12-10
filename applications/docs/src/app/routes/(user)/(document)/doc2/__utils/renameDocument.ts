@@ -1,4 +1,5 @@
-import { NodeType, type NodeEntity, getDrive } from '@proton/drive/sdk'
+import { NodeType, type NodeEntity } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 
 /**
  * Renames the document, to the name Drive offers when its folder has `name` taken already, as docs-core

@@ -3,7 +3,8 @@ import type { PrivateKeyReference, PublicKeyReference } from '@protontech/crypto
 import { CryptoProxy, VERIFICATION_STATUS } from '@protontech/crypto'
 import type { DocumentType, NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { DocumentKeys } from '@proton/docs-shared/CryptoTypes'
-import { generateNodeUid, getDrive, type NodeEntity, splitNodeUid } from '@proton/drive/sdk'
+import { generateNodeUid, type NodeEntity, splitNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import {
   encryptName,

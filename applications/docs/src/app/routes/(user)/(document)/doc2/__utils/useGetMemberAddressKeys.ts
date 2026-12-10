@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 
-import { generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { generateNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { queryShareMeta } from '@proton/shared/lib/api/drive/share'
 import { getIsAddressEnabled } from '@proton/shared/lib/helpers/address'
 import type { Api } from '@proton/shared/lib/interfaces/Api'

@@ -294,6 +294,9 @@ catalogs:
     '@prometheus-io/client':
       specifier: ^0.16.1
       version: 0.16.1
+    '@protontech/account':
+      specifier: ^6.0.0
+      version: 6.0.0
     '@protontech/autofill':
       specifier: 0.0.42001045
       version: 0.0.42001045
@@ -303,6 +306,9 @@ catalogs:
     '@protontech/drive-sdk':
       specifier: ^0.24.0
       version: 0.24.0
+    '@protontech/fetch':
+      specifier: ^2.0.0
+      version: 2.0.0
     '@protontech/logger':
       specifier: ^1.1.0
       version: 1.1.0
@@ -318,6 +324,9 @@ catalogs:
     '@protontech/timezone-support':
       specifier: 2.2.0
       version: 2.2.0
+    '@protontech/web-utils':
+      specifier: ^0.1.0
+      version: 0.1.0
     '@reduxjs/toolkit':
       specifier: ^2.15.0
       version: 2.15.0
@@ -2304,12 +2313,21 @@ importers:
       '@proton/utils':
         specifier: workspace:^
         version: link:../../packages/utils
+      '@protontech/account':
+        specifier: 'catalog:'
+        version: 6.0.0(@protontech/crypto@2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(@protontech/fetch@2.0.0)(@protontech/web-utils@0.1.0)
       '@protontech/crypto':
         specifier: 'catalog:'
         version: 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
       '@protontech/drive-sdk':
         specifier: 'catalog:'
         version: 0.24.0(@protontech/crypto@2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2))
+      '@protontech/fetch':
+        specifier: 'catalog:'
+        version: 2.0.0
+      '@protontech/web-utils':
+        specifier: 'catalog:'
+        version: 0.1.0
       '@reduxjs/toolkit':
         specifier: 'catalog:'
         version: 2.15.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
@@ -18696,6 +18714,13 @@ packages:
   '@proton/proton-foundation-search@3.0.1':
     resolution: {integrity: sha256-vHC9BtBmw//EeCd/N5ksNsRCnmSMiNdjRuuRALOYx6k=}
 
+  '@protontech/account@6.0.0':
+    resolution: {integrity: sha256-JhN9maCRu1CMs+VSK5BtaDuQyoXldfvHM7LnF/kdSyI=}
+    peerDependencies:
+      '@protontech/crypto': ^2.2.0
+      '@protontech/fetch': ^2.0.0
+      '@protontech/web-utils': ^0.1.0
+
   '@protontech/authenticator-rust-core@0.28.8':
     resolution: {integrity: sha512-1pjTHiWq+ok5BOJdnckBC9kEyvIb7H5t7/XoqYVov0RhX1+b0PPatiMlXem3pZDLE3n8TKRP567vGnnKHStAjw==}
 
@@ -18715,6 +18740,9 @@ packages:
 
   '@protontech/fathom@0.0.42001045':
     resolution: {integrity: sha512-2Ple0Bh3f9Uqw8g/BWMnHxZCKoxelrkKrazlOZ+XDM3J6YjdVaWuhm9D1cXvfW7kdajGdmvDFBFl3WMaV9f09Q==}
+
+  '@protontech/fetch@2.0.0':
+    resolution: {integrity: sha256-1KbVjjDtqOj4jx354tG1UsqNjZAIReo7EZci7HK34fo=}
 
   '@protontech/interval-tree@1.0.0':
     resolution: {integrity: sha512-XwC15KtHFwExKYfCn4d0i2sjV4XTSMlsmSAPZluczR9GHzwi7oCMBHOzhHg3EbhCYjqLJBAxGHFsepfKyfP9ng==}
@@ -18762,6 +18790,9 @@ packages:
     resolution: {integrity: sha512-KD0AeSulTRBH4WhRw30Xl+dgLxIiQbhHNZC/f5SSv0JG9ks5dvqiZ+J+EdWtCyEiFgSGzA5aeqEmrvuXdZ4fiQ==}
     engines: {node: '>=6'}
     hasBin: true
+
+  '@protontech/web-utils@0.1.0':
+    resolution: {integrity: sha256-fk8C4/97rtvLn4FE2lFW8ZHZWEJJKlyu6LiCYPcyBJQ=}
 
   '@radix-ui/primitive@1.0.0':
     resolution: {integrity: sha512-3e7rn8FDMin4CgeL7Z/49smCA3rFYY3Ha2rUQ7HRWFadS5iCRw08ZgVT1LaNTCNqgvrUiyczLflrVrF0SRQtNA==}
@@ -36312,6 +36343,13 @@ snapshots:
 
   '@proton/proton-foundation-search@3.0.1': {}
 
+  '@protontech/account@6.0.0(@protontech/crypto@2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2))(@protontech/fetch@2.0.0)(@protontech/web-utils@0.1.0)':
+    dependencies:
+      '@protontech/crypto': 2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2)
+      '@protontech/fetch': 2.0.0
+      '@protontech/web-utils': 0.1.0
+      idb: 8.0.4
+
   '@protontech/authenticator-rust-core@0.28.8': {}
 
   '@protontech/autofill@0.0.42001045':
@@ -36357,6 +36395,8 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  '@protontech/fetch@2.0.0': {}
+
   '@protontech/interval-tree@1.0.0': {}
 
   '@protontech/logger@1.1.0(@protontech/crypto@2.2.0(@types/node@26.6.11)(@typescript/typescript6@6.0.2))':
@@ -36394,6 +36434,8 @@ snapshots:
   '@protontech/timezone-support@2.2.0':
     dependencies:
       commander: 2.20.0
+
+  '@protontech/web-utils@0.1.0': {}
 
   '@radix-ui/primitive@1.0.0':
     dependencies:

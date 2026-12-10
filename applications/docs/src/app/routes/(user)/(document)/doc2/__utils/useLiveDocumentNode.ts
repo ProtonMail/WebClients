@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
-import { type DriveEvent, type NodeEntity, getDrive } from '@proton/drive/sdk'
+import type { DriveEvent, NodeEntity } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 
 import { getEventSubscriber } from '~/drive-sdk/event-subscriber'
 import { useApplication } from '~/utils/application-context'

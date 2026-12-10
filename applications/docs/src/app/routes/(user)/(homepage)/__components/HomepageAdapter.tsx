@@ -1,4 +1,4 @@
-import { getDrive } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { useSharingModal } from '@proton/drive/public/sharingModal'
 import { useMoveItemsModal } from '@proton/drive/public/moveItemsModal'
 import { useNotifications } from '@proton/app-context/useNotifications'

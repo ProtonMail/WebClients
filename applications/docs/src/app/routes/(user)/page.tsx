@@ -48,11 +48,33 @@ import { BootLoader } from './__components/BootLoader'
  * The entry point for the user (authenticated) application.
  */
 export default function UserApp() {
-  return (
-    <TracerLoader>
-      <BootstrappedContainer />
-    </TracerLoader>
-  )
+  return <TracerLoader>{leanBootstrap ? <LeanBootstrappedContainerLoader /> : <BootstrappedContainer />}</TracerLoader>
+}
+
+// lean bootstrap
+// --------------
+
+/**
+ * Whether the app signs in with the lean bootstrap (`__utils/leanBootstrap.ts`, on the account packages) instead of
+ * `bootstrapApp`. For local development only, on the Vite dev server (`pnpm start:lite`; webpack builds a stub in its
+ * place): to try it, change it to true by hand in your editor, and never commit it as true. It signs in and renders
+ * /recents, without the account's chrome; v0 doesn't work on it.
+ */
+const leanBootstrap = false
+
+/**
+ * `__components/LeanBootstrappedContainer`, loaded only when leanBootstrap is true. Not with `lazy`: React holds back
+ * revealing what suspended (about 300 ms), which would delay the lean bootstrap's start
+ */
+function LeanBootstrappedContainerLoader() {
+  const [Container, setContainer] = useState<FunctionComponent>()
+  useEffectOnce(() => {
+    import('./__components/LeanBootstrappedContainer').then(
+      ({ LeanBootstrappedContainer }) => setContainer(() => LeanBootstrappedContainer),
+      (error: unknown) => console.error(error),
+    )
+  })
+  return Container ? <Container /> : null
 }
 
 function BootstrappedContainer() {

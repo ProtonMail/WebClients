@@ -1,6 +1,7 @@
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
-import { type NodeEntity, ValidationError, generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { type NodeEntity, ValidationError, generateNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors'
 
 /**

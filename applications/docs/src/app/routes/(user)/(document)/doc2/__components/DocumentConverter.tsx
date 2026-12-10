@@ -5,7 +5,7 @@ import { useConfig } from '@proton/app-context/useConfig'
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
 import { EditorSystemMode } from '@proton/docs-shared/EditorSystemMode'
 import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
-import { getDrive } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { useGetFlag } from '@proton/unleash/useGetFlag'
 
