@@ -354,7 +354,7 @@ export const useAudioToggle = (switchActiveDevice: SwitchActiveDevice, meetAudio
     });
 
     /**
-     * Creates a new noise filter processor (Krisp or DTLN) and attaches it to the current audio track.
+     * Creates a new noise filter processor and attaches it to the current audio track.
      * Guards against stale attach via generation counter — if abandonNoiseFilter() is called while
      * setProcessor is in flight, the result is discarded.
      */

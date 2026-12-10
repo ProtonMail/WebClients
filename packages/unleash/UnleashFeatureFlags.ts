@@ -374,7 +374,6 @@ enum MeetFeatureFlag {
     MeetCustomReactions = 'MeetCustomReactions',
     MeetCustomVirtualBackground = 'MeetCustomVirtualBackground',
     MeetDebugMode = 'MeetDebugMode',
-    MeetDeepFilterNet = 'MeetDeepFilterNet',
     MeetDeepFilterNetMobile = 'MeetDeepFilterNetMobile',
     MeetDesktopMacSigningMigrationBanner = 'MeetDesktopMacSigningMigrationBanner',
     MeetDesktopScreenPickerEnabled = 'MeetDesktopScreenPickerEnabled',

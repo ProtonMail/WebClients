@@ -19,30 +19,18 @@ export const useNoiseCancellationModel = (): NoiseCancellationModel => {
     const room = useRoomContext();
     const isKrispDebugEnabled = useMeetSelector(selectKrispDebug);
     const isDtlnPerfMonitorEnabled = useFlag('MeetDtlnPerfMonitor');
-    const isDeepFilterNetEnabled = useFlag('MeetDeepFilterNet');
     const isDeepFilterNetMobileEnabled = useFlag('MeetDeepFilterNetMobile');
     const { reportMeetError } = useMeetErrorReporting();
 
     const getNoiseCancellationModel = useCallback(() => {
         const candidates = [
             createKrispModel(room, { debugLogs: isKrispDebugEnabled, reportError: reportMeetError }),
-            createDeepFilterNetModel({
-                isEnabled: isDeepFilterNetEnabled,
-                isMobileEnabled: isDeepFilterNetMobileEnabled,
-                reportError: reportMeetError,
-            }),
+            createDeepFilterNetModel({ isMobileEnabled: isDeepFilterNetMobileEnabled, reportError: reportMeetError }),
             createDtlnModel({ isDtlnPerfMonitorEnabled, reportError: reportMeetError }),
             nativeModel,
         ];
         return candidates.find((model) => model.isSupported()) ?? nativeModel;
-    }, [
-        room,
-        isKrispDebugEnabled,
-        isDeepFilterNetEnabled,
-        isDeepFilterNetMobileEnabled,
-        isDtlnPerfMonitorEnabled,
-        reportMeetError,
-    ]);
+    }, [room, isKrispDebugEnabled, isDeepFilterNetMobileEnabled, isDtlnPerfMonitorEnabled, reportMeetError]);
 
     const [noiseCancellationModel, setNoiseCancellationModel] = useState<NoiseCancellationModel>(() =>
         getNoiseCancellationModel()
