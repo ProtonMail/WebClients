@@ -1,5 +1,6 @@
 import type { NodeMeta } from '@proton/docs-shared/BasicTypes'
-import { type NodeEntity, generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { type NodeEntity, generateNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { SupportedProtonDocsMimeTypes } from '@proton/shared/lib/drive/constants'
 import {
   getDocsConversionType,

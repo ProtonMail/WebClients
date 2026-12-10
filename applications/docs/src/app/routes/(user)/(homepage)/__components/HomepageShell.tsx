@@ -17,6 +17,7 @@ import clsx from '@proton/utils/clsx'
 import { DocsQuickSettings } from '~/components/DocsQuickSettings'
 import type { HomepageHeaderActionsComponentProps, HomepageUserDropdownComponentProps } from '~/homepage'
 import { getDocsReportContextLines } from '~/utils/report-context'
+import { type HomepageChrome, useHomepageChrome } from '../../__utils/homepageChrome'
 import { useHomepageModule } from '../__utils/useHomepageModule'
 
 export type HomepageShellProps = {
@@ -70,6 +71,27 @@ function HomepageHeaderActions({ isNarrow }: HomepageHeaderActionsComponentProps
   )
 }
 
+function HomepageTopBanners() {
+  return (
+    <TopBanners app={APPS.PROTONDOCS}>
+      <PasswordReminderTopBanner />
+      <SessionVerificationTopBanner />
+    </TopBanners>
+  )
+}
+
+function HomepageDrawerApp() {
+  return <DrawerApp customAppSettings={<DocsQuickSettings />} />
+}
+
+const protonChrome: HomepageChrome = {
+  topBanners: HomepageTopBanners,
+  appsDropdown: AppsDropdown,
+  userDropdown: HomepageSidebarUserDropdown,
+  headerActions: HomepageHeaderActions,
+  drawerApp: HomepageDrawerApp,
+}
+
 /** The Proton parts of the homepage around the dependency-light homepage module, which lays out the page. */
 export function HomepageShell({ children }: HomepageShellProps) {
   const {
@@ -82,6 +104,7 @@ export function HomepageShell({ children }: HomepageShellProps) {
   } = useHomepageModule()
   useAppTitle(useHomepageTitle())
   const reportDescriptionContext = useReportDescriptionContext()
+  const chrome = useHomepageChrome() ?? protonChrome
 
   return (
     // `is-homepage` keeps the Docs app's styles for the document pages out (app.scss). `ui-standard` gives Proton's
@@ -91,22 +114,17 @@ export function HomepageShell({ children }: HomepageShellProps) {
       <HomepageStyleScope>
         <SidebarStateProvider>
           <HomepageLayout
-            top={
-              <TopBanners app={APPS.PROTONDOCS}>
-                <PasswordReminderTopBanner />
-                <SessionVerificationTopBanner />
-              </TopBanners>
-            }
+            top={<chrome.topBanners />}
             sidebar={
               <HomepageSidebar
-                appsDropdown={AppsDropdown}
+                appsDropdown={chrome.appsDropdown}
                 logo={Logo}
-                userDropdown={HomepageSidebarUserDropdown}
+                userDropdown={chrome.userDropdown}
                 reportDescriptionContext={reportDescriptionContext}
               />
             }
-            header={<HomepageHeader headerActions={HomepageHeaderActions} />}
-            drawerApp={<DrawerApp customAppSettings={<DocsQuickSettings />} />}
+            header={<HomepageHeader headerActions={chrome.headerActions} />}
+            drawerApp={<chrome.drawerApp />}
           >
             {children}
           </HomepageLayout>

@@ -1,5 +1,6 @@
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
-import { type NodeEntity, type ProtonDrivePublicLinkClient, getDrive } from '@proton/drive/sdk'
+import type { NodeEntity, ProtonDrivePublicLinkClient } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import type { SHARE_URL_PERMISSIONS } from '@proton/shared/lib/drive/permissions'

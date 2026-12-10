@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { useDocsNotificationsSettings } from '@proton/components/hooks/docs/useDocsNotificationsSettings'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { UserModel } from '@proton/shared/lib/interfaces/User'
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings'
@@ -28,6 +29,10 @@ export function createTestDocsSession(overrides: Partial<DocsSession> = {}): Doc
     useContactEmails: () => [],
     useIsAppOutdated: () => false,
     useHomepageStorage: () => undefined,
+    useInitializeDrive: () => vi.fn(),
+    useV0Dependencies: () => ({}),
+    // The bootstrap's, which tests mock with `vi.mock('@proton/components/hooks/docs/useDocsNotificationsSettings')`
+    useDocsNotificationsSettings,
     subscribeToCoreEvents: vi.fn(() => () => {}),
     ...overrides,
   }

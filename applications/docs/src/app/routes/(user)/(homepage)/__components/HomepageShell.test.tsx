@@ -4,6 +4,7 @@ import type { ComponentType, ReactNode } from 'react'
 import PrivateHeader from '@proton/components/containers/heading/PrivateHeader'
 import useAppTitle from '@proton/components/hooks/useAppTitle'
 
+import { HomepageChromeProvider } from '../../__utils/homepageChrome'
 import { HomepageModuleProvider } from '../__utils/useHomepageModule'
 import { HomepageShell } from './HomepageShell'
 
@@ -121,5 +122,25 @@ describe('HomepageShell', () => {
         className: expect.stringContaining('!contents'),
       }),
     )
+  })
+
+  test("uses the chrome HomepageChromeProvider gives instead of Proton's, as the lean bootstrap's stubs", () => {
+    const empty = () => null
+    render(
+      <HomepageChromeProvider
+        chrome={{ topBanners: empty, appsDropdown: empty, userDropdown: empty, headerActions: empty, drawerApp: empty }}
+      >
+        <HomepageModuleProvider>
+          <HomepageShell>Content</HomepageShell>
+        </HomepageModuleProvider>
+      </HomepageChromeProvider>,
+    )
+
+    const layout = screen.getByTestId('layout')
+    expect(layout).not.toHaveTextContent('Top banners')
+    expect(layout).not.toHaveTextContent('Drawer app')
+    expect(screen.getByRole('complementary')).toHaveTextContent(/^SidebarLogo proton-docs$/)
+    expect(screen.getByRole('banner')).toBeEmptyDOMElement()
+    expect(screen.getByRole('main')).toHaveTextContent('Content')
   })
 })

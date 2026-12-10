@@ -24,3 +24,15 @@ It works like the editor's lightweight server, with the same differences from `p
 - `@protontech/crypto` isn't pre-bundled, so that its crypto worker (`new URL('../worker.ts', import.meta.url)`) resolves.
 - `APP_VERSION` is always `5.0.999.999`, webpack's fallback, instead of the version of the latest `proton-docs` git tag.
 
+## Lean bootstrap
+
+The lean bootstrap (`GLOSSARY.md`, Bootstrap) runs only on this Vite server, never on webpack: the account packages it signs in with ship TypeScript, which the shared webpack setup doesn't compile, so `webpack.config.ts` builds a stub in its place (`LeanBootstrappedContainer.webpack.tsx`). With `pnpm start` or `start-all`, the page only says to use Vite.
+
+To try it, set `const leanBootstrap = true` in `src/app/routes/(user)/page.tsx` (never commit it), then start the client and the editor on Vite behind local-sso, either with `rte dev --env <env>` or, from the repo root:
+
+```sh
+pnpm start-all --api <env>.proton.black          # local-sso only, without --applications
+pnpm --filter proton-docs start:lite             # port 8087
+pnpm --filter proton-docs-editor start:lite      # port 8088
+```
+

@@ -1,4 +1,5 @@
-import { getDrive, splitNodeUid } from '@proton/drive/sdk'
+import { splitNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors'
 import { traceErrorSDK } from './usePublicLinkV2'
 

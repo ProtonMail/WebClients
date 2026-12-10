@@ -1,6 +1,7 @@
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { getPublicLinkUrl } from '@proton/docs-shared/URL/getPublicLinkUrl'
-import { getDrive, type MaybeBookmark } from '@proton/drive/sdk'
+import type { MaybeBookmark } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import useLoading from '@proton/hooks/useLoading'
 import { TelemetryDriveWebFeature, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'

@@ -1,6 +1,7 @@
 import { useNotifications } from '@proton/app-context/useNotifications'
 import { useConfirmActionModal } from '@proton/components/components/confirmActionModal/ConfirmActionModal'
-import { getDrive, ValidationError, type ProtonDriveClient, type ProtonInvitationWithNode } from '@proton/drive/sdk'
+import { ValidationError, type ProtonDriveClient, type ProtonInvitationWithNode } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import type { ExtendedInvitationDetails } from '@proton/docs-shared/InvitationTypes'
 import type { NodeMeta, PublicNodeMeta } from '@proton/docs-shared/BasicTypes'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'

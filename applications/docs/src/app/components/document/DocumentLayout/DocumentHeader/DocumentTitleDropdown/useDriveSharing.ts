@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import type { NodeMeta, PublicNodeMeta } from '@proton/docs-shared/BasicTypes'
 import { isPrivateNodeMeta } from '@proton/docs-shared/NodeMetaHelpers'
-import { generateNodeUid, getDrive, type NodeEntity } from '@proton/drive/sdk'
+import { generateNodeUid, type NodeEntity } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 

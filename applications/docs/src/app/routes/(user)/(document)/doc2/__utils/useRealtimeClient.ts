@@ -1,7 +1,8 @@
 import { useState } from 'react'
 
 import { useConfig } from '@proton/app-context/useConfig'
-import { generateNodeUid, getDrive } from '@proton/drive/sdk'
+import { generateNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { getClientID } from '@proton/shared/lib/apps/helper'
 import { getAppVersionStr } from '@proton/shared/lib/fetch/headers'
 import { type PrivateNodeMeta, createClient, prefetchBootstrap } from '@proton-docs/realtime-sdk'

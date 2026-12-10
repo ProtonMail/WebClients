@@ -17,18 +17,12 @@ vi.mock('@unleash/proxy-client-react', async () => ({
   useFlagsStatus: () => ({ flagsReady: true, flagsError: null }),
   useUnleashClient: () => ({}),
 }))
-// The app sets the Drive SDK up itself, with Drive's own hook
-const mockInitDrive = vi.fn()
+// No Drive SDK client yet: the app sets it up with the session's useInitializeDrive
 vi.mock('@proton/drive/sdk', async () => ({
   ...(await vi.importActual('@proton/drive/sdk')),
   getDrive: () => undefined,
-  useDrive: () => ({ init: mockInitDrive }),
 }))
-// Read from the bootstrap's contexts as on main, until the next MR: the docs-core hooks of the shell's Application and
-// the Docs notifications settings
-vi.mock('@proton/docs-core/Crypto/useGetCacheConfig', () => ({ useGetCacheConfig: () => vi.fn() }))
-vi.mock('@proton/docs-core/Crypto/useGetVerificationKey', () => ({ useGetVerificationKey: () => vi.fn() }))
-vi.mock('@proton/docs-core/Crypto/useCreateDocumentNode', () => ({ useCreateDocumentNode: () => vi.fn() }))
+// Read from the bootstrap's contexts as on main: the Docs notifications settings
 vi.mock('@proton/components/hooks/docs/useDocsNotificationsSettings', () => ({
   useDocsNotificationsSettings: () => ({}),
 }))
@@ -47,7 +41,8 @@ describe('AppContainer', () => {
   test('runs on a DocsSession alone, without the bootstrap', async () => {
     const unsubscribe = vi.fn()
     const subscribeToCoreEvents = vi.fn(() => unsubscribe)
-    const session = createTestDocsSession({ subscribeToCoreEvents })
+    const initializeDrive = vi.fn()
+    const session = createTestDocsSession({ subscribeToCoreEvents, useInitializeDrive: () => initializeDrive })
     const notifications = { createNotification: vi.fn() } as unknown as NotificationsManager
 
     // Only what any bootstrap mounts: ProtonApp's config and notifications, and the router. No Redux store,
@@ -66,7 +61,7 @@ describe('AppContainer', () => {
     )
 
     expect(await screen.findByText('homepage')).toBeInTheDocument()
-    expect(mockInitDrive).toHaveBeenCalledWith(expect.objectContaining({ appName: 'proton-docs' }))
+    expect(initializeDrive).toHaveBeenCalledWith(expect.objectContaining({ appName: 'proton-docs' }))
     expect(subscribeToCoreEvents).toHaveBeenCalledTimes(1)
 
     unmount()

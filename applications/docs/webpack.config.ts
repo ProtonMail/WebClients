@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
+import { NormalModuleReplacementPlugin } from 'webpack'
 
 import { getIndexChunks } from '@proton/pack/webpack/entries'
 import { getReactResolve } from '@proton/pack/webpack/react'
@@ -27,6 +28,15 @@ const result = (opts: WebpackEnvArguments): Configuration => {
   }
 
   config.plugins = config.plugins || []
+
+  // The lean bootstrap runs only on the Vite dev server (`page.tsx`'s `leanBootstrap`): webpack builds a stub in its
+  // place, so it never compiles the account packages, which ship TypeScript, and production builds leave it out
+  config.plugins.push(
+    new NormalModuleReplacementPlugin(
+      /[\\/]__components[\\/]LeanBootstrappedContainer$/,
+      path.resolve(__dirname, 'src/app/routes/(user)/__components/LeanBootstrappedContainer.webpack.tsx'),
+    ),
+  )
 
   const htmlPlugin = config.plugins.find((plugin): plugin is HtmlWebpackPlugin => {
     return plugin instanceof HtmlWebpackPlugin

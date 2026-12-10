@@ -1,4 +1,4 @@
-import { getDrive } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import type { CoreApiEvent, ProtonDriveClient } from '@protontech/drive-sdk'
 import { useEffect } from 'react'

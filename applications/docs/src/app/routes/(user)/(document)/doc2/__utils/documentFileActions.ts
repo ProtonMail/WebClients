@@ -1,14 +1,8 @@
 import type { DocumentType, NodeMeta } from '@proton/docs-shared/BasicTypes'
 import type { CopiedCommentInput } from '@proton/docs-shared/Bridge/ClientRequiresEditorMethods'
 import { getDocumentActionUrl } from '@proton/docs-shared/URL/getDocumentActionUrl'
-import {
-  type NodeEntity,
-  NodeType,
-  type ProtonDriveClient,
-  generateNodeUid,
-  getDrive,
-  splitNodeUid,
-} from '@proton/drive/sdk'
+import { type NodeEntity, NodeType, type ProtonDriveClient, generateNodeUid, splitNodeUid } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { getAppHref } from '@proton/shared/lib/apps/helper'
 import { APPS } from '@proton/shared/lib/constants'
 import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'

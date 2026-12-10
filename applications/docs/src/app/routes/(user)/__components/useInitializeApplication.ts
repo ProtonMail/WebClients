@@ -2,24 +2,19 @@ import { useConfig } from '@proton/app-context/useConfig'
 import { useMemo } from 'react'
 import { Application } from '@proton/docs-core/Application/Application'
 import { useUnleashClient } from '@unleash/proxy-client-react'
-import { getDrive, useDrive } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { APPS } from '@proton/shared/lib/constants'
 import config from '~/config'
 import { loggerForSDK } from '~/drive-sdk/logger'
 import { useDocsSession } from '~/session/docsSession'
 import { engineForMetrics } from '~/utils/engine'
-import { useGetCacheConfig } from '@proton/docs-core/Crypto/useGetCacheConfig'
-import { useGetVerificationKey } from '@proton/docs-core/Crypto/useGetVerificationKey'
-import { useCreateDocumentNode } from '@proton/docs-core/Crypto/useCreateDocumentNode'
 
 export function useInitializeApplication() {
-  const { api, uid } = useDocsSession()
+  const { api, uid, useInitializeDrive, useV0Dependencies } = useDocsSession()
   const { API_URL } = useConfig()
-  const { init: initializeDriveSDK } = useDrive()
+  const initializeDriveSDK = useInitializeDrive()
   const unleashClient = useUnleashClient()
-  const getCacheConfig = useGetCacheConfig()
-  const getVerificationKey = useGetVerificationKey(api)
-  const createDocumentNode = useCreateDocumentNode(api)
+  const { getCacheConfig, getVerificationKey, createDocumentNode } = useV0Dependencies()
 
   const application = useMemo(() => {
     // This is private application, public one is in PublicApplicationContent
@@ -35,7 +30,7 @@ export function useInitializeApplication() {
       config.APP_VERSION,
       unleashClient,
       {
-        cacheConfig: getCacheConfig(),
+        cacheConfig: getCacheConfig?.(),
         getVerificationKey,
         createDocumentNode,
         engineForMetrics,

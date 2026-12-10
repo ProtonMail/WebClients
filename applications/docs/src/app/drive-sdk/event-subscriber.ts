@@ -1,4 +1,5 @@
-import { getDrive, ValidationError } from '@proton/drive/sdk'
+import { ValidationError } from '@proton/drive/sdk'
+import { getDrive } from '~/drive-sdk/drive'
 import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import type { DriveEvent, EventScheduler, ProtonDriveClient } from '@protontech/drive-sdk'
 

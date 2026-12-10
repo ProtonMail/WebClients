@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { createContext, useContext } from 'react'
-import { useDocsNotificationsSettings } from '@proton/components/hooks/docs/useDocsNotificationsSettings'
 
-type DocsNotificationsContextValue = ReturnType<typeof useDocsNotificationsSettings>
+import { type DocsSession, useDocsSession } from '~/session/docsSession'
+
+type DocsNotificationsContextValue = ReturnType<DocsSession['useDocsNotificationsSettings']>
 
 const DocsNotificationsContext = createContext<DocsNotificationsContextValue | null>(null)
 
 export function DocsNotificationsProvider({ children }: { children: ReactNode }) {
+  const { useDocsNotificationsSettings } = useDocsSession()
   const notificationSettings = useDocsNotificationsSettings()
   return <DocsNotificationsContext.Provider value={notificationSettings}>{children}</DocsNotificationsContext.Provider>
 }
