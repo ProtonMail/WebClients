@@ -295,6 +295,15 @@
       "${ BRAND_NAME } shop": [
         "Negozio di ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 gg."
+      ],
+      "7d": [
+        "7 gg."
+      ],
       "About ${ name }": [
         "Informazioni su ${ name }"
       ],
@@ -1432,6 +1441,9 @@
       "Show all": [
         "Mostra tutto"
       ],
+      "Show load history for ${ ip }": [
+        "Mostra la cronologia di caricamento per ${ ip }"
+      ],
       "Show more": [
         "Mostra di più"
       ],
@@ -2221,106 +2233,6 @@
         "Lo spazio di archiviazione è condiviso tra tutti i servizi ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Ottieni l'offerta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mese"
-      ],
-      "15 GB storage": [
-        "15 GB di archiviazione"
-      ],
-      "2 individual accounts": [
-        "2 account individuali"
-      ],
-      "2 TB of secure storage": [
-        "2 TB di archiviazione sicura"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB di spazio di archiviazione: 40x rispetto al tuo piano attuale"
-      ],
-      "3 TB of secure storage": [
-        "3 TB di archiviazione sicura"
-      ],
-      "500 GB of secure storage": [
-        "500 GB di archiviazione sicura"
-      ],
-      "6 individual accounts": [
-        "6 account individuali"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticazione 2FA integrata"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Gli sconti si basano sui prezzi mensili standard. Il tuo abbonamento si rinnoverà alla tariffa annuale standard al termine del ciclo di fatturazione."
-      ],
-      "Online document editor": [
-        "Editor di documenti online"
-      ],
-      "Recover previous file versions": [
-        "Recupera le versioni precedenti dei file"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protezione avanzata contro le minacce informatiche"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Cartelle, etichette e filtri illimitati"
-      ],
-      "Use your own email domain": [
-        "Usa il tuo dominio di posta elettronica"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Versione premium di ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Versione premium di ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Versione premium di ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Versione premium di ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Versione premium di ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "L'offerta più grande dell'anno"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "per 12 mesi"
-      ],
-      "Last chance to save big": [
-        "Ultima occasione per risparmiare alla grande"
-      ],
-      "Protect your entire tribe": [
-        "Proteggi tutta la tua tribù"
-      ],
-      "Protection for two in a single plan": [
-        "Copertura per due persone in un unico piano"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Rinnovo gratuito"
@@ -2476,6 +2388,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema nella console di amministrazione"
       ],
       "Application problem": [
         "Problema con l'applicazione"
@@ -5198,6 +5113,9 @@
       "Enter 6 digits": [
         "Inserisci il codice a 6 cifre"
       ],
+      "Enter a whole number": [
+        "Inserisci un numero intero"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Inserisci il tuo nome utente senza il dominio (@esempio.it)"
       ],
@@ -5476,6 +5394,9 @@
       "Process aborted": [
         "Processo interrotto"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Non è possibile utilizzare i file di recupero perché il tuo account non dispone di un file di recupero attivo. Prova un altro metodo di recupero."
+      ],
       "Request timed out": [
         "Timeout della richiesta"
       ],
@@ -5560,12 +5481,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Il nome della cartella è troppo lungo. Scegli un nome diverso."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Le chiavi nel tuo file di recupero non possono essere convalidate. Contatta l'assistenza."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Le chiavi nei tuoi file di ripristino non possono essere convalidate. Caricale singolarmente per maggiori informazioni."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Il nome dell'etichetta non è valido. Scegli un nome differente."
       ],
@@ -5593,11 +5508,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "Non è stato possibile calcolare il totale. Modifica l'importo e riprova."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Il file caricato non è un file di recupero né una chiave privata. Controlla il file e riprova."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Ci sono troppe cartelle nel tuo account esterno. Personalizza l'importazione per eliminare alcune cartelle."
       ],
       "There was an error, please try again.": [
         "Si è verificato un errore, riprova."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Questi file di recupero non corrispondono ai dati di recupero attuali del tuo account. Potrebbero essere obsoleti o appartenere a un account diverso. Prova un altro metodo di recupero."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Questo codice o link non è più valido. Riprova."
@@ -5628,6 +5549,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Questa frase non consente il recupero dell'account. Puoi generarne una nuova per assicurarti che il tuo account possa essere recuperato in futuro."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Questo file di recupero non corrisponde ai dati di recupero attuali del tuo account. Potrebbe essere obsoleto o appartenere a un account diverso. Prova un altro metodo di recupero."
       ],
       "This service account no longer exists.": [
         "Quest'account di servizio non esiste più."
@@ -9831,6 +9755,9 @@
       "We generated a strong password for you": [
         "Abbiamo generato una password sicura per te"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "È altamente consigliato avere più server in posizioni diverse per garantire la ridondanza."
+      ],
       "We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.": [
         "Monitoriamo il dark web per individuare i casi in cui le tue informazioni personali (come un indirizzo email o una password utilizzati su un sito di terze parti) vengano rese pubbliche o compromesse."
       ],
@@ -10656,6 +10583,9 @@
       "Automatic email forwarding": [
         "Inoltro automatico delle email"
       ],
+      "Average load": [
+        "Carico medio"
+      ],
       "Awarded": [
         "Premiato"
       ],
@@ -11179,6 +11109,9 @@
       "Notification email address": [
         "Indirizzo e-mail per la notifica"
       ],
+      "Now": [
+        "Adesso"
+      ],
       "Numbers": [
         "Numeri"
       ],
@@ -11235,6 +11168,9 @@
       ],
       "Payment method": [
         "Metodo di pagamento"
+      ],
+      "Peak load": [
+        "Picco di carico"
       ],
       "Pending": [
         "In attesa"
@@ -18724,9 +18660,6 @@
       ],
       "Billing cycle": [
         "Ciclo di fatturazione"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Blocca tracker e malware"

@@ -2212,106 +2212,6 @@
         "Der Speicherplatz wird von allen ${ BRAND_NAME }-Services gemeinsam genutzt."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Deal sichern"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/Monat"
-      ],
-      "15 GB storage": [
-        "15 GB Speicher"
-      ],
-      "2 individual accounts": [
-        "2 individuelle Konten"
-      ],
-      "2 TB of secure storage": [
-        "2 TB sicherer Speicher"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB Speicher: 40 Mal so viel wie dein aktuelles Abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB sicherer Speicher"
-      ],
-      "500 GB of secure storage": [
-        "500 GB sicherer Speicher"
-      ],
-      "6 individual accounts": [
-        "6 individuelle Konten"
-      ],
-      "Built-in 2FA authenticator": [
-        "Integrierter 2FA-Authenticator"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Die Rabatte basieren auf dem üblichen Monatspreis. Dein Abonnement verlängert sich nach Ablauf des Abrechnungszeitraums zum Standard-Jahrestarif."
-      ],
-      "Online document editor": [
-        "Online-Dokumenteneditor"
-      ],
-      "Recover previous file versions": [
-        "Stelle frühere Dateiversionen wieder her"
-      ],
-      "Stronger protection against cyber threats": [
-        "Stärkerer Schutz vor Cyberbedrohungen"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Unbegrenzte Anzahl von Ordnern, Kategorien und Filtern"
-      ],
-      "Use your own email domain": [
-        "Nutze deine eigene E-Mail-Domain"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } und ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Der größte Sale des Jahres"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "für 12 Monate"
-      ],
-      "Last chance to save big": [
-        "Letzte Chance auf satte Ersparnisse"
-      ],
-      "Protect your entire tribe": [
-        "Schütze deine ganze Gemeinschaft"
-      ],
-      "Protection for two in a single plan": [
-        "Schutz für zwei Personen in einem einzigen Tarif"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Kostenlose Verlängerung"
@@ -2467,6 +2367,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } Problem"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ],
       "Application problem": [
         "Anwendungsproblem"
@@ -5183,6 +5086,9 @@
       "Enter 6 digits": [
         "6 Ziffern eingeben"
       ],
+      "Enter a whole number": [
+        "Gib eine Ganzzahl ein"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Deinen Benutzernamen ohne die Domain (@example.com) eingeben"
       ],
@@ -5455,6 +5361,9 @@
       "Process aborted": [
         "Prozess abgebrochen"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Wiederherstellungsdateien können nicht verwendet werden, da für dein Konto keine aktive Wiederherstellungsdatei hinterlegt ist. Verwende stattdessen eine andere Wiederherstellungsmethode."
+      ],
       "Request timed out": [
         "Zeitüberschreitung bei der Anfrage"
       ],
@@ -5533,12 +5442,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Der Name des Ordners ist zu lang. Bitte wähle einen kürzeren Namen."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Die Schlüssel in deiner Wiederherstellungsdatei konnten nicht überprüft werden. Bitte kontaktiere den Support."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Die Schlüssel in deinen Wiederherstellungsdateien konnten nicht überprüft werden. Bitte lade die Dateien einzeln hoch, um weitere Informationen zu erhalten."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Der Name der Kategorie ist ungültig. Bitte wähle einen anderen Namen."
       ],
@@ -5560,11 +5463,17 @@
       "The total could not be calculated. Change the amount to try again.": [
         "Der Gesamtbetrag konnte nicht berechnet werden. Ändere den Betrag und versuche es erneut."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Die hochgeladene Datei ist weder eine Wiederherstellungsdatei noch ein privater Schlüssel. Bitte überprüfe die Datei und versuche es erneut."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Es gibt zu viele Ordner in deinem externen Konto. Bitte passe den Import an, um einige Ordner zu löschen."
       ],
       "There was an error, please try again.": [
         "Es ist ein Fehler aufgetreten. Bitte versuche es erneut."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Diese Wiederherstellungsdateien stimmen nicht mit den aktuellen Wiederherstellungsdaten deines Kontos überein. Möglicherweise sind sie veraltet oder gehören zu einem anderen Konto. Verwende stattdessen eine andere Wiederherstellungsmethode."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Dieser Code oder Link ist nicht mehr gültig. Bitte versuche es erneut."
@@ -5589,6 +5498,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Diese Phrase kann dein Konto nicht wiederherstellen. Du kannst eine neue Phrase erstellen, um sicherzustellen, dass dein Konto in Zukunft wiederhergestellt werden kann."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Diese Wiederherstellungsdatei stimmt nicht mit den aktuellen Wiederherstellungsdaten deines Kontos überein. Sie ist möglicherweise veraltet oder gehört zu einem anderen Konto. Verwende stattdessen eine andere Wiederherstellungsmethode."
       ],
       "To create non-private user accounts and access their accounts, you'll need to restore your administrator privileges.": [
         "Um nicht-private Benutzerkonten zu erstellen und auf ihre Konten zuzugreifen, musst du deine Administratorrechte wiederherstellen."
@@ -5628,6 +5540,9 @@
       ],
       "Uploaded files are not valid private keys. Please verify and try again.": [
         "Die hochgeladenen Dateien sind keine gültige privaten Schlüssel. Bitte überprüfe die Dateien und versuche es erneut."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Verwende eine E-Mail-Adresse mit einer Domain, für die SSO konfiguriert ist"
       ],
       "Username must begin with a letter or digit": [
         "Der Benutzername muss mit einem Buchstaben oder einer Ziffer beginnen."
@@ -7172,6 +7087,18 @@
       "${ calendarsToBeMergedCount } merged calendar": [
         "${ calendarsToBeMergedCount } zusammengeführter Kalender",
         "${ calendarsToBeMergedCount } zusammengeführte Kalender"
+      ],
+      "${ count } group": [
+        "${ count } Gruppe",
+        "${ count } Gruppen"
+      ],
+      "${ count } user": [
+        "${ count } Nutzer",
+        "${ count } Nutzer"
+      ],
+      "${ count } user connected": [
+        "${ count } Nutzer verbunden",
+        "${ count } Nutzer verbunden"
       ],
       "${ countriesCount } country enabled": [
         "${ countriesCount } Land aktiviert",
@@ -8958,6 +8885,9 @@
       "Push ${ mobileConfigArtifact } to every managed Mac using your MDM.": [
         "${ mobileConfigArtifact } mithilfe deines MDM auf jeden verwalteten Mac übertragen."
       ],
+      "Reading connections…": [
+        "Verbindungen werden abgerufen …"
+      ],
       "Recently used servers:": [
         "Zuletzt genutzte Server:"
       ],
@@ -9563,6 +9493,9 @@
       ],
       "Unverified email address.": [
         "Unbestätigte E-Mail-Adresse"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Aktualisiere die E-Mail-Adresse, die ${ userName } für die Anmeldung per SSO verwendet, beispielsweise nachdem sie bei Ihrem Identitätsanbieter geändert wurde. Die neue E-Mail-Adresse wird außerdem zu den E-Mail-Adressen des Benutzers hinzugefügt."
       ],
       "Upgrade anytime to bring over the rest": [
         "Jederzeit upgraden, um den Rest zu übertragen"
@@ -10424,6 +10357,9 @@
       ],
       "Access tokens": [
         "Zugangstoken"
+      ],
+      "Access:": [
+        "Zugriff:"
       ],
       "Account credit": [
         "Kontoguthaben"
@@ -11897,6 +11833,15 @@
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
       ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
       "Extended image generation": [
         "Erweiterte Bildgenerierung"
       ],
@@ -11909,11 +11854,20 @@
       "Limited messages and chat history": [
         "Begrenzte Nachrichten und Chatverlauf"
       ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
       "Maximum image generation": [
         "Maximale Bildgenerierung"
       ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
       "More image generation": [
         "Mehr Bildgenerierung"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ],
       "More usage": [
         "Mehr Nutzung"
@@ -12120,6 +12074,9 @@
       ],
       "Change password": [
         "Passwort ändern"
+      ],
+      "Change SSO email": [
+        "SSO-E-Mail-Adresse ändern"
       ],
       "Convert to SSO": [
         "Zu SSO konvertieren"
@@ -18045,6 +18002,9 @@
       "Sessions revoked": [
         "Sitzungen zurückgenommen"
       ],
+      "SSO email updated": [
+        "SSO-E-Mail-Adresse aktualisiert"
+      ],
       "User deleted": [
         "Benutzer gelöscht"
       ],
@@ -18515,9 +18475,6 @@
       "Billing cycle": [
         "Abrechnungszeitraum"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Tracker und Schadsoftware blockieren"
       ],
@@ -18568,6 +18525,9 @@
       ],
       "Change second password": [
         "Zusätzliches Passwort ändern"
+      ],
+      "Change SSO email": [
+        "SSO-E-Mail-Adresse ändern"
       ],
       "Choose a deployment method": [
         "Eine Bereitstellungsmethode wählen"
