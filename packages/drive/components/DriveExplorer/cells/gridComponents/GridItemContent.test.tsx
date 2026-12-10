@@ -33,7 +33,10 @@ describe('GridItemContent', () => {
 
     it('renders a thumbnail image when thumbnailUrl is provided', () => {
         renderWithProviders(<GridItemContent {...defaultProps} thumbnailUrl="blob:thumb" />);
-        expect(screen.getByRole('img')).toHaveAttribute('src', 'blob:thumb');
+        expect(screen.getByRole('img', { name: 'report.pdf, Adobe Portable Document Format (PDF)' })).toHaveAttribute(
+            'src',
+            'blob:thumb'
+        );
     });
 
     it('renders a folder icon for folders', () => {
@@ -64,6 +67,20 @@ describe('GridItemContent', () => {
     it('wraps content in a button when onClick is provided', () => {
         renderWithProviders(<GridItemContent {...defaultProps} onClick={vi.fn()} />);
         expect(screen.getByRole('button')).toBeInTheDocument();
+    });
+
+    it('names the button by the item name and type, since the icon is its only content', () => {
+        renderWithProviders(<GridItemContent {...defaultProps} onClick={vi.fn()} />);
+        expect(
+            screen.getByRole('button', { name: 'report.pdf, Adobe Portable Document Format (PDF)' })
+        ).toBeInTheDocument();
+    });
+
+    it('names a folder button as a folder', () => {
+        renderWithProviders(
+            <GridItemContent {...defaultProps} type={NodeType.Folder} name="My Folder" onClick={vi.fn()} />
+        );
+        expect(screen.getByRole('button', { name: 'My Folder, Folder' })).toBeInTheDocument();
     });
 
     it('renders the badge when provided', () => {

@@ -3,6 +3,7 @@ import { c } from 'ttag';
 import MiddleEllipsis from '@proton/components/components/ellipsis/MiddleEllipsis';
 import type { CellDefinitionConfig } from '@proton/drive/components/DriveExplorer/types';
 import { SignatureIcon } from '@proton/drive/components/SignatureIcon/SignatureIcon';
+import { getNodeTypeDescription } from '@proton/drive/modules/intl';
 import { nodeTypeComparator, stringComparator, SortField } from '@proton/drive/modules/sorting';
 import { NodeType } from '@proton/drive/sdk';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
@@ -38,12 +39,14 @@ export const NameCell = ({
     const hasExtension = extension.length > 0;
     const charsToDisplayEnd = hasExtension ? extension.length + CHARACTERS_BEFORE_EXTENSION : 0;
     const NodeIcon = getFileIcon(type === NodeType.File || type === NodeType.Photo ? mediaType || '' : 'Folder');
+    // The name is visible next to the icon, so the icon only tells the type
+    const typeDescription = getNodeTypeDescription(type, mediaType);
 
     return (
-        <span className="flex items-center flex-nowrap mr-4" aria-label={name}>
+        <span className="flex items-center flex-nowrap mr-4">
             {type === NodeType.Album && (
                 <MimeAlbum
-                    alt={c('Label').t`Album`}
+                    alt={typeDescription}
                     className="shrink-0 file-browser-list-item--icon mr-2"
                     // TODO: Create a proper scss file for this cell
                     style={isInvitation ? { filter: 'grayscale(100%)' } : undefined}
@@ -53,13 +56,13 @@ export const NameCell = ({
                 (thumbnailUrl ? (
                     <img
                         src={thumbnailUrl}
-                        alt={name}
+                        alt={typeDescription}
                         className="file-browser-list-item--thumbnail shrink-0 mr-2"
                         style={isInvitation ? { filter: 'grayscale(100%)' } : undefined}
                     />
                 ) : (
                     <NodeIcon
-                        alt={name}
+                        alt={typeDescription}
                         className="shrink-0 file-browser-list-item--icon mr-2"
                         style={isInvitation ? { filter: 'grayscale(100%)' } : undefined}
                     />

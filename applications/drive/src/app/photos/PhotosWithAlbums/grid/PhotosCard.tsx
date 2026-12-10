@@ -8,6 +8,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import Checkbox from '@proton/components/components/input/Checkbox';
+import { getMimeTypeDescription } from '@proton/drive/modules/intl';
 import { useThumbnail } from '@proton/drive/modules/thumbnails';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import { IcCloud } from '@proton/icons/icons/IcCloud';
@@ -21,7 +22,6 @@ import playCircleFilledIcon from '@proton/styles/assets/img/drive/play-circle-fi
 import clsx from '@proton/utils/clsx';
 
 import { SignatureIcon } from '../../../legacy/components/SignatureIcon';
-import { getMimeTypeDescription } from '../../../legacy/components/sections/helpers';
 import { stopPropagation } from '../../../utils/stopPropagation';
 import { usePhotosStore } from '../../usePhotos.store';
 import { formatVideoDuration } from './formatVideoDuration';
@@ -142,6 +142,8 @@ export const PhotosCard: FC<Props> = ({
                 onClick={onClick}
                 onKeyDown={onKeyDown}
                 tabIndex={0}
+                // Not a <button>: the card holds a checkbox and a favorite button, which can't be nested in one
+                // eslint-disable-next-line jsx-a11y/prefer-tag-over-role
                 role="button"
                 aria-busy={!isLoaded}
             >
