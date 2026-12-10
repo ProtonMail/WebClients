@@ -383,6 +383,15 @@
       "${ BRAND_NAME } shop": [
         "Loja ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24h"
+      ],
+      "30d": [
+        "30d"
+      ],
+      "7d": [
+        "7d"
+      ],
       "About ${ name }": [
         "Sobre o ${ name }"
       ],
@@ -1667,9 +1676,6 @@
       "Open navigation": [
         "Abrir navegação"
       ],
-      "Open recovery settings": [
-        "Abrir configurações de recuperação"
-      ],
       "Open settings": [
         "Abrir configurações"
       ],
@@ -2265,7 +2271,7 @@
         "Testar configuração do SAML"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Toggle calendar list": [
         "Alternar lista de calendário"
@@ -2568,7 +2574,7 @@
         "${ ips } servidores VPN dedicados"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_APP_NAME }"
+        "Assistente de IA ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuário)",
@@ -2578,14 +2584,14 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } licenças"
+        "Licenças ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licenças de assistente de escrita"
+        "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -2604,16 +2610,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença do ${ LUMO_APP_NAME }",
-        "${ seats } licenças do ${ LUMO_APP_NAME }"
+        "${ seats } licença ${ LUMO_APP_NAME }",
+        "${ seats } licenças ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -2930,7 +2936,7 @@
         "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ LUMO_SHORT_APP_NAME } ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
       ],
       "Trial expires on ${ formattedDate }": [
         "Avaliação expira em ${ formattedDate }"
@@ -3024,10 +3030,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -3164,106 +3170,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "O espaço de armazenamento é compartilhado entre todos os serviços da ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveitar a oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mês"
-      ],
-      "15 GB storage": [
-        "15 GB de armazenamento"
-      ],
-      "2 individual accounts": [
-        "2 contas individuais"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de armazenamento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de armazenamento: 40x o seu plano atual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de armazenamento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de armazenamento seguro"
-      ],
-      "6 individual accounts": [
-        "6 contas individuais"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador A2F integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
-      ],
-      "Online document editor": [
-        "Editor de documentos on-line"
-      ],
-      "Recover previous file versions": [
-        "Recupere versões anteriores de arquivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Proteção mais forte contra ameaças cibernéticas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Pastas, marcadores e filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Use o seu próprio domínio de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "A maior promoção do ano"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "por 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última chance de economizar muito"
-      ],
-      "Protect your entire tribe": [
-        "Proteja toda a sua tribo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteção para duas pessoas em um único plano"
       ]
     },
     "Billing cycle": {
@@ -3619,7 +3525,10 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -7714,6 +7623,9 @@
       "Enter 6 digits": [
         "Insira 6 dígitos"
       ],
+      "Enter a whole number": [
+        "Informe um número inteiro"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Insira seu nome de usuário sem o domínio (@example.com)"
       ],
@@ -8228,6 +8140,9 @@
       "Session expired. Please refresh the page.": [
         "A sessão expirou. Atualize a página."
       ],
+      "Sign in again to create your address": [
+        "Inicie sessão novamente para criar seu endereço"
+      ],
       "Signature is missing": [
         "Assinatura ausente"
       ],
@@ -8329,12 +8244,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "O nome da pasta é muito longo. Escolha um nome diferente."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "A chaves em seu arquivo de recuperação não podem ser validadas. Contate o suporte."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "As chaves em seu arquivo de recuperação não podem ser validadas.Carregue-as individualmente para obter mais informações."
       ],
       "The label name is invalid. Please choose a different name.": [
         "O nome do marcador não é válido. Escolha um nome diferente."
@@ -8581,6 +8490,9 @@
       ],
       "You must set a name": [
         "Você deve especificar um nome"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
       ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Você precisa ter um endereço de domínio personalizado ativo para gerar um token de envio SMTP."
@@ -10721,13 +10633,13 @@
         "${ inviterEmailJSX } quer compartilhar dados com você em ${ PASS_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui ${ BRAND_NAME } assistente de escrita Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "${ MAIL_APP_NAME } e ${ CALENDAR_APP_NAME }"
@@ -11005,9 +10917,6 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**O telefone de recuperação, por si só, não permite que você recupere seus dados criptografados** após redefinir sua senha."
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Sua frase de recuperação e seu arquivo de recuperação serão invalidados:** você poderá gerar novos dados de recuperação depois."
-      ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } mais",
         "+ ${ invisibleCount } mais"
@@ -11236,7 +11145,7 @@
         "Permitir que os usuários se conectem a servidores compartilhados seguros na seção **Países** do aplicativo ${ VPN_APP_NAME }."
       ],
       "Allow your organization to use the ${ LUMO_APP_NAME } API": [
-        "Permite que sua organização use a API do ${ LUMO_APP_NAME }"
+        "Permite que sua organização use a API de ${ LUMO_APP_NAME }"
       ],
       "Allowing QR code sign-in will let you sign in by scanning a QR code if you forget your password. All you need is to be signed in to a ${ BRAND_NAME } service on another device.": [
         "Ao ativar o início de sessão por código QR, você poderá fazer o início de sessão digitalizando um código QR caso esqueça sua senha. Basta estar conectado a um serviço da ${ BRAND_NAME } em outro dispositivo."
@@ -12643,6 +12552,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "Apenas confirme sua seleção e faremos o restante."
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Mantenha esta página aberta. Assim que seu administrador aprovar, você pode definir sua nova senha."
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "Mantenha suas informações mais seguras e privadas com estes guias e dicas."
       ],
@@ -13840,7 +13752,7 @@
         "Este arquivo é muito grande para visualizar"
       ],
       "This Gmail address is registered with another ${ BRAND_NAME } account (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI, and others). We're working to make this connection seamless, but for now you'll need to take a few steps.": [
-        "Este endereço do Gmail está cadastrado em outra conta ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI e outros). Estamos trabalhando para simplificar essa conexão, mas, por enquanto, você precisará seguir algumas etapas."
+        "Este endereço do Gmail está cadastrado em outra conta da ${ BRAND_NAME } (${ VPN_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ WALLET_SHORT_APP_NAME }, ${ LUMO_SHORT_APP_NAME } AI e outros). Estamos trabalhando para simplificar essa conexão, mas por enquanto você precisará seguir algumas etapas."
       ],
       "This Gmail is already connected to your ${ BRAND_NAME } account. There's nothing else you need to do.": [
         "Este Gmail já está conectado à sua conta ${ BRAND_NAME }. Você não precisa fazer mais nada."
@@ -15537,7 +15449,7 @@
         "Próximo período"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Abrir ${ LUMO_SHORT_APP_NAME } / entrada de foco"
+        "Abrir ${ LUMO_SHORT_APP_NAME } / focar no campo de entrada"
       ],
       "Open command panel": [
         "Abrir painel de comandos"
@@ -15612,7 +15524,7 @@
     },
     "Keyboard shortcut section name": {
       "${ LUMO_SHORT_APP_NAME } shortcuts": [
-        "Atalhos do ${ LUMO_SHORT_APP_NAME }"
+        "Atalhos de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Action shortcuts": [
         "Atalhos de ação"
@@ -16749,6 +16661,9 @@
       "Managed Companies": [
         "Empresas gerenciadas"
       ],
+      "Managed service provider (MSP)": [
+        "Gerenciar provedor de serviço (MSP)"
+      ],
       "Managers": [
         "Gestores"
       ],
@@ -16892,6 +16807,9 @@
       ],
       "Notifications": [
         "Notificações"
+      ],
+      "Now": [
+        "Agora"
       ],
       "Numbers": [
         "Números"
@@ -17822,7 +17740,7 @@
         "Obter ${ VPN_APP_NAME }"
       ],
       "Get help from ${ LUMO_SHORT_APP_NAME }": [
-        "Obtenha ajuda do ${ LUMO_SHORT_APP_NAME }"
+        "Obtenha ajuda de ${ LUMO_SHORT_APP_NAME }"
       ],
       "Groups": [
         "Grupos"
@@ -17928,6 +17846,9 @@
       ],
       "Reactivate subscription": [
         "Reativar assinatura"
+      ],
+      "Recovery settings": [
+        "Configurações de recuperação"
       ],
       "Request an invite": [
         "Solicitar um convite"
@@ -18212,7 +18133,7 @@
     },
     "lumo_signup_2025: Info": {
       "Protect your entire business. Get ${ LUMO_SHORT_APP_NAME } Professional with all ${ BRAND_NAME } for Business apps and premium features.": [
-        "Proteja toda a sua empresa. Obtenha o ${ LUMO_SHORT_APP_NAME } Profissional com todos os aplicativos ${ BRAND_NAME } for Business e recursos premium."
+        "Proteja toda a sua empresa. Obtenha ${ LUMO_SHORT_APP_NAME } Professional com todos os aplicativos da ${ BRAND_NAME } for Business e recursos premium."
       ]
     },
     "lumo_signup_2025: title": {
@@ -18257,7 +18178,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -19085,13 +19006,13 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -22431,14 +22352,9 @@
         "Faça upgrade para ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Não foi possível gerar as chaves. Para ativar a proteção pós-quântica, você precisará concluir a geração de suas novas chaves de criptografia pós-quântica.\n\n${ goToSettingsLink } e selecione 'Gerar chaves ausentes'."
-      ]
-    },
     "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Não foi possível gerar as chaves de endereço. Para ativar a proteção pós-quântica, você precisará concluir a geração de suas novas chaves de criptografia pós-quântica para cada endereço.\n\n${ goToSettingsLink } e selecione 'Gerar chaves ausentes'."
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Não foi possível gerar as chaves de endereço. Para ativar a proteção pós-quântica, você precisará concluir a geração de suas novas chaves de criptografia pós-quântica para cada endereço."
       ]
     },
     "PQC compatibility warning": {
@@ -22467,14 +22383,14 @@
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Vá para ${ encryptionAndKeysSettingsTitle }"
       ],
+      "Keep recovery phrase": [
+        "Manter frase de recuperação"
+      ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Tente novamente. Se não funcionar, entre em contato com nossa equipe de suporte ao cliente."
       ],
-      "Post-quantum protection": [
-        "Proteção pós-quântica"
-      ],
-      "Post-quantum protection is enabled": [
-        "Proteção pós-quântica está ativada"
+      "Post-quantum protection is on": [
+        "Proteção pós-quântica está ligada"
       ]
     },
     "pqc-optin: Action": {
@@ -22483,14 +22399,6 @@
       ],
       "Got it": [
         "Entendi"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Não se esqueça de gerar novos dados de recuperação."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Proteção pós-quântica está ativada."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22502,6 +22410,9 @@
       ],
       "Opting into post-quantum protection": [
         "Optando pela proteção pós-quântica"
+      ],
+      "Updating recovery phrase": [
+        "Atualizando frase de recuperação"
       ]
     },
     "Primary timezone": {
@@ -25800,8 +25711,8 @@
         "${ ipAddresses } servidores dedicados"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant for ${ maxAi } user": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } para ${ maxAi } usuário",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } para ${ maxAi } usuários"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } para ${ maxAi } usuário",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } para ${ maxAi } usuários"
       ],
       "${ n } calendar per user": [
         "${ n } calendário por usuario",
@@ -26986,10 +26897,10 @@
         "${ friendsSubscribed } amigos(as) inscritos(as)"
       ],
       "${ LUMO_APP_NAME } API": [
-        "API do ${ LUMO_APP_NAME }"
+        "API de ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MAIL_APP_NAME } Bridge": [
         "${ MAIL_APP_NAME } Bridge"
@@ -27300,9 +27211,6 @@
       ],
       "Billing periods": [
         "Períodos de faturamento"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Bloqueie rastreadores e malware"
@@ -28266,6 +28174,9 @@
       ],
       "Manage passwords & vaults": [
         "Gerenciar senhas e cofres"
+      ],
+      "Managers": [
+        "Gestores"
       ],
       "Messages": [
         "Mensagens"

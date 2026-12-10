@@ -1161,9 +1161,6 @@
       "Open navigation": [
         "Buksan ang navigation"
       ],
-      "Open recovery settings": [
-        "Buksan ang mga setting sa recovery"
-      ],
       "Open settings": [
         "Buksan ang mga setting"
       ],
@@ -2433,106 +2430,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Ang espasyo ng storage ay naka-share sa lahat ng serbisyo ng ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Kunin ang deal"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/buwan"
-      ],
-      "15 GB storage": [
-        "15 GB storage"
-      ],
-      "2 individual accounts": [
-        "2 indibidwal na account"
-      ],
-      "2 TB of secure storage": [
-        "2 TB na secure na storage"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB storage: 40x ng kasalukuyang plano"
-      ],
-      "3 TB of secure storage": [
-        "3 TB na secure na storage"
-      ],
-      "500 GB of secure storage": [
-        "500 GB na secure na storage"
-      ],
-      "6 individual accounts": [
-        "6 na indibidwal na account"
-      ],
-      "Built-in 2FA authenticator": [
-        "Built-in na 2FA authenticator"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Ang mga diskwento ay nakabatay sa standard na buwanang pagpepresyo. Magre-renew ang iyong subscription sa standard na taunang rate kapag natapos ang siklo ng pagsingil."
-      ],
-      "Online document editor": [
-        "Online na editor ng dokumento"
-      ],
-      "Recover previous file versions": [
-        "I-recover ang mga nakaraang bersyon ng file"
-      ],
-      "Stronger protection against cyber threats": [
-        "Mas malakas na proteksyon laban sa mga cyber threat"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Walang limitasyong mga folder, label, at filter"
-      ],
-      "Use your own email domain": [
-        "Gamitin ang sariling domain ng email"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, at ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, at ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, at ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Pinakamalaking sale ng taon"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "para sa 12 buwan"
-      ],
-      "Last chance to save big": [
-        "Huling pagkakataon para makatipid nang malaki"
-      ],
-      "Protect your entire tribe": [
-        "Protektahan ang buong pamilya mo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteksyon para sa dalawa sa isang plano"
       ]
     },
     "Billing cycle": {
@@ -7038,12 +6935,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Masyadong mahaba ang pangalan ng folder. Mangyaring pumili ng ibang pangalan."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Hindi ma-validate ang mga key sa recovery file. Mangyaring makipag-ugnayan sa suporta."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Hindi ma-validate ang mga key sa mga recovery file. Paki-upload nang paisa-isa para sa karagdagang impormasyon."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Hindi valid ang pangalan ng label. Mangyaring pumili ng ibang pangalan."
@@ -19036,16 +18927,6 @@
         "I-upgrade sa ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Hindi makabuo ng mga key. Upang i-activate ang post-quantum protection, kakailanganin mong tapusin ang pag-generate ng iyong mga bagong post-quantum encryption key.\n\n${ goToSettingsLink } at piliin ang 'Generate missing keys'."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Hindi makabuo ng mga address key. Upang i-activate ang post-quantum protection, kakailanganin mong tapusin ang pag-generate ng iyong mga bagong post-quantum encryption key para sa bawat address.\n\n${ goToSettingsLink } at piliin ang 'Generate missing keys'."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Kailangang i-update ang lahat ng ${ BRAND_NAME } app**: hindi gagana ang mga bagong key sa mas lumang mga bersyon ng app."
@@ -19074,12 +18955,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Pakisubukang muli. Kung hindi iyon gumana, makipag-ugnayan sa aming team ng suporta sa customer."
-      ],
-      "Post-quantum protection": [
-        "Post-quantum protection"
-      ],
-      "Post-quantum protection is enabled": [
-        "Pinagana ang post-quantum protection"
       ]
     },
     "pqc-optin: Action": {
@@ -19088,14 +18963,6 @@
       ],
       "Got it": [
         "Naintindihan ko"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Huwag kalimutang mag-generate ng bagong data ng recovery."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Pinagana ang post-quantum protection."
       ]
     },
     "pqc-optin: Progress status": {
@@ -23415,9 +23282,6 @@
       ],
       "Billing cycle": [
         "Siklo ng pagsingil"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "I-block ang mga tracker at malware"

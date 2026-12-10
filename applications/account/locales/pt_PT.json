@@ -1502,9 +1502,6 @@
       "Open navigation": [
         "Abrir navegação"
       ],
-      "Open recovery settings": [
-        "Abrir definições de recuperação"
-      ],
       "Open settings": [
         "Abrir as definições"
       ],
@@ -2941,106 +2938,6 @@
         "O espaço de armazenamento é partilhado por todos os serviços da ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveite a oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mês"
-      ],
-      "15 GB storage": [
-        "15 GB de armazenamento"
-      ],
-      "2 individual accounts": [
-        "2 contas individuais"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de armazenamento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de armazenamento: 40x o seu plano atual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de armazenamento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de armazenamento seguro"
-      ],
-      "6 individual accounts": [
-        "6 contas individuais"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador 2FA integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Os descontos são calculados com base no preço mensal padrão. A sua subscrição será renovada à tarifa anual padrão quando o ciclo de faturação terminar."
-      ],
-      "Online document editor": [
-        "Editor de documentos online"
-      ],
-      "Recover previous file versions": [
-        "Recupere as versões anteriores do ficheiro"
-      ],
-      "Stronger protection against cyber threats": [
-        "Proteção reforçada contra ciberameaças"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Pastas, etiquetas e filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Utilize o seu próprio domínio de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "A maior promoção do ano"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "durante 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última oportunidade para poupar em grande"
-      ],
-      "Protect your entire tribe": [
-        "Proteja toda a sua tribo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteção para dois num único plano"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Renovação gratuita"
@@ -3392,6 +3289,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema com o ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema da 'Consola de Administrador'"
       ],
       "Application problem": [
         "Problema de aplicação"
@@ -5587,6 +5487,9 @@
       "To start, give your organization a name.": [
         "Para começar, dê um nome à sua organização."
       ],
+      "Too many devices are connected to your account. To use ${ BRAND_NAME } on a new device or browser, end all existing sessions. You'll be signed out on every device.": [
+        "Estão ligados à sua conta demasiados dispositivos . Para utilizar o ${ BRAND_NAME } num novo dispositivo ou navegador, termine todas as sessões existentes. Será terminada a sua sessão em cada dispositivo."
+      ],
       "Track the status and activity of your referrals": [
         "Acompanhe o estado e a atividade das suas referências"
       ],
@@ -7352,6 +7255,9 @@
       "Enter 6 digits": [
         "Introduza 6 algarismos"
       ],
+      "Enter a whole number": [
+        "Insira um número inteiro"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Introduza o seu nome de utilizador sem o domínio (@example.com)"
       ],
@@ -7794,6 +7700,9 @@
       "Session expired. Please refresh the page.": [
         "A sessão expirou. Atualize a página."
       ],
+      "Sign in again to create your address": [
+        "Inicie a sessão para ativar o seu endereço"
+      ],
       "Signature is missing": [
         "Assinatura em falta"
       ],
@@ -7868,12 +7777,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "O nome da pasta é muito longo. Escolha um nome diferente."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Não é possível validar as chaves no seu ficheiro de recuperação. Contacte o serviço de apoio ao cliente."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Não é possível validar as chaves no seu ficheiro de recuperação. Para mais informações, envie-as individualmente."
       ],
       "The label name is invalid. Please choose a different name.": [
         "O nome da etiqueta não é válido. Escolha um nome diferente."
@@ -7957,10 +7860,13 @@
         "Para criar contas de utilizadores não privados e aceder às suas contas, será necessário restaurar os seus privilégios de administrador."
       ],
       "Too many requests. Please try again after ${ date }": [
-        "Demasiados pedidos. Tente novamente após ${ date }"
+        "Demasiados pedidos. Por favor, tente novamente depois de ${ date }"
       ],
       "Too many requests. Please try again later": [
-        "Demasiados pedidos. Tente novamente mais tarde"
+        "Demasiados pedidos. Por favor, tente novamente mais tarde"
+      ],
+      "Too many server errors, please try again later": [
+        "Demasiados erros de servidor. Por favor, tente novamente mais tarde"
       ],
       "Too many server requests, please try again later": [
         "Demasiados pedidos de servidor. Por favor, tente novamente mais tarde"
@@ -21020,16 +20926,6 @@
         "Atualizar para ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Não foi possível gerar as chaves. Para ativar a proteção pós-quântica, precisará de concluir a geração das suas novas chaves de encriptação pós-quântica.\n\n${ goToSettingsLink } e selecione \"Gerar chaves em falta\"."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Não foi possível gerar as chaves de endereço. Para ativar a proteção pós-quântica, precisará de concluir a geração das suas novas chaves de encriptação pós-quântica para cada endereço.\n\n${ goToSettingsLink } e selecione \"Gerar chaves em falta\"."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Deve atualizar todas as aplicações da ${ BRAND_NAME }**: as suas novas chaves não funcionarão em versões mais antigas das aplicações."
@@ -21058,12 +20954,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Por favor, tente novamente. Se isso não funcionar, contacte a nossa equipa de apoio ao cliente."
-      ],
-      "Post-quantum protection": [
-        "Proteção pós-quântica"
-      ],
-      "Post-quantum protection is enabled": [
-        "A proteção pós-quântica está ativada"
       ]
     },
     "pqc-optin: Action": {
@@ -21072,14 +20962,6 @@
       ],
       "Got it": [
         "Percebi"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Não se esqueça de gerar novos dados de recuperação."
-      ],
-      "Post-quantum protection is enabled.": [
-        "A proteção pós-quântica está ativada."
       ]
     },
     "pqc-optin: Progress status": {
@@ -25714,9 +25596,6 @@
       "Billing periods": [
         "Períodos de faturação"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Bloqueie rastreadores e malware"
       ],
@@ -26622,6 +26501,9 @@
       ],
       "Manage managers": [
         "Gerir os gestores"
+      ],
+      "Managers": [
+        "Gestores"
       ],
       "Messages": [
         "Mensagens"

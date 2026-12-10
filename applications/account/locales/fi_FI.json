@@ -1268,9 +1268,6 @@
       "Open navigation": [
         "Avaa navigaatio"
       ],
-      "Open recovery settings": [
-        "Avaa palautusasetukset"
-      ],
       "Open settings": [
         "Avaa asetukset"
       ],
@@ -2558,106 +2555,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Tallennustila jaetaan kaikkien ${ BRAND_NAME }-palveluiden kesken."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Hanki tarjous"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/kuukausi"
-      ],
-      "15 GB storage": [
-        "15 Gt tallennustilaa"
-      ],
-      "2 individual accounts": [
-        "2 erillistä tiliä"
-      ],
-      "2 TB of secure storage": [
-        "2 Tt suojattua tallennustilaa"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 Gt tallennustilaa: 40x nykyinen tilauksesi"
-      ],
-      "3 TB of secure storage": [
-        "3 Tt suojattua tallennustilaa"
-      ],
-      "500 GB of secure storage": [
-        "500 Gt suojattua tallennustilaa"
-      ],
-      "6 individual accounts": [
-        "6 erillistä tiliä"
-      ],
-      "Built-in 2FA authenticator": [
-        "Sisäänrakennettu kaksivaiheinen todentaja"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Alennukset perustuvat normaaliin kuukausihintaan. Tilauksesi uusiutuu normaaliin vuosihintaan, kun laskutusjakso päättyy."
-      ],
-      "Online document editor": [
-        "Dokumenttieditori verkossa"
-      ],
-      "Recover previous file versions": [
-        "Palauta aiempia tiedostoversioita"
-      ],
-      "Stronger protection against cyber threats": [
-        "Vahvempi suoja kyberuhkia vastaan"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Rajattomasti kansioita, tunnisteita ja suodattimia"
-      ],
-      "Use your own email domain": [
-        "Käytä omaa sähköpostin verkkotunnusta"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } ja ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ja ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Vuoden muhkeimmat alennukset"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "12 kuukaudeksi"
-      ],
-      "Last chance to save big": [
-        "Viimeinen mahdollisuus säästää isosti"
-      ],
-      "Protect your entire tribe": [
-        "Suojaa koko heimosi"
-      ],
-      "Protection for two in a single plan": [
-        "Suojaus kahdelle yhdellä tilauksella"
       ]
     },
     "Billing cycle": {
@@ -7211,12 +7108,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Kansion nimi on liian pitkä. Valitse eri nimi."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Palautustiedostosi avaimia ei voida vahvistaa. Ota yhteyttä asiakaspalveluun."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Palautustiedostojesi avaimia ei voida vahvistaa. Lataa yksitellen nähdäksesi lisätietoja."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Tunnisteen nimi on virheellinen. Valitse eri nimi."
@@ -19445,16 +19336,6 @@
         "Päivitä ${ upsellPlanTitle } -tilaukseen"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Avaimia ei voitu luoda. Aktivoidaksenne post-kvanttisuojauksen, teidän on viimeisteltävä uusien post-kvanttisalausavaimienne luominen.\n\n${ goToSettingsLink } ja valitkaa 'Luo puuttuvat avaimet'."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Osoiteavaimia ei voitu luoda. Aktivoidaksenne post-kvanttisuojauksen, teidän on viimeisteltävä uusien post-kvanttisalausavaimien luominen jokaiselle osoitteelle.\n\n${ goToSettingsLink } ja valitkaa 'Luo puuttuvat avaimet'."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Teidän on päivitettävä kaikki ${ BRAND_NAME }-sovellukset**: uudet avaimenne eivät toimi vanhemmissa sovellusversioissa."
@@ -19483,12 +19364,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Yritä uudelleen. Jos se ei toimi, ota yhteyttä asiakaspalveluumme."
-      ],
-      "Post-quantum protection": [
-        "Post-kvanttisuojaus"
-      ],
-      "Post-quantum protection is enabled": [
-        "Post-kvanttisuojaus on käytössä"
       ]
     },
     "pqc-optin: Action": {
@@ -19497,14 +19372,6 @@
       ],
       "Got it": [
         "Selvä"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Muista luoda uudet palautustiedot."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Post-kvanttisuojaus on käytössä."
       ]
     },
     "pqc-optin: Progress status": {
@@ -23877,9 +23744,6 @@
       ],
       "Billing cycle": [
         "Laskutusjakso"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Estä seuranta ja haittasisältö"

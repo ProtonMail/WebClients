@@ -383,6 +383,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } κατάστημα"
       ],
+      "24h": [
+        "24ωρο"
+      ],
+      "30d": [
+        "30ημ"
+      ],
+      "7d": [
+        "7ημ"
+      ],
       "About ${ name }": [
         "Σχετικά με το ${ name }"
       ],
@@ -1667,9 +1676,6 @@
       "Open navigation": [
         "Άνοιγμα μενού πλοήγησης"
       ],
-      "Open recovery settings": [
-        "Άνοιγμα ρυθμίσεων αποκατάστασης"
-      ],
       "Open settings": [
         "Άνοιγμα ρυθμίσεων"
       ],
@@ -2110,6 +2116,9 @@
       ],
       "Show less": [
         "Εμφάνιση λιγότερων"
+      ],
+      "Show load history for ${ ip }": [
+        "Εμφάνιση ιστορικού φόρτου για ${ ip }"
       ],
       "Show more": [
         "Εμφάνιση περισσότερων"
@@ -3166,106 +3175,6 @@
         "Ο χώρος αποθήκευσης μοιράζεται μεταξύ όλων των ${ BRAND_NAME } υπηρεσιών."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Αποκτήστε την προσφορά"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/μήνα"
-      ],
-      "15 GB storage": [
-        "15 GB αποθήκευσης"
-      ],
-      "2 individual accounts": [
-        "2 ατομικοί λογαριασμοί"
-      ],
-      "2 TB of secure storage": [
-        "2 TB ασφαλούς αποθήκευσης"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB αποθήκευσης: 40x το τρέχον πρόγραμμά σας"
-      ],
-      "3 TB of secure storage": [
-        "3 TB ασφαλούς αποθήκευσης"
-      ],
-      "500 GB of secure storage": [
-        "500 GB ασφαλούς αποθήκευσης"
-      ],
-      "6 individual accounts": [
-        "6 ατομικοί λογαριασμοί"
-      ],
-      "Built-in 2FA authenticator": [
-        "Ενσωματωμένη εφαρμογή ταυτοποίησης δύο παραγόντων"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Οι εκπτώσεις βασίζονται στην τυπική μηνιαία τιμολόγηση. Η συνδρομή σας θα ανανεωθεί με την τυπική ετήσια χρέωση όταν λήξει ο κύκλος χρέωσης."
-      ],
-      "Online document editor": [
-        "Online επεξεργαστής εγγράφων"
-      ],
-      "Recover previous file versions": [
-        "Ανάκτηση προηγούμενων εκδόσεων αρχείων"
-      ],
-      "Stronger protection against cyber threats": [
-        "Ισχυρότερη προστασία από τις απειλές στον κυβερνοχώρο"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
-      ],
-      "Use your own email domain": [
-        "Χρησιμοποιήστε τον δικό σας τομέα email"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Οι μεγαλύτερες εκπτώσεις της χρονιάς"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "για 12 μήνες"
-      ],
-      "Last chance to save big": [
-        "Τελευταία ευκαιρία για μεγάλη εξοικονόμηση"
-      ],
-      "Protect your entire tribe": [
-        "Προστατέψτε ολόκληρη τη φυλή σας"
-      ],
-      "Protection for two in a single plan": [
-        "Προστασία για δύο άτομα σε ένα ενιαίο πλάνο"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Δωρεάν ανανέωση"
@@ -3620,6 +3529,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } πρόβλημα"
+      ],
+      "Admin Console problem": [
+        "Πρόβλημα στην Κονσόλα Διαχείρισης"
       ],
       "Application problem": [
         "Πρόβλημα εφαρμογής"
@@ -7714,6 +7626,9 @@
       "Enter 6 digits": [
         "Εισάγετε 6 ψηφία"
       ],
+      "Enter a whole number": [
+        "Εισαγάγετε έναν ακέραιο αριθμό"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Εισάγετε το όνομα χρήστη σας χωρίς τον τομέα (@example.com)"
       ],
@@ -8185,6 +8100,9 @@
       "Process aborted": [
         "Η διαδικασία ματαιώθηκε"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Τα αρχεία ανάκτησης δεν μπορούν να χρησιμοποιηθούν γιατί ο λογαριασμός σας δεν έχει κάποιο ενεργό αρχείο ανάκτησης. Δοκιμάστε άλλη μέθοδο ανάκτησης."
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "Αφαιρέθηκε ο διπλότυπος παραλήπτης: ${ joinedRecipients }",
         "Αφαιρέθηκαν οι εξής διπλότυποι παραλήπτες: ${ joinedRecipients }"
@@ -8227,6 +8145,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "Η συνεδρία έληξε. Παρακαλούμε ανανεώστε τη σελίδα."
+      ],
+      "Sign in again to create your address": [
+        "Συνδεθείτε ξανά για να δημιουργήσετε τη διεύθυνσή σας"
       ],
       "Signature is missing": [
         "Λείπει η υπογραφή"
@@ -8330,12 +8251,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Υπερβολικό μήκος ονόματος φακέλου. Παρακαλούμε δοκιμάστε ένα συντομότερο."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Αδυναμία επικύρωσης των κλειδιών στο αρχείο σας επαναφοράς. Παρακαλούμε επικοινωνήστε με την υποστήριξη."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Αδυναμία επικύρωσης των κλειδιών στα αρχεία σας επαναφοράς. Για περισσότερες πληροφορίες, παρακαλούμε ανεβάστε τα μεμονωμένα."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Μη έγκυρο όνομα ετικέτας. Παρακαλούμε δοκιμάστε ένα διαφορετικό."
       ],
@@ -8372,11 +8287,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "Το μεταφορτωμένο αρχείο δεν ταιριάζει με το πρωτότυπο. Παρακαλούμε δοκιμάστε ξανά."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Το ανεβασμένο αρχείο δεν είναι αρχείο ανάκτησης ή ιδιωτικό κλειδί. Ελέγξτε το αρχείο και δοκιμάστε ξανά."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Υπερβολικός αριθμός φακέλων στον εξωτερικό λογαριασμό σας. Παρακαλούμε προσαρμόστε την εισαγωγή, προς διαγραφή μερικών φακέλων."
       ],
       "There was an error, please try again.": [
         "Παρουσιάστηκε σφάλμα, παρακαλούμε προσπαθήστε ξανά."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Αυτά τα αρχεία ανάκτησης δεν ταιριάζουν με τα τρέχοντα δεδομένα ανάκτησης του λογαριασμού σας. Μπορεί να είναι παλιά ή να ανήκουν σε διαφορετικό λογαριασμό. Δοκιμάστε άλλη μέθοδο ανάκτησης."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Αυτός ο κωδικός ή ο σύνδεσμος δεν ισχύει πλέον. Παρακαλούμε δοκιμάστε ξανά."
@@ -8428,6 +8349,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Αυτή η φράση δεν μπορεί να ανακτήσει τον λογαριασμό σας. Μπορείτε να δημιουργήσετε έναν νέο για να διασφαλίσετε ότι ο λογαριασμός σας θα μπορεί να ανακτηθεί στο μέλλον."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Αυτό το αρχείο ανάκτησης δεν ταιριάζει με τα τρέχοντα δεδομένα ανάκτησης του λογαριασμού σας. Μπορεί να είναι παλιό ή να ανήκει σε διαφορετικό λογαριασμό. Δοκιμάστε άλλη μέθοδο ανάκτησης."
       ],
       "This service account no longer exists.": [
         "Αυτός ο λογαριασμός υπηρεσίας δεν υπάρχει πλέον."
@@ -8527,6 +8451,9 @@
       ],
       "Wrong billing address": [
         "Λανθασμένη διεύθυνσης χρέωσης"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Λανθασμένη φράση αποκατάστασης. Δοκιμάστε ξανά ή δημιουργήστε μια νέα."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Λανθασμένη φράση ανάκτησης. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο ανάκτησης."
@@ -11005,8 +10932,8 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Το τηλέφωνο ανάκτησης από μόνο του δε σας επιτρέπει να ανακτήσετε τα κρυπτογραφημένα δεδομένα σας** μετά την επαναφορά του κωδικού πρόσβασής σας."
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Η φράση ανάκτησης και το αρχείο ανάκτησης θα ακυρωθούν:** μπορείτε να δημιουργήσετε νέα δεδομένα ανάκτησης αργότερα."
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Η φράση αποκατάστασης και το αρχείο αποκατάστασής σας θα καταστούν άκυρα:** μπορείτε να δημιουργήσετε νέα σε μεταγενέστερο χρόνο."
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Περισσότερο",
@@ -14415,6 +14342,9 @@
       "We generated a strong password for you": [
         "Δημιουργήσαμε έναν ισχυρό κωδικό πρόσβασης για εσάς"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Συνιστούμε θερμά τη χρήση πολλαπλών διακομιστών σε διαφορετικές τοποθεσίες, ώστε να διασφαλίζεται η πλεονασματικότητα."
+      ],
       "We just sent you a new link.": [
         "Μόλις σας στείλαμε ένα νέο σύνδεσμο."
       ],
@@ -15794,6 +15724,9 @@
       "10 VPN devices": [
         "10 συσκευές VPN"
       ],
+      "12 words, separated by spaces": [
+        "12 λέξεις, χωρισμένες με κενά"
+      ],
       "15 extra email addresses": [
         "15 επιπλέον ηλεκτρονικές διευθύνσεις"
       ],
@@ -16051,6 +15984,9 @@
       ],
       "Autosuggest": [
         "Αυτόματη πρόταση"
+      ],
+      "Average load": [
+        "Μέσο φορτίο"
       ],
       "Awarded": [
         "Βραβευμένα"
@@ -16755,6 +16691,9 @@
       "Managed Companies": [
         "Διαχειριζόμενες Εταιρείες"
       ],
+      "Managed service provider (MSP)": [
+        "Πάροχος διαχειριζόμενης υπηρεσίας (MSP)"
+      ],
       "Managers": [
         "Διαχειριστές"
       ],
@@ -16899,6 +16838,9 @@
       "Notifications": [
         "Ειδοποιήσεις"
       ],
+      "Now": [
+        "Τώρα"
+      ],
       "Numbers": [
         "Αριθμοί"
       ],
@@ -16988,6 +16930,9 @@
       ],
       "Payment terms": [
         "Όροι πληρωμής"
+      ],
+      "Peak load": [
+        "Φορτίο αιχμής"
       ],
       "Pending": [
         "Σε εκκρεμότητα"
@@ -17934,6 +17879,9 @@
       ],
       "Reactivate subscription": [
         "Επανενεργοποίηση συνδρομής"
+      ],
+      "Recovery settings": [
+        "Ρυθμίσεις αποκατάστασης"
       ],
       "Request an invite": [
         "Ζητήστε μια πρόσκληση"
@@ -22429,13 +22377,13 @@
       ]
     },
     "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Δεν ήταν δυνατή η δημιουργία κλειδιών. Για να ενεργοποιήσετε την προστασία μετά την κβαντική εποχή, θα πρέπει να ολοκληρώσετε τη δημιουργία των νέων κλειδιών κρυπτογράφησης μετά-κβαντικής εποχής.\n\n${ goToSettingsLink } και επιλέξτε «Δημιουργία κλειδιών που λείπουν»."
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Δεν ήταν δυνατή η δημιουργία κλειδιών. Για να ενεργοποιήσετε την προστασία μετά την κβαντική εποχή, θα πρέπει να ολοκληρώσετε τη δημιουργία των νέων κλειδιών κρυπτογράφησης μετά-κβαντικής εποχής."
       ]
     },
     "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Δεν ήταν δυνατή η δημιουργία κλειδιών διεύθυνσης. Για να ενεργοποιήσετε την προστασία μετά την κβαντική εποχή, θα πρέπει να ολοκληρώσετε τη δημιουργία των νέων κλειδιών κρυπτογράφησης μετά-κβαντικής εποχής για κάθε διεύθυνση.\n\n${ goToSettingsLink } και επιλέξτε «Δημιουργία κλειδιών που λείπουν»."
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Δεν ήταν δυνατή η δημιουργία κλειδιών διεύθυνσης. Για να ενεργοποιήσετε την προστασία μετά την κβαντική εποχή, θα πρέπει να ολοκληρώσετε τη δημιουργία των νέων κλειδιών κρυπτογράφησης μετά-κβαντικής εποχής για κάθε διεύθυνση."
       ]
     },
     "PQC compatibility warning": {
@@ -22449,6 +22397,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } και επιλέξτε Δημιουργία κλειδιών που λείπουν."
+      ],
       "Couldn't enable post-quantum protection": [
         "Δεν ήταν δυνατή η ενεργοποίηση της προστασίας μετά το κβαντικό επίπεδο"
       ],
@@ -22461,16 +22412,25 @@
       "Enabling post-quantum protection...": [
         "Ενεργοποίηση μετά-κβαντικής προστασίας..."
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Εισαγάγετε τη φράση αποκατάστασής σας για να συνεχίσετε να τη χρησιμοποιείτε με τα νέα σας κλειδιά. Αν παραλείψετε αυτό το βήμα, θα χρειαστεί να δημιουργήσετε μια νέα."
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Πηγαίνετε στο ${ encryptionAndKeysSettingsTitle }"
+      ],
+      "I don't have it, create a new one": [
+        "Δεν το έχω, φτιάξε ένα καινούργιο"
+      ],
+      "Keep recovery phrase": [
+        "Φυλάξτε τη φράση αποκατάστασης"
+      ],
+      "Keep your current recovery phrase?": [
+        "Να διατηρήσετε την τρέχουσα φράση αποκατάστασής σας;"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Παρακαλούμε δοκιμάστε ξανά. Εάν αυτό δε λειτουργήσει, επικοινωνήστε με την ομάδα υποστήριξης πελατών μας."
       ],
-      "Post-quantum protection": [
-        "Μετα-κβαντική προστασία"
-      ],
-      "Post-quantum protection is enabled": [
+      "Post-quantum protection is on": [
         "Η μετα-κβαντική προστασία είναι ενεργοποιημένη"
       ]
     },
@@ -22483,11 +22443,11 @@
       ]
     },
     "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Μην ξεχάσετε να δημιουργήσετε νέα δεδομένα ανάκτησης."
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Ο λογαριασμός σας προστατεύεται πλέον από κρυπτογραφικά κλειδιά ανθεκτικά στην κβαντική τεχνολογία."
       ],
-      "Post-quantum protection is enabled.": [
-        "Η μετα-κβαντική προστασία είναι ενεργοποιημένη."
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Δεν ήταν δυνατή η ενημέρωση της φράσης αποκατάστασής σας. Ορίστε μια νέα στο ${ recoverySettingsLink }."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22499,6 +22459,9 @@
       ],
       "Opting into post-quantum protection": [
         "Ενεργοποίηση μετά-κβαντικής προστασίας"
+      ],
+      "Updating recovery phrase": [
+        "Ενημέρωση φράσης ανάκτησης"
       ]
     },
     "Primary timezone": {
@@ -27295,9 +27258,6 @@
       "Billing periods": [
         "Περίοδοι χρέωσης"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Αποκλεισμός ιχνηλατών και κακόβουλου λογισμικού"
       ],
@@ -28257,6 +28217,9 @@
       ],
       "Manage passwords & vaults": [
         "Διαχείριση κωδικών πρόσβασης και κρυπτών"
+      ],
+      "Managers": [
+        "Διαχειριστές"
       ],
       "Messages": [
         "Μηνύματα"

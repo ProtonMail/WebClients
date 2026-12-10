@@ -383,6 +383,15 @@
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } mağazası"
       ],
+      "24h": [
+        "24s"
+      ],
+      "30d": [
+        "30g"
+      ],
+      "7d": [
+        "7g"
+      ],
       "About ${ name }": [
         "${ name } hakkında"
       ],
@@ -1667,9 +1676,6 @@
       "Open navigation": [
         "Gezinmeyi aç"
       ],
-      "Open recovery settings": [
-        "Kurtarma ayarlarını aç"
-      ],
       "Open settings": [
         "Ayarları aç"
       ],
@@ -2110,6 +2116,9 @@
       ],
       "Show less": [
         "Daha az görüntüle"
+      ],
+      "Show load history for ${ ip }": [
+        "${ ip } için yük geçmişini göster"
       ],
       "Show more": [
         "Daha fazla görüntüle"
@@ -3166,106 +3175,6 @@
         "Depolama alanı tüm ${ BRAND_NAME } hizmetleri arasında paylaşılır."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "Get the deal": [
-        "Fırsatı yakala"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/ay"
-      ],
-      "15 GB storage": [
-        "15 GB depolama alanı"
-      ],
-      "2 individual accounts": [
-        "2 bireysel hesap"
-      ],
-      "2 TB of secure storage": [
-        "2 TB güvenli depolama alanı"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB depolama alanı: Mevcut tarifenizin 40 katı"
-      ],
-      "3 TB of secure storage": [
-        "3 TB güvenli depolama alanı"
-      ],
-      "500 GB of secure storage": [
-        "500 GB güvenli depolama alanı"
-      ],
-      "6 individual accounts": [
-        "6 bireysel hesap"
-      ],
-      "Built-in 2FA authenticator": [
-        "Yerleşik iki faktörlü kimlik doğrulayıcı"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "İndirimler, standart aylık fiyatlandırmaya göre hesaplanmıştır. Aboneliğiniz, fatura dönemi bittiğinde standart yıllık ücret üzerinden yenilenir."
-      ],
-      "Online document editor": [
-        "Çevrim içi belge düzenleyici"
-      ],
-      "Recover previous file versions": [
-        "Önceki dosya sürümlerini kurtarın"
-      ],
-      "Stronger protection against cyber threats": [
-        "Siber tehditlere karşı daha güçlü koruma"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Sınırsız sayıda klasör, etiket ve filtre"
-      ],
-      "Use your own email domain": [
-        "Kendi e-posta etki alanınızı kullanın"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Yılın en büyük indirimi"
-      ],
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "for 12 months": [
-        "12 aylık"
-      ],
-      "Last chance to save big": [
-        "Büyük tasarruf için son fırsat"
-      ],
-      "Protect your entire tribe": [
-        "Kabilenizi koruyun"
-      ],
-      "Protection for two in a single plan": [
-        "Tek bir tarife ile iki kişilik koruma"
-      ]
-    },
     "Billing cycle": {
       "Free renewal": [
         "Ücretsiz yenileme"
@@ -3620,6 +3529,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } sorunu"
+      ],
+      "Admin Console problem": [
+        "Yönetici Konsolu sorunu"
       ],
       "Application problem": [
         "Uygulama sorunu"
@@ -7714,6 +7626,9 @@
       "Enter 6 digits": [
         "6 rakam yazın"
       ],
+      "Enter a whole number": [
+        "Tam sayı yazın"
+      ],
       "Enter your username without the domain (@example.com)": [
         "Kullanıcı adınızı etki alanı (@example.com) olmadan yazın"
       ],
@@ -8185,6 +8100,9 @@
       "Process aborted": [
         "İşlem iptal edildi"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Hesabınızda etkin bir kurtarma dosyası bulunmadığından kurtarma dosyaları kullanılamaz. Bunun yerine başka bir kurtarma yöntemi deneyin."
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "Yinelenen alıcı kaldırıldı: ${ joinedRecipients }",
         "Yinelenen alıcılar kaldırıldı: ${ joinedRecipients }"
@@ -8227,6 +8145,9 @@
       ],
       "Session expired. Please refresh the page.": [
         "Oturumun geçerlilik süresi dolmuş. Lütfen sayfayı yenileyin."
+      ],
+      "Sign in again to create your address": [
+        "Adresinizi oluşturmak için lütfen tekrar oturum açın"
       ],
       "Signature is missing": [
         "İmza eksik"
@@ -8330,12 +8251,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Klasör adı çok uzun. Lütfen farklı bir ad seçin."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Kurtarma dosyanızdaki anahtarlar doğrulanamadı. Lütfen destek ekibi ile görüşün."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Kurtarma dosyanızdaki anahtarlar doğrulanamadı. Lütfen ayrıntılı bilgi almak için tek tek yükleyin."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Etiket adı geçersiz. Lütfen farklı bir ad seçin."
       ],
@@ -8372,11 +8287,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "Yüklenen dosya özgün dosya ile eşleşmiyor. Lütfen yeniden deneyin."
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Yüklenen dosya kurtarma dosyası veya kişisel anahtar değil. Lütfen dosyayı kontrol edin ve tekrar deneyin."
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "Dış hesabınızda çok fazla klasör var. Lütfen bazı klasörleri silmek için içe aktarma işlemini özelleştirin."
       ],
       "There was an error, please try again.": [
         "Bir sorun çıktı. Lütfen yeniden deneyin."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Bu kurtarma dosyaları hesabınızın güncel kurtarma verileriyle eşleşmiyor. Bu dosyalar güncel olmayabilir veya başka bir hesaba ait olabilir. Bunun yerine başka bir kurtarma yöntemini deneyin."
       ],
       "This code or link is no longer valid. Please try again.": [
         "Bu kod veya bağlantı artık geçerli değil. Lütfen yeniden deneyin."
@@ -8428,6 +8349,9 @@
       ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "Bu ifadeyle hesabınızı kurtaramazsınız. Gelecekte hesabınızı kurtarabilmek için yeni bir kurtarma ifadesi oluşturabilirsiniz."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Bu kurtarma dosyası hesabınızın güncel kurtarma verileriyle eşleşmiyor. Dosya güncel olmayabilir veya başka bir hesaba ait olabilir. Bunun yerine başka bir kurtarma yöntemi deneyin."
       ],
       "This service account no longer exists.": [
         "Bu hizmet hesabı artık yok."
@@ -8527,6 +8451,9 @@
       ],
       "Wrong billing address": [
         "Fatura adresi yanlış"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Yanlış kurtarma ifadesi. Lütfen tekrar deneyin veya yeni bir tane oluşturun."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Kurtarma ifadesi yanlış. Yeniden deneyin ya da başka bir kurtarma yöntemi kullanın."
@@ -11005,8 +10932,8 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "Parolanızı sıfırladıktan sonra **şifrelenmiş verilerinizi yalnızca kurtarma telefon numaranızla kurtaramazsınız.**"
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Kurtarma ifadeniz ve kurtarma dosyanız geçersiz olacak:** Daha sonra yeni kurtarma verileri oluşturabilirsiniz."
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Kurtarma ifadeniz ve kurtarma dosyanız geçersiz hale getirilecek:** Daha sonra yenilerini oluşturabilirsiniz."
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } diğer",
@@ -14415,6 +14342,9 @@
       "We generated a strong password for you": [
         "Sizin için güçlü bir parola oluşturduk"
       ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Yedeklilik sağlamak için farklı konumlarda birden fazla sunucuya sahip olmanızı şiddetle tavsiye ederiz."
+      ],
       "We just sent you a new link.": [
         "Size yeni bir bağlantı gönderdik."
       ],
@@ -15794,6 +15724,9 @@
       "10 VPN devices": [
         "10 VPN aygıtı"
       ],
+      "12 words, separated by spaces": [
+        "Boşluklarla ayrılmış 12 kelime"
+      ],
       "15 extra email addresses": [
         "15 ek e-posta adresi"
       ],
@@ -16051,6 +15984,9 @@
       ],
       "Autosuggest": [
         "Otomatik öneri"
+      ],
+      "Average load": [
+        "Ortalama yük"
       ],
       "Awarded": [
         "Hediye edilen"
@@ -16899,6 +16835,9 @@
       "Notifications": [
         "Bildirimler"
       ],
+      "Now": [
+        "Şimdi"
+      ],
       "Numbers": [
         "Rakamlar"
       ],
@@ -16988,6 +16927,9 @@
       ],
       "Payment terms": [
         "Ödeme koşulları"
+      ],
+      "Peak load": [
+        "En yüksek yük"
       ],
       "Pending": [
         "Bekliyor"
@@ -17934,6 +17876,9 @@
       ],
       "Reactivate subscription": [
         "Aboneliği yeniden kullanıma al"
+      ],
+      "Recovery settings": [
+        "Kurtarma ayarları"
       ],
       "Request an invite": [
         "Davet iste"
@@ -22429,13 +22374,13 @@
       ]
     },
     "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Anahtarlar oluşturulamadı. Kuantum sonrası korumayı açmak için yeni kuantum sonrası şifreleme anahtarlarını oluşturulmanız gerekiyor.\n\n${ goToSettingsLink } kısmına gidin ve 'Eksik anahtarları oluştur' seçeneğini seçin."
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Anahtarlar oluşturulamadı. Kuantum sonrası korumayı etkinleştirmek için yeni kuantum sonrası şifreleme anahtarlarınızı oluşturmayı tamamlamanız gerekir."
       ]
     },
     "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Adres anahtarları oluşturulamadı. Kuantum sonrası korumayı açmak için her bir adrese özel yeni kuantum sonrası şifreleme anahtarlarınızı oluşturmanız gerekecek.\n\n${ goToSettingsLink } bağlantısından ve 'Eksik anahtarları oluştur' seçeneğini kullanın."
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Adres anahtarları oluşturulamadı. Kuantum sonrası korumayı etkinleştirmek için, her adres için yeni kuantum sonrası şifreleme anahtarlarınızı oluşturmayı tamamlamanız gerekir."
       ]
     },
     "PQC compatibility warning": {
@@ -22449,6 +22394,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } sayfasına gidin ve 'Eksik anahtarları oluştur' seçeneğini seçin."
+      ],
       "Couldn't enable post-quantum protection": [
         "Kuantum sonrası koruması açılamadı"
       ],
@@ -22461,17 +22409,26 @@
       "Enabling post-quantum protection...": [
         "Kuantum sonrası koruması açılıyor..."
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Yeni anahtarlarınızla kullanmaya devam etmek için kurtarma ifadesini girin. Bu adımı atlarsanız yeni ifade oluşturmanız gerekecek."
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "${ encryptionAndKeysSettingsTitle } bölümüne git"
+      ],
+      "I don't have it, create a new one": [
+        "Bende yok, yeni bir tane oluştur"
+      ],
+      "Keep recovery phrase": [
+        "Kurtarma ifadesini sakla"
+      ],
+      "Keep your current recovery phrase?": [
+        "Mevcut kurtarma ifadeniz saklansın mı?"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Lütfen yeniden deneyin. İşe yaramazsa müşteri destek ekibimizle görüşün."
       ],
-      "Post-quantum protection": [
-        "Kuantum sonrası koruması"
-      ],
-      "Post-quantum protection is enabled": [
-        "Kuantum sonrası koruması açıldı"
+      "Post-quantum protection is on": [
+        "Kuantum sonrası koruma açık"
       ]
     },
     "pqc-optin: Action": {
@@ -22483,11 +22440,11 @@
       ]
     },
     "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Yeni kurtarma verilerini oluşturmayı unutmayın."
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Hesabınız artık kuantum saldırılarına dayanıklı şifreleme anahtarlarıyla korunuyor."
       ],
-      "Post-quantum protection is enabled.": [
-        "Kuantum sonrası koruması açıldı."
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Krutarma ifadeniz güncellenemedi. ${ recoverySettingsLink } adresinden yeni bir tane oluşturun."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22499,6 +22456,9 @@
       ],
       "Opting into post-quantum protection": [
         "Kuantum sonrası korumasına geçiliyor"
+      ],
+      "Updating recovery phrase": [
+        "Kurtarma ifadesi güncelleniyor"
       ]
     },
     "Primary timezone": {
@@ -27295,9 +27255,6 @@
       "Billing periods": [
         "Fatura dönemleri"
       ],
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
       "Block trackers and malware": [
         "İzleyicileri ve zararlı yazılımları engelleyin"
       ],
@@ -28257,6 +28214,9 @@
       ],
       "Manage passwords & vaults": [
         "Parola ve kasa yönetimi"
+      ],
+      "Managers": [
+        "Yöneticiler"
       ],
       "Messages": [
         "İletiler"

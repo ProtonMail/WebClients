@@ -1664,9 +1664,6 @@
       "Open navigation": [
         "Адкрыць панэль навігацыі"
       ],
-      "Open recovery settings": [
-        "Адкрыць налады аднаўлення"
-      ],
       "Open settings": [
         "Адкрыць налады"
       ],
@@ -3166,106 +3163,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Прастора сховішча размеркавана паміж усімі сэрвісамі ${ BRAND_NAME }"
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Чорная пятніца"
-      ],
-      "Get the deal": [
-        "Скарыстацца прапановай"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/месяц"
-      ],
-      "15 GB storage": [
-        "15 ГБ сховішча"
-      ],
-      "2 individual accounts": [
-        "2 асабістыя ўліковыя запісы"
-      ],
-      "2 TB of secure storage": [
-        "2 ТБ бяспечнага сховішча"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 ГБ сховішча: у 40 разоў больш за бягучы тарыфны план"
-      ],
-      "3 TB of secure storage": [
-        "3 ТБ бяспечнага сховішча"
-      ],
-      "500 GB of secure storage": [
-        "500 ГБ бяспечнага сховішча"
-      ],
-      "6 individual accounts": [
-        "6 асабістых уліковых запісаў"
-      ],
-      "Built-in 2FA authenticator": [
-        "Убудаваны аўтэнтыфікатар 2ФА"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Скідкі разлічваюцца на падставе стандартнай платы за месяц. Ваша падпіска будзе аўтаматычна падаўжацца па стандартнай гадавой стаўцы пасля заканчэння перыяду аплаты."
-      ],
-      "Online document editor": [
-        "Рэдактар дакументаў у інтэрнэце"
-      ],
-      "Recover previous file versions": [
-        "Аднаўленне папярэдніх версій файла"
-      ],
-      "Stronger protection against cyber threats": [
-        "Больш надзейная абарона супраць кіберпагроз"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Неабмежаваная колькасць папак, метак і фільтраў"
-      ],
-      "Use your own email domain": [
-        "Выкарыстанне ўласнага дамена электроннай пошты"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Прэміяльныя ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } і ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Прэміяльныя ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Прэміяльныя ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Прэміяльныя ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } і ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Прэміяльныя ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } і ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Найбуйнейшы распродаж года"
-      ],
-      "Black Friday": [
-        "Чорная пятніца"
-      ],
-      "for 12 months": [
-        "на 12 месяцаў"
-      ],
-      "Last chance to save big": [
-        "Апошні шанец зэканоміць многа"
-      ],
-      "Protect your entire tribe": [
-        "Абарона ўсёй вашай сям'і"
-      ],
-      "Protection for two in a single plan": [
-        "Абарона для дваіх у адным тарыфным плане"
       ]
     },
     "Billing cycle": {
@@ -8326,12 +8223,6 @@
       "The folder name is too long. Please choose a different name.": [
         "Назва папкі занадта доўгая. Выберыце іншую назву."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Немагчыма праверыць ключы ў вашым файле аднаўлення. Звяжыцеся са службай падтрымкі."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Немагчыма праверыць ключы ў вашым файле аднаўлення. Для атрымання дадатковай інфармацыі, запампуйце іх паасобку."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "Памылковая назва меткі. Выберыце іншую назву."
       ],
@@ -11057,9 +10948,6 @@
       ],
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Адзін толькі нумар тэлефона для аднаўлення не дазволіць аднавіць зашыфраваныя даныя** пасля скідання пароля."
-      ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Ваш фраза аднаўлення і файл аднаўлення будуць ануляваны:** вы зможаце згенерыраваць новыя даныя для аднаўлення пазней."
       ],
       "+ ${ invisibleCount } More": [
         "+ яшчэ ${ invisibleCount }",
@@ -22338,16 +22226,6 @@
         "Палепшыць да ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Немагчыма згенерыраваць ключы. Вам неабходна завяршыць генерацыю вашых новых постквантавых ключоў, каб актываваць постквантавую абарону.\n\n${ goToSettingsLink } і выберыце \"Генерыраваць прапушчаныя ключы\"."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Немагчыма згенерыраваць адрасныя ключы. Вам неабходна завяршыць генерацыю вашых новых постквантавых ключоў для кожнага адраса, каб актываваць постквантавую абарону.\n\n${ goToSettingsLink } і выберыце \"Генерыраваць адсутныя ключы\"."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Вы павінны абнавіць усе праграмы ${ BRAND_NAME }**: вашы новыя ключы не будуць працаваць са старымі версіямі праграм."
@@ -22376,12 +22254,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Паўтарыце спробу. Калі гэта не спрацуе, звяжыцеся з нашай службай падтрымкі кліентаў."
-      ],
-      "Post-quantum protection": [
-        "Постквантавая абарона"
-      ],
-      "Post-quantum protection is enabled": [
-        "Постквантавая абарона ўключана"
       ]
     },
     "pqc-optin: Action": {
@@ -22390,14 +22262,6 @@
       ],
       "Got it": [
         "Зразумела"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Не забудзьце згенерыраваць новыя даныя для аднаўлення."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Постквантавая абарона ўключана."
       ]
     },
     "pqc-optin: Progress status": {
@@ -27325,9 +27189,6 @@
       ],
       "Billing periods": [
         "Разліковыя перыяды"
-      ],
-      "Black Friday": [
-        "Чорная Пятніца"
       ],
       "Block trackers and malware": [
         "Блакіроўка праграм сачэння і шкодных праграм"

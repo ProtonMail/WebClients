@@ -1161,9 +1161,6 @@
       "Open navigation": [
         "Otevřít menu"
       ],
-      "Open recovery settings": [
-        "Otevřít nastavení obnovení"
-      ],
       "Open settings": [
         "Otevřít nastavení"
       ],
@@ -2457,106 +2454,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Úložný prostor je sdílen mezi všemi službami ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Využít nabídku"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/měsíc"
-      ],
-      "15 GB storage": [
-        "15 GB úložiště"
-      ],
-      "2 individual accounts": [
-        "2 samostatné účty"
-      ],
-      "2 TB of secure storage": [
-        "2 TB bezpečného úložiště"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB úložiště: 40× více než váš současný plán"
-      ],
-      "3 TB of secure storage": [
-        "3 TB bezpečného úložiště"
-      ],
-      "500 GB of secure storage": [
-        "500 GB bezpečného úložiště"
-      ],
-      "6 individual accounts": [
-        "6 samostatných účtů"
-      ],
-      "Built-in 2FA authenticator": [
-        "Vestavěné ověřování 2FA"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Slevy se vztahují na standardní měsíční ceny. Po skončení fakturačního cyklu se vaše předplatné obnoví za standardní roční sazbu."
-      ],
-      "Online document editor": [
-        "Online editor dokumentů"
-      ],
-      "Recover previous file versions": [
-        "Obnova předchozích verzí souborů"
-      ],
-      "Stronger protection against cyber threats": [
-        "Silnější ochrana proti kybernetickým hrozbám"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Neomezený počet složek, štítků a filtrů"
-      ],
-      "Use your own email domain": [
-        "Použijte svou vlastní e-mailovou doménu"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Prémiový ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } a ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Prémiový ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Prémiový ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Prémiový ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } a ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Prémiový ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } a ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Největší slevová akce roku"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "na 12 měsíců"
-      ],
-      "Last chance to save big": [
-        "Poslední šance ušetřit ve velkém"
-      ],
-      "Protect your entire tribe": [
-        "Chraňte celou svou partu"
-      ],
-      "Protection for two in a single plan": [
-        "Ochrana pro dva v jednom plánu"
       ]
     },
     "Billing cycle": {
@@ -7133,12 +7030,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Název složky je příliš dlouhý. Zvolte jiný název."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Klíče v souboru pro obnovení nelze ověřit. Kontaktujte prosím podporu."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Klíče v souborech pro obnovení nelze ověřit. Pro více informací nahrajte soubory jednotlivě."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Název štítku je neplatný. Zvolte prosím jiný název."
@@ -13411,10 +13302,10 @@
         "Uživatelské jméno ${ BRAND_NAME }"
       ],
       "${ count } manager": [
-        "${ count } manažér",
-        "${ count } manažéři",
-        "${ count } manažérů",
-        "${ count } manažérů"
+        "${ count } manažer",
+        "${ count } manažeři",
+        "${ count } manažerů",
+        "${ count } manažerů"
       ],
       "${ group.UserCount } user": [
         "${ group.UserCount } uživatel",
@@ -15990,9 +15881,9 @@
     "member_password_reset": {
       "${ n } user is waiting for your approval.": [
         "${ n } uživatel čeká na vaše potvrzení",
-        "${ n } uživaté čekají na vaše potvrzení",
-        "${ n } uživatelů čekají na vaše potvrzení",
-        "${ n } uživatů čekají na vaše potvrzení"
+        "${ n } uživatelé čekají na vaše potvrzení",
+        "${ n } uživatelů čeká na vaše potvrzení",
+        "${ n } uživatelů čeká na vaše potvrzení"
       ]
     },
     "Message": {
@@ -19092,7 +18983,7 @@
     },
     "Payments.iDEAL": {
       "By confirming, you authorise ${ BRAND_NAME } and Stripe, our payment service provider, to collect future payments for your subscription from this bank account by SEPA Direct Debit, and your bank to debit those payments. Your first payment is made now by ${ IDEAL_WERO_BRAND_NAME }. Your plan auto renews, until you cancel; we'll notify you before each collection. For direct debit collections you can request a refund from your bank within 8 weeks of the debit date, under the terms of your agreement with your bank. This does not apply to the ${ IDEAL_WERO_BRAND_NAME } payment you're making now.": [
-        "Potvrzením tímto opravňujete společnost ${ BRAND_NAME } a Stripe, našeho poskytovatele platebních služeb, k inkasování budoucích plateb za vaše předplatné z tohoto bankovního účtu prostřednictvím přímého inkasa SEPA, a svou banku k odepsání těchto plateb. Vaše první platba je provedena nyní společností ${ IDEAL_WERO_BRAND_NAME }. Váš tarif se automaticky obnovuje, dokud jej nezrušíte; před každým inkasem vás budeme informovat. V případě inkasa prostřednictvím SEPA Direct Debit můžete požádat svou banku o vrácení platby do 8 týdnů od data inkasa, a to v souladu s podmínkami vaší smlouvy s bankou. To se nevztahuje na platbu společnosti ${ IDEAL_WERO_BRAND_NAME }, kterou právě provádíte."
+        "Potvrzením tímto opravňujete společnost ${ BRAND_NAME } a Stripe, našeho poskytovatele platebních služeb, k inkasování budoucích plateb za vaše předplatné z tohoto bankovního účtu prostřednictvím přímého inkasa SEPA, a svou banku k odepsání těchto plateb. Vaše první platba je provedena nyní společností ${ IDEAL_WERO_BRAND_NAME }. Váš tarif se automaticky obnovuje, dokud jej nezrušíte; před každým inkasem vás budeme informovat. U inkasa prostřednictvím SEPA Direct Debit můžete požádat svou banku o vrácení platby do 8 týdnů od data inkasa, a to v souladu s podmínkami vaší smlouvy s bankou. To se nevztahuje na platbu společnosti ${ IDEAL_WERO_BRAND_NAME }, kterou právě provádíte."
       ]
     },
     "Payments.info": {
@@ -19341,7 +19232,7 @@
         "Vyhledat"
       ],
       "Search for a company": [
-        "Vyhledat firmu"
+        "Vyhledat společnost"
       ],
       "Search for a user or address": [
         "Hledat uživatele nebo adresu"
@@ -19504,16 +19395,6 @@
         "Navýšit na ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Nepodařilo se vygenerovat klíče. Chcete-li aktivovat postkvantovou ochranu, budete muset dokončit generování nových postkvantových šifrovacích klíčů.\n\nPřejděte na ${ goToSettingsLink } a vyberte možnost „Vygenerovat chybějící klíče“."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Nepodařilo se vygenerovat klíče adresy. Chcete-li aktivovat postkvantovou ochranu, budete muset dokončit generování nových postkvantových šifrovacích klíčů pro každou adresu.\n\nPřejděte na ${ goToSettingsLink } a vyberte možnost „Vygenerovat chybějící klíče“."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Musíte aktualizovat všechny aplikace ${ BRAND_NAME }**: vaše nové klíče nebudou na starších verzích aplikací fungovat."
@@ -19542,12 +19423,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Zkuste to prosím znovu. Pokud to nebude fungovat, kontaktujte náš tým zákaznické podpory."
-      ],
-      "Post-quantum protection": [
-        "Postkvantová ochrana"
-      ],
-      "Post-quantum protection is enabled": [
-        "Postkvantová ochrana je povolena"
       ]
     },
     "pqc-optin: Action": {
@@ -19556,14 +19431,6 @@
       ],
       "Got it": [
         "Rozumím"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Nezapomeňte si vygenerovat nové údaje pro obnovení."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Postkvantová ochrana je povolena."
       ]
     },
     "pqc-optin: Progress status": {
@@ -20487,7 +20354,7 @@
         "Aktualizovat telefon pro obnovení"
       ],
       "Upgrade your plan to enable Emergency Access to your account. This will allow you to designate 1 to 5 people who will be able to reset your password for you.": [
-        "Upgradujte svůj plán pro aktivaci nouzového přístupu k vašemu účtu. To vám umožní určit 1 až 5 lidí, kteří pro vás budou moci resetovat vaše heslo."
+        "Navyšte svůj tarif pro aktivaci nouzového přístupu k vašemu účtu. To vám umožní určit 1 až 5 lidí, kteří pro vás budou moci resetovat vaše heslo."
       ],
       "Verified password": [
         "Heslo ověřeno"
@@ -24068,9 +23935,6 @@
       ],
       "Billing cycle": [
         "Fakturační cyklus"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Blokování sledovacích prvků a malware"

@@ -1667,9 +1667,6 @@
       "Open navigation": [
         "Abrir la navegación"
       ],
-      "Open recovery settings": [
-        "Abrir ajustes de recuperación"
-      ],
       "Open settings": [
         "Abrir configuración"
       ],
@@ -3160,106 +3157,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "El espacio de almacenamiento se distribuye entre todos los servicios de ${ BRAND_NAME }."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aprovecha la oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mes"
-      ],
-      "15 GB storage": [
-        "15 GB de almacenamiento"
-      ],
-      "2 individual accounts": [
-        "2 cuentas individuales"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de almacenamiento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de almacenamiento: 40 veces el plan actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de almacenamiento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de almacenamiento seguro"
-      ],
-      "6 individual accounts": [
-        "6 cuentas individuales"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador 2FA integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Los descuentos se basan en la cuota mensual estándar. Tu suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
-      ],
-      "Online document editor": [
-        "Editor de documentos online"
-      ],
-      "Recover previous file versions": [
-        "Recupera las versiones anteriores de los archivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protección más sólida contra las ciberamenazas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Carpetas, etiquetas y filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Usa un dominio de correo electrónico propio"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "La mejor oferta del año"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "durante 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última oportunidad para ahorrar a lo grande"
-      ],
-      "Protect your entire tribe": [
-        "Protege a toda tu tribu"
-      ],
-      "Protection for two in a single plan": [
-        "Protección para dos en un solo plan"
       ]
     },
     "Billing cycle": {
@@ -8326,12 +8223,6 @@
       "The folder name is too long. Please choose a different name.": [
         "El nombre de la carpeta es demasiado largo. Elige un nombre diferente."
       ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "No se puede validar las claves de tu archivo de recuperación. Póngate en contacto con el servicio de asistencia."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "No se puede validar las claves de tu archivo de recuperación. Cárgalas de forma individual para obtener más información."
-      ],
       "The label name is invalid. Please choose a different name.": [
         "El nombre de la etiqueta no es válido. Elige un nombre diferente."
       ],
@@ -8523,6 +8414,9 @@
       ],
       "Wrong billing address": [
         "Dirección de facturación incorrecta"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Frase de recuperación incorrecta. Inténtelo de nuevo o cree una nueva."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Frase de recuperación incorrecta. Inténtalo de nuevo o utiliza otro método de recuperación."
@@ -11000,8 +10894,8 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Tu teléfono de recuperación por sí solo no te permite recuperar tus datos cifrados** después de restablecer tu contraseña."
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Tu frase de recuperación y tu archivo de recuperación dejarán de ser válidos:** podrás generar nuevos datos de recuperación más adelante."
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Su frase de recuperación y archivo de recuperación serán invalidados.** puede generar nuevos más adelante."
       ],
       "+ ${ invisibleCount } More": [
         "+${ invisibleCount } más",
@@ -15789,6 +15683,9 @@
       "10 VPN devices": [
         "10 Dispositivos VPN"
       ],
+      "12 words, separated by spaces": [
+        "12 palabras, separadas por espacios"
+      ],
       "15 extra email addresses": [
         "15 direcciones de correo electrónico extra"
       ],
@@ -17929,6 +17826,9 @@
       ],
       "Reactivate subscription": [
         "Reactivar la suscripción"
+      ],
+      "Recovery settings": [
+        "Configuración de recuperación"
       ],
       "Request an invite": [
         "Solicitar una invitación"
@@ -22424,13 +22324,13 @@
       ]
     },
     "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "No se han podido generar las claves. Para activar la protección poscuántica, necesitas terminar de generar tus nuevas claves de cifrado poscuántico.\n\n${ goToSettingsLink } y selecciona «Generar claves faltantes»."
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "No se pudieron generar las claves. Para activar la protección post cuántica, tendrá que terminar de generar sus nuevas claves de cifrado post cuánticas."
       ]
     },
     "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "No se han podido generar las claves de dirección. Para activar la protección poscuántica, necesitas terminar de generar tus nuevas claves de cifrado poscuántico para cada dirección.\n\n${ goToSettingsLink } y selecciona «Generar claves faltantes»."
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "No se pudieron generar las claves de la dirección. Para activar la protección post cuántica, tendrá que terminar de generar sus nuevas llaves de encriptación post cuánticas para cada dirección."
       ]
     },
     "PQC compatibility warning": {
@@ -22444,6 +22344,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } y seleccione \"Generar llaves faltantes\"."
+      ],
       "Couldn't enable post-quantum protection": [
         "No se ha podido activar la protección poscuántica"
       ],
@@ -22456,17 +22359,26 @@
       "Enabling post-quantum protection...": [
         "Activando la protección poscuántica..."
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Ingrese su frase de recuperación para seguir usándola con sus nuevas claves. Si salta este paso, tendrá que crear una nueva."
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Accede a ${ encryptionAndKeysSettingsTitle }"
+      ],
+      "I don't have it, create a new one": [
+        "No la tengo, crear una nueva"
+      ],
+      "Keep recovery phrase": [
+        "Conservar frase de recuperación"
+      ],
+      "Keep your current recovery phrase?": [
+        "¿Desea conservar su frase de recuperación actual?"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Inténtalo de nuevo. Si el problema persiste, ponte en contacto con nuestro equipo de soporte."
       ],
-      "Post-quantum protection": [
-        "Protección postcuántica"
-      ],
-      "Post-quantum protection is enabled": [
-        "La protección postcuántica está activada"
+      "Post-quantum protection is on": [
+        "La protección post cuántica está activada"
       ]
     },
     "pqc-optin: Action": {
@@ -22478,11 +22390,11 @@
       ]
     },
     "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "No olvides generar nuevos datos de recuperación."
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Su cuenta está ahora protegida por llaves de cifrado de resistencia cuántica."
       ],
-      "Post-quantum protection is enabled.": [
-        "La protección postcuántica está activada."
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Su frase de recuperación no se pudo actualizar. Genere una nueva en ${ recoverySettingsLink }."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22494,6 +22406,9 @@
       ],
       "Opting into post-quantum protection": [
         "Activando la protección postcuántica"
+      ],
+      "Updating recovery phrase": [
+        "Actualizando frase de recuperación"
       ]
     },
     "Primary timezone": {
@@ -27292,9 +27207,6 @@
       ],
       "Billing periods": [
         "Periodos de facturación"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Block trackers and malware": [
         "Bloquea rastreadores y malware"

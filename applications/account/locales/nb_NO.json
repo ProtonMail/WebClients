@@ -1667,9 +1667,6 @@
       "Open navigation": [
         "Åpne navigasjonsmeny"
       ],
-      "Open recovery settings": [
-        "Åpne innstillinger for gjenoppretting"
-      ],
       "Open settings": [
         "Åpne innstillinger"
       ],
@@ -3161,106 +3158,6 @@
     "BF2024: Tooltip": {
       "Storage space is shared across all ${ BRAND_NAME } services.": [
         "Lagringsplass deles mellom alle ${ BRAND_NAME }-tjenestene."
-      ]
-    },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Benytt deg av tilbudet"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/måned"
-      ],
-      "15 GB storage": [
-        "15 GB lagring"
-      ],
-      "2 individual accounts": [
-        "2 individuelle kontoer"
-      ],
-      "2 TB of secure storage": [
-        "2 TB sikker lagring"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB lagring: 40 ganger så mye som i ditt nåværende abonnement"
-      ],
-      "3 TB of secure storage": [
-        "3 TB sikker lagring"
-      ],
-      "500 GB of secure storage": [
-        "500 GB sikker lagring"
-      ],
-      "6 individual accounts": [
-        "6 individuelle kontoer"
-      ],
-      "Built-in 2FA authenticator": [
-        "Innebygd 2FA-autentisering"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabattene er basert på standard månedspris. Abonnementet ditt fornyes til standard årlig pris når faktureringssyklusen avsluttes."
-      ],
-      "Online document editor": [
-        "Dokumentredigerer på nett"
-      ],
-      "Recover previous file versions": [
-        "Gjenopprett tidligere filversjoner"
-      ],
-      "Stronger protection against cyber threats": [
-        "Sterkere beskyttelse mot cybertrusler"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Ubegrensede mapper, etiketter og filtre"
-      ],
-      "Use your own email domain": [
-        "Bruk ditt eget e-postdomene"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } og ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } og ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } og ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Årets største salg"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "i 12 måneder"
-      ],
-      "Last chance to save big": [
-        "Siste sjanse til å spare stort"
-      ],
-      "Protect your entire tribe": [
-        "Beskytt hele gjengen din"
-      ],
-      "Protection for two in a single plan": [
-        "Beskyttelse for to i ett abonnement"
       ]
     },
     "Billing cycle": {
@@ -8205,6 +8102,9 @@
       "Session expired. Please refresh the page.": [
         "Økten er utløpt. Last inn siden på nytt."
       ],
+      "Sign in again to create your address": [
+        "Logg på igjen for å opprette adressen din"
+      ],
       "Signature is missing": [
         "Signatur mangler"
       ],
@@ -8306,12 +8206,6 @@
       ],
       "The folder name is too long. Please choose a different name.": [
         "Mappenavnet er for langt. Velg et annet navn."
-      ],
-      "The keys in your recovery file can't be validated. Please contact support.": [
-        "Nøklene i din gjenopprettelsesfil kan ikke valideres. Ta kontakt med brukerstøtte."
-      ],
-      "The keys in your recovery files can't be validated. Please upload individually for more information.": [
-        "Nøklene i gjenopprettelsesfilene dine kan ikke valideres. Last opp induviduelt for mer informasjon."
       ],
       "The label name is invalid. Please choose a different name.": [
         "Etikettnavnet er ikke gyldig. Velg et annet navn."
@@ -10967,9 +10861,6 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**Gjenopprettingstelefonen din alene lar deg ikke gjenopprette krypterte data** etter at du har tilbakestilt passordet ditt."
       ],
-      "**Your recovery phrase and recovery file will be invalidated:** you can generate new recovery data later on.": [
-        "**Gjenopprettingsfrasen og gjenopprettingsfilen vil bli ugyldige:** Du kan generere nye gjenopprettingsdata senere."
-      ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } til",
         "+ ${ invisibleCount } til"
@@ -11407,6 +11298,9 @@
       ],
       "Balance from your previous subscription": [
         "Balanse fra ditt forrige abonnement"
+      ],
+      "Based on your query, an AI assistant might ask you for more information or provide you a solution before transferring you to a human advisor. ${ learnMoreLink }": [
+        "Ut fra henvendelsen din kan en KI-assistent be deg om mer informasjon eller gi deg en løsning før du blir satt over til en menneskelig rådgiver. ${ learnMoreLink }"
       ],
       "Based on your time zone": [
         "Basert på din tidssone"
@@ -22361,16 +22255,6 @@
         "Oppgrader til ${ upsellPlanTitle }"
       ]
     },
-    "PQC account key generation": {
-      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Kunne ikke generere nøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene.\n\n${ goToSettingsLink } og velg \"generer manglende nøkler\"."
-      ]
-    },
-    "PQC adress key generation": {
-      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.\n\n${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "Kunne ikke generere adressenøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene for hver adresse.\n\n${ goToSettingsLink } og velg \"generer manglende nøkler\"."
-      ]
-    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**Du må oppdatere alle ${ BRAND_NAME }-appene**: de nye nøklene dine vil ikke fungere på eldre appversjoner."
@@ -22399,12 +22283,6 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Vennligst prøv igjen. Hvis det ikke fungerer, kontakt vårt kundestøtteteam."
-      ],
-      "Post-quantum protection": [
-        "Postkvantebeskyttelse"
-      ],
-      "Post-quantum protection is enabled": [
-        "Postkvantebeskyttelse er aktivert"
       ]
     },
     "pqc-optin: Action": {
@@ -22413,14 +22291,6 @@
       ],
       "Got it": [
         "Skjønner"
-      ]
-    },
-    "pqc-optin: Info": {
-      "Don't forget to generate new recovery data.": [
-        "Ikke glem å generere nye gjenopprettingsdata."
-      ],
-      "Post-quantum protection is enabled.": [
-        "Postkvantebeskyttelse er aktivert."
       ]
     },
     "pqc-optin: Progress status": {
@@ -27210,9 +27080,6 @@
       "Billing periods": [
         "Faktureringsperioder"
       ],
-      "Black Friday": [
-        "Black Friday"
-      ],
       "Block trackers and malware": [
         "Blokkér sporere og skadelig programvare"
       ],
@@ -28169,6 +28036,9 @@
       ],
       "Manage passwords & vaults": [
         "Administrer passord og hvelv"
+      ],
+      "Managers": [
+        "Administratorer"
       ],
       "Messages": [
         "Meldinger"
