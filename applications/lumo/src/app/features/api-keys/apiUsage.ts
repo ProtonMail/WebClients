@@ -88,11 +88,11 @@ export const shouldShowChatUsage = (isChatBilled: boolean, rows: UsageRow[]) =>
 
 const CREDIT_MICROS = 1_000_000;
 
-const sumCostMicros = (rows: UsageEntry[]) =>
-    rows.reduce<number | null>(
-        (sum, row) => (sum === null || row.CostMicros === null ? null : sum + row.CostMicros),
-        0
-    );
+/** Unpriced rows (legacy internal model IDs) are left out; null only when usage exists and none of it is priced. */
+const sumCostMicros = (rows: UsageEntry[]) => {
+    const isUnpriced = rows.length > 0 && rows.every((row) => row.CostMicros === null);
+    return isUnpriced ? null : rows.reduce((sum, row) => sum + (row.CostMicros ?? 0), 0);
+};
 
 export const sumUsage = (rows: UsageEntry[]): ApiUsageTotals => {
     const costMicros = sumCostMicros(rows);
@@ -169,19 +169,16 @@ export type ApiMemberUsage = {
     models: ApiModelUsage[];
 };
 
-const getMemberName = (memberId: string | null, member: Member | undefined) => {
-    if (memberId === null) {
-        return c('collider_2025: Label').t`Former members`;
+const getMemberName = (member: Member | undefined) => {
+    if (!member) {
+        return c('collider_2025: Label').t`Former and disabled members`;
     }
-    return member?.Name || c('collider_2025: Label').t`Unknown member`;
+    return member.Name || c('collider_2025: Label').t`Unknown member`;
 };
 
-const getMemberRole = (memberId: string | null, member: Member | undefined) => {
-    if (memberId === null) {
-        return c('collider_2025: Info').t`No longer in the organization`;
-    }
+const getMemberRole = (member: Member | undefined) => {
     if (!member) {
-        return '';
+        return c('collider_2025: Info').t`No longer active in the organization`;
     }
     return member.Role === MEMBER_ROLE.ORGANIZATION_ADMIN
         ? c('collider_2025: Label').t`Admin`
@@ -191,9 +188,6 @@ const getMemberRole = (memberId: string | null, member: Member | undefined) => {
 const getAccessUnavailableReason = (member: Member | undefined) => {
     if (getIsMemberInvited(member)) {
         return c('collider_2025: Info').t`Pending invitation. Can't use the ${LUMO_APP_NAME} API until they accept.`;
-    }
-    if (getIsMemberDisabled(member)) {
-        return c('collider_2025: Info').t`Inactive. Can't use the ${LUMO_APP_NAME} API.`;
     }
     return undefined;
 };
@@ -208,21 +202,30 @@ const getIdleMemberRows = (rows: MemberUsageRow[], members: Member[]): MemberUsa
 const getMemberModelUsage = (usage: UsageEntry[]) =>
     [...new Set(usage.map(({ Model }) => Model))].map((model) => getModelUsage(usage, model));
 
+/** Usage of disabled, unknown or former members goes into one `MemberID: null` row, whether or not the API already merged it. */
+const mergeFormerMemberRows = (rows: MemberUsageRow[], members: Member[]): MemberUsageRow[] => {
+    const isCurrent = ({ MemberID }: MemberUsageRow) => members.some(({ ID }) => ID === MemberID);
+    const formerUsage = rows.filter((row) => !isCurrent(row)).flatMap(({ Usage }) => Usage);
+    return [...rows.filter(isCurrent), ...(formerUsage.length > 0 ? [{ MemberID: null, Usage: formerUsage }] : [])];
+};
+
 export const getApiMemberUsage = (
     rows: UsageMemberRow[],
-    members: Member[],
+    allMembers: Member[],
     billedClientTypes: string[]
 ): ApiMemberUsage[] => {
-    const billedRows = rows
-        .map(({ MemberID, Usage }) => ({ MemberID, Usage: filterBilledUsage(Usage, billedClientTypes) }))
-        .filter(({ Usage }) => Usage.length > 0);
+    const members = allMembers.filter((member) => !getIsMemberDisabled(member));
+    const billedRows = mergeFormerMemberRows(
+        rows.map(({ MemberID, Usage }) => ({ MemberID, Usage: filterBilledUsage(Usage, billedClientTypes) })),
+        members
+    ).filter(({ Usage }) => Usage.length > 0);
     return [...billedRows, ...getIdleMemberRows(billedRows, members)].map(({ MemberID, Usage }) => {
         const member = members.find(({ ID }) => ID === MemberID);
         const { inputTokens, outputTokens, cost } = sumUsage(Usage);
         return {
             id: MemberID ?? 'former-members',
-            name: getMemberName(MemberID, member),
-            role: getMemberRole(MemberID, member),
+            name: getMemberName(member),
+            role: getMemberRole(member),
             isCurrentMember: member !== undefined,
             emails: member?.Addresses?.map(({ Email }) => Email) ?? [],
             accessUnavailableReason: getAccessUnavailableReason(member),

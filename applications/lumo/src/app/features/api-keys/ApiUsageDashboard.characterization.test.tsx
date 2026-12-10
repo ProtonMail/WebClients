@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useMembers } from '@proton/account/members/hooks';
@@ -110,7 +110,7 @@ const chatClientTypes = ['api', 'frontend', 'lumo_mail', 'scribe'];
 
 const setup = ({
     isOrgAdmin = false,
-    isOrgMember = false,
+    showBalance = true,
     creditResponse = new Promise(() => {}),
     showAutoTopUp = false,
     isChatBilled = false,
@@ -123,7 +123,7 @@ const setup = ({
     members = organizationMembers,
 }: {
     isOrgAdmin?: boolean;
-    isOrgMember?: boolean;
+    showBalance?: boolean;
     creditResponse?: Promise<unknown>;
     showAutoTopUp?: boolean;
     isChatBilled?: boolean;
@@ -173,7 +173,7 @@ const setup = ({
     render(
         <ApiUsageDashboard
             isOrgAdmin={isOrgAdmin}
-            isOrgMember={isOrgMember}
+            showBalance={showBalance}
             showAutoTopUp={showAutoTopUp}
             isChatBilled={isChatBilled}
         />
@@ -439,11 +439,20 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByTestId('token-usage-chart').getAttribute('data-series')).toContain('chatOutputTokens');
     });
 
-    it('does not price the balance used when a model has no known price', () => {
+    it('leaves a model with no known price out of the balance used', () => {
+        setup();
+        const pricedBalanceUsed = getMetric('Balance used');
+        cleanup();
         setup({ usage: { rows: [...usageRows, usageRow('day-89', 'lumo-next', 1, 1, null)] } });
 
-        expect(getMetric('Balance used')).toContain('Not priced yet');
-        expect(getMetric('Balance used')).toContain('Estimated spend');
+        expect(getMetric('Balance used')).toBe(pricedBalanceUsed);
+        expect(getMetric('Balance used')).not.toContain('Not priced yet');
+    });
+
+    it('does not price the balance used when none of the usage has a known price', () => {
+        setup({ usage: { rows: [usageRow('day-89', 'lumo-next', 1, 1, null)] } });
+
+        expect(getMetric('Balance used')).toBe('Balance usedNot priced yetEstimated spend');
     });
 
     it('shows zero usage, not the first-request hint, for a period without usage', () => {
@@ -480,7 +489,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
     });
 
     it('shows an organization member only their own usage', () => {
-        setup({ isOrgMember: true });
+        setup({ showBalance: false });
 
         expect(useApiUsageSummary).toHaveBeenCalledWith('self');
     });
@@ -544,9 +553,9 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(useApiUsageMembers).toHaveBeenLastCalledWith('day-60', 'day-89');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Admin');
         expect(screen.getByText('Alice').closest('article')).toHaveTextContent('1.2M');
-        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Not priced yet');
+        expect(screen.getByText('Alice').closest('article')).toHaveTextContent('Balance used1 credit');
         expect(screen.getByText('Bob').closest('article')).toHaveTextContent('Member');
-        expect(screen.getByText('Former members')).toBeInTheDocument();
+        expect(screen.getByText('Former and disabled members')).toBeInTheDocument();
 
         selectPeriod('Last 7 days');
 
@@ -559,7 +568,7 @@ describe('ApiUsageDashboard outside the balance amount', () => {
         expect(screen.getByLabelText('Toggle API access for Alice')).toBeChecked();
         expect(screen.getByLabelText('Toggle API access for Bob')).not.toBeChecked();
         expect(screen.getByLabelText('Toggle API access for Bob')).toBeEnabled();
-        expect(screen.queryByLabelText('Toggle API access for Former members')).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Toggle API access for Former and disabled members')).not.toBeInTheDocument();
 
         fireEvent.click(screen.getByLabelText('Toggle API access for Bob'));
 

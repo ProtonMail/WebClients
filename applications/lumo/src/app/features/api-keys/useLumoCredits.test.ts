@@ -76,6 +76,17 @@ describe('useLumoCredits', () => {
     });
 
     describe('core events', () => {
+        it('neither asks for the balance nor polls the core events when disabled', () => {
+            const api = vi.fn(() => new Promise(() => {}));
+            (useApi as Mock).mockReturnValue(api);
+
+            const { result } = renderHook(() => useLumoCredits(false));
+
+            expect(api).not.toHaveBeenCalled();
+            expect(coreEventManager.start).not.toHaveBeenCalled();
+            expect(result.current.loading).toBe(false);
+        });
+
         it('polls the core events while the balance is shown', () => {
             const { unmount } = renderHook(() => useLumoCredits());
 

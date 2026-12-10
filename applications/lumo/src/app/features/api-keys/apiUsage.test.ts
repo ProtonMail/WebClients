@@ -143,8 +143,13 @@ describe('sumUsage', () => {
         ).toEqual({ inputTokens: 16, uncachedInputTokens: 16, cachedInputTokens: 0, outputTokens: 22, cost: 2 });
     });
 
-    it('has no cost when a model has no known price', () => {
-        expect(sumUsage([row({ CostMicros: null }), row({ CostMicros: 250_000 })]).cost).toBeNull();
+    it('leaves out the rows of a model with no known price', () => {
+        expect(sumUsage([row({ CostMicros: null }), row({ CostMicros: 250_000 })]).cost).toBe(0.25);
+    });
+
+    it('has no cost only when none of the rows is priced', () => {
+        expect(sumUsage([row({ CostMicros: null }), row({ CostMicros: null })]).cost).toBeNull();
+        expect(sumUsage([]).cost).toBe(0);
     });
 
     it('counts cached input tokens as input, and apart from the uncached input', () => {
@@ -477,27 +482,49 @@ describe('getApiMemberUsage', () => {
         ]);
     });
 
-    it('names former, unknown and nameless members', () => {
-        const [bob, former, unknown, nameless] = getApiMemberUsage(
+    it('names members, a nameless one as unknown', () => {
+        const [bob, nameless] = getApiMemberUsage(
             [
                 { MemberID: 'member-bob', Totals: totals({}), Usage: [entry({})] },
-                { MemberID: null, Totals: totals({}), Usage: [entry({})] },
-                { MemberID: 'member-gone', Totals: totals({}), Usage: [entry({})] },
                 { MemberID: 'member-nameless', Totals: totals({}), Usage: [entry({})] },
             ],
             members,
             API_BILLED
         );
 
-        expect([bob.name, bob.role]).toEqual(['Bob', 'Member']);
-        expect([former.name, former.role]).toEqual(['Former members', 'No longer in the organization']);
-        expect([unknown.name, unknown.role]).toEqual(['Unknown member', '']);
+        expect([bob.name, bob.role, bob.isCurrentMember]).toEqual(['Bob', 'Member', true]);
         expect(nameless.name).toBe('Unknown member');
-        expect([bob.isCurrentMember, former.isCurrentMember, unknown.isCurrentMember]).toEqual([true, false, false]);
     });
 
-    it('explains why an invited or disabled member cannot use the API', () => {
-        const [invited, disabled, enabled] = getApiMemberUsage(
+    it('merges former, unknown and disabled members into one former members row', () => {
+        const usage = getApiMemberUsage(
+            [
+                { MemberID: 'member-bob', Totals: totals({}), Usage: [entry({ InputTokens: 1 })] },
+                { MemberID: null, Totals: totals({}), Usage: [entry({ InputTokens: 2, CostMicros: 1_000_000 })] },
+                { MemberID: 'member-gone', Totals: totals({}), Usage: [entry({ InputTokens: 4 })] },
+                {
+                    MemberID: 'member-disabled',
+                    Totals: totals({}),
+                    Usage: [entry({ InputTokens: 8, CostMicros: 500_000 })],
+                },
+            ],
+            [...members, { ID: 'member-disabled', Name: 'Dan', State: MEMBER_STATE.STATUS_DISABLED } as Member],
+            API_BILLED
+        );
+        const former = usage.find(({ id }) => id === 'former-members')!;
+
+        expect(usage.map(({ name }) => name)).not.toContain('Dan');
+        expect(usage.filter(({ id }) => id === 'former-members')).toHaveLength(1);
+        expect([former.name, former.role, former.isCurrentMember]).toEqual([
+            'Former and disabled members',
+            'No longer active in the organization',
+            false,
+        ]);
+        expect(former.totalTokens).toBe(14);
+    });
+
+    it('explains why an invited member cannot use the API, and leaves out disabled members', () => {
+        const usage = getApiMemberUsage(
             [],
             [
                 { ID: 'member-invited', Name: 'Ivy', State: MEMBER_STATE.STATUS_INVITED },
@@ -506,9 +533,10 @@ describe('getApiMemberUsage', () => {
             ] as Member[],
             API_BILLED
         );
+        const [invited, enabled] = usage;
 
+        expect(usage.map(({ name }) => name)).toEqual(['Ivy', 'Eve']);
         expect(invited.accessUnavailableReason).toBe("Pending invitation. Can't use the Lumo API until they accept.");
-        expect(disabled.accessUnavailableReason).toBe("Inactive. Can't use the Lumo API.");
         expect(enabled.accessUnavailableReason).toBeUndefined();
     });
 
@@ -558,12 +586,11 @@ describe('isApiAccessOnForEveryone', () => {
         ] as Member[],
         []
     );
-    const [, invited, disabled] = getApiMemberUsage(
+    const [, invited] = getApiMemberUsage(
         [],
         [
             { ID: 'member-alice', Name: 'Alice', State: MEMBER_STATE.STATUS_ENABLED },
             { ID: 'member-invited', Name: 'Ivy', State: MEMBER_STATE.STATUS_INVITED },
-            { ID: 'member-disabled', Name: 'Dan', State: MEMBER_STATE.STATUS_DISABLED },
         ] as Member[],
         []
     );
@@ -575,16 +602,10 @@ describe('isApiAccessOnForEveryone', () => {
     });
 
     it('ignores the members who cannot use the API', () => {
-        expect(
-            isApiAccessOnForEveryone([alice, invited, disabled], {
-                'member-alice': true,
-                'member-invited': false,
-                'member-disabled': false,
-            })
-        ).toBe(true);
-        expect(isApiAccessOnForEveryone([invited, disabled], { 'member-invited': true, 'member-disabled': true })).toBe(
-            false
+        expect(isApiAccessOnForEveryone([alice, invited], { 'member-alice': true, 'member-invited': false })).toBe(
+            true
         );
+        expect(isApiAccessOnForEveryone([invited], { 'member-invited': true })).toBe(false);
     });
 });
 

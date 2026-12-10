@@ -229,15 +229,15 @@ const ApiUsageOverview = ({
     return <ApiUsageOverviewContent {...contentProps} />;
 };
 
-const ApiUsageHeader = ({ isOrgMember }: { isOrgMember: boolean }) => (
+const ApiUsageHeader = ({ showBalance }: { showBalance: boolean }) => (
     <header className="min-w-0 pb-3">
         <h2 className="api-usage-dashboard__title m-0 mb-1 lumo-headline-small lumo-color-glyph">
-            {isOrgMember ? c('collider_2025: Title').t`API usage` : c('collider_2025: Title').t`API usage & balance`}
+            {showBalance ? c('collider_2025: Title').t`API usage & balance` : c('collider_2025: Title').t`API usage`}
         </h2>
         <p className="api-usage-dashboard__subtitle m-0 lumo-body-medium lumo-color-glyph-mid">
-            {isOrgMember
-                ? c('collider_2025: Info').t`Monitor your API token usage.`
-                : c('collider_2025: Info').t`Monitor your API balance, tokens, and spending controls.`}
+            {showBalance
+                ? c('collider_2025: Info').t`Monitor your API balance, tokens, and spending controls.`
+                : c('collider_2025: Info').t`Monitor your API token usage.`}
         </p>
     </header>
 );
@@ -443,7 +443,7 @@ const ApiBalanceCard = ({
 
 export const ApiUsageDashboard = ({
     isOrgAdmin,
-    isOrgMember,
+    showBalance,
     canManageBalance = true,
     canChargeAutoTopUp = true,
     showAutoTopUp = false,
@@ -451,7 +451,7 @@ export const ApiUsageDashboard = ({
     isChatBilled = false,
 }: {
     isOrgAdmin: boolean;
-    isOrgMember: boolean;
+    showBalance: boolean;
     canManageBalance?: boolean;
     canChargeAutoTopUp?: boolean;
     showAutoTopUp?: boolean;
@@ -460,7 +460,7 @@ export const ApiUsageDashboard = ({
 }) => {
     const { APP_NAME } = useConfig();
     const [paymentStatus, paymentStatusLoading] = usePaymentStatus();
-    const lumoCredits = useLumoCredits();
+    const lumoCredits = useLumoCredits(showBalance);
     const [creditModalProps, setCreditModalOpen, renderCreditModal] = useModalState();
     const creditBalanceOverride = useDebugApiCreditBalance();
     const emptyUsageEnabled = useDebugApiEmptyUsage();
@@ -490,10 +490,8 @@ export const ApiUsageDashboard = ({
             className="api-usage-dashboard flex flex-column gap-4 w-full min-w-0"
             aria-label={c('collider_2025: Title').t`API usage dashboard`}
         >
-            <ApiUsageHeader isOrgMember={isOrgMember} />
-            {isOrgMember ? (
-                <ApiPayAsYouGoCard />
-            ) : (
+            <ApiUsageHeader showBalance={showBalance} />
+            {showBalance ? (
                 <div className="api-usage-account-grid gap-4">
                     <ApiBalanceCard
                         balance={displayedCreditBalance}
@@ -509,6 +507,8 @@ export const ApiUsageDashboard = ({
                     />
                     <ApiPayAsYouGoCard />
                 </div>
+            ) : (
+                <ApiPayAsYouGoCard />
             )}
 
             <section className="api-usage-overview-section w-full min-w-0 border radius-16 lumo-bg-panel">

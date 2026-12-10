@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
@@ -35,6 +35,7 @@ const renderedProps = ({
     canBuyLumoCredits = true,
     hasLumoCredits = true,
     isLumoApiB2B = false,
+    memberLoading = false,
 }: {
     Role?: USER_ROLES;
     member?: { Subscriber?: MEMBER_SUBSCRIBER };
@@ -43,16 +44,17 @@ const renderedProps = ({
     canBuyLumoCredits?: boolean;
     hasLumoCredits?: boolean;
     isLumoApiB2B?: boolean;
+    memberLoading?: boolean;
 } = {}) => {
     (useEntitlementChecksForOrgAndUser as Mock).mockReturnValue([{ hasLumoCredits, isLumoApiB2B }, false]);
     (useCanBuyLumoCredits as Mock).mockReturnValue(canBuyLumoCredits);
     (useFlag as Mock).mockImplementation((name: string) => name === 'LumoAllowAutomaticCreditTopUps' && autoTopUpFlag);
     (useLumoPlan as Mock).mockReturnValue({ isOrgAdmin: false, userIsMember: false });
     (useUser as Mock).mockReturnValue([formatUser({ Role } as User)]);
-    (useMember as Mock).mockReturnValue([member]);
+    (useMember as Mock).mockReturnValue([member, memberLoading]);
     (usePaymentMethods as Mock).mockReturnValue([paymentMethods]);
     render(<ApiUsagePanel />);
-    return (ApiUsageDashboard as unknown as Mock).mock.calls.at(-1)![0];
+    return (ApiUsageDashboard as unknown as Mock).mock.calls.at(-1)?.[0];
 };
 
 describe('ApiUsagePanel', () => {
@@ -86,6 +88,25 @@ describe('ApiUsagePanel', () => {
         const member = { Subscriber: MEMBER_SUBSCRIBER.NON_PAYER };
 
         expect(renderedProps({ Role: USER_ROLES.ADMIN_ROLE, member }).canManageBalance).toBe(false);
+    });
+
+    it('shows the balance to the paying administrator and to a user without an organization', () => {
+        expect(renderedProps().showBalance).toBe(true);
+        expect(renderedProps({ Role: USER_ROLES.FREE_ROLE, member: {} }).showBalance).toBe(true);
+    });
+
+    it('waits for the member before deciding whether to show the balance', () => {
+        (ApiUsageDashboard as unknown as Mock).mockClear();
+        renderedProps({ member: undefined, memberLoading: true });
+
+        expect(ApiUsageDashboard).not.toHaveBeenCalled();
+        expect(screen.getByText('Loading…')).toBeInTheDocument();
+    });
+
+    it('does not show the balance to a secondary administrator, who does not pay for it', () => {
+        const member = { Subscriber: MEMBER_SUBSCRIBER.NON_PAYER };
+
+        expect(renderedProps({ Role: USER_ROLES.ADMIN_ROLE, member }).showBalance).toBe(false);
     });
 
     it('does not let a user whose plan has no Lumo credits manage the balance', () => {

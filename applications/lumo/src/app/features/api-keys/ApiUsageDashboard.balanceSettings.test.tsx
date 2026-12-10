@@ -29,11 +29,11 @@ const setup = ({
     autoTopUpFlag = true,
     canManageBalance = true,
     canChargeAutoTopUp = true,
-    isOrgMember = false,
+    showBalance = true,
     firstGetReleased = Promise.resolve(),
 }: {
     firstGetReleased?: Promise<void>;
-    isOrgMember?: boolean;
+    showBalance?: boolean;
     credits?: Partial<LumoCreditResponse['AutoTopUp']>;
     failures?: Record<string, Error>;
     autoTopUpFlag?: boolean;
@@ -78,7 +78,7 @@ const setup = ({
     render(
         <ApiUsageDashboard
             isOrgAdmin={false}
-            isOrgMember={isOrgMember}
+            showBalance={showBalance}
             canManageBalance={canManageBalance}
             canChargeAutoTopUp={canChargeAutoTopUp}
             showAutoTopUp={autoTopUpFlag}
