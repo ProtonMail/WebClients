@@ -35,8 +35,11 @@ vi.mock('../../components/Guest/SignInLink', () => ({ SignInButton: () => <butto
 vi.mock('./apiModels', () => ({ fetchApiModels: vi.fn(() => new Promise(() => {})) }));
 vi.mock('../api-keys/ApiKeysPanel', () => ({ __esModule: true, default: () => <div>API keys panel</div> }));
 vi.mock('../api-keys/ApiUsagePanel', () => ({ ApiUsagePanel: () => <div>API usage panel</div> }));
+const upgradeCard = vi.hoisted(() => ({ onSale: false }));
 vi.mock('../plan/components/ApiUpgradeCard', () => ({
-    ApiUpgradeCard: ({ fallback }: { fallback: ReactNode }) => fallback,
+    ApiUpgradeCard: ({ fallback }: { fallback: ReactNode }) => {
+        return upgradeCard.onSale ? <div>Ultra upgrade card</div> : fallback;
+    },
 }));
 
 const API_NOT_INCLUDED = "Your plan doesn't include API access.";
@@ -184,6 +187,25 @@ describe('ApiDocsPage access', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        upgradeCard.onSale = false;
+    });
+
+    it('shows the upgrade card on the Overview tab without the page heading', () => {
+        upgradeCard.onSale = true;
+        renderTab('#api-usage', {});
+
+        expect(screen.getByText('Ultra upgrade card')).toBeVisible();
+        expect(screen.queryByRole('heading', { name: 'API overview' })).not.toBeInTheDocument();
+        expect(
+            screen.queryByText('Monitor your balance, usage, spending controls, and access.')
+        ).not.toBeInTheDocument();
+    });
+
+    it('keeps the page heading on the Overview tab when the plan with API access is not on sale', () => {
+        renderTab('#api-usage', {});
+
+        expect(screen.getByRole('heading', { name: 'API overview' })).toBeVisible();
+        expect(screen.getByText(API_NOT_INCLUDED)).toBeVisible();
     });
 
     it.each(BOTH_TABS)('tells a seated user whose plan has no API access on %s', (hash) => {

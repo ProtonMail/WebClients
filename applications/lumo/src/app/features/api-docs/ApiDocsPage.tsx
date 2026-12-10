@@ -200,12 +200,12 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
     const apiAccessDenied = isOrgMember && debugApiAccessDenied;
     const hasApiAccess = hasLumoApi && (hasLumoPlus || isOrgAdmin);
     // ApiUpgradeCard decides whether the plan with API access is on sale.
-    const apiNotIncluded =
-        apiKeyManagement && !isGuest && !isOrgMember && !effectiveOrgAdmin ? (
-            <ApiUpgradeCard fallback={<ApiNotIncludedNotice />} />
-        ) : (
-            <ApiNotIncludedNotice />
-        );
+    const canOfferApiUpgrade = apiKeyManagement && !isGuest && !isOrgMember && !effectiveOrgAdmin;
+    const apiNotIncluded = canOfferApiUpgrade ? (
+        <ApiUpgradeCard fallback={<ApiNotIncludedNotice />} />
+    ) : (
+        <ApiNotIncludedNotice />
+    );
     const canManageApiKeys =
         !isGuest && apiKeyManagement && (hasApiAccess || (hasLumoApi && isOrgMember)) && !apiAccessDenied;
     /** Organization preview only reveals mocked UI and does not grant backend permissions. */
@@ -214,6 +214,19 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
         !isGuest &&
         apiKeyManagement &&
         (hasApiAccess || debugOrganizationView || debugOrganizationMemberView);
+    /** The Overview tab offers the plan with API access instead of usage; the card replaces the page heading. */
+    const mayShowApiUpgradeCard =
+        canOfferApiUpgrade && !isAccessLoading && !apiAccessDenied && !canViewApiUsage && !hasLumoApi;
+    const overviewHeading = (
+        <>
+            <h1 className="mt-0 mb-1 lumo-headline-small">{c('collider_2025: Title').t`API overview`}</h1>
+            <p className="m-0 mb-6 lumo-body-medium lumo-color-glyph-mid">
+                {isOrgMember
+                    ? c('collider_2025: Info').t`Monitor your API usage.`
+                    : c('collider_2025: Info').t`Monitor your balance, usage, spending controls, and access.`}
+            </p>
+        </>
+    );
 
     const hash = location.hash.replace(/^#/, '');
     const docsTab: DocsTab =
@@ -446,19 +459,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
 
                     {docsTab === 'usage' && (
                         <div className="api-docs-page-body-panel api-docs-page-body-panel--fill w-full min-w-0">
-                            {!canViewApiUsage && (
-                                <>
-                                    <h1 className="mt-0 mb-1 lumo-headline-small">
-                                        {c('collider_2025: Title').t`API overview`}
-                                    </h1>
-                                    <p className="m-0 mb-6 lumo-body-medium lumo-color-glyph-mid">
-                                        {isOrgMember
-                                            ? c('collider_2025: Info').t`Monitor your API usage.`
-                                            : c('collider_2025: Info')
-                                                  .t`Monitor your balance, usage, spending controls, and access.`}
-                                    </p>
-                                </>
-                            )}
+                            {!canViewApiUsage && !mayShowApiUpgradeCard && overviewHeading}
                             {isGuest ? (
                                 <div className="flex flex-column flex-nowrap items-start gap-4 p-6 border radius-12 lumo-bg-control-fill">
                                     <p className="m-0 lumo-color-glyph-mid">
@@ -473,6 +474,16 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDo
                                 <ApiAccessDeniedNotice />
                             ) : canViewApiUsage ? (
                                 <ApiUsagePanel />
+                            ) : mayShowApiUpgradeCard ? (
+                                // The upgrade card stands alone; the heading comes back with the plain notice.
+                                <ApiUpgradeCard
+                                    fallback={
+                                        <>
+                                            {overviewHeading}
+                                            <ApiNotIncludedNotice />
+                                        </>
+                                    }
+                                />
                             ) : !hasLumoApi ? (
                                 apiNotIncluded
                             ) : canShowTalkToAdminLumoUpsell && !hasLumoPlus ? (
