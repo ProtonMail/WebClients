@@ -397,6 +397,9 @@
       "Hide": [
         "숨기기"
       ],
+      "Hide passwords": [
+        "비밀번호 숨기기"
+      ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "어떻게 ${ PROVIDER_INFO_MAP[form.values.provider].title }에서 데이터를 내보낼 수 있죠?"
       ],
@@ -881,6 +884,9 @@
       "Change your passwords": [
         "비밀번호 변경"
       ],
+      "Check if you're reusing passwords": [
+        "비밀번호 재사용 여부를 점검하세요"
+      ],
       "Check if your passwords have been exposed": [
         "비밀번호 유출 여부를 확인하세요"
       ],
@@ -943,6 +949,9 @@
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
         "해당 로그인 비밀번호가 데이터 보안 사고로 인해 유출되었을 가능성이 있습니다. 해당 서비스에 접속하여 비밀번호를 변경하는 것을 강력히 권장합니다."
+      ],
+      "This login uses the same password as another item.": [
+        "이 로그인 항목은 다른 항목에서도 동일한 비밀번호를 사용합니다."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "이 서비스는 2단계 인증을 지원합니다. 향상된 계정 보안을 위해 활성화 해주세요."
@@ -2259,6 +2268,9 @@
       "Pass Plus trial": [
         "Pass Plus 체험"
       ],
+      "Password hidden. You can still autofill it.": [
+        "비밀번호가 가려져 있습니다. 가려져 있더라도 자동 완성할 수 있습니다."
+      ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "비밀번호 잠금이 성공적으로 추가되었습니다. ${ PASS_APP_NAME }를 잠금해제 할 때 사용하세요."
       ],
@@ -2517,6 +2529,18 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "다음에 별칭이 필요할 때 ${ emailBold }을(를) 사용하기만 하면 됩니다: 이메일을 처음 수신받을 때 ${ automaticallyBold }이(가) 생성됩니다. 보다 세밀한 제어를 위해 ${ rulesHyperLink }을(를) 사용자화할 수도 있습니다."
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "${ PASS_APP_NAME } 오프라인으로 시작하면 ${ BRAND_NAME } 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 백업 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 추가 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 2차 비밀번호가 필요하게 됩니다."
+      ],
       "Successfully exported all your items": [
         "모든 항목을 성공적으로 내보냈습니다."
       ],
@@ -2729,6 +2753,12 @@
       ],
       "Viewer": [
         "보기"
+      ],
+      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
+        "뷰어는 비밀번호를 자동 완성할 수 있으나 ${ PASS_APP_NAME }에서 볼 수는 없습니다. 이를 통해 타인이 화면을 쉽게 엿보지 못하도록 방지하여 민감한 정보가 우발적으로 노출될 위험을 줄여줍니다."
+      ],
+      "Viewers can still autofill. Editors and admins always see passwords.": [
+        "뷰어는 계속 자동 완성할 수 있습니다. 편집자 및 관리자는 비밀번호를 볼 수 있습니다."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "사용자의 로컬 스토리지로 데이터를 동기화 하는데 문제가 있습니다. ${ PASS_SHORT_APP_NAME }가 원활히 동기화할 수 있도록 저장 공간이 여유 있는지 확인하세요."
@@ -3033,6 +3063,9 @@
       ],
       "All items": [
         "모든 항목"
+      ],
+      "Allow viewers to see passwords": [
+        "뷰어가 비밀번호를 확인하도록 허용"
       ],
       "Alphabetical": [
         "알파벳 순"
@@ -4854,6 +4887,9 @@
       "Hidden vaults": [
         "숨겨진 금고"
       ],
+      "Hide passwords from viewers?": [
+        "뷰어로부터 비밀번호를 숨기시겠습니까?"
+      ],
       "Hide-my-email aliases": [
         "Hide-my-email 별칭"
       ],
@@ -5052,6 +5088,9 @@
       "Reused ${ count } time": [
         "재사용한 횟수 ${ count }회"
       ],
+      "Reused password": [
+        "재사용된 비밀번호"
+      ],
       "Reused passwords": [
         "재사용한 비밀번호"
       ],
@@ -5138,6 +5177,9 @@
       ],
       "Upgrade to check for compromised passwords": [
         "유출된 비밀번호를 점검하려면 업그레이드하세요."
+      ],
+      "Upgrade to check for reused passwords": [
+        "재사용된 비밀번호를 점검하려면 업그레이드하세요."
       ],
       "URL matching": [
         "URL 일치"

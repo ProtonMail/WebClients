@@ -878,7 +878,7 @@
         "Změňte svá hesla"
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total }": [
-        "Kontrola ${ compromised.progress.completed } z ${ compromised.progress.total }"
+        "Kontroluji ${ compromised.progress.completed } z(e) ${ compromised.progress.total }"
       ],
       "Create unique passwords": [
         "Vytvářejte jedinečná hesla"
@@ -1239,7 +1239,7 @@
         "Aktualizace domény selhala."
       ],
       "Failed to update folder": [
-        "Nepodařilo se aktualizovat složku."
+        "Aktualizace složky selhala"
       ],
       "Failed to update monitoring settings": [
         "Aktualizace nastavení sledování selhala"
@@ -2493,7 +2493,7 @@
         "Obnovování položek z koše..."
       ],
       "Scan to download ${ PASS_APP_NAME } for iOS and Android": [
-        "Naskenujte a stáhněte si ${ PASS_APP_NAME } pro iOS a Android"
+        "Skenováním stáhněte ${ PASS_APP_NAME } pro iOS a Android"
       ],
       "Secure links": [
         "Bezpečné odkazy"
@@ -2625,7 +2625,7 @@
         "Uživatel zatím pozvánku nepřijal."
       ],
       "Then you can go to ${ url } to copy the instructions to send to your AI agent.": [
-        "Poté můžete přejít na ${ url } a zkopírovat instrukce k odeslání vašemu AI agentovi."
+        "Poté můžete přejít na ${ url } a zkopírovat pokyny k odeslání vašemu AI agentovi."
       ],
       "This export will be unencrypted and anyone with access to your exported file will be able to see your passwords. For security, please delete it after you are done using it.": [
         "Tento export bude nešifrovaný a kdokoli s přístupem k exportovanému souboru bude moci zobrazit vaše hesla. Z bezpečnostních důvodů jej po ukončení používání odstraňte."
@@ -4755,7 +4755,7 @@
         "Aktivita"
       ],
       "Activity for \"${ token.Name }\"": [
-        "Aktivita pro „${ token.Name }“"
+        "Aktivita pro \"${ token.Name }\""
       ],
       "Add custom domain": [
         "Přidat vlastní doménu"
