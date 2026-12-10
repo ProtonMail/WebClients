@@ -4929,23 +4929,23 @@ importers:
         specifier: workspace:^
         version: link:../../packages/utils
       '@types/react':
-        specifier: 'catalog:'
-        version: 18.3.32
+        specifier: catalog:react19
+        version: 19.3.3
       '@types/react-dom':
-        specifier: 'catalog:'
-        version: 18.3.7(@types/react@18.3.32)
+        specifier: catalog:react19
+        version: 19.3.0(@types/react@19.3.3)
       '@types/react-router-dom':
         specifier: 'catalog:'
-        version: 5.3.3(@types/react@18.3.32)
+        version: 5.3.3(@types/react@19.3.3)
       react:
-        specifier: 'catalog:'
-        version: 18.3.1
+        specifier: catalog:react19
+        version: 19.3.1
       react-dom:
-        specifier: 'catalog:'
-        version: 18.3.1(react@18.3.1)
+        specifier: catalog:react19
+        version: 19.3.1(react@19.3.1)
       react-router-dom:
         specifier: 'catalog:'
-        version: 5.3.4(react@18.3.1)
+        version: 5.3.4(react@19.3.1)
       ttag:
         specifier: 'catalog:'
         version: 1.8.12
@@ -4967,13 +4967,13 @@ importers:
         version: link:../../packages/oxlint-config
       '@storybook/addon-a11y':
         specifier: ^10.6.9
-        version: 10.6.9(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))
+        version: 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 'catalog:'
-        version: 10.6.9(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))
+        version: 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
       '@storybook/react-webpack5':
         specifier: 'catalog:'
-        version: 10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)
+        version: 10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -5006,7 +5006,7 @@ importers:
         version: 6.1.4
       storybook:
         specifier: 'catalog:'
-        version: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+        version: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       terser-webpack-plugin:
         specifier: 'catalog:'
         version: 5.6.1(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack@5.113.0)
@@ -34322,11 +34322,17 @@ snapshots:
 
   '@mdn/browser-compat-data@6.1.5': {}
 
-  '@mdx-js/react@3.1.0(@types/react@18.3.32)(react@18.3.1)':
+  '@mdx-js/react@3.1.0(@types/react@18.3.32)(react@19.3.1)':
     dependencies:
       '@types/mdx': 2.0.13
       '@types/react': 18.3.32
-      react: 18.3.1
+      react: 19.3.1
+
+  '@mdx-js/react@3.1.0(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@types/mdx': 2.0.13
+      '@types/react': 19.3.3
+      react: 19.3.1
 
   '@mediapipe/tasks-vision@0.10.14': {}
 
@@ -37759,24 +37765,39 @@ snapshots:
 
   '@standard-schema/utils@0.3.0': {}
 
-  '@storybook/addon-a11y@10.6.9(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))':
+  '@storybook/addon-a11y@10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
     dependencies:
       '@storybook/global': 5.0.0
       axe-core: 4.14.0
-      storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
 
   '@storybook/addon-docs@10.6.9(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))':
     dependencies:
-      '@mdx-js/react': 3.1.0(@types/react@18.3.32)(react@18.3.1)
-      '@storybook/icons': 2.1.0(react@18.3.1)
-      '@storybook/react-dom-shim': 10.6.9(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
+      '@mdx-js/react': 3.1.0(@types/react@18.3.32)(react@19.3.1)
+      '@storybook/icons': 2.1.0(react@19.3.1)
+      '@storybook/react-dom-shim': 10.6.9(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
       ts-dedent: 2.2.0
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 18.3.32
+    transitivePeerDependencies:
+      - '@types/react-dom'
+
+  '@storybook/addon-docs@10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+    dependencies:
+      '@mdx-js/react': 3.1.0(@types/react@19.3.3)(react@19.3.1)
+      '@storybook/icons': 2.1.0(react@19.3.1)
+      '@storybook/react-dom-shim': 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      ts-dedent: 2.2.0
+      unplugin: 2.3.11
+    optionalDependencies:
+      '@types/react': 19.3.3
     transitivePeerDependencies:
       - '@types/react-dom'
 
@@ -37823,9 +37844,57 @@ snapshots:
       - utf-8-validate
       - webpack-cli
 
+  '@storybook/builder-webpack5@10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(svgo@4.1.0)(webpack-cli@7.3.1)':
+    dependencies:
+      '@storybook/core-webpack': 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+      case-sensitive-paths-webpack-plugin: 2.4.0
+      cjs-module-lexer: 1.4.3
+      css-loader: 7.1.5(webpack@5.113.0)
+      es-module-lexer: 1.7.0
+      fork-ts-checker-webpack-plugin: 9.2.0(@typescript/typescript6@6.0.2)(webpack@5.113.0)
+      html-webpack-plugin: 5.6.8(webpack@5.113.0)
+      magic-string: 1.4.5
+      semver: 7.8.6
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+      style-loader: 4.0.0(webpack@5.113.0)
+      terser-webpack-plugin: 5.6.1(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(webpack@5.113.0)
+      ts-dedent: 2.2.0
+      webpack: 5.113.0(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(webpack-cli@7.3.1)
+      webpack-dev-middleware: 8.6.3(webpack@5.113.0)
+      webpack-hot-middleware: 2.26.1
+      webpack-virtual-modules: 0.6.2
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@rspack/core'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - bufferutil
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - postcss
+      - sharp
+      - svgo
+      - uglify-js
+      - utf-8-validate
+      - webpack-cli
+
   '@storybook/core-webpack@10.6.9(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))':
     dependencies:
       storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+      ts-dedent: 2.2.0
+
+  '@storybook/core-webpack@10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+    dependencies:
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       ts-dedent: 2.2.0
 
   '@storybook/global@5.0.0': {}
@@ -37833,6 +37902,10 @@ snapshots:
   '@storybook/icons@2.1.0(react@18.3.1)':
     dependencies:
       react: 18.3.1
+
+  '@storybook/icons@2.1.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@storybook/preset-react-webpack@10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)':
     dependencies:
@@ -37846,6 +37919,42 @@ snapshots:
       resolve: 1.22.12
       semver: 7.8.6
       storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+      tsconfig-paths: 4.2.0
+      webpack: 5.113.0(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(webpack-cli@7.3.1)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - postcss
+      - sharp
+      - supports-color
+      - svgo
+      - uglify-js
+      - webpack-cli
+
+  '@storybook/preset-react-webpack@10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)':
+    dependencies:
+      '@storybook/core-webpack': 10.6.9(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+      '@storybook/react-docgen-typescript-plugin': 1.0.6--canary.9.0c3f3b7.0(@typescript/typescript6@6.0.2)(supports-color@11.0.0)(webpack@5.113.0)
+      '@types/semver': 7.8.0
+      magic-string: 1.4.5
+      react: 19.3.1
+      react-docgen: 8.0.2(supports-color@11.0.0)
+      react-dom: 19.3.1(react@19.3.1)
+      resolve: 1.22.12
+      semver: 7.8.6
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
       tsconfig-paths: 4.2.0
       webpack: 5.113.0(@swc/core@1.16.22(@swc/helpers@0.5.17))(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(svgo@4.1.0)(webpack-cli@7.3.1)
     optionalDependencies:
@@ -37893,6 +38002,24 @@ snapshots:
       '@types/react': 18.3.32
       '@types/react-dom': 18.3.7(@types/react@18.3.32)
 
+  '@storybook/react-dom-shim@10.6.9(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+    optionalDependencies:
+      '@types/react': 18.3.32
+      '@types/react-dom': 18.3.7(@types/react@18.3.32)
+
+  '@storybook/react-dom-shim@10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
+
   '@storybook/react-webpack5@10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@types/react-dom@18.3.7(@types/react@18.3.32))(@types/react@18.3.32)(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)':
     dependencies:
       '@storybook/builder-webpack5': 10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1))(svgo@4.1.0)(webpack-cli@7.3.1)
@@ -37901,6 +38028,41 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       storybook: 10.6.9(@types/react@18.3.32)(prettier@3.10.1)(react@18.3.1)
+    optionalDependencies:
+      typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@rspack/core'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - '@types/react'
+      - '@types/react-dom'
+      - bufferutil
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - postcss
+      - sharp
+      - supports-color
+      - svgo
+      - uglify-js
+      - utf-8-validate
+      - webpack-cli
+
+  '@storybook/react-webpack5@10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)':
+    dependencies:
+      '@storybook/builder-webpack5': 10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(svgo@4.1.0)(webpack-cli@7.3.1)
+      '@storybook/preset-react-webpack': 10.6.9(@swc/core@1.16.22(@swc/helpers@0.5.17))(@typescript/typescript6@6.0.2)(clean-css@5.3.3)(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)(svgo@4.1.0)(webpack-cli@7.3.1)
+      '@storybook/react': 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
@@ -37940,6 +38102,22 @@ snapshots:
     optionalDependencies:
       '@types/react': 18.3.32
       '@types/react-dom': 18.3.7(@types/react@18.3.32)
+      typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - supports-color
+
+  '@storybook/react@10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@typescript/typescript6@6.0.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))(supports-color@11.0.0)':
+    dependencies:
+      '@storybook/global': 5.0.0
+      '@storybook/react-dom-shim': 10.6.9(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1))
+      react: 19.3.1
+      react-docgen: 8.0.2(supports-color@11.0.0)
+      react-docgen-typescript: 2.4.0(@typescript/typescript6@6.0.2)
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
       - supports-color
@@ -48921,6 +49099,33 @@ snapshots:
       ws: 8.23.1
     optionalDependencies:
       '@types/react': 18.3.32
+      prettier: 3.10.1
+    transitivePeerDependencies:
+      - bufferutil
+      - react
+      - utf-8-validate
+
+  storybook@10.6.9(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1):
+    dependencies:
+      '@storybook/global': 5.0.0
+      '@storybook/icons': 2.1.0(react@19.3.1)
+      '@testing-library/dom': 10.4.2
+      '@testing-library/jest-dom': 6.9.1
+      '@testing-library/user-event': 14.6.13(@testing-library/dom@10.4.2)
+      '@vitest/expect': 3.2.4
+      '@vitest/spy': 3.2.4
+      '@webcontainer/env': 1.1.1
+      esbuild: 0.28.2
+      jsonc-parser: 3.3.1
+      open: 10.2.0
+      oxc-parser: 0.127.0
+      oxc-resolver: 11.21.2
+      recast: 0.23.11
+      semver: 7.8.6
+      use-sync-external-store: 1.6.0(react@19.3.1)
+      ws: 8.23.1
+    optionalDependencies:
+      '@types/react': 19.3.3
       prettier: 3.10.1
     transitivePeerDependencies:
       - bufferutil
