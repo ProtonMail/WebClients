@@ -3,6 +3,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 import { c, msgid } from 'ttag';
 
+import { useEntitlementCatalog } from '@proton/account/entitlementCatalog/hooks';
 import { usePaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { usePlans } from '@proton/account/plans/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
@@ -21,7 +22,7 @@ import {
     ADDON_PREFIXES,
     ADDON_TOTAL_PARAM_NAMES,
     DEFAULT_CYCLE,
-    type PLANS,
+    PLANS,
     URL_CONFIGURABLE_ADDON_PREFIXES,
 } from '@proton/payments/core/constants';
 import { getPreferredCurrency } from '@proton/payments/core/currencies';
@@ -29,6 +30,7 @@ import type { PaymentStatus } from '@proton/payments/core/interface';
 import { getSubscriptionSupportingAddon } from '@proton/payments/core/plan/addons';
 import { getPlanName } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
+import { canRunAlongside } from '@proton/payments/core/subscription/lumo-purchase-rules';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { getPlansMap } from '@proton/payments/core/subscription/plans-map-wrapper';
 import { getSubscriptionChangedByPlan } from '@proton/payments/core/subscription/purchase-eligibility';
@@ -36,6 +38,7 @@ import type { extractSubscriptionSearchParams } from '@proton/payments/core/subs
 import { SelectedPlan } from '@proton/payments/core/subscription/selected-plan';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { APPS } from '@proton/shared/lib/constants';
+import { omit } from '@proton/shared/lib/helpers/object';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
@@ -108,6 +111,28 @@ const UpsellPrompt = ({ discount, planCombination: { plan, cycle }, onConfirm, .
     );
 };
 
+type SubscriptionLinkParams = ReturnType<typeof extractSubscriptionSearchParams>;
+
+const opensLumoPlusInsteadOfLumoSeats = (
+    { plan, totalLumo }: SubscriptionLinkParams,
+    multiSubscriptionContext: MultiSubscriptionContext
+) =>
+    !plan &&
+    !!totalLumo &&
+    multiSubscriptionContext.subscriptions.length > 0 &&
+    canRunAlongside(multiSubscriptionContext, { [PLANS.LUMO]: 1 });
+
+const withLumoPlusInsteadOfLumoSeats = (
+    params: SubscriptionLinkParams,
+    multiSubscriptionContext: MultiSubscriptionContext
+): SubscriptionLinkParams => {
+    if (!opensLumoPlusInsteadOfLumoSeats(params, multiSubscriptionContext)) {
+        return params;
+    }
+
+    return { ...omit(params, ['totalLumo']), plan: PLANS.LUMO };
+};
+
 export const getParameters = ({
     subscriptionSearchParams,
     plans,
@@ -115,7 +140,7 @@ export const getParameters = ({
     paymentStatus,
     multiSubscriptionContext,
 }: {
-    subscriptionSearchParams: ReturnType<typeof extractSubscriptionSearchParams>;
+    subscriptionSearchParams: SubscriptionLinkParams;
     plans: Plan[];
     user: UserModel;
     paymentStatus: PaymentStatus;
@@ -134,7 +159,7 @@ export const getParameters = ({
         fixedCycle,
         upsellRef,
         ...totals
-    } = subscriptionSearchParams;
+    } = withLumoPlusInsteadOfLumoSeats(subscriptionSearchParams, multiSubscriptionContext);
 
     const parsedTarget = (() => {
         if (target === 'compare') {
@@ -219,6 +244,7 @@ export const AutomaticSubscriptionModal = () => {
     const [unavailableModalProps, setUnavailableModal, renderUnavailableModal] = useModalState();
     const [promotionAppliedProps, setPromotionAppliedModal, renderPromotionAppliedModal] = useModalState();
     const [paymentStatus, loadingPaymentStatus] = usePaymentStatus();
+    const [, loadingEntitlementCatalog] = useEntitlementCatalog();
     const scribeToLumo = useFlag(MailFeatureFlag.ScribeToLumo);
 
     const goToApp = useAppLink();
@@ -233,6 +259,7 @@ export const AutomaticSubscriptionModal = () => {
             loadingSubscription ||
             loadingSubscriptionModal ||
             loadingPaymentStatus ||
+            loadingEntitlementCatalog ||
             !paymentStatus
         ) {
             return;
@@ -409,6 +436,7 @@ export const AutomaticSubscriptionModal = () => {
         loadingPlans,
         loadingSubscription,
         loadingPaymentStatus,
+        loadingEntitlementCatalog,
         paymentStatus,
         subscription,
         multiSubscriptionContext,

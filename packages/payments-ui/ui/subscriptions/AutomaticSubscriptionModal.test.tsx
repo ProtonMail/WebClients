@@ -24,6 +24,7 @@ import {
     DEFAULT_PAYMENT_VENDOR_STATES,
     PLANS,
 } from '@proton/payments/core/constants';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { PaymentStatus } from '@proton/payments/core/interface';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
 import { GUARD_ERROR_CODES } from '@proton/payments/core/subscription/guard';
@@ -37,6 +38,7 @@ import {
     buildLumoSubscription,
     buildMultiSubscriptionContext,
     buildMultiSubscriptionContextFromSubscription,
+    multiSubscriptionTestCatalog,
 } from '@proton/payments/testing/buildMultiSubscriptionContext';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { getLongTestPlans } from '@proton/payments/testing/data-plans';
@@ -77,6 +79,69 @@ const callGetParameters = (search: string, overrides: { subscription?: any } = {
 };
 
 describe('getParameters', () => {
+    describe('Lumo links without a plan', () => {
+        const unlimited = buildSubscription({ planName: PLANS.BUNDLE, currency: 'CHF', cycle: CYCLE.YEARLY });
+        const family = buildSubscription({ planName: PLANS.FAMILY, currency: 'CHF', cycle: CYCLE.YEARLY });
+
+        const callWithLumoMultiSubscriptions = (
+            search: string,
+            subscription: Subscription,
+            lumoMultiSubscriptions = true
+        ) =>
+            getParameters({
+                subscriptionSearchParams: extractSubscriptionSearchParams(search),
+                plans,
+                user: userDefault,
+                paymentStatus,
+                multiSubscriptionContext: buildMultiSubscriptionContext([subscription], lumoMultiSubscriptions),
+            });
+
+        it.each(['?totalLumo=1', '?addon=lumo'])(
+            'opens the Lumo Plus checkout for an Unlimited subscriber with %s',
+            (search) => {
+                const { plan, totals, cycle, disablePlanSelection } = callWithLumoMultiSubscriptions(search, unlimited);
+
+                expect(plan?.Name).toBe(PLANS.LUMO);
+                expect(totals).toEqual({});
+                expect(cycle).toBe(DEFAULT_CYCLE);
+                expect(disablePlanSelection).toBe(false);
+            }
+        );
+
+        it('adds the Lumo seats to Unlimited when LumoMultiSubscriptions is off', () => {
+            const { plan, totals } = callWithLumoMultiSubscriptions('?totalLumo=1', unlimited, false);
+
+            expect(plan?.Name).toBe(PLANS.BUNDLE);
+            expect(totals).toEqual({ totalLumo: 1 });
+        });
+
+        it('adds the Lumo seats to a Family subscription', () => {
+            const { plan, totals } = callWithLumoMultiSubscriptions('?totalLumo=1', family);
+
+            expect(plan?.Name).toBe(PLANS.FAMILY);
+            expect(totals).toEqual({ totalLumo: 1 });
+        });
+
+        it('opens nothing for a user without a subscription', () => {
+            const { plan } = getParameters({
+                subscriptionSearchParams: extractSubscriptionSearchParams('?totalLumo=1'),
+                plans,
+                user: userDefault,
+                paymentStatus,
+                multiSubscriptionContext: buildMultiSubscriptionContext([]),
+            });
+
+            expect(plan).toBeUndefined();
+        });
+
+        it('keeps an explicit plan with its Lumo count as given', () => {
+            const { plan, totals } = callWithLumoMultiSubscriptions('?plan=bundle2022&totalLumo=1', unlimited);
+
+            expect(plan?.Name).toBe(PLANS.BUNDLE);
+            expect(totals).toEqual({ totalLumo: 1 });
+        });
+    });
+
     describe('plan resolution', () => {
         it('resolves the plan from the `plan` param', () => {
             const { plan } = callGetParameters('?plan=mail2022');
@@ -431,6 +496,12 @@ describe('getParameters', () => {
             expect(cycle).toBe(CYCLE.YEARLY);
         });
 
+        it('keeps the Lumo seats on Mail Plus when Lumo Plus is already held', () => {
+            const { plan } = callWithSubscriptions('?totalLumo=1', webMailPlus, webLumoPlus);
+
+            expect(plan?.Name).toBe(PLANS.MAIL);
+        });
+
         it('expands the web Lumo Plus with Meet, not the App Store Mail Plus', () => {
             const iosMailPlus = buildSubscription(
                 { planName: PLANS.MAIL, currency: 'CHF', cycle: CYCLE.YEARLY },
@@ -478,7 +549,7 @@ const mockOpenSubscriptionModal = vi.fn();
 
 const mockedGetEligibility = getEligibility as Mock;
 
-const renderModal = (search: string, subscriptionOverride?: Subscription) => {
+const renderModal = (search: string, subscriptionOverride?: Subscription, entitlementCatalog?: EntitlementCatalog) => {
     const subscription =
         subscriptionOverride ?? buildSubscription({ planName: PLANS.BUNDLE, currency: 'CHF', cycle: CYCLE.YEARLY });
 
@@ -494,6 +565,7 @@ const renderModal = (search: string, subscriptionOverride?: Subscription) => {
                 subscription: getSubscriptionState(subscription),
                 paymentStatus: getPaymentStatusState(paymentStatus),
                 plans: getModelState({ plans, freePlan: FREE_PLAN }),
+                ...(entitlementCatalog && { entitlementCatalog: getModelState(entitlementCatalog) }),
             },
         }
     );
@@ -607,6 +679,18 @@ describe('<AutomaticSubscriptionModal />', () => {
         expect(props.plan).toBeUndefined();
         expect(props.planIDs).toBeDefined();
         expect(typeof props.onSubscribed).toBe('function');
+    });
+
+    it('opens the Lumo Plus checkout for totalLumo without plan when Lumo Plus can run next to Unlimited', async () => {
+        vi.spyOn(useFlagModule, 'useFlag').mockImplementation((flag) => flag === 'LumoMultiSubscriptions');
+        renderModal('?totalLumo=1', undefined, multiSubscriptionTestCatalog);
+
+        await waitFor(() => expect(mockOpenSubscriptionModal).toHaveBeenCalledTimes(1));
+        const props = mockOpenSubscriptionModal.mock.calls[0][0];
+        expect(props.plan).toBe(PLANS.LUMO);
+        expect(props.planIDs).toBeUndefined();
+        expect(props.cycle).toBe(DEFAULT_CYCLE);
+        expect(props.onSubscribed).toBeUndefined();
     });
 
     it('adds the Lumo seats to Mail Plus when Lumo Plus is the loaded subscription', async () => {
