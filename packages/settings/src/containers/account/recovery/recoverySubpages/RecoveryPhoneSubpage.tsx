@@ -6,7 +6,9 @@ import { LastChanged } from '@proton/account-recovery/recovery/LastChanged';
 import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFieldForm';
 import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useUser } from '@proton/account/user/hooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Href } from '@proton/atoms/Href/Href';
@@ -19,6 +21,7 @@ import useMyCountry from '@proton/components/hooks/useMyCountry';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { useTheme } from '@proton/theme/ThemeProvider';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import darkIllustration from './assets/recovery-phone-dark.svg';
 import illustration from './assets/recovery-phone.svg';
@@ -31,6 +34,9 @@ const RecoveryPhoneSubpage = () => {
     const [maybeIsEditingRecoveryPhone, setIsEditingRecoveryPhone] = useState(false);
     const defaultCountry = useMyCountry();
     const accountRecovery = useUpdateAccountRecovery();
+    const [user] = useUser();
+    const isMemberResetLinkEnabled = useFlag('MemberResetLink');
+    const isNonPrivateMemberRecoveryAvailable = getIsNonPrivateMemberRecoveryAvailable(user, isMemberResetLinkEnabled);
 
     const { phoneRecovery, loading } = accountRecovery.data;
 
@@ -61,14 +67,16 @@ const RecoveryPhoneSubpage = () => {
                         {c('Info')
                             .t`We can use your recovery phone to send you a verification code to reset your password, and to contact you if we notice suspicious activity.`}
                     </SettingsDescription.Item>
-                    <SettingsDescription.Item>
-                        {getBoldFormattedText(
-                            c('Info')
-                                .t`**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.`
-                        )}{' '}
-                        <Href key="learn" href={getKnowledgeBaseUrl('/email-sms-recovery')}>{c('Link')
-                            .t`Learn more`}</Href>
-                    </SettingsDescription.Item>
+                    {!isNonPrivateMemberRecoveryAvailable && (
+                        <SettingsDescription.Item>
+                            {getBoldFormattedText(
+                                c('Info')
+                                    .t`**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.`
+                            )}{' '}
+                            <Href key="learn" href={getKnowledgeBaseUrl('/email-sms-recovery')}>{c('Link')
+                                .t`Learn more`}</Href>
+                        </SettingsDescription.Item>
+                    )}
                 </SettingsDescription>
                 <DashboardCard>
                     <DashboardCardContent>

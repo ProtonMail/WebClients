@@ -20,6 +20,7 @@ import { useGroups } from '@proton/account/groups/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { usePasswordReminder } from '@proton/account/passwordReminder/hooks';
 import { useIsDataRecoveryAvailable } from '@proton/account/recovery/dataRecovery';
+import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
 import { useIsSessionRecoveryAvailable } from '@proton/account/recovery/sessionRecoveryHooks';
 import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
@@ -154,6 +155,7 @@ const MainContainerContent = () => {
     const [isGroupOwner, loadingIsGroupOwner] = useIsGroupOwner();
 
     const canDisplayNonPrivateEmailPhone = useFlag('B2BNonPrivateEmailPhone');
+    const isNonPrivateMemberRecoveryAvailable = getIsNonPrivateMemberRecoveryAvailable(user, isMemberResetEnabled);
 
     const [invites = []] = useUserInvitations();
     const hasPendingInvitations = invites.length > 0;
@@ -169,7 +171,8 @@ const MainContainerContent = () => {
         isSessionRecoveryAvailable,
         isMnemonicAvailable,
         isRecoveryFileAvailable,
-        isRecoveryScoreBannerAvailable: true,
+        isRecoveryScoreBannerAvailable: !isNonPrivateMemberRecoveryAvailable,
+        isNonPrivateMemberRecoveryAvailable,
     };
 
     const accountSettingsRouterParams: AccountSettingsRouterParams = {

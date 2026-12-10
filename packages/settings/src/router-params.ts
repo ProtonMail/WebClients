@@ -20,6 +20,7 @@ export type AccountRecoveryRouterFlags = {
     isDelegatedAccessAvailable: boolean;
     isNonPrivateDelegatedAccessAvailable: boolean;
     isRecoveryScoreBannerAvailable: boolean;
+    isNonPrivateMemberRecoveryAvailable: boolean;
 };
 
 export type AccountSettingsRouterParams = {

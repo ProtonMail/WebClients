@@ -8,7 +8,7 @@ import { IcQrCode } from '@proton/icons/icons/IcQrCode';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 
 import { LastChanged } from '../LastChanged';
-import { NavItemStatus } from './NavItemStatus';
+import { DisabledByAdministratorStatus, NavItemStatus } from './NavItemStatus';
 
 interface Props {
     to: string;
@@ -45,6 +45,14 @@ const RecoveryQrCode = ({ to }: Props) => {
                     data-testid="account:qr-code-sign-in:last-changed-date"
                 />
             </NavItemStatus>
+        </SettingsNavItem>
+    );
+};
+
+export const RecoveryQrCodeDisabledByAdministrator = () => {
+    return (
+        <SettingsNavItem icon={IcQrCode} title={c('Title').t`QR code sign-in`}>
+            <DisabledByAdministratorStatus />
         </SettingsNavItem>
     );
 };

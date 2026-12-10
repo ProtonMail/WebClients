@@ -250,8 +250,10 @@ export const getRecoverySettings = ({
     accountRecoveryRouterFlags: {
         isRecoveryScoreBannerAvailable,
         isAccountRecoveryAvailable,
+        isNonPrivateMemberRecoveryAvailable,
         isMnemonicAvailable,
         isDelegatedAccessAvailable,
+        isNonPrivateDelegatedAccessAvailable,
         isRecoveryFileAvailable,
         isSessionRecoveryAvailable,
     },
@@ -264,8 +266,10 @@ export const getRecoverySettings = ({
         passwordReset: {
             id: 'password-reset-options',
             title: c('Title').t`Password reset options`,
-            description: c('Description')
-                .t`This allows you to regain access to your ${BRAND_NAME} account but does not recover your encrypted data.`,
+            description: isNonPrivateMemberRecoveryAvailable
+                ? c('Description').t`This allows you to regain access to your ${BRAND_NAME} account.`
+                : c('Description')
+                      .t`This allows you to regain access to your ${BRAND_NAME} account but does not recover your encrypted data.`,
             subroutes: {
                 email: {
                     id: 'email',
@@ -334,8 +338,13 @@ export const getRecoverySettings = ({
         },
         advancedRecovery: {
             id: 'advanced-recovery-options',
-            title: c('Title').t`Advanced recovery options`,
-            description: c('Description').t`Methods that include both password reset and data recovery.`,
+            title: isNonPrivateMemberRecoveryAvailable
+                ? c('Title').t`Recovery options`
+                : c('Title').t`Advanced recovery options`,
+            description: isNonPrivateMemberRecoveryAvailable
+                ? c('Description')
+                      .t`This allows you to regain access to your ${BRAND_NAME} account if you lose your password.`
+                : c('Description').t`Methods that include both password reset and data recovery.`,
             subroutes: {
                 phrase: {
                     id: 'phrase',
@@ -360,12 +369,27 @@ export const getRecoverySettings = ({
                         c('account_search_index').t`Password reset request`,
                     ],
                 },
+                signedInResetDisabledByAdministrator: {
+                    id: 'signed-in-reset-disabled-by-administrator',
+                    text: c('Title').t`Signed-in reset`,
+                    to: '',
+                    available: isNonPrivateMemberRecoveryAvailable,
+                    variant: SettingsLayoutVariant.Card,
+                },
                 qrCode: {
                     id: 'qr-code',
                     text: c('Title').t`QR code sign-in`,
                     to: '/qr-code',
+                    available: !isNonPrivateMemberRecoveryAvailable,
                     variant: SettingsLayoutVariant.Card,
                     keywords: [c('edm').t`Sign in with QR code`, c('account_search_index').t`Scan QR code`],
+                },
+                qrCodeDisabledByAdministrator: {
+                    id: 'qr-code-disabled-by-administrator',
+                    text: c('Title').t`QR code sign-in`,
+                    to: '',
+                    available: isNonPrivateMemberRecoveryAvailable,
+                    variant: SettingsLayoutVariant.Card,
                 },
                 emergencyContacts: {
                     id: 'emergency-contacts',
@@ -379,6 +403,14 @@ export const getRecoverySettings = ({
                         c('emergency_access').t`Wait time for access`,
                     ],
                 },
+                incomingEmergencyContacts: {
+                    id: 'incoming-emergency-contacts',
+                    text: c('emergency_access').t`Emergency access`,
+                    to: '/emergency-contacts',
+                    available: isNonPrivateMemberRecoveryAvailable && isNonPrivateDelegatedAccessAvailable,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [c('emergency_access').t`People who trust me`],
+                },
             },
         },
     } satisfies Record<string, SubrouteGroup>;
@@ -386,11 +418,14 @@ export const getRecoverySettings = ({
     return {
         id: 'recovery',
         text: c('Title').t`Recovery`,
-        description: c('Description')
-            .t`${BRAND_NAME}'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.`,
+        description: isNonPrivateMemberRecoveryAvailable
+            ? c('Description')
+                  .t`${BRAND_NAME}'s end-to-end encryption means only your administrator can unlock your data if you lose your password.`
+            : c('Description')
+                  .t`${BRAND_NAME}'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.`,
         to: '/recovery',
         icon: IcKey,
-        available: isAccountRecoveryAvailable,
+        available: isAccountRecoveryAvailable || isNonPrivateMemberRecoveryAvailable,
         notification: recoveryNotification?.color,
         notificationLabel: recoveryNotification?.label,
         subsections: [
@@ -761,6 +796,7 @@ export const getAccountAppRoutes = ({
                         available:
                             !user.isPrivate &&
                             !accountRecoveryRouterFlags.isAccountRecoveryAvailable &&
+                            !accountRecoveryRouterFlags.isNonPrivateMemberRecoveryAvailable &&
                             flags.canDisplayNonPrivateEmailPhone,
                         keywords: [c('Label').t`Notification email address`, c('label').t`Notification phone number`],
                         variant: SettingsLayoutVariant.Card,
@@ -769,7 +805,10 @@ export const getAccountAppRoutes = ({
                         text: c('Title').t`Account recovery`,
                         id: 'account-recovery',
                         // This is a special section for non-private users that only contains the QR code sign in
-                        available: !user.isPrivate && !accountRecoveryRouterFlags.isAccountRecoveryAvailable,
+                        available:
+                            !user.isPrivate &&
+                            !accountRecoveryRouterFlags.isAccountRecoveryAvailable &&
+                            !accountRecoveryRouterFlags.isNonPrivateMemberRecoveryAvailable,
                         keywords: [c('edm').t`Sign in with QR code`, c('account_search_index').t`Scan QR code`],
                         variant: SettingsLayoutVariant.Card,
                     },
@@ -778,7 +817,9 @@ export const getAccountAppRoutes = ({
                         invisibleTitle: true,
                         id: 'emergency-access',
                         // This is a special section for non-private users that only contains incoming delegated access
-                        available: accountRecoveryRouterFlags.isNonPrivateDelegatedAccessAvailable,
+                        available:
+                            accountRecoveryRouterFlags.isNonPrivateDelegatedAccessAvailable &&
+                            !accountRecoveryRouterFlags.isNonPrivateMemberRecoveryAvailable,
                         keywords: [
                             c('emergency_access').t`People who trust me`,
                             c('emergency_access').t`Request access`,
@@ -789,7 +830,9 @@ export const getAccountAppRoutes = ({
                         text: c('emergency_access').t`Data recovery contacts`,
                         invisibleTitle: true,
                         id: recoveryIds.recoveryContacts,
-                        available: accountRecoveryRouterFlags.isNonPrivateDelegatedAccessAvailable,
+                        available:
+                            accountRecoveryRouterFlags.isNonPrivateDelegatedAccessAvailable &&
+                            !accountRecoveryRouterFlags.isNonPrivateMemberRecoveryAvailable,
                         keywords: [
                             c('emergency_access').t`Add recovery contact`,
                             c('emergency_access').t`Send recovery request`,

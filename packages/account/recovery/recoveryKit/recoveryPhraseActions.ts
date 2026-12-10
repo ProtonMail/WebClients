@@ -12,13 +12,14 @@ import { mnemonicToBase64RandomBytes } from '@proton/shared/lib/mnemonic/bip39Wr
 import { generateMnemonicPayload } from '@proton/shared/lib/mnemonic/helpers';
 
 import type { AddressesState } from '../../addresses';
+import type { OrganizationState } from '../../organization';
 import { type UserState, userThunk } from '../../user';
 import { type UserKeysState, userKeysThunk } from '../../userKeys';
 import type { UserSettingsState } from '../../userSettings';
 import { selectMnemonicData } from '../mnemonic';
 import { type DeferredMnemonicData, generateDeferredMnemonicData } from './generateDeferredMnemonicData';
 
-type RequiredState = UserState & UserSettingsState & UserKeysState & AddressesState;
+type RequiredState = UserState & UserSettingsState & UserKeysState & AddressesState & OrganizationState;
 
 export const generateRecoveryKitData = (): ThunkAction<
     Promise<DeferredMnemonicData>,

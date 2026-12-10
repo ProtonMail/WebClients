@@ -4,27 +4,33 @@ import { c } from 'ttag';
 
 import { OverviewSection } from '@proton/account-recovery/recovery/OverviewSection';
 import RecoveryPageTelemetry from '@proton/account-recovery/recovery/RecoveryPageTelemetry';
-import EmergencyContacts from '@proton/account-recovery/recovery/navItems/EmergencyContacts';
+import EmergencyContacts, {
+    IncomingEmergencyContacts,
+} from '@proton/account-recovery/recovery/navItems/EmergencyContacts';
 import RecoveryContacts from '@proton/account-recovery/recovery/navItems/RecoveryContacts';
 import RecoveryDevice from '@proton/account-recovery/recovery/navItems/RecoveryDevice';
 import RecoveryEmail from '@proton/account-recovery/recovery/navItems/RecoveryEmail';
 import RecoveryFile from '@proton/account-recovery/recovery/navItems/RecoveryFile';
 import RecoveryPhone from '@proton/account-recovery/recovery/navItems/RecoveryPhone';
 import RecoveryPhrase from '@proton/account-recovery/recovery/navItems/RecoveryPhrase';
-import RecoveryQrCode from '@proton/account-recovery/recovery/navItems/RecoveryQrCode';
-import SignedInReset from '@proton/account-recovery/recovery/navItems/SignedInReset';
+import RecoveryQrCode, {
+    RecoveryQrCodeDisabledByAdministrator,
+} from '@proton/account-recovery/recovery/navItems/RecoveryQrCode';
+import SignedInReset, {
+    SignedInResetDisabledByAdministrator,
+} from '@proton/account-recovery/recovery/navItems/SignedInReset';
 import { RecoverySettingsTelemetryVariantProvider } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import PrivateMainSubSettingsArea from '@proton/components/containers/layout/PrivateMainSubSettingsArea';
 import SettingsNavGroup from '@proton/components/containers/layout/SettingsNavGroup';
-import { getSectionPath, getSubroutePath } from '@proton/components/containers/layout/helper';
+import { getIsSubsectionAvailable, getSectionPath, getSubroutePath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import type { getAccountAppRoutes } from '../routes';
 import PasswordReminderRecoverySettings from './PasswordReminderRecoverySettings';
 import DeviceBasedRecoverySubpage from './recoverySubpages/DeviceBasedRecoverySubpage';
-import { EmergencyContactSubpage } from './recoverySubpages/EmergencyContactSubpage';
+import { EmergencyContactSubpage, IncomingEmergencyContactSubpage } from './recoverySubpages/EmergencyContactSubpage';
 import { RecoveryContactSubpage } from './recoverySubpages/RecoveryContactSubpage';
 import RecoveryEmailSubpage from './recoverySubpages/RecoveryEmailSubpage';
 import RecoveryFileSubpage from './recoverySubpages/RecoveryFileSubpage';
@@ -124,45 +130,64 @@ const RedesignRecoverySettingsRouter = ({ app, recovery, path }: Props) => {
                     />
                 </PrivateMainSubSettingsArea>
             </Route>
-            <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.emergencyContacts)}>
-                <PrivateMainSubSettingsArea
-                    title={advancedRecovery.subroutes.emergencyContacts.text}
-                    backTo={recoveryPath}
-                    backLabel={c('Title').t`Recovery`}
-                    variant={advancedRecovery.subroutes.emergencyContacts.variant}
-                    maxWidth={SettingsCardMaxWidth.Medium}
-                >
-                    <EmergencyContactSubpage app={app} />
-                </PrivateMainSubSettingsArea>
-            </Route>
-            <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.signedInReset)}>
-                <PrivateMainSubSettingsArea
-                    title={c('Title').t`Signed-in reset`}
-                    backTo={recoveryPath}
-                    backLabel={c('Title').t`Recovery`}
-                    variant={advancedRecovery.subroutes.signedInReset.variant}
-                    maxWidth={SettingsCardMaxWidth.Narrow}
-                >
-                    <SessionRecoverySubpage />
-                </PrivateMainSubSettingsArea>
-            </Route>
-            <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.qrCode)}>
-                <PrivateMainSubSettingsArea
-                    title={c('Title').t`QR code sign-in`}
-                    backTo={recoveryPath}
-                    backLabel={c('Title').t`Recovery`}
-                    variant={advancedRecovery.subroutes.qrCode.variant}
-                    maxWidth={SettingsCardMaxWidth.Narrow}
-                >
-                    <SignInWithAnotherDeviceSubpage />
-                </PrivateMainSubSettingsArea>
-            </Route>
+            {getIsSubsectionAvailable(advancedRecovery.subroutes.emergencyContacts) && (
+                <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.emergencyContacts)}>
+                    <PrivateMainSubSettingsArea
+                        title={advancedRecovery.subroutes.emergencyContacts.text}
+                        backTo={recoveryPath}
+                        backLabel={c('Title').t`Recovery`}
+                        variant={advancedRecovery.subroutes.emergencyContacts.variant}
+                        maxWidth={SettingsCardMaxWidth.Medium}
+                    >
+                        <EmergencyContactSubpage app={app} />
+                    </PrivateMainSubSettingsArea>
+                </Route>
+            )}
+            {getIsSubsectionAvailable(advancedRecovery.subroutes.incomingEmergencyContacts) && (
+                <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.incomingEmergencyContacts)}>
+                    <PrivateMainSubSettingsArea
+                        title={advancedRecovery.subroutes.incomingEmergencyContacts.text}
+                        backTo={recoveryPath}
+                        backLabel={c('Title').t`Recovery`}
+                        variant={advancedRecovery.subroutes.incomingEmergencyContacts.variant}
+                        maxWidth={SettingsCardMaxWidth.Medium}
+                    >
+                        <IncomingEmergencyContactSubpage app={app} />
+                    </PrivateMainSubSettingsArea>
+                </Route>
+            )}
+            {getIsSubsectionAvailable(advancedRecovery.subroutes.signedInReset) && (
+                <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.signedInReset)}>
+                    <PrivateMainSubSettingsArea
+                        title={c('Title').t`Signed-in reset`}
+                        backTo={recoveryPath}
+                        backLabel={c('Title').t`Recovery`}
+                        variant={advancedRecovery.subroutes.signedInReset.variant}
+                        maxWidth={SettingsCardMaxWidth.Narrow}
+                    >
+                        <SessionRecoverySubpage />
+                    </PrivateMainSubSettingsArea>
+                </Route>
+            )}
+            {getIsSubsectionAvailable(advancedRecovery.subroutes.qrCode) && (
+                <Route path={getSubroutePath(recoveryPath, advancedRecovery.subroutes.qrCode)}>
+                    <PrivateMainSubSettingsArea
+                        title={c('Title').t`QR code sign-in`}
+                        backTo={recoveryPath}
+                        backLabel={c('Title').t`Recovery`}
+                        variant={advancedRecovery.subroutes.qrCode.variant}
+                        maxWidth={SettingsCardMaxWidth.Narrow}
+                    >
+                        <SignInWithAnotherDeviceSubpage />
+                    </PrivateMainSubSettingsArea>
+                </Route>
+            )}
             <Route>
                 <PrivateMainSettingsArea
                     config={{
                         ...recovery,
                         subsections: [
-                            ...(recovery.subsections ?? []),
+                            ...recovery.subsections.filter(({ id }) => id === 'checklist'),
                             { id: passwordReset.id, invisibleTitle: true },
                             {
                                 id: dataRecovery.id,
@@ -170,6 +195,7 @@ const RedesignRecoverySettingsRouter = ({ app, recovery, path }: Props) => {
                                 available: Object.values(dataRecovery.subroutes).some((s) => s.available !== false),
                             },
                             { id: advancedRecovery.id, invisibleTitle: true },
+                            ...recovery.subsections.filter(({ id }) => id === 'password-reminder'),
                         ],
                     }}
                     maxWidth={SettingsCardMaxWidth.Medium}
@@ -205,9 +231,14 @@ const RedesignRecoverySettingsRouter = ({ app, recovery, path }: Props) => {
                     >
                         <RecoveryPhrase to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.phrase)} />
                         <SignedInReset to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.signedInReset)} />
+                        <SignedInResetDisabledByAdministrator />
                         <RecoveryQrCode to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.qrCode)} />
+                        <RecoveryQrCodeDisabledByAdministrator />
                         <EmergencyContacts
                             to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.emergencyContacts)}
+                        />
+                        <IncomingEmergencyContacts
+                            to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.incomingEmergencyContacts)}
                         />
                     </SettingsNavGroup>
                     <PasswordReminderRecoverySettings />

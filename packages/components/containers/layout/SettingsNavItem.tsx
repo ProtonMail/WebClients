@@ -8,26 +8,66 @@ import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 
 import './SettingsNavItem.scss';
 
-type Props =
-    | {
-          to: string;
-          onClick?: never;
-          icon: IconComponent;
-          title: string;
-          tooltip?: ReactNode;
-          children?: ReactNode;
-      }
-    | {
-          onClick: () => void;
-          to?: never;
-          icon: IconComponent;
-          title: string;
-          tooltip?: ReactNode;
-          children?: ReactNode;
-      };
+interface ContentProps {
+    icon: IconComponent;
+    title: string;
+    tooltip?: ReactNode;
+    children?: ReactNode;
+}
 
-const rowClassName =
-    'settings-nav-item-grid grid items-center gap-2 md:gap-4 color-norm p-4 interactive-pseudo-inset interactive--no-background relative w-full text-left text-no-decoration';
+interface LinkProps extends ContentProps {
+    to: string;
+    onClick?: never;
+}
+
+interface ButtonProps extends ContentProps {
+    onClick: () => void;
+    to?: never;
+}
+
+interface StaticProps extends ContentProps {
+    to?: never;
+    onClick?: never;
+}
+
+type Props = LinkProps | ButtonProps | StaticProps;
+
+const staticRowClassName =
+    'settings-nav-item-grid grid items-center gap-2 md:gap-4 color-norm p-4 relative w-full text-left text-no-decoration';
+const rowClassName = `${staticRowClassName} interactive-pseudo-inset interactive--no-background`;
+
+const SettingsNavItemRow = ({
+    to,
+    onClick,
+    children,
+}: {
+    to: string | undefined;
+    onClick: (() => void) | undefined;
+    children: ReactNode;
+}) => {
+    if (to !== undefined) {
+        return (
+            <Link to={to} className={rowClassName}>
+                {children}
+                <IcChevronRight size={5} className="shrink-0 color-disabled ml-auto rtl:mirror" />
+            </Link>
+        );
+    }
+    if (onClick) {
+        return (
+            <button type="button" className={rowClassName} onClick={onClick}>
+                {children}
+                <span />
+            </button>
+        );
+    }
+    return (
+        <div className={staticRowClassName}>
+            {children}
+            <span />
+        </div>
+    );
+};
 
 const SettingsNavItem = (props: Props) => {
     const { icon: Icon, title, tooltip, children } = props;
@@ -55,17 +95,9 @@ const SettingsNavItem = (props: Props) => {
 
     return (
         <div className="settings-nav-item w-full bg-elevated relative group-hover-opacity-container">
-            {'to' in props && props.to !== undefined ? (
-                <Link to={props.to} className={rowClassName}>
-                    {inner}
-                    <IcChevronRight size={5} className="shrink-0 color-disabled ml-auto rtl:mirror" />
-                </Link>
-            ) : (
-                <button type="button" className={rowClassName} onClick={props.onClick}>
-                    {inner}
-                    <span />
-                </button>
-            )}
+            <SettingsNavItemRow to={props.to} onClick={props.onClick}>
+                {inner}
+            </SettingsNavItemRow>
         </div>
     );
 };

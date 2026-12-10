@@ -1,12 +1,8 @@
 import { CryptoProxy } from '@protontech/crypto';
 import { computeKeyPassword, generateKeySalt } from '@protontech/crypto/srp';
 
-import { isPrivate, isSelf } from '../../lib/user/helpers';
-import type { Address } from '../interfaces/Address';
 import type { Api } from '../interfaces/Api';
 import type { DecryptedKey } from '../interfaces/Key';
-import type { User } from '../interfaces/User';
-import { getHasMigratedAddressKeys } from '../keys/keyMigration';
 import { srpGetVerify } from '../srp';
 import { generateMnemonicBase64RandomBytes, generateMnemonicFromBase64RandomBytes } from './bip39Wrapper';
 
@@ -70,9 +66,4 @@ export const generateMnemonicPayload = async ({
         MnemonicSalt: salt,
         MnemonicAuth: Auth,
     };
-};
-
-export const getIsMnemonicAvailable = ({ addresses, user }: { addresses: Address[]; user: User }) => {
-    const hasMigratedKeys = getHasMigratedAddressKeys(addresses);
-    return hasMigratedKeys && isPrivate(user) && isSelf(user);
 };

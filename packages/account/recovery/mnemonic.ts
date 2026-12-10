@@ -1,16 +1,36 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { fromUnixTime } from 'date-fns';
 
-import { MNEMONIC_STATUS } from '@proton/shared/lib/interfaces/User';
-import { getIsMnemonicAvailable } from '@proton/shared/lib/mnemonic/helpers';
+import type { Address } from '@proton/shared/lib/interfaces/Address';
+import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
+import { MNEMONIC_STATUS, type User } from '@proton/shared/lib/interfaces/User';
+import { getIsSSOAccount } from '@proton/shared/lib/keys/accountType';
+import { getHasMigratedAddressKeys } from '@proton/shared/lib/keys/keyMigration';
+import { isPrivate, isSelf } from '@proton/shared/lib/user/helpers';
 
 import { selectAddresses } from '../addresses';
+import { selectOrganization } from '../organization';
 import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';
 
+const getIsMnemonicAvailable = ({
+    addresses,
+    user,
+    organization,
+}: {
+    addresses: Address[];
+    user: User;
+    organization: OrganizationExtended | undefined;
+}) => {
+    const hasMigratedKeys = getHasMigratedAddressKeys(addresses);
+    const isAvailableToNonPrivateMember =
+        !getIsSSOAccount(user) && !!organization?.Settings?.AdminOptionalForPasswordChange;
+    return hasMigratedKeys && isSelf(user) && (isPrivate(user) || isAvailableToNonPrivateMember);
+};
+
 export const selectMnemonicData = createSelector(
-    [selectUser, selectUserSettings, selectAddresses],
-    ({ value: user }, { value: userSettings }, { value: addresses }) => {
+    [selectUser, selectUserSettings, selectAddresses, selectOrganization],
+    ({ value: user }, { value: userSettings }, { value: addresses }, { value: organization }) => {
         if (!user || !addresses) {
             return {
                 updateTime: null,
@@ -25,7 +45,7 @@ export const selectMnemonicData = createSelector(
                 loading: true,
             };
         }
-        const isMnemonicAvailable = getIsMnemonicAvailable({ user, addresses });
+        const isMnemonicAvailable = getIsMnemonicAvailable({ user, addresses, organization });
         const hasOutdatedMnemonic = user.MnemonicStatus === MNEMONIC_STATUS.OUTDATED;
         const mnemonicCanBeSet =
             user.MnemonicStatus === MNEMONIC_STATUS.ENABLED || user.MnemonicStatus === MNEMONIC_STATUS.PROMPT;

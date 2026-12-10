@@ -53,6 +53,7 @@ const buildRoutes = ({
             isDelegatedAccessAvailable: false,
             isNonPrivateDelegatedAccessAvailable: false,
             isRecoveryScoreBannerAvailable: false,
+            isNonPrivateMemberRecoveryAvailable: false,
         },
     });
 };

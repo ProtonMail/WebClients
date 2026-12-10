@@ -13,16 +13,17 @@ interface InputRowProps {
     input: ReactNode;
     hasValue: boolean;
     isEditing: boolean;
+    canEdit: boolean;
     onEdit: () => void;
     onRemove: () => void;
 }
 
-const InputRow = ({ input, hasValue, isEditing, onEdit, onRemove }: InputRowProps) => (
+const InputRow = ({ input, hasValue, isEditing, canEdit, onEdit, onRemove }: InputRowProps) => (
     <div className="flex items-center gap-2 mb-2 flex-nowrap">
         <div className="w-full max-w-custom fade-in" style={{ '--max-w-custom': '25rem' }}>
             {input}
         </div>
-        {hasValue && !isEditing && (
+        {hasValue && !isEditing && canEdit && (
             <div className="flex flex-nowrap shrink-0">
                 <Tooltip title={c('Action').t`Edit`}>
                     <Button
@@ -117,6 +118,7 @@ interface RecoveryFieldFormProps {
     isVerified: boolean;
     /** True only while an existing value is being edited. */
     isEditing: boolean;
+    canEdit?: boolean;
     onEdit: () => void;
     /** Discards the in-progress edit and keeps the persisted value. */
     onKeep: () => void;
@@ -142,12 +144,20 @@ export const RecoveryFieldForm = ({
     onSubmit,
     onVerify,
     onRemove,
+    canEdit = true,
 }: RecoveryFieldFormProps) => {
     const hasValue = !!value;
 
     return (
         <form onSubmit={onSubmit}>
-            <InputRow input={input} hasValue={hasValue} isEditing={isEditing} onEdit={onEdit} onRemove={onRemove} />
+            <InputRow
+                input={input}
+                hasValue={hasValue}
+                isEditing={isEditing}
+                canEdit={canEdit}
+                onEdit={onEdit}
+                onRemove={onRemove}
+            />
             <Actions submitButtonProps={submitButtonProps} hasValue={hasValue} isEditing={isEditing} onKeep={onKeep} />
             <VerificationStatus hasValue={hasValue} isEditing={isEditing} isVerified={isVerified} onVerify={onVerify} />
         </form>
