@@ -146,7 +146,7 @@
         "Neteja"
       ],
       "Clear item type filter": [
-        "Netejar el filtre de tipus d'element"
+        "Neteja el filtre de tipus d'element"
       ],
       "Clear search": [
         "Neteja la cerca"
@@ -239,7 +239,7 @@
         "Crea un compte de ${ BRAND_NAME }"
       ],
       "Create a login": [
-        "Creeu un inici de sessió"
+        "Crea un inici de sessió"
       ],
       "Create a new vault": [
         "Crea una caixa forta nova"
@@ -383,7 +383,7 @@
         "Amplia"
       ],
       "Expand Pass Monitor alerts": [
-        "Desplegar les alertes de Pass Monitor"
+        "Desplega les alertes de Pass Monitor"
       ],
       "Export": [
         "Exporta"
@@ -935,7 +935,7 @@
     },
     "Confirm": {
       "Do you want your clipboard automatically cleared after ${ timeoutDurationHumanReadable }?": [
-        "Voleu que el vostre porta-retalls es netegi automàticament després de ${ timeoutDurationHumanReadable }?"
+        "Voleu que el porta-retalls es netegi automàticament després de ${ timeoutDurationHumanReadable }?"
       ]
     },
     "Description": {
@@ -1756,7 +1756,7 @@
         "Com a mesura de seguretat, LastPass us enviarà un correu electrònic per a confirmar la sol·licitud. Obriu el correu i cliqueu ${ continueExport }."
       ],
       "At the confirmation screen, log back into your ${ name } Vault and to ${ advancedOptions } → ${ manageYourVault } → ${ exportLabel } again.": [
-        "A la pantalla de confirmació, torneu a iniciar sessió a la vostra caixa forta de ${ name } i torneu a anar a ${ advancedOptions } → ${ manageYourVault } →${ exportLabel }."
+        "A la pantalla de confirmació, torneu a iniciar la sessió a la caixa forta ${ name } i torneu a anar a ${ advancedOptions } → ${ manageYourVault } →${ exportLabel }."
       ],
       "Autofill and passwords": [
         "Emplenament automàtic i contrasenyes"
@@ -1783,7 +1783,7 @@
         "Descarrega el fitxer"
       ],
       "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
-        "Introduïu la vostra contrasenya mestra de 1Password, assegureu-vos que ${ format1pux } estigui seleccionat i cliqueu ${ exportData }."
+        "Introduïu la contrasenya mestra de 1Password. Assegureu-vos que ${ format1pux } estigui seleccionat i cliqueu ${ exportData }."
       ],
       "Export": [
         "Exporta"
@@ -2244,7 +2244,7 @@
         "S'ha cancel·lat per l'usuari"
       ],
       "Check ignored": [
-        "Comprovar els ignorats"
+        "Comprova els ignorats"
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "S'estan comprovant ${ compromised.progress.completed } de ${ compromised.progress.total } contrasenyes"
@@ -2671,7 +2671,7 @@
         "S'estan desplaçant els elements a la paperera…"
       ],
       "Navigate to your browser's extension settings and enable site permissions for ${ PASS_SHORT_APP_NAME }.": [
-        "Navegueu a la configuració de l'extensió del navegador i activeu els permisos del lloc per a ${ PASS_SHORT_APP_NAME }."
+        "Navegueu a les preferències de l'extensió del navegador i activeu els permisos del lloc per a ${ PASS_SHORT_APP_NAME }."
       ],
       "Need to email someone but don’t want them to see your email address? Set up a contact alias.": [
         "Necessiteu enviar un correu electrònic a algú, però no voleu que vegi la vostra adreça? Configureu un àlies de contacte."
@@ -2713,7 +2713,7 @@
         "Cap"
       ],
       "None of your saved passwords have appeared in a known data breach.": [
-        "Cap de les vostres contrasenyes desades ha aparegut en cap infracció de dades coneguda."
+        "Cap de les vostres contrasenyes desades ha aparegut en cap filtració de dades coneguda."
       ],
       "None selected": [
         "No se n'ha seleccionat cap"
@@ -2748,7 +2748,7 @@
         "Obriu ${ PASS_APP_NAME } en una finestra més gran"
       ],
       "Open the ${ PASS_APP_NAME } popup": [
-        "Obriu la finestra emergent de ${ PASS_APP_NAME }"
+        "Obre la finestra emergent de ${ PASS_APP_NAME }"
       ],
       "Open the extension here.": [
         "Obriu l'extensió aquí."
@@ -3242,7 +3242,7 @@
         "Número il·limitat d'àlies hide-my-email i gestió avançada d'àlies"
       ],
       "Unlock ${ PASS_APP_NAME } to access your passkeys": [
-        "Desbloquegeu ${ PASS_APP_NAME } per accedir a les vostres claus d'accés"
+        "Desbloquegeu ${ PASS_APP_NAME } per a accedir a les vostres claus d'accés"
       ],
       "Unlock ${ PASS_APP_NAME } to save this passkey": [
         "Desbloquegeu ${ PASS_APP_NAME } per desar aquesta clau d'accés"
@@ -3925,6 +3925,9 @@
       ],
       "Email or username": [
         "Correu electrònic o nom d'usuari"
+      ],
+      "Email suggestions": [
+        "Suggeriments de correu electrònic"
       ],
       "Empty trash": [
         "Buida la paperera"
@@ -4991,7 +4994,7 @@
     },
     "Permission": {
       "Will require a permission from your browser": [
-        "Requerirà un permís del vostre navegador"
+        "Requerirà un permís del navegador"
       ]
     },
     "Placeholder": {
@@ -5035,7 +5038,7 @@
         "Ex., "
       ],
       "E.g.: Google": [
-        "per exemple: Google"
+        "P. ex.: Google"
       ],
       "Email address": [
         "Adreça de correu electrònic"
@@ -5395,7 +5398,7 @@
         "Canvieu el mètode de bloqueig"
       ],
       "Clear clipboard": [
-        "Netegeu el porta-retalls"
+        "Neteja el porta-retalls"
       ],
       "Compromised password": [
         "Contrasenya compromesa"
@@ -5692,7 +5695,7 @@
         "Voleu moure ${ trashedItemsCount } elements a la paperera?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Voleu moure tots els elements a \"${ target }\"?"
+        "Voleu moure tots els elements a «${ target }»?"
       ],
       "Move all items?": [
         "Voleu moure tots els elements?"
@@ -5871,7 +5874,7 @@
         "Compartit mitjançant"
       ],
       "Some of your items could not be imported. See the details below.": [
-        "No s'ha pogut importar alguns dels vostres elements. Consulteu els detalls a continuació."
+        "No s'han pogut importar alguns dels vostres elements. Consulteu els detalls a continuació."
       ],
       "SPF (Optional)": [
         "SPF (opcional)"
@@ -5928,7 +5931,7 @@
         "Milloreu el pla per comprovar les contrasenyes compromeses"
       ],
       "Upgrade to check for inactive 2FAs": [
-        "Milloreu el pla per comprovar si hi ha 2FA inactius"
+        "Milloreu el pla per a comprovar si hi ha 2FA inactius"
       ],
       "Upgrade to check for reused passwords": [
         "Actualitza per comprovar si hi ha contrasenyes reutilitzades"

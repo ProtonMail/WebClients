@@ -406,6 +406,9 @@
       "Hide": [
         "숨기기"
       ],
+      "Hide passwords": [
+        "비밀번호 숨기기"
+      ],
       "How do I export my data from ${ PROVIDER_INFO_MAP[form.values.provider].title }?": [
         "어떻게 ${ PROVIDER_INFO_MAP[form.values.provider].title }에서 데이터를 내보낼 수 있죠?"
       ],
@@ -901,6 +904,9 @@
       "Change your passwords": [
         "비밀번호 변경"
       ],
+      "Check if you're reusing passwords": [
+        "비밀번호 재사용 여부를 점검하세요"
+      ],
       "Check if your passwords have been exposed": [
         "비밀번호 유출 여부를 확인하세요"
       ],
@@ -966,6 +972,9 @@
       ],
       "This login password appears in a data breach. Please visit the service and change the password.": [
         "해당 로그인 비밀번호가 데이터 보안 사고로 인해 유출되었을 가능성이 있습니다. 해당 서비스에 접속하여 비밀번호를 변경하는 것을 강력히 권장합니다."
+      ],
+      "This login uses the same password as another item.": [
+        "이 로그인 항목은 다른 항목에서도 동일한 비밀번호를 사용합니다."
       ],
       "This service offers 2FA. Enable it for added account security.": [
         "이 서비스는 2단계 인증을 지원합니다. 향상된 계정 보안을 위해 활성화 해주세요."
@@ -1630,6 +1639,65 @@
       ],
       "Use Up and Down keys to access and browse suggestions after input. Press Enter to confirm your choice, or Escape to close the suggestions box.": [
         "위 아래 키를 사용하여 입력 뒤의 브라우저 제안에 접근하세요. 엔터를 눌러 선택을 확인하거나, Esc키를 눌러 제안 창을 닫으세요."
+      ]
+    },
+    "Import Tutorial": {
+      "${ name } saves your passwords in the ${ passwords } app. Open it and go to ${ file } → ${ exportAll }.": [
+        "${ name }이(가) ${ passwords } 앱 내의 비밀번호를 저장합니다. 이를 연 다음 ${ file }(으)로 이동 → ${ exportAll }."
+      ],
+      "Autofill and passwords": [
+        "자동 완성 및 비밀번호"
+      ],
+      "Choose ${ formatJson } as the file format, click ${ exportLabel } and confirm with your master password.": [
+        "파일 포맷으로 ${ formatJson }을(를) 선택하고 ${ exportLabel }을(를) 클릭한 다음 마스터 비밀번호로 확인하세요."
+      ],
+      "Enter your 1Password master password, ensure ${ format1pux } is selected, and click ${ exportData }.": [
+        "1Password의 마스터 비밀번호를 확인하세요. ${ format1pux }이(가) 선택되어 있어야 합니다. 그 다음 ${ exportData }을(를) 클릭하세요."
+      ],
+      "Export All Passwords to File": [
+        "모든 비밀번호를 파일로 내보내기"
+      ],
+      "Export passwords": [
+        "비밀번호 내보내기"
+      ],
+      "Go to ${ exportPasswords } and select ${ downloadFile }.": [
+        "${ exportPasswords }(으)로 이동한 다음 ${ downloadFile } 선택."
+      ],
+      "Go to ${ passwords }.": [
+        "${ passwords }에 이동."
+      ],
+      "Google Password Manager": [
+        "Google Password Manager"
+      ],
+      "Identify your password manager.": [
+        "비밀번호 관리자를 확인하세요."
+      ],
+      "Microsoft password manager": [
+        "Microsoft password manager"
+      ],
+      "Open ${ name } and go to ${ file } → ${ exportLabel } → your 1Password username.": [
+        "${ name } 열고 ${ file }(으)로 이동 → ${ exportLabel } → 나의 1Password 사용자 이름."
+      ],
+      "Open ${ name } and go to ⋮ → ${ passwordsAndAutofill } → ${ googlePasswordManager }.": [
+        "${ name } 실행 후 ⋮ (메뉴 막대) 로 이동 → ${ passwordsAndAutofill } → ${ googlePasswordManager }."
+      ],
+      "Open ${ name } and select ☰ → ${ passwords }.": [
+        "${ name }(을)를 연 후 ☰ 선택 → ${ passwords }."
+      ],
+      "Passwords": [
+        "비밀번호"
+      ],
+      "Passwords and Autofill": [
+        "비밀번호 및 자동 완성"
+      ],
+      "Passwords and autofill": [
+        "비밀번호 및 자동 완성"
+      ],
+      "Select ⋯ → ${ exportPasswords }.": [
+        "⋯ 선택 → ${ exportPasswords }."
+      ],
+      "This time, you’ll be asked to re-confirm your ${ name } username and password. Click ${ submit }.": [
+        "이번에는 ${ name } 사용자 이름 및 비밀번호를 다시 확인하도록 요청 받습니다. ${ submit }을(를) 클릭하세요."
       ]
     },
     "Info": {
@@ -2401,6 +2469,9 @@
       "Passkey sign-in": [
         "패스키 로그인"
       ],
+      "Password hidden. You can still autofill it.": [
+        "비밀번호가 가려져 있습니다. 가려져 있더라도 자동 완성할 수 있습니다."
+      ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "비밀번호 잠금이 성공적으로 추가되었습니다. ${ PASS_APP_NAME }를 잠금해제 할 때 사용하세요."
       ],
@@ -2689,6 +2760,18 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "다음에 별칭이 필요할 때 ${ emailBold }을(를) 사용하기만 하면 됩니다: 이메일을 처음 수신받을 때 ${ automaticallyBold }이(가) 생성됩니다. 보다 세밀한 제어를 위해 ${ rulesHyperLink }을(를) 사용자화할 수도 있습니다."
       ],
+      "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
+        "${ PASS_APP_NAME } 오프라인으로 시작하면 ${ BRAND_NAME } 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your backup password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 백업 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your extra password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 추가 비밀번호가 필요합니다."
+      ],
+      "Starting ${ PASS_APP_NAME } offline will require your second password.": [
+        "${ PASS_APP_NAME }를 오프라인으로 시작하면 2차 비밀번호가 필요하게 됩니다."
+      ],
       "Successfully exported all your items": [
         "모든 항목을 성공적으로 내보냈습니다."
       ],
@@ -2916,6 +2999,12 @@
       ],
       "Viewer": [
         "보기"
+      ],
+      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
+        "뷰어는 비밀번호를 자동 완성할 수 있으나 ${ PASS_APP_NAME }에서 볼 수는 없습니다. 이를 통해 타인이 화면을 쉽게 엿보지 못하도록 방지하여 민감한 정보가 우발적으로 노출될 위험을 줄여줍니다."
+      ],
+      "Viewers can still autofill. Editors and admins always see passwords.": [
+        "뷰어는 계속 자동 완성할 수 있습니다. 편집자 및 관리자는 비밀번호를 볼 수 있습니다."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "사용자의 로컬 스토리지로 데이터를 동기화 하는데 문제가 있습니다. ${ PASS_SHORT_APP_NAME }가 원활히 동기화할 수 있도록 저장 공간이 여유 있는지 확인하세요."
@@ -3229,6 +3318,9 @@
       ],
       "All items": [
         "모든 항목"
+      ],
+      "Allow viewers to see passwords": [
+        "뷰어가 비밀번호를 확인하도록 허용"
       ],
       "Alphabetical": [
         "알파벳 순"
@@ -5012,6 +5104,9 @@
       "Fill & copy password": [
         "비밀번호 복사 및 채우기"
       ],
+      "Fill in your details": [
+        "상세 정보 채우기"
+      ],
       "Fill password": [
         "비밀번호 채우기"
       ],
@@ -5036,6 +5131,9 @@
       "Hide my email": [
         "내 이메일 숨기기"
       ],
+      "Hide passwords from viewers?": [
+        "뷰어로부터 비밀번호를 숨기시겠습니까?"
+      ],
       "Hide-my-email aliases": [
         "Hide-my-email 별칭"
       ],
@@ -5053,6 +5151,9 @@
       ],
       "Import to vault(s)": [
         "금고로 가져오기"
+      ],
+      "Import your passwords in less than a minute": [
+        "1분만에 내 모든 비밀번호 불러오기"
       ],
       "Importing your data": [
         "데이터를 불러오는 중"
@@ -5177,6 +5278,9 @@
       "Password Health": [
         "비밀번호 건강도"
       ],
+      "Password managers": [
+        "비밀번호 관리자"
+      ],
       "Pause monitoring?": [
         "모니터링을 일시정지합니까?"
       ],
@@ -5237,6 +5341,9 @@
       "Reused ${ count } time": [
         "재사용한 횟수 ${ count }회"
       ],
+      "Reused password": [
+        "재사용된 비밀번호"
+      ],
       "Reused passwords": [
         "재사용한 비밀번호"
       ],
@@ -5248,6 +5355,9 @@
       ],
       "Select the default domain for aliases": [
         "별칭에 대한 기본 도메인 선택"
+      ],
+      "Select your password manager": [
+        "비밀번호 관리자를 선택하세요"
       ],
       "Set access level": [
         "접근 수준 설정"
@@ -5321,6 +5431,9 @@
       "Upgrade to check for compromised passwords": [
         "유출된 비밀번호를 점검하려면 업그레이드하세요."
       ],
+      "Upgrade to check for reused passwords": [
+        "재사용된 비밀번호를 점검하려면 업그레이드하세요."
+      ],
       "URL matching": [
         "URL 일치"
       ],
@@ -5341,6 +5454,9 @@
       ],
       "Want to learn more?": [
         "더 알아보시겠어요?"
+      ],
+      "We'll guide you through the process. First choose where you currently store your passwords.": [
+        "가이드를 따라 천천히 따라해보세요. 현재 비밀번호를 저장하고 있는 플랫폼을 선택하세요."
       ],
       "Weak password": [
         "약한 비밀번호"
@@ -5441,6 +5557,9 @@
       ]
     },
     "Warning": {
+      "${ BRAND_NAME } does not recommend saving your ${ BRAND_NAME } password only in ${ PASS_APP_NAME }. If you forget it, you won't be able to sign in to ${ PASS_APP_NAME }.": [
+        "${ BRAND_NAME }은 ${ PASS_APP_NAME }에만 ${ BRAND_NAME } 비밀번호를 저장하는 것을 권장하지 않습니다. 만약 비밀번호를 분실한 경우 ${ PASS_APP_NAME }에도 로그인할 수 없기 때문입니다."
+      ],
       "${ BRAND_NAME } password is required": [
         "${ BRAND_NAME } 비밀번호가 필요합니다"
       ],
