@@ -2,8 +2,6 @@ import type { ChangeEvent, DragEvent, MouseEvent } from 'react';
 import { memo, useMemo, useRef, useState } from 'react';
 
 import ItemCheckbox from '@proton/components/containers/items/ItemCheckbox';
-import OneTimeCodeDetector from '@proton/mail-message/helpers/message/otp/OneTimeCodeDetector';
-import { getOtpGate } from '@proton/mail-message/helpers/message/otp/shouldRunOtpExtraction';
 import { useRecipientLabel } from '@proton/mail-message/hooks/contact/useRecipientLabel';
 import { isCustomLabel } from '@proton/mail/helpers/location';
 import { DAY, MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
@@ -11,31 +9,30 @@ import { toValidHtmlId } from '@proton/shared/lib/dom/toValidHtmlId';
 import type { Label } from '@proton/shared/lib/interfaces/Label';
 import type { UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import type { Message } from '@proton/shared/lib/interfaces/mail/Message';
-import {
-    getRecipients as getMessageRecipients,
-    getSender,
-    isThirdPartyRegistration,
-} from '@proton/shared/lib/mail/messages';
+import { getRecipients as getMessageRecipients, getSender } from '@proton/shared/lib/mail/messages';
 import clsx from '@proton/utils/clsx';
 
 import { useEncryptedSearchContext } from '../../containers/EncryptedSearchProvider';
 import { filterAttachmentToPreview } from '../../helpers/attachment/attachmentThumbnails';
 import { getRecipients as getConversationRecipients, getSenders } from '../../helpers/conversation';
-import { getDate, hasLabel, isElementConversation, isElementMessage, isUnread } from '../../helpers/elements';
+import { getDate, hasLabel, isElementMessage, isUnread } from '../../helpers/elements';
 import { getDisplayRecipients } from '../../helpers/recipients';
 import { useCategoryViewConversationPrefetch } from '../../hooks/conversation/useCategoryViewConversationPrefetch';
 import type { Element } from '../../models/element';
 import { selectLabelID } from '../../store/elements/elementsSelectors';
 import { useMailSelector } from '../../store/hooks';
+import { selectSavedOneTimeCode } from '../../store/oneTimeCodes/oneTimeCodesSelectors';
 import { selectSnoozeDropdownState, selectSnoozeElement } from '../../store/snooze/snoozeSliceSelectors';
 import { useCategoriesOnboarding } from '../categoryView/categoriesOnboarding/CategoriesOnboardingContext';
 import { HIGHLIGHTED_ITEM_INDEX } from '../categoryView/categoriesOnboarding/onboardingInterface';
 import { OneTimeCodeLocation } from '../onetimecode/oneTimeCodeEvents';
 import { useOneTimeCodeDetection } from '../onetimecode/useOneTimeCodeDetection';
 import { useReportOneTimeCodeOutcome } from '../onetimecode/useReportOneTimeCodeOutcome';
+import { useSaveOneTimeCode } from '../onetimecode/useSaveOneTimeCode';
 import ItemColumnLayout from './ItemColumnLayout';
 import ItemRowLayout from './ItemRowLayout';
 import ItemSenders from './ItemSenders';
+import { getListOneTimeCode } from './getListOneTimeCode';
 
 import './delight/DelightItem.scss';
 
@@ -139,30 +136,32 @@ const Item = ({
 
     const senderAddress = senders[0]?.Address;
 
+    const savedOneTimeCode = useMailSelector((state) => {
+        return selectSavedOneTimeCode(state, { element, labelID });
+    });
+
     const oneTimeCode = useMemo(() => {
-        if (!isOneTimePasscodeEnabled) {
-            return null;
-        }
+        return getListOneTimeCode({
+            element,
+            labelID,
+            senderAddress,
+            isDetectionEnabled: isOneTimePasscodeEnabled,
+            savedCode: savedOneTimeCode,
+            now: Date.now(),
+        });
+    }, [element, labelID, isOneTimePasscodeEnabled, senderAddress, savedOneTimeCode]);
 
-        const subject = element.Subject ?? '';
-        // Use `getDate` (same source as the displayed date) so the recency check
-        // works for conversations too — their time is a per-label context time,
-        // not `element.Time`, which can be unset on freshly-arrived elements.
-        const time = getDate(element, labelID).getTime();
-        const thirdPartyRegistration = isElementConversation(element)
-            ? !!element.IsThirdPartyRegistration
-            : isThirdPartyRegistration(element);
-        const gateSource = getOtpGate(
-            { subject, sender: senderAddress, isThirdPartyRegistration: thirdPartyRegistration },
-            time
-        );
-        if (!gateSource) {
-            return null;
-        }
-
-        const { code, source } = OneTimeCodeDetector.extractFromTitle({ subject, timestamp: Math.floor(time / 1000) });
-        return { code, codeSource: source, gateSource };
-    }, [element, labelID, isOneTimePasscodeEnabled, senderAddress]);
+    useSaveOneTimeCode(
+        oneTimeCode?.codeToSave && isElementMessage(element)
+            ? {
+                  messageID: element.ID,
+                  conversationID: element.ConversationID,
+                  code: oneTimeCode.codeToSave,
+                  timestampMs: getDate(element, labelID).getTime(),
+              }
+            : null,
+        { onlyWhenEmpty: true }
+    );
 
     useReportOneTimeCodeOutcome(
         oneTimeCode
@@ -170,7 +169,7 @@ const Item = ({
                   location: OneTimeCodeLocation.LIST,
                   emailID: element.ID,
                   gateSource: oneTimeCode.gateSource,
-                  codeSource: oneTimeCode.codeSource,
+                  codeSource: oneTimeCode.titleCodeSource,
               }
             : null
     );

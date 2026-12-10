@@ -7,6 +7,8 @@ import { tracker } from '@proton/telemetry-tracker/lib/tracker';
 import { APPLY_LOCATION_TYPES } from '../../hooks/actions/applyLocation/interface';
 import { useApplyLocation } from '../../hooks/actions/applyLocation/useApplyLocation';
 import type { Element } from '../../models/element';
+import { useMailDispatch } from '../../store/hooks';
+import { oneTimeCodesActions } from '../../store/oneTimeCodes/oneTimeCodesSlice';
 import { COPIED_STATE_DURATION_MS } from './OneTimeCodeCopyButton';
 import type { OneTimeCodeLocation } from './oneTimeCodeEvents';
 import { codeCopiedEvent } from './oneTimeCodeEvents';
@@ -20,10 +22,12 @@ import { useOneTimeCodeMoveToTrashPreference } from './useOneTimeCodeSettings';
  *
  * Called on the click. The copy is reported at once; the move waits for the
  * button's copied state and is not cancelled if the button unmounts meanwhile,
- * so a copy always ends with the Trash move it was clicked with.
+ * so a copy always ends with the Trash move it was clicked with. The move also forgets the
+ * saved one-time codes of the moved elements.
  */
 export const useOneTimeCodeCopy = () => {
     const { applyLocation } = useApplyLocation();
+    const dispatch = useMailDispatch();
     const [movesToTrash] = useOneTimeCodeMoveToTrashPreference();
 
     const onCopy = useCallback(
@@ -40,9 +44,16 @@ export const useOneTimeCodeCopy = () => {
                     elements,
                     destinationLabelID: MAILBOX_LABEL_IDS.TRASH,
                 });
+                dispatch(
+                    oneTimeCodesActions.remove(
+                        elements.map(({ ID }) => {
+                            return ID;
+                        })
+                    )
+                );
             }, COPIED_STATE_DURATION_MS);
         },
-        [applyLocation, movesToTrash]
+        [applyLocation, dispatch, movesToTrash]
     );
 
     return { movesToTrash, onCopy };

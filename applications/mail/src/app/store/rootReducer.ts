@@ -27,6 +27,7 @@ import { incomingDefaultsReducer } from './incomingDefaults/incomingDefaultsSlic
 import { layoutReducer } from './layout/layoutSlice';
 import { messagesReducer } from './messages/messagesSlice';
 import { newsletterSubscriptionsReducer } from './newsletterSubscriptions/newsletterSubscriptionsSlice';
+import { oneTimeCodesReducer } from './oneTimeCodes/oneTimeCodesSlice';
 import { snoozeReducer } from './snooze/snoozeSlice';
 
 export const rootReducer = combineReducers({
@@ -57,6 +58,7 @@ export const rootReducer = combineReducers({
     ...retentionPoliciesReducer,
     ...newsletterSubscriptionsReducer,
     ...sessionVerificationReducer,
+    ...oneTimeCodesReducer,
 });
 
 export type MailState = ReturnType<typeof rootReducer>;
