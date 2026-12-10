@@ -1,8 +1,11 @@
 import metrics from '@proton/metrics/metricsInstance'
 import { MetricService } from './MetricService'
 import type { Api } from '@proton/shared/lib/interfaces/Api'
+import { TelemetryDocsSheetsEditorEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
+import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics'
 
 vi.mock('@proton/metrics/metricsInstance')
+vi.mock('@proton/shared/lib/helpers/metrics')
 
 describe('MetricService', () => {
   let metricService: MetricService
@@ -131,6 +134,23 @@ describe('MetricService', () => {
 
       expect(increment()).not.toHaveBeenCalled()
       expect(listeners.size).toBe(0)
+    })
+  })
+
+  describe('reportSheetsEditorTelemetry', () => {
+    it("sends the Sheets editor's event with its dimensions to the Sheets group", () => {
+      metricService.reportSheetsEditorTelemetry(TelemetryDocsSheetsEditorEvents.file_imported, {
+        format: 'ods',
+        source: 'file_menu',
+      })
+
+      expect(sendTelemetryReport).toHaveBeenCalledExactlyOnceWith({
+        api: expect.anything(),
+        measurementGroup: TelemetryMeasurementGroups.docsSheetsEditor,
+        event: TelemetryDocsSheetsEditorEvents.file_imported,
+        dimensions: { format: 'ods', source: 'file_menu' },
+        delay: false,
+      })
     })
   })
 })

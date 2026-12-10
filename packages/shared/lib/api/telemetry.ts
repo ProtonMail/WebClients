@@ -547,6 +547,11 @@ export enum TelemetryDocsEditorEvents {
 export enum TelemetryDocsSheetsEditorEvents {
     spreadsheet_created = 'spreadsheet.created',
     file_downloaded = 'file.downloaded',
+    /** Sent by the Sheets editor (`@proton-docs/sheets-editor`'s `reportTelemetry`) */
+    spreadsheet_opened = 'spreadsheet.opened',
+    spreadsheet_edited = 'spreadsheet.edited',
+    feature_used = 'feature.used',
+    file_imported = 'file.imported',
 }
 
 export enum TelemetryDocsHomepageEvents {
