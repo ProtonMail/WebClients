@@ -1,0 +1,298 @@
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/rem' as *;
+@use '~@proton/styles/scss/lib/include-media' as im;
+im.$breakpoints: $breakpoints-product;
+im.$media-expressions: $media-expressions;
+
+// Timeline of the design: the percentages are the ones of the Figma motion (8s). It plays once and keeps its final
+// state, the fade out at the end of the Figma loop is dropped.
+$duration: 8s;
+
+.free-trial-byoe-modal {
+	--size: #{rem(800)};
+
+	overflow: auto;
+
+	.modal-two-header {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+.free-trial-byoe-pill {
+	background-color: var(--focus-ring);
+
+	// --primary alone is too close to the pill background, so it is darkened (light) or lightened (dark) to keep the contrast
+	color: color-mix(in srgb, var(--primary) 85%, black);
+
+	[data-theme-mode='dark'] & {
+		background-color: color-mix(in srgb, var(--primary) 30%, var(--background-norm));
+		color: color-mix(in srgb, var(--primary) 40%, white);
+	}
+}
+
+.free-trial-byoe-option--selected {
+	background-color: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+// The panel bleeds to the edges of the modal, past the paddings of the content
+.free-trial-byoe-aside {
+	inline-size: 55%; // 440px on large screens
+	margin-inline-end: calc(var(--margin) * -1);
+	margin-block: #{rem(-66)} #{rem(-32)};
+	padding-block: #{rem(66)} #{rem(32)};
+
+	// Gradient from the design, with a dark version of it: no token exists for it
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background:
+			radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
+			radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
+			radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
+			linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
+
+		[data-theme-mode='dark'] & {
+			background:
+				radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
+				radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
+				radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
+				linear-gradient(180deg, #1d1a3a 0%, #17152b 40%, #1d1428 100%);
+		}
+	}
+
+	@include im.media('<=small') {
+		margin-block: 0;
+		margin-inline: calc(var(--space-8) * -1);
+		inline-size: calc(100% + var(--space-8) * 2);
+		padding-block: 0 2em;
+	}
+}
+
+.free-trial-byoe-illustration {
+	padding: rem(23);
+}
+
+.free-trial-byoe-tile {
+	background-color: var(--background-norm);
+	box-shadow: 0 rem(6) rem(16) color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.free-trial-byoe-gmail {
+	border-radius: rem(24);
+}
+
+.free-trial-byoe-mail {
+	border-radius: rem(32);
+}
+
+.free-trial-byoe-badge {
+	inset-block-start: rem(-6);
+	inset-inline-start: rem(75);
+	padding-block: rem(2);
+	background-color: var(--signal-danger);
+	color: var(--signal-danger-contrast);
+	font-size: rem(15);
+	line-height: rem(23);
+}
+
+.free-trial-byoe-dots {
+	gap: rem(5);
+	margin-inline: rem(10);
+	opacity: 0.5;
+}
+
+.free-trial-byoe-dot {
+	background-color: var(--primary);
+}
+
+.free-trial-byoe-benefit {
+	padding-block: rem(8);
+	padding-inline: rem(10) rem(16);
+	background-color: rgb(255 255 255 / 0.2);
+	border: 1px solid white;
+	box-shadow: 0 0 rem(30) color-mix(in srgb, var(--primary) 10%, transparent);
+	backdrop-filter: blur(2px);
+
+	[data-theme-mode='dark'] & {
+		background-color: rgb(255 255 255 / 0.06);
+		border-color: rgb(255 255 255 / 0.16);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.free-trial-byoe-gmail,
+	.free-trial-byoe-mail,
+	.free-trial-byoe-badge,
+	.free-trial-byoe-dot,
+	.free-trial-byoe-benefit {
+		animation-duration: $duration;
+		animation-timing-function: linear;
+		animation-fill-mode: both;
+	}
+
+	.free-trial-byoe-gmail {
+		animation-name: free-trial-byoe-gmail;
+	}
+
+	.free-trial-byoe-mail {
+		animation-name: free-trial-byoe-mail-scale, free-trial-byoe-mail-jump;
+	}
+
+	.free-trial-byoe-badge {
+		animation-name: free-trial-byoe-badge-opacity, free-trial-byoe-badge-scale;
+	}
+
+	// The three dots and the three benefits play the same animation, shifted by `--index`
+	.free-trial-byoe-dot {
+		animation-name: free-trial-byoe-dot;
+		animation-duration: 0.5s;
+		animation-delay: calc(0.02s + var(--index) * 0.18s);
+	}
+
+	.free-trial-byoe-benefit {
+		animation-name: free-trial-byoe-benefit;
+		animation-duration: 0.8s;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		animation-delay: calc(1.35s + var(--index) * 0.54s);
+	}
+}
+
+[dir='rtl'] .free-trial-byoe-gmail {
+	--free-trial-byoe-dir: -1;
+}
+
+@keyframes free-trial-byoe-gmail {
+	0% {
+		animation-timing-function: ease-out;
+		transform: translateX(0) rotate(0);
+	}
+
+	2.5% {
+		animation-timing-function: ease-in-out;
+		transform: translateX(calc(#{rem(4)} * var(--free-trial-byoe-dir, 1)))
+			rotate(calc(5deg * var(--free-trial-byoe-dir, 1)));
+	}
+
+	7.75%,
+	100% {
+		transform: translateX(0) rotate(0);
+	}
+}
+
+@keyframes free-trial-byoe-mail-scale {
+	0%,
+	7.75% {
+		animation-timing-function: ease-out;
+		scale: 1;
+	}
+
+	10% {
+		animation-timing-function: ease-in-out;
+		scale: 1.05;
+	}
+
+	14.375%,
+	100% {
+		scale: 1;
+	}
+}
+
+@keyframes free-trial-byoe-mail-jump {
+	0%,
+	12.5% {
+		animation-timing-function: ease-out;
+		translate: 0 0;
+	}
+
+	14.75% {
+		animation-timing-function: ease-in;
+		translate: 0 #{rem(-14)};
+	}
+
+	17% {
+		animation-timing-function: ease-out;
+		translate: 0 0;
+	}
+
+	18.75% {
+		animation-timing-function: ease-in;
+		translate: 0 #{rem(-6)};
+	}
+
+	20.5%,
+	100% {
+		translate: 0 0;
+	}
+}
+
+@keyframes free-trial-byoe-dot {
+	0% {
+		animation-timing-function: ease-out;
+		opacity: 0.25;
+		scale: 1;
+	}
+
+	36% {
+		animation-timing-function: ease-in-out;
+		opacity: 1;
+		scale: 1.35;
+	}
+
+	100% {
+		opacity: 0.25;
+		scale: 1;
+	}
+}
+
+@keyframes free-trial-byoe-badge-opacity {
+	0%,
+	17% {
+		animation-timing-function: ease-out;
+		opacity: 0;
+	}
+
+	17.75%,
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes free-trial-byoe-badge-scale {
+	0%,
+	17% {
+		animation-timing-function: ease-out;
+		scale: 0.2;
+	}
+
+	19.75% {
+		animation-timing-function: ease-in-out;
+		scale: 1.18;
+	}
+
+	21.5% {
+		animation-timing-function: ease-in-out;
+		scale: 0.94;
+	}
+
+	23%,
+	100% {
+		scale: 1;
+	}
+}
+
+// Each benefit fades in and moves up by 8px
+@keyframes free-trial-byoe-benefit {
+	from {
+		opacity: 0;
+		translate: 0 #{rem(8)};
+	}
+
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}

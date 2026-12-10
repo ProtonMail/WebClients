@@ -135,6 +135,27 @@ describe('ConnectGmailButton', () => {
         expect(screen.getByTestId('GmailSyncModal')).toBeInTheDocument();
     });
 
+    it('should open the sync modal as a free trial when the free trial flag is on', () => {
+        mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        expect(syncModalProps.isFreeTrial).toBe(true);
+    });
+
+    it('should open the sync modal without the free trial when the free trial flag is off', () => {
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        expect(syncModalProps.isFreeTrial).toBe(false);
+    });
+
     it('should open upsell modal when user is free and has a byoe', () => {
         mockUseUser.mockReturnValue([{}, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
