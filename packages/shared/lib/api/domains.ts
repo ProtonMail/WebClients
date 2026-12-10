@@ -15,6 +15,11 @@ export const getDomainRegistrar = (domainID: string) => ({
     method: 'get',
 });
 
+export const getDomainLookup = (domainID: string) => ({
+    url: `domains/${domainID}/lookup`,
+    method: 'get',
+});
+
 export const queryDomainAddresses = (domainID: string, params?: { Page: number; PageSize: number }) => ({
     url: `domains/${domainID}/addresses`,
     method: 'get',

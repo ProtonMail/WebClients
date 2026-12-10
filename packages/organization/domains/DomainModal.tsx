@@ -25,6 +25,8 @@ import { IcCross } from '@proton/icons/icons/IcCross';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getDomainDnsRecords } from '@proton/shared/lib/domains/dnsRecords';
+import type { DomainStepModel } from '@proton/shared/lib/domains/domainStepModel';
+import { getDomainStepModel, getZoneManagerFromProviderKey } from '@proton/shared/lib/domains/domainStepModel';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import {
@@ -44,6 +46,7 @@ import DomainSection from './DomainSection';
 import MXSection from './MXSection';
 import SPFSection from './SPFSection';
 import VerifySection from './VerifySection';
+import { useDomainLookup } from './useDomainLookup';
 
 import './DomainModal.scss';
 
@@ -113,13 +116,19 @@ const renderDKIMIcon = (dkimState: Domain['DKIM']['State']) => {
     }
 };
 
-const getBreadcrumbs = ({ domain, domainAddresses }: { domain?: Domain; domainAddresses: DomainAddress[] }) => {
+interface BreadcrumbsOptions {
+    domain?: Domain;
+    domainStepModel: DomainStepModel;
+    domainAddresses: DomainAddress[];
+}
+
+const getBreadcrumbs = ({ domain, domainStepModel, domainAddresses }: BreadcrumbsOptions) => {
     const domainState = domain?.State || DOMAIN_STATE.DOMAIN_STATE_DEFAULT;
-    const verifyState = domain?.VerifyState || VERIFY_STATE.VERIFY_STATE_DEFAULT;
-    const mxState = domain?.MxState || MX_STATE.MX_STATE_DEFAULT;
-    const spfState = domain?.SpfState || SPF_STATE.SPF_STATE_DEFAULT;
-    const dmarcState = domain?.DmarcState || DMARC_STATE.DMARC_STATE_DEFAULT;
-    const dkimState = domain?.DKIM?.State || DKIM_STATE.DKIM_STATE_DEFAULT;
+    const verifyState = domainStepModel.verify.state;
+    const mxState = domainStepModel.mx.state;
+    const spfState = domainStepModel.spf.state;
+    const dmarcState = domainStepModel.dmarc.state;
+    const dkimState = domainStepModel.dkim.state;
 
     const dkimIcon = renderDKIMIcon(dkimState);
     const verified = verifyState === VERIFY_STATE.VERIFY_STATE_GOOD;
@@ -218,7 +227,12 @@ interface Props extends ModalProps {
 const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
     const [customDomains, loadingCustomDomains] = useCustomDomains();
     const [domainModel, setDomain] = useState<Domain | undefined>(domain);
-    const dnsRecords = useMemo(() => getDomainDnsRecords(domainModel ?? {}), [domainModel]);
+    const { lookup, refreshLookup } = useDomainLookup(domainModel?.ID);
+    const domainStepModel = useMemo(() => getDomainStepModel(domainModel, lookup), [domainModel, lookup]);
+    const dnsRecords = useMemo(() => {
+        const zoneManager = lookup?.ZoneManager ? getZoneManagerFromProviderKey(lookup.ZoneManager.Key) : undefined;
+        return getDomainDnsRecords(domainModel ?? {}, { zoneManager });
+    }, [domainModel, lookup]);
     const dispatch = useDispatch();
 
     const { createNotification } = useNotifications();
@@ -273,6 +287,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                 }
 
                 const Domain = await dispatch(syncDomain(domainModel));
+                refreshLookup();
 
                 const error = verifyDomain(Domain);
                 if (error) {
@@ -343,7 +358,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
         }
     }, [customDomains]);
 
-    const breadcrumbs = getBreadcrumbs({ domain: domainModel, domainAddresses });
+    const breadcrumbs = getBreadcrumbs({ domain: domainModel, domainStepModel, domainAddresses });
 
     return (
         <ModalTwo as={Form} onSubmit={onSubmit} className="domain-modal" {...rest}>
