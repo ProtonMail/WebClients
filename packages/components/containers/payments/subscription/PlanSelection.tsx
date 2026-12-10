@@ -7,8 +7,13 @@ import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcPlus } from '@proton/icons/icons/IcPlus';
 import { getAllFeatures } from '@proton/payments-hooks/features';
 import { getShortPlan } from '@proton/payments-hooks/features/plan';
-import { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { getAvailableCurrencies, getPreferredCurrency, isRegionalCurrency } from '@proton/payments/core/currencies';
+import { type COUPON_CODES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import {
+    getAvailableCurrencies,
+    getPreferredCurrency,
+    isMainCurrency,
+    isRegionalCurrency,
+} from '@proton/payments/core/currencies';
 import type {
     Currency,
     Cycle,
@@ -73,6 +78,7 @@ import Option from '../../../components/option/Option';
 import Price from '../../../components/price/Price';
 import SelectTwo from '../../../components/selectTwo/SelectTwo';
 import { Tabs } from '../../../components/tabs/Tabs';
+import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../../../components/upsell/UpsellModal/configs/getUpsellModalFreeUserConfig';
 import CurrencySelector from '../CurrencySelector';
 import CycleSelector, { getRestrictedCycle } from '../CycleSelector';
 import { OfferPrice } from '../OfferPrice';
@@ -89,6 +95,14 @@ import useIsVisionaryUpsellEnabled from './YourPlanSectionV2/Upsells/visionary/u
 import { getAllowedCycles } from './helpers/getAllowedCycles';
 
 import './PlanSelection.scss';
+
+/** Upgrade page Mail Plus monthly experiment, variant B */
+export interface UpgradePageMailPlusMonthlyConfig {
+    /** False when the link already picks a plan or a billing period */
+    recommendMailPlusMonthly: boolean;
+    promoCoupon?: COUPON_CODES;
+    initialCycle?: Cycle;
+}
 
 export interface SelectedProductPlans {
     [Audience.B2C]: PLANS;
@@ -129,6 +143,8 @@ interface Props {
     coupon?: string;
     showShortPlan?: boolean;
     multiSubscriptionContext: MultiSubscriptionContext;
+    /** Upgrade page experiment, variant B only */
+    mailPlusMonthlyExperiment?: UpgradePageMailPlusMonthlyConfig;
 }
 
 const getCycleSelectorOptions = () => {
@@ -535,6 +551,7 @@ const PlanSelection = (props: Props) => {
         multiSubscriptionContext,
         showShortPlan,
         paymentStatus,
+        mailPlusMonthlyExperiment,
     } = props;
 
     // strict plans map doens't have plan fallback if currency is missing. If there is no plan for specified currency,
@@ -643,6 +660,12 @@ const PlanSelection = (props: Props) => {
         PLANS.PASS_FAMILY,
         PLANS.FAMILY,
     ].filter(isTruthy);
+
+    // Only 1 month recommends Mail Plus; other billing periods keep today's recommendation
+    const individualRecommendedPlans =
+        mailPlusMonthlyExperiment?.recommendMailPlusMonthly && restrictedCycle === CYCLE.MONTHLY
+            ? [PLANS.MAIL]
+            : b2cRecommendedPlans;
 
     const b2bRecommendedPlans = [PLANS.BUNDLE_PRO, PLANS.BUNDLE_PRO_2024].concat(
         isNewB2BPlanEnabled ? [PLANS.BUNDLE_BIZ_2025] : []
@@ -759,6 +782,42 @@ const PlanSelection = (props: Props) => {
             />
         );
 
+        const showsMailPlusPromoPrice =
+            !!mailPlusMonthlyExperiment?.promoCoupon &&
+            audience === Audience.B2C &&
+            plan.Name === PLANS.MAIL &&
+            cycle === CYCLE.MONTHLY;
+
+        const getMailPlusPromoPrice: HocPrice = (props) => {
+            const promoSuffix = c('Cycle').t`for the first month`;
+
+            // The promo is 1 in every main currency, so only regional currencies wait for the backend price
+            if (isMainCurrency(plan.Currency)) {
+                return (
+                    <Price {...props} currency={plan.Currency} suffix={promoSuffix}>
+                        {ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE}
+                    </Price>
+                );
+            }
+
+            return (
+                <OfferPrice
+                    key={`${plan.Name}-${plan.Currency}-${cycle}-${plan.ID}-${audience}-promo`}
+                    planToCheck={{
+                        planIDs: {
+                            [plan.Name]: 1,
+                        },
+                        cycle,
+                        currency: plan.Currency,
+                        coupon: mailPlusMonthlyExperiment?.promoCoupon,
+                        groupId: 'upgrade-page-mail-plus-promo',
+                    }}
+                    {...props}
+                    couponAppliedSuffix={promoSuffix}
+                />
+            );
+        };
+
         const featuresElement =
             mode === 'settings' ||
             mode === 'upsell-modal' ||
@@ -812,7 +871,7 @@ const PlanSelection = (props: Props) => {
                 }
                 disabled={loading}
                 key={plan.ID}
-                getPrice={getPrice}
+                getPrice={showsMailPlusPromoPrice ? getMailPlusPromoPrice : getPrice}
                 features={featuresElement}
                 onSelect={(planName) => {
                     onChangePlanIDs(
@@ -856,7 +915,7 @@ const PlanSelection = (props: Props) => {
                             data-testid="b2c-plan"
                         >
                             {IndividualPlans.map((plan) =>
-                                renderPlanCard(plan, Audience.B2C, b2cRecommendedPlans, IndividualPlans)
+                                renderPlanCard(plan, Audience.B2C, individualRecommendedPlans, IndividualPlans)
                             )}
                         </div>
                     )}
@@ -930,14 +989,22 @@ const PlanSelection = (props: Props) => {
         </div>
     );
 
+    const cycleSelectorProps = {
+        mode: 'buttons' as const,
+        cycle: restrictedCycle,
+        disabled: loading,
+        minimumCycle: maybeMinimumCycle,
+        maximumCycle,
+        options: cycleSelectorOptions,
+    };
+
     const currencySelectorRow = (
         <div className="flex justify-space-between flex-column md:flex-row">
             <div className="hidden lg:inline-block visibility-hidden">{currencyItem}</div>
             <div className="flex justify-center w-full lg:w-auto">
                 {renderCycleSelector && (
                     <CycleSelector
-                        mode="buttons"
-                        cycle={restrictedCycle}
+                        {...cycleSelectorProps}
                         lifetimeSelected={lifetimeSelected}
                         onSelect={(cycle) => {
                             if (cycle === 'lifetime') {
@@ -948,10 +1015,6 @@ const PlanSelection = (props: Props) => {
                             setLifetimeSelected(false);
                             onChangeCycle(cycle);
                         }}
-                        disabled={loading}
-                        minimumCycle={maybeMinimumCycle}
-                        maximumCycle={maximumCycle}
-                        options={cycleSelectorOptions}
                         additionalOptions={
                             isPassLifetimeEligible
                                 ? [
@@ -996,28 +1059,64 @@ const PlanSelection = (props: Props) => {
         return tabIndex !== -1 ? tabIndex : 0;
     };
 
+    const audienceTabsProps = {
+        value: audienceToTabNumber(audience),
+        onChange: (tabNumber: number) => {
+            const newAudience = tabNumberToAudience(tabNumber);
+            onChangeAudience(newAudience);
+
+            const newCurrency = getCurrencyForNewTab({
+                currency,
+                tabPlans: tabs[tabNumber].plans,
+                plans,
+                paymentStatus,
+                user,
+                multiSubscriptionContext,
+            });
+            if (newCurrency) {
+                onChangeCurrency(newCurrency);
+            }
+        },
+        tabs,
+    };
+
+    if (mailPlusMonthlyExperiment) {
+        return (
+            <div className="mb-6">
+                <Tabs
+                    {...audienceTabsProps}
+                    className="flex flex-wrap items-center gap-4"
+                    navContainerClassName="lg-text-nowrap"
+                    contentClassName="w-full"
+                    gap={
+                        <div
+                            className="flex flex-wrap items-center justify-end gap-4 ml-auto"
+                            data-testid="plan-selection-header-controls"
+                        >
+                            {renderCycleSelector && (
+                                <CycleSelector
+                                    {...cycleSelectorProps}
+                                    onSelect={(newCycle) => {
+                                        // Pass Lifetime is only offered in the Pass dashboard, never in this variant
+                                        if (newCycle !== 'lifetime') {
+                                            onChangeCycle(newCycle);
+                                        }
+                                    }}
+                                />
+                            )}
+                            {currencyItem}
+                        </div>
+                    }
+                />
+            </div>
+        );
+    }
+
     return (
         <>
             <div className="mb-6">
                 <Tabs
-                    value={audienceToTabNumber(audience)}
-                    onChange={(tabNumber) => {
-                        const newAudience = tabNumberToAudience(tabNumber);
-                        onChangeAudience(newAudience);
-
-                        const newCurrency = getCurrencyForNewTab({
-                            currency,
-                            tabPlans: tabs[tabNumber].plans,
-                            plans,
-                            paymentStatus,
-                            user,
-                            multiSubscriptionContext,
-                        });
-                        if (newCurrency) {
-                            onChangeCurrency(newCurrency);
-                        }
-                    }}
-                    tabs={tabs}
+                    {...audienceTabsProps}
                     fullWidth={true}
                     containerClassName="inline-block"
                     navContainerClassName="text-center lg-text-nowrap"

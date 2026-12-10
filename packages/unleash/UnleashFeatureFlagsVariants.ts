@@ -24,6 +24,7 @@ export const FLAGS_WITH_VARIANT = [
     'OnboardingStepsExperiment',
     'PostSignupSurveyExperiment',
     'BookmarkNudgeExperiment',
+    'UpgradePageMailPlusMonthlyExperiment',
 ] satisfies FeatureFlag[];
 
 /**
@@ -54,6 +55,7 @@ export type InboxBringYourOwnEmailCleanupExperimentVariant = 'Control' | 'Treatm
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type BookmarkNudgeExperimentVariant = 'Control' | 'Treatment';
+export type UpgradePageMailPlusMonthlyExperimentVariant = 'Control' | 'B';
 
 /**
  * @description Union type of the list of feature flags with a variant.
@@ -90,6 +92,7 @@ type FeatureFlagVariantMap = {
     OnboardingStepsExperiment: VariantReturnType<OnboardingStepsExperimentVariant>;
     PostSignupSurveyExperiment: VariantReturnType<PostSignupSurveyExperimentVariant>;
     BookmarkNudgeExperiment: VariantReturnType<BookmarkNudgeExperimentVariant>;
+    UpgradePageMailPlusMonthlyExperiment: VariantReturnType<UpgradePageMailPlusMonthlyExperimentVariant>;
 };
 
 /**
