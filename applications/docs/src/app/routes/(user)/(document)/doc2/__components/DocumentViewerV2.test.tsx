@@ -1552,12 +1552,33 @@ describe('DocumentViewerV2', () => {
       expect(docsEditorEventsSent()).toEqual([])
     })
 
-    test('an .odt download reports odt.downloaded once saved', async () => {
+    test('an .odt download reports odt.downloaded and file.downloaded once saved', async () => {
       await renderShown(createSession())
 
       await act(() => mockClientHandler.handleFileMenuAction({ type: 'download', format: 'odt' }))
 
-      await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.odt_downloaded]))
+      await waitFor(() =>
+        expect(docsEditorEventsSent()).toEqual([
+          TelemetryDocsEditorEvents.odt_downloaded,
+          TelemetryDocsEditorEvents.file_downloaded,
+        ]),
+      )
+    })
+
+    test('a download reports file.downloaded with its format once saved', async () => {
+      let save: () => void = () => {}
+      mockExportAndDownload.mockImplementationOnce(() => new Promise<void>((resolve) => (save = resolve)))
+      await renderShown(createSession())
+
+      await act(() => mockClientHandler.handleFileMenuAction({ type: 'download', format: 'docx' }))
+      expect(docsEditorEventsSent()).toEqual([])
+
+      save()
+
+      await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.file_downloaded]))
+      expect(mockSendTelemetryReport).toHaveBeenLastCalledWith(
+        expect.objectContaining({ dimensions: { format: 'docx' } }),
+      )
     })
 
     test("answers the editor's external images through the image proxy, for this session", async () => {
@@ -1588,6 +1609,9 @@ describe('DocumentViewerV2', () => {
       await act(async () => mockClientHandler.updateFrameSize(480))
       await waitFor(() => expect(mockExportAndDownload).toHaveBeenCalledWith(expect.anything(), 'Plans', 'docx'))
       expect(onDownloadedOnOpen).toHaveBeenCalledTimes(1)
+      // file.downloaded counts the Download menu's downloads only, as on /doc
+      await act(async () => {})
+      expect(docsEditorEventsSent()).toEqual([])
 
       // A reconnect catches up again, and the editor shows the document again
       act(() =>
@@ -1607,7 +1631,7 @@ describe('DocumentViewerV2', () => {
       expect(mockExportAndDownload).not.toHaveBeenCalled()
     })
 
-    test('the size-limit modal downloads a copy as docx', async () => {
+    test('the size-limit modal downloads a copy as docx, which file.downloaded leaves out as /doc does', async () => {
       const fake = createSession()
       await renderShown(fake, { role: 'Editor' })
       act(() => fake.emit('refusal', { reason: 'documentSizeLimitReached', attemptedBytes: 2, limitBytes: 1 }))
@@ -1615,6 +1639,8 @@ describe('DocumentViewerV2', () => {
       await userEvent.click(await screen.findByRole('button', { name: 'Download a copy (as docx)', hidden: true }))
 
       expect(mockExportAndDownload).toHaveBeenCalledWith(expect.anything(), 'Plans', 'docx')
+      await act(async () => {})
+      expect(docsEditorEventsSent()).toEqual([])
     })
   })
 

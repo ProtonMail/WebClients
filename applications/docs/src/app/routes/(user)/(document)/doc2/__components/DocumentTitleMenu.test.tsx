@@ -4,11 +4,13 @@ import userEvent from '@testing-library/user-event'
 import { ConfigContext } from '@proton/app-context/configContext'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import { type NodeEntity, NodeType, getDrive } from '@proton/drive/sdk'
+import type { Api } from '@proton/shared/lib/interfaces/Api'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 
 import { DocsSessionProvider } from '~/session/docsSession'
 import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 import type { DocumentRole } from '../__utils/getDocumentRole'
 import { DocumentTitleMenu } from './DocumentTitleMenu'
 import { useWordCountState } from './WordCount'
@@ -44,7 +46,9 @@ vi.mock('@proton/shared/lib/helpers/downloadFile', () => ({
   default: (blob: Blob, filename: string) => mockDownloadFile(blob, filename),
 }))
 vi.mock('@proton/drive/sdk', async () => ({ ...(await vi.importActual('@proton/drive/sdk')), getDrive: vi.fn() }))
-const session = createTestDocsSession()
+const api = vi.fn() as unknown as Api
+const session = createTestDocsSession({ api })
+vi.mock('~/utils/docsTelemetry')
 
 const getAvailableName = vi.fn()
 const renameNode = vi.fn()
@@ -420,6 +424,7 @@ describe('DocumentTitleMenu', () => {
       await userEvent.click(menuItem('Print'))
 
       expect(onFileMenuAction).toHaveBeenCalledWith({ type: 'print' })
+      expect(reportDocumentDownloaded).not.toHaveBeenCalled()
     })
 
     test("Download offers /doc's docs formats, each running the download action", async () => {
@@ -453,7 +458,7 @@ describe('DocumentTitleMenu', () => {
       expect(screen.queryByTestId('download-odt')).not.toBeInTheDocument()
     })
 
-    test('Download as PDF explains the print dialog, and prints once that is closed', async () => {
+    test('Download as PDF explains the print dialog, and prints once that is closed, reporting a PDF download', async () => {
       const { onFileMenuAction } = await openMenu('Viewer', { exportInvoker })
       await userEvent.click(menuItem('Download'))
 
@@ -461,6 +466,7 @@ describe('DocumentTitleMenu', () => {
       const modal = await screen.findByTestId('print-pdf-modal')
       expect(modal).toHaveTextContent('Save Document as PDF')
       expect(onFileMenuAction).not.toHaveBeenCalled()
+      expect(reportDocumentDownloaded).not.toHaveBeenCalled()
 
       await userEvent.click(within(modal).getByRole('button', { name: 'Got it', hidden: true }))
       // jsdom plays no animation and its events carry no animationName: end the modal's exit by hand
@@ -471,6 +477,7 @@ describe('DocumentTitleMenu', () => {
 
       await waitFor(() => expect(onFileMenuAction).toHaveBeenCalledWith({ type: 'print' }))
       expect(onFileMenuAction).toHaveBeenCalledTimes(1)
+      expect(reportDocumentDownloaded).toHaveBeenCalledExactlyOnceWith(api, 'pdf')
     })
 
     test('Copy as markdown copies what the editor gives for the selection, or the document, and says so', async () => {

@@ -42,6 +42,7 @@ import { isDocumentState } from '@proton/docs-core/State/DocumentState'
 import type { NodeMeta, DocumentType } from '@proton/docs-shared/BasicTypes'
 import type { FileMenuAction } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
 import type { DocTrashState } from '@proton/docs-shared/DocTrashEvent'
+import type { DataTypesThatDocumentCanBeExportedAs } from '@proton/docs-shared/ExportableDataType'
 import type { DocumentAction } from '@proton/docs-shared/DocumentAction'
 import type { SheetImportData } from '@proton/docs-shared/SheetImportData'
 import { FileMenuActionEvent } from '@proton/docs-shared/Bridge/EditorRequiresClientMethods'
@@ -54,7 +55,9 @@ import { traceErrorSDK } from '@proton/docs-core/DriveSDK/traceErrorSDK'
 import { getStaticURL } from '@proton/shared/lib/helpers/url'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { useApplication } from '~/utils/application-context'
-import { reportSpreadsheetCreated, reportSpreadsheetDownloaded } from '~/utils/sheetsTelemetry'
+import { reportSpreadsheetDownloaded } from '~/utils/sheetsTelemetry'
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
+import { reportCreated } from '~/utils/editorTelemetry'
 import { constructDriveFolderUrl } from '~/utils/open-drive-folder'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { AutoGrowingInput } from './AutoGrowingInput'
@@ -239,9 +242,7 @@ export function DocumentTitleDropdown({
       const editorState = await editorController?.exportData('yjs')
       if (editorState) {
         const { nodeMeta, documentType } = await authenticatedController.duplicateDocument(editorState)
-        if (documentType === 'sheet') {
-          reportSpreadsheetCreated(api, 'copy')
-        }
+        reportCreated(api, documentType, 'copy')
         openDocument(nodeMeta, documentType)
       }
     } catch {
@@ -260,9 +261,31 @@ export function DocumentTitleDropdown({
       event.preventDefault()
       event.stopPropagation()
 
-      void openPdfModal({ onClose: printAsPDF })
+      void openPdfModal({
+        onClose: () => {
+          printAsPDF()
+          // Saving the PDF happens in the browser's print dialog, which the page can't see: printing counts
+          reportDocumentDownloaded(api, 'pdf')
+        },
+      })
     },
-    [openPdfModal, printAsPDF],
+    [api, openPdfModal, printAsPDF],
+  )
+
+  /** Downloads the text document as `format`, and reports it once the file is saved; a failure is logged */
+  const downloadDocument = useCallback(
+    (format: DataTypesThatDocumentCanBeExportedAs) => {
+      editorController
+        .exportAndDownload(format)
+        .then(() => {
+          if (format === 'odt') {
+            application.metrics.reportEditorTelemetry(TelemetryDocsEditorEvents.odt_downloaded)
+          }
+          reportDocumentDownloaded(api, format)
+        })
+        .catch((error) => application.logger.error('Failed to download the document', error))
+    },
+    [api, application.logger, application.metrics, editorController],
   )
 
   useEffect(() => {
@@ -285,9 +308,7 @@ export function DocumentTitleDropdown({
       try {
         if (authenticatedController) {
           const nodeMeta = await authenticatedController.createNewDocument(docType)
-          if (docType === 'sheet') {
-            reportSpreadsheetCreated(api, 'blank')
-          }
+          reportCreated(api, docType, 'blank')
           openDocument(nodeMeta, docType)
         }
       } catch {
@@ -906,9 +927,7 @@ export function DocumentTitleDropdown({
               <DropdownMenu>
                 <DropdownMenuButton
                   className="flex items-center text-left"
-                  onClick={() => {
-                    void editorController.exportAndDownload('docx')
-                  }}
+                  onClick={() => downloadDocument('docx')}
                   data-testid="download-docx"
                 >
                   {c('Action').t`Microsoft Word (.docx)`}
@@ -916,11 +935,7 @@ export function DocumentTitleDropdown({
                 {isODTEnabled && (
                   <DropdownMenuButton
                     className="flex items-center text-left"
-                    onClick={() => {
-                      void editorController
-                        .exportAndDownload('odt')
-                        .then(() => application.metrics.reportEditorTelemetry(TelemetryDocsEditorEvents.odt_downloaded))
-                    }}
+                    onClick={() => downloadDocument('odt')}
                     data-testid="download-odt"
                   >
                     {c('Action').t`OpenDocument Text (.odt)`}
@@ -929,27 +944,21 @@ export function DocumentTitleDropdown({
                 )}
                 <DropdownMenuButton
                   className="flex items-center text-left"
-                  onClick={() => {
-                    void editorController.exportAndDownload('html')
-                  }}
+                  onClick={() => downloadDocument('html')}
                   data-testid="download-html"
                 >
                   {c('Action').t`Web page (.html)`}
                 </DropdownMenuButton>
                 <DropdownMenuButton
                   className="flex items-center text-left"
-                  onClick={() => {
-                    void editorController.exportAndDownload('txt')
-                  }}
+                  onClick={() => downloadDocument('txt')}
                   data-testid="download-txt"
                 >
                   {c('Action').t`Plain Text (.txt)`}
                 </DropdownMenuButton>
                 <DropdownMenuButton
                   className="flex items-center text-left"
-                  onClick={() => {
-                    void editorController.exportAndDownload('md')
-                  }}
+                  onClick={() => downloadDocument('md')}
                   data-testid="download-md"
                 >
                   {c('Action').t`Markdown (.md)`}

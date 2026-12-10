@@ -24,6 +24,7 @@ import { EditorFrame } from '~/components/document/EditorFrame'
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
@@ -249,14 +250,18 @@ export function PublicDocumentViewer({
   const showComments = () => {
     exportInvoker?.showCommentsPanel().catch((error) => logger.warn('Failed to show the comments panel', error))
   }
-  const download = (format: DataTypesThatDocumentCanBeExportedAs) => {
+  const saveAs = (format: DataTypesThatDocumentCanBeExportedAs, onSaved?: () => void) => {
     const name = renamedName ?? (node && getNodeName(node))
     if (exportInvoker && name) {
-      void saveExport(exportInvoker, name, format, logger).then(
-        (saved) => saved && reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded),
-      )
+      void saveExport(exportInvoker, name, format, logger).then((saved) => saved && onSaved?.())
     }
   }
+  // The Download menu's download is reported once saved; the size-limit copy isn't, as on /doc
+  const download = (format: DataTypesThatDocumentCanBeExportedAs) =>
+    saveAs(format, () => {
+      reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded)
+      reportDocumentDownloaded(api, format)
+    })
 
   // Create a copy, once the editor shows the document: its state goes to the copy window, in the visitor's own Drive
   const createCopy = usePublicDocumentCopying({
@@ -426,7 +431,7 @@ export function PublicDocumentViewer({
         <DocumentSizeLimitModal
           session={revealed ? liveSession : undefined}
           canEdit={role !== 'Viewer'}
-          onDownloadCopy={exportInvoker && (() => onFileMenuAction({ type: 'download', format: 'docx' }))}
+          onDownloadCopy={exportInvoker && (() => saveAs('docx'))}
           // A public session can't collapse (ADR-0017): the modal is /doc's for a share link
           removeOlderRevisions={undefined}
         />

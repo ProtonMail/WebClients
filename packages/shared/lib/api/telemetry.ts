@@ -540,6 +540,8 @@ export enum TelemetryDocsEditorEvents {
     odt_version_downloaded = 'odt.version_downloaded',
     theme_in_use = 'theme.in_use',
     theme_changed = 'theme.changed',
+    document_created = 'document.created',
+    file_downloaded = 'file.downloaded',
 }
 
 export enum TelemetryDocsSheetsEditorEvents {

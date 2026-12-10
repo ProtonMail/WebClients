@@ -9,6 +9,7 @@ import { assignUrl } from '@proton/shared/lib/helpers/location'
 
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 
 import { duplicateWithState, getDocumentHref } from '../__utils/documentFileActions'
 import {
@@ -48,7 +49,10 @@ export function PublicDocumentCopier({ createDocumentNode }: PublicDocumentCopie
 
     const performCopy = ({ name, yjsData }: PublicDocumentPostMessageDataForCopying) => {
       duplicateWithState(yjsData, name, { createDocumentNode, client, logger }).then(
-        (copy) => assignUrl(getDocumentHref(copy, session.localId)),
+        (copy) => {
+          reportDocumentCreated(session.api, 'copy')
+          assignUrl(getDocumentHref(copy, session.localId))
+        },
         (error) => {
           logger.error('Failed to copy the public document', error)
           setFailed(true)
