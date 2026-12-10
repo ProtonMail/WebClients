@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "vorbește"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Imagine proprie. Folosiți tastele săgeată sau atingeți-l pentru a-l muta într-un alt colț."
       ]
     },
     "Accessibility announcement": {
@@ -1194,6 +1197,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problemă ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Admin Console problem": [
+        "Problemă consolă administrator"
+      ],
       "Application problem": [
         "Problemă aplicație"
       ],
@@ -2296,9 +2302,6 @@
       "Device not found": [
         "Dispozitivul nu a fost găsit."
       ],
-      "Domain not available, try again later": [
-        "Domeniul nu este disponibil. Reîncercați mai târziu."
-      ],
       "Download failed. Try again.": [
         "Descărcare eșuată. Reîncercați."
       ],
@@ -3013,6 +3016,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: pictogramă cu rezoluție mică"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } și ${ secondSpeakerName } sunt vorbitorii activi"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Conferință aproape plină."

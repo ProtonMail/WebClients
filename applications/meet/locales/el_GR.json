@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "μιλάει"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Η προβολή του εαυτού σας. Χρησιμοποιήστε τα βέλη ή αγγίξτε το για να το μετακινήσετε σε άλλη γωνία."
       ]
     },
     "Accessibility announcement": {
@@ -1188,6 +1191,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } πρόβλημα"
       ],
+      "Admin Console problem": [
+        "Πρόβλημα στην Κονσόλα Διαχείρισης"
+      ],
       "Application problem": [
         "Πρόβλημα εφαρμογής"
       ],
@@ -2290,9 +2296,6 @@
       "Device not found": [
         "Η συσκευή δε βρέθηκε"
       ],
-      "Domain not available, try again later": [
-        "Ο τομέας δεν είναι διαθέσιμος, δικομάστε ξανά αργότερα"
-      ],
       "Download failed. Try again.": [
         "Η λήψη απέτυχε. Δοκιμάστε ξανά."
       ],
@@ -2999,6 +3002,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: προεπισκόπηση χαμηλής ανάλυσης"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "Οι ${ firstSpeakerName } και ${ secondSpeakerName } είναι οι ενεργοί ομιλητές"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Σχεδον πλήρης σύσκεψη"

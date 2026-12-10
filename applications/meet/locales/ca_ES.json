@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "està parlant"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "La vostra pròpia imatge. Utilitzeu les tecles de fletxa, o toqueu-la, per moure-la a una altra cantonada."
       ]
     },
     "Accessibility announcement": {
@@ -1188,6 +1191,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema amb ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
+      ],
       "Application problem": [
         "Problema d’aplicació"
       ],
@@ -2290,9 +2296,6 @@
       "Device not found": [
         "No s'ha trobat el dispositiu"
       ],
-      "Domain not available, try again later": [
-        "El domini no està disponible, torneu-ho a provar més tard"
-      ],
       "Download failed. Try again.": [
         "La descàrrega ha fallat. Torneu-ho a provar."
       ],
@@ -2999,6 +3002,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: vista prèvia de baixa resolució"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } i ${ secondSpeakerName } estan parlant actualment"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. La reunió és gairebé plena"
@@ -5014,7 +5020,7 @@
         "Obre a ${ appName }"
       ],
       "Open in ${ appName } (Beta)": [
-        "Obriu-ho a ${ appName } (Beta)"
+        "Obre-ho a ${ appName } (Beta)"
       ]
     },
     "Sort option": {

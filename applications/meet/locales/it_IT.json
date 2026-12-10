@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "sta parlando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "La tua immagine. Usa i tasti freccia o toccala per spostarla in un altro angolo."
       ]
     },
     "Accessibility announcement": {
@@ -1188,6 +1191,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
       ],
+      "Admin Console problem": [
+        "Problema nella console di amministrazione"
+      ],
       "Application problem": [
         "Problema con l'applicazione"
       ],
@@ -2290,9 +2296,6 @@
       "Device not found": [
         "Dispositivo non trovato"
       ],
-      "Domain not available, try again later": [
-        "Dominio non disponibile, riprovare più tardi"
-      ],
       "Download failed. Try again.": [
         "Download non riuscito. Riprova."
       ],
@@ -2999,6 +3002,9 @@
       ],
       "${ fileName }: low-resolution preview": [
         "${ fileName }: anteprima a bassa risoluzione"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } e ${ secondSpeakerName } sono gli altoparlanti attivi"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Riunione quasi al completo."

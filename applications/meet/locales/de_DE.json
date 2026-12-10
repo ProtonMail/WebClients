@@ -1138,6 +1138,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } Problem"
       ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
+      ],
       "Application problem": [
         "Anwendungsproblem"
       ],
@@ -2224,9 +2227,6 @@
       ],
       "Device not found": [
         "Gerät nicht gefunden"
-      ],
-      "Domain not available, try again later": [
-        "Domain nicht verfügbar. Bitte versuche es später noch einmal."
       ],
       "Email is not valid": [
         "E-Mail-Adresse ungültig"

@@ -904,7 +904,7 @@
         "O link atual deixará de funcionar."
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Transcription": [
         "Transcrição"
@@ -1186,7 +1186,10 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -2290,9 +2293,6 @@
       "Device not found": [
         "Dispositivo não encontrado"
       ],
-      "Domain not available, try again later": [
-        "Domínio indisponível. Tente novamente mais tarde."
-      ],
       "Download failed. Try again.": [
         "Falha no download. Tente novamente."
       ],
@@ -3000,6 +3000,9 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: pré-visualização em baixa resolução"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } e ${ secondSpeakerName } estão com altos-falantes ativo"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Reunião está quase cheia."
       ],
@@ -3007,7 +3010,7 @@
         "${ hiddenParticipantTitle }. Reunião cheia."
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "As reações com emoji do ${ LUMO_SHORT_APP_NAME } ainda não estão disponíveis para você"
+        "As reações com emoji de ${ LUMO_SHORT_APP_NAME } ainda não estão disponíveis para você"
       ],
       "${ maxParticipants } participant limit reached": [
         "Limite de ${ maxParticipants } participantes atingido"
@@ -3955,6 +3958,9 @@
       ],
       "To join, use a different browser or device, or the ${ MEET_APP_NAME } app on your phone.": [
         "Para participar, use um navegador ou dispositivo diferente, ou o aplicativo ${ MEET_APP_NAME } no seu celular."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Para se mover, arraste usando a ferramenta de mão ou mantenha a barra de espaço pressionada enquanto arrasta"
       ],
       "To schedule an event, you'll need **a free ${ BRAND_NAME } Account** so we can save the event. This only takes a few seconds.": [
         "Para agendar um evento, você precisará de **uma conta da ${ BRAND_NAME } gratuita** para que possamos salvar o evento. Isso leva apenas alguns segundos."

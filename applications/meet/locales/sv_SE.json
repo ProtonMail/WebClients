@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "talar"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Din egen vy. Använd piltangenterna, eller tryck på den, för att flytta den till ett annat hörn."
       ]
     },
     "Accessibility announcement": {
@@ -1188,6 +1191,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
       ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
+      ],
       "Application problem": [
         "Problem med applikation"
       ],
@@ -2290,9 +2296,6 @@
       "Device not found": [
         "Enhet hittades inte"
       ],
-      "Domain not available, try again later": [
-        "Domän inte tillgänglig, försök igen senare"
-      ],
       "Download failed. Try again.": [
         "Nedladdning misslyckades. Försök igen."
       ],
@@ -3000,6 +3003,9 @@
       "${ fileName }: low-resolution preview": [
         "${ fileName }: lågupplöst förhandsgranskning"
       ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva högtalarna"
+      ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Möte nästan fullt"
       ],
@@ -3669,7 +3675,7 @@
         "Uppdatera ${ MEET_APP_NAME } för att fortsätta använda appen. ${ downloadUpdate }"
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -3888,7 +3894,7 @@
         "Denna webbläsare stöder inte förhandsgranskning av PDF-dokument. Ladda ner filen."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
-        "Den här webbläsaren stöder inte ändpunkt-till-ändpunkt-krypteringen som ${ MEET_APP_NAME } använder för att skydda varje möte."
+        "Den här webbläsaren stöder inte end-to-end-krypteringen som ${ MEET_APP_NAME } använder för att skydda varje möte."
       ],
       "This conversation started before you joined.": [
         "Den här konversationen började innan du gick med."
