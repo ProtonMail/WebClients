@@ -2523,8 +2523,8 @@ importers:
         specifier: catalog:docs
         version: 0.54.0(patch_hash=67ef754873b06d672819f25e4d5d65a44f5b9b21077acdf0cc47d2d4e99fdb2c)(@typescript/typescript6@6.0.2)(yjs@13.6.27)
       '@proton-docs/docs-editor':
-        specifier: 0.43.0
-        version: 0.43.0(37c97e8f8d62e6c88722caa2fda8e94a)
+        specifier: 0.43.2
+        version: 0.43.2(37c97e8f8d62e6c88722caa2fda8e94a)
       '@proton-docs/sheets-editor':
         specifier: 0.14.0
         version: 0.14.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.6.0(react@19.3.1))(y-protocols@1.0.6(yjs@13.6.27))(yjs@13.6.27)
@@ -18652,8 +18652,8 @@ packages:
   '@protobufjs/utf8@1.1.1':
     resolution: {integrity: sha512-oOAWABowe8EAbMyWKM0tYDKi8Yaox52D+HWZhAIJqQXbqe0xI/GV7FhLWqlEKreMkfDjshR5FKgi3mnle0h6Eg==}
 
-  '@proton-docs/docs-editor@0.43.0':
-    resolution: {integrity: sha256-QP7sm/v5nZvLTSKmUcG3kPdlrYs8AR/sLMhm0FGpFdU=}
+  '@proton-docs/docs-editor@0.43.2':
+    resolution: {integrity: sha256-3fdEJDyh1wDAtXRPKbJACVeP4hqgtfTB6VxmMFRNhnw=}
     peerDependencies:
       '@lexical/clipboard': 0.54.0
       '@lexical/code': 0.54.0
@@ -36243,7 +36243,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.1': {}
 
-  '@proton-docs/docs-editor@0.43.0(37c97e8f8d62e6c88722caa2fda8e94a)':
+  '@proton-docs/docs-editor@0.43.2(37c97e8f8d62e6c88722caa2fda8e94a)':
     dependencies:
       '@ariakit/react': 0.4.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@emoji-mart/data': 1.2.1
