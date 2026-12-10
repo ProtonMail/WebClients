@@ -5,6 +5,7 @@ import { PLANS } from '@proton/payments/core/constants';
 import { useAuthStore } from '../components/Core/AuthStoreProvider';
 import { usePassCore } from '../components/Core/PassCoreProvider';
 import { AccountPath, SAFARI_URL_SCHEME, type UpsellRef, UpsellRefPrefix } from '../constants';
+import { withLiteForkSelector } from '../lib/auth/lite';
 import type { AuthStore } from '../lib/auth/store';
 import { selectUserPlan } from '../store/selectors/user';
 import type { PassPlanResponse } from '../types/api/pass';
@@ -17,6 +18,13 @@ import type { PassConfig } from './usePassConfig';
 const PASS_UPGRADE_PATH = EXTENSION_BUILD || DESKTOP_BUILD ? 'pass/signup' : 'pass/dashboard';
 /** Note: `pass/upgrade` route is only available to free Proton users, not paid users (e.g Pass Plus, Mail Plus...) */
 const PASS_UPGRADE_PATH_PROTON_FREE = EXTENSION_BUILD || DESKTOP_BUILD ? 'pass/signup' : 'pass/upgrade';
+
+/** Extension and desktop have no guarantee that the browser still holds a valid web
+ * session, so the account page would ask the user to sign in again. The lite app
+ * consumes a fork of the client's own session instead, and shows the checkout alone. */
+const PASS_UPGRADE_PATH_LITE = 'lite';
+const LITE_SUBSCRIBE_ACTION = 'subscribe-account';
+const canUseLiteUpgrade = (EXTENSION_BUILD || DESKTOP_BUILD) && BUILD_TARGET !== 'safari';
 
 type UpgradeOptions = {
     coupon?: MaybeNull<string>;
@@ -52,9 +60,14 @@ type UpgradeConfig = {
     isFree?: boolean;
 };
 
+/** The lite upgrade page only knows how to render a checkout: callers targeting a
+ * dedicated flow (`path`, `offer`, `email`, plan comparison) keep their own page. */
+const canUpgradeViaLite = (options: UpgradeOptions): boolean =>
+    canUseLiteUpgrade && !options.path && !options.offer && !options.email && !options.targetPage;
+
 const upgradeURLBuilder =
     ({ authStore, endpoint, config, isFree }: UpgradeConfig) =>
-    (options: UpgradeOptions): string => {
+    (options: UpgradeOptions, lite: boolean = false): string => {
         const searchParams = new URLSearchParams();
 
         const refPrefix: UpsellRefPrefix = (() => {
@@ -96,11 +109,19 @@ const upgradeURLBuilder =
         if (options.upsellRef) searchParams.append('ref', `${refPrefix}_${options.upsellRef}`);
         if (options.type) searchParams.append('type', options.type);
 
-        if (!options.email && !useAccountUpgrade && localID !== undefined) {
+        /** The fork in the URL fragment carries the session, so no `u` local ID is needed. */
+        if (lite) {
+            searchParams.append('action', LITE_SUBSCRIBE_ACTION);
+            searchParams.append('app', 'pass');
+        } else if (!options.email && !useAccountUpgrade && localID !== undefined) {
             searchParams.append('u', localID.toString());
         }
 
-        const path = useAccountUpgrade ? `u/${localID}/pass/upgrade` : (options.path ?? defaultUpgradePath);
+        const path = (() => {
+            if (lite) return PASS_UPGRADE_PATH_LITE;
+            if (useAccountUpgrade) return `u/${localID}/pass/upgrade`;
+            return options.path ?? defaultUpgradePath;
+        })();
 
         return BUILD_TARGET === 'safari'
             ? `${SAFARI_URL_SCHEME}//upgrade?${searchParams.toString()}`
@@ -108,14 +129,30 @@ const upgradeURLBuilder =
     };
 
 const useNavigateToUpgradeBase = (options: UpgradeOptions, userPlan?: MaybeNull<PassPlanResponse>) => {
-    const { onLink, config, endpoint } = usePassCore();
+    const { onLink, config, endpoint, getLiteForkSelector } = usePassCore();
     const authStore = useAuthStore();
     const isFree = userPlan?.InternalName === 'free';
 
     /** explicitly add `void` to allow piping */
     return (overwrite: UpgradeOptions | void = {}) => {
-        const upgradeHref = upgradeURLBuilder({ authStore, endpoint, config, isFree })({ ...options, ...overwrite });
-        onLink(upgradeHref, { replace: false });
+        const upgradeOptions = { ...options, ...overwrite };
+        const buildURL = upgradeURLBuilder({ authStore, endpoint, config, isFree });
+
+        if (!getLiteForkSelector || !canUpgradeViaLite(upgradeOptions)) {
+            return onLink(buildURL(upgradeOptions), { replace: false });
+        }
+
+        /** Falls back to the regular upgrade page when the session cannot be forked:
+         * the user may have to sign in again, but the upsell still opens. */
+        void getLiteForkSelector()
+            .catch(() => null)
+            .then((selector) => {
+                const href = selector
+                    ? withLiteForkSelector(buildURL(upgradeOptions, true), selector)
+                    : buildURL(upgradeOptions);
+
+                onLink(href, { replace: false });
+            });
     };
 };
 

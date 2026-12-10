@@ -68,6 +68,10 @@ export type PassCoreContextValue = {
     getDomainImage: (domain: string, signal: AbortSignal) => Promise<Maybe<string>>;
     /** Resolves the locally stored app logs */
     getLogs: () => Promise<string[]>;
+    /** Forks the current session for the account-lite app and resolves the
+     * fork selector, so the upgrade page opens without a new sign-in.
+     * Only implemented on clients that cannot rely on a web session. */
+    getLiteForkSelector?: () => Promise<MaybeNull<string>>;
     /** Returns the URL that should be opened when prompting for rating */
     getRatingURL?: () => string;
     /** defines how a client handles external links.

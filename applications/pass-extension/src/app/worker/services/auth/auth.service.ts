@@ -5,6 +5,7 @@ import {
     getAccountForkResponsePayload,
     getStateKey,
 } from '@proton/pass/lib/auth/fork';
+import { requestLiteFork } from '@proton/pass/lib/auth/lite';
 import { AppStatusFromLockMode, LockMode } from '@proton/pass/lib/auth/lock/types';
 import { ReauthAction } from '@proton/pass/lib/auth/reauth';
 import type { AuthService, AuthServiceConfig } from '@proton/pass/lib/auth/service';
@@ -37,7 +38,9 @@ import {
 } from '@proton/pass/store/actions/creators/client';
 import { settingsEditIntent } from '@proton/pass/store/actions/creators/settings';
 import { notification } from '@proton/pass/store/notifications/in-app/actions';
+import { selectFeatureFlag } from '@proton/pass/store/selectors/user';
 import type { Api } from '@proton/pass/types/api/api';
+import { PassFeature } from '@proton/pass/types/api/features';
 import type { NativeMessageErrorType } from '@proton/pass/types/desktop';
 import type { MaybeNull } from '@proton/pass/types/utils';
 import { NotificationKey } from '@proton/pass/types/worker/notification';
@@ -508,6 +511,19 @@ export const createAuthService = (api: Api, authStore: AuthStore) => {
         }
     );
 
+    /** Forks the extension session for the account-lite app so the upgrade page
+     * opens on the checkout directly, without a web session or a new sign-in. */
+    const handleLiteFork = withContext<MessageHandlerCallback<WorkerMessageType.AUTH_LITE_FORK>>(async (ctx) => {
+        if (!selectFeatureFlag(PassFeature.PassLiteUpgrade)(ctx.service.store.getState())) return { ok: false };
+
+        try {
+            return { ok: true, selector: await requestLiteFork(api) };
+        } catch (error) {
+            logger.warn('[AuthService] could not fork session for the lite app', error);
+            return { ok: false };
+        }
+    });
+
     const handleAccountProbe: MessageHandlerCallback<WorkerMessageType.ACCOUNT_PROBE_2> = async () => {
         const authenticated = authStore.hasSession();
         const pinned = await getToolbarPinState();
@@ -528,6 +544,7 @@ export const createAuthService = (api: Api, authStore: AuthStore) => {
         WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_CHECK, handleAuthCheck);
         WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_CONFIRM_PASSWORD, handlePasswordConfirm);
         WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_INIT, handleInit);
+        WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_LITE_FORK, handleLiteFork);
         WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_OFFLINE_SWITCH, handleOfflineSwitch);
         WorkerMessageBroker.registerMessage(WorkerMessageType.AUTH_UNLOCK, handleUnlock);
 

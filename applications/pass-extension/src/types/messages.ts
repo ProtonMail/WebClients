@@ -104,6 +104,7 @@ export enum WorkerMessageType {
     AUTH_CHECK = 'AUTH_CHECK',
     AUTH_CONFIRM_PASSWORD = 'AUTH_CONFIRM_PASSWORD',
     AUTH_INIT = 'AUTH_INIT',
+    AUTH_LITE_FORK = 'AUTH_LITE_FORK',
     AUTH_OFFLINE_SWITCH = 'AUTH_OFFLINE_SWITCH',
     AUTH_PULL_FORK = 'AUTH_PULL_FORK',
     AUTH_UNLOCK = 'AUTH_UNLOCK',
@@ -219,6 +220,7 @@ type AuthChangedMessage = WithPayload<WorkerMessageType.AUTH_CHANGED, AuthSessio
 type AuthCheckMessage = WithPayload<WorkerMessageType.AUTH_CHECK, { immediate?: boolean }>;
 type AuthConfirmPasswordMessage = WithPayload<WorkerMessageType.AUTH_CONFIRM_PASSWORD, { password: string }>;
 type AuthInitMessage = { type: WorkerMessageType.AUTH_INIT; options: AuthOptions };
+type AuthLiteForkMessage = { type: WorkerMessageType.AUTH_LITE_FORK };
 type AuthOfflineSwitchMessage = { type: WorkerMessageType.AUTH_OFFLINE_SWITCH };
 type OfflineSetupOpenMessage = WithPayload<WorkerMessageType.OFFLINE_SETUP_OPEN, PromptDescriptor>;
 type PromptDismissMessage = WithPayload<WorkerMessageType.PROMPT_DISMISS, { id: PromptId }>;
@@ -335,6 +337,7 @@ export type WorkerMessage =
     | AuthCheckMessage
     | AuthConfirmPasswordMessage
     | AuthInitMessage
+    | AuthLiteForkMessage
     | AuthOfflineSwitchMessage
     | AuthPullForkMessage
     | AuthUnlockMessage
@@ -443,6 +446,7 @@ type WorkerMessageResponseMap = {
     [WorkerMessageType.AUTH_CHECK]: Result<{ locked: boolean }, {}>;
     [WorkerMessageType.AUTH_CONFIRM_PASSWORD]: Result;
     [WorkerMessageType.AUTH_INIT]: AppState;
+    [WorkerMessageType.AUTH_LITE_FORK]: Result<{ selector: string }>;
     [WorkerMessageType.AUTH_PULL_FORK]: Result<PullForkResponse>;
     [WorkerMessageType.AUTH_UNLOCK]: Result<{}, { errorType?: NativeMessageErrorType }>;
     [WorkerMessageType.AUTOFILL_CC_QUERY]: AutofillCCResult;

@@ -24,6 +24,7 @@ import { ClipboardProvider } from '@proton/pass/components/Settings/Clipboard/Cl
 import { exposeApi } from '@proton/pass/lib/api/api';
 import { createApi } from '@proton/pass/lib/api/factory';
 import { createImageProxyHandler, imageResponsetoDataURL } from '@proton/pass/lib/api/images';
+import { requestLiteFork } from '@proton/pass/lib/auth/lite';
 import { getBiometricsStorageKey, inferBiometricsStorageKey } from '@proton/pass/lib/auth/lock/biometrics/utils';
 import { respondToDesktopLockMessage } from '@proton/pass/lib/auth/lock/desktop/logic.desktop';
 import { type AuthStore, createAuthStore, exposeAuthStore } from '@proton/pass/lib/auth/store';
@@ -42,6 +43,8 @@ import { itemAutofilled, itemEdit } from '@proton/pass/store/actions/creators/it
 import { selectItem, selectVisibleLoginItems } from '@proton/pass/store/selectors/items';
 import { selectOrgPasskeyDisabled, selectOrgTOTPDisabled } from '@proton/pass/store/selectors/organization';
 import { selectCanLoadDomainImages } from '@proton/pass/store/selectors/settings';
+import { selectFeatureFlag } from '@proton/pass/store/selectors/user';
+import { PassFeature } from '@proton/pass/types/api/features';
 import { pipe } from '@proton/pass/utils/fp/pipe';
 import createSecureSessionStorage from '@proton/shared/lib/authentication/createSecureSessionStorage';
 import sentry from '@proton/shared/lib/helpers/sentry';
@@ -152,6 +155,13 @@ const getPassCoreProps = (): PassCoreProviderProps => ({
 
     getDomainImage,
     getLogs: logStore.read,
+
+    /** The browser may hold no valid web session: fork the app session so the
+     * upgrade page opens on the lite checkout without a new sign-in. */
+    getLiteForkSelector: async () =>
+        selectFeatureFlag(PassFeature.PassLiteUpgrade)(store.getState())
+            ? requestLiteFork(api).catch(() => null)
+            : null,
 
     onLink: (url) => window.open(url, '_blank'),
     onTelemetry: pipe(createTelemetryEvent, telemetry.push),
