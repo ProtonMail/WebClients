@@ -117,15 +117,16 @@ export const useLumoPlanPurchase = () => {
             ? getUpsellRefFromApp({ app: APP_NAME, feature: options.feature, component: UPSELL_COMPONENT.BUTTON })
             : undefined;
         sendSubscriptionModalInitializedEvent(upsellRef);
-        // The plan and cycle were chosen on the Lumo plan cards, so the shared modal opens straight on its checkout
-        // with both locked, and Lumo shows its own welcome instead of the modal's thank-you step.
+        const isSwitchingCurrentPlanToOtherCycle = tier === current?.tier;
+        // The plan was chosen on the Lumo plan cards, so the shared modal opens straight on its checkout with the plan
+        // locked, and Lumo shows its own welcome instead of the modal's thank-you step.
         void openSubscriptionModal({
             step: SUBSCRIPTION_STEPS.CHECKOUT,
             plan: tier,
             cycle: billingCycle,
             currency: plan.Currency,
             disablePlanSelection: true,
-            disableCycleSelector: true,
+            disableCycleSelector: isSwitchingCurrentPlanToOtherCycle,
             disableThanksStep: true,
             maximumCycle: CYCLE.YEARLY,
             upsellRef,
