@@ -331,7 +331,12 @@ const AccountSettingsRouter = ({
             )}
             {getIsSectionAvailable(easySwitch) && (
                 <Route path={getSectionPath(path, easySwitch)}>
-                    <SettingsMaintenanceLayoutWrapper config={easySwitch} maintenanceFlag="MaintenanceImporter">
+                    <SettingsMaintenanceLayoutWrapper
+                        config={easySwitch}
+                        maintenanceFlag="MaintenanceImporter"
+                        variant={SettingsLayoutVariant.Card}
+                        maxWidth={SettingsCardMaxWidth.Medium}
+                    >
                         <EasySwitchSettingsArea config={easySwitch} app={app} />
                     </SettingsMaintenanceLayoutWrapper>
                 </Route>

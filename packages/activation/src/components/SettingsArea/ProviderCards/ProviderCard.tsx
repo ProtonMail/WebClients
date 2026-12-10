@@ -118,13 +118,25 @@ const ProviderCard = ({
     });
 
     const renderProviderButtons = (): ReactNode => {
+        const buttonClassName = 'mb-2 inline-flex items-center justify-center rounded-lg';
+
         // Wait for the OLES status before committing to an order/branding, otherwise the row would
         // flash from the default layout to the Microsoft one once the org data resolves.
         if (olesFeatureStatus.loading) {
+            // The hidden default buttons give each placeholder the size of a real button, including
+            // when the logo and name wrap on narrow screens
             return (
-                <div className="flex flex-nowrap gap-2">
-                    {[0, 1, 2].map((index) => (
-                        <SkeletonLoader key={index} width="7rem" height="2.25rem" className="mb-2 rounded-lg" />
+                <div className="flex flex-nowrap gap-2" aria-hidden="true">
+                    {[ImportProvider.GOOGLE, ImportProvider.YAHOO, ImportProvider.OUTLOOK].map((provider, index) => (
+                        <div key={provider} className="relative flex">
+                            <ProviderButton
+                                provider={providerMap[provider]}
+                                className={clsx(buttonClassName, 'visibility-hidden')}
+                                disabled
+                                tabIndex={-1}
+                            />
+                            <SkeletonLoader index={index} className="absolute inset-0 mb-2 rounded-lg" />
+                        </div>
                     ))}
                 </div>
             );
@@ -144,8 +156,6 @@ const ProviderCard = ({
         const order = outlookAsMicrosoft
             ? [ImportProvider.GOOGLE, ImportProvider.OUTLOOK, ImportProvider.YAHOO]
             : [ImportProvider.GOOGLE, ImportProvider.YAHOO, ImportProvider.OUTLOOK];
-
-        const buttonClassName = 'mb-2 inline-flex items-center justify-center rounded-lg';
 
         const renderButton = (provider: ImportProvider) => {
             switch (provider) {

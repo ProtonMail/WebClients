@@ -72,6 +72,7 @@ const OrganizationImportRow = ({ importerOrganization }: Props) => {
             </TableCell>
             <TableCell className="easy-switch-table-actions">
                 <Button
+                    size="small"
                     icon
                     shape="ghost"
                     onClick={() =>

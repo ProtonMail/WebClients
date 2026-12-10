@@ -15,7 +15,8 @@ const ProviderButton = ({ className, provider, ...rest }: Props) => {
     const providerName = provider.getName();
     return (
         <Button className={clsx(className)} aria-label={c('Import provider').t`Import from ${providerName}`} {...rest}>
-            <EasySwitchProviderName provider={provider} />
+            {/* Centered, so the logo and name stay centered when they wrap on narrow screens */}
+            <EasySwitchProviderName provider={provider} className="justify-center" />
         </Button>
     );
 };

@@ -1137,6 +1137,8 @@ export const getAccountAppRoutes = ({
                     {
                         text: c('Title').t`Imports`,
                         id: 'import-list',
+                        // Rendered by the section, with its description
+                        invisibleTitle: true,
                         keywords: [
                             c('Title header').t`Organization migrations`,
                             c('account_search_index').t`Import history`,
@@ -1145,6 +1147,8 @@ export const getAccountAppRoutes = ({
                     {
                         text: c('Title').t`Connected emails`,
                         id: 'forwarding-list',
+                        // Rendered by the section, with its description
+                        invisibleTitle: true,
                         keywords: [
                             c('account_search_index').t`External mailbox`,
                             c('account_search_index').t`Connected addresses`,

@@ -118,9 +118,10 @@ describe('SettingsArea', () => {
             const connectedEmailsSection = document.getElementById('section-forwarding-list');
             expect(connectedEmailsSection).toContainElement(reminder);
 
-            const syncsInfo = screen.getByText(/Connect and manage your external mailboxes/);
-            expect(connectedEmailsSection).toContainElement(syncsInfo);
-            expect(reminder.compareDocumentPosition(syncsInfo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+            // The mailbox list is empty here, so the card shows its empty state
+            const mailboxList = screen.getByText('No connected addresses.');
+            expect(connectedEmailsSection).toContainElement(mailboxList);
+            expect(reminder.compareDocumentPosition(mailboxList) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         });
 
         it('hides the reminder toggle when the flag is off', () => {

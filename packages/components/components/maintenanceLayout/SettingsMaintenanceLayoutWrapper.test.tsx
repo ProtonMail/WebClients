@@ -4,6 +4,7 @@ import type { MockedFunction } from 'vitest';
 import { useFlag } from '@proton/unleash/useFlag';
 
 import type { SettingsAreaConfig } from '../../containers/layout/interface';
+import { SettingsLayoutVariant } from '../../containers/layout/interface';
 import SettingsMaintenanceLayoutWrapper from './SettingsMaintenanceLayoutWrapper';
 
 const config: SettingsAreaConfig = {
@@ -60,6 +61,23 @@ describe('SettingsMaintenanceLayoutWrapper', () => {
 
         expect(queryByText(config.text)).toBeNull();
         expect(getByText('This feature is temporarily unavailable')).toBeInTheDocument();
+    });
+
+    it('should show the maintenance message in a card on a page with the card layout', () => {
+        mockUseFlag.mockReturnValue(true);
+
+        const { getByText, container } = render(
+            <SettingsMaintenanceLayoutWrapper
+                config={config}
+                maintenanceFlag="MaintenanceImporter"
+                variant={SettingsLayoutVariant.Card}
+            >
+                <div>children</div>
+            </SettingsMaintenanceLayoutWrapper>
+        );
+
+        expect(container.querySelector('main')).toHaveClass('settings-cards');
+        expect(getByText('This feature is temporarily unavailable').closest('.DashboardCard')).toBeInTheDocument();
     });
 
     it('should handle is not in maintenance and is subsection', () => {

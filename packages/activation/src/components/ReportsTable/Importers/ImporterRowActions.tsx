@@ -83,6 +83,7 @@ const ImporterRowActions = ({ activeImporter, importer }: Props) => {
         <div className="inline-flex gap-1">
             {importState === ApiImporterState.PAUSED && (
                 <Button
+                    size="small"
                     onClick={handleResumeOrReconnect}
                     loading={loadingConfig || loadingSecondaryAction}
                     data-testid="ReportsTable:reconnectImporter"
@@ -92,6 +93,7 @@ const ImporterRowActions = ({ activeImporter, importer }: Props) => {
             )}
 
             <Button
+                size="small"
                 onClick={() => showCancelModal(true)}
                 loading={loadingPrimaryAction}
                 disabled={importState === ApiImporterState.CANCELED}

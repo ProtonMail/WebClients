@@ -5,9 +5,13 @@ import type { ProtonDriveClient } from '@protontech/drive-sdk';
 
 import { useUser } from '@proton/account/user/hooks';
 import useBYOEFeatureStatus from '@proton/byoe/src/hooks/useBYOEFeatureStatus';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
+import { SettingsCardBody } from '@proton/components/containers/account/SettingsCardSection';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
-import type { SettingsAreaConfig } from '@proton/components/containers/layout/interface';
+import {
+    SettingsCardMaxWidth,
+    SettingsLayoutVariant,
+    type SettingsAreaConfig,
+} from '@proton/components/containers/layout/interface';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { getIsBYOEAccount } from '@proton/shared/lib/keys/accountType';
 import { useFlag } from '@proton/unleash/useFlag';
@@ -58,44 +62,45 @@ const SettingsArea = ({ config, app }: Props) => {
             .catch(noop);
     }, []);
 
+    const byoeReminder = showByoeReminder ? (
+        <div className="border border-weak rounded-xl p-4" data-testid="SettingsArea:byoeReminderSection">
+            <ByoeReminderToggle />
+        </div>
+    ) : null;
+
     const renderEasySwitch = (drive?: ProtonDriveClient) => (
         <EasySwitchStoreProvider drive={drive} oauthViews={isDriveApp ? driveOAuthViewsOverride : undefined}>
             <EasySwitchStoreInitializer>
-                <PrivateMainSettingsArea config={config}>
+                <PrivateMainSettingsArea
+                    config={config}
+                    variant={SettingsLayoutVariant.Card}
+                    maxWidth={SettingsCardMaxWidth.Medium}
+                >
                     {isDriveApp && isDriveImportRestricted ? null : (
-                        <SettingsSectionWide data-testid="SettingsArea:forwardSection">
-                            <ProviderCard
-                                app={app}
-                                entryView={isDriveApp ? DriveConnectEntry : undefined}
-                                showAdvancedImport={!isDriveApp}
-                                source={
-                                    hasAccessToBYOE
-                                        ? EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS_BYOE
-                                        : EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS
-                                }
-                            />
-                        </SettingsSectionWide>
-                    )}
-                    <SettingsSectionWide>
-                        {hasAccessToOLES ? (
-                            <ImporterOrganizationsProvider>
-                                <ImportsTable />
-                            </ImporterOrganizationsProvider>
-                        ) : (
-                            <ImportsTable />
-                        )}
-                    </SettingsSectionWide>
-                    <SettingsSectionWide>
-                        {showByoeReminder ? (
-                            <div
-                                className="border border-weak rounded-xl p-4 mb-8"
-                                data-testid="SettingsArea:byoeReminderSection"
-                            >
-                                <ByoeReminderToggle />
+                        <SettingsCardBody>
+                            <div data-testid="SettingsArea:forwardSection">
+                                <ProviderCard
+                                    app={app}
+                                    entryView={isDriveApp ? DriveConnectEntry : undefined}
+                                    hasBorders={false}
+                                    showAdvancedImport={!isDriveApp}
+                                    source={
+                                        hasAccessToBYOE
+                                            ? EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS_BYOE
+                                            : EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS
+                                    }
+                                />
                             </div>
-                        ) : null}
-                        <SyncsTable />
-                    </SettingsSectionWide>
+                        </SettingsCardBody>
+                    )}
+                    {hasAccessToOLES ? (
+                        <ImporterOrganizationsProvider>
+                            <ImportsTable />
+                        </ImporterOrganizationsProvider>
+                    ) : (
+                        <ImportsTable />
+                    )}
+                    <SyncsTable notice={byoeReminder} />
                 </PrivateMainSettingsArea>
             </EasySwitchStoreInitializer>
             {isDriveApp ? <DriveImportOutcomeModal /> : null}
