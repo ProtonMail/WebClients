@@ -31,6 +31,7 @@ const meta: Meta<typeof Scroll> = {
         ),
         className: 'border',
         horizontal: false,
+        scrollLabel: 'Example text',
         style: { height: 160 },
     },
 
@@ -39,7 +40,7 @@ const meta: Meta<typeof Scroll> = {
         docs: {
             description: {
                 component:
-                    'The `Scroll` component is a utility component which makes an area scrollable should its content overflow the maximum dimensions of its parent. It also adds some styling in the form of shadows to indicate to the user that an area is scrollable/has off-screen parts.',
+                    'The `Scroll` component is a utility component which makes an area scrollable should its content overflow the maximum dimensions of its parent. It also adds some styling in the form of shadows to indicate to the user that an area is scrollable/has off-screen parts. While its content overflows, the area is focusable so it can be scrolled with the keyboard: give it a `scrollLabel` so screen readers announce what it is.',
             },
         },
     },
@@ -51,6 +52,13 @@ export default meta;
 type Story = StoryObj<typeof Scroll>;
 
 export const Default: Story = {};
+
+/** Without a label the area is still focusable while it overflows, and is a group. */
+export const WithoutLabel: Story = {
+    args: {
+        scrollLabel: undefined,
+    },
+};
 
 export const Horizontal: Story = {
     args: {

@@ -681,6 +681,9 @@ catalogs:
     stylelint-use-logical-spec:
       specifier: ^5.0.1
       version: 5.0.1
+    tabbable:
+      specifier: ^6.5.2
+      version: 6.5.2
     tailwindcss:
       specifier: ^3.4.19
       version: 3.4.19
@@ -6249,6 +6252,9 @@ importers:
       lodash:
         specifier: 'catalog:'
         version: 4.18.1
+      tabbable:
+        specifier: 'catalog:'
+        version: 6.5.2
       tinycolor2:
         specifier: 'catalog:'
         version: 1.6.0
@@ -7255,7 +7261,7 @@ importers:
         specifier: 'catalog:'
         version: 9.22.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       tabbable:
-        specifier: ^6.5.2
+        specifier: 'catalog:'
         version: 6.5.2
       tinycolor2:
         specifier: 'catalog:'
