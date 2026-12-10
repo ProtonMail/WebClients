@@ -18,7 +18,7 @@ import { TelemetryMeetDashboardEvents, sendMeetDashboardEvent } from '@proton/me
 
 import { sendRecordingSaveStateToDesktopApp } from '../../../utils/sendRecordingSaveStateToDesktopApp';
 import { isEncryptedRecordingFolder } from '../recordingStorage/getRecordingFolder';
-import { downloadOpfsRecording } from '../recordingStorage/recordingFiles';
+import { downloadOpfsRecording, isDownloadAborted } from '../recordingStorage/recordingFiles';
 
 export const useRecordingDownload = () => {
     const getUserKeys = useGetUserKeys();
@@ -46,6 +46,8 @@ export const useRecordingDownload = () => {
                 );
                 sendMeetDashboardEvent(TelemetryMeetDashboardEvents.recording_downloaded, {
                     sizeBucket: getRecordingSizeBucket(recording.size),
+                    outcome: 'success',
+                    errorName: 'n/a',
                 });
                 if (!isFullRecording) {
                     createNotification({
@@ -53,6 +55,13 @@ export const useRecordingDownload = () => {
                         text: c('Error').t`Only part of the meeting was recorded.`,
                     });
                 }
+            } catch (error) {
+                sendMeetDashboardEvent(TelemetryMeetDashboardEvents.recording_downloaded, {
+                    sizeBucket: getRecordingSizeBucket(recording.size),
+                    outcome: isDownloadAborted(error) ? 'cancelled' : 'failed',
+                    errorName: error instanceof Error ? error.name : 'UnknownError',
+                });
+                throw error;
             } finally {
                 dispatch(recordingSaveEnded(recordingKey));
                 sendRecordingSaveStateToDesktopApp(false);
