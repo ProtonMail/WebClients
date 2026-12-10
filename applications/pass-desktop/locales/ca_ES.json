@@ -152,7 +152,7 @@
         "Neteja"
       ],
       "Clear item type filter": [
-        "Netejar el filtre de tipus d'element"
+        "Neteja el filtre de tipus d'element"
       ],
       "Clear search": [
         "Neteja la cerca"
@@ -386,7 +386,7 @@
         "Amplia"
       ],
       "Expand Pass Monitor alerts": [
-        "Desplegar les alertes de Pass Monitor"
+        "Desplega les alertes de Pass Monitor"
       ],
       "Export": [
         "Exporta"
@@ -938,7 +938,7 @@
     },
     "Confirm": {
       "Do you want your clipboard automatically cleared after ${ timeoutDurationHumanReadable }?": [
-        "Voleu que el vostre porta-retalls es netegi automàticament després de ${ timeoutDurationHumanReadable }?"
+        "Voleu que el porta-retalls es netegi automàticament després de ${ timeoutDurationHumanReadable }?"
       ]
     },
     "Description": {
@@ -2011,7 +2011,7 @@
         "S'ha cancel·lat per l'usuari"
       ],
       "Check ignored": [
-        "Comprovar els ignorats"
+        "Comprova els ignorats"
       ],
       "Checking ${ compromised.progress.completed } of ${ compromised.progress.total } passwords": [
         "S'estan comprovant ${ compromised.progress.completed } de ${ compromised.progress.total } contrasenyes"
@@ -2465,7 +2465,7 @@
         "Cap"
       ],
       "None of your saved passwords have appeared in a known data breach.": [
-        "Cap de les vostres contrasenyes desades ha aparegut en cap infracció de dades coneguda."
+        "Cap de les vostres contrasenyes desades ha aparegut en cap filtració de dades coneguda."
       ],
       "None selected": [
         "No se n'ha seleccionat cap"
@@ -3651,6 +3651,9 @@
       "Email or username": [
         "Correu electrònic o nom d'usuari"
       ],
+      "Email suggestions": [
+        "Suggeriments de correu electrònic"
+      ],
       "Empty trash": [
         "Buida la paperera"
       ],
@@ -4805,7 +4808,7 @@
     },
     "Permission": {
       "Will require a permission from your browser": [
-        "Requerirà un permís del vostre navegador"
+        "Requerirà un permís del navegador"
       ]
     },
     "Placeholder": {
@@ -5200,7 +5203,7 @@
         "Canvieu el mètode de bloqueig"
       ],
       "Clear clipboard": [
-        "Netegeu el porta-retalls"
+        "Neteja el porta-retalls"
       ],
       "Compromised password": [
         "Contrasenya compromesa"
@@ -5446,7 +5449,7 @@
         "Voleu moure ${ trashedItemsCount } elements a la paperera?"
       ],
       "Move all items to \"${ target }\"?": [
-        "Voleu moure tots els elements a \"${ target }\"?"
+        "Voleu moure tots els elements a «${ target }»?"
       ],
       "Move all items?": [
         "Voleu moure tots els elements?"
@@ -5679,7 +5682,7 @@
         "Milloreu el pla per comprovar les contrasenyes compromeses"
       ],
       "Upgrade to check for inactive 2FAs": [
-        "Milloreu el pla per comprovar si hi ha 2FA inactius"
+        "Milloreu el pla per a comprovar si hi ha 2FA inactius"
       ],
       "Upgrade to check for reused passwords": [
         "Actualitza per comprovar si hi ha contrasenyes reutilitzades"
