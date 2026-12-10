@@ -73,7 +73,8 @@ import {
     createFileAnalysisAllowance,
     setFileAnalysisLimitNotice,
 } from '../../services/fileAnalysisAllowance';
-import { throwIfAborted } from '../../services/generation/abortGeneration';
+import { persistStoppedAssistant, throwIfAborted } from '../../services/generation/abortGeneration';
+import { USER_STOP_ABORT_REASON } from '../../services/generation/generationRegistry';
 import { maybeAutoSaveMemoriesFromChats } from '../../services/memoryAutoSave';
 import { SearchService } from '../../services/search/searchService';
 import type {
@@ -1047,6 +1048,8 @@ export function executeConversationTurn({
 
         // Call the LLM.
         let generation: ConversationGenerationResult;
+        let userMessageQueued = false;
+        let generationStarted = false;
         try {
             // Extract the user's query from the last user message for RAG retrieval
             const lastUserMessage = linearChain.filter((m) => m.role === Role.User).pop();
@@ -1102,6 +1105,7 @@ export function executeConversationTurn({
                 };
                 dispatch(addMessage(updatedUserMessage));
                 dispatch(pushMessageRequest({ id: lastUserMessage.id }));
+                userMessageQueued = true;
 
                 // Update the linearChain with the updated user message
                 updatedLinearChain = linearChain.map((msg) =>
@@ -1129,6 +1133,7 @@ export function executeConversationTurn({
                 // No RAG attachments, but still need to push the user message
                 // (it wasn't pushed earlier to allow for RAG attachments to be added first)
                 dispatch(pushMessageRequest({ id: lastUserMessage.id }));
+                userMessageQueued = true;
             }
 
             // Merge RAG attachments (full data with markdown) into allConversationAttachments so
@@ -1165,6 +1170,7 @@ export function executeConversationTurn({
                 artifactCreationSettingForRequest(getState(), conversationId, s)
             );
 
+            generationStarted = true;
             generation = await dispatch(
                 runGenerationWithCompaction({
                     api: a.api,
@@ -1202,6 +1208,12 @@ export function executeConversationTurn({
                 })
             );
         } catch (error) {
+            if (a.signal?.reason === USER_STOP_ABORT_REASON && !generationStarted) {
+                if (!userMessageQueued) {
+                    dispatch(pushMessageRequest({ id: userMessage.id }));
+                }
+                persistStoppedAssistant(dispatch, getState().messages[assistantMessage.id], spaceId);
+            }
             if (
                 !(error instanceof GenerationInterruptedError) &&
                 !(error instanceof ToolRetryConfirmationRequiredError)
@@ -1262,6 +1274,7 @@ export function regenerateMessage({
             dispatch(addMessage(assistantMessage));
         }
 
+        let generationStarted = false;
         try {
             const messagesWithContext = c.messageChain;
             // Get project instructions from space if this is a project conversation
@@ -1292,6 +1305,7 @@ export function regenerateMessage({
                           new Set(),
                           conversationMessages
                       );
+            throwIfAborted(a.signal);
 
             // If we have RAG attachments, store them and add to the user message
             let updatedMessagesWithContext = messagesWithContext;
@@ -1378,6 +1392,7 @@ export function regenerateMessage({
             const parentMessageId =
                 assistantMessage?.parentId ?? updatedMessagesWithContext.filter((m) => m.role === Role.User).pop()?.id;
 
+            generationStarted = true;
             await dispatch(
                 runGenerationWithCompaction({
                     api: a.api,
@@ -1410,6 +1425,9 @@ export function regenerateMessage({
                 })
             );
         } catch (error) {
+            if (a.signal?.reason === USER_STOP_ABORT_REASON && !generationStarted) {
+                persistStoppedAssistant(dispatch, getState().messages[r.assistantMessageId], c.spaceId);
+            }
             if (
                 !(error instanceof GenerationInterruptedError) &&
                 !(error instanceof ToolRetryConfirmationRequiredError)
@@ -1477,117 +1495,121 @@ export function retrySendMessage({
         // and the retry looks like it did nothing.
         ui.updateSibling?.(assistantMessage);
 
-        // Call the LLM
-        const linearChain = c.messageChain;
-        const requestTitle = c.messageChain.length === 1;
-        const referencedFileNames = new Set<string>(); // empty for retry, no new @ mentions
+        let generationStarted = false;
+        try {
+            // Call the LLM
+            const linearChain = c.messageChain;
+            const requestTitle = c.messageChain.length === 1;
+            const referencedFileNames = new Set<string>(); // empty for retry, no new @ mentions
 
-        // Extract the user's query from the last user message for RAG retrieval
-        const lastUserMessage = linearChain.filter((m) => m.role === Role.User).pop();
-        const userQuery = lastUserMessage?.content || '';
-        const conversationMessages = Object.values(conversationMessageMap ?? {});
+            // Extract the user's query from the last user message for RAG retrieval
+            const lastUserMessage = linearChain.filter((m) => m.role === Role.User).pop();
+            const userQuery = lastUserMessage?.content || '';
+            const conversationMessages = Object.values(conversationMessageMap ?? {});
 
-        // Retrieve relevant documents from the project search index (RAG), unless the model
-        // looks them up itself with the knowledge tools.
-        const offerRetrieval = !!ui.enableRetrievalTools;
-        const ragResult =
-            shouldSkipRagForExplicitFiles(r.lastUserMessage.content || '') || offerRetrieval
-                ? undefined
-                : await retrieveDocumentContextForProject(
-                      userQuery,
-                      c.spaceId,
-                      a.userId,
-                      p.isProject,
-                      linearChain,
-                      p.allAttachments || {},
-                      referencedFileNames,
-                      conversationMessages
-                  );
+            // Retrieve relevant documents from the project search index (RAG), unless the model
+            // looks them up itself with the knowledge tools.
+            const offerRetrieval = !!ui.enableRetrievalTools;
+            const ragResult =
+                shouldSkipRagForExplicitFiles(r.lastUserMessage.content || '') || offerRetrieval
+                    ? undefined
+                    : await retrieveDocumentContextForProject(
+                          userQuery,
+                          c.spaceId,
+                          a.userId,
+                          p.isProject,
+                          linearChain,
+                          p.allAttachments || {},
+                          referencedFileNames,
+                          conversationMessages
+                      );
+            throwIfAborted(a.signal);
 
-        // If we have RAG attachments, store them and add to the user message
-        let updatedLinearChain = linearChain;
-        if (ragResult?.attachments && ragResult.attachments.length > 0 && lastUserMessage) {
-            storeRagAttachments(dispatch, ragResult.attachments, p.allAttachments || {});
+            // If we have RAG attachments, store them and add to the user message
+            let updatedLinearChain = linearChain;
+            if (ragResult?.attachments && ragResult.attachments.length > 0 && lastUserMessage) {
+                storeRagAttachments(dispatch, ragResult.attachments, p.allAttachments || {});
 
-            // Create shallow attachment refs for the message
-            const existingAttachments = lastUserMessage.attachments || [];
-            const existingAttachmentIds = new Set(existingAttachments.map((att) => att.id));
+                // Create shallow attachment refs for the message
+                const existingAttachments = lastUserMessage.attachments || [];
+                const existingAttachmentIds = new Set(existingAttachments.map((att) => att.id));
 
-            // Only add new attachments that aren't already in the message (avoid duplicates when reusing IDs)
-            const newShallowAttachments: ShallowAttachment[] = ragResult.attachments
-                .filter((att) => !existingAttachmentIds.has(att.id))
-                .map((att) => {
-                    const { data, markdown, imagePreview, pageImages, ...shallow } = att;
-                    return shallow as ShallowAttachment;
-                });
+                // Only add new attachments that aren't already in the message (avoid duplicates when reusing IDs)
+                const newShallowAttachments: ShallowAttachment[] = ragResult.attachments
+                    .filter((att) => !existingAttachmentIds.has(att.id))
+                    .map((att) => {
+                        const { data, markdown, imagePreview, pageImages, ...shallow } = att;
+                        return shallow as ShallowAttachment;
+                    });
 
-            const updatedUserMessage: Message = {
-                ...lastUserMessage,
-                attachments: [...existingAttachments, ...newShallowAttachments],
+                const updatedUserMessage: Message = {
+                    ...lastUserMessage,
+                    attachments: [...existingAttachments, ...newShallowAttachments],
+                };
+                dispatch(addMessage(updatedUserMessage));
+                dispatch(pushMessageRequest({ id: lastUserMessage.id }));
+
+                // Update the linearChain with the updated user message
+                updatedLinearChain = linearChain.map((msg) =>
+                    msg.id === lastUserMessage.id ? updatedUserMessage : msg
+                );
+
+                // Recalculate contextFiles to include the auto-retrieved attachments
+                const updatedContextFiles = collectContextAttachmentIds(
+                    updatedLinearChain,
+                    c.contextFilters,
+                    conversationMessageMap
+                );
+
+                console.log(`[RAG] Updated contextFiles after adding auto-retrieved attachments:`, updatedContextFiles);
+
+                // IMMEDIATELY update the assistant message's contextFiles BEFORE streaming starts
+                // This ensures the "X files" button appears right away
+                if (assistantMessage) {
+                    const updatedAssistantMessage: Message = {
+                        ...assistantMessage,
+                        contextFiles: updatedContextFiles,
+                    };
+                    dispatch(addMessage(updatedAssistantMessage));
+                    // Note: Don't push to server yet - the message is still being generated
+                }
+            } else if (lastUserMessage) {
+                // No RAG attachments, but still need to push the user message
+                // (it wasn't pushed earlier to allow for RAG attachments to be added first)
+                dispatch(pushMessageRequest({ id: lastUserMessage.id }));
+            }
+
+            // Build conversation context for turn preparation. Include RAG attachments (full data with
+            // markdown) so prepareRequest can expand them into proper file-content turns for the API.
+            const c2: ConversationContext = {
+                ...c,
+                messageMap: conversationMessageMap,
+                messageChain: updatedLinearChain,
+                allConversationAttachments: ragResult?.attachments?.length
+                    ? [...c.allConversationAttachments, ...ragResult.attachments]
+                    : c.allConversationAttachments,
             };
-            dispatch(addMessage(updatedUserMessage));
-            dispatch(pushMessageRequest({ id: lastUserMessage.id }));
 
-            // Update the linearChain with the updated user message
-            updatedLinearChain = linearChain.map((msg) => (msg.id === lastUserMessage.id ? updatedUserMessage : msg));
-
-            // Recalculate contextFiles to include the auto-retrieved attachments
-            const updatedContextFiles = collectContextAttachmentIds(
+            if (c.conversationId) {
+                dispatch(resolveAgentInstructions(c.conversationId));
+            }
+            const { buildRequest, toolOptions } = await dispatch(
+                resolveConversationRequest({
+                    conversationContext: c2,
+                    settingsContext: s,
+                    uiContext: ui,
+                    applicationContext: a,
+                })
+            );
+            sendArtifactTurnTelemetry(
+                'retry',
+                toolOptions.artifactToolMode ?? 'off',
                 updatedLinearChain,
-                c.contextFilters,
-                conversationMessageMap
+                s.isArtifactsViewFeatureEnabled,
+                artifactCreationSettingForRequest(state, c.conversationId, s)
             );
 
-            console.log(`[RAG] Updated contextFiles after adding auto-retrieved attachments:`, updatedContextFiles);
-
-            // IMMEDIATELY update the assistant message's contextFiles BEFORE streaming starts
-            // This ensures the "X files" button appears right away
-            if (assistantMessage) {
-                const updatedAssistantMessage: Message = {
-                    ...assistantMessage,
-                    contextFiles: updatedContextFiles,
-                };
-                dispatch(addMessage(updatedAssistantMessage));
-                // Note: Don't push to server yet - the message is still being generated
-            }
-        } else if (lastUserMessage) {
-            // No RAG attachments, but still need to push the user message
-            // (it wasn't pushed earlier to allow for RAG attachments to be added first)
-            dispatch(pushMessageRequest({ id: lastUserMessage.id }));
-        }
-
-        // Build conversation context for turn preparation. Include RAG attachments (full data with
-        // markdown) so prepareRequest can expand them into proper file-content turns for the API.
-        const c2: ConversationContext = {
-            ...c,
-            messageMap: conversationMessageMap,
-            messageChain: updatedLinearChain,
-            allConversationAttachments: ragResult?.attachments?.length
-                ? [...c.allConversationAttachments, ...ragResult.attachments]
-                : c.allConversationAttachments,
-        };
-
-        if (c.conversationId) {
-            dispatch(resolveAgentInstructions(c.conversationId));
-        }
-        const { buildRequest, toolOptions } = await dispatch(
-            resolveConversationRequest({
-                conversationContext: c2,
-                settingsContext: s,
-                uiContext: ui,
-                applicationContext: a,
-            })
-        );
-        sendArtifactTurnTelemetry(
-            'retry',
-            toolOptions.artifactToolMode ?? 'off',
-            updatedLinearChain,
-            s.isArtifactsViewFeatureEnabled,
-            artifactCreationSettingForRequest(state, c.conversationId, s)
-        );
-
-        // Call the LLM
-        try {
+            generationStarted = true;
             await dispatch(
                 runGenerationWithCompaction({
                     api: a.api,
@@ -1621,6 +1643,9 @@ export function retrySendMessage({
                 })
             );
         } catch (error) {
+            if (a.signal?.reason === USER_STOP_ABORT_REASON && !generationStarted) {
+                persistStoppedAssistant(dispatch, getState().messages[assistantMessageId], c.spaceId);
+            }
             console.warn('retry error: ', error);
             throw error;
         }

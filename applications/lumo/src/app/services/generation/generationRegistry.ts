@@ -1,6 +1,9 @@
 import type { ConversationId } from '../../types';
 
 export const OPERATION_IN_PROGRESS_MESSAGE = 'Another operation is already in progress';
+export const USER_STOP_ABORT_REASON = new DOMException('Generation stopped by user', 'AbortError');
+
+const getLockName = (conversationId: ConversationId) => `lumo-generation:${conversationId}`;
 
 /**
  * App-level registry of in-flight generation AbortControllers, keyed by conversation id.
@@ -33,7 +36,7 @@ export class GenerationRegistry {
         const released = Promise.withResolvers<void>();
         try {
             void navigator.locks
-                .request(`lumo-generation:${conversationId}`, { ifAvailable: true }, async (lock) => {
+                .request(getLockName(conversationId), { ifAvailable: true }, async (lock) => {
                     if (lock === null) {
                         acquired.reject(new Error(OPERATION_IN_PROGRESS_MESSAGE));
                         return;
@@ -53,6 +56,22 @@ export class GenerationRegistry {
             this.finish(conversationId, controller);
             throw error;
         }
+    }
+
+    /** Inspect idle state without registering a generation or taking over another tab's work. */
+    async withIdleLock(conversationId: ConversationId, inspect: () => Promise<void>): Promise<void> {
+        if (this.isInProgress(conversationId)) {
+            return;
+        }
+        if (!navigator.locks) {
+            await inspect();
+            return;
+        }
+        await navigator.locks.request(getLockName(conversationId), { ifAvailable: true }, async (lock) => {
+            if (lock && !this.isInProgress(conversationId)) {
+                await inspect();
+            }
+        });
     }
 
     subscribe = (listener: () => void): (() => void) => {
@@ -97,7 +116,7 @@ export class GenerationRegistry {
     abort(conversationId: ConversationId): void {
         const controller = this.controllers.get(conversationId);
         if (controller) {
-            controller.abort();
+            controller.abort(USER_STOP_ABORT_REASON);
         }
     }
 

@@ -1,10 +1,11 @@
 import { markArtifactTelemetryLiveMessageStopped } from '../../components/Conversation/artifact/artifactVersionTelemetry';
 import { selectMessagesByConversationId } from '../../redux/selectors';
 import { updateConversationStatus } from '../../redux/slices/core/conversations';
-import { deleteMessage, finishMessage } from '../../redux/slices/core/messages';
+import { deleteMessage, finishMessage, pushMessageRequest } from '../../redux/slices/core/messages';
 import type { LumoDispatch, LumoState } from '../../redux/store';
 import { extraThunkArguments } from '../../redux/thunk';
-import { type ConversationId, ConversationStatus, Role, isCompactionMessage } from '../../types';
+import type { ConversationId, Message, SpaceId } from '../../types';
+import { ConversationStatus, Role, isCompactionMessage } from '../../types';
 import { generationRegistry } from './generationRegistry';
 import { discardGenerationRecovery } from './recovery';
 
@@ -21,10 +22,34 @@ export function throwIfAborted(signal?: AbortSignal): void {
     }
 }
 
+/** Save a stopped attempt once its owner has finished preparing or streaming it. */
+export function persistStoppedAssistant(dispatch: LumoDispatch, message: Message | undefined, spaceId: SpaceId): void {
+    if (!message) {
+        return;
+    }
+
+    markArtifactTelemetryLiveMessageStopped(message.id);
+    dispatch(
+        finishMessage({
+            messageId: message.id,
+            conversationId: message.conversationId,
+            spaceId,
+            content: message.content ?? '',
+            status: 'succeeded',
+            role: Role.Assistant,
+            stoppedByUser: true,
+        })
+    );
+    dispatch(pushMessageRequest({ id: message.id }));
+}
+
 type CancelGenerationOptions = {
     /** When the AbortController was already triggered elsewhere. */
     skipSignalAbort?: boolean;
+    stoppedByUser?: boolean;
 };
+
+const pausedStopsInProgress = new Set<ConversationId>();
 
 /**
  * Stop an in-flight generation and return the conversation UI to an idle state.
@@ -35,13 +60,42 @@ export function cancelConversationGeneration(
     dispatch: LumoDispatch,
     getState: () => LumoState,
     conversationId: ConversationId,
-    options: CancelGenerationOptions = {}
+    { skipSignalAbort = false, stoppedByUser = !skipSignalAbort }: CancelGenerationOptions = {}
 ): void {
-    if (!options.skipSignalAbort) {
-        generationRegistry.abort(conversationId);
-        if (!generationRegistry.isInProgress(conversationId) && extraThunkArguments.api) {
-            void discardGenerationRecovery(extraThunkArguments.api, conversationId).catch(() => undefined);
+    if (!skipSignalAbort) {
+        if (pausedStopsInProgress.has(conversationId)) {
+            return;
         }
+        if (!generationRegistry.isInProgress(conversationId)) {
+            const api = extraThunkArguments.api;
+            if (api) {
+                // A tab observing a checkpoint cannot stop the tab holding its lock.
+                // Only mark a paused reply once the lock was acquired and its checkpoint removed.
+                pausedStopsInProgress.add(conversationId);
+                void discardGenerationRecovery(api, conversationId, { pendingOnly: true })
+                    .then((record) => {
+                        if (!record) {
+                            return;
+                        }
+                        const message = getState().messages[record.message.id];
+                        if (message?.placeholder) {
+                            persistStoppedAssistant(dispatch, message, record.space.id);
+                            if (!generationRegistry.isInProgress(conversationId)) {
+                                dispatch(
+                                    updateConversationStatus({
+                                        id: conversationId,
+                                        status: ConversationStatus.COMPLETED,
+                                    })
+                                );
+                            }
+                        }
+                    })
+                    .catch(() => undefined)
+                    .finally(() => pausedStopsInProgress.delete(conversationId));
+            }
+            return;
+        }
+        generationRegistry.abort(conversationId);
     }
 
     const state = getState();
@@ -69,6 +123,7 @@ export function cancelConversationGeneration(
                     content: message.content ?? '',
                     status: 'succeeded',
                     role: Role.Assistant,
+                    ...(stoppedByUser && { stoppedByUser }),
                 })
             );
         }

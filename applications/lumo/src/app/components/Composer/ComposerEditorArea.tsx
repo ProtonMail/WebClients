@@ -264,7 +264,7 @@ export const ComposerEditorArea = ({
                             icon
                             pill
                             className="composer-submit-button__action p-0 border-0"
-                            disabled={sendIsDisabled}
+                            disabled={sendIsDisabled || (isGenerating && !onAbort)}
                             onClick={isGenerating ? onAbort : onSubmit}
                             color="norm"
                         >

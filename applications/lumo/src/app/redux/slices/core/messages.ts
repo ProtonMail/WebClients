@@ -240,7 +240,7 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
         })
         .addCase(finishMessage, (state, action) => {
             const finishAction = action.payload;
-            const { messageId, content, status, modelID, requestedModel } = finishAction;
+            const { messageId, content, status, modelID, requestedModel, stoppedByUser } = finishAction;
             const message = state[messageId];
             if (!message) {
                 console.warn(`cannot modify message ${messageId}: not found in Redux state`);
@@ -254,6 +254,9 @@ const messagesReducer = createReducer<MessageMap>(EMPTY_MESSAGE_MAP, (builder) =
             }
             message.placeholder = false;
             message.status = status;
+            if (stoppedByUser) {
+                message.stoppedByUser = true;
+            }
             if (modelID !== undefined) {
                 message.modelID = modelID;
             }

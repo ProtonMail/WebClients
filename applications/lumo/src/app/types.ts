@@ -579,6 +579,9 @@ export type MessagePriv = {
     // Thinking timeline: events showing when reasoning/tool calls happened
     thinkingTimeline?: ThinkingTimelineEvent[];
 
+    /** The user stopped this response before generation finished. */
+    stoppedByUser?: boolean;
+
     // Suggested follow-up questions from the model
     suggestedQuestions?: string[];
 
@@ -693,6 +696,7 @@ export function isMessagePriv(value: any): value is MessagePriv {
         (value.reasoning === undefined || typeof value.reasoning === 'string') &&
         (value.reasoningChunks === undefined || Array.isArray(value.reasoningChunks)) &&
         (value.thinkingTimeline === undefined || Array.isArray(value.thinkingTimeline)) &&
+        (value.stoppedByUser === undefined || typeof value.stoppedByUser === 'boolean') &&
         (value.suggestedQuestions === undefined || Array.isArray(value.suggestedQuestions)) &&
         (value.modelID === undefined || typeof value.modelID === 'string') &&
         (value.requestedModel === undefined || typeof value.requestedModel === 'string') &&
@@ -724,6 +728,7 @@ export function getMessagePriv(m: MessagePriv): MessagePriv {
         reasoning,
         reasoningChunks,
         thinkingTimeline,
+        stoppedByUser,
         suggestedQuestions,
         modelID,
         requestedModel,
@@ -747,6 +752,7 @@ export function getMessagePriv(m: MessagePriv): MessagePriv {
         reasoning,
         reasoningChunks,
         thinkingTimeline,
+        stoppedByUser,
         suggestedQuestions,
         modelID,
         requestedModel,
@@ -892,6 +898,7 @@ export function isEmptyMessagePriv(value: MessagePriv): boolean {
         value.reasoning === undefined &&
         value.reasoningChunks === undefined &&
         value.thinkingTimeline === undefined &&
+        value.stoppedByUser === undefined &&
         value.suggestedQuestions === undefined &&
         value.modelID === undefined &&
         value.requestedModel === undefined &&
@@ -1328,6 +1335,7 @@ export type FinishMessageAction = {
     role: Role;
     modelID?: string;
     requestedModel?: string;
+    stoppedByUser?: boolean;
 };
 
 // *** Credentials ***

@@ -9,8 +9,14 @@ import { compactConversation } from '../../llm/compaction';
 import { NotEnoughToCompactError } from '../../llm/compaction/partition';
 import { resolveRequestBudget } from '../../llm/requestBudget';
 import { SERVER_SYSTEM_PROMPT_TOKEN_ESTIMATE, estimateRequestContextUsage } from '../../llm/requestContextUsage';
-import { addMessage, deleteMessage, pushMessageRequest } from '../../redux/slices/core/messages';
+import messagesReducer, {
+    addMessage,
+    deleteMessage,
+    finishMessage,
+    pushMessageRequest,
+} from '../../redux/slices/core/messages';
 import type { LumoDispatch } from '../../redux/store';
+import { USER_STOP_ABORT_REASON } from '../../services/generation/generationRegistry';
 import { markModelsUnavailable } from '../../services/modelsStore';
 import { type Message, Role, type Turn } from '../../types';
 import { sendRetrievalReplyEvent } from '../../util/telemetry';
@@ -64,10 +70,12 @@ function run(
     } = {}
 ) {
     const actions: { type: string; payload?: any }[] = [];
+    let messages = messagesReducer(undefined, { type: '@@init' });
     const dispatch = ((action: any) => {
         if (typeof action === 'function') {
-            return action(dispatch, () => ({}));
+            return action(dispatch, () => ({ messages }));
         }
+        messages = messagesReducer(messages, action);
         actions.push(action);
         return action;
     }) as LumoDispatch;
@@ -106,23 +114,25 @@ function run(
     return { result, actions };
 }
 
+const compactedHistory = {
+    summary: 'summary',
+    summarizedMessageIds: ['q1', 'a1'],
+    keptMessageIds: ['prompt'],
+    stats: {
+        tokensBefore: 50_000,
+        tokensAfter: 500,
+        tokensRemoved: 49_500,
+        summarizedMessageCount: 2,
+        keptMessageCount: 1,
+        clearedToolResultCount: 0,
+        appliedStrategies: ['llm_summary'],
+        usedLlmSummary: true,
+    },
+} satisfies Awaited<ReturnType<typeof compactConversation>>;
+
 beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(compactConversation).mockResolvedValue({
-        summary: 'summary',
-        summarizedMessageIds: ['q1', 'a1'],
-        keptMessageIds: ['prompt'],
-        stats: {
-            tokensBefore: 50_000,
-            tokensAfter: 500,
-            tokensRemoved: 49_500,
-            summarizedMessageCount: 2,
-            keptMessageCount: 1,
-            clearedToolResultCount: 0,
-            appliedStrategies: ['llm_summary'],
-            usedLlmSummary: true,
-        },
-    });
+    vi.mocked(compactConversation).mockResolvedValue(compactedHistory);
 });
 
 it('still retries on overflow after a proactive compaction', async () => {
@@ -212,6 +222,51 @@ it('keeps the overflowed reply when the user stops during reactive compaction', 
     await expect(result).rejects.toMatchObject({ name: 'AbortError' });
 
     expect(persistedReplies(actions)).toEqual(['assistant']);
+});
+
+it('saves the partial reply as stopped under an existing boundary when reactive compaction resolves after Stop', async () => {
+    const controller = new AbortController();
+    const reactiveCompactionStarted = Promise.withResolvers<void>();
+    const reactiveCompaction = Promise.withResolvers<typeof compactedHistory>();
+    vi.mocked(compactConversation)
+        .mockResolvedValueOnce(compactedHistory)
+        .mockImplementationOnce(() => {
+            reactiveCompactionStarted.resolve();
+            return reactiveCompaction.promise;
+        });
+    vi.mocked(sendMessageWithRedux).mockImplementationOnce((_api, _turns, options) => async (dispatch) => {
+        dispatch(
+            finishMessage({
+                messageId: options!.messageId!,
+                conversationId: 'conversation',
+                spaceId: 'space',
+                content: 'Partial reply',
+                status: 'failed',
+                role: Role.Assistant,
+            })
+        );
+        throw new ContextLengthExceededError();
+    });
+
+    const { result, actions } = run(true, { signal: controller.signal });
+    const settlement = expect(result).rejects.toBeInstanceOf(DOMException);
+    await reactiveCompactionStarted.promise;
+    controller.abort(USER_STOP_ABORT_REASON);
+    reactiveCompaction.resolve(compactedHistory);
+    await settlement;
+
+    const assistantId = vi.mocked(sendMessageWithRedux).mock.calls[0][2]!.messageId!;
+    expect(vi.mocked(sendMessageWithRedux)).toHaveBeenCalledTimes(1);
+    expect(actions.filter(finishMessage.match).at(-1)?.payload).toMatchObject({
+        messageId: assistantId,
+        content: 'Partial reply',
+        status: 'succeeded',
+        stoppedByUser: true,
+    });
+    expect(persistedReplies(actions).filter((id) => id === assistantId)).toHaveLength(1);
+    expect(
+        actions.filter(addMessage.match).filter(({ payload }) => (payload as Message).compaction?.status === 'done')
+    ).toHaveLength(1);
 });
 
 it('lets the lookup tools find what a compaction in the same send summarized away', async () => {

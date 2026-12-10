@@ -81,10 +81,13 @@ export async function getGenerationRecovery(conversationId: string): Promise<Rec
     }
 }
 
-export async function removeGenerationRecovery(conversationId: string, jobId: string): Promise<void> {
-    await generationRecoveryStore()
-        .remove(conversationId, jobId)
-        .catch((error) => logGenerationRecoveryError('cleanup', error));
+export async function removeGenerationRecovery(conversationId: string, jobId: string): Promise<true | undefined> {
+    try {
+        await generationRecoveryStore().remove(conversationId, jobId);
+        return true;
+    } catch (error) {
+        logGenerationRecoveryError('cleanup', error);
+    }
 }
 
 async function saveGenerationRecoveryRecord(record: RecoveryRecord): Promise<void> {
@@ -227,17 +230,23 @@ export async function finalizeGenerationRecovery(
     return record;
 }
 
-export async function discardGenerationRecovery(api: Api, conversationId: string): Promise<void> {
-    const controller = generationRegistry.isInProgress(conversationId)
-        ? undefined
-        : await generationRegistry.startExclusive(conversationId);
+export async function discardGenerationRecovery(
+    api: Api,
+    conversationId: string,
+    { pendingOnly = false }: { pendingOnly?: boolean } = {}
+): Promise<RecoveryRecord | undefined> {
+    const controller =
+        !pendingOnly && generationRegistry.isInProgress(conversationId)
+            ? undefined
+            : await generationRegistry.startExclusive(conversationId);
     try {
         const record = await getGenerationRecovery(conversationId);
-        if (!record) {
+        if (!record || (pendingOnly && record.checkpoint.phase === 'completed')) {
             return;
         }
-        await removeGenerationRecovery(conversationId, record.checkpoint.jobId);
+        const removed = await removeGenerationRecovery(conversationId, record.checkpoint.jobId);
         await cancelGenerationJobs(api, record.checkpoint);
+        return removed ? record : undefined;
     } finally {
         if (controller !== undefined) {
             generationRegistry.finish(conversationId, controller);

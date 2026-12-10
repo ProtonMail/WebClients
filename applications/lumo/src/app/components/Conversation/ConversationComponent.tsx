@@ -46,6 +46,7 @@ import './ConversationComponent.scss';
 
 interface ConversationComponentProps {
     isGenerating?: boolean;
+    canStopGeneration: boolean;
     isProcessingAttachment: boolean;
     conversation?: Conversation;
     initialQuery?: string;
@@ -56,6 +57,7 @@ interface ConversationComponentProps {
 const ConversationLayout = ({
     conversation,
     isGenerating,
+    canStopGeneration,
     isProcessingAttachment,
     initialQuery,
     prefillQuery,
@@ -368,7 +370,7 @@ const ConversationLayout = ({
                                 <ComposerComponent
                                     composerMode={ComposerMode.CONVERSATION}
                                     handleSendMessage={handleSendMessage}
-                                    onAbort={handleAbort}
+                                    onAbort={canStopGeneration ? handleAbort : undefined}
                                     isGenerating={isGenerating}
                                     isProcessingAttachment={isProcessingAttachment}
                                     inputContainerRef={inputContainerRef}

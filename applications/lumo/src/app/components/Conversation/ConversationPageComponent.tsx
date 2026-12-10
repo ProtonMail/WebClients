@@ -93,10 +93,11 @@ const ConversationPageComponentInner = () => {
     // ** Derived values **
     const isProcessingAttachment = provisionalAttachments.some((a) => a.processing);
     const reduxLoadedFromIdb = useLumoSelector((state) => state.initialization.reduxLoadedFromIdb);
-    const { modal: recoveryModal, hydrated: recoveryHydrated } = useGenerationRecovery(
-        curConversationId,
-        isGuest || reduxLoadedFromIdb
-    );
+    const {
+        modal: recoveryModal,
+        hydrated: recoveryHydrated,
+        isPaused: isRecoveryPaused,
+    } = useGenerationRecovery(curConversationId, isGuest || reduxLoadedFromIdb);
     const remoteWasSynced = conversations !== EMPTY_CONVERSATION_MAP && reduxLoadedFromIdb;
     const generationInProgress = useGenerationInProgress(curConversationId);
     const isGenerating = generationInProgress || conversation?.status === ConversationStatus.GENERATING;
@@ -294,6 +295,7 @@ const ConversationPageComponentInner = () => {
                             key={curConversationId}
                             conversation={conversation}
                             isGenerating={isGenerating}
+                            canStopGeneration={generationInProgress || isRecoveryPaused}
                             isProcessingAttachment={isProcessingAttachment}
                             initialQuery={initialQuery || undefined}
                             prefillQuery={pendingPrefill || undefined}

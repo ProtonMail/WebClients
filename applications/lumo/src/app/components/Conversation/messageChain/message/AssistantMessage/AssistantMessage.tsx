@@ -489,12 +489,16 @@ const AssistantMessage = ({
                                 <div className="w-full pt-1" style={{ minHeight: '2em' }}>
                                     <div className="rectangle-skeleton keep-motion"></div>
                                 </div>
-                            ) : isWaitingForMax && !(hasContent || message.reasoning || hasToolCall) ? (
+                            ) : isWaitingForMax &&
+                              !(hasContent || message.reasoning || hasToolCall || message.stoppedByUser) ? (
                                 <div className="w-full">{actionToolbar}</div>
                             ) : (
                                 <div className="w-full" style={{ minHeight: '2em' }}>
-                                    {/* Always show RenderBlocks if there's reasoning, content, or tool calls */}
-                                    {hasContent || doNotShowEmptyMessage || message.reasoning || hasToolCall ? (
+                                    {hasContent ||
+                                    doNotShowEmptyMessage ||
+                                    message.reasoning ||
+                                    hasToolCall ||
+                                    message.stoppedByUser ? (
                                         <>
                                             <RenderBlocks
                                                 blocks={blocks}
