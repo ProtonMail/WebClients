@@ -45,8 +45,8 @@ const broadcast = <T>(message: T) => {
         }
 
         case 'webview': {
-            // This is an embedded chrome browser. It uses different message passing mechanism.
-            // (window as any).chrome.webview.postMessage(message);
+            // WebView2 (Windows apps) gets the raw object, not the JSON string: existing consumers (VPN, captcha) read it via WebMessageAsJson
+            (window as any).chrome.webview.postMessage(message);
             break;
         }
 
