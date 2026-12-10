@@ -41,7 +41,8 @@ const getBalanceSettings = (response?: LumoCreditResponse): ApiBalanceSettings =
     },
 });
 
-export const useLumoCredits = () => {
+/** `enabled` is false for users who don't pay for the subscription: the credits endpoint can't answer them. */
+export const useLumoCredits = (enabled = true) => {
     const api = useApi();
     const [{ response, error }, setState] = useState<{ response?: LumoCreditResponse; error?: unknown }>({});
 
@@ -58,6 +59,9 @@ export const useLumoCredits = () => {
         );
 
     useEffect(() => {
+        if (!enabled) {
+            return;
+        }
         void fetchCredits();
 
         const coreEventManager = coreEventManagerV6({ api: getSilentApi(api) });
@@ -71,7 +75,7 @@ export const useLumoCredits = () => {
             unsubscribe();
             coreEventManager.reset();
         };
-    }, []);
+    }, [enabled]);
 
     const settings = getBalanceSettings(response);
 
@@ -109,7 +113,7 @@ export const useLumoCredits = () => {
         settings,
         autoTopUpStatus: response?.AutoTopUp.Status,
         autoTopUpReason: response?.AutoTopUp.Reason,
-        loading: !response && !error,
+        loading: enabled && !response && !error,
         error,
         saveSettings,
         waitForBalanceIncrease,

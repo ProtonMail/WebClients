@@ -45,7 +45,7 @@ const setup = (balances: string[], { canTopUp }: { canTopUp?: boolean } = {}) =>
     );
     (useApi as Mock).mockReturnValue(api);
     (usePaymentStatus as Mock).mockReturnValue([{ CountryCode: 'CH', VendorStates: {} }, false]);
-    render(<ApiUsageDashboard isOrgAdmin={false} isOrgMember={false} canTopUp={canTopUp} />);
+    render(<ApiUsageDashboard isOrgAdmin={false} showBalance canTopUp={canTopUp} />);
     return api;
 };
 

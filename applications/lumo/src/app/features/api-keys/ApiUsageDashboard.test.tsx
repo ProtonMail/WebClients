@@ -35,11 +35,11 @@ vi.mock('@proton/payments-ui/ui/containers/LumoCreditsModal', () => ({
 
 const withBalance = (Balance: string) => () => Promise.resolve({ ...MOCK_LUMO_CREDIT_RESPONSE, Balance });
 
-const setup = (response: () => Promise<unknown>, { isOrgMember = false }: { isOrgMember?: boolean } = {}) => {
+const setup = (response: () => Promise<unknown>, { showBalance = true }: { showBalance?: boolean } = {}) => {
     const api = vi.fn().mockImplementation(response);
     (useApi as Mock).mockReturnValue(api);
     (usePaymentStatus as Mock).mockReturnValue([{ CountryCode: 'DE', VendorStates: {} }, false]);
-    render(<ApiUsageDashboard isOrgAdmin={false} isOrgMember={isOrgMember} />);
+    render(<ApiUsageDashboard isOrgAdmin={false} showBalance={showBalance} />);
     return api;
 };
 
@@ -130,11 +130,11 @@ describe('ApiUsageDashboard balance card', () => {
         expect(screen.getByText(lowBalanceMessage)).toBeInTheDocument();
     });
 
-    it('does not show the balance to an organization member, who cannot read it', async () => {
-        const api = setup(withBalance('15.0000000000'), { isOrgMember: true });
+    it('does not show or ask for the balance of a user who does not pay for it', async () => {
+        const api = setup(withBalance('15.0000000000'), { showBalance: false });
 
         expect(await screen.findByText('Pay as you go')).toBeInTheDocument();
-        await waitFor(() => expect(api).toHaveBeenCalled());
+        expect(api).not.toHaveBeenCalled();
         expect(getBalanceAmount()).toBeUndefined();
         expect(screen.queryByText('Balance unavailable')).not.toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'API usage' })).toBeInTheDocument();

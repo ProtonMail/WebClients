@@ -1,3 +1,5 @@
+import { c } from 'ttag';
+
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useMember } from '@proton/account/member/hook';
 import { usePaymentMethods } from '@proton/account/paymentMethods/hooks';
@@ -31,7 +33,7 @@ const canChargeAutoTopUp = (paymentMethods: SavedPaymentMethod[] = []) => {
 export const ApiUsagePanel = () => {
     const { isOrgAdmin, userIsMember } = useLumoPlan();
     const [user] = useUser();
-    const [member] = useMember();
+    const [member, memberLoading] = useMember();
     const [entitlements] = useEntitlementChecksForOrgAndUser();
     const [paymentMethods] = usePaymentMethods();
     const showAutoTopUp = useFlag('LumoAllowAutomaticCreditTopUps');
@@ -39,11 +41,18 @@ export const ApiUsagePanel = () => {
     const debugOrganizationView = useDebugApiOrganizationView();
     const debugOrganizationMemberView = useDebugApiOrganizationMemberView();
     const effectiveOrgAdmin = isOrgAdmin || debugOrganizationView;
+    const isOrgMember = debugOrganizationMemberView || (!effectiveOrgAdmin && userIsMember);
+
+    // Until the member loads, whether the user pays (and may read the balance) is unknown.
+    if (memberLoading) {
+        return <p className="m-0 lumo-color-glyph-mid">{c('collider_2025: Info').t`Loading…`}</p>;
+    }
 
     return (
         <ApiUsageDashboard
             isOrgAdmin={effectiveOrgAdmin}
-            isOrgMember={debugOrganizationMemberView || (!effectiveOrgAdmin && userIsMember)}
+            // Slim only returns the balance of the subscription the session user pays for.
+            showBalance={!isOrgMember && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER}
             canManageBalance={
                 user.canPay && member?.Subscriber !== MEMBER_SUBSCRIBER.NON_PAYER && entitlements.hasLumoCredits
             }
