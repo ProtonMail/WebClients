@@ -76,6 +76,79 @@ const QUERY_PARAM_REGEX = /([?&])([\w%][^=&#\s]*)=([^&#\r\n]*)/g;
 const EMAIL_ADDRESS_REGEX = /(^|[\s/?#&=@"'<>,;])[^\s/?#&=@"'<>,;]{1,64}(?:@|%40)[^\s/?#&@"'<>,;]{1,253}\.[a-z]{2,}/gi;
 const RESET_TOKEN_PATH_REGEX = /(core\/v4\/reset\/)[^/?#]+\/[^/?#]+/gi;
 const VERIFICATION_TOKEN_PATH_REGEX = /(core\/v4\/verification\/[^/?#]+\/)[^?#]+/gi;
+const UI_SELECTOR_ATTRIBUTES = ['aria-label', 'type', 'name', 'title', 'alt'];
+const UI_UNMASKED_ATTRIBUTES = new Set(['type']);
+const UI_MASKED_ATTRIBUTES = UI_SELECTOR_ATTRIBUTES.filter((key) => !UI_UNMASKED_ATTRIBUTES.has(key));
+/**
+ * Backup for `ui.*` breadcrumbs that do not go through `buildUiBreadcrumbMessage`. Sentry writes
+ * `[aria-label="…"]` in the DOM selector without escaping the value, so this regex can only guess where a
+ * value ends: at the next recorded attribute, at the ` > ` between elements, or at the end of the message.
+ * A value that holds one of those leaks its remainder, which is why `buildUiBreadcrumbMessage` rebuilds the
+ * message from the element instead. The `|[\s\S]*$` branch, for a value that never ends, is defensive only.
+ * `type` is left out as its values are fixed.
+ */
+const UI_SELECTOR_ATTRIBUTE_REGEX = new RegExp(
+    `\\[(${UI_MASKED_ATTRIBUTES.join('|')})="(?:[\\s\\S]*?"\\](?=\\[(?:${UI_SELECTOR_ATTRIBUTES.join('|')})="|\\s>\\s|$)|[\\s\\S]*$)`,
+    'g'
+);
+const UI_SELECTOR_MAX_LENGTH = 80;
+const UI_SELECTOR_MAX_HEIGHT = 5;
+
+const getUiElementSelector = (elem: Element): string => {
+    if (!elem?.tagName) {
+        return '';
+    }
+    const dataset = (elem as HTMLElement).dataset;
+    if (dataset?.sentryComponent) {
+        return dataset.sentryComponent;
+    }
+    const out = [elem.tagName.toLowerCase()];
+    if (elem.id) {
+        out.push(`#${elem.id}`);
+    }
+    if (elem.className && typeof elem.className === 'string') {
+        elem.className.split(/\s+/).forEach((className) => out.push(`.${className}`));
+    }
+    UI_SELECTOR_ATTRIBUTES.forEach((key) => {
+        const value = elem.getAttribute(key);
+        if (value) {
+            out.push(UI_UNMASKED_ATTRIBUTES.has(key) ? `[${key}="${value}"]` : `[${key}="[Filtered]"]`);
+        }
+    });
+    return out.join('');
+};
+
+/**
+ * Rebuilds the message of a `ui.*` breadcrumb the way `htmlTreeAsString` of `@sentry/utils` does (tag, id,
+ * classes, then `aria-label`, `type`, `name`, `title` and `alt`; up to 5 elements joined by ` > `, stopping at
+ * `html` or past 80 characters), but writes the attributes that may hold user data, such as a file name in a
+ * Drive row's `aria-label`, as `[attr="[Filtered]"]`. Nothing is parsed out of a string.
+ * Returns `undefined` when the breadcrumb does not come from a DOM element or the element cannot be read.
+ */
+const buildUiBreadcrumbMessage = (domEvent: unknown): string | undefined => {
+    try {
+        const candidate = domEvent as { target?: unknown } | null | undefined;
+        let current = (candidate?.target ? candidate.target : candidate) as Element | null | undefined;
+        if (!current?.tagName || typeof current.getAttribute !== 'function') {
+            return undefined;
+        }
+        const out: string[] = [];
+        let length = 0;
+        for (let height = 1; current && height <= UI_SELECTOR_MAX_HEIGHT; height++) {
+            const next = getUiElementSelector(current);
+            if (next === 'html' || (height > 1 && length + out.length * 3 + next.length >= UI_SELECTOR_MAX_LENGTH)) {
+                break;
+            }
+            out.push(next);
+            length += next.length;
+            current = current.parentNode as Element | null;
+        }
+        return out.reverse().join(' > ');
+    } catch {
+        return undefined;
+    }
+};
+
 /**
  * Anything from the first hash on. A minified Lexical or React error (`Minified Lexical error #131; visit …`) keeps
  * its `#<code>`: that hash starts no fragment, and the code is what identifies the error. What follows the code is
@@ -251,9 +324,11 @@ const redactSentryEvent = <T extends SentryEvent>(event: T, redactionOptions: Re
                 breadcrumb.message = breadcrumb.data.url;
             }
 
-            // Button titles may contain accidental PII
-            if (breadcrumb.category === 'ui.click' && breadcrumb.message && breadcrumb.message.startsWith('button')) {
-                breadcrumb.message = breadcrumb.message.replace(/\[title=".+?"\]/g, '[title="(Filtered)"]');
+            // DOM breadcrumbs (`ui.click`, `ui.input`…) describe the element as a CSS-like selector that
+            // includes some of its attributes. Labels, titles, alt texts and names often hold user data,
+            // such as a file or device name in a Drive row's `aria-label`.
+            if (breadcrumb.category?.startsWith('ui.') && breadcrumb.message) {
+                breadcrumb.message = breadcrumb.message.replace(UI_SELECTOR_ATTRIBUTE_REGEX, '[$1="[Filtered]"]');
             }
 
             // The rules above only cover the breadcrumb categories that existed when they
@@ -489,6 +564,15 @@ function main({
         // Disable client reports. Client reports are used by sentry to retry events that failed to send on visibility change.
         // Unfortunately Sentry does not use the custom transport for those, and thus fails to add the headers the API requires.
         sendClientReports: false,
+        beforeBreadcrumb(breadcrumb, hint) {
+            // Build the message of DOM breadcrumbs from the element, so that labels, titles, alt texts and names
+            // never get into it. `redactSentryEvent` keeps a regex as a backup. Fail closed: a message that
+            // cannot be rebuilt becomes Sentry's own `<unknown>` instead of keeping the raw selector.
+            if (breadcrumb.category?.startsWith('ui.')) {
+                breadcrumb.message = buildUiBreadcrumbMessage(hint?.event) ?? '<unknown>';
+            }
+            return breadcrumb;
+        },
         beforeSend(event, hint) {
             if (beforeSendIgnore?.(event, hint)) {
                 return null;
