@@ -4,10 +4,18 @@ import userEvent from '@testing-library/user-event'
 import type { EditorControllerInterface } from '@proton/docs-core/EditorController/EditorController'
 import type { DocumentState } from '@proton/docs-core/State/DocumentState'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
+import type { Api } from '@proton/shared/lib/interfaces/Api'
+
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 
 import { DocumentTitleDropdown } from './DocumentTitleDropdown'
 
-// The title menu's Download, and the telemetry its .odt item sends once the file is saved
+// The title menu's Download, and the telemetry it sends once the file is saved: file.downloaded for every format, and
+// odt.downloaded too for .odt
+
+const api = vi.fn() as unknown as Api
+vi.mock('@proton/app-context/useApi', () => ({ useApi: () => api }))
+vi.mock('~/utils/docsTelemetry')
 
 const mockReportEditorTelemetry = vi.fn()
 let mockIsPublicMode = false
@@ -17,6 +25,7 @@ vi.mock('~/utils/application-context', () => ({
     eventBus: { addEventCallback: () => () => {} },
     syncedEditorState: {},
     metrics: { reportEditorTelemetry: mockReportEditorTelemetry },
+    logger: { error: vi.fn() },
   }),
 }))
 vi.mock('~/utils/flags', () => ({
@@ -40,7 +49,8 @@ vi.mock('@proton/app-context/useNotifications', () => ({
   useNotifications: () => ({ createNotification: vi.fn() }),
 }))
 vi.mock('@proton/docs-shared/Hooks/useOpenDocument', () => ({ useOpenDocument: () => vi.fn() }))
-vi.mock('./ExportToPDFModal', () => ({ useExportToPDFModal: () => [null, vi.fn()] }))
+const mockOpenPdfModal = vi.fn()
+vi.mock('./ExportToPDFModal', () => ({ useExportToPDFModal: () => [null, mockOpenPdfModal] }))
 vi.mock('../HistoryViewerModal/HistoryViewerModal', () => ({ useHistoryViewerModal: () => [null, vi.fn()] }))
 vi.mock('./SheetImportModal', () => ({ useSheetImportModal: () => [null, vi.fn()] }))
 vi.mock('@proton/drive/public/moveItemsModal', () => ({
@@ -50,8 +60,10 @@ vi.mock('./useDriveSharing', () => ({ useDriveSharing: () => ({ sharing: undefin
 vi.mock('./useSyncToEditor', () => ({ useSyncToEditor: () => {} }))
 
 const mockExportAndDownload = vi.fn(async (..._args: unknown[]) => {})
+const mockPrintAsPDF = vi.fn(async () => {})
 const editorController = {
   exportAndDownload: (...args: unknown[]) => mockExportAndDownload(...args),
+  printAsPDF: () => mockPrintAsPDF(),
   setTableOfContentsVisible: async () => {},
 } as unknown as EditorControllerInterface
 
@@ -86,6 +98,57 @@ test("a public document's .odt download reports it too", async () => {
   await waitFor(() =>
     expect(mockReportEditorTelemetry).toHaveBeenCalledExactlyOnceWith(TelemetryDocsEditorEvents.odt_downloaded),
   )
+})
+
+test.each(['docx', 'odt', 'html', 'txt', 'md'] as const)(
+  'the .%s download reports file.downloaded once saved',
+  async (format) => {
+    renderDropdown()
+
+    let save: () => void = () => {}
+    mockExportAndDownload.mockImplementationOnce(() => new Promise<void>((resolve) => (save = resolve)))
+    await download(`download-${format}`)
+    expect(mockExportAndDownload).toHaveBeenLastCalledWith(format)
+    expect(reportDocumentDownloaded).not.toHaveBeenCalled()
+
+    save()
+
+    await waitFor(() => expect(reportDocumentDownloaded).toHaveBeenCalledExactlyOnceWith(api, format))
+  },
+)
+
+test("a public document's download reports file.downloaded too", async () => {
+  mockIsPublicMode = true
+  renderDropdown()
+
+  await download('download-docx')
+
+  await waitFor(() => expect(reportDocumentDownloaded).toHaveBeenCalledExactlyOnceWith(api, 'docx'))
+})
+
+test('a failed download reports nothing', async () => {
+  renderDropdown()
+  mockExportAndDownload.mockRejectedValueOnce(new Error('export failed'))
+
+  await download('download-odt')
+
+  await waitFor(() => expect(mockExportAndDownload).toHaveBeenCalled())
+  expect(reportDocumentDownloaded).not.toHaveBeenCalled()
+  expect(mockReportEditorTelemetry).not.toHaveBeenCalled()
+})
+
+test('the PDF download reports file.downloaded as it prints', async () => {
+  renderDropdown()
+
+  await download('download-pdf')
+  // The PDF modal explains how to save a PDF, and prints as it closes
+  expect(mockPrintAsPDF).not.toHaveBeenCalled()
+  expect(reportDocumentDownloaded).not.toHaveBeenCalled()
+
+  mockOpenPdfModal.mock.lastCall?.[0].onClose()
+
+  expect(mockPrintAsPDF).toHaveBeenCalledOnce()
+  expect(reportDocumentDownloaded).toHaveBeenCalledExactlyOnceWith(api, 'pdf')
 })
 
 async function download(testId: string) {

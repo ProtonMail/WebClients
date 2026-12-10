@@ -16,6 +16,7 @@ import { c, msgid } from 'ttag'
 import { getIsSharedWithMe } from '~/drive-sdk/getIsSharedWithMe'
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 import { useIsSheetsEnabled } from '~/utils/flags'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
 import { MakeACopyPrompt } from '../__components/MakeACopyPrompt'
@@ -216,6 +217,7 @@ export function useDocumentFileActions({
           if (notCopied > 0) {
             leaveNotCopiedCount(copy, notCopied)
           }
+          reportDocumentCreated(api, 'copy')
           newWindow.handle.location.assign(getDocumentHref(copy, session.localId))
         },
         (error) => {

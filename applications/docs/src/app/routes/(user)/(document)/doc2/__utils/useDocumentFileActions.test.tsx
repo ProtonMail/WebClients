@@ -12,6 +12,7 @@ import { DocsSessionProvider } from '~/session/docsSession'
 import { createTestDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 import type { DocumentRole } from './getDocumentRole'
 import { type DocumentFileActions, useDocumentFileActions } from './useDocumentFileActions'
 
@@ -24,6 +25,7 @@ vi.mock('@proton/app-context/useNotifications', () => ({
 }))
 const api = vi.fn()
 vi.mock('~/utils/sheetsTelemetry')
+vi.mock('~/utils/docsTelemetry')
 const mockShowMoveItemsModal = vi.fn()
 vi.mock('@proton/drive/public/moveItemsModal', () => ({
   useMoveItemsModal: () => ({ moveItemsModal: <div>Move modal</div>, showMoveItemsModal: mockShowMoveItemsModal }),
@@ -300,6 +302,7 @@ describe('useDocumentFileActions', () => {
         'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
       )
       expect(newWindow.close).not.toHaveBeenCalled()
+      expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(api, 'copy')
     })
 
     test.each([
@@ -324,6 +327,7 @@ describe('useDocumentFileActions', () => {
       await waitFor(() => expect(result.current.isMakingACopy).toBe(false))
       expect(newWindow.close).toHaveBeenCalled()
       expect(newWindow.handle.location.assign).not.toHaveBeenCalled()
+      expect(reportDocumentCreated).not.toHaveBeenCalled()
       renderModals(result.current)
       const modal = screen.getByRole('dialog', { hidden: true })
       expect(modal).toHaveTextContent(title)
@@ -625,6 +629,7 @@ describe('useDocumentFileActions', () => {
       expect(newWindow.handle.location.assign).toHaveBeenCalledWith(
         'http://docs.localhost/u/3/doc?mode=open&volumeId=VOLUME&linkId=COPY',
       )
+      expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(api, 'copy')
     })
 
     test('a failed seed settles without rejecting, closes the window and shows the error modal', async () => {
@@ -635,6 +640,7 @@ describe('useDocumentFileActions', () => {
 
       expect(newWindow.close).toHaveBeenCalled()
       expect(newWindow.handle.location.assign).not.toHaveBeenCalled()
+      expect(reportDocumentCreated).not.toHaveBeenCalled()
       renderModals(result.current)
       expect(screen.getByRole('dialog', { hidden: true })).toHaveTextContent('Something went wrong')
     })

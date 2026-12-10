@@ -4,6 +4,9 @@ import { CompatRouter } from 'react-router-dom-v5-compat'
 
 import type { CreateDocumentNode } from '../__utils/useCreateDocumentNode'
 import { assignUrl } from '@proton/shared/lib/helpers/location'
+import type { Api } from '@proton/shared/lib/interfaces/Api'
+
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 
 import { duplicateWithState } from '../__utils/documentFileActions'
 import { createTestDocsSession, withDocsSession } from '~/session/testing'
@@ -18,6 +21,8 @@ vi.mock('../__utils/documentFileActions', async () => ({
   duplicateWithState: vi.fn(),
 }))
 vi.mock('@proton/shared/lib/helpers/location')
+const api = vi.fn() as unknown as Api
+vi.mock('~/utils/docsTelemetry')
 // The error page's shell needs the whole app around it
 vi.mock('./DocumentShell', () => ({ DocumentShell: ({ children }: { children: unknown }) => <>{children}</> }))
 vi.mock('./ErrorHeader', () => ({ ErrorHeader: () => null }))
@@ -59,6 +64,7 @@ describe('PublicDocumentCopier', () => {
     await waitFor(() =>
       expect(assignUrl).toHaveBeenCalledWith('http://docs.localhost/u/1/doc?mode=open&volumeId=VOLUME&linkId=COPY'),
     )
+    expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(api, 'copy')
   })
 
   test('ignores a message from another origin', async () => {
@@ -106,6 +112,7 @@ describe('PublicDocumentCopier', () => {
       'An error occurred while attempting to duplicate the document. Please try again.',
     )
     expect(assignUrl).not.toHaveBeenCalled()
+    expect(reportDocumentCreated).not.toHaveBeenCalled()
   })
 
   test('a window opened without an opener shows the error, and copies nothing', () => {
@@ -131,6 +138,6 @@ function renderCopier() {
         <PublicDocumentCopier createDocumentNode={createDocumentNode} />
       </CompatRouter>
     </MemoryRouter>,
-    { wrapper: withDocsSession(createTestDocsSession({ localId: 1 })) },
+    { wrapper: withDocsSession(createTestDocsSession({ api, localId: 1 })) },
   )
 }

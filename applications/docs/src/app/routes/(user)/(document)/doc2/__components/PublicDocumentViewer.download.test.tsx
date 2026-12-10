@@ -79,13 +79,18 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-test('an .odt download reports odt.downloaded once saved', async () => {
+test('an .odt download reports odt.downloaded and file.downloaded once saved', async () => {
   renderViewer({ user: {} as UserModel })
 
   await act(async () => mockLoaderDeps!.bridgeHandlers.onFileMenuAction!({ type: 'download', format: 'odt' }))
 
   expect(mockExportAndDownload).toHaveBeenLastCalledWith(expect.anything(), 'Plans', 'odt')
-  await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.odt_downloaded]))
+  await waitFor(() =>
+    expect(docsEditorEventsSent()).toEqual([
+      TelemetryDocsEditorEvents.odt_downloaded,
+      TelemetryDocsEditorEvents.file_downloaded,
+    ]),
+  )
 })
 
 test("an anonymous visitor's .odt download reports it too, with the page's API", async () => {
@@ -93,7 +98,21 @@ test("an anonymous visitor's .odt download reports it too, with the page's API",
 
   await act(async () => mockLoaderDeps!.bridgeHandlers.onFileMenuAction!({ type: 'download', format: 'odt' }))
 
-  await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.odt_downloaded]))
+  await waitFor(() =>
+    expect(docsEditorEventsSent()).toEqual([
+      TelemetryDocsEditorEvents.odt_downloaded,
+      TelemetryDocsEditorEvents.file_downloaded,
+    ]),
+  )
+})
+
+test('a download reports file.downloaded with its format once saved', async () => {
+  renderViewer({ user: {} as UserModel })
+
+  await act(async () => mockLoaderDeps!.bridgeHandlers.onFileMenuAction!({ type: 'download', format: 'md' }))
+
+  await waitFor(() => expect(docsEditorEventsSent()).toEqual([TelemetryDocsEditorEvents.file_downloaded]))
+  expect(mockSendTelemetryReport).toHaveBeenLastCalledWith(expect.objectContaining({ dimensions: { format: 'md' } }))
 })
 
 test('a failed .odt download reports nothing', async () => {

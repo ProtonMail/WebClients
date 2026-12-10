@@ -36,7 +36,7 @@ import { downloadJSONFile } from '~/utils/download-json-file'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import { useIsODTEnabled } from '~/utils/flags'
 import { useApplication } from '~/utils/application-context'
-import { reportSpreadsheetCreated } from '~/utils/sheetsTelemetry'
+import { reportCreated } from '~/utils/editorTelemetry'
 import { TelemetryDocsEditorEvents } from '@proton/shared/lib/api/telemetry'
 import { getSafeFileName } from '~/utils/safeFileName'
 import { useOpenDocument } from '@proton/docs-shared/Hooks/useOpenDocument'
@@ -210,9 +210,7 @@ function HistoryViewerModalContent({
         }
         try {
           const { nodeMeta, documentType } = await docController.restoreRevisionAsCopy(yjsState)
-          if (documentType === 'sheet') {
-            reportSpreadsheetCreated(api, 'copy')
-          }
+          reportCreated(api, documentType, 'copy')
           openDocument(nodeMeta, documentType)
         } catch {
           // [REALTIME-269] Error ignored in legacy implementation, keeping this behaviour

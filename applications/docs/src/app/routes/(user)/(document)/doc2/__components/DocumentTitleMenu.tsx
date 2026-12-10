@@ -43,7 +43,9 @@ import { useExportToPDFModal } from '~/components/document/DocumentLayout/Docume
 import { BetaFeatureBadge } from '~/components/document/DocumentLayout/DocumentHeader/BetaFeatureBadge'
 import { ThemeMenuRow } from '~/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/ThemeMenuRow'
 import { WordCountIcon } from '~/components/document/DocumentLayout/DocumentHeader/icons'
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 import { useIsDarkThemeEnabled, useIsDownloadLogsAllowed, useIsODTEnabled, useIsSheetsEnabled } from '~/utils/flags'
 import { validateDocumentName } from '~/utils/validateDocumentName'
 import type { EditorInvoker } from '../__utils/EditorInvoker'
@@ -102,6 +104,7 @@ export function DocumentTitleMenu({
   publicRename,
 }: DocumentTitleMenuProps) {
   const { logger } = useApplication()
+  const { api } = useDocsSession()
   const { APP_VERSION } = useConfig()
   const { createNotification } = useNotifications()
   const isSheetsEnabled = useIsSheetsEnabled()
@@ -421,7 +424,15 @@ export function DocumentTitleMenu({
               ))}
               <DropdownMenuButton
                 className="flex items-center text-left"
-                onClick={() => openPdfModal({ onClose: () => onFileMenuAction({ type: 'print' }) })}
+                onClick={() =>
+                  openPdfModal({
+                    onClose: () => {
+                      onFileMenuAction({ type: 'print' })
+                      // Saving the PDF happens in the browser's print dialog, which the page can't see: printing counts
+                      reportDocumentDownloaded(api, 'pdf')
+                    },
+                  })
+                }
                 data-testid="download-pdf"
               >
                 {c('Action').t`PDF (.pdf)`}

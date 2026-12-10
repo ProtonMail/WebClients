@@ -17,6 +17,7 @@ import { createTestDocsSession, withDocsSession } from '~/session/testing'
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { DocsNotificationsProvider } from '../../__utils/notifications-context'
 import { DocsUrlContextProvider } from '~/utils/docs-url-bar'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 import { createFakeSession } from './__utils/createFakeSession'
 import { EDITOR_FRAME_READY_TIMEOUT_MS } from './__utils/loadDocument'
 import { DocsLoadMark } from './__utils/loadMarks'
@@ -26,6 +27,7 @@ import { getMyFilesNodeMeta } from './__utils/getMyFilesNodeMeta'
 
 let mockEmailOptInFlag = false
 vi.mock('./__utils/getMyFilesNodeMeta', () => ({ getMyFilesNodeMeta: vi.fn() }))
+vi.mock('~/utils/docsTelemetry')
 vi.mock('./__utils/useCreateDocumentNode', () => ({ useCreateDocumentNode: () => createDocumentNode }))
 vi.mock('~/utils/flags', () => ({
   useIsSheetsEnabled: () => true,
@@ -146,6 +148,7 @@ describe('DocumentPageV2', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Creating new document…')
     expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeInTheDocument()
     await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
+    expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(mockApi, 'blank')
   })
 
   test('an unsupported mode shows its error and a way home', async () => {
@@ -198,6 +201,7 @@ describe('DocumentPageV2', () => {
       nodeMeta: { volumeId: 'MY_VOLUME', linkId: 'NEW_DOC' },
       state: CONVERTED,
     })
+    expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(mockApi, 'import')
   })
 
   test('mode convert converts the file, and a file of no convertible type shows its error with no Try again', async () => {
@@ -211,6 +215,7 @@ describe('DocumentPageV2', () => {
     )
     expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
     expect(createDocumentNode).not.toHaveBeenCalled()
+    expect(reportDocumentCreated).not.toHaveBeenCalled()
   })
 
   test('open-url-reauth goes back to the public document on /doc, under the account the user app is on', () => {
@@ -259,6 +264,7 @@ describe('DocumentPageV2', () => {
         // The page runs on a dev host.
         commitDuLimit: 50,
       })
+      expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(mockApi, 'blank')
     })
 
     test('mode create creates the document in its parent folder', async () => {
@@ -279,6 +285,7 @@ describe('DocumentPageV2', () => {
       createDocumentNode.mockReturnValue(created)
       renderAt('/new')
       await waitFor(() => expect(createDocumentNode).toHaveBeenCalled())
+      expect(reportDocumentCreated).not.toHaveBeenCalled()
 
       await userEvent.click(screen.getByRole('link', { name: 'Leave' }))
       await act(async () => {
@@ -289,6 +296,8 @@ describe('DocumentPageV2', () => {
       expect(currentUrl()).toBe('/recents')
       expect(screen.getByText('Recents page')).toBeInTheDocument()
       expect(mockCreateSession).not.toHaveBeenCalled()
+      // The document exists all the same
+      expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(mockApi, 'blank')
     })
 
     test('a creation failure shows the error page, and retry creates the document', async () => {
@@ -298,11 +307,13 @@ describe('DocumentPageV2', () => {
       expect(await screen.findByTestId('invalid-openaction-error')).toHaveTextContent(
         'The document could not be created.',
       )
+      expect(reportDocumentCreated).not.toHaveBeenCalled()
 
       await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
 
       await waitFor(() => expect(currentUrl()).toBe('/doc?mode=open&volumeId=MY_VOLUME&linkId=NEW_DOC'))
       expect(createDocumentNode).toHaveBeenCalledTimes(2)
+      expect(reportDocumentCreated).toHaveBeenCalledExactlyOnceWith(mockApi, 'blank')
     })
   })
 

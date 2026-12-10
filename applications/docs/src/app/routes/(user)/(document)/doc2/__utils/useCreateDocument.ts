@@ -6,8 +6,10 @@ import useEffectOnce from '@proton/hooks/useEffectOnce'
 import { getPlatformFriendlyDateForFileName } from '@proton/docs-shared/getPlatformFriendlyDateForFileName'
 import { c } from 'ttag'
 
+import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 import type { CreateDocumentNode } from './useCreateDocumentNode'
 import { getMyFilesNodeMeta } from './getMyFilesNodeMeta'
 import { waitForCreatedNode } from './waitForCreatedNode'
@@ -21,6 +23,7 @@ import { waitForCreatedNode } from './waitForCreatedNode'
  */
 export function useCreateDocument(parent: NodeMeta | undefined, createDocumentNode: CreateDocumentNode) {
   const { logger } = useApplication()
+  const { api } = useDocsSession()
   const navigate = useNavigate()
   const [failed, setFailed] = useState(false)
 
@@ -36,6 +39,8 @@ export function useCreateDocument(parent: NodeMeta | undefined, createDocumentNo
         return
       }
       const { volumeId, linkId } = await createDocumentNode(folder, name, 'doc')
+      // Created, even when the page has moved on meanwhile
+      reportDocumentCreated(api, 'blank')
       if (signal.aborted) {
         return
       }

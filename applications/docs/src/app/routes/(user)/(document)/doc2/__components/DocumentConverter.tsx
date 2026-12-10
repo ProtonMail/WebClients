@@ -13,6 +13,7 @@ import { EditorFrame } from '~/components/document/EditorFrame'
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { DOCUMENT_EDITOR_PATH } from '~/utils/docs-url-bar'
+import { reportDocumentCreated } from '~/utils/docsTelemetry'
 
 import { ConversionFailure, convertFile, downloadFile } from '../__utils/convertFile'
 import { convertInFrame } from '../__utils/convertInFrame'
@@ -73,6 +74,10 @@ export function DocumentConverter({ source, createDocumentNode, onRetry }: Docum
       signal,
     ).then(
       (result) => {
+        if (result.kind === 'converted') {
+          // Created, even when the page has moved on meanwhile
+          reportDocumentCreated(session.api, 'import')
+        }
         if (signal.aborted) {
           return
         }

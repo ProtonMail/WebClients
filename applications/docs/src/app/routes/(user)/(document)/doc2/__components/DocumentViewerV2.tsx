@@ -16,6 +16,7 @@ import { EditorFrame } from '~/components/document/EditorFrame'
 import { useDocsSession } from '~/session/docsSession'
 import { useApplication } from '~/utils/application-context'
 import { useDebugMode } from '~/utils/debug-mode-context'
+import { reportDocumentDownloaded } from '~/utils/docsTelemetry'
 import { useDocumentTheme, useReportEditorThemeInUse } from '~/utils/editorTheme'
 import { useEvent } from '~/utils/misc'
 import { usePrintShortcut } from '~/utils/printShortcut'
@@ -245,15 +246,22 @@ export function DocumentViewerV2({
   const showComments = () => {
     exportInvoker?.showCommentsPanel().catch((error) => logger.warn('Failed to show the comments panel', error))
   }
-  const download = (format: DataTypesThatDocumentCanBeExportedAs) => {
+  const saveAs = (format: DataTypesThatDocumentCanBeExportedAs, onSaved?: () => void) => {
     const name = node && getNodeName(node)
     if (!exportInvoker || !name) {
       return
     }
     exportAndDownload(exportInvoker, name, format)
-      .then(() => reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded))
+      .then(onSaved)
       .catch((error) => logger.error('Failed to download the document', error))
   }
+  // The Download menu's download is reported once saved; Drive's Download and the size-limit copy aren't, as on /doc
+  const download = (format: DataTypesThatDocumentCanBeExportedAs) =>
+    saveAs(format, () => {
+      reportOdtDownloaded(api, format, TelemetryDocsEditorEvents.odt_downloaded)
+      reportDocumentDownloaded(api, format)
+    })
+  const saveDocx = useEvent(() => saveAs('docx'))
   // The version history, read from the session's History Log as it opens, once the editor shows the document. A
   // restore replaces the live editor's state: an ordinary edit, sent as the editor's own are.
   const seeVersionHistory = () => {
@@ -289,9 +297,9 @@ export function DocumentViewerV2({
   useEffect(() => {
     if (downloadOnOpen && exportInvoker && node) {
       onDownloadedOnOpen?.()
-      onFileMenuAction({ type: 'download', format: 'docx' })
+      saveDocx()
     }
-  }, [downloadOnOpen, exportInvoker, node, onDownloadedOnOpen, onFileMenuAction])
+  }, [downloadOnOpen, exportInvoker, node, onDownloadedOnOpen, saveDocx])
   // `mode=history`: the history opens once, at the Reveal Point, through the menu's See version history. Adapted from
   // `applications/docs/src/app/components/document/DocumentLayout/DocumentHeader/DocumentTitleDropdown/DocumentTitleDropdown.tsx`,
   // its history action mode
@@ -374,7 +382,7 @@ export function DocumentViewerV2({
           // From the Reveal Point: a document size-locked as it opens gets the modal once the editor shows it
           session={revealed ? session : undefined}
           canEdit={role !== 'Viewer'}
-          onDownloadCopy={exportInvoker && (() => onFileMenuAction({ type: 'download', format: 'docx' }))}
+          onDownloadCopy={exportInvoker && saveDocx}
           removeOlderRevisions={removeOlderRevisions}
         />
         {session && 'answerSquashSignatureCheck' in session && (
