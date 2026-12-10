@@ -5,10 +5,12 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { useMember } from '@proton/account/member/hook';
 import { Tabs } from '@proton/components/components/tabs/Tabs';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import GenericError from '@proton/components/containers/error/GenericError';
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import type { Member } from '@proton/shared/lib/interfaces/Member';
 
 import { useNativeComposerVisibilityApi } from '../../components/Composer/hooks/useNativeComposerVisibilityApi';
 import { SignInButton } from '../../components/Guest/SignInLink';
@@ -25,6 +27,7 @@ import {
 } from '../../services/apiUsageDebugStore';
 import ApiKeysPanel from '../api-keys/ApiKeysPanel';
 import { ApiUsagePanel } from '../api-keys/ApiUsagePanel';
+import { canSeeBalance } from '../api-keys/apiKeysHelpers';
 import { ApiUpgradeCard } from '../plan/components/ApiUpgradeCard';
 import { ApiDocsCodeBlock } from './ApiDocsCodeBlock';
 import { ApiDocsNotice, ApiDocsParamTable, ApiDocsSectionHeader, MethodBadge } from './ApiDocsElements';
@@ -176,9 +179,10 @@ const AskForSeatNotice = () => (
 interface ApiDocsPageContentProps {
     hasLumoApi: boolean;
     isEntitlementsLoading: boolean;
+    member?: Member;
 }
 
-const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageContentProps) => {
+const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading, member }: ApiDocsPageContentProps) => {
     const history = useHistory();
     const location = useLocation();
     const { isSmallScreen } = useIsLumoSmallScreen();
@@ -366,7 +370,7 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
                                     <ApiDocsOverview
                                         apiBaseUrl={spec.apiBaseUrl}
                                         endpoints={flatEndpoints}
-                                        isOrgMember={isOrgMember}
+                                        showBalance={canSeeBalance(isOrgMember, member)}
                                         onManageBalance={() => selectDocsTab('usage')}
                                         onManageKeys={() => selectDocsTab('keys')}
                                         onNav={handleNav}
@@ -528,7 +532,14 @@ const ApiDocsPageContent = ({ hasLumoApi, isEntitlementsLoading }: ApiDocsPageCo
 
 const SignedInApiDocsPage = () => {
     const [entitlements, isEntitlementsLoading] = useEntitlementChecksForOrgAndUser();
-    return <ApiDocsPageContent hasLumoApi={entitlements.hasLumoApi} isEntitlementsLoading={isEntitlementsLoading} />;
+    const [member] = useMember();
+    return (
+        <ApiDocsPageContent
+            hasLumoApi={entitlements.hasLumoApi}
+            isEntitlementsLoading={isEntitlementsLoading}
+            member={member}
+        />
+    );
 };
 
 export const ApiDocsPage = () =>

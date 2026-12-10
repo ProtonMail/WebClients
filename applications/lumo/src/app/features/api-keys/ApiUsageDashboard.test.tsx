@@ -130,10 +130,17 @@ describe('ApiUsageDashboard balance card', () => {
         expect(screen.getByText(lowBalanceMessage)).toBeInTheDocument();
     });
 
-    it('does not show or ask for the balance of a user who does not pay for it', async () => {
-        const api = setup(withBalance('15.0000000000'), { showBalance: false });
+    it('shows the prices next to the balance', async () => {
+        setup(withBalance('15.0000000000'));
 
         expect(await screen.findByText('Pay as you go')).toBeInTheDocument();
+    });
+
+    it('does not show or ask for the balance, nor show the prices, to a user who does not pay for it', async () => {
+        const api = setup(withBalance('15.0000000000'), { showBalance: false });
+
+        expect(await screen.findByRole('heading', { name: 'API usage' })).toBeInTheDocument();
+        expect(screen.queryByText('Pay as you go')).not.toBeInTheDocument();
         expect(api).not.toHaveBeenCalled();
         expect(getBalanceAmount()).toBeUndefined();
         expect(screen.queryByText('Balance unavailable')).not.toBeInTheDocument();

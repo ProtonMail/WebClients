@@ -5,6 +5,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { useMember } from '@proton/account/member/hook';
+import { MEMBER_SUBSCRIBER } from '@proton/shared/lib/constants';
 
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
@@ -14,6 +16,7 @@ import { fetchApiModels } from './apiModels';
 import { LUMO_CODE_INSTALL_COMMAND_UNIX, LUMO_CODE_INSTALL_COMMAND_WINDOWS } from './lumoApiDocs.config';
 
 vi.mock('@proton/account/entitlementCatalog/hooks');
+vi.mock('@proton/account/member/hook');
 vi.mock('../../hooks/useLumoFlags');
 vi.mock('../../hooks/useLumoPlan');
 vi.mock('../../providers/IsGuestProvider');
@@ -49,6 +52,7 @@ const renderTab = (
         isOrgAdmin = false,
         canShowTalkToAdminLumoUpsell = false,
         isEntitlementsLoading = false,
+        memberSubscriber = MEMBER_SUBSCRIBER.PAYER,
     }: {
         isGuest?: boolean;
         hasLumoApi?: boolean;
@@ -56,8 +60,10 @@ const renderTab = (
         isOrgAdmin?: boolean;
         canShowTalkToAdminLumoUpsell?: boolean;
         isEntitlementsLoading?: boolean;
+        memberSubscriber?: MEMBER_SUBSCRIBER;
     }
 ) => {
+    (useMember as Mock).mockReturnValue([{ Subscriber: memberSubscriber }, false]);
     (useLumoFlags as Mock).mockReturnValue({ apiKeyManagement: true });
     (useIsGuest as Mock).mockReturnValue(isGuest);
     (useLumoPlan as Mock).mockReturnValue({
@@ -216,6 +222,26 @@ describe('ApiDocsPage access', () => {
         expect(screen.getByText('Monitor your API usage.')).toBeVisible();
     });
 
+    it('asks the administrator who pays to add credits first', () => {
+        renderTab('', { hasLumoApi: true, isOrgAdmin: true });
+
+        expect(screen.getByRole('button', { name: 'Manage balance' })).toBeVisible();
+    });
+
+    it('points an administrator who does not pay to their usage, not to the balance', () => {
+        renderTab('', { hasLumoApi: true, isOrgAdmin: true, memberSubscriber: MEMBER_SUBSCRIBER.NON_PAYER });
+
+        expect(screen.getByRole('button', { name: 'View usage' })).toBeVisible();
+        expect(screen.queryByRole('button', { name: 'Manage balance' })).not.toBeInTheDocument();
+    });
+
+    it('points a member to their usage, not to the balance', () => {
+        renderTab('', { hasLumoApi: true, canShowTalkToAdminLumoUpsell: true });
+
+        expect(screen.getByRole('button', { name: 'View usage' })).toBeVisible();
+        expect(screen.queryByRole('button', { name: 'Manage balance' })).not.toBeInTheDocument();
+    });
+
     it('lets a member without a seat open their keys to revoke them', () => {
         renderTab('#api-keys', { hasLumoApi: true, canShowTalkToAdminLumoUpsell: true });
         expect(screen.getByText('API keys panel')).toBeVisible();
@@ -261,5 +287,6 @@ describe('ApiDocsPage access', () => {
 
         expect(screen.getByRole('button', { name: 'Sign in' })).toBeVisible();
         expect(useEntitlementChecksForOrgAndUser).not.toHaveBeenCalled();
+        expect(useMember).not.toHaveBeenCalled();
     });
 });
