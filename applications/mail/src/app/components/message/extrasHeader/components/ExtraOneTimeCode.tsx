@@ -10,6 +10,7 @@ import OneTimeCodeCopyButton from '../../../onetimecode/OneTimeCodeCopyButton';
 import { OneTimeCodeLocation } from '../../../onetimecode/oneTimeCodeEvents';
 import { useOneTimeCodeCopy } from '../../../onetimecode/useOneTimeCodeCopy';
 import { useReportOneTimeCodeOutcome } from '../../../onetimecode/useReportOneTimeCodeOutcome';
+import { useSaveOneTimeCode } from '../../../onetimecode/useSaveOneTimeCode';
 
 interface Props {
     message: MessageState;
@@ -45,6 +46,17 @@ const ExtraOneTimeCode = ({ message }: Props) => {
                   emailID: message.data.ID,
                   gateSource,
                   codeSource: source,
+              }
+            : null
+    );
+
+    useSaveOneTimeCode(
+        code && gateSource && message.data
+            ? {
+                  messageID: message.data.ID,
+                  conversationID: message.data.ConversationID,
+                  code,
+                  timestampMs: timestamp * 1000,
               }
             : null
     );
