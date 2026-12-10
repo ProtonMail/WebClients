@@ -816,9 +816,9 @@ export class TransferManager {
     //
     // These methods target very large / long-running transfers (multi-GB,
     // multi-hour, bulk-file scenarios). They are intended for load tests only
-    // and should not be used in regular feature tests. The ones that need the
-    // real browser (file chooser, downloads, crash events, report attachments)
-    // are in the e2e subclass.
+    // and should not be used in regular feature tests. The ones that need
+    // Playwright's browser control (file chooser, downloads, crash events,
+    // report attachments) are in the e2e subclass.
     // =========================================================================
 
     /**

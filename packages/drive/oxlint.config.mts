@@ -57,5 +57,18 @@ export default createOxlintConfig({
                 }),
             },
         },
+        {
+            // The browser driver and setup run only in browser tests.
+            files: ['modules/testing/vitestBrowserPageDriver/**', 'vitest.browser.setup.ts'],
+            rules: {
+                'proton/no-extraneous-dependencies': createExtraneousDependenciesRule({
+                    devDependencies: [
+                        ...extraneousDependenciesDevDependencies,
+                        '**/modules/testing/vitestBrowserPageDriver/**',
+                        '**/vitest.browser.setup.ts',
+                    ],
+                }),
+            },
+        },
     ],
 });

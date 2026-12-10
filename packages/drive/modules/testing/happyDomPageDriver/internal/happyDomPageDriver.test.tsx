@@ -3,14 +3,14 @@ import { useEffect, useState } from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { createDomPageDriver } from './domPageDriver';
+import { createHappyDomPageDriver } from './happyDomPageDriver';
 
-const driver = createDomPageDriver();
+const driver = createHappyDomPageDriver();
 const { root, actions } = driver;
 
 const fast = { timeout: 200 };
 
-describe('createDomPageDriver', () => {
+describe('createHappyDomPageDriver', () => {
     it('finds a role by a substring of its name, ignoring case, or by its whole name when exact', async () => {
         render(<button>Move to folder</button>);
 
@@ -118,6 +118,20 @@ describe('createDomPageDriver', () => {
 
         await driver.expect.value(input, 'a{b}[c].txt');
         expect(await actions.inputValue(input)).toBe('a{b}[c].txt');
+    });
+
+    it('treats a writable field or a contenteditable element as editable, as Playwright', async () => {
+        render(
+            <>
+                <input aria-label="Writable" />
+                <input aria-label="Read only" readOnly />
+                <div aria-label="Rich text" contentEditable suppressContentEditableWarning />
+            </>
+        );
+
+        await driver.expect.editable(actions.getByLabel(root, 'Writable'), true, fast);
+        await driver.expect.editable(actions.getByLabel(root, 'Read only'), false, fast);
+        await driver.expect.editable(actions.getByLabel(root, 'Rich text'), true, fast);
     });
 
     it('waits for an element to be enabled before clicking it, and names the check that fails', async () => {

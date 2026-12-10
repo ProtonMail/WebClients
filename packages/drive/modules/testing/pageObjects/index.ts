@@ -1,5 +1,5 @@
-// Page objects shared by the Drive integration tests (Vitest browser mode), e2e tests (Playwright) and component tests
-// (happy-dom, `createDomPageDriver`): each class takes a `PageDriver`. Query by role, text or test id;
+// Page objects shared by the Drive e2e tests (Playwright), browser tests (Vitest browser mode) and happy-dom tests:
+// each class takes a `PageDriver`. Query by role, text or test id;
 // `driver.actions.css()` is a temporary escape hatch, see its NOTE.
 export { AddPhotosToAlbumModal } from './internal/AddPhotosToAlbumModal';
 export { AlbumOptions, AlbumTags, AlbumViewOptions, AlbumsPage, AlbumsToolbarBtns } from './internal/AlbumsPage';

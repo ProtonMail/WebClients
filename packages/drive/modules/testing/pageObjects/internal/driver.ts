@@ -17,7 +17,7 @@ export interface PageRoot {
 
 /**
  * The part of a locator that Playwright and Vitest browser mode have in common: a page object written against it runs in
- * the e2e tests (Playwright `page`) and in the integration tests (Vitest `page`).
+ * the e2e tests (Playwright `page`) and in the browser tests (Vitest browser `page`).
  */
 export interface PageLocator extends PageRoot {
     filter(options: { hasText?: string | RegExp; hasNotText?: string | RegExp }): PageLocator;
@@ -126,8 +126,8 @@ export interface PageActions {
 }
 
 /**
- * What a page object runs on: implemented for Vitest browser mode (integration tests), Playwright (e2e tests) and
- * happy-dom (component tests, `createDomPageDriver`).
+ * What a page object runs on: implemented for Playwright (e2e tests), Vitest browser mode (browser tests) and
+ * happy-dom (happy-dom tests, `createHappyDomPageDriver`).
  */
 export interface PageDriver {
     root: PageRoot;

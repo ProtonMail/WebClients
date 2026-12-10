@@ -1,11 +1,11 @@
 import { describe, it } from 'vitest';
 
-import { createDomPageDriver } from '../../../modules/testing/domPageDriver';
+import { createHappyDomPageDriver } from '../../../modules/testing/happyDomPageDriver';
 import { MoveToFolderModal, Notifications, NotificationsText } from '../../../modules/testing/pageObjects';
 import { renderWithDrive } from '../../../modules/testing/renderWithDrive';
 import { MoveItemsModalHost, createDrive, file1, moveToTarget, target } from './MoveItemsModal.setup';
 
-const driver = createDomPageDriver();
+const driver = createHappyDomPageDriver();
 const moveToFolderModal = new MoveToFolderModal(driver);
 const notifications = new Notifications(driver);
 

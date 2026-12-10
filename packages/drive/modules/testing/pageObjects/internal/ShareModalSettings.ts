@@ -5,6 +5,9 @@ import { ShareModalText } from './constants';
 import type { PageDriver, PageLocator } from './driver';
 
 export class ShareModalSettings extends BaseModal {
+    readonly header: PageLocator;
+    readonly backButton: PageLocator;
+
     readonly passwordSection: PageLocator;
     readonly passwordToggle: PageLocator;
     readonly passwordInput: PageLocator;
@@ -25,6 +28,10 @@ export class ShareModalSettings extends BaseModal {
         super(driver);
         const { root } = driver;
 
+        this.header = root.getByText(ShareModalText.publicLinkSettingsHeader);
+        // The footer one: the header icon is also labelled "Back" but closes without asking.
+        this.backButton = this.modal.getByText('Back', { exact: true });
+
         this.passwordSection = root.getByTestId('sharing-modal-settings-passwordSection');
         this.passwordToggle = this.passwordSection.getByTestId('toggle-switch');
         this.passwordInput = this.passwordSection.getByTestId('password-input');
@@ -43,6 +50,22 @@ export class ShareModalSettings extends BaseModal {
 
         this.discardChangesModal = new DiscardChangesModal(driver);
         this.stopSharingModal = new StopSharingModal(driver);
+    }
+
+    /** Goes back from the footer: with unsaved changes, asks to discard them first. */
+    async back() {
+        await this.backButton.click();
+    }
+
+    /** Discards the unsaved changes from the confirmation, which closes the settings. */
+    async discardChanges() {
+        await this.discardChangesModal.verifyHeaderText(ShareModalText.discardHeader);
+        await this.discardChangesModal.submit();
+        await this.verifyClosed();
+    }
+
+    async verifyClosed() {
+        await this.driver.expect.attached(this.header, false, { message: 'Public link settings should be closed' });
     }
 
     async togglePassword({ enabled }: { enabled: boolean } = { enabled: true }) {

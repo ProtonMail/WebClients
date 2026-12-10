@@ -28,9 +28,9 @@ const APP_STYLES = `
 `;
 
 const addAppStyles = () => {
-    if (!document.head.querySelector('style[data-dom-page-driver]')) {
+    if (!document.head.querySelector('style[data-happy-dom-page-driver]')) {
         const style = document.createElement('style');
-        style.dataset.domPageDriver = '';
+        style.dataset.happyDomPageDriver = '';
         style.textContent = APP_STYLES;
         document.head.append(style);
     }
@@ -349,7 +349,7 @@ const expectTrue = (condition: boolean, failure: string) => {
  * Runs the shared page objects on happy-dom, for component tests.
  * No layout or animations: closing modals, scrolling and virtualized lists need the browser.
  */
-export const createDomPageDriver = ({
+export const createHappyDomPageDriver = ({
     path = () => window.location.pathname,
 }: { path?: () => string } = {}): PageDriver => {
     addAppStyles();
@@ -443,10 +443,12 @@ export const createDomPageDriver = ({
             editable: async (locator, editable, options) => {
                 await retry(() => {
                     const element = single(locator);
+                    // Like Playwright: an enabled, writable field, or a contenteditable element.
                     const actual =
-                        (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) &&
-                        !element.disabled &&
-                        !element.readOnly;
+                        ((element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) &&
+                            !element.disabled &&
+                            !element.readOnly) ||
+                        (element instanceof HTMLElement && element.isContentEditable);
                     expectTrue(actual === editable, `${native(locator)} is ${editable ? 'not ' : ''}editable`);
                 }, options);
             },
