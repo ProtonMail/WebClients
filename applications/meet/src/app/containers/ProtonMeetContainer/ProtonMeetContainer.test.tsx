@@ -2,16 +2,26 @@ import type { ReactNode } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 
 import { useRoomContext } from '@livekit/components-react';
+import type { UnknownAction } from '@reduxjs/toolkit';
 import { act, render } from '@testing-library/react';
 import { DisconnectReason, RoomEvent } from 'livekit-client';
 import type { Mock } from 'vitest';
 
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
-import { setUpsellModalType } from '@proton/meet/store/slices/meetAppStateSlice';
+import type { MeetState } from '@proton/meet/store/rootReducer';
+import { setJoinedRoom } from '@proton/meet/store/slices/connectionSlice';
+import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
+import {
+    meetAppStateReducer,
+    setIsHostEndingAtTimeLimit,
+    setUpsellModalType,
+} from '@proton/meet/store/slices/meetAppStateSlice';
+import type { ConnectionPath } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { UpsellModalTypes } from '@proton/meet/types/types';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { useMeetingConnection } from '../../hooks/protonMeetContainer/useMeetingConnection';
 import { sendMeetingLeft, trackCallJoined, trackConnectionState, trackRejoinRun } from '../../telemetry/meetingLeft';
 import type { ProtonMeetKeyProvider } from '../../utils/ProtonMeetKeyProvider';
 import { cleanupWasmDependencies } from '../../utils/wasmUtils';
@@ -41,7 +51,9 @@ vi.mock('@proton/meet/store/hooks', () => ({
     useMeetSelector: vi.fn(),
     useMeetStore: vi.fn(),
 }));
-vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => false }));
+const flags = vi.hoisted(() => ({ enabled: new Set<string>() }));
+vi.mock('@proton/unleash/useFlag', () => ({ useFlag: (flag: string) => flags.enabled.has(flag) }));
+vi.mock('@proton/unleash/useGetFlag', () => ({ useGetFlag: () => (flag: string) => flags.enabled.has(flag) }));
 vi.mock('@proton/components/hooks/useBeforeUnload', () => ({ default: () => {} }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -135,23 +147,19 @@ vi.mock('../../hooks/useConnectionHealthCheck', () => ({
 vi.mock('../../hooks/protonMeetContainer/useMlsSession', () => ({
     useMlsSession: () => ({ mlsSetupDone: { current: true }, handleMlsSetup: vi.fn() }),
 }));
-vi.mock('../../hooks/protonMeetContainer/useMeetingConnection', () => ({
-    useMeetingConnection: () => ({
-        isReconnecting: () => false,
-        websocketUrlRef: { current: '' },
-        performFullReconnection: vi.fn(),
-        cancelReconnection: vi.fn(),
-        connectWithMls: vi.fn(),
-        connectionPath: 'legacy',
-    }),
-}));
+vi.mock('../../hooks/protonMeetContainer/useMeetingConnection', () => ({ useMeetingConnection: vi.fn() }));
 vi.mock('../../hooks/protonMeetContainer/useJoinFlow', () => ({
     useJoinFlow: () => ({ joinMeeting: vi.fn(), joinInstantMeeting: vi.fn(), waitingRoomProviderProps: {} }),
 }));
 
+const roomListeners = new Map<RoomEvent, Set<(...args: any[]) => void>>();
 const mockRoom = {
-    on: vi.fn(),
-    off: vi.fn(),
+    on: vi.fn((event: RoomEvent, listener: (...args: any[]) => void) => {
+        roomListeners.set(event, (roomListeners.get(event) ?? new Set()).add(listener));
+    }),
+    off: vi.fn((event: RoomEvent, listener: (...args: any[]) => void) => {
+        roomListeners.get(event)?.delete(listener);
+    }),
     disconnect: vi.fn().mockResolvedValue(undefined),
     startAudio: vi.fn(),
     localParticipant: { videoTrackPublications: new Map() },
@@ -182,15 +190,38 @@ const setState = (participants: object, user?: object) => {
             prejoinParticipantCount: 0,
         },
         currentMeeting: { meetingLinkName: 'meeting-abc', meetingPassword: '' },
+        meetAppState: meetAppStateReducer.meetAppState(undefined, { type: 'init' }),
         uiState: { joinError: null },
         meetingInfoModel: { value: { meetingName: 'Design Weekly' } },
+        deviceManagement: deviceManagementReducer.deviceManagement(undefined, { type: 'init' }),
     };
 };
 
-const mockDispatch = vi.fn();
+const stubMeetingConnection = () => ({
+    isReconnecting: () => false,
+    websocketUrlRef: { current: '' },
+    performFullReconnection: vi.fn(),
+    cancelReconnection: vi.fn(),
+    connectWithMls: vi.fn(),
+    connectionPath: 'legacy' as const,
+});
 
-const getRoomHandler = (event: RoomEvent): ((...args: any[]) => void) =>
-    mockRoom.on.mock.calls.find(([registeredEvent]) => registeredEvent === event)?.[1];
+const mockDispatch = vi.fn((action: UnknownAction | (() => void)) => {
+    if (typeof action === 'function') {
+        return;
+    }
+    mockState = {
+        ...mockState,
+        meetAppState: meetAppStateReducer.meetAppState(mockState.meetAppState as MeetState['meetAppState'], action),
+    };
+    if (setJoinedRoom.match(action)) {
+        mockState = { ...mockState, connection: { ...(mockState.connection as object), joinedRoom: action.payload } };
+    }
+});
+
+const emitRoomEvent = (event: RoomEvent, ...args: unknown[]) => {
+    roomListeners.get(event)?.forEach((listener) => listener(...args));
+};
 
 const getMeetingLeftReasons = () =>
     vi
@@ -205,14 +236,16 @@ const expireMeeting = async () => {
 
 beforeEach(() => {
     vi.clearAllMocks();
+    flags.enabled = new Set();
     meetContainerProps.current = null;
     (useHistory as Mock).mockReturnValue(mockHistory);
     (useLocation as Mock).mockReturnValue({ state: undefined });
     (useRoomContext as Mock).mockReturnValue(mockRoom);
     (useMeetDispatch as Mock).mockReturnValue(mockDispatch);
     (useMeetSelector as Mock).mockImplementation((selector: (state: unknown) => unknown) => selector(mockState));
-    (useMeetStore as Mock).mockReturnValue({ getState: () => mockState });
+    (useMeetStore as Mock).mockReturnValue({ getState: () => mockState, dispatch: mockDispatch });
     (useMeetCoreClient as Mock).mockReturnValue(mockMeetCoreClient);
+    vi.mocked(useMeetingConnection).mockImplementation(stubMeetingConnection);
 });
 
 afterEach(() => {
@@ -294,7 +327,7 @@ describe('ProtonMeetContainer meeting expiry', () => {
     it('leaves once when the server deletes the room while the host ends it', async () => {
         setState(signedInHost, { value: { hasPaidMeet: true } });
         mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
-            getRoomHandler(RoomEvent.Disconnected)(DisconnectReason.ROOM_DELETED);
+            emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED);
         });
 
         await expireMeeting();
@@ -316,6 +349,91 @@ describe('ProtonMeetContainer meeting expiry', () => {
         expect(mockRoom.disconnect).toHaveBeenCalledTimes(1);
         expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
         expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+    });
+});
+
+describe.each<{ flag: string; enabledFlags: string[]; connectionPath: ConnectionPath }>([
+    { flag: 'off', enabledFlags: [], connectionPath: 'legacy' },
+    { flag: 'on', enabledFlags: ['MeetConnectionOwner'], connectionPath: 'class' },
+])(
+    'ProtonMeetContainer host ending the meeting at its time limit, MeetConnectionOwner $flag',
+    ({ enabledFlags, connectionPath }) => {
+        beforeEach(async () => {
+            flags.enabled = new Set(enabledFlags);
+            const actual = await vi.importActual<{ useMeetingConnection: typeof useMeetingConnection }>(
+                '../../hooks/protonMeetContainer/useMeetingConnection'
+            );
+            vi.mocked(useMeetingConnection).mockImplementation(actual.useMeetingConnection);
+        });
+
+        const renderJoinedHostCall = () => {
+            setState(signedInHost, { value: { hasPaidMeet: true } });
+            trackCallJoined(connectionPath);
+            return render(<ProtonMeetContainer keyProvider={keyProvider} />);
+        };
+
+        const expectOneHostExpiryExit = () => {
+            expect(mockHistory.push).toHaveBeenCalledTimes(1);
+            expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+            expect(getMeetingLeftReasons()).toEqual(['meeting_ended']);
+            expect(mockDispatch).toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingExpiredHostPaid));
+            expect(mockDispatch).not.toHaveBeenCalledWith(setUpsellModalType(UpsellModalTypes.MeetingEnded));
+        };
+
+        it('leaves once when the server deletes the room before the end meeting response', async () => {
+            renderJoinedHostCall();
+            mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
+                emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED);
+            });
+
+            await act(() => meetContainerProps.current!.handleMeetingExpired());
+
+            expectOneHostExpiryExit();
+            expect(mockState.meetAppState).toMatchObject({ isHostEndingAtTimeLimit: false });
+        });
+
+        it('leaves once when the server deletes the room after the end meeting response', async () => {
+            const { rerender } = renderJoinedHostCall();
+
+            await act(() => meetContainerProps.current!.handleMeetingExpired());
+            rerender(<ProtonMeetContainer keyProvider={keyProvider} />);
+            act(() => emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED));
+
+            expectOneHostExpiryExit();
+        });
+
+        it('still takes the host to the dashboard when the host leaves before the end meeting response', async () => {
+            renderJoinedHostCall();
+            let resolveEndMeeting = () => {};
+            mockMeetCoreClient.endMeeting.mockImplementationOnce(
+                () => new Promise<void>((resolve) => (resolveEndMeeting = resolve))
+            );
+
+            let meetingExpiry = Promise.resolve();
+            act(() => {
+                meetingExpiry = meetContainerProps.current!.handleMeetingExpired();
+            });
+            act(() => meetContainerProps.current!.handleLeave());
+            await act(async () => {
+                resolveEndMeeting();
+                await meetingExpiry;
+            });
+
+            expect(mockHistory.push).toHaveBeenCalledTimes(1);
+            expect(mockHistory.push).toHaveBeenCalledWith('/dashboard');
+        });
+    }
+);
+
+describe('ProtonMeetContainer unmount', () => {
+    it('clears the host time limit ending', () => {
+        setState(signedInHost, { value: {} });
+        const { unmount } = render(<ProtonMeetContainer keyProvider={keyProvider} />);
+        act(() => mockDispatch(setIsHostEndingAtTimeLimit(true)));
+
+        unmount();
+
+        expect(mockState.meetAppState).toMatchObject({ isHostEndingAtTimeLimit: false });
     });
 });
 
@@ -398,7 +516,7 @@ describe('ProtonMeetContainer meeting_left', () => {
     it('is sent once as meeting_ended when the server deletes the room while the host ends it', async () => {
         renderJoinedCall(signedInHost, { value: { hasPaidMeet: true } });
         mockMeetCoreClient.endMeeting.mockImplementationOnce(async () => {
-            getRoomHandler(RoomEvent.Disconnected)(DisconnectReason.ROOM_DELETED);
+            emitRoomEvent(RoomEvent.Disconnected, DisconnectReason.ROOM_DELETED);
         });
 
         await act(() => meetContainerProps.current!.handleMeetingExpired());

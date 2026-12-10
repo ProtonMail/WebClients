@@ -1,7 +1,7 @@
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
-import type { RejoinFailureReasonDimension, RejoinOutcomeDimension } from '@proton/meet/telemetry/events';
+import type { LeaveReason, RejoinFailureReasonDimension, RejoinOutcomeDimension } from '@proton/meet/telemetry/events';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
 import type { useGetFlag } from '@proton/unleash/useGetFlag';
@@ -37,7 +37,7 @@ export class ConnectionTelemetry {
 
     connectionLost = () => trackConnectionState('connection_lost');
 
-    meetingEnded = () => sendMeetingLeft('meeting_ended');
+    meetingLeft = (leaveReason: LeaveReason) => sendMeetingLeft(leaveReason);
 
     rejoinFinished = async (
         run: RejoinRun,

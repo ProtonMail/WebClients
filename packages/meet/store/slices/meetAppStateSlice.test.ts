@@ -4,24 +4,20 @@ import { describe, expect, it } from 'vitest';
 
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 
+import { resetMeetingState } from '../resetMeetingState';
 import type { MeetState } from '../rootReducer';
-import { currentMeetingReducer, setNavigationSeed } from './currentMeeting';
+import { setNavigationSeed } from './currentMeeting';
+import { meetReducers } from './index';
 import {
-    meetAppStateReducer,
     savePreviousMeeting,
+    selectIsHostEndingAtTimeLimit,
     selectPreviousMeetingLink,
     selectPreviousMeetingName,
+    setIsHostEndingAtTimeLimit,
 } from './meetAppStateSlice';
-import { meetingInfoModelReducer } from './meetingInfoModel';
 
 const createStore = () => {
-    const store = configureStore({
-        reducer: {
-            ...currentMeetingReducer,
-            ...meetingInfoModelReducer,
-            ...meetAppStateReducer,
-        },
-    });
+    const store = configureStore({ reducer: meetReducers });
     return store as unknown as Omit<typeof store, 'dispatch' | 'getState'> & {
         dispatch: ThunkDispatch<MeetState, ProtonThunkArguments, UnknownAction>;
         getState: () => MeetState;
@@ -48,5 +44,16 @@ describe('savePreviousMeeting', () => {
 
         expect(selectPreviousMeetingLink(store.getState())).toBe('link');
         expect(selectPreviousMeetingName(store.getState())).toBe('');
+    });
+});
+
+describe('isHostEndingAtTimeLimit', () => {
+    it('survives the meeting state teardown', () => {
+        const store = createStore();
+        store.dispatch(setIsHostEndingAtTimeLimit(true));
+
+        store.dispatch(resetMeetingState());
+
+        expect(selectIsHostEndingAtTimeLimit(store.getState())).toBe(true);
     });
 });

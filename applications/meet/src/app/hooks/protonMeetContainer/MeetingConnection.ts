@@ -1,12 +1,16 @@
 import type { MutableRefObject } from 'react';
 
-import type { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
-import type { Room } from 'livekit-client';
+import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
+import { ConnectionState, DisconnectReason, type Room, RoomEvent } from 'livekit-client';
 
+import { requestMeetingInfo } from '@proton/meet/api/meetSrpRequests';
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
+import { resetChatAndReactions } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import {
     roomJoined,
+    selectJoinedRoom,
     setIsReconnecting,
+    setJoinedRoom,
     setMlsRetrying,
     setReconnectionFailed,
 } from '@proton/meet/store/slices/connectionSlice';
@@ -19,14 +23,20 @@ import {
 } from '@proton/meet/store/slices/deviceManagementSlice/selectors';
 import { refreshMeetingInfoThunk } from '@proton/meet/store/slices/meetingInfoModel';
 import { hydrateMeetingPolicies, selectWaitingRoomSetting } from '@proton/meet/store/slices/settings';
+import { resetUiState } from '@proton/meet/store/slices/uiStateSlice';
 import type { MeetStore } from '@proton/meet/store/store';
+import type { LeaveReason } from '@proton/meet/telemetry/events';
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
+import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiError';
+import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { useGetFlag } from '@proton/unleash/useGetFlag';
 import noop from '@proton/utils/noop';
 
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
+import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors';
+import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
 import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
 import { leaveMeetingOrRestart } from '../../wasm/meetCoreStallRecovery';
 import { ConnectionTelemetry, type RejoinRun } from './ConnectionTelemetry';
@@ -41,25 +51,55 @@ import type { UseMeetingConnectionResult } from './useMeetingConnection';
 
 export type RejoinStatus = RejoinOutcome['status'] | 'skipped';
 
+// LiveKit's reconnect loop can stall without ever giving up (e.g. a signal attempt blocked on a hung
+// validate request), leaving the meeting frozen. Past this timeout we stop waiting and rejoin ourselves.
+export const LIVEKIT_RECONNECT_STALL_TIMEOUT_MS = 60 * SECOND;
+
+// LiveKit flips between Reconnecting and SignalReconnecting within one recovery
+export const isLiveKitReconnecting = (state: ConnectionState | null) =>
+    state === ConnectionState.Reconnecting || state === ConnectionState.SignalReconnecting;
+
+// LiveKit gives no reason (undefined) when it gives up reconnecting
+export const shouldRejoinAfterDisconnect = (reason: DisconnectReason | undefined) =>
+    reason !== DisconnectReason.CLIENT_INITIATED && !MEETING_ENDING_DISCONNECT_REASONS.has(reason);
+
+export const getRejoinReason = (reason: DisconnectReason | undefined) =>
+    reason === DisconnectReason.STATE_MISMATCH
+        ? RejoinReasonInfo.LivekitStateMismatch
+        : RejoinReasonInfo.WebsocketDisconnected;
+
+const LEAVE_REASONS_OF_SERVER_ENDINGS: ReadonlyMap<DisconnectReason | undefined, LeaveReason> = new Map([
+    [DisconnectReason.ROOM_DELETED, 'meeting_ended'],
+    [DisconnectReason.ROOM_CLOSED, 'meeting_ended'],
+    [DisconnectReason.PARTICIPANT_REMOVED, 'removed'],
+    [DisconnectReason.DUPLICATE_IDENTITY, 'joined_elsewhere'],
+]);
+
 interface MeetingConnectionDependencies {
     room: Room;
     meetCoreClient: MeetCoreClient;
     store: MeetStore;
+    api: Api;
     getFlag: ReturnType<typeof useGetFlag>;
     connectWithMls: UseMeetingConnectionResult['connectWithMls'];
     reportMeetError: ReportMeetError;
     disallowHealthCheck: () => void;
     cleanupMlsState: () => void;
     showMeetingEnded: () => void;
+    onMeetingLeft: (reason: DisconnectReason | undefined) => void;
     getDisplayName: () => string;
     meetingLinkNameRef: MutableRefObject<string>;
     mlsSetupDone: MutableRefObject<boolean>;
     accessTokenRef: MutableRefObject<string | null>;
     websocketUrlRef: MutableRefObject<string | null>;
+    instantMeetingRef: MutableRefObject<boolean>;
+    joinedRoomLoggedRef: MutableRefObject<boolean>;
 }
 
 export class MeetingConnection {
     private rejoinController: AbortController | null = null;
+
+    private reconnectStallTimeout: ReturnType<typeof setTimeout> | null = null;
 
     private automaticRunStartTimesMs: readonly number[] = [];
 
@@ -205,7 +245,7 @@ export class MeetingConnection {
         websocketUrlRef.current = null;
         if (isMeetingGone) {
             meetingLinkNameRef.current = '';
-            this.telemetry.meetingEnded();
+            this.telemetry.meetingLeft('meeting_ended');
             showMeetingEnded();
             await this.telemetry.rejoinFinished(run, 'meeting_ended', outcome.attempts);
         } else {
@@ -236,7 +276,144 @@ export class MeetingConnection {
         this.dependencies.store.dispatch(setIsReconnecting(false));
     };
 
-    dispose = () => this.rejoinController?.abort();
+    attach = () => {
+        const { room } = this.dependencies;
+        room.on(RoomEvent.Disconnected, this.handleDisconnected);
+        room.on(RoomEvent.ConnectionStateChanged, this.handleConnectionStateChanged);
+        room.on(RoomEvent.Reconnected, this.handleReconnected);
+
+        return () => {
+            room.off(RoomEvent.Disconnected, this.handleDisconnected);
+            room.off(RoomEvent.ConnectionStateChanged, this.handleConnectionStateChanged);
+            room.off(RoomEvent.Reconnected, this.handleReconnected);
+            this.clearReconnectStallTimeout();
+            this.rejoinController?.abort();
+        };
+    };
+
+    private isRoomJoined = () => selectJoinedRoom(this.dependencies.store.getState());
+
+    private handleDisconnected = (reason?: DisconnectReason) => {
+        if (!this.isRoomJoined()) {
+            return;
+        }
+        if (shouldRejoinAfterDisconnect(reason)) {
+            this.rejoinAfterDisconnect(reason);
+        } else {
+            this.tearDownCall(reason);
+        }
+    };
+
+    private rejoinAfterDisconnect = (reason: DisconnectReason | undefined) => {
+        const { store, reportMeetError, disallowHealthCheck, joinedRoomLoggedRef } = this.dependencies;
+        disallowHealthCheck();
+        store.dispatch(setIsReconnecting(true));
+        store.dispatch(setJoinedRoom(false));
+        joinedRoomLoggedRef.current = false;
+        store.dispatch(resetChatAndReactions());
+        store.dispatch(resetUiState());
+        if (reason !== DisconnectReason.STATE_MISMATCH) {
+            reportMeetError('Room disconnected unexpectedly, rejoining', {
+                level: 'warning',
+                context: { reason: reason === undefined ? 'none' : DisconnectReason[reason] },
+            });
+        }
+        void this.rejoin(getRejoinReason(reason));
+    };
+
+    private tearDownCall = (reason: DisconnectReason | undefined) => {
+        const {
+            store,
+            meetCoreClient,
+            reportMeetError,
+            disallowHealthCheck,
+            cleanupMlsState,
+            onMeetingLeft,
+            meetingLinkNameRef,
+            mlsSetupDone,
+            instantMeetingRef,
+            joinedRoomLoggedRef,
+        } = this.dependencies;
+
+        if (MEETING_ENDING_DISCONNECT_REASONS.has(reason)) {
+            this.cancelRejoin();
+        }
+        instantMeetingRef.current = false;
+        mlsSetupDone.current = false;
+        disallowHealthCheck();
+        store.dispatch(setJoinedRoom(false));
+        joinedRoomLoggedRef.current = false;
+        if (!this.isReconnecting()) {
+            void meetCoreClient.leaveMeeting();
+        }
+        cleanupMlsState();
+        store.dispatch(resetChatAndReactions());
+        store.dispatch(resetUiState());
+        if (reason !== DisconnectReason.CLIENT_INITIATED) {
+            meetingLinkNameRef.current = '';
+        }
+
+        const leaveReason = LEAVE_REASONS_OF_SERVER_ENDINGS.get(reason);
+        if (leaveReason) {
+            this.telemetry.meetingLeft(leaveReason);
+        }
+        if (reason === DisconnectReason.DUPLICATE_IDENTITY || reason === DisconnectReason.ROOM_CLOSED) {
+            reportMeetError('Room disconnected unexpectedly', { context: { error: DisconnectReason[reason] } });
+        }
+        onMeetingLeft(reason);
+    };
+
+    private handleConnectionStateChanged = (state: ConnectionState) => {
+        if (!isLiveKitReconnecting(state)) {
+            this.clearReconnectStallTimeout();
+            return;
+        }
+        if (this.reconnectStallTimeout || !this.isRoomJoined()) {
+            return;
+        }
+        this.reconnectStallTimeout = setTimeout(this.handleReconnectStalled, LIVEKIT_RECONNECT_STALL_TIMEOUT_MS);
+    };
+
+    private handleReconnectStalled = () => {
+        this.reconnectStallTimeout = null;
+        if (this.isReconnecting() || !this.isRoomJoined()) {
+            return;
+        }
+        this.dependencies.reportMeetError('LiveKit reconnection stalled, triggering full reconnection', {
+            level: 'warning',
+            context: { timeoutMs: LIVEKIT_RECONNECT_STALL_TIMEOUT_MS },
+        });
+        void this.rejoin(RejoinReasonInfo.LivekitConnectionTimeout);
+    };
+
+    private handleReconnected = async () => {
+        const { room, api, reportMeetError, meetingLinkNameRef } = this.dependencies;
+        if (!this.isRoomJoined()) {
+            return;
+        }
+        const meetingLinkName = meetingLinkNameRef.current;
+        try {
+            await requestMeetingInfo(api, meetingLinkName, [API_CUSTOM_ERROR_CODES.NOT_FOUND]);
+        } catch (error) {
+            const isStillInMeeting = meetingLinkNameRef.current === meetingLinkName;
+            if (classifyMeetingError(error) === MeetingErrorKind.MeetingGone && isStillInMeeting) {
+                this.tearDownCall(DisconnectReason.ROOM_DELETED);
+                void room.disconnect();
+            } else if (!isExpectedApiFailure(error)) {
+                reportMeetError('Meeting check after reconnect failed', {
+                    level: 'warning',
+                    context: { error: error instanceof ApiError ? serializeApiErrorData(error) : error },
+                });
+            }
+        }
+    };
+
+    private clearReconnectStallTimeout = () => {
+        if (this.reconnectStallTimeout) {
+            clearTimeout(this.reconnectStallTimeout);
+            this.reconnectStallTimeout = null;
+        }
+    };
 
     private leaveRoomAndMeetCore = async (signal: AbortSignal) => {
         const { room, meetCoreClient, reportMeetError, cleanupMlsState, mlsSetupDone } = this.dependencies;

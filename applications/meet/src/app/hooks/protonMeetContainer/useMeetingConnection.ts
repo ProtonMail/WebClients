@@ -3,6 +3,7 @@ import { type MutableRefObject, useEffect, useRef, useState } from 'react';
 import { useRoomContext } from '@livekit/components-react';
 import { RejoinReasonInfo } from '@proton-meet/proton-meet-core';
 
+import { useApi } from '@proton/app-context/useApi';
 import { useMeetDispatch, useMeetSelector, useMeetStore } from '@proton/meet/store/hooks';
 import {
     setIsReconnecting,
@@ -61,6 +62,7 @@ import {
     canStartAutomaticRejoinRun,
     recordAutomaticRejoinRunStart,
 } from './rejoinRunLimit';
+import { useConnectionReactions } from './useConnectionReactions';
 import type { MlsErrorNotifications, UseMlsSessionResult } from './useMlsSession';
 import { useShowMeetingEnded } from './useShowMeetingEnded';
 
@@ -120,6 +122,9 @@ interface UseMeetingConnectionParams {
     getQueryParticipantsCount: (meetingLinkName: string) => Promise<number | undefined>;
     reportMeetError: (msg: string, options?: unknown) => void;
     triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
+    stopPiP: () => Promise<void>;
+    instantMeetingRef: MutableRefObject<boolean>;
+    joinedRoomLoggedRef: MutableRefObject<boolean>;
 }
 
 type PerformFullReconnection = (reason: RejoinReasonInfo, options?: { manual?: boolean }) => Promise<RejoinStatus>;
@@ -154,6 +159,9 @@ export const useMeetingConnection = ({
     getQueryParticipantsCount,
     reportMeetError,
     triggerFullReconnectionRef,
+    stopPiP,
+    instantMeetingRef,
+    joinedRoomLoggedRef,
 }: UseMeetingConnectionParams): UseMeetingConnectionResult => {
     const isMeetSeamlessKeyRotationEnabled = useFlag('MeetSeamlessKeyRotationEnabled');
     const isMeetClientMetricsLogEnabled = useFlag('MeetClientMetricsLog');
@@ -165,9 +173,10 @@ export const useMeetingConnection = ({
     const meetCoreClient = useMeetCoreClient();
     const room = useRoomContext();
     const { showMeetingEnded } = useShowMeetingEnded(meetingLinkRef);
+    const { onMeetingLeft } = useConnectionReactions({ stopPiP, meetingLinkRef });
     const getFlag = useGetFlag();
+    const api = useApi();
 
-    const isReconnectingRef = useRef(false);
     const rejoinControllerRef = useRef<AbortController | null>(null);
     const websocketUrlRef = useRef<string | null>(null);
     const automaticRunStartTimesMsRef = useRef<readonly number[]>([]);
@@ -343,30 +352,29 @@ export const useMeetingConnection = ({
                   room,
                   meetCoreClient,
                   store,
+                  api,
                   getFlag,
                   connectWithMls,
                   reportMeetError: stableReportMeetError,
                   disallowHealthCheck: stableDisallowHealthCheck,
                   cleanupMlsState: stableCleanupMlsState,
                   showMeetingEnded: stableShowMeetingEnded,
+                  onMeetingLeft,
                   getDisplayName,
                   meetingLinkNameRef,
                   mlsSetupDone,
                   accessTokenRef,
                   websocketUrlRef,
+                  instantMeetingRef,
+                  joinedRoomLoggedRef,
               })
             : null
     );
 
-    useEffect(() => () => connection?.dispose(), [connection]);
-
-    const endRun = () => {
-        rejoinControllerRef.current = null;
-        isReconnectingRef.current = false;
-    };
+    useEffect(() => connection?.attach(), [connection]);
 
     const performFullReconnection = useStableCallback<PerformFullReconnection>(async (reason, { manual } = {}) => {
-        if (isReconnectingRef.current || !meetingLinkNameRef.current) {
+        if (rejoinControllerRef.current || !meetingLinkNameRef.current) {
             return 'skipped';
         }
         trackRejoinRun();
@@ -386,7 +394,6 @@ export const useMeetingConnection = ({
         const controller = new AbortController();
         const { signal } = controller;
         rejoinControllerRef.current = controller;
-        isReconnectingRef.current = true;
         const reconnectionStartTimeMs = BigInt(Date.now());
 
         const trackUserRejoin = async (success: boolean, attempts: number) => {
@@ -550,7 +557,7 @@ export const useMeetingConnection = ({
                 dispatch(roomJoined());
             }
             dispatch(setIsReconnecting(false));
-            endRun();
+            rejoinControllerRef.current = null;
             sendRejoinFinished(mustAskForReadmission ? 'readmission' : 'success', outcome.attempts);
         } else {
             const isMeetingGone = classifyMeetingError(outcome.error) === MeetingErrorKind.MeetingGone;
@@ -581,7 +588,7 @@ export const useMeetingConnection = ({
             cleanupMlsState();
 
             dispatch(setIsReconnecting(false));
-            endRun();
+            rejoinControllerRef.current = null;
             if (isMeetingGone) {
                 meetingLinkNameRef.current = '';
                 sendMeetingLeft('meeting_ended');
@@ -617,12 +624,12 @@ export const useMeetingConnection = ({
         if (!controller) {
             return;
         }
-        endRun();
+        rejoinControllerRef.current = null;
         controller.abort();
         dispatch(setIsReconnecting(false));
     });
 
-    const isReconnecting = useStableCallback(() => isReconnectingRef.current);
+    const isReconnecting = useStableCallback(() => rejoinControllerRef.current !== null);
 
     // Keep the stable ref in sync so callbacks registered before performFullReconnection was defined
     // (e.g. useConnectionHealthCheck's onMlsFailed) always call the latest version.

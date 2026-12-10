@@ -108,6 +108,8 @@ const mockRoom = {
     setE2EEEnabled: vi.fn().mockResolvedValue(undefined),
     prepareConnection: vi.fn().mockResolvedValue(undefined),
     disconnect: vi.fn().mockResolvedValue(undefined),
+    on: vi.fn(),
+    off: vi.fn(),
 };
 
 const createDeferred = <T,>() => {
@@ -148,6 +150,9 @@ const createParams = (overrides: Record<string, any> = {}): any => ({
     getQueryParticipantsCount: vi.fn().mockResolvedValue(5),
     reportMeetError: vi.fn(),
     triggerFullReconnectionRef: { current: vi.fn() },
+    stopPiP: vi.fn().mockResolvedValue(undefined),
+    instantMeetingRef: { current: false },
+    joinedRoomLoggedRef: { current: false },
     ...overrides,
 });
 
