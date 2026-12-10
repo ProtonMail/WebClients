@@ -45,6 +45,7 @@ import { createPopupController } from '../../utils/popup';
 import { reloadManager } from '../../utils/reload';
 import { sendSafariMessage } from '../../utils/safari';
 import { assertTabsAPIAvailable } from '../../utils/tabs';
+import { captureTotpFromPage } from '../../utils/totp-capture';
 
 export type ExtensionCoreProps = {
     endpoint: ClientEndpoint;
@@ -257,6 +258,11 @@ const getPassCoreProviderProps = (
         },
 
         popup: popupController,
+
+        /** Only the popup has a page underneath to scan. An expanded popup is a
+         * tab of its own, so capturing there would screenshot Pass itself: the
+         * UI hides the action when `popup.expanded` is set. */
+        captureTotpFromPage: endpoint === 'popup' && assertTabsAPIAvailable(endpoint) ? captureTotpFromPage : undefined,
     };
 };
 

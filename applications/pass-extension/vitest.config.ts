@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const dateFnsCjs = createRequire(require.resolve('@proton/shared/lib/user/helpers')).resolve('date-fns');
 
 /** `src/lib` and `src/app/worker` specs run on node, but for the ones that need a DOM */
-const NEEDS_DOM = ['src/lib/utils/field.sections.spec.ts'];
+const NEEDS_DOM = ['src/lib/utils/field.sections.spec.ts', 'src/lib/utils/totp-capture.spec.ts'];
 
 export default mergeConfig(sharedVitestConfig, {
     plugins: [react()],

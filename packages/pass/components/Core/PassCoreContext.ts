@@ -17,6 +17,7 @@ import type { B2BEvent } from '../../types/data/b2b';
 import type { OnTelemetryEvent } from '../../types/data/telemetry';
 import type { ContextBridgeApi } from '../../types/desktop';
 import type { Maybe, MaybeNull } from '../../types/utils';
+import type { TotpCaptureResult } from '../../types/worker/otp';
 import type { ClientEndpoint, TabId } from '../../types/worker/runtime';
 import type { EventDispatcher } from '../../utils/event/dispatcher';
 import type { PassThemeService } from '../Layout/Theme/ThemeService';
@@ -116,6 +117,10 @@ export type PassCoreContextValue = {
     removeBiometricsKey?: (authStore: AuthStore) => Promise<void>;
     /** Checks if this is the first time Pass is being launched */
     isFirstLaunch?: () => boolean;
+    /** Screenshots the underlying active tab and decodes an `otpauth://`
+     * QR code from it. Only defined in the extension popup: everywhere else
+     * there is no page underneath to scan. */
+    captureTotpFromPage?: () => Promise<TotpCaptureResult>;
     /** Only relevant for extension */
     popup?: PopupController;
     /** SSH agent service, only relevant for desktop */
