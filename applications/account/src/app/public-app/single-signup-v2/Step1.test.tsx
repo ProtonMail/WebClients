@@ -942,3 +942,34 @@ describe('Step1 - provisioned signup', () => {
         expect(screen.queryByDisplayValue('tampered@example.com')).not.toBeInTheDocument();
     });
 });
+
+describe('Step1 - trial checkout', () => {
+    it.each([
+        { subscriptionMode: SubscriptionMode.Trial, header: 'Payment details', hasTrialNote: true },
+        { subscriptionMode: SubscriptionMode.Regular, header: 'Checkout', hasTrialNote: false },
+    ])(
+        'follows the check result, not the trial URL param (mode $subscriptionMode)',
+        async ({ subscriptionMode, header, hasTrialNote }) => {
+            const model = createMockModel();
+            model.subscriptionData.checkResult.SubscriptionMode = subscriptionMode;
+
+            renderStep1({ model, signupTrial: true });
+
+            expect(await screen.findByRole('heading', { name: new RegExp(header) })).toBeInTheDocument();
+            expect(screen.queryByText('During the trial period, you can have up to 10 users.') !== null).toBe(
+                hasTrialNote
+            );
+        }
+    );
+
+    it('shows the paid checkout while the page loads, before the backend answers the trial', async () => {
+        const model = createMockModel();
+        model.loadingDependencies = true;
+        model.subscriptionData.checkResult.SubscriptionMode = SubscriptionMode.Trial;
+
+        renderStep1({ model, signupTrial: true });
+
+        expect(await screen.findByRole('heading', { name: /Checkout/ })).toBeInTheDocument();
+        expect(screen.queryByText('During the trial period, you can have up to 10 users.')).not.toBeInTheDocument();
+    });
+});

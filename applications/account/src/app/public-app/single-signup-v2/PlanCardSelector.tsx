@@ -7,21 +7,20 @@ import { getPlanTitleWithAddons } from '@proton/components/containers/payments/s
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { getCheckoutUi, getOptimisticCheckout } from '@proton/payments/core/checkout';
 import { CYCLE, ENTERPRISE_PLAN_TITLE, PLANS, TRIAL_DURATION_DAYS } from '@proton/payments/core/constants';
-import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { Currency, PlanIDs } from '@proton/payments/core/interface';
 import { getSimplePriceString } from '@proton/payments/core/price-format';
 import { getRenewCycle } from '@proton/payments/core/renewals';
 import { FREE_PLAN } from '@proton/payments/core/subscription/freePlans';
-import { canStartSelfServeTrial } from '@proton/payments/core/subscription/helpers';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import { getPlanFromPlanIDs } from '@proton/shared/lib/payments/plan/helpers';
 import type { PlansMap } from '@proton/shared/lib/payments/plan/interface';
+import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 import clsx from '@proton/utils/clsx';
 
 import SaveLabel from './SaveLabel';
 import type { SubscriptionDataCycleMapping } from './helper';
 import { getSubscriptionMapping } from './helper';
-import { type PlanCard, type SignupParameters2, isNonInteractivePlanCard, isRegularPlanCard } from './interface';
+import { type PlanCard, isNonInteractivePlanCard } from './interface';
 
 import './PlanCardSelector.scss';
 
@@ -37,6 +36,18 @@ export const planCardFeatureProps = {
 const getRecommendedText = () => {
     return c('pass_signup_2023: Header').t`Recommended`;
 };
+
+const withTrialText = (subsection: ReactNode) => (
+    <>
+        <span className="color-success text-left text-sm text-bold mb-3">
+            {
+                // translator: full sentence "Try it free for 14 days"
+                c('b2b_trials_2025_Info').t`Try it free for ${TRIAL_DURATION_DAYS} days`
+            }
+        </span>
+        {subsection}
+    </>
+);
 
 const getLetsTalk = () => {
     return c('pass_signup_2023: Header').t`Let's talk`;
@@ -282,8 +293,6 @@ export const PlanCardSelector = ({
     planCards,
     dark,
     loading,
-    signupParameters,
-    entitlementCatalog,
 }: {
     subscriptionDataCycleMapping: SubscriptionDataCycleMapping;
     audience?: Audience;
@@ -296,34 +305,12 @@ export const PlanCardSelector = ({
     onSelect: (planIDs: PlanIDs, plan: PLANS) => void;
     onSelectedClick?: () => void;
     loading?: boolean;
-    signupParameters?: SignupParameters2;
-    entitlementCatalog?: EntitlementCatalog;
 }) => {
     const planCount = planCards.length;
 
     return (
         <div className="plan-card-selector-container mx-auto" data-plan-count={planCount}>
             {planCards.map((planCard) => {
-                const canPlanCardStartTrial =
-                    !isRegularPlanCard(planCard) ||
-                    canStartSelfServeTrial(entitlementCatalog, { [planCard.plan]: 1, ...planCard.addons });
-                const shouldDisplayTrialText =
-                    audience === Audience.B2B && signupParameters?.trial && canPlanCardStartTrial;
-
-                const subsection = !shouldDisplayTrialText ? (
-                    planCard.subsection
-                ) : (
-                    <>
-                        <span className="color-success text-left text-sm text-bold mb-3">
-                            {
-                                // translator: full sentence "Try it free for 14 days"
-                                c('b2b_trials_2025_Info').t`Try it free for ${TRIAL_DURATION_DAYS} days`
-                            }
-                        </span>
-                        {planCard.subsection}
-                    </>
-                );
-
                 if (isNonInteractivePlanCard(planCard)) {
                     return (
                         <PlanCardViewSlot
@@ -334,7 +321,7 @@ export const PlanCardSelector = ({
                             subline={planCard.subline}
                             key="enterprise"
                             dark={dark}
-                            subsection={subsection}
+                            subsection={planCard.subsection}
                             interactive={planCard.interactive}
                             maxWidth={planCount > 2}
                         />
@@ -426,7 +413,11 @@ export const PlanCardSelector = ({
                         billedText={billedText}
                         key={planCard.plan}
                         dark={dark}
-                        subsection={subsection}
+                        subsection={
+                            cycleMapping?.checkResult.SubscriptionMode === SubscriptionMode.Trial
+                                ? withTrialText(planCard.subsection)
+                                : planCard.subsection
+                        }
                         maxWidth={planCount > 2}
                         loading={loading}
                     />

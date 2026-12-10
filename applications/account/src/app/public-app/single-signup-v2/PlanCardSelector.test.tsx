@@ -1,9 +1,13 @@
-import { render } from '@testing-library/react';
+import { render, within } from '@testing-library/react';
 
+import { getOptimisticCheckResult } from '@proton/payments/core/checkout';
 import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
+import { SubscriptionMode } from '@proton/shared/lib/payments/subscription/constants';
 
 import { PlanCardSelector } from './PlanCardSelector';
+import type { SubscriptionDataCycleMapping } from './helper';
 import type { PlanCard } from './interface';
 
 const onSelect = vi.fn();
@@ -62,6 +66,71 @@ const defaultPlanCards: PlanCard[] = [
         guarantee: true,
     },
 ];
+
+const b2bPlansMap: PlansMap = {
+    [PLANS.PASS_PRO]: { ...passPlan, ID: 'id-pass-pro', Name: PLANS.PASS_PRO, Title: 'Pass Essentials' },
+    [PLANS.PASS_BUSINESS]: { ...passPlan, ID: 'id-pass-business', Name: PLANS.PASS_BUSINESS, Title: 'Pass Business' },
+};
+
+const b2bPlanCards: PlanCard[] = [
+    { plan: PLANS.PASS_PRO, subsection: null, type: 'standard', guarantee: true },
+    { plan: PLANS.PASS_BUSINESS, subsection: null, type: 'best', guarantee: true },
+];
+
+const getCardMapping = (plan: PLANS.PASS_PRO | PLANS.PASS_BUSINESS, subscriptionMode: SubscriptionMode) => {
+    const planIDs = { [plan]: 1 };
+    const checkResult = {
+        ...getOptimisticCheckResult({ plansMap: b2bPlansMap, planIDs, cycle: CYCLE.MONTHLY, currency: 'CHF' }),
+        SubscriptionMode: subscriptionMode,
+    };
+    return { [CYCLE.MONTHLY]: { planIDs, cycle: CYCLE.MONTHLY, currency: 'CHF', checkResult } };
+};
+
+const renderB2BCards = (subscriptionDataCycleMapping: SubscriptionDataCycleMapping) =>
+    render(
+        <PlanCardSelector
+            subscriptionDataCycleMapping={subscriptionDataCycleMapping}
+            audience={Audience.B2B}
+            cycle={CYCLE.MONTHLY}
+            currency="CHF"
+            selectedPlanName={PLANS.PASS_PRO}
+            onSelect={onSelect}
+            plansMap={b2bPlansMap}
+            planCards={b2bPlanCards}
+        />
+    );
+
+const getCard = (container: HTMLElement, title: string) =>
+    within(container).getByText(title).closest<HTMLElement>('[aria-pressed]')!;
+
+describe('trial text', () => {
+    it('shows the trial text on each card whose check result is a trial', () => {
+        const { container, getAllByText } = renderB2BCards({
+            [PLANS.PASS_PRO]: getCardMapping(PLANS.PASS_PRO, SubscriptionMode.Trial),
+            [PLANS.PASS_BUSINESS]: getCardMapping(PLANS.PASS_BUSINESS, SubscriptionMode.Trial),
+        } as SubscriptionDataCycleMapping);
+
+        expect(getAllByText('Try it free for 14 days')).toHaveLength(2);
+        expect(within(getCard(container, 'Pass Essentials')).getByText('Try it free for 14 days')).toBeInTheDocument();
+        expect(within(getCard(container, 'Pass Business')).getByText('Try it free for 14 days')).toBeInTheDocument();
+    });
+
+    it('hides the trial text on a card whose check result is not a trial', () => {
+        const { container } = renderB2BCards({
+            [PLANS.PASS_PRO]: getCardMapping(PLANS.PASS_PRO, SubscriptionMode.Regular),
+            [PLANS.PASS_BUSINESS]: getCardMapping(PLANS.PASS_BUSINESS, SubscriptionMode.Trial),
+        } as SubscriptionDataCycleMapping);
+
+        expect(within(getCard(container, 'Pass Essentials')).queryByText('Try it free for 14 days')).toBeNull();
+        expect(within(getCard(container, 'Pass Business')).getByText('Try it free for 14 days')).toBeInTheDocument();
+    });
+
+    it('hides the trial text on cards without a check result', () => {
+        const { queryByText } = renderB2BCards({});
+
+        expect(queryByText('Try it free for 14 days')).toBeNull();
+    });
+});
 
 it('should render', () => {
     const { container } = render(

@@ -1,9 +1,14 @@
+import isDeepEqual from 'lodash/isEqual';
+
 import type { CheckSubscriptionData } from '@proton/payments/core/api/api';
 import { ADDON_NAMES, CYCLE, PLANS } from '@proton/payments/core/constants';
+import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
+import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
 import type { PaymentsApi } from '@proton/payments/core/interface';
 import type { Subscription, SubscriptionEstimation } from '@proton/payments/core/subscription/interface';
 import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
 import { tracePaymentError } from '@proton/payments/sentry/capture';
+import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import {
     buildLumoSubscription,
     buildMultiSubscriptionContext,
@@ -1167,6 +1172,7 @@ describe('getSubscriptionDataCycleMapping offer', () => {
             offer: 'SUMMITDEAL',
             signupConfiguration,
             billingAddress: { CountryCode: 'CH', State: null },
+            entitlementCatalog: undefined,
         });
 
         expect(checkSubscription).not.toHaveBeenCalled();
@@ -1193,11 +1199,199 @@ describe('getSubscriptionDataCycleMapping offer', () => {
             offer: 'SUMMITDEAL',
             signupConfiguration,
             billingAddress: { CountryCode: 'CH', State: null },
+            entitlementCatalog: undefined,
         });
 
         expect(checkSubscription).toHaveBeenCalledWith(
             expect.objectContaining({ Offer: 'SUMMITDEAL', CouponCode: 'COUPON1' }),
             expect.anything()
         );
+    });
+});
+
+describe('getSubscriptionDataCycleMapping trial', () => {
+    const plansMap = getTestPlansMap('USD');
+    const workspacePrice = plansMap[PLANS.BUNDLE_PRO_2024]!.Pricing[CYCLE.YEARLY]!;
+    const signupConfiguration = {
+        cycles: [CYCLE.YEARLY],
+        planCards: {
+            [Audience.B2C]: [{ plan: PLANS.MAIL, subsection: null, type: 'standard', guarantee: false }],
+            [Audience.B2B]: [{ plan: PLANS.BUNDLE_PRO_2024, subsection: null, type: 'best', guarantee: false }],
+        },
+    } as unknown as SignupConfiguration;
+    const refusedTrialError = { status: 422, data: { Code: 2000, Error: 'not eligible for trial' } };
+
+    const getTrialCheckResult = (data: CheckSubscriptionData) => ({
+        Amount: 0,
+        AmountDue: 0,
+        CouponDiscount: data.CouponCode ? -2000 : 0,
+        Cycle: CYCLE.YEARLY,
+        Currency: 'USD',
+        Coupon: data.CouponCode ? { Code: data.CouponCode, Description: '', MaximumRedemptionsPerUser: null } : null,
+        SubscriptionMode: SubscriptionMode.Trial,
+        requestData: data,
+    });
+
+    const getMapping = (
+        checkSubscription: ReturnType<typeof vi.fn>,
+        options: {
+            trial: boolean;
+            coupon?: string;
+            entitlementCatalog?: EntitlementCatalog;
+            signupConfiguration?: SignupConfiguration;
+        }
+    ) =>
+        getSubscriptionDataCycleMapping({
+            paymentsApi: { checkSubscription } as unknown as PaymentsApi,
+            plansMap: plansMap as any,
+            coupon: options.coupon,
+            signupConfiguration: options.signupConfiguration ?? signupConfiguration,
+            billingAddress: { CountryCode: 'CH', State: null },
+            trial: options.trial,
+            entitlementCatalog: options.entitlementCatalog,
+        });
+
+    it('sends one trial check per B2B card and keeps the card price', async () => {
+        const checkSubscription = vi.fn(async (data: CheckSubscriptionData) => getTrialCheckResult(data));
+
+        const mapping = await getMapping(checkSubscription, { trial: true });
+
+        expect(checkSubscription).toHaveBeenCalledTimes(1);
+        expect(checkSubscription.mock.calls[0][0]).toMatchObject({
+            Plans: { [PLANS.BUNDLE_PRO_2024]: 1 },
+            IsTrial: true,
+        });
+        const workspaceCheckResult = mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult;
+        expect(workspaceCheckResult?.SubscriptionMode).toBe(SubscriptionMode.Trial);
+        expect(workspaceCheckResult?.Amount).toBe(workspacePrice);
+        expect(mapping[PLANS.MAIL]?.[CYCLE.YEARLY]?.checkResult.SubscriptionMode).not.toBe(SubscriptionMode.Trial);
+    });
+
+    it('sends the coupon with the trial in the same check and keeps its discount', async () => {
+        const checkSubscription = vi.fn(async (data: CheckSubscriptionData) => getTrialCheckResult(data));
+
+        const mapping = await getMapping(checkSubscription, { trial: true, coupon: 'COUPON1' });
+
+        const workspaceChecks = checkSubscription.mock.calls
+            .map(([data]) => data)
+            .filter((data) => isDeepEqual(data.Plans, { [PLANS.BUNDLE_PRO_2024]: 1 }));
+        expect(workspaceChecks).toEqual([expect.objectContaining({ IsTrial: true, CouponCode: 'COUPON1' })]);
+        const workspaceCheckResult = mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult;
+        expect(workspaceCheckResult?.SubscriptionMode).toBe(SubscriptionMode.Trial);
+        expect(workspaceCheckResult?.Amount).toBe(workspacePrice);
+        expect(workspaceCheckResult?.CouponDiscount).toBe(-2000);
+        expect(workspaceCheckResult?.Coupon?.Code).toBe('COUPON1');
+    });
+
+    it('checks the coupon alone when the backend refuses the trial', async () => {
+        const checkSubscription = vi.fn(async (data: CheckSubscriptionData) => {
+            if (data.IsTrial) {
+                throw refusedTrialError;
+            }
+            return {
+                Amount: workspacePrice,
+                AmountDue: workspacePrice - 2000,
+                CouponDiscount: -2000,
+                Cycle: CYCLE.YEARLY,
+                Currency: 'USD',
+                Coupon: { Code: 'COUPON1', Description: '', MaximumRedemptionsPerUser: null },
+                SubscriptionMode: SubscriptionMode.Regular,
+                requestData: data,
+            };
+        });
+
+        const mapping = await getMapping(checkSubscription, { trial: true, coupon: 'COUPON1' });
+
+        const workspaceChecks = checkSubscription.mock.calls
+            .map(([data]) => data)
+            .filter((data) => isDeepEqual(data.Plans, { [PLANS.BUNDLE_PRO_2024]: 1 }));
+        expect(workspaceChecks).toEqual([
+            expect.objectContaining({ IsTrial: true, CouponCode: 'COUPON1' }),
+            expect.not.objectContaining({ IsTrial: true }),
+        ]);
+        expect(workspaceChecks[1].CouponCode).toBe('COUPON1');
+        const workspaceCheckResult = mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult;
+        expect(workspaceCheckResult?.SubscriptionMode).toBe(SubscriptionMode.Regular);
+        expect(workspaceCheckResult?.AmountDue).toBe(workspacePrice - 2000);
+    });
+
+    it('prices the card in the browser when the backend refuses the trial and there is no coupon', async () => {
+        const checkSubscription = vi.fn(async () => {
+            throw refusedTrialError;
+        });
+
+        const mapping = await getMapping(checkSubscription, { trial: true });
+
+        expect(checkSubscription).toHaveBeenCalledTimes(1);
+        const workspaceCheckResult = mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult;
+        expect(workspaceCheckResult?.SubscriptionMode).not.toBe(SubscriptionMode.Trial);
+        expect(workspaceCheckResult?.Amount).toBe(workspacePrice);
+    });
+
+    it('checks nothing without a trial or a coupon', async () => {
+        const checkSubscription = vi.fn();
+
+        await getMapping(checkSubscription, { trial: false });
+
+        expect(checkSubscription).not.toHaveBeenCalled();
+    });
+
+    describe('cards that grant Lumo credits', () => {
+        const entitlementCatalog = buildEntitlementCatalog(
+            {
+                [PLANS.BUNDLE_PRO_2024]: [EntitlementName.Business],
+                [PLANS.BUNDLE_BIZ_2025]: [EntitlementName.Business, EntitlementName.LumoCredits],
+            },
+            { [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: [EntitlementName.LumoCredits] }
+        );
+        const getB2BCardsConfiguration = (b2bPlanCards: object[]) =>
+            ({
+                cycles: [CYCLE.YEARLY],
+                planCards: { [Audience.B2C]: [], [Audience.B2B]: b2bPlanCards },
+            }) as unknown as SignupConfiguration;
+
+        it('asks for the trial only on cards that grant no Lumo credits', async () => {
+            const checkSubscription = vi.fn(async (data: CheckSubscriptionData) => getTrialCheckResult(data));
+
+            const mapping = await getMapping(checkSubscription, {
+                trial: true,
+                entitlementCatalog,
+                signupConfiguration: getB2BCardsConfiguration([
+                    { plan: PLANS.BUNDLE_PRO_2024, subsection: null, type: 'standard', guarantee: false },
+                    { plan: PLANS.BUNDLE_BIZ_2025, subsection: null, type: 'best', guarantee: false },
+                ]),
+            });
+
+            expect(checkSubscription.mock.calls.map(([data]) => data.Plans)).toEqual([{ [PLANS.BUNDLE_PRO_2024]: 1 }]);
+            expect(mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult.SubscriptionMode).toBe(
+                SubscriptionMode.Trial
+            );
+            expect(mapping[PLANS.BUNDLE_BIZ_2025]?.[CYCLE.YEARLY]?.checkResult.SubscriptionMode).not.toBe(
+                SubscriptionMode.Trial
+            );
+        });
+
+        it('does not ask for the trial on a card whose add-ons grant Lumo credits', async () => {
+            const checkSubscription = vi.fn(async (data: CheckSubscriptionData) => getTrialCheckResult(data));
+
+            const mapping = await getMapping(checkSubscription, {
+                trial: true,
+                entitlementCatalog,
+                signupConfiguration: getB2BCardsConfiguration([
+                    {
+                        plan: PLANS.BUNDLE_PRO_2024,
+                        addons: { [ADDON_NAMES.LUMO_BUNDLE_PRO_2024]: 1 },
+                        subsection: null,
+                        type: 'best',
+                        guarantee: false,
+                    },
+                ]),
+            });
+
+            expect(checkSubscription).not.toHaveBeenCalled();
+            expect(mapping[PLANS.BUNDLE_PRO_2024]?.[CYCLE.YEARLY]?.checkResult.SubscriptionMode).not.toBe(
+                SubscriptionMode.Trial
+            );
+        });
     });
 });

@@ -29,6 +29,7 @@ import { getPrice } from '@proton/payments/core/price-helpers';
 import { getIsPlanTransitionForbidden } from '@proton/payments/core/subscription/forbidden-plan-transition';
 import { FREE_PLAN, getFreeCheckResult } from '@proton/payments/core/subscription/freePlans';
 import {
+    canStartSelfServeTrial,
     getAutoCoupon,
     getHas2025OfferCoupon,
     getNormalCycleFromCustomCycle,
@@ -63,6 +64,7 @@ import { getOrganization } from '@proton/shared/lib/organization/api';
 import {
     getHasPlusPlan,
     getIsB2BAudienceFromPlan,
+    getPlanCurrencyFromPlanIDs,
     getPlanFromPlanIDs,
     getPlanNameFromIDs,
     isLifetimePlanSelected,
@@ -81,7 +83,7 @@ import {
 } from '@proton/shared/lib/user/helpers';
 
 import { partnerWhitelist } from '../../api/partner';
-import { getSubscriptionPrices } from '../signup/helper';
+import { getCheckSubscriptionData, getSubscriptionPrices } from '../signup/helper';
 import type { SessionData, SignupCacheResult, SubscriptionData } from '../signup/interfaces';
 import type {
     Options,
@@ -1030,71 +1032,126 @@ export const getOptimisticPlanCardSubscriptionData = ({
     };
 };
 
+const getPlansExistForCycle = (planIDs: PlanIDs, plansMap: PlansMap, cycle: CYCLE) =>
+    (Object.keys(planIDs) as (PLANS | ADDON_NAMES)[]).every(
+        (planName) => plansMap[planName]?.Pricing?.[cycle] !== undefined
+    );
+
+interface PlanCardCheckOptions {
+    planIDs: PlanIDs;
+    cycle: CYCLE;
+    currency: Currency;
+    plansMap: PlansMap;
+    paymentsApi: PaymentsApi;
+    offer?: string;
+    billingAddress: BillingAddress;
+}
+
+const getPricedPlanCardSubscriptionData = async ({
+    coupon,
+    ...options
+}: PlanCardCheckOptions & { coupon: string | undefined }): Promise<SubscriptionData> => {
+    // If there's no coupon we can optimistically calculate the price.
+    // In addition, if the selected plan doesn't exist, then we don't do the live check call.
+    if (!coupon || !getPlansExistForCycle(options.planIDs, options.plansMap, options.cycle)) {
+        return getOptimisticPlanCardSubscriptionData(options);
+    }
+
+    return getSubscriptionData(options.paymentsApi, {
+        ...options,
+        coupon,
+        info: true,
+        VatId: undefined,
+        multiSubscriptionContext: noSubscriptionContext,
+    });
+};
+
+const getPlanCardTrialSubscriptionData = async ({
+    coupon,
+    ...options
+}: PlanCardCheckOptions & { coupon: string | undefined }): Promise<SubscriptionData | undefined> => {
+    const trialCheckResult = await options.paymentsApi
+        .checkSubscription(
+            getCheckSubscriptionData({
+                planIDs: options.planIDs,
+                currency: options.currency,
+                cycle: options.cycle,
+                billingAddress: options.billingAddress,
+                coupon,
+                offer: options.offer,
+                trial: true,
+                VatId: undefined,
+            })
+        )
+        .catch(() => undefined);
+    if (!trialCheckResult) {
+        return undefined;
+    }
+
+    const optimisticSubscriptionData = getOptimisticPlanCardSubscriptionData(options);
+    return {
+        ...optimisticSubscriptionData,
+        checkResult: { ...trialCheckResult, Amount: optimisticSubscriptionData.checkResult.Amount },
+    };
+};
+
+const getPlanCardCycleSubscriptionData = async ({
+    coupon: maybeCoupon,
+    trial,
+    ...options
+}: PlanCardCheckOptions & { coupon?: string | null; trial?: boolean }): Promise<SubscriptionData> => {
+    const coupon =
+        maybeCoupon === null
+            ? undefined
+            : getAutoCoupon({
+                  coupon: maybeCoupon,
+                  planIDs: options.planIDs,
+                  cycle: options.cycle,
+                  currency: options.currency,
+              });
+
+    if (trial && getPlansExistForCycle(options.planIDs, options.plansMap, options.cycle)) {
+        const trialSubscriptionData = await getPlanCardTrialSubscriptionData({ ...options, coupon });
+        if (trialSubscriptionData) {
+            return trialSubscriptionData;
+        }
+    }
+
+    return getPricedPlanCardSubscriptionData({ ...options, coupon });
+};
+
 const getPlanCardSubscriptionData = async ({
-    planIDs,
+    planCards,
     plansMap,
     paymentsApi,
     coupon: maybeCoupon,
     offer,
     cycles,
     billingAddress,
-    trial,
 }: {
     cycles: CYCLE[];
-    planIDs: PlanIDs[];
+    planCards: { planIDs: PlanIDs; trial: boolean }[];
     plansMap: PlansMap;
     paymentsApi: PaymentsApi;
     coupon?: string | null;
     offer?: string;
     billingAddress: BillingAddress;
-    trial?: boolean;
 }): Promise<SubscriptionDataCycleMapping> => {
     const result = await Promise.all(
-        planIDs.flatMap((planIDs) =>
-            cycles
-                .map((cycle) => [planIDs, cycle] as const)
-                .map(async ([planIDs, cycle]): Promise<SubscriptionData> => {
-                    // make sure that the plan and all its addons exist
-                    const plansToCheck = Object.keys(planIDs) as (PLANS | ADDON_NAMES)[];
-                    const plansExist = plansToCheck.every(
-                        (planName) => plansMap[planName]?.Pricing?.[cycle] !== undefined
-                    );
-
-                    // we extract the currency of the currently selected plan in plansMap.
-                    const currency = plansMap[plansToCheck[0]]?.Currency ?? getDefaultMainCurrency(billingAddress);
-
-                    const coupon =
-                        maybeCoupon === null
-                            ? undefined
-                            : getAutoCoupon({ coupon: maybeCoupon, planIDs, cycle, trial, currency });
-
-                    // If there's no coupon we can optimistically calculate the price.
-                    // In addition, if the selected plan doesn't exist, then we don't do the live check call.
-                    if (!coupon || !plansExist) {
-                        return getOptimisticPlanCardSubscriptionData({
-                            billingAddress,
-                            planIDs,
-                            cycle,
-                            plansMap,
-                            currency,
-                        });
-                    }
-
-                    const subscriptionData = await getSubscriptionData(paymentsApi, {
-                        plansMap,
-                        planIDs,
-                        cycle,
-                        coupon,
-                        offer,
-                        currency,
-                        billingAddress,
-                        info: true,
-                        trial,
-                        VatId: undefined,
-                        multiSubscriptionContext: noSubscriptionContext,
-                    });
-                    return subscriptionData;
+        planCards.flatMap(({ planIDs, trial }) =>
+            cycles.map((cycle) =>
+                getPlanCardCycleSubscriptionData({
+                    planIDs,
+                    cycle,
+                    currency: getPlanCurrencyFromPlanIDs(plansMap, planIDs) ?? getDefaultMainCurrency(billingAddress),
+                    plansMap,
+                    paymentsApi,
+                    offer,
+                    billingAddress,
+                    coupon: maybeCoupon,
+                    trial,
                 })
+            )
         )
     );
 
@@ -1195,6 +1252,8 @@ export const getSubscriptionDataCycleMapping = async ({
     offer,
     signupConfiguration,
     billingAddress,
+    trial,
+    entitlementCatalog,
 }: {
     paymentsApi: PaymentsApi;
     plansMap: FullPlansMap;
@@ -1202,14 +1261,22 @@ export const getSubscriptionDataCycleMapping = async ({
     offer?: string;
     signupConfiguration: SignupConfiguration;
     billingAddress: BillingAddress;
+    trial?: boolean;
+    entitlementCatalog: EntitlementCatalog | undefined;
 }) => {
     const [b2c, b2b] = await Promise.all(
         ([Audience.B2C, Audience.B2B] as const).map((audienceToFetch) => {
-            const planIDs = signupConfiguration.planCards[audienceToFetch]
+            const planCards = signupConfiguration.planCards[audienceToFetch]
                 .filter(isRegularPlanCard)
-                .map(({ plan }) => ({ [plan]: 1 }));
+                .map(({ plan, addons }) => ({
+                    planIDs: { [plan]: 1 },
+                    trial:
+                        audienceToFetch === Audience.B2B &&
+                        Boolean(trial) &&
+                        canStartSelfServeTrial(entitlementCatalog, { [plan]: 1, ...addons }),
+                }));
             return getPlanCardSubscriptionData({
-                planIDs,
+                planCards,
                 plansMap,
                 cycles: signupConfiguration.cycles,
                 paymentsApi,

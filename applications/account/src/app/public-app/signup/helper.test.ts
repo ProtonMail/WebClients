@@ -167,6 +167,61 @@ describe('getSubscriptionPrices offer', () => {
     });
 });
 
+describe('getSubscriptionPrices trial refusal', () => {
+    const params = {
+        planIDs: { [PLANS.BUNDLE_PRO_2024]: 1 },
+        currency: 'USD',
+        cycle: CYCLE.YEARLY,
+        coupon: 'COUPON1',
+        VatId: undefined,
+    } as const;
+    const refusedTrialError = { status: 422, data: { Code: 800_007, Error: 'not eligible for trial' } };
+
+    it('sends the trial and the coupon in one check, the backend decides which applies', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+
+        await getSubscriptionPrices({ ...params, paymentsApi, trial: true });
+
+        expect(checkSubscription).toHaveBeenCalledTimes(1);
+        expect(checkSubscription.mock.calls[0][0]).toMatchObject({ IsTrial: true, CouponCode: 'COUPON1' });
+    });
+
+    it('checks again without the trial, keeping the coupon, when the backend refuses the trial', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+        checkSubscription.mockRejectedValueOnce(refusedTrialError);
+
+        const result = await getSubscriptionPrices({ ...params, paymentsApi, trial: true });
+
+        expect(checkSubscription).toHaveBeenCalledTimes(2);
+        const retryPayload = checkSubscription.mock.calls[1][0];
+        expect(retryPayload.IsTrial).toBeUndefined();
+        expect(retryPayload.CouponCode).toBe('COUPON1');
+        expect(result.requestData).toBe(retryPayload);
+    });
+
+    it.each([
+        { name: 'a server error', error: { status: 500, data: { Code: 2500 } } },
+        {
+            name: 'another unprocessable request',
+            error: { status: 422, data: { Code: 2000, Error: 'Invalid requirements' } },
+        },
+    ])('does not retry $name', async ({ error }) => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+        checkSubscription.mockRejectedValueOnce(error);
+
+        await expect(getSubscriptionPrices({ ...params, paymentsApi, trial: true })).rejects.toBe(error);
+        expect(checkSubscription).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not retry a check without the trial', async () => {
+        const { paymentsApi, checkSubscription } = getPaymentsApiMock();
+        checkSubscription.mockRejectedValueOnce(refusedTrialError);
+
+        await expect(getSubscriptionPrices({ ...params, paymentsApi })).rejects.toBe(refusedTrialError);
+        expect(checkSubscription).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe('getSubscriptionPrices trial', () => {
     const entitlementCatalog = buildEntitlementCatalog(
         {

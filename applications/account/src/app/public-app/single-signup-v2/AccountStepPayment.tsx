@@ -159,6 +159,7 @@ const AccountStepPayment = ({
         isProvisioned: Boolean(model.provisionedDeal),
         entitlementCatalog: model.entitlementCatalog,
     });
+    const isTrialCheckout = !model.loadingDependencies && isTrial;
     const sortNewMethods = usePaypalFirstSort();
     const paymentFacade = usePaymentFacade({
         checkResult: model.subscriptionData.checkResult,
@@ -216,7 +217,8 @@ const AccountStepPayment = ({
             });
         },
         onMethodChanged,
-        isTrial: selectionTrial,
+        isTrial: isTrialCheckout,
+        isTrialIntended: selectionTrial,
         product: app,
         telemetryContext,
     });
@@ -350,7 +352,7 @@ const AccountStepPayment = ({
                             onChangePlanIDs={(planIDs) => handleOptimistic({ planIDs })}
                             audience={isB2B ? Audience.B2B : Audience.B2C}
                             showUsersTooltip
-                            isTrialMode={selectionTrial}
+                            isTrialMode={isTrialCheckout}
                             addonFlags={{
                                 // To avoid convoluted signup UI, we don't show Scribe and Lumo customizers together.
                                 // Remember: Lumo already includes Scribe.
