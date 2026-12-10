@@ -244,27 +244,27 @@ catalogs:
         react-dom: ^19.3.1
     # Docs' Lexical, at the version @proton-docs/docs-editor needs.
     docs:
-        '@lexical/clipboard': 0.53.0
-        '@lexical/code': 0.53.0
-        '@lexical/code-prism': 0.53.0
-        '@lexical/dragon': 0.53.0
-        '@lexical/extension': 0.53.0
-        '@lexical/hashtag': 0.53.0
-        '@lexical/headless': 0.53.0
-        '@lexical/history': 0.53.0
-        '@lexical/html': 0.53.0
-        '@lexical/link': 0.53.0
-        '@lexical/list': 0.53.0
-        '@lexical/markdown': 0.53.0
-        '@lexical/overflow': 0.53.0
-        '@lexical/react': 0.53.0
-        '@lexical/rich-text': 0.53.0
-        '@lexical/selection': 0.53.0
-        '@lexical/table': 0.53.0
-        '@lexical/text': 0.53.0
-        '@lexical/utils': 0.53.0
-        '@lexical/yjs': 0.53.0
-        lexical: 0.53.0
+        '@lexical/clipboard': 0.54.0
+        '@lexical/code': 0.54.0
+        '@lexical/code-prism': 0.54.0
+        '@lexical/dragon': 0.54.0
+        '@lexical/extension': 0.54.0
+        '@lexical/hashtag': 0.54.0
+        '@lexical/headless': 0.54.0
+        '@lexical/history': 0.54.0
+        '@lexical/html': 0.54.0
+        '@lexical/link': 0.54.0
+        '@lexical/list': 0.54.0
+        '@lexical/markdown': 0.54.0
+        '@lexical/overflow': 0.54.0
+        '@lexical/react': 0.54.0
+        '@lexical/rich-text': 0.54.0
+        '@lexical/selection': 0.54.0
+        '@lexical/table': 0.54.0
+        '@lexical/text': 0.54.0
+        '@lexical/utils': 0.54.0
+        '@lexical/yjs': 0.54.0
+        lexical: 0.54.0
     # Previous majors, for the workspaces that have not upgraded to the default catalog's version yet.
     # Remove an entry once its last workspace has moved to `catalog:`.
     legacy:
@@ -330,46 +330,47 @@ allowBuilds:
     ttag-cli: false
 
 patchedDependencies:
-    # The seven Lexical patches are the same as @proton-docs/docs-editor's, which needs them applied.
+    # The eight Lexical patches are the same as @proton-docs/docs-editor's, which needs them applied.
     # The `lexical` one is with the unscoped packages below.
     # For @lexical/code-prism, Lexical's Prism code highlighter: a code block in a
     # language Prism has no grammar for (`kotlin` from Markdown) is highlighted as JavaScript, as
     # before 0.34.0. Without it the block is not highlighted.
-    '@lexical/code-prism@0.53.0': patches/@lexical__code-prism@0.53.0.patch
+    '@lexical/code-prism@0.54.0': patches/@lexical__code-prism@0.54.0.patch
     # A sublist made by indenting starts at 1, as before 0.42.0. Without it, it starts where its
     # parent list does.
-    '@lexical/list@0.53.0': patches/@lexical__list@0.53.0.patch
-    # A format before a space with that format and another style is closed. Without it, Lexical from
-    # 0.42.0 leaves the closing `**` of `**Bold**` out of the export. Inline code with a style change
-    # in it, such as a colour, exports as one code span, as before 0.46.0 (without it, each part gets
-    # its own backticks, which Markdown reads back as one span with backticks in its text), and a
-    # link that ends before inline code is imported first, as Lexical does from 0.54.0 (without it, a
-    # link around inline code stays text when another link comes before it).
-    '@lexical/markdown@0.53.0': patches/@lexical__markdown@0.53.0.patch
+    '@lexical/list@0.54.0': patches/@lexical__list@0.54.0.patch
+    # Inline code with a style change in it, such as a colour, exports as one code span, as before
+    # 0.46.0. Without it, each part gets its own backticks, which Markdown reads back as one span with
+    # backticks in its text.
+    '@lexical/markdown@0.54.0': patches/@lexical__markdown@0.54.0.patch
+    # A character typed while a divider is selected goes into a new paragraph after the paragraph or
+    # suggestion that holds the divider. Without it, Lexical from 0.54.0 puts that paragraph inside
+    # the paragraph or the suggestion. In a table cell typing there does nothing, as before 0.54.0
+    # (without it, the character goes into a new paragraph before the table).
+    '@lexical/rich-text@0.54.0': patches/@lexical__rich-text@0.54.0.patch
     # No direction inversion in right-to-left text, as before 0.34.0. Without it Left or Right
     # selects an inline image, and only the next press moves the caret past it. A caret with no style
     # of its own for a property, such as font size, takes the style of the text it ends, as before
     # 0.43.0. Without it, the toolbar shows the default font size after a comment is posted on larger
     # text.
-    '@lexical/selection@0.53.0': patches/@lexical__selection@0.53.0.patch
+    '@lexical/selection@0.54.0': patches/@lexical__selection@0.54.0.patch
     # A selection from one table into another covers both tables whole, as before 0.42.0. Without it,
     # a copy of it leaves out the cells before its start and after its end. A pasted header cell
     # without a scope is a row header, as before 0.43.0. Without it, the first cell of a pasted header
-    # row is also a column header, so it stays a header when the header row is turned off. And
-    # facebook/lexical#9749 (not in a release as of 0.53.0), for a table whose rows have different
-    # numbers of cells, as two people changing the table at once can leave it. Without it, selecting
-    # cells across a shorter row throws, and deleting a selection from its first cell to its last
-    # removes the whole table. It also guards Shift+Arrow, which that pull request leaves: unpatched,
-    # it throws on such a selection. And it stops the scrolling of the document under cells dragged to
-    # the window's edge, new in 0.48.0, at the table's end. Without it, it goes on until the selected
-    # table is off screen.
-    '@lexical/table@0.53.0': patches/@lexical__table@0.53.0.patch
+    # row is also a column header, so it stays a header when the header row is turned off. In a table
+    # whose rows have different numbers of cells, as two people changing the table at once can leave
+    # it, it guards Shift+Arrow (without it, it throws on a selection at a missing cell) and aligns
+    # the whole table only when every cell is selected (without it, a selection across the first
+    # row's width does it, leaving out cells of a longer row). And it stops the scrolling of the
+    # document under cells dragged to the window's edge, new in 0.48.0, at the table's end. Without
+    # it, it goes on until the selected table is off screen.
+    '@lexical/table@0.54.0': patches/@lexical__table@0.54.0.patch
     # TabNodes written by Lexical before 0.32.1 can hold more than a tab character, and from 0.32.1
     # TabNode.setTextContent throws on them, so the paragraph loaded empty. This restores 0.32.0's
     # direct write; @proton-docs/docs-editor's FixBrokenTabNode then repairs the tab. It also ignores
     # the direction Lexical before 0.30.0 stored for a block, which would otherwise stay whatever
     # its text is now.
-    '@lexical/yjs@0.53.0': patches/@lexical__yjs@0.53.0.patch
+    '@lexical/yjs@0.54.0': patches/@lexical__yjs@0.54.0.patch
     '@mlc-ai/web-llm@0.2.32': patches/@mlc-ai__web-llm@0.2.32.patch
     '@pdf-lib/standard-fonts@1.0.0': patches/@pdf-lib__standard-fonts@1.0.0.patch
     # Meet: pause and resume messages for the DeepFilterNet worklet, so an overload pauses the model instead of
@@ -390,7 +391,7 @@ patchedDependencies:
     # it is, as before 0.46.0: Docs keeps a suggestion there, around a divider or a table cell's
     # content (without it, Lexical moves each one into a new paragraph). Same as
     # @proton-docs/docs-editor's.
-    lexical@0.53.0: patches/lexical@0.53.0.patch
+    lexical@0.54.0: patches/lexical@0.54.0.patch
     # Preserve email autolinking without unsupported negative lookbehind on Safari <16.4.
     # https://github.com/syntax-tree/mdast-util-gfm-autolink-literal/issues/10
     mdast-util-gfm-autolink-literal@2.0.1: patches/mdast-util-gfm-autolink-literal@2.0.1.patch
