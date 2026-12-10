@@ -84,6 +84,7 @@ enum AdminFeatureFlag {
 }
 
 enum B2BAdminConsoleFeatureFlag {
+    ConsoleOverviewCharts = 'ConsoleOverviewCharts',
     ConsolePrototypeStyles = 'ConsolePrototypeStyles',
 }
 

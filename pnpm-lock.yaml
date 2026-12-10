@@ -2081,6 +2081,9 @@ importers:
       '@proton/payments':
         specifier: workspace:^
         version: link:../../packages/payments
+      '@proton/payments-hooks':
+        specifier: workspace:^
+        version: link:../../packages/payments-hooks
       '@proton/payments-ui':
         specifier: workspace:^
         version: link:../../packages/payments-ui
