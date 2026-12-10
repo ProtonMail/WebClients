@@ -423,6 +423,12 @@
       "Comments": [
         "Comentários"
       ],
+      "Copied by ${ name }": [
+        "Copiado por ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copiado de outro documento. Apenas quem o copiou garante o autor e a hora."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Mais suave para os olhos à noite. Ative-o no menu do documento, em \"Tema\"."
       ],
@@ -438,6 +444,9 @@
       "Highlight": [
         "Destacar"
       ],
+      "Importing document…": [
+        " A importar o documento…"
+      ],
       "Importing Excel file...": [
         "A importar ficheiro Excel..."
       ],
@@ -449,6 +458,9 @@
       ],
       "Loading": [
         "A carregar"
+      ],
+      "Loading document…": [
+        "A carregar o documento…"
       ],
       "Loading emoji…": [
         "A carregar o emoji…"
@@ -1207,6 +1219,20 @@
         "à direita"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Ordenar filtro por coluna"
+      ],
+      "Sort table by column": [
+        "Ordenar tabela por coluna"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Aplicar"
@@ -1431,6 +1457,9 @@
       "Remove filter": [
         "Remover filtro"
       ],
+      "Sort range": [
+        "Ordenar intervalo"
+      ],
       "Sort sheet": [
         "Ordenar folha"
       ],
@@ -1447,6 +1476,9 @@
       ],
       "column ${ columnLetter }": [
         "coluna ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Ordenar intervalo por"
       ],
       "Sort sheet by": [
         "Ordenar folha por"
@@ -2017,6 +2049,9 @@
       ],
       "Paste": [
         "Colar"
+      ],
+      "Resize filter menu": [
+        "Redimensionar menu do filtro"
       ],
       "Select all": [
         "Selecionar tudo"

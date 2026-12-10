@@ -442,6 +442,12 @@
       "Comments": [
         "Comentarii"
       ],
+      "Copied by ${ name }": [
+        "Copiat de către ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Copiat dintr-un alt document. Doar persoana care l-a copiat garantează pentru autorul și momentul redactării acestuia."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Mai blând cu ochii pe timpul nopții. Activați-o din meniul documentului, la secțiunea Temă."
       ],
@@ -457,6 +463,9 @@
       "Highlight": [
         "Evidențiere"
       ],
+      "Importing document…": [
+        "Se importă documentul…"
+      ],
       "Importing Excel file...": [
         "Se importă fișierul Excel..."
       ],
@@ -468,6 +477,9 @@
       ],
       "Loading": [
         "Se încarcă"
+      ],
+      "Loading document…": [
+        "Se încarcă documentul…"
       ],
       "Loading emoji…": [
         "Se încarcă emoticoanele…"
@@ -1392,6 +1404,20 @@
         "dreapta"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Sortare filtre după coloana"
+      ],
+      "Sort table by column": [
+        "Sortare tabel după coloana"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Aplicare"
@@ -1619,6 +1645,9 @@
       "Remove filter": [
         "Eliminare filtru"
       ],
+      "Sort range": [
+        "Sortare interval"
+      ],
       "Sort sheet": [
         "Sortare foaie"
       ],
@@ -1635,6 +1664,9 @@
       ],
       "column ${ columnLetter }": [
         "coloana ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Sortare interval după"
       ],
       "Sort sheet by": [
         "Sortare foaie după"
@@ -2225,6 +2257,9 @@
       ],
       "Paste": [
         "Lipire"
+      ],
+      "Resize filter menu": [
+        "Redimensionare meniu filtrare"
       ],
       "Select all": [
         "Selectare toate"

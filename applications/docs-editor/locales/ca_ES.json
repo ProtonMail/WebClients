@@ -441,6 +441,12 @@
       "Comments": [
         "Comentaris"
       ],
+      "Copied by ${ name }": [
+        "Copiat per ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "S'ha copiat d'un altre document. Només qui ho ha copiat pot donar fe de l'autor i del moment."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "És més còmode per a la vista a la nit. Activeu-lo al menú del document, a Tema."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Destaca"
       ],
+      "Importing document…": [
+        "S'està important el document…"
+      ],
       "Importing Excel file...": [
         "S'està important el fitxer d'Excel..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Carregant"
+      ],
+      "Loading document…": [
+        "S'està carregant el document…"
       ],
       "Loading emoji…": [
         "S'estan carregant els emojis…"
@@ -1389,6 +1401,20 @@
         "dreta"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Ordena el filtre per columna"
+      ],
+      "Sort table by column": [
+        "Ordena la taula per columna"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Aplica"
@@ -1616,6 +1642,9 @@
       "Remove filter": [
         "Esborra el filtre"
       ],
+      "Sort range": [
+        "Ordenar l'interval"
+      ],
       "Sort sheet": [
         "Ordena el full"
       ],
@@ -1632,6 +1661,9 @@
       ],
       "column ${ columnLetter }": [
         "columna ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Ordenar l'interval per"
       ],
       "Sort sheet by": [
         "Ordena el full per"
@@ -2220,6 +2252,9 @@
       ],
       "Paste": [
         "Enganxa"
+      ],
+      "Resize filter menu": [
+        "Canviar la mida del menú de filtre"
       ],
       "Select all": [
         "Selecciona-ho tot"

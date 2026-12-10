@@ -441,6 +441,12 @@
       "Comments": [
         "Yorumlar"
       ],
+      "Copied by ${ name }": [
+        "${ name } tarafından kopyalandı"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Başka bir belgeden kopyalandı. Yazar ve tarih konusunda yalnızca kopyalayan kişi sorumluluk üstlenir."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Geceleri gözlerinizi daha az yorar. Belge menüsündeki Tema seçeneğinden açabilirsiniz."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Vurgula"
       ],
+      "Importing document…": [
+        "Belge içe aktarılıyor…"
+      ],
       "Importing Excel file...": [
         "Excel dosyası içe aktarılıyor..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Yükleniyor"
+      ],
+      "Loading document…": [
+        "Belge yükleniyor…"
       ],
       "Loading emoji…": [
         "Emoji yükleniyor…"
@@ -1389,6 +1401,20 @@
         "sağda"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(A → Z)"
+      ],
+      "(Z → A)": [
+        "(Z → A)"
+      ],
+      "Sort filter by column": [
+        "Filtreyi sütuna göre sırala"
+      ],
+      "Sort table by column": [
+        "Tabloyu sütuna göre sırala"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Uygula"
@@ -1616,6 +1642,9 @@
       "Remove filter": [
         "Süzgeci kaldır"
       ],
+      "Sort range": [
+        "Sıralama aralığı"
+      ],
       "Sort sheet": [
         "Sayfayı sırala"
       ],
@@ -1632,6 +1661,9 @@
       ],
       "column ${ columnLetter }": [
         "${ columnLetter } sutünuna"
+      ],
+      "Sort range by": [
+        "Aralığa göre sırala"
       ],
       "Sort sheet by": [
         "Çalışma sayfasını şuna göre sırala"
@@ -2220,6 +2252,9 @@
       ],
       "Paste": [
         "Yapıştır"
+      ],
+      "Resize filter menu": [
+        "Filtre menüsünü yeniden boyutlandır"
       ],
       "Select all": [
         "Tümünü seç"

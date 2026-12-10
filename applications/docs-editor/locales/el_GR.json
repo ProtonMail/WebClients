@@ -441,6 +441,12 @@
       "Comments": [
         "Σχόλια"
       ],
+      "Copied by ${ name }": [
+        "Αντιγράφτηκε από τον/ην ${ name }"
+      ],
+      "Copied from another document. Only the person who copied it vouches for its author and time.": [
+        "Αντιγράφτηκε από άλλο έγγραφο. Μόνο αυτός που το αντέγραψε εγγυάται τον συγγραφέα και την ημερομηνία δημιουργίας του."
+      ],
       "Easier on your eyes at night. Turn it on in the document menu, under Theme.": [
         "Πιο εύκολο για τα μάτια σας τη νύχτα. Ενεργοποιήστε το μενού εγγράφων, κάτω από το Θέμα."
       ],
@@ -456,6 +462,9 @@
       "Highlight": [
         "Επισήμανση"
       ],
+      "Importing document…": [
+        "Εισαγωγή εγγράφου…"
+      ],
       "Importing Excel file...": [
         "Εισάγεται αρχείο Excel..."
       ],
@@ -467,6 +476,9 @@
       ],
       "Loading": [
         "Φόρτωση"
+      ],
+      "Loading document…": [
+        "Φόρτωση εγγράφου…"
       ],
       "Loading emoji…": [
         "Φόρτωση emoji…"
@@ -1389,6 +1401,20 @@
         "δεξιά"
       ]
     },
+    "sheets_2025:Spreadsheet context menu (sort submenu)": {
+      "(A → Z)": [
+        "(Α → Ω)"
+      ],
+      "(Z → A)": [
+        "(Ω → Α)"
+      ],
+      "Sort filter by column": [
+        "Ταξινόμηση φίλτρου ανά στήλη"
+      ],
+      "Sort table by column": [
+        "Ταξινόμηση πίνακα ανά στήλη"
+      ]
+    },
     "sheets_2025:Spreadsheet custom date and time formats dialog": {
       "Apply": [
         "Εφαρμογή"
@@ -1616,6 +1642,9 @@
       "Remove filter": [
         "Κατάργηση φίλτρου"
       ],
+      "Sort range": [
+        "Ταξινόμηση εύρους"
+      ],
       "Sort sheet": [
         "Ταξινόμηση φύλλου"
       ],
@@ -1632,6 +1661,9 @@
       ],
       "column ${ columnLetter }": [
         "στήλη ${ columnLetter }"
+      ],
+      "Sort range by": [
+        "Ταξινόμηση εύρους κατά"
       ],
       "Sort sheet by": [
         "Ταξινόμηση φύλλου κατά"
@@ -2220,6 +2252,9 @@
       ],
       "Paste": [
         "Επικόλληση"
+      ],
+      "Resize filter menu": [
+        "Αλλαγή μεγέθους μενού φίλτρου"
       ],
       "Select all": [
         "Επιλογή όλων"
