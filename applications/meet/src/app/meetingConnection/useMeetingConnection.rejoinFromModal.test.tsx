@@ -12,10 +12,10 @@ import { connectionReducer, roomJoined, setReconnectionFailed } from '@proton/me
 import { deviceManagementReducer } from '@proton/meet/store/slices/deviceManagementSlice';
 import { TelemetryMeetConnectionEvents, sendMeetConnectionEvent } from '@proton/meet/telemetry/meetTelemetry';
 
-import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
-import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
+import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
+import { useRoomEventHandlers } from '../hooks/protonMeetContainer/useRoomEventHandlers';
+import { useMeetingAuthentication } from '../hooks/srp/useMeetingAuthentication';
 import { useMeetingConnection } from './useMeetingConnection';
-import { useRoomEventHandlers } from './useRoomEventHandlers';
 
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));
 vi.mock('react-router-dom', () => ({ useHistory: vi.fn() }));
@@ -31,8 +31,8 @@ vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     sendMeetConnectionEvent: vi.fn(),
 }));
-vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
-vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
+vi.mock('../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
+vi.mock('../hooks/srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
 const deviceManagement = deviceManagementReducer.deviceManagement(undefined, { type: 'init' });
 let connectionState = connectionReducer.connection(undefined, roomJoined());

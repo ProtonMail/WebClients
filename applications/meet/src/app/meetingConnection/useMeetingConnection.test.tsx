@@ -32,10 +32,10 @@ import { UpsellModalTypes } from '@proton/meet/types/types';
 import { MINUTE, SECOND } from '@proton/shared/lib/constants';
 import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
-import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
-import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
-import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../../wasm/meetCoreStallRecovery';
-import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
+import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
+import { useMeetingAuthentication } from '../hooks/srp/useMeetingAuthentication';
+import { sendMeetingLeft, trackCallJoined } from '../telemetry/meetingLeft';
+import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../wasm/meetCoreStallRecovery';
 import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
 import {
     type MeetingAccessDetails,
@@ -57,8 +57,8 @@ vi.mock('@proton/meet/telemetry/meetTelemetry', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     sendMeetConnectionEvent: vi.fn(),
 }));
-vi.mock('../../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
-vi.mock('../srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
+vi.mock('../contexts/MeetCoreClientContext', () => ({ useMeetCoreClient: vi.fn() }));
+vi.mock('../hooks/srp/useMeetingAuthentication', () => ({ useMeetingAuthentication: vi.fn() }));
 
 const useRoomContextMock = useRoomContext as unknown as Mock;
 const useMeetDispatchMock = useMeetDispatch as unknown as Mock;

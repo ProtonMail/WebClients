@@ -33,10 +33,10 @@ import { SECOND } from '@proton/shared/lib/constants';
 import { ApiError } from '@proton/shared/lib/fetch/ApiError';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import { LIVEKIT_RECONNECT_STALL_TIMEOUT_MS } from '../../meetingConnection/MeetingConnection';
+import { type UseMeetingConnectionResult, useMeetingConnection } from '../../meetingConnection/useMeetingConnection';
 import { sendMeetingLeft, trackCallJoined } from '../../telemetry/meetingLeft';
 import { useMeetingAuthentication } from '../srp/useMeetingAuthentication';
-import { LIVEKIT_RECONNECT_STALL_TIMEOUT_MS } from './MeetingConnection';
-import { type UseMeetingConnectionResult, useMeetingConnection } from './useMeetingConnection';
 import { ROOM_DELETED_TOPIC, useRoomEventHandlers } from './useRoomEventHandlers';
 
 vi.mock('@livekit/components-react', () => ({ useRoomContext: vi.fn() }));

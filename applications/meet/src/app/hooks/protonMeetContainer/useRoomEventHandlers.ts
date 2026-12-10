@@ -31,19 +31,19 @@ import { ApiError, serializeApiErrorData } from '@proton/shared/lib/fetch/ApiErr
 import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
+import {
+    LIVEKIT_RECONNECT_STALL_TIMEOUT_MS,
+    getRejoinReason,
+    isLiveKitReconnecting,
+    shouldRejoinAfterDisconnect,
+} from '../../meetingConnection/MeetingConnection';
+import { getMeetingExpiredHostModalType } from '../../meetingConnection/useConnectionReactions';
 import { sendMeetingLeft } from '../../telemetry/meetingLeft';
 import { MeetingErrorKind, classifyMeetingError } from '../../utils/classifyMeetingError';
 import { MEETING_ENDING_DISCONNECT_REASONS } from '../../utils/connectionErrors';
 import { isExpectedApiFailure } from '../../utils/isExpectedApiFailure';
 import { isValidMessageString } from '../../utils/isValidMessageString';
 import { useStableCallback } from '../useStableCallback';
-import {
-    LIVEKIT_RECONNECT_STALL_TIMEOUT_MS,
-    getRejoinReason,
-    isLiveKitReconnecting,
-    shouldRejoinAfterDisconnect,
-} from './MeetingConnection';
-import { getMeetingExpiredHostModalType } from './useConnectionReactions';
 import { useShowMeetingEnded } from './useShowMeetingEnded';
 
 // Topic livekit-ops publishes the deletion reason on, right before deleting the room
