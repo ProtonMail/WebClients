@@ -11,6 +11,8 @@ import clsx from '@proton/utils/clsx';
 import type { DeobfuscatedItemExtraField } from '../../../../types/data/items';
 import type { ExtraFieldType } from '../../../../types/protobuf';
 import { partialMerge } from '../../../../utils/object/merge';
+import { isEmptyString } from '../../../../utils/string/is-empty-string';
+import { CaptureTOTPButton, useCanCaptureTOTP } from '../../../Otp/CaptureTOTPButton';
 import { DateField } from '../DateField';
 import type { FieldBoxProps } from '../Layout/FieldBox';
 import { FieldBox } from '../Layout/FieldBox';
@@ -74,8 +76,26 @@ export const ExtraFieldComponent: FC<ExtraFieldProps> = ({
 
     const hasError = touched && error?.fieldName;
 
+    /** Same rule as the login's own 2FA field: only into an empty one, as the
+     * value is masked and overwriting a stored secret would go unnoticed. */
+    const canCaptureTOTP = useCanCaptureTOTP();
+    const captureTOTP =
+        canCaptureTOTP && field.value.type === 'totp' && isEmptyString(field.value.data.totpUri) ? (
+            <CaptureTOTPButton
+                className="button-xs"
+                size="small"
+                onCapture={(totpUri) => rest.form.setFieldValue(`${field.name}.data.totpUri`, totpUri)}
+            />
+        ) : null;
+    const deleteButton = <DeleteButton onDelete={onDelete} />;
+
     return (
-        <FieldBox actions={[<DeleteButton onDelete={onDelete} />]} className={className} icon={icon}>
+        <FieldBox
+            actions={captureTOTP ? [captureTOTP, deleteButton] : [deleteButton]}
+            actionsContainerClassName={captureTOTP ? 'flex flex-nowrap gap-2' : undefined}
+            className={className}
+            icon={icon}
+        >
             <BaseTextField
                 inputClassName={clsx('text-sm', hasError && 'placeholder-danger')}
                 placeholder={c('Label').t`Field name`}

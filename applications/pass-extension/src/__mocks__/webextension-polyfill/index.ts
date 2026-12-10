@@ -54,6 +54,7 @@ const browser = {
         query: vi.fn().mockResolvedValue([]),
         get: vi.fn().mockResolvedValue({}),
         create: vi.fn().mockResolvedValue({}),
+        captureVisibleTab: vi.fn().mockResolvedValue(''),
         onUpdated: {
             addListener: vi.fn(),
         },
@@ -102,6 +103,7 @@ export const clearBrowserMocks = () => {
     browser.tabs.query.mockClear();
     browser.tabs.get.mockClear();
     browser.tabs.create.mockClear();
+    browser.tabs.captureVisibleTab.mockClear();
     browser.tabs.onUpdated.addListener.mockClear();
     browser.tabs.onActivated.addListener.mockClear();
     browser.windows.getLastFocused.mockClear();
