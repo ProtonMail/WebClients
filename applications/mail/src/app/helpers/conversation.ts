@@ -55,7 +55,7 @@ const getNumUnread = (conversation: Conversation | undefined, labelID: string | 
 export const isUnread = (conversation: Conversation | undefined, labelID: string | undefined) =>
     getNumUnread(conversation, labelID) !== 0;
 
-const getNumMessages = (conversation: Conversation | undefined, labelID: string | undefined) =>
+export const getNumMessages = (conversation: Conversation | undefined, labelID: string | undefined) =>
     getConversationContextValue(conversation, 'NumMessages', labelID);
 
 export const getTime = (conversation: Conversation | undefined, labelID: string | undefined) =>
