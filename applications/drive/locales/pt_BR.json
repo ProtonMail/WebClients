@@ -527,9 +527,6 @@
       "Get the apps": [
         "Obtenha os aplicativos"
       ],
-      "Get the deal": [
-        "Obtenha a oferta"
-      ],
       "Get the writing assistant": [
         "Obter assistente de escrita"
       ],
@@ -1173,7 +1170,7 @@
         "Este álbum está vazio"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Toggle Calendar app": [
         "Alternar aplicativo de calendário"
@@ -1373,7 +1370,7 @@
         "${ ips } servidores VPN dedicados"
       ],
       "${ LUMO_APP_NAME } AI assistant": [
-        "Assistente de IA da ${ LUMO_APP_NAME }"
+        "Assistente de IA ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_APP_NAME } AI assistant (for ${ quantity } user)": [
         "Assistente de IA ${ LUMO_APP_NAME } (para ${ quantity } usuário)",
@@ -1383,14 +1380,14 @@
         "${ LUMO_APP_NAME } licença de IA"
       ],
       "${ LUMO_APP_NAME } seats": [
-        "${ LUMO_APP_NAME } licenças"
+        "Licenças ${ LUMO_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant (for ${ quantity } user)": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuário)",
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } (para ${ quantity } usuários)"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant seats": [
-        "${ LUMO_SHORT_APP_NAME } licenças de assistente de escrita"
+        "Licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ price } per dedicated server": [
         "${ price } por servidor dedicado"
@@ -1409,16 +1406,16 @@
         "${ quantity } domínios personalizados"
       ],
       "${ seats } ${ LUMO_APP_NAME } AI license": [
-        "${ seats } licença de IA do ${ LUMO_APP_NAME }",
-        "${ seats } licenças de IA do ${ LUMO_APP_NAME }"
+        "${ seats } licença de IA ${ LUMO_APP_NAME }",
+        "${ seats } licenças de IA ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_APP_NAME } seat": [
-        "${ seats } licença do ${ LUMO_APP_NAME }",
-        "${ seats } licenças do ${ LUMO_APP_NAME }"
+        "${ seats } licença ${ LUMO_APP_NAME }",
+        "${ seats } licenças ${ LUMO_APP_NAME }"
       ],
       "${ seats } ${ LUMO_SHORT_APP_NAME } writing assistant seat": [
-        "${ seats } licença de assistente de escrita do ${ LUMO_SHORT_APP_NAME }",
-        "${ seats } licenças de assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "${ seats } licença do assistente de escrita ${ LUMO_SHORT_APP_NAME }",
+        "${ seats } licenças do assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ seats } ${ MEET_APP_NAME } license": [
         "${ seats } ${ MEET_APP_NAME } licença",
@@ -1475,7 +1472,7 @@
         "Leve a produtividade dos e-mails a um novo nível. Deixe ${ BRAND_NAME } Scribe ajudá-lo a escrever, responder e revisar seus e-mails."
       ],
       "Take email productivity to new levels. Let ${ LUMO_SHORT_APP_NAME } help you write, reply to, and proofread your emails.": [
-        "Leve a produtividade dos e-mails a um novo nível. Deixe ${ LUMO_SHORT_APP_NAME } ajudá-lo a escrever, responder e revisar seus e-mails."
+        "Leve a produtividade dos e-mails a novos níveis. Deixe que ${ LUMO_SHORT_APP_NAME } ajude você a escrever, responder e revisar seus e-mails."
       ]
     },
     "Attached ics file error": {
@@ -1515,10 +1512,10 @@
         "Você pode ter até ${ TRIAL_MAX_DEDICATED_IPS } servidor dedicado durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_LUMO_SEATS } ${ LUMO_SHORT_APP_NAME } seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_LUMO_SEATS } licenças ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } ${ LUMO_SHORT_APP_NAME } writing assistant seats during the trial period.": [
-        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do assistente de escrita do ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
+        "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças de assistente de escrita ${ LUMO_SHORT_APP_NAME } durante o período de avaliação."
       ],
       "You can have up to ${ TRIAL_MAX_SCRIBE_SEATS } Scribe seats during the trial period.": [
         "Você pode ter até ${ TRIAL_MAX_SCRIBE_SEATS } licenças do Scribe durante o período de avaliação."
@@ -1595,106 +1592,6 @@
         "O espaço de armazenamento é compartilhado entre todos os serviços da ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveitar a oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mês"
-      ],
-      "15 GB storage": [
-        "15 GB de armazenamento"
-      ],
-      "2 individual accounts": [
-        "2 contas individuais"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de armazenamento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de armazenamento: 40x o seu plano atual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de armazenamento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de armazenamento seguro"
-      ],
-      "6 individual accounts": [
-        "6 contas individuais"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador A2F integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Os descontos são baseados no preço mensal padrão. Sua assinatura será renovada pela taxa anual padrão quando o ciclo de faturamento terminar."
-      ],
-      "Online document editor": [
-        "Editor de documentos on-line"
-      ],
-      "Recover previous file versions": [
-        "Recupere versões anteriores de arquivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Proteção mais forte contra ameaças cibernéticas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Pastas, marcadores e filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Use o seu próprio domínio de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } e ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "A maior promoção do ano"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "por 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última chance de economizar muito"
-      ],
-      "Protect your entire tribe": [
-        "Proteja toda a sua tribo"
-      ],
-      "Protection for two in a single plan": [
-        "Proteção para duas pessoas em um único plano"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } mês",
@@ -1739,7 +1636,10 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -1959,7 +1859,7 @@
     },
     "collider_2025: Error": {
       "This conversation is too long to continue. Start a new chat to keep ${ LUMO_SHORT_APP_NAME } purring and responsive.": [
-        "Essa conversa está muito longa para continuar. Inicie um novo bate-papo para manter o ${ LUMO_SHORT_APP_NAME } funcionando bem e ágil."
+        "Esta conversa ficou longa demais para continuar. Inicie um novo bate-papo para manter ${ LUMO_SHORT_APP_NAME } ágil e ronronando."
       ]
     },
     "collider_2025: feature": {
@@ -3567,6 +3467,9 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este arquivo do seu dispositivo. Ele pode ter sido movido ou excluído, ou o navegador perdeu o acesso a ele. Solte-o novamente ou faça o envio usando o botão Enviar."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Não é permitido criar documentos dentro de itens que não sejam pastas"
       ],
@@ -4250,6 +4153,9 @@
       ],
       "You must set a name": [
         "Você deve especificar um nome"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Você precisa de um endereço da ${ BRAND_NAME } para importar seus e-mails, calendários e contatos."
       ],
       "You reached the maximum number of connected addresses": [
         "Você atingiu o número máximo de endereços conectados"
@@ -5241,13 +5147,13 @@
         "${ invitationsCount } convites pendentes"
       ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
-        "${ LUMO_APP_NAME } inclui ${ BRAND_NAME } assistente de escrita Scribe"
+        "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "${ LUMO_APP_NAME } includes the writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ MEET_APP_NAME } is an end-to-end encrypted video conferencing solution. Add it to your plan to host secure meetings.": [
         "O ${ MEET_APP_NAME } é uma solução de videoconferência com criptografia de ponta a ponta. Adicione-a ao seu plano para realizar reuniões seguras."
@@ -8524,7 +8430,7 @@
         "Adicionar assistente de escrita ${ BRAND_NAME } Scribe"
       ],
       "Add ${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Adicionar o assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Adicionar o assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Add-on with free trial": [
         "Extensão com avaliação gratuita"
@@ -8945,13 +8851,13 @@
         "${ DARK_WEB_MONITORING_NAME } e ${ PROTON_SENTINEL_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso ampliado"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistente de escrita da ${ LUMO_SHORT_APP_NAME } com acesso limitado"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME } com acesso limitado"
       ],
       "${ n } calendar": [
         "${ n } calendário",
@@ -12522,7 +12428,7 @@
         "O recurso ${ feature } agora está ativo."
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
-        "Assistente de escrita do ${ LUMO_SHORT_APP_NAME }"
+        "Assistente de escrita ${ LUMO_SHORT_APP_NAME }"
       ],
       "Account recovery": [
         "Recuperação de conta"
@@ -12609,9 +12515,6 @@
       ],
       "Birthday": [
         "Data de nascimento"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Bring your Google Drive files to ${ DRIVE_APP_NAME }": [
         "Traga seus arquivos do Google Drive para o ${ DRIVE_APP_NAME }"

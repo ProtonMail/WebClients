@@ -527,9 +527,6 @@
       "Get the apps": [
         "Skaffa apparna"
       ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ],
       "Get the writing assistant": [
         "Skaffa skrivassistenten"
       ],
@@ -1442,7 +1439,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -1595,106 +1592,6 @@
         "Lagringsutrymme delas mellan alla ${ BRAND_NAME }-tjänster."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Ta del av erbjudandet"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/månad"
-      ],
-      "15 GB storage": [
-        "15 GB lagringsutrymme"
-      ],
-      "2 individual accounts": [
-        "2 individuella konton"
-      ],
-      "2 TB of secure storage": [
-        "2 TB säkert lagringsutrymme"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB lagringsutrymme: 40x ditt nuvarande paket"
-      ],
-      "3 TB of secure storage": [
-        "3 TB säkert lagringsutrymme"
-      ],
-      "500 GB of secure storage": [
-        "500 GB säkert lagringsutrymme"
-      ],
-      "6 individual accounts": [
-        "6 individuella konton"
-      ],
-      "Built-in 2FA authenticator": [
-        "Inbyggd 2FA-autentiserare"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Rabatterna beräknas utifrån ordinarie månadspris. Din prenumeration förnyas till ordinarie årspris när faktureringscykeln löper ut."
-      ],
-      "Online document editor": [
-        "Dokumentredigerare online"
-      ],
-      "Recover previous file versions": [
-        "Återställ tidigare filversioner"
-      ],
-      "Stronger protection against cyber threats": [
-        "Starkare skydd mot cyberhot"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Obegränsade mappar, etiketter och filter"
-      ],
-      "Use your own email domain": [
-        "Använd din egen e-postdomän"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } och ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Årets största rea"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "för 12 månader"
-      ],
-      "Last chance to save big": [
-        "Sista chansen att spara stort"
-      ],
-      "Protect your entire tribe": [
-        "Skydda hela din familj"
-      ],
-      "Protection for two in a single plan": [
-        "Skydd för två i ett enda paket"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } månad",
@@ -1740,6 +1637,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ],
       "Application problem": [
         "Problem med applikation"
@@ -3086,7 +2986,7 @@
         "Krypterar och importerar kontakter... Detta kan ta några minuter. När processen är slutförd kan du stänga detta fönster."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
+        "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
         "Säkerställ säker åtkomst till organisationens data, även om ditt team är på distans eller använder offentligt WiFi."
@@ -3566,6 +3466,9 @@
       ],
       "Could not unlock this item": [
         "Kunde inte låsa upp detta objekt"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunde inte läsa den här filen från din enhet. Den kan ha flyttats eller tagits bort, eller så har webbläsaren förlorat åtkomst till den. Dra den på nytt, eller ladda upp den med Uppladdningsknappen."
       ],
       "Creating documents in non-folders is not allowed": [
         "Upprättande av dokument utanför mappar är inte tillåtet"
@@ -6390,7 +6293,7 @@
         "Försök igen med en annan betalningsmetod eller kontakta din bank."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -12615,9 +12518,6 @@
       ],
       "Birthday": [
         "Födelsedag"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Bring your Google Drive files to ${ DRIVE_APP_NAME }": [
         "För dina Google Drive filer till ${ DRIVE_APP_NAME }"

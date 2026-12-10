@@ -527,9 +527,6 @@
       "Get the apps": [
         "Αποκτήστε τις εφαρμογές"
       ],
-      "Get the deal": [
-        "Αποκτήστε την προσφορά"
-      ],
       "Get the writing assistant": [
         "Λάβετε τον βοηθό γραφής"
       ],
@@ -1595,106 +1592,6 @@
         "Ο χώρος αποθήκευσης μοιράζεται μεταξύ όλων των ${ BRAND_NAME } υπηρεσιών."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Αποκτήστε την προσφορά"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/μήνα"
-      ],
-      "15 GB storage": [
-        "15 GB αποθήκευσης"
-      ],
-      "2 individual accounts": [
-        "2 ατομικοί λογαριασμοί"
-      ],
-      "2 TB of secure storage": [
-        "2 TB ασφαλούς αποθήκευσης"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB αποθήκευσης: 40x το τρέχον πρόγραμμά σας"
-      ],
-      "3 TB of secure storage": [
-        "3 TB ασφαλούς αποθήκευσης"
-      ],
-      "500 GB of secure storage": [
-        "500 GB ασφαλούς αποθήκευσης"
-      ],
-      "6 individual accounts": [
-        "6 ατομικοί λογαριασμοί"
-      ],
-      "Built-in 2FA authenticator": [
-        "Ενσωματωμένη εφαρμογή ταυτοποίησης δύο παραγόντων"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Οι εκπτώσεις βασίζονται στην τυπική μηνιαία τιμολόγηση. Η συνδρομή σας θα ανανεωθεί με την τυπική ετήσια χρέωση όταν λήξει ο κύκλος χρέωσης."
-      ],
-      "Online document editor": [
-        "Online επεξεργαστής εγγράφων"
-      ],
-      "Recover previous file versions": [
-        "Ανάκτηση προηγούμενων εκδόσεων αρχείων"
-      ],
-      "Stronger protection against cyber threats": [
-        "Ισχυρότερη προστασία από τις απειλές στον κυβερνοχώρο"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Απεριόριστοι φάκελοι, ετικέτες και φίλτρα"
-      ],
-      "Use your own email domain": [
-        "Χρησιμοποιήστε τον δικό σας τομέα email"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, και ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Οι μεγαλύτερες εκπτώσεις της χρονιάς"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "για 12 μήνες"
-      ],
-      "Last chance to save big": [
-        "Τελευταία ευκαιρία για μεγάλη εξοικονόμηση"
-      ],
-      "Protect your entire tribe": [
-        "Προστατέψτε ολόκληρη τη φυλή σας"
-      ],
-      "Protection for two in a single plan": [
-        "Προστασία για δύο άτομα σε ένα ενιαίο πλάνο"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } μήνα",
@@ -1740,6 +1637,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } πρόβλημα"
+      ],
+      "Admin Console problem": [
+        "Πρόβλημα στην Κονσόλα Διαχείρισης"
       ],
       "Application problem": [
         "Πρόβλημα εφαρμογής"
@@ -3566,6 +3466,9 @@
       ],
       "Could not unlock this item": [
         "Αδυναμία ξεκλείδωσης αυτού του στοιχείου"
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου από τη συσκευή σας. Μπορεί να έχει μετακινηθεί, διαγραφεί ή το πρόγραμμα περιήγησης να έχασε πρόσβαση σε αυτό. Μεταφέρετε το ξανά ή ανεβάστε το με το κουμπί «Μεταφόρτωση»."
       ],
       "Creating documents in non-folders is not allowed": [
         "Η δημιουργία εγγράφων σε μη φακέλους δεν επιτρέπεται"
@@ -12552,9 +12455,6 @@
       ],
       "Birthday": [
         "Γενέθλια"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Bring your Google Drive files to ${ DRIVE_APP_NAME }": [
         "Μεταφέρετε τα αρχεία σας από το Google Drive στο ${ DRIVE_APP_NAME }"
