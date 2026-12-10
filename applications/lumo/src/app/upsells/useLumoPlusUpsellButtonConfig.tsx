@@ -2,15 +2,21 @@ import { useMemo } from 'react';
 
 import { c } from 'ttag';
 
+import { useConfig } from '@proton/app-context/useConfig';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
+import { useSubscriptionModalRaw } from '@proton/payments-hooks/subscription/subscriptionModalContext';
+import { CYCLE, PLANS } from '@proton/payments/core/constants';
+import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
-import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { LUMO_SHORT_APP_NAME, UPSELL_COMPONENT } from '@proton/shared/lib/constants';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
+import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 
 import { LUMO_PLUS_UPGRADE_PATH, LUMO_SIGNUP_PATH } from '../constants';
 import { useLumoPlanOptions } from '../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../hooks/useLumoPlan';
 import { useIsGuest } from '../providers/IsGuestProvider';
+import { sendSubscriptionModalInitializedEvent, sendSubscriptionModalSubscribedEvent } from '../util/telemetry';
 import { openLumoUpsellModal, useLumoUpsellModal } from './providers/LumoUpsellModalProvider';
 
 interface UpsellConfigOptions {
@@ -26,6 +32,9 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
     const { upgradePlanName } = useLumoPlanOptions();
 
     const guestModal = useModalStateObject();
+
+    const openSubscriptionModal = useSubscriptionModalRaw();
+    const { APP_NAME } = useConfig();
 
     return useMemo(() => {
         if (loadingOffer) {
@@ -86,8 +95,21 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
         }
 
         if (canShowLumoUpsellB2C) {
+            const openLumoPlusCheckout = () => {
+                const upsellRef = getUpsellRefFromApp({ app: APP_NAME, feature, component: UPSELL_COMPONENT.BUTTON });
+                sendSubscriptionModalInitializedEvent(upsellRef);
+                void openSubscriptionModal({
+                    step: SUBSCRIPTION_STEPS.CHECKOUT,
+                    plan: PLANS.LUMO,
+                    disablePlanSelection: true,
+                    maximumCycle: CYCLE.YEARLY,
+                    upsellRef,
+                    onSubscribed: () => sendSubscriptionModalSubscribedEvent(upsellRef),
+                });
+            };
+
             return {
-                path: LUMO_PLUS_UPGRADE_PATH,
+                onUpgrade: openLumoPlusCheckout,
                 getChatCTAContent: () => c('collider_2025: Link').t`add ${LUMO_SHORT_APP_NAME} Plus`,
                 showInSidebar: true,
                 showInNavbar: false,
@@ -117,6 +139,8 @@ const useLumoPlusUpsellButtonConfig = (feature: UPSELL_FEATURE, options?: Upsell
         canShowLumoUpsellB2B,
         feature,
         guestModal,
+        openSubscriptionModal,
+        APP_NAME,
     ]);
 };
 
