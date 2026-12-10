@@ -328,6 +328,8 @@ const endsFork = {
     params: ({ event }: LoginDoneEvent) => ({ result: event.output.loginResult }),
 };
 
+const isForkHandover = { type: 'isForkHandover' as const, params: ({ event }: LoginDoneEvent) => event.output };
+
 /** Shows the page the login stopped at, with the sign-in of the fork it belongs to, or leaves for the app. */
 const loginOpenedActions = [
     { type: 'applyLoginResult' as const, params: ({ event }: LoginDoneEvent) => event.output },
@@ -350,6 +352,8 @@ const resolvedActions = [
 ];
 
 const onResolved = [
+    // Not a login: the desktop app would reset its other views, stopping the fork in the view the page runs in
+    { guard: isForkHandover, target: 'redirecting', actions: [...resolvedActions, 'forgetFork' as const] },
     {
         guard: isLoginDone,
         target: 'redirecting',
@@ -636,6 +640,9 @@ export const publicAppStateMachine = setup({
                 context.pathname === '/' ||
                 [...loginPaths, ...ephemeralLoginPaths].some((pathname) => context.pathname === pathname)),
         isLoginDone: (_, { result }: { result: LoginResult }) => result.type === 'done',
+        /** The fork the page opened on went to its app with a session that was already signed in. */
+        isForkHandover: (_, { loginResult, forkSignIn }: LoginOutcome) =>
+            loginResult.type === 'done' && forkSignIn !== undefined,
         /**
          * A login that leaves for the app, or ends on the desktop or extension result, used up the fork. One that ends on
          * the app being unsupported (e.g. blocked for the organization) can't use it. A desktop push that failed keeps it,

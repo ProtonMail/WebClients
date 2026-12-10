@@ -983,6 +983,36 @@ describe('publicAppStateMachine', () => {
             expect(actor.getSnapshot().matches({ page: 'opening' })).toBe(true);
         });
 
+        it("reports no login when the page hands a session that was already signed in to the fork's app", async () => {
+            const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
+            const { actor, followLoginResult, forgetFork, reportLogin } = start({
+                pathname: ACCOUNT_PATHS.AUTHORIZE,
+                resolve: async () => ({
+                    forkState,
+                    loginResult: doneResult,
+                    forkSignIn: { session, data: forkState, completedInterruptions: [] },
+                }),
+            });
+            await waitFor(actor, (state) => state.matches({ page: 'redirecting' }));
+            expect(followLoginResult).toHaveBeenCalledWith(doneResult);
+            expect(forgetFork).toHaveBeenCalledTimes(1);
+            expect(reportLogin).not.toHaveBeenCalled();
+        });
+
+        it("reports a login that signs in on the page and goes on to the fork's app", async () => {
+            const forkState = { type: SSOType.Proton, payload: { forkParameters: {} } } as unknown as ProduceForkData;
+            const { actor, reportLogin } = start({
+                pathname: ACCOUNT_PATHS.LOGIN,
+                initialSessionsLength: 0,
+                forkState,
+                login: async () => ({ type: 'produce-fork', payload: { session, data: forkState } }),
+                produceFork: async () => doneResult,
+            });
+            actor.send({ type: 'login.requested', session });
+            await waitFor(actor, (state) => state.matches({ page: { ready: { redirect: 'pending' } } }));
+            expect(reportLogin).toHaveBeenCalledTimes(1);
+        });
+
         it('keeps the screen loading while a finished login leaves the page', async () => {
             const { actor } = start({
                 pathname: ACCOUNT_PATHS.SWITCH,
