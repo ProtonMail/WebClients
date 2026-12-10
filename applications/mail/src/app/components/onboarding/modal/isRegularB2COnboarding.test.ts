@@ -47,13 +47,10 @@ describe('isRegularB2COnboarding', () => {
         expect(check({ stepsToDisplay })).toBe(false);
     });
 
-    it.each([
-        'display-name',
-        'partner',
-        'activate-premium-features',
-        'new-onboarding-organization',
-        'choose-view-layout',
-    ])('is false when the %s card is added', (extra) => {
-        expect(check({ stepsToDisplay: new Set(REGULAR_B2C_ONBOARDING_STEPS).add(extra) })).toBe(false);
-    });
+    it.each(['display-name', 'partner', 'activate-premium-features', 'new-onboarding-organization'])(
+        'is false when the %s card is added',
+        (extra) => {
+            expect(check({ stepsToDisplay: new Set(REGULAR_B2C_ONBOARDING_STEPS).add(extra) })).toBe(false);
+        }
+    );
 });

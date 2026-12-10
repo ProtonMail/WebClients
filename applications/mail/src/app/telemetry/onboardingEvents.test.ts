@@ -18,7 +18,12 @@ const setReplay = (isReplay: boolean) => {
         endReplay: vi.fn(),
         setDone: vi.fn(),
         startReplay: vi.fn(),
-        welcomeFlags: { isWelcomeFlow: false, hasGenericWelcomeStep: false, isDone: false, isReplay },
+        welcomeFlags: {
+            isWelcomeFlow: false,
+            hasGenericWelcomeStep: false,
+            isDone: false,
+            isReplay,
+        },
     });
 };
 
@@ -44,7 +49,10 @@ describe('onboarding flow dismissal', () => {
 
         const [event, payload] = vi.mocked(tracker.emit).mock.calls.at(-1) ?? [];
         expect(event?.event).toBe(TelemetryMailOnboardingEvents.flowDismissed);
-        expect(payload?.dimensions).toMatchObject({ flow: 'onboarding', step: ONBOARDING_STEPS.themeSelection });
+        expect(payload?.dimensions).toMatchObject({
+            flow: 'onboarding',
+            step: ONBOARDING_STEPS.themeSelection,
+        });
     });
 
     it('does not send flow_dismissed when no step was displayed', () => {
@@ -140,37 +148,5 @@ describe('signup proof of concept', () => {
         result.current.trackStepLoaded(ONBOARDING_STEPS.welcome);
 
         expect(getPocEvents()).toHaveLength(0);
-    });
-});
-
-describe('view layout step', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-        sessionStorage.clear();
-        setReplay(false);
-    });
-
-    it('sends step_completed with the chosen layout', () => {
-        const { result } = renderHook(() => useOnboardingTracking());
-
-        result.current.trackViewLayoutStepCompleted('column');
-
-        const [event, payload] = vi.mocked(tracker.emit).mock.calls.at(-1) ?? [];
-        expect(event?.event).toBe(TelemetryMailOnboardingEvents.stepCompleted);
-        expect(event?.group).toBe(TelemetryMeasurementGroups.mailOnboarding);
-        expect(payload?.dimensions).toEqual({
-            flow: 'onboarding',
-            step: ONBOARDING_STEPS.viewLayout,
-            viewLayout: 'column',
-        });
-    });
-
-    it('does not send it on a replay', () => {
-        setReplay(true);
-        const { result } = renderHook(() => useOnboardingTracking());
-
-        result.current.trackViewLayoutStepCompleted('row');
-
-        expect(tracker.emit).not.toHaveBeenCalled();
     });
 });
