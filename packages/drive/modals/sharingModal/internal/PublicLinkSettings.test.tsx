@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { createDomPageDriver } from '../../../modules/testing/domPageDriver';
+import { createHappyDomPageDriver } from '../../../modules/testing/happyDomPageDriver';
 import { Notifications, NotificationsText, ShareModalSettings } from '../../../modules/testing/pageObjects';
 import { MemberRole } from '../../../sdk';
 import { createDrive, openPublicLinkSettings, savedLink } from './SharingModal.setup';
 
-const driver = createDomPageDriver();
+const driver = createHappyDomPageDriver();
 const shareModalSettings = new ShareModalSettings(driver);
 const notifications = new Notifications(driver);
 

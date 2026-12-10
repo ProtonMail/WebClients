@@ -25,7 +25,8 @@ export default mergeConfig(sharedVitestConfig, {
     test: {
         pool: 'vmThreads',
         vmMemoryLimit: '400MB',
-        exclude: ['**/node_modules/**', 'e2e/**'],
+        // `*.browser.test.*` run in Chromium with vitest.browser.config.ts.
+        exclude: ['**/node_modules/**', 'e2e/**', '**/*.browser.test.{ts,tsx}'],
         setupFiles: ['./vitest.setup.ts'],
         server: {
             deps: {

@@ -54,6 +54,7 @@
         "format:write": "oxfmt --write",
         "lint": "oxlint --quiet",
         "test": "vitest",
+        "test:browser": "playwright install chromium && vitest run --config vitest.browser.config.ts",
         "test:ci": "vitest run"
     },
     "dependencies": {
@@ -104,6 +105,7 @@
         "@types/webpack-env": "catalog:",
         "@typescript/native": "catalog:",
         "@vitejs/plugin-react": "catalog:",
+        "@vitest/browser-playwright": "catalog:",
         "browserslist": "catalog:",
         "esbuild": "catalog:",
         "fake-indexeddb": "catalog:",
@@ -111,8 +113,10 @@
         "jsdom": "catalog:",
         "oxlint": "catalog:",
         "oxlint-tsgolint": "catalog:",
+        "playwright": "catalog:",
         "react-dom": "catalog:",
         "typescript": "catalog:",
+        "vite": "catalog:",
         "vitest": "catalog:",
         "webpack": "catalog:"
     }

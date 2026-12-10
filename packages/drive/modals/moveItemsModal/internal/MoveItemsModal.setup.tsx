@@ -8,9 +8,10 @@ import { useMoveItemsModal } from './MoveItemsModal';
 
 export const target = { name: 'Target folder', children: {} };
 export const file1 = { name: 'file1.txt' };
+export const file2 = { name: 'file2.txt' };
 
 /** The children of `parent`, by name. */
-const childrenOf = async (drive: FakeDriveClient, parent: NodeOrUid) => {
+export const childrenOf = async (drive: FakeDriveClient, parent: NodeOrUid) => {
     const children = new Map<string, string>();
     for await (const node of drive.iterateFolderChildren(parent)) {
         children.set(node.name.ok ? node.name.value : '', node.uid);
@@ -18,7 +19,7 @@ const childrenOf = async (drive: FakeDriveClient, parent: NodeOrUid) => {
     return children;
 };
 
-/** A volume with `config` in My files, and the UIDs of its top-level items by name. */
+/** A volume with `config` in My files, its root, and the UIDs of its top-level items by name. */
 export const createDrive = async (config: FakeVolumeConfig) => {
     const { drive, root } = createFakeDriveVolume(config);
     const uidOf = async (name: string) => {
@@ -28,7 +29,7 @@ export const createDrive = async (config: FakeVolumeConfig) => {
         }
         return uid;
     };
-    return { drive, uidOf };
+    return { drive, root, uidOf };
 };
 
 export function MoveItemsModalHost({ nodeUids }: { nodeUids: string[] }) {

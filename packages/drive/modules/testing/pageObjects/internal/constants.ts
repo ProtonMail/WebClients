@@ -72,6 +72,7 @@ export enum EmptyModalsText {
 
 export enum ShareModalText {
     header = 'Share',
+    publicLinkSettingsHeader = 'Public link settings',
     discardHeader = 'Discard changes?',
     stopSharingHeader = 'Stop sharing?',
     stopSharingText = 'This action will delete the link and revoke access for all users.',
