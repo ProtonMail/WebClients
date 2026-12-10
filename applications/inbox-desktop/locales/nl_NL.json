@@ -70,6 +70,9 @@
       "Force Reload": [
         "Opnieuw laden forceren"
       ],
+      "Help and feedback": [
+        "Help en feedback"
+      ],
       "Hide ${ MAIL_APP_NAME }": [
         "${ MAIL_APP_NAME } verbergen"
       ],
@@ -78,6 +81,9 @@
       ],
       "Minimize": [
         "Minimaliseren"
+      ],
+      "OK": [
+        "OK"
       ],
       "Paste": [
         "Plakken"
@@ -150,6 +156,9 @@
       ],
       "Uninstall ${ MAIL_APP_NAME }": [
         "Deinstalleer ${ MAIL_APP_NAME }"
+      ],
+      "Version ${ version } (${ buildInfo })\n${ pkg.config.copyright }": [
+        "Versie ${ version } (${ buildInfo }) ${ pkg.config.copyright }"
       ],
       "When hardware acceleration is enabled, the app uses your device's dedicated graphics hardware for rendering. This can cause compatibility issues on some systems.": [
         "Wanneer hardwareversnelling is ingeschakeld, gebruikt de app de gereserveerde grafische hardware van uw apparaat voor de weergave. Dit kan op sommige systemen compatibiliteitsproblemen veroorzaken."
@@ -258,11 +267,19 @@
       "File": [
         "Bestand"
       ],
+      "Help": [
+        "Help"
+      ],
       "View": [
         "Bekijken"
       ],
       "Window": [
         "Venster"
+      ]
+    },
+    "Title": {
+      "About ${ MAIL_APP_NAME }": [
+        "Over ${ MAIL_APP_NAME }"
       ]
     },
     "Unload warning": {
