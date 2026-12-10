@@ -813,6 +813,7 @@ export enum LUMO_UPSELL_PATHS {
     SKILL_LIMIT = 'skill-limit',
     SCHEDULE_LIMIT = 'schedule-limit',
     DESKTOP_APP_ONBOARDING = 'desktop-app-onboarding',
+    LUMO_CODE_ONBOARDING = 'lumo-code-onboarding',
 }
 
 export enum SHARED_UPSELL_PATHS {

@@ -270,6 +270,7 @@ enum LumoFeatureFlag {
     LumoArtifactsView = 'LumoArtifactsView',
     LumoArtifactsViewSpotlight = 'LumoArtifactsViewSpotlight',
     LumoAskUserQuestionsTool = 'LumoAskUserQuestionsTool',
+    LumoCodeOnboardingModal = 'LumoCodeOnboardingModal',
     LumoCreateScheduleTool = 'LumoCreateScheduleTool',
     LumoCustomAgents = 'LumoCustomAgents',
     LumoCustomize = 'LumoCustomize',

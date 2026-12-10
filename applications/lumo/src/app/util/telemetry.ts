@@ -908,6 +908,63 @@ export const sendDesktopAppOnboardingEndedEvent = ({
 };
 
 /*
+ * Lumo Code tour (web and desktop app, not the iOS/Android apps): Lumo Code, the API, then Lumo Ultra.
+ * `surface` says where it was shown; `stepCount` is 2 when the Ultra step was left out (the user
+ * already has Lumo Code, is in an organization, or can't buy a plan here).
+ */
+export type CodeOnboardingSurface = 'web' | 'desktop-app';
+export type CodeOnboardingStepName = 'lumo-code' | 'api' | 'ultra';
+export type CodeOnboardingEndMethod = 'close' | 'got-it' | 'see-plans';
+
+const sendLumoCodeOnboardingEvent = (eventType: string, eventData: Record<string, string>) => {
+    sendLumoCustomEvent('lumo-code-onboarding-event', {
+        eventType,
+        ...eventData,
+    });
+};
+
+export const sendCodeOnboardingShownEvent = ({
+    surface,
+    stepCount,
+}: {
+    surface: CodeOnboardingSurface;
+    stepCount: number;
+}) => {
+    sendLumoCodeOnboardingEvent('shown', { surface, stepCount: String(stepCount) });
+};
+
+/** Sent each time a step comes into view, so drop-off per step can be read. */
+export const sendCodeOnboardingStepViewedEvent = ({
+    surface,
+    step,
+}: {
+    surface: CodeOnboardingSurface;
+    step: CodeOnboardingStepName;
+}) => {
+    sendLumoCodeOnboardingEvent('step-viewed', { surface, step });
+};
+
+/** "Install Lumo Code" opened proton.me/lumo/code; the tour stays open. */
+export const sendCodeOnboardingInstallClickedEvent = ({ surface }: { surface: CodeOnboardingSurface }) => {
+    sendLumoCodeOnboardingEvent('install-clicked', { surface });
+};
+
+/** How the tour ended and on which step: × / Escape ('close'), "Got it", or "See plans". */
+export const sendCodeOnboardingEndedEvent = ({
+    surface,
+    step,
+    method,
+    stepCount,
+}: {
+    surface: CodeOnboardingSurface;
+    step: CodeOnboardingStepName;
+    method: CodeOnboardingEndMethod;
+    stepCount: number;
+}) => {
+    sendLumoCodeOnboardingEvent('ended', { surface, step, method, stepCount: String(stepCount) });
+};
+
+/*
  * Skills, scheduled tasks and Lumo Desktop connectors: how often each is added and deleted.
  * One event name per action, so each can be counted on its own; the properties only describe the
  * action and never carry a name, an id or any content. Edits and on/off toggles are not tracked.
