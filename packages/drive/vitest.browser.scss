@@ -1,0 +1,3 @@
+// The design system, as the apps load it (applications/drive/src/app/app.scss): browser tests check layout, so a
+// modal gets its height, a list its scroll area and a virtual list its window from these styles.
+@use '~@proton/styles/scss/proton-drive';

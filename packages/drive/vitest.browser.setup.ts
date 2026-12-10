@@ -3,6 +3,8 @@ import { afterEach, vi } from 'vitest';
 import type * as Zustand from 'zustand';
 import type { StateCreator } from 'zustand';
 
+import './vitest.browser.scss';
+
 // Same as the shared mockFlagSvg (`require.context` is webpack only), without the Vitest globals.
 // No Unleash mock: without a FlagProvider every flag is off.
 vi.mock('@proton/components/components/country/flag', () => ({ getFlagSvg: (flag: string) => flag }));
