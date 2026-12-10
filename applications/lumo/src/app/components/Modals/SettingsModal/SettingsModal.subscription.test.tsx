@@ -56,6 +56,10 @@ vi.mock('@proton/components/components/link/SettingsLink', async () => {
     };
 });
 vi.mock('../../../hooks/useGuestChatHandler', () => ({ useGuestChatHandler: () => ({ isGuest: false }) }));
+// The provider loads the catalog from the store only for the multi-subscription rules, off in these tests.
+vi.mock('../../../features/plan/useLumoEntitlementCatalog', () => ({
+    useLumoEntitlementCatalog: () => ({ entitlementCatalog: undefined, isLoading: false }),
+}));
 vi.mock('../../../providers/LumoThemeProvider', async (importOriginal) => ({
     ...(await importOriginal<typeof LumoTheme>()),
     useLumoTheme: () => ({ theme: 'light' }),

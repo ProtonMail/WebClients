@@ -14,6 +14,7 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { type LumoOffer, getBuyableLumoPlans, getLumoOffer } from '../features/plan/lumoOffer';
 import { type LumoTier, getLumoTier, getTierUpgrades } from '../features/plan/lumoTier';
+import { useLumoEntitlementCatalog } from '../features/plan/useLumoEntitlementCatalog';
 import { LUMO_USER_TYPE } from '../types';
 import { isNativeMobileApp } from '../util/userAgent';
 import { useIsGuest } from './IsGuestProvider';
@@ -47,7 +48,8 @@ export interface LumoPlanData {
     canShowTalkToAdminLumoUpsell: boolean;
     /**
      * What the user can do to get more: buy a plan, ask their admin, or nothing (`getLumoOffer`). `undefined` while the
-     * plan loads, so upsells don't show "Got it" before the real offer is known.
+     * plan (or, for subscribers with `LumoMultiSubscriptions` on, the entitlement catalog) loads, so upsells don't
+     * show "Got it" before the real offer is known.
      */
     offer?: LumoOffer;
     /** The Lumo plans the user can buy here, lowest first; `undefined` while loading. See `useLumoPlanOptions`. */
@@ -111,6 +113,10 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
     const [subscription, isSubscriptionLoading] = useSubscription();
     const [organization, isOrganizationLoading] = useOrganization();
     const isLumoPlans2026 = useFlag('LumoPlans2026');
+    const lumoMultiSubscriptions = useFlag('LumoMultiSubscriptions');
+    // The multi-subscription purchase rules need the entitlement catalog, and only subscribers need those rules.
+    const needsEntitlementCatalog = lumoMultiSubscriptions && toSubscriptionList(subscription).length > 0;
+    const { entitlementCatalog, isLoading: isCatalogLoading } = useLumoEntitlementCatalog(needsEntitlementCatalog);
 
     const isLoading = isUserLoading || isSubscriptionLoading || isOrganizationLoading;
 
@@ -191,18 +197,25 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
 
         const subscriptions = toSubscriptionList(subscription);
         const lumoTier = getLumoTier({ isGuest: false, hasLumoSeat, hasLumoB2B, isVisionary, subscriptions });
-        const buyableLumoPlans = getBuyableLumoPlans({
-            isLumoPlans2026,
-            isNativeMobileApp: isNativeMobileApp(),
-            tierUpgrades: getTierUpgrades(subscriptions),
-        });
-        const offer = getLumoOffer({
-            tier: lumoTier,
-            canBuyLumoSeat: showLumoUpsellFree || showLumoUpsellB2C || showLumoUpsellB2B,
-            canAskAdminForSeat: showTalkToAdminLumoUpsell && !hasLumoPlus,
-            canPay: userCanPay,
-            buyablePlans: buyableLumoPlans,
-        });
+        // While the catalog loads, what the user can buy isn't known yet. If it fails to load, the
+        // single-subscription rules apply.
+        const isOfferLoading = needsEntitlementCatalog && isCatalogLoading;
+        const buyableLumoPlans = isOfferLoading
+            ? undefined
+            : getBuyableLumoPlans({
+                  isLumoPlans2026,
+                  isNativeMobileApp: isNativeMobileApp(),
+                  tierUpgrades: getTierUpgrades({ subscriptions, lumoMultiSubscriptions, entitlementCatalog }),
+              });
+        const offer = buyableLumoPlans
+            ? getLumoOffer({
+                  tier: lumoTier,
+                  canBuyLumoSeat: showLumoUpsellFree || showLumoUpsellB2C || showLumoUpsellB2B,
+                  canAskAdminForSeat: showTalkToAdminLumoUpsell && !hasLumoPlus,
+                  canPay: userCanPay,
+                  buyablePlans: buyableLumoPlans,
+              })
+            : undefined;
 
         return {
             // Basic user classification
@@ -238,7 +251,18 @@ const AuthenticatedLumoPlanProvider = ({ children }: { children: ReactNode }) =>
             userIsMember,
             showForBusinessLink,
         };
-    }, [user, subscription, organization, isLoading, loadingDefaults, isLumoPlans2026]); // Only recalculate when these change
+    }, [
+        user,
+        subscription,
+        organization,
+        isLoading,
+        loadingDefaults,
+        isLumoPlans2026,
+        lumoMultiSubscriptions,
+        needsEntitlementCatalog,
+        isCatalogLoading,
+        entitlementCatalog,
+    ]); // Only recalculate when these change
 
     // Use the memoized value (which handles both loading and loaded states)
     return <LumoPlanContext.Provider value={value}>{children}</LumoPlanContext.Provider>;
