@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import type { IconComponent } from '@proton/icons/component';
 import { IcCreditCard } from '@proton/icons/icons/IcCreditCard';
-import type { MethodsHook } from '@proton/payments-hooks/react-extensions/useMethods';
+import type { MethodsHook, Props as MethodsHookProps } from '@proton/payments-hooks/react-extensions/useMethods';
 import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import { isSignupFlow } from '@proton/payments/core/helpers';
 import type { AvailablePaymentMethod, PaymentMethodFlow, SavedPaymentMethod } from '@proton/payments/core/interface';
@@ -93,4 +93,16 @@ export const sortMethodsBasedOnDevice = (availablePaymentMethods: AvailablePayme
         sortedPaymentMethods = [googlePay, ...everythingElse, applePay];
     }
     return sortedPaymentMethods.filter(isTruthy);
+};
+
+type MethodsSort = NonNullable<MethodsHookProps['sortNewMethods']>;
+
+export const combineMethodSorts = (
+    ...sortsFromLowestToHighestPriority: (MethodsSort | undefined)[]
+): MethodsSort | undefined => {
+    const activeSorts = sortsFromLowestToHighestPriority.filter(isTruthy);
+    if (activeSorts.length === 0) {
+        return undefined;
+    }
+    return (methods) => activeSorts.reduce((sortedMethods, sort) => sort(sortedMethods), methods);
 };

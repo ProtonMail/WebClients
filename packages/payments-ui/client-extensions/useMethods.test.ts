@@ -14,7 +14,7 @@ import type { MethodsHook } from '@proton/payments-hooks/react-extensions/useMet
 import { Autopay, PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type { AvailablePaymentMethod, SavedPaymentMethod } from '@proton/payments/core/interface';
 
-import { wrapMethods } from './useMethods';
+import { combineMethodSorts, wrapMethods } from './useMethods';
 
 const savedCard = (Brand: string): SavedPaymentMethod => ({
     ID: 'saved-1',
@@ -160,5 +160,37 @@ describe('new method views', () => {
             icon: IcCreditCard,
             text: 'New credit/debit card',
         });
+    });
+});
+
+describe('combineMethodSorts', () => {
+    const method = (type: PAYMENT_METHOD_TYPES): AvailablePaymentMethod => ({
+        type,
+        value: type,
+        isSaved: false,
+        isDefault: false,
+    });
+    const card = method(PAYMENT_METHOD_TYPES.CHARGEBEE_CARD);
+    const paypal = method(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL);
+    const bitcoin = method(PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN);
+    const moveFirst = (first: AvailablePaymentMethod) => (methods: AvailablePaymentMethod[]) => [
+        first,
+        ...methods.filter((other) => other !== first),
+    ];
+
+    it('returns no sort when none is active', () => {
+        expect(combineMethodSorts(undefined, undefined)).toBeUndefined();
+    });
+
+    it('applies the active sorts in order, so the last one puts its method first', () => {
+        const sort = combineMethodSorts(moveFirst(paypal), undefined, moveFirst(bitcoin));
+
+        expect(sort?.([card, paypal, bitcoin])).toEqual([bitcoin, paypal, card]);
+    });
+
+    it('applies a single active sort as it is', () => {
+        const sort = combineMethodSorts(undefined, moveFirst(paypal));
+
+        expect(sort?.([card, bitcoin, paypal])).toEqual([paypal, card, bitcoin]);
     });
 });
