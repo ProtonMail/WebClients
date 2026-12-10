@@ -1976,6 +1976,9 @@
       ],
       "Website access problem": [
         "Problema d'acces a la web"
+      ],
+      "Admin Console problem": [
+        "Problema a la consola d'administració"
       ]
     },
     "Button": {
@@ -3347,7 +3350,7 @@
         "Això podria passar si s'han suprimit els permisos o s'ha canviat la contrasenya."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your account.": [
-        "Per continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
+        "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar el vostre compte."
       ],
       "To continue receiving and sending Gmail messages in ${ BRAND_NAME }, please reconnect your accounts.": [
         "Per a continuar rebent i enviant missatges de Gmail a ${ BRAND_NAME }, torneu a connectar els vostres comptes."
@@ -4666,7 +4669,10 @@
         "No s'han pogut carregar algunes invitacions"
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
-        "Necessiteu una adreça de ${ BRAND_NAME } per importar el correu electrònic, els calendaris i els contactes."
+        "Necessiteu una adreça de ${ BRAND_NAME } per a importar el correu electrònic, els calendaris i els contactes."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "No s'ha pogut llegir aquest fitxer del vostre dispositiu. Potser s'ha mogut o s'ha eliminat, o bé el navegador n'ha perdut l'accés. Torneu-lo a arrossegar o carregueu-lo amb el botó Carrega."
       ]
     },
     "error": {
@@ -4735,7 +4741,7 @@
         "S'ha produït un error carregant el fitxer. No s'ha seleccionat cap fitxer."
       ],
       "Your file ${ formattedFilename } contains more than ${ maxContactString } contacts.": [
-        "El vostre fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
+        "El fitxer ${ formattedFilename } conté més de ${ maxContactString } contactes."
       ],
       "Your file ${ formattedFilename } has no contacts to be imported.": [
         "El vostre fitxer ${ formattedFilename } no conté contactes per importar."
@@ -8098,7 +8104,7 @@
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
       "We will redirect you to ${ IDEAL_WERO_BRAND_NAME } in a new browser tab to complete this transaction. If you use any pop-up blockers, please disable them to continue.": [
-        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per continuar."
+        "Us redirigirem a ${ IDEAL_WERO_BRAND_NAME } en una pestanya nova del navegador per a completar aquesta transacció. Si utilitzeu algun bloquejador de finestres emergents, desactiveu-lo per a continuar."
       ],
       "Can't read this file": [
         "No es pot llegir aquest fitxer"
@@ -8282,7 +8288,7 @@
         "S'ha interromput la importació"
       ],
       "Import paused": [
-        "S'ha pausat la importació"
+        "S'ha posat en pausa la importació"
       ],
       "Importing from Google Drive…": [
         "S'està important des de Google Drive…"
@@ -8306,7 +8312,7 @@
         "Per ajudar a mantenir el vostre compte segur, confirmeu que sou realment vós abans de continuar."
       ],
       "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
-        "${ BRAND_NAME } ha perdut l'accés al vostre Google Drive. Torneu-vos a connectar per continuar la importació."
+        "${ BRAND_NAME } ha perdut l'accés al vostre Google Drive. Torneu-vos a connectar per a continuar la importació."
       ],
       "${ current } of ${ total }": [
         "${ current } de ${ total }"
@@ -9161,13 +9167,13 @@
         "Comentaris addicionals"
       ],
       "Continue cancelling": [
-        "Continueu amb la cancel·lació"
+        "Continua amb la cancel·lació"
       ],
       "Main reason for cancelling": [
         "Motiu principal de la cancel·lació"
       ],
       "Skip feedback": [
-        "Ometre els comentaris"
+        "Omet els comentaris"
       ],
       "Environment compatible": [
         "Compatible amb l'entorn"
@@ -9653,7 +9659,7 @@
         "Una reunió activa alhora"
       ],
       "Screen-sharing": [
-        "Compartir pantalla"
+        "Compartició de pantalla"
       ],
       "Unlimited meetings per day": [
         "Reunions il·limitades per dia"
@@ -10515,10 +10521,10 @@
         "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME }"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with expanded access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés ampliat"
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant with limited access": [
-        "Assistent de redacció de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
+        "Assistent d'escriptura de ${ LUMO_SHORT_APP_NAME } amb accés limitat"
       ],
       "${ n } device": [
         "${ n } dispositiu",
@@ -12089,7 +12095,7 @@
         "Aviat se us redirigirà a PayPal per verificar el vostre pagament."
       ],
       "You will soon be redirected to verify your payment.": [
-        "Aviat se us redirigirà per verificar el vostre pagament."
+        "Aviat se us redirigirà per a verificar el pagament."
       ],
       "Your currency has been changed to euros (€) because SEPA bank transfers only support payments in euros.": [
         "La moneda s'ha canviat a euros (€) perquè les transferències bancàries SEPA només admeten pagaments en euros."
@@ -15316,7 +15322,7 @@
         "Ha finalitzat la importació."
       ],
       "Your import is in progress": [
-        "La vostra importació està en curs"
+        "La importació està en curs"
       ],
       "Welcome to ${ DRIVE_APP_NAME }": [
         "Us donem la benvinguda a ${ DRIVE_APP_NAME }"

@@ -1577,7 +1577,7 @@
         "${ quantity } anpassade domäner"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Managed Service Provider": [
         "Hanterad tjänsteleverantör"
@@ -1969,6 +1969,9 @@
       ],
       "Website access problem": [
         "Problem med åtkomst till webbplats"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ]
     },
     "Button": {
@@ -3364,7 +3367,7 @@
         "Du kan nu skicka e-post från ${ BRAND_NAME } med denna adress."
       ],
       "Enough room for years of emails, attachments and more.": [
-        "\nTillräckligt med utrymme för år av e-post, bilagor och mer."
+        "Tillräckligt med utrymme för år av e-post, bilagor och mer."
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Tråkigt att du lämnar oss. Om du har en stund över skulle vi verkligen uppskatta att höra varför du vill avbryta Din feedback hjälper oss att göra ${ BRAND_NAME } bättre för alla."
@@ -4654,6 +4657,9 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Du behöver en ${ BRAND_NAME }-adress för att importera din e-post, dina kalendrar och dina kontakter."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Kunde inte läsa den här filen från din enhet. Den kan ha flyttats eller tagits bort, eller så har webbläsaren förlorat åtkomst till den. Dra den på nytt, eller ladda upp den med Uppladdningsknappen."
       ]
     },
     "error": {
@@ -6799,7 +6805,7 @@
         "Försök igen, använd en annan betalningsmetod eller kontakta PayPal för hjälp."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."

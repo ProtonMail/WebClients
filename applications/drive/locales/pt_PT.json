@@ -1834,6 +1834,9 @@
       ],
       "Sheets problem": [
         "Problema com as folhas"
+      ],
+      "Admin Console problem": [
+        "Problema da 'Consola de Administrador'"
       ]
     },
     "Button": {
@@ -4283,6 +4286,12 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Precisa de um endereço da ${ BRAND_NAME } para importar o seu ''e-mail'', calendários e contactos."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este ficheiro a partir do seu dispositivo. Este pode ter sido movido ou eliminado, ou o navegador perdeu o acesso ao mesmo. Largue-o novamente ou envie-o com o botão \"Enviar\"."
+      ],
+      "Too many server errors, please try again later": [
+        "Demasiados erros de servidor. Por favor, tente novamente mais tarde"
       ]
     },
     "Error importing calendar": {

@@ -1455,6 +1455,12 @@
       ],
       "OneDrive": [
         "OneDrive"
+      ],
+      "Resume import": [
+        "Import fortsetzen"
+      ],
+      "Resume in settings": [
+        "In den Einstellungen fortsetzen"
       ]
     },
     "Action: Docs": {
@@ -1970,6 +1976,9 @@
       ],
       "Website access problem": [
         "Zugriffsproblem auf eine Website"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ]
     },
     "Button": {
@@ -4661,6 +4670,9 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "Zum Importieren deiner E-Mails, Kalender und Kontakte ist eine ${ BRAND_NAME }-E-Mail-Adresse erforderlich."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Die Datei konnte nicht von deinem Gerät gelesen werden. Möglicherweise wurde sie verschoben oder gelöscht oder der Browser hat den Zugriff darauf verloren. Ziehe sie erneut hierher oder lade sie über die Schaltfläche „Hochladen“ erneut hoch."
       ]
     },
     "error": {
@@ -8327,6 +8339,48 @@
       ],
       "Unknown app": [
         "Unbekannte App"
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME } hat keinen Zugriff mehr auf Google Drive. Stelle die Verbindung erneut her, um den Import fortzusetzen."
+      ],
+      "${ current } of ${ total }": [
+        "${ current } von ${ total }"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "Bereits umgestiegen? ${ resumeSettingsLink }"
+      ],
+      "Find your files": [
+        "Dateien finden"
+      ],
+      "Resume or cancel your import": [
+        "Import fortsetzen oder abbrechen"
+      ],
+      "Runs in the background": [
+        "Wird im Hintergrund ausgeführt"
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "Der Import wurde aus einem unbekannten Grund angehalten. Du kannst versuchen, ihn fortzusetzen."
+      ],
+      "Storage almost full": [
+        "Speicherplatz fast aufgebraucht"
+      ],
+      "They'll be in a new folder in My files.": [
+        "Sie befinden sich in einem neuen Ordner unter „Meine Dateien“."
+      ],
+      "We're copying your files from Google Drive to ${ DRIVE_APP_NAME }.": [
+        "Deine Dateien werden von Google Drive nach ${ DRIVE_APP_NAME } kopiert."
+      ],
+      "You can close this and keep using ${ DRIVE_APP_NAME }.": [
+        "Dieses Fenster kann geschlossen werden, und ${ DRIVE_APP_NAME } kann weiterhin verwendet werden."
+      ],
+      "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
+        "Der Import wurde gestartet, wird jedoch pausiert, sobald der Speicherplatz aufgebraucht ist. Erweitere jetzt dein Abonnement, um alle deine Dateien übertragen zu können."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "Der Import wurde pausiert. Erweitere jetzt dein Abonnement, um auch die restlichen Dateien übertragen zu können."
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "Dein Speicherplatz ist fast aufgebraucht. Deshalb wurde dein Import angehalten, damit genügend Speicherplatz für neue E-Mails bleibt. Du kannst ihn trotzdem in den Einstellungen fortsetzen oder dein Abonnement erweitern, um mehr Speicherplatz zu erhalten."
       ]
     },
     "info": {
@@ -9435,6 +9489,12 @@
       ],
       "Customer Support": [
         "Kundensupport"
+      ],
+      "Cancel your import in settings": [
+        "Import in den Einstellungen abbrechen"
+      ],
+      "Resume or cancel your import in settings": [
+        "Import in den Einstellungen fortsetzen oder abbrechen"
       ]
     },
     "List title": {
@@ -15386,6 +15446,18 @@
       ],
       "Sign-in blocked": [
         "Anmeldung blockiert"
+      ],
+      "Nothing to import": [
+        "Nichts zu importieren"
+      ],
+      "Your import is paused": [
+        "Dein Import wurde angehalten"
+      ],
+      "Your import is paused to save space": [
+        "Dein Import wurde pausiert, um Speicherplatz freizuhalten"
+      ],
+      "Your import was interrupted": [
+        "Der Import wurde unterbrochen"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -16516,6 +16588,24 @@
       "API access, with ${ credits } credit a month per user": [
         "API-Zugriff mit ${ credits } Credit pro Monat und Benutzer",
         "API-Zugriff mit ${ credits } Credits pro Monat und Benutzer"
+      ],
+      "Everything in Basic, and:": [
+        "Alles aus dem Basic-Abonnement und zusätzlich:"
+      ],
+      "Everything in Free, and:": [
+        "Alles aus dem Free-Abonnement und zusätzlich:"
+      ],
+      "Everything in Plus, and:": [
+        "Alles aus dem Plus-Abonnement und zusätzlich:"
+      ],
+      "Limited Skills, Projects, and scheduled tasks": [
+        "Begrenzte Anzahl an Skills, Projekten und geplanten Aufgaben"
+      ],
+      "Maximum Skills and Projects": [
+        "Maximale Anzahl an Skills und Projekten"
+      ],
+      "More Skills, Projects, and scheduled tasks": [
+        "Mehr Skills, Projekte und geplante Aufgaben"
       ]
     },
     "lumo_2026: Info": {
