@@ -2,6 +2,7 @@ import type { TimeoutIntervalsState } from '../../lib/eventManager/TimeoutInterv
 import type { VisibilityState } from '../../lib/eventManager/VisibilityState';
 import createEventManager from '../../lib/eventManager/eventManager';
 import type { EventManagerIntervalTypes, EventManagerIntervals } from '../../lib/eventManager/eventManagerIntervals';
+import { trackPendingAction } from '../../lib/eventNotifier/pendingActions';
 
 const mockApi = (responses: any) => {
     let i = 0;
@@ -193,6 +194,101 @@ describe('event manager', () => {
 
             eventManager.reset();
             vi.useRealTimers();
+        });
+    });
+
+    describe('pending actions', () => {
+        const createDeferred = () => {
+            let resolve!: () => void;
+            const promise = new Promise<void>((res) => {
+                resolve = res;
+            });
+            return { promise, resolve };
+        };
+
+        const flushAll = () => {
+            return new Promise((resolve) => setTimeout(resolve, 0));
+        };
+
+        /** Like the api: the latest request responds when told to, any request rejects with an AbortError once aborted */
+        const createControlledGetEvents = () => {
+            const pending: ((value: unknown) => void)[] = [];
+            const getEvents = vi.fn(({ signal }: { signal: AbortSignal }) => {
+                return new Promise((resolve, reject) => {
+                    pending.push(resolve);
+                    signal.addEventListener('abort', () => {
+                        const error = new Error('Aborted');
+                        error.name = 'AbortError';
+                        reject(error);
+                    });
+                });
+            });
+            const respond = (value: unknown) => {
+                pending.pop()?.(value);
+            };
+            return { getEvents, respond };
+        };
+
+        const timeoutIntervalsState = createMockTimeoutIntervalsState({ foreground: 1000, background: 1000 });
+
+        it('waits for pending actions before fetching events', async () => {
+            const getEvents = mockApi([{ EventID: '2', More: 0 }]);
+            const eventManager = createEventManager({ eventID: '1', getEvents, timeoutIntervalsState });
+            const action = createDeferred();
+            void trackPendingAction(action.promise);
+
+            const call = eventManager.call('Ping');
+            await flushAll();
+            expect(getEvents).not.toHaveBeenCalled();
+
+            action.resolve();
+            await call;
+            expect(getEvents).toHaveBeenCalledTimes(1);
+
+            eventManager.reset();
+        });
+
+        it('waits for an action started after a call was queued, once the call before it is aborted', async () => {
+            const { getEvents, respond } = createControlledGetEvents();
+            const eventManager = createEventManager({ eventID: '1', getEvents, timeoutIntervalsState });
+
+            const inFlightCall = eventManager.call('Ping');
+            await flushAll();
+            expect(getEvents).toHaveBeenCalledTimes(1);
+            const queuedCall = eventManager.call('Ping');
+
+            // What an action does when it starts
+            const action = createDeferred();
+            void trackPendingAction(action.promise);
+            eventManager.stop();
+            await flushAll();
+            expect(getEvents).toHaveBeenCalledTimes(1);
+
+            action.resolve();
+            await flushAll();
+            expect(getEvents).toHaveBeenCalledTimes(2);
+
+            respond({ EventID: '2', More: 0 });
+            await Promise.all([inFlightCall, queuedCall]);
+
+            eventManager.reset();
+        });
+
+        it('does not fetch events when stopped while waiting for pending actions', async () => {
+            const getEvents = mockApi([{ EventID: '2', More: 0 }]);
+            const eventManager = createEventManager({ eventID: '1', getEvents, timeoutIntervalsState });
+            const action = createDeferred();
+            void trackPendingAction(action.promise);
+
+            const call = eventManager.call('Ping');
+            await flushAll();
+            eventManager.stop();
+            action.resolve();
+            await call;
+
+            expect(getEvents).not.toHaveBeenCalled();
+
+            eventManager.reset();
         });
     });
 
