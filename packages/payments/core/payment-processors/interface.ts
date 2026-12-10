@@ -2,14 +2,8 @@ import type { PAYMENT_METHOD_TYPES } from '../constants';
 import type { PaymentProcessor } from './paymentProcessor';
 
 export type PaymentProcessorType =
-    | 'chargebee-card'
-    | 'chargebee-paypal'
-    | 'saved-chargebee'
-    | 'chargebee-bitcoin'
-    | PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT
-    | PAYMENT_METHOD_TYPES.APPLE_PAY
-    | PAYMENT_METHOD_TYPES.GOOGLE_PAY
-    | PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL;
+    | Exclude<PAYMENT_METHOD_TYPES, PAYMENT_METHOD_TYPES.CASH | PAYMENT_METHOD_TYPES.TOKEN>
+    | 'saved-chargebee';
 
 export interface PaymentProcessorHook {
     fetchPaymentToken: () => Promise<unknown>;

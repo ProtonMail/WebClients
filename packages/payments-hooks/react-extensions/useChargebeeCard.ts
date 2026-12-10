@@ -188,7 +188,7 @@ export const useChargebeeCard = (
         reset,
         userInitiatedProcessing,
         meta: {
-            type: 'chargebee-card',
+            type: PAYMENT_METHOD_TYPES.CHARGEBEE_CARD,
         },
     };
 };

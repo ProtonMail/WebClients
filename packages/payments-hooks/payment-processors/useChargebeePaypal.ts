@@ -1,3 +1,4 @@
+import { PAYMENT_METHOD_TYPES } from '@proton/payments/core/constants';
 import type {
     AmountAndCurrency,
     ChargeableV5PaymentParameters,
@@ -29,7 +30,7 @@ export interface Dependencies {
 }
 
 export type ChargebeePaypalProcessorHook = Omit<WalletProcessorHook, 'meta'> & {
-    meta: { type: 'chargebee-paypal' };
+    meta: { type: PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL };
 };
 
 export const useChargebeePaypal = (
@@ -45,6 +46,6 @@ export const useChargebeePaypal = (
 
     return {
         ...wallet,
-        meta: { type: 'chargebee-paypal' },
+        meta: { type: PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL },
     };
 };
