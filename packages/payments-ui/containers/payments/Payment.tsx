@@ -140,18 +140,8 @@ export const PaymentsNoApi = ({
     minCreditLabel,
 }: Props) => {
     useEffect(() => {
-        if (loading) {
-            return onMethod(undefined);
-        }
-        if (defaultMethod) {
+        if (!loading && defaultMethod) {
             onMethod(defaultMethod);
-            return;
-        }
-
-        const selectedMethod = allMethods.find((otherMethod) => otherMethod.value === method);
-        const firstMethod = allMethods[0];
-        if (!selectedMethod && firstMethod) {
-            onMethod(firstMethod);
         }
     }, [loading, allMethods.length]);
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useGetPaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { getPaymentMethods } from '@proton/payments/core/api/api';
@@ -85,7 +85,8 @@ export const useMethods = (
 ): MethodsHook => {
     const [fetched, setFetched] = useState<FetchedData>();
     // undefined means "no explicit choice yet", null means "explicitly cleared"
-    const [selectedValue, setSelectedValue] = useState<PaymentMethodType | null>();
+    const [chosenValue, setChosenValue] = useState<PaymentMethodType | null>();
+    const lastSelectedValueRef = useRef<PaymentMethodType>(undefined);
 
     const getPaymentStatus = useGetPaymentStatus();
 
@@ -140,18 +141,17 @@ export const useMethods = (
     const allMethods = [...usedMethods, ...newMethods];
     const lastUsedMethod = usedMethods[usedMethods.length - 1];
 
-    let selectedMethod: AvailablePaymentMethod | undefined = undefined;
-
-    if (selectedValue !== null) {
-        selectedMethod = allMethods.find(({ value }) => value === selectedValue) ?? allMethods[0];
-    }
+    const chosenMethod = allMethods.find(({ value }) => value === chosenValue);
+    const isChoiceCleared = chosenValue === null;
+    const isChoiceUnavailable = !!chosenValue && !chosenMethod && allMethods.length > 0;
+    const selectedMethod = isChoiceCleared ? undefined : (chosenMethod ?? allMethods[0]);
 
     const getSavedMethodByID = (paymentMethodID: string | undefined): SavedPaymentMethod | undefined =>
         savedMethods?.find(({ ID }) => ID === paymentMethodID);
 
     const selectMethod = (id?: PaymentMethodType) => {
         if (!id) {
-            setSelectedValue(null);
+            setChosenValue(null);
             return;
         }
 
@@ -160,19 +160,24 @@ export const useMethods = (
             if (method.value !== selectedMethod?.value) {
                 onMethodChanged?.(method);
             }
-            setSelectedValue(method.value);
+            setChosenValue(method.value);
         }
 
         return method;
     };
 
     useEffect(() => {
-        if (!selectedMethod || selectedMethod.value === selectedValue) {
-            return;
+        if (isChoiceUnavailable) {
+            setChosenValue(undefined);
         }
+    }, [isChoiceUnavailable]);
 
-        setSelectedValue(selectedMethod.value);
-        if (selectedValue !== undefined) {
+    useEffect(() => {
+        const previousValue = lastSelectedValueRef.current;
+        lastSelectedValueRef.current = selectedMethod?.value;
+
+        const isAutomaticChange = selectedMethod?.value !== previousValue && selectedMethod?.value !== chosenValue;
+        if (selectedMethod && isAutomaticChange) {
             onMethodChanged?.(selectedMethod);
         }
     }, [selectedMethod?.value]);
