@@ -18,18 +18,24 @@ const setNodeEnv = (value: string) => {
     process.env.NODE_ENV = value;
 };
 
+const setLocation = (url: string) => {
+    vi.stubGlobal('location', new URL(url));
+};
+
 describe('isUnleashToolbarEnabled', () => {
     const originalNodeEnv = process.env.NODE_ENV;
 
     beforeEach(() => {
         setWebDriver(false);
         setNodeEnv('production');
+        setLocation('https://example.com');
         mockIsDevOrBlackHost.mockReturnValue(false);
     });
 
     afterEach(() => {
         setNodeEnv(originalNodeEnv as string);
         window.localStorage.clear();
+        vi.unstubAllGlobals();
         vi.clearAllMocks();
     });
 
@@ -59,6 +65,14 @@ describe('isUnleashToolbarEnabled', () => {
 
         expect(isUnleashToolbarEnabled()).toBe(true);
         expect(mockIsDevOrBlackHost).toHaveBeenCalledWith(window.location.host);
+    });
+
+    it('returns true in a development build on localhost when the opt-in key is set', () => {
+        setNodeEnv('development');
+        setLocation('http://localhost:8080');
+        window.localStorage.setItem(ENABLE_UNLEASH_TOOLBAR_KEY, 'true');
+
+        expect(isUnleashToolbarEnabled()).toBe(true);
     });
 
     it('returns false in a production build on a dev or black host even when the opt-in key is set', () => {
