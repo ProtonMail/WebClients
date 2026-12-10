@@ -199,9 +199,6 @@
       "Get the apps": [
         "Obtener las aplicaciones"
       ],
-      "Get the deal": [
-        "Obtener la promoción"
-      ],
       "Get verification code": [
         "Obtener código de verificación"
       ],
@@ -686,106 +683,6 @@
         "El espacio de almacenamiento se distribuye entre todos los servicios de ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Aproveche la oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/mes"
-      ],
-      "15 GB storage": [
-        "15 GB de almacenamiento"
-      ],
-      "2 individual accounts": [
-        "2 cuentas individuales"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de almacenamiento seguro"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB de almacenamiento: 40 veces el plan actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de almacenamiento seguro"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de almacenamiento seguro"
-      ],
-      "6 individual accounts": [
-        "6 cuentas individuales"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autenticador de 2FA integrado"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Los descuentos se basan en el precio mensual estándar. Su suscripción se renovará a la tarifa anual estándar cuando finalice el ciclo de facturación."
-      ],
-      "Online document editor": [
-        "Editor de documentos en línea"
-      ],
-      "Recover previous file versions": [
-        "Recupere las versiones anteriores de sus archivos"
-      ],
-      "Stronger protection against cyber threats": [
-        "Más protección contra las ciberamenazas"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Carpetas, etiquetas y filtros ilimitados"
-      ],
-      "Use your own email domain": [
-        "Use un dominio de correo electrónico propio"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } y ${ VPN_SHORT_APP_NAME } prémium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Los mejores descuentos del año"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "por 12 meses"
-      ],
-      "Last chance to save big": [
-        "Última oportunidad para ahorrar mucho"
-      ],
-      "Protect your entire tribe": [
-        "Proteja a toda su tribu"
-      ],
-      "Protection for two in a single plan": [
-        "Protección para dos en un solo plan"
-      ]
-    },
     "Billing cycle option": {
       "${ n } month": [
         "${ n } mes",
@@ -831,6 +728,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problema con ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problema con la Consola de Administración"
       ],
       "Application problem": [
         "Problema con la aplicación"
@@ -2408,9 +2308,6 @@
       "Chat expiring very soon": [
         "El chat expira muy pronto"
       ],
-      "Chat usage isn't broken down by model. Select All models to include it.": [
-        "El uso del chat no se desglosa por modelo. Seleccione todos los modelos para incluirlo."
-      ],
       "Check this is the site you expect to visit": [
         "Verifique que este sea el sitio que espera visitar."
       ],
@@ -2446,9 +2343,6 @@
       ],
       "Custom tools are functions in your own code, described in the OpenAI function format ${ functionTool }. You can mix them with server-side tools in one request.": [
         "Las herramientas personalizadas son funciones de su propio código, descritas en el formato de función de OpenAI ${ functionTool }. Puede combinarlas con herramientas del lado del servidor en una misma solicitud."
-      ],
-      "Daily usage by token type": [
-        "Uso diario por tipo de token"
       ],
       "Data needed: ${ missing }": [
         "Datos necesarios: ${ missing }"
@@ -2500,12 +2394,6 @@
       ],
       "Excluded": [
         "Excluido"
-      ],
-      "Expired ": [
-        "Expirada "
-      ],
-      "Expires ": [
-        "Expira "
       ],
       "Expires tomorrow": [
         "Expira mañana"
@@ -2642,14 +2530,11 @@
       "Monitor your API balance, tokens, and spending controls.": [
         "Monitoree su balance de la API, tokens y controles de consumo."
       ],
-      "Monitor your API usage and organization balance status.": [
-        "Monitoree el uso de la API y el estado del balance de la organización."
+      "Monitor your API usage.": [
+        "Monitoree el uso de su API."
       ],
       "Monitor your balance, usage, spending controls, and access.": [
         "Monitoree su balance, uso, controles de consumo y acceso."
-      ],
-      "Monitor your organization's API balance and token usage.": [
-        "Monitoree el balance de la API de su organización y el uso de tokens."
       ],
       "Monthly spending limit reached. Automatic top-ups are paused until next month.": [
         "Límite de consumo mensual alcanzado. Las recargas automáticas están pausadas hasta el próximo mes."
@@ -3118,9 +3003,6 @@
       "${ contextLength } context": [
         "${ contextLength } contexto"
       ],
-      "${ formattedAmount } per 1M tokens": [
-        "${ formattedAmount } por 1M de tokens"
-      ],
       "Added": [
         "Añadido"
       ],
@@ -3174,12 +3056,6 @@
       ],
       "Chat": [
         "Chat"
-      ],
-      "Chat input": [
-        "Entrada de chat"
-      ],
-      "Chat output": [
-        "Salida del chat"
       ],
       "Code language": [
         "Lenguaje del código"
@@ -3292,9 +3168,6 @@
       "Optional": [
         "Opcional"
       ],
-      "Organization API balance": [
-        "Balance de la API de la organización"
-      ],
       "Other": [
         "Otro"
       ],
@@ -3367,6 +3240,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Entrada no almacenada en caché"
+      ],
       "Unknown member": [
         "Miembro desconocido"
       ],
@@ -3393,6 +3269,14 @@
       ],
       "Zero-access encryption": [
         "Cifrado de acceso cero"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "almacenado en caché"
+      ],
+      "uncached": [
+        "sin almacenar en caché"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3683,17 +3567,11 @@
       "Expiring soon": [
         "Expirará pronto"
       ],
-      "Organization API requests are paused. Contact your organization administrator to top up the balance.": [
-        "Las solicitudes de la API de la organización están pausadas. Contacte al administrador de la organización para recargar el balance."
-      ],
       "The last payment did not go through.": [
         "No se procesó el último pago."
       ],
       "Your API balance is running low. Top up your balance to avoid interruptions.": [
         "Su balance de API está bajo. Recargue su balance para evitar interrupciones."
-      ],
-      "Your organization API balance is running low. Contact your organization administrator to avoid interruptions.": [
-        "El balance de la API de su organización está bajo. Contacte con el administrador de la organización para evitar interrupciones."
       ]
     },
     "collider_2025: Store name": {
@@ -3807,6 +3685,9 @@
       ],
       "API overview": [
         "Vista general de la API"
+      ],
+      "API usage": [
+        "Uso de la API"
       ],
       "API usage & balance": [
         "Uso y balance de la API"
@@ -8602,9 +8483,6 @@
         "${ urlCount } URL",
         "${ urlCount } URLs"
       ],
-      "Analysed a file": [
-        "Analicé un archivo"
-      ],
       "Analysing a file": [
         "Analizando un archivo",
         "Analizando archivos"
@@ -8633,9 +8511,6 @@
       ],
       "Checked prices": [
         "Revisé los precios"
-      ],
-      "Checked the weather": [
-        "Comprobé el clima"
       ],
       "Checked the weather in ${ location }": [
         "Comprobé el tiempo en ${ location }"
@@ -8772,9 +8647,6 @@
       ],
       "Licking the notes into shape": [
         "Dando forma a las notas"
-      ],
-      "Looked at your image": [
-        "Miré su imagen"
       ],
       "Looked things up online": [
         "Busqué información en internet"
@@ -10954,9 +10826,6 @@
       "Device not found": [
         "Dispositivo no encontrado"
       ],
-      "Domain not available, try again later": [
-        "Dominio no disponible, inténtelo más tarde"
-      ],
       "Editing billing address is not available at the moment. Please try again later.": [
         "La edición de la dirección de facturación no está disponible en este momento. Inténtelo de nuevo más tarde."
       ],
@@ -10965,6 +10834,9 @@
       ],
       "Enter 6 digits": [
         "Ingrese 6 dígitos"
+      ],
+      "Enter a whole number": [
+        "Ingrese un número entero"
       ],
       "Enter your username without the domain (@example.com)": [
         "Ingrese su nombre de usuario sin el dominio (@ejemplo.com)"
@@ -12695,9 +12567,6 @@
       ],
       "Locked": [
         "Bloqueado"
-      ],
-      "Low balance ($5)": [
-        "Balance bajo ($5)"
       ],
       "max": [
         "máx."
@@ -15230,9 +15099,6 @@
       ],
       "Billing cycle": [
         "Ciclo de facturación"
-      ],
-      "Black Friday": [
-        "Black Friday"
       ],
       "Cancel ${ MAIL_SHORT_APP_NAME } subscription": [
         "Cancelar la subscripción a ${ MAIL_SHORT_APP_NAME }"
