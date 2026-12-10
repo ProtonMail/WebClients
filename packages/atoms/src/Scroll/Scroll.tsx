@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef, Ref } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
+import { tabbable } from 'tabbable';
+import { c } from 'ttag';
+
 import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import clsx from '@proton/utils/clsx';
 
@@ -14,6 +17,12 @@ export interface ScrollProps extends ComponentPropsWithoutRef<'div'> {
     customChildRef?: Ref<HTMLElement>;
     onScroll?: () => void;
     scrollContained?: boolean;
+    /**
+     * Makes the scrollable area a region with this name. Give one when the area can overflow: unless its content has
+     * something focusable, the area is then focusable itself, so keyboard users can scroll it, and screen readers
+     * announce its name instead of reading its content.
+     */
+    scrollLabel?: string;
 }
 
 export const Scroll = ({
@@ -24,12 +33,14 @@ export const Scroll = ({
     customChildRef,
     onScroll,
     scrollContained = false,
+    scrollLabel,
     ...rest
 }: ScrollProps) => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const scrollChildRef = useRef<HTMLDivElement>(null);
     const [showStartShadow, setShowStartShadow] = useState(false);
     const [showEndShadow, setShowEndShadow] = useState(false);
+    const [needsTabStop, setNeedsTabStop] = useState(false);
 
     const containersRefs = customContainerRef
         ? [scrollContainerRef, customContainerRef as Ref<HTMLDivElement>]
@@ -84,9 +95,19 @@ export const Scroll = ({
         );
     };
 
+    // Keyboard users scroll an overflowing area with its own tab stop, unless its content already has one: that would
+    // be an extra stop. Overflow and content don't change when scrolling, so this only runs when the sizes change.
+    const setTabStop = (container: HTMLDivElement) => {
+        const overflows = horizontal
+            ? container.scrollWidth > container.clientWidth
+            : container.scrollHeight > container.clientHeight;
+        setNeedsTabStop(overflows && tabbable(container).length === 0);
+    };
+
     useEffect(() => {
         const resizeObserver = new ResizeObserver(() => {
             setShadows(scrollContainerRef.current!, scrollChildRef.current!);
+            setTabStop(scrollContainerRef.current!);
         });
 
         resizeObserver.observe(scrollChildRef.current!);
@@ -115,6 +136,16 @@ export const Scroll = ({
         onScroll?.();
     };
 
+    // A named region is announced by its name on focus, and so is a group, instead of reading the content out
+    let role: 'region' | 'group' | undefined;
+    let label = scrollLabel;
+    if (scrollLabel) {
+        role = 'region';
+    } else if (needsTabStop) {
+        role = 'group';
+        label = c('Label').t`Scrollable content`;
+    }
+
     return (
         <div {...rest} className={clsx(horizontal ? 'scroll-outer-horizontal' : 'scroll-outer-vertical', className)}>
             <div
@@ -132,6 +163,9 @@ export const Scroll = ({
                 className={clsx('scroll-inner', scrollContained && 'scroll-inner--contained')}
                 ref={containerRefs}
                 onScroll={handleScroll}
+                tabIndex={needsTabStop ? 0 : undefined}
+                role={role}
+                aria-label={label}
             >
                 <div className="scroll-child" ref={childRefs}>
                     {children}
