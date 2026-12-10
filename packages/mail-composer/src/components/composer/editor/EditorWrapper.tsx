@@ -340,9 +340,8 @@ const EditorWrapper = ({
 
             const isInitialContentSetInEditor = editorReady && !isPlainText;
 
-            // We keep the old behavior of clearing the undo history where re-upload is not available
-            // (EO, or when the kill switch disables it)
-            if (isInitialContentSetInEditor && !canReuploadInlineImages) {
+            // Otherwise the first undo goes back to the empty editor, for example after switching back from plain text
+            if (isInitialContentSetInEditor) {
                 editorActionsRef.current?.clearUndoHistory?.();
             }
 
