@@ -876,106 +876,6 @@
         "Spațiul de stocare este partajat între toate serviciile ${ BRAND_NAME }."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "Get the deal": [
-        "Obțineți oferta"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/lună"
-      ],
-      "15 GB storage": [
-        "15 GB de stocare"
-      ],
-      "2 individual accounts": [
-        "2 conturi individuale"
-      ],
-      "2 TB of secure storage": [
-        "2 TB de stocare securizată"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB spațiu de stocare: de 40x mai mult față de planul actual"
-      ],
-      "3 TB of secure storage": [
-        "3 TB de stocare securizată"
-      ],
-      "500 GB of secure storage": [
-        "500 GB de stocare securizată"
-      ],
-      "6 individual accounts": [
-        "6 conturi individuale"
-      ],
-      "Built-in 2FA authenticator": [
-        "Autentificator 2FA încorporat"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "Reducerile se calculează față de prețul lunar standard. Abonamentul dvs. se va reînnoi la tariful anual standard atunci când se încheie ciclul de facturare."
-      ],
-      "Online document editor": [
-        "Editor de documente online"
-      ],
-      "Recover previous file versions": [
-        "Recuperați versiunile anterioare ale fișierelor"
-      ],
-      "Stronger protection against cyber threats": [
-        "Protecție mai puternică împotriva amenințărilor cibernetice"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Număr nelimitat de foldere, etichete și filtre"
-      ],
-      "Use your own email domain": [
-        "Utilizați propriul domeniu de e-mail"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } și ${ VPN_SHORT_APP_NAME } premium"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Cea mai mare promoție a anului"
-      ],
-      "Black Friday": [
-        "Black Friday"
-      ],
-      "for 12 months": [
-        "pentru 12 luni"
-      ],
-      "Last chance to save big": [
-        "Ultima șansă pentru o reducere mare"
-      ],
-      "Protect your entire tribe": [
-        "Protejați-vă întreaga familie"
-      ],
-      "Protection for two in a single plan": [
-        "Protecție pentru două persoane într-un singur plan"
-      ]
-    },
     "Browser": {
       "${ appName } Desktop application": [
         "Aplicația desktop ${ appName }"
@@ -984,6 +884,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "Problemă ${ LUMO_SHORT_APP_NAME }"
+      ],
+      "Admin Console problem": [
+        "Problemă consolă administrator"
       ],
       "Application problem": [
         "Problemă aplicație"
@@ -2431,9 +2334,6 @@
       "Device not found": [
         "Dispozitivul nu a fost găsit."
       ],
-      "Domain not available, try again later": [
-        "Domeniul nu este disponibil. Reîncercați mai târziu."
-      ],
       "Email is not valid": [
         "E-mailul nu este valid"
       ],
@@ -3147,6 +3047,11 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "Tehnologia de criptare ${ BRAND_NAME } semnifică faptul că nimeni nu vă poate accesa parola - nici măcar noi."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "Comentarii sau sugestii care nu s-au putut copia și au fost omise din copie: ${ count }",
+        "Comentarii sau sugestii care nu s-au putut copia și au fost omise din copie: ${ count }",
+        "Comentarii sau sugestii care nu s-au putut copia și au fost omise din copie: ${ count }"
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } zi",
         "${ daysRemaining } zile",
@@ -3658,6 +3563,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Hopa! Această foaie de calcul nu poate salva cele mai recente modificări, așa că s-a întrerupt editarea pentru a nu vă pierde munca."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Comentariile și sugestiile deschise sunt copiate în numele dvs.; fiecare indică autorul original, a cărui identitate nu poate fi verificată."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Deschideți ghidul pentru acțiuni recomandate și legături web utile."
@@ -4269,6 +4177,9 @@
       ],
       "Continue cancelling": [
         "Continuare anulare"
+      ],
+      "Copy comments and suggestions": [
+        "Copiere comentarii și sugestii"
       ],
       "Could you please let us know which provider?": [
         "Ați putea să ne spuneți care furnizor?"
@@ -7446,6 +7357,9 @@
       ],
       "Limited availability": [
         "Disponibilitate limitată"
+      ],
+      "Make a copy": [
+        "Creare copie"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
         "Creare copie la ${ DRIVE_APP_NAME }"

@@ -862,106 +862,6 @@
         "Depolama alanı tüm ${ BRAND_NAME } hizmetleri arasında paylaşılır."
       ]
     },
-    "bfcampaign2026: Action": {
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "Get the deal": [
-        "Fırsatı yakala"
-      ]
-    },
-    "bfcampaign2026: Info": {
-      "/month": [
-        "/ay"
-      ],
-      "15 GB storage": [
-        "15 GB depolama alanı"
-      ],
-      "2 individual accounts": [
-        "2 bireysel hesap"
-      ],
-      "2 TB of secure storage": [
-        "2 TB güvenli depolama alanı"
-      ],
-      "200 GB storage: 40x your current plan": [
-        "200 GB depolama alanı: Mevcut tarifenizin 40 katı"
-      ],
-      "3 TB of secure storage": [
-        "3 TB güvenli depolama alanı"
-      ],
-      "500 GB of secure storage": [
-        "500 GB güvenli depolama alanı"
-      ],
-      "6 individual accounts": [
-        "6 bireysel hesap"
-      ],
-      "Built-in 2FA authenticator": [
-        "Yerleşik iki faktörlü kimlik doğrulayıcı"
-      ],
-      "Discounts are based on standard monthly pricing. Your subscription will renew at the standard annual rate when the billing cycle ends.": [
-        "İndirimler, standart aylık fiyatlandırmaya göre hesaplanmıştır. Aboneliğiniz, fatura dönemi bittiğinde standart yıllık ücret üzerinden yenilenir."
-      ],
-      "Online document editor": [
-        "Çevrim içi belge düzenleyici"
-      ],
-      "Recover previous file versions": [
-        "Önceki dosya sürümlerini kurtarın"
-      ],
-      "Stronger protection against cyber threats": [
-        "Siber tehditlere karşı daha güçlü koruma"
-      ],
-      "Unlimited folders, labels, and filters": [
-        "Sınırsız sayıda klasör, etiket ve filtre"
-      ],
-      "Use your own email domain": [
-        "Kendi e-posta etki alanınızı kullanın"
-      ]
-    },
-    "bfcampaign2026: Info, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Drive first": {
-      "Premium ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ DRIVE_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Family, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Mail first": {
-      "Premium ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ MAIL_SHORT_APP_NAME }, ${ PASS_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Info, Pass first": {
-      "Premium ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME }, and ${ VPN_SHORT_APP_NAME }": [
-        "Ücretli ${ PASS_SHORT_APP_NAME }, ${ MAIL_SHORT_APP_NAME }, ${ DRIVE_SHORT_APP_NAME } ve ${ VPN_SHORT_APP_NAME }"
-      ]
-    },
-    "bfcampaign2026: Title": {
-      "Biggest sale of the year": [
-        "Yılın en büyük indirimi"
-      ],
-      "Black Friday": [
-        "Efsane Cuma"
-      ],
-      "for 12 months": [
-        "12 aylık"
-      ],
-      "Last chance to save big": [
-        "Büyük tasarruf için son fırsat"
-      ],
-      "Protect your entire tribe": [
-        "Kabilenizi koruyun"
-      ],
-      "Protection for two in a single plan": [
-        "Tek bir tarife ile iki kişilik koruma"
-      ]
-    },
     "Browser": {
       "${ appName } Desktop application": [
         "${ appName } bilgisayar uygulaması"
@@ -970,6 +870,9 @@
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } sorunu"
+      ],
+      "Admin Console problem": [
+        "Yönetici Konsolu sorunu"
       ],
       "Application problem": [
         "Uygulama sorunu"
@@ -2414,9 +2317,6 @@
       "Device not found": [
         "Aygıt bulunamadı"
       ],
-      "Domain not available, try again later": [
-        "Etki alanı kullanılamıyor. Bir süre sonra yeniden deneyin"
-      ],
       "Email is not valid": [
         "E-posta geçersiz"
       ],
@@ -3121,6 +3021,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME } şifreleme teknolojisi kimsenin parolanıza erişememesini sağlar. Biz bile erişemeyiz."
       ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "${ count } yorum veya öneri kopyalanamadı ve kopyaya dahil edilmedi.",
+        "${ count } yorum veya öneri kopyalanamadı ve kopyaya dahil edilmedi."
+      ],
       "${ daysRemaining } day": [
         "${ daysRemaining } gün",
         "${ daysRemaining } gün"
@@ -3625,6 +3529,9 @@
       ],
       "Oops! This spreadsheet can’t save your most recent edits, so we’ve paused editing to prevent you from losing your work.": [
         "Ne yazık ki bu elektronik tablodaki son düzenlemeleriniz kaydedilemedi. Bu nedenle çalışmalarınızı kaybetmemeniz için düzenleme özelliği duraklatıldı."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Açık yorumlar ve öneriler sizin adınıza kopyalanır. Her birinde kimliği doğrulanamayan asıl yazarı gösterilir."
       ],
       "Open the guide for recommended actions and helpful links.": [
         "Önerilen işlemler ve yararlı bağlantılar için rehberi açın."
@@ -4233,6 +4140,9 @@
       ],
       "Continue cancelling": [
         "İptal etmeye geç"
+      ],
+      "Copy comments and suggestions": [
+        "Yorumları ve önerileri kopyala"
       ],
       "Could you please let us know which provider?": [
         "Hangi hizmet sağlayıcı olduğunu belirtebilir misiniz?"
@@ -7325,6 +7235,9 @@
       ],
       "Limited availability": [
         "Sınırlı kullanılabilirlik"
+      ],
+      "Make a copy": [
+        "Kopyasını oluştur"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
         "${ DRIVE_APP_NAME } uygulamanızda kopyasını oluşturun"
