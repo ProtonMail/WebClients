@@ -555,9 +555,6 @@
       ]
     },
     "Error": {
-      "Authentication error": [
-        "Authenticatiefout"
-      ],
       "Incorrect backup password. Please try again.": [
         "Onjuist back-up wachtwoord. Probeer het opnieuw."
       ],
@@ -569,9 +566,6 @@
       ],
       "Request timed out": [
         "Reactietijd verzoek overschreden"
-      ],
-      "Something went wrong": [
-        "Er is iets fout gegaan."
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Verkeerde herstelzijn. Probeer opnieuw of probeer een andere herstelmethode."
@@ -589,20 +583,11 @@
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
         "Een ${ BRAND_NAME } account is vereist om end-to-end versleutelde synchronisatie tussen apparaten in te schakelen."
       ],
-      "Identity confirmed": [
-        "Identiteit bevestigd"
-      ],
       "Internet connection lost": [
         "Internetverbinding verbroken"
       ],
-      "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Het lijkt erop dat u al bent aangemeld bij ${ PASS_APP_NAME }. Als u probeert in te loggen met een ander account, log dan eerst uit bij de extensie."
-      ],
       "Loading": [
         "Laden"
-      ],
-      "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "${ PASS_APP_NAME } is meer dan een wachtwoordbeheerder en beschermt uw wachtwoord en uw persoonlijke e-mailadres via e-mailaliassen. Aangedreven door dezelfde technologie achter ${ MAIL_APP_NAME }, zijn je gegevens end-to-end versleuteld en alleen toegankelijk voor jou."
       ],
       "Protect your accounts with an extra layer of security.": [
         "Bescherm uw accounts met een extra beveiligingslaag."
@@ -618,9 +603,6 @@
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "U hebt de maximaal toegestane lengte van ${ maxLength } tekens bereikt."
-      ],
-      "You may close this tab.": [
-        "U kunt dit tabblad nu sluiten."
       ]
     },
     "Label": {
@@ -702,9 +684,6 @@
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
         "Hiermee creëert u een niet-versleutelde back-up en reset u de toepassing om de migratie fout op te lossen. U zult uw gegevens vanuit het back-upbestand moeten importeren nadat de reset is voltooid. Verwijder het back-upbestand zodra u klaar bent."
-      ],
-      "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Kan niet inloggen bij ${ PASS_APP_NAME }. ${ additionalMessage }"
       ]
     }
   }

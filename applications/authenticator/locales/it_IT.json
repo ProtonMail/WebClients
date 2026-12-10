@@ -555,9 +555,6 @@
       ]
     },
     "Error": {
-      "Authentication error": [
-        "Errore di autenticazione"
-      ],
       "Incorrect backup password. Please try again.": [
         "Password di backup errata. Riprova."
       ],
@@ -569,9 +566,6 @@
       ],
       "Request timed out": [
         "Timeout della richiesta"
-      ],
-      "Something went wrong": [
-        "Qualcosa è andato storto"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Frase di recupero errata. Riprova o usa un altro metodo di recupero."
@@ -589,20 +583,11 @@
       "A ${ BRAND_NAME } account is required to enable end-to-end encrypted sync between devices.": [
         "Un account ${ BRAND_NAME } è necessario per attivare la sincronizzazione crittografata end-to-end tra i dispositivi."
       ],
-      "Identity confirmed": [
-        "Identità confermata"
-      ],
       "Internet connection lost": [
         "Connessione ad Internet interrotta"
       ],
-      "It seems you are already logged in to ${ PASS_APP_NAME }. If you're trying to login with a different account, please logout from the extension first.": [
-        "Sembra che tu abbia già effettuato l'accesso a ${ PASS_APP_NAME }. Se stai provando ad accedere con un account differente, prima disconnetti l'estensione."
-      ],
       "Loading": [
         "Caricamento in corso"
-      ],
-      "More than a password manager, ${ PASS_APP_NAME } protects your password and your personal email address via email aliases. Powered by the same technology behind ${ MAIL_APP_NAME }, your data is end-to-end encrypted and is only accessible by you.": [
-        "Molto più che un gestore di password, ${ PASS_APP_NAME } protegge le tue password e i tuoi indirizzi email tramite gli alias. Grazie alla tecnologia che sta alla base di ${ MAIL_APP_NAME }, i tuoi dati sono crittografati end-to-end e rimangono accessibili solo a te."
       ],
       "Protect your accounts with an extra layer of security.": [
         "Proteggi i tuoi account con un ulteriore livello di sicurezza."
@@ -618,9 +603,6 @@
       ],
       "You have reached the maximum allowed length of ${ maxLength } characters.": [
         "Hai raggiunto la lunghezza massima consentita di ${ maxLength } caratteri."
-      ],
-      "You may close this tab.": [
-        "Puoi chiudere questa scheda."
       ]
     },
     "Label": {
@@ -702,9 +684,6 @@
       ],
       "This will create an unencrypted backup and reset the application to resolve the migration failure. You will need to import your data from the backup file after the reset completes. Delete the backup file once finished.": [
         "Questo creerà un backup non crittografato e reimposterà l'applicazione per risolvere l'errore di migrazione. Dovrai importare i tuoi dati dal file di backup dopo il completamento della reimpostazione. Elimina il file di backup una volta terminato."
-      ],
-      "Unable to sign in to ${ PASS_APP_NAME }. ${ additionalMessage }": [
-        "Impossibile accedere a ${ PASS_APP_NAME }. ${ additionalMessage }"
       ]
     }
   }
