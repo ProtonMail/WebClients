@@ -4,11 +4,9 @@ import { Route, Switch } from 'react-router-dom';
 import { c } from 'ttag';
 
 import UnauthenticatedApiProvider from '@proton/components/containers/api/UnauthenticatedApiProvider';
-import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 
 import AccountLoaderPage from '../AccountLoaderPage';
 import { ACCOUNT_PATHS, UNAUTHENTICATED_ROUTES } from '../accountPaths';
-import { signOutAllExternalSessions } from '../lite-app/actions/sign-out/api';
 import AuthDesktop from './fork/AuthDesktop';
 import AuthExtension from './fork/AuthExtension';
 import ExternalSSOConsumer from './fork/ExternalSSOConsumer';
@@ -29,7 +27,7 @@ import RemoveEmailContainer from './standalone/RemoveEmailContainer';
 import VerifyEmailContainer from './standalone/VerifyEmailContainer';
 import { PublicAppContext } from './state-machine/PublicAppContext';
 import { usePublicAppServices } from './state-machine/PublicAppServices';
-import { runLogin } from './state-machine/runLogin';
+import { runLoginRequest } from './state-machine/runLogin';
 
 /** The pages that render outside the public app's providers; anything else renders `children`. */
 const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
@@ -103,22 +101,11 @@ const PublicAppStandaloneRoutes = ({ children }: { children: ReactNode }) => {
                 <Route path={ACCOUNT_PATHS.SESSION_LIMIT}>
                     <SessionLimit
                         state={locationState.payload}
+                        api={services.api}
                         // The session is signed in, so Back offers it again or another account
                         onBack={() => publicApp.send({ type: 'switch.requested' })}
-                        onRetry={() => runLogin(publicApp, locationState.payload.session)}
-                        onSignOutOthers={(token) =>
-                            // Its error shows on the page
-                            getUIDApi(
-                                locationState.payload.session.data.UID,
-                                services.api
-                            )({
-                                ...signOutAllExternalSessions(token),
-                                silence: true,
-                            })
-                        }
-                        onUpgrade={() =>
-                            publicApp.send({ type: 'upgrade.started', session: locationState.payload.session })
-                        }
+                        onRetry={() => runLoginRequest(publicApp, { type: 'fork.retried' })}
+                        onUpgrade={() => publicApp.send({ type: 'upgrade.started' })}
                     />
                 </Route>
             )}

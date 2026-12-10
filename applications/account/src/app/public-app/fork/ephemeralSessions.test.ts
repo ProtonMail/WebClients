@@ -7,9 +7,11 @@ import {
     getPersistedSessions,
     setPersistedSession,
 } from '@proton/shared/lib/authentication/persistedSessionStorage';
+import { APPS } from '@proton/shared/lib/constants';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 
-import { signOutEphemeralSession } from './ephemeralSessions';
+import { type ProduceForkData, SSOType } from '../actions/forkInterface';
+import { getIsSignInForAnotherApp, signOutEphemeralSession } from './ephemeralSessions';
 
 /** Saves a session in this browser, as a sign-in does */
 const saveSession = async (localID: number, UID: string, ephemeral?: true) => {
@@ -64,5 +66,77 @@ describe('ephemeral sessions', () => {
         const session = await saveSession(1, 'browser', true);
         await expect(signOutEphemeralSession(getApi(true) as unknown as Api, session)).rejects.toThrow();
         expect(getPersistedSessions()).toHaveLength(1);
+    });
+});
+
+const getProtonForkData = ({
+    independent,
+    isDesktopFork = false,
+}: {
+    independent: boolean;
+    isDesktopFork?: boolean;
+}): ProduceForkData => ({
+    type: SSOType.Proton,
+    payload: {
+        forkParameters: {
+            state: 'state',
+            app: APPS.PROTONPASS,
+            localID: undefined,
+            independent,
+            forkVersion: 1,
+            prompt: undefined,
+            promptType: 'default',
+            promptBypass: 'sso',
+            payloadType: 'default',
+            forkChallenge: undefined,
+            payloadVersion: 1,
+            unauthenticatedReturnUrl: '',
+            returnUrl: undefined,
+            redirectUrl: null,
+        },
+        desktopForkParameters: isDesktopFork
+            ? {
+                  app: APPS.PROTONPASS,
+                  redirectUrl: undefined,
+                  qrCodePayload: {
+                      version: 0,
+                      userCode: 'ABCDEFGH',
+                      encodedBytes: undefined,
+                      childClientId: 'macos-pass',
+                  },
+              }
+            : undefined,
+    },
+});
+
+describe('getIsSignInForAnotherApp', () => {
+    it('is false without a fork', () => {
+        expect(getIsSignInForAnotherApp(null)).toBe(false);
+    });
+
+    it('is false for an OAuth fork', () => {
+        const oauthFork: ProduceForkData = {
+            type: SSOType.OAuth,
+            payload: {
+                oauthData: {
+                    clientID: 'client',
+                    oaSession: 'session',
+                    clientInfo: { ClientID: 'client', Name: 'Client', Logo: '', ModifyTime: 0, CreateTime: 0 },
+                },
+            },
+        };
+        expect(getIsSignInForAnotherApp(oauthFork)).toBe(false);
+    });
+
+    it('is false for a dependent Proton fork', () => {
+        expect(getIsSignInForAnotherApp(getProtonForkData({ independent: false }))).toBe(false);
+    });
+
+    it('is true for a Proton fork requested as independent', () => {
+        expect(getIsSignInForAnotherApp(getProtonForkData({ independent: true }))).toBe(true);
+    });
+
+    it('is true for a desktop fork, which always creates an independent session', () => {
+        expect(getIsSignInForAnotherApp(getProtonForkData({ independent: false, isDesktopFork: true }))).toBe(true);
     });
 });

@@ -22,7 +22,6 @@ import clamp from '@proton/utils/clamp';
 import clsx from '@proton/utils/clsx';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
-import { getIsIndependentFork } from '../fork/getIsIndependentFork';
 import { getContinueToString } from '../helper';
 import { useMetaTags } from '../hooks/useMetaTags';
 import Content from '../layout/Content';
@@ -32,6 +31,7 @@ import Main from '../layout/Main';
 import { getLoginMeta } from '../sign-in/loginPagesJson';
 import { PublicAppContext } from '../state-machine/PublicAppContext';
 import {
+    selectIsSignInForAnotherApp,
     selectPaths,
     selectPreAppIntent,
     selectSessionsFailed,
@@ -138,7 +138,7 @@ const AccountItem = ({
 const SwitchAccountContainer = () => {
     const history = useHistory();
     const publicApp = PublicAppContext.useActorRef();
-    const isIndependentFork = PublicAppContext.useSelector((state) => getIsIndependentFork(state.context.forkState));
+    const isIndependentFork = PublicAppContext.useSelector(selectIsSignInForAnotherApp);
     const { createNotification } = useNotifications();
     const activeSessions = PublicAppContext.useSelector((state) => state.context.activeSessions);
     const sessionsFailed = PublicAppContext.useSelector(selectSessionsFailed);

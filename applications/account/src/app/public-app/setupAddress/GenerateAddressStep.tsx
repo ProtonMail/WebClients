@@ -16,13 +16,15 @@ import type { AddressGeneration } from './addressGeneration';
 
 interface Props {
     onBack?: () => void;
-    onSubmit: (payload: GenerateAddressSubmitPayload) => Promise<void>;
+    onSubmit: (payload: GenerateAddressSubmitPayload) => void;
+    /** The address is being created. */
+    loading: boolean;
     toAppName: string;
     api: Api;
     data: AddressGeneration;
 }
 
-const GenerateAddressStep = ({ onBack, onSubmit, toAppName, api, data }: Props) => {
+const GenerateAddressStep = ({ onBack, onSubmit, loading, toAppName, api, data }: Props) => {
     const [editing, setEditing] = useState(false);
 
     return (
@@ -41,6 +43,7 @@ const GenerateAddressStep = ({ onBack, onSubmit, toAppName, api, data }: Props) 
                     api={api}
                     toAppName={toAppName}
                     data={data}
+                    loading={loading}
                     editing={editing}
                     onEdit={() => setEditing(true)}
                     onSubmit={(payload) => {
@@ -50,7 +53,7 @@ const GenerateAddressStep = ({ onBack, onSubmit, toAppName, api, data }: Props) 
                                 BYOE_CLAIM_PROTON_ADDRESS_SOURCE.OPEN_CALENDAR_APP
                             );
                         }
-                        return onSubmit(payload);
+                        onSubmit(payload);
                     }}
                 />
             </Content>

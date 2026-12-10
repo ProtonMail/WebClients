@@ -4,7 +4,7 @@ import type { ForkCodeLocation } from '@proton/shared/lib/authentication/interfa
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 
 import type { AppSwitcherState } from '../appSwitcher/AppSwitcherContainer';
-import type { AuthSession } from '../authSession';
+import type { AuthInterruption, AuthSession } from '../authSession';
 import type { AuthDesktopState } from '../fork/AuthDesktop';
 import type { AuthExtensionState } from '../fork/AuthExtension';
 import type { SessionLimitState } from '../fork/SessionLimit';
@@ -63,3 +63,34 @@ interface LoginCompleteState {
 }
 
 export type LoginResult = LoginCompleteState | LoginLocationState;
+
+/** A session signing in to a fork, which goes through the fork's re-auth, address setup and consent to the app. */
+interface ForkRequest {
+    session: AuthSession;
+    data: ProduceForkData;
+}
+
+/** A session signing in to a fork, with the fork's pages it went through, such as before an upgrade. */
+export interface ForkSignIn extends ForkRequest {
+    completedInterruptions: AuthInterruption[];
+}
+
+interface ProduceForkStep {
+    type: 'produce-fork';
+    payload: ForkRequest;
+}
+
+/** A session that picks its app in the app switcher, which shows once the apps it lists loaded. */
+interface LoadAppSwitcherStep {
+    type: 'load-app-switcher';
+    payload: { session: AuthSession };
+}
+
+/** Where a sign-in goes: a login result, on to the fork, or to the app switcher. */
+export type LoginStep = LoginResult | ProduceForkStep | LoadAppSwitcherStep;
+
+/** Where a login ends: its result, and the fork's sign-in when it went to a fork, which goes on with the user's answers. */
+export interface LoginOutcome {
+    loginResult: LoginResult;
+    forkSignIn?: ForkSignIn;
+}

@@ -25,8 +25,6 @@ export interface AuthSession extends BaseAuthSession {
      * user didn't just enter a password (see `userAuthenticatedInFlow`), and a signup lands with its welcome parameters.
      */
     flow: AuthFlows;
-    /** Interruptions this session has already been through, in the order they happened */
-    interruptions?: AuthInterruption[];
     /**
      * The app the user chose to go to after this sign-in, from a signup or the app switcher. It wins over the app from
      * the URL, and over the fork's app when they differ (another product picked after the fork's was disabled).

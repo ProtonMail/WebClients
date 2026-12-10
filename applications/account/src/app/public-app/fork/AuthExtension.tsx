@@ -1,9 +1,7 @@
-import { useEffect } from 'react';
-
 import { c } from 'ttag';
 
 import type { ExtensionForkResult, ExtensionForkResultPayload } from '@proton/shared/lib/authentication/fork/extension';
-import { type ExtensionApp, sendExtensionMessage } from '@proton/shared/lib/browser/extension';
+import type { ExtensionApp } from '@proton/shared/lib/browser/extension';
 import { APPS } from '@proton/shared/lib/constants';
 import errorImg from '@proton/styles/assets/img/errors/error-generic.svg';
 import errorPass from '@proton/styles/assets/img/extension/proton-pass-extension/error.svg';
@@ -11,7 +9,6 @@ import successPass from '@proton/styles/assets/img/extension/proton-pass-extensi
 import errorVpn from '@proton/styles/assets/img/extension/proton-vpn-browser-extension/error.svg';
 import successVpn from '@proton/styles/assets/img/extension/proton-vpn-browser-extension/success.svg';
 import successImg from '@proton/styles/assets/img/onboarding/proton-welcome.svg';
-import noop from '@proton/utils/noop';
 
 import Content from '../layout/Content';
 import Layout from '../layout/Layout';
@@ -54,15 +51,6 @@ const AuthExtension = ({ state }: { state: AuthExtensionState }) => {
     const { type, payload, app } = state ?? getDefaultState(defaults);
     const errorDetail = state?.type === 'error' && state.error;
     const logo = getExtensionAssets(app)?.[type];
-
-    useEffect(() => {
-        /* notify the extension that we have reached the `/auth-ext`
-         * page - it may want to intercept this and redirect to an
-         * extension specific page */
-        if (app !== undefined && type === 'success') {
-            sendExtensionMessage({ type: 'auth-ext' }, { app }).catch(noop);
-        }
-    }, [app]);
 
     const defaultData = defaults[type] || defaults.error;
 

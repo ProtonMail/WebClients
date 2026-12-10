@@ -1,5 +1,3 @@
-import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
-import { getUIDApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { getAppHref, getProduct } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { SessionSource } from '@proton/shared/lib/authentication/SessionInterface';
@@ -7,19 +5,15 @@ import { getToApp } from '@proton/shared/lib/authentication/apps';
 import { getReturnUrl } from '@proton/shared/lib/authentication/returnUrl';
 import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import { joinPaths } from '@proton/shared/lib/helpers/url';
-import type { Api } from '@proton/shared/lib/interfaces/Api';
 import { getRequiresAddressSetup } from '@proton/shared/lib/keys/setupAddress';
-import noop from '@proton/utils/noop';
 
-import { getAppSwitcherState } from '../appSwitcher/appSwitcherState';
-import type { AppIntent, AuthSession } from '../authSession';
+import type { AppIntent, AuthInterruption, AuthSession } from '../authSession';
 import { getOAuthSettingsUrl } from '../fork/oauth2SettingsUrl';
 import type { Paths } from '../helper';
 import type { LocalRedirect } from '../localRedirect';
 import { type ProduceForkData, SSOType } from './forkInterface';
-import { getProduceForkLoginResult } from './getProduceForkLoginResult';
 import { getSetupAddressLoginResult } from './getSetupAddressLoginResult';
-import type { LoginResult } from './interface';
+import type { LoginStep } from './interface';
 
 const getDefaultPath = (toApp: APP_NAMES) => {
     if (toApp === APPS.PROTONMAIL) {
@@ -134,46 +128,28 @@ const getRedirectUrl = ({
     return url;
 };
 
-const goToAppSwitcher = async ({
-    session,
-    api,
-    paths,
-}: {
-    session: AuthSession;
-    api: Api;
-    paths: Paths;
-}): Promise<LoginResult> => {
-    const uidApi = getUIDApi(session.data.UID, api);
-    return {
-        type: 'app-switcher',
-        location: paths.appSwitcher,
-        payload: await getAppSwitcherState({ session, api: uidApi }),
-    };
-};
-
-export const getLoginResult = async ({
-    api,
+export const getLoginResult = ({
     session,
     forkState,
     localRedirect: maybeLocalRedirect,
     initialSearchParams,
     preAppIntent: maybePreAppIntent,
     paths,
+    completedInterruptions = [],
 }: {
-    api: Api;
     session: AuthSession;
     forkState?: ProduceForkData | null;
     localRedirect?: LocalRedirect;
     initialSearchParams: URLSearchParams;
     preAppIntent?: APP_NAMES;
     paths: Paths;
-}): Promise<LoginResult> => {
+    /** What the session already went through in this sign-in, outside a fork: the reauth its address setup asked for */
+    completedInterruptions?: AuthInterruption[];
+}): LoginStep => {
     const {
         data: { User: user, persistedSession },
         appIntent,
     } = session;
-
-    invokeInboxDesktopIPC({ type: 'userLogin' }).catch(noop);
 
     const maybeToApp = appIntent?.app || maybePreAppIntent;
 
@@ -196,7 +172,7 @@ export const getLoginResult = async ({
                 },
             };
         }
-        return goToAppSwitcher({ session, api, paths });
+        return { type: 'load-app-switcher', payload: { session } };
     }
 
     const toApp = getToApp(maybeToApp, user);
@@ -240,19 +216,17 @@ export const getLoginResult = async ({
         getRequiresAddressSetup(toApp, user) &&
         maybeLocalRedirect?.context !== 'public'
     ) {
-        return getSetupAddressLoginResult({ session, app: toApp, paths });
+        return getSetupAddressLoginResult({ session, app: toApp, paths, completedInterruptions });
     }
 
     if (forkState?.type === SSOType.OAuth && !appIntent?.app) {
-        return getProduceForkLoginResult({
-            data: {
-                type: SSOType.OAuth,
-                payload: { oauthData: forkState.payload.oauthData },
+        return {
+            type: 'produce-fork',
+            payload: {
+                data: forkState,
+                session,
             },
-            session,
-            api,
-            paths,
-        });
+        };
     }
 
     if (protonForkState) {
@@ -260,19 +234,20 @@ export const getLoginResult = async ({
         if (session.flow === 'signup') {
             addSignupSearchParams(searchParameters, { appIntent, toApp });
         }
-        return getProduceForkLoginResult({
-            data: {
-                type: SSOType.Proton,
-                payload: {
-                    searchParameters,
-                    forkParameters: protonForkState.payload.forkParameters,
-                    desktopForkParameters: protonForkState.payload.desktopForkParameters,
+        return {
+            type: 'produce-fork',
+            payload: {
+                data: {
+                    type: SSOType.Proton,
+                    payload: {
+                        searchParameters,
+                        forkParameters: protonForkState.payload.forkParameters,
+                        desktopForkParameters: protonForkState.payload.desktopForkParameters,
+                    },
                 },
+                session,
             },
-            session,
-            api,
-            paths,
-        });
+        };
     }
 
     const url = getRedirectUrl({

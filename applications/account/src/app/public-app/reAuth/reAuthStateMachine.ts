@@ -94,7 +94,7 @@ export const reAuthStateMachine = setup({
         submitPassword: true,
         unlockKeys: true,
         fetchSSOSalts: true,
-        loginWithIdP: true,
+        completeWithIdP: true,
     }),
     actions: {
         /** Hands the error to the page to show. */
@@ -214,7 +214,7 @@ export const reAuthStateMachine = setup({
                 signingIn: {
                     tags: [ReAuthStateMachineTags.submitting],
                     invoke: {
-                        src: 'loginWithIdP',
+                        src: 'completeWithIdP',
                         input: ({ context }) => context.state,
                         onError: { target: '#reAuth.awaitingPassword', actions: reportActorError },
                     },

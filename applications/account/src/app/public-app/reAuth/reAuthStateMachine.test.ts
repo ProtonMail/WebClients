@@ -37,7 +37,7 @@ const start = (
         submitPassword: () => Promise<{ unlockWithSalts: KeySalt[] | undefined }>;
         unlockKeys: (input: { keyPassword: string; salts: KeySalt[] }) => Promise<void>;
         fetchSSOSalts: (cachedSalts: KeySalt[] | undefined) => Promise<KeySalt[] | undefined>;
-        loginWithIdP: () => Promise<void>;
+        completeWithIdP: () => Promise<void>;
         fetchMethod: () => Promise<'idp' | 'password'>;
     }> = {}
 ) => {
@@ -51,7 +51,7 @@ const start = (
                 submitPassword: fromPromise(actors.submitPassword ?? never),
                 unlockKeys: fromPromise(({ input }) => (actors.unlockKeys ?? never)(input)),
                 fetchSSOSalts: fromPromise(({ input }) => (actors.fetchSSOSalts ?? never)(input)),
-                loginWithIdP: fromPromise(actors.loginWithIdP ?? never),
+                completeWithIdP: fromPromise(actors.completeWithIdP ?? never),
             },
         }),
         { input: state }
@@ -133,8 +133,8 @@ describe('reAuthStateMachine', () => {
     });
 
     it('starts with the identity provider for an SSO account, and offers it again when cancelled', async () => {
-        const loginWithIdP = vi.fn(() => new Promise<void>(() => {}));
-        const { actor } = start(getState(ssoUser, 'default'), { loginWithIdP });
+        const completeWithIdP = vi.fn(() => new Promise<void>(() => {}));
+        const { actor } = start(getState(ssoUser, 'default'), { completeWithIdP });
         await waitFor(actor, selectAwaitingProvider);
         actor.send({ type: 'idp.cancelled' });
         expect(actor.getSnapshot().value).toBe('awaitingPassword');
@@ -142,7 +142,7 @@ describe('reAuthStateMachine', () => {
         actor.send({ type: 'idp.started' });
         await waitFor(actor, selectAwaitingProvider);
         actor.send({ type: 'idp.authenticated' });
-        expect(loginWithIdP).toHaveBeenCalled();
+        expect(completeWithIdP).toHaveBeenCalled();
         expect(selectSubmitting(actor.getSnapshot())).toBe(true);
     });
 

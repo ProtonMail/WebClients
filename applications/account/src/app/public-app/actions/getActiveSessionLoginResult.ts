@@ -7,24 +7,19 @@ import {
     type GetActiveSessionsResult,
 } from '@proton/shared/lib/authentication/persistedSessionHelper';
 import { type APP_NAMES, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
-import type { Api } from '@proton/shared/lib/interfaces/Api';
 
 import { ACCOUNT_PATHS } from '../../accountPaths';
 import type { AuthSession } from '../authSession';
-import type { SavedInterruptions } from '../fork/persistedForkState';
 import type { Paths } from '../helper';
 import type { LocalRedirect } from '../localRedirect';
 import type { OAuthPartnersInitiateState } from '../oauthPartners/oauthPartners';
 import { type ProduceForkData, SSOType } from './forkInterface';
 import { getLoginResult } from './getLoginResult';
-import { getProduceForkLoginResult } from './getProduceForkLoginResult';
 import { getSanitizedLocationDescriptorObject } from './getSanitizedLocationDescriptorObject';
-import type { LoginResult } from './interface';
+import type { LoginStep } from './interface';
 
-export const getActiveSessionLoginResult = async ({
-    api,
+export const getActiveSessionLoginResult = ({
     forkState,
-    savedInterruptions,
     sessionsResult,
     localRedirect,
     initialSearchParams,
@@ -32,15 +27,12 @@ export const getActiveSessionLoginResult = async ({
     paths,
 }: {
     forkState: ProduceForkData | undefined | null;
-    /** What the session already went through for this fork, before the page reloaded. */
-    savedInterruptions?: SavedInterruptions;
     sessionsResult: GetActiveSessionsResult;
-    api: Api;
     localRedirect?: LocalRedirect;
     initialSearchParams: URLSearchParams;
     preAppIntent?: APP_NAMES;
     paths: Paths;
-}): Promise<LoginResult> => {
+}): LoginStep => {
     const autoSignIn = sessionsResult.type === GetActiveSessionType.AutoPick;
     const skipAutoSignInForTv =
         sessionsResult.sessions.length === 1 &&
@@ -90,27 +82,10 @@ export const getActiveSessionLoginResult = async ({
         }
 
         if (autoSignIn && forkParameters.forkType === undefined) {
-            const session: AuthSession = {
-                data: sessionsResult.session,
-                flow: 'auto-resume',
-                // Only for the session that went through them
-                interruptions:
-                    savedInterruptions?.UID === sessionsResult.session.UID
-                        ? savedInterruptions.interruptions
-                        : undefined,
+            return {
+                type: 'produce-fork',
+                payload: { data: forkState, session: { data: sessionsResult.session, flow: 'auto-resume' } },
             };
-            return getProduceForkLoginResult({
-                api,
-                data: {
-                    type: SSOType.Proton,
-                    payload: {
-                        forkParameters,
-                        desktopForkParameters: forkState.payload.desktopForkParameters,
-                    },
-                },
-                session,
-                paths,
-            });
         }
 
         return {
@@ -135,7 +110,6 @@ export const getActiveSessionLoginResult = async ({
     if (autoSignIn && !skipAutoSignInForTv) {
         const session: AuthSession = { data: sessionsResult.session, flow: 'auto-resume' };
         return getLoginResult({
-            api,
             session,
             localRedirect,
             initialSearchParams,

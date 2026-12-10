@@ -1,8 +1,10 @@
 import { createActorContext } from '@xstate/react';
 import type * as H from 'history';
 
+import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import type { PersistedSession } from '@proton/shared/lib/authentication/SessionInterface';
+import noop from '@proton/utils/noop';
 
 import { clearForkState, saveForkState, takeSavedFork } from '../fork/persistedForkState';
 import { stripLocaleTagPrefix } from '../localePrefix';
@@ -43,6 +45,10 @@ export const createPublicAppMachine = ({
                 }
             },
             forgetFork: () => clearForkState(),
+            // The desktop app counts it, and resets its other views for the account that signed in
+            reportLogin: () => {
+                invokeInboxDesktopIPC({ type: 'userLogin' }).catch(noop);
+            },
         },
     });
     return { logic, input };
