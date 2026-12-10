@@ -47,7 +47,8 @@ import { extraThunkArguments } from '../redux/thunk';
 import { attachmentDataCache } from '../services/attachmentDataCache';
 import { recordLastRequest } from '../services/feedback/lastRequestStore';
 import { createToolFileProcessor } from '../services/files/toolFileProcessing';
-import { generationRegistry } from '../services/generation/generationRegistry';
+import { persistStoppedAssistant } from '../services/generation/abortGeneration';
+import { USER_STOP_ABORT_REASON, generationRegistry } from '../services/generation/generationRegistry';
 import {
     GenerationCheckpointError,
     cancelGenerationJobs,
@@ -132,6 +133,7 @@ export function sendMessageWithRedux(
         const estimatedTokens =
             estimatedPromptTokens ?? estimateRequestContextUsage(turns, options.clientTools).usedTokens;
         let failedPushPending = false;
+        let assistantPushQueued = false;
         const pushPendingFailure = () => {
             if (failedPushPending && messageId) {
                 failedPushPending = false;
@@ -285,7 +287,8 @@ export function sendMessageWithRedux(
                         case 'done':
                             // Tool-only turns (native desktop tools, server tools) may finish
                             // without prose content before the follow-up generation round.
-                            if (!accumulatedContent.trim() && !sawToolActivity) {
+                            // Stopping generation can also complete the stream before any content arrives.
+                            if (!assistantOptions.signal?.aborted && !accumulatedContent.trim() && !sawToolActivity) {
                                 console.warn(`Generation completed with no content`);
                                 if (errorHandler && conversationId) {
                                     throw errorHandler({ type: 'error' }, conversationId);
@@ -536,6 +539,7 @@ export function sendMessageWithRedux(
                 finishCallback: async (status) => {
                     flushContent();
                     if (messageId && conversationId && spaceId) {
+                        const stoppedByUser = assistantOptions.signal?.reason === USER_STOP_ABORT_REASON;
                         // Always finish the message (even if failed) to preserve any content that was streamed
                         // This includes reasoning tokens, partial message content, or tool calls
                         dispatch(
@@ -544,9 +548,10 @@ export function sendMessageWithRedux(
                                 conversationId,
                                 spaceId,
                                 content: accumulatedContent,
-                                status: status === 'failed' ? 'failed' : status,
+                                status: stoppedByUser ? 'succeeded' : status,
                                 role,
                                 requestedModel,
+                                ...(stoppedByUser && { stoppedByUser }),
                                 ...(servingModelID !== undefined ? { modelID: servingModelID } : {}),
                             })
                         );
@@ -578,6 +583,7 @@ export function sendMessageWithRedux(
                             failedPushPending = true;
                         } else {
                             dispatch(pushMessageRequest({ id: messageId }));
+                            assistantPushQueued = true;
                         }
 
                         // Handle final title processing
@@ -628,6 +634,14 @@ export function sendMessageWithRedux(
             pushPendingFailure();
             return result;
         } catch (error) {
+            if (assistantOptions.signal?.reason === USER_STOP_ABORT_REASON) {
+                if (!assistantPushQueued && messageId && spaceId) {
+                    // A Stop during client setup or alongside a stream error can bypass its normal save.
+                    flushContent();
+                    persistStoppedAssistant(dispatch, getState().messages[messageId], spaceId);
+                }
+                throw USER_STOP_ABORT_REASON;
+            }
             const interrupted =
                 error instanceof GenerationInterruptedError || error instanceof ToolRetryConfirmationRequiredError;
             if (interrupted) {

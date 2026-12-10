@@ -431,7 +431,7 @@ function messageContentEqual(a: Message, b: Message): boolean {
  * Check if message display state has changed.
  */
 function messageStateEqual(a: Message, b: Message): boolean {
-    return a.status === b.status && a.placeholder === b.placeholder;
+    return a.status === b.status && a.placeholder === b.placeholder && a.stoppedByUser === b.stoppedByUser;
 }
 
 /**

@@ -56,6 +56,7 @@ const areEqual = (prevProps: MessageComponentProps, nextProps: MessageComponentP
         prevProps.message.blocks !== nextProps.message.blocks ||
         prevProps.message.placeholder !== nextProps.message.placeholder ||
         prevProps.message.status !== nextProps.message.status ||
+        prevProps.message.stoppedByUser !== nextProps.message.stoppedByUser ||
         prevProps.message.answerNowPrompt !== nextProps.message.answerNowPrompt ||
         prevProps.message.toolCall !== nextProps.message.toolCall ||
         prevProps.message.contextFiles?.length !== nextProps.message.contextFiles?.length ||

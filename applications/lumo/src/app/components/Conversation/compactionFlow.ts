@@ -38,7 +38,8 @@ import {
 } from '../../redux/slices/core/messages';
 import type { LumoDispatch, LumoState } from '../../redux/store';
 import { extraThunkArguments } from '../../redux/thunk';
-import { isAbortError, throwIfAborted } from '../../services/generation/abortGeneration';
+import { isAbortError, persistStoppedAssistant, throwIfAborted } from '../../services/generation/abortGeneration';
+import { USER_STOP_ABORT_REASON } from '../../services/generation/generationRegistry';
 import { waitForModels } from '../../services/modelsStore';
 import {
     type Attachment,
@@ -296,6 +297,7 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
         let reactiveCompactions = 0;
         let overflowRetries = 0;
         let toolExecutionStarted = false;
+        let streamOwnsPersistence = false;
         // The lookup tools skip messages the request carries in full. Read from the chain being
         // sent, so messages a compaction in this send summarized away become searchable at once.
         let visibleFor: { chain: Message[]; ids: ReadonlySet<MessageId> } | undefined;
@@ -368,6 +370,7 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                     }
                     await inFlight.catch(() => undefined);
                 }
+                throwIfAborted(sendOptions.signal);
                 const run = dispatch(
                     compactAndBranch({
                         api,
@@ -415,6 +418,9 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
              * the boundary already continues the branch.
              */
             const giveUp = (error: unknown): never => {
+                if (sendOptions.signal?.reason === USER_STOP_ABORT_REASON) {
+                    throw USER_STOP_ABORT_REASON;
+                }
                 dispatch(updateConversationStatus({ id: conversationId, status: ConversationStatus.COMPLETED }));
                 if (currentParentId === parentMessageId) {
                     dispatch(pushMessageRequest({ id: currentAssistantId }));
@@ -454,6 +460,7 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                 const request = buildRequest(currentChain, clientTools);
                 const attemptEstimate = request.usage.usedTokens;
                 try {
+                    streamOwnsPersistence = true;
                     const result = await dispatch(
                         sendMessageWithRedux(api, request.turns, {
                             ...sendOptions,
@@ -474,6 +481,9 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                     if (!isContextLengthExceededError(error)) {
                         throw error;
                     }
+                    // Overflow attempts are left for orchestration to save or replace.
+                    streamOwnsPersistence = false;
+                    throwIfAborted(sendOptions.signal);
                     if ((!retryAfterToolExecution && toolExecutionStarted) || overflowRetries >= MAX_OVERFLOW_RETRIES) {
                         giveUp(error);
                     }
@@ -488,6 +498,7 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                             compacted = true;
                         } catch (compactionError) {
                             if (
+                                sendOptions.signal?.reason === USER_STOP_ABORT_REASON ||
                                 isAbortError(compactionError) ||
                                 !(compactionError instanceof NotEnoughToCompactError)
                             ) {
@@ -503,6 +514,11 @@ export function runGenerationWithCompaction(params: GenerationWithCompactionPara
                     }
                 }
             }
+        } catch (error) {
+            if (sendOptions.signal?.reason === USER_STOP_ABORT_REASON && !streamOwnsPersistence) {
+                persistStoppedAssistant(dispatch, getState().messages[currentAssistantId], spaceId);
+            }
+            throw error;
         } finally {
             reportRetrievalUsage(retrieval, sendOptions);
         }
@@ -610,6 +626,7 @@ function compactAndBranch(params: CompactAndBranchParams) {
                 targetTokens: budget.compactionTargetTokens,
                 keepRecentTokenBudget: budget.keepRecentTokens,
             });
+            throwIfAborted(signal);
 
             const compaction: CompactionMeta = {
                 status: 'done',

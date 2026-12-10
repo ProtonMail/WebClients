@@ -46,7 +46,11 @@ import {
 } from '../services/fileAnalysisAllowance';
 import { SEND_PAGE_IMAGES_MAX_WAIT_MS, ensureRecentPdfPageImages } from '../services/files/pdfPageImages';
 import { cancelConversationGeneration, isAbortError } from '../services/generation/abortGeneration';
-import { OPERATION_IN_PROGRESS_MESSAGE, generationRegistry } from '../services/generation/generationRegistry';
+import {
+    OPERATION_IN_PROGRESS_MESSAGE,
+    USER_STOP_ABORT_REASON,
+    generationRegistry,
+} from '../services/generation/generationRegistry';
 import { SearchService } from '../services/search/searchService';
 import type {
     ActionParams,
@@ -697,7 +701,7 @@ export const useLumoActions = ({
         try {
             abortController = await generationRegistry.startExclusive(finalConversationId);
         } catch (error: any) {
-            if (error?.message === OPERATION_IN_PROGRESS_MESSAGE) {
+            if (error?.message === OPERATION_IN_PROGRESS_MESSAGE || isAbortError(error)) {
                 return;
             }
             throw error;
@@ -748,13 +752,19 @@ export const useLumoActions = ({
                 );
             }
         } catch (error: any) {
-            if (error instanceof GenerationInterruptedError || error instanceof ToolRetryConfirmationRequiredError) {
-                return;
-            }
-            if (isAbortError(error)) {
+            const stoppedByUser = signal.reason === USER_STOP_ABORT_REASON;
+            if (stoppedByUser || isAbortError(error)) {
                 dispatch((d, getState) =>
-                    cancelConversationGeneration(d, getState, finalConversationId, { skipSignalAbort: true })
+                    cancelConversationGeneration(d, getState, finalConversationId, {
+                        skipSignalAbort: true,
+                        stoppedByUser,
+                    })
                 );
+            } else if (
+                error instanceof GenerationInterruptedError ||
+                error instanceof ToolRetryConfirmationRequiredError
+            ) {
+                return;
             } else if (isFileAnalysisLimitError(error)) {
                 // Nothing was sent to the model: close the empty reply as Stop would, and explain why.
                 dispatch((d, getState) =>
@@ -962,6 +972,16 @@ export const useLumoActions = ({
                         spaceDek,
                         signal,
                         error.actionParams.isWebSearchButtonToggled
+                    );
+                } catch (retryError) {
+                    if (signal.reason !== USER_STOP_ABORT_REASON) {
+                        throw retryError;
+                    }
+                    dispatch((d, getState) =>
+                        cancelConversationGeneration(d, getState, finalConversationId, {
+                            skipSignalAbort: true,
+                            stoppedByUser: true,
+                        })
                     );
                 } finally {
                     generationRegistry.finish(finalConversationId, abortController);

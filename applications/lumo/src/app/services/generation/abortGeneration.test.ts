@@ -4,10 +4,21 @@ import type { LumoDispatch, LumoState } from '../../redux/store';
 import { extraThunkArguments } from '../../redux/thunk';
 import { type ConversationId, ConversationStatus, Role } from '../../types';
 import { cancelConversationGeneration, isAbortError, throwIfAborted } from './abortGeneration';
-import { generationRegistry } from './generationRegistry';
+import { OPERATION_IN_PROGRESS_MESSAGE, generationRegistry } from './generationRegistry';
 import { discardGenerationRecovery } from './recovery';
 
 vi.mock('./recovery');
+
+function observingState(conversationId: ConversationId): LumoState {
+    return {
+        conversations: {
+            [conversationId]: { id: conversationId, spaceId: 'space', status: ConversationStatus.GENERATING },
+        },
+        messages: {
+            reply: { id: 'reply', conversationId, role: Role.Assistant, placeholder: true, content: 'partial' },
+        },
+    } as unknown as LumoState;
+}
 
 describe('abortGeneration', () => {
     const originalApi = extraThunkArguments.api;
@@ -36,8 +47,24 @@ describe('abortGeneration', () => {
     it('discards a paused checkpoint when no generation is writing it', () => {
         const state = { conversations: {} } as LumoState;
         cancelConversationGeneration(vi.fn(), () => state, 'conversation');
-        expect(discardGenerationRecovery).toHaveBeenCalledWith(extraThunkArguments.api, 'conversation');
+        expect(discardGenerationRecovery).toHaveBeenCalledWith(extraThunkArguments.api, 'conversation', {
+            pendingOnly: true,
+        });
     });
+
+    it('does not confirm Stop when another tab owns the checkpoint', async () => {
+        const conversationId = 'observed';
+        const state = observingState(conversationId);
+        const dispatch = vi.fn();
+        const lockError = new Error(OPERATION_IN_PROGRESS_MESSAGE);
+        const discard = vi.mocked(discardGenerationRecovery).mockRejectedValueOnce(lockError);
+
+        cancelConversationGeneration(dispatch, () => state, conversationId);
+        await expect(discard.mock.results[0].value).rejects.toBe(lockError);
+
+        expect(dispatch).not.toHaveBeenCalled();
+    });
+
     it('detects abort errors', () => {
         expect(isAbortError(new DOMException('aborted', 'AbortError'))).toBe(true);
         expect(isAbortError(new Error('nope'))).toBe(false);

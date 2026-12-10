@@ -1,5 +1,9 @@
 import { Suspense, lazy } from 'react';
 
+import { c } from 'ttag';
+
+import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+
 import { ASK_USER_QUESTIONS_TOOL_NAME } from '../../../../../../features/client-tools/askUserQuestionsTool/askUserQuestionsTool';
 import {
     ANALYZE_FILE_TOOL_NAME,
@@ -165,7 +169,11 @@ export const RenderBlocks = ({
     messageContentContainerRef,
     reasoning,
 }: RenderBlocksProps) => {
-    const isStreaming = isGenerating && isLastMessage;
+    const isStreaming = isGenerating && isLastMessage && !message.stoppedByUser;
+    // translator: Status shown when the user stops a response. ${LUMO_SHORT_APP_NAME} is the product name.
+    const stoppedLabel = message.stoppedByUser
+        ? c('collider_2025:Reasoning').t`You stopped ${LUMO_SHORT_APP_NAME}'s response`
+        : undefined;
     const timeline = withReasoningPositions(blocks, message.thinkingTimeline, reasoning);
     const renderItems = buildAssistantRenderItems(blocks, hiddenToolBlocks, timeline);
     const lastItem = renderItems.at(-1);
@@ -190,9 +198,15 @@ export const RenderBlocks = ({
         return steps.length ? [{ ...item, steps, isThinking }] : [];
     });
 
-    if (interleavedItems.length === 0 && isLastMessage && (isGenerating || message.status === undefined)) {
+    if (
+        interleavedItems.length === 0 &&
+        isLastMessage &&
+        !stoppedLabel &&
+        (isGenerating || message.status === undefined)
+    ) {
         interleavedItems.push({ type: 'steps', key: 'thinking-start', steps: [], isThinking: true });
     }
+    const finalRenderItem = interleavedItems.at(-1);
 
     const globalFinanceItems = collectFinanceComparisonItems(visibleBlocks);
     const lastFinanceGroup = interleavedItems.findLast(
@@ -222,6 +236,7 @@ export const RenderBlocks = ({
                                 steps={item.steps}
                                 message={message}
                                 isThinking={item.isThinking}
+                                stoppedLabel={item === finalRenderItem ? stoppedLabel : undefined}
                                 showThinkingTrace={isStreaming && item.isThinking}
                                 handleLinkClick={handleLinkClick}
                             />
@@ -253,6 +268,11 @@ export const RenderBlocks = ({
                     />
                 );
             })}
+            {stoppedLabel && finalRenderItem?.type !== 'steps' && (
+                <output className="lumo-no-copy block px-1 py-2 lumo-body-small lumo-color-glyph-mid">
+                    {stoppedLabel}
+                </output>
+            )}
         </div>
     );
 };

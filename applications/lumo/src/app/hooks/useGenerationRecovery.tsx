@@ -22,7 +22,7 @@ import { useLumoSelector, useLumoStore } from '../redux/hooks';
 import { selectMasterKey } from '../redux/selectors';
 import { addAttachment, pushAttachmentRequest } from '../redux/slices/core/attachments';
 import { addConversation, updateConversationStatus } from '../redux/slices/core/conversations';
-import { addMessage, finishMessage, pushMessageRequest } from '../redux/slices/core/messages';
+import { addMessage, deleteMessage, finishMessage, pushMessageRequest } from '../redux/slices/core/messages';
 import { addSpace } from '../redux/slices/core/spaces';
 import { extraThunkArguments } from '../redux/thunk';
 import { attachmentDataCache } from '../services/attachmentDataCache';
@@ -40,7 +40,7 @@ import { useLumoFlags } from './useLumoFlags';
 
 type RecoveryStore = ReturnType<typeof useLumoStore>;
 
-function finishExpiredGeneration(store: RecoveryStore, id: string): void {
+function finishAbandonedGeneration(store: RecoveryStore, id: string): void {
     if (generationRegistry.isInProgress(id)) {
         return;
     }
@@ -50,7 +50,12 @@ function finishExpiredGeneration(store: RecoveryStore, id: string): void {
         return;
     }
     for (const message of Object.values(state.messages)) {
-        if (message.conversationId === id && message.placeholder) {
+        if (message.conversationId !== id) {
+            continue;
+        }
+        if (message.compaction?.status === 'compacting') {
+            store.dispatch(deleteMessage(message.id));
+        } else if (message.placeholder) {
             store.dispatch(
                 finishMessage({
                     messageId: message.id,
@@ -280,6 +285,11 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
     const userId = useSafeUser()?.ID;
     const { resumableGeneration } = useLumoFlags();
     const masterKey = useLumoSelector(selectMasterKey);
+    const hasGeneratingStatus = useLumoSelector(
+        (state) =>
+            conversationId !== undefined &&
+            state.conversations[conversationId]?.status === ConversationStatus.GENERATING
+    );
     const recoveryReady = ready && resumableGeneration && (!extraThunkArguments.dbApi || Boolean(masterKey));
     const checking = useRef(false);
     const paused = useRef(new Set<string>());
@@ -310,7 +320,7 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             checking.current = true;
             try {
                 for (const id of await storage.expiredIds()) {
-                    finishExpiredGeneration(store, id);
+                    finishAbandonedGeneration(store, id);
                 }
                 for (const id of await storage.ids()) {
                     try {
@@ -376,6 +386,67 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
         };
     }, [api, store, conversationId, recoveryReady, resumeAttempt, userId]);
 
+    useEffect(() => {
+        if (!ready || !conversationId || hasGeneratingStatus !== true) {
+            return;
+        }
+        let active = true;
+        let reconciling = false;
+        const reconcile = async () => {
+            if (
+                reconciling ||
+                document.visibilityState === 'hidden' ||
+                generationRegistry.isInProgress(conversationId)
+            ) {
+                return;
+            }
+            reconciling = true;
+            try {
+                const storage = generationRecoveryStore();
+                const canReconcile = (record: RecoveryRecord | undefined) =>
+                    !record ||
+                    ((!recoveryReady || !navigator.onLine) &&
+                        record.checkpoint.phase === 'completed' &&
+                        record.checkpoint.title?.phase !== 'streaming');
+                // Leave existing checkpoints to the recovery scan when it can process them.
+                if (!canReconcile(await storage.get<RecoveryRecord>(conversationId)) || !active) {
+                    return;
+                }
+                await generationRegistry.withIdleLock(conversationId, async () => {
+                    const record = await storage.get<RecoveryRecord>(conversationId);
+                    if (
+                        !active ||
+                        generationRegistry.isInProgress(conversationId) ||
+                        store.getState().conversations[conversationId]?.status !== ConversationStatus.GENERATING ||
+                        !canReconcile(record)
+                    ) {
+                        return;
+                    }
+                    if (!record) {
+                        finishAbandonedGeneration(store, conversationId);
+                    } else if ((await restoreCheckpoint(store, record)) && active) {
+                        await saveRecoveredCompletion(api, store, record);
+                    }
+                });
+            } catch (error) {
+                logGenerationRecoveryError('checkpoint restore', error);
+            } finally {
+                reconciling = false;
+            }
+        };
+        const check = () => {
+            void reconcile();
+        };
+        check();
+        document.addEventListener('visibilitychange', check);
+        const interval = setInterval(check, 5_000);
+        return () => {
+            active = false;
+            document.removeEventListener('visibilitychange', check);
+            clearInterval(interval);
+        };
+    }, [api, conversationId, hasGeneratingStatus, ready, recoveryReady, store]);
+
     const modal = confirmRetry ? (
         <ModalTwo open onClose={() => confirmRetry(false)}>
             <ModalTwoHeader title={c('collider_2025:Title').t`Retry interrupted action?`} />
@@ -397,5 +468,9 @@ export function useGenerationRecovery(conversationId: string | undefined, ready:
             }}
         >{c('Action').t`Review interrupted action`}</Button>
     ) : null;
-    return { modal: resumableGeneration ? modal : null, hydrated: !resumableGeneration || hydrated };
+    return {
+        modal: resumableGeneration ? modal : null,
+        hydrated: !resumableGeneration || hydrated,
+        isPaused: resumableGeneration && pausedConversation !== undefined && pausedConversation === conversationId,
+    };
 }

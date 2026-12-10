@@ -8,7 +8,8 @@ import { resolveClientToolExecutor } from '../components/Conversation/compaction
 import { sendMessageWithRedux } from '../lib/lumoApiClientRedux';
 import { useLumoSelector, useLumoStore } from '../redux/hooks';
 import { updateConversationStatus } from '../redux/slices/core/conversations';
-import { addMessage, pushMessageRequest } from '../redux/slices/core/messages';
+import { addMessage, finishMessage, pushMessageRequest } from '../redux/slices/core/messages';
+import type { LumoState } from '../redux/store';
 import { extraThunkArguments } from '../redux/thunk';
 import { generationRegistry } from '../services/generation/generationRegistry';
 import type { RecoveryRecord } from '../services/generation/recovery';
@@ -54,6 +55,124 @@ it('scans checkpoints once recovery is enabled', async () => {
     await waitFor(() => expect(result.current.hydrated).toBe(true));
     expect(database.expiredIds).toHaveBeenCalledTimes(1);
     expect(database.ids).toHaveBeenCalledTimes(1);
+});
+
+describe('reconciling a generating conversation without local work', () => {
+    const conversationId = 'stale-chat';
+    const spaceId = 'space';
+    const reply = {
+        id: 'reply',
+        conversationId,
+        role: Role.Assistant,
+        createdAt: '2026-10-30T00:00:00Z',
+        placeholder: true,
+        content: 'Partial reply',
+    };
+    const dispatch = vi.fn();
+    const getCheckpoint = vi.fn();
+    const request = vi.fn();
+
+    beforeEach(() => {
+        dispatch.mockClear();
+        getCheckpoint.mockReset();
+        request.mockReset();
+        request.mockImplementation((name: string, _options: LockOptions, callback: LockGrantedCallback<unknown>) =>
+            callback({ name, mode: 'exclusive' })
+        );
+        vi.stubGlobal('navigator', { locks: { request } });
+        vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+        const state = {
+            conversations: { [conversationId]: { id: conversationId, spaceId, status: ConversationStatus.GENERATING } },
+            messages: { [reply.id]: reply },
+            spaces: { [spaceId]: { id: spaceId } },
+            credentials: { masterKeyState: { status: 'loading' } },
+        } as unknown as LumoState;
+        vi.mocked(useApi).mockReturnValue(vi.fn());
+        vi.mocked(useLumoStore).mockReturnValue({ getState: () => state, dispatch } as unknown as ReturnType<
+            typeof useLumoStore
+        >);
+        vi.mocked(useLumoSelector).mockImplementation((selector) => selector(state));
+        vi.mocked(useLumoFlags).mockReturnValue({ resumableGeneration: false } as ReturnType<typeof useLumoFlags>);
+        vi.mocked(generationRecoveryStore).mockReturnValue({ get: getCheckpoint } as unknown as ReturnType<
+            typeof generationRecoveryStore
+        >);
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('releases the composer and ends the placeholder when there is no owner or checkpoint', async () => {
+        renderHook(() => useGenerationRecovery(conversationId, true));
+
+        await waitFor(() =>
+            expect(dispatch).toHaveBeenCalledWith(
+                updateConversationStatus({ id: conversationId, status: ConversationStatus.COMPLETED })
+            )
+        );
+        expect(dispatch).toHaveBeenCalledWith(
+            finishMessage({
+                messageId: reply.id,
+                conversationId,
+                spaceId,
+                content: reply.content,
+                role: Role.Assistant,
+                status: 'failed',
+            })
+        );
+    });
+
+    it('keeps the generating state when another tab owns the lock', async () => {
+        request.mockImplementationOnce((_name: string, _options: LockOptions, callback: LockGrantedCallback<unknown>) =>
+            callback(null)
+        );
+        await act(async () => {
+            renderHook(() => useGenerationRecovery(conversationId, true));
+        });
+
+        expect(request).toHaveBeenCalledWith(
+            `lumo-generation:${conversationId}`,
+            { ifAvailable: true },
+            expect.any(Function)
+        );
+        expect(dispatch).not.toHaveBeenCalled();
+    });
+
+    it('checks again for a pending checkpoint under the lock before clearing the generating state', async () => {
+        getCheckpoint.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ checkpoint: { phase: 'streaming' } });
+        await act(async () => {
+            renderHook(() => useGenerationRecovery(conversationId, true));
+        });
+
+        expect(getCheckpoint).toHaveBeenCalledTimes(2);
+        expect(dispatch).not.toHaveBeenCalled();
+    });
+
+    it('restores a completed reply even when automatic recovery is disabled', async () => {
+        const completedReply = {
+            ...reply,
+            content: 'Finished reply',
+            placeholder: false,
+            status: 'succeeded' as const,
+        };
+        getCheckpoint.mockResolvedValue({
+            checkpoint: { phase: 'completed' },
+            message: completedReply,
+            conversation: { id: conversationId },
+            space: { id: spaceId },
+            attachments: [],
+            ancestors: [],
+        });
+        renderHook(() => useGenerationRecovery(conversationId, true));
+
+        await waitFor(() =>
+            expect(dispatch).toHaveBeenCalledWith(
+                updateConversationStatus({ id: conversationId, status: ConversationStatus.COMPLETED })
+            )
+        );
+        expect(dispatch).toHaveBeenCalledWith(addMessage(completedReply));
+    });
 });
 
 describe('returning to a running generation', () => {

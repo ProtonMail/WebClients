@@ -278,6 +278,7 @@ interface ThinkingPathProps {
     steps: ThinkingStep[];
     message: Message;
     isThinking: boolean;
+    stoppedLabel?: string;
     showThinkingTrace: boolean;
     handleLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
 }
@@ -639,28 +640,30 @@ const ReasoningContent = ({
     );
 };
 
-const DoneStep = () => (
-    <div className="thinking-step">
-        <ThinkingStepTrack>
-            <LumoIcon
-                name="Check"
-                width={16}
-                height={16}
-                className="thinking-step-icon-badge thinking-step-icon-badge--done shrink-0"
-            />
-        </ThinkingStepTrack>
+const FinalStep = ({ stopped }: { stopped: boolean }) => {
+    // translator: Status shown when the user stopped the response.
+    const stoppedLabel = c('collider_2025:Reasoning').t`Stopped`;
+    // translator: Completion status for the assistant's work.
+    const doneLabel = c('collider_2025:Reasoning').t`Done`;
 
-        <div className="thinking-step-content min-w-0 lumo-body-medium lh130">
-            <span className="lumo-color-glyph-mid">
-                {
-                    // translator: Completion status for the assistant's work.
+    return (
+        <div className="thinking-step">
+            <ThinkingStepTrack>
+                <LumoIcon
+                    name={stopped ? 'Square' : 'Check'}
+                    width={16}
+                    height={16}
+                    className="thinking-step-icon-badge thinking-step-icon-badge--done shrink-0"
+                    aria-hidden="true"
+                />
+            </ThinkingStepTrack>
 
-                    c('collider_2025:Reasoning').t`Done`
-                }
-            </span>
+            <div className="thinking-step-content min-w-0 lumo-body-medium lh130">
+                <span className="lumo-color-glyph-mid">{stopped ? stoppedLabel : doneLabel}</span>
+            </div>
         </div>
-    </div>
-);
+    );
+};
 
 interface WebSearchResult {
     title: string;
@@ -1169,7 +1172,14 @@ const ToolCallStep = ({
     );
 };
 
-export const ThinkingPath = ({ steps, message, isThinking, showThinkingTrace, handleLinkClick }: ThinkingPathProps) => {
+export const ThinkingPath = ({
+    steps,
+    message,
+    isThinking,
+    stoppedLabel,
+    showThinkingTrace,
+    handleLinkClick,
+}: ThinkingPathProps) => {
     const displaySteps = mergeConsecutiveReasoningSteps(steps);
     const [isExpanded, setIsExpanded] = useState(false);
     const isWaitingForSteps = displaySteps.length === 0 && isThinking;
@@ -1186,8 +1196,7 @@ export const ThinkingPath = ({ steps, message, isThinking, showThinkingTrace, ha
         return null;
     }
 
-    const showDone = !isThinking;
-    const headerLabel = isThinking ? animatedHeader || activeHeader : completeHeader;
+    const headerLabel = stoppedLabel ?? (isThinking ? animatedHeader || activeHeader : completeHeader);
     const traceLines = buildThinkingTraceLines(displaySteps);
     const showTrace = !isExpanded && showThinkingTrace && traceLines.length > 0;
 
@@ -1253,7 +1262,7 @@ export const ThinkingPath = ({ steps, message, isThinking, showThinkingTrace, ha
                         );
                     })}
 
-                    {showDone && <DoneStep />}
+                    {!isThinking && <FinalStep stopped={Boolean(stoppedLabel)} />}
                 </div>
             )}
         </div>
