@@ -264,10 +264,15 @@ describe('getLumoTierUpgrades', () => {
     it.each([
         ['a Lumo Plus subscription', [webLumoPlus]],
         ['a Lumo Plus subscription next to Mail Plus', [webMailPlus, webLumoPlus]],
-        ['the Lumo addon on Mail Plus', [webMailPlusWithLumoAddon]],
-        ['the Lumo addon on Proton Unlimited', [webUnlimitedWithLumoAddon]],
     ])('offers only Ultra with %s', (_, subscriptions) => {
         expect(getUpgrades(subscriptions)).toEqual([PLANS.LUMO_ULTRA]);
+    });
+
+    it.each([
+        ['the Lumo addon on Mail Plus', [webMailPlusWithLumoAddon]],
+        ['the Lumo addon on Proton Unlimited', [webUnlimitedWithLumoAddon]],
+    ])('offers nothing with %s, since a Lumo plan cannot be bought next to it', (_, subscriptions) => {
+        expect(getUpgrades(subscriptions)).toEqual([]);
     });
 
     it('offers nothing to a Lumo Ultra subscriber', () => {

@@ -1001,11 +1001,20 @@ describe('useAccessiblePlans in the Lumo app', () => {
             });
         });
 
-        it.each([
-            ['Lumo Plus', buildLumoSubscription(PLANS.LUMO)],
-            ['Mail Plus with the Lumo addon', buildSubscription({ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 })],
-        ])('shows a %s subscriber only Ultra for individuals', (_, subscription) => {
-            expect(getPlanNamesByTab(getPaidProps(subscription)).individuals).toEqual([PLANS.LUMO_ULTRA]);
+        it('shows a Lumo Plus subscriber only Ultra for individuals', () => {
+            expect(getPlanNamesByTab(getPaidProps(buildLumoSubscription(PLANS.LUMO))).individuals).toEqual([
+                PLANS.LUMO_ULTRA,
+            ]);
+        });
+
+        it('shows a Mail Plus with the Lumo addon subscriber no Lumo tier, since a Lumo plan cannot be bought next to the addon', () => {
+            const subscription = buildSubscription({ [PLANS.MAIL]: 1, [ADDON_NAMES.LUMO_MAIL]: 1 });
+
+            expect(getPlanNamesByTab(getPaidProps(subscription))).toEqual({
+                individuals: [],
+                family: familyPlans,
+                business: businessPlans,
+            });
         });
 
         it.each([
