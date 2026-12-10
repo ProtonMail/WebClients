@@ -29,14 +29,14 @@ import { CacheType } from '@proton/redux-utilities/interface';
 import { updateOrganizationLogo, updateOrganizationSettings } from '@proton/shared/lib/api/organization';
 import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
-import { toBase64 } from '@proton/shared/lib/helpers/file';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
-import { extractBase64Image, resizeImage, toBlob } from '@proton/shared/lib/helpers/image';
+import { extractBase64Image, toBlob } from '@proton/shared/lib/helpers/image';
 import type { Organization } from '@proton/shared/lib/interfaces/Organization';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
 import SidebarPreview from './SidebarPreview';
+import { LogoValidationError, processLogo } from './processLogo';
 import useOrgLogoUploadTelemetry from './useOrgLogoUploadTelemetry';
 
 interface Props extends ModalProps {
@@ -121,116 +121,51 @@ const OrganizationLogoModal = ({ onClose, organization, app, ...rest }: Props) =
 
     const removeLogo = () => {
         setUploadedLogo(undefined);
+        if (uploadedUrl.current) {
+            URL.revokeObjectURL(uploadedUrl.current);
+        }
         uploadedUrl.current = '';
     };
 
     const processAndUploadLogo = async (files: File[] | FileList | null) => {
+        const targetImages = files ? [...files].filter(({ type }) => /^image\//i.test(type)) : [];
+
+        if (!targetImages.length) {
+            removeLogo();
+            return setError(c('Error').t`No image selected`);
+        }
+
+        if (targetImages.length > 1) {
+            removeLogo();
+            return setError(c('Error').t`Please upload only 1 file`);
+        }
+
+        const [logo] = targetImages;
+
         setUploading(true);
-
-        const MAX_FILE_SIZE = 30 * 1024; // 30kb in bytes
-        const ALLOWED_FILES_TYPES = ['image/jpeg', 'image/png'];
-        const MIN_FILE_DIMENSIONS = 128;
-        const MAX_FILE_DIMENSIONS = 1024;
-
         try {
-            const targetImages = files ? [...files].filter(({ type }) => /^image\//i.test(type)) : [];
+            const { image, size } = await processLogo(logo);
 
-            if (!targetImages.length) {
-                removeLogo();
-                return setError(c('Error').t`No image selected`);
+            removeLogo();
+            uploadedUrl.current = URL.createObjectURL(toBlob(image));
+            setUploadedLogo({ name: logo.name, size, image });
+            setError(null);
+
+            metrics.core_lightLabelling_imageProcessing_total.increment({
+                status: 'success',
+            });
+        } catch (error) {
+            removeLogo();
+
+            if (error instanceof LogoValidationError) {
+                setError(error.message);
+                return;
             }
 
-            if (targetImages.length > 1) {
-                removeLogo();
-                return setError(c('Error').t`Please upload only 1 file`);
-            }
+            setError(c('Error').t`Failed to process the logo`);
 
-            const logo = targetImages[0];
-
-            if (!ALLOWED_FILES_TYPES.includes(logo.type)) {
-                removeLogo();
-                return setError(c('Error').t`Incorrect file type. Upload a file in PNG or JPEG format.`);
-            }
-
-            if (logo.size > MAX_FILE_SIZE) {
-                removeLogo();
-                return setError(c('Error').t`File too large. Your logo must be 30 KB or smaller.`);
-            }
-
-            await new Promise<void>((resolve, reject) => {
-                const image = new Image();
-                const imageUrl = URL.createObjectURL(logo);
-
-                image.onload = async () => {
-                    const handleImageUploadError = (message: ReactNode) => {
-                        removeLogo();
-                        setError(message);
-                        URL.revokeObjectURL(imageUrl);
-                        setUploading(false);
-                    };
-
-                    if (image.width !== image.height) {
-                        handleImageUploadError(c('Error').t`Please upload a square logo`);
-                        return;
-                    }
-
-                    if (image.width < MIN_FILE_DIMENSIONS) {
-                        handleImageUploadError(
-                            c('Error')
-                                .jt`The file is too small, the minimum size is ${MIN_FILE_DIMENSIONS}x${MIN_FILE_DIMENSIONS}`
-                        );
-                        return;
-                    }
-
-                    if (image.width > MAX_FILE_DIMENSIONS) {
-                        handleImageUploadError(
-                            c('Error')
-                                .jt`The file is too big, the maximum size is ${MAX_FILE_DIMENSIONS}x${MAX_FILE_DIMENSIONS}`
-                        );
-                        return;
-                    }
-
-                    try {
-                        const base64str = await toBase64(logo);
-                        const rezisedImage = await resizeImage({
-                            original: base64str,
-                            maxWidth: MIN_FILE_DIMENSIONS,
-                            maxHeight: MIN_FILE_DIMENSIONS,
-                            finalMimeType: logo.type,
-                            encoderOptions: 0.99,
-                            transparencyAllowed: false,
-                        });
-
-                        const url = URL.createObjectURL(toBlob(rezisedImage));
-                        const processedLogo = {
-                            name: logo.name,
-                            size: logo.size,
-                            image: rezisedImage,
-                        };
-                        if (uploadedUrl.current) {
-                            URL.revokeObjectURL(uploadedUrl.current);
-                        }
-                        uploadedUrl.current = url;
-                        setUploadedLogo(processedLogo);
-                        setError(null);
-                        resolve();
-
-                        metrics.core_lightLabelling_imageProcessing_total.increment({
-                            status: 'success',
-                        });
-                    } catch (error) {
-                        setError(c('Error').t`Failed to process the logo`);
-
-                        metrics.core_lightLabelling_imageProcessing_total.increment({
-                            status: 'failure',
-                        });
-                    } finally {
-                        URL.revokeObjectURL(imageUrl);
-                    }
-                };
-
-                image.onerror = reject;
-                image.src = imageUrl;
+            metrics.core_lightLabelling_imageProcessing_total.increment({
+                status: 'failure',
             });
         } finally {
             setUploading(false);
@@ -298,7 +233,7 @@ const OrganizationLogoModal = ({ onClose, organization, app, ...rest }: Props) =
         return <IcArrowUpLine />;
     };
 
-    const DropzoneContent = () => {
+    const renderDropzoneContent = () => {
         return (
             <div className="flex justify-center md:justify-start items-center gap-4 w-full">
                 <div
@@ -337,15 +272,11 @@ const OrganizationLogoModal = ({ onClose, organization, app, ...rest }: Props) =
                     <ul className="unstyled text-sm color-weak text-left m-0">
                         <li>
                             <IcCheckmark className="shrink-0 mr-1" />
-                            {c('Organization logo upload modal').t`Square image of at least 128 pixels`}
+                            {c('Organization logo upload modal').t`Square image`}
                         </li>
                         <li>
                             <IcCheckmark className="shrink-0 mr-1" />
                             {c('Organization logo upload modal').t`File in PNG or JPEG format`}
-                        </li>
-                        <li>
-                            <IcCheckmark className="shrink-0 mr-1" />
-                            {c('Organization logo upload modal').t`File not larger than 30 KB`}
                         </li>
                     </ul>
                 </div>
@@ -385,7 +316,7 @@ const OrganizationLogoModal = ({ onClose, organization, app, ...rest }: Props) =
                             error ? 'border border-danger' : 'border border-3 border-dashed border-weak'
                         )}
                     >
-                        <DropzoneContent />
+                        {renderDropzoneContent()}
                     </div>
                 </Dropzone>
                 {error && (
