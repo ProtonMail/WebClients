@@ -1,7 +1,5 @@
 import type { MouseEvent, ReactNode, TouchEvent } from 'react';
 
-import { c } from 'ttag';
-
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import { MimeAlbum } from '@proton/file-icons/icons/MimeAlbum';
 import { isCompatibleCBZ } from '@proton/shared/lib/helpers/mimetype';
@@ -31,11 +29,7 @@ export function GridItemContent({
     onClick,
     onTouchEnd,
 }: GridItemContentProps) {
-    const iconText = getLinkIconText({
-        linkName: name,
-        mimeType: mediaType || '',
-        isFile: type === NodeType.File || type === NodeType.Photo,
-    });
+    const iconText = getLinkIconText({ name, type, mediaType });
 
     const NodeIcon = getFileIcon(type === NodeType.File || type === NodeType.Photo ? mediaType || '' : 'Folder');
 
@@ -43,7 +37,7 @@ export function GridItemContent({
         <>
             {type === NodeType.Album && (
                 <MimeAlbum
-                    alt={c('Label').t`Album`}
+                    alt={iconText}
                     size={12}
                     className="shrink-0"
                     style={isInvitation ? { filter: 'grayscale(100%)' } : undefined}

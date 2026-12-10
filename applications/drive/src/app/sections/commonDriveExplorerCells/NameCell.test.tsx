@@ -29,13 +29,19 @@ describe('NameCell', () => {
     it('renders the file name and icon without a thumbnail by default', () => {
         const { container } = renderWithProviders(<NameCell {...defaultProps} />);
         expect(screen.getAllByText('report.pdf').length).toBeGreaterThan(0);
-        expect(screen.queryByAltText('report.pdf')).not.toBeInTheDocument();
+        expect(screen.queryByRole('img', { name: 'report.pdf' })).not.toBeInTheDocument();
         expect(container.innerHTML).toContain(getMimeIconMarkup(MimePdf));
+    });
+
+    it('describes the file type next to the visible name, not the name again', () => {
+        const { container } = renderWithProviders(<NameCell {...defaultProps} />);
+        expect(container.querySelector('.sr-only')).toHaveTextContent('Adobe Portable Document Format (PDF)');
+        expect(container.firstElementChild).not.toHaveAttribute('aria-label');
     });
 
     it('renders a thumbnail image when thumbnailUrl is provided', () => {
         renderWithProviders(<NameCell {...defaultProps} thumbnailUrl="blob:thumb" />);
-        expect(screen.getByAltText('report.pdf')).toBeInTheDocument();
+        expect(screen.getByAltText('Adobe Portable Document Format (PDF)')).toHaveAttribute('src', 'blob:thumb');
     });
 
     it('renders a folder icon for folders', () => {
@@ -43,6 +49,7 @@ describe('NameCell', () => {
             <NameCell {...defaultProps} type={NodeType.Folder} name="My Folder" />
         );
         expect(container.innerHTML).toContain(getMimeIconMarkup(MimeFolder));
+        expect(container.querySelector('.sr-only')).toHaveTextContent('Folder');
     });
 
     it('renders an unknown icon when mediaType is absent', () => {
@@ -55,11 +62,11 @@ describe('NameCell', () => {
             <NameCell {...defaultProps} type={NodeType.Album} thumbnailUrl="blob:thumb" />
         );
         expect(container.innerHTML).toContain(getMimeIconMarkup(MimeAlbum));
-        expect(screen.queryByAltText('report.pdf')).not.toBeInTheDocument();
+        expect(container.querySelector('img')).not.toBeInTheDocument();
     });
 
     it('applies grayscale filter to thumbnail for invitations', () => {
         renderWithProviders(<NameCell {...defaultProps} thumbnailUrl="blob:thumb" isInvitation />);
-        expect(screen.getByAltText('report.pdf')).toHaveStyle({ filter: 'grayscale(100%)' });
+        expect(screen.getByAltText('Adobe Portable Document Format (PDF)')).toHaveStyle({ filter: 'grayscale(100%)' });
     });
 });

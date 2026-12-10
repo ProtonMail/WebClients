@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { getNodeTypeDescription } from '@proton/drive/modules/intl';
 import { NodeType } from '@proton/drive/sdk';
 import { getFileIcon } from '@proton/file-icons/getFileIcon';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
@@ -16,13 +17,19 @@ interface Props {
 }
 
 export const FileCard = ({ mediaType, type, className, name, size }: Props) => {
-    const NodeIcon = getFileIcon(type === NodeType.Folder ? 'Folder' : mediaType || 'unknown');
+    let iconType = mediaType || 'unknown';
+    if (type === NodeType.Folder) {
+        iconType = 'Folder';
+    } else if (type === NodeType.Album) {
+        iconType = 'Album';
+    }
+    const NodeIcon = getFileIcon(iconType);
 
     return (
         <div className={clsx(['flex', 'flex-nowrap', 'rounded', 'border', 'p-4', 'items-center', className])}>
             <div className="flex flex-column flex-nowrap bg-grey mr-4 shrink-0">
                 {/* TODO: Update getFileIcon to support NodeType */}
-                <NodeIcon size={7} alt={name} className="shrink-0" />
+                <NodeIcon size={7} alt={getNodeTypeDescription(type, mediaType)} className="shrink-0" />
             </div>
             <div className="flex flex-column flex-nowrap">
                 <div className="text-bold flex w-full">

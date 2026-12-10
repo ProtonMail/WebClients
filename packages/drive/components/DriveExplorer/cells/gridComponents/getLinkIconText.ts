@@ -1,11 +1,6 @@
-import { c } from 'ttag';
+import { getNodeTypeDescription } from '../../../../modules/intl';
+import type { NodeType } from '../../../../sdk';
 
-export const getLinkIconText = ({
-    isFile,
-    mimeType,
-    linkName,
-}: {
-    linkName: string;
-    isFile: boolean;
-    mimeType: string;
-}) => `${!isFile ? c('Label').t`Folder` : `${c('Label').t`File`} - ${mimeType}`} - ${linkName}`;
+/** The icon is the only content of the grid item's button, so its alt text names the item and its type */
+export const getLinkIconText = ({ name, type, mediaType }: { name: string; type: NodeType; mediaType?: string }) =>
+    `${name}, ${getNodeTypeDescription(type, mediaType)}`;
