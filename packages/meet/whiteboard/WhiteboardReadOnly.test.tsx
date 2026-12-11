@@ -1,6 +1,6 @@
 import type { ExcalidrawElement } from '@excalidraw/excalidraw/element/types';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, waitFor } from '@testing-library/react';
 
 import { WhiteboardEditor } from './WhiteboardEditor';
 import { createWhiteboardSync } from './WhiteboardSync';
@@ -121,6 +121,8 @@ const openBoard = async () => {
             isHelpOpen={false}
         />
     );
+    // Excalidraw hands over its API asynchronously, later than a fixed wait on a loaded CI runner
+    await waitFor(() => expect(editor).toBeDefined());
     await settle();
     const canvas = container.querySelector<HTMLCanvasElement>('canvas.interactive')!;
     const pointer = (type: 'pointerDown' | 'pointerMove' | 'pointerUp', [clientX, clientY]: Point, buttons: number) =>
