@@ -81,7 +81,20 @@ export interface ErrorDetails {
     passwordConfirm: string | undefined;
 }
 
+/** Why the details can't be submitted, one per field in error. Closed list: it is reported in the signup telemetry */
+export type ValidationFailureReason =
+    | 'email_invalid'
+    | 'username_invalid'
+    | 'address_unavailable'
+    | 'password_empty'
+    | 'password_too_short'
+    | 'password_mismatch';
+
 interface Props {
+    /** Called each time a submit is refused because of the fields errors */
+    onValidationFailed?: (reasons: ValidationFailureReason[]) => void;
+    /** Called each time a submit is accepted, before what comes next (offer, payment, account creation) */
+    onValidationSucceeded?: () => void;
     children: ReactNode;
     availableSignupTypes: Set<SignupType>;
     domains: string[];
@@ -285,6 +298,34 @@ const getErrorDetails = (
     };
 };
 
+const isAsyncError = (asyncState: AsyncValidationState) =>
+    asyncState.state === AsyncValidationStateValue.Error || asyncState.state === AsyncValidationStateValue.Fatal;
+
+const getValidationFailureReasons = (
+    state: AccountFormDataStateRequired,
+    asyncStates: AccountFormDataContextProviderState['asyncStates'],
+    options: { passwords: boolean; isConfirmVisible: boolean }
+): ValidationFailureReason[] => {
+    const errorDetails = getErrorDetails(state, asyncStates);
+    const reasons: ValidationFailureReason[] = [];
+
+    if (errorDetails.email) {
+        reasons.push(isAsyncError(asyncStates.email) ? 'address_unavailable' : 'email_invalid');
+    }
+    if (errorDetails.username) {
+        reasons.push(isAsyncError(asyncStates.username) ? 'address_unavailable' : 'username_invalid');
+    }
+    if (options.passwords && errorDetails.password) {
+        reasons.push(state.password ? 'password_too_short' : 'password_empty');
+    }
+    // The confirmation field only shows up once the user typed a password
+    if (options.passwords && options.isConfirmVisible && errorDetails.passwordConfirm) {
+        reasons.push('password_mismatch');
+    }
+
+    return reasons;
+};
+
 const getValidationResult = (
     state: AccountFormDataStateRequired,
     asyncStates: AccountFormDataContextProviderState['asyncStates'],
@@ -397,6 +438,8 @@ export const AccountFormDataContextProvider = ({
     domains,
     domainsLoaded,
     defaultEmail,
+    onValidationFailed,
+    onValidationSucceeded,
 }: Props) => {
     const [, setRerender] = useState({});
     const silentApi = useSilentApi();
@@ -418,6 +461,8 @@ export const AccountFormDataContextProvider = ({
     // Context (props) refs
     const context: Context = { availableSignupTypes, domains, defaultEmail };
     const contextRef = useRef<Context>(context);
+    const onValidationFailedRef = useRef(onValidationFailed);
+    const onValidationSucceededRef = useRef(onValidationSucceeded);
     // Resolves once the domains have been fetched for anti-abuse system checks
     const domainsLoadedRef = useRef<{
         deferredPromise: ReturnType<typeof createPromise<void>>;
@@ -428,6 +473,8 @@ export const AccountFormDataContextProvider = ({
     }
     useEffect(() => {
         contextRef.current = context;
+        onValidationFailedRef.current = onValidationFailed;
+        onValidationSucceededRef.current = onValidationSucceeded;
         if (domainsLoaded && domainsLoadedRef.current && !domainsLoadedRef.current.resolved) {
             domainsLoadedRef.current.deferredPromise.resolve();
             domainsLoadedRef.current.resolved = true;
@@ -638,6 +685,13 @@ export const AccountFormDataContextProvider = ({
         const result = getValidationResult(state, asyncStates, options);
 
         if (result.type === 'error') {
+            const { inputStates } = accountFormDataContextProviderStateRef.current;
+            onValidationFailedRef.current?.(
+                getValidationFailureReasons(state, asyncStates, {
+                    ...options,
+                    isConfirmVisible: !!inputStates.password.interactive,
+                })
+            );
             const value = { interactive: true, focus: true };
             const reset = result.fields.reduce<{ [key in keyof AccountFormDataInputState]?: InputState }>(
                 (acc, key) => {
@@ -657,7 +711,11 @@ export const AccountFormDataContextProvider = ({
 
     const getIsValid: AccountFormDataContextType['getIsValid'] = useCallback(async (options) => {
         const { result } = await handleValidation(options);
-        return result.type === 'success';
+        if (result.type === 'success') {
+            onValidationSucceededRef.current?.();
+            return true;
+        }
+        return false;
     }, []);
 
     const getIsValidSync: AccountFormDataContextType['getIsValidSync'] = useCallback(

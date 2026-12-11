@@ -143,4 +143,82 @@ describe('AccountFormDataContextProvider', () => {
 
         await expect(act(() => result.current.getIsValid({ passwords: false }))).resolves.toBe(false);
     });
+
+    describe('validation failure reporting', () => {
+        const type = (el: HTMLElement, value: string) => fireEvent.change(el, { target: { value } });
+
+        const Form = () => {
+            const { state, onValue } = useAccountFormDataContext();
+            return (
+                <>
+                    <input
+                        data-testid="username"
+                        value={state.username}
+                        onChange={(e) => onValue.onUsernameValue(e.target.value, USERNAME_DOMAIN)}
+                    />
+                    <input
+                        data-testid="password"
+                        value={state.password}
+                        onChange={(e) => {
+                            onValue.onDetailsDiff({ password: e.target.value });
+                            onValue.onInputsStateDiff({ password: { interactive: true } });
+                        }}
+                    />
+                    <input
+                        data-testid="confirm"
+                        value={state.passwordConfirm}
+                        onChange={(e) => onValue.onDetailsDiff({ passwordConfirm: e.target.value })}
+                    />
+                </>
+            );
+        };
+
+        const setup = () => {
+            const onValidationFailed = vi.fn();
+            const onValidationSucceeded = vi.fn();
+            let ctx: ReturnType<typeof useAccountFormDataContext>;
+            const Probe = () => {
+                ctx = useAccountFormDataContext();
+                return null;
+            };
+            render(
+                <AccountFormDataContextProvider
+                    availableSignupTypes={new Set([SignupType.Proton])}
+                    domains={[USERNAME_DOMAIN]}
+                    domainsLoaded
+                    onValidationFailed={onValidationFailed}
+                    onValidationSucceeded={onValidationSucceeded}
+                >
+                    <Form />
+                    <Probe />
+                </AccountFormDataContextProvider>
+            );
+            return {
+                onValidationFailed,
+                onValidationSucceeded,
+                validate: () => act(() => ctx.getIsValid({ passwords: true })),
+            };
+        };
+
+        it('reports an empty form without the confirmation, which is not displayed yet', async () => {
+            const { onValidationFailed, validate } = setup();
+
+            await validate();
+
+            expect(onValidationFailed).toHaveBeenCalledWith(['username_invalid', 'password_empty']);
+        });
+
+        it('reports a short password, and a confirmation that differs', async () => {
+            vi.mocked(validateUsernameAvailability).mockResolvedValue({ ...defaultAsyncValidationState });
+            const { onValidationFailed, validate } = setup();
+            type(screen.getByTestId('password'), 'abc');
+            type(screen.getByTestId('confirm'), 'abd');
+
+            await validate();
+
+            expect(onValidationFailed).toHaveBeenLastCalledWith(
+                expect.arrayContaining(['password_too_short', 'password_mismatch'])
+            );
+        });
+    });
 });

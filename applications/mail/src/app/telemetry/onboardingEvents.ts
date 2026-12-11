@@ -55,26 +55,6 @@ const baseDimensions = {
     plan: mailContext.dimension('plan'),
 };
 
-/**
- * Proof of concept (DAWG-99): the first onboarding step is also sent, authenticated, to the group of the signup PoC,
- * to check how the data side links it with the unauthenticated signup events of the Account app.
- */
-const signupPocStepLoad = defineEvent({
-    target: 'telemetry',
-    group: TelemetryMeasurementGroups.mailSignupOnboardingPoc,
-    event: TelemetryMailOnboardingEvents.stepLoad,
-    values: { activeMs: duration(), timestampMs: number() },
-    // Not delayed so that the order of the events with the signup ones can be checked
-    delay: false,
-    dimensions: {
-        flow: allowed(['onboarding']),
-        product: allowed(['mail']),
-        authState: allowed(['authenticated']),
-        step: allowed([ONBOARDING_STEPS.welcome]),
-        plan: mailContext.dimension('plan'),
-    },
-});
-
 /** Time the user spent in the onboarding, sent as `activeMs` on every event */
 const onboardingTimer = defineTimer('mailOnboarding');
 
@@ -168,27 +148,6 @@ const trackStepLoaded = (step: ONBOARDING_STEPS) => {
     tracker.emit(stepLoad, { dimensions: { flow: 'onboarding', step }, ...withTiming() }, timing);
 };
 
-/** Only for the accounts created with the web signup, the other ones have no signup events to link with */
-const trackSignupPocWelcomeLoaded = () => {
-    if (!isFromWebSignup()) {
-        return;
-    }
-
-    tracker.emit(
-        signupPocStepLoad,
-        {
-            dimensions: {
-                flow: 'onboarding',
-                product: 'mail',
-                authState: 'authenticated',
-                step: ONBOARDING_STEPS.welcome,
-            },
-            ...withTiming(),
-        },
-        timing
-    );
-};
-
 const trackStepInteracted = (step: ONBOARDING_STEPS, action: ONBOARDING_ACTIONS) => {
     tracker.emit(stepInteracted, { dimensions: { flow: 'onboarding', step, action }, ...withTiming() }, timing);
 };
@@ -241,39 +200,36 @@ const trackFlowFinished = () => {
     tracker.emit(flowFinished, { dimensions: { flow: 'onboarding' }, ...withTiming() }, { ...timing, stopTimer: true });
 };
 
-/** Replays of the onboarding are not tracked, the funnel only measures first-time users */
+/** Replays of the onboarding and accounts that did not come from the web signup are not tracked */
 export const useOnboardingTracking = () => {
     const { welcomeFlags } = useWelcomeFlags();
-    // Only read once: the flag flips back when the modal closes, the last events must still follow the opening state
-    const [isReplay] = useState(welcomeFlags.isReplay);
+    // Read once: only the Mail web signup is tracked, not replays, other accounts or a generic signup then app switcher
+    const [isTracked] = useState(!welcomeFlags.isReplay && isFromWebSignup());
 
     return {
         trackStepLoaded: (step: ONBOARDING_STEPS) => {
-            if (!isReplay) {
+            if (isTracked) {
                 setItem(LAST_STEP_KEY, step);
                 trackStepLoaded(step);
-                if (step === ONBOARDING_STEPS.welcome) {
-                    trackSignupPocWelcomeLoaded();
-                }
             }
         },
         trackStepInteracted: (step: ONBOARDING_STEPS, action: ONBOARDING_ACTIONS) => {
-            if (!isReplay) {
+            if (isTracked) {
                 trackStepInteracted(step, action);
             }
         },
         trackStepCompleted: (step: ONBOARDING_STEPS) => {
-            if (!isReplay) {
+            if (isTracked) {
                 trackStepCompleted(step);
             }
         },
         trackThemeStepCompleted: (theme: OnboardingThemeLabel) => {
-            if (!isReplay) {
+            if (isTracked) {
                 trackThemeStepCompleted(theme);
             }
         },
         trackSettingToggled: (step: ONBOARDING_STEPS, setting: ONBOARDING_SETTINGS, enabled: boolean) => {
-            if (!isReplay) {
+            if (isTracked) {
                 trackSettingToggled(step, setting, enabled);
             }
         },
@@ -281,13 +237,13 @@ export const useOnboardingTracking = () => {
         trackFlowDismissed: () => {
             const lastLoadedStep = getLastLoadedStep();
 
-            if (!isReplay && lastLoadedStep) {
+            if (isTracked && lastLoadedStep) {
                 removeItem(LAST_STEP_KEY);
                 trackFlowDismissed(lastLoadedStep);
             }
         },
         trackFlowFinished: () => {
-            if (!isReplay) {
+            if (isTracked) {
                 removeItem(LAST_STEP_KEY);
                 trackFlowFinished();
             }

@@ -30,6 +30,7 @@ import { initElectronClassnames } from '@proton/theme/initElectronClassnames';
 import config from '../config';
 import locales from '../locales';
 import { PublicAppInitial } from './PublicAppInitial';
+import { trackSignupHumanVerificationLoaded } from './single-signup-v2/telemetry/signupFunnelEvents';
 import { PublicAppContext, createPublicAppMachine } from './state-machine/PublicAppContext';
 import { PublicAppServicesContext } from './state-machine/PublicAppServices';
 import { extendStore, setupStore } from './store/public-store';
@@ -59,9 +60,17 @@ const bootstrapApp = () => {
     initMainHost();
     initElectronClassnames();
     initSafariFontFixClassnames();
-    // The unauthenticated signup is served by this entry: without it the telemetry tracker is never initialised
-    initTracker({ api });
     const unauthenticatedApi = createUnauthenticatedApi(api);
+    // The unauthenticated signup is served by this entry: without it the telemetry tracker is never initialised.
+    // It sends its events with the unauthenticated session: the plain api has no `x-pm-uid`, so the backend refuses them (401)
+    initTracker({ api: unauthenticatedApi.apiCallback });
+    // Observes the human verification of the signup, without handling it: the modal does
+    unauthenticatedApi.addEventListener((event) => {
+        if (event.type === 'handle-verification' && !event.payload.methods.includes('payment')) {
+            trackSignupHumanVerificationLoaded();
+        }
+        return false;
+    });
     const unleashClient = createUnleash({ api: unauthenticatedApi.apiCallback });
     extendStore({ config, api, authentication, unleashClient, unauthenticatedApi });
     const store = setupStore();
