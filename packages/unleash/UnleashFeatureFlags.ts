@@ -153,6 +153,7 @@ export enum CommonFeatureFlag {
     PassNewOnboarding = 'PassNewOnboarding',
     PassSimpleLoginLifetimeOffer = 'PassSimpleLoginLifetimeOffer',
     PingOMatic = 'PingOMatic',
+    PingOMaticDedicatedDomain = 'PingOMaticDedicatedDomain',
     PingOMaticEventLoopInterval = 'PingOMaticEventLoopInterval',
     PingOMaticWebSocket = 'PingOMaticWebSocket',
     ReferralExpansionDiscover = 'ReferralExpansionDiscover',

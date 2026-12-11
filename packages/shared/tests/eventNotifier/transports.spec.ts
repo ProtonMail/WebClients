@@ -89,11 +89,11 @@ afterEach(() => {
 describe('SSE transport', () => {
     const URL = 'https://mail.proton.me/api/event-notifier/v1/events?ConnectionToken=token';
 
-    it('should open the event source with the credentials', () => {
+    it('should open the event source without cookies, the connection token authenticating it', () => {
         openSseConnection(URL, setup().handlers);
 
         expect(FakeEventSource.instances[0].url).toBe(URL);
-        expect(FakeEventSource.instances[0].init).toEqual({ withCredentials: true });
+        expect(FakeEventSource.instances[0].init).toBeUndefined();
     });
 
     it('should forward the named events', () => {
