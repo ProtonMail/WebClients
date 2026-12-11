@@ -432,6 +432,56 @@ ignore:
           type: npm
           version: 7.5.24
 
+    ## css-what@6.1.0 / 7.0.0 (via css-select 4 in renderkid → pretty-error → html-webpack-plugin,
+    ## and css-select 6 and svgo 4 in minimizer-webpack-plugin and astro)
+    # Accepted risk: patched only in 8.1.0, after 8.0.0 made css-what ESM-only. renderkid 3.0.0 and
+    # svgo 4.1.0, both latest, still require css-select ^4 / ^6 and css-what ^6 / ^7, and css-select 7
+    # (the first on css-what ^8) has no consumer release yet, so the fix is only reachable through an
+    # incompatible override. Build tooling only: svgo optimises the repository's own SVGs and
+    # renderkid formats webpack error output; neither parses selectors from user input.
+    - vulnerability: GHSA-2xp8-p559-r942
+      reason: >-
+          Accepted: parse() stack overflow on deeply nested selectors; build tooling parsing repository SVG and error-output selectors only; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 6.1.0
+    - vulnerability: GHSA-2xp8-p559-r942
+      reason: >-
+          Accepted: parse() stack overflow on deeply nested selectors; build tooling parsing repository SVG and error-output selectors only; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 7.0.0
+    - vulnerability: GHSA-4x64-245j-54h4
+      reason: >-
+          Accepted: raw CSS delimiters re-emitted by stringify(); build tooling with repository-defined selectors only, never re-emitted into a page; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 6.1.0
+    - vulnerability: GHSA-4x64-245j-54h4
+      reason: >-
+          Accepted: raw CSS delimiters re-emitted by stringify(); build tooling with repository-defined selectors only, never re-emitted into a page; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 7.0.0
+    - vulnerability: GHSA-9j36-46c5-8qff
+      reason: >-
+          Accepted: stringify() stack overflow on deeply nested ASTs; build tooling with repository-defined selectors only; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 6.1.0
+    - vulnerability: GHSA-9j36-46c5-8qff
+      reason: >-
+          Accepted: stringify() stack overflow on deeply nested ASTs; build tooling with repository-defined selectors only; patched only in 8.1.0, which no svgo or renderkid release accepts yet.
+      package:
+          name: css-what
+          type: npm
+          version: 7.0.0
+
     ## Rust
 
     ## glib@0.18.5 (via tauri 2.11 -> gtk-rs 0.18 stack in applications/authenticator)
