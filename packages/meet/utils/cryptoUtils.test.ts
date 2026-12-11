@@ -146,14 +146,20 @@ describe('utils', () => {
         expect(sessionKey?.algorithm).toBe('aes256');
     });
 
-    it('still rejects a wrong password after the right one decrypted the session key', async () => {
+    it('does not give a wrong password the session key after the right one decrypted it', async () => {
         const { encryptedSessionKey, salt, passwordBase } = await prepareMeetingCryptoData({
             meetingName: mockMeetingName,
             // @ts-expect-error - srpGetVerify is mocked, no need for the api
             api: null,
         });
-        await decryptSessionKey({ encryptedSessionKey, password: passwordBase, salt });
+        const sessionKey = await decryptSessionKey({ encryptedSessionKey, password: passwordBase, salt });
 
-        await expect(decryptSessionKey({ encryptedSessionKey, password: 'wrongpassword', salt })).rejects.toThrow();
+        // The v4 session key packet has no integrity check, so a wrong password sometimes decrypts to a random key instead of throwing
+        const wrongSessionKey = await decryptSessionKey({ encryptedSessionKey, password: 'wrongpassword', salt }).catch(
+            () => undefined
+        );
+
+        expect(sessionKey?.data).toBeDefined();
+        expect(wrongSessionKey?.data).not.toEqual(sessionKey?.data);
     });
 });
