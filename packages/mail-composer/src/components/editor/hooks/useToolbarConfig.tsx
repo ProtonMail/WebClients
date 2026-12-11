@@ -21,15 +21,29 @@ const useToolbarConfig = (props: Props): [ToolbarConfig | undefined, SetEditorTo
 
     const setConfigCallback = useCallback<SetEditorToolbarConfig>(
         (editorInstance) => {
-            void getToolbarConfig(editorInstance, props).then((toolbarConfig) => {
-                // Do not set state if component is unmounted
+            const options = {
+                ...props,
+                onAfterToolbarAction: () => {
+                    if (!isMounted()) {
+                        return;
+                    }
+                    void getToolbarConfig(editorInstance, options).then((nextToolbarConfig) => {
+                        if (!isMounted()) {
+                            return;
+                        }
+                        setToolbarConfig(nextToolbarConfig);
+                    });
+                },
+            };
+
+            void getToolbarConfig(editorInstance, options).then((toolbarConfig) => {
                 if (!isMounted()) {
                     return;
                 }
                 setToolbarConfig(toolbarConfig);
             });
         },
-        [props]
+        [props, isMounted]
     );
 
     return [toolbarConfig, setConfigCallback];
