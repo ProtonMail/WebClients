@@ -1409,6 +1409,21 @@
       ],
       "Switch to ${ planName }": [
         "${ planName }(으)로 전환하기"
+      ],
+      "Go to folder": [
+        "폴더로 이동"
+      ],
+      "Import now": [
+        "지금 불러오기"
+      ],
+      "Import paused": [
+        "불러오기 중단됨"
+      ],
+      "Resume import": [
+        "불러오기 재개"
+      ],
+      "Resume in settings": [
+        "설정에서 재개"
       ]
     },
     "Action: Docs": {
@@ -4555,6 +4570,12 @@
       ],
       "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
         "이메일, 캘린더 및 연락처를 불러오기 위해선 ${ BRAND_NAME } 주소가 필요합니다."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "기기에서 이 파일을 읽을 수 없습니다. 파일이 이동 또는 삭제되었거나 브라우저가 접근할 권한을 상실했을 수 있습니다. 다시 여기로 끌거나 업로드 버튼을 통해 업로드하십시오."
+      ],
+      "Not enough browser storage": [
+        "브라우저 저장공간이 충분하지 않습니다"
       ]
     },
     "error": {
@@ -8071,6 +8092,60 @@
       ],
       "Your import has started, but it will pause when your storage is full. Upgrade now to bring all your files over.": [
         "불러오기가 시작되었습니다. 저장 공간이 가득 채워지는 경우 불러오기는 중단됩니다. 모든 파일을 불러오려면 지금 업그레이드하세요."
+      ],
+      "${ BRAND_NAME } lost access to your Google Drive. Reconnect to continue the import.": [
+        "${ BRAND_NAME }의 Google Drive 접근 권한이 상실되었습니다. 불러오기를 계속하려면 다시 연결해야합니다."
+      ],
+      "${ claimedAuthor } (unverified sender)": [
+        "${ claimedAuthor } (인증되지 않은 발신자)"
+      ],
+      "${ current } of ${ total }": [
+        "${ total }단계 중 ${ current }단계"
+      ],
+      "${ importedSize } imported": [
+        "${ importedSize } 불러오기 완료"
+      ],
+      "Already upgraded? ${ resumeSettingsLink }": [
+        "이미 업그레이드하셨나요? ${ resumeSettingsLink }"
+      ],
+      "Import interrupted": [
+        "불러오기가 중단됨"
+      ],
+      "Import paused": [
+        "불러오기 중단됨"
+      ],
+      "Import your files and folders from Google Drive and keep them private in ${ DRIVE_APP_NAME }.": [
+        "Google Drive에서 파일 및 폴더를 불러오고 ${ DRIVE_APP_NAME }에서 비공개로 안전하게 보관하세요."
+      ],
+      "Importing from Google Drive…": [
+        "Google Drive에서 불러오는 중..."
+      ],
+      "More storage needed": [
+        "추가적인 저장공간이 필요함"
+      ],
+      "Reconnect Google Drive": [
+        "Google Drive에 다시 연결"
+      ],
+      "Resume or cancel your import": [
+        "불러오기 재개 및 취소"
+      ],
+      "Something went wrong and your import stopped. You can try to resume it.": [
+        "문제가 발생하였으며 불러오기가 중단되었습니다. 재개를 시도할 수 있습니다."
+      ],
+      "Storage almost full": [
+        "저장공간이 거의 가득 찼습니다."
+      ],
+      "You can open this folder when the import is finished. So far, we've imported ${ importedSize }. We'll email you when it's done.": [
+        "불러오기가 마무리되었을 때 이 폴더를 열 수 있습니다. 현재까지 ${ importedSize }을(를) 불러오기 완료했습니다. 완료되었을 때 이메일을 보내드립니다."
+      ],
+      "You can open this folder when the import is finished. We'll email you when it's done.": [
+        "불러오기가 마무리되었을 때 이 폴더를 열 수 있습니다. 완료되었을 때 이메일을 보내드립니다."
+      ],
+      "Your import is paused. Upgrade now to bring the rest of your files over.": [
+        "불러오기가 중단되었습니다. 남은 파일을 계속 가져오려면 지금 업그레이드하십시오."
+      ],
+      "Your storage is almost full, so we paused your import to leave room for new emails. You can resume it anyway in settings, or upgrade to get more storage.": [
+        "사용자의 저장공간이 가득 찼습니다. 새 이메일을 위한 공간을 확보하기 위해 불러오기를 일시 중지했습니다. 설정에서 다시 시작할 수 있으며, 더 많은 저장공간을 받기 위해 업그레이드할 수도 있습니다."
       ]
     },
     "info": {
@@ -9170,6 +9245,12 @@
       ],
       "Pay it": [
         "결제"
+      ],
+      "Cancel your import in settings": [
+        "설정에서 불러오기 취소"
+      ],
+      "Resume or cancel your import in settings": [
+        "설정에서 불러오기를 재개 또는 취소"
       ]
     },
     "List title": {
@@ -14818,6 +14899,21 @@
       ],
       "Nothing to import": [
         "불러올 항목이 없습니다"
+      ],
+      "Bring your Google Drive files to ${ DRIVE_APP_NAME }": [
+        "Google Drive 파일을 ${ DRIVE_APP_NAME }로 가져오기"
+      ],
+      "More storage needed to finish your import": [
+        "불러오기를 완료하려면 추가적인 저장공간이 필요합니다"
+      ],
+      "Your import is paused": [
+        "불러오기 중단됨"
+      ],
+      "Your import is paused to save space": [
+        "공간을 보존하기 위해 불러오기가 중단되었습니다"
+      ],
+      "Your import was interrupted": [
+        "불러오기가 중단되었습니다"
       ]
     },
     "Today icon tooltip in mini calendar": {
