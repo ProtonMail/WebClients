@@ -7,8 +7,21 @@ import { selectLocalParticipantIdentity } from '@proton/meet/store/slices/partic
 import { selectLocalRecordingTime } from '@proton/meet/store/slices/recordingStatusSlice';
 
 import { logRecordingStats } from '../../telemetry/meetingTelemetry';
-import type { RecordingStats, RecordingStopTelemetry } from '../../telemetry/types';
+import type {
+    RecordingStats,
+    RecordingStopReason,
+    RecordingStopTelemetry,
+    RecordingTelemetryOutcome,
+} from '../../telemetry/types';
 import type { RecordingCodec } from '../codec/types';
+
+interface RecordingResult {
+    outcome: RecordingTelemetryOutcome;
+    stopReason?: RecordingStopReason;
+    size?: number;
+    stopTelemetry?: RecordingStopTelemetry;
+    failureName?: string;
+}
 
 export const useRecordingTelemetry = (recordingCodec: RecordingCodec | null) => {
     const room = useRoomContext();
@@ -20,11 +33,7 @@ export const useRecordingTelemetry = (recordingCodec: RecordingCodec | null) => 
     // Avoid re-rendering the component when the recording duration changes.
     currentRecordingDuration.current = localRecordingTime;
     const sendTelemetryRecordingStats = useCallback(
-        (size: number | undefined, stopTelemetry: RecordingStopTelemetry) => {
-            if (!size) {
-                return;
-            }
-
+        ({ outcome, stopReason, size = 0, stopTelemetry, failureName }: RecordingResult) => {
             const recordingStats: RecordingStats = {
                 ...stopTelemetry,
                 roomId: room.name,
@@ -34,6 +43,9 @@ export const useRecordingTelemetry = (recordingCodec: RecordingCodec | null) => 
                 recordingSize: size,
                 recordingExtension: recordingCodec?.extension ?? '',
                 recordingMimeType: recordingCodec?.mimeType ?? '',
+                recordingOutcome: outcome,
+                recordingFailureName: failureName ?? null,
+                recordingStopReason: stopReason ?? null,
             };
 
             logRecordingStats(recordingStats);

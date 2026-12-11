@@ -38,6 +38,7 @@ const isOlderThan = (timestamp: number | null, thresholdMs: number) =>
 // this class imperatively (`updateScene`, `updateAudioTracks`, ...) and never
 // touches the underlying modules directly.
 export class RecordingSession {
+    public readonly id = crypto.randomUUID();
     private storage: RecordingStorageClient | null = null;
     private videoMixer: VideoMixerClient | null = null;
     private audioMixer: AudioMixer | null = null;
@@ -49,7 +50,7 @@ export class RecordingSession {
     private isWebCodecs: boolean;
     private userId: string;
     private reportMeetError: ReportMeetError;
-    private onRuntimeError: () => void;
+    private onRuntimeError: (error: Error | null) => void;
     private onStorageFull: (hasWrittenData: boolean) => void;
     private onWriteError: (hasWrittenData: boolean) => void;
     private onEncoderError: () => void;
@@ -244,7 +245,7 @@ export class RecordingSession {
                         },
                     });
 
-                    this.onRuntimeError();
+                    this.onRuntimeError(error);
                 },
             });
         }
@@ -448,6 +449,7 @@ export class RecordingSession {
         const stallSummary = this.stallSummary ?? this.watchdog?.getStallSummary() ?? null;
 
         return {
+            recordingId: this.id,
             recordingBackend: this.isWebCodecs ? 'webcodecs' : 'mediarecorder',
             recordingBytesBeforeStop: this.bytesBeforeStop,
             recordingBytesFlushedAtStop: totalBytes - this.bytesBeforeStop,

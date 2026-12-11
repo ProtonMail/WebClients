@@ -28,6 +28,7 @@ import noop from '@proton/utils/noop';
 import { useSortedPagedParticipants } from '../../contexts/ParticipantsProvider/SortedParticipantsProvider';
 import { RecordingStatus } from '../../types';
 import { retry } from '../../utils/retry';
+import type { RecordingStopReason } from '../telemetry/types';
 import { useIsLargerThanMd } from '../useIsLargerThanMd';
 import { useIsNarrowHeight } from '../useIsNarrowHeight';
 import { useStableCallback } from '../useStableCallback';
@@ -41,9 +42,12 @@ import { useTrackPublishedSubscriber } from './hooks/useTrackPublishedSubscriber
 import { isWebCodecsRecordingSupported } from './mediaEncoder/capabilities';
 import { RecordingSession } from './recordingSession/recordingSession';
 
-interface FinishRecordingOptions {
+export interface FinishRecordingOptions {
+    stopReason: RecordingStopReason;
     hasRecordedData?: boolean;
 }
+
+const getErrorName = (error: unknown) => (error instanceof Error ? error.name : 'UnknownError');
 
 export const useMeetingRecorder = () => {
     const isRecordingEncryptionEnabled = useFlag('MeetRecordingEncryption');
@@ -167,7 +171,7 @@ export const useMeetingRecorder = () => {
         };
     }, [room, dispatch, announceRecordingToPeers]);
 
-    const stopRecording = useStableCallback(async () => {
+    const stopRecording = useStableCallback(async (stopReason: RecordingStopReason) => {
         const session = sessionRef.current;
         if (!session || !session.isActive()) {
             return null;
@@ -177,12 +181,24 @@ export const useMeetingRecorder = () => {
             const recording = await session.stop();
 
             // Sending telemetry before resetting recording duration counter.
-            sendTelemetryRecordingStats(recording?.size, session.getStopTelemetry());
+            sendTelemetryRecordingStats({
+                outcome: recording?.size ? 'ready' : 'empty',
+                stopReason,
+                size: recording?.size,
+                stopTelemetry: session.getStopTelemetry(),
+            });
 
             markRecordingStopped();
 
             return recording;
         } catch (error) {
+            sendTelemetryRecordingStats({
+                outcome: 'failed',
+                stopReason,
+                stopTelemetry: session.getStopTelemetry(),
+                failureName: getErrorName(error),
+            });
+
             if (error instanceof TimeoutError) {
                 reportMeetError('MeetingRecording Error: Stop recording timed out', {
                     context: { error: error.message, ...session.getDiagnostics(), ...session.getStopTelemetry() },
@@ -200,55 +216,60 @@ export const useMeetingRecorder = () => {
         }
     });
 
-    const finishRecording = useStableCallback(async ({ hasRecordedData = true }: FinishRecordingOptions = {}) => {
-        const session = sessionRef.current;
-        if (!session?.isActive()) {
-            return;
-        }
-
-        if (hasRecordedData) {
-            dispatch(recordingProcessing());
-        }
-
-        try {
-            const [recording] = await Promise.all([stopRecording(), hasRecordedData ? wait(1000) : undefined]);
-
-            if (!recording || recording.size === 0) {
-                reportMeetError('MeetingRecording Error: empty or missing recording', {
-                    context: {
-                        recordingExists: !!recording,
-                        size: recording?.size ?? 0,
-                    },
-                });
-
-                session.setOutcome('empty');
-                if (hasRecordedData) {
-                    dispatch(recordingFailed());
-                } else {
-                    createNotification({
-                        type: 'error',
-                        text: c('Error').t`Not enough storage space to record. Free up space and try again.`,
-                    });
-                }
-
+    const finishRecording = useStableCallback(
+        async ({ stopReason, hasRecordedData = true }: FinishRecordingOptions) => {
+            const session = sessionRef.current;
+            if (!session?.isActive()) {
                 return;
             }
 
-            session.setOutcome('ready');
-            dispatch(recordingReady(recording));
-        } catch (error) {
-            session.setOutcome('failed', error);
-            reportMeetError('MeetingRecording Error: Failed to finish recording', {
-                context: {
-                    error: error instanceof Error ? error.message : String(error),
-                    name: error instanceof Error ? error.name : 'UnknownError',
-                },
-            });
-            dispatch(recordingFailed());
-        } finally {
-            await cleanupSession();
+            if (hasRecordedData) {
+                dispatch(recordingProcessing());
+            }
+
+            try {
+                const [recording] = await Promise.all([
+                    stopRecording(stopReason),
+                    hasRecordedData ? wait(1000) : undefined,
+                ]);
+
+                if (!recording || recording.size === 0) {
+                    reportMeetError('MeetingRecording Error: empty or missing recording', {
+                        context: {
+                            recordingExists: !!recording,
+                            size: recording?.size ?? 0,
+                        },
+                    });
+
+                    session.setOutcome('empty');
+                    if (hasRecordedData) {
+                        dispatch(recordingFailed());
+                    } else {
+                        createNotification({
+                            type: 'error',
+                            text: c('Error').t`Not enough storage space to record. Free up space and try again.`,
+                        });
+                    }
+
+                    return;
+                }
+
+                session.setOutcome('ready');
+                dispatch(recordingReady(recording));
+            } catch (error) {
+                session.setOutcome('failed', error);
+                reportMeetError('MeetingRecording Error: Failed to finish recording', {
+                    context: {
+                        error: error instanceof Error ? error.message : String(error),
+                        name: error instanceof Error ? error.name : 'UnknownError',
+                    },
+                });
+                dispatch(recordingFailed());
+            } finally {
+                await cleanupSession();
+            }
         }
-    });
+    );
 
     const handleStorageFull = useStableCallback((hasWrittenData: boolean) => {
         if (hasWrittenData) {
@@ -257,7 +278,7 @@ export const useMeetingRecorder = () => {
                 text: c('Error').t`Your browser ran out of storage space. We saved the recording up to this point.`,
             });
         }
-        void finishRecording({ hasRecordedData: hasWrittenData });
+        void finishRecording({ stopReason: 'storage_full', hasRecordedData: hasWrittenData });
     });
 
     const handleWriteError = useStableCallback((hasWrittenData: boolean) => {
@@ -267,7 +288,7 @@ export const useMeetingRecorder = () => {
                 text: c('Error').t`Recording stopped because it could not be saved. We kept it up to this point.`,
             });
         }
-        void finishRecording({ hasRecordedData: hasWrittenData });
+        void finishRecording({ stopReason: 'write_error', hasRecordedData: hasWrittenData });
     });
 
     const handleEncoderError = useStableCallback(() => {
@@ -275,7 +296,7 @@ export const useMeetingRecorder = () => {
             type: 'error',
             text: c('Error').t`Recording stopped unexpectedly. Start a new recording to continue.`,
         });
-        void finishRecording();
+        void finishRecording({ stopReason: 'encoder_error' });
     });
 
     const startRecording = useStableCallback(async () => {
@@ -303,7 +324,13 @@ export const useMeetingRecorder = () => {
                 isWebCodecs: isWebCodecsRecordingSupported(),
                 userId,
                 reportMeetError,
-                onRuntimeError: () => {
+                onRuntimeError: (error) => {
+                    sendTelemetryRecordingStats({
+                        outcome: 'failed',
+                        stopReason: 'runtime_error',
+                        stopTelemetry: sessionRef.current?.getStopTelemetry(),
+                        failureName: getErrorName(error),
+                    });
                     void cleanupSession();
                 },
                 onStorageFull: handleStorageFull,
@@ -325,6 +352,12 @@ export const useMeetingRecorder = () => {
 
             void publishRecordingStatus(RecordingStatus.Started);
         } catch (error) {
+            sendTelemetryRecordingStats({
+                outcome: 'start_failed',
+                stopTelemetry: sessionRef.current?.getStopTelemetry(),
+                failureName: getErrorName(error),
+            });
+
             reportMeetError('MeetingRecording Error: Failed to start recording', {
                 context: {
                     error: error instanceof Error ? error.message : String(error),
@@ -342,7 +375,7 @@ export const useMeetingRecorder = () => {
     // meeting view unmounts (e.g., the meeting ended).
     const handleUnmount = useStableCallback(async () => {
         if (sessionRef.current?.isActive()) {
-            void finishRecording();
+            void finishRecording({ stopReason: 'unmounted' });
         } else {
             void cleanupSession();
         }

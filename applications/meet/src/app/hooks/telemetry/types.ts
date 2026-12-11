@@ -117,6 +117,7 @@ export interface JoinStats extends Record<string, unknown> {
 }
 
 export interface RecordingStopTelemetry {
+    recordingId: string;
     recordingBackend: 'webcodecs' | 'mediarecorder';
     recordingBytesBeforeStop: number;
     recordingBytesFlushedAtStop: number;
@@ -126,7 +127,20 @@ export interface RecordingStopTelemetry {
     recordingLongestStallCause: string | null;
 }
 
-export interface RecordingStats extends RecordingStopTelemetry, Record<string, unknown> {
+export type RecordingTelemetryOutcome = 'ready' | 'empty' | 'failed' | 'start_failed';
+
+export type RecordingStopReason =
+    | 'user'
+    | 'leave'
+    | 'end_meeting'
+    | 'meeting_expired'
+    | 'unmounted'
+    | 'storage_full'
+    | 'write_error'
+    | 'encoder_error'
+    | 'runtime_error';
+
+export interface RecordingStats extends Partial<RecordingStopTelemetry>, Record<string, unknown> {
     roomId: string;
     meetingLinkName: string;
     identity: string;
@@ -134,4 +148,7 @@ export interface RecordingStats extends RecordingStopTelemetry, Record<string, u
     recordingSize: number;
     recordingExtension: string;
     recordingMimeType: string;
+    recordingOutcome: RecordingTelemetryOutcome;
+    recordingFailureName: string | null;
+    recordingStopReason: RecordingStopReason | null;
 }

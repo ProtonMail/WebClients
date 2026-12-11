@@ -2,10 +2,11 @@ import { type ReactNode, createContext, useContext, useMemo } from 'react';
 
 import { useMeetingRecorder } from '../hooks/useMeetingRecorder';
 import type { RecordingDiagnostics } from '../hooks/useMeetingRecorder/recordingSession/types';
+import type { FinishRecordingOptions } from '../hooks/useMeetingRecorder/useMeetingRecorder';
 
 interface MeetingRecorderContextType {
     startRecording: () => Promise<void>;
-    finishRecording: () => Promise<void>;
+    finishRecording: (options: FinishRecordingOptions) => Promise<void>;
     getRecordingDiagnostics: () => RecordingDiagnostics | null;
 }
 
