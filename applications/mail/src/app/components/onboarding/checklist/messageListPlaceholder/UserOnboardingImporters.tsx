@@ -59,26 +59,29 @@ export const UserOnboardingImporters = ({ goToNextStep }: Props) => {
                             .t`Bring your existing emails into ${MAIL_APP_NAME} so you can manage everything from one private inbox.`}
                     </p>
                 </div>
-                <ProviderCard
-                    app={APPS.PROTONMAIL}
-                    hasBorders={false}
-                    showAdvancedImport={false}
-                    header={
-                        <span className="text-sm color-weak">{c('Onboarding List Placeholder')
-                            .t`Choose a provider`}</span>
-                    }
-                    onBYOEFlowStart={() => setByoeFlowInProgress(true)}
-                    onProviderClick={(provider) => tracking.trackProviderSelected(provider)}
-                    onComplete={async () => {
-                        await markItemsAsDone(ChecklistKey.Import);
-                        goToNextStep();
-                    }}
-                    source={
-                        hasAccessToBYOE
-                            ? EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE
-                            : EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST
-                    }
-                />
+                {/* Same inline margin as the text above, so the buttons don't touch the edges */}
+                <div className="mx-4">
+                    <ProviderCard
+                        app={APPS.PROTONMAIL}
+                        hasBorders={false}
+                        showAdvancedImport={false}
+                        header={
+                            <span className="text-sm color-weak">{c('Onboarding List Placeholder')
+                                .t`Choose a provider`}</span>
+                        }
+                        onBYOEFlowStart={() => setByoeFlowInProgress(true)}
+                        onProviderClick={(provider) => tracking.trackProviderSelected(provider)}
+                        onComplete={async () => {
+                            await markItemsAsDone(ChecklistKey.Import);
+                            goToNextStep();
+                        }}
+                        source={
+                            hasAccessToBYOE
+                                ? EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE
+                                : EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST
+                        }
+                    />
+                </div>
                 <div className="text-center mb-4">
                     <Button
                         shape="underline"
