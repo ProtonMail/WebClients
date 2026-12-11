@@ -6,3 +6,4 @@ simplelogin.io,https://simplelogin.io,,test SL,password,,,,,,,,,,,,,,,,,password
 
 sub-folder,,,,,,,,,,,,,,,,,,,,,folder,
 Test[CustomFields],https://hello.com,"[""hts:/malformed.test.com"",""https://test.me/lol"",""https://test.net""]",CustomFields,CustomFields,note,,,,,,,sub-folder,,,,,,,,,password,"[{""label"":""[TEXT]"",""type"":""text"",""value"":""VALUE""},{""label"":""[HIDDEN]"",""type"":""hidden"",""value"":""VALUE""},{""label"":""[INVALID_DATE]"",""type"":""date"",""value"":""14/12/1990""},{""label"":""[DATE]"",""type"":""date"",""value"":""14 decembre 1990""}]"
+Test[Identity],,,,,note,,,,,,:zip:,,:full-name:,,,:address-1:,:address-2:,,,,identity,"[{""label"":""[TEXT]"",""type"":""text"",""value"":""VALUE""},{""label"":""[HIDDEN]"",""type"":""hidden"",""value"":""VALUE""},{""label"":""[UNKNOWN]"",""type"":""unknown"",""value"":""VALUE""}]"

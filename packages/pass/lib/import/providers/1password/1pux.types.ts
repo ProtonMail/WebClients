@@ -43,6 +43,7 @@ export enum OnePassFieldKey {
     CONCEALED = 'concealed',
     CREDIT_CARD_NUMBER = 'creditCardNumber',
     DATE = 'date',
+    EMAIL = 'email',
     MONTH_YEAR = 'monthYear',
     STRING = 'string',
     TOTP = 'totp',
@@ -58,6 +59,7 @@ export type OnePassFieldValue<K extends OnePassFieldKey> = {
     [OnePassFieldKey.CONCEALED]?: string;
     [OnePassFieldKey.CREDIT_CARD_NUMBER]?: string;
     [OnePassFieldKey.DATE]?: number;
+    [OnePassFieldKey.EMAIL]?: { email_address: string };
     [OnePassFieldKey.MONTH_YEAR]?: number;
     [OnePassFieldKey.STRING]?: string;
     [OnePassFieldKey.TOTP]?: string;

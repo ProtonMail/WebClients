@@ -23,13 +23,13 @@ Title:mrs
 First Name:Test
 Middle Name:Joe
 Last Name:Test
-Username:
+Username:test-user
 Gender:
 Birthday:,,
 Company:
-Address 1:
-Address 2:
-Address 3:
+Address 1:1 Main Street
+Address 2:Apartment 2
+Address 3:Building B
 City / Town:
 County:
 State:
@@ -39,9 +39,10 @@ Timezone:
 Email Address:
 Phone:
 Evening Phone:
-Mobile Phone:
-Fax:
-Notes:",TestID,,0
+Mobile Phone:{""num"":""5550100"",""ext"":"""",""cc3l"":""USA""}
+Fax:{""num"":"""",""ext"":"""",""cc3l"":""""}
+Notes:identity note
+Door code: 1234",TestID,,0
 http://sn,,,,"NoteType:Credit Card
 Language:en-GB
 Name on Card:A B

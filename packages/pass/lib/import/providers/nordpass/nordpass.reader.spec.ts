@@ -178,7 +178,7 @@ describe('NordPass CSV Importer', () => {
             expect(item.content.fullName).toEqual(':full-name:');
             expect(item.content.email).toEqual(':email:');
             expect(item.content.phoneNumber).toEqual(':phone-number:');
-            expect(item.content.streetAddress).toEqual(':address-1:');
+            expect(item.content.streetAddress).toEqual(':address-1: :address-2:');
             expect(item.content.zipOrPostalCode).toEqual(':zip:');
             expect(item.content.city).toEqual(':city:');
             expect(item.content.stateOrProvince).toEqual(':state:');
@@ -197,7 +197,7 @@ describe('NordPass CSV Importer', () => {
             const [vault] = vaults;
             expect(vaults.length).toEqual(1);
             expect(vault.name).toEqual('Import - Apr 27, 2023');
-            expect(vault.items.length).toEqual(3);
+            expect(vault.items.length).toEqual(4);
         });
 
         test('should keep slashes in folder names instead of nesting', () => {
@@ -221,13 +221,30 @@ describe('NordPass CSV Importer', () => {
                 ['nobody', null],
                 ['simplelogin.io', null],
                 ['Test[CustomFields]', 'sub-folder'],
+                ['Test[Identity]', null],
             ]);
         });
 
         test('should leave items without a folder at the vault root', () => {
             const [vault] = getNordPassData('nordpass.csv').vaults;
             const rootItems = vault.items.filter((item) => item.folderId === null);
-            expect(rootItems.length).toEqual(2);
+            expect(rootItems.length).toEqual(3);
+        });
+
+        test('should import identity custom fields into an "Extra fields" section', () => {
+            const item = getNordPassItem<'identity'>('nordpass.csv', 0, 3);
+            expect(item.type).toEqual('identity');
+            expect(item.content.streetAddress).toEqual(':address-1: :address-2:');
+            expect(item.extraFields).toEqual([]);
+            expect(item.content.extraSections).toStrictEqual([
+                {
+                    sectionName: 'Extra fields',
+                    sectionFields: [
+                        { fieldName: '[TEXT]', type: 'text', data: { content: 'VALUE' } },
+                        { fieldName: '[HIDDEN]', type: 'hidden', data: { content: 'VALUE' } },
+                    ],
+                },
+            ]);
         });
 
         test('should not report folders as ignored items', () => {

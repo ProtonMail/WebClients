@@ -2,7 +2,7 @@ import { c } from 'ttag';
 
 import type { DeobfuscatedItemExtraField, ItemContent } from '../../../../types/data/items';
 import type { IdentityFieldName } from '../../../../types/forms/item';
-import type { Maybe } from '../../../../types/utils';
+import type { Maybe, MaybeNull } from '../../../../types/utils';
 import { truthy } from '../../../../utils/fp/predicates';
 import { itemBuilder } from '../../../items/item.builder';
 import type { LastPassItem } from './lastpass.types';
@@ -27,6 +27,8 @@ const LAST_PASS_IDENTITY_FIELD_MAP: Record<string, IdentityFieldName> = {
     Birthday: 'birthdate',
     Company: 'company',
     'Address 1': 'streetAddress',
+    'Address 2': 'streetAddress',
+    'Address 3': 'streetAddress',
     'City / Town': 'city',
     County: 'county',
     State: 'stateOrProvince',
@@ -36,11 +38,19 @@ const LAST_PASS_IDENTITY_FIELD_MAP: Record<string, IdentityFieldName> = {
     Phone: 'phoneNumber',
 };
 
+const LAST_PASS_PHONE_KEYS = ['Phone', 'Evening Phone', 'Mobile Phone', 'Fax'];
+
 /** match key and get the value: 'NoteType:Credit Card' */
 export const extractLastPassFieldValue = (value: Maybe<string>, key: string) => {
     if (!value) return null;
     const match = value.match(new RegExp(`${key}${KEY_SEPARATOR}(.*)`));
     return match && match[1];
+};
+
+/** The note is the last line of a secure note and can span several lines */
+export const extractLastPassNote = (extra: Maybe<string>): MaybeNull<string> => {
+    const match = extra?.match(/(?:^|\n)Notes:([\s\S]*)$/);
+    return match ? match[1] : null;
 };
 
 export const formatLastPassCCExpirationDate = (extra: LastPassItem['extra']) => {
@@ -77,47 +87,58 @@ const formatLastPassBirthdate = (value: string): string =>
         .filter(truthy)
         .join(', ');
 
-const formatLastPassFieldValue = (value: string, field: IdentityFieldName): string => {
-    switch (field) {
-        case 'phoneNumber':
-            return formatLastPassPhoneNumber(value);
-        case 'birthdate':
-            return formatLastPassBirthdate(value);
-        default:
-            return String(value || '');
-    }
+const formatLastPassFieldValue = (key: string, value: string): string => {
+    if (LAST_PASS_PHONE_KEYS.includes(key)) return formatLastPassPhoneNumber(value);
+    if (key === 'Birthday') return formatLastPassBirthdate(value);
+    return value;
 };
 
+/** Lines after `Notes:` belong to the note, not to fields */
 const extractLastPassFields = (importItem: LastPassItem, excludedLabels?: string[]) => {
-    return (
-        importItem.extra
-            ?.split('\n')
-            .slice(1)
-            .map((field) => {
-                const sepIndex = field.indexOf(KEY_SEPARATOR);
-                if (sepIndex === -1) return null;
+    const lines = importItem.extra?.split('\n').slice(1) ?? [];
+    const notesIndex = lines.findIndex((line) => line.startsWith('Notes:'));
 
-                const key = field.slice(0, sepIndex);
-                if (excludedLabels?.includes(key) || key === 'Language') return null;
+    return (notesIndex === -1 ? lines : lines.slice(0, notesIndex))
+        .map((field) => {
+            const sepIndex = field.indexOf(KEY_SEPARATOR);
+            if (sepIndex === -1) return null;
 
-                const value = field.slice(sepIndex + KEY_SEPARATOR.length);
+            const key = field.slice(0, sepIndex);
+            if (excludedLabels?.includes(key) || key === 'Language') return null;
 
-                return [key, value] as const;
-            })
-            .filter(truthy) ?? []
-    );
+            const value = field.slice(sepIndex + KEY_SEPARATOR.length);
+
+            return [key, value] as const;
+        })
+        .filter(truthy);
 };
+
+const toLastPassExtraField = ([label, value]: readonly [string, string]): DeobfuscatedItemExtraField => ({
+    fieldName: label || c('Label').t`Text`,
+    type: label.toLowerCase().includes('password') ? 'hidden' : 'text',
+    data: { content: value ?? '' },
+});
 
 export const extractLastPassIdentity = (importItem: LastPassItem): ItemContent<'identity'> => {
     const item = itemBuilder('identity');
+    const extraFields: DeobfuscatedItemExtraField[] = [];
 
-    const fields = extractLastPassFields(importItem);
+    extractLastPassFields(importItem).forEach(([key, value]) => {
+        const formatted = formatLastPassFieldValue(key, value);
+        if (!formatted) return;
 
-    fields.forEach(([key, value]) => {
         const field = LAST_PASS_IDENTITY_FIELD_MAP[key];
-        if (!field || !value) return;
-        item.set('content', (content) => content.set(field, formatLastPassFieldValue(value, field)));
+        if (!field) return extraFields.push(toLastPassExtraField([key, formatted]));
+
+        item.set('content', (content) =>
+            content.set(field, (current) => (current ? `${current} ${formatted}` : formatted))
+        );
     });
+
+    if (extraFields.length > 0) {
+        const sectionName = c('Label').t`Extra fields`;
+        item.set('content', (content) => content.set('extraSections', [{ sectionName, sectionFields: extraFields }]));
+    }
 
     return item.data.content;
 };
@@ -125,9 +146,4 @@ export const extractLastPassIdentity = (importItem: LastPassItem): ItemContent<'
 export const extractLastPassExtraFields = (
     importItem: LastPassItem,
     excludedLabels?: string[]
-): DeobfuscatedItemExtraField[] =>
-    extractLastPassFields(importItem, excludedLabels).map(([label, value]) => ({
-        fieldName: label || c('Label').t`Text`,
-        type: label.toLowerCase().includes('password') ? 'hidden' : 'text',
-        data: { content: value ?? '' },
-    }));
+): DeobfuscatedItemExtraField[] => extractLastPassFields(importItem, excludedLabels).map(toLastPassExtraField);
