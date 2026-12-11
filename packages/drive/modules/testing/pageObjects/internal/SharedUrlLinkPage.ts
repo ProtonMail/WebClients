@@ -142,12 +142,18 @@ export class SharedUrlLinkPage extends BasePage {
         });
     }
 
+    // The file name is a text (`MiddleEllipsis` has no `aria-label`), or a label elsewhere on the page.
+    private getFileName(fileName: string) {
+        const { root, actions } = this.driver;
+        return actions.or(root.getByText(fileName, { exact: true }), actions.getByLabel(root, fileName)).first();
+    }
+
     async verifySinglePreviewName(fileName: string) {
-        await this.driver.expect.visible(this.driver.actions.getByLabel(this.driver.root, fileName));
+        await this.driver.expect.visible(this.getFileName(fileName));
     }
 
     async verifyFileIsLoaded(fileName: string) {
-        await this.driver.expect.visible(this.driver.actions.getByLabel(this.driver.root, fileName), {
+        await this.driver.expect.visible(this.getFileName(fileName), {
             message: `File "${fileName}" should be visible`,
             timeout: PUBLIC_LINK_LOAD,
         });
