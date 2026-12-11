@@ -1,4 +1,4 @@
-import { MeetCoreErrorEnum } from '@proton-meet/proton-meet-core';
+import { MeetCoreErrorEnum, MlsSyncStateInfo } from '@proton-meet/proton-meet-core';
 import { act, renderHook } from '@testing-library/react';
 
 import type { MeetState } from '@proton/meet/store/rootReducer';
@@ -7,7 +7,12 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { useMeetCoreClient } from '../../contexts/MeetCoreClientContext';
 import { subscribeToGroupKey } from '../../utils/groupKeyChanges';
-import { setupAgentLeftEvent, setupAgentPendingEvent } from '../../utils/wasmUtils';
+import {
+    setupAgentLeftEvent,
+    setupAgentPendingEvent,
+    setupWasmDependencies,
+    startGroupKeyPolling,
+} from '../../utils/wasmUtils';
 import type { MeetCoreClient } from '../../wasm/MeetCoreClient';
 import { useLiveCaptionsFeatureEnabled } from '../captions/useLiveCaptionsFeatureEnabled';
 import { ADMISSION_SETTLE_MS, RECONCILE_DELAY_MS, useMlsSession } from './useMlsSession';
@@ -44,6 +49,7 @@ vi.mock('../../utils/wasmUtils', () => ({
     setupAgentLeftEvent: vi.fn(),
     setupLiveKitAdminChangeEvent: vi.fn(),
     setupWasmDependencies: vi.fn(),
+    startGroupKeyPolling: vi.fn(),
 }));
 
 const notifyError = vi.fn();
@@ -59,6 +65,8 @@ vi.mock('@proton/unleash/useFlag', () => ({
 const MEETING_LINK_NAME = 'meeting-link';
 const MEETING_PASSWORD = 'meeting-password';
 const AGENT_DEVICE_ID = 'agent-device-1';
+
+const onSyncFailed = vi.fn();
 
 const createMeetCoreClient = () => ({
     joinMeeting: vi.fn().mockResolvedValue(undefined),
@@ -79,7 +87,6 @@ const createParams = () => ({
     getGroupKeyInfo: vi.fn().mockResolvedValue({ key: 'group-key', epoch: 1n }),
     onNewGroupKeyInfo: vi.fn().mockResolvedValue(undefined),
     updateAdminParticipant: vi.fn().mockResolvedValue(undefined),
-    triggerFullReconnectionRef: { current: vi.fn() },
     currentKeyRef: { current: null },
     refreshMlsGroupState: vi.fn().mockResolvedValue(undefined),
 });
@@ -111,7 +118,8 @@ const setup = async ({ liveCaptionsEnabled = true }: { liveCaptionsEnabled?: boo
             'access-token',
             MEETING_PASSWORD,
             false,
-            'actionable'
+            'actionable',
+            onSyncFailed
         );
     });
 
@@ -157,9 +165,18 @@ describe('useMlsSession', () => {
             const { handleMlsSetup } = joinMeetingFailing();
 
             await expect(
-                handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'actionable')
+                handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'actionable', onSyncFailed)
             ).rejects.toMatchObject({ message: expect.stringContaining('MLS setup failed'), userNotified: false });
             expect(notifyError).not.toHaveBeenCalled();
+        });
+
+        it('does not start polling for group keys', async () => {
+            const { handleMlsSetup } = joinMeetingFailing();
+
+            await expect(
+                handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'actionable', onSyncFailed)
+            ).rejects.toThrow();
+            expect(startGroupKeyPolling).not.toHaveBeenCalled();
         });
 
         it.each([
@@ -171,7 +188,14 @@ describe('useMlsSession', () => {
                 const { handleMlsSetup } = joinMeetingFailing(error);
 
                 await expect(
-                    handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'actionable')
+                    handleMlsSetup(
+                        MEETING_LINK_NAME,
+                        'access-token',
+                        MEETING_PASSWORD,
+                        false,
+                        'actionable',
+                        onSyncFailed
+                    )
                 ).rejects.toMatchObject({ coreError: error, userNotified: true });
                 expect(notifyError).toHaveBeenCalledTimes(1);
                 expect(notifyError).toHaveBeenCalledWith(expect.stringContaining(hint));
@@ -188,7 +212,7 @@ describe('useMlsSession', () => {
             const { handleMlsSetup } = joinMeetingFailing(error);
 
             await expect(
-                handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'none')
+                handleMlsSetup(MEETING_LINK_NAME, 'access-token', MEETING_PASSWORD, false, 'none', onSyncFailed)
             ).rejects.toMatchObject({ coreError: error, userNotified: false });
             expect(notifyError).not.toHaveBeenCalled();
         });
@@ -202,6 +226,44 @@ describe('useMlsSession', () => {
         unsubscribe();
 
         expect(listener).toHaveBeenCalledWith('group-key', 1n);
+    });
+
+    it('starts polling for group keys once meet-core joined the meeting', async () => {
+        const join = Promise.withResolvers<void>();
+        meetCoreClient.joinMeeting.mockReturnValue(join.promise);
+        const { result } = renderHook(() => useMlsSession(createParams()));
+
+        let setup: Promise<unknown> = Promise.resolve();
+        await act(async () => {
+            setup = result.current.handleMlsSetup(
+                MEETING_LINK_NAME,
+                'access-token',
+                MEETING_PASSWORD,
+                false,
+                'actionable',
+                onSyncFailed
+            );
+        });
+        expect(startGroupKeyPolling).not.toHaveBeenCalled();
+
+        await act(async () => {
+            join.resolve();
+            await setup;
+        });
+        expect(startGroupKeyPolling).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+        { name: 'Failed', state: MlsSyncStateInfo.Failed, expectedCalls: 1 },
+        { name: 'Retrying', state: MlsSyncStateInfo.Retrying, expectedCalls: 0 },
+        { name: 'Success', state: MlsSyncStateInfo.Success, expectedCalls: 0 },
+    ])('reports a $name MLS sync to the caller $expectedCalls times', async ({ state, expectedCalls }) => {
+        await setup();
+        const [{ onMlsSyncStateChanged }] = vi.mocked(setupWasmDependencies).mock.calls[0];
+
+        onMlsSyncStateChanged?.(state);
+
+        expect(onSyncFailed).toHaveBeenCalledTimes(expectedCalls);
     });
 
     it('starts the pending agents sweep only after the join read the group state', async () => {
@@ -225,7 +287,8 @@ describe('useMlsSession', () => {
                 'access-token',
                 MEETING_PASSWORD,
                 false,
-                'actionable'
+                'actionable',
+                onSyncFailed
             );
         });
 

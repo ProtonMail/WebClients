@@ -34,8 +34,10 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
 import { useMeetCoreClient } from '../contexts/MeetCoreClientContext';
 import { useMeetingAuthentication } from '../hooks/srp/useMeetingAuthentication';
+import { useConnectionHealthCheck } from '../hooks/useConnectionHealthCheck';
 import { sendMeetingLeft, trackCallJoined } from '../telemetry/meetingLeft';
 import { MEET_CORE_JOIN_TIMEOUT_MS, MEET_CORE_STALL_TIMEOUT_MS } from '../wasm/meetCoreStallRecovery';
+import { MLS_CHECK_INTERVAL_MS } from './ConnectionHealthCheck';
 import { OFFLINE_GIVE_UP_MS, OFFLINE_RECHECK_MS, REJOIN_RETRY_DELAYS_MS } from './rejoinAttempts';
 import {
     type MeetingAccessDetails,
@@ -127,6 +129,7 @@ const mockMeetCoreClient = {
     leaveMeeting: vi.fn().mockResolvedValue(undefined),
     logUserRejoin: vi.fn().mockResolvedValue(undefined),
     restart: vi.fn().mockResolvedValue(true),
+    isMlsUpToDate: vi.fn().mockResolvedValue(true),
 };
 
 const createParams = (overrides: Record<string, any> = {}): any => ({
@@ -164,6 +167,17 @@ const baseConnectParams = {
     notifyMlsErrors: 'actionable' as const,
 };
 
+const getRejoinReasons = () =>
+    vi
+        .mocked(sendMeetConnectionEvent)
+        .mock.calls.filter(([event]) => event === TelemetryMeetConnectionEvents.rejoin_finished)
+        .map(([, dimensions]) => (dimensions as { rejoinReason: string }).rejoinReason);
+
+const reportMlsSyncFailed = (handleMlsSetup: Mock, call = -1) => {
+    const onSyncFailed: () => void = handleMlsSetup.mock.calls.at(call)![5];
+    onSyncFailed();
+};
+
 describe.each<{ flag: string; enabledFlags: string[]; connectionPath: ConnectionPath }>([
     { flag: 'off', enabledFlags: [], connectionPath: 'legacy' },
     { flag: 'on', enabledFlags: ['MeetConnectionOwner'], connectionPath: 'class' },
@@ -191,6 +205,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
         mockRoom.disconnect.mockResolvedValue(undefined);
         mockMeetCoreClient.restart.mockResolvedValue(true);
         mockMeetCoreClient.whenReady.mockResolvedValue(undefined);
+        mockMeetCoreClient.isMlsUpToDate.mockResolvedValue(true);
     });
 
     afterEach(() => {
@@ -241,7 +256,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(mockGetAccessDetails).toHaveBeenCalledWith(
                 expect.objectContaining({ meetingLinkName: 'meeting-abc' })
             );
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                'meeting-abc',
+                'tok',
+                'pw',
+                false,
+                'actionable',
+                expect.any(Function)
+            );
             expect(params.keyProvider.setKeyWithEpoch).toHaveBeenCalledWith('group-key', 1n);
             expect(mockRoom.setE2EEEnabled).toHaveBeenCalledWith(true);
             expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalledWith('wss://x', 'tok', 20_000);
@@ -343,31 +365,6 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.getParticipants).not.toHaveBeenCalled();
         });
 
-        it('does not allow the health check while LiveKit is still connecting', async () => {
-            const params = createParams({
-                connectWithStunFallbackToTurnRelay: vi.fn(() => new Promise(() => {})),
-            });
-            const { result } = renderHook(() => useMeetingConnection(params));
-
-            await act(async () => {
-                void result.current.connectWithMls(baseConnectParams);
-            });
-
-            expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled();
-            expect(params.allowHealthCheck).not.toHaveBeenCalled();
-        });
-
-        it('allows the health check once LiveKit is connected', async () => {
-            const params = createParams();
-            const { result } = renderHook(() => useMeetingConnection(params));
-
-            await act(async () => {
-                await result.current.connectWithMls(baseConnectParams);
-            });
-
-            expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
-        });
-
         it('uses the seamless key rotation scheduler when the flag is on', async () => {
             enableFlags('MeetSeamlessKeyRotationEnabled');
             const params = createParams();
@@ -392,7 +389,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
             expect(params.getQueryParticipantsCount).toHaveBeenCalledWith('meeting-abc');
             expect(mockDispatch).toHaveBeenCalledWith(setPrejoinParticipantCount(5));
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                'meeting-abc',
+                'tok',
+                'pw',
+                false,
+                'actionable',
+                expect.any(Function)
+            );
         });
 
         it('does not query the participant count when not requested', async () => {
@@ -405,7 +409,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
             expect(params.getQueryParticipantsCount).not.toHaveBeenCalled();
             expect(mockDispatch).not.toHaveBeenCalledWith(setPrejoinParticipantCount(5));
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                'meeting-abc',
+                'tok',
+                'pw',
+                false,
+                'actionable',
+                expect.any(Function)
+            );
         });
 
         it('forwards the waiting room flag to MLS setup', async () => {
@@ -416,7 +427,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 await result.current.connectWithMls({ ...baseConnectParams, isWaitingRoom: true });
             });
 
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'actionable');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                'meeting-abc',
+                'tok',
+                'pw',
+                true,
+                'actionable',
+                expect.any(Function)
+            );
         });
 
         it('asks the token request not to notify the given API errors', async () => {
@@ -452,8 +470,6 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             });
 
             expect(mockMeetCoreClient.leaveMeeting).toHaveBeenCalledTimes(1);
-            expect(params.allowHealthCheck).not.toHaveBeenCalled();
-            expect(params.disallowHealthCheck).toHaveBeenCalledTimes(1);
             expect(params.cleanupMlsState).toHaveBeenCalledTimes(1);
             expect(params.getParticipants).not.toHaveBeenCalled();
         });
@@ -508,7 +524,6 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(mockGetAccessDetails).toHaveBeenCalled();
             expect(mockDispatch).toHaveBeenCalledWith(roomJoined());
             expect(mockDispatch).toHaveBeenCalledWith(setIsReconnecting(false));
-            expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
             expect(result.current.isReconnecting()).toBe(false);
         });
 
@@ -576,7 +591,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 });
 
                 expect(status).toBe('joined');
-                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', true, 'actionable');
+                expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                    'meeting-abc',
+                    'tok',
+                    'pw',
+                    true,
+                    'actionable',
+                    expect.any(Function)
+                );
             });
 
             it.each([
@@ -809,7 +831,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 await result.current.performFullReconnection(RejoinReasonInfo.Other);
             });
 
-            expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
+            expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                'meeting-abc',
+                'tok',
+                'pw',
+                false,
+                'actionable',
+                expect.any(Function)
+            );
         });
 
         it('silences only the meeting-not-found token error, which shows the Meeting ended modal instead', async () => {
@@ -879,22 +908,6 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.accessTokenRef.current).toBeNull();
             expect(result.current.websocketUrlRef.current).toBeNull();
             expect(result.current.isReconnecting()).toBe(false);
-        });
-
-        it('stops the health check when the run fails after the MLS setup allowed it', async () => {
-            const params = createParams({
-                getParticipants: vi.fn().mockRejectedValue(new Error('participants failed')),
-            });
-            const { result } = renderHook(() => useMeetingConnection(params));
-
-            await act(async () => {
-                await result.current.performFullReconnection(RejoinReasonInfo.Other);
-            });
-
-            expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
-            expect(params.disallowHealthCheck.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
-                params.handleMlsSetup.mock.invocationCallOrder.at(-1)!
-            );
         });
 
         describe('when leaving the MLS group hangs', () => {
@@ -1067,7 +1080,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
                 await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
 
-                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'actionable');
+                expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                    'meeting-abc',
+                    'tok',
+                    'pw',
+                    false,
+                    'actionable',
+                    expect.any(Function)
+                );
             });
 
             it('a connect passes on which ones its caller asks for', async () => {
@@ -1076,7 +1096,14 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
 
                 await act(() => result.current.connectWithMls({ ...baseConnectParams, notifyMlsErrors: 'none' }));
 
-                expect(params.handleMlsSetup).toHaveBeenCalledWith('meeting-abc', 'tok', 'pw', false, 'none');
+                expect(params.handleMlsSetup).toHaveBeenCalledWith(
+                    'meeting-abc',
+                    'tok',
+                    'pw',
+                    false,
+                    'none',
+                    expect.any(Function)
+                );
             });
         });
 
@@ -1121,6 +1148,7 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
                 expect(mockGetAccessDetails).toHaveBeenCalledTimes(2);
                 expect(mockDispatch).toHaveBeenCalledWith(roomJoined());
                 expect(mockDispatch).not.toHaveBeenCalledWith(setReconnectionFailed(true));
+                result.current.stopHealthCheck();
                 expect(vi.getTimerCount()).toBe(0);
             });
 
@@ -1935,6 +1963,241 @@ describe.each<{ flag: string; enabledFlags: string[]; connectionPath: Connection
             expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalledTimes(1);
             expect(mockDispatch).not.toHaveBeenCalled();
             expect(result.current.isReconnecting()).toBe(false);
+        });
+    });
+
+    describe.runIf(connectionPath === 'legacy')('the health check of useConnectionHealthCheck', () => {
+        it('is not allowed while LiveKit is still connecting', async () => {
+            const params = createParams({
+                connectWithStunFallbackToTurnRelay: vi.fn(() => new Promise(() => {})),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(async () => {
+                void result.current.connectWithMls(baseConnectParams);
+            });
+
+            expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled();
+            expect(params.allowHealthCheck).not.toHaveBeenCalled();
+        });
+
+        it('is allowed once LiveKit is connected', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
+        });
+
+        it('is stopped when the LiveKit connect fails', async () => {
+            const params = createParams({
+                connectWithStunFallbackToTurnRelay: vi.fn().mockRejectedValue(new Error('connect failed')),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => expect(result.current.connectWithMls(baseConnectParams)).rejects.toThrow());
+
+            expect(params.allowHealthCheck).not.toHaveBeenCalled();
+            expect(params.disallowHealthCheck).toHaveBeenCalledTimes(1);
+        });
+
+        it('is allowed again after a rejoin', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+
+            expect(params.allowHealthCheck).toHaveBeenCalledTimes(1);
+        });
+
+        it('is stopped when the run fails after the MLS setup allowed it', async () => {
+            const params = createParams({
+                getParticipants: vi.fn().mockRejectedValue(new Error('participants failed')),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+
+            expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
+            expect(params.disallowHealthCheck.mock.invocationCallOrder.at(-1)).toBeGreaterThan(
+                params.handleMlsSetup.mock.invocationCallOrder.at(-1)!
+            );
+        });
+
+        it('lets triggerFullReconnectionRef start the rejoin', () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            expect(params.triggerFullReconnectionRef.current).toBe(result.current.performFullReconnection);
+        });
+
+        it('sends an MLS sync failure through triggerFullReconnectionRef as an epoch mismatch', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+            const triggerFullReconnection = vi.fn();
+            params.triggerFullReconnectionRef.current = triggerFullReconnection;
+
+            reportMlsSyncFailed(params.handleMlsSetup);
+
+            expect(triggerFullReconnection).toHaveBeenCalledWith(RejoinReasonInfo.EpochMismatch);
+        });
+    });
+
+    describe.runIf(connectionPath === 'class')('the health check of the connection', () => {
+        beforeEach(() => vi.useFakeTimers());
+        afterEach(() => vi.useRealTimers());
+
+        const advanceOneMlsCheck = () => act(() => vi.advanceTimersByTimeAsync(MLS_CHECK_INTERVAL_MS));
+
+        it('polls meet-core only once LiveKit is connected', async () => {
+            const liveKitConnect = createDeferred<unknown>();
+            const params = createParams({ connectWithStunFallbackToTurnRelay: vi.fn(() => liveKitConnect.promise) });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            const connect = result.current.connectWithMls(baseConnectParams);
+            await advanceOneMlsCheck();
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+
+            liveKitConnect.resolve({ stunFailed: false, connectionAttempts: 1 });
+            await act(() => connect);
+            await advanceOneMlsCheck();
+            expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(1);
+            await advanceOneMlsCheck();
+            expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(2);
+            expect(params.allowHealthCheck).not.toHaveBeenCalled();
+        });
+
+        it('polls nothing when the LiveKit connect fails', async () => {
+            const params = createParams({
+                connectWithStunFallbackToTurnRelay: vi.fn().mockRejectedValue(new Error('connect failed')),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => expect(result.current.connectWithMls(baseConnectParams)).rejects.toThrow());
+            await advanceOneMlsCheck();
+
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+        });
+
+        it('polls nothing for a connect that a stop overtook', async () => {
+            const liveKitConnect = createDeferred<unknown>();
+            const params = createParams({ connectWithStunFallbackToTurnRelay: vi.fn(() => liveKitConnect.promise) });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            const connect = result.current.connectWithMls(baseConnectParams);
+            await vi.waitFor(() => expect(params.connectWithStunFallbackToTurnRelay).toHaveBeenCalled());
+            result.current.stopHealthCheck();
+            liveKitConnect.resolve({ stunFailed: false, connectionAttempts: 1 });
+            await act(() => connect);
+            await advanceOneMlsCheck();
+
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+        });
+
+        it('polls meet-core again after a rejoin', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+            await advanceOneMlsCheck();
+
+            expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(1);
+        });
+
+        it('stops polling when the run fails after the MLS setup started it', async () => {
+            const params = createParams({
+                getParticipants: vi.fn().mockRejectedValue(new Error('participants failed')),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+
+            await act(() => result.current.performFullReconnection(RejoinReasonInfo.Other));
+            await advanceOneMlsCheck();
+
+            expect(mockDispatch).toHaveBeenCalledWith(setReconnectionFailed(true));
+            expect(mockMeetCoreClient.isMlsUpToDate).not.toHaveBeenCalled();
+        });
+
+        it('rejoins as an epoch mismatch when meet-core says MLS is out of date', async () => {
+            mockMeetCoreClient.isMlsUpToDate.mockResolvedValueOnce(false);
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            await advanceOneMlsCheck();
+
+            await vi.waitFor(() => expect(getRejoinReasons()).toEqual(['EpochMismatch']));
+        });
+
+        it('rejoins as an epoch mismatch when the MLS sync fails', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            reportMlsSyncFailed(params.handleMlsSetup);
+
+            await vi.waitFor(() => expect(getRejoinReasons()).toEqual(['EpochMismatch']));
+        });
+
+        it('rejoins on an MLS sync failure reported to an earlier join whose MLS setup failed', async () => {
+            const params = createParams({
+                handleMlsSetup: vi
+                    .fn()
+                    .mockRejectedValueOnce(new Error('MLS setup failed'))
+                    .mockResolvedValue({ key: 'group-key', epoch: 1n }),
+            });
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => expect(result.current.connectWithMls(baseConnectParams)).rejects.toThrow());
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            reportMlsSyncFailed(params.handleMlsSetup, 0);
+
+            await vi.waitFor(() => expect(getRejoinReasons()).toEqual(['EpochMismatch']));
+        });
+
+        it('ignores an MLS sync failure of a run that was stopped', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            result.current.stopHealthCheck();
+            reportMlsSyncFailed(params.handleMlsSetup);
+            await advanceOneMlsCheck();
+
+            expect(getRejoinReasons()).toEqual([]);
+            expect(result.current.isReconnecting()).toBe(false);
+        });
+
+        it('never goes through triggerFullReconnectionRef', async () => {
+            const params = createParams();
+            const triggerFullReconnection = params.triggerFullReconnectionRef.current;
+            const { result } = renderHook(() => useMeetingConnection(params));
+            await act(() => result.current.connectWithMls(baseConnectParams));
+
+            reportMlsSyncFailed(params.handleMlsSetup);
+
+            expect(params.triggerFullReconnectionRef.current).toBe(triggerFullReconnection);
+            expect(triggerFullReconnection).not.toHaveBeenCalled();
+            await vi.waitFor(() => expect(getRejoinReasons()).toEqual(['EpochMismatch']));
+        });
+
+        it('is the only one to poll meet-core while useConnectionHealthCheck is mounted next to it', async () => {
+            const params = createParams();
+            const { result } = renderHook(() => {
+                const { allowHealthCheck, disallowHealthCheck } = useConnectionHealthCheck({
+                    mlsGroupStateRef: { current: null },
+                    onMlsFailed: () => params.triggerFullReconnectionRef.current(RejoinReasonInfo.EpochMismatch),
+                });
+                return useMeetingConnection({ ...params, allowHealthCheck, disallowHealthCheck });
+            });
+
+            await act(() => result.current.connectWithMls(baseConnectParams));
+            await advanceOneMlsCheck();
+            expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(1);
+
+            await advanceOneMlsCheck();
+            expect(mockMeetCoreClient.isMlsUpToDate).toHaveBeenCalledTimes(2);
         });
     });
 });

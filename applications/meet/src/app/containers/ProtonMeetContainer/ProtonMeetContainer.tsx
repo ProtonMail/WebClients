@@ -215,7 +215,6 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         getGroupKeyInfo,
         onNewGroupKeyInfo,
         updateAdminParticipant,
-        triggerFullReconnectionRef,
         currentKeyRef,
         refreshMlsGroupState,
     });
@@ -237,6 +236,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         performFullReconnection,
         cancelReconnection,
         connectWithMls,
+        stopHealthCheck,
         connectionPath,
     } = useMeetingConnection({
         meetingLinkRef,
@@ -268,7 +268,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         instantMeetingRef,
         meetingLinkNameRef,
         decryptionKeyRef,
-        disallowHealthCheck,
+        disallowHealthCheck: stopHealthCheck,
         cleanupMlsState,
         stopPiP,
         cancelReconnection,
@@ -280,7 +280,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
 
     const { liveKitConnectionState } = useRoomEventHandlers({
         joinedRoom,
-        disallowHealthCheck,
+        disallowHealthCheck: stopHealthCheck,
         cleanupMlsState,
         stopPiP,
         joinedRoomLoggedRef,
@@ -311,7 +311,7 @@ export const ProtonMeetContainer = ({ keyProvider }: ProtonMeetContainerProps) =
         reportMeetError,
         displayName,
         cleanupMlsState,
-        disallowHealthCheck,
+        disallowHealthCheck: stopHealthCheck,
         joinTelemetryDimensions,
         connectionPath,
     });

@@ -203,6 +203,7 @@ const stubMeetingConnection = () => ({
     performFullReconnection: vi.fn(),
     cancelReconnection: vi.fn(),
     connectWithMls: vi.fn(),
+    stopHealthCheck: vi.fn(),
     connectionPath: 'legacy' as const,
 });
 
