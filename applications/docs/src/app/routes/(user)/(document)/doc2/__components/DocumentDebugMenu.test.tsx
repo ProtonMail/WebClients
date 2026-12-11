@@ -2,9 +2,10 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { CryptoProxy } from '@protontech/crypto'
-import { SquashError, version } from '@proton-docs/realtime-sdk'
+import { DocsApiError, SeedError, SquashError, version } from '@proton-docs/realtime-sdk'
 import type { DebugArtifacts, HistoryEntry, SessionDiagnostics, SquashErrorReason } from '@proton-docs/realtime-sdk'
 import JSZip from 'jszip'
+import * as Y from 'yjs'
 
 import { ApplicationProvider, type ApplicationProviderProps } from '~/utils/application-context'
 import { getPickedEngine, getPickedDefaultEngine, isEngineOverrideHonoured } from '~/utils/engine'
@@ -64,6 +65,28 @@ const HISTORY: HistoryEntry[] = [
   },
 ]
 const BUFFER: DebugArtifacts['buffer'] = [{ since: 700, content: new Uint8Array([6]) }]
+const EDITOR_STATE = new Uint8Array([7, 8, 9])
+
+/** Two real yjs updates, typing `secret` then ` text`, as History Log entries: the timeline and obfuscation decode them */
+function typedHistory(): HistoryEntry[] {
+  const doc = new Y.Doc()
+  const updates: Uint8Array<ArrayBuffer>[] = []
+  doc.on('update', (update) => updates.push(new Uint8Array(update)))
+  doc.getText('root').insert(0, 'secret')
+  doc.getText('root').insert(6, ' text')
+  return updates.map((content, index) => ({
+    uuid: `t-${index}`,
+    origin: 'sent',
+    timestamp: 100 * (index + 1),
+    authorAddress: 'a@example.com',
+    content,
+    acknowledged: true,
+  }))
+}
+
+async function textOf(blob: Blob) {
+  return new TextDecoder().decode(await blob.arrayBuffer())
+}
 
 function diagnostics(documentSize: number, documentUpdateCount: number): SessionDiagnostics {
   return { sdkVersion: version, entries: [], error: undefined, documentSize, documentUpdateCount }
@@ -86,13 +109,20 @@ function renderMenu({ baseUpdateCount = 3 } = {}) {
     getClientId: vi.fn(async () => EDITOR_CLIENT_ID),
     getYDocAsJSON: vi.fn(async () => ({ root: ['ydoc'] })),
     getCurrentEditorState: vi.fn(async () => ({ root: { type: 'root' } }) as never),
+    getDocumentState: vi.fn(async () => EDITOR_STATE),
     toggleDebugTreeView: vi.fn(async () => {}),
     receiveMessage: vi.fn(async () => {}),
+  }
+  const client = {
+    seedInitialCommit: vi.fn(async (_input: { nodeMeta: unknown; state: Uint8Array<ArrayBuffer> }) => ({
+      commitId: 'seeded-commit',
+    })),
   }
   const props: DocumentDebugMenuProps = {
     session,
     snapshot: session.getSnapshot(),
     editorInvoker,
+    client,
   }
   const application = {
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
@@ -100,7 +130,7 @@ function renderMenu({ baseUpdateCount = 3 } = {}) {
   render(<DocumentDebugMenu {...props} />, {
     wrapper: ({ children }) => <ApplicationProvider application={application}>{children}</ApplicationProvider>,
   })
-  return { session, mocks: fake.mocks, editorInvoker, logger: application.logger }
+  return { session, mocks: fake.mocks, editorInvoker, client, logger: application.logger }
 }
 
 async function open() {
@@ -234,6 +264,138 @@ describe('DocumentDebugMenu', () => {
     await waitFor(() =>
       expect(mockDownloadFile).toHaveBeenCalledWith(expect.any(Blob), expect.stringMatching(/^document-logs-.*\.zip$/)),
     )
+  })
+
+  test("Download YJS State as One Update downloads the editor's whole state as one yjs update, as /doc names it", async () => {
+    const { editorInvoker } = renderMenu()
+    await open()
+    expect(editorInvoker.getDocumentState).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Download YJS State as One Update' }))
+
+    await waitFor(() => expect(mockDownloadFile).toHaveBeenCalledWith(expect.any(Blob), 'yjs-state-as-update.bin'))
+    const blob: Blob = mockDownloadFile.mock.lastCall![0]
+    expect(new Uint8Array(await blob.arrayBuffer())).toEqual(EDITOR_STATE)
+  })
+
+  test("Download Update Metadata reads the History Log only then, and downloads /doc's update timeline without the document's text", async () => {
+    const { session, mocks } = renderMenu()
+    const history = typedHistory()
+    mocks.getHistory.mockReturnValue(history)
+    await open()
+    expect(session.getHistory).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Download Update Metadata' }))
+
+    await waitFor(() => expect(mockDownloadFile).toHaveBeenCalledWith(expect.any(Blob), 'update-timeline.json'))
+    const text = await textOf(mockDownloadFile.mock.lastCall![0])
+    expect(text).not.toContain('secret')
+    const { entries } = JSON.parse(text)
+    expect(entries).toHaveLength(2)
+    expect(entries[0]).toMatchObject({
+      timestamp: 100,
+      authorAddress: 'a@example.com',
+      size: history[0].content.byteLength,
+      structCount: 1,
+      structTypes: ['Item'],
+      deleteSet: {},
+      affectedParents: ['root'],
+    })
+    expect(entries[1].timestamp).toBe(200)
+  })
+
+  test('Download Obfuscated Updates zips the History Log and buffer as the plain zip names them, with the text replaced', async () => {
+    const { session, mocks } = renderMenu()
+    const history = typedHistory()
+    mocks.getHistory.mockReturnValue(history)
+    session.exportDebugArtifacts.mockReturnValue({
+      baseCommit: BASE_COMMIT,
+      sentOrReceived: [],
+      outbox: [],
+      buffer: [{ since: 700, content: history[1].content }],
+    })
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Download Obfuscated Updates' }))
+
+    await waitFor(() =>
+      expect(mockDownloadFile).toHaveBeenCalledWith(expect.any(Blob), 'document-all-updates-obfuscated.zip'),
+    )
+    const { files } = await JSZip.loadAsync(mockDownloadFile.mock.lastCall![0])
+    const names = Object.keys(files)
+    expect(names).toHaveLength(3)
+    expect(names[0]).toMatch(/^100-[0-9a-f]{40}\.bin$/)
+    expect(names[2]).toMatch(/^700-[0-9a-f]{40}-buffered\.bin$/)
+    const doc = new Y.Doc()
+    for (const name of names.slice(0, 2)) {
+      Y.applyUpdate(doc, await files[name].async('uint8array'))
+    }
+    expect(doc.getText('root').toString()).toHaveLength('secret text'.length)
+    expect(doc.getText('root').toString()).not.toContain('secret')
+  })
+
+  test("Create Initial Commit seeds the editor's state as the document's first commit, and says to reload", async () => {
+    const { client, logger } = renderMenu()
+    let finish = () => {}
+    client.seedInitialCommit.mockReturnValue(
+      new Promise((resolve) => (finish = () => resolve({ commitId: 'seeded-commit' }))),
+    )
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Create Initial Commit' }))
+
+    await waitFor(() => expect(screen.getByTestId('seed-result')).toHaveTextContent('Creating the initial commit…'))
+    expect(screen.getByRole('button', { name: 'Create Initial Commit' })).toBeDisabled()
+    await act(async () => finish())
+    expect(screen.getByTestId('seed-result')).toHaveTextContent('Created commit seeded-commit: reload to open it')
+    expect(client.seedInitialCommit).toHaveBeenCalledWith({
+      nodeMeta: { volumeId: 'VOLUME', linkId: 'LINK' },
+      state: EDITOR_STATE,
+    })
+    expect(logger.info).toHaveBeenCalledWith('Debug menu seeded an initial commit', { commitId: 'seeded-commit' })
+  })
+
+  test.each([
+    [
+      'the document already has a commit',
+      new DocsApiError('seedInitialCommit', 422, 250003),
+      'Not created: the document already has a commit',
+    ],
+    [
+      'the Docs API never answered',
+      new DocsApiError('seedInitialCommit', undefined),
+      'No response: the commit may have been created, reload or try again',
+    ],
+    [
+      'the state is too large',
+      new SeedError('stateTooLarge', { attemptedBytes: 2, limitBytes: 1 }),
+      'Create Initial Commit failed: stateTooLarge',
+    ],
+  ])('Create Initial Commit says so when %s', async (_, error, shown) => {
+    const { client } = renderMenu()
+    client.seedInitialCommit.mockRejectedValue(error)
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Create Initial Commit' }))
+
+    await waitFor(() => expect(screen.getByTestId('seed-result')).toHaveTextContent(shown))
+    expect(screen.getByRole('button', { name: 'Create Initial Commit' })).toBeEnabled()
+  })
+
+  test('Create Initial Commit says it failed, and logs why, for any other error', async () => {
+    const { client, logger } = renderMenu()
+    const error = new DocsApiError('seedInitialCommit', 500)
+    client.seedInitialCommit.mockRejectedValue(error)
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Create Initial Commit' }))
+
+    await waitFor(() =>
+      expect(screen.getByTestId('seed-result')).toHaveTextContent(
+        'Create Initial Commit failed: unexpected error, see the logs',
+      ),
+    )
+    expect(logger.error).toHaveBeenCalledWith('Debug menu seed failed', error)
   })
 
   test('Squash now squashes, and says so once done', async () => {

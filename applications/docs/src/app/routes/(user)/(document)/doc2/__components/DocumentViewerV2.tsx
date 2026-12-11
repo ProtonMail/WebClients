@@ -373,7 +373,7 @@ export function DocumentViewerV2({
           {waitingForActivity && <ActivityCatcher />}
         </div>
         {isDebugMode && session && 'squash' in session && snapshot && exportInvoker && (
-          <DocumentDebugMenu session={session} snapshot={snapshot} editorInvoker={exportInvoker} />
+          <DocumentDebugMenu session={session} snapshot={snapshot} editorInvoker={exportInvoker} client={client} />
         )}
         {modal}
         {historyModal}

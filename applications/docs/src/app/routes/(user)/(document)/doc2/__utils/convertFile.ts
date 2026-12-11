@@ -18,7 +18,7 @@ import { getNodeName } from './getNodeName'
 import type { SeedingClient } from './documentFileActions'
 
 /** The Docs API's answer to a seed of a node that already has a commit, which it keeps (the SDK's `seedInitialCommit`) */
-const ALREADY_HAS_A_COMMIT = 250003
+export const ALREADY_HAS_A_COMMIT = 250003
 
 export type ConversionFailureReason =
   | 'sourceLoadFailed'

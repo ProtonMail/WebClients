@@ -38,7 +38,7 @@
     "source": "applications/docs/src/app/components/document/DocumentViewer/DebugMenu.tsx",
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "6a6b12657b5adba4c37c317f42ae61e77056b3bc",
-    "notes": "The menu's layout, items and downloads, on the SDK session and its History Log. Commit with RTS, Close Connection and Create Initial Commit left out: the SDK has no API for them."
+    "notes": "The menu's layout, items and downloads, on the SDK session and its History Log. Create Initial Commit seeds through the SDK's seedInitialCommit and shows its result. Commit with RTS and Close Connection left out: the SDK has no API for them yet (R-782)."
   },
   {
     "doc2": "__components/DocumentErrorFallback.tsx",
@@ -604,6 +604,16 @@
     "notes": "The base commit zip and its file names, from the SDK's debug artifacts; an update the SDK could not read is left out."
   },
   {
+    "doc2": "__utils/debugDownloads.ts",
+    "doc2Symbol": "getObfuscatedUpdatesZip",
+    "kind": "adaptation",
+    "source": "packages/docs-core/lib/AuthenticatedDocController/AuthenticatedDocController.ts",
+    "sourceSymbol": "downloadObfuscatedUpdates",
+    "sourceCommit": "44e8c4da92075bf60e1178fbfb7d311de6ba904f",
+    "copiedIn": "35014e64a9b62b060b5a066184364a67dfb3bb92",
+    "notes": "yjs's obfuscateUpdate over getAllUpdatesZip's files and names, the hash taken before obfuscating; from the History Log and buffer instead of the base commit and the session's updates; no download of its own."
+  },
+  {
     "doc2": "__utils/documentFileActions.ts",
     "doc2Symbol": "trashNode, restoreNode",
     "kind": "copy",
@@ -711,6 +721,14 @@
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "0bf4f142e55744267deccc51e5af8b9f86e13303",
     "notes": "The same signing options; the SDK supplies the signature context; no encryption step."
+  },
+  {
+    "doc2": "__utils/updateTimeline.ts",
+    "kind": "adaptation",
+    "source": "packages/docs-core/lib/utils/create-update-timeline.ts",
+    "sourceCommit": "6a4aa4e5d2ea35c1069cbeb7239bb50f9d1dbf67",
+    "copiedIn": "35014e64a9b62b060b5a066184364a67dfb3bb92",
+    "notes": "The update timeline from the session's History Log, whose updates are already decompressed; no spreadsheet info and no download of its own."
   },
   {
     "doc2": "__utils/useCreateDocument.ts",
