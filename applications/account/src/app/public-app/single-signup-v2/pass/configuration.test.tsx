@@ -5,7 +5,9 @@ import { ADDON_NAMES, CYCLE, PLANS, TRIAL_MAX_USERS } from '@proton/payments/cor
 import { getTestPlans } from '@proton/payments/testing/data-plans';
 import { APPS } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
+import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
+import { SignupType } from '../../signup/interfaces';
 import { SignupMode } from '../interface';
 import { getSignupParameters } from '../signupParameters';
 import { getPassConfiguration } from './configuration';
@@ -61,11 +63,13 @@ const getConfiguration = ({
     preSelectedPlan,
     isPassB2BAutoTrialFlagEnabled = true,
     users,
+    selectedPlan,
 }: {
     audience?: Audience.B2B | Audience.B2C;
     preSelectedPlan?: string;
     isPassB2BAutoTrialFlagEnabled?: boolean;
     users?: number;
+    selectedPlan?: PLANS;
 }) =>
     getPassConfiguration({
         showPassFamily: true,
@@ -75,7 +79,7 @@ const getConfiguration = ({
         isLargeViewport: true,
         isPaidPass: false,
         isPaidPassVPNBundle: false,
-        plan: undefined,
+        plan: selectedPlan ? ({ Name: selectedPlan } as Plan) : undefined,
         signupParameters: { preSelectedPlan, isPassB2BAutoTrialFlagEnabled, users },
     });
 
@@ -181,6 +185,26 @@ describe('getPassConfiguration', () => {
             expect(getConfiguration({ preSelectedPlan: PLANS.PASS_BASIC }).signupParametersOverrides).toEqual(
                 autoTrial
             );
+        });
+    });
+
+    describe('Pass Basic for new accounts on an external email', () => {
+        it('only signs up with an external email while Pass Basic is selected', () => {
+            expect(getConfiguration({ selectedPlan: PLANS.PASS_BASIC }).signupTypes).toEqual([SignupType.External]);
+        });
+
+        it.each([undefined, PLANS.PASS_PRO, PLANS.PASS_BUSINESS])(
+            'also offers a new Proton address for other plans (plan %p)',
+            (selectedPlan) => {
+                expect(getConfiguration({ selectedPlan }).signupTypes).toEqual([
+                    SignupType.External,
+                    SignupType.Proton,
+                ]);
+            }
+        );
+
+        it('keeps Pass Basic for new accounts', () => {
+            expect(getConfiguration({}).newAccountOnlyPlans).toEqual([PLANS.PASS_BASIC]);
         });
     });
 

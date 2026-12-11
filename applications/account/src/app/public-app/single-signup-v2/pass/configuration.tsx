@@ -863,7 +863,8 @@ export const getPassConfiguration = ({
                     : { defaultPlan: PLANS.PASS_BUSINESS }),
             },
         ],
-        signupTypes: [SignupType.External, SignupType.Proton],
+        signupTypes: plan?.Name === PLANS.PASS_BASIC ? [SignupType.External] : [SignupType.External, SignupType.Proton],
+        newAccountOnlyPlans: [PLANS.PASS_BASIC],
         generateMnemonic: true,
         defaults: {
             plan: (() => {

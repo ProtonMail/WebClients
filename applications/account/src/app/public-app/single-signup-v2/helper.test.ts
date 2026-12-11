@@ -33,6 +33,7 @@ import {
     getSessionCycle,
     getSubscriptionData,
     getSubscriptionDataCycleMapping,
+    getNewAccountOnlyPlanText,
     getUserInfo,
 } from './helper';
 import type { SubscriptionDataCycleMapping } from './helper';
@@ -769,6 +770,90 @@ describe('getUserInfo with the Lumo purchase rules', () => {
         const { subscriptionData } = await runGetUserInfo(subscription, false);
 
         expect(subscriptionData.currency).toBe('EUR');
+    });
+});
+
+describe('getNewAccountOnlyPlanText', () => {
+    it('names the plan', () => {
+        expect(getNewAccountOnlyPlanText(PLANS.PASS_BASIC, getTestPlansMap('EUR'))).toBe(
+            'Pass Basic is only available for new accounts.'
+        );
+    });
+
+    it('falls back to the plan name when the plans are not loaded', () => {
+        expect(getNewAccountOnlyPlanText(PLANS.PASS_BASIC, {})).toBe('Pass Basic is only available for new accounts.');
+    });
+});
+
+describe('getUserInfo with plans only a new account can take', () => {
+    const plansMap = getTestPlansMap('EUR');
+    const passBasicPlanIDs = { [PLANS.PASS_BASIC]: 1 };
+    const freeUser = { ID: 'user-id', Role: USER_ROLES.FREE_ROLE, Subscribed: 0 } as User;
+
+    const runGetUserInfo = (user: User | undefined, newAccountOnlyPlans: PLANS[] | undefined) =>
+        getUserInfo({
+            api: vi.fn(async () => ({ PaymentMethods: [] })) as unknown as Api,
+            audience: Audience.B2B,
+            paymentsApi: {
+                checkSubscription: vi.fn(async (data: CheckSubscriptionData): Promise<SubscriptionEstimation> => ({
+                    Amount: 0,
+                    AmountDue: 0,
+                    CouponDiscount: 0,
+                    Cycle: data.Cycle,
+                    Coupon: null,
+                    Currency: data.Currency,
+                    SubscriptionMode: SubscriptionMode.Regular,
+                    BaseRenewAmount: null,
+                    RenewCycle: null,
+                    PeriodEnd: 0,
+                    requestData: data,
+                })),
+            } as unknown as PaymentsApi,
+            user,
+            options: {
+                plansMap,
+                planIDs: passBasicPlanIDs,
+                cycle: CYCLE.YEARLY,
+                currency: 'EUR',
+                billingAddress: { CountryCode: 'CH', State: null },
+                VatId: undefined,
+            },
+            plansMap,
+            plans: Object.values(plansMap) as Plan[],
+            planParameters: { defined: true, planIDs: passBasicPlanIDs, plan: plansMap[PLANS.PASS_BASIC] as Plan },
+            signupParameters: {} as SignupParameters2,
+            toApp: APPS.PROTONPASS,
+            availableCycles: [CYCLE.MONTHLY, CYCLE.YEARLY],
+            lumoMultiSubscriptions: false,
+            getEntitlementCatalog: vi.fn().mockResolvedValue(multiSubscriptionTestCatalog),
+            paymentStatus: undefined,
+            newAccountOnlyPlans,
+        });
+
+    it('makes a new-account-only plan unavailable to a signed-in account', async () => {
+        const { state } = await runGetUserInfo(freeUser, [PLANS.PASS_BASIC]);
+
+        expect(state.unavailable).toBe(true);
+    });
+
+    it('also makes it unavailable to a member, who is an existing account too', async () => {
+        const member = { ...freeUser, Role: USER_ROLES.MEMBER_ROLE } as User;
+
+        const { state } = await runGetUserInfo(member, [PLANS.PASS_BASIC]);
+
+        expect(state.unavailable).toBe(true);
+    });
+
+    it('keeps the plan available to a signed-in account when it is not new-account-only', async () => {
+        const { state } = await runGetUserInfo(freeUser, undefined);
+
+        expect(state.unavailable).toBe(false);
+    });
+
+    it('keeps the plan available to a visitor without an account', async () => {
+        const { state } = await runGetUserInfo(undefined, [PLANS.PASS_BASIC]);
+
+        expect(state.unavailable).toBe(false);
     });
 });
 

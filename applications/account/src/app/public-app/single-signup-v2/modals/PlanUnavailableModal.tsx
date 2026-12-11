@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
@@ -15,9 +17,10 @@ interface Props extends ModalProps {
     onSignOut: () => Promise<void>;
     app: APP_NAMES | undefined;
     user?: User;
+    description?: ReactNode;
 }
 
-const PlanUnavailableModal = ({ app, onClose, onContinue, onSignOut, user, ...rest }: Props) => {
+const PlanUnavailableModal = ({ app, onClose, onContinue, onSignOut, user, description, ...rest }: Props) => {
     const [loading, withLoading] = useLoading();
     const { appName } = (() => {
         if (app === APPS.PROTONPASS) {
@@ -41,8 +44,9 @@ const PlanUnavailableModal = ({ app, onClose, onContinue, onSignOut, user, ...re
             <ModalTwoContent>
                 <div className="text-center">
                     <div className="my-4 text-bold h3">{c('Payments').t`Offer unavailable`}</div>
-                    <div className="mb-6 color-weak">{c('Payments')
-                        .t`Sorry, this offer is not available with your current plan.`}</div>
+                    <div className="mb-6 color-weak">
+                        {description ?? c('Payments').t`Sorry, this offer is not available with your current plan.`}
+                    </div>
                 </div>
             </ModalTwoContent>
             <ModalTwoFooter>
