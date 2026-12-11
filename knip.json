@@ -46,6 +46,7 @@
             "entry": [
                 "src/app/hostStorage.ts",
                 "src/app/private-app/index.tsx",
+                "src/app/private-app/privateBoot.ts",
                 "src/app/public-app/index.tsx",
                 "src/app/lite-app/index.{ts,tsx}",
                 "src/app/public-app/signupCtx/flows/spaces/*",
