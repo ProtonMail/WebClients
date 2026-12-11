@@ -11,7 +11,8 @@ import type {
     PlainPaymentMethodType,
     PlanIDs,
 } from '../core/interface';
-import { type TelemetryMethodName, getPaymentMethodConfig } from '../core/payment-methods/registry';
+import { getPaymentMethodConfig } from '../core/payment-methods/registry';
+import type { TelemetryMethodName } from '../core/payment-methods/types';
 import { getPlanIDs } from '../core/subscription/helpers/plan-ids';
 import type { Subscription } from '../core/subscription/interface';
 import { isFreeSubscription, isSavedPaymentMethod } from '../core/type-guards';

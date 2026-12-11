@@ -15,7 +15,7 @@ import {
     fetchPaymentIntentForExistingV5,
     fetchPaymentIntentV5,
 } from './api/api';
-import { PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from './constants';
+import { type PAYMENT_METHOD_TYPES, PAYMENT_TOKEN_STATUS } from './constants';
 import type {
     AmountAndCurrency,
     AuthorizedV5PaymentToken,
@@ -32,6 +32,7 @@ import type {
     SavedMethodType,
     V5PaymentToken,
 } from './interface';
+import { getPaymentMethodConfig } from './payment-methods/registry';
 
 export function convertPaymentIntentData(paymentIntentData: BackendPaymentIntent): PaymentIntent;
 export function convertPaymentIntentData(paymentIntentData: BackendPaymentIntent | null): PaymentIntent | null;
@@ -335,12 +336,7 @@ export async function createPaymentTokenV5Ideal(
 }
 
 export function savedMethodRequires3DS(type: PAYMENT_METHOD_TYPES): boolean {
-    return (
-        type === PAYMENT_METHOD_TYPES.CHARGEBEE_CARD ||
-        // saved GOOGLE_PAY behaves like a card: it also sometimes needs 3DS; and even
-        // if 3DS isn't required then the payment intent must be authorized by chargebee.js
-        type === PAYMENT_METHOD_TYPES.GOOGLE_PAY
-    );
+    return getPaymentMethodConfig(type)?.savedRequires3ds ?? false;
 }
 
 export const createPaymentTokenForExistingChargebeePayment = async (

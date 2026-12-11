@@ -1,5 +1,5 @@
 import { PAYMENT_METHOD_TYPES } from '../constants';
-import { isCurrencySupportedByMethod } from './methodCurrencies';
+import { isCurrencySupportedByMethod } from './helpers';
 
 describe('isCurrencySupportedByMethod', () => {
     it.each([PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT, PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL])(

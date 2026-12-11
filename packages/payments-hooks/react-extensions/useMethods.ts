@@ -15,10 +15,7 @@ import type {
     PlanIDs,
     SavedPaymentMethod,
 } from '@proton/payments/core/interface';
-import type {
-    PaymentMethodFlags,
-    PaymentMethodsContext,
-} from '@proton/payments/core/payment-methods/paymentMethodAvailability';
+import type { PaymentMethodFlags, PaymentMethodsContext } from '@proton/payments/core/payment-methods/context';
 import {
     getNewMethods,
     getUsedMethods,

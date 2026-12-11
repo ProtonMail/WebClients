@@ -22,7 +22,7 @@ import type {
     PlanIDs,
     SavedPaymentMethod,
 } from '@proton/payments/core/interface';
-import type { PaymentMethodFlags } from '@proton/payments/core/payment-methods/paymentMethodAvailability';
+import type { PaymentMethodFlags } from '@proton/payments/core/payment-methods/context';
 import type { PaymentProcessorHook, PaymentProcessorType } from '@proton/payments/core/payment-processors/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
 import type { PaymentTelemetryContext } from '@proton/payments/telemetry/helpers';

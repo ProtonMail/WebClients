@@ -31,15 +31,3 @@ export function getMinPaypalAmountChargebee(currency: Currency): number {
     const rate = getNaiveCurrencyRate(currency);
     return minUsdAmount * rate;
 }
-
-export function getMinApplePayAmount(currency: Currency): number {
-    const minUsdAmount = 100;
-    const rate = getNaiveCurrencyRate(currency);
-    return minUsdAmount * rate;
-}
-
-export function getMinGooglePayAmount(currency: Currency): number {
-    const minUsdAmount = 100;
-    const rate = getNaiveCurrencyRate(currency);
-    return minUsdAmount * rate;
-}

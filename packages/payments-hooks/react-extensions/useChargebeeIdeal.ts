@@ -21,7 +21,7 @@ import type {
     ChargebeeIframeHandles,
     RemoveEventListener,
 } from '@proton/payments/core/interface';
-import { isCurrencySupportedByMethod } from '@proton/payments/core/payment-methods/methodCurrencies';
+import { isCurrencySupportedByMethod } from '@proton/payments/core/payment-methods/helpers';
 import type { PaymentProcessorHook } from '@proton/payments/core/payment-processors/interface';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import type { Api } from '@proton/shared/lib/interfaces/Api';

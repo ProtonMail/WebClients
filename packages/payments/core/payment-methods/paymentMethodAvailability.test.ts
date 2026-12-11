@@ -5,12 +5,7 @@ import { UNPAID_STATE } from '@proton/shared/lib/interfaces/User';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
 import { buildSubscription } from '../../testing/buildSubscription';
-import {
-    getMinApplePayAmount,
-    getMinBitcoinAmount,
-    getMinGooglePayAmount,
-    getMinPaypalAmountChargebee,
-} from '../amount-limits';
+import { getMinBitcoinAmount, getMinPaypalAmountChargebee } from '../amount-limits';
 import {
     Autopay,
     COUPON_CODES,
@@ -28,7 +23,9 @@ import type {
     PlainPaymentMethodType,
     SavedPaymentMethod,
 } from '../interface';
-import type { PaymentMethodsContext } from './paymentMethodAvailability';
+import type { PaymentMethodsContext } from './context';
+import { getMinApplePayAmount } from './methods/applePay';
+import { getMinGooglePayAmount } from './methods/googlePay';
 import { getNewMethods, getUsedMethods, isMethodTypeEnabled } from './paymentMethodAvailability';
 
 const TEST_CURRENCY = 'EUR' as const;
@@ -1960,6 +1957,16 @@ describe('minimum amounts per currency', () => {
             expect(hasNewMethod(type, { ...permissive, currency, amount: minAmount })).toBe(true);
             expect(hasNewMethod(type, { ...permissive, currency, amount: minAmount - 1 })).toBe(false);
         });
+    });
+
+    it.each([
+        [PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN, 499],
+        [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, 100],
+        [PAYMENT_METHOD_TYPES.APPLE_PAY, 100],
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY, 100],
+    ] as [PlainPaymentMethodType, number][])('%s starts at %s USD cents', (type, minAmount) => {
+        expect(hasNewMethod(type, { ...permissive, currency: 'USD', amount: minAmount })).toBe(true);
+        expect(hasNewMethod(type, { ...permissive, currency: 'USD', amount: minAmount - 1 })).toBe(false);
     });
 
     it('should ignore the PayPal minimum for the invoice flow', () => {
