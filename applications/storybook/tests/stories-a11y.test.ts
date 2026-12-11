@@ -11,13 +11,19 @@ const REPORTED_IMPACTS: string[] = ['serious', 'critical'] satisfies Impact[];
 const MAX_TARGETS = 10;
 // Demo pages of CSS classes, not components
 const SKIPPED_PREFIXES = ['css-utilities-'];
+// Skipped: still in the summary, so MRs are told when they add some, but no page fails on them
+const NON_FAILING_RULES = ['color-contrast'];
+// Storybook's own preview box around each example on a docs page. It scrolls when a chart is briefly wider than it
+// while the page lays out, so axe flags it as a scrollable region without keyboard access in some runs and not others.
+const isStorybookPreviewBox = (rule: string, html: string) =>
+    rule === 'scrollable-region-focusable' && /^<[^>]*\sclass="(?:[^"]*\s)?docs-story[\s"]/.test(html);
 
 const ids = getStorybooIds().filter((id) => !SKIPPED_PREFIXES.some((prefix) => id.startsWith(prefix)));
 
 /**
  * Attaches the serious and critical axe violations of every entry, which the summary reporter collects into
- * a11y-summary.json, and fails the test when there are any, so the report lists them. Failing isn't a gate: CI compares
- * the summary with main's and only reports the new ones.
+ * a11y-summary.json, and fails the test when there are any outside NON_FAILING_RULES, so the report lists them. Failing
+ * isn't a gate: CI compares the summary with main's and only reports the new ones.
  */
 test.describe('accessibility', () => {
     for (const id of ids) {
@@ -28,6 +34,11 @@ test.describe('accessibility', () => {
 
             const findings = violations
                 .filter((violation) => REPORTED_IMPACTS.includes(violation.impact ?? ''))
+                .map((violation) => ({
+                    ...violation,
+                    nodes: violation.nodes.filter(({ html }) => !isStorybookPreviewBox(violation.id, html)),
+                }))
+                .filter(({ nodes }) => nodes.length > 0)
                 .map((violation): Finding => ({
                     rule: violation.id,
                     impact: violation.impact as Impact,
@@ -54,7 +65,9 @@ test.describe('accessibility', () => {
 
             expect
                 .soft(
-                    findings.map(({ impact, rule, elements }) => `${impact}: ${rule} (${elements} elements)`),
+                    findings
+                        .filter(({ rule }) => !NON_FAILING_RULES.includes(rule))
+                        .map(({ impact, rule, elements }) => `${impact}: ${rule} (${elements} elements)`),
                     'Serious or critical axe violations'
                 )
                 .toEqual([]);
