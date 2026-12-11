@@ -35,6 +35,7 @@ export type DocumentDebugMenuProps = {
     | 'getDiagnostics'
     | 'getNodeMeta'
     | 'sendUpdate'
+    | 'debug'
   >
   snapshot: SessionSnapshot
   editorInvoker: Pick<
@@ -52,6 +53,10 @@ export type DocumentDebugMenuProps = {
 type SquashState = 'squashing' | 'squashed' | { nothingToMerge: number } | { failed: string }
 type CollapseState = 'collapsing' | 'collapsed' | 'unchanged' | { failed: string }
 type SeedState = 'seeding' | { seeded: string } | 'alreadyHasCommit' | 'noResponse' | { failed: string }
+type CloseState = { closed: number } | 'notConnected'
+
+/** /doc's default close code: a normal closure */
+const DEFAULT_CLOSE_CODE = 1000
 
 /** The tracked size that size-locks a session, as the SDK's `Editability` documents it */
 const SIZE_LOCK_BYTES = 24_000_000
@@ -64,8 +69,7 @@ function isWorthSquashing(updateCount: number) {
 /**
  * /doc's debug menu for doc2, on the realtime SDK. Adapted from
  * `applications/docs/src/app/components/document/DocumentViewer/DebugMenu.tsx`. Like /doc's, it is in English only, for
- * the engineers who turn debug mode on. It reads the document only on a click, and logs none of it. /doc's Commit with
- * RTS and Close Connection are left out: the SDK has no API for them yet.
+ * the engineers who turn debug mode on. It reads the document only on a click, and logs none of it.
  */
 export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: DocumentDebugMenuProps) {
   const { logger } = useApplication()
@@ -74,6 +78,9 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: 
   const [squashState, setSquashState] = useState<SquashState>()
   const [collapseState, setCollapseState] = useState<CollapseState>()
   const [seedState, setSeedState] = useState<SeedState>()
+  const [commitRequested, setCommitRequested] = useState<boolean>()
+  const [closeCode, setCloseCode] = useState(String(DEFAULT_CLOSE_CODE))
+  const [closeState, setCloseState] = useState<CloseState>()
   const [showUpdateReplayTool, setShowUpdateReplayTool] = useState(false)
   const [diagnostics, setDiagnostics] = useState<SessionDiagnostics>()
 
@@ -157,6 +164,21 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: 
       logger.error('Debug menu seed failed', error as Error)
       setSeedState({ failed: 'unexpected error, see the logs' })
     }
+  }
+
+  // RTS acts on it only where it runs as internal, and says nothing either way
+  const requestServerCommit = () => {
+    const sent = session.debug.requestServerCommit()
+    logger.info('Debug menu requested a commit from RTS', { sent })
+    setCommitRequested(sent)
+  }
+
+  // The session recovers as from RTS's own close with that code: /doc's Close Connection, for any code on any env
+  const closeConnection = () => {
+    const code = Number(closeCode)
+    const closed = session.debug.closeConnection(code)
+    logger.info('Debug menu closed the connection', { code, closed })
+    setCloseState(closed ? { closed: code } : 'notConnected')
   }
 
   if (!isOpen) {
@@ -299,6 +321,16 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: 
                   </div>
                 </div>
               </Banner>
+              <Button size="small" color="danger" onClick={requestServerCommit} data-testid="commit-with-rts">
+                Commit Document with RTS
+              </Button>
+              {commitRequested !== undefined && (
+                <div className="px-1 text-sm" data-testid="commit-with-rts-result">
+                  {commitRequested
+                    ? 'Commit requested: RTS acts on it only on internal environments, within minutes'
+                    : 'Not sent: the session is not connected'}
+                </div>
+              )}
               <Button size="small" color="danger" onClick={squash} disabled={squashState === 'squashing'}>
                 Squash now
               </Button>
@@ -341,6 +373,35 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: 
                     ('seeded' in seedState
                       ? `Created commit ${seedState.seeded}: reload to open it`
                       : `Create Initial Commit failed: ${seedState.failed}`)}
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <label className="flex shrink-0 items-center gap-1 text-sm">
+                  Close code
+                  <input
+                    type="number"
+                    className="w-20 rounded border border-[--border-weak] bg-[--background-norm] px-1"
+                    value={closeCode}
+                    onChange={(event) => setCloseCode(event.target.value)}
+                    data-testid="close-code"
+                  />
+                </label>
+                <Button
+                  size="small"
+                  color="danger"
+                  className="grow"
+                  onClick={closeConnection}
+                  disabled={!Number.isInteger(Number(closeCode)) || closeCode.trim() === ''}
+                  data-testid="close-connection"
+                >
+                  Close Connection
+                </Button>
+              </div>
+              {closeState && (
+                <div className="px-1 text-sm" data-testid="close-connection-result">
+                  {closeState === 'notConnected'
+                    ? 'Not closed: the session is not connected'
+                    : `Closed as if RTS closed it with ${closeState.closed}`}
                 </div>
               )}
               <Button size="small" color="danger" onClick={() => setShowUpdateReplayTool(true)}>

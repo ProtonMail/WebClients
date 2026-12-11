@@ -104,6 +104,7 @@ function renderMenu({ baseUpdateCount = 3 } = {}) {
     squash: vi.fn(async () => {}),
     exportDebugArtifacts: vi.fn(() => ({ baseCommit: BASE_COMMIT, sentOrReceived: [], outbox: [], buffer: BUFFER })),
     getDiagnostics: vi.fn(() => diagnostics(2_400_000, 42)),
+    debug: { requestServerCommit: vi.fn(() => true), closeConnection: vi.fn((_code: number) => true) },
   })
   const editorInvoker = {
     getClientId: vi.fn(async () => EDITOR_CLIENT_ID),
@@ -382,6 +383,76 @@ describe('DocumentDebugMenu', () => {
     expect(screen.getByRole('button', { name: 'Create Initial Commit' })).toBeEnabled()
   })
 
+  test('Commit Document with RTS asks RTS to commit through the session, and says where RTS acts on it', async () => {
+    const { session, logger } = renderMenu()
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Commit Document with RTS' }))
+
+    expect(session.debug.requestServerCommit).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('commit-with-rts-result')).toHaveTextContent(
+      'Commit requested: RTS acts on it only on internal environments, within minutes',
+    )
+    expect(logger.info).toHaveBeenCalledWith('Debug menu requested a commit from RTS', { sent: true })
+  })
+
+  test('Commit Document with RTS says it sent nothing when the session is not connected', async () => {
+    const { session } = renderMenu()
+    session.debug.requestServerCommit.mockReturnValue(false)
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Commit Document with RTS' }))
+
+    expect(screen.getByTestId('commit-with-rts-result')).toHaveTextContent('Not sent: the session is not connected')
+  })
+
+  test("Close Connection closes with /doc's default code, 1000, as if RTS had closed it", async () => {
+    const { session, logger } = renderMenu()
+    await open()
+
+    expect(screen.getByTestId('close-code')).toHaveValue(1000)
+    await userEvent.click(screen.getByRole('button', { name: 'Close Connection' }))
+
+    expect(session.debug.closeConnection).toHaveBeenCalledWith(1000)
+    expect(screen.getByTestId('close-connection-result')).toHaveTextContent('Closed as if RTS closed it with 1000')
+    expect(logger.info).toHaveBeenCalledWith('Debug menu closed the connection', { code: 1000, closed: true })
+  })
+
+  test('Close Connection closes with the code typed, any number, browser-reserved ones too', async () => {
+    const { session } = renderMenu()
+    await open()
+
+    await userEvent.clear(screen.getByTestId('close-code'))
+    await userEvent.type(screen.getByTestId('close-code'), '1006')
+    await userEvent.click(screen.getByRole('button', { name: 'Close Connection' }))
+
+    expect(session.debug.closeConnection).toHaveBeenCalledWith(1006)
+    expect(screen.getByTestId('close-connection-result')).toHaveTextContent('Closed as if RTS closed it with 1006')
+  })
+
+  test('Close Connection is disabled until the code is a whole number', async () => {
+    renderMenu()
+    await open()
+
+    await userEvent.clear(screen.getByTestId('close-code'))
+    expect(screen.getByRole('button', { name: 'Close Connection' })).toBeDisabled()
+    await userEvent.type(screen.getByTestId('close-code'), '3000.5')
+    expect(screen.getByRole('button', { name: 'Close Connection' })).toBeDisabled()
+    await userEvent.clear(screen.getByTestId('close-code'))
+    await userEvent.type(screen.getByTestId('close-code'), '3009')
+    expect(screen.getByRole('button', { name: 'Close Connection' })).toBeEnabled()
+  })
+
+  test('Close Connection says it closed nothing when the session is not connected', async () => {
+    const { session } = renderMenu()
+    session.debug.closeConnection.mockReturnValue(false)
+    await open()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close Connection' }))
+
+    expect(screen.getByTestId('close-connection-result')).toHaveTextContent('Not closed: the session is not connected')
+  })
+
   test('Create Initial Commit says it failed, and logs why, for any other error', async () => {
     const { client, logger } = renderMenu()
     const error = new DocsApiError('seedInitialCommit', 500)
@@ -552,7 +623,7 @@ describe('DocumentDebugMenu', () => {
     const file = new File([await zip.generateAsync({ type: 'blob' })], 'all-updates.zip', { type: 'application/zip' })
     await userEvent.upload(await screen.findByTestId('replay-updates-input'), file)
     await userEvent.click(screen.getByRole('checkbox', { name: 'Persist applied updates' }))
-    fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '3' } })
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Apply multiple:' }), { target: { value: '3' } })
 
     await userEvent.click(screen.getByRole('button', { name: 'Apply 3 updates' }))
 
