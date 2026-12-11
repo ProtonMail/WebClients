@@ -70,6 +70,8 @@ export enum SpotlightMessage {
     PAYMENT_METHOD_NUDGE = 34,
     /** Native macOS AutoFill discovery modal on desktop */
     NATIVE_AUTOFILL_DISCOVERY = 35,
+    /** Install extension top-banner on web */
+    EXTENSION_INSTALL_BAR = 36,
 }
 
 export type SpotlightAcknowledgment = {

@@ -11,8 +11,10 @@ import { clients } from '@proton/pass/clients';
 import { usePassCore } from '@proton/pass/components/Core/PassCoreProvider';
 import { usePassExtensionLink } from '@proton/pass/components/Core/PassExtensionLink';
 import { TopBar } from '@proton/pass/components/Layout/Bar/TopBar';
+import { useSpotlightFor } from '@proton/pass/components/Spotlight/WithSpotlight';
 import { Clients } from '@proton/pass/constants';
 import type { SupportedExtensionClient } from '@proton/pass/lib/extension/utils/browser';
+import { SpotlightMessage } from '@proton/pass/types/worker/spotlight';
 import { PASS_APP_NAME } from '@proton/shared/lib/constants';
 
 const BrowserImages: Record<SupportedExtensionClient, string> = {
@@ -25,10 +27,11 @@ const BrowserImages: Record<SupportedExtensionClient, string> = {
 export const ExtensionInstallBar: FC = () => {
     const { onLink } = usePassCore();
     const { installed, supportedBrowser } = usePassExtensionLink();
+    const spotlight = useSpotlightFor(SpotlightMessage.EXTENSION_INSTALL_BAR);
     const browser = supportedBrowser ? clients[supportedBrowser] : null;
 
     return supportedBrowser && browser ? (
-        <TopBar breakpoint="md" visible={!installed}>
+        <TopBar breakpoint="md" visible={!installed && spotlight.open} onClose={spotlight.close}>
             <img src={BrowserImages[supportedBrowser]} width="24" height="24" alt="" />
             <span>
                 {
