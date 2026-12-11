@@ -77,9 +77,16 @@ This shared Drive package also provides modules that builds on top of the Drive 
 The package exposes exactly two entry points to the rest of the monorepo:
 
 - **`@proton/drive/sdk`** - the SDK facade, with the core client and shared types. Importable by any app, including `applications/drive`.
-- **`@proton/drive/public/*`** - the public modals and helpers (`sharingModal`, `moveItemsModal`, `publicDocsSharing`, `thumbnails`, etc). Importable by external apps only, **not** `applications/drive`.
+- **`@proton/drive/public/*`** - the public modals and helpers (`sharingModal`, `moveItemsModal`, `publicDocsSharing`, `thumbnails`, `nodes`, etc). Importable by external apps only, **not** `applications/drive`.
 
 Everything else (`modules/`, `modals/`, `components/`, `internal/`, `legacy/`) is private and off-limits to external apps.
+
+To link to a node in Drive from another app, build its path with `getDriveNodePath` from `@proton/drive/public/nodes` and open it with `useAppLink` (or `AppLink`), which add the Drive domain and the current session:
+
+```ts
+const goToApp = useAppLink();
+goToApp(getDriveNodePath(nodeUid), APPS.PROTONDRIVE, true);
+```
 
 One exception: `@proton/drive/public/testing/*` holds test code only. Today that is `pageObjects`, the page objects the Drive and Docs e2e suites share with the Drive tests (`modules/testing/pageObjects`). It is for test suites, never for app code, and has no stability promise.
 

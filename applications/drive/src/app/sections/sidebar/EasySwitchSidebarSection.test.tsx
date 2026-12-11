@@ -39,7 +39,7 @@ const renderSection = () =>
         <MemoryRouter initialEntries={['/']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Routes>
                 <Route path="/" element={<EasySwitchSidebarSection collapsed={false} />} />
-                <Route path="volume-id/link-id" element={<div>Volume link route</div>} />
+                <Route path="n/volume-id~link-id" element={<div>Node UID route</div>} />
             </Routes>
         </MemoryRouter>
     );
@@ -80,13 +80,13 @@ beforeEach(() => {
 });
 
 describe('EasySwitchSidebarSection', () => {
-    it('opens the import folder through the volume link and closes the success modal from "Go to folder"', () => {
+    it('opens the import folder through the node UID link and closes the success modal from "Go to folder"', () => {
         renderWithFinishedImport(IMPORT_FOLDER_UID);
 
         fireEvent.click(screen.getByText('Go to folder'));
 
         expect(clearOutcome).toHaveBeenCalledTimes(1);
-        expect(screen.getByText('Volume link route')).toBeInTheDocument();
+        expect(screen.getByText('Node UID route')).toBeInTheDocument();
     });
 
     it('hides "Go to folder" when the import folder is unknown', () => {

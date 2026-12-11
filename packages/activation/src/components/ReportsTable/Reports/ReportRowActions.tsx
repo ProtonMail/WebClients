@@ -47,6 +47,16 @@ const ReportRowActions = ({ reportSummaryID, rollbackState, product, provider, a
         showRollbackModal(false);
     };
 
+    const handleGoToFolder = (folder: NonNullable<ReportSummary['importFolder']>) => {
+        // A node UID is `<volumeId>~<linkId>` (the format of the Drive SDK's `generateNodeUid`). It is built by hand
+        // because importing `generateNodeUid` from `@proton/drive/sdk` would pull the whole Drive SDK into every
+        // account settings page: activation only loads the SDK lazily (see `SettingsArea`).
+        // TODO: find a better way, for example the import API returning the node UID, or a lightweight SDK entry
+        // point for UIDs.
+        const nodeUid = `${folder.volumeID}~${folder.linkID}`;
+        goToApp(getDriveNodePath(nodeUid), APPS.PROTONDRIVE, true);
+    };
+
     const handleDelete = () => {
         void withLoadingDeleteRecord(dispatch(deleteReportSummary({ reportSummaryID })));
         void trackEvent('delete_report');
@@ -62,14 +72,7 @@ const ReportRowActions = ({ reportSummaryID, rollbackState, product, provider, a
             )}
 
             {importFolder && rollbackState !== ApiReportRollbackState.ROLLED_BACK && (
-                <Button
-                    size="small"
-                    onClick={() =>
-                        goToApp(getDriveNodePath(importFolder.volumeID, importFolder.linkID), APPS.PROTONDRIVE, true)
-                    }
-                    shape="ghost"
-                    icon
-                >
+                <Button size="small" onClick={() => handleGoToFolder(importFolder)} shape="ghost" icon>
                     <IcFolderOpen alt={c('Action').t`Go to folder`} />
                 </Button>
             )}
