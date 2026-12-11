@@ -1,8 +1,9 @@
 import { CryptoProxy } from '@protontech/crypto'
 import type { DebugArtifacts, DecryptedDocumentUpdate, HistoryEntry } from '@proton-docs/realtime-sdk'
 import JSZip from 'jszip'
+import * as Y from 'yjs'
 
-import { getAllUpdatesZip, getBaseCommitZip, getLogsZip } from './debugDownloads'
+import { getAllUpdatesZip, getBaseCommitZip, getLogsZip, getObfuscatedUpdatesZip } from './debugDownloads'
 
 async function filesOf(zip: Blob) {
   const { files } = await JSZip.loadAsync(zip)
@@ -53,6 +54,26 @@ describe('debug downloads', () => {
       ['400-2d0134ed3b9de132c720fe697b532b4c232ff9fe-buffered.bin', new Uint8Array([6])],
       ['400-5d1be7e9dda1ee8896be5b7e34a85ee16452a7b4-buffered.bin', new Uint8Array([7])],
     ])
+  })
+
+  test('obfuscated updates: the names of the plain zip, each update obfuscated by yjs', async () => {
+    const doc = new Y.Doc()
+    const updates: Uint8Array<ArrayBuffer>[] = []
+    doc.on('update', (update) => updates.push(new Uint8Array(update)))
+    doc.getText('root').insert(0, 'secret')
+    doc.getMap('meta').set('title', 'private')
+    const history = [historyEntry('u-1', 'sent', 200, updates[0], { acknowledged: false })]
+    const buffer = [{ since: 400, content: updates[1] }]
+
+    const plain = await filesOf(await getAllUpdatesZip(history, buffer))
+    const obfuscated = await filesOf(await getObfuscatedUpdatesZip(history, buffer))
+
+    expect(obfuscated.map(([name]) => name)).toEqual(plain.map(([name]) => name))
+    expect(obfuscated.map(([, content]) => content)).toEqual(updates.map((update) => Y.obfuscateUpdate(update)))
+    const copy = new Y.Doc()
+    obfuscated.forEach(([, content]) => Y.applyUpdate(copy, content as Uint8Array<ArrayBuffer>))
+    expect(copy.getText('root').toString()).not.toContain('secret')
+    expect(copy.getMap('meta').get('title')).not.toBe('private')
   })
 
   test("base commit: each readable update's plaintext as `${timestamp}.bin`, as /doc downloads it", async () => {

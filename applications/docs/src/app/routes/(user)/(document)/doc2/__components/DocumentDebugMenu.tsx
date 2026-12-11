@@ -9,14 +9,17 @@ import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'
 import { IcCross } from '@proton/icons/icons/IcCross'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import humanSize from '@proton/shared/lib/helpers/humanSize'
-import { SquashError, version } from '@proton-docs/realtime-sdk'
+import { DocsApiError, SeedError, SquashError, version } from '@proton-docs/realtime-sdk'
 import type { Session, SessionDiagnostics, SessionSnapshot } from '@proton-docs/realtime-sdk'
 
 import { EngineSetting } from '~/components/document/EngineSetting'
 import { useApplication } from '~/utils/application-context'
 
 import type { EditorInvoker } from '../__utils/EditorInvoker'
-import { downloadLogs, getAllUpdatesZip, getBaseCommitZip } from '../__utils/debugDownloads'
+import { ALREADY_HAS_A_COMMIT } from '../__utils/convertFile'
+import { downloadLogs, getAllUpdatesZip, getBaseCommitZip, getObfuscatedUpdatesZip } from '../__utils/debugDownloads'
+import type { SeedingClient } from '../__utils/documentFileActions'
+import { getUpdateTimeline } from '../__utils/updateTimeline'
 
 const UpdateReplayTool = lazy(() => import('./UpdateReplayTool'))
 
@@ -30,17 +33,25 @@ export type DocumentDebugMenuProps = {
     | 'getBaseState'
     | 'getHistory'
     | 'getDiagnostics'
+    | 'getNodeMeta'
     | 'sendUpdate'
   >
   snapshot: SessionSnapshot
   editorInvoker: Pick<
     EditorInvoker,
-    'getClientId' | 'getYDocAsJSON' | 'getCurrentEditorState' | 'toggleDebugTreeView' | 'receiveMessage'
+    | 'getClientId'
+    | 'getYDocAsJSON'
+    | 'getCurrentEditorState'
+    | 'getDocumentState'
+    | 'toggleDebugTreeView'
+    | 'receiveMessage'
   >
+  client: SeedingClient
 }
 
 type SquashState = 'squashing' | 'squashed' | { nothingToMerge: number } | { failed: string }
 type CollapseState = 'collapsing' | 'collapsed' | 'unchanged' | { failed: string }
+type SeedState = 'seeding' | { seeded: string } | 'alreadyHasCommit' | 'noResponse' | { failed: string }
 
 /** The tracked size that size-locks a session, as the SDK's `Editability` documents it */
 const SIZE_LOCK_BYTES = 24_000_000
@@ -54,14 +65,15 @@ function isWorthSquashing(updateCount: number) {
  * /doc's debug menu for doc2, on the realtime SDK. Adapted from
  * `applications/docs/src/app/components/document/DocumentViewer/DebugMenu.tsx`. Like /doc's, it is in English only, for
  * the engineers who turn debug mode on. It reads the document only on a click, and logs none of it. /doc's Commit with
- * RTS, Close Connection and Create Initial Commit are left out: the SDK has no API for them.
+ * RTS and Close Connection are left out: the SDK has no API for them yet.
  */
-export function DocumentDebugMenu({ session, snapshot, editorInvoker }: DocumentDebugMenuProps) {
+export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: DocumentDebugMenuProps) {
   const { logger } = useApplication()
   const [isOpen, setIsOpen] = useState(false)
   const [editorClientId, setEditorClientId] = useState<number>()
   const [squashState, setSquashState] = useState<SquashState>()
   const [collapseState, setCollapseState] = useState<CollapseState>()
+  const [seedState, setSeedState] = useState<SeedState>()
   const [showUpdateReplayTool, setShowUpdateReplayTool] = useState(false)
   const [diagnostics, setDiagnostics] = useState<SessionDiagnostics>()
 
@@ -115,6 +127,35 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
       }
       logger.error('Debug menu collapse failed', error as Error)
       setCollapseState({ failed: 'unexpected error, see the logs' })
+    }
+  }
+
+  // Seeds the editor's whole state as the document's first commit, as /doc's Create Initial Commit does. The Docs API
+  // refuses it for a document that has a commit, and keeps that one. The open session doesn't take the new commit.
+  const createInitialCommit = async () => {
+    setSeedState('seeding')
+    try {
+      const { volumeId, linkId } = session.getNodeMeta()
+      const state = await editorInvoker.getDocumentState()
+      const { commitId } = await client.seedInitialCommit({ nodeMeta: { volumeId, linkId }, state })
+      logger.info('Debug menu seeded an initial commit', { commitId })
+      setSeedState({ seeded: commitId })
+    } catch (error) {
+      if (error instanceof DocsApiError && error.code === ALREADY_HAS_A_COMMIT) {
+        setSeedState('alreadyHasCommit')
+        return
+      }
+      // The commit may have been written: seeding again is safe, and answers that it has one if it was
+      if (error instanceof DocsApiError && error.status === undefined) {
+        setSeedState('noResponse')
+        return
+      }
+      if (error instanceof SeedError) {
+        setSeedState({ failed: error.reason })
+        return
+      }
+      logger.error('Debug menu seed failed', error as Error)
+      setSeedState({ failed: 'unexpected error, see the logs' })
     }
   }
 
@@ -189,6 +230,17 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
             size="small"
             onClick={logFailure(async () =>
               downloadFile(
+                new Blob([await editorInvoker.getDocumentState()], { type: 'application/octet-stream' }),
+                'yjs-state-as-update.bin',
+              ),
+            )}
+          >
+            Download YJS State as One Update
+          </Button>
+          <Button
+            size="small"
+            onClick={logFailure(async () =>
+              downloadFile(
                 await getBaseCommitZip(session.exportDebugArtifacts().baseCommit),
                 'document-all-updates-in-base-commit.zip',
               ),
@@ -206,6 +258,25 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
             )}
           >
             Download All Updates as ZIP
+          </Button>
+          <Button
+            size="small"
+            onClick={logFailure(async () =>
+              downloadFile(await getUpdateTimeline(session.getHistory()), 'update-timeline.json'),
+            )}
+          >
+            Download Update Metadata
+          </Button>
+          <Button
+            size="small"
+            onClick={logFailure(async () =>
+              downloadFile(
+                await getObfuscatedUpdatesZip(session.getHistory(), session.exportDebugArtifacts().buffer),
+                'document-all-updates-obfuscated.zip',
+              ),
+            )}
+          >
+            Download Obfuscated Updates
           </Button>
 
           <Details className="rounded border border-[--signal-danger] bg-[--background-norm]">
@@ -250,6 +321,26 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker }: Document
                   {collapseState === 'collapsed' && 'Collapsed: reload to open the collapsed commit'}
                   {collapseState === 'unchanged' && 'Unchanged: the collapsed commit would be no smaller'}
                   {typeof collapseState === 'object' && `Collapse failed: ${collapseState.failed}`}
+                </div>
+              )}
+              <Button
+                size="small"
+                color="danger"
+                onClick={createInitialCommit}
+                disabled={seedState === 'seeding'}
+                data-testid="create-initial-commit"
+              >
+                Create Initial Commit
+              </Button>
+              {seedState && (
+                <div className="px-1 text-sm" data-testid="seed-result">
+                  {seedState === 'seeding' && 'Creating the initial commit…'}
+                  {seedState === 'alreadyHasCommit' && 'Not created: the document already has a commit'}
+                  {seedState === 'noResponse' && 'No response: the commit may have been created, reload or try again'}
+                  {typeof seedState === 'object' &&
+                    ('seeded' in seedState
+                      ? `Created commit ${seedState.seeded}: reload to open it`
+                      : `Create Initial Commit failed: ${seedState.failed}`)}
                 </div>
               )}
               <Button size="small" color="danger" onClick={() => setShowUpdateReplayTool(true)}>
