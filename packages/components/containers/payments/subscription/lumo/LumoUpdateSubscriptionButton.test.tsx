@@ -50,16 +50,16 @@ const renderCheckoutParams = (plans: (PLANS | Subscription)[], user?: UserModel)
 describe('LumoUpdateSubscriptionButton', () => {
     it('opens checkout on the plan of the only subscription', () => {
         expect(renderCheckoutParams([PLANS.VPN_PRO])).toEqual({
-            pathname: '/dashboard',
-            plan: 'vpnpro2023',
+            pathname: '/checkout/vpnpro2023',
+            plan: null,
             target: 'checkout',
         });
     });
 
     it('opens checkout on the subscription that supports the addon when it is not the first one', () => {
         expect(renderCheckoutParams([PLANS.VISIONARY, PLANS.VPN_PRO])).toEqual({
-            pathname: '/dashboard',
-            plan: 'vpnpro2023',
+            pathname: '/checkout/vpnpro2023',
+            plan: null,
             target: 'checkout',
         });
     });
@@ -68,8 +68,8 @@ describe('LumoUpdateSubscriptionButton', () => {
         const iosMailPlus = buildSubscription(PLANS.MAIL, { External: SubscriptionPlatform.iOS });
 
         expect(renderCheckoutParams([iosMailPlus, PLANS.PASS])).toEqual({
-            pathname: '/dashboard',
-            plan: 'pass2023',
+            pathname: '/checkout/pass2023',
+            plan: null,
             target: 'checkout',
         });
     });

@@ -1,6 +1,6 @@
 import { invokeInboxDesktopIPC } from '@proton/desktop/ipcHelpers';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import type { CYCLE, PLANS } from '@proton/payments/core/constants';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { getUpgradePath } from '@proton/payments/core/subscription/upsell';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { APPS } from '@proton/shared/lib/constants';
@@ -13,7 +13,7 @@ export const freeTrialUpgradeClick = (upsellRef: string) => {
 };
 
 export const upgradeButtonClick = (cycle: CYCLE, plan?: PLANS) => {
-    const searchParams = getSubscriptionSearchParamsString({
+    const path = getCheckoutPath({
         plan,
         cycle,
         // no canonical
@@ -21,7 +21,7 @@ export const upgradeButtonClick = (cycle: CYCLE, plan?: PLANS) => {
     });
     void invokeInboxDesktopIPC({
         type: 'openExternal',
-        payload: getAppHref(`/dashboard?${searchParams}`, APPS.PROTONACCOUNT),
+        payload: getAppHref(path, APPS.PROTONACCOUNT),
     });
 };
 

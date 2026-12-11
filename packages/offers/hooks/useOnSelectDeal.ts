@@ -4,8 +4,8 @@ import { openLinkInBrowser } from '@proton/components/containers/desktop/openExt
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
 import { useOptionalSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import type { OpenCallbackProps } from '@proton/payments-hooks/subscription/subscriptionModalTypes';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import type { Currency } from '@proton/payments/core/interface';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscription-modal-constants';
 import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
@@ -58,7 +58,7 @@ const useSelectDeal = (callback?: () => void) => {
 
         // Open the settings if the app doesn't support in-app payments
 
-        const search = getSubscriptionSearchParamsString({
+        const url = getCheckoutPath({
             cycle: deal.cycle,
             coupon: deal.couponCode,
             currency,
@@ -69,7 +69,6 @@ const useSelectDeal = (callback?: () => void) => {
         });
         callback?.();
 
-        const url = `/dashboard?${search}`;
         if (isElectronApp && !hasInboxDesktopInAppPayments) {
             openLinkInBrowser(getAppHref(`/${getSlugFromApp(APP_NAME)}${url}`, APPS.PROTONACCOUNT));
             return;

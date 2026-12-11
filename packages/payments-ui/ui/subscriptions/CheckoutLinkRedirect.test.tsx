@@ -59,6 +59,14 @@ describe('CheckoutLinkRedirect', () => {
         expect(renderAt('/mail/checkout/mail2022?cycle=12', '/mail')).toBe('/mail/dashboard?cycle=12&plan=mail2022');
     });
 
+    it('keeps the params when the link has no plan', () => {
+        expect(renderAt('/checkout?totalLumo=1')).toBe('/dashboard?totalLumo=1');
+    });
+
+    it('sends an app-prefixed link without a plan to that app dashboard', () => {
+        expect(renderAt('/mail/checkout', '/mail')).toBe('/mail/dashboard');
+    });
+
     it('leaves the old query format alone', () => {
         expect(renderAt('/dashboard?plan=bundle2022&cycle=12')).toBe('/dashboard?plan=bundle2022&cycle=12');
     });

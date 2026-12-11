@@ -77,7 +77,7 @@ describe('CalendarLimitReachedModal', () => {
 
             expect(screen.getByRole('link', { name: /Upgrade/ })).toHaveAttribute(
                 'href',
-                '/mail/dashboard?ref=upsell_calendar-modal-max-cal&target=compare&plan=mail2022'
+                '/mail/checkout/mail2022?ref=upsell_calendar-modal-max-cal&target=compare'
             );
         });
 
@@ -92,7 +92,7 @@ describe('CalendarLimitReachedModal', () => {
 
             expect(screen.getByRole('link', { name: /Upgrade/ })).toHaveAttribute(
                 'href',
-                '/drive/dashboard?ref=upsell_calendar-modal-max-cal&target=compare&plan=vpn2024'
+                '/drive/checkout/vpn2024?ref=upsell_calendar-modal-max-cal&target=compare'
             );
         });
     });

@@ -67,7 +67,7 @@ const getOpenedPlan = ({
     result.current(params);
 
     const openedUrl = vi.mocked(openLinkInBrowser).mock.lastCall?.[0] ?? '';
-    return new URLSearchParams(openedUrl.split('?')[1]).get('plan');
+    return openedUrl.split('?')[0].split('/checkout/')[1];
 };
 
 describe('useRedirectToAccountApp', () => {

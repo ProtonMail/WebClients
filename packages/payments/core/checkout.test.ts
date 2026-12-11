@@ -1,3 +1,4 @@
+import { APPS } from '@proton/shared/lib/constants';
 import { addMonths } from '@proton/shared/lib/date-fns-utc';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 import { SubscriptionMode, TaxMode } from '@proton/shared/lib/payments/subscription/constants';
@@ -12,6 +13,7 @@ import {
     getAddonTitleByType,
     getAddonTitleWithQuantity,
     getCheckoutUi,
+    getCheckoutPath,
     getCouponDiscountBreakdownInfo,
     getInformedOptimisticSubscriptionEstimation,
     getOptimisticCheckResult,
@@ -1947,5 +1949,31 @@ describe('getCheckoutUi offer', () => {
         expect(result.withDiscountMembersPerMonth).toBe(1650);
         expect(result.withDiscountOneMemberPerMonth).toBe(550);
         expect(result.offerDiscountBreakdown?.perAddonPerCycleDiscount[ADDON_NAMES.DOMAIN_BUNDLE_PRO_2024]).toBe(-840);
+    });
+});
+
+describe('getCheckoutPath', () => {
+    it('moves the plan into the checkout path', () => {
+        expect(getCheckoutPath({ plan: PLANS.MAIL, cycle: CYCLE.YEARLY, fixedPlan: true })).toBe(
+            '/checkout/mail2022?fixedPlan=true&cycle=12'
+        );
+    });
+
+    it('returns the checkout path without a plan', () => {
+        expect(getCheckoutPath({ totalLumo: 1 })).toBe('/checkout?totalLumo=1');
+    });
+
+    it('returns the checkout path alone without params', () => {
+        expect(getCheckoutPath({})).toBe('/checkout');
+    });
+
+    it('prefixes the app slug when an app is given', () => {
+        expect(getCheckoutPath({ plan: PLANS.VPN2024 }, APPS.PROTONVPN_SETTINGS)).toBe('/vpn/checkout/vpn2024');
+    });
+
+    it('normalizes the params like getSubscriptionSearchParamsString', () => {
+        expect(getCheckoutPath({ plan: PLANS.MAIL, billing: CYCLE.TWO_YEARS, type: 'offer' })).toBe(
+            '/checkout/mail2022?fixedPlan=true&fixedCycle=true&cycle=24'
+        );
     });
 });

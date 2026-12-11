@@ -14,9 +14,13 @@ import { renderWithProviders } from '../../testing/renderWithProviders';
 import { LockedStateTopBanner } from './LockedStateTopBanner';
 
 const expectHrefParams = (link: HTMLElement, expected: Record<string, string>) => {
-    const href = link.getAttribute('href') ?? '';
-    const params = new URLSearchParams(href.split('?')[1]);
-    Object.entries(expected).forEach(([key, value]) => expect(params.get(key)).toBe(value));
+    const [pathname, search] = (link.getAttribute('href') ?? '').split('?');
+    const { plan, ...expectedParams } = expected;
+    const params = new URLSearchParams(search);
+    if (plan) {
+        expect(pathname.endsWith(`/checkout/${plan}`)).toBe(true);
+    }
+    Object.entries(expectedParams).forEach(([key, value]) => expect(params.get(key)).toBe(value));
 };
 
 vi.mock('@proton/account/previousSubscription/hooks', () => ({

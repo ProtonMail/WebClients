@@ -40,22 +40,20 @@ const renderCheckoutParams = (plans: PLANS[]) => {
     const href = screen.getByRole('link', { name: 'Add to your subscription' }).getAttribute('href') ?? '';
     const [pathname, search] = href.split('?');
     const params = new URLSearchParams(search);
-    return { pathname, plan: params.get('plan'), target: params.get('target') };
+    return { pathname, target: params.get('target') };
 };
 
 describe('AssistantUpdateSubscriptionButton', () => {
     it('opens checkout on the plan of the only subscription', () => {
         expect(renderCheckoutParams([PLANS.MAIL_PRO])).toEqual({
-            pathname: '/dashboard',
-            plan: 'mailpro2022',
+            pathname: '/checkout/mailpro2022',
             target: 'checkout',
         });
     });
 
     it('opens checkout on the subscription that supports the addon when it is not the first one', () => {
         expect(renderCheckoutParams([PLANS.PASS_PRO, PLANS.MAIL_PRO])).toEqual({
-            pathname: '/dashboard',
-            plan: 'mailpro2022',
+            pathname: '/checkout/mailpro2022',
             target: 'checkout',
         });
     });

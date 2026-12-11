@@ -2,6 +2,7 @@ import { APPS, type APP_NAMES } from '@proton/shared/lib/constants';
 import type { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
 
+import { getCheckoutPath } from '../checkout';
 import { PLANS } from '../constants';
 import { getPlan } from './helpers';
 import type { MaybeFreeSubscription } from './interface';
@@ -25,7 +26,7 @@ type GetUpgradePathParams = LooseSubscriptionSearchParams & {
  *
  * - Free/missing user: links to `/upgrade` (or `/dashboard` on VPN settings). `target` is
  *   always dropped, matching the legacy behaviour (plan selection page, never direct checkout).
- * - Paid user: links to `/dashboard`, always resolving `plan` (from params, current
+ * - Paid user: links to `/checkout/<plan>`, always resolving `plan` (from params, current
  *   subscription, or {@link PLANS.BUNDLE}) and defaulting `target` to `'compare'`.
  * - `disablePlanSelection` maps to the canonical `fixedPlan: true`.
  *
@@ -58,7 +59,5 @@ export const getUpgradePath = (
     baseParams.plan = resolvedPlan;
     baseParams.target = baseParams.target === 'checkout' ? 'checkout' : 'compare';
 
-    const search = getSubscriptionSearchParamsString(baseParams as SubscriptionSearchParams);
-
-    return `/dashboard?${search}`;
+    return getCheckoutPath(baseParams as SubscriptionSearchParams);
 };

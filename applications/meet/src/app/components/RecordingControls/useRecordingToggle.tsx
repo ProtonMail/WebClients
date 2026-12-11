@@ -17,8 +17,8 @@ import {
 } from '@proton/meet/store/slices/recordingStatusSlice';
 import { selectSubscriptionStatus } from '@proton/meet/store/slices/userSlice';
 import { TelemetryMeetActionsEvents, sendMeetActionsEvent } from '@proton/meet/telemetry/meetTelemetry';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { PLANS } from '@proton/payments/core/constants';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { SECOND } from '@proton/shared/lib/constants';
 import { isFirefox, isMobile, isSafari } from '@proton/shared/lib/helpers/browser';
 
@@ -114,7 +114,7 @@ export const useRecordingToggle = () => {
         setShowRecordingUpsellModal(true);
     };
 
-    const upsellModalParams = getSubscriptionSearchParamsString({ plan: PLANS.MEET_BUSINESS });
+    const upsellModalPath = getCheckoutPath({ plan: PLANS.MEET_BUSINESS });
 
     const modals = (
         <>
@@ -148,7 +148,7 @@ export const useRecordingToggle = () => {
                     onClose={() => setShowRecordingUpsellModal(false)}
                     action={() => {
                         sendMeetActionsEvent(TelemetryMeetActionsEvents.recording_upsell_clicked);
-                        goToSettings(`/dashboard?${upsellModalParams}`, undefined, true);
+                        goToSettings(upsellModalPath, undefined, true);
                     }}
                 />
             )}

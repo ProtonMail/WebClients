@@ -384,9 +384,7 @@ describe('StorageLimitTopBanner', () => {
                     subscriptions: [buildSubscription(PLANS.BUNDLE)],
                 });
 
-                expect(href).toBe(
-                    '/mail/dashboard?target=compare&plan=bundle2022&ref=upsell_mail-modal-storage-percentage'
-                );
+                expect(href).toBe('/mail/checkout/bundle2022?target=compare&ref=upsell_mail-modal-storage-percentage');
             });
 
             it('preselects the plan of the subscription for the settings app the account app shows', () => {
@@ -397,7 +395,7 @@ describe('StorageLimitTopBanner', () => {
                     subscriptions: [buildSubscription(PLANS.LUMO), buildSubscription(PLANS.MAIL)],
                 });
 
-                expect(href).toBe('/dashboard?target=compare&plan=mail2022');
+                expect(href).toBe('/checkout/mail2022?target=compare');
             });
 
             it('preselects the plan of the subscription for the app among several subscriptions', () => {
@@ -408,9 +406,7 @@ describe('StorageLimitTopBanner', () => {
                     subscriptions: [buildSubscription(PLANS.LUMO), buildSubscription(PLANS.MAIL)],
                 });
 
-                expect(href).toBe(
-                    '/mail/dashboard?target=compare&plan=mail2022&ref=upsell_mail-modal-storage-percentage'
-                );
+                expect(href).toBe('/mail/checkout/mail2022?target=compare&ref=upsell_mail-modal-storage-percentage');
             });
 
             it('falls back to Mail Plus for a paid user who cannot read any subscription', () => {
@@ -421,9 +417,7 @@ describe('StorageLimitTopBanner', () => {
                     subscriptions: [],
                 });
 
-                expect(href).toBe(
-                    '/mail/dashboard?target=compare&plan=mail2022&ref=upsell_mail-modal-storage-percentage'
-                );
+                expect(href).toBe('/mail/checkout/mail2022?target=compare&ref=upsell_mail-modal-storage-percentage');
             });
 
             it('sends a free user to the upgrade page', () => {

@@ -260,8 +260,7 @@ describe('MonthylPaidUsersNudge', () => {
             const [path] = goToSettings.mock.lastCall!;
             const [pathname, search] = path.split('?');
             const params = new URLSearchParams(search);
-            expect(pathname).toBe('/dashboard');
-            expect(params.get('plan')).toBe(PLANS.MAIL);
+            expect(pathname).toBe(`/checkout/${PLANS.MAIL}`);
             expect(params.get('target')).toBe('checkout');
             expect(params.get('coupon')).toBe(COUPON_CODES.ANNUALOFFER25);
         });

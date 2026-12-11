@@ -64,13 +64,13 @@ describe('getUpgradePath', () => {
         expect(getUpgradePath({ user: freeUser, app: APPS.PROTONMAIL, target })).toBe('/upgrade');
     });
 
-    it('defaults paid users to /dashboard with plan and target=compare', () => {
+    it('defaults paid users to /checkout/<plan> with target=compare', () => {
         const subscription = buildSubscription(PLANS.MAIL);
         const path = getUpgradePath({ user: paidUser, app: APPS.PROTONMAIL, subscription });
         const params = new URLSearchParams(path.split('?')[1]);
 
-        expect(path.startsWith('/dashboard?')).toBe(true);
-        expect(params.get('plan')).toBe('mail2022');
+        expect(path.startsWith('/checkout/mail2022?')).toBe(true);
+        expect(params.get('plan')).toBeNull();
         expect(params.get('target')).toBe('compare');
     });
 
@@ -78,7 +78,7 @@ describe('getUpgradePath', () => {
         const path = getUpgradePath({ user: paidUser, app: APPS.PROTONMAIL });
         const params = new URLSearchParams(path.split('?')[1]);
 
-        expect(params.get('plan')).toBe(PLANS.BUNDLE);
+        expect(path.startsWith(`/checkout/${PLANS.BUNDLE}?`)).toBe(true);
         expect(params.get('target')).toBe('compare');
     });
 
@@ -93,11 +93,9 @@ describe('getUpgradePath', () => {
 
     it('prefers an explicit plan over the subscription plan for paid users', () => {
         const subscription = buildSubscription(PLANS.MAIL);
-        const params = new URLSearchParams(
-            getUpgradePath({ user: paidUser, app: APPS.PROTONMAIL, subscription, plan: PLANS.DRIVE }).split('?')[1]
-        );
+        const path = getUpgradePath({ user: paidUser, app: APPS.PROTONMAIL, subscription, plan: PLANS.DRIVE });
 
-        expect(params.get('plan')).toBe(PLANS.DRIVE);
+        expect(path.startsWith(`/checkout/${PLANS.DRIVE}?`)).toBe(true);
     });
 
     it('passes cycle bounds through for paid users', () => {

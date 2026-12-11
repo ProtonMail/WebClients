@@ -1,8 +1,8 @@
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { PLANS } from '@proton/payments/core/constants';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 
 export const getMeetUpgradeLink = (hasSubscriptionWithoutMeet: boolean) => {
-    const searchParams = getSubscriptionSearchParamsString(
+    return getCheckoutPath(
         hasSubscriptionWithoutMeet
             ? {
                   totalMeet: 1,
@@ -11,6 +11,4 @@ export const getMeetUpgradeLink = (hasSubscriptionWithoutMeet: boolean) => {
                   plan: PLANS.MEET_BUSINESS,
               }
     );
-
-    return `/dashboard?${searchParams}`;
 };

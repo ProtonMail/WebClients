@@ -1,6 +1,8 @@
 import isDeepEqual from 'lodash/isEqual';
 import { c, msgid } from 'ttag';
 
+import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
+import type { APP_NAMES } from '@proton/shared/lib/constants';
 import { addMonths } from '@proton/shared/lib/date-fns-utc';
 import { pick } from '@proton/shared/lib/helpers/object';
 import {
@@ -23,6 +25,7 @@ import { INCLUDED_IP_PRICING, getPrice, getPricingPerMember, getRegularPricing }
 import { customCycles, getHas2025OfferCoupon } from './subscription/helpers';
 import { getPlanIDs } from './subscription/helpers/plan-ids';
 import type { Subscription, SubscriptionEstimation } from './subscription/interface';
+import { type SubscriptionSearchParams, getSubscriptionSearchParamsString } from './subscription/search-params';
 
 interface AddonDescription {
     name: ADDON_NAMES;
@@ -551,4 +554,28 @@ export const isBF2025Offer = ({
     cycle: CYCLE;
 }): boolean => {
     return getHas2025OfferCoupon(coupon) || (!!planIDs[PLANS.VPN2024] && cycle === CYCLE.FIFTEEN);
+};
+
+/**
+ * Builds the link that opens the subscription modal: `/checkout/<plan>?<params>`, or
+ * `/checkout?<params>` when there is no plan. The params are normalized by
+ * {@link getSubscriptionSearchParamsString}.
+ *
+ * @param params - Subscription search params; `plan` goes into the path.
+ * @param app - App whose settings slug prefixes the path. Omit it when the link helper adds the slug.
+ * @returns The checkout path with its search params.
+ *
+ * @example
+ * getCheckoutPath({ plan: 'mail2022', cycle: 12 })
+ * // => '/checkout/mail2022?cycle=12'
+ */
+export const getCheckoutPath = (params: SubscriptionSearchParams & Record<string, any>, app?: APP_NAMES): string => {
+    const searchParams = new URLSearchParams(getSubscriptionSearchParamsString(params));
+    const plan = searchParams.get('plan');
+    searchParams.delete('plan');
+
+    const search = searchParams.toString();
+    const path = `${app ? `/${getSlugFromApp(app)}` : ''}/checkout${plan ? `/${plan}` : ''}`;
+
+    return search ? `${path}?${search}` : path;
 };

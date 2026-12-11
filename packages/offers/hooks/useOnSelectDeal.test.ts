@@ -58,14 +58,24 @@ describe('useOnSelectDeal', () => {
         const url = mockGoToSettingsLink.mock.calls[0][0] as string;
         const params = new URLSearchParams(url.split('?')[1]);
 
-        expect(url.startsWith('/dashboard?')).toBe(true);
+        expect(url.startsWith('/checkout/mail2022?')).toBe(true);
         expect(params.get('cycle')).toBe(`${CYCLE.YEARLY}`);
         expect(params.get('currency')).toBe('EUR');
         expect(params.get('coupon')).toBe(COUPON_CODES.BLACK_FRIDAY_2025);
-        expect(params.get('plan')).toBe('mail2022');
+        expect(params.has('plan')).toBe(false);
         expect(params.get('fixedPlan')).toBe('true');
         expect(params.has('fixedCycle')).toBe(false);
         expect(params.get('ref')).toBe('offer_ref_123');
+    });
+
+    it('redirects to the checkout without a plan when the deal has no plan', () => {
+        const { result } = renderHook(() => useOnSelectDeal());
+
+        result.current(offer, { ...deal, planIDs: {} } as Deal, 'EUR');
+
+        const url = mockGoToSettingsLink.mock.calls[0][0] as string;
+        expect(url.startsWith('/checkout?')).toBe(true);
+        expect(new URLSearchParams(url.split('?')[1]).get('ref')).toBe('offer_ref_123');
     });
 
     it('does not call the settings link when in-app payment is used instead', () => {

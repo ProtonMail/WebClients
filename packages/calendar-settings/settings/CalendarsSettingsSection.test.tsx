@@ -222,8 +222,8 @@ describe('My calendars section', () => {
             });
 
             expect(screen.getAllByRole('link', { name: 'Upgrade' }).map((link) => link.getAttribute('href'))).toEqual([
-                '/calendar/dashboard?ref=upsell_calendar-banner-multi-cal_settings&target=compare&plan=pass2023',
-                '/calendar/dashboard?ref=upsell_calendar-banner-multi-cal_settings&target=compare&plan=pass2023',
+                '/calendar/checkout/pass2023?ref=upsell_calendar-banner-multi-cal_settings&target=compare',
+                '/calendar/checkout/pass2023?ref=upsell_calendar-banner-multi-cal_settings&target=compare',
             ]);
         });
 
