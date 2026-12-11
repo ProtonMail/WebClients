@@ -10,7 +10,9 @@
         "check:types": "tsc --checkers 1",
         "format:check": "oxfmt --check",
         "format:write": "oxfmt --write",
-        "lint": "oxlint --quiet"
+        "lint": "oxlint --quiet",
+        "test": "vitest",
+        "test:ci": "pnpm run test --run"
     },
     "dependencies": {
         "@babel/core": "^7.29.13",
@@ -52,17 +54,20 @@
         "webpack-bundle-analyzer": "catalog:",
         "webpack-cli": "catalog:",
         "webpack-dev-server": "catalog:",
-        "webpack-retry-chunk-load-plugin": "^3.1.1",
         "webpack-subresource-integrity": "^5.1.0"
     },
     "devDependencies": {
         "@proton/oxlint-config": "workspace:^",
+        "@proton/vitest-config": "workspace:^",
+        "@types/jsdom": "catalog:",
         "@types/node": "catalog:",
         "@types/webpack-env": "catalog:",
         "@typescript/native": "catalog:",
+        "jsdom": "catalog:",
         "oxlint": "catalog:",
         "oxlint-tsgolint": "catalog:",
-        "typescript": "catalog:"
+        "typescript": "catalog:",
+        "vitest": "catalog:"
     },
     "peerDependencies": {
         "@proton/collect-metrics": "workspace:^"
