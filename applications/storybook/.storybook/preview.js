@@ -42,8 +42,27 @@ const preview = {
                 dynamicTitle: true,
             },
         },
+        motion: {
+            name: 'Motion',
+            description: 'Simulates the reduced motion preference, globally applied to stories',
+            defaultValue: 'full',
+            toolbar: {
+                icon: 'lightning',
+                items: [
+                    { value: 'full', title: 'Reduced motion: false', icon: 'lightning' },
+                    { value: 'reduced', title: 'Reduced motion: on', icon: 'lightningoff' },
+                ],
+                title: 'Reduced motion',
+                dynamicTitle: true,
+            },
+        },
     },
     decorators: [
+        (Story, context) => {
+            document.body.classList.toggle('feature-animations-off', context.globals.motion === 'reduced');
+
+            return <Story />;
+        },
         (Story, context) => {
             const { theme: themeGlobal } = context.globals;
 
