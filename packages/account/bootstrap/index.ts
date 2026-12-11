@@ -145,8 +145,9 @@ export const createAuthentication = (args?: Partial<Parameters<typeof createAuth
     });
 };
 
-const removeLoaderClassName = () => {
-    document.querySelector('.app-root-loader')?.classList.add('hidden');
+const removeStaticLoader = () => {
+    // Removed, not hidden: account's holds a copy of its loader page, ids and all
+    document.querySelector('.app-root-loader')?.remove();
 };
 
 export const init = ({
@@ -169,7 +170,7 @@ export const init = ({
     newVersionUpdater(config);
     sentry({ config, UID: authentication.UID });
     setVcalProdId(getProdId(config));
-    removeLoaderClassName();
+    removeStaticLoader();
 
     if (config.LOGICAL_SCSS) {
         initLogicalProperties();

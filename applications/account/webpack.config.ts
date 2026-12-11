@@ -1,5 +1,6 @@
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlWebpackPlugin, { type HtmlTagObject } from 'html-webpack-plugin';
 import template from 'lodash/template';
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import type webpack from 'webpack';
 import 'webpack-dev-server';
@@ -61,6 +62,36 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
     }
     const htmlIndex = plugins.indexOf(htmlPlugin);
     const originalTemplateParameters = htmlPlugin.userOptions.templateParameters as { [key: string]: any };
+    const privateTemplateParameters = {
+        ...originalTemplateParameters,
+        // The static loader skeleton, kept in sync with the loader page by privateAppBootScreen.test.tsx
+        privateBootScreen: readFileSync(
+            path.resolve(__dirname, 'src/app/private-app/privateAppBootScreen.snap'),
+            'utf8'
+        ),
+    };
+    // Sets the theme of private.ejs's static loader before the first paint: its own runtime, so it doesn't wait for
+    // the deferred runtime.js, and a blocking script in <head> (PrivateBootInHeadPlugin)
+    const privateBoot = { import: path.resolve('./src/app/private-app/privateBoot.ts'), runtime: false as const };
+    const privateChunks = [...getIndexChunks('private-index'), 'private-boot'];
+    plugins.push({
+        apply: (compiler) => {
+            compiler.hooks.compilation.tap('PrivateBootInHeadPlugin', (compilation) => {
+                HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap('PrivateBootInHeadPlugin', (data) => {
+                    const isPrivateBoot = (tag: HtmlTagObject) =>
+                        tag.tagName === 'script' && /\/private-boot\.[^/]*js$/.test(`${tag.attributes.src}`);
+                    const tags = data.bodyTags.filter(isPrivateBoot);
+                    tags.forEach((tag) => {
+                        tag.attributes.defer = false;
+                    });
+                    // Before the stylesheets, which a script would otherwise wait for
+                    data.headTags = [...tags, ...data.headTags];
+                    data.bodyTags = data.bodyTags.filter((tag) => !isPrivateBoot(tag));
+                    return data;
+                });
+            });
+        },
+    });
 
     const { pre, unsupported } = config.entry as any;
 
@@ -68,6 +99,7 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
         config.entry = {
             pre,
             ['private-index']: [path.resolve('./src/app/private-app/index.tsx'), getSupportedEntry()],
+            ['private-boot']: privateBoot,
             unsupported,
         };
 
@@ -77,9 +109,9 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
             new HtmlWebpackPlugin({
                 filename: 'index.html',
                 template: path.resolve('./src/private.ejs'),
-                templateParameters: originalTemplateParameters,
+                templateParameters: privateTemplateParameters,
                 scriptLoading: 'defer' as const,
-                chunks: getIndexChunks('private-index'),
+                chunks: privateChunks,
                 inject: 'body' as const,
             })
         );
@@ -92,6 +124,7 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
     config.entry = {
         pre,
         ['private-index']: [path.resolve('./src/app/private-app/index.tsx'), getSupportedEntry()],
+        ['private-boot']: privateBoot,
         ['public-index']: [path.resolve('./src/app/public-app/index.tsx'), getSupportedEntry()],
         ['lite-index']: [path.resolve('./src/app/lite-app/index.tsx'), getSupportedEntry()],
         storage: path.resolve('./src/app/hostStorage.ts'),
@@ -109,9 +142,9 @@ const result = async (opts: WebpackEnvArguments): Promise<webpack.Configuration>
         new HtmlWebpackPlugin({
             filename: 'private.html',
             template: path.resolve('./src/private.ejs'),
-            templateParameters: originalTemplateParameters,
+            templateParameters: privateTemplateParameters,
             scriptLoading: 'defer' as const,
-            chunks: getIndexChunks('private-index'),
+            chunks: privateChunks,
             inject: 'body' as const,
         })
     );
