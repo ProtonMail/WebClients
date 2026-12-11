@@ -332,9 +332,9 @@ export class FileBrowser {
 
     // from volume recovery
     async getRestoredFolderName() {
-        const restoredName = await this.driver.actions.getAttribute(
-            this.driver.actions.css(this.driver.root.getByTestId('column-name'), 'span').first(),
-            'aria-label'
+        // The name's text: `MiddleEllipsis` has no `aria-label`
+        const restoredName = await this.driver.actions.textContent(
+            this.driver.root.getByTestId('column-name').getByTestId('name-cell').first()
         );
         if (!restoredName) {
             throw new Error('Column name should not be null and should be available');
