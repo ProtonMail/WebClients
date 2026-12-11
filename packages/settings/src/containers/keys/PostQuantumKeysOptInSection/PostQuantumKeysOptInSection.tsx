@@ -1,61 +1,30 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
 import { useAddressesKeys } from '@proton/account/addressKeys/hooks';
-import { getHasAccountKeyChangeBlockingDelegatedAccess } from '@proton/account/delegatedAccess/accountKeyChangeBlocking';
 import { useUserKeys } from '@proton/account/userKeys/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
-import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import { SettingsCardSection } from '@proton/components/containers/account/SettingsCardSection';
-import type { Session } from '@proton/components/containers/sessions/interface';
-import useIsMounted from '@proton/hooks/useIsMounted';
-import useLoading from '@proton/hooks/useLoading';
 import { IcLink } from '@proton/icons/icons/IcLink';
-import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
-import { querySessions } from '@proton/shared/lib/api/auth';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
-import noop from '@proton/utils/noop';
 
 import PostQuantumOptInModal from './PostQuantumOptInModal';
 import { getPostQuantumResumeStages } from './postQuantumOptInState';
+import { usePostQuantumOptInAvailability } from './usePostQuantumOptInAvailability';
 
 const PostQuantumKeysOptInSection = () => {
-    const isMounted = useIsMounted();
-    const [state, setState] = useState<{ pqcIncompatibleState: boolean }>({ pqcIncompatibleState: true });
-    const [loading, withLoading] = useLoading();
-    const api = useApi();
     const [userSettings] = useUserSettings(); // loading state not needed since settings are prefetched in bootstrap
+    const { loading, canOptIn } = usePostQuantumOptInAvailability();
     const [optInModal, showOptInModal] = useModalTwoStatic(PostQuantumOptInModal);
     const { createNotification } = useNotifications();
     const [userKeys = [], loadingUserKeys] = useUserKeys();
     const [addresses = [], loadingAddressesKeys] = useAddressesKeys();
-    const dispatch = useDispatch();
-
-    useEffect(() => {
-        if (userSettings.Flags.SupportPgpV6Keys) {
-            return;
-        }
-        const checkSessionsAndDelegatedAccesses = async () => {
-            const [{ Sessions }, hasAccountKeyChangeBlockingDelegatedAccess] = await Promise.all([
-                api<{ Sessions: Session[] }>(querySessions()),
-                dispatch(getHasAccountKeyChangeBlockingDelegatedAccess()),
-            ]);
-            if (isMounted()) {
-                setState({
-                    pqcIncompatibleState:
-                        hasAccountKeyChangeBlockingDelegatedAccess ||
-                        Sessions.some(({ PgpV6Capable }) => PgpV6Capable === false),
-                });
-            }
-        };
-        void withLoading(checkSessionsAndDelegatedAccesses()).catch(noop);
-    }, []);
 
     if (loading || loadingUserKeys || loadingAddressesKeys) {
         return <Loader />;
@@ -133,8 +102,7 @@ const PostQuantumKeysOptInSection = () => {
                         </Button>
                     ),
                 })}
-            {!isEnabled &&
-                !state.pqcIncompatibleState &&
+            {canOptIn &&
                 renderSection({
                     description: c('Info')
                         .t`Protect your account from quantum computing threats with quantum-resistant cryptographic keys.`,
