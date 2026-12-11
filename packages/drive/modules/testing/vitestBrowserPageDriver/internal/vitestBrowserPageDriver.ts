@@ -193,6 +193,11 @@ export const createVitestBrowserPageDriver = ({
             (await find(locator)).focus();
             await userEvent.keyboard(`{${key}}`);
         },
+        uploadFiles: (locator, files) =>
+            userEvent.upload(
+                native(locator),
+                files.map(({ name, content }) => new File([content], name))
+            ),
         css: (scope, selector) => (isVitestLocator(scope) ? scope : page).getBySelector(selector),
         step: (_title, body) => body(),
         path,

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { SelectionState } from './types';
 import type { DriveExplorerConditions, DriveExplorerEvents, DriveExplorerSelection } from './types';
@@ -21,21 +21,38 @@ const buildSelection = (): DriveExplorerSelection => ({
 
 // Mirrors how the row and grid wire the hook onto ItemA11yActivator, so the test
 // drives real DOM events through the same handlers the app uses.
-const Activator = ({ events, conditions }: { events: DriveExplorerEvents; conditions: DriveExplorerConditions }) => {
-    const { handleDoubleClick, handleTouchStart, handleTouchMove, handleTouchCancel, handleTouchEnd } =
-        useItemInteraction({
-            itemId: ITEM_ID,
-            isSelected: false,
-            selection: buildSelection(),
-            events,
-            conditions,
-        });
+const Activator = ({
+    events,
+    conditions,
+    selection,
+}: {
+    events: DriveExplorerEvents;
+    conditions: DriveExplorerConditions;
+    selection: DriveExplorerSelection;
+}) => {
+    const {
+        handleMouseDown,
+        handleClick,
+        handleDoubleClick,
+        handleTouchStart,
+        handleTouchMove,
+        handleTouchCancel,
+        handleTouchEnd,
+    } = useItemInteraction({
+        itemId: ITEM_ID,
+        isSelected: false,
+        selection,
+        events,
+        conditions,
+    });
 
     return (
         <button
             type="button"
             aria-label="item"
             data-testid="activator"
+            onMouseDown={handleMouseDown}
+            onClick={handleClick}
             onDoubleClick={handleDoubleClick}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -54,8 +71,11 @@ const renderActivator = (
     }
 ) => {
     const onItemDoubleClick = vi.fn();
-    render(<Activator events={{ onItemDoubleClick }} conditions={conditions} />);
-    return { onItemDoubleClick, activator: screen.getByTestId('activator') };
+    const selection = buildSelection();
+    const { unmount } = render(
+        <Activator events={{ onItemDoubleClick }} conditions={conditions} selection={selection} />
+    );
+    return { onItemDoubleClick, selection, unmount, activator: screen.getByTestId('activator') };
 };
 
 const tap = (
@@ -182,5 +202,104 @@ describe('useItemInteraction touch handling', () => {
         fireEvent.doubleClick(activator);
 
         expect(onItemDoubleClick).not.toHaveBeenCalled();
+    });
+});
+
+describe('useItemInteraction mouse selection', () => {
+    // A real click is a mousedown, a mouseup, then a click.
+    const mouseClick = (activator: HTMLElement, modifiers: MouseEventInit = {}) => {
+        fireEvent.mouseDown(activator, modifiers);
+        fireEvent.mouseUp(activator, modifiers);
+        fireEvent.click(activator, modifiers);
+    };
+
+    it('selects the item on mousedown and again on the click of a plain click', () => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator);
+
+        expect(selection.selectionMethods.selectItem).toHaveBeenCalledTimes(2);
+        expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['Ctrl', { ctrlKey: true }],
+        ['Meta', { metaKey: true }],
+    ])('toggles the item once on a %s + click', (_, modifiers) => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator, modifiers);
+
+        expect(selection.selectionMethods.toggleSelectItem).toHaveBeenCalledTimes(1);
+        expect(selection.selectionMethods.selectItem).not.toHaveBeenCalled();
+    });
+
+    it('toggles again on the next Ctrl + click', () => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator, { ctrlKey: true });
+        mouseClick(activator, { ctrlKey: true });
+
+        expect(selection.selectionMethods.toggleSelectItem).toHaveBeenCalledTimes(2);
+    });
+
+    it('selects on a plain click that follows a Ctrl + mousedown released without a click', () => {
+        vi.useFakeTimers();
+        try {
+            const { activator, selection } = renderActivator();
+
+            fireEvent.mouseDown(activator, { ctrlKey: true });
+            fireEvent.mouseUp(document.body);
+            act(() => {
+                vi.runAllTimers();
+            });
+            fireEvent.click(activator);
+
+            expect(selection.selectionMethods.toggleSelectItem).toHaveBeenCalledTimes(1);
+            expect(selection.selectionMethods.selectItem).toHaveBeenCalledTimes(1);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('does not let the timer of an earlier Ctrl + mouseup clear the flag of the next Ctrl + click', () => {
+        vi.useFakeTimers();
+        try {
+            const { activator, selection } = renderActivator();
+
+            fireEvent.mouseDown(activator, { ctrlKey: true });
+            fireEvent.mouseUp(activator, { ctrlKey: true });
+            // The timer has not run yet when the second press arrives.
+            fireEvent.click(activator, { ctrlKey: true });
+            fireEvent.mouseDown(activator, { ctrlKey: true });
+            act(() => {
+                vi.runAllTimers();
+            });
+            fireEvent.click(activator, { ctrlKey: true });
+
+            expect(selection.selectionMethods.toggleSelectItem).toHaveBeenCalledTimes(2);
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
+    it('stops watching the mouseup when the row unmounts', () => {
+        const removeSpy = vi.spyOn(document, 'removeEventListener');
+        const { activator, unmount } = renderActivator();
+
+        fireEvent.mouseDown(activator, { ctrlKey: true });
+        unmount();
+
+        expect(removeSpy).toHaveBeenCalledWith('mouseup', expect.any(Function), { capture: true });
+        removeSpy.mockRestore();
+    });
+
+    it('still selects a range on a Shift + click', () => {
+        const { activator, selection } = renderActivator();
+
+        mouseClick(activator, { shiftKey: true });
+
+        expect(selection.selectionMethods.toggleRange).toHaveBeenCalled();
+        expect(selection.selectionMethods.toggleSelectItem).not.toHaveBeenCalled();
     });
 });

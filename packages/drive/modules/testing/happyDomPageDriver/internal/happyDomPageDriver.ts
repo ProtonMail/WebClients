@@ -519,6 +519,12 @@ export const createHappyDomPageDriver = ({
                 }
                 await user.keyboard(`{${key}}`);
             },
+            uploadFiles: async (locator, files) => {
+                await user.upload(
+                    (await findElement(locator)) as HTMLInputElement,
+                    files.map(({ name, content }) => new File([content], name))
+                );
+            },
             inputValue: async (locator) => valueOf(await findElement(locator)),
             isEnabled: async (locator) => !isDisabled(await findElement(locator)),
             css: (scope, selector) => scopeOf(scope).under(selector, (element) => bySelector(element, selector)),

@@ -152,7 +152,7 @@ export const DriveExplorerGridBox = ({
                     onTouchEnd={handleTouchEnd}
                     onKeyDown={handleKeyDown}
                 />
-                {showCheckboxColumn && conditions.isSelectable(itemId) && (
+                {showCheckboxColumn && (conditions.hasCheckbox ?? conditions.isSelectable)(itemId) && (
                     <CheckboxCell
                         className="absolute top-0 left-0 pl-0.5 pt-0.5 z-up"
                         uid={itemId}

@@ -4,6 +4,7 @@ import { useCallback, useRef } from 'react';
 
 import { c } from 'ttag';
 
+import type { RefObjectReact18Compat } from '@proton/atoms/helpers/RefObjectReact18Compat';
 import { LayoutSetting } from '@proton/shared/lib/interfaces/drive/userSettings';
 import clsx from '@proton/utils/clsx';
 
@@ -253,6 +254,21 @@ interface DriveExplorerProps {
      * container. Useful for list-level notices (e.g. "results may be incomplete").
      */
     footer?: ReactNode;
+
+    /**
+     * Ref to the scrollable container of the items, for consumers that follow its scroll
+     * (e.g. a shadow when more items are below). The explorer creates its own when omitted.
+     */
+    scrollContainerRef?: RefObjectReact18Compat<HTMLDivElement>;
+
+    /**
+     * When items are selected, the list view header shows "N selected" in place of the column
+     * headers, and sorting waits until the selection is cleared. Turn it off to keep the
+     * column headers and sorting, e.g. when the selection count is shown elsewhere.
+     *
+     * @default true
+     */
+    showSelectedCountInHeader?: boolean;
 }
 
 /**
@@ -306,6 +322,8 @@ const DriveExplorer = ({
     a11y = defaultA11y,
     headerActions,
     footer,
+    scrollContainerRef,
+    showSelectedCountInHeader = true,
 }: DriveExplorerProps) => {
     const resolvedConditions: DriveExplorerConditions = {
         isDraggable: () => true,
@@ -315,16 +333,19 @@ const DriveExplorer = ({
         ...conditions,
     };
 
-    const containerRef = useRef<HTMLDivElement>(null);
+    const ownContainerRef = useRef<HTMLDivElement>(null);
+    const containerRef = scrollContainerRef ?? ownContainerRef;
     const driveExplorerRef = useRef<HTMLDivElement>(null);
 
     const handleContainerClick = useCallback(
         (event: React.MouseEvent) => {
             const target = event.target as HTMLElement;
+            // The header (sort, select all) is not empty space: sorting keeps the selection.
             const isClickOnEmptySpace =
                 target === event.currentTarget ||
                 (target.closest('[data-testid="drive-explorer-row"]') === null &&
-                    target.closest('[data-testid="grid-item"]') === null);
+                    target.closest('[data-testid="grid-item"]') === null &&
+                    target.closest('thead') === null);
 
             if (isClickOnEmptySpace && selection?.selectionMethods) {
                 selection.selectionMethods.clearSelections();
@@ -382,6 +403,7 @@ const DriveExplorer = ({
                 showCheckboxColumn={showCheckboxColumn}
                 showContextMenuButton={Boolean(contextMenuControls)}
                 headerActions={headerActions}
+                showSelectedCountInHeader={showSelectedCountInHeader}
             />
             {grid && layout === LayoutSetting.Grid ? (
                 <DriveExplorerGridBody

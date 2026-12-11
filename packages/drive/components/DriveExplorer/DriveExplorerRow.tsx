@@ -176,7 +176,7 @@ export const DriveExplorerRow = ({
                         style={{ '--w-custom': '2.75rem' }}
                         data-testid="checkbox"
                     >
-                        {conditions.isSelectable(itemId) && (
+                        {(conditions.hasCheckbox ?? conditions.isSelectable)(itemId) && (
                             <CheckboxCell className="ml-2" uid={itemId} selectionMethods={selection.selectionMethods} />
                         )}
                     </TableCell>

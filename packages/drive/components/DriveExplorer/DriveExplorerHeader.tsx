@@ -28,6 +28,7 @@ interface DriveExplorerHeaderProps {
     showCheckboxColumn?: boolean;
     showContextMenuButton?: boolean;
     headerActions?: ReactNode;
+    showSelectedCountInHeader?: boolean;
 }
 
 export const DriveExplorerHeader = ({
@@ -43,8 +44,11 @@ export const DriveExplorerHeader = ({
     showCheckboxColumn = true,
     showContextMenuButton = true,
     headerActions,
+    showSelectedCountInHeader = true,
 }: DriveExplorerHeaderProps) => {
     const selectedCount = selection?.selectedItems.size;
+    // "N selected" replaces the column headers, and sorting waits until the selection is cleared.
+    const hasSelectedCount = showSelectedCountInHeader && Boolean(selectedCount && selectedCount > 0);
 
     const headerCheckboxState = useMemo(() => {
         if (!selectedCount || itemCount === 0) {
@@ -76,7 +80,7 @@ export const DriveExplorerHeader = ({
     const handleSort = useCallback(
         (cell: CellDefinition) => {
             return () => {
-                if (selectedCount && selectedCount > 0) {
+                if (hasSelectedCount) {
                     return;
                 }
 
@@ -94,7 +98,7 @@ export const DriveExplorerHeader = ({
                 }
             };
         },
-        [selectedCount, sort]
+        [hasSelectedCount, sort]
     );
 
     return (
@@ -128,10 +132,7 @@ export const DriveExplorerHeader = ({
                         <>
                             {showCheckboxColumn ? (
                                 <TableHeaderCell
-                                    className={clsx(
-                                        'm-0 flex items-center ',
-                                        selectedCount && selectedCount > 0 ? 'w-full' : 'w-custom'
-                                    )}
+                                    className={clsx('m-0 flex items-center ', hasSelectedCount ? 'w-full' : 'w-custom')}
                                     style={{ '--w-custom': '2.75rem' }}
                                 >
                                     <Checkbox
@@ -142,7 +143,7 @@ export const DriveExplorerHeader = ({
                                         onChange={handleHeaderCheckboxClick}
                                         data-testid="checkbox-select-all"
                                     >
-                                        {selectedCount && selectedCount > 0 ? (
+                                        {hasSelectedCount && selectedCount ? (
                                             <span className=" ml-2">
                                                 {c('Info').ngettext(
                                                     msgid`${selectedCount} selected`,
@@ -158,7 +159,7 @@ export const DriveExplorerHeader = ({
                             ) : (
                                 <TableHeaderCell className="m-0 w-0" />
                             )}
-                            {!(selectedCount && selectedCount > 0) &&
+                            {!hasSelectedCount &&
                                 cells.map((cell, index) => {
                                     if (cell.disabled) {
                                         return null;
@@ -176,7 +177,7 @@ export const DriveExplorerHeader = ({
                                     );
                                 })}
                             {/* Trailing column: holds header actions (e.g. layout toggle) or reserves space for the row context menu */}
-                            {(showContextMenuButton || headerActions) && !(selectedCount && selectedCount > 0) && (
+                            {(showContextMenuButton || headerActions) && !hasSelectedCount && (
                                 <TableHeaderCell
                                     className="m-0 w-custom flex items-center justify-center"
                                     style={{
