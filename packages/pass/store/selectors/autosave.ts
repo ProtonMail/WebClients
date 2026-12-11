@@ -13,7 +13,13 @@ export const selectAutosaveCandidate = (options: SelectAutosaveCandidatesOptions
     createUncachedSelector(
         [selectAllItems, () => options, selectFeatureFlag(PassFeature.PassAutofillUrlRegex)],
         (items, { userIdentifier, shareIds }, regexEnabled) => {
-            const candidates = searchItemsByDomain(options.url, items, { shareIds, sortOn: 'lastUseTime', regexEnabled });
+            /** `Never` rules only block autofill, autosave still needs these logins */
+            const candidates = searchItemsByDomain(options.url, items, {
+                shareIds,
+                sortOn: 'lastUseTime',
+                regexEnabled,
+                includeBlocked: true,
+            });
             if (!userIdentifier) return candidates;
             return candidates.filter(hasUserIdentifier(userIdentifier));
         }

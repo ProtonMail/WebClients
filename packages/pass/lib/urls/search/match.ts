@@ -34,6 +34,7 @@ export const searchItemsByDomain = (
         sortOn = 'priority',
         domainMatch = DomainMatch.DEFAULT,
         regexEnabled = false,
+        includeBlocked = false,
         privateDomains,
     }: SearchItemsByDomainOptions
 ): ItemRevision<'login'>[] => {
@@ -65,7 +66,7 @@ export const searchItemsByDomain = (
             // Compute priority
             .map((item) => ({
                 item,
-                priority: getItemPriorityForUrl(parsedUrl, item, { domainMatch, regexEnabled }),
+                priority: getItemPriorityForUrl(parsedUrl, item, { domainMatch, regexEnabled, includeBlocked }),
             }))
             // Drop match failed
             .filter(({ priority }) => priority !== ItemUrlMatch.NO_MATCH)
