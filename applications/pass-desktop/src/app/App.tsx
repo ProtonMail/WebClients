@@ -68,6 +68,7 @@ import { getTheme } from 'proton-pass-web/lib/theme';
 import { toUnlockError } from '../lib/biometrics/unlock-error';
 import { clipboard } from '../lib/clipboard';
 import { PASS_CONFIG, SENTRY_CONFIG } from '../lib/env';
+import { useBlurPasswordInputInBackground } from '../lib/hooks/useBlurPasswordInputInBackground';
 import { useDesktopContextMenu } from '../lib/hooks/useDesktopContextMenu';
 import { reportNativeMessagingInstallOnBoot } from '../lib/native-messaging/report-install';
 import { installStorageFlush } from '../lib/storage/storage.view';
@@ -209,6 +210,7 @@ const passCoreProps = getPassCoreProps();
 
 export const App = () => {
     useDesktopContextMenu();
+    useBlurPasswordInputInBackground();
 
     return (
         <PassCoreProvider {...passCoreProps} wasm bridge={window.ctxBridge}>
