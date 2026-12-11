@@ -7,7 +7,6 @@ import { logger } from '@protontech/logger';
 import CalendarModelEventManagerProvider from '@proton/calendar-settings/eventManager/CalendarModelEventManagerProvider';
 import ApiProvider from '@proton/components/containers/api/ApiProvider';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
-import LoaderPage from '@proton/components/containers/app/LoaderPage';
 import ProtonApp from '@proton/components/containers/app/ProtonApp';
 import StandardErrorPage from '@proton/components/containers/app/StandardErrorPage';
 import StandardLoadErrorPage from '@proton/components/containers/app/StandardLoadErrorPage';
@@ -23,6 +22,7 @@ import { DRAWER_VISIBILITY } from '@proton/shared/lib/interfaces/UserSettings';
 import NgcThemeProvider from '@proton/theme/NgcThemeProvider';
 import { UnleashFlagProviderWithToolbar } from '@proton/unleash/UnleashFlagProviderWithToolbar';
 
+import AppLoaderPage from './AppLoaderPage';
 import { bootstrapApp } from './bootstrap';
 import NotificationManagerInjector from './components/notification/NotificationManagerInjector';
 import config from './config';
@@ -66,7 +66,7 @@ const App = () => {
                 if (state.error) {
                     return <StandardLoadErrorPage errorMessage={state.error.message} />;
                 }
-                const loader = <LoaderPage />;
+                const loader = <AppLoaderPage />;
                 if (!state.MainContainer || !state.store) {
                     return loader;
                 }
