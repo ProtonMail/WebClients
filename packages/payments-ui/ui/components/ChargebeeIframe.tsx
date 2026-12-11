@@ -1199,6 +1199,8 @@ export const ChargebeeIframe = ({
                 style={{
                     height: initialHeight,
                     width,
+                    // A color-scheme different from the iframe document's makes the browser paint an opaque backdrop.
+                    colorScheme: 'normal',
                 }}
                 {...rest}
                 ref={iframeRef}
