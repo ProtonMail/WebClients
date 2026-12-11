@@ -28,6 +28,16 @@ import { ProvisioningPaymentMethod, getProvisionedDeal } from '../signup/orgProv
 import Step1 from './Step1';
 import { SignupMode, UpsellTypes } from './interface';
 
+const { createNotificationSpy } = vi.hoisted(() => ({ createNotificationSpy: vi.fn() }));
+
+vi.mock('@proton/app-context/useNotifications', async () => {
+    const actual = await vi.importActual<any>('@proton/app-context/useNotifications');
+    return {
+        ...actual,
+        useNotifications: () => ({ ...actual.useNotifications(), createNotification: createNotificationSpy }),
+    };
+});
+
 // Mock PlanCardSelector to simplify testing and provide stable test IDs
 vi.mock('./PlanCardSelector', () => ({
     __esModule: true,
@@ -47,6 +57,12 @@ vi.mock('./PlanCardSelector', () => ({
                 onClick={() => onSelect({ [PLANS.PASS_BUSINESS]: 1 }, PLANS.PASS_BUSINESS)}
             >
                 select pass business
+            </button>
+            <button
+                data-testid="select-pass-basic"
+                onClick={() => onSelect({ [PLANS.PASS_BASIC]: 1 }, PLANS.PASS_BASIC)}
+            >
+                select pass basic
             </button>
         </div>
     ),
@@ -649,7 +665,8 @@ describe('Step1 - subscription guards', () => {
     const renderSignedInStep1 = (
         subscription = buildSubscription(PLANS.BUNDLE),
         multiSubscriptionContext = buildMultiSubscriptionContextFromSubscription(subscription),
-        signupParameters = createMockSignupParameters()
+        signupParameters = createMockSignupParameters(),
+        signupConfiguration = createMockSignupConfiguration()
     ) => {
         const requests: CheckRequest[] = [];
         const api = vi.fn((query: any) => {
@@ -697,7 +714,7 @@ describe('Step1 - subscription guards', () => {
                 <Step1
                     initialSessionsLength={false}
                     signInPath="/switch"
-                    signupConfiguration={createMockSignupConfiguration()}
+                    signupConfiguration={signupConfiguration}
                     signupParameters={signupParameters}
                     isLargeViewport
                     measure={vi.fn()}
@@ -727,6 +744,36 @@ describe('Step1 - subscription guards', () => {
 
         return { requests, nextRequest };
     };
+
+    describe('plans only a new account can take', () => {
+        const signupConfiguration = { ...createMockSignupConfiguration(), newAccountOnlyPlans: [PLANS.PASS_BASIC] };
+        const renderWithNewAccountOnlyPlans = () =>
+            renderSignedInStep1(undefined, undefined, undefined, signupConfiguration);
+
+        it('tells a signed-in account that the plan is for new accounts, and keeps the current selection', async () => {
+            createNotificationSpy.mockClear();
+            const { requests } = renderWithNewAccountOnlyPlans();
+
+            await userEvent.click(await screen.findByTestId('select-pass-basic'));
+            // The plan change is debounced, so give a check request the time to start
+            await new Promise((resolve) => setTimeout(resolve, 600));
+
+            expect(createNotificationSpy).toHaveBeenCalledWith({
+                type: 'error',
+                text: 'Pass Basic is only available for new accounts.',
+            });
+            expect(requests).toHaveLength(0);
+            expect(screen.getByText(/^Selected:/)).not.toHaveTextContent(PLANS.PASS_BASIC);
+        });
+
+        it('checks the other plans as usual', async () => {
+            const { nextRequest } = renderWithNewAccountOnlyPlans();
+
+            await userEvent.click(await screen.findByTestId('select-vpn'));
+
+            expect((await nextRequest(0)).data.Plans).toEqual({ [PLANS.VPN2024]: 1 });
+        });
+    });
 
     /**
      * Regression for P2-2735: the getSubscriptionPrices arguments are going to be deduplicated across the signup

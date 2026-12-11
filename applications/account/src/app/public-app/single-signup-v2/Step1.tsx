@@ -6,6 +6,7 @@ import isDeepEqual from 'lodash/isEqual';
 import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
@@ -92,6 +93,7 @@ import {
     getAccessiblePlans,
     getCurrencyForNewAudience,
     getFreeSubscriptionData,
+    getNewAccountOnlyPlanText,
     getSubscriptionMapping,
     getUpdatedPlanIDs,
 } from './helper';
@@ -145,6 +147,7 @@ const Step1 = ({
         audience,
         audiences,
         defaults,
+        newAccountOnlyPlans,
     },
     initialSessionsLength,
     signInPath,
@@ -212,6 +215,7 @@ const Step1 = ({
     const silentApi = getSilentApi(normalApi);
     const { getPaymentsApi } = usePaymentsApi();
     const handleError = useErrorHandler();
+    const { createNotification } = useNotifications();
 
     const [upsellMailTrialModal, setUpsellMailTrialModal, renderUpsellMailTrialModal] = useModalState();
     const [checkTrialResult, setCheckTrialResult] = useState<CheckTrialPriceResult | undefined>();
@@ -545,6 +549,12 @@ const Step1 = ({
 
     const handleChangePlan = (planIDs: PlanIDs, planName: PLANS, currencyOverride?: Currency, audience?: Audience) => {
         if (model.loadingDependencies) {
+            return;
+        }
+
+        const newAccountOnlyPlan = model.session && newAccountOnlyPlans?.find((plan) => planIDs[plan]);
+        if (newAccountOnlyPlan) {
+            createNotification({ type: 'error', text: getNewAccountOnlyPlanText(newAccountOnlyPlan, model.plansMap) });
             return;
         }
         void measure({ event: TelemetryAccountSignupEvents.planSelect, dimensions: { plan: planName } });

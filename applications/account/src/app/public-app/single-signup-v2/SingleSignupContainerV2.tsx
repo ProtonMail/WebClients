@@ -111,6 +111,7 @@ import { getSessionsData } from './getSessionsData';
 import {
     getAccessiblePlans,
     getFreeSubscriptionData,
+    getNewAccountOnlyPlanText,
     getOptimisticPlanCardSubscriptionData,
     getOtherUserSessions,
     getRelativeUpsellPrice,
@@ -480,6 +481,10 @@ const SingleSignupContainerV2 = ({
 
     const upsellPlanCard = planCards[audience].find((planCard) => planCard.type === 'best');
 
+    const refusedNewAccountOnlyPlan = signupConfiguration.newAccountOnlyPlans?.find(
+        (plan) => model.subscriptionData.planIDs[plan]
+    );
+
     const triggerModals: OnTriggerModals = ({ session, upsell, planParameters }) => {
         const planName = getPlanNameFromSession(session);
 
@@ -763,6 +768,7 @@ const SingleSignupContainerV2 = ({
                     lumoMultiSubscriptions,
                     getEntitlementCatalog,
                     paymentStatus,
+                    newAccountOnlyPlans: signupConfiguration.newAccountOnlyPlans,
                     audience,
                     api: silentApi,
                     paymentsApi,
@@ -1135,6 +1141,7 @@ const SingleSignupContainerV2 = ({
                 lumoMultiSubscriptions,
                 getEntitlementCatalog,
                 paymentStatus: model.paymentStatus,
+                newAccountOnlyPlans: signupConfiguration.newAccountOnlyPlans,
                 api: silentApi,
                 audience,
                 paymentsApi: getPaymentsApi(silentApi),
@@ -1652,6 +1659,11 @@ const SingleSignupContainerV2 = ({
                     {...planUnavailableModalProps}
                     user={model.session?.resumedSessionResult.User}
                     app={product}
+                    description={
+                        refusedNewAccountOnlyPlan
+                            ? getNewAccountOnlyPlanText(refusedNewAccountOnlyPlan, model.plansMap)
+                            : undefined
+                    }
                     onSignOut={() => {
                         return handleSignOut(true);
                     }}

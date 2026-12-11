@@ -192,6 +192,7 @@ export interface SignupConfiguration {
     logo: ReactNode;
     title: ReactNode;
     signupTypes: SignupType[];
+    newAccountOnlyPlans?: PLANS[];
     onboarding: {
         user: boolean;
         signup: boolean;

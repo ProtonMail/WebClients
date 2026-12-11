@@ -1,4 +1,5 @@
 import isDeepEqual from 'lodash/isEqual';
+import { c } from 'ttag';
 
 import { canBuyPassLifetime } from '@proton/payments-ui/ui/subscriptions/eligibility';
 import { getPaymentMethods, getSubscription } from '@proton/payments/core/api/api';
@@ -11,6 +12,7 @@ import {
     FREE_SUBSCRIPTION,
     type PAYMENT_METHOD_TYPES,
     PLANS,
+    PLAN_NAMES,
 } from '@proton/payments/core/constants';
 import { getDefaultMainCurrency, getPreferredCurrency } from '@proton/payments/core/currencies';
 import type { EntitlementCatalog } from '@proton/payments/core/entitlements/interface';
@@ -716,6 +718,11 @@ export const loadEntitlementCatalog = async (
     }
 };
 
+export const getNewAccountOnlyPlanText = (plan: PLANS, plansMap: PlansMap) => {
+    const planTitle = plansMap[plan]?.Title ?? PLAN_NAMES[plan];
+    return c('Info').t`${planTitle} is only available for new accounts.`;
+};
+
 export const getUserInfo = async ({
     api,
     audience,
@@ -732,6 +739,7 @@ export const getUserInfo = async ({
     lumoMultiSubscriptions,
     getEntitlementCatalog,
     paymentStatus,
+    newAccountOnlyPlans,
 }: {
     api: Api;
     paymentsApi: PaymentsApi;
@@ -748,6 +756,7 @@ export const getUserInfo = async ({
     lumoMultiSubscriptions: boolean;
     getEntitlementCatalog: GetEntitlementCatalog;
     paymentStatus: PaymentStatus | undefined;
+    newAccountOnlyPlans?: PLANS[];
 }): Promise<{
     paymentMethods: SavedPaymentMethod[];
     subscription: Subscription | FreeSubscription | undefined;
@@ -922,6 +931,11 @@ export const getUserInfo = async ({
 
     const finalPlanIDs = optionsWithSubscriptionDefaults.planIDs ?? {};
     if (state.payable && isUnavailableNextToSubscriptions(multiSubscriptionContext, finalPlanIDs)) {
+        state.access = false;
+        state.unavailable = true;
+    }
+
+    if (newAccountOnlyPlans?.some((plan) => finalPlanIDs[plan])) {
         state.access = false;
         state.unavailable = true;
     }
