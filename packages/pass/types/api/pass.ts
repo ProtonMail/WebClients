@@ -1646,6 +1646,7 @@ export type UserMonitorReport = {
     Inactive2FA: number;
     ExcludedItems: number;
     WeakPasswords: number;
+    CompromisedPasswords: number;
     ReportTime: number;
     ClientVersion: string;
 };

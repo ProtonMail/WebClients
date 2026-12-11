@@ -33,6 +33,7 @@ enum AccountFeatureFlag {
     MemberResetSendReminder = 'MemberResetSendReminder',
     PassAccountNewOnboarding = 'PassAccountNewOnboarding',
     PassB2BSignupAutoTrial = 'PassB2BSignupAutoTrial',
+    PassCompromisedPasswordsReport = 'PassCompromisedPasswordsReport',
     PassPolicyStorePasskey = 'PassPolicyStorePasskey',
     PassPolicyStoreTotp = 'PassPolicyStoreTotp',
     PassTrialOffer = 'PassTrialOffer',
