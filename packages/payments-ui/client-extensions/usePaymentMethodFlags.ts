@@ -1,4 +1,4 @@
-import type { PaymentMethodFlags } from '@proton/payments/core/payment-methods/paymentMethodAvailability';
+import type { PaymentMethodFlags } from '@proton/payments/core/payment-methods/context';
 import { useFlag } from '@proton/unleash/useFlag';
 
 /**

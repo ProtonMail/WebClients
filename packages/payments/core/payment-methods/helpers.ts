@@ -1,4 +1,5 @@
 import type { PAYMENT_METHOD_TYPES } from '../constants';
+import type { Currency, PaymentMethodType } from '../interface';
 import { getPaymentMethodConfig } from './registry';
 
 /**
@@ -12,3 +13,8 @@ export function isSavablePaymentMethod(type: PAYMENT_METHOD_TYPES): boolean {
 export function isDirectDebitPaymentMethod(type: PAYMENT_METHOD_TYPES): boolean {
     return getPaymentMethodConfig(type)?.directDebit ?? false;
 }
+
+export const isCurrencySupportedByMethod = (type: PaymentMethodType | undefined, currency: Currency): boolean => {
+    const currencies = getPaymentMethodConfig(type as PAYMENT_METHOD_TYPES)?.currencies;
+    return !currencies || currencies.includes(currency);
+};
