@@ -56,6 +56,8 @@ interface Options {
     showModalDefaultFont: (options: ModalDefaultFontProps) => void;
     onChangeMetadata: ((metadataChange: Partial<EditorMetadata>) => void) | undefined;
     onAddAttachments: ((files: File[]) => void) | undefined;
+    /** Rooster v9 updates pendable format without a plugin event; refresh toolbar buttons after toolbar toggles */
+    onAfterToolbarAction?: () => void;
 }
 
 const cleanRoosterFont = (font: string | undefined) => font?.replaceAll('"', '');
@@ -97,30 +99,36 @@ export const getToolbarConfig = async (editorInstance: IEditor | undefined, opti
         return;
     }
 
+    const afterToolbarAction = options.onAfterToolbarAction;
+    const wrapPendableToggle = (toggle: () => void) => () => {
+        toggle();
+        afterToolbarAction?.();
+    };
+
     const config: ToolbarConfig = {
         bold: {
             isActive: !!formatState.isBold,
-            toggle: () => {
+            toggle: wrapPendableToggle(() => {
                 toggleBold(editorInstance);
-            },
+            }),
         },
         italic: {
             isActive: !!formatState.isItalic,
-            toggle: () => {
+            toggle: wrapPendableToggle(() => {
                 toggleItalic(editorInstance);
-            },
+            }),
         },
         underline: {
             isActive: !!formatState.isUnderline,
-            toggle: () => {
+            toggle: wrapPendableToggle(() => {
                 toggleUnderline(editorInstance);
-            },
+            }),
         },
         strikethrough: {
             isActive: !!formatState.isStrikeThrough,
-            toggle: () => {
+            toggle: wrapPendableToggle(() => {
                 toggleStrikethrough(editorInstance);
-            },
+            }),
         },
         fontFace: {
             value: cleanRoosterFont(formatState.fontName),
