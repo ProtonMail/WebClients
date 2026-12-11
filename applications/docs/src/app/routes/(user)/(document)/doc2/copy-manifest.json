@@ -38,7 +38,7 @@
     "source": "applications/docs/src/app/components/document/DocumentViewer/DebugMenu.tsx",
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "6a6b12657b5adba4c37c317f42ae61e77056b3bc",
-    "notes": "The menu's layout, items and downloads, on the SDK session and its History Log. Create Initial Commit seeds through the SDK's seedInitialCommit and shows its result. Commit with RTS and Close Connection left out: the SDK has no API for them yet (R-782)."
+    "notes": "The menu's layout, items and downloads, on the SDK session and its History Log. Create Initial Commit seeds through the SDK's seedInitialCommit and shows its result. Commit with RTS and Close Connection go through the SDK's session.debug: Close Connection takes its code from a field rather than a prompt, and the session recovers as from RTS's own close with it (R-782)."
   },
   {
     "doc2": "__components/DocumentErrorFallback.tsx",
