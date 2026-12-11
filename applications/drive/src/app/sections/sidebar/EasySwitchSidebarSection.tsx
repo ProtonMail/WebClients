@@ -16,7 +16,6 @@ import SidebarListItem from '@proton/components/components/sidebar/SidebarListIt
 import SidebarListItemContent from '@proton/components/components/sidebar/SidebarListItemContent';
 import { navigationIconClassName } from '@proton/components/components/sidebar/SidebarListItemContentIcon';
 import { getDriveNodePath } from '@proton/drive/modules/nodes';
-import { splitNodeUid } from '@proton/drive/sdk';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import { IcArrowsRotate } from '@proton/icons/icons/IcArrowsRotate';
@@ -213,8 +212,7 @@ export const EasySwitchSidebarSection = ({ collapsed }: EasySwitchSidebarSection
                         importFolderUid
                             ? () => {
                                   clearOutcome();
-                                  const { volumeId, nodeId } = splitNodeUid(importFolderUid);
-                                  navigate(getDriveNodePath(volumeId, nodeId));
+                                  navigate(getDriveNodePath(importFolderUid));
                               }
                             : undefined
                     }

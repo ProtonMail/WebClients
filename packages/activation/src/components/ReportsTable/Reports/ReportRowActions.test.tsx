@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/dom';
 import { vi } from 'vitest';
 
+import { generateNodeUid } from '@proton/drive/sdk';
 import { appLink } from '@proton/shared/lib/apps/appLink';
 import { APPS } from '@proton/shared/lib/constants';
 
@@ -37,8 +38,13 @@ describe('ReportRowActions', () => {
 
         fireEvent.click(screen.getByText('Go to folder'));
 
+        // Checked against the SDK: the component builds the node UID by hand to avoid loading the SDK.
         expect(appLink).toHaveBeenCalledWith(
-            expect.objectContaining({ to: '/volume-id/link-id', toApp: APPS.PROTONDRIVE, newTab: true })
+            expect.objectContaining({
+                to: `/n/${generateNodeUid('volume-id', 'link-id')}`,
+                toApp: APPS.PROTONDRIVE,
+                newTab: true,
+            })
         );
     });
 

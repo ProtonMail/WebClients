@@ -52,6 +52,7 @@ import { FileContainer } from './FileContainer';
 import { FolderContainer } from './FolderContainer';
 import LocationErrorBoundary from './LocationErrorBoundary';
 import NoAccessContainer from './NoAccessContainer';
+import { NodeUidContainer } from './NodeUidContainer';
 import { SearchContainer } from './SearchContainer';
 import SharedURLsContainer from './SharedLinksContainer';
 import SharedWithMeContainer from './SharedWithMeContainer';
@@ -201,7 +202,11 @@ function InitContainer() {
             {!isDirectSharingDisabled && <Route path="shared-with-me/*" element={<SharedWithMeContainer />} />}
             <Route path="photos/*" element={<PhotosWithAlbumsContainer />} />
             {searchEnabled && <Route path="search/*" element={<SearchContainer />} />}
+            {/* `n/` namespaces node UID URLs, so other kinds of links can get their own prefix. */}
+            <Route path="n/:nodeUid" element={<NodeUidContainer />} />
+            {/* Deprecated: only for invitation links (`?invitation=` or `?externalInvitationID=`), others go to the root. */}
             <Route path=":volumeId/:linkId/*" element={<VolumeLinkContainer />} />
+            {/* Deprecated: share-based routes, to be replaced by the node UID route. */}
             <Route path=":shareId/file/:linkId/*" element={<FileContainer />} />
             <Route path=":shareId/folder/:linkId/*" element={<FolderContainer />} />
             <Route
