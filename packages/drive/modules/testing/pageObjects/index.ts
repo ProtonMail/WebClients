@@ -64,6 +64,8 @@ export { EmptyTrashModal } from './internal/EmptyTrashModal';
 export { EmptyTrashNotification } from './internal/EmptyTrashNotification';
 export { FileBrowser } from './internal/FileBrowser';
 export { AdvancedDetailsRows, DetailsRow, FileDetailsModal } from './internal/FileDetailsModal';
+export { FilePickerModal } from './internal/FilePickerModal';
+export { FilePickerPhoneModal } from './internal/FilePickerPhoneModal';
 export { GiftSpotlight } from './internal/GiftSpotlight';
 export { LargeFileUploadModal } from './internal/LargeFileUploadModal';
 export { LeaveAlbumShareModal } from './internal/LeaveAlbumShareModal';

@@ -46,6 +46,24 @@ export const useItemInteraction = ({
         [isSelectable, isMultiSelectionDisabled, itemId, selection?.selectionMethods]
     );
 
+    // A Ctrl/Cmd mousedown already toggled the item: the click that follows must not toggle it back.
+    const toggledOnMouseDownRef = useRef(false);
+    const mouseUpListenerRef = useRef<(() => void) | undefined>(undefined);
+    const mouseUpTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+    // Drops the pending listener and timer of an earlier Ctrl/Cmd mousedown: it may never get its mouseup, and a late
+    // timer must not clear the flag of a newer mousedown.
+    const releaseMouseUpWatch = useCallback(() => {
+        if (mouseUpListenerRef.current) {
+            document.removeEventListener('mouseup', mouseUpListenerRef.current, { capture: true });
+            mouseUpListenerRef.current = undefined;
+        }
+        clearTimeout(mouseUpTimerRef.current);
+        mouseUpTimerRef.current = undefined;
+    }, []);
+
+    useEffect(() => releaseMouseUpWatch, [releaseMouseUpWatch]);
+
     const handleMouseDown = useCallback(
         (event: React.MouseEvent) => {
             // Right click
@@ -56,13 +74,29 @@ export const useItemInteraction = ({
             // Preserve multi-selection on mousedown so dragging doesn't collapse it.
             // handleClick (mouse-up) handles the single-select reset for plain clicks.
             const hasModifier = event.shiftKey || event.ctrlKey || event.metaKey;
+            toggledOnMouseDownRef.current =
+                isSelectable && !isMultiSelectionDisabled && !event.shiftKey && (event.ctrlKey || event.metaKey);
+            releaseMouseUpWatch();
+            if (toggledOnMouseDownRef.current) {
+                // The click, if any, comes right after the mouseup. Without one (released elsewhere, or macOS
+                // Ctrl + click opening the context menu), a later click must not be skipped.
+                const onMouseUp = () => {
+                    mouseUpListenerRef.current = undefined;
+                    mouseUpTimerRef.current = setTimeout(() => {
+                        mouseUpTimerRef.current = undefined;
+                        toggledOnMouseDownRef.current = false;
+                    });
+                };
+                mouseUpListenerRef.current = onMouseUp;
+                document.addEventListener('mouseup', onMouseUp, { once: true, capture: true });
+            }
             if (!isSelected || hasModifier) {
                 performSelection(event);
             }
 
             events?.onItemClick?.(itemId, event);
         },
-        [performSelection, events, itemId, isSelected]
+        [performSelection, releaseMouseUpWatch, events, itemId, isSelected, isSelectable, isMultiSelectionDisabled]
     );
 
     const handleClick = useCallback(
@@ -74,7 +108,12 @@ export const useItemInteraction = ({
 
             event.stopPropagation();
 
-            performSelection(event);
+            // Shift and plain clicks are idempotent, a toggle is not.
+            const wasToggledOnMouseDown = toggledOnMouseDownRef.current;
+            toggledOnMouseDownRef.current = false;
+            if (!wasToggledOnMouseDown) {
+                performSelection(event);
+            }
 
             events?.onItemClick?.(itemId, event);
         },

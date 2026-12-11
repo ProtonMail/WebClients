@@ -144,6 +144,8 @@ export interface DriveExplorerConditions {
     isDraggable: (uid: string) => boolean;
     isDoubleClickable: (uid: string) => boolean;
     isSelectable: (uid: string) => boolean;
+    /** Whether the item shows a checkbox. Defaults to `isSelectable`: turn it off for an item that can be selected only by a click. */
+    hasCheckbox?: (uid: string) => boolean;
     hasContextMenu: (uid: string) => boolean;
 }
 

@@ -106,6 +106,8 @@ export interface PageActions {
     focus(locator: PageLocator): Promise<void>;
     /** Focuses the element and presses `key` (a key name, as `Enter`). */
     press(locator: PageLocator, key: string): Promise<void>;
+    /** Gives the files to a file input, even a hidden one, as the browser's file dialog does. */
+    uploadFiles(locator: PageLocator, files: { name: string; content: string }[]): Promise<void>;
     /** The value of the input, once it is in the page. */
     inputValue(locator: PageLocator): Promise<string>;
     /** Whether the element is enabled, once it is in the page. */

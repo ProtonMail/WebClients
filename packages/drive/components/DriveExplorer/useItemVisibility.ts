@@ -9,9 +9,16 @@ interface UseItemVisibilityOptions {
 export const useItemVisibility = ({ onItemRender, threshold = 0.1, rootMargin = '50px' }: UseItemVisibilityOptions) => {
     const observerRef = useRef<IntersectionObserver | null>(null);
     const observedItemsRef = useRef<Set<string>>(new Set());
+    // The observer is built once: a callback that changes on every render (a parent's inline function) must not
+    // rebuild it, or rows observed by the old one fire with a stale callback.
+    const onItemRenderRef = useRef(onItemRender);
+    useEffect(() => {
+        onItemRenderRef.current = onItemRender;
+    });
+    const hasOnItemRender = Boolean(onItemRender);
 
     useEffect(() => {
-        if (!onItemRender) {
+        if (!hasOnItemRender) {
             return;
         }
 
@@ -22,7 +29,7 @@ export const useItemVisibility = ({ onItemRender, threshold = 0.1, rootMargin = 
                         const itemUid = entry.target.getAttribute('data-drive-explorer-item-uid');
 
                         if (itemUid && !observedItemsRef.current.has(itemUid)) {
-                            onItemRender(itemUid);
+                            onItemRenderRef.current?.(itemUid);
                             observedItemsRef.current.add(itemUid);
                         }
                     }
@@ -39,7 +46,7 @@ export const useItemVisibility = ({ onItemRender, threshold = 0.1, rootMargin = 
                 observerRef.current.disconnect();
             }
         };
-    }, [onItemRender, threshold, rootMargin]);
+    }, [hasOnItemRender, threshold, rootMargin]);
 
     const observeElement = useCallback((element: HTMLElement | null, uid: string) => {
         if (!element || !observerRef.current) {

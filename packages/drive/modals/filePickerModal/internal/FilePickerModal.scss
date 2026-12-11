@@ -1,0 +1,20 @@
+// Only what the design system has no utility or component for.
+
+// Phone: dims everything above the bottom bar while the selected files are open.
+.file-picker-phone-scrim {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 100%;
+	block-size: 100vh;
+	background: rgb(0 0 0 / 0.35);
+}
+
+// Like the shadow under the Drive explorer's sticky header, upside down: more rows are below the visible ones.
+.file-picker-more-below {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: 0;
+	block-size: 0.625rem;
+	background: linear-gradient(to top, rgb(0 0 0 / var(--shadow-norm-opacity)) 0%, transparent 100%);
+	pointer-events: none;
+}

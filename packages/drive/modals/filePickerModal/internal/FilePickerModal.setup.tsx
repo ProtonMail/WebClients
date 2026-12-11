@@ -1,0 +1,42 @@
+import type { ThumbnailType } from '@protontech/drive-sdk';
+
+import { type FakeVolumeConfig, createFakeDriveVolume } from '../../../modules/testing';
+import { useFilePickerModal } from './FilePickerModal';
+import type { FilePickerModalOptions } from './types';
+
+const pad = (index: number) => String(index).padStart(3, '0');
+
+/** `count` image files in My files, `Photo 001.png` to `Photo <count>.png`, so the list sorts by number. */
+export const manyFiles = (count: number): FakeVolumeConfig =>
+    Object.fromEntries(
+        Array.from({ length: count }, (_, index) => {
+            const name = `Photo ${pad(index + 1)}.png`;
+            return [`photo${pad(index + 1)}`, { name, mime: 'image/png' }];
+        })
+    );
+
+/**
+ * A volume with `config` in My files. Thumbnails are not served: `requestedThumbnails` lists the node UIDs the picker
+ * asked thumbnails for, in order.
+ */
+export const createDrive = (config: FakeVolumeConfig) => {
+    const { drive, root } = createFakeDriveVolume(config);
+    const requestedThumbnails: string[] = [];
+    drive.iterateThumbnails = async function* (uids: string[], _type?: ThumbnailType) {
+        for (const nodeUid of uids) {
+            requestedThumbnails.push(nodeUid);
+            yield { nodeUid, ok: false as const, error: 'No thumbnail in the fake' };
+        }
+    };
+    return { drive, root, requestedThumbnails };
+};
+
+export function FilePickerModalHost(options: Partial<FilePickerModalOptions>) {
+    const { filePickerModal, showFilePickerModal } = useFilePickerModal();
+    return (
+        <>
+            <button onClick={() => showFilePickerModal({ onPick: () => {}, ...options })}>Open</button>
+            {filePickerModal}
+        </>
+    );
+}
