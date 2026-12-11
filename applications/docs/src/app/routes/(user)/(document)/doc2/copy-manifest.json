@@ -1086,5 +1086,15 @@
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "54d76385305e53c6805a15af4088351d7acea2d7",
     "notes": "Sends a Docs editor telemetry event as docs-core's MetricService does, for an .odt download only, with the API from the DocsSession instead of the Application."
+  },
+  {
+    "doc2": "__utils/editorTelemetry.ts",
+    "doc2Symbol": "createEditorTelemetry",
+    "kind": "mirror",
+    "source": "packages/docs-core/lib/Services/Metrics/MetricService.ts",
+    "sourceSymbol": "reportEditorTelemetry, reportSuggestionsTelemetry",
+    "sourceCommit": "a3076f23c4eae315ecb262a237d67c523402b9a7",
+    "copiedIn": "a3076f23c4eae315ecb262a237d67c523402b9a7",
+    "notes": "Sends the editor's and a suggestion's telemetry events to the same groups as docs-core's MetricService, with the API from the DocsSession instead of the Application. createClientHandler sends the suggestion events when CommentController does: created, a reply on a suggestion, and an accept or reject (its summary as a reply, then resolved)."
   }
 ]

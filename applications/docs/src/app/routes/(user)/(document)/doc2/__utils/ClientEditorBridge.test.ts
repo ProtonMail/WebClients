@@ -65,6 +65,7 @@ describe('ClientEditorBridge', () => {
         // A Viewer's session has no comments
         comments: undefined,
         onCommentChangeFailed: vi.fn(),
+        telemetry: { editor: vi.fn(), suggestions: vi.fn() },
         logger,
       }),
       logger,
