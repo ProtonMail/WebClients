@@ -1,0 +1,127 @@
+.side-drawer {
+	@each $name in (sm, md, lg, xl, xxl, full) {
+		&--rounded-#{$name} {
+			--side-drawer-radius: var(--border-radius-#{$name});
+		}
+	}
+
+	&.modal-two {
+		padding: 0;
+	}
+
+	&.modal-two--out {
+		animation-duration: 0.25s;
+	}
+
+	.modal-two-dialog {
+		inline-size: fit-content;
+		margin: 0;
+		border-radius: 0;
+		animation-name: anime-side-drawer-in;
+	}
+
+	&.modal-two--out .modal-two-dialog {
+		animation-name: anime-side-drawer-out;
+	}
+
+	.scroll-outer-vertical {
+		flex-grow: 1;
+	}
+
+	&--full-width .modal-two-dialog {
+		inline-size: 100%;
+		max-inline-size: none;
+	}
+
+	&--full-height .modal-two-dialog {
+		block-size: 100%;
+	}
+
+	&--up {
+		--side-drawer-hidden: translateY(-100%);
+
+		&.modal-two {
+			justify-content: flex-start;
+		}
+	}
+
+	&--right {
+		--side-drawer-hidden: translateX(100%);
+
+		&.modal-two {
+			align-items: flex-end;
+		}
+	}
+
+	&--down {
+		--side-drawer-hidden: translateY(100%);
+
+		&.modal-two {
+			justify-content: flex-end;
+		}
+	}
+
+	&--left {
+		--side-drawer-hidden: translateX(-100%);
+
+		&.modal-two {
+			align-items: flex-start;
+		}
+	}
+}
+
+.side-drawer--up:not(.side-drawer--full-height) .modal-two-dialog {
+	border-end-start-radius: var(--side-drawer-radius, 0);
+	border-end-end-radius: var(--side-drawer-radius, 0);
+}
+
+.side-drawer--right:not(.side-drawer--full-width) .modal-two-dialog {
+	border-start-start-radius: var(--side-drawer-radius, 0);
+	border-end-start-radius: var(--side-drawer-radius, 0);
+}
+
+.side-drawer--down:not(.side-drawer--full-height) .modal-two-dialog {
+	border-start-start-radius: var(--side-drawer-radius, 0);
+	border-start-end-radius: var(--side-drawer-radius, 0);
+}
+
+.side-drawer--left:not(.side-drawer--full-width) .modal-two-dialog {
+	border-start-end-radius: var(--side-drawer-radius, 0);
+	border-end-end-radius: var(--side-drawer-radius, 0);
+}
+
+[dir='rtl'] {
+	.side-drawer--right.modal-two {
+		align-items: flex-start;
+	}
+
+	.side-drawer--left.modal-two {
+		align-items: flex-end;
+	}
+
+	.side-drawer--right:not(.side-drawer--full-width) .modal-two-dialog {
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-start-end-radius: var(--side-drawer-radius, 0);
+		border-end-end-radius: var(--side-drawer-radius, 0);
+	}
+
+	.side-drawer--left:not(.side-drawer--full-width) .modal-two-dialog {
+		border-start-start-radius: var(--side-drawer-radius, 0);
+		border-end-start-radius: var(--side-drawer-radius, 0);
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+}
+
+@keyframes anime-side-drawer-in {
+	from {
+		transform: var(--side-drawer-hidden);
+	}
+}
+
+@keyframes anime-side-drawer-out {
+	to {
+		transform: var(--side-drawer-hidden);
+	}
+}
