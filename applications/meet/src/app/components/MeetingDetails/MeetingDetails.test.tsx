@@ -171,6 +171,37 @@ describe('MeetingDetails', () => {
         expect(screen.getByText(mockLink)).toBeInTheDocument();
     });
 
+    it('should render the invite link as a link that copies it on click', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+        const store = createMockStore({ sideBarOpen: true });
+
+        render(<WrappedMeetingDetails />, {
+            wrapper: ({ children }) => (
+                <Provider context={ProtonStoreContext} store={store}>
+                    <NotificationsProvider>
+                        <MeetContext.Provider
+                            // @ts-expect-error - mock data
+                            value={{}}
+                        >
+                            {children}
+                        </MeetContext.Provider>
+                    </NotificationsProvider>
+                </Provider>
+            ),
+        });
+        const link = screen.getByRole('link', { name: 'Copy invite link' });
+
+        let notPrevented = true;
+        await act(async () => {
+            notPrevented = fireEvent.click(link);
+        });
+
+        expect(link).toHaveAttribute('href', mockLink);
+        expect(notPrevented).toBe(false);
+        expect(writeText).toHaveBeenCalledWith(mockLink);
+    });
+
     it('should display the meeting details', () => {
         const store = createMockStore({ sideBarOpen: true });
 

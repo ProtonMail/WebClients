@@ -14,6 +14,12 @@
 	}
 }
 
+// The focus ring Meet gives buttons (_proton-meet.scss), kept now that the invite link is a link.
+.meeting-invite-link:focus-visible {
+	outline: 1px solid var(--focus-outline);
+	outline-offset: 0;
+}
+
 .meeting-info-mls-wrapper {
 	margin-block-start: 0.5rem;
 }

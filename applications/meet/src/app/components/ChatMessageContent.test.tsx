@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 import {
     mergeParticipantDecryptedNameMap,
@@ -40,6 +40,12 @@ const renderContent = (message: string) =>
     );
 
 describe('ChatMessageContent', () => {
+    beforeAll(() => {
+        const style = document.createElement('style');
+        style.textContent = 'dialog { display: block; }';
+        document.head.appendChild(style);
+    });
+
     afterEach(cleanup);
 
     it('renders a mention token as the participant name', () => {
@@ -131,5 +137,44 @@ describe('ChatMessageContent', () => {
 
         expect(screen.getByRole('link', { name: /proton\.me/ })).toHaveAttribute('href', 'https://proton.me/');
         expect(screen.getByRole('img', { name: 'Rocket' })).toBeInTheDocument();
+    });
+
+    it('renders a link to another site as a link that asks before opening on click', async () => {
+        renderContent('see https://example.com/page for details');
+        const link = screen.getByRole('link', { name: 'https://example.com/page' });
+
+        const notPrevented = fireEvent.click(link);
+
+        expect(link).toHaveAttribute('href', 'https://example.com/page');
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+        expect(notPrevented).toBe(false);
+        expect(await screen.findByRole('dialog', { name: 'Open external link' })).toBeInTheDocument();
+    });
+
+    it('asks before opening a link to another site on middle click', async () => {
+        renderContent('see https://example.com/page for details');
+        const link = screen.getByRole('link', { name: 'https://example.com/page' });
+
+        const notPrevented = fireEvent(
+            link,
+            new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 })
+        );
+
+        expect(notPrevented).toBe(false);
+        expect(await screen.findByRole('dialog', { name: 'Open external link' })).toBeInTheDocument();
+    });
+
+    it('leaves the right click of a link to another site to the browser', () => {
+        renderContent('see https://example.com/page for details');
+        const link = screen.getByRole('link', { name: 'https://example.com/page' });
+
+        const notPrevented = fireEvent(
+            link,
+            new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 2 })
+        );
+
+        expect(notPrevented).toBe(true);
+        expect(screen.queryByRole('dialog', { name: 'Open external link' })).not.toBeInTheDocument();
     });
 });
