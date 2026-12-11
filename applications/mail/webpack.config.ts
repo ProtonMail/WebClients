@@ -1,5 +1,6 @@
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlWebpackPlugin, { type HtmlTagObject } from 'html-webpack-plugin';
 import { produce, setAutoFreeze } from 'immer';
+import { readFileSync } from 'node:fs';
 import path from 'path';
 import type { Configuration } from 'webpack';
 import { ProvidePlugin } from 'webpack';
@@ -44,6 +45,9 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         // The order is important so that the unsupported file is loaded after
         config.entry = mergeEntry(config.entry, {
             ['eo-index']: [path.resolve('./src/app/eo.tsx'), getSupportedEntry()],
+            // Sets the theme of app.ejs's static loader before the first paint: its own runtime, so it doesn't wait for
+            // the deferred runtime.js, and a blocking script in <head> (AppBootInHeadPlugin)
+            ['app-boot']: { import: path.resolve('./src/app/appBoot.ts'), runtime: false },
         });
 
         // @ts-ignore
@@ -57,6 +61,26 @@ const result = (opts: WebpackEnvArguments): Configuration => {
         }
         const htmlIndex = config.plugins.indexOf(htmlPlugin);
 
+        config.plugins.push({
+            apply: (compiler) => {
+                compiler.hooks.compilation.tap('AppBootInHeadPlugin', (compilation) => {
+                    HtmlWebpackPlugin.getHooks(compilation).alterAssetTagGroups.tap('AppBootInHeadPlugin', (data) => {
+                        const isAppBoot = (tag: HtmlTagObject) => {
+                            return tag.tagName === 'script' && /\/app-boot\.[^/]*js$/.test(`${tag.attributes.src}`);
+                        };
+                        const tags = data.bodyTags.filter(isAppBoot);
+                        tags.forEach((tag) => {
+                            tag.attributes.defer = false;
+                        });
+                        // Before the stylesheets, which a script would otherwise wait for
+                        data.headTags = [...tags, ...data.headTags];
+                        data.bodyTags = data.bodyTags.filter((tag) => !isAppBoot(tag));
+                        return data;
+                    });
+                });
+            },
+        });
+
         if (webpackOptions.appMode === 'standalone') {
             addDevEntry(config);
         }
@@ -69,9 +93,13 @@ const result = (opts: WebpackEnvArguments): Configuration => {
             new HtmlWebpackPlugin({
                 filename: 'index.html',
                 template: path.resolve('./src/app.ejs'),
-                templateParameters: htmlPlugin.userOptions.templateParameters,
+                templateParameters: {
+                    ...htmlPlugin.userOptions.templateParameters,
+                    // The static loader skeleton, kept in sync with the loader page by appBootScreen.test.tsx
+                    appBootScreen: readFileSync(path.resolve(__dirname, 'src/app/appBootScreen.snap'), 'utf8'),
+                },
                 scriptLoading: 'defer',
-                chunks: getIndexChunks('index'),
+                chunks: [...getIndexChunks('index'), 'app-boot'],
                 inject: 'body',
             })
         );
