@@ -849,8 +849,8 @@ catalogs:
       version: 0.54.0
   legacy:
     electron:
-      specifier: 43.8.12
-      version: 43.8.12
+      specifier: 43.9.2
+      version: 43.9.2
     react-window:
       specifier: ^1.8.11
       version: 1.8.11
@@ -3054,7 +3054,7 @@ importers:
         version: 5.4.4
       electron-store:
         specifier: 'catalog:'
-        version: 8.2.0(electron@43.8.12(supports-color@11.0.0))
+        version: 8.2.0(electron@43.9.2(supports-color@11.0.0))
       execa:
         specifier: 'catalog:'
         version: 8.0.1
@@ -3148,7 +3148,7 @@ importers:
         version: 17.4.2
       electron:
         specifier: catalog:legacy
-        version: 43.8.12(supports-color@11.0.0)
+        version: 43.9.2(supports-color@11.0.0)
       fork-ts-checker-webpack-plugin:
         specifier: 'catalog:'
         version: 9.2.0(@typescript/typescript6@6.0.2)(webpack@5.113.0)
@@ -4171,7 +4171,7 @@ importers:
         version: 5.4.4
       electron-store:
         specifier: 'catalog:'
-        version: 8.2.0(electron@43.8.12(supports-color@11.0.0))
+        version: 8.2.0(electron@43.9.2(supports-color@11.0.0))
       execa:
         specifier: 'catalog:'
         version: 8.0.1
@@ -4268,7 +4268,7 @@ importers:
         version: 17.4.2
       electron:
         specifier: catalog:legacy
-        version: 43.8.12(supports-color@11.0.0)
+        version: 43.9.2(supports-color@11.0.0)
       fork-ts-checker-webpack-plugin:
         specifier: 'catalog:'
         version: 9.2.0(@typescript/typescript6@6.0.2)(webpack@5.113.0)
@@ -23500,8 +23500,8 @@ packages:
     resolution: {integrity: sha512-j9ETcBGJaXxAY/b6UBpR7LZfjdU4BAO+yvr4ifqHEdyuc3UNCy91PDGkWKY5UQ4coHNYfnwFggrqD6QPeFGAlg==}
     engines: {node: '>=8.0.0'}
 
-  electron@43.8.12:
-    resolution: {integrity: sha512-j/yQT+d31UqY0MwEy1AZDBCd7DNyPyAK1P4z2y5L4yDJUktvauL0KskC786Vsil/20zTmqVhpWm7taPK6pL0Ww==}
+  electron@43.9.2:
+    resolution: {integrity: sha512-0s0xoFMXRjMxIxNauEzpkuViNI5OdFYXBcaEI1pEJ/nDWRIuFafs8ZNBdNcRZYhAo2CCvvVeW6JkKGWsGul2RQ==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -42272,12 +42272,12 @@ snapshots:
     dependencies:
       '@electron/asar': 3.4.1
 
-  electron-store@8.2.0(electron@43.8.12(supports-color@11.0.0)):
+  electron-store@8.2.0(electron@43.9.2(supports-color@11.0.0)):
     dependencies:
       conf: 10.2.0
       type-fest: 2.19.0
     optionalDependencies:
-      electron: 43.8.12(supports-color@11.0.0)
+      electron: 43.9.2(supports-color@11.0.0)
 
   electron-store@8.2.0(electron@44.11.5(supports-color@11.0.0)):
     dependencies:
@@ -42313,7 +42313,7 @@ snapshots:
       - supports-color
     optional: true
 
-  electron@43.8.12(supports-color@11.0.0):
+  electron@43.9.2(supports-color@11.0.0):
     dependencies:
       '@electron-internal/extract-zip': 1.0.8
       '@electron/get': 5.1.0(supports-color@11.0.0)

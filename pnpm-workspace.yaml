@@ -269,7 +269,7 @@ catalogs:
     # Remove an entry once its last workspace has moved to `catalog:`.
     legacy:
         # Inbox and Meet desktop. INWEB-1584 moves every desktop app to Electron 45.
-        electron: 43.8.12
+        electron: 43.9.2
         # Drive. INWEB-1587 opens the Drive story for react-window 2.
         react-window: ^1.8.11
         # Drive, Admin and Docs. INWEB-1587 opens the Drive and Docs story for zustand 5.
@@ -305,6 +305,7 @@ minimumReleaseAgeExclude:
     - '@protontech/*'
     - '@openpgp/*'
     - '@tpe/*'
+    - electron@43.9.2
 
 allowBuilds:
     '@parcel/watcher': true
