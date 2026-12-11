@@ -251,9 +251,13 @@ export const MeetingDetails = ({ currentMeeting }: { currentMeeting?: Meeting })
                                     'Title'
                                 ).t`Invite link`}</TableCell>
                                 <TableCell className="text-break-all overflow-hidden">
-                                    <button
-                                        className="w-full color-primary cursor-pointer text-left unstyled p-0 m-0"
-                                        onClick={() => {
+                                    <a
+                                        href={meetingLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="meeting-invite-link inline-block align-middle w-full color-primary hover:color-primary text-no-decoration"
+                                        onClick={(event) => {
+                                            event.preventDefault();
                                             sendMeetDashboardEvent(TelemetryMeetDashboardEvents.meeting_link_copied, {
                                                 source: 'meeting_details',
                                             });
@@ -262,7 +266,7 @@ export const MeetingDetails = ({ currentMeeting }: { currentMeeting?: Meeting })
                                         aria-label={c('Label').t`Copy invite link`}
                                     >
                                         {meetingLink}
-                                    </button>
+                                    </a>
                                 </TableCell>
                             </TableRow>
                         </TableBody>

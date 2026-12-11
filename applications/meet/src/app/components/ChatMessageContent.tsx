@@ -1,12 +1,12 @@
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 
 import { c } from 'ttag';
 
-import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButton';
 import { getHostname } from '@proton/components/helpers/url';
 import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { PROTON_DOMAINS } from '@proton/shared/lib/constants';
 import { isSubDomain } from '@proton/shared/lib/helpers/url';
+import clsx from '@proton/utils/clsx';
 
 import { ChatAttachment } from './ChatAttachment/ChatAttachment';
 import { MessageSegments } from './MessageSegments/MessageSegments';
@@ -58,25 +58,31 @@ const LinkifiedText = ({ text, onLinkClick }: LinkifiedTextProps) => {
                 }
 
                 const isProtonUrl = PROTON_DOMAINS.some((domain) => isSubDomain(getHostname(validatedUrl), domain));
+                // A left or middle click asks before opening another site; right click keeps the browser's link menu.
+                const confirmOpen = isProtonUrl
+                    ? undefined
+                    : (event: MouseEvent<HTMLAnchorElement>) => {
+                          if (event.button > 1) {
+                              return;
+                          }
+                          event.preventDefault();
+                          onLinkClick(validatedUrl);
+                      };
 
                 return (
                     <span key={`part-${i}`}>
                         {part}
-                        {isProtonUrl ? (
-                            <a
-                                href={validatedUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="link link-focus align-baseline text-left"
-                            >
-                                {validatedUrl}
-                                <span className="sr-only">{c('Accessibility').t`(opens in new tab)`}</span>
-                            </a>
-                        ) : (
-                            <InlineLinkButton onClick={() => onLinkClick(validatedUrl)}>
-                                {validatedUrl}
-                            </InlineLinkButton>
-                        )}
+                        <a
+                            href={validatedUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={clsx('link link-focus align-baseline text-left', !isProtonUrl && 'inline-block')}
+                            onClick={confirmOpen}
+                            onAuxClick={confirmOpen}
+                        >
+                            {validatedUrl}
+                            {isProtonUrl && <span className="sr-only">{c('Accessibility').t`(opens in new tab)`}</span>}
+                        </a>
                     </span>
                 );
             })}
