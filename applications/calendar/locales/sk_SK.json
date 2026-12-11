@@ -114,7 +114,7 @@
         "Pridať do skupiny"
       ],
       "Adding conferencing details": [
-        "Pridávanie podrobností o konferenciách"
+        "Pridávanie podrobností o videokonferencii"
       ],
       "Apply": [
         "Použiť"
@@ -249,7 +249,7 @@
         "Kopírovať adresu"
       ],
       "Copy booking page link": [
-        "Kopírovať odkaz na stránku rezervácie"
+        "Kopírovať odkaz na stránku rezervácií"
       ],
       "Copy email address": [
         "Kopírovať emailovú adresu"
@@ -279,7 +279,7 @@
         "Vytvorte si bezplatný účet"
       ],
       "Create a new booking page": [
-        "Vytvoriť novú stránku pre rezervácie"
+        "Vytvoriť novú stránku rezervácií"
       ],
       "Create a new contact group": [
         "Vytvoriť novú skupinu kontaktov"
@@ -411,10 +411,10 @@
         "povoliť notifikácie na pracovnej ploche"
       ],
       "Expand navigation bar to see bookings": [
-        "Rozbaliť navigačný panel pre zobrazenie rezervácií"
+        "Rozbaliť navigačný panel a zobraziť rezervácie"
       ],
       "Expand navigation bar to see calendars": [
-        "Rozbaliť navigačný panel pre zobrazenie kalendárov"
+        "Rozbaliť navigačný panel a zobraziť kalendáre"
       ],
       "Expand video conferencing widget": [
         "Rozšírenie widgetu pre videokonferencie"
@@ -453,7 +453,7 @@
         "Začíname"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the writing assistant": [
         "Získajte asistenta písania"
@@ -576,7 +576,7 @@
         "Načítať obrázok"
       ],
       "Loading Zoom configuration": [
-        "Načítanie konfigurácie Zoom"
+        "Načítava sa konfigurácia Zoom"
       ],
       "Make this participant optional": [
         "Nastaviť tohto účastníka ako voliteľného"
@@ -816,7 +816,7 @@
         "Zobraziť predchádzajúcu dostupnosť"
       ],
       "See upcoming availability": [
-        "Pozrite si najbližšiu dostupnosť"
+        "Zobraziť najbližšiu dostupnosť"
       ],
       "Select ${ dateHeaderLongString } at ${ timeString }": [
         "Vybrať ${ dateHeaderLongString } o ${ timeString }"
@@ -849,7 +849,7 @@
         "Odoslať spätnú väzbu"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -1562,6 +1562,9 @@
       ],
       "Website access problem": [
         "Problém s prístupom k stránke"
+      ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
       ]
     },
     "Button": {
@@ -2349,7 +2352,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -2907,7 +2910,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -2938,13 +2941,13 @@
     },
     "Custom frequency option": {
       "Doesn't end": [
-        "Bez ukončenia"
+        "Nekončí"
       ],
       "Ends after": [
-        "Skončí po"
+        "Končí po"
       ],
       "Ends on": [
-        "Končí"
+        "Končí dňa"
       ],
       "event": [
         "udalosť",
@@ -2989,6 +2992,9 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ],
+      "for the first month": [
+        "za prvý mesiac"
       ]
     },
     "Daily recurring event, frequency": {
@@ -3098,7 +3104,7 @@
         "Zahŕňa aj"
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Availability unknown": [
         "Dostupnosť je neznáma"
@@ -3146,10 +3152,10 @@
         "Dostatok miesta na roky emailov, príloh a ďalších súborov."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -3257,7 +3263,7 @@
         "Váš bezplatný ${ MAIL_APP_NAME } účet má obmedzenú kapacitu úložiska, preto naimportujeme len vašich najnovších emailov z Gmailu."
       ],
       "You’ll get a secure email with the details shortly.": [
-        "V krátkej dobe dostanete zabezpečený email s podrobnosťami."
+        "Čoskoro dostanete zabezpečený email s podrobnosťami."
       ]
     },
     "description": {
@@ -3396,7 +3402,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -3404,10 +3410,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "Duplicate event button tooltip": {
@@ -3429,7 +3435,7 @@
         "30 minút"
       ],
       "30m": [
-        "30m"
+        "30 min"
       ],
       "60 minutes": [
         "60 minút"
@@ -3468,7 +3474,7 @@
         "Popis zmien:"
       ],
       "LOCATION:": [
-        "UMIESTNENIE:"
+        "MIESTO:"
       ],
       "NOTE:": [
         "POZNÁMKA:"
@@ -3711,10 +3717,10 @@
         "Nepodarilo sa pridať existujúcu ${ MEET_APP_NAME } videokonferenciu."
       ],
       "Failed to create ${ MEET_APP_NAME } video conference": [
-        "Nepodarilo sa vytvoriť ${ MEET_APP_NAME } videokonferenciu"
+        "Videokonferenciu ${ MEET_APP_NAME } sa nepodarilo vytvoriť"
       ],
       "Failed to create meeting": [
-        "Schôdzku sa nepodarilo vytvoriť"
+        "Schôdzu sa nepodarilo vytvoriť"
       ],
       "Failed to decrypt session key": [
         "Nepodarilo sa dešifrovať kľúč relácie"
@@ -3810,7 +3816,7 @@
         "Priezvisko je príliš dlhé"
       ],
       "Location is required": [
-        "Poloha je povinná"
+        "Miesto je povinné"
       ],
       "Meeting not created. Try again.": [
         "Schôdza nebola vytvorená. Skúste to znova."
@@ -3831,7 +3837,7 @@
         "Názov je povinný"
       ],
       "No booking page data received": [
-        "Neboli prijaté žiadne údaje zo stránky rezervácie"
+        "Neboli prijaté žiadne údaje zo stránky rezervácií"
       ],
       "No calendars found to import": [
         "Neboli nájdené žiadne kalendáre na import"
@@ -4071,7 +4077,7 @@
         "Skúste používať iba písmená, číslice a _.-"
       ],
       "Unable to load VPN dashboard. Please check your connection and try again.": [
-        "Nie je možné načítať VPN nástenku. Skontrolujte vaše pripojenie a skúste to znova, prosím."
+        "Nie je možné načítať nástenku VPN. Skontrolujte pripojenie a skúste to znova, prosím."
       ],
       "Unexpected error, we can't import the contacts": [
         "Neočakávaná chyba, nemôžeme importovať kontakty"
@@ -4137,7 +4143,10 @@
         "Váš import nebude spracovaný."
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
-        "Vaše pripojenie k Zoom vypršalo. Pripojte sa znova pre pokračovanie, prosím."
+        "Platnosť pripojenia k Zoom vypršala. Ak chcete pokračovať, pripojte sa znova, prosím."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -4572,7 +4581,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Security key": [
         "Bezpečnostný kľúč"
@@ -5189,7 +5198,7 @@
         "${ MEET_APP_NAME } licencií"
       ],
       "${ MEET_APP_NAME } video call": [
-        "${ MEET_APP_NAME } videohovor"
+        "Videohovor ${ MEET_APP_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Doživotná služba ${ PASS_SHORT_APP_NAME } nemá žiadnu cenu za obnovenie, je to jednorazová platba za doživotný prístup k ${ PASS_SHORT_APP_NAME }"
@@ -5423,7 +5432,7 @@
         "Ktokoľvek s týmto odkazom môže vidieť, či ste voľní alebo zaneprázdnení vo vašom kalendári. Nemôže však vidieť podrobnosti o udalostiach, ako napríklad názov, miesto alebo účastníkov."
       ],
       "Appointment duration": [
-        "Dĺžka trvania schôdzky"
+        "Dĺžka stretnutia"
       ],
       "Are you sure you want to delete this booking page?": [
         "Naozaj chcete vymazať túto rezervačnú stránku?"
@@ -5435,7 +5444,7 @@
         "Požiadajte svojho správcu, aby zvýšil úroveň plánu alebo odstránil stránku z bočného panela stránok Rezervácií v ${ CALENDAR_APP_NAME }."
       ],
       "Ask your admin to upgrade the plan or remove a page from the Booking pages sidebar.": [
-        "Požiadajte svojho správcu, aby zvýšil úroveň plánu alebo odstránil stránku z bočného panela stránok Rezervácií."
+        "Požiadajte správcu o zvýšenie úrovne plánu alebo o odstránenie stránky z bočného panela Stránky rezervácií."
       ],
       "At least ${ BETTER_PASSWORD_LENGTH } characters": [
         "Najmenej ${ BETTER_PASSWORD_LENGTH } znakov"
@@ -5654,7 +5663,7 @@
         "Duplicitný kľúč bol aktualizovaný"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Edit email address": [
         "Upraviť emailovú adresu"
@@ -5726,7 +5735,7 @@
         "Platnosť vypršala"
       ],
       "Failed to update meeting name": [
-        "Aktualizácia názvu schôdzky zlyhala"
+        "Názov schôdze sa nepodarilo aktualizovať"
       ],
       "Failed to update meeting schedule": [
         "Nepodarilo sa aktualizovať čas schôdze"
@@ -5762,16 +5771,16 @@
         "Vysoká priorita"
       ],
       "Host": [
-        "Hostiteľ"
+        "Organizátor"
       ],
       "How far in advance can someone book?": [
         "Ako dlho vopred je možné rezervovať?"
       ],
       "How long should an appointment last?": [
-        "Ako dlho by mala trvať schôdzka?"
+        "Ako dlho má trvať stretnutie?"
       ],
       "If keyboard shortcuts are enabled, you can use the following keys for quick actions or to jump to different views. ${ metaKey } + K is always enabled.": [
-        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. ${ metaKey } + K je vždy povolená."
+        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. Skratka ${ metaKey } + K je vždy povolená."
       ],
       "If you are having trouble creating your account, please request an invitation and we will respond within one business day.": [
         "Ak máte problémy s vytvorením účtu, požiadajte prosím o pozvánku a my odpovieme do jedného pracovného dňa."
@@ -5846,7 +5855,7 @@
         "Je lepšie, ak máte:"
       ],
       "It’s best to use a VPN at all times. But here’s when cybersecurity threats can be the highest:": [
-        "Najlepšie je vždy používať VPN sieť. Tu však môžu byť hrozby kybernetickej bezpečnosti najvyššie:"
+        "Najlepšie je používať VPN neustále. Kybernetické hrozby však môžu byť najväčšie v týchto situáciách:"
       ],
       "JCB logo": [
         "JCB logo"
@@ -5951,7 +5960,7 @@
         "Tento týždeň nie sú k dispozícii žiadne termíny"
       ],
       "No calendar available; please delete the booking page.": [
-        "Nie je k dispozícii žiadny kalendár; vymažte stránku rezervácie, prosím."
+        "Nie je k dispozícii žiadny kalendár. Vymažte stránku rezervácií, prosím."
       ],
       "No contacts added yet": [
         "Zatiaľ neboli pridané žiadne kontakty"
@@ -6107,7 +6116,7 @@
         "Prosím, počkajte kým zistíme kontakty, ktoré zahŕňajú šifrované dáta s neaktívnym kľúčom."
       ],
       "Powered by": [
-        "Prevádzkuje"
+        "Používa"
       ],
       "Powered by ${ protonButton }": [
         "Používa ${ protonButton }"
@@ -6194,7 +6203,7 @@
         "Nastavovanie vašej novej adresy…"
       ],
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
-        "Zdieľajte túto stránku, aby si ostatní mohli rezervovať čas vo vašom kalendári. Môžete ju nájsť a upraviť v bočnom paneli v časti Rezervačné stránky."
+        "Zdieľajte túto stránku, aby si ostatní mohli rezervovať čas vo vašom kalendári. Môžete ju nájsť a upraviť v bočnom paneli v časti Stránky rezervácií."
       ],
       "Sign-in approved": [
         "Prihlásenie bolo schválené"
@@ -6209,7 +6218,7 @@
         "Niektoré vaše odpovede na udalosti, ktoré boli predtým aktualizované organizátorom, budú stratené."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
-        "Niektoré webové lokality a stravovacie služby blokujú obsah podľa regiónov. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
+        "Niektoré webové lokality a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
       "Start sharing it with contacts and use it for online services.": [
         "Začnite ju zdieľať s kontaktmi a používajte ju na online služby."
@@ -6299,7 +6308,7 @@
         "Táto adresa nie je povolená. Ak chcete odosielať správy na túto adresu, musí ju majiteľ najskôr povoliť."
       ],
       "This booking page cannot be edited, the associated calendar is disabled": [
-        "Túto rezervačnú stránku nie je možné upraviť, pridružený kalendár je deaktivovaný"
+        "úto rezervačnú stránku nie je možné upraviť, pretože pridružený kalendár je deaktivovaný"
       ],
       "This booking was made via ${ CALENDAR_APP_NAME }, part of ${ BRAND_NAME }'s suite of privacy-first products.": [
         "Táto rezervácia bola vykonaná prostredníctvom ${ CALENDAR_APP_NAME }, súčasti sady produktov ${ BRAND_NAME } zameraných na ochranu súkromia."
@@ -6341,7 +6350,7 @@
         "Týmto sa odhlásite zo všetkých aktuálne prihlásených účtov."
       ],
       "To add a new booking page, ask your admin to upgrade your plan.": [
-        "Ak chcete pridať novú rezervačnú stránku, požiadajte svojho správcu, aby zvýšil úroveň vášho plánu."
+        "Ak chcete pridať novú rezervačnú stránku, požiadajte správcu o zvýšenie úrovne plánu."
       ],
       "To add a new booking page, remove an existing one from the Booking pages sidebar in ${ CALENDAR_APP_NAME }.": [
         "Ak chcete pridať novú stránku rezervácií, odstráňte existujúcu z bočného panela stránok rezervácií v ${ CALENDAR_APP_NAME }."
@@ -7003,7 +7012,7 @@
         "Meno majiteľa účtu"
       ],
       "Add ${ MEET_APP_NAME } conferencing": [
-        "Pridať ${ MEET_APP_NAME } videokonferenciu"
+        "Pridať videokonferenciu ${ MEET_APP_NAME }"
       ],
       "Add email address": [
         "Pridať emailovú adresu"
@@ -7018,7 +7027,7 @@
         "Pridať do skupiny"
       ],
       "Add Zoom meeting": [
-        "Pridať Zoom schôdzku"
+        "Pridať schôdzu Zoom"
       ],
       "Additional comments": [
         "Doplňujúce poznámky"
@@ -7216,7 +7225,7 @@
         "Názov udalosti"
       ],
       "Every": [
-        "Každý"
+        "Raz za"
       ],
       "Expires": [
         "Exspiruje"
@@ -7297,13 +7306,13 @@
         "Priezvisko"
       ],
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
-        "Dajte ostatným vedieť, ak máte konflikt, meškáte alebo nemôžete čakať na udalosť."
+        "Dajte ostatným vedieť, ak vám to časovo nevychádza, meškáte alebo sa udalosti neviete dočkať."
       ],
       "Let our AI help with this request": [
         "Nechajte si s touto žiadosťou pomôcť od našej AI"
       ],
       "Location": [
-        "Poloha"
+        "Miesto"
       ],
       "Mail Server (IMAP)": [
         "Emailový server (IMAP)"
@@ -7555,7 +7564,10 @@
         "PSČ"
       ],
       "Zoom meeting": [
-        "Zoom schôdzka"
+        "Schôdza Zoom"
+      ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
       ]
     },
     "label": {
@@ -7566,7 +7578,7 @@
         "Koncový čas rozsahu rezervácie"
       ],
       "How long should an appointment last?": [
-        "Ako dlho by mala trvať schôdzka?"
+        "Ako dlho má trvať stretnutie?"
       ],
       "Start time of the booking range": [
         "Čas začiatku rozsahu rezervácie"
@@ -7659,7 +7671,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -7737,7 +7749,7 @@
         "Zmluvné podmienky používania"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "What’s this?": [
         "Čo je to?"
@@ -9730,7 +9742,7 @@
         "Každý týždeň ${ everyWeekDescription }"
       ],
       "Every weekday ${ everyWeekdayDescription }": [
-        "Každý deň v týždni ${ everyWeekdayDescription }"
+        "Každý pracovný deň ${ everyWeekdayDescription }"
       ],
       "Every year": [
         "Každý rok"
@@ -10312,7 +10324,7 @@
         "Pridať popis"
       ],
       "Add location": [
-        "Pridať lokalitu"
+        "Pridať miesto"
       ],
       "Add participants": [
         "Pridať účastníkov"
@@ -10372,7 +10384,7 @@
         "Priezvisko"
       ],
       "Leave a note for all participants": [
-        "Nechajte odkaz pre všetkých účastníkov"
+        "Zanechajte poznámku pre všetkých účastníkov"
       ],
       "Main street 12": [
         "Hlavná ulica 12"
@@ -10478,7 +10490,7 @@
     },
     "plus_block": {
       "As a **${ currentPlanTitle }** subscriber, you can unlock **${ unlockPlanTitle }** and more ${ BRAND_NAME } services by upgrading to **${ upsellPlanTitle }**.": [
-        "Ako predplatiteľ **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
+        "S predplatným **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
         "Viac služieb ${ BRAND_NAME }.${ br }Jedno jednoduché predplatné."
@@ -11210,10 +11222,10 @@
         "Vlastné farby udalostí"
       ],
       "Schedule and join ${ MEET_APP_NAME } calls right from your calendar.": [
-        "Naplánujte si a pripojte sa k hovorom ${ MEET_APP_NAME } priamo zo svojho kalendára."
+        "Plánujte hovory ${ MEET_APP_NAME } a pripájajte sa k nim priamo z kalendára."
       ],
       "Seamlessly create and add video meeting links to your events.": [
-        "Vytvárajte a pridávajte do udalostí odkazy na videokonferencie s ľahkosťou."
+        "Jednoducho vytvárajte odkazy na videoschôdze a pridávajte ich do udalostí."
       ],
       "Video conferencing is here!": [
         "Videokonferencie sú tu!"
@@ -11801,7 +11813,7 @@
         "Stránka rezervácií bola vytvorená"
       ],
       "Booking page created and link copied to clipboard": [
-        "Stránka rezervácie bola vytvorená a odkaz bol skopírovaný do schránky"
+        "Stránka rezervácií bola vytvorená a odkaz bol skopírovaný do schránky"
       ],
       "Calendar added. It might take a few minutes to sync.": [
         "Kalendár je pridaný. Synchronizácia zaberie pár minút."
@@ -11858,7 +11870,7 @@
         "Emailová adresa skopírovaná do schránky"
       ],
       "Event content search enabled": [
-        "Vyhľadávanie obsahu podujatia povolené"
+        "Vyhľadávanie v obsahu udalostí je povolené"
       ],
       "Event created": [
         "Udalosť bola vytvorená"
@@ -11876,7 +11888,7 @@
         "Odtlačok skopírovaný do schránky"
       ],
       "Finish Zoom authentication to save event": [
-        "Dokončite autentifikáciu Zoom pre uloženie udalosti"
+        "Ak chcete uložiť udalosť, dokončite overenie v Zoom"
       ],
       "Future events deleted": [
         "Budúce udalosti boli zmazané"
@@ -12181,7 +12193,7 @@
         "Pridať platobnú kartu"
       ],
       "Add event location": [
-        "Pridajte lokalitu udalosti"
+        "Pridať miesto udalosti"
       ],
       "Add event title": [
         "Pridať názov udalosti"
@@ -12253,7 +12265,7 @@
         "Nie je možné pridať viac adries"
       ],
       "Cannot create more Booking pages": [
-        "Nemožno vytvoriť viac rezervačných stránok"
+        "Nie je možné vytvoriť ďalšie rezervačné stránky"
       ],
       "Captcha": [
         "CAPTCHA"
@@ -12454,7 +12466,7 @@
         "Každý týždeň v ${ weekdaysLong[currentDay] }"
       ],
       "Every weekday ${ startOfTheWeekDay } - ${ endOfTheWeekDay }": [
-        "Každý deň v týždni ${ startOfTheWeekDay } - ${ endOfTheWeekDay }"
+        "Každý pracovný deň ${ startOfTheWeekDay } – ${ endOfTheWeekDay }"
       ],
       "Every year": [
         "Každý rok"
@@ -12496,7 +12508,7 @@
         "Vysoké zabezpečenie vášho účtu"
       ],
       "Host": [
-        "Hostiteľ"
+        "Organizátor"
       ],
       "How does it all work?": [
         "Ako to všetko funguje?"
@@ -12544,7 +12556,7 @@
         "Umiestnenie"
       ],
       "Make a secure connection your default": [
-        "Nastavte zabezpečené pripojenie ako východzie"
+        "Nastavte zabezpečené pripojenie ako predvolené"
       ],
       "Merge contacts": [
         "Zlúčiť kontakty"
@@ -12679,7 +12691,7 @@
         "Uložiť zmeny"
       ],
       "Schedule meetings in one click": [
-        "Naplánujte si schôdzky jedným kliknutím"
+        "Naplánujte schôdze jedným kliknutím"
       ],
       "Security center": [
         "Centrum zabezpečenia"
@@ -12733,7 +12745,7 @@
         "Poslať pozvánku"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -12796,7 +12808,7 @@
         "Táto rezervačná stránka sa nedá zobraziť."
       ],
       "This booking page has expired.": [
-        "Táto rezervačná stránka vypršala."
+        "Platnosť tejto rezervačnej stránky vypršala."
       ],
       "Time": [
         "Čas"
@@ -12874,13 +12886,13 @@
         "Zamkli sme vaše kalendáre, aby sme ochránili vaše dáta"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "What can a VPN protect you from?": [
         "Pred čím vás môže VPN ochrániť?"
       ],
       "What is a VPN?": [
-        "Čo to je VPN?"
+        "Čo je VPN?"
       ],
       "When is it most important to use a VPN?": [
         "Kedy je najdôležitejšie používať VPN?"
@@ -13558,10 +13570,10 @@
     },
     "Weekly recurring event, frequency (times)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
-        "Každý ${ interval } týždeň v ${ multipleDaysString }, ${ timesString }",
-        "Každé ${ interval } týždne v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }"
+        "Každý ${ interval } týždeň, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždne, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňa, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňov, vždy: ${ multipleDaysString }, ${ timesString }"
       ],
       "Every ${ interval } week on all days, ${ timesString }": [
         "Každý ${ interval } týždeň vo všetky dni, ${ timesString }",
