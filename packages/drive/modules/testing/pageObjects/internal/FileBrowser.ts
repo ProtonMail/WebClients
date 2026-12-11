@@ -12,18 +12,19 @@ export class FileBrowser {
     private readonly getHeaderElement: (text: string) => PageLocator = (text: string) =>
         this.driver.root.getByTestId('sort-by').getByText(text);
 
-    private readonly getItemRowLocator: (itemName: string) => PageLocator = (itemName: string) =>
-        this.driver.actions.has(
-            this.driver.root.getByRole('row'),
-            this.driver.actions.getByLabel(
-                this.driver.actions.or(
-                    this.driver.root.getByTestId('name-cell'),
-                    this.driver.root.getByTestId('column-name')
-                ),
-                itemName,
-                { exact: true }
+    private readonly getItemRowLocator: (itemName: string) => PageLocator = (itemName: string) => {
+        const { root, actions } = this.driver;
+        const nameCells = actions.or(root.getByTestId('name-cell'), root.getByTestId('column-name'));
+        return actions.has(
+            root.getByRole('row'),
+            actions.or(
+                // File and folder names are the cell's text: `MiddleEllipsis` has no `aria-label`.
+                nameCells.getByText(itemName, { exact: true }),
+                // Device names are an `aria-label`, next to the device icon.
+                actions.getByLabel(nameCells, itemName, { exact: true })
             )
         );
+    };
 
     // for duplicate device names
     private readonly getSameNameItemRowLocator: (itemName: string, nth: number) => PageLocator = (
