@@ -10,6 +10,7 @@ import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
+import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { useModalTwoStatic } from '@proton/components/components/modalTwo/useModalTwo';
 import withPermissionGuard from '@proton/components/components/orgPermissions/withPermissionGuard';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
@@ -45,6 +46,7 @@ import { GatewayRenameModal } from './GatewayRenameModal';
 import { GatewayServersModal } from './GatewayServersModal';
 import { GatewayUsersModal } from './GatewayUsersModal';
 import { RemoveGatewayConfirmationModal } from './RemoveGatewayConfirmationModal';
+import { GatewayCreateDrawer } from './chartview/GatewayCreateDrawer';
 import { GatewaysChartView } from './chartview/GatewaysChartView';
 import { GatewaysChartViewProvider } from './chartview/GatewaysChartViewContext';
 import { isLogicalDeleted } from './isLogicalDeleted';
@@ -78,6 +80,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
     const [usersModal, showUsersModal] = useModalTwoStatic(GatewayUsersModal);
     const [serversModal, showServersModal] = useModalTwoStatic(GatewayServersModal);
     const [removeConfirmationModal, showRemoveConfirmationModal] = useModalTwoStatic(RemoveGatewayConfirmationModal);
+    const [createDrawerProps, setCreateDrawerOpen, renderCreateDrawer] = useModalState();
     const [user] = useUser();
     const [{ permissions }] = useUserPermissions();
     const { createNotification } = useNotifications();
@@ -459,6 +462,8 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
             },
         });
 
+    const openCreateGateway = isChartViewEnabled ? () => setCreateDrawerOpen(true) : addGateway;
+
     const editGatewayServers = (gateway: Gateway) => () =>
         showServersModal({
             countryOptions,
@@ -645,6 +650,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
             {canViewGateways && (
                 <>
                     {createModal}
+                    {renderCreateDrawer && <GatewayCreateDrawer {...createDrawerProps} />}
                     {renameModal}
                     {serversModal}
                     {removeConfirmationModal}
@@ -679,7 +685,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                             <GuardedCreateGatewayButton
                                 color="norm"
                                 disabled={!canAdd}
-                                onClick={addGateway}
+                                onClick={openCreateGateway}
                                 title={c('Title').t`Create a new Gateway`}
                             >
                                 {c('Action').t`Create Gateway`}
@@ -744,7 +750,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                             <GuardedCreateGatewayButton
                                 color="norm"
                                 disabled={!canAdd}
-                                onClick={addGateway}
+                                onClick={openCreateGateway}
                                 title={c('Title').t`Create a new gateway`}
                             >
                                 {c('Action').t`Create Gateway`}

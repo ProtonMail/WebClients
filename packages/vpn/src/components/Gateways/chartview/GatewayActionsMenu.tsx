@@ -14,8 +14,12 @@ const GuardedUpdateMenuButton = withPermissionGuard('account.gateway.update')(Dr
 const GuardedDeleteMenuButton = withPermissionGuard('account.gateway.delete')(DropdownMenuButton);
 const menuTooltip = { wrapperClassName: 'block' };
 
-/** Neither Edit nor Delete does anything yet. */
-export const GatewayActionsMenu = () => {
+interface Props {
+    onEdit: () => void;
+}
+
+/** Delete does nothing yet. */
+export const GatewayActionsMenu = ({ onEdit }: Props) => {
     const { anchorRef, isOpen, toggle, close } = usePopperAnchor<HTMLButtonElement>();
 
     return (
@@ -33,7 +37,7 @@ export const GatewayActionsMenu = () => {
             </DropdownButton>
             <Dropdown isOpen={isOpen} anchorRef={anchorRef} onClose={close} originalPlacement="bottom-end">
                 <DropdownMenu>
-                    <GuardedUpdateMenuButton className="text-left" onClick={() => {}} tooltip={menuTooltip}>
+                    <GuardedUpdateMenuButton className="text-left" onClick={onEdit} tooltip={menuTooltip}>
                         <IcPen className="mr-2" />
                         {c('Action').t`Edit`}
                     </GuardedUpdateMenuButton>
