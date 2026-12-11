@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Le email più recenti verranno importate per prime. Le email già importate non verranno copiate nuovamente."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "I duplicati delle importazioni precedenti verranno ignorati. Annulla o importa le tue email più vecchie nelle impostazioni di Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "/utente al mese"
+      ],
+      "for the first month": [
+        "per il primo mese"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Hai già creato 10 alias. Ottieni alias illimitati e 500 GB di spazio di archiviazione con ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_MONTHS } mese di ${ mailPlusName } gratis.",
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_MONTHS } mesi di ${ mailPlusName } gratis."
+      ],
+      "Google can't profile you here": [
+        "Qui Google non può creare un profilo su di te"
+      ],
+      "No ads, no trackers": [
+        "Nessuna pubblicità, nessun tracker"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ricevi i nuovi messaggi di Gmail in ${ MAIL_APP_NAME }. Le tue vecchie email rimarranno su Gmail."
+      ],
+      "Your emails come with you": [
+        "Le tue email ti accompagnano"
       ]
     },
     "description": {
@@ -11452,6 +11474,21 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Connect and import": [
+        "Connetti e importa"
+      ],
+      "Connect only": [
+        "Connetti solo"
+      ],
+      "Free trial": [
+        "Prova gratuita"
+      ],
+      "Limited-time offer": [
+        "Offerta a tempo limitato"
+      ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
       ]
     },
     "Label (begin date/advanced search)": {

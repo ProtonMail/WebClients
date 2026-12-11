@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Önce en yeni e-postalarınız içe aktarılır. Daha önce içe aktardığınız e-postalar yeniden kopyalanmaz."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Önceki içe aktarmalardan gelen yinelenen öğeler atlanacak. Easy Switch ayarlarından işlemi geri alabilir veya daha eski e-postaları içe aktarabilirsiniz."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Zaten 10 takma ad oluşturmuşsunuz. Sınırsız sayıda takma ad oluşturabilmek ve 500 GB depolama alanı edinmek için ${ BRAND_NAME } Unlimited tarifesine geçin."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      ],
+      "Google can't profile you here": [
+        "Google burada sizinle ilgili profil oluşturamaz"
+      ],
+      "No ads, no trackers": [
+        "Reklam yok, izleyici yok"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Yeni Gmail iletilerini ${ MAIL_APP_NAME } uygulamasında alın. Eski e-postalarınız Gmail’de kalır."
+      ],
+      "Your emails come with you": [
+        "E-postalarınız sizinle birlikte gelir"
       ]
     },
     "description": {
@@ -11452,6 +11474,21 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Connect and import": [
+        "Bağlan ve içe aktar"
+      ],
+      "Connect only": [
+        "Yalnızca bağlan"
+      ],
+      "Free trial": [
+        "Ücretsiz deneme"
+      ],
+      "Limited-time offer": [
+        "Sınırlı süreli teklif"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ]
     },
     "Label (begin date/advanced search)": {

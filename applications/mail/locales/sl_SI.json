@@ -1691,6 +1691,9 @@
       ],
       "Zoom out": [
         "Pomanjšaj"
+      ],
+      "Let's go": [
+        "Gremo!"
       ]
     },
     "action": {
@@ -3855,6 +3858,9 @@
       ],
       "/user per month": [
         "/uporabnik na mesec"
+      ],
+      "for the first month": [
+        "za prvi mesec"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4181,6 +4187,36 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ustvarili ste že 10 vzdevkov. Zagotovite si neomejeno število vzdevkov in 500 GB shrambe s paketom ${ BRAND_NAME } Unlimited."
+      ],
+      "You're forwarding ${ numAddressesOrSync } Gmail address to ${ MAIL_APP_NAME }.": [
+        "Preusmerjate ${ numAddressesOrSync } naslov Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslova Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslove Gmail v ${ MAIL_APP_NAME }.",
+        "Preusmerjate ${ numAddressesOrSync } naslovov Gmail v ${ MAIL_APP_NAME }."
+      ],
+      "You're forwarding emails from ${ forwardingCount } Gmail address. By connecting it, you'll be able to both receive and reply in ${ MAIL_APP_NAME }": [
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslova. Če ga povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če ju povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če jih povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto.",
+        "E-pošto preusmerjate z ${ forwardingCount } Gmail naslovov. Če jih povežete, boste lahko v aplikaciji ${ MAIL_APP_NAME } prejemali in odgovarjali na e-pošto."
+      ],
+      "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslova Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslove Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslovov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov."
+      ],
+      "Your plan supports ${ MAX_SYNC_FREE_USER } Gmail address.": [
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslov Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslova Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslove Gmail.",
+        "Vaša naročnina podpira ${ MAX_SYNC_FREE_USER } naslovov Gmail."
+      ],
+      "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslov Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslova Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslove Gmail",
+        "Vaša naročnina podpira skupaj ${ MAX_SYNC_PAID_USER } naslovov Gmail"
       ]
     },
     "description": {
@@ -9233,6 +9269,12 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Do urejenega poštnega predala vas loči le nekaj klikov."
+      ],
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
+        "Nato boste vsak ${ renewCycle } mesec prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsaka ${ renewCycle } meseca prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsake ${ renewCycle } mesece prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsakih ${ renewCycle } mesecev prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli."
       ]
     },
     "info": {
@@ -10444,6 +10486,9 @@
       ],
       "ZIP code": [
         "Poštna številka"
+      ],
+      "Scrollable content": [
+        "Vsebina, po kateri se lahko pomikate"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11769,6 +11814,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Pregledujemo temni splet in preverjamo, ali so bili razkriti naslovi ali vzdevki ${ BRAND_NAME }. V primeru uhajanja podatkov vas bomo o tem obvestili."
+      ],
+      "Appointment scheduling with ${ n } booking page": [
+        "Sestanek načrtovan z ${ n } stranjo za rezervacijo",
+        "Sestanek načrtovan z ${ n } stranema za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo"
       ]
     },
     "new_plans: feature highlight": {
@@ -12464,6 +12515,9 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Vaša domena in naročnina sta pripravljeni za uporabo."
+      ],
+      "Outlook or Hotmail": [
+        "Outlook ali Hotmail"
       ]
     },
     "Onboarding Proton": {
@@ -12914,6 +12968,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Vaša naročnina trenutno vsebuje obstoječi popust. Premik na to novo promocijo pomeni, da obstoječi popust ne bo več veljal."
+      ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesec. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } meseca. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesece. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesecev. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete."
       ]
     },
     "Payments.Error": {
@@ -16373,6 +16433,12 @@
       ],
       "Your shorter address is now ready": [
         "Vaš krajši naslov je zdaj pripravljen"
+      ],
+      "Insert image": [
+        "Vstavi sliko",
+        "Vstavi sliki",
+        "Vstavi slike",
+        "Vstavi slike"
       ]
     },
     "Title header for keys table": {
@@ -17093,6 +17159,14 @@
       ],
       "Passcode:": [
         "Koda za dostop:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Zaupaj ključu",
+        "Zaupaj ključema",
+        "Zaupaj ključem",
+        "Zaupaj ključem"
       ]
     }
   }

@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Τα πιο πρόσφατα ηλεκτρονικά μηνύματά σας θα εισαχθούν πρώτα. Τα ηλεκτρονικά μηνύματα που έχετε ήδη εισαγάγει δε θα αντιγραφούν ξανά."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Τα διπλότυπα από προηγούμενες εισαγωγές θα παραλειφθούν. Μπορείτε να αναιρέσετε την ενέργεια ή να εισαγάγετε παλαιότερα μηνύματα ηλεκτρονικού ταχυδρομείου μέσω των ρυθμίσεων του Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "/χρήστη ανά μήνα"
+      ],
+      "for the first month": [
+        "για τον πρώτο μήνα"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Έχετε ήδη δημιουργήσει 10 ψευδώνυμα. Αποκτήστε απεριόριστα ψευδώνυμα και 500 GB αποθηκευτικού χώρου με ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν."
+      ],
+      "Google can't profile you here": [
+        "Η Google δεν μπορεί να δημιουργήσει προφίλ για εσάς εδώ"
+      ],
+      "No ads, no trackers": [
+        "Χωρίς διαφημίσεις, χωρίς ιχνηλάτες"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Λάβετε νέα μηνύματα Gmail στο ${ MAIL_APP_NAME }. Τα παλιά σας ηλεκτρονικά μηνύματα παραμένουν στο Gmail."
+      ],
+      "Your emails come with you": [
+        "Τα μηνύματα ηλεκτρονικού ταχυδρομείου σας έρχονται μαζί σας"
       ]
     },
     "description": {
@@ -11452,6 +11474,21 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Connect and import": [
+        "Σύνδεση και εισαγωγή"
+      ],
+      "Connect only": [
+        "Σύνδεση μόνο"
+      ],
+      "Free trial": [
+        "Δωρεάν δοκιμή"
+      ],
+      "Limited-time offer": [
+        "Προσφορά περιορισμένου χρόνου"
+      ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
       ]
     },
     "Label (begin date/advanced search)": {

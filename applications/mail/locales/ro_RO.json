@@ -2428,6 +2428,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Cele mai recente e-mailuri vor fi importate primele. Cele importate deja nu vor mai fi copiate."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatele din importările anterioare vor fi omise. Anulați sau importați e-mailurile mai vechi în setările din Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4087,6 +4090,9 @@
       ],
       "/user per month": [
         "/utilizator pe lună"
+      ],
+      "for the first month": [
+        "pentru prima lună"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4483,6 +4489,23 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ați creat deja 10 aliasuri. Obțineți aliasuri nelimitate și 500 GiB de spațiu de stocare cu ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit."
+      ],
+      "Google can't profile you here": [
+        "Google nu vă poate face profilul aici"
+      ],
+      "No ads, no trackers": [
+        "Fără reclame. Fără monitorizare."
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Primiți mesaje noi din Gmail în ${ MAIL_APP_NAME }. Vechile e-mailuri vă rămân în Gmail."
+      ],
+      "Your emails come with you": [
+        "E-mailurile vă urmează"
       ]
     },
     "description": {
@@ -11643,6 +11666,21 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Connect and import": [
+        "Conectare și importare"
+      ],
+      "Connect only": [
+        "Doar conectare"
+      ],
+      "Free trial": [
+        "Probare gratuită"
+      ],
+      "Limited-time offer": [
+        "Ofertă limitată"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
       ]
     },
     "Label (begin date/advanced search)": {

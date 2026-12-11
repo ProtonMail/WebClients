@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Vos messages les plus récents seront importés en premier. Les messages que vous avez déjà importés ne seront pas copiés à nouveau."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Les doublons issus d'import précédents seront ignorés. Annulez l'import ou importez des messages plus anciens dans les paramètres d'Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "par utilisateur et par mois"
+      ],
+      "for the first month": [
+        "pour le premier mois"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Vous avez déjà créé 10 alias. Bénéficiez d'un nombre illimité d'alias et de 500 Go d'espace de stockage avec ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_MONTHS } mois de ${ mailPlusName } gratuitement.",
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_MONTHS } mois de ${ mailPlusName } gratuitement."
+      ],
+      "Google can't profile you here": [
+        "Google ne peut pas vous profiler ici"
+      ],
+      "No ads, no trackers": [
+        "Pas de publicité, pas de traqueurs"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Recevez vos nouveaux messages Gmail dans ${ MAIL_APP_NAME }. Vos anciens messages restent dans Gmail."
+      ],
+      "Your emails come with you": [
+        "Vos e-mails vous accompagnent"
       ]
     },
     "description": {
@@ -11452,6 +11474,21 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Connect and import": [
+        "Connecter et importer"
+      ],
+      "Connect only": [
+        "Connecter uniquement"
+      ],
+      "Free trial": [
+        "Essai gratuit"
+      ],
+      "Limited-time offer": [
+        "Offre à durée limitée"
+      ],
+      "Scrollable content": [
+        "Contenu défilable"
       ]
     },
     "Label (begin date/advanced search)": {

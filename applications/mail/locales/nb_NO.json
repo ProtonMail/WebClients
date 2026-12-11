@@ -2360,6 +2360,9 @@
       ],
       "Website access problem": [
         "Problem med tilgang til nettsted"
+      ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
       ]
     },
     "Button": {
@@ -2403,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dine nyeste e-poster blir importert først. E-poster du allerede har importert vil ikke bli kopiert igjen."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikater fra tidligere importer vil bli hoppet over. Angre eller importer eldre e-poster i Easy Switch-innstillingene."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4058,6 +4064,9 @@
       ],
       "/user per month": [
         "/bruker per måned"
+      ],
+      "for the first month": [
+        "for den første måneden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4443,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du har allerede opprettet 10 aliaser. Få ubegrensede aliaser og 500 GB lagringsplass med ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
+      ],
+      "Google can't profile you here": [
+        "Google kan ikke profilere deg her"
+      ],
+      "No ads, no trackers": [
+        "Ingen annonser, ingen sporere"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Motta nye Gmail-meldinger i ${ MAIL_APP_NAME }. De gamle e-postene dine forblir i Gmail."
+      ],
+      "Your emails come with you": [
+        "E-postene dine blir med deg"
       ]
     },
     "description": {
@@ -11449,6 +11474,21 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Connect and import": [
+        "Koble til og importer"
+      ],
+      "Connect only": [
+        "Kun koble til"
+      ],
+      "Free trial": [
+        "Gratis prøveperiode"
+      ],
+      "Limited-time offer": [
+        "Tidsbegrenset tilbud"
+      ],
+      "Scrollable content": [
+        "Rullbart innhold"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11940,6 +11980,14 @@
       ],
       "More usage": [
         "Mer bruk"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
       ]
     },
     "lumo_2026: Info": {
@@ -15803,6 +15851,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {

@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Seus e-mails mais recentes serão importados primeiro. Os e-mails que você já importou não serão copiados novamente."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatas de importações anteriores serão puladas. Desfaça ou importe e-mails mais antigos nas configurações do Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ],
+      "for the first month": [
+        "pelo primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Você já criou 10 aliases. Obtenha aliases ilimitados e 500 GB de armazenamento com ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } mês de ${ mailPlusName } gratuitamente.",
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName } gratuitamente."
+      ],
+      "Google can't profile you here": [
+        "O Google não pode criar um perfil sobre você aqui"
+      ],
+      "No ads, no trackers": [
+        "Sem anúncios, sem rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Receba novas mensagens do Gmail no ${ MAIL_APP_NAME }. Seus e-mails antigos permanecem no Gmail."
+      ],
+      "Your emails come with you": [
+        "Seus e-mails vêm com você"
       ]
     },
     "description": {
@@ -8539,7 +8561,7 @@
         "Não suportado por esse navegador"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Nada muda na sua outra ${ BRAND_NAME } conta."
+        "Nada muda na sua outra conta da ${ BRAND_NAME }."
       ],
       "Number of dedicated servers in the organization": [
         "Número de servidores dedicados na organização"
@@ -10285,7 +10307,7 @@
         "Nova mensagem"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Abrir ${ LUMO_SHORT_APP_NAME } / focar no campo de entrada"
+        "Abrir ${ LUMO_SHORT_APP_NAME } / entrada de foco"
       ],
       "Open command panel": [
         "Abrir painel de comandos"
@@ -11452,6 +11474,21 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Conectar apenas"
+      ],
+      "Free trial": [
+        "Avaliação gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tempo limitado"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11923,13 +11960,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -11938,13 +11975,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -11955,13 +11992,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ]
     },
     "Mail import summary": {
@@ -16472,7 +16509,7 @@
         "Preferências salvas"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Public key trusted": [
         "Chave pública confiável"
@@ -18264,7 +18301,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {

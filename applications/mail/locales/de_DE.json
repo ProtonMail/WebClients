@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dein neuesten E-Mails werden zuerst importiert. E-Mails, die bereits importiert wurden, werden nicht erneut kopiert."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikate aus früheren Importen werden übersprungen. In den „Easy Switch“-Einstellungen kannst du den Import widerrufen oder ältere E-Mails importieren."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4061,6 +4064,9 @@
       ],
       "/user per month": [
         "/Benutzer pro Monat"
+      ],
+      "for the first month": [
+        "im ersten Monat"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4446,6 +4452,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du hast bereits 10 Aliasnamen erstellt. Erhalte unbegrenzte Aliase und 500 GB Speicherplatz mit ${ BRAND_NAME } Unlimitiert."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monat lang ${ mailPlusName } kostenlos.",
+        "Übernehmen Sie Ihre bisherigen E-Mails und empfangen Sie neue. Damit erhalten Sie ${ BYOE_FREE_TRIAL_MONTHS } Monate lang ${ mailPlusName } kostenlos."
+      ],
+      "Google can't profile you here": [
+        "Hier hat Google keine Möglichkeit, ein Nutzerprofil von dir zu erstellen"
+      ],
+      "No ads, no trackers": [
+        "Keine Werbung, keine Tracker"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Empfange neue Gmail-Nachrichten direkt in ${ MAIL_APP_NAME }. Deine bisherigen E-Mails verbleiben dabei in Gmail."
+      ],
+      "Your emails come with you": [
+        "Deine E-Mails werden übernommen"
       ]
     },
     "description": {
@@ -11449,6 +11471,21 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "Connect and import": [
+        "Verbinden und importieren"
+      ],
+      "Connect only": [
+        "Nur verbinden"
+      ],
+      "Free trial": [
+        "Kostenlose Testversion"
+      ],
+      "Limited-time offer": [
+        "Zeitlich befristetes Angebot"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ]
     },
     "Label (begin date/advanced search)": {

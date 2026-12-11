@@ -2406,6 +2406,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Sus correos electrónicos más recientes se importarán primero. Los correos electrónicos que ya haya importado no se copiarán de nuevo."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Se omiten los duplicados de las importaciones anteriores. Deshaga o importe correos más antiguos en los ajustes de Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4446,6 +4449,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ya ha creado 10 alias. Obtenga alias ilimitados y 500 GB de almacenamiento con ${ BRAND_NAME } Ilimitado."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google no puede perfilarle aquí"
+      ],
+      "No ads, no trackers": [
+        "Sin anuncios, sin rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Reciba mensajes nuevos de Gmail en ${ MAIL_APP_NAME }. Sus correos antiguos se mantienen en Gmail."
+      ],
+      "Your emails come with you": [
+        "Sus correos vienen con usted"
       ]
     },
     "description": {
@@ -11452,6 +11471,21 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Solo conectar"
+      ],
+      "Free trial": [
+        "Prueba gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tiempo limitado"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ]
     },
     "Label (begin date/advanced search)": {
