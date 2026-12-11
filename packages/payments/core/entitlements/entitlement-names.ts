@@ -49,6 +49,7 @@ export enum EntitlementName {
     /** Loyalty Bonus Space for every year of loyalty */
     LoyaltyBonusSpace = 'loyalty-bonus-space',
     LumoApi = 'lumo-api',
+    LumoApiSuspended = 'lumo-api-suspended',
     /** Access to Lumo Code */
     LumoCode = 'lumo-code',
     LumoCredits = 'lumo-credits',
@@ -169,6 +170,8 @@ export enum EntitlementName {
     PrivateMembers = 'private-members',
     /** Add-on that gives a separate product, such as Lumo, Scribe or Meet */
     ProductAddon = 'product-addon',
+    /** Whether the organization can claim a Proton subdomain (<name>.onproton.me) as a custom domain. */
+    ProtonSubdomain = 'proton-subdomain',
     /** Allows users to collaborate with anyone on documents. */
     PublicCollaboration = 'public-collaboration',
     /** Plans available for the referrer in the referral program. */
