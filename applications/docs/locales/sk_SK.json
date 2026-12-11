@@ -146,13 +146,13 @@
         "Vytvoriť kópiu"
       ],
       "Create new ${ SHEETS_APP_NAME }": [
-        "Vytvoriť nový ${ SHEETS_APP_NAME }"
+        "Vytvoriť novú tabuľku v ${ SHEETS_APP_NAME }"
       ],
       "Create new password": [
         "Vytvoriť nové heslo"
       ],
       "Decline invitation": [
-        "Odmietnuť pozvanie"
+        "Odmietnuť pozvánku"
       ],
       "Decline invitation to document": [
         "Odmietnuť pozvánku do dokumentu"
@@ -239,7 +239,7 @@
         "Získajte ${ planOrAppName }"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the writing assistant": [
         "Získajte asistenta písania"
@@ -263,7 +263,7 @@
         "Rozumiem"
       ],
       "Help": [
-        "Nápoveda"
+        "Pomocník"
       ],
       "Help and feedback": [
         "Pomoc a spätná väzba"
@@ -281,7 +281,7 @@
         "Importovať"
       ],
       "Import data": [
-        "Importovať dáta"
+        "Importovať údaje"
       ],
       "Import emails, calendars, contacts": [
         "Importovať emaily, kalendáre a kontakty"
@@ -383,7 +383,7 @@
         "PDF (.pdf)"
       ],
       "Plain Text (.txt)": [
-        "Čistý text (.txt)"
+        "Neformátovaný text (.txt)"
       ],
       "Preview logs": [
         "Náhľad záznamov"
@@ -482,7 +482,7 @@
         "Vyhľadať krajiny"
       ],
       "Search recent documents": [
-        "Hľadať nedávne dokumenty"
+        "Hľadať v nedávnych dokumentoch"
       ],
       "Search recent spreadsheets": [
         "Hľadať v nedávnych tabuľkách"
@@ -506,7 +506,7 @@
         "Nastaviť heslo alebo dátum exspirácie"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -551,7 +551,7 @@
         "Odhlásiť zo všetkých účtov"
       ],
       "Sign up": [
-        "Zaregistrujte sa"
+        "Zaregistrovať sa"
       ],
       "Skip to main content": [
         "Prejsť na hlavný obsah"
@@ -572,19 +572,19 @@
         "Predplaťte si teraz"
       ],
       "Switch accounts": [
-        "Prepnúť účty"
+        "Prepnúť účet"
       ],
       "Switch or add account": [
         "Prepnúť alebo pridať účet"
       ],
       "Take out of trash": [
-        "Vyprázdniť kôš"
+        "Obnoviť z koša"
       ],
       "Toggle debug mode": [
         "Prepnúť režim ladenia"
       ],
       "Toggle subfolders of ${ itemName }": [
-        "Zobraziť/skryť podadresáre položky ${ itemName }"
+        "Zobraziť/skryť podpriečinky položky ${ itemName }"
       ],
       "Trashing...": [
         "Presúva sa do koša..."
@@ -662,7 +662,7 @@
         "Zobraziť faktúru"
       ],
       "View only": [
-        "Len na zobrazenie"
+        "Len na prezeranie"
       ],
       "Web page (.html)": [
         "Webová stránka (.html)"
@@ -982,6 +982,9 @@
       ],
       "Website access problem": [
         "Problém s prístupom k stránke"
+      ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
       ]
     },
     "Button": {
@@ -1411,7 +1414,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -1969,7 +1972,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -2045,7 +2048,7 @@
         "Zahŕňa aj"
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Najprv nakonfigurujte túto možnosť, aby ste aktivovali svoju organizáciu a prispôsobili svoju emailovú adresu."
@@ -2066,10 +2069,10 @@
         "Podporujte používanie dvojstupňového overenia vo vašej organizácii pre vyššiu bezpečnosť."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -2226,7 +2229,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -2234,10 +2237,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "emergency_access": {
@@ -2283,7 +2286,7 @@
         "Pri vytváraní dokumentu došlo k chybe. Skúste to znova, prosím."
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
-        "Keďže sa tento dokument nachádzal v zdieľanej zložke, obnoviť ho môže iba vlastník zložky"
+        "Keďže sa tento dokument nachádzal v zdieľanom priečinku, obnoviť ho môže iba vlastník priečinka"
       ],
       "Bookmark password is not available": [
         "Heslo záložky nie je k dispozícii"
@@ -2409,7 +2412,7 @@
         "Nepodarilo sa získať kľúče pozývajúceho"
       ],
       "Failed to import document due to unsupported file format.": [
-        "Import dokumentu sa nepodaril kvôli nepodporovanému formátu súboru."
+        "Dokument sa nepodarilo importovať z dôvodu nepodporovaného formátu súboru."
       ],
       "Failed to load 'My files' folder": [
         "Nepodarilo sa načítať priečinok „Moje súbory“"
@@ -2427,13 +2430,13 @@
         "Nepodarilo sa odstrániť staršie revízie"
       ],
       "Failed to rename document. Please try again later.": [
-        "Pomenovanie dokumentu sa nepodarilo. Skúste to neskôr, prosím."
+        "Dokument sa nepodarilo premenovať. Skúste to neskôr, prosím."
       ],
       "Failed to resend invitation": [
         "Opätovné odoslanie pozvánky zlyhalo"
       ],
       "Failed to trash document": [
-        "Odstránenie dokumentu do koša zlyhalo"
+        "Dokument sa nepodarilo presunúť do koša"
       ],
       "Failed to unshare node": [
         "Nepodarilo sa zrušiť zdieľanie uzla"
@@ -2613,7 +2616,7 @@
         "Niektoré z vašich posledných zmien sa nepodarilo uložiť, preto je úprava deaktivovaná. Skopírujte si všetko, čo potrebujete, a potom stránku znovu načítajte."
       ],
       "Some trashed documents could not be loaded": [
-        "Niektoré odstránené dokumenty sa nepodarilo načítať"
+        "Niektoré dokumenty v koši sa nepodarilo načítať"
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
@@ -2655,7 +2658,7 @@
         "Emailové adresy sa nezhodujú"
       ],
       "The last update you made to the document is either too large, or would exceed the total document size limit. Editing has been temporarily disabled. Your change will not be saved. Please export a copy of your document and reload the page.": [
-        "Posledná aktualizácia, ktorú ste vykonali v dokumente, je buď príliš veľká, alebo by prekročila celkový limit veľkosti dokumentu. Úpravy boli dočasne zakázané. Vaša zmena sa neuloží. Exportujte, prosím, kópiu dokumentu a znovu načítajte stránku."
+        "Posledná aktualizácia, ktorú ste vykonali v dokumente, je buď príliš veľká, alebo by prekročila celkový limit veľkosti dokumentu. Úpravy boli dočasne zakázané. Vaša zmena sa neuloží. Exportujte kópiu dokumentu a znova načítajte stránku, prosím."
       ],
       "The link to your item failed to be deleted": [
         "Odkaz na vašu položku sa nepodarilo zmazať"
@@ -2682,7 +2685,7 @@
         "Nahratý súbor nezodpovedá originálu. Skúste to znova, prosím."
       ],
       "There was an error processing updates to the document. Please reload the page and try again.": [
-        "Pri spracovaní aktualizácií dokumentu došlo k chybe. Načítajte stránku znova a skúste to znova, prosím."
+        "Pri spracovaní aktualizácií dokumentu došlo k chybe. Znova načítajte stránku a skúste to ešte raz, prosím."
       ],
       "This document is too large to copy. Download it to keep a copy of your work.": [
         "Tento dokument je príliš veľký na to, aby sa dal skopírovať. Stiahnite si ho, aby ste si uchovali kópiu svojej práce."
@@ -2736,7 +2739,7 @@
         "Súbor nie je možné importovať"
       ],
       "Unable to load VPN dashboard. Please check your connection and try again.": [
-        "Nie je možné načítať VPN nástenku. Skontrolujte vaše pripojenie a skúste to znova, prosím."
+        "Nie je možné načítať nástenku VPN. Skontrolujte pripojenie a skúste to znova, prosím."
       ],
       "Unknown error": [
         "Neznáma chyba"
@@ -2769,7 +2772,7 @@
         "Máme problémy so synchronizáciou vášho dokumentu. Obnovte stránku, prosím."
       ],
       "We couldn't check whether you can take it out of trash.": [
-        "Nepodarilo sa nám overiť, či to možno vybrať z koša."
+        "Nepodarilo sa overiť, či ho môžete obnoviť z koša."
       ],
       "We couldn’t import this file into ${ SHEETS_APP_NAME }. You can try to copy and paste the contents into a new ${ SHEETS_APP_NAME }.": [
         "Tento súbor sa nepodarilo importovať do aplikácie ${ SHEETS_APP_NAME }. Môžete skúsiť skopírovať a vložiť obsah do nového dokumentu ${ SHEETS_APP_NAME }."
@@ -2892,7 +2895,7 @@
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Security key": [
         "Bezpečnostný kľúč"
@@ -3056,10 +3059,10 @@
     },
     "Info": {
       "\"${ documentTitle }\" has been moved to the trash. It will stay there until you restore it or delete it permanently.": [
-        "Dokument \"${ documentTitle }\" bol presunutý do koša. Zostane tam, kým ho neobnovíte alebo neodstránite natrvalo."
+        "Dokument „${ documentTitle }“ bol presunutý do koša. Zostane tam, kým ho neobnovíte alebo natrvalo nevymažete."
       ],
       "\"${ documentTitle }\" is in trash and will stay there until you delete it permanently.": [
-        "Dokument \"${ documentTitle }\" je v koši a zostane tam, kým ho natrvalo neodstránite."
+        "Dokument „${ documentTitle }“ je v koši a zostane tam, kým ho natrvalo nevymažete."
       ],
       "${ appName } needs your permission to ${ enableDesktopNotifications }.": [
         "Aplikácia ${ appName } potrebuje Váš súhlas, aby mohla ${ enableDesktopNotifications }."
@@ -3107,10 +3110,10 @@
         "${ requestCount } nových prihlásení do vášho účtu ${ BRAND_NAME } vyžaduje vaše schválenie."
       ],
       "${ selection.selectedIds.length } selected": [
-        "${ selection.selectedIds.length } vybrané",
-        "${ selection.selectedIds.length } vybrané",
-        "${ selection.selectedIds.length } vybraných",
-        "${ selection.selectedIds.length } vybraných"
+        "Vybrané: ${ selection.selectedIds.length }",
+        "Vybrané: ${ selection.selectedIds.length }",
+        "Vybrané: ${ selection.selectedIds.length }",
+        "Vybrané: ${ selection.selectedIds.length }"
       ],
       "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to avoid losing access. ${ learnMoreLink }": [
         "Zostáva vám ešte ${ timeRemaining } v rámci skúšobnej doby. Kliknite na ${ addPaymentMethodLink }, aby ste neprišli o prístup. ${ learnMoreLink }"
@@ -3173,7 +3176,7 @@
         "VPN je bezpečný tunel medzi vaším zariadením a internetom. Skrýva vašu polohu a aktivity pred poskytovateľom internetových služieb (ISP) a navštívenými webovými stránkami."
       ],
       "Accept/decline": [
-        "Prijať/Odmietnuť"
+        "Prijať/odmietnuť"
       ],
       "Accepting invitation…": [
         "Prijíma sa pozvánka…"
@@ -3188,7 +3191,7 @@
         "Všetky"
       ],
       "Already in this folder": [
-        "Už sa nachádza v priečinku"
+        "Už sa nachádza v tomto priečinku"
       ],
       "Are you sure you want to permanently delete \"${ itemName }\" from trash?": [
         "Naozaj chcete „${ itemName }“ natrvalo vymazať z koša?"
@@ -3230,7 +3233,7 @@
         "Môže len zobraziť"
       ],
       "Can't connect": [
-        "Nie je možné pripojiť sa"
+        "Nedá sa pripojiť"
       ],
       "Can't move a folder into itself": [
         "Priečinok nie je možné presunúť sám do seba"
@@ -3278,7 +3281,7 @@
         "Kód krajiny"
       ],
       "Create a copy to edit": [
-        "Vytvorte kópiu na upravovanie"
+        "Vytvoriť kópiu na úpravy"
       ],
       "Create a secure cloud for ${ memberCount } member": [
         "Vytvoriť bezpečný cloud pre ${ memberCount } člena",
@@ -3290,7 +3293,7 @@
         "Vytvárajte end-to-end šifrované dokumenty a tabuľky."
       ],
       "Create the copy you asked for.": [
-        "Vytvor požadovanú kópiu."
+        "Vytvorte požadovanú kópiu."
       ],
       "Creating new document...": [
         "Vytváranie nového dokumentu..."
@@ -3338,7 +3341,7 @@
         "Stiahnuť aktuálne záznamy"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Edit email address": [
         "Upraviť emailovú adresu"
@@ -3404,7 +3407,7 @@
         "Všetko v ${ planOrAppName }, navyše:"
       ],
       "Failing signatures will be re-signed by you": [
-        "Neúspešné podpisy budú opätovne podpísané vami."
+        "Podpisy, ktoré sa nepodarilo overiť, znova podpíšete vy"
       ],
       "Forgot password?": [
         "Zabudli ste heslo?"
@@ -3416,7 +3419,7 @@
         "Geoblokácia"
       ],
       "Get a professional @your-company.com email, 1 TB of secure storage per user, longer video calls, and more with ${ BRAND_NAME } Workspace.": [
-        "Získajte profesionálny email @vaša-spoločnosť.sk, 1 TB bezpečného úložiska na používateľa, dlhšie videohovory a ďalšie výhody s ${ BRAND_NAME } Workspace."
+        "Získajte profesionálny email @vasafirma.sk, 1 TB bezpečného úložiska na používateľa, dlhšie videohovory a ďalšie výhody s ${ BRAND_NAME } Workspace."
       ],
       "Get email updates for comments and suggestions added to your documents.": [
         "Dostávajte emailové aktualizácie o komentároch a návrhoch pridaných k vašim dokumentom."
@@ -3431,7 +3434,7 @@
         "Pomôžte nám vylepšiť túto funkciu tým, že nahlásite tento problém. Ak vám nevadí zdieľať obsah tabuľky, priložte k hláseniu nižšie uvedené informácie na účely ladenia."
       ],
       "Help us improve this experience by reporting the issue. Please attach the debug information below to your report.": [
-        "Pomôžte nám vylepšiť túto službu tým, že nahlásite tento problém. K hláseniu prosím priložte nižšie uvedené ladiace informácie."
+        "Pomôžte nám vylepšiť túto službu tým, že nahlásite tento problém. K hláseniu priložte nižšie uvedené ladiace informácie, prosím."
       ],
       "Hide table of contents": [
         "Skryť obsah"
@@ -3485,7 +3488,7 @@
         "Je lepšie, ak máte:"
       ],
       "It’s best to use a VPN at all times. But here’s when cybersecurity threats can be the highest:": [
-        "Najlepšie je vždy používať VPN sieť. Tu však môžu byť hrozby kybernetickej bezpečnosti najvyššie:"
+        "Najlepšie je používať VPN neustále. Kybernetické hrozby však môžu byť najväčšie v týchto situáciách:"
       ],
       "Just now": [
         "Práve teraz"
@@ -3530,7 +3533,7 @@
         "Zdá sa, že ste offline. Dokument nie je možné upravovať, keď ste offline. Skontrolujte pripojenie svojho zariadenia, prosím."
       ],
       "Looks like you're offline. You can keep editing: your changes are saved once you are back online.": [
-        "Vyzerá to, že ste offline. Môžete pokračovať v úpravách: vaše zmeny sa uložia, akonáhle budete opäť online."
+        "Vyzerá to, že ste offline. Môžete pokračovať v úpravách: vaše zmeny sa uložia, hneď ako budete opäť online."
       ],
       "Low Priority": [
         "Nízka priorita"
@@ -3716,7 +3719,7 @@
         "Zdieľané používateľom"
       ],
       "Shared on": [
-        "Zdieľané"
+        "Dátum zdieľania"
       ],
       "Show table of contents": [
         "Zobraziť obsah"
@@ -3740,13 +3743,13 @@
         "Časť obsahu dokumentu sa nepodarilo prečítať."
       ],
       "Some websites and streaming services block content by region. A VPN lets you bypass these restrictions and access the internet freely.": [
-        "Niektoré webové lokality a stravovacie služby blokujú obsah podľa regiónov. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
+        "Niektoré webové lokality a streamovacie služby blokujú obsah podľa regiónu. VPN vám umožní tieto obmedzenia obísť a získať voľný prístup na internet."
       ],
       "Something went wrong": [
         "Niečo sa pokazilo"
       ],
       "Spreadsheets": [
-        "Zošity"
+        "Tabuľky"
       ],
       "Stay connected effortlessly by enabling the following VPN settings:": [
         "Zostaňte ľahko pripojení povolením nasledujúcich nastavení VPN:"
@@ -3824,7 +3827,7 @@
         "Tento dokument je príliš veľký a vaše najnovšie zmeny sa nepodarilo uložiť. Stiahnite si kópiu, aby ste si uchovali svoju prácu."
       ],
       "This document has lots of activity. Some features may be temporarily unavailable.": [
-        "Tento dokument obsahuje veľa aktivít. Niektoré funkcie môžu byť dočasne nedostupné."
+        "V tomto dokumente je veľa aktivity. Niektoré funkcie môžu byť dočasne nedostupné."
       ],
       "This document has many active collaborators. Real-time editing is temporarily unavailable. Refresh to view the latest updates.": [
         "Tento dokument má veľa aktívnych spolupracovníkov. Úpravy v reálnom čase nie sú dočasne k dispozícii. Obnovením zobrazíte najnovšie aktualizácie."
@@ -3836,7 +3839,7 @@
         "Tento dokument dosiahol maximálnu veľkosť, preto ho nie je možné upravovať."
       ],
       "This document may not exist, or we are having issues loading it. Please reload the page and try again.": [
-        "Tento dokument možno neexistuje alebo máme problémy s jeho načítaním. Znovu načítajte stránku a skúste to znova."
+        "Tento dokument možno neexistuje alebo máme problémy s jeho načítaním. Znova načítajte stránku a skúste to ešte raz, prosím."
       ],
       "This document may not exist, or you may not have permission to view it. You may try reloading the page to see if the issue persists or reach out to the owner for access.": [
         "Tento dokument nemusí existovať alebo nemáte povolenie na jeho zobrazenie. Môžete skúsiť znovu načítať stránku, aby ste zistili, či problém pretrváva, alebo sa obráťte na vlastníka, aby vám poskytol prístup."
@@ -3884,7 +3887,7 @@
         "Vyskúšajte nové ${ BRAND_NAME } funkcie, aktualizácie a produkty pred ich zverejnením. Týmto sa obnoví aplikácia"
       ],
       "Undo successful": [
-        "Späťvzatie bolo úspešné"
+        "Zmena bola vrátená späť"
       ],
       "Unknown app": [
         "Neznáma aplikácia"
@@ -3908,7 +3911,7 @@
         "Číslo verzie bolo úspešne skopírované do schránky"
       ],
       "View only": [
-        "Len zobraziť"
+        "Len na prezeranie"
       ],
       "View request": [
         "Zobraziť žiadosť"
@@ -3941,13 +3944,13 @@
         "Čo ste napísali:"
       ],
       "When the dialog opens, change the \"Destination\" to \"Save as PDF\", then press Save.": [
-        "Keď sa otvorí dialógové okno, zmeňte položku \"Umiestnenie\" na \"Uložiť ako PDF\" a potom stlačte tlačidlo Uložiť."
+        "eď sa otvorí dialógové okno, zmeňte položku „Cieľ“ na „Uložiť ako PDF“ a potom kliknite na Uložiť."
       ],
       "When the dialog opens, change the \"Destination\" to \"Save to PDF\", then press Save.": [
         "Keď sa otvorí dialógové okno, zmeňte položku \"Umiestnenie\" na \"Uložiť ako PDF\" a potom stlačte tlačidlo Uložiť."
       ],
       "When the dialog opens, select \"PDF\" in the lower-left corner, then press Save.": [
-        "Po otvorení dialógového okna vyberte v ľavom dolnom rohu položku \"PDF\" a potom stlačte tlačidlo Uložiť."
+        "Po otvorení dialógového okna vyberte v ľavom dolnom rohu položku „PDF“ a potom kliknite na Uložiť."
       ],
       "When working remotely": [
         "Pri práci na diaľku"
@@ -3986,7 +3989,7 @@
         "V súčasnosti používate účet ako ${ username }."
       ],
       "You are currently viewing this document in view-only mode. Reach out to the owner to request access to edit and comment.": [
-        "Tento dokument si práve prezeráte v režime len pre zobrazenie. Obráťte sa na vlastníka a požiadajte ho o prístup na úpravu a komentovanie."
+        "Tento dokument si práve prezeráte v režime len na prezeranie. Obráťte sa na vlastníka a požiadajte ho o prístup na úpravu a komentovanie."
       ],
       "You are using more storage than what is included in a ${ downgradedPlanName } plan. Please delete or remove data in order to downgrade.": [
         "Využívate viac úložiska než je zahrnuté v pláne ${ downgradedPlanName }. Vymažte alebo odstráňte údaje, aby ste mohli plán znížiť, prosím."
@@ -4049,7 +4052,7 @@
         "V prehliadači sa teraz otvorí dialógové okno Tlač, v ktorom môžete dokument exportovať do formátu PDF."
       ],
       "Your changes are being synced to Drive. Please do not close the web page.": [
-        "Vaše zmeny sa synchronizujú s lokalitou Drive. Nezatvárajte webovú stránku."
+        "Vaše zmeny sa synchronizujú do služby Drive. Nezatvárajte webovú stránku, prosím."
       ],
       "Your changes failed to sync. Drive will automatically try to save the changes. Please do not close the web page.": [
         "Vaše zmeny sa nepodarilo synchronizovať. Drive sa automaticky pokúsi zmeny uložiť. Nezatvárajte webovú stránku, prosím."
@@ -4122,6 +4125,15 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Stále si budete môcť prezerať svoje vlastné údaje, ale všetky používateľské účty budú z vašej organizácie odstránené."
+      ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "${ count } komentár alebo návrh sa nepodarilo skopírovať a v kópii chýba.",
+        "${ count } komentáre alebo návrhy sa nepodarilo skopírovať a v kópii chýbajú.",
+        "${ count } komentárov alebo návrhov sa nepodarilo skopírovať a v kópii chýba.",
+        "${ count } komentárov alebo návrhov sa nepodarilo skopírovať a v kópii chýba."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Otvorené komentáre a návrhy sa skopírujú pod vaším menom. Pri každom bude uvedené pôvodné autorstvo, ktoré nie je možné overiť."
       ]
     },
     "Label": {
@@ -4213,7 +4225,7 @@
         "Môžete to upresniť?"
       ],
       "Created by ${ displayName }": [
-        "Vytvoril/-a ${ displayName }"
+        "Vytvorené používateľom ${ displayName }"
       ],
       "Delete": [
         "Odstrániť"
@@ -4279,7 +4291,7 @@
         "Načítavanie"
       ],
       "Location ${ locationLabel }": [
-        "Umiestnenie (${ locationLabel }"
+        "Umiestnenie: ${ locationLabel }"
       ],
       "Log in or sign up ": [
         "Prihláste sa alebo zaregistrujte "
@@ -4424,6 +4436,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nerozšifrovateľný názov"
+      ],
+      "Copy comments and suggestions": [
+        "Kopírovať komentáre a návrhy"
       ]
     },
     "Link": {
@@ -4440,7 +4455,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -4506,7 +4521,7 @@
         "Zmluvné podmienky používania"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "What’s this?": [
         "Čo je to?"
@@ -5684,7 +5699,7 @@
         "„${ ellipsedName }“ úspešne vytvorené"
       ],
       "\"${ ellipsedName }\" moved": [
-        "\"${ ellipsedName }\" presunutý"
+        "Položka „${ ellipsedName }“ bola presunutá"
       ],
       "\"${ fileName }\" shared": [
         "\"${ fileName }\" zdieľané"
@@ -5693,10 +5708,10 @@
         "Premenovanie „${ newName }“ úspešné"
       ],
       "${ count } item could not be moved to trash": [
-        "${ count } položka nemohla byť presunutá do koša",
-        "${ count } položky nemohli byť presunuté do koša",
-        "${ count } položiek nemohlo byť presunutých do koša",
-        "${ count } položiek nemohlo byť presunutých do koša"
+        "${ count } položku sa nepodarilo presunúť do koša",
+        "${ count } položky sa nepodarilo presunúť do koša",
+        "${ count } položiek sa nepodarilo presunúť do koša",
+        "${ count } položiek sa nepodarilo presunúť do koša"
       ],
       "${ numberOfItems } item moved": [
         "${ numberOfItems } položka presunutá",
@@ -5729,7 +5744,7 @@
         "Prístup aktualizovaný"
       ],
       "Because this document was in a shared folder, only the folder owner can restore it": [
-        "Keďže sa tento dokument nachádzal v zdieľanej zložke, obnoviť ho môže iba vlastník zložky"
+        "Keďže sa tento dokument nachádzal v zdieľanom priečinku, obnoviť ho môže iba vlastník priečinka"
       ],
       "Document deleted permanently": [
         "Dokument bol natrvalo vymazaný"
@@ -5738,7 +5753,7 @@
         "Dokument bol presunutý do koša"
       ],
       "Document restored from trash": [
-        "Dokument z koša bol obnovený"
+        "Dokument bol obnovený z koša"
       ],
       "Failed to apply file. Check the file and try again.": [
         "Nepodarilo sa použiť súbor. Skontrolujte súbor a skúste to znova."
@@ -5765,10 +5780,10 @@
         "Uloženie na neskôr sa nepodarilo"
       ],
       "Failed to submit report": [
-        "Odosielanie hlásenia zlyhalo"
+        "Hlásenie sa nepodarilo odoslať"
       ],
       "Failed to trash document": [
-        "Odstránenie dokumentu do koša zlyhalo"
+        "Dokument sa nepodarilo presunúť do koša"
       ],
       "Invitation's email was sent again": [
         "Email s pozvánkou bol znova odoslaný"
@@ -6320,10 +6335,10 @@
     },
     "Recent documents table header": {
       "Created by": [
-        "Vytvorené"
+        "Autor"
       ],
       "Deleted": [
-        "Odstránené"
+        "Vymazané"
       ],
       "Earlier": [
         "Skôr"
@@ -6728,7 +6743,7 @@
     },
     "sheets_2025:Label": {
       "Convert text to numbers, dates, and formulas": [
-        "Prevod textu na čísla, dátumy a vzorce"
+        "Previesť text na čísla, dátumy a vzorce"
       ],
       "Destination": [
         "Cieľ"
@@ -6747,7 +6762,7 @@
     },
     "Sort menu options": {
       "Created by": [
-        "Vytvorené"
+        "Autor"
       ],
       "Last viewed first": [
         "Najskôr naposledy zobrazené"
@@ -7370,13 +7385,13 @@
         "Denný motív"
       ],
       "Decline invitation?": [
-        "Odmietnuť pozvanie?"
+        "Odmietnuť pozvánku?"
       ],
       "Delete older revisions?": [
         "Vymazať staršie revízie?"
       ],
       "Delete permanently": [
-        "Navždy zmazať"
+        "Natrvalo vymazať"
       ],
       "Desktop": [
         "Počítač"
@@ -7406,7 +7421,7 @@
         "Stiahnuť aplikáciu"
       ],
       "Editing paused": [
-        "Úprava pozastavená"
+        "Úpravy pozastavené"
       ],
       "Enable 2FA": [
         "Povoliť 2FA"
@@ -7469,10 +7484,10 @@
         "Vytvoriť kópiu"
       ],
       "Make a copy to your ${ DRIVE_APP_NAME }": [
-        "Vytvorte kópiu do svojho ${ DRIVE_APP_NAME }"
+        "Vytvoriť kópiu v ${ DRIVE_APP_NAME }"
       ],
       "Make a secure connection your default": [
-        "Nastavte zabezpečené pripojenie ako východzie"
+        "Nastavte zabezpečené pripojenie ako predvolené"
       ],
       "Migrate your organization to ${ BRAND_NAME }": [
         "Presuňte svoju organizáciu do ${ BRAND_NAME }"
@@ -7559,7 +7574,7 @@
         "Vyberte koniec platnosti odkazu"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -7652,13 +7667,13 @@
         "Vysvetlenie VPN"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "What can a VPN protect you from?": [
         "Pred čím vás môže VPN ochrániť?"
       ],
       "What is a VPN?": [
-        "Čo to je VPN?"
+        "Čo je VPN?"
       ],
       "When is it most important to use a VPN?": [
         "Kedy je najdôležitejšie používať VPN?"
@@ -7954,7 +7969,7 @@
     },
     "Warning": {
       "A change from another editor could not be read and is missing from this page.": [
-        "Zmena vykonaná v inom editore sa nepodarilo načítať a na tejto stránke chýba."
+        "Zmenu od iného spolupracovníka sa nepodarilo načítať a na tejto stránke chýba."
       ],
       "Reports are not end-to-end encrypted, please do not send any sensitive information.": [
         "Hlásenia nie sú zabezpečené end-to-end šifrovaním, neposielajte žiadne citlivé informácie, prosím."
