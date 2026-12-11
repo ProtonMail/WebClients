@@ -369,27 +369,12 @@ export const getRecoverySettings = ({
                         c('account_search_index').t`Password reset request`,
                     ],
                 },
-                signedInResetDisabledByAdministrator: {
-                    id: 'signed-in-reset-disabled-by-administrator',
-                    text: c('Title').t`Signed-in reset`,
-                    to: '',
-                    available: isNonPrivateMemberRecoveryAvailable,
-                    variant: SettingsLayoutVariant.Card,
-                },
                 qrCode: {
                     id: 'qr-code',
                     text: c('Title').t`QR code sign-in`,
                     to: '/qr-code',
-                    available: !isNonPrivateMemberRecoveryAvailable,
                     variant: SettingsLayoutVariant.Card,
                     keywords: [c('edm').t`Sign in with QR code`, c('account_search_index').t`Scan QR code`],
-                },
-                qrCodeDisabledByAdministrator: {
-                    id: 'qr-code-disabled-by-administrator',
-                    text: c('Title').t`QR code sign-in`,
-                    to: '',
-                    available: isNonPrivateMemberRecoveryAvailable,
-                    variant: SettingsLayoutVariant.Card,
                 },
                 emergencyContacts: {
                     id: 'emergency-contacts',
