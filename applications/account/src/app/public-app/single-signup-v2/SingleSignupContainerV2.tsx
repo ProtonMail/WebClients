@@ -134,7 +134,17 @@ import { getOfferedSignupConfiguration } from './offeredSignupConfiguration';
 import { useGetPassB2BAutoTrialEnabled } from './pass/useGetPassB2BAutoTrialEnabled';
 import { getSignupConfiguration } from './signupConfiguration';
 import { getSignupParameters } from './signupParameters';
-import { trackSignupAccountCreated, trackSignupPlanSelectionLoaded } from './telemetry/signupFunnelEvents';
+import {
+    SIGNUP_STEPS,
+    getAccountCreationFailureReason,
+    startSignupTracking,
+    setSignupAccountRequestPending,
+    stopSignupTracking,
+    trackSignupAccountCreated,
+    trackSignupFailed,
+    trackSignupHumanVerificationCompleted,
+    trackSignupPlanSelectionLoaded,
+} from './telemetry/signupFunnelEvents';
 import { useGetSignupConfigurationFlags } from './useGetSignupConfigurationFlags';
 
 const getPorkbunPaymentUrl = ({ data }: { data: Extract<SignupInviteParameters, { type: 'porkbun' }>['data'] }) => {
@@ -398,10 +408,19 @@ const SingleSignupContainerV2 = ({
 
     usePrefetchGenerateRecoveryKit();
 
+    // Set while rendering, not in an effect: the effects of the children run first and emit events too.
+    // `toApp` is the product of the page: the Calendar signup uses the Mail configuration, so `product` is not it.
+    startSignupTracking(toApp);
+    useEffect(() => {
+        // The cleanup stops the tracking: StrictMode then runs this effect again, which starts it back
+        startSignupTracking(toApp);
+        return stopSignupTracking;
+    }, [toApp]);
+
     const isSignedIn = !!model.session;
     useEffect(() => {
         if (model.step === Steps.Account && !isSignedIn) {
-            trackSignupPlanSelectionLoaded(product);
+            trackSignupPlanSelectionLoaded();
         }
     }, [model.step, isSignedIn]);
 
@@ -1453,7 +1472,7 @@ const SingleSignupContainerV2 = ({
             }
             if (cache.type === 'signup') {
                 const result = await handleSetupNewUser(cache, isRetry);
-                trackSignupAccountCreated(product);
+                trackSignupAccountCreated();
                 if (onboarding.signup) {
                     setModelDiff({
                         cache: result,
@@ -1493,10 +1512,12 @@ const SingleSignupContainerV2 = ({
             // A failed subscription of a provisioned deal stays on this step instead, with a retry.
             // Later steps already set up keys, so running the setup again isn't safe.
             if (error instanceof SubscriptionSetupError) {
+                trackSignupFailed(SIGNUP_STEPS.payment, ['api_error']);
                 setSetupError(error.message);
                 return;
             }
 
+            trackSignupFailed(SIGNUP_STEPS.accountCreation, [getAccountCreationFailureReason(error)]);
             await onStartAuth().catch(noop);
             handleError(error);
             setModelDiff({
@@ -1721,6 +1742,7 @@ const SingleSignupContainerV2 = ({
                         try {
                             const { accountData, subscriptionData } = data;
 
+                            setSignupAccountRequestPending(true);
                             await onPreSubmit?.();
                             await onStartAuth().catch(noop);
 
@@ -1762,6 +1784,9 @@ const SingleSignupContainerV2 = ({
                                     });
                                     // Keep the created user, with its password, so a failed setup can be retried
                                     setModelDiff({ cache: userCreationResult.cache });
+                                    if (userCreationResult.cache.humanVerificationResult) {
+                                        trackSignupHumanVerificationCompleted();
+                                    }
                                     return userCreationResult.cache;
                                 })();
                                 const setupCache = await handleSetupNewUser(userCreationCache);
@@ -1781,6 +1806,7 @@ const SingleSignupContainerV2 = ({
                                 });
                             } else {
                                 // A Bitcoin attempt created the user but failed to set it up, it's set up with this payment instead
+                                const isReusingUser = model.cache?.type === 'signup' && !!model.cache.userData;
                                 const createdCache =
                                     model.cache?.type === 'signup' && model.cache.userData
                                         ? { ...model.cache, subscriptionData }
@@ -1800,6 +1826,10 @@ const SingleSignupContainerV2 = ({
                                                           : SignupHumanVerification.DEFERRED,
                                               })
                                           ).cache;
+                                // A reused user already went through the verification of the first attempt
+                                if (!isReusingUser && createdCache.humanVerificationResult) {
+                                    trackSignupHumanVerificationCompleted();
+                                }
                                 setModelDiff({
                                     subscriptionData: createdCache.subscriptionData,
                                     cache: createdCache,
@@ -1817,10 +1847,20 @@ const SingleSignupContainerV2 = ({
                                 })
                             );
 
+                            // The user closed the human verification: the account is not created
+                            if (error?.cancel) {
+                                trackSignupFailed(SIGNUP_STEPS.humanVerification, ['cancelled']);
+                            } else {
+                                trackSignupFailed(SIGNUP_STEPS.accountCreation, [
+                                    getAccountCreationFailureReason(error),
+                                ]);
+                            }
                             handleError(error);
                             if (error?.config?.url?.endsWith?.('keys/setup')) {
                                 captureMessage(`Signup setup failure`);
                             }
+                        } finally {
+                            setSignupAccountRequestPending(false);
                         }
                     }}
                     mode={signupParameters.mode}

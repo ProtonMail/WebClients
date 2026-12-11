@@ -18,12 +18,7 @@ const setReplay = (isReplay: boolean) => {
         endReplay: vi.fn(),
         setDone: vi.fn(),
         startReplay: vi.fn(),
-        welcomeFlags: {
-            isWelcomeFlow: false,
-            hasGenericWelcomeStep: false,
-            isDone: false,
-            isReplay,
-        },
+        welcomeFlags: { isWelcomeFlow: false, hasGenericWelcomeStep: false, isDone: false, isReplay },
     });
 };
 
@@ -37,6 +32,7 @@ describe('onboarding flow dismissal', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         sessionStorage.clear();
+        rememberWebSignup('?welcome=true&signupProduct=Mail');
         setReplay(false);
     });
 
@@ -49,10 +45,7 @@ describe('onboarding flow dismissal', () => {
 
         const [event, payload] = vi.mocked(tracker.emit).mock.calls.at(-1) ?? [];
         expect(event?.event).toBe(TelemetryMailOnboardingEvents.flowDismissed);
-        expect(payload?.dimensions).toMatchObject({
-            flow: 'onboarding',
-            step: ONBOARDING_STEPS.themeSelection,
-        });
+        expect(payload?.dimensions).toMatchObject({ flow: 'onboarding', step: ONBOARDING_STEPS.themeSelection });
     });
 
     it('does not send flow_dismissed when no step was displayed', () => {
@@ -99,54 +92,21 @@ describe('onboarding flow dismissal', () => {
     });
 });
 
-describe('signup proof of concept', () => {
+describe('accounts that did not come from the web signup', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         sessionStorage.clear();
-        rememberWebSignup('?welcome=true&signupProduct=Mail');
         setReplay(false);
     });
 
-    const getPocEvents = () =>
-        vi
-            .mocked(tracker.emit)
-            .mock.calls.filter(([event]) => event.group === TelemetryMeasurementGroups.mailSignupOnboardingPoc);
-
-    it('sends the welcome step to the PoC group as authenticated, once', () => {
+    it('does not send any onboarding event', () => {
         const { result } = renderHook(() => useOnboardingTracking());
 
         result.current.trackStepLoaded(ONBOARDING_STEPS.welcome);
-        result.current.trackStepLoaded(ONBOARDING_STEPS.themeSelection);
+        result.current.trackStepCompleted(ONBOARDING_STEPS.welcome);
+        result.current.trackFlowFinished();
+        result.current.trackFlowDismissed();
 
-        const pocEvents = getPocEvents();
-        expect(pocEvents).toHaveLength(1);
-        expect(pocEvents[0][1]).toMatchObject({
-            dimensions: {
-                flow: 'onboarding',
-                product: 'mail',
-                authState: 'authenticated',
-                step: ONBOARDING_STEPS.welcome,
-            },
-        });
-    });
-
-    it('does not send it when the account was not created by the web signup', () => {
-        sessionStorage.clear();
-        const { result } = renderHook(() => useOnboardingTracking());
-
-        result.current.trackStepLoaded(ONBOARDING_STEPS.welcome);
-
-        expect(getPocEvents()).toHaveLength(0);
-        // The regular onboarding events are not affected
-        expect(getEmittedEvents()).toHaveLength(1);
-    });
-
-    it('does not send it on a replay', () => {
-        setReplay(true);
-        const { result } = renderHook(() => useOnboardingTracking());
-
-        result.current.trackStepLoaded(ONBOARDING_STEPS.welcome);
-
-        expect(getPocEvents()).toHaveLength(0);
+        expect(tracker.emit).not.toHaveBeenCalled();
     });
 });

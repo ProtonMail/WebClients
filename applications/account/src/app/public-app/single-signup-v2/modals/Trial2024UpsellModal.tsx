@@ -198,7 +198,12 @@ const Trial2024UpsellModal = ({
                     loading={loading}
                     onClick={async () => {
                         void telemetry?.upsell?.();
-                        await withLoading(onConfirm(checkTrialResult.planData).then(() => onClose?.()));
+                        await withLoading(
+                            onConfirm(checkTrialResult.planData).then(() => {
+                                telemetry?.upsellConfirmed?.();
+                                onClose?.();
+                            })
+                        );
                     }}
                 >
                     {c('Action').t`Get limited-time offer`}

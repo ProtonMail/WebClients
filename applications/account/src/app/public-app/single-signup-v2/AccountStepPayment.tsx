@@ -49,6 +49,7 @@ import AccountStepPaymentSummary from './AccountStepPaymentSummary';
 import Guarantee from './Guarantee';
 import { useSignupV2Theme } from './SignupV2ThemeProvider';
 import type { OptimisticOptions, SignupModelV2, SignupParameters2 } from './interface';
+import { SIGNUP_STEPS, trackSignupFailed, trackSignupPaymentCompleted } from './telemetry/signupFunnelEvents';
 
 export interface AccountStepPaymentRef {
     process: () => void;
@@ -191,6 +192,7 @@ const AccountStepPayment = ({
                 }
 
                 const type = chargeablePaymentParameters.type;
+                trackSignupPaymentCompleted(type);
                 let paymentType: 'cc' | 'pp' | 'btc';
                 if (type === PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL) {
                     paymentType = 'pp';
@@ -271,6 +273,9 @@ const AccountStepPayment = ({
             try {
                 await processor.processPaymentToken();
             } catch (error) {
+                // Errors flagged `ignore` are expected ones the user already sees (declined card, form validation, cancelled
+                // popup or 3DS): they are not API failures
+                trackSignupFailed(SIGNUP_STEPS.payment, [(error as any)?.ignore ? 'payment_refused' : 'api_error']);
                 tracePaymentError(error, {
                     component: 'single-signup-v2-account-step-payment',
                     subscription: model.session?.subscription,
