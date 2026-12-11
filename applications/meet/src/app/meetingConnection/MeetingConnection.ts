@@ -10,6 +10,7 @@ import {
     roomJoined,
     selectJoinedRoom,
     setIsReconnecting,
+    setIsWebsocketReconnecting,
     setJoinedRoom,
     setMlsRetrying,
     setReconnectionFailed,
@@ -39,6 +40,7 @@ import { MEETING_ENDING_DISCONNECT_REASONS } from '../utils/connectionErrors';
 import { isExpectedApiFailure } from '../utils/isExpectedApiFailure';
 import type { MeetCoreClient } from '../wasm/MeetCoreClient';
 import { leaveMeetingOrRestart } from '../wasm/meetCoreStallRecovery';
+import { ConnectionHealthCheck } from './ConnectionHealthCheck';
 import { ConnectionTelemetry, type RejoinRun } from './ConnectionTelemetry';
 import { type RejoinOutcome, runRejoinAttempts } from './rejoinAttempts';
 import {
@@ -47,7 +49,7 @@ import {
     canStartAutomaticRejoinRun,
     recordAutomaticRejoinRunStart,
 } from './rejoinRunLimit';
-import type { UseMeetingConnectionResult } from './useMeetingConnection';
+import type { ConnectWithMlsParams, ConnectWithMlsResult, ConnectionRun } from './useMeetingConnection';
 
 export type RejoinStatus = RejoinOutcome['status'] | 'skipped';
 
@@ -81,9 +83,8 @@ interface MeetingConnectionDependencies {
     store: MeetStore;
     api: Api;
     getFlag: ReturnType<typeof useGetFlag>;
-    connectWithMls: UseMeetingConnectionResult['connectWithMls'];
+    connectWithMls: (params: ConnectWithMlsParams, run: ConnectionRun) => Promise<ConnectWithMlsResult>;
     reportMeetError: ReportMeetError;
-    disallowHealthCheck: () => void;
     cleanupMlsState: () => void;
     showMeetingEnded: () => void;
     onMeetingLeft: (reason: DisconnectReason | undefined) => void;
@@ -103,21 +104,52 @@ export class MeetingConnection {
 
     private automaticRunStartTimesMs: readonly number[] = [];
 
+    private generation = 0;
+
     private readonly telemetry: ConnectionTelemetry;
+
+    private readonly healthCheck: ConnectionHealthCheck;
 
     constructor(private readonly dependencies: MeetingConnectionDependencies) {
         this.telemetry = new ConnectionTelemetry(dependencies);
+        this.healthCheck = new ConnectionHealthCheck({
+            ...dependencies,
+            onMlsOutOfDate: () => this.handleConnectionLost(RejoinReasonInfo.EpochMismatch),
+            onWebsocketReconnectingChanged: (isReconnecting) =>
+                dependencies.store.dispatch(setIsWebsocketReconnecting(isReconnecting)),
+        });
     }
 
     isReconnecting = () => this.rejoinController !== null;
+
+    connectWithMls = (params: ConnectWithMlsParams) => {
+        const generation = this.generation;
+        const isCurrentRun = () => generation === this.generation;
+        return this.dependencies.connectWithMls(params, {
+            startHealthCheck: () => {
+                if (isCurrentRun()) {
+                    this.healthCheck.start();
+                }
+            },
+            stopHealthCheck: this.stopHealthCheck,
+            onMlsSyncFailed: () => {
+                if (isCurrentRun()) {
+                    this.handleConnectionLost(RejoinReasonInfo.EpochMismatch);
+                }
+            },
+        });
+    };
+
+    stopHealthCheck = () => {
+        this.generation += 1;
+        this.healthCheck.stop();
+    };
 
     rejoin = async (reason: RejoinReasonInfo, { manual = false }: { manual?: boolean } = {}): Promise<RejoinStatus> => {
         const {
             store,
             meetCoreClient,
-            connectWithMls,
             reportMeetError,
-            disallowHealthCheck,
             cleanupMlsState,
             showMeetingEnded,
             getDisplayName,
@@ -151,7 +183,7 @@ export class MeetingConnection {
         store.dispatch(setIsReconnecting(true));
         store.dispatch(setReconnectionFailed(false));
         store.dispatch(setMlsRetrying(false));
-        disallowHealthCheck();
+        this.stopHealthCheck();
 
         const meetingLinkName = meetingLinkNameRef.current;
         const meetingPassword = selectMeetingPassword(store.getState());
@@ -169,7 +201,7 @@ export class MeetingConnection {
                 return;
             }
             const state = store.getState();
-            await connectWithMls({
+            await this.connectWithMls({
                 meetingLinkName,
                 meetingPassword,
                 displayName,
@@ -236,7 +268,7 @@ export class MeetingConnection {
                 return 'cancelled';
             }
         }
-        disallowHealthCheck();
+        this.stopHealthCheck();
         cleanupMlsState();
 
         store.dispatch(setIsReconnecting(false));
@@ -287,6 +319,7 @@ export class MeetingConnection {
             room.off(RoomEvent.ConnectionStateChanged, this.handleConnectionStateChanged);
             room.off(RoomEvent.Reconnected, this.handleReconnected);
             this.clearReconnectStallTimeout();
+            this.stopHealthCheck();
             this.rejoinController?.abort();
         };
     };
@@ -305,8 +338,8 @@ export class MeetingConnection {
     };
 
     private rejoinAfterDisconnect = (reason: DisconnectReason | undefined) => {
-        const { store, reportMeetError, disallowHealthCheck, joinedRoomLoggedRef } = this.dependencies;
-        disallowHealthCheck();
+        const { store, reportMeetError, joinedRoomLoggedRef } = this.dependencies;
+        this.stopHealthCheck();
         store.dispatch(setIsReconnecting(true));
         store.dispatch(setJoinedRoom(false));
         joinedRoomLoggedRef.current = false;
@@ -326,7 +359,6 @@ export class MeetingConnection {
             store,
             meetCoreClient,
             reportMeetError,
-            disallowHealthCheck,
             cleanupMlsState,
             onMeetingLeft,
             meetingLinkNameRef,
@@ -340,7 +372,7 @@ export class MeetingConnection {
         }
         instantMeetingRef.current = false;
         mlsSetupDone.current = false;
-        disallowHealthCheck();
+        this.stopHealthCheck();
         store.dispatch(setJoinedRoom(false));
         joinedRoomLoggedRef.current = false;
         if (!this.isReconnecting()) {
@@ -383,7 +415,11 @@ export class MeetingConnection {
             level: 'warning',
             context: { timeoutMs: LIVEKIT_RECONNECT_STALL_TIMEOUT_MS },
         });
-        void this.rejoin(RejoinReasonInfo.LivekitConnectionTimeout);
+        this.handleConnectionLost(RejoinReasonInfo.LivekitConnectionTimeout);
+    };
+
+    private handleConnectionLost = (reason: RejoinReasonInfo) => {
+        void this.rejoin(reason);
     };
 
     private handleReconnected = async () => {

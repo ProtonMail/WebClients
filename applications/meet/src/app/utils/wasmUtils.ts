@@ -59,6 +59,22 @@ interface SetupWasmDependenciesParameters {
 }
 
 let keyPollIntervalId: ReturnType<typeof setInterval> | null = null;
+let pollForNewGroupKey: (() => Promise<void>) | null = null;
+
+const stopGroupKeyPolling = () => {
+    if (keyPollIntervalId !== null) {
+        clearInterval(keyPollIntervalId);
+        keyPollIntervalId = null;
+    }
+};
+
+export const startGroupKeyPolling = () => {
+    stopGroupKeyPolling();
+
+    keyPollIntervalId = setInterval(() => {
+        void pollForNewGroupKey?.();
+    }, 5_000);
+};
 
 export const installWaitingRoomCallbackNamespaces = () => {
     window.joinDecisionEvent = {
@@ -74,10 +90,8 @@ export const installWaitingRoomCallbackNamespaces = () => {
 };
 
 export const cleanupWasmDependencies = () => {
-    if (keyPollIntervalId !== null) {
-        clearInterval(keyPollIntervalId);
-        keyPollIntervalId = null;
-    }
+    stopGroupKeyPolling();
+    pollForNewGroupKey = null;
 
     window.newGroupKeyEvent = { new_group_key_for: async () => {} };
     window.livekitAdminChangeEvent = {
@@ -138,13 +152,13 @@ export const setupWasmDependencies = ({
         onLivekitAdminChange: undefined,
     });
 
-    keyPollIntervalId = setInterval(async () => {
+    pollForNewGroupKey = async () => {
         const groupKeyInfo = await getGroupKeyInfo().catch(() => null);
         if (groupKeyInfo && groupKeyInfo.epoch !== lastEpoch) {
             lastEpoch = groupKeyInfo.epoch;
             await onNewGroupKeyInfo(groupKeyInfo.key, groupKeyInfo.epoch);
         }
-    }, 5_000);
+    };
 };
 
 interface SetupLiveKitAdminChangeEventParameters {

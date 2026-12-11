@@ -71,7 +71,7 @@ export interface MeetingAccessDetails {
     websocketUrl: string;
 }
 
-interface ConnectWithMlsParams {
+export interface ConnectWithMlsParams {
     meetingLinkName: string;
     meetingPassword: string;
     displayName: string;
@@ -85,6 +85,12 @@ interface ConnectWithMlsParams {
     signal?: AbortSignal;
     notifyMlsErrors: MlsErrorNotifications;
     silencedAccessTokenErrors?: boolean | number[];
+}
+
+export interface ConnectionRun {
+    startHealthCheck: () => void;
+    stopHealthCheck: () => void;
+    onMlsSyncFailed: () => void;
 }
 
 type ConnectionInfo = Awaited<ReturnType<UseLiveKitConnectionResult['connectWithStunFallbackToTurnRelay']>>;
@@ -135,6 +141,7 @@ export interface UseMeetingConnectionResult {
     performFullReconnection: PerformFullReconnection;
     cancelReconnection: () => void;
     connectWithMls: (params: ConnectWithMlsParams) => Promise<ConnectWithMlsResult>;
+    stopHealthCheck: () => void;
     connectionPath: ConnectionPath;
 }
 
@@ -187,21 +194,24 @@ export const useMeetingConnection = ({
 
     // Shared connect sequence used by both the initial join (useJoinFlow) and reconnection.
     const connectWithMls = useStableCallback(
-        async ({
-            meetingLinkName,
-            meetingPassword: password,
-            displayName: displayNameArg,
-            timeoutMs,
-            queryParticipantsCount = false,
-            desiredCameraState,
-            desiredMicrophoneState,
-            resetParticipantsBeforeFetch = false,
-            isWaitingRoom = false,
-            accessDetails,
-            signal,
-            notifyMlsErrors,
-            silencedAccessTokenErrors,
-        }: ConnectWithMlsParams): Promise<ConnectWithMlsResult> => {
+        async (
+            {
+                meetingLinkName,
+                meetingPassword: password,
+                displayName: displayNameArg,
+                timeoutMs,
+                queryParticipantsCount = false,
+                desiredCameraState,
+                desiredMicrophoneState,
+                resetParticipantsBeforeFetch = false,
+                isWaitingRoom = false,
+                accessDetails,
+                signal,
+                notifyMlsErrors,
+                silencedAccessTokenErrors,
+            }: ConnectWithMlsParams,
+            run: ConnectionRun
+        ): Promise<ConnectWithMlsResult> => {
             const fetchAccessDetails = async () => {
                 const sanitizedDisplayName = sanitizeMessage(displayNameArg);
                 const encryptedDisplayName = decryptionKeyRef.current
@@ -241,7 +251,14 @@ export const useMeetingConnection = ({
 
             const t1 = performance.now();
             const setupMls = () =>
-                handleMlsSetup(meetingLinkName, accessToken, password, isWaitingRoom, notifyMlsErrors);
+                handleMlsSetup(
+                    meetingLinkName,
+                    accessToken,
+                    password,
+                    isWaitingRoom,
+                    notifyMlsErrors,
+                    run.onMlsSyncFailed
+                );
             const { key: groupKey, epoch } =
                 (await callMeetCoreWithinDeadline(meetCoreClient, setupMls, {
                     name: 'joinMeeting',
@@ -314,7 +331,7 @@ export const useMeetingConnection = ({
                         context: { error: leaveError },
                     });
                 }
-                disallowHealthCheck();
+                run.stopHealthCheck();
                 cleanupMlsState();
                 throw livekitError;
             }
@@ -323,7 +340,7 @@ export const useMeetingConnection = ({
                 signal.throwIfAborted();
             }
 
-            allowHealthCheck();
+            run.startHealthCheck();
 
             await participantsFetch;
 
@@ -340,9 +357,17 @@ export const useMeetingConnection = ({
         }
     );
 
+    const legacyConnectionRun: ConnectionRun = {
+        startHealthCheck: allowHealthCheck,
+        stopHealthCheck: disallowHealthCheck,
+        onMlsSyncFailed: () => triggerFullReconnectionRef.current(RejoinReasonInfo.EpochMismatch),
+    };
+    const connectWithMlsInLegacyRun = useStableCallback((params: ConnectWithMlsParams) =>
+        connectWithMls(params, legacyConnectionRun)
+    );
+
     const getDisplayName = useStableCallback(() => displayName);
     const stableReportMeetError = useStableCallback(reportMeetError);
-    const stableDisallowHealthCheck = useStableCallback(disallowHealthCheck);
     const stableCleanupMlsState = useStableCallback(cleanupMlsState);
     const stableShowMeetingEnded = useStableCallback(showMeetingEnded);
 
@@ -356,7 +381,6 @@ export const useMeetingConnection = ({
                   getFlag,
                   connectWithMls,
                   reportMeetError: stableReportMeetError,
-                  disallowHealthCheck: stableDisallowHealthCheck,
                   cleanupMlsState: stableCleanupMlsState,
                   showMeetingEnded: stableShowMeetingEnded,
                   onMeetingLeft,
@@ -517,7 +541,7 @@ export const useMeetingConnection = ({
                 return;
             }
             const state = store.getState();
-            await connectWithMls({
+            await connectWithMlsInLegacyRun({
                 meetingLinkName,
                 meetingPassword,
                 displayName,
@@ -634,7 +658,9 @@ export const useMeetingConnection = ({
     // Keep the stable ref in sync so callbacks registered before performFullReconnection was defined
     // (e.g. useConnectionHealthCheck's onMlsFailed) always call the latest version.
     useEffect(() => {
-        triggerFullReconnectionRef.current = connection?.rejoin ?? performFullReconnection;
+        if (!connection) {
+            triggerFullReconnectionRef.current = performFullReconnection;
+        }
     }, [connection, performFullReconnection, triggerFullReconnectionRef]);
 
     if (connection) {
@@ -643,7 +669,8 @@ export const useMeetingConnection = ({
             websocketUrlRef,
             performFullReconnection: connection.rejoin,
             cancelReconnection: connection.cancelRejoin,
-            connectWithMls,
+            connectWithMls: connection.connectWithMls,
+            stopHealthCheck: connection.stopHealthCheck,
             connectionPath: 'class',
         };
     }
@@ -653,7 +680,8 @@ export const useMeetingConnection = ({
         websocketUrlRef,
         performFullReconnection,
         cancelReconnection,
-        connectWithMls,
+        connectWithMls: connectWithMlsInLegacyRun,
+        stopHealthCheck: disallowHealthCheck,
         connectionPath: 'legacy',
     };
 };

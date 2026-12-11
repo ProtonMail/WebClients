@@ -1,6 +1,6 @@
 import { type MutableRefObject, useEffect, useRef } from 'react';
 
-import { MeetCoreErrorEnum, MlsSyncStateInfo, RejoinReasonInfo } from '@proton-meet/proton-meet-core';
+import { MeetCoreErrorEnum, MlsSyncStateInfo } from '@proton-meet/proton-meet-core';
 import { c } from 'ttag';
 
 import useAuthentication from '@proton/components/hooks/useAuthentication';
@@ -20,6 +20,7 @@ import {
     setupAgentPendingEvent,
     setupLiveKitAdminChangeEvent,
     setupWasmDependencies,
+    startGroupKeyPolling,
 } from '../../utils/wasmUtils';
 import { getMeetCoreErrorName } from '../../wasm/meetCoreError';
 import { useLiveCaptionsFeatureEnabled } from '../captions/useLiveCaptionsFeatureEnabled';
@@ -29,7 +30,6 @@ interface UseMlsSessionParams {
     getGroupKeyInfo: () => Promise<{ key: string; epoch: bigint }>;
     onNewGroupKeyInfo: (key: string, epoch: bigint) => Promise<void>;
     updateAdminParticipant: (meetingLinkName: string, participantUid: string, participantType: Number) => Promise<void>;
-    triggerFullReconnectionRef: MutableRefObject<(reason: RejoinReasonInfo) => void>;
     currentKeyRef: MutableRefObject<string | null>;
     refreshMlsGroupState: (epoch: bigint) => Promise<void>;
 }
@@ -44,7 +44,8 @@ export interface UseMlsSessionResult {
         accessToken: string,
         meetingPassword: string,
         isWaitingRoom: boolean,
-        notifyErrors: MlsErrorNotifications
+        notifyErrors: MlsErrorNotifications,
+        onSyncFailed: () => void
     ) => Promise<{ key: string; epoch: bigint } | undefined>;
 }
 
@@ -64,7 +65,6 @@ export const useMlsSession = ({
     getGroupKeyInfo,
     onNewGroupKeyInfo,
     updateAdminParticipant,
-    triggerFullReconnectionRef,
     currentKeyRef,
     refreshMlsGroupState,
 }: UseMlsSessionParams): UseMlsSessionResult => {
@@ -195,7 +195,8 @@ export const useMlsSession = ({
         accessToken: string,
         meetingPassword: string,
         isWaitingRoom: boolean,
-        notifyErrors: MlsErrorNotifications
+        notifyErrors: MlsErrorNotifications,
+        onSyncFailed: () => void
     ): Promise<{ key: string; epoch: bigint } | undefined> => {
         if (!mlsSetupDone.current) {
             mlsSetupDone.current = true;
@@ -208,7 +209,7 @@ export const useMlsSession = ({
                         dispatch(setMlsRetrying(true));
                     } else if (state === MlsSyncStateInfo.Failed) {
                         dispatch(setMlsRetrying(false));
-                        triggerFullReconnectionRef.current(RejoinReasonInfo.EpochMismatch);
+                        onSyncFailed();
                     } else if (state === MlsSyncStateInfo.Success) {
                         dispatch(setMlsRetrying(false));
                     }
@@ -221,6 +222,8 @@ export const useMlsSession = ({
             const sessionId = authentication.hasSession() ? authentication.getUID() : null;
 
             await meetCoreClient.joinMeeting(accessToken, meetingLinkName, meetingPassword, sessionId, isWaitingRoom);
+
+            startGroupKeyPolling();
 
             await meetCoreClient.setMlsGroupUpdateHandler();
             await meetCoreClient.setLiveKitAdminChangeHandler();
