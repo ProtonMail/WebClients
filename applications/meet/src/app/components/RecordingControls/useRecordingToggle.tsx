@@ -86,7 +86,7 @@ export const useRecordingToggle = () => {
 
     const handleStopRecording = async () => {
         setShowStopRecordingConfirmation(false);
-        await finishRecording();
+        await finishRecording({ stopReason: 'user' });
         sendMeetActionsEvent(TelemetryMeetActionsEvents.recording_toggled, {
             state: 'off',
             outcome: store.getState().recordings.status === 'error' ? 'failed' : 'success',

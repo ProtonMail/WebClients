@@ -123,7 +123,7 @@ export const MeetContainer = ({
 
     const leaveWithStopRecording = useStableCallback(async () => {
         try {
-            await finishRecording();
+            await finishRecording({ stopReason: 'leave' });
         } finally {
             await handleLeave();
         }
@@ -131,7 +131,7 @@ export const MeetContainer = ({
 
     const endMeetingWithStopRecording = useStableCallback(async () => {
         try {
-            await finishRecording();
+            await finishRecording({ stopReason: 'end_meeting' });
         } finally {
             await handleEndMeeting();
         }
@@ -139,7 +139,7 @@ export const MeetContainer = ({
 
     const meetingExpiredWithStopRecording = useStableCallback(async () => {
         try {
-            await finishRecording();
+            await finishRecording({ stopReason: 'meeting_expired' });
         } finally {
             await handleMeetingExpired();
         }

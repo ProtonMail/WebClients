@@ -13,7 +13,7 @@ export interface RecordingSessionOptions {
     isWebCodecs: boolean;
     userId: string;
     reportMeetError: ReportMeetError;
-    onRuntimeError: () => void;
+    onRuntimeError: (error: Error | null) => void;
     // Called when OPFS quota is reached during recording
     onStorageFull: (hasWrittenData: boolean) => void;
     // Called when writing to OPFS fails for any other reason
