@@ -76,9 +76,7 @@ describe('Sidebar storage link', () => {
             subscriptions: [buildSubscription(PLANS.VPN2024), buildSubscription(PLANS.DRIVE)],
         });
 
-        expect(getStorageLinkHref()).toBe(
-            '/drive/dashboard?ref=upsell_drive-button-storage&target=compare&plan=drive2022'
-        );
+        expect(getStorageLinkHref()).toBe('/drive/checkout/drive2022?ref=upsell_drive-button-storage&target=compare');
     });
 
     it('shows no link when the subscription that covers the app cannot add storage', () => {

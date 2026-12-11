@@ -74,7 +74,7 @@ describe('useLumoPlusUpsellButtonConfig', () => {
         mockLumoPlan({ b2b: true });
         const { result } = renderHook(() => useLumoPlusUpsellButtonConfig(LUMO_UPSELL_PATHS.CHAT_HISTORY));
 
-        expect(result.current?.path).toBe('/dashboard?totalLumo=1');
+        expect(result.current?.path).toBe('/checkout?totalLumo=1');
         expect(result.current?.onUpgrade).toBeUndefined();
         expect(openSubscriptionModal).not.toHaveBeenCalled();
     });

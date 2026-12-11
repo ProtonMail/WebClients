@@ -6,8 +6,8 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Card } from '@proton/atoms/Card/Card';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { PLANS } from '@proton/payments/core/constants';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { VPN_CONNECTIONS } from '@proton/shared/lib/constants';
 import { canPay, isPaid } from '@proton/shared/lib/user/helpers';
 
@@ -24,7 +24,7 @@ const VpnUpgradeSection = () => {
     }
 
     const planName = vpnPlan.Title;
-    const upgradeSearch = getSubscriptionSearchParamsString({ plan: targetPlan });
+    const upgradePath = getCheckoutPath({ plan: targetPlan });
 
     return (
         <SettingsSectionWide>
@@ -37,7 +37,7 @@ const VpnUpgradeSection = () => {
                     )}
                 </p>
 
-                <ButtonLike color="norm" as={SettingsLink} path={`/dashboard?${upgradeSearch}`}>
+                <ButtonLike color="norm" as={SettingsLink} path={upgradePath}>
                     {c('Action').t`Upgrade`}
                 </ButtonLike>
             </Card>

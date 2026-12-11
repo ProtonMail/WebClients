@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { c } from 'ttag';
 
 import { useConfig } from '@proton/app-context/useConfig';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import type { PLANS } from '@proton/payments/core/constants';
-import {
-    type SubscriptionSearchParams,
-    getSubscriptionSearchParamsString,
-} from '@proton/payments/core/subscription/search-params';
+import type { SubscriptionSearchParams } from '@proton/payments/core/subscription/search-params';
 import { TelemetryAccountSignupEvents } from '@proton/shared/lib/api/telemetry';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
@@ -38,9 +36,11 @@ const SignInToLink = ({
     };
 
     if (APP_NAME === APPS.PROTONACCOUNT) {
-        const search = getSubscriptionSearchParamsString({ ...planOptions, ref: 'signup', email: details?.email });
         // On account we simply refresh the page with a direct local link
-        const pathname = `/vpn/dashboard?${search}`;
+        const pathname = getCheckoutPath(
+            { ...planOptions, ref: 'signup', email: details?.email },
+            APPS.PROTONVPN_SETTINGS
+        );
         return (
             // The link is deliberately not navigable while disabled, so it has no href to be keyboard accessible with.
             // eslint-disable-next-line jsx-a11y/anchor-is-valid
@@ -55,9 +55,8 @@ const SignInToLink = ({
         );
     }
 
-    const search = getSubscriptionSearchParamsString({ ...planOptions, ref: 'signup' });
     const signInTo = {
-        pathname: `/dashboard?${search}`,
+        pathname: getCheckoutPath({ ...planOptions, ref: 'signup' }),
         ...(details
             ? {
                   state: {

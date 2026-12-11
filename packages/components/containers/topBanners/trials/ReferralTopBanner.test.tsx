@@ -89,11 +89,11 @@ describe('ReferralTopBanner', () => {
 
         expect(screen.getByRole('button', { name: 'Get Pass Plus' })).toHaveAttribute(
             'href',
-            '/pass/dashboard?fixedPlan=true&cycle=12&target=checkout&plan=pass2023'
+            '/pass/checkout/pass2023?fixedPlan=true&cycle=12&target=checkout'
         );
         expect(screen.getByRole('button', { name: 'Explore other plans' })).toHaveAttribute(
             'href',
-            '/pass/dashboard?cycle=12&target=compare&plan=pass2023'
+            '/pass/checkout/pass2023?cycle=12&target=compare'
         );
     });
 });

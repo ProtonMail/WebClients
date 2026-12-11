@@ -21,9 +21,9 @@ import useUserVPN from '@proton/components/hooks/useUserVPN';
 import useVPNLogicals from '@proton/components/hooks/useVPNLogicals';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
+import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { PLANS } from '@proton/payments/core/constants';
 import { type CountryOptions, getCountryOptions, getLocalizedCountryByAbbr } from '@proton/payments/core/countries';
-import { getSubscriptionSearchParamsString } from '@proton/payments/core/subscription/search-params';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { SORT_DIRECTION, VPN_APP_NAME, VPN_CONNECTIONS, VPN_HOSTNAME } from '@proton/shared/lib/constants';
 import { getPlanOrAppNameText } from '@proton/shared/lib/i18n/ttag';
@@ -552,7 +552,7 @@ const OpenVPNConfigurationSection = ({
                                 <ButtonLike
                                     as={SettingsLink}
                                     color="norm"
-                                    path={`/dashboard?${getSubscriptionSearchParamsString({ plan: PLANS.VPN2024 })}`}
+                                    path={getCheckoutPath({ plan: PLANS.VPN2024 })}
                                 >
                                     {getPlanOrAppNameText(vpnPlus)}
                                 </ButtonLike>

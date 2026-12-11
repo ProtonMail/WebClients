@@ -61,7 +61,7 @@ describe('LegacyReferralTopBanner', () => {
 
         expect(screen.getByRole('link', { name: 'Continue using Drive Plus 200 GB' })).toHaveAttribute(
             'href',
-            '/drive/dashboard?ref=upsell_drive-banner-trial-will-end&target=compare&plan=drive2022'
+            '/drive/checkout/drive2022?ref=upsell_drive-banner-trial-will-end&target=compare'
         );
     });
 });
