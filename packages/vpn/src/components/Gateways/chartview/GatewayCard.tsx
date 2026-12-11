@@ -1,6 +1,7 @@
 import { c, msgid } from 'ttag';
 
 import { Card } from '@proton/atoms/Card/Card';
+import useModalState from '@proton/components/components/modalTwo/useModalState';
 import { VisibilityTracker } from '@proton/components/components/visibility/VisibilityTracker';
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { IcServers } from '@proton/icons/icons/IcServers';
@@ -10,6 +11,7 @@ import type { Gateway } from '../../../types/Gateway';
 import { ConnectedUsersPill } from './ConnectedUsersPill';
 import { GatewayAccess } from './GatewayAccess';
 import { GatewayActionsMenu } from './GatewayActionsMenu';
+import { GatewayEditDrawer } from './GatewayEditDrawer';
 import { useGatewaysChartViewContext } from './GatewaysChartViewContext';
 import { ServerLoadCard } from './ServerLoadCard';
 import { getConnectedUsersNow } from './getConnectedUsersNow';
@@ -29,6 +31,7 @@ interface Props {
 export const GatewayCard = ({ gateway }: Props) => {
     const { canViewGateways, users, groups, provisioningDuration } = useGatewaysChartViewContext();
     const { state, load } = useGatewayTimelines(gateway);
+    const [editDrawerProps, setEditDrawerOpen, renderEditDrawer] = useModalState();
 
     const logicalServerPairs = getLogicalServerPairs(gateway);
     const serverIds = logicalServerPairs.map(({ server }) => server.ID).join();
@@ -61,9 +64,10 @@ export const GatewayCard = ({ gateway }: Props) => {
                     {canViewGateways && (
                         <div className="flex flex-nowrap items-center gap-2 shrink-0">
                             {logicalServerPairs.length > 0 && <ConnectedUsersPill connectedUsers={connectedUsersNow} />}
-                            <GatewayActionsMenu />
+                            <GatewayActionsMenu onEdit={() => setEditDrawerOpen(true)} />
                         </div>
                     )}
+                    {renderEditDrawer && <GatewayEditDrawer {...editDrawerProps} />}
                 </div>
 
                 {logicalServerPairs.length > 0 && (
