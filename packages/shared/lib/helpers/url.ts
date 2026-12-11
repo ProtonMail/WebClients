@@ -210,12 +210,18 @@ const doesHostnameLookLikeIP = (hostname: string) => {
     return /\d$/.test(hostname) || hostname.includes(':');
 };
 
+/**
+ * Whether services can't be reached on a subdomain of the url, on localhost, an IP address or a DoH
+ * domain, and are reached under an `/api` path prefix of the same origin instead.
+ */
+export const getUsesApiPathPrefix = (url: URL) => {
+    return url.hostname === 'localhost' || getIsDohDomain(url.origin) || doesHostnameLookLikeIP(url.hostname);
+};
+
 export const getApiSubdomainUrl = (pathname: string, origin: string) => {
     const url = new URL('', origin);
 
-    const usePathPrefix =
-        url.hostname === 'localhost' || getIsDohDomain(url.origin) || doesHostnameLookLikeIP(url.hostname);
-    if (usePathPrefix) {
+    if (getUsesApiPathPrefix(url)) {
         url.pathname = `/api${pathname}`;
         return url;
     }
