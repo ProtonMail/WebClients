@@ -8,6 +8,7 @@ import useLoading from '@proton/hooks/useLoading';
 import { PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 import { dateLocale } from '@proton/shared/lib/i18n';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import { usePassBridge } from '../../../lib/bridge/PassBridgeProvider';
 import type { MonitorReport, UsageReport } from '../../../lib/organization/types';
@@ -51,6 +52,7 @@ type Reports = Map<Page, MemberMonitorReport[]>;
 export const usePassReports = (upgradeRequired: boolean) => {
     const { organization } = usePassBridge();
     const handleError = useErrorHandler();
+    const showCompromised = useFlag('PassCompromisedPasswordsReport');
     const [loading, withLoading] = useLoading(!upgradeRequired);
     const [exportingMonitor, withExportingMonitor] = useLoading();
     const [exportingUsage, withExportingUsage] = useLoading();
@@ -77,11 +79,34 @@ export const usePassReports = (upgradeRequired: boolean) => {
     };
 
     const handleMonitorDownloadClick = async () => {
+        const header = [
+            c('Title').t`User`,
+            c('Title').t`Reused passwords`,
+            c('Title').t`Inactive 2FA`,
+            c('Title').t`Weak passwords`,
+            ...(showCompromised ? [c('Title').t`Compromised passwords`] : []),
+            c('Title').t`Excluded items`,
+            c('Title').t`Email breaches`,
+            c('Title').t`Last updated`,
+        ];
+
         const csv = intoMonitorReports(await fetchAllReports()).reduce(
             (acc, item) =>
                 acc +
-                `"${item.primaryEmail}","${item.ReusedPasswords ?? ''}","${item.Inactive2FA ?? ''}","${item.WeakPasswords ?? ''}","${item.ExcludedItems ?? ''}","${item.emailBreachCount}","${formatDate(item.ReportTime)}"\n`,
-            `${c('Title').t`User`},${c('Title').t`Reused passwords`},${c('Title').t`Inactive 2FA`},${c('Title').t`Weak passwords`},${c('Title').t`Excluded items`},${c('Title').t`Email breaches`},${c('Title').t`Last updated`}\n`
+                [
+                    item.primaryEmail,
+                    item.ReusedPasswords,
+                    item.Inactive2FA,
+                    item.WeakPasswords,
+                    ...(showCompromised ? [item.CompromisedPasswords] : []),
+                    item.ExcludedItems,
+                    item.emailBreachCount,
+                    formatDate(item.ReportTime),
+                ]
+                    .map((value) => `"${value ?? ''}"`)
+                    .join(',') +
+                '\n',
+            `${header.join(',')}\n`
         );
 
         const blob = new Blob([csv], { type: 'text/csv' });
