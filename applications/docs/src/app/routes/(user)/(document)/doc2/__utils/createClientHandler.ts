@@ -6,6 +6,7 @@ import { EventTypeEnum } from '@proton/docs-proto/Event/EventTypeEnum'
 import { EditorEvent } from '@proton/docs-shared/Bridge/EditorEvent'
 import type { WordCountInfoCollection } from '@proton/docs-shared/WordCount/WordCountTypes'
 import type { LoggerInterface } from '@proton/docs-shared/logs'
+import { TelemetryDocsEvents } from '@proton/shared/lib/api/telemetry'
 import type { FeatureFlag } from '@proton/unleash/Flags'
 import type { Comment, CommentThread, CommentsSnapshot, SessionComments } from '@proton-docs/realtime-sdk'
 import { c } from 'ttag'
@@ -17,6 +18,7 @@ import {
   isThreadGone,
 } from './comments/commentChangeFailures'
 import { toEditorComment, toEditorThread } from './comments/editorComments'
+import type { EditorTelemetry } from './editorTelemetry'
 import { toEditorUserInterfaceError } from './editorUserInterfaceError'
 import { isRunningInNativeMobileWeb } from './isRunningInNativeMobileWeb'
 
@@ -56,6 +58,8 @@ export type ClientHandlerDependencies = {
   comments: SessionComments | undefined
   /** A suggestion call failed, or a change that waited for the connection was refused once sent */
   onCommentChangeFailed: (failure: CommentChangeFailure) => void
+  /** Sent as /doc sends them: the editor's events, and a suggestion's once the Docs API has taken the change */
+  telemetry: EditorTelemetry
   logger: LoggerInterface
 }
 
@@ -85,6 +89,7 @@ export function createClientHandler({
   onToolbarClicked,
   comments,
   onCommentChangeFailed,
+  telemetry,
   logger,
 }: ClientHandlerDependencies): ClientHandler {
   const answerCommentCall = async <T>(
@@ -154,6 +159,16 @@ export function createClientHandler({
     }
   }
 
+  /** An accept or a reject, reported as /doc's `changeSuggestionThreadState` does: its summary, a reply, then the state */
+  const resolves = async (change: Promise<void>, summary: string | undefined): Promise<true> => {
+    await change
+    if (summary) {
+      telemetry.suggestions(TelemetryDocsEvents.suggestion_commented)
+    }
+    telemetry.suggestions(TelemetryDocsEvents.suggestion_resolved)
+    return true
+  }
+
   return {
     // The editor renders nothing until it knows which editor package to load
     checkIfFeatureFlagIsEnabled: async (flag) => isFlagEnabled(flag),
@@ -180,7 +195,7 @@ export function createClientHandler({
         onToolbarClicked?.()
       }
     },
-    editorReportingTelemetry: async () => {},
+    editorReportingTelemetry: async (event) => telemetry.editor(event),
     // doc2 opens text documents only
     editorReportingSheetsTelemetry: async () => {},
     reportWordCount: async (wordCount) => onWordCount(wordCount),
@@ -207,7 +222,14 @@ export function createClientHandler({
     createComment: (content, threadId) =>
       changeComments(
         'createComment',
-        async (comments) => toEditorComment(await comments.reply(threadId, content)),
+        async (comments) => {
+          const onSuggestion = isSuggestion(comments, threadId)
+          const comment = toEditorComment(await comments.reply(threadId, content))
+          if (onSuggestion) {
+            telemetry.suggestions(TelemetryDocsEvents.suggestion_commented)
+          }
+          return comment
+        },
         undefined,
         {
           text: content,
@@ -241,22 +263,32 @@ export function createClientHandler({
       answerCommentCall('beganTypingInThread', (comments) => comments.setTyping(threadId, true), undefined),
     stoppedTypingInThread: (threadId) =>
       answerCommentCall('stoppedTypingInThread', (comments) => comments.setTyping(threadId, false), undefined),
-    // `type` is only /doc's telemetry, which doc2 has none of yet
+    // `type` is only for /doc's docs_suggestions_created_total, which waits for its `engine` label (R-825)
     createSuggestionThread: (suggestionId, summary) =>
       changeComments(
         'createSuggestionThread',
-        async (comments) => toEditorThread(await comments.createSuggestionThread({ markId: suggestionId, summary })),
+        async (comments) => {
+          const thread = toEditorThread(await comments.createSuggestionThread({ markId: suggestionId, summary }))
+          telemetry.suggestions(TelemetryDocsEvents.suggestion_created)
+          return thread
+        },
         undefined,
         { whileWaiting: (before, after) => toEditorThreadOrNot(newPlaceholderThread(before, after, suggestionId)) },
       ),
     acceptSuggestion: (threadId, summary) =>
-      changeComments('acceptSuggestion', (comments) => succeeds(comments.acceptSuggestion(threadId, summary)), false, {
-        whileWaiting: () => true,
-      }),
+      changeComments(
+        'acceptSuggestion',
+        (comments) => resolves(comments.acceptSuggestion(threadId, summary), summary),
+        false,
+        { whileWaiting: () => true },
+      ),
     rejectSuggestion: (threadId, summary) =>
-      changeComments('rejectSuggestion', (comments) => succeeds(comments.rejectSuggestion(threadId, summary)), false, {
-        whileWaiting: () => true,
-      }),
+      changeComments(
+        'rejectSuggestion',
+        (comments) => resolves(comments.rejectSuggestion(threadId, summary), summary),
+        false,
+        { whileWaiting: () => true },
+      ),
     reopenSuggestion: (threadId) =>
       changeComments('reopenSuggestion', (comments) => succeeds(comments.reopenSuggestion(threadId)), false, {
         whileWaiting: () => true,
@@ -289,6 +321,10 @@ export function createClientHandler({
     showYjsDriftDetectedErrorModal: () => {},
     setSheetsThemeChoice: () => {},
   }
+}
+
+function isSuggestion(comments: SessionComments, threadId: string): boolean {
+  return comments.getSnapshot().threads.find(({ id }) => id === threadId)?.type === 'suggestion'
 }
 
 async function succeeds(change: Promise<void>): Promise<true> {

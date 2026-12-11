@@ -1,4 +1,5 @@
 import { EditorEvent } from '@proton/docs-shared/Bridge/EditorEvent'
+import { TelemetryDocsEditorEvents, TelemetryDocsEvents } from '@proton/shared/lib/api/telemetry'
 import { DocsApiError, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 
 import { type ClientHandlerDependencies, createClientHandler } from './createClientHandler'
@@ -32,6 +33,97 @@ describe('createClientHandler', () => {
     const handler = createClientHandler(dependencies({}))
 
     await expect(handler.editorReportingEvent(EditorEvent.ToolbarClicked, undefined)).resolves.toBeUndefined()
+  })
+})
+
+describe('createClientHandler telemetry', () => {
+  function withTelemetry() {
+    const fake = createFakeSession()
+    const telemetry = { editor: vi.fn(), suggestions: vi.fn() }
+    const handler = createClientHandler(dependencies({ comments: fake.session.comments, telemetry }))
+    const suggestionEvents = () => telemetry.suggestions.mock.calls.map(([event]) => event)
+    return { fake, telemetry, handler, suggestionEvents }
+  }
+
+  test("the editor's telemetry is sent as it reports it", async () => {
+    const { telemetry, handler } = withTelemetry()
+
+    await handler.editorReportingTelemetry(TelemetryDocsEditorEvents.table_of_contents_opened)
+
+    expect(telemetry.editor).toHaveBeenCalledExactlyOnceWith(TelemetryDocsEditorEvents.table_of_contents_opened)
+  })
+
+  test('a suggestion created reports suggestion.created', async () => {
+    const { handler, suggestionEvents } = withTelemetry()
+
+    await handler.createSuggestionThread('s-1', 'Summary', 'insert')
+
+    expect(suggestionEvents()).toEqual([TelemetryDocsEvents.suggestion_created])
+  })
+
+  test('a suggestion the Docs API refuses reports nothing', async () => {
+    const { fake, handler, suggestionEvents } = withTelemetry()
+    fake.mocks.comments.createSuggestionThread.mockRejectedValueOnce(new DocsApiError('createThread', 500))
+
+    await handler.createSuggestionThread('s-1', 'Summary', 'insert')
+
+    expect(suggestionEvents()).toEqual([])
+  })
+
+  test('a reply reports suggestion.comment on a suggestion, and nothing on a comment', async () => {
+    const { fake, handler, suggestionEvents } = withTelemetry()
+    fake.setComments({ threads: [fakeThread(), fakeThread({ id: 'suggestion-1', type: 'suggestion' })] })
+
+    await handler.createComment('On the comment', 'thread-1')
+    expect(suggestionEvents()).toEqual([])
+
+    await handler.createComment('On the suggestion', 'suggestion-1')
+    expect(suggestionEvents()).toEqual([TelemetryDocsEvents.suggestion_commented])
+  })
+
+  test('an accept with a summary reports its comment, then suggestion.resolved; a reject without one, only that', async () => {
+    const { handler, suggestionEvents } = withTelemetry()
+
+    await handler.acceptSuggestion('thread-1', 'Summary')
+    expect(suggestionEvents()).toEqual([
+      TelemetryDocsEvents.suggestion_commented,
+      TelemetryDocsEvents.suggestion_resolved,
+    ])
+
+    await handler.rejectSuggestion('thread-1')
+    expect(suggestionEvents()).toEqual([
+      TelemetryDocsEvents.suggestion_commented,
+      TelemetryDocsEvents.suggestion_resolved,
+      TelemetryDocsEvents.suggestion_resolved,
+    ])
+  })
+
+  test('a reopen, and an accept the Docs API refuses, report nothing', async () => {
+    const { fake, handler, suggestionEvents } = withTelemetry()
+    fake.mocks.comments.acceptSuggestion.mockRejectedValueOnce(new DocsApiError('acceptSuggestion', 500))
+
+    await handler.reopenSuggestion('thread-1')
+    await handler.acceptSuggestion('thread-1', 'Summary')
+
+    expect(suggestionEvents()).toEqual([])
+  })
+
+  test('a suggestion made while waiting for the connection reports once the Docs API takes it', async () => {
+    const { fake, handler, suggestionEvents } = withTelemetry()
+    const { promise, resolve } = Promise.withResolvers<ReturnType<typeof fakeThread>>()
+    fake.mocks.comments.createSuggestionThread.mockImplementationOnce(() => {
+      fake.setComments({
+        threads: [fakeThread({ id: 'placeholder', markId: 's-1', type: 'suggestion', isPlaceholder: true })],
+        waitingChanges: 1,
+      })
+      return promise
+    })
+
+    expect(await handler.createSuggestionThread('s-1', 'Summary', 'insert')).toMatchObject({ isPlaceholder: true })
+    expect(suggestionEvents()).toEqual([])
+
+    resolve(fakeThread({ id: 'suggestion-1', markId: 's-1', type: 'suggestion' }))
+    await vi.waitFor(() => expect(suggestionEvents()).toEqual([TelemetryDocsEvents.suggestion_created]))
   })
 })
 
@@ -231,6 +323,7 @@ function dependencies(overrides: Partial<ClientHandlerDependencies>): ClientHand
     fetchExternalImageAsBase64: async () => undefined,
     comments: undefined,
     onCommentChangeFailed: vi.fn(),
+    telemetry: { editor: vi.fn(), suggestions: vi.fn() },
     logger: {
       info: vi.fn(),
       warn: vi.fn(),

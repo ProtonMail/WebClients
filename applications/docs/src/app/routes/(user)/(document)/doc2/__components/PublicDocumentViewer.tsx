@@ -34,6 +34,7 @@ import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__util
 import { useSuggestionsAllowed } from '../__utils/flags'
 import { acceptInvitation, findPendingInvitations, markInviteAccepted } from '../__utils/invitations'
 import { exportAndDownload } from '../__utils/downloadExport'
+import { createEditorTelemetry } from '../__utils/editorTelemetry'
 import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import { getNodeName } from '../__utils/getNodeName'
 import { handleFileMenuAction, openHelp } from '../__utils/handleFileMenuAction'
@@ -205,6 +206,7 @@ export function PublicDocumentViewer({
       // As /doc's public view, which has no image proxy: an export leaves external images out
       fetchExternalImageAsBase64: async () => undefined,
       onCommentChangeFailed,
+      telemetry: createEditorTelemetry(api),
       logger,
     },
   }))

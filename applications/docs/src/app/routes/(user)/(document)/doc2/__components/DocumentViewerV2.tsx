@@ -24,6 +24,7 @@ import { usePrintShortcut } from '~/utils/printShortcut'
 import { acceptInvitation, findPendingInvitations, hasInviteAccepted, takeInviteAccepted } from '../__utils/invitations'
 import { type CommentChangeFailure, notifyCommentChangeFailure } from '../__utils/comments/commentChangeFailures'
 import { exportAndDownload } from '../__utils/downloadExport'
+import { createEditorTelemetry } from '../__utils/editorTelemetry'
 import { reportOdtDownloaded } from '../__utils/reportOdtDownloaded'
 import { fetchExternalImageAsBase64 } from '../__utils/fetchExternalImageAsBase64'
 import { useSuggestionsAllowed } from '../__utils/flags'
@@ -161,6 +162,7 @@ export function DocumentViewerV2({
       onPresenceUpdate,
       fetchExternalImageAsBase64: fetchImage,
       onCommentChangeFailed,
+      telemetry: createEditorTelemetry(api),
       logger,
     },
   }))
