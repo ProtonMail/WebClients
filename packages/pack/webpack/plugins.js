@@ -8,11 +8,11 @@ const FaviconsWebpackPlugin = require('favicons-webpack-plugin');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity');
-const { RetryChunkLoadPlugin } = require('webpack-retry-chunk-load-plugin');
 const SentryCliPlugin = require('@sentry/webpack-plugin');
 const PostCssLogicalWebpackPlugin = require('./postcss-logical-webpack-plugin').default;
 const WriteWebpackPlugin = require('./write-webpack-plugin').default;
 const HtmlEditWebpackPlugin = require('./html-edit-webpack-plugin').default;
+const RetryChunkLoadWebpackPlugin = require('./retry-chunk-load-webpack-plugin').default;
 const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 const { WebpackInvalidation: WebpackInvalidationPlugin } = require('./benchmark-apps-build/WebpackInvalidation');
 
@@ -216,13 +216,7 @@ module.exports = ({
             return tag;
         }),
 
-        new RetryChunkLoadPlugin({
-            cacheBust: `function() {
-      return Date.now();
-    }`,
-            retryDelay: 5000,
-            maxRetries: 3,
-        }),
+        new RetryChunkLoadWebpackPlugin({ retryDelay: 1000, maxRetries: 3 }),
 
         new webpack.DefinePlugin({
             WEBPACK_APP_MODE: JSON.stringify(appMode),
