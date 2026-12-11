@@ -70,6 +70,30 @@ describe('AutosaveService [worker]', () => {
             frameId: 0,
         };
 
+        const defaultOnDomain = { url: 'https://domain.com/', mode: AutofillMode.Default };
+
+        const withSavedLogin = (login: {
+            itemEmail?: string;
+            itemUsername?: string;
+            password: string;
+            autofillUrls?: { url: string; mode: AutofillMode }[];
+        }) => {
+            const item = itemBuilder('login');
+            item.get('metadata').set('name', 'Domain.com');
+            item.get('content')
+                .set('itemEmail', login.itemEmail ?? '')
+                .set('itemUsername', login.itemUsername ?? '')
+                .set('password', login.password)
+                .set('autofillUrls', login.autofillUrls ?? [defaultOnDomain]);
+
+            const revision = getMockItemRevision({ data: item.data });
+            const state = getMockState();
+            state.items.byShareId[mockShareId][revision.itemId] = revision;
+            store.getState.mockReturnValueOnce(state);
+
+            return revision;
+        };
+
         test('should prompt for new item if no match', () => {
             const result = autosave.resolve(submission);
             expect(result).toEqual({
@@ -411,23 +435,6 @@ describe('AutosaveService [worker]', () => {
             expect(autosave.resolve(submission)).toEqual({ shouldPrompt: false });
         });
 
-        const withSavedLogin = (login: { itemEmail?: string; itemUsername?: string; password: string }) => {
-            const item = itemBuilder('login');
-            item.get('metadata').set('name', 'Domain.com');
-            item.get('content')
-                .set('itemEmail', login.itemEmail ?? '')
-                .set('itemUsername', login.itemUsername ?? '')
-                .set('password', login.password)
-                .set('autofillUrls', [{ url: 'https://domain.com/', mode: AutofillMode.Default }]);
-
-            const revision = getMockItemRevision({ data: item.data });
-            const state = getMockState();
-            state.items.byShareId[mockShareId][revision.itemId] = revision;
-            store.getState.mockReturnValueOnce(state);
-
-            return revision;
-        };
-
         describe('email or username typed with another case', () => {
             test('should not prompt when the saved email only differs by case', () => {
                 withSavedLogin({ itemEmail: 'Test@Proton.me', password: submission.data.password });
@@ -452,6 +459,86 @@ describe('AutosaveService [worker]', () => {
                         type: AutosaveMode.UPDATE,
                         isCurrentProtonAccount: false,
                         candidates: [expect.objectContaining({ itemId: revision.itemId })],
+                    },
+                });
+            });
+        });
+
+        describe('login with a "Never" rule for the page', () => {
+            const loginPage = 'https://domain.com/login';
+            const neverOnLoginPage = { url: loginPage, mode: AutofillMode.Never };
+            const blockedOnLoginPage = [defaultOnDomain, neverOnLoginPage];
+
+            test.each([
+                { label: 'alongside a Default rule', autofillUrls: blockedOnLoginPage },
+                { label: 'as its only rule', autofillUrls: [neverOnLoginPage] },
+            ])('should not prompt if the same credentials are saved with the Never rule $label', ({ autofillUrls }) => {
+                withSavedLogin({
+                    itemEmail: submission.data.userIdentifier,
+                    password: submission.data.password,
+                    autofillUrls,
+                });
+                expect(autosave.resolve({ ...submission, url: loginPage })).toEqual({ shouldPrompt: false });
+            });
+
+            test('should prompt for an update of that login if the password changed', () => {
+                const revision = withSavedLogin({
+                    itemEmail: submission.data.userIdentifier,
+                    password: 'old-password',
+                    autofillUrls: blockedOnLoginPage,
+                });
+
+                expect(autosave.resolve({ ...submission, url: loginPage })).toEqual({
+                    shouldPrompt: true,
+                    data: {
+                        type: AutosaveMode.UPDATE,
+                        isCurrentProtonAccount: false,
+                        candidates: [
+                            expect.objectContaining({ itemId: revision.itemId, userIdentifier: 'test@proton.me' }),
+                        ],
+                    },
+                });
+            });
+
+            test('should prompt for a new item if the user logs in with another account', () => {
+                withSavedLogin({
+                    itemEmail: 'other@proton.me',
+                    password: submission.data.password,
+                    autofillUrls: blockedOnLoginPage,
+                });
+
+                expect(autosave.resolve({ ...submission, url: loginPage })).toEqual({
+                    shouldPrompt: true,
+                    data: { type: AutosaveMode.NEW, isCurrentProtonAccount: false },
+                });
+            });
+
+            test('should not prompt on a signup form if the same credentials are saved', () => {
+                withSavedLogin({
+                    itemEmail: submission.data.userIdentifier,
+                    password: submission.data.password,
+                    autofillUrls: blockedOnLoginPage,
+                });
+                expect(autosave.resolve({ ...submission, type: 'register', url: loginPage })).toEqual({
+                    shouldPrompt: false,
+                });
+            });
+
+            test('should prompt for an update on a signup form if only the password is saved', () => {
+                const revision = withSavedLogin({
+                    itemEmail: 'other@proton.me',
+                    password: submission.data.password,
+                    autofillUrls: blockedOnLoginPage,
+                });
+
+                expect(autosave.resolve({ ...submission, type: 'register', url: loginPage })).toEqual({
+                    shouldPrompt: true,
+                    data: {
+                        type: AutosaveMode.UPDATE,
+                        isCurrentProtonAccount: false,
+                        candidates: [
+                            expect.objectContaining({ itemId: revision.itemId, userIdentifier: 'other@proton.me' }),
+                        ],
                     },
                 });
             });

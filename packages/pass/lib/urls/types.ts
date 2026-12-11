@@ -50,5 +50,6 @@ export type SearchItemsByDomainOptions = {
     sortOn?: SortOnItems;
     domainMatch?: DomainMatch;
     regexEnabled?: boolean;
+    includeBlocked?: boolean;
     privateDomains?: Set<string>;
 };

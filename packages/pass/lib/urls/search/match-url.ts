@@ -31,7 +31,12 @@ export enum DomainMatch {
     EXACT_HOST = 2,
 }
 
-type MatchOptions = { domainMatch: DomainMatch; regexEnabled: boolean };
+type MatchOptions = {
+    domainMatch: DomainMatch;
+    regexEnabled: boolean;
+    /** Count an item blocked by a `Never` rule on this url as an exact match */
+    includeBlocked?: boolean;
+};
 
 const sharePort = (item: ParsedUrl, match: ParsedUrl) => !match.port || item.port === match.port;
 
@@ -180,7 +185,7 @@ export const isItemBlockedForUrl = (matchUrl: ParsedUrl, item: ItemRevision<'log
     item.data.content.autofillUrls.some((u) => isBlocker(u, matchUrl));
 
 /** Return a ItemUrlMatch priority given the match url against the autofill urls inside the given item.
- * If any autofill url has the Never mode and matches, the item is fully blocked. */
+ * If any autofill url has the Never mode and matches, the item is fully blocked, unless `includeBlocked`. */
 export const getItemPriorityForUrl = (
     matchUrl: ParsedUrl,
     item: ItemRevision<'login'>,
@@ -190,7 +195,9 @@ export const getItemPriorityForUrl = (
     const urls = item.data.content.autofillUrls;
 
     // Prepass to search for `Never` rules and avoid more computations
-    if (isItemBlockedForUrl(matchUrl, item)) return ItemUrlMatch.NO_MATCH;
+    if (isItemBlockedForUrl(matchUrl, item)) {
+        return options.includeBlocked ? ItemUrlMatch.EXACT_MATCH : ItemUrlMatch.NO_MATCH;
+    }
 
     let bestMatch = ItemUrlMatch.NO_MATCH;
 
