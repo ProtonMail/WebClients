@@ -80,7 +80,7 @@ const CustomStep = ({
     const telemetryPlan = plan?.Name ?? 'free';
     useEffect(() => {
         if (step === Step.MnemonicRecovery || step === Step.SaveRecovery) {
-            trackSignupRecoveryLoaded(product, telemetryPlan);
+            trackSignupRecoveryLoaded(telemetryPlan);
         }
     }, [step]);
 
@@ -182,7 +182,7 @@ const CustomStep = ({
                             });
                             if (validateFlow()) {
                                 cacheRef.current = updatedCache;
-                                trackSignupDisplayNameCompleted(product, telemetryPlan);
+                                trackSignupDisplayNameCompleted(telemetryPlan);
                                 await handleNextStep();
                             }
                         } catch (error) {
