@@ -115,6 +115,14 @@ import {
     PaymentlessTrialSummarySkeleton,
     getIsPaymentlessTrial,
 } from './paymentlessTrial';
+import {
+    trackSignupAccountDetailsCompleted,
+    trackSignupAccountDetailsFailed,
+    trackSignupBillingPeriodChanged,
+    trackSignupPaymentLoaded,
+    trackSignupPaymentMethodSelected,
+    trackSignupPlanSelected,
+} from './telemetry/signupFunnelEvents';
 
 export interface Step1Rref {
     scrollIntoPayment: () => void;
@@ -523,6 +531,7 @@ const Step1 = ({
             return;
         }
         void measure({ event: TelemetryAccountSignupEvents.cycleSelect, dimensions: { cycle: `${cycle}` } });
+        trackSignupBillingPeriodChanged(cycle);
         return handleOptimistic({ cycle });
     };
 
@@ -531,6 +540,7 @@ const Step1 = ({
             return;
         }
         void measure({ event: TelemetryAccountSignupEvents.planSelect, dimensions: { plan: planName } });
+        trackSignupPlanSelected(planName);
 
         const currency = currencyOverride ?? getPlanFromPlanIDs(model.plansMap, planIDs)?.Currency;
         const checkOptions: Partial<OptimisticOptions> = {
@@ -679,6 +689,20 @@ const Step1 = ({
 
     // A provisioned deal is read-only, but still shows its details and the price summary in the checkout box.
     const showCheckoutStep = showPaymentStep || Boolean(provisioning);
+
+    // Once each time the payment form appears: it is hidden while the free plan is selected
+    const paymentShownRef = useRef(false);
+    useEffect(() => {
+        if (model.loadingDependencies) {
+            return;
+        }
+        if (!showPaymentStep) {
+            paymentShownRef.current = false;
+        } else if (!paymentShownRef.current) {
+            paymentShownRef.current = true;
+            trackSignupPaymentLoaded();
+        }
+    }, [showPaymentStep, model.loadingDependencies]);
 
     // Keeps the plan for a paymentless trial and a provisioned bank transfer deal. The free fallback empties
     // `planIDs`, which skips the subscription call.
@@ -1330,6 +1354,8 @@ const Step1 = ({
                                                     {...inviteProps.contextProps}
                                                     domains={model.domains}
                                                     domainsLoaded={!model.loadingDependencies}
+                                                    onValidationFailed={trackSignupAccountDetailsFailed}
+                                                    onValidationSucceeded={trackSignupAccountDetailsCompleted}
                                                 >
                                                     <AccountStepDetails
                                                         {...inviteProps.stepProps}
@@ -1636,6 +1662,13 @@ const Step1 = ({
                                     paymentsApi={getPaymentsApi(normalApi)}
                                     telemetryContext={telemetryContext}
                                     onMethodChanged={(method) => {
+                                        // The first method is the default one, not a choice of the user
+                                        if (
+                                            selectedMethodRef.current &&
+                                            selectedMethodRef.current.type !== method.type
+                                        ) {
+                                            trackSignupPaymentMethodSelected(method.type);
+                                        }
                                         selectedMethodRef.current = method;
                                     }}
                                     couponConfig={couponConfig}
