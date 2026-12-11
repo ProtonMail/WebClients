@@ -2,14 +2,18 @@ import noop from '@proton/utils/noop';
 
 /**
  * Requests that change elements (mark as read, label, delete...) still in flight. An event loop
- * call triggered by a ping while one of them runs can return an intermediate state, which then
- * overrides the optimistic update, e.g. a conversation marked as read and trashed reappearing.
- * Pings wait for these requests to settle before calling the event loop.
+ * call made while one of them runs can return an intermediate state, which then overrides the
+ * optimistic update, e.g. a conversation marked as read and trashed reappearing. The event manager
+ * waits for these requests to settle before fetching events.
  *
  * This is a stopgap that covers most cases rather than a definitive fix.
  */
 const pendingActions = new Map<number, Promise<unknown>>();
 let nextID = 0;
+
+export const hasPendingActions = () => {
+    return pendingActions.size > 0;
+};
 
 /** Tracks the promise until it settles, and returns it untouched. */
 export const trackPendingAction = <T>(promise: Promise<T>): Promise<T> => {

@@ -2,6 +2,7 @@ import noop from '@proton/utils/noop';
 
 import { getApiError } from '../api/helpers/apiErrorHelper';
 import { FIBONACCI_LIST } from '../constants';
+import { hasPendingActions, waitForPendingActions } from '../eventNotifier/pendingActions';
 import type { Listener } from '../helpers/listeners';
 import createListeners from '../helpers/listeners';
 import { onceWithQueue } from '../helpers/onceWithQueue';
@@ -287,6 +288,15 @@ const createEventManager = <EventResult = DefaultEventResult>({
 
             const abortController = new AbortController();
             STATE.abortController = abortController;
+
+            // Checked when the call runs rather than when it is requested: a queued call can start while an
+            // action is in flight, once the call it waited for is aborted by `stop()`.
+            if (hasPendingActions()) {
+                await waitForPendingActions();
+                if (abortController.signal.aborted) {
+                    return;
+                }
+            }
 
             for (;;) {
                 let eventID = getEventID();
