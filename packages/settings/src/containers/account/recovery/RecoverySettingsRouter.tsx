@@ -13,12 +13,8 @@ import RecoveryEmail from '@proton/account-recovery/recovery/navItems/RecoveryEm
 import RecoveryFile from '@proton/account-recovery/recovery/navItems/RecoveryFile';
 import RecoveryPhone from '@proton/account-recovery/recovery/navItems/RecoveryPhone';
 import RecoveryPhrase from '@proton/account-recovery/recovery/navItems/RecoveryPhrase';
-import RecoveryQrCode, {
-    RecoveryQrCodeDisabledByAdministrator,
-} from '@proton/account-recovery/recovery/navItems/RecoveryQrCode';
-import SignedInReset, {
-    SignedInResetDisabledByAdministrator,
-} from '@proton/account-recovery/recovery/navItems/SignedInReset';
+import RecoveryQrCode from '@proton/account-recovery/recovery/navItems/RecoveryQrCode';
+import SignedInReset from '@proton/account-recovery/recovery/navItems/SignedInReset';
 import { RecoverySettingsTelemetryVariantProvider } from '@proton/account-recovery/recovery/recoverySettingsTelemetry';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import PrivateMainSubSettingsArea from '@proton/components/containers/layout/PrivateMainSubSettingsArea';
@@ -231,9 +227,7 @@ const RedesignRecoverySettingsRouter = ({ app, recovery, path }: Props) => {
                     >
                         <RecoveryPhrase to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.phrase)} />
                         <SignedInReset to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.signedInReset)} />
-                        <SignedInResetDisabledByAdministrator />
                         <RecoveryQrCode to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.qrCode)} />
-                        <RecoveryQrCodeDisabledByAdministrator />
                         <EmergencyContacts
                             to={getSubroutePath(recoveryPath, advancedRecovery.subroutes.emergencyContacts)}
                         />

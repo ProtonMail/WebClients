@@ -25,16 +25,10 @@ interface ButtonProps extends ContentProps {
     to?: never;
 }
 
-interface StaticProps extends ContentProps {
-    to?: never;
-    onClick?: never;
-}
+type Props = LinkProps | ButtonProps;
 
-type Props = LinkProps | ButtonProps | StaticProps;
-
-const staticRowClassName =
-    'settings-nav-item-grid grid items-center gap-2 md:gap-4 color-norm p-4 relative w-full text-left text-no-decoration';
-const rowClassName = `${staticRowClassName} interactive-pseudo-inset interactive--no-background`;
+const rowClassName =
+    'settings-nav-item-grid grid items-center gap-2 md:gap-4 color-norm p-4 interactive-pseudo-inset interactive--no-background relative w-full text-left text-no-decoration';
 
 const SettingsNavItemRow = ({
     to,
@@ -53,19 +47,11 @@ const SettingsNavItemRow = ({
             </Link>
         );
     }
-    if (onClick) {
-        return (
-            <button type="button" className={rowClassName} onClick={onClick}>
-                {children}
-                <span />
-            </button>
-        );
-    }
     return (
-        <div className={staticRowClassName}>
+        <button type="button" className={rowClassName} onClick={onClick}>
             {children}
             <span />
-        </div>
+        </button>
     );
 };
 

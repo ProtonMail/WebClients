@@ -7,7 +7,7 @@ import { IcSignedInReset } from '@proton/icons/icons/IcSignedInReset';
 import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 
 import { LastChanged } from '../LastChanged';
-import { DisabledByAdministratorStatus, NavItemStatus } from './NavItemStatus';
+import { NavItemStatus } from './NavItemStatus';
 
 interface Props {
     to: string;
@@ -40,14 +40,6 @@ const SignedInReset = ({ to }: Props) => {
                 <SignedInResetBadge />
                 <LastChanged date={updateTime} data-testid="account:signed-in-reset:last-changed-date" />
             </NavItemStatus>
-        </SettingsNavItem>
-    );
-};
-
-export const SignedInResetDisabledByAdministrator = () => {
-    return (
-        <SettingsNavItem icon={IcSignedInReset} title={c('Title').t`Signed-in reset`}>
-            <DisabledByAdministratorStatus />
         </SettingsNavItem>
     );
 };

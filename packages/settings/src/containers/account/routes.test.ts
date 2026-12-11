@@ -592,18 +592,12 @@ describe('getRecoverySettings', () => {
         ]);
     });
 
-    it('shows a member the methods they can use, and what their administrator disabled', () => {
+    it('shows a member the methods they can use', () => {
         const recovery = getRecoverySettings({ accountRecoveryRouterFlags: memberFlags });
 
         expect(recovery.available).toBe(true);
         expect(recovery.subrouteGroups.advancedRecovery.title).toBe('Recovery options');
-        expect(getAvailableIds(memberFlags)).toEqual([
-            'email',
-            'phone',
-            'signed-in-reset-disabled-by-administrator',
-            'qr-code-disabled-by-administrator',
-            'incoming-emergency-contacts',
-        ]);
+        expect(getAvailableIds(memberFlags)).toEqual(['email', 'phone', 'qr-code', 'incoming-emergency-contacts']);
     });
 
     it('offers a member the recovery phrase when their organization allows it', () => {

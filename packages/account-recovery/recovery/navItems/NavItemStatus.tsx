@@ -1,9 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { c } from 'ttag';
-
-import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
-
 interface NavItemStatusProps {
     children: ReactNode;
 }
@@ -17,14 +13,5 @@ export const NavItemStatus = ({ children }: NavItemStatusProps) => {
         <span className="flex gap-3" style={{ alignItems: 'last baseline' }}>
             {children}
         </span>
-    );
-};
-
-export const DisabledByAdministratorStatus = () => {
-    return (
-        <NavItemStatus>
-            <StatusBadge status={StatusBadgeStatus.Off} text={c('Status').t`Off`} />
-            <span className="color-weak">{c('Info').t`Disabled by administrator`}</span>
-        </NavItemStatus>
     );
 };
