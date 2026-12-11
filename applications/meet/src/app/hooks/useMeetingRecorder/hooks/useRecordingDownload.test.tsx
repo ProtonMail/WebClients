@@ -6,6 +6,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { PreventLeaveProvider } from '@proton/components/hooks/usePreventLeave';
 import { type OpfsRecording, recordingsReducer } from '@proton/meet/store/slices/recordingsSlice';
+import { sendMeetDashboardEvent } from '@proton/meet/telemetry/meetTelemetry';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 
 import { downloadOpfsRecording } from '../recordingStorage/recordingFiles';
@@ -18,10 +19,13 @@ const { getUserKeys } = vi.hoisted(() => ({
 vi.mock('@proton/account/userKeys/hooks', () => ({ useGetUserKeys: () => getUserKeys }));
 vi.mock('@proton/app-context/useNotifications', () => ({ useNotifications: () => ({ createNotification: vi.fn() }) }));
 vi.mock('@proton/meet/telemetry/meetTelemetry', () => ({
-    TelemetryMeetDashboardEvents: {},
+    TelemetryMeetDashboardEvents: { recording_downloaded: 'recording_downloaded' },
     sendMeetDashboardEvent: vi.fn(),
 }));
-vi.mock('../recordingStorage/recordingFiles', () => ({ downloadOpfsRecording: vi.fn() }));
+vi.mock('../recordingStorage/recordingFiles', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    downloadOpfsRecording: vi.fn(),
+}));
 
 const firstRecording: OpfsRecording = {
     name: 'recording-1795024636554.mp4',
@@ -67,12 +71,60 @@ describe('useRecordingDownload', () => {
     beforeEach(() => {
         getUserKeys.mockImplementation(async () => [{ privateKey: 'private-key' }]);
         vi.mocked(downloadOpfsRecording).mockReset();
+        vi.mocked(sendMeetDashboardEvent).mockReset();
         setRecordingSaveInProgress.mockReset();
         window.ipcMeetMessageBroker = { setRecordingSaveInProgress };
     });
 
     afterEach(() => {
         delete window.ipcMeetMessageBroker;
+    });
+
+    it('reports a saved recording as a successful download', async () => {
+        vi.mocked(downloadOpfsRecording).mockResolvedValueOnce(true);
+        const { result } = renderHook(() => useRecordingDownload(), { wrapper: createWrapper() });
+
+        await act(async () => {
+            await result.current.downloadRecording(firstRecording);
+        });
+
+        expect(sendMeetDashboardEvent).toHaveBeenCalledWith('recording_downloaded', {
+            sizeBucket: '0-20MB',
+            outcome: 'success',
+            errorName: 'n/a',
+        });
+    });
+
+    it('reports a save that throws as a failed download with the error name', async () => {
+        vi.mocked(downloadOpfsRecording).mockRejectedValueOnce(new TypeError('Cannot close a ERRORED writable stream'));
+        const { result } = renderHook(() => useRecordingDownload(), { wrapper: createWrapper() });
+
+        await act(async () => {
+            await expect(result.current.downloadRecording(firstRecording)).rejects.toThrow(TypeError);
+        });
+
+        expect(sendMeetDashboardEvent).toHaveBeenCalledWith('recording_downloaded', {
+            sizeBucket: '0-20MB',
+            outcome: 'failed',
+            errorName: 'TypeError',
+        });
+    });
+
+    it('reports a closed save dialog as a cancelled download', async () => {
+        vi.mocked(downloadOpfsRecording).mockRejectedValueOnce(
+            new DOMException('The user aborted a request.', 'AbortError')
+        );
+        const { result } = renderHook(() => useRecordingDownload(), { wrapper: createWrapper() });
+
+        await act(async () => {
+            await expect(result.current.downloadRecording(firstRecording)).rejects.toThrow(DOMException);
+        });
+
+        expect(sendMeetDashboardEvent).toHaveBeenCalledWith('recording_downloaded', {
+            sizeBucket: '0-20MB',
+            outcome: 'cancelled',
+            errorName: 'AbortError',
+        });
     });
 
     it('marks the recording as saving and tells the desktop app until the download ends', async () => {

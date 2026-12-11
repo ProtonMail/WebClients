@@ -182,7 +182,11 @@ export interface MeetDashboardDimensions {
     [Dashboard.upsell_banner_shown]: NoDimensions;
     [Dashboard.upsell_banner_clicked]: NoDimensions;
     [Dashboard.recordings_page_viewed]: NoDimensions;
-    [Dashboard.recording_downloaded]: { sizeBucket: RecordingSizeBucket };
+    [Dashboard.recording_downloaded]: {
+        sizeBucket: RecordingSizeBucket;
+        outcome: SuccessOutcome | 'cancelled';
+        errorName: string;
+    };
     [Dashboard.recording_deleted]: { sizeBucket: RecordingSizeBucket };
     [Dashboard.sign_in_clicked]: { source: 'guest_dashboard' | 'prejoin' };
     [Dashboard.sign_up_clicked]: NoDimensions;
