@@ -77,6 +77,13 @@ const getLatestRelease = async (session: Session): Promise<MaybeNull<RemoteRelea
         return null;
     }
 
+    // re-triggering Squirrel.Mac for a staged version re-downloads it and re-prompts for the helper tool
+    if (previousStatus === UpdateStatus.UpdateReady && latestRelease.Version === getUpdateStore().newVersion) {
+        logger.log(`[Update] Release already staged, v=${latestRelease.Version}`);
+        setUpdateStore({ status: idleStatus });
+        return null;
+    }
+
     // no update if rollout % not satisfied
     const localDistributionPct = getUpdateStore().distribution;
     const remoteDistributionPct = latestRelease.RolloutPercentage || 0;

@@ -495,6 +495,31 @@ describe('Electron updater', () => {
             expect(autoUpdater.checkForUpdates).toHaveBeenCalled();
         });
 
+        it('should not re-download an already staged version', async () => {
+            store.set('update', { status: UpdateStatus.UpdateReady, newVersion: '1.1.0' });
+
+            const update = await check([
+                { Version: '1.1.0', RolloutPercentage: 1.0, CategoryName: 'Stable', File: [] },
+            ]);
+
+            expect(update).toBe(false);
+            expect(getUpdateStore().status).toBe(UpdateStatus.UpdateReady);
+            expect(getUpdateStore().newVersion).toBe('1.1.0');
+            expect(autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+        });
+
+        it('should download a release newer than the staged version', async () => {
+            store.set('update', { status: UpdateStatus.UpdateReady, newVersion: '1.1.0' });
+
+            const update = await check([
+                { Version: '1.2.0', RolloutPercentage: 1.0, CategoryName: 'Stable', File: [] },
+            ]);
+
+            expect(update).toBe(true);
+            expect(getUpdateStore().newVersion).toBe('1.2.0');
+            expect(autoUpdater.checkForUpdates).toHaveBeenCalled();
+        });
+
         it('should keep the staged update when a re-check finds nothing newer', async () => {
             store.set('update', { status: UpdateStatus.UpdateReady });
 
