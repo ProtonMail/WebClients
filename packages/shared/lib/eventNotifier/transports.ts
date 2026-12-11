@@ -22,7 +22,10 @@ export type OpenEventNotifierConnection = (
 ) => EventNotifierConnection;
 
 export const openSseConnection: OpenEventNotifierConnection = (url, { onMessage, onDrop }) => {
-    const source = new EventSource(url, { withCredentials: true });
+    // The event notifier is authenticated by the connection token alone, so cookies aren't needed:
+    // without `withCredentials`, the cross-origin request to its own domain doesn't send any, and
+    // its CORS response doesn't need `Access-Control-Allow-Credentials`.
+    const source = new EventSource(url);
     const names = Object.values(EventNotifierEventName);
 
     const handleEvent = (event: MessageEvent) => {

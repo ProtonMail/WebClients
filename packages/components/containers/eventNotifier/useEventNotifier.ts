@@ -22,7 +22,8 @@ import useEventManager from '../../hooks/useEventManager';
 /**
  * "Ping-o-matic": keeps a connection open to the event notifier and calls the event loop as soon as
  * the server signals that new events are available, on top of its regular polling. The connection
- * is held over SSE, or over WebSocket behind `PingOMaticWebSocket`.
+ * is held over SSE, or over WebSocket behind `PingOMaticWebSocket`, on the dedicated event notifier
+ * domain behind `PingOMaticDedicatedDomain`, see `getEventNotifierUrl`.
  *
  * While pings can be received, the event loop polls at the intervals of the
  * `PingOMaticEventLoopInterval` variant payload (`{ "foreground": ms, "background": ms }`) instead
@@ -43,6 +44,7 @@ export const useEventNotifier = ({
     const eventManager = useEventManager();
     const { call } = eventManager;
     const isPingOMaticEnabled = useFlag('PingOMatic');
+    const isDedicatedDomainEnabled = useFlag('PingOMaticDedicatedDomain');
     const transport = useFlag('PingOMaticWebSocket') ? EventNotifierTransport.WebSocket : EventNotifierTransport.Sse;
     const extendedIntervals = parseTimeoutIntervals(
         useVariant('PingOMaticEventLoopInterval').payload?.value,
@@ -60,7 +62,11 @@ export const useEventNotifier = ({
 
         const eventNotifier = new EventNotifier({
             api: getSilentApi(api),
-            url: getEventNotifierUrl({ apiUrl: API_URL, origin: window.location.origin }),
+            url: getEventNotifierUrl({
+                apiUrl: API_URL,
+                origin: window.location.origin,
+                useDedicatedDomain: isDedicatedDomainEnabled,
+            }),
             transport,
             loops: types.map((Type) => ({ Type, Identifier: user.ID })),
             onPing: ({ type }) => {
@@ -90,7 +96,7 @@ export const useEventNotifier = ({
         return () => {
             eventNotifier.stop();
         };
-    }, [isPingOMaticEnabled, transport, api, API_URL, call, types, user.ID]);
+    }, [isPingOMaticEnabled, isDedicatedDomainEnabled, transport, api, API_URL, call, types, user.ID]);
 
     useEffect(() => {
         if (!isPingChannelActive || extendedForeground === undefined || extendedBackground === undefined) {
