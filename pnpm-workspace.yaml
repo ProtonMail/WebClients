@@ -330,12 +330,8 @@ allowBuilds:
     ttag-cli: false
 
 patchedDependencies:
-    # The eight Lexical patches are the same as @proton-docs/docs-editor's, which needs them applied.
+    # The seven Lexical patches are the same as @proton-docs/docs-editor's, which needs them applied.
     # The `lexical` one is with the unscoped packages below.
-    # For @lexical/code-prism, Lexical's Prism code highlighter: a code block in a
-    # language Prism has no grammar for (`kotlin` from Markdown) is highlighted as JavaScript, as
-    # before 0.34.0. Without it the block is not highlighted.
-    '@lexical/code-prism@0.54.0': patches/@lexical__code-prism@0.54.0.patch
     # A sublist made by indenting starts at 1, as before 0.42.0. Without it, it starts where its
     # parent list does.
     '@lexical/list@0.54.0': patches/@lexical__list@0.54.0.patch
