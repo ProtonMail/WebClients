@@ -1,4 +1,5 @@
 import CopyPlugin from 'copy-webpack-plugin';
+import fs from 'fs';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'path';
 import webpack from 'webpack';
@@ -7,6 +8,7 @@ import { SandboxedLibrariesPlugin } from '@proton/drive/modules/sandbox/webpack/
 import { type WebpackEnvArguments, getWebpackOptions } from '@proton/pack/lib/config';
 import { addDevEntry, getConfig } from '@proton/pack/webpack.config';
 import { getIndexChunks } from '@proton/pack/webpack/entries';
+import { getReactResolve } from '@proton/pack/webpack/react';
 
 import appConfig from './appConfig';
 
@@ -101,6 +103,20 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
             test: /proton_foundation_search_bg\.wasm$/,
             type: 'asset/resource',
         });
+
+        // react-router-dom-v5-compat is React Router 6 behind v5's API: it imports its own react-router, 6, which the
+        // app's react-router alias (getReactResolve, 5) would replace
+        const v5CompatDir = fs.realpathSync(path.join(__dirname, 'node_modules', 'react-router-dom-v5-compat'));
+        config.module.rules.push({
+            include: v5CompatDir,
+            resolve: {
+                alias: {
+                    'react-router': path.dirname(
+                        require.resolve('react-router/package.json', { paths: [v5CompatDir] })
+                    ),
+                },
+            },
+        });
     }
 
     // Suppress the warning "Critical dependency: require function is used
@@ -117,6 +133,12 @@ const result = (opts: WebpackEnvArguments): webpack.Configuration => {
         ...config,
         resolve: {
             ...config.resolve,
+            alias: {
+                // Drive is on the `react19` catalog
+                ...getReactResolve(__dirname).alias,
+                // zustand is installed once per React version too, and @proton/drive's stores use it: one copy, Drive's
+                zustand: fs.realpathSync(path.join(__dirname, 'node_modules', 'zustand')),
+            },
             extensions: ['.js', '.tsx', '.ts', '...'], // ... is there to include default extensions for proper building of type script web workers.
             fallback: {
                 ...config.resolve?.fallback,
