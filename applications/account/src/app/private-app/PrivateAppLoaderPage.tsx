@@ -36,9 +36,11 @@ const PrivateAppLoaderPage = () => {
         <Header className={clsx(isProminent && 'ui-prominent')}>
             {/* Hamburger */}
             <SkeletonLoader width="2.25rem" height="2.25rem" className="md:hidden my-auto" />
-            {/* Settings search */}
-            <div className="flex-1 hidden md:flex items-center pr-4">
-                <SkeletonLoader width="32rem" height="2.25rem" className="max-w-full" />
+            {/* Settings search, in the same box as SettingsSearch, which SettingsSearchArea only renders at >=large */}
+            <div className="flex-1 flex items-center">
+                <div className="searchbox self-center my-auto hidden lg:flex">
+                    <SkeletonLoader width="100%" height="2.25rem" />
+                </div>
             </div>
             {/* User dropdown */}
             <div className="hidden md:flex items-center flex-nowrap gap-3 ml-auto my-auto">
