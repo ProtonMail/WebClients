@@ -121,6 +121,37 @@ async function withTimeout<T>(promise: Promise<T>, stage: string, ms: number): P
 const CARD_COMPONENTS_TIMEOUT = 20000;
 const CARD_MOUNT_TIMEOUT = 20000;
 
+let walletButtonObserver: ResizeObserver | undefined;
+
+/**
+ * Scales a wallet button to the height of our own buttons. Apple Pay and Google Pay draw at their own fixed
+ * height (40-44px) and offer no way to go lower, so the drawn height is measured and scaled down.
+ * @param selector - The container the wallet button is mounted in.
+ */
+function fitWalletButtonHeight(selector: string) {
+    walletButtonObserver?.disconnect();
+    walletButtonObserver = undefined;
+
+    const container = document.querySelector<HTMLElement>(selector);
+    const button = container?.firstElementChild;
+    if (!container || !(button instanceof HTMLElement) || typeof ResizeObserver === 'undefined') {
+        return;
+    }
+
+    const fit = () => {
+        const { marginTop, marginBottom } = getComputedStyle(button);
+        const drawnHeight = button.offsetHeight + parseFloat(marginTop) + parseFloat(marginBottom);
+        if (drawnHeight > 0) {
+            container.style.setProperty('--wallet-button-height', String(drawnHeight));
+            container.style.transformOrigin = `left ${-parseFloat(marginTop)}px`;
+        }
+    };
+
+    fit();
+    walletButtonObserver = new ResizeObserver(() => requestAnimationFrame(fit));
+    walletButtonObserver.observe(button);
+}
+
 function getChargebeeFormWrapper(): HTMLElement {
     const chargebeeFormWrapper = document.getElementById('chargebee-form-wrapper');
     if (!chargebeeFormWrapper) {
@@ -845,6 +876,7 @@ async function renderApplePay() {
              */
             const options = {};
             await applePayHandler.mountPaymentButton('#apple-pay-button', options);
+            fitWalletButtonHeight('#apple-pay-button');
 
             void handleApplePayPayment();
 
@@ -922,6 +954,7 @@ async function renderGooglePay() {
                 buttonSizeMode: 'fill',
             };
             await googlePayHandler.mountPaymentButton('#google-pay-button', options);
+            fitWalletButtonHeight('#google-pay-button');
 
             void handleGooglePayPayment();
 

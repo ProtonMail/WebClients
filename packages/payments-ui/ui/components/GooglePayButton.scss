@@ -1,11 +1,11 @@
 .google-pay-button {
 	border-radius: 4px;
 	cursor: pointer;
-	block-size: 40px;
-	min-block-size: 40px;
-	padding-block: 12px 10px;
+	block-size: 36px;
+	min-block-size: 36px;
+	padding-block: 10px 8px;
 	padding-inline: 24px;
-	border: 1px solid #757575;
+	border: 1px solid black;
 	inline-size: 100%;
 
 	--button-default-background-color: black;
@@ -14,4 +14,9 @@
 	--button-default-text-color: white;
 	--button-hover-text-color: white;
 	--button-active-text-color: white;
+
+	// A loading button takes the hover colour; keep the black of Google's own button instead
+	&[aria-busy='true'] {
+		--button-hover-background-color: black;
+	}
 }

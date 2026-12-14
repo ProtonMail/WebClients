@@ -10,8 +10,10 @@ import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import { APPS } from '@proton/shared/lib/constants';
 import { SubscriptionPlatform } from '@proton/shared/lib/payments/subscription/constants';
 
+import { ApplePayButton } from '../components/ApplePayButton';
 import { ChargebeeIdealButton } from '../components/ChargebeeIdealButton';
 import { ChargebeePaypalButton } from '../components/ChargebeePaypalButton';
+import { GooglePayButton } from '../components/GooglePayButton';
 import { TopUpModal } from './TopUpModal';
 
 vi.mock('@proton/atoms/Portal/Portal');
@@ -28,6 +30,8 @@ vi.mock('../../client-extensions/usePaymentFacade', () => ({
         methods: { loading: false },
         chargebeePaypal: { type: 'chargebee-paypal' },
         chargebeeIdeal: { type: 'chargebee-ideal' },
+        applePay: { type: 'apple-pay' },
+        googlePay: { type: 'google-pay' },
         iframeHandles: { type: 'iframe-handles' },
         bitcoinChargebee: { bitcoinLoading: false, awaitingBitcoinPayment: false },
     }),
@@ -73,6 +77,9 @@ vi.mock('@proton/components/containers/payments/AmountRow', () => ({
                 Set amount
             </button>
             <span data-testid="currency-selector">{disableCurrencySelector ? 'locked' : 'open'}</span>
+            <button type="button" data-testid="set-valid-amount" onClick={() => onChangeAmount(7000)}>
+                Set valid amount
+            </button>
         </>
     ),
 }));
@@ -83,6 +90,18 @@ vi.mock('../components/ChargebeePaypalButton', () => ({
 
 vi.mock('../components/ChargebeeIdealButton', () => ({
     ChargebeeIdealButton: vi.fn(() => <div data-testid="chargebee-ideal-button" />),
+}));
+
+vi.mock('../components/ApplePayButton', () => ({
+    ApplePayButton: vi.fn(({ disabled }: { disabled?: boolean }) => (
+        <div data-testid="apple-pay-button" data-disabled={String(!!disabled)} />
+    )),
+}));
+
+vi.mock('../components/GooglePayButton', () => ({
+    GooglePayButton: vi.fn(({ disabled }: { disabled?: boolean }) => (
+        <div data-testid="google-pay-button" data-disabled={String(!!disabled)} />
+    )),
 }));
 
 const renderTopUpModal = (props: Partial<Parameters<typeof TopUpModal>[0]> = {}) =>
@@ -99,9 +118,18 @@ const renderTopUpModal = (props: Partial<Parameters<typeof TopUpModal>[0]> = {})
         />
     );
 
+const walletButtonProps = (method: string) =>
+    ((method === PAYMENT_METHOD_TYPES.APPLE_PAY ? ApplePayButton : GooglePayButton) as Mock).mock.lastCall![0];
+
 const submitForm = () => fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
-const methodButtonTestIds = ['top-up-button', 'chargebee-paypal-button', 'chargebee-ideal-button'];
+const methodButtonTestIds = [
+    'top-up-button',
+    'chargebee-paypal-button',
+    'chargebee-ideal-button',
+    'apple-pay-button',
+    'google-pay-button',
+];
 
 const expectOnlyButton = (testId: string) => {
     for (const id of methodButtonTestIds) {
@@ -142,13 +170,61 @@ describe('TopUpModal submit button', () => {
     it.each([
         [PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, ChargebeePaypalButton, 'chargebee-paypal-button'],
         [PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL, ChargebeeIdealButton, 'chargebee-ideal-button'],
+        [PAYMENT_METHOD_TYPES.APPLE_PAY, ApplePayButton, 'apple-pay-button'],
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY, GooglePayButton, 'google-pay-button'],
     ])('renders the dedicated button for %s', (method, component, testId) => {
         mockSelectedMethodValue = method;
 
         renderTopUpModal();
 
         expectOnlyButton(testId);
-        expect(Object.keys((component as Mock).mock.lastCall![0])).toEqual(['paymentFacade']);
+        expect((component as Mock).mock.lastCall![0].paymentFacade).toMatchObject({
+            iframeHandles: { type: 'iframe-handles' },
+        });
+    });
+
+    describe.each([
+        [PAYMENT_METHOD_TYPES.APPLE_PAY, 'apple-pay-button'],
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY, 'google-pay-button'],
+    ])('%s button', (method, testId) => {
+        beforeEach(() => {
+            mockSelectedMethodValue = method;
+        });
+
+        it('is enabled once the amount is valid and the amount due is known', () => {
+            renderTopUpModal();
+
+            expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'false');
+        });
+
+        it('is disabled while the amount is being typed', async () => {
+            renderTopUpModal();
+            fireEvent.click(screen.getByTestId('set-valid-amount'));
+
+            expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'true');
+            await waitFor(() => expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'false'));
+        });
+
+        it('is disabled below the minimum amount', async () => {
+            renderTopUpModal();
+            fireEvent.click(screen.getByTestId('set-low-amount'));
+            await act(() => new Promise((resolve) => setTimeout(resolve, 700)));
+
+            expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'true');
+        });
+
+        it('shows the loading state while the payment is processed', async () => {
+            renderTopUpModal();
+            submitForm();
+
+            await waitFor(() => expect(walletButtonProps(method)).toMatchObject({ loading: true }));
+        });
+
+        it('is disabled while the amount due is checked', () => {
+            renderTopUpModal({ checkTopUp: () => new Promise(() => {}) });
+
+            expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'true');
+        });
     });
 
     it.each([PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL, PAYMENT_METHOD_TYPES.CHARGEBEE_IDEAL])(
@@ -220,8 +296,6 @@ describe('TopUpModal submit button', () => {
     it.each([
         PAYMENT_METHOD_TYPES.CHARGEBEE_CARD,
         PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT,
-        PAYMENT_METHOD_TYPES.APPLE_PAY,
-        PAYMENT_METHOD_TYPES.GOOGLE_PAY,
         PAYMENT_METHOD_TYPES.CASH,
         PAYMENT_METHOD_TYPES.TOKEN,
         'saved-payment-method-id',
@@ -289,6 +363,23 @@ describe('TopUpModal submit button', () => {
             expect(screen.getByTestId('top-up-button')).toBeDisabled();
         }
     );
+
+    it.each([
+        [PAYMENT_METHOD_TYPES.APPLE_PAY, 'apple-pay-button'],
+        [PAYMENT_METHOD_TYPES.GOOGLE_PAY, 'google-pay-button'],
+    ])('shows the guard refusal and disables the %s button', async (method, testId) => {
+        mockSelectedMethodValue = method;
+
+        renderTopUpModal({
+            checkTopUp: async (amount, currency) => ({
+                ...(await checkTopUp(amount, currency)),
+                GuardResult: 'Refused',
+            }),
+        });
+
+        expect(await screen.findByTestId('top-up-guard-error')).toHaveTextContent('Refused');
+        expect(screen.getByTestId(testId)).toHaveAttribute('data-disabled', 'true');
+    });
 
     it('shows the guard refusal and disables the top-up paid by account credit', async () => {
         renderTopUpModal({

@@ -1051,7 +1051,7 @@ describe('Apple Pay', () => {
         expect(getNewMethods(methods).some((method) => method.type === PAYMENT_METHOD_TYPES.APPLE_PAY)).toBe(true);
     });
 
-    it.each(['credit', 'add-card', 'add-paypal'] as PaymentMethodFlow[])(
+    it.each(['add-card', 'add-paypal'] as PaymentMethodFlow[])(
         'should not display Apple Pay for disallowed flow %s',
         (flow) => {
             const methods = buildContext({
@@ -1907,6 +1907,7 @@ describe('availability per flow', () => {
             'signup-vpn',
             'subscription',
             'invoice',
+            'credit',
         ],
         [PAYMENT_METHOD_TYPES.GOOGLE_PAY]: [
             'signup',
@@ -1918,6 +1919,7 @@ describe('availability per flow', () => {
             'signup-vpn',
             'subscription',
             'invoice',
+            'credit',
         ],
     };
 

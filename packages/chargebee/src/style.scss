@@ -272,6 +272,15 @@ apple-pay-modal ~ div[data-testid='overlay'] {
 	display: none !important;
 }
 
+// --wallet-button-height is the drawn height in pixels, as a plain number, set by fitWalletButtonHeight
+#apple-pay-button,
+#google-pay-button {
+	--wallet-button-scale: min(1, calc(36 / var(--wallet-button-height, 36)));
+
+	transform: scale(var(--wallet-button-scale));
+	inline-size: calc(100% / var(--wallet-button-scale));
+}
+
 #gpay-button-online-api-id {
 	inline-size: 100%;
 
