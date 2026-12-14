@@ -38,6 +38,7 @@ import { useFlag } from '@proton/unleash/useFlag';
  * - apertusModelAvailable: Enable the Apertus 15 model in the composer model picker
  * - previewModelAvailable: Enable the internal Lumo Preview model in the composer model picker
  * - dictationV2: Show the dictation mic button in the composer toolbar
+ * - driveFilePicker: Use the shared Drive file picker for the composer's "Add from Drive" instead of the files panel
  * - schedules: Enable scheduled tasks (sidebar nav, /schedules page)
  * - moveToProject: Allow moving a chat into a project (chat menus and All chats list)
  * - createScheduleTool: Enable the create-schedule client tool when scheduled tasks are also enabled
@@ -80,6 +81,7 @@ export const useLumoFlags = () => {
     const answerNow = useFlag('LumoAnswerNow');
     const previewModelAvailable = useFlag('LumoPreviewModel');
     const dictationV2 = useFlag('LumoDictationV2');
+    const driveFilePicker = useFlag('DriveFilePicker');
     const schedules = useFlag('LumoSchedules');
     const createScheduleTool = useFlag('LumoCreateScheduleTool');
     const moveToProject = useFlag('LumoMoveToProject');
@@ -124,6 +126,7 @@ export const useLumoFlags = () => {
         apertusModelAvailable,
         previewModelAvailable,
         dictationV2,
+        driveFilePicker,
         answerNow,
         schedules,
         createScheduleTool,

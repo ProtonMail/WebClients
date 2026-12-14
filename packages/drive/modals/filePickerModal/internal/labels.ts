@@ -22,7 +22,7 @@ export const getLocationLabel = (location: FilePickerLocation) => {
         case FilePickerLocation.SharedWithMe:
             return c('Label').t`Shared with me`;
         case FilePickerLocation.Devices:
-            return c('Label').t`Devices`;
+            return c('Title').t`Computers`;
     }
 };
 

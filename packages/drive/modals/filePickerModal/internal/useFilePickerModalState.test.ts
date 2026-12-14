@@ -285,10 +285,13 @@ describe('useFilePickerModalState', () => {
         expect(result.current.selectedFiles.map(({ uid }) => uid)).toEqual(['a', 'd']);
 
         act(() => result.current.submit());
-        expect(onPick).toHaveBeenCalledWith([
-            expect.objectContaining({ uid: 'a', name: 'a.pdf' }),
-            expect.objectContaining({ uid: 'd', name: 'd.pdf' }),
-        ]);
+        expect(onPick).toHaveBeenCalledWith(
+            [
+                expect.objectContaining({ uid: 'a', name: 'a.pdf' }),
+                expect.objectContaining({ uid: 'd', name: 'd.pdf' }),
+            ],
+            { signal: expect.any(AbortSignal) }
+        );
         await waitFor(() => expect(onClose).toHaveBeenCalled());
     });
 
@@ -524,6 +527,94 @@ describe('useFilePickerModalState', () => {
         expect(result.current.isPicking).toBe(false);
     });
 
+    it('aborts the signal of a running onPick when the picker is closed, and ignores the late result', async () => {
+        let resolve = () => {};
+        onPick.mockImplementationOnce(() => new Promise<void>((done) => (resolve = done)));
+        const { result } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(result.current.isPicking).toBe(true));
+        const { signal } = onPick.mock.calls[0][1];
+        expect(signal.aborted).toBe(false);
+
+        act(() => result.current.onClose());
+        expect(signal.aborted).toBe(true);
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        // The first batch ends after the user closed the picker, maybe opened it again: it must not close it.
+        await act(async () => resolve());
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('is not busy after closing during onPick, so a reopened picker can add again', async () => {
+        onPick.mockImplementationOnce(() => new Promise<void>(() => {}));
+        const { result } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(result.current.isPicking).toBe(true));
+
+        act(() => result.current.onClose());
+
+        expect(result.current.isPicking).toBe(false);
+        act(() => result.current.submit());
+        expect(onPick).toHaveBeenCalledTimes(2);
+    });
+
+    it('is not busy after onPick succeeded, so a picker kept mounted can add again', async () => {
+        const { result } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+
+        expect(result.current.isPicking).toBe(false);
+        act(() => result.current.submit());
+        expect(onPick).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not abort the signal once onPick resolved, when the closing picker then unmounts', async () => {
+        const { result, unmount } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+
+        unmount();
+
+        expect(onPick.mock.calls[0][1].signal.aborted).toBe(false);
+    });
+
+    it('aborts the signal of a running onPick when the picker unmounts', async () => {
+        onPick.mockImplementationOnce(() => new Promise<void>(() => {}));
+        const { result, unmount } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(result.current.isPicking).toBe(true));
+
+        unmount();
+
+        expect(onPick.mock.calls[0][1].signal.aborted).toBe(true);
+    });
+
+    it('shows no error when onPick rejects after the picker was closed', async () => {
+        let reject = (_error: Error) => {};
+        onPick.mockImplementationOnce(() => new Promise<void>((_, fail) => (reject = fail)));
+        const { result } = renderState();
+        await waitFor(() => expect(result.current.listing.status).toBe('loaded'));
+        act(() => result.current.selectItem(rowOf(result, 'a')));
+        act(() => result.current.submit());
+        await waitFor(() => expect(result.current.isPicking).toBe(true));
+        createNotification.mockClear();
+
+        act(() => result.current.onClose());
+        await act(async () => reject(new Error('aborted')));
+
+        expect(createNotification).not.toHaveBeenCalled();
+    });
+
     describe('while files are uploading', () => {
         beforeEach(() => {
             uploadHook.hasUploadsInProgress = true;
@@ -562,7 +653,9 @@ describe('useFilePickerModalState', () => {
 
             await act(() => confirmModal.show.mock.calls[0][0].onSubmit());
             expect(uploadHook.cancelUploads).toHaveBeenCalledTimes(1);
-            expect(onPick).toHaveBeenCalledWith([expect.objectContaining({ uid: 'a' })]);
+            expect(onPick).toHaveBeenCalledWith([expect.objectContaining({ uid: 'a' })], {
+                signal: expect.any(AbortSignal),
+            });
             expect(onClose).toHaveBeenCalledTimes(1);
         });
 
@@ -585,10 +678,10 @@ describe('useFilePickerModalState', () => {
             act(() => uploadHook.onUploaded(file('new'), result.current.path));
             await act(() => confirmModal.show.mock.calls[0][0].onSubmit());
 
-            expect(onPick).toHaveBeenCalledWith([
-                expect.objectContaining({ uid: 'a' }),
-                expect.objectContaining({ uid: 'new' }),
-            ]);
+            expect(onPick).toHaveBeenCalledWith(
+                [expect.objectContaining({ uid: 'a' }), expect.objectContaining({ uid: 'new' })],
+                { signal: expect.any(AbortSignal) }
+            );
         });
 
         it('closes at once when nothing is uploading', async () => {

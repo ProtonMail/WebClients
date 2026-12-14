@@ -58,7 +58,7 @@ export class FilePickerPhoneModal extends BaseModal {
         await this.folderButton(name).click();
     }
 
-    async chooseLocation(location: 'My files' | 'Shared with me' | 'Devices') {
+    async chooseLocation(location: 'My files' | 'Shared with me' | 'Computers') {
         await this.locationButton.click();
         // The menu is the last in the page: the title button may have the same name.
         await this.driver.root.getByRole('button', { name: location, exact: true }).last().click();

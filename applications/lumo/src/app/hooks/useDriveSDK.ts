@@ -4,7 +4,7 @@ import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
-import { NodeType, useDrive } from '@proton/drive/sdk';
+import { NodeType, getDrive, useDrive } from '@proton/drive/sdk';
 import { isPaid } from '@proton/shared/lib/user/helpers';
 
 import config from '../config';
@@ -53,10 +53,31 @@ export interface EventSubscription {
     dispose: () => void;
 }
 
+interface DownloadFileOptions {
+    /**
+     * Stops the download with a `DriveFileTooLargeError` once more bytes than this arrive. The file's claimed size is
+     * set by the uploader and can be wrong, so only the downloaded bytes enforce a limit.
+     */
+    maxBytes?: number;
+    /** Aborts the download. The returned promise then rejects, and nothing is reported. */
+    signal?: AbortSignal;
+}
+
+export class DriveFileTooLargeError extends Error {
+    constructor() {
+        super('Drive file is larger than the allowed size');
+        this.name = 'DriveFileTooLargeError';
+    }
+}
+
 export interface DriveSDKMethods {
     browseFolderChildren: (folderUid?: string, forceRefresh?: boolean) => Promise<DriveNode[]>;
     getNode: (nodeUid: string) => Promise<DriveNode>;
-    downloadFile: (nodeUid: string, onProgress?: (progress: number) => void) => Promise<ArrayBuffer>;
+    downloadFile: (
+        nodeUid: string,
+        onProgress?: (progress: number) => void,
+        options?: DownloadFileOptions
+    ) => Promise<ArrayBuffer>;
     uploadFile: (folderUid: string, file: File, onProgress?: (progress: number) => void) => Promise<string>;
     createFolder: (parentFolderUid: string, folderName: string) => Promise<string>;
     navigateToFolder: (folderUid: string) => void;
@@ -275,15 +296,30 @@ export function useDriveSDK(): DriveSDKState & DriveSDKMethods & { isInitialized
     );
 
     const downloadFile = useCallback(
-        async (nodeUid: string, onProgress?: (progress: number) => void): Promise<ArrayBuffer> => {
+        async (
+            nodeUid: string,
+            onProgress?: (progress: number) => void,
+            { maxBytes, signal }: DownloadFileOptions = {}
+        ): Promise<ArrayBuffer> => {
             // Prevent Drive API calls for guest users
             if (isGuest) {
                 throw new Error('Drive is not available for guest users');
             }
 
-            if (!drive) {
+            // The client another instance of this hook started may be newer than this render's: read it when called.
+            const client = drive ?? getDrive();
+            if (!client) {
                 throw new Error('DRIVE_NOT_INITIALIZED');
             }
+
+            // Aborted by the caller, or by this download itself when the file turns out too large: the SDK then stops
+            // all its block downloads instead of failing one write.
+            const downloadAbort = new AbortController();
+            const abortFromCaller = () => downloadAbort.abort();
+            if (signal?.aborted) {
+                downloadAbort.abort();
+            }
+            signal?.addEventListener('abort', abortFromCaller, { once: true });
 
             try {
                 setState((prev) => ({
@@ -292,17 +328,24 @@ export function useDriveSDK(): DriveSDKState & DriveSDKMethods & { isInitialized
                 }));
 
                 // Stale nodes (marked by Drive tree events) are reloaded by the SDK before download.
-                const downloader = await drive.getFileDownloader(nodeUid);
+                const downloader = await client.getFileDownloader(nodeUid, downloadAbort.signal);
                 const claimedSize = downloader.getClaimedSizeInBytes() || 0;
 
                 // Create a WritableStream to collect the data
-                const chunks: Uint8Array<ArrayBuffer>[] = [];
+                let chunks: Uint8Array<ArrayBuffer>[] = [];
                 let downloadedBytes = 0;
+                let isTooLarge = false;
 
                 const stream = new WritableStream({
                     write(chunk: Uint8Array<ArrayBuffer>) {
-                        chunks.push(chunk);
                         downloadedBytes += chunk.length;
+                        if (maxBytes !== undefined && downloadedBytes > maxBytes) {
+                            isTooLarge = true;
+                            chunks = [];
+                            downloadAbort.abort();
+                            throw new DriveFileTooLargeError();
+                        }
+                        chunks.push(chunk);
 
                         if (onProgress && claimedSize > 0) {
                             const progress = (downloadedBytes / claimedSize) * 100;
@@ -328,7 +371,12 @@ export function useDriveSDK(): DriveSDKState & DriveSDKMethods & { isInitialized
                 });
 
                 // Wait for completion
-                await downloadController.completion();
+                try {
+                    await downloadController.completion();
+                } catch (error) {
+                    // The SDK may wrap the stream's error.
+                    throw isTooLarge ? new DriveFileTooLargeError() : error;
+                }
 
                 // Combine all chunks into a single ArrayBuffer
                 const totalLength = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
@@ -357,8 +405,12 @@ export function useDriveSDK(): DriveSDKState & DriveSDKMethods & { isInitialized
                     return { ...prev, downloadProgress: newProgress };
                 });
 
-                console.error('Failed to download file:', error);
+                if (!(error instanceof DriveFileTooLargeError) && !signal?.aborted) {
+                    console.error('Failed to download file:', error);
+                }
                 throw error;
+            } finally {
+                signal?.removeEventListener('abort', abortFromCaller);
             }
         },
         [drive, isGuest]

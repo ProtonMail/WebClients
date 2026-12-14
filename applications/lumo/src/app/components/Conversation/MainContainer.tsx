@@ -16,6 +16,7 @@ import type { Attachment } from '../../types';
 import { ComposerMode, type Message } from '../../types';
 import { ComposerComponent } from '../Composer/ComposerComponent';
 import { ComposerPreInputPortal } from '../Composer/ComposerPreInputPortal';
+import { DriveFilePicker, type DriveFilePickerHandle } from '../Composer/DriveFilePicker';
 import { FilesManagementView } from '../Files';
 import { FilePreviewModal } from '../Files/Common/FilePreviewModal';
 import { PublicHeader } from '../Guest/PublicHeader';
@@ -82,7 +83,13 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
         [filesModal]
     );
 
+    const driveFilePickerRef = useRef<DriveFilePickerHandle>(null);
+
     const handleShowDriveBrowser = useCallback(() => {
+        if (driveFilePickerRef.current) {
+            driveFilePickerRef.current.open();
+            return;
+        }
         setFilesPanelState({ autoShowDriveBrowser: true });
         filesModal.openModal(true);
     }, [filesModal]);
@@ -151,6 +158,7 @@ const MainContainer = ({ isProcessingAttachment, initialQuery, prefillQuery }: M
                         </div>
                         <WhatsNew />
                     </div>
+                    <DriveFilePicker ref={driveFilePickerRef} messageChain={EMPTY_MESSAGE_CHAIN} />
                     {filePreviewModal.render && previewAttachment && (
                         <FilePreviewModal attachment={previewAttachment} {...filePreviewModal.modalProps} />
                     )}
