@@ -4000,6 +4000,18 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Вы ўсё яшчэ зможаце праглядаць даныя свайго ўласнага ўліковага запісу, але ўсе ўліковыя запісы карыстальнікаў будуць выдалены з вашай арганізацыі."
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ]
     },
     "Label": {
@@ -4302,6 +4314,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Назва не паддаецца расшыфроўцы"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ]
     },
     "Link": {
@@ -7510,6 +7525,9 @@
       ],
       "Your exposed information": [
         "Вашы скампраметаваныя звесткі"
+      ],
+      "Delete older revisions?": [
+        "Выдаліць больш старую рэдакцыю?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -7556,6 +7574,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ]
     },
     "tooltip": {
