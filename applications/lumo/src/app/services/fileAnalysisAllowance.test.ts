@@ -19,7 +19,6 @@ const check = (overrides: Partial<Parameters<typeof findFileAnalysisShortfall>[0
     return findFileAnalysisShortfall({
         fileNames: ['report.pdf'],
         analysisCalls: 12,
-        hasLumoPlus: false,
         modelTier: 'lumo-max',
         ...overrides,
     });
@@ -61,9 +60,11 @@ describe('findFileAnalysisShortfall', () => {
         expect(check({ modelTier: 'lumo-lite' })).toBeUndefined();
     });
 
-    it('never stops Lumo Plus, a send with nothing to read, or a send whose limits are not known', () => {
+    it('never stops a user without a Lite limit, a send with nothing to read, or a send whose limits are not known', () => {
+        setRemainingLimits({ lite: null, max: null });
+        expect(check()).toBeUndefined();
+
         setRemainingLimits({ lite: 0, max: 0 });
-        expect(check({ hasLumoPlus: true })).toBeUndefined();
         expect(check({ analysisCalls: 0 })).toBeUndefined();
 
         setRemainingLimits({ max: 10 });
@@ -74,7 +75,7 @@ describe('findFileAnalysisShortfall', () => {
 describe('createFileAnalysisAllowance', () => {
     it('counts what the send already spent, so a second reading cannot use the same questions', () => {
         setRemainingLimits({ lite: 10, max: 10 });
-        const allowance = createFileAnalysisAllowance({ hasLumoPlus: false, modelTier: 'lumo-max' });
+        const allowance = createFileAnalysisAllowance({ modelTier: 'lumo-max' });
 
         expect(allowance(['a.pdf'], 6)).toBeUndefined();
         expect(allowance(['b.pdf'], 6)).toEqual({ fileNames: ['b.pdf'], needed: 6, remaining: 4 });
@@ -85,7 +86,7 @@ describe('createFileAnalysisAllowance', () => {
 
     it('counts the reply on a Lite-pool model in every check, but only spends the reading', () => {
         setRemainingLimits({ lite: 10, max: 10 });
-        const allowance = createFileAnalysisAllowance({ hasLumoPlus: false, modelTier: 'lumo-lite' });
+        const allowance = createFileAnalysisAllowance({ modelTier: 'lumo-lite' });
 
         expect(allowance(['a.pdf'], 5)).toBeUndefined();
         expect(allowance(['b.pdf'], 5)).toEqual({ fileNames: ['b.pdf'], needed: 6, remaining: 5 });
@@ -94,7 +95,7 @@ describe('createFileAnalysisAllowance', () => {
 
     it('starts counting again when fresh limits arrive, since they already include what was spent', () => {
         setRemainingLimits({ lite: 10, max: 10 });
-        const allowance = createFileAnalysisAllowance({ hasLumoPlus: false, modelTier: 'lumo-max' });
+        const allowance = createFileAnalysisAllowance({ modelTier: 'lumo-max' });
 
         expect(allowance(['a.pdf'], 6)).toBeUndefined();
         // The next round of the reply reports what the backend has left after the reading.
@@ -106,7 +107,7 @@ describe('createFileAnalysisAllowance', () => {
 
     it('counts merge calls like reading calls', () => {
         setRemainingLimits({ lite: 10, max: 10 });
-        const allowance = createFileAnalysisAllowance({ hasLumoPlus: false, modelTier: 'lumo-lite' });
+        const allowance = createFileAnalysisAllowance({ modelTier: 'lumo-lite' });
 
         expect(allowance(['a.pdf'], 6)).toBeUndefined();
         // Merging 3 batches fits: 6 + 3 leaves one question for the reply.
@@ -115,9 +116,9 @@ describe('createFileAnalysisAllowance', () => {
         expect(allowance([], 1)).toEqual({ fileNames: [], needed: 2, remaining: 1 });
     });
 
-    it('never refuses Lumo Plus', () => {
-        setRemainingLimits({ lite: 0, max: 0 });
-        const allowance = createFileAnalysisAllowance({ hasLumoPlus: true });
+    it('never refuses a user without a Lite limit', () => {
+        setRemainingLimits({ lite: null, max: null });
+        const allowance = createFileAnalysisAllowance({});
 
         expect(allowance(['a.pdf'], 30)).toBeUndefined();
     });

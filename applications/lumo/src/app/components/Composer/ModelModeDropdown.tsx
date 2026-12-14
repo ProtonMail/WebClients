@@ -6,6 +6,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { DropdownSizeUnit } from '@proton/components/components/dropdown/utils';
 import { LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
 
+import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useIsLumoSmallScreen } from '../../hooks/useIsLumoSmallScreen';
 import { useLumoFlags } from '../../hooks/useLumoFlags';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
@@ -13,7 +14,7 @@ import { useMaxModelAvailability } from '../../hooks/useMaxModelAvailability';
 import { getSelectedModelTier, useModelTier } from '../../providers/ModelTierProvider';
 import { useLumoDispatch } from '../../redux/hooks';
 import { clearTierErrors } from '../../redux/slices/meta/errors';
-import { areAllModelLimitsExhausted, isModelTierSelectable, useRemainingLimits } from '../../services/usageLimitsStore';
+import { isAnyModelLimitExhausted, isModelTierSelectable, useRemainingLimits } from '../../services/usageLimitsStore';
 import useLumoPlusUpsellButtonConfig from '../../upsells/useLumoPlusUpsellButtonConfig';
 import { LumoIcon } from '../LumoIcon/LumoIcon';
 import { ModelModeBottomSheet } from './ModelModeBottomSheet';
@@ -23,9 +24,39 @@ import { useNativeComposerModelTierApi } from './hooks/useNativeComposerModelTie
 
 import './ModelModeDropdown.scss';
 
+interface UpgradeFooterInput {
+    hasLumoPlus: boolean;
+    /** The higher plan sold here (`useLumoPlanOptions`); undefined when there is none, such as for Ultra. */
+    upgradePlanName: string | undefined;
+    /** The upgrade button has somewhere to go (`useLumoPlusUpsellButtonConfig`). */
+    hasUpgradeTarget: boolean;
+    /** Lite or Max has no messages left. */
+    anyModelRanOut: boolean;
+}
+
+/**
+ * The picker's upgrade footer. Users without a Lumo seat always see it, including when every model has run out.
+ * Paid users see it only once a model has run out, and only when a higher plan is sold to them (Basic, Plus).
+ */
+export const shouldShowModelPickerUpgrade = ({
+    hasLumoPlus,
+    upgradePlanName,
+    hasUpgradeTarget,
+    anyModelRanOut,
+}: UpgradeFooterInput) => {
+    if (!hasUpgradeTarget) {
+        return false;
+    }
+    if (!hasLumoPlus) {
+        return true;
+    }
+    return Boolean(upgradePlanName) && anyModelRanOut;
+};
+
 export const ModelModeDropdown = () => {
     const { modelTier, setModelTier, responseMode, setResponseMode } = useModelTier();
     const { hasLumoPlus } = useLumoPlan();
+    const { upgradePlanName } = useLumoPlanOptions();
     const { isMaxAvailableByFlag } = useMaxModelAvailability();
     const { apertusModelAvailable, previewModelAvailable } = useLumoFlags();
     const { isSmallScreen } = useIsLumoSmallScreen();
@@ -46,9 +77,12 @@ export const ModelModeDropdown = () => {
 
     useNativeComposerModelTierApi(modelTier, setModelTier, responseMode, setResponseMode);
 
-    const allModelLimitsExhausted = areAllModelLimitsExhausted(remainingLimits);
-    const showUpgradeFooter =
-        !hasLumoPlus && !allModelLimitsExhausted && Boolean(upsellConfig?.onUpgrade || upsellConfig?.path);
+    const showUpgradeFooter = shouldShowModelPickerUpgrade({
+        hasLumoPlus,
+        upgradePlanName,
+        hasUpgradeTarget: Boolean(upsellConfig?.onUpgrade || upsellConfig?.path),
+        anyModelRanOut: isAnyModelLimitExhausted(remainingLimits),
+    });
 
     const handleSelectModel = (tier: typeof selectedModelTier) => {
         setModelTier(tier);
@@ -70,6 +104,8 @@ export const ModelModeDropdown = () => {
         selectedModelTier,
         responseMode,
         showUpgradeFooter,
+        // Paid users are sold a specific plan; free users keep the general footer copy.
+        upgradePlanName: hasLumoPlus ? upgradePlanName : undefined,
         upsellPath: upsellConfig?.path,
         onUpgrade: upsellConfig?.onUpgrade,
         onSelectModel: handleSelectModel,

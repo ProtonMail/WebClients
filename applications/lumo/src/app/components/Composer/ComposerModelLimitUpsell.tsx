@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 
 import { c } from 'ttag';
 
+import { useFlag } from '@proton/unleash/useFlag';
+
 import { useLumoPlanOptions } from '../../features/plan/useLumoPlanOptions';
 import { useLumoPlan } from '../../hooks/useLumoPlan';
 import { getSelectedModelTier, useModelTier } from '../../providers/ModelTierProvider';
@@ -16,7 +18,7 @@ import {
 } from '../../services/usageLimitsStore';
 import { ComposerMode } from '../../types';
 import UpsellCard from '../../upsells/components/UpsellCard';
-import { getExceededTierErrorTitle } from '../../util/errorMessages';
+import { getExceedTierErrorMessage, getExceededTierErrorTitle, getPaidLimitMessage } from '../../util/errorMessages';
 import {
     type ExhaustedModel,
     hasDismissedModelLimitUpsell,
@@ -34,15 +36,18 @@ interface Props {
  */
 export const ComposerModelLimitUpsell = ({ composerMode }: Props) => {
     const tierErrors = useLumoSelector(selectTierErrors);
-    const { hasLumoPlus } = useLumoPlan();
-    const { upgradePlanName } = useLumoPlanOptions();
+    const { hasLumoPlus, lumoUserType } = useLumoPlan();
+    const { upgradePlanName, upgradeAction } = useLumoPlanOptions();
+    const isLumoPlans2026 = useFlag('LumoPlans2026');
     const { modelTier } = useModelTier();
     const selectedModelTier = getSelectedModelTier(modelTier);
     const remainingLimits = useRemainingLimits();
     const exhaustedLimitNotice = useExhaustedLimitNotice();
+    // A paid seat with no higher plan sold here (Ultra, app store, admin-managed) still gets the card, without an offer.
+    const isPaidWithoutOffer = hasLumoPlus && !upgradePlanName;
     const showLimitUpsell =
         exhaustedLimitNotice !== null &&
-        (upgradePlanName
+        (upgradePlanName || isPaidWithoutOffer
             ? isModelTierLimitExhausted(exhaustedLimitNotice.modelTier, remainingLimits)
             : shouldShowLimitUpsell(
                   remainingLimits,
@@ -70,21 +75,42 @@ export const ComposerModelLimitUpsell = ({ composerMode }: Props) => {
     }
 
     const selectedModelLabel = getModelDisplayName(selectedModelTier);
-    // translator: ${upgradePlanName} is the higher Lumo tier with a larger message allowance.
-    const fallbackUpsellMessage = upgradePlanName
-        ? c('collider_2025:Info').t`Upgrade to ${upgradePlanName} for more messages.`
-        : (tierErrors[0]?.errorMessage ?? '');
+    const hasSwitched =
+        !isModelTierLimitExhausted(selectedModelTier, remainingLimits) &&
+        selectedModelTier !== exhaustedLimitNotice.modelTier;
+    const errorTitle = getExceededTierErrorTitle(remainingLimits, exhaustedLimitNotice.modelTier);
 
-    const error = {
-        errorMessage: fallbackUpsellMessage,
-        errorTitle: getExceededTierErrorTitle(remainingLimits, exhaustedLimitNotice.modelTier),
-        ...(!isModelTierLimitExhausted(selectedModelTier, remainingLimits) &&
-            selectedModelTier !== exhaustedLimitNotice.modelTier && {
-                // translator: ${selectedModelLabel} is the available model name. ${fallbackUpsellMessage} is a full sentence explaining how to get more messages.
-                errorMessage: c('collider_2025: Error Message')
-                    .t`We've switched you to ${selectedModelLabel}, which is still available. ${fallbackUpsellMessage}`,
-            }),
+    const getErrorMessage = () => {
+        if (isPaidWithoutOffer) {
+            // The composer usually switches by itself; Apertus keeps its selection when the Lite pool runs out, so
+            // the other model can still be there to switch to.
+            const otherTier = exhaustedLimitNotice.limitCategory === 'max' ? 'lumo-lite' : 'lumo-max';
+            const canSwitchTo =
+                !hasSwitched && !isModelTierLimitExhausted(otherTier, remainingLimits)
+                    ? getModelDisplayName(otherTier)
+                    : undefined;
+            return getPaidLimitMessage({
+                askAdmin: upgradeAction === 'admin',
+                switchedTo: hasSwitched ? selectedModelLabel : undefined,
+                canSwitchTo,
+            });
+        }
+
+        // translator: ${upgradePlanName} is the higher Lumo tier with a larger message allowance.
+        const fallbackUpsellMessage = upgradePlanName
+            ? c('collider_2025:Info').t`Upgrade to ${upgradePlanName} for more messages.`
+            : tierErrors[0]
+              ? getExceedTierErrorMessage(lumoUserType, { isLumoPlans2026 })
+              : '';
+        if (hasSwitched) {
+            // translator: ${selectedModelLabel} is the available model name. ${fallbackUpsellMessage} is a full sentence explaining how to get more messages.
+            return c('collider_2025: Error Message')
+                .t`We've switched you to ${selectedModelLabel}, which is still available. ${fallbackUpsellMessage}`;
+        }
+        return fallbackUpsellMessage;
     };
+
+    const error = { errorTitle, errorMessage: getErrorMessage() };
 
     return (
         <UpsellCard

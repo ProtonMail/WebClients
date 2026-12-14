@@ -1,5 +1,6 @@
 import {
     applyUsageFromStreamMessage,
+    areAllModelLimitsExhausted,
     getDismissibleExhaustedModel,
     getExhaustedLimitForModel,
     getExhaustedLimitNotice,
@@ -9,6 +10,7 @@ import {
     getRemainingLimits,
     getTierForLimitCategory,
     isAnyModelLimitExhausted,
+    isLimitExhausted,
     isModelSwitchSuggestionEligible,
     isModelTierSelectable,
     resolveAvailableModelTier,
@@ -360,5 +362,40 @@ describe('setDebugModelLimitsExhausted', () => {
         setDebugModelLimitsExhausted(true);
 
         expect(getRemainingLimits()).toEqual({ lite: 0, max: 0 });
+    });
+});
+
+describe('pools without a limit (null)', () => {
+    const unlimited = { lite: null, max: null, images: null };
+
+    it('never counts a null pool as exhausted', () => {
+        expect(isLimitExhausted(null)).toBe(false);
+        expect(isModelTierSelectable('lumo-max', unlimited)).toBe(true);
+        expect(isModelTierSelectable('lumo-lite', unlimited)).toBe(true);
+        expect(isAnyModelLimitExhausted(unlimited)).toBe(false);
+        expect(areAllModelLimitsExhausted(unlimited)).toBe(false);
+    });
+
+    it('returns null as the remaining uses of a pool without a limit', () => {
+        expect(getRemainingForModelTier('lumo-max', unlimited)).toBeNull();
+    });
+
+    it('keeps the current model when every pool is unlimited', () => {
+        expect(resolveAvailableModelTier('lumo-max', unlimited)).toBe('lumo-max');
+        expect(resolveDefaultModelTier(unlimited)).toBe('lumo-max');
+    });
+
+    it('treats an unlimited pool as the remaining quota next to an exhausted one', () => {
+        expect(areAllModelLimitsExhausted({ lite: 0, max: null })).toBe(false);
+        expect(resolveAvailableModelTier('lumo-lite', { lite: 0, max: null })).toBe('lumo-max');
+        expect(getDismissibleExhaustedModel({ lite: 0, max: null })).toBe('lite');
+        expect(getDismissibleExhaustedModel({ lite: null, max: 0 })).toBe('max');
+    });
+
+    it('raises no exhausted notice for an unlimited pool', () => {
+        setRemainingLimits(unlimited, { appliedLimitCategory: 'max', modelTier: 'lumo-max' });
+
+        expect(getExhaustedLimitNotice()).toBeNull();
+        expect(getRemainingLimits()).toEqual(unlimited);
     });
 });

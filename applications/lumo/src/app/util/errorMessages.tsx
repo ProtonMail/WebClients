@@ -31,16 +31,67 @@ import type { LumoRemainingLimits } from '../types-api';
 //     throw new Error('Unknown error type');
 // };
 
-export const getExceedTierErrorMessage = (userType: LUMO_USER_TYPE) => {
+interface ExceedTierErrorOptions {
+    /** With the Lumo 2026 plans, Lumo Plus has chat limits too, so the free upsell can't promise unlimited chats. */
+    isLumoPlans2026?: boolean;
+}
+
+export const getExceedTierErrorMessage = (
+    userType: LUMO_USER_TYPE,
+    { isLumoPlans2026 = false }: ExceedTierErrorOptions = {}
+) => {
     if (userType === LUMO_USER_TYPE.GUEST) {
         return c('collider_2025: Error')
             .t`Sign up for free to continue chatting and unlock access to chat history, starred chats, and more features.`;
     }
     if (userType === LUMO_USER_TYPE.FREE) {
+        if (isLumoPlans2026) {
+            return c('collider_2025: Error')
+                .t`Upgrade to ${LUMO_SHORT_APP_NAME} Plus for higher chat limits, extended history, access to advanced AI models, and more.`;
+        }
         return c('collider_2025: Error')
             .t`Upgrade to ${LUMO_SHORT_APP_NAME} Plus for unlimited chats, extended history, access to advanced AI models, and more.`;
     }
-    throw new Error('Unknown user type');
+    // Paid plans have chat limits too with the Lumo 2026 plans. The composer replaces this with getPaidLimitMessage.
+    return c('collider_2025: Error').t`You've reached your limit for now. Try again later.`;
+};
+
+interface PaidLimitMessageOptions {
+    /** The organization's admin decides the plan, so point there instead of a purchase. */
+    askAdmin: boolean;
+    /** The model the composer already moved the user to because it still has messages. */
+    switchedTo?: string;
+    /** Another model that still has messages, when the composer didn't switch (Apertus keeps its selection). */
+    canSwitchTo?: string;
+}
+
+/**
+ * The message under "You've reached your {model} limit" for a paid user with no higher plan to buy here: Lumo Ultra,
+ * a plan bought in an app store, or a seat their admin manages. No numbers and no reset time, on purpose.
+ */
+export const getPaidLimitMessage = ({ askAdmin, switchedTo, canSwitchTo }: PaidLimitMessageOptions) => {
+    if (switchedTo) {
+        // translator: ${switchedTo} is the AI model that still has messages left, such as "Lumo 2.0 Lite".
+        const switched = c('collider_2025: Error Message')
+            .t`We've switched you to ${switchedTo}, which is still available.`;
+        if (askAdmin) {
+            return `${switched} ${c('collider_2025: Error Message').t`Talk to your admin about a higher plan.`}`;
+        }
+        return switched;
+    }
+    if (canSwitchTo) {
+        if (askAdmin) {
+            // translator: ${canSwitchTo} is the AI model that still has messages left, such as "Lumo 2.0 Max".
+            return c('collider_2025: Error Message')
+                .t`Switch to ${canSwitchTo}, try again later, or talk to your admin about a higher plan.`;
+        }
+        // translator: ${canSwitchTo} is the AI model that still has messages left, such as "Lumo 2.0 Max".
+        return c('collider_2025: Error Message').t`Switch to ${canSwitchTo} or try again later.`;
+    }
+    if (askAdmin) {
+        return c('collider_2025: Error Message').t`Try again later, or talk to your admin about a higher plan.`;
+    }
+    return c('collider_2025: Error Message').t`Try again later.`;
 };
 
 export const getExceededTierErrorTitle = (

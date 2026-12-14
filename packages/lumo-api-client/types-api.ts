@@ -221,10 +221,11 @@ export type ResponseFormatJSONSchema = {
 
 export type ResponseFormat = ResponseFormatJSONSchema;
 
+/** Remaining uses per pool. `null` means the pool has no limit for this user, such as on a business plan. */
 export type LumoRemainingLimits = {
-    lite?: number;
-    max?: number;
-    images?: number;
+    lite?: number | null;
+    max?: number | null;
+    images?: number | null;
 };
 
 export type LumoUsageLimitsResponse = {

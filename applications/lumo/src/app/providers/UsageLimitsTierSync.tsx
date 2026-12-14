@@ -17,17 +17,14 @@ export const UsageLimitsTierSync = () => {
     usePrefetchModels();
     usePrefetchUsageLimits();
     const remainingLimits = useRemainingLimits();
-    const { hasLumoPlus, lumoUserType } = useLumoPlan();
+    const { lumoUserType } = useLumoPlan();
     const { hasTierErrors } = useTierErrors();
     const dispatch = useLumoDispatch();
 
     const exhaustedLimitNotice = useExhaustedLimitNotice();
 
+    // Runs for every plan: pools without a limit come back as `null` and never raise a notice.
     useLayoutEffect(() => {
-        if (hasLumoPlus) {
-            return;
-        }
-
         if (remainingLimits === null) {
             if (hasTierErrors) {
                 dispatch(clearTierErrors());
@@ -45,7 +42,7 @@ export const UsageLimitsTierSync = () => {
         if (hasTierErrors) {
             dispatch(clearTierErrors());
         }
-    }, [hasLumoPlus, remainingLimits, exhaustedLimitNotice, hasTierErrors, dispatch, lumoUserType]);
+    }, [remainingLimits, exhaustedLimitNotice, hasTierErrors, dispatch, lumoUserType]);
 
     return null;
 };

@@ -234,7 +234,7 @@ async function resolveRetrieval({
     const visibleMessageIds = new Set(collapseCompactedChain(chain, messageMap).chain.map((message) => message.id));
     // Every reading in this send (the pre-reading, then analyze_file calls in the reply) is checked
     // against the Lite questions left, counting what the send has already spent.
-    const allowance = createFileAnalysisAllowance({ hasLumoPlus, modelTier });
+    const allowance = createFileAnalysisAllowance({ modelTier });
     const tools: RetrievalContext = {
         conversationId,
         spaceId,

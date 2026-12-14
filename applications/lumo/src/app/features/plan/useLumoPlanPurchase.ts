@@ -6,6 +6,7 @@ import { useGetPaymentStatus } from '@proton/account/paymentStatus/hooks';
 import { selectPlans } from '@proton/account/plans';
 import { useGetPlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
+import { useApi } from '@proton/app-context/useApi';
 import { useConfig } from '@proton/app-context/useConfig';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
 import { CYCLE } from '@proton/payments/core/constants';
@@ -17,6 +18,7 @@ import type { UPSELL_FEATURE } from '@proton/shared/lib/constants';
 import { getUpsellRefFromApp } from '@proton/shared/lib/helpers/ref';
 import { canPay, isDelinquent } from '@proton/shared/lib/user/helpers';
 
+import { reloadUsageLimits } from '../../hooks/usePrefetchUsageLimits';
 import { useLumoSelector } from '../../redux/hooks';
 import { sendSubscriptionModalInitializedEvent, sendSubscriptionModalSubscribedEvent } from '../../util/telemetry';
 import type { BillingCycle } from './lumoPricing';
@@ -71,6 +73,7 @@ export const useLumoPlanPurchase = () => {
     const [allSubscriptions, subscriptionsLoading] = useAllSubscriptions();
     const [openSubscriptionModal, checkoutLoading] = useSubscriptionModal();
     const { APP_NAME } = useConfig();
+    const api = useApi();
 
     const subscriptions = useMemo(() => allSubscriptions ?? [], [allSubscriptions]);
     // Undefined without a personal Lumo tier, and when several subscriptions hold one: no tier is treated as theirs.
@@ -132,6 +135,9 @@ export const useLumoPlanPurchase = () => {
             upsellRef,
             onSubscribed: () => {
                 sendSubscriptionModalSubscribedEvent(upsellRef);
+                // The new plan has higher chat limits: load them now so a blocked composer opens up straight away.
+                // The backend drops its cached plan on a plan change, so this already answers with the new limits.
+                void reloadUsageLimits(api);
                 options.onSubscribed?.(tier);
                 // `current` is the subscription from before this payment.
                 if (!current) {
