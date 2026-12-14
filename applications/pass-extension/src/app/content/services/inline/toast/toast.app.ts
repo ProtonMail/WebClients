@@ -110,6 +110,10 @@ export const createToastApp = (popover: PopoverController): InlineToastApp => {
         }
     });
 
+    /** Lets the worker tell when the same prompt shows again */
+    const onAutosaveDisplayed = () =>
+        sendMessage(contentScriptMessage({ type: WorkerMessageType.FORM_ENTRY_DISPLAYED })).catch(noop);
+
     iframe.subscribe((evt) => {
         switch (evt.type) {
             case 'close':
@@ -153,7 +157,10 @@ export const createToastApp = (popover: PopoverController): InlineToastApp => {
 
             iframe.sendPortMessage({ type: InlinePortMessageType.TOAST_ACTION, payload: request });
             iframe.setPosition(() => ({ top: 15, right: 15 }));
-            return iframe.open(request);
+            await iframe.open(request);
+
+            /** a visible toast only gets the `TOAST_ACTION` update above, without an `open` event */
+            if (request.action === InlineToastAction.AUTOSAVE && iframe.state.visible) onAutosaveDisplayed();
         }),
         sendMessage: iframe.sendPortMessage,
         subscribe: iframe.subscribe,

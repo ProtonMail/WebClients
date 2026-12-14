@@ -13,6 +13,7 @@ import { TitleField } from '@proton/pass/components/Form/Field/TitleField';
 import { Card } from '@proton/pass/components/Layout/Card/Card';
 import { ItemIcon } from '@proton/pass/components/Layout/Icon/ItemIcon';
 import { MAX_ITEM_NAME_LENGTH } from '@proton/pass/constants';
+import type { AutosaveTelemetryDimensions } from '@proton/pass/types/data/telemetry';
 import { TelemetryEventName } from '@proton/pass/types/data/telemetry';
 import type { AutosaveFormValues, AutosavePayload } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
@@ -25,9 +26,10 @@ type Props = {
     disabled?: boolean;
     data: AutosavePayload;
     form: FormikContextType<AutosaveFormValues>;
+    telemetry: AutosaveTelemetryDimensions;
 };
 
-export const AutosaveForm: FC<Props> = ({ data, busy, disabled = false, form }) => {
+export const AutosaveForm: FC<Props> = ({ data, busy, disabled = false, form, telemetry }) => {
     const { onTelemetry } = usePassCore();
     const { settings, domain } = useIFrameAppState();
     const controller = useIFrameAppController();
@@ -90,7 +92,7 @@ export const AutosaveForm: FC<Props> = ({ data, busy, disabled = false, form }) 
                         onTelemetry(
                             TelemetryEventName.AutosaveDismissed,
                             {},
-                            { dismissReason: 'not_now', ...data.telemetry }
+                            { dismissReason: 'not_now', ...telemetry }
                         );
                         controller.close({ discard: shouldDiscard });
                     }}

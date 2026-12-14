@@ -1,12 +1,14 @@
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { AutofillMode } from '@proton/pass/types/protobuf';
+import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
-import type { FormCredentials } from '@proton/pass/types/worker/form';
+import type { AutosaveFormEntry, FormCredentials } from '@proton/pass/types/worker/form';
 import { uniqueId } from '@proton/pass/utils/string/unique-id';
 
 import { getMockItemRevision, getMockState, mockShareId, sender, setMockMessageSender } from '../../../__mocks__/mocks';
 import { expectMessageSuccess } from '../../../__mocks__/utils';
 import { contentScriptMessage, sendMessage } from '../../../lib/message/send-message';
+import { getAutosavePromptTelemetryDimensions } from '../../../lib/utils/autosave';
 import { WorkerMessageType } from '../../../types/messages';
 import store from '../__mocks__/store';
 import { WorkerContext } from '../context/inject';
@@ -36,6 +38,15 @@ const stage = (data: FormCredentials) =>
 
 const commit = () =>
     sendMessage(contentScriptMessage({ type: WorkerMessageType.FORM_ENTRY_COMMIT, payload: { reason: 'test' } }));
+
+const request = () => sendMessage(contentScriptMessage({ type: WorkerMessageType.FORM_ENTRY_REQUEST }));
+
+/** Each page load runs its own content script */
+const showPrompt = () => sendMessage(contentScriptMessage({ type: WorkerMessageType.FORM_ENTRY_DISPLAYED }));
+
+const isFirstDisplay = (submission: Maybe<MaybeNull<AutosaveFormEntry>>) =>
+    submission?.autosave.shouldPrompt &&
+    getAutosavePromptTelemetryDimensions(submission, submission.autosave.data.type).firstDisplay === '1';
 
 describe('FormTrackerService [worker]', () => {
     const autosave = createAutoSaveService();
@@ -110,6 +121,69 @@ describe('FormTrackerService [worker]', () => {
                 candidates: [expect.objectContaining({ name: 'Domain.com', url: 'https://domain.com/form' })],
                 isCurrentProtonAccount: false,
             },
+        });
+    });
+
+    describe('first display', () => {
+        const loginWithNewPassword = async () => {
+            setSenderPage('https://domain.com/form/login');
+            await stage({ ...credentials, password: 'changed' });
+            setSenderPage('https://domain.com/dashboard');
+            await commit();
+        };
+
+        test('is not the first display when the prompt shows again on the same page after a tab switch', async () => {
+            await loginWithNewPassword();
+            await showPrompt();
+            const response = await request();
+
+            expectMessageSuccess(response);
+            expect(isFirstDisplay(response.submission)).toBe(false);
+        });
+
+        test('is not the first display when the prompt opens again on another page', async () => {
+            await loginWithNewPassword();
+            await showPrompt();
+
+            setSenderPage('https://domain.com/settings');
+            const response = await request();
+
+            expectMessageSuccess(response);
+            expect(isFirstDisplay(response.submission)).toBe(false);
+        });
+
+        test('is the first display when the previous page left before showing the prompt', async () => {
+            await loginWithNewPassword();
+
+            setSenderPage('https://domain.com/settings');
+            const response = await request();
+
+            expectMessageSuccess(response);
+            expect(isFirstDisplay(response.submission)).toBe(true);
+        });
+
+        test('a prompt shown before submit does not count', async () => {
+            setSenderPage('https://domain.com/form/login');
+            await sendMessage(
+                contentScriptMessage({
+                    type: WorkerMessageType.FORM_ENTRY_STAGE,
+                    payload: {
+                        formId: 'form',
+                        data: { ...credentials, password: 'changed' },
+                        submit: false,
+                        type: 'login',
+                        reason: 'test',
+                    },
+                })
+            );
+            await showPrompt();
+            await stage({ ...credentials, password: 'changed' });
+
+            setSenderPage('https://domain.com/dashboard');
+            const response = await commit();
+
+            expectMessageSuccess(response);
+            expect(isFirstDisplay(response.submission)).toBe(true);
         });
     });
 });

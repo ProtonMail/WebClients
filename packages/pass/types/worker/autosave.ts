@@ -1,6 +1,6 @@
 import type { SanitizedPasskey } from '../../lib/passkeys/types';
 import type { SelectedItem, SelectedShare } from '../data/items';
-import type { AutofillPageTelemetryDimensions } from '../data/telemetry';
+import type { AutosaveTelemetryDimensions } from '../data/telemetry';
 import type { MaybeNull } from '../utils';
 import type { LoginItemPreview } from './data';
 import type { FormCredentials } from './form';
@@ -35,7 +35,7 @@ type AutosavePayloadData = FormCredentials & {
     iframeUrl?: MaybeNull<string>;
     /** Service name resolved in the content script for the autosave title field. */
     defaultItemName?: string;
-    telemetry: AutofillPageTelemetryDimensions;
+    telemetry: AutosaveTelemetryDimensions;
 };
 export type AutosavePayload = (AutosaveCreatePayload | AutosaveUpdatePayload) & AutosavePayloadData;
 

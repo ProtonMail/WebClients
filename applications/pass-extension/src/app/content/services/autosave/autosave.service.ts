@@ -7,6 +7,7 @@ import { logger } from '@proton/pass/utils/logger';
 import noop from '@proton/utils/noop';
 
 import { contentScriptMessage, sendMessage } from '../../../../lib/message/send-message';
+import { getAutosavePromptTelemetryDimensions } from '../../../../lib/utils/autosave';
 import { commit, isFormEntryPromptable, stash, validateFormCredentials } from '../../../../lib/utils/form-entry';
 import { WorkerMessageType } from '../../../../types/messages';
 import { InlineToastAction } from '../../constants.runtime';
@@ -18,7 +19,8 @@ import type { AutosaveService } from './autosave.abstract';
 export const createAutosaveService = (): AutosaveService => {
     /** Checks the user's settings and prompts for autosave accordingly.
      * Returns wether the autosave prompt was shown or not. */
-    const prompt: (submission: AutosaveFormEntry) => boolean = withContext((ctx, { autosave, data, submittedAt }) => {
+    const prompt: (submission: AutosaveFormEntry) => boolean = withContext((ctx, submission) => {
+        const { autosave, data, submittedAt } = submission;
         if (!autosave.shouldPrompt || !ctx?.getFeatures().Autosave) return false;
 
         const defaultItemName = resolveDefaultAutosaveSiteNameForPage(ctx, document);
@@ -30,7 +32,10 @@ export const createAutosaveService = (): AutosaveService => {
                 ...data,
                 submittedAt,
                 ...(defaultItemName ? { defaultItemName } : {}),
-                telemetry: getAutofillPageTelemetryDimensions(document.documentElement),
+                telemetry: {
+                    ...getAutofillPageTelemetryDimensions(document.documentElement),
+                    ...getAutosavePromptTelemetryDimensions(submission, autosave.data.type),
+                },
             },
         });
 

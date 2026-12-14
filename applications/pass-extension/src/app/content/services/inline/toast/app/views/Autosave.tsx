@@ -60,6 +60,9 @@ export const Autosave: FC<Props> = ({ data }) => {
     const { onTelemetry } = usePassCore();
     const { createNotification } = useNotifications();
 
+    /** The page can send new data while the prompt is open: keep the values it opened with */
+    const telemetry = useMemo(() => data.telemetry, [visible]);
+
     const [busy, setBusy] = useMountedState(false);
     const prev = usePrevious(data);
 
@@ -97,7 +100,7 @@ export const Autosave: FC<Props> = ({ data }) => {
         return sendMessage(contentScriptMessage(message))
             .then((result) => {
                 if (result.type === 'success') {
-                    onTelemetry(TelemetryEventName.AutosaveDone, {}, {});
+                    onTelemetry(TelemetryEventName.AutosaveDone, {}, telemetry);
                     onSuccess?.();
                     controller.close?.({ discard: true });
                 } else {
@@ -155,7 +158,7 @@ export const Autosave: FC<Props> = ({ data }) => {
         },
     });
 
-    useTelemetryEvent(TelemetryEventName.AutosaveDisplay, {}, data.telemetry)([visible]);
+    useTelemetryEvent(TelemetryEventName.AutosaveDisplay, {}, telemetry)([visible]);
 
     useEffect(() => {
         if (shouldUpdate) {
@@ -205,17 +208,18 @@ export const Autosave: FC<Props> = ({ data }) => {
     useTelemetryEvent(
         TelemetryEventName.AutosaveRelatedDisplay,
         {},
-        { relatedMatch, ...data.telemetry }
+        { relatedMatch, ...telemetry }
     )([visible, showRelatedLogins]);
 
     const dismissRelated = (dismissReason: 'close' | 'disable' | 'create_new') => {
         if (showRelatedLogins) {
-            onTelemetry(
-                TelemetryEventName.AutosaveRelatedDismissed,
-                {},
-                { dismissReason, relatedMatch, ...data.telemetry }
-            );
+            onTelemetry(TelemetryEventName.AutosaveRelatedDismissed, {}, { dismissReason, relatedMatch, ...telemetry });
         }
+    };
+
+    const dismiss = (dismissReason: 'close' | 'disable') => {
+        onTelemetry(TelemetryEventName.AutosaveDismissed, {}, { dismissReason, ...telemetry });
+        dismissRelated(dismissReason);
     };
 
     const addWebsite = (logins: RelatedLoginPreview[]) =>
@@ -232,7 +236,7 @@ export const Autosave: FC<Props> = ({ data }) => {
                     onTelemetry(
                         TelemetryEventName.AutosaveRelatedDone,
                         {},
-                        { relatedMatch: getRelatedMatchDimension(logins), ...data.telemetry }
+                        { relatedMatch: getRelatedMatchDimension(logins), ...telemetry }
                     ),
             }
         );
@@ -245,14 +249,7 @@ export const Autosave: FC<Props> = ({ data }) => {
                 <ToastHeader
                     discardOnClose={shouldDiscard}
                     ref={vaultPickerAnchor}
-                    onClose={() => {
-                        onTelemetry(
-                            TelemetryEventName.AutosaveDismissed,
-                            {},
-                            { dismissReason: 'close', ...data.telemetry }
-                        );
-                        dismissRelated('close');
-                    }}
+                    onClose={() => dismiss('close')}
                     title={(() => {
                         if (showRelatedLogins) return c('Info').t`Add ${domain}?`;
 
@@ -276,8 +273,7 @@ export const Autosave: FC<Props> = ({ data }) => {
                             criteria="Autosave"
                             hostname={domain}
                             label={c('Action').t`Disable autosave on this website`}
-                            telemetry={data.telemetry}
-                            onPause={() => dismissRelated('disable')}
+                            onPause={() => dismiss('disable')}
                         />
                     }
                 />
@@ -300,7 +296,9 @@ export const Autosave: FC<Props> = ({ data }) => {
                         return <AutosaveSelect data={data} busy={busy} form={form} />;
                     }
 
-                    return <AutosaveForm data={data} busy={busy} disabled={lookingUp} form={form} />;
+                    return (
+                        <AutosaveForm data={data} busy={busy} disabled={lookingUp} form={form} telemetry={telemetry} />
+                    );
                 })()}
             </Form>
         </FormikProvider>
