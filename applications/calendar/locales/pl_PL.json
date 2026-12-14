@@ -1039,6 +1039,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Darmowa wersja próbna aplikacji desktopowej zakończy się ${ formattedEndDate }. ${ upgradeButton }"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "action": {
@@ -4062,6 +4068,9 @@
       ],
       "Your Zoom connection has expired. Please reconnect to continue.": [
         "Połączenie z Zoom wygasło. Połącz się ponownie, aby kontynuować."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -4644,6 +4653,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Hint": {
@@ -6588,6 +6600,15 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Osiągnięto limit przedziałów rezerwacji (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ]
     },
     "info": {
@@ -12509,6 +12530,9 @@
       ],
       "Your shorter address is now ready": [
         "Krótszy adres jest już gotowy"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13283,6 +13307,11 @@
       ],
       "Passcode:": [
         "Kod dostępu:"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     }
   }

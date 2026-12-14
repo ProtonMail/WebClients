@@ -1058,6 +1058,12 @@
       ],
       "Your desktop app free trial ends on ${ formattedEndDate }. ${ upgradeButton }": [
         "Din desktop app's gratis prøveperiode slutter den ${ upgradeButton }. ${ formattedEndDate }"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ]
     },
     "action": {
@@ -4622,6 +4628,12 @@
       ],
       "Username": [
         "Brugernavn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tidspunkt"
       ]
     },
     "Hint": {
@@ -6522,6 +6534,29 @@
       ],
       "You’ve reached the limit of booking slots (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })": [
         "Du har nået grænsen for reservationspladser (${ numberOfSlots }/${ MAX_BOOKING_SLOTS })"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
+      ],
+      "Sign-in approved": [
+        "Login godkendt"
+      ],
+      "View request": [
+        "Se anmodning"
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -7286,6 +7321,12 @@
       ],
       "Zoom meeting": [
         "Zoom-møde"
+      ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ]
     },
     "label": {
@@ -8452,6 +8493,13 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi scanner det mørke web for at tjekke, om dine ${ BRAND_NAME }-adresser eller aliasser er blevet lækket, og giver dig straks besked, hvis vi finder noget."
+      ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
+      ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
       ]
     },
     "new_plans: feature highlight": {
@@ -8549,6 +8597,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Ubegrænset privatliv og mere lagerplads til op til 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ]
     },
     "new_plans: label": {
@@ -9391,6 +9442,42 @@
       ],
       "Team policies": [
         "Team-policer"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9894,7 +9981,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please select a country": [
         "Vælg venligst et land"
@@ -12295,6 +12382,12 @@
       ],
       "Your shorter address is now ready": [
         "Din kortere adresse er nu klar"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -13055,6 +13148,19 @@
       ],
       "Passcode:": [
         "Adgangskode:"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     }
   }
