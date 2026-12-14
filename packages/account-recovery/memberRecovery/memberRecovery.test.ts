@@ -4,8 +4,10 @@ import { wait } from '@proton/shared/lib/helpers/promise';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
 import type { DeviceSecretData, RecoveryAuthDeviceData } from '@proton/shared/lib/keys/device';
 import { deserializeAuthDeviceSecretData, getRecoveryAuthDeviceKeyPassword } from '@proton/shared/lib/keys/device';
+import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
 
 import {
+    changeMemberPasswordWithApprovedDevice,
     getSavedMemberResetRequest,
     hasSavedMemberResetRequest,
     removeSavedMemberResetRequest,
@@ -14,7 +16,11 @@ import {
     startMemberReset,
     waitForMemberDeviceApproval,
 } from './memberRecovery';
-import { MemberDeviceRejectedError, MemberResetNotAvailableError } from './memberRecoveryErrors';
+import {
+    MemberApprovalExpiredError,
+    MemberDeviceRejectedError,
+    MemberResetNotAvailableError,
+} from './memberRecoveryErrors';
 
 vi.mock('@proton/shared/lib/keys/device', async (importOriginal) => ({
     ...(await importOriginal<object>()),
@@ -26,6 +32,12 @@ vi.mock('@proton/shared/lib/helpers/promise', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     wait: vi.fn(async () => {}),
 }));
+
+vi.mock('@proton/shared/lib/authentication/getUser', () => ({ getUser: vi.fn(async () => ({ ID: 'user-id' })) }));
+
+vi.mock('@proton/shared/lib/keys/getDecryptedUserKeys', () => ({ getDecryptedUserKeysHelper: vi.fn(async () => []) }));
+
+vi.mock('@proton/shared/lib/keys/password', () => ({ changeSSOUserKeysPasswordHelper: vi.fn() }));
 
 const apiError = (status: number, code: number) => ({ status, data: { Code: code, Error: `error ${code}` } });
 
@@ -293,5 +305,30 @@ describe('saved member reset request', () => {
             await expect(resumeSavedMemberReset({ getApi })).rejects.toBe(error);
             expect(hasSavedMemberResetRequest()).toBe(false);
         });
+    });
+});
+
+describe('changeMemberPasswordWithApprovedDevice', () => {
+    const change = () =>
+        changeMemberPasswordWithApprovedDevice({
+            api: vi.fn() as unknown as Api,
+            newPassword: 'new password',
+            keyPassword: 'key-password',
+            deviceData,
+        });
+
+    it('fails with a `MemberApprovalExpiredError` once the approval no longer lets the password be set', async () => {
+        vi.mocked(changeSSOUserKeysPasswordHelper).mockRejectedValueOnce(
+            apiError(HTTP_ERROR_CODES.UNLOCK, API_CUSTOM_ERROR_CODES.SCOPE_REAUTH_LOCKED)
+        );
+
+        await expect(change()).rejects.toBeInstanceOf(MemberApprovalExpiredError);
+    });
+
+    it('fails with any other error as it is', async () => {
+        const error = apiError(HTTP_ERROR_CODES.UNPROCESSABLE_ENTITY, API_CUSTOM_ERROR_CODES.NOT_ALLOWED);
+        vi.mocked(changeSSOUserKeysPasswordHelper).mockRejectedValueOnce(error);
+
+        await expect(change()).rejects.toBe(error);
     });
 });

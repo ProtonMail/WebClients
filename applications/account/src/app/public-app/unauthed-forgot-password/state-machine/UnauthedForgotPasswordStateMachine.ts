@@ -13,6 +13,7 @@ import { type SnapshotFrom, assertEvent, assign, emit, or, setup } from 'xstate'
 import type { MemberResetSession, ResumedMemberReset } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import { removeSavedMemberResetRequest } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import {
+    MemberApprovalExpiredError,
     MemberDeviceRejectedError,
     MemberResetNotAvailableError,
 } from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
@@ -989,6 +990,7 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                     },
                 },
                 rejected: {},
+                expired: {},
             },
         },
 
@@ -1047,6 +1049,11 @@ export const UnauthedForgotPasswordStateMachine = forgotPasswordSetup.createMach
                                 ]),
                                 target: '#forgotPassword.entry',
                                 actions: reportActorError,
+                            },
+                            {
+                                // The approval only lets the password be set for a while, and it can't be used again
+                                guard: errorOf(MemberApprovalExpiredError),
+                                target: '#forgotPassword.memberRecovery.expired',
                             },
                             {
                                 // The password is changed, so the form can't be sent again: the user signs in with it

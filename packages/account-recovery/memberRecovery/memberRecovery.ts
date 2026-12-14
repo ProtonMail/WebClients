@@ -20,7 +20,11 @@ import {
 import { getDecryptedUserKeysHelper } from '@proton/shared/lib/keys/getDecryptedUserKeys';
 import { changeSSOUserKeysPasswordHelper } from '@proton/shared/lib/keys/password';
 
-import { MemberDeviceRejectedError, MemberResetNotAvailableError } from './memberRecoveryErrors';
+import {
+    MemberApprovalExpiredError,
+    MemberDeviceRejectedError,
+    MemberResetNotAvailableError,
+} from './memberRecoveryErrors';
 
 export type MemberResetSession = Pick<ResetNonPrivateMemberResponse, 'UID' | 'LocalID'>;
 
@@ -221,12 +225,19 @@ export const changeMemberPasswordWithApprovedDevice = async ({
 }): Promise<{ user: User; keyPassword: string }> => {
     const user = await getUser(api);
     const userKeys = await getDecryptedUserKeysHelper(user, keyPassword);
-    const { keyPassword: newKeyPassword } = await changeSSOUserKeysPasswordHelper({
-        api,
-        user,
-        userKeys,
-        deviceSecretData: deviceData.deviceSecretData,
-        newBackupPassword: newPassword,
-    });
-    return { user, keyPassword: newKeyPassword };
+    try {
+        const { keyPassword: newKeyPassword } = await changeSSOUserKeysPasswordHelper({
+            api,
+            user,
+            userKeys,
+            deviceSecretData: deviceData.deviceSecretData,
+            newBackupPassword: newPassword,
+        });
+        return { user, keyPassword: newKeyPassword };
+    } catch (error) {
+        if (getApiError(error).code === API_CUSTOM_ERROR_CODES.SCOPE_REAUTH_LOCKED) {
+            throw new MemberApprovalExpiredError(error);
+        }
+        throw error;
+    }
 };

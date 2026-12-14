@@ -21,3 +21,13 @@ export class MemberDeviceRejectedError extends Error {
         super(c('Error').t`An administrator denied the password reset`, { cause });
     }
 }
+
+export class MemberApprovalExpiredError extends Error {
+    name = 'MemberApprovalExpiredError';
+
+    readonly trace = false;
+
+    constructor(cause: unknown) {
+        super(c('Error').t`The administrator's approval expired before the new password was set`, { cause });
+    }
+}
