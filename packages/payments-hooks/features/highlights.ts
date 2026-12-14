@@ -386,6 +386,6 @@ export const getScribeFeature = (): PlanCardFeatureDefinition => {
             : c('mail_signup_2024: Info').t`${BRAND_NAME} Scribe writing assistant`,
         icon: IcPenSparks,
         included: true,
-        tooltip: c('mail_signup_2024: Info').t`Add-on with free trial`,
+        tooltip: scribeToLumo ? undefined : c('mail_signup_2024: Info').t`Add-on with free trial`,
     };
 };
