@@ -880,6 +880,20 @@ describe('useAudioContextOutput', () => {
                 );
             });
 
+            it('reports a failed recovery when the restarted context does not come back', async () => {
+                const { audioContext, advance, startWatching } = setupRunningWatch();
+
+                await startWatching();
+                audioContext.freezeClock();
+                await advance(FROZEN_CLOCK_MS);
+                await advance(10_000);
+
+                expect(telemetryMocks.sendMeetActionsEvent).toHaveBeenCalledWith(
+                    TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+                    { trigger: 'clock_restart', fromState: 'running' }
+                );
+            });
+
             it('reports a restart that cannot suspend the context instead of leaving it unhandled', async () => {
                 const { audioContext, reportMeetError, advance, startWatching } = setupRunningWatch();
                 const error = new Error('context closed');
@@ -994,13 +1008,68 @@ describe('useAudioContextOutput', () => {
             expect(telemetryMocks.sendMeetActionsEvent).not.toHaveBeenCalled();
         });
 
-        it('does not report a recovery when the retry gives up', async () => {
+        it('reports a failed recovery, and no recovery, when the retry gives up', async () => {
             const { audioContext, advance } = setup({ initialState: 'running' });
 
             audioContext.goTo('suspended');
             await advance(10_000);
 
-            expect(telemetryMocks.sendMeetActionsEvent).not.toHaveBeenCalled();
+            expect(telemetryMocks.sendMeetActionsEvent.mock.calls).toEqual([
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+                    { trigger: 'retry', fromState: 'suspended' },
+                ],
+            ]);
+        });
+
+        it('reports the comeback after the retry gave up, with the state the first give-up started from', async () => {
+            const { audioContext, advance } = setup({ initialState: 'running' });
+
+            audioContext.goTo('interrupted');
+            await advance(10_000);
+            audioContext.goTo('suspended');
+            await advance(10_000);
+            audioContext.goTo('running');
+
+            expect(telemetryMocks.sendMeetActionsEvent.mock.calls).toEqual([
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+                    { trigger: 'retry', fromState: 'interrupted' },
+                ],
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+                    { trigger: 'retry', fromState: 'suspended' },
+                ],
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovered,
+                    { trigger: 'after_give_up', fromState: 'interrupted' },
+                ],
+            ]);
+        });
+
+        it('reports the comeback after a give-up once, not again when the retry recovers a later drop', async () => {
+            const { audioContext, advance } = setup({ initialState: 'running' });
+
+            audioContext.goTo('suspended');
+            await advance(10_000);
+            audioContext.goTo('running');
+
+            audioContext.goTo('suspended');
+            await advance(DELAYS_MS[0]);
+            audioContext.goTo('running');
+            await advance(10_000);
+
+            expect(telemetryMocks.sendMeetActionsEvent.mock.calls).toEqual([
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+                    { trigger: 'retry', fromState: 'suspended' },
+                ],
+                [
+                    TelemetryMeetActionsEvents.audio_playback_recovered,
+                    { trigger: 'after_give_up', fromState: 'suspended' },
+                ],
+                [TelemetryMeetActionsEvents.audio_playback_recovered, { trigger: 'retry', fromState: 'suspended' }],
+            ]);
         });
     });
 });

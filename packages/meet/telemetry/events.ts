@@ -40,6 +40,7 @@ export type LeaveReason = 'user' | 'meeting_ended' | 'removed' | 'joined_elsewhe
 export type MeetingConnectionState = 'connected' | 'reconnecting' | 'connection_lost' | 'awaiting_readmission';
 export type ConnectionPath = 'legacy' | 'class';
 type CaptionsFailureReason = 'agent_start_timeout' | 'agent_stopped' | 'request_failed' | 'transcription_failed';
+type AudioPlaybackRecoveryTrigger = 'retry' | 'user_tap' | 'clock_restart';
 export type BackgroundSizeBucket = '0-1MB' | '1-5MB' | '5-10MB';
 export type WaitTimeBucket = '0-30s' | '30s-2m' | '2-5m' | '5m+';
 export type RecordingDurationBucket = '0-5m' | '5-15m' | '15-30m' | '30-60m' | '60m+';
@@ -126,7 +127,11 @@ export interface MeetActionsDimensions {
     [Actions.connection_lost_modal_shown]: NoDimensions;
     [Actions.connection_lost_modal_answered]: { action: 'rejoin' | 'leave'; outcome: SuccessOutcome };
     [Actions.audio_playback_recovered]: {
-        trigger: 'retry' | 'user_tap' | 'clock_restart';
+        trigger: AudioPlaybackRecoveryTrigger | 'after_give_up';
+        fromState: AudioContextState;
+    };
+    [Actions.audio_playback_recovery_failed]: {
+        trigger: AudioPlaybackRecoveryTrigger;
         fromState: AudioContextState;
     };
 }

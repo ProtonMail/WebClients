@@ -72,7 +72,7 @@ describe('useUnblockAudioPlayback', () => {
         expect(errorReportingMocks.reportMeetError).not.toHaveBeenCalled();
     });
 
-    it('reports an error when the context is still not running after the tap', async () => {
+    it('reports an error and a failed recovery when the context is still not running after the tap', async () => {
         const { unblockAudioPlayback } = setup({ startAudio: async () => {} });
 
         await unblockAudioPlayback();
@@ -81,7 +81,11 @@ describe('useUnblockAudioPlayback', () => {
             'Audio playback still blocked after the unblock tap',
             expect.objectContaining({ tags: { audioContextState: 'suspended', fromState: 'suspended' } })
         );
-        expect(telemetryMocks.sendMeetActionsEvent).not.toHaveBeenCalled();
+        expect(telemetryMocks.sendMeetActionsEvent).toHaveBeenCalledTimes(1);
+        expect(telemetryMocks.sendMeetActionsEvent).toHaveBeenCalledWith(
+            TelemetryMeetActionsEvents.audio_playback_recovery_failed,
+            { trigger: 'user_tap', fromState: 'suspended' }
+        );
     });
 
     it('reports an error with the cause when starting audio fails', async () => {
