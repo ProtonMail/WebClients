@@ -269,7 +269,7 @@
 	}
 
 	// The selected shape's style panel, top right instead of Excalidraw's left, clear of the participant strip's
-	// collapse tab, which reaches up to 4rem into the stage (`.participant-sidebar__toggle`).
+	// hide button, which sits 2rem into the stage at mid height (`.participant-sidebar__toggle`).
 	.App-menu__left {
 		@include floating-panel;
 

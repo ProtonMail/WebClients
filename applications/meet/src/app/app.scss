@@ -417,6 +417,15 @@ $notification-max-inline-size: min(30rem, calc(100vw - 2rem));
 	}
 }
 
+.tooltip--left.meet-tooltip,
+.tooltip--left-start.meet-tooltip,
+.tooltip--left-end.meet-tooltip {
+	&::before {
+		/* stylelint-disable-next-line liberty/use-logical-spec -- the left placement is physical in RTL too */
+		border-left-color: var(--meet-tooltip-bg);
+	}
+}
+
 .tooltip--top-start.meet-tooltip {
 	border-end-start-radius: 0 !important;
 }

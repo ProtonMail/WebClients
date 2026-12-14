@@ -1,9 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import { inertProps } from '@proton/atoms/helpers/inertProps';
-import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
-import { IcMeetParticipants } from '@proton/icons/icons/IcMeetParticipants';
+import { IcChevronsLeft } from '@proton/icons/icons/IcChevronsLeft';
+import { IcChevronsRight } from '@proton/icons/icons/IcChevronsRight';
 import { PARTICIPANTS_SIDE_BAR_PAGE_SIZE } from '@proton/meet/constants';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
@@ -43,7 +44,8 @@ export const ParticipantSidebar = () => {
 
     const setPage = (page: number) => dispatch(setPageAction(page));
 
-    const ButtonIcon = participantSideBarOpen ? IcChevronRight : IcMeetParticipants;
+    const toggleLabel = participantSideBarOpen ? c('Action').t`Hide participants` : c('Action').t`Show participants`;
+    const ToggleIcon = participantSideBarOpen ? IcChevronsRight : IcChevronsLeft;
 
     if (sidebarParticipants.length === 0 && !showsScreenShareInSidebar && !switchTileSource) {
         return null;
@@ -51,13 +53,24 @@ export const ParticipantSidebar = () => {
 
     return (
         <div className="participant-sidebar relative" style={{ '--items-per-page': PARTICIPANTS_SIDE_BAR_PAGE_SIZE }}>
-            <Button
-                className="participant-sidebar__toggle"
-                onClick={() => dispatch(toggleParticipantSideBar())}
-                title={participantSideBarOpen ? c('Action').t`Hide participants` : c('Action').t`Show participants`}
+            <Tooltip
+                title={toggleLabel}
+                originalPlacement="left"
+                tooltipClassName="meet-tooltip bg-strong color-norm"
+                tooltipStyle={{ '--meet-tooltip-bg': 'var(--background-strong)' }}
+                openDelay={750}
+                closeDelay={0}
+                focusVisibleOnly
+                describeChild={false}
             >
-                <ButtonIcon size={6} />
-            </Button>
+                <Button
+                    className="participant-sidebar__toggle p-0 flex items-center justify-center"
+                    onClick={() => dispatch(toggleParticipantSideBar())}
+                    aria-label={toggleLabel}
+                >
+                    <ToggleIcon size={4} />
+                </Button>
+            </Tooltip>
             <div
                 aria-label={c('Accessibility').t`Participants`}
                 aria-orientation="vertical"
