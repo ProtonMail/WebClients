@@ -119,6 +119,9 @@ export const getIndexedAttachmentNames = (attachmentsMetadata: AttachmentsMetada
         .join(ATTACHMENT_NAME_SEPARATOR);
 };
 
+/** How many values each address contributes to `from`, `to`, `cc` and `bcc`: see `getIndexedAddressTexts`. */
+export const VALUES_PER_ADDRESS = 3;
+
 /**
  * The three values each address contributes to `from`, `to`, `cc` and `bcc`, in this order: the email as a tag,
  * the email as text, and the display name as text (mail-specs search-indexing, "Addresses",
@@ -127,9 +130,14 @@ export const getIndexedAttachmentNames = (attachmentsMetadata: AttachmentsMetada
  * a missing display name is an empty text value, which never matches but keeps the next address aligned.
  * Without an email, an empty text value takes the place of the tag too, as an empty tag would match.
  */
-const getIndexedAddressValues = (recipient: Pick<Recipient, 'Address' | 'Name'>) => {
+export const getIndexedAddressTexts = (recipient: Pick<Recipient, 'Address' | 'Name'>): [string, string, string] => {
     const email = normalizeIndexedEmail(recipient.Address);
-    return [email ? Value.tag(email) : Value.text(''), Value.text(email), Value.text((recipient.Name ?? '').trim())];
+    return [email, email, (recipient.Name ?? '').trim()];
+};
+
+const getIndexedAddressValues = (recipient: Pick<Recipient, 'Address' | 'Name'>) => {
+    const [tag, email, name] = getIndexedAddressTexts(recipient);
+    return [tag ? Value.tag(tag) : Value.text(''), Value.text(email), Value.text(name)];
 };
 
 const addAddressAttribute = (doc: Document, attributeName: string, recipients: Recipient[] | undefined) => {
@@ -158,8 +166,10 @@ export class MailDelegate {
         doc.addRangeKey(BigInt(metadata.Time));
     }
 
-    stageBody(body: string, doc: Document) {
+    /** Returns the text the `body` attribute holds, which highlight spans point into. */
+    stageBody(body: string, doc: Document): string {
         const strippedBody = html_to_text_fast(body);
         doc.addAttribute('body', Value.text(strippedBody));
+        return strippedBody;
     }
 }
