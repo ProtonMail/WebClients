@@ -15,7 +15,7 @@ const FreeTrialBYOEAside = () => {
     ];
 
     return (
-        <div className="free-trial-byoe-aside flex flex-column items-center justify-center self-stretch gap-8 px-8 md:px-10 relative">
+        <>
             <div
                 className="free-trial-byoe-illustration flex flex-nowrap items-center justify-center relative z-up"
                 aria-hidden="true"
@@ -65,7 +65,7 @@ const FreeTrialBYOEAside = () => {
                     </li>
                 ))}
             </ul>
-        </div>
+        </>
     );
 };
 

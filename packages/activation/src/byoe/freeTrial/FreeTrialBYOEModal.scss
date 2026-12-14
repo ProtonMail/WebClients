@@ -31,6 +31,17 @@ $duration: 8s;
 	}
 }
 
+// While the card form loads, its skeleton takes the room of the loaded form (a label and two rows of fields), so the modal
+// does not change its size when the form replaces it
+.free-trial-card-form--loading {
+	block-size: rem(131);
+	overflow: hidden;
+
+	.skeleton-loader {
+		block-size: rem(35.5);
+	}
+}
+
 .free-trial-byoe-option--selected {
 	background-color: color-mix(in srgb, var(--primary) 4%, transparent);
 }
@@ -112,6 +123,11 @@ $duration: 8s;
 .free-trial-byoe-benefit {
 	padding-block: rem(8);
 	padding-inline: rem(10) rem(16);
+}
+
+// Translucent cards of the gradient panel, with their dark version
+.free-trial-byoe-benefit,
+.free-trial-byoe-note {
 	background-color: rgb(255 255 255 / 0.2);
 	border: 1px solid white;
 	box-shadow: 0 0 rem(30) color-mix(in srgb, var(--primary) 10%, transparent);
@@ -121,6 +137,15 @@ $duration: 8s;
 		background-color: rgb(255 255 255 / 0.06);
 		border-color: rgb(255 255 255 / 0.16);
 	}
+}
+
+.free-trial-byoe-note {
+	transform: rotate(2deg);
+}
+
+// The free plan bar is neutral: no background token is as visible on the panel
+.free-trial-byoe-note-free {
+	background-color: var(--text-hint);
 }
 
 @media (prefers-reduced-motion: no-preference) {

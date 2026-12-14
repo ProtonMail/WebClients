@@ -29,6 +29,7 @@ import { useUserInvitations } from '@proton/account/userInvitations/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
 import { useIsOrganizationOwner, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
+import { FreeTrialCardModalFromUrl } from '@proton/activation/src/byoe/freeTrial/FreeTrialCardModalFromUrl';
 import FeatureTour from '@proton/components/components/featureTour/FeatureTour';
 import AppLink from '@proton/components/components/link/AppLink';
 import CustomLogo from '@proton/components/components/logo/CustomLogo';
@@ -360,6 +361,7 @@ const MainContainerContent = () => {
         <NavigationProvider prefix={pathPrefix}>
             <PrivateAppContainer top={top} header={header} sidebar={sidebar}>
                 <AccountStartupModals />
+                <FreeTrialCardModalFromUrl app={app} />
                 <SettingsSetupAddressModal
                     app={app}
                     passwordPath={`${pathPrefix}${routes.account.routes.password.to}`}
