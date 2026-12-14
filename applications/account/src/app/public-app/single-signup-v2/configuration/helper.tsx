@@ -11,7 +11,7 @@ import { IcMobile } from '@proton/icons/icons/IcMobile';
 import { IcPenSparks } from '@proton/icons/icons/IcPenSparks';
 import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSliders } from '@proton/icons/icons/IcSliders';
-import { BRAND_NAME, LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
@@ -205,12 +205,9 @@ export const getAdvancedSecurityBenefit = (): BenefitItem => {
 };
 
 const getScribeBenefit = (): BenefitItem => {
-    const scribeToLumo = getStandaloneUnleashClient()?.isEnabled(MailFeatureFlag.ScribeToLumo);
     return {
         id: 'scribe-benefit',
-        text: scribeToLumo
-            ? c('mail_signup_2024: Info').t`${LUMO_SHORT_APP_NAME} writing assistant`
-            : c('mail_signup_2024: Info').t`${BRAND_NAME} Scribe writing assistant`,
+        text: c('mail_signup_2024: Info').t`${BRAND_NAME} Scribe writing assistant`,
         icon: {
             component: IcPenSparks,
         },
@@ -228,11 +225,12 @@ export const getBundleVisionaryBenefits = (): BenefitItem[] => {
 };
 
 export const getFamilyDuoBenefits = (): BenefitItem[] => {
+    const scribeToLumo = getStandaloneUnleashClient()?.isEnabled(MailFeatureFlag.ScribeToLumo);
     return [
         getEndToEndEncryptionBenefit(),
         getSwissPrivacyLawsBenefit(),
         getOpenSourceAndAuditedBenefit(),
-        getScribeBenefit(),
+        ...(scribeToLumo ? [] : [getScribeBenefit()]),
         getAppsIncludedBenefit(),
     ];
 };

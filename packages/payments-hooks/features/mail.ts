@@ -486,48 +486,16 @@ const getScribePlans = (): PlanCardFeature['plans'] => {
     };
 };
 
-const getWritingAssistantAccess = (access: 'limited' | 'expanded'): PlanCardFeatureDefinition => {
-    return {
-        id: 'writing-assistant-access',
-        text:
-            access === 'limited'
-                ? c('new_plans: feature').t`${LUMO_SHORT_APP_NAME} writing assistant with limited access`
-                : c('new_plans: feature').t`${LUMO_SHORT_APP_NAME} writing assistant with expanded access`,
-        icon: IcMagicWand,
-        included: true,
-    };
-};
+const LUMO_WRITING_ASSISTANT_PLANS = [PLANS.BUNDLE_BIZ_2025, PLANS.VISIONARY, PLANS.LUMO, PLANS.LUMO_BUSINESS];
 
-const getWritingAssistantPlans = (): PlanCardFeature['plans'] => {
-    return {
-        [PLANS.FREE]: getWritingAssistantAccess('limited'),
-        [PLANS.BUNDLE]: getWritingAssistantAccess('limited'),
-        [PLANS.MAIL]: getWritingAssistantAccess('limited'),
-        [PLANS.VPN2024]: getWritingAssistantAccess('limited'),
-        [PLANS.DRIVE]: getWritingAssistantAccess('limited'),
-        [PLANS.DRIVE_1TB]: getWritingAssistantAccess('limited'),
-        [PLANS.DRIVE_BUSINESS]: getWritingAssistantAccess('limited'),
-        [PLANS.PASS]: getWritingAssistantAccess('limited'),
-        [PLANS.PASS_LIFETIME]: getWritingAssistantAccess('limited'),
-        [PLANS.PASS_FAMILY]: getWritingAssistantAccess('limited'),
-        [PLANS.FAMILY]: getWritingAssistantAccess('limited'),
-        [PLANS.DUO]: getWritingAssistantAccess('limited'),
-        [PLANS.MAIL_PRO]: getWritingAssistantAccess('limited'),
-        [PLANS.MAIL_BUSINESS]: getWritingAssistantAccess('limited'),
-        [PLANS.BUNDLE_PRO]: getWritingAssistantAccess('limited'),
-        [PLANS.BUNDLE_PRO_2024]: getWritingAssistantAccess('limited'),
-        [PLANS.BUNDLE_BIZ_2025]: getWritingAssistantAccess('expanded'),
-        [PLANS.PASS_PRO]: getWritingAssistantAccess('limited'),
-        [PLANS.PASS_BUSINESS]: getWritingAssistantAccess('limited'),
-        [PLANS.VPN_PRO]: getWritingAssistantAccess('limited'),
-        [PLANS.VPN_BUSINESS]: getWritingAssistantAccess('limited'),
-        [PLANS.LUMO]: getWritingAssistantAccess('expanded'),
-        [PLANS.LUMO_BUSINESS]: getWritingAssistantAccess('expanded'),
-        [PLANS.MEET_BUSINESS]: getWritingAssistantAccess('limited'),
-        [PLANS.MEET]: getWritingAssistantAccess('limited'),
-        [PLANS.VISIONARY]: getWritingAssistantAccess('expanded'),
-        [PLANS.VPN_PASS_BUNDLE_BUSINESS]: getWritingAssistantAccess('limited'),
-    };
+const getLumoWritingAssistantPlans = (): PlanCardFeature['plans'] => {
+    const scribePlans = getScribePlans();
+    return Object.fromEntries(
+        Object.keys(scribePlans).map((plan) => [
+            plan,
+            LUMO_WRITING_ASSISTANT_PLANS.includes(plan as PLANS) ? getProtonScribe(true) : null,
+        ])
+    ) as PlanCardFeature['plans'];
 };
 
 export const getDataRetentionPoliciesFeature = (included: boolean): PlanCardFeatureDefinition => {
@@ -1252,7 +1220,7 @@ export const getMailFeatures = (plansMap: PlansMap): PlanCardFeature[] => {
         },
         {
             name: 'scribe',
-            plans: scribeToLumo ? getWritingAssistantPlans() : getScribePlans(),
+            plans: scribeToLumo ? getLumoWritingAssistantPlans() : getScribePlans(),
         },
         {
             name: 'easy-switch',
