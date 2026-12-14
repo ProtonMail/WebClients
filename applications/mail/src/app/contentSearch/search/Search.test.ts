@@ -1,4 +1,5 @@
 import type * as Comlink from 'comlink';
+import type { Mock } from 'vitest';
 
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 
@@ -6,9 +7,10 @@ import { TabLocalDatabaseLock } from '../coordination/TabLocalDatabaseLock';
 import { openContentSearchDB } from '../db/open';
 import type { MessageCacheEntry } from '../indexation/MessageCache';
 import type { ExpressionUpdates, ExpressionUpdatesListener } from '../indexation/OpenSearchSubscriptions';
-import { LoggerProxy } from '../utils/logger';
+import { type Logger, LoggerProxy } from '../utils/logger';
 import { Search } from './Search';
 import type SearchWorker from './SearchWorker';
+import type { HighlightOutcome, HighlightRequest, ResultHighlights } from './highlights';
 
 type SearchResult = MessageCacheEntry;
 
@@ -207,7 +209,13 @@ describe('Search updates', () => {
     const searchWithUpdates = (
         initial: SearchResult[],
         cache: Map<string, SearchResult>,
-        { subscribeFails = false }: { subscribeFails?: boolean } = {}
+        {
+            subscribeFails = false,
+            highlightResults = vi.fn(async () => {
+                return [];
+            }),
+            logger = new LoggerProxy(undefined),
+        }: { subscribeFails?: boolean; highlightResults?: Mock; logger?: Logger } = {}
     ) => {
         let finishInitialSearch = () => {};
         const initialSearchFinished = new Promise<void>((resolve) => {
@@ -225,6 +233,7 @@ describe('Search updates', () => {
         const worker = {
             search: workerSearch,
             releaseSearch,
+            highlightResults,
             getExpression: vi.fn(async () => {
                 return 'hello';
             }),
@@ -256,7 +265,7 @@ describe('Search updates', () => {
             new TabLocalDatabaseLock(),
             Promise.resolve({ worker, indexKey: {} as CryptoKey, useV2Indexing: true, userKeys: undefined }),
             userId,
-            new LoggerProxy(undefined),
+            logger,
             subscribe
         );
         const onResults = vi.fn();
@@ -289,8 +298,8 @@ describe('Search updates', () => {
     };
 
     /** the message cache holds the initial results, the test changes it as the index would */
-    const started = async (initial: SearchResult[]) => {
-        const setup = searchWithUpdates(initial, new Map(initial.map((m) => [m.ID, m])));
+    const started = async (initial: SearchResult[], options?: Parameters<typeof searchWithUpdates>[2]) => {
+        const setup = searchWithUpdates(initial, new Map(initial.map((m) => [m.ID, m])), options);
         setup.finishInitialSearch();
         await setup.search.done;
         return setup;
@@ -524,6 +533,254 @@ describe('Search updates', () => {
             await settle();
             expect(releaseSearch).toHaveBeenCalledTimes(2);
             expect(releaseSearch).toHaveBeenLastCalledWith(workerSearch.mock.calls[0][0]);
+        });
+    });
+
+    describe('highlights', () => {
+        const highlightsFor = (id: string, version = 1): ResultHighlights => {
+            return { terms: { subject: [`${id}-${version}`], body: [], addresses: [] } };
+        };
+
+        /** a worker that highlights every message it is asked for, with `version` */
+        const highlighting = (version = 1) => {
+            return vi.fn(async (_searchId: string, requests: HighlightRequest[]): Promise<HighlightOutcome[]> => {
+                return requests.map(({ id }) => {
+                    return { id, kind: 'highlighted', highlights: highlightsFor(id, version) };
+                });
+            });
+        };
+
+        const many = (count: number) => {
+            return Array.from({ length: count }, (_, index) => {
+                return timed(`m${index}`, count - index);
+            });
+        };
+
+        const requestedIds = (highlightResults: Mock) => {
+            return highlightResults.mock.calls.map(([, requests]) => {
+                return (requests as HighlightRequest[]).map(({ id }) => {
+                    return id;
+                });
+            });
+        };
+
+        const settleAll = async () => {
+            for (let i = 0; i < 20; i++) {
+                await settle();
+            }
+        };
+
+        it('highlights the first page of results before publishing them', async () => {
+            const results = many(250);
+            const highlightResults = highlighting();
+            const { search, onResults, finishInitialSearch, workerSearch } = searchWithUpdates(
+                results,
+                new Map(results.map((m) => [m.ID, m])),
+                { highlightResults }
+            );
+            const highlightedWhenPublished: number[] = [];
+            search.onResults.subscribe((published) => {
+                highlightedWhenPublished.push(
+                    published.filter(({ ID }) => {
+                        return search.highlightsOf(ID) !== undefined;
+                    }).length
+                );
+            });
+            await settle();
+            await settle();
+
+            expect(onResults).toHaveBeenCalledTimes(1);
+            expect(highlightedWhenPublished).toEqual([200]);
+            expect(requestedIds(highlightResults)).toEqual([ids(results.slice(0, 200))]);
+            expect(highlightResults.mock.calls[0][0]).toBe(workerSearch.mock.calls[0][0]);
+            expect(search.highlightsOf('m0')).toEqual(highlightsFor('m0'));
+
+            finishInitialSearch();
+            await search.done;
+        });
+
+        it('preloads the rest in order, by chunks, up to the cap, and tells each chunk', async () => {
+            const results = many(700);
+            const highlightResults = highlighting();
+            const { search } = await started(results, { highlightResults });
+            const onHighlightsChange = vi.fn();
+            search.onHighlightsChange.subscribe(onHighlightsChange);
+            await settleAll();
+
+            const requests = requestedIds(highlightResults);
+            expect(requests[0]).toEqual(ids(results.slice(0, 200)));
+            expect(requests.slice(1)).toEqual(
+                [0, 1, 2, 3, 4, 5].map((chunk) => {
+                    return ids(results.slice(200 + chunk * 50, 250 + chunk * 50));
+                })
+            );
+            expect(onHighlightsChange.mock.calls).toEqual(requests.slice(1).map((chunk) => [chunk]));
+            expect(search.highlightsOf('m499')).toBeDefined();
+            expect(search.highlightsOf('m500')).toBeUndefined();
+        });
+
+        it('highlights updated and added results again before publishing them', async () => {
+            const highlightResults = highlighting();
+            const { search, update, cache, onResults } = await started([timed('a', 1), timed('b', 2)], {
+                highlightResults,
+            });
+            await settleAll();
+            const onHighlightsChange = vi.fn();
+            search.onHighlightsChange.subscribe(onHighlightsChange);
+            highlightResults.mockImplementation(highlighting(2));
+            cache.set('c', timed('c', 3));
+            let whenPublished: (ResultHighlights | undefined)[] = [];
+            onResults.mockImplementation(() => {
+                whenPublished = ['a', 'b', 'c'].map((id) => {
+                    return search.highlightsOf(id);
+                });
+            });
+
+            update({ matched: ['a', 'c'] });
+            await settleAll();
+
+            expect(requestedIds(highlightResults).at(-1)).toEqual(['a', 'c']);
+            expect(whenPublished).toEqual([highlightsFor('a', 2), highlightsFor('b', 1), highlightsFor('c', 2)]);
+            expect(onHighlightsChange).toHaveBeenCalledWith(['a']);
+        });
+
+        it('drops the highlights of a removed result, and tells', async () => {
+            const { search, update } = await started([timed('a', 1), timed('b', 2)], {
+                highlightResults: highlighting(),
+            });
+            await settleAll();
+            const onHighlightsChange = vi.fn();
+            search.onHighlightsChange.subscribe(onHighlightsChange);
+
+            update({ removed: ['a'] });
+            await settleAll();
+
+            expect(search.highlightsOf('a')).toBeUndefined();
+            expect(search.highlightsOf('b')).toBeDefined();
+            expect(onHighlightsChange).toHaveBeenCalledWith(['a']);
+        });
+
+        it('drops every highlight when it runs again, and highlights the new results before publishing', async () => {
+            const highlightResults = highlighting();
+            const { search, reportMissedUpdates, index, cache, onResults } = await started(
+                [timed('a', 1), timed('b', 2)],
+                { highlightResults }
+            );
+            await settleAll();
+            const onHighlightsChange = vi.fn();
+            search.onHighlightsChange.subscribe(onHighlightsChange);
+            highlightResults.mockImplementation(highlighting(2));
+            cache.set('c', timed('c', 3));
+            index.ids = ['a', 'c'];
+            let whenPublished: (ResultHighlights | undefined)[] = [];
+            onResults.mockImplementation(() => {
+                whenPublished = ['a', 'b', 'c'].map((id) => {
+                    return search.highlightsOf(id);
+                });
+            });
+
+            reportMissedUpdates();
+            await settleAll();
+
+            expect(whenPublished).toEqual([highlightsFor('a', 2), undefined, highlightsFor('c', 2)]);
+            expect(onHighlightsChange.mock.calls[0][0].sort()).toEqual(['a', 'b']);
+        });
+
+        it('stops preloading and drops everything once disposed', async () => {
+            const results = many(300);
+            const highlightResults = highlighting();
+            let resumePreload = () => {};
+            const { search, finishInitialSearch } = searchWithUpdates(results, new Map(results.map((m) => [m.ID, m])), {
+                highlightResults,
+            });
+            await settle();
+            await settle();
+            highlightResults.mockImplementationOnce(async (searchId: string, requests: HighlightRequest[]) => {
+                await new Promise<void>((resolve) => {
+                    resumePreload = resolve;
+                });
+                return highlighting()(searchId, requests);
+            });
+            const onHighlightsChange = vi.fn();
+            search.onHighlightsChange.subscribe(onHighlightsChange);
+            finishInitialSearch();
+            await search.done;
+            await settle();
+            const calls = highlightResults.mock.calls.length;
+
+            search.dispose();
+            resumePreload();
+            await settleAll();
+
+            expect(highlightResults.mock.calls.length).toBe(calls);
+            expect(search.highlightsOf('m0')).toBeUndefined();
+            expect(search.highlightsOf('m200')).toBeUndefined();
+            expect(onHighlightsChange).not.toHaveBeenCalled();
+        });
+
+        it('does not keep a reply requested before its result was invalidated', async () => {
+            const results = many(201);
+            const highlightResults = highlighting();
+            let resumePreload = () => {};
+            const { search, update, finishInitialSearch } = searchWithUpdates(
+                results,
+                new Map(results.map((m) => [m.ID, m])),
+                { highlightResults }
+            );
+            await settle();
+            await settle();
+            highlightResults.mockImplementationOnce(async (searchId: string, requests: HighlightRequest[]) => {
+                await new Promise<void>((resolve) => {
+                    resumePreload = resolve;
+                });
+                return highlighting(1)(searchId, requests);
+            });
+            finishInitialSearch();
+            await search.done;
+            await settle();
+            expect(requestedIds(highlightResults).at(-1)).toEqual(['m200']);
+
+            highlightResults.mockImplementation(highlighting(2));
+            update({ matched: ['m200'] });
+            await settleAll();
+            expect(search.highlightsOf('m200')).toEqual(highlightsFor('m200', 2));
+
+            resumePreload();
+            await settleAll();
+            expect(search.highlightsOf('m200')).toEqual(highlightsFor('m200', 2));
+        });
+
+        it('keeps no highlights when the worker fails or has none, and still completes', async () => {
+            const logger: Logger = {
+                trace: vi.fn(),
+                debug: vi.fn(),
+                info: vi.fn(),
+                warn: vi.fn(),
+                error: vi.fn(),
+                log: vi.fn(),
+            };
+            const highlightResults = vi.fn(async (): Promise<HighlightOutcome[]> => {
+                throw new Error('no result set kept for this search');
+            });
+            const { search } = await started([timed('a', 1)], { highlightResults, logger });
+
+            expect(await search.done).toBe('completed');
+            expect(ids(search.results)).toEqual(['a']);
+            expect(search.highlightsOf('a')).toBeUndefined();
+            expect(logger.error).toHaveBeenCalled();
+        });
+
+        it('keeps no highlights for a result the worker has nothing for, and does not ask again', async () => {
+            const highlightResults = vi.fn(async (_searchId: string, requests: HighlightRequest[]) => {
+                return requests.map(({ id }): HighlightOutcome => {
+                    return { id, kind: 'not-in-cache' };
+                });
+            });
+            const { search } = await started([timed('a', 1)], { highlightResults });
+            await settleAll();
+
+            expect(search.highlightsOf('a')).toBeUndefined();
+            expect(highlightResults).toHaveBeenCalledTimes(1);
         });
     });
 });

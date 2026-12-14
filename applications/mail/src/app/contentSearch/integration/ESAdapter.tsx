@@ -14,6 +14,7 @@ import type { SearchService } from '../search/SearchService';
 import { TimeEstimation } from '../utils/TimeRemaining';
 import type { Logger } from '../utils/logger';
 import { SearchAdapter } from './SearchAdapter';
+import { highlightHtml, highlightText } from './highlighting/highlightResult';
 import type { FunctionsV2 } from './useContentSearch';
 
 function disabledIndexingStatus(): Partial<ESStatusConcrete> {
@@ -106,6 +107,7 @@ export class ESAdapter implements FunctionsV2 {
         updateESProgress,
         notifyIndexingFailed,
         logger,
+        onHighlightsChange,
     }: {
         searchService: SearchService;
         indexService: IndexService;
@@ -117,6 +119,8 @@ export class ESAdapter implements FunctionsV2 {
         updateESProgress: (timepoint: ESTimepoint, progressState: ESIndexingState) => void;
         notifyIndexingFailed: () => void;
         logger: Logger;
+        /** called when what the highlight functions return may have changed */
+        onHighlightsChange: () => void;
     }) {
         this.searchService = searchService;
         this.indexService = indexService;
@@ -125,7 +129,7 @@ export class ESAdapter implements FunctionsV2 {
         this._updateESStatus = updateESStatus;
         this.updateESProgress = updateESProgress;
         this.notifyIndexingFailed = notifyIndexingFailed;
-        this.searchAdapter = new SearchAdapter({ searchService, metricService, esCallbacks });
+        this.searchAdapter = new SearchAdapter({ searchService, metricService, esCallbacks, onHighlightsChange });
         this.logger = logger;
         this.lastStatus = defaultESStatus;
     }
@@ -179,22 +183,26 @@ export class ESAdapter implements FunctionsV2 {
         this.searchAdapter.esCallbacks = esCallbacks;
     }
 
-    // Highlighting is purely keyword-driven (no index access), so it is ported verbatim from
-    // `useEncryptedSearch`: pull the keywords from the current search params and delegate to the
-    // shared `insertMarks` / `highlightJSX` helpers.
+    /** Like v1: a search shows, and it has keywords (filters alone match nothing to highlight). */
     shouldHighlight() {
-        return false;
+        if (!this.searchAdapter.currentSearch) {
+            return false;
+        }
+        const { isSearch, esSearchParams } = this.esCallbacks.getSearchParams();
+        if (!isSearch || !esSearchParams) {
+            return false;
+        }
+        return !!this.esCallbacks.getKeywords(esSearchParams)?.length;
     }
 
-    highlightString(_target: HighlightTarget, content: string, _setAutoScroll: boolean) {
-        return content;
+    /** Marks what the search matched in the body of the open message `id`. */
+    highlightString({ id }: HighlightTarget, content: string, setAutoScroll: boolean) {
+        return highlightHtml(this.searchAdapter.currentSearch?.highlightsOf(id), content, setAutoScroll, this.logger);
     }
 
-    highlightMetadata(_target: HighlightTarget, metadata: string, _isBold?: boolean, _trim?: boolean) {
-        return {
-            numOccurrences: 0,
-            resultJSX: <span>{metadata}</span>,
-        };
+    /** Highlights what the search matched in `field` of the result `id`; see `highlightText`. */
+    highlightMetadata({ id, field }: HighlightTarget, metadata: string, isBold?: boolean, _trim?: boolean) {
+        return highlightText(this.searchAdapter.currentSearch?.highlightsOf(id), field, metadata, isBold);
     }
 
     async handleEvent(event: ESEvent<ESBaseMessage> | undefined) {
