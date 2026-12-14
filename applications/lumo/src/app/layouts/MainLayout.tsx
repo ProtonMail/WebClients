@@ -13,6 +13,7 @@ import { RightDrawer } from '../components/RightDrawer';
 import { useGuestMigrationNotification } from '../components/useGuestMigrationNotification';
 import { useDataLossWarningNotification } from '../hooks/useDataLossWarningNotification';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
+import { useLocalSaveFailedNotification } from '../hooks/useLocalSaveFailedNotification';
 import { useResourceLimitNotifications } from '../hooks/useResourceLimitNotifications';
 import { useUserSettingsLoadFailedNotification } from '../hooks/useUserSettingsLoadFailedNotification';
 import { ArtifactPanelHostProvider } from '../providers/ArtifactPanelHostProvider';
@@ -43,6 +44,7 @@ const MainLayoutContent = ({ children }: Props) => {
     useResourceLimitNotifications();
     useDataLossWarningNotification();
     useUserSettingsLoadFailedNotification();
+    useLocalSaveFailedNotification();
     useNativeSidebarLayoutApi();
     useNativeRightPanelLayoutApi(chatRef);
 

@@ -77,10 +77,16 @@ import { updateLumoUserSettingsWithAutoSave } from '../slices/lumoUserSettings';
 import { addResourceLimitError } from '../slices/meta/errors';
 import type { LumoState } from '../store';
 import { getMasterKeyContext, waitForMasterKey } from './masterKey';
-import { RETRY_PUSH_EVERY_MS, callWithRetry, isClientError, isLimitReachedError } from './sagaErrors';
+import {
+    RETRY_PUSH_EVERY_MS,
+    callWithRetry,
+    isClientError,
+    isLimitReachedError,
+    reportLocalSaveFailure,
+} from './sagaErrors';
 
 /*** helpers ***/
-function* saveDirtySpace(serializedSpace: SerializedSpace): SagaIterator {
+function* saveDirtySpace(serializedSpace: SerializedSpace): SagaIterator<boolean> {
     console.log('Saga triggered: saveDirtySpace', serializedSpace);
 
     // Check if this space is associated with ghost conversations - if so, skip saving to IndexedDB
@@ -88,13 +94,20 @@ function* saveDirtySpace(serializedSpace: SerializedSpace): SagaIterator {
     const isGhostSpace = Object.values(conversations).some((conversation) => conversation.ghost);
     if (isGhostSpace) {
         console.log('saveDirtySpace: Space contains ghost conversations, skipping IndexedDB persistence');
-        return;
+        return true;
     }
 
     const dbApi: DbApi = yield getContext('dbApi');
-    yield call([dbApi, dbApi.updateSpace], serializedSpace, {
-        dirty: true,
-    });
+    // A failed local write, e.g. storage quota exceeded, must not block the upload.
+    try {
+        yield call([dbApi, dbApi.updateSpace], serializedSpace, {
+            dirty: true,
+        });
+        return true;
+    } catch (e) {
+        yield call(reportLocalSaveFailure, 'saveDirtySpace', e);
+        return false;
+    }
 }
 
 function* clearDirtyIfUnchanged(serializedSpace: SerializedSpace): SagaIterator<boolean> {
@@ -360,16 +373,16 @@ export function* pushSpace({ payload }: { payload: PushSpaceRequest }): SagaIter
         const serializedSpace: SerializedSpace = yield call(serializeSpaceSaga, space);
 
         if (remoteId) {
-            yield call(saveDirtySpace, serializedSpace);
+            const savedLocally: boolean = yield call(saveDirtySpace, serializedSpace);
             yield call(callWithRetry, httpPutSpace, [serializedSpace, remoteId, priority]);
-            const updated: boolean = yield call(clearDirtyIfUnchanged, serializedSpace);
+            const updated: boolean = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedSpace));
             yield put(updated ? pushSpaceSuccess(payload) : pushSpaceNeedsRetry(payload));
             return;
         }
 
-        yield call(saveDirtySpace, serializedSpace);
+        const savedLocally: boolean = yield call(saveDirtySpace, serializedSpace);
         const entry = yield call(callWithRetry, httpPostSpace, [serializedSpace, priority]);
-        const updated: boolean = yield call(clearDirtyIfUnchanged, serializedSpace);
+        const updated: boolean = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedSpace));
         yield put(updated ? pushSpaceSuccess({ ...payload, entry }) : pushSpaceNeedsRetry(payload));
     } catch (e) {
         // Retry unless it's a 4xx client error (in which case we expect retrying to fail again)

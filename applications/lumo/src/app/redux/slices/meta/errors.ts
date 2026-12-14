@@ -82,6 +82,8 @@ interface ErrorState {
      */
     messageLimitReachedConversations: Record<ConversationId, true>;
     dataLossWarnings: DataLossWarning[];
+    /** True once a write to IndexedDB has failed in this session; `useLocalSaveFailedNotification` shows a toast. */
+    localSaveFailed: boolean;
     // Dev-only: lets the Debug View force the resource-limit banner state.
     debugLimitOverrides: Record<ResourceLimitType, DebugLimitOverrideState>;
 }
@@ -92,6 +94,7 @@ const initialState: ErrorState = {
     resourceLimitErrors: [],
     messageLimitReachedConversations: {},
     dataLossWarnings: [],
+    localSaveFailed: false,
     debugLimitOverrides: {
         messages: { override: null },
         assets: { override: null },
@@ -194,6 +197,10 @@ const errorsSlice = createSlice({
             state.dataLossWarnings = state.dataLossWarnings.filter((w) => w.id !== action.payload);
         },
 
+        setLocalSaveFailed: (state) => {
+            state.localSaveFailed = true;
+        },
+
         setDebugLimitOverride: (
             state,
             action: PayloadAction<{
@@ -242,6 +249,7 @@ export const {
     clearMessageLimitReached,
     addDataLossWarning,
     dismissDataLossWarning,
+    setLocalSaveFailed,
     setDebugLimitOverride,
     clearAllDebugLimitOverrides,
 } = errorsSlice.actions;

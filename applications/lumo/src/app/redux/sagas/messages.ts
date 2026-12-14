@@ -54,12 +54,13 @@ import {
     isClientError,
     isConflictClientError,
     isLimitReachedError,
+    reportLocalSaveFailure,
 } from './sagaErrors';
 import { waitForSpace } from './spaces';
 
 /*** helpers ***/
 
-function* saveDirtyMessage(serializedMessage: SerializedMessage): SagaIterator {
+function* saveDirtyMessage(serializedMessage: SerializedMessage): SagaIterator<boolean> {
     console.log('Saga triggered: saveDirtyMessage', serializedMessage);
 
     // Check if this message belongs to a ghost conversation - if so, skip saving to IndexedDB
@@ -68,13 +69,20 @@ function* saveDirtyMessage(serializedMessage: SerializedMessage): SagaIterator {
     );
     if (conversation?.ghost) {
         console.log('saveDirtyMessage: Message belongs to ghost conversation, skipping IndexedDB persistence');
-        return;
+        return true;
     }
 
     const dbApi: DbApi = yield getContext('dbApi');
-    yield call([dbApi, dbApi.updateMessage], serializedMessage, {
-        dirty: true,
-    });
+    // A failed local write, e.g. storage quota exceeded, must not block the upload.
+    try {
+        yield call([dbApi, dbApi.updateMessage], serializedMessage, {
+            dirty: true,
+        });
+        return true;
+    } catch (e) {
+        yield call(reportLocalSaveFailure, 'saveDirtyMessage', e);
+        return false;
+    }
 }
 
 function* clearDirtyIfUnchanged(serializedMessage: SerializedMessage): SagaIterator<boolean> {
@@ -294,7 +302,7 @@ export function* pushMessage({ payload }: { payload: PushMessageRequest }): Saga
         const serializedMessage: SerializedMessage = yield call(serializeMessageSaga, message);
 
         // Save the message to IndexedDB with a dirty flag
-        yield call(saveDirtyMessage, serializedMessage);
+        const savedLocally: boolean = yield call(saveDirtyMessage, serializedMessage);
         const remoteId = yield select((s: LumoState) => s.idmap.local2remote[type][localId]);
         if (remoteId) {
             yield put(pushMessageNoop(payload));
@@ -305,7 +313,7 @@ export function* pushMessage({ payload }: { payload: PushMessageRequest }): Saga
         const entry = yield call(callWithRetry, httpPostMessage, [serializedMessage, priority]);
 
         // Clear the dirty flag unless it changed in the meantime
-        const updated = yield call(clearDirtyIfUnchanged, serializedMessage);
+        const updated = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedMessage));
         if (!updated) {
             throw new Error(
                 'POST message was successful, but clearing the dirty flag failed due to message having changed since posting'

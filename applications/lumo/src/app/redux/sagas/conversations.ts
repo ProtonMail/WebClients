@@ -62,25 +62,39 @@ import { addResourceLimitError } from '../slices/meta/errors';
 import type { LumoState } from '../store';
 import { considerRequestingFullMessage } from './conversationMessageCoordination';
 import { waitForMapping } from './idmap';
-import { ClientError, RETRY_PUSH_EVERY_MS, callWithRetry, isClientError, isLimitReachedError } from './sagaErrors';
+import {
+    ClientError,
+    RETRY_PUSH_EVERY_MS,
+    callWithRetry,
+    isClientError,
+    isLimitReachedError,
+    reportLocalSaveFailure,
+} from './sagaErrors';
 import { waitForSpace } from './spaces';
 
 /*** helpers ***/
 
-function* saveDirtyConversation(serializedConversation: SerializedConversation): SagaIterator {
+function* saveDirtyConversation(serializedConversation: SerializedConversation): SagaIterator<boolean> {
     console.log('Saga triggered: saveDirtyConversation', serializedConversation);
 
     // Check if this is a ghost conversation - if so, skip saving to IndexedDB
     const conversation: Conversation | undefined = yield select(selectConversationById(serializedConversation.id));
     if (conversation?.ghost) {
         console.log('saveDirtyConversation: Ghost conversation detected, skipping IndexedDB persistence');
-        return;
+        return true;
     }
 
     const dbApi: DbApi = yield getContext('dbApi');
-    yield call([dbApi, dbApi.updateConversation], serializedConversation, {
-        dirty: true,
-    });
+    // A failed local write, e.g. storage quota exceeded, must not block the upload.
+    try {
+        yield call([dbApi, dbApi.updateConversation], serializedConversation, {
+            dirty: true,
+        });
+        return true;
+    } catch (e) {
+        yield call(reportLocalSaveFailure, 'saveDirtyConversation', e);
+        return false;
+    }
 }
 
 function* clearDirtyIfUnchanged(serializedConversation: SerializedConversation): SagaIterator<boolean> {
@@ -314,7 +328,7 @@ export function* pushConversation({ payload }: { payload: PushConversationReques
         const serializedConversation: SerializedConversation = yield call(serializeConversationSaga, conversation);
 
         // Save the conversation to IndexedDB with a dirty flag
-        yield call(saveDirtyConversation, serializedConversation);
+        const savedLocally: boolean = yield call(saveDirtyConversation, serializedConversation);
 
         // Choose between POST or PUT
         let entry: IdMapEntry | undefined;
@@ -327,7 +341,7 @@ export function* pushConversation({ payload }: { payload: PushConversationReques
         }
 
         // Finish
-        const updated: boolean = yield call(clearDirtyIfUnchanged, serializedConversation);
+        const updated: boolean = !savedLocally || (yield call(clearDirtyIfUnchanged, serializedConversation));
         yield put(updated ? pushConversationSuccess({ ...payload, entry }) : pushConversationNeedsRetry(payload));
     } catch (e) {
         // Retry unless it's a 4xx client error (in which case we expect retrying to fail again)

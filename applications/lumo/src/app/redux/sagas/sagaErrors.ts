@@ -1,5 +1,10 @@
 import type { SagaIterator } from 'redux-saga';
-import { call, delay } from 'redux-saga/effects';
+import { call, delay, put, select } from 'redux-saga/effects';
+
+import { traceError } from '@proton/shared/lib/helpers/sentry';
+
+import { setLocalSaveFailed } from '../slices/meta/errors';
+import type { LumoState } from '../store';
 
 export let RETRY_PUSH_EVERY_MS = 30000;
 
@@ -89,4 +94,17 @@ export function* callWithRetry<R>(fn: any, args: any[] = [], maxRetries = 3, bas
             yield delay(baseDelay * 2 ** (attempt - 1));
         }
     }
+}
+
+/** Reports a failed IndexedDB write to Sentry and to the user, once per session. */
+export function* reportLocalSaveFailure(operation: string, error: unknown): SagaIterator<void> {
+    console.error(`${operation}: local save failed, pushing anyway`, error);
+    const alreadyReported: boolean = yield select((state: LumoState) => state.errors.localSaveFailed);
+    if (alreadyReported) {
+        return;
+    }
+    yield put(setLocalSaveFailed());
+    traceError(error instanceof Error ? error : new Error(String(error)), {
+        tags: { source: 'lumo-local-save', operation },
+    });
 }
