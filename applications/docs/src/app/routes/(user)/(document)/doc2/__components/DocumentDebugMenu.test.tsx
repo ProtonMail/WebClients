@@ -633,6 +633,33 @@ describe('DocumentDebugMenu', () => {
     expect(logger.error).toHaveBeenCalledWith('Update Replay Tool failed to apply an update', failure)
     expect(screen.getByRole('button', { name: 'Apply next update' })).toBeEnabled()
   })
+
+  test('Minimize hides the menu and keeps the Update Replay Tool open, with what it applied, until the menu closes', async () => {
+    renderMenu()
+    await open()
+    expect(screen.queryByRole('button', { name: 'Minimize menu' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Open Update Replay Tool' }))
+    const zip = new JSZip()
+    zip.file('100-a.bin', new Uint8Array([1]))
+    zip.file('200-b.bin', new Uint8Array([2]))
+    const file = new File([await zip.generateAsync({ type: 'blob' })], 'all-updates.zip', { type: 'application/zip' })
+    await userEvent.upload(await screen.findByTestId('replay-updates-input'), file)
+    await userEvent.click(screen.getByRole('button', { name: 'Apply next update' }))
+    await screen.findByText('Applied: 1 / 2')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Minimize menu' }))
+
+    expect(screen.queryByTestId('debug-menu')).not.toBeInTheDocument()
+    expect(screen.getByText('Applied: 1 / 2')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByTestId('debug-menu-button'))
+    expect(screen.getByTestId('debug-menu')).toBeInTheDocument()
+    expect(screen.getByText('Applied: 1 / 2')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Close menu' }))
+    expect(screen.queryByTestId('debug-menu')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('update-replay-tool')).not.toBeInTheDocument()
+  })
 })
 
 describe('DocumentDebugMenu: the Engine setting', () => {
