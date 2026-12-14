@@ -3,6 +3,7 @@ import { Route, Switch, useRouteMatch } from 'react-router-dom';
 
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
 import { getIsSectionAvailable, getSectionPath } from '@proton/components/containers/layout/helper';
+import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { PassEvents } from '@proton/organization/b2bDashboard/Pass/PassEvents';
 import PassPolicies from '@proton/pass/components/Organization/Policies/PassPolicies';
 import { PassReports } from '@proton/pass/components/Organization/Reports/PassReports';
@@ -27,7 +28,7 @@ const PassSettingsRouter = ({
     return (
         <Switch>
             <Route path={getSectionPath(path, downloads)}>
-                <PrivateMainSettingsArea config={downloads}>
+                <PrivateMainSettingsArea config={downloads} variant={SettingsLayoutVariant.Card}>
                     <PassDownloadsSettingsPage />
                 </PrivateMainSettingsArea>
             </Route>

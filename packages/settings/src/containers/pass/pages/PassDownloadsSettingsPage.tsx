@@ -1,5 +1,3 @@
-import { Fragment } from 'react';
-
 import { c } from 'ttag';
 
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
@@ -7,13 +5,13 @@ import { usePlans } from '@proton/account/plans/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
-import { Card } from '@proton/atoms/Card/Card';
+import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
 import DownloadClientCard from '@proton/components/components/downloadClientCard/DownloadClientCard';
 import SettingsLink from '@proton/components/components/link/SettingsLink';
-import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
+import { PromotionBanner } from '@proton/components/containers/banner/PromotionBanner';
+import { SettingsCardMaxWidth } from '@proton/components/containers/layout/interface';
 import { getTelemetryUserTier } from '@proton/components/helpers/getTelemetryUserTier';
 import { mapTelemetryOsVersionWithStore } from '@proton/components/helpers/mapTelemetryOsVersionWithStore';
 import { IcBrandProtonPassFilled } from '@proton/icons/icons/IcBrandProtonPassFilled';
@@ -24,39 +22,81 @@ import { getCheckoutPath } from '@proton/payments/core/checkout';
 import { PLANS } from '@proton/payments/core/constants';
 import { EntitlementName } from '@proton/payments/core/entitlements/entitlement-names';
 import { TelemetryAccountDashboardEvents, TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry';
-import { APPS, PASS_APP_NAME, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { hasPassLifetime, hasPassViaSimpleLogin } from '@proton/shared/lib/user/helpers';
-import clsx from '@proton/utils/clsx';
+
+import androidLogo from './logos/android.svg';
+import braveLogo from './logos/brave.svg';
+import chromeLogo from './logos/chrome.svg';
+import cliLogo from './logos/cli.svg';
+import edgeLogo from './logos/edge.svg';
+import firefoxLogo from './logos/firefox.svg';
+import iosLogo from './logos/ios.svg';
+import linuxLogo from './logos/linux.svg';
+import macosLogo from './logos/macos.svg';
+import safariLogo from './logos/safari.svg';
+import windowsLogo from './logos/windows.svg';
+
+const logos: Record<Clients, string> = {
+    [Clients.Windows]: windowsLogo,
+    [Clients.macOS]: macosLogo,
+    [Clients.Linux]: linuxLogo,
+    [Clients.Android]: androidLogo,
+    [Clients.iOS]: iosLogo,
+    [Clients.Chrome]: chromeLogo,
+    [Clients.Brave]: braveLogo,
+    [Clients.Firefox]: firefoxLogo,
+    [Clients.Edge]: edgeLogo,
+    [Clients.Safari]: safariLogo,
+    [Clients.CLI]: cliLogo,
+};
+
+// These links download the installer; the others open a store or web page
+const directDownloads = new Set([Clients.Windows, Clients.macOS]);
+
+// Their logos are black, so they're inverted in dark themes
+const darkLogos = new Set([Clients.macOS, Clients.iOS]);
 
 type Section = { header: string; platforms: Clients[] };
 
+const getPassPlusUpgradePath = () => getCheckoutPath({ plan: PLANS.PASS });
+
 const UpgradeBanner = ({ passPlusPlanName, className }: { passPlusPlanName: string; className?: string }) => {
-    const upgradePath = getCheckoutPath({ plan: PLANS.PASS });
-
     return (
-        <Card className={clsx('flex items-center gap-2', className)} rounded>
-            <span className="flex-1">
-                {
-                    // translator: Variable here is a plan name
-                    c('Upgrade').t`Upgrade to ${passPlusPlanName} to get unlimited hide-my-email aliases`
-                }
-            </span>
-
-            <ButtonLike color="norm" as={SettingsLink} path={upgradePath}>
-                {c('Action').t`Upgrade`}
-            </ButtonLike>
-        </Card>
+        <PromotionBanner
+            className={className}
+            rounded="xl"
+            mode="banner"
+            contentCentered={false}
+            description={
+                // translator: Variable here is a plan name
+                c('Upgrade').t`Upgrade to ${passPlusPlanName} to get unlimited hide-my-email aliases`
+            }
+            cta={
+                // Full width when the banner stacks on narrow screens
+                <ButtonLike color="norm" as={SettingsLink} path={getPassPlusUpgradePath()} fullWidth>
+                    {c('Action').t`Upgrade`}
+                </ButtonLike>
+            }
+        />
     );
 };
 
 const PaidDownloadClientTitle = ({ title }: { title: string }) => {
     return (
-        <div className="flex flex-nowrap items-center gap-2">
+        <div className="flex items-center justify-center gap-2">
             <div>{title}</div>
             <Tooltip title={c('Label').t`Only available on ${PASS_SHORT_APP_NAME} paid plans`} openDelay={200}>
-                <PromotionButton iconComponent={IcBrandProtonPassFilled} size="small">
-                    <IcPlus size={2.5} className="mb-0.5" />
+                <PromotionButton
+                    as={SettingsLink}
+                    path={getPassPlusUpgradePath()}
+                    aria-label={c('Action').t`Upgrade`}
+                    iconComponent={IcBrandProtonPassFilled}
+                    size="small"
+                    className="flex items-center px-2 py-1"
+                >
+                    <IcPlus size={2.5} className="shrink-0" />
                 </PromotionButton>
             </Tooltip>
         </div>
@@ -105,42 +145,45 @@ const PassDownloadsSettingsPage = () => {
     ];
 
     return (
-        <SettingsSectionWide customWidth="90em">
-            {showUpsell && <UpgradeBanner className="mb-6" passPlusPlanName={passPlan.Title} />}
-            <SettingsParagraph>
-                {c('Info')
-                    .t`Access your passwords and protect your online identities seamlessly across your devices. Download and install the relevant ${PASS_APP_NAME} apps and extensions.`}
-            </SettingsParagraph>
+        <>
+            {showUpsell && (
+                <div className="max-w-custom mb-6" style={{ '--max-w-custom': SettingsCardMaxWidth.Narrow }}>
+                    <UpgradeBanner passPlusPlanName={passPlan.Title} />
+                </div>
+            )}
             {sections.map(({ header, platforms }) => (
-                <Fragment key={header}>
-                    <h4 className="text-bold mb-4">{header}</h4>
-                    <div className="flex gap-4 flex-column md:flex-row mb-4">
-                        {platforms.map((platform) => {
-                            const { icon, link } = clients[platform];
-                            if (!link) {
-                                return null;
-                            }
+                <DashboardGrid key={header} columns={5} className="mb-20">
+                    <DashboardGridSectionHeader title={header} />
+                    {platforms.map((platform) => {
+                        const { icon, link } = clients[platform];
+                        if (!link) {
+                            return null;
+                        }
 
-                            const title =
-                                platform === Clients.CLI && showUpsell ? (
-                                    <PaidDownloadClientTitle title={clients[platform].title} />
-                                ) : (
-                                    clients[platform].title
-                                );
-                            return (
-                                <DownloadClientCard
-                                    key={clients[platform].title}
-                                    title={title}
-                                    icon={icon}
-                                    link={link}
-                                    onClick={() => handleDownloadClick(Clients[platform])}
-                                />
+                        const title =
+                            platform === Clients.CLI && showUpsell ? (
+                                <PaidDownloadClientTitle title={clients[platform].title} />
+                            ) : (
+                                clients[platform].title
                             );
-                        })}
-                    </div>
-                </Fragment>
+                        return (
+                            <DownloadClientCard
+                                key={clients[platform].title}
+                                title={title}
+                                srTitle={clients[platform].title}
+                                icon={icon}
+                                logo={logos[platform]}
+                                logoClassName={darkLogos.has(platform) ? 'dark:invert' : undefined}
+                                external={!directDownloads.has(platform)}
+                                link={link}
+                                onClick={() => handleDownloadClick(Clients[platform])}
+                                variant="dashboard"
+                            />
+                        );
+                    })}
+                </DashboardGrid>
             ))}
-        </SettingsSectionWide>
+        </>
     );
 };
 

@@ -115,7 +115,7 @@ export const DashboardGrid = <E extends ElementType = typeof defaultElement>({
     columns,
 }: DashboardGridProps<E>) => {
     const Element: ElementType = as || defaultElement;
-    const validatedColumns = columns && columns > 4 ? 4 : columns;
+    const validatedColumns = columns && columns > 5 ? 5 : columns;
 
     return (
         <Element

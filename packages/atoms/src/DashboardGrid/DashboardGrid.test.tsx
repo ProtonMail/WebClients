@@ -24,9 +24,9 @@ describe('<DashboardGrid />', () => {
         expect(container.firstChild).toHaveClass('custom-grid');
     });
 
-    it('limits the number of columns to a maximum of 4', () => {
-        const { container } = render(<DashboardGrid columns={5} />);
-        expect(container.firstChild).toHaveClass('DashboardGrid-columns-4'); // Ensures max is 4
+    it('limits the number of columns to a maximum of 5', () => {
+        const { container } = render(<DashboardGrid columns={6} />);
+        expect(container.firstChild).toHaveClass('DashboardGrid-columns-5'); // Ensures max is 5
     });
 
     it('applies the correct column class when valid values are passed', () => {
