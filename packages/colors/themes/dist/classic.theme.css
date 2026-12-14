@@ -167,3 +167,14 @@
   --optional-logo-text-proton-color: white;
   --optional-logo-text-product-color: white;
 }
+
+:root[data-ngc],
+:root[data-ngc] .ui-standard {
+  --optional-navigation-current-item-background-color: var(--interaction-default-active);
+  --optional-canvas-background: #f1f3fd;
+  --optional-canvas-padding: calc(var(--space-1) * 2.5);
+  --optional-canvas-radius: var(--border-radius-xl);
+  --optional-canvas-border: 1px solid var(--border-weak);
+  --optional-drawerappsection-background-color: rgb(197 201 248 / 0.1);
+  --optional-border-radius: 8;
+}

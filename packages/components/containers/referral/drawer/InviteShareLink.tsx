@@ -12,6 +12,8 @@ import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import { IcSquares } from '@proton/icons/icons/IcSquares';
 import { textToClipboard } from '@proton/shared/lib/helpers/browser';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import clsx from '@proton/utils/clsx';
 
 import DrawerAppHeadline from '../../../components/drawer/views/shared/DrawerAppHeadline';
 import DrawerAppSection from '../../../components/drawer/views/shared/DrawerAppSection';
@@ -25,7 +27,7 @@ const InviteShareLink = () => {
     const { createNotification } = useNotifications();
     const { APP_NAME: currentApp } = useConfig();
     const { sendCopyLinkDrawer } = useReferralTelemetry();
-
+    const isNgc = useIsNgc();
     // TODO: referral: Add this to referralInfo redux state. Along with formatting. And use in the other InviteShareLink too
     const referrerLink = userSettings.Referral?.Link || '';
 
@@ -58,7 +60,12 @@ const InviteShareLink = () => {
         <>
             <DrawerAppHeadline>{c('Title').t`Share your link`}</DrawerAppHeadline>
             <DrawerAppSection>
-                <div className="flex justify-space-between flex-nowrap gap-2 flex-row w-full">
+                <div
+                    className={clsx(
+                        'flex justify-space-between flex-nowrap gap-2 flex-row w-full',
+                        isNgc && 'px-4 max-w-full'
+                    )}
+                >
                     <div className="flex-auto flex items-center user-select" title={referrerLink}>
                         <span className="text-ellipsis text-lg">{referrerLinkTrimmed}</span>
                     </div>

@@ -17,6 +17,8 @@ import { traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { isProtonSentinelEligible } from '@proton/shared/lib/helpers/userSettings';
 import ProtonSentinelLogo from '@proton/styles/assets/img/illustrations/proton-sentinel-shield.svg';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import clsx from '@proton/utils/clsx';
 
 import { getDisabledString, getEnabledString } from '../../../../../containers/credentialLeak/helpers';
 import getBoldFormattedText from '../../../../../helpers/getBoldFormattedText';
@@ -24,6 +26,7 @@ import useSettingsLink from '../../../../link/useSettingsLink';
 import { useModalStateObject } from '../../../../modalTwo/useModalState';
 import Toggle from '../../../../toggle/Toggle';
 import DrawerAppSection from '../../shared/DrawerAppSection';
+import DrawerNgcInset from '../../shared/DrawerNgcInset';
 import { sendSecurityCenterReport } from '../securityCenterTelemetry';
 import ProtonSentinelUpsellModal from './modal/ProtonSentinelUpsellModal';
 
@@ -37,6 +40,7 @@ const ProtonSentinel = () => {
     const goToSettings = useSettingsLink();
     const isSentinelEligible = isProtonSentinelEligible(userSettings);
     const isProtonSentinelEnabled = userSettings.HighSecurity.Value === SETTINGS_PROTON_SENTINEL_STATE.ENABLED;
+    const isNgc = useIsNgc();
 
     if (loadingUserSettings) {
         return null;
@@ -71,6 +75,7 @@ const ProtonSentinel = () => {
             }
             await dispatch(userSettingsThunk({ cache: CacheType.None }));
         } catch (e) {
+            // eslint-disable-next-line no-console
             console.error(e);
             traceInitiativeError('drawer-security-center', e);
         } finally {
@@ -87,7 +92,7 @@ const ProtonSentinel = () => {
     return (
         <>
             <DrawerAppSection>
-                <div className="flex flex-nowrap items-center gap-2 mt-2">
+                <div className={clsx('flex flex-nowrap items-center gap-2 mt-2', isNgc && 'max-w-full px-4')}>
                     <div className="shrink-0 flex">
                         <img src={ProtonSentinelLogo} alt="" />
                     </div>
@@ -105,7 +110,7 @@ const ProtonSentinel = () => {
                     />
                 </div>
                 {isProtonSentinelEnabled ? (
-                    <>
+                    <DrawerNgcInset>
                         <p className="mt-1 mb-2 text-sm color-weak">
                             {
                                 // translator: **active** will be put in bold, please keep syntax to make it work properly
@@ -124,9 +129,9 @@ const ProtonSentinel = () => {
                         >
                             {c('Security Center - Action').t`View events`}
                         </Button>
-                    </>
+                    </DrawerNgcInset>
                 ) : (
-                    <p className="mt-1 mb-2 text-sm color-weak">
+                    <p className={clsx('mt-1 mb-2 text-sm color-weak', isNgc && 'px-4 ')}>
                         {c('Security Center - Info')
                             .jt`Our cutting-edge AI-driven security solution designed for users seeking heightened protection for their accounts. ${learnMoreLink}`}
                     </p>

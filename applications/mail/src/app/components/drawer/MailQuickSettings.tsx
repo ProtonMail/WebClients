@@ -55,8 +55,10 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { KeyTransparencyActivation } from '@proton/shared/lib/interfaces/KeyTransparency';
 import { AI_ASSISTANT_ACCESS, type UserSettings } from '@proton/shared/lib/interfaces/UserSettings';
 import { COMPOSER_MODE, VIEW_LAYOUT } from '@proton/shared/lib/mail/mailSettings';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
+import clsx from '@proton/utils/clsx';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { useCanReplayOnboarding } from '../../hooks/useCanReplayOnboarding';
@@ -231,6 +233,8 @@ const MailQuickSettings = () => {
         Prompt: ElectronDefaultAppPrompt,
     } = useElectronDefaultApp();
 
+    const isNgc = useIsNgc();
+
     return (
         <DrawerAppScrollContainer>
             <DrawerAllSettingsView />
@@ -242,6 +246,7 @@ const MailQuickSettings = () => {
                 <QuickSettingsSectionRow
                     // translator: As in Mailbox layout
                     label={c('Label').t`Layout`}
+                    isNgc={isNgc}
                     action={
                         <SelectTwo
                             unstyled
@@ -278,6 +283,7 @@ const MailQuickSettings = () => {
                 <QuickSettingsSectionRow
                     // translator: As in Mailbox layout
                     label={c('Label').t`Density`}
+                    isNgc={isNgc}
                     action={
                         <SelectTwo
                             unstyled
@@ -314,6 +320,7 @@ const MailQuickSettings = () => {
                 <QuickSettingsSectionRow
                     // translator: As in Composer size
                     label={c('Label').t`Composer`}
+                    isNgc={isNgc}
                     action={
                         <SelectTwo
                             unstyled
@@ -353,6 +360,7 @@ const MailQuickSettings = () => {
             <DrawerAppSection>
                 <QuickSettingsSectionRow
                     label={c('Label').t`Keyboard shortcuts`}
+                    isNgc={isNgc}
                     labelInfo={
                         <Info
                             title={c('Info').t`Open shortcut cheat sheet`}
@@ -375,6 +383,7 @@ const MailQuickSettings = () => {
             {isLumoInMailFlagOn && (
                 <DrawerAppSection>
                     <QuickSettingsSectionRow
+                        isNgc={isNgc}
                         label={c('Label').t`${LUMO_SHORT_APP_NAME} AI assistant`}
                         labelInfo={
                             <Info
@@ -386,13 +395,15 @@ const MailQuickSettings = () => {
                         labelProps={{ htmlFor: 'toggle-lumo-in-mail' }}
                         action={<LumoInMailToggle id="toggle-lumo-in-mail" />}
                     />
-                    <LumoModelSetting />
+                    <LumoModelSetting isNgc={isNgc} />
                 </DrawerAppSection>
             )}
 
             {assistantFeatureEnabled.enabled && (
                 <DrawerAppSection>
                     <QuickSettingsSectionRow
+                        isNgc={isNgc}
+                        hasBottomBorder={false}
                         label={
                             scribeToLumo
                                 ? c('Label').t`${LUMO_SHORT_APP_NAME} writing assistant`
@@ -418,6 +429,7 @@ const MailQuickSettings = () => {
                     {/* Need to use handleSettingChange because at this stage we're still on the server mode, so we need to start the local init process*/}
                     {aiFlag !== AI_ASSISTANT_ACCESS.OFF && (
                         <ToggleAssistantEnvironment
+                            className={clsx(isNgc && 'px-4 pt-0')}
                             aiFlag={AIAssistantFlags}
                             onEnableLocal={handleEnableAssistantLocal}
                             onEnableServer={resetAssistantState}

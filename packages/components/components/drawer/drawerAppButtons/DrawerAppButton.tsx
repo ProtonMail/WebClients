@@ -7,6 +7,7 @@ import { NotificationDot } from '@proton/atoms/NotificationDot/NotificationDot';
 import type { PopperPlacement } from '@proton/atoms/Popper/interface';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import type { ThemeColor } from '@proton/colors/types';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 
 export interface Props extends ComponentPropsWithRef<'button'> {
@@ -30,11 +31,13 @@ const DrawerAppButton = ({
     tooltipPlacement = 'left',
     ...rest
 }: Props) => {
+    const isNgc = useIsNgc();
     const button = (
         <button
             className={clsx(
-                'drawer-sidebar-button rounded flex interactive *:pointer-events-none relative',
-                notificationDotColor && 'drawer-sidebar-button--notification'
+                'drawer-sidebar-button flex interactive *:pointer-events-none relative',
+                notificationDotColor && 'drawer-sidebar-button--notification',
+                isNgc ? 'rounded-lg' : 'rounded'
             )}
             type="button"
             onClick={onClick}

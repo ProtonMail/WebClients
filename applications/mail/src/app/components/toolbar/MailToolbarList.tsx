@@ -6,6 +6,7 @@ import { c } from 'ttag';
 import { Vr } from '@proton/atoms/Vr/Vr';
 import { useFolders, useLabels } from '@proton/mail/store/labels/hooks';
 import { MAILBOX_LABEL_IDS } from '@proton/shared/lib/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 
 import { getLabelNameForToolbar, isLabelIDNewsletterSubscription } from '../../helpers/labels';
 import { pageFromUrl, setPageInUrl } from '../../helpers/mailboxUrl';
@@ -40,6 +41,8 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
     const location = useLocation();
 
     const { ref, isSmallScreen, isExtraTiny, isTiny } = useMailboxToolbarBreakpoints('list');
+
+    const isNgc = useIsNgc();
 
     const labelID = useMailSelector(selectLabelID);
     const elementID = useMailSelector(selectElementID);
@@ -115,9 +118,10 @@ export const MailToolbarList = ({ elementsData, actions }: Props) => {
             <nav
                 ref={ref}
                 className={clsx(
-                    'mail-toolbar toolbar toolbar--heavy flex flex-nowrap shrink-0 items-center gap-2 no-print w-full justify-space-between py-1 pl-4 pr-2',
+                    'mail-toolbar toolbar toolbar--heavy flex flex-nowrap shrink-0 items-center gap-2 no-print w-full justify-space-between pl-4 pr-2',
                     shouldShowTabs && 'toolbar--in-container h-auto',
-                    isUserInNewsletterSubscription && 'toolbar--no-bg toolbar--in-container'
+                    isUserInNewsletterSubscription && 'toolbar--no-bg toolbar--in-container',
+                    isNgc ? 'py-2' : 'py-1'
                 )}
                 data-shortcut-target="mailbox-toolbar"
                 aria-label={c('Label').t`Toolbar`}
