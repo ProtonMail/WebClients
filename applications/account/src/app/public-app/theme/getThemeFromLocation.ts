@@ -1,5 +1,6 @@
 import { PLANS } from '@proton/payments/core/constants';
 import { getHas2025OfferCoupon } from '@proton/payments/core/subscription/helpers';
+import { stripTrailingSlash } from '@proton/shared/lib/helpers/string';
 import { ThemeModeSetting, ThemeTypes } from '@proton/theme/constants';
 import type { ThemeSetting } from '@proton/theme/themes';
 
@@ -14,7 +15,7 @@ export const getThemeFromLocation = (
     location: Location,
     searchParams: URLSearchParams
 ): Partial<ThemeSetting> | null => {
-    const { pathname } = stripLocaleTagPrefix(location.pathname);
+    const pathname = stripTrailingSlash(stripLocaleTagPrefix(location.pathname).pathname);
 
     const hasBFCoupon = getHas2025OfferCoupon(searchParams.get('coupon')?.toUpperCase());
     const hasVisionary = searchParams.get('plan')?.toLowerCase() === PLANS.VISIONARY;
@@ -24,6 +25,15 @@ export const getThemeFromLocation = (
         return {
             DarkTheme: ThemeTypes.Carbon,
             Mode: ThemeModeSetting.Dark,
+        };
+    }
+
+    if (pathname === ACCOUNT_PATHS.SPACES_SIGN_IN || pathname === ACCOUNT_PATHS.SPACES_SIGNUP) {
+        return {
+            LightTheme: ThemeTypes.Storefront,
+            // Spaces styles its own page colors; Carbon's neutral greys keep popovers and dropdowns in line, unlike purple Storefront dark
+            DarkTheme: ThemeTypes.Carbon,
+            Mode: hasDarkTheme ? ThemeModeSetting.Dark : ThemeModeSetting.Auto,
         };
     }
 
@@ -70,7 +80,6 @@ export const getThemeFromLocation = (
         pathname === ACCOUNT_PATHS.DOCS_SIGNUP ||
         pathname === ACCOUNT_PATHS.VPN_SIGNUP ||
         pathname === ACCOUNT_PATHS.LUMO_SIGNUP ||
-        pathname === ACCOUNT_PATHS.SPACES_SIGN_IN ||
         pathname === ACCOUNT_PATHS.BORN_PRIVATE_ACTIVATE ||
         pathname === ACCOUNT_PATHS.BORN_PRIVATE_RECOVERY
     ) {

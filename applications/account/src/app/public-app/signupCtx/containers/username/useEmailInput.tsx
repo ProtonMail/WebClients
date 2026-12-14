@@ -26,6 +26,8 @@ interface Props {
     placeholder?: string;
 
     emailReadOnly?: boolean;
+    emailReadOnlySuffix?: ReactNode;
+    emailAssistiveText?: ReactNode;
     emailDisabled?: boolean;
     emailLabelHidden?: boolean;
 
@@ -39,6 +41,8 @@ const useEmailInput = ({
     autoFocus,
     emailDisabled,
     emailReadOnly,
+    emailReadOnlySuffix,
+    emailAssistiveText,
     emailLabelHidden,
     bigger,
     inputClassName,
@@ -114,7 +118,11 @@ const useEmailInput = ({
                                 placeholder={placeholder}
                                 inputClassName="email-input-field"
                                 error={errors.email}
+                                assistiveText={emailAssistiveText}
                                 suffix={(() => {
+                                    if (emailReadOnly && emailReadOnlySuffix) {
+                                        return emailReadOnlySuffix;
+                                    }
                                     if (errors.email) {
                                         return undefined;
                                     }

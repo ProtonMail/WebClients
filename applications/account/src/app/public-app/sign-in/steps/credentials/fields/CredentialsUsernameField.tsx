@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { IcLock } from '@proton/icons/icons/IcLock';
+
 import { useSignInProps } from '../../../wizard/SignInProvider';
 import { CredentialsContext } from '../CredentialsContext';
 import { useLoginChallengeContext } from '../LoginChallengeContext';
@@ -31,6 +33,9 @@ export const CredentialsUsernameField = ({
             error={error}
             disabled={submitting}
             readOnly={isPorkbun || usernameReadOnly}
+            suffix={
+                usernameReadOnly ? <IcLock className="color-weak" size={5} data-testid="username-locked" /> : undefined
+            }
             inputRef={usernameRef}
             onChange={() => {
                 // Clears the inline error once the user changes the field

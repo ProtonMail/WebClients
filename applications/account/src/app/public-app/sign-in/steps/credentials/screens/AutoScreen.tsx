@@ -94,13 +94,13 @@ export const AutoScreen: SignInScreen = ({ onBack }: SignInScreenProps) => {
                         onValue={setUsername}
                         error={validator([requiredValidator(username)]) || !!errorMessage}
                     />
-                    <div className="mb-4">
-                        {!usernameReadOnly && (
+                    {!usernameReadOnly && (
+                        <div className="mb-4">
                             <Link to={getHelpLinks(paths, username).forgotUsernamePath}>
                                 {c('Link').t`Forgot email?`}
                             </Link>
-                        )}
-                    </div>
+                        </div>
+                    )}
                     {(errorMessage || sessionExpired) && (
                         <div className="mt-4">
                             <LoginErrorBlock message={errorMessage || getSessionExpiredMessage()} />
@@ -114,9 +114,12 @@ export const AutoScreen: SignInScreen = ({ onBack }: SignInScreenProps) => {
                         <CancelSSOButton onClick={() => actorRef.send({ type: 'externalSSO.cancelled' })} />
                     )}
                     {!compactForm && !isPorkbun && showSignUpPrompt && (
-                        <SignUpPrompt paths={paths} className="text-center mt-6" />
+                        <SignUpPrompt paths={paths} className="sign-up-prompt text-center mt-6" />
                     )}
-                    {!compactForm && <TroubleSigningInDropdown paths={paths} {...getHelpLinks(paths, username)} />}
+                    {!compactForm && !layout.hideTroubleSigningIn && (
+                        <TroubleSigningInDropdown paths={paths} {...getHelpLinks(paths, username)} />
+                    )}
+                    {layout.AfterForm && <layout.AfterForm onBack={onBack} />}
                 </form>
             </layout.Body>
         </>

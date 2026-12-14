@@ -15,7 +15,8 @@ export const SignInFormHeader = ({ onBack }: SignInScreenProps) => {
     const signInProps = useSignInProps();
     const { layout } = signInProps;
     const continueTo = getContinueTo(signInProps);
-    const title = useTestflightTitle() ?? c('Title').t`Sign in`;
+    const testflightTitle = useTestflightTitle();
+    const title = testflightTitle ?? c('Title').t`Sign in`;
     const subTitle = useTestflightSubTitle() ?? (continueTo || c('Info').t`Enter your ${BRAND_NAME} Account details.`);
-    return <layout.Header title={title} subTitle={subTitle} onBack={onBack} />;
+    return <layout.Header title={title} subTitle={subTitle} onBack={onBack} isSignInTitle={!testflightTitle} />;
 };
