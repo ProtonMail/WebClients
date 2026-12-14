@@ -1094,7 +1094,7 @@ describe('PaymentsContext private offer', () => {
 
         expect(requestedOffers).toContain('SUMMITDEAL');
         expect(getContext().plansMap[PLANS.VPN2024]?.Offers?.[12]?.Name).toBe('SUMMITDEAL');
-        expect(sentData()[0]).toEqual(expect.objectContaining({ Offer: 'SUMMITDEAL', Codes: ['VPNINTROPRICE2025'] }));
+        expect(sentData()[0]).toEqual(expect.objectContaining({ Offer: 'SUMMITDEAL', Codes: ['VPNINTRO449349'] }));
     });
 
     it('checks the offer together with the coupon that comes with it', async () => {

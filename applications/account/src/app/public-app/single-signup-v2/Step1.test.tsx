@@ -809,8 +809,8 @@ describe('Step1 - subscription guards', () => {
             ValidateBillingAddress: true,
             BillingAddress: { State: '', CountryCode: 'CH' },
             ValidateGuards: true,
-            CouponCode: COUPON_CODES.VPN_INTRO_2025,
-            Codes: [COUPON_CODES.VPN_INTRO_2025],
+            CouponCode: COUPON_CODES.VPNINTRO449349,
+            Codes: [COUPON_CODES.VPNINTRO449349],
         });
     });
 
@@ -828,7 +828,7 @@ describe('Step1 - subscription guards', () => {
 
         const { data } = await nextRequest(1);
         expect(data.Offer).toBe('SUMMITDEAL');
-        expect(data.Codes).toEqual(['VPNINTROPRICE2025']);
+        expect(data.Codes).toEqual(['VPNINTRO449349']);
     });
 
     it('does not ask to validate guards when the selected Lumo Plus runs next to Mail Plus yearly', async () => {

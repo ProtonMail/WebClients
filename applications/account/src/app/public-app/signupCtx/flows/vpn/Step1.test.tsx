@@ -168,7 +168,7 @@ describe('VPN Step1 selection', () => {
                 planIDs: { [PLANS.VPN2024]: 1 },
                 cycle: CYCLE.YEARLY,
                 currency: 'CHF',
-                coupon: COUPON_CODES.VPN_INTRO_2025,
+                coupon: COUPON_CODES.VPNINTRO449349,
             })
         );
     });
