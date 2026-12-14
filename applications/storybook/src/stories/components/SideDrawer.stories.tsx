@@ -41,7 +41,7 @@ const meta: Meta<SideDrawerProps> = {
         docs: {
             description: {
                 component:
-                    'A panel that slides in from one edge of the viewport over a backdrop: up, right (default), down or left, set with slideFrom. Compound component built on the Modal: compose SideDrawer with SideDrawer.Header, SideDrawer.Content and SideDrawer.Footer. Clicking the backdrop closes it unless closeOnBackdropClick is false; onBackdropClick is called either way. By default it takes the size of its content, centred on its edge, up to the width of its size (xsmall 360px, small 392px, medium 480px by default, large 600px, xlarge 800px); set fullWidth or fullHeight to stretch it across the viewport. Set rounded to a border radius token (sm, md, lg, xl, xxl or full) to round the corners that do not touch the edge; it is square by default.',
+                    'A panel that slides in from one edge of the viewport over a backdrop: up, right (default), down or left, set with slideFrom. Compound component built on the Modal: compose SideDrawer with SideDrawer.Header, SideDrawer.Content and SideDrawer.Footer. Clicking the backdrop closes it unless closeOnBackdropClick is false; onBackdropClick is called either way. It is as wide as its size (xsmall 360px, small 392px, medium 480px by default, large 600px, xlarge 800px), narrower only when the viewport is, and centred on its edge; set fullWidth or fullHeight to stretch it across the viewport. Set rounded to a border radius token (sm, md, lg, xl, xxl or full) to round the corners that do not touch the edge; it is square by default.',
             },
         },
     },
@@ -68,11 +68,11 @@ export const Default: Story = {
                         size={size}
                         rounded={rounded}
                     >
-                        <SideDrawer.Header title="Drawer title" />
-                        <SideDrawer.Content>
+                        <SideDrawer.Header className="px-6 py-5" title="Drawer title" />
+                        <SideDrawer.Content className="p-4">
                             <p className="m-0">{loremIpsum}</p>
                         </SideDrawer.Content>
-                        <SideDrawer.Footer>
+                        <SideDrawer.Footer className="p-4 gap-2">
                             <Button color="weak" onClick={drawerProps.onClose}>
                                 Cancel
                             </Button>
@@ -101,13 +101,13 @@ export const ScrollingContent: Story = {
                         size={size}
                         rounded={rounded}
                     >
-                        <SideDrawer.Header title="Long content" />
-                        <SideDrawer.Content>
+                        <SideDrawer.Header className="px-6 py-5" title="Long content" />
+                        <SideDrawer.Content className="p-4">
                             {Array.from({ length: 20 }, (_, index) => (
                                 <p key={index}>{loremIpsum}</p>
                             ))}
                         </SideDrawer.Content>
-                        <SideDrawer.Footer>
+                        <SideDrawer.Footer className="p-4 gap-2">
                             <Button color="weak" onClick={drawerProps.onClose}>
                                 Cancel
                             </Button>

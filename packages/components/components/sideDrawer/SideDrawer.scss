@@ -14,7 +14,6 @@
 	}
 
 	.modal-two-dialog {
-		inline-size: fit-content;
 		margin: 0;
 		border-radius: 0;
 		animation-name: anime-side-drawer-in;
@@ -26,6 +25,14 @@
 
 	.scroll-outer-vertical {
 		flex-grow: 1;
+	}
+
+	// The modal parts space themselves for a centred dialog; in a drawer, spacing comes from each part's padding
+	.modal-two-header,
+	.modal-two-content,
+	.modal-two-footer,
+	.modal-two-footer > * {
+		margin: 0;
 	}
 
 	&--full-width .modal-two-dialog {

@@ -131,6 +131,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                 return false;
             });
     }, [gateways, updatedLogicals, deletedLogicals]);
+    const gatewayNames = useMemo(() => allGateways.map(({ Name }) => Name), [allGateways]);
     const { sortedList } = useSortedList(allGateways as Gateway[], { key: 'Name', direction: SORT_DIRECTION.ASC });
     const openSubscriptionModal = useSubscriptionModalRaw();
 
@@ -645,8 +646,19 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
             onSubmit: () => deleteGateway(gateway),
         });
     };
+
+    const chartViewContext = {
+        countryOptions,
+        canViewGateways,
+        users: users ?? [],
+        groups: groups ?? [],
+        locations,
+        provisioningDuration,
+        gatewayNames,
+    };
+
     return (
-        <>
+        <GatewaysChartViewProvider value={chartViewContext}>
             {canViewGateways && (
                 <>
                     {createModal}
@@ -694,18 +706,7 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                     )}
 
                     {isChartViewEnabled ? (
-                        <GatewaysChartViewProvider
-                            value={{
-                                countryOptions,
-                                canViewGateways,
-                                users: users ?? [],
-                                groups: groups ?? [],
-                                locations,
-                                provisioningDuration,
-                            }}
-                        >
-                            <GatewaysChartView gateways={sortedList} />
-                        </GatewaysChartViewProvider>
+                        <GatewaysChartView gateways={sortedList} />
                     ) : (
                         <GatewaysTableView
                             gateways={sortedList}
@@ -759,6 +760,6 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
                     )}
                 </EmptyViewContainer>
             )}
-        </>
+        </GatewaysChartViewProvider>
     );
 };
