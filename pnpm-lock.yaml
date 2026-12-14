@@ -13640,6 +13640,9 @@ importers:
       prompts:
         specifier: ^2.4.2
         version: 2.4.2
+      semver:
+        specifier: 'catalog:'
+        version: 7.8.6
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -13656,6 +13659,9 @@ importers:
       '@types/prompts':
         specifier: ^2.4.9
         version: 2.4.9
+      '@types/semver':
+        specifier: 'catalog:'
+        version: 7.8.0
       '@types/webpack-env':
         specifier: 'catalog:'
         version: 1.18.8
