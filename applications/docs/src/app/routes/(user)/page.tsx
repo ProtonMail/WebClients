@@ -134,9 +134,11 @@ function useAppState() {
           - if an error occurred and was explicitly marked as an error
           - if an error occurred and was explicitly marked as critical
         */
+        // Not state.initialUser: this closure only ever sees the first render's state, which has no user.
+        let reportedUser: UserModel | undefined
         Availability.init((report: AvailabilityReport) => {
           metrics.docs_users_success_rate_total.increment({
-            plan: state.initialUser?.isFree ? 'free' : 'paid',
+            plan: reportedUser?.isFree ? 'free' : 'paid',
             critical: report[AvailabilityTypes.CRITICAL] ? 'true' : 'false',
             error: report[AvailabilityTypes.ERROR] ? 'true' : 'false',
             sentry: report[AvailabilityTypes.SENTRY] ? 'true' : 'false',
@@ -147,6 +149,7 @@ function useAppState() {
         const { user, userSettings, MainContainer, store } = await bootstrapApp({
           config,
         })
+        reportedUser = user
 
         setState({
           store,
