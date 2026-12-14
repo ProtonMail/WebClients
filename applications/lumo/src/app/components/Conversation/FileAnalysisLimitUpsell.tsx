@@ -41,12 +41,10 @@ const getUpgradeOffer = (isGuest: boolean, upgradePlanName: string | undefined) 
 /** Explains that reading the file needs more Lite questions than are left, then offers the usual upgrade. */
 export const FileAnalysisLimitCard = ({ shortfall, stage, onDismiss }: CardProps) => {
     const { hasLumoPlus, lumoUserType } = useLumoPlan();
-    const { upgradePlanName } = useLumoPlanOptions();
-
-    // Paid seats see it only when a plan with more messages is on sale: Plus for Basic, Ultra for Plus.
-    if ((hasLumoPlus || lumoUserType === LUMO_USER_TYPE.PAID) && !upgradePlanName) {
-        return null;
-    }
+    const { upgradePlanName, upgradeAction } = useLumoPlanOptions();
+    // Paid seats with no higher plan sold here (Ultra, app store, admin-managed): the send is still held, so explain
+    // it, without an offer.
+    const isPaidWithoutOffer = (hasLumoPlus || lumoUserType === LUMO_USER_TYPE.PAID) && !upgradePlanName;
 
     // Deliberately vague: no counts, only that reading this file takes more than the plan has left right now.
     const fileCount = shortfall.fileNames.length;
@@ -68,6 +66,22 @@ export const FileAnalysisLimitCard = ({ shortfall, stage, onDismiss }: CardProps
         ),
     };
     const reason = reasonByStage[stage];
+    if (isPaidWithoutOffer) {
+        const next =
+            upgradeAction === 'admin'
+                ? c('collider_2025: Error Message').t`Try again later, or talk to your admin about a higher plan.`
+                : c('collider_2025: Error Message').t`Try again later.`;
+        return (
+            <UpsellCard
+                showSadCat={false}
+                error={{
+                    errorTitle: c('collider_2025: Error Title').t`You've reached your limit for now`,
+                    errorMessage: `${reason} ${next}`,
+                }}
+                onDismiss={onDismiss}
+            />
+        );
+    }
     const isGuest = lumoUserType === LUMO_USER_TYPE.GUEST;
     const title = isGuest
         ? c('collider_2025: Error Title').t`Sign up to work with larger files`

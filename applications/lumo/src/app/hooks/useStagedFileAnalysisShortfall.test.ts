@@ -28,7 +28,6 @@ const run = (
     return findStagedFileAnalysisShortfall({
         stagedAttachments,
         retrievalTools: true,
-        hasLumoPlus: false,
         modelTier: 'lumo-max',
         limits: { lite: 3, max: 10 },
         ...overrides,
@@ -70,10 +69,10 @@ describe('findStagedFileAnalysisShortfall', () => {
         });
     });
 
-    it('never holds the send for Lumo Plus, or when the limits are not known', () => {
+    it('never holds the send without a Lite limit, or when the limits are not known', () => {
         const report = pdf('report', 12);
 
-        expect(run([report], { hasLumoPlus: true })).toBeUndefined();
+        expect(run([report], { limits: { lite: null, max: null } })).toBeUndefined();
         expect(run([report], { limits: null })).toBeUndefined();
     });
 

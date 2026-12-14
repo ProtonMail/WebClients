@@ -1,6 +1,7 @@
 import { c } from 'ttag';
 
 import { usePlans } from '@proton/account/plans/hooks';
+import { useApi } from '@proton/app-context/useApi';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { useSubscriptionModal } from '@proton/payments-hooks/subscription/subscriptionModalContext';
@@ -11,6 +12,7 @@ import { SUBSCRIPTION_STEPS } from '@proton/payments/core/subscription/subscript
 import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import { LUMO_BUSINESS_PATH } from '../constants';
+import { reloadUsageLimits } from '../hooks/usePrefetchUsageLimits';
 import { getMarketingUrl } from '../util/marketingUrls';
 import { sendSubscriptionModalInitializedEvent, sendSubscriptionModalSubscribedEvent } from '../util/telemetry';
 import LumoUpsellModal, { type UpsellAudience } from './LumoUpsellModal';
@@ -23,11 +25,14 @@ interface Props {
 const LumoPlusUpsellModal = ({ modalProps, upsellRef }: Props) => {
     const [openSubscriptionModal, loadingSubscriptionModal] = useSubscriptionModal();
     const [plansResult] = usePlans();
+    const api = useApi();
     const { plansMap, plansMapLoading, preferredCurrency } = usePreferredPlansMap(true);
 
     const handleSubscriptionModalSubscribed = () => {
         modalProps.onClose();
         sendSubscriptionModalSubscribedEvent(upsellRef);
+        // The new plan has higher chat limits: load them now so a blocked composer opens up straight away.
+        void reloadUsageLimits(api);
     };
 
     const openCheckout = (plan: PLANS) => {

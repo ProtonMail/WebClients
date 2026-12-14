@@ -5,7 +5,6 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { countAnalysisCalls } from '../features/client-tools/retrievalTool/fileAnalysis';
 import { splitIntoPages } from '../features/client-tools/retrievalTool/pages';
 import { selectFilesToAnalyze } from '../features/client-tools/retrievalTool/prefetchAnalysis';
-import { useLumoPlan } from '../providers/LumoPlanProvider';
 import { useOptionalModelTier } from '../providers/ModelTierProvider';
 import type { ModelTier } from '../providers/modelTierConstants';
 import {
@@ -41,13 +40,11 @@ const readingCalls = (file: Attachment): number => {
 export function findStagedFileAnalysisShortfall({
     stagedAttachments,
     retrievalTools,
-    hasLumoPlus,
     modelTier,
     limits,
 }: {
     stagedAttachments: Attachment[];
     retrievalTools: boolean;
-    hasLumoPlus: boolean;
     modelTier?: ModelTier | 'auto';
     limits: LumoRemainingLimits | null;
 }): FileAnalysisShortfall | undefined {
@@ -71,7 +68,6 @@ export function findStagedFileAnalysisShortfall({
         analysisCalls: files.reduce((total, file) => {
             return total + readingCalls(file);
         }, 0),
-        hasLumoPlus,
         modelTier,
         limits,
     });
@@ -80,14 +76,13 @@ export function findStagedFileAnalysisShortfall({
 /** Live version for the composer: updates as files finish processing, the model changes, or limits change. */
 export function useStagedFileAnalysisShortfall(stagedAttachments: Attachment[]): FileAnalysisShortfall | undefined {
     const retrievalTools = useFlag('LumoRetrievalTools');
-    const { hasLumoPlus } = useLumoPlan();
     const modelTierContext = useOptionalModelTier();
     const modelTier = modelTierContext?.modelTier;
     const limits = useRemainingLimits();
     const debugShortfall = useDebugStagedFileAnalysisShortfall();
 
     const shortfall = useMemo(() => {
-        return findStagedFileAnalysisShortfall({ stagedAttachments, retrievalTools, hasLumoPlus, modelTier, limits });
-    }, [stagedAttachments, retrievalTools, hasLumoPlus, modelTier, limits]);
+        return findStagedFileAnalysisShortfall({ stagedAttachments, retrievalTools, modelTier, limits });
+    }, [stagedAttachments, retrievalTools, modelTier, limits]);
     return debugShortfall ?? shortfall;
 }

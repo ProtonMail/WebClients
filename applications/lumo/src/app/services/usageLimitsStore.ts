@@ -240,7 +240,8 @@ export function useDebugModelLimitsExhausted(): boolean {
     return useSyncExternalStore(subscribeRemainingLimits, getDebugModelLimitsExhausted, getDebugModelLimitsExhausted);
 }
 
-export function isLimitExhausted(remaining: number | undefined): boolean {
+/** `null` (no limit) and `undefined` (not known yet) are never exhausted. */
+export function isLimitExhausted(remaining: number | null | undefined): boolean {
     return remaining === 0;
 }
 
@@ -297,7 +298,7 @@ export function shouldShowModelSwitchSuggestion({
 export function getRemainingForModelTier(
     modelTier: UsageModelTier,
     limits: LumoRemainingLimits | null
-): number | undefined {
+): number | null | undefined {
     if (!limits) {
         return undefined;
     }
@@ -412,7 +413,7 @@ export function resolveAvailableModelTier(
     return selected;
 }
 
-/** True when every limit reported by the backend is zero. */
+/** True when every limit reported by the backend is zero. A pool without a limit (`null`) is never zero. */
 export function areAllModelLimitsExhausted(limits: LumoRemainingLimits | null): boolean {
     if (!limits) {
         return false;
@@ -435,12 +436,17 @@ export function isAnyModelLimitExhausted(limits: LumoRemainingLimits | null): bo
     return isLimitExhausted(limits.lite) || isLimitExhausted(limits.max);
 }
 
+/** A pool with uses left, or without a limit (`null`). `undefined` (not reported) doesn't count. */
+const hasQuotaLeft = (remaining: number | null | undefined): boolean => {
+    return remaining === null || (typeof remaining === 'number' && remaining > 0);
+};
+
 /** Returns the exhausted pool only when the other chat model still has quota. */
 export function getDismissibleExhaustedModel(limits: LumoRemainingLimits | null): 'lite' | 'max' | undefined {
-    if (limits?.lite === 0 && typeof limits.max === 'number' && limits.max > 0) {
+    if (limits?.lite === 0 && hasQuotaLeft(limits.max)) {
         return 'lite';
     }
-    if (limits?.max === 0 && typeof limits.lite === 'number' && limits.lite > 0) {
+    if (limits?.max === 0 && hasQuotaLeft(limits.lite)) {
         return 'max';
     }
     return undefined;

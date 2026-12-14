@@ -19,11 +19,12 @@ import { useMaxModelAvailability } from './useMaxModelAvailability';
 import { useTierErrors } from './useTierErrors';
 
 /**
- * Per-model usage gate driven by SSE `remaining_limits`.
- * Blocks sends when the selected model has no allocation left; upsell only when all models are exhausted.
+ * Per-model usage gate driven by `/limits` and SSE `remaining_limits`.
+ * Blocks sends when the selected model has no allocation left, on any plan: the backend reports `null` for pools
+ * without a limit, so the limits alone decide. Upsell only when all models are exhausted.
  */
 export const useChatLimitGate = () => {
-    const { hasLumoPlus, lumoUserType } = useLumoPlan();
+    const { lumoUserType } = useLumoPlan();
     const remainingLimits = useRemainingLimits();
     const modelTierContext = useOptionalModelTier();
     const selectedModelTier = resolveUsageModelTier(modelTierContext?.modelTier);
@@ -42,16 +43,16 @@ export const useChatLimitGate = () => {
     const allModelLimitsExhausted = areAllModelLimitsExhausted(remainingLimits);
     const anyModelLimitExhausted = isAnyModelLimitExhausted(remainingLimits);
     const isBlocked =
-        (!hasLumoPlus && selectedModelLimitExhausted) ||
+        selectedModelLimitExhausted ||
         (selectedModelTier === 'apertus-15' && !apertusModelAvailable) ||
         (selectedModelTier === 'lumo-preview' && !previewModelAvailable);
 
     const ensureTierError = useCallback(() => {
-        if (!hasLumoPlus && selectedModelTier && selectedModelLimitExhausted && !hasTierErrors) {
+        if (selectedModelTier && selectedModelLimitExhausted && !hasTierErrors) {
             markModelLimitExhausted(getLimitCategoryForTier(selectedModelTier), selectedModelTier);
             dispatch(handleTierError(lumoUserType));
         }
-    }, [hasLumoPlus, selectedModelTier, selectedModelLimitExhausted, hasTierErrors, dispatch, lumoUserType]);
+    }, [selectedModelTier, selectedModelLimitExhausted, hasTierErrors, dispatch, lumoUserType]);
 
     const clearTierErrorIfModelAvailable = useCallback(() => {
         if (!anyModelLimitExhausted && hasTierErrors) {

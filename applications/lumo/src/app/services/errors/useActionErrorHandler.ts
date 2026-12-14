@@ -23,7 +23,7 @@ export const useActionErrorHandler = () => {
     const api = useApi();
     const dispatch = useLumoDispatch();
     const handleError = useProtonErrorHandler();
-    const { hasLumoPlus, lumoUserType } = useLumoPlan();
+    const { lumoUserType } = useLumoPlan();
     const modelTierContext = useOptionalModelTier();
     const selectedModelTier = modelTierContext ? getSelectedModelTier(modelTierContext.modelTier) : undefined;
     const limitCheckIdRef = useRef(0);
@@ -78,7 +78,9 @@ export const useActionErrorHandler = () => {
 
                                 const exhaustedLimit = getExhaustedLimitForModel(limits, selectedModelTier);
 
-                                if (!hasLumoPlus && exhaustedLimit) {
+                                // Quota 429: the selected model's pool is at 0, on any plan. Otherwise it was the
+                                // per-minute burst limit, which every plan has.
+                                if (exhaustedLimit) {
                                     markModelLimitExhausted(exhaustedLimit.limitCategory, exhaustedLimit.modelTier);
                                     dispatch(handleTierError(lumoUserType));
                                     return;
@@ -107,7 +109,7 @@ export const useActionErrorHandler = () => {
                     break;
             }
         },
-        [api, dispatch, handleError, hasLumoPlus, lumoUserType, selectedModelTier]
+        [api, dispatch, handleError, lumoUserType, selectedModelTier]
     );
 
     return { handleActionError };

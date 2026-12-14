@@ -46,14 +46,12 @@ export const isFileAnalysisLimitError = (error: unknown): error is FileAnalysisL
 export function findFileAnalysisShortfall({
     fileNames,
     analysisCalls,
-    hasLumoPlus,
     modelTier,
     limits = getRemainingLimits(),
     alreadySpent = 0,
 }: {
     fileNames: string[];
     analysisCalls: number;
-    hasLumoPlus: boolean;
     /**
      * The tier the user picked. It is resolved to the tier the reply is actually sent with here, so the
      * composer and the send path agree; when that tier uses the Lite pool, the reply needs a question too.
@@ -64,10 +62,11 @@ export function findFileAnalysisShortfall({
     /** Lite questions this send has spent on reading that the limits do not include yet. */
     alreadySpent?: number;
 }): FileAnalysisShortfall | undefined {
-    if (hasLumoPlus || analysisCalls === 0) {
+    if (analysisCalls === 0) {
         return undefined;
     }
     const reported = limits?.lite;
+    // Not known yet, or no Lite limit for this user (`null`).
     if (typeof reported !== 'number') {
         return undefined;
     }
@@ -92,10 +91,8 @@ export function findFileAnalysisShortfall({
  * could refresh the limits mid-reading; the next request's fresh limits correct that.)
  */
 export function createFileAnalysisAllowance({
-    hasLumoPlus,
     modelTier,
 }: {
-    hasLumoPlus: boolean;
     modelTier?: ModelTier | 'auto';
 }): (fileNames: string[], analysisCalls: number) => FileAnalysisShortfall | undefined {
     let spent = 0;
@@ -109,7 +106,6 @@ export function createFileAnalysisAllowance({
         const shortfall = findFileAnalysisShortfall({
             fileNames,
             analysisCalls,
-            hasLumoPlus,
             modelTier,
             alreadySpent: spent,
         });

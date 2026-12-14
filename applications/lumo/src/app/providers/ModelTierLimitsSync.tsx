@@ -2,7 +2,6 @@ import { useLayoutEffect } from 'react';
 
 import { useLumoFlags } from '../hooks/useLumoFlags';
 import { useMaxModelAvailability } from '../hooks/useMaxModelAvailability';
-import { useLumoPlan } from '../providers/LumoPlanProvider';
 import { resolveAvailableModelTier, useRemainingLimits } from '../services/usageLimitsStore';
 import { getSelectedModelTier } from './modelTierConstants';
 import { useModelTier } from './modelTierContext';
@@ -13,19 +12,11 @@ import { useModelTier } from './modelTierContext';
 export const ModelTierLimitsSync = () => {
     const { modelTier, setModelTierWithoutPersist } = useModelTier();
     const remainingLimits = useRemainingLimits();
-    const { hasLumoPlus } = useLumoPlan();
     const { isMaxAvailableByFlag } = useMaxModelAvailability();
     const { apertusModelAvailable, previewModelAvailable } = useLumoFlags();
 
+    // Runs for every plan: a pool without a limit (`null`) is always selectable, so unlimited users keep their model.
     useLayoutEffect(() => {
-        const isSelectedModelAvailable =
-            (modelTier !== 'apertus-15' || apertusModelAvailable) &&
-            (modelTier !== 'lumo-preview' || previewModelAvailable);
-
-        if (hasLumoPlus && isSelectedModelAvailable) {
-            return;
-        }
-
         const availableTier = resolveAvailableModelTier(modelTier, remainingLimits, {
             isMaxAvailable: isMaxAvailableByFlag,
             isApertusEnabled: apertusModelAvailable,
@@ -38,7 +29,6 @@ export const ModelTierLimitsSync = () => {
     }, [
         apertusModelAvailable,
         previewModelAvailable,
-        hasLumoPlus,
         isMaxAvailableByFlag,
         modelTier,
         remainingLimits,

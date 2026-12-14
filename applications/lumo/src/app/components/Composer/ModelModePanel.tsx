@@ -2,9 +2,11 @@ import { clsx } from 'clsx';
 import { c } from 'ttag';
 
 import { LUMO_SHORT_APP_NAME, LUMO_UPSELL_PATHS } from '@proton/shared/lib/constants';
+import { useFlag } from '@proton/unleash/useFlag';
 
 import type { ModelTier, ResponseMode } from '../../providers/ModelTierProvider';
 import { isLimitExhausted, isModelTierSelectable } from '../../services/usageLimitsStore';
+import type { LumoRemainingLimits } from '../../types-api';
 import BasicUpgradeButton from '../../upsells/primitives/BasicUpgradeButton';
 import { getModelDisplayName } from '../../util/modelTierDisplay';
 import { sendUpgradeButtonClickedEvent } from '../../util/telemetry';
@@ -17,7 +19,8 @@ export interface ModelModeOption {
     getLabel: () => string;
     getShortLabel: () => string;
     getDescription: () => string;
-    getRemaining?: () => number | undefined;
+    /** Uses left in the model's pool; `null` when it has no limit. */
+    getRemaining?: () => number | null | undefined;
     getUnavailableReason?: () => 'high-load' | null;
     isDisabled?: () => boolean;
 }
@@ -44,7 +47,7 @@ export const getResponseModeOptions = (): ResponseModeOption[] => [
 type ModelStatusBadgeVariant = 'exhausted' | 'high-load';
 
 const getModelStatusBadge = (
-    remaining: number | undefined,
+    remaining: number | null | undefined,
     unavailableReason: 'high-load' | null
 ): { label: string; variant: ModelStatusBadgeVariant } | null => {
     if (unavailableReason === 'high-load') {
@@ -209,6 +212,8 @@ export interface ModelModePanelProps {
     selectedModelTier: ModelTier;
     responseMode: ResponseMode;
     showUpgradeFooter: boolean;
+    /** For a paid user, the higher plan the footer offers; the footer then names it instead of the general pitch. */
+    upgradePlanName?: string;
     upsellPath?: string;
     onUpgrade?: () => void;
     onSelectModel: (tier: ModelTier) => void;
@@ -223,6 +228,7 @@ export const ModelModePanel = ({
     selectedModelTier,
     responseMode,
     showUpgradeFooter,
+    upgradePlanName,
     upsellPath,
     onUpgrade,
     onSelectModel,
@@ -230,6 +236,8 @@ export const ModelModePanel = ({
     onClose,
 }: ModelModePanelProps) => {
     const isSheet = layout === 'sheet';
+    // With the Lumo 2026 plans every plan has chat limits, so the footer can't promise unlimited chats.
+    const isLumoPlans2026 = useFlag('LumoPlans2026');
 
     let handleUpgradeClick: (() => void) | undefined;
     if (onUpgrade) {
@@ -331,8 +339,14 @@ export const ModelModePanel = ({
                     )}
                 >
                     <p className="model-mode-upgrade-text min-w-0 m-0 lumo-label-small lumo-color-glyph">
-                        {c('collider_2025: Info')
-                            .t`Upgrade for unlimited chats, projects, larger file uploads, and more.`}
+                        {upgradePlanName
+                            ? // translator: ${upgradePlanName} is the higher Lumo tier with a larger message allowance.
+                              c('collider_2025:Info').t`Upgrade to ${upgradePlanName} for more messages.`
+                            : isLumoPlans2026
+                              ? c('collider_2025: Info')
+                                    .t`Upgrade for higher chat limits, projects, larger file uploads, and more.`
+                              : c('collider_2025: Info')
+                                    .t`Upgrade for unlimited chats, projects, larger file uploads, and more.`}
                     </p>
                     <BasicUpgradeButton
                         className="model-mode-upgrade-button lumo-body-small"
@@ -347,7 +361,7 @@ export const ModelModePanel = ({
 };
 
 export const buildModelModeOptions = (
-    remainingLimits: { lite?: number; max?: number } | null,
+    remainingLimits: Pick<LumoRemainingLimits, 'lite' | 'max'> | null,
     isMaxAvailableByFlag: boolean,
     isApertusEnabled: boolean,
     isPreviewEnabled = false
