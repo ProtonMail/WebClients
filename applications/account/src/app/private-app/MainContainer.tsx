@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Redirect, matchPath, useLocation } from 'react-router-dom';
+import { Redirect, matchPath, useHistory, useLocation } from 'react-router-dom';
 
 import { c } from 'ttag';
 
@@ -51,6 +51,7 @@ import useShowDashboard, {
 } from '@proton/components/hooks/accounts/useShowDashboard';
 import useAssistantFeatureEnabled from '@proton/components/hooks/assistant/useAssistantFeatureEnabled';
 import useActiveBreakpoint from '@proton/components/hooks/useActiveBreakpoint';
+import useAuthentication from '@proton/components/hooks/useAuthentication';
 import { useIsGroupOwner } from '@proton/components/hooks/useIsGroupOwner';
 import { useRecoverySidebarNotification } from '@proton/components/hooks/useRecoveryIndicators';
 import useShowThemeSelection from '@proton/components/hooks/useShowThemeSelection';
@@ -76,6 +77,7 @@ import type {
     OrganizationSettingsRouterParams,
 } from '@proton/settings/router-params';
 import { getRoutes } from '@proton/settings/routes';
+import { getAppHref } from '@proton/shared/lib/apps/helper';
 import { getSlugFromApp } from '@proton/shared/lib/apps/slugHelper';
 import { APPS, VPN_TV_PATHS, VPN_TV_PATH_WITH_CODE } from '@proton/shared/lib/constants';
 import { getIsAccountRecoveryAvailable } from '@proton/shared/lib/helpers/recovery';
@@ -106,6 +108,8 @@ const MainContainerContent = () => {
     const [isOrganizationOwner] = useIsOrganizationOwner();
     const availableApps = useAvailableApps();
     const location = useLocation();
+    const history = useHistory();
+    const authentication = useAuthentication();
 
     const { state: expanded, toggle: onToggleExpand, set: setExpand } = useToggle();
     const { viewportWidth } = useActiveBreakpoint();
@@ -361,7 +365,15 @@ const MainContainerContent = () => {
         <NavigationProvider prefix={pathPrefix}>
             <PrivateAppContainer top={top} header={header} sidebar={sidebar}>
                 <AccountStartupModals />
-                <FreeTrialCardModalFromUrl app={app} />
+                <FreeTrialCardModalFromUrl
+                    app={app}
+                    onCreateAddress={() =>
+                        history.push(`/${getSlugFromApp(APPS.PROTONMAIL)}${routes.mail.routes.identity.to}`)
+                    }
+                    onGoToInbox={() =>
+                        window.location.assign(getAppHref('/inbox', APPS.PROTONMAIL, authentication.localID))
+                    }
+                />
                 <SettingsSetupAddressModal
                     app={app}
                     passwordPath={`${pathPrefix}${routes.account.routes.password.to}`}

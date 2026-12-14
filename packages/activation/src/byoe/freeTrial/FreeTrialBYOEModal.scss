@@ -8,6 +8,23 @@ im.$media-expressions: $media-expressions;
 // state, the fade out at the end of the Figma loop is dropped.
 $duration: 8s;
 
+// Gradient from the design, with a dark version of it: no token exists for it
+@mixin panel-gradient {
+	background:
+		radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
+		radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
+		radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
+		linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
+
+	[data-theme-mode='dark'] & {
+		background:
+			radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
+			radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
+			radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
+			linear-gradient(180deg, #1d1a3a 0%, #17152b 40%, #1d1428 100%);
+	}
+}
+
 .free-trial-byoe-modal {
 	--size: #{rem(800)};
 
@@ -53,26 +70,14 @@ $duration: 8s;
 	margin-block: #{rem(-66)} #{rem(-32)};
 	padding-block: #{rem(66)} #{rem(32)};
 
-	// Gradient from the design, with a dark version of it: no token exists for it
 	&::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		border-radius: inherit;
 		pointer-events: none;
-		background:
-			radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
-			radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
-			radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
-			linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
 
-		[data-theme-mode='dark'] & {
-			background:
-				radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
-				radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
-				radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
-				linear-gradient(180deg, #1d1a3a 0%, #17152b 40%, #1d1428 100%);
-		}
+		@include panel-gradient;
 	}
 
 	@include im.media('<=small') {
@@ -146,6 +151,51 @@ $duration: 8s;
 // The free plan bar is neutral: no background token is as visible on the panel
 .free-trial-byoe-note-free {
 	background-color: var(--text-hint);
+}
+
+.free-trial-success-modal {
+	overflow: hidden;
+
+	.modal-two-header {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+// The hero goes under the header, so the close button sits on the gradient
+.free-trial-success-hero {
+	position: relative;
+	margin-block-start: rem(-66);
+	padding-block: rem(56) rem(32);
+
+	@include panel-gradient;
+}
+
+// The confetti image and the card are drawn in the 320 x 196 box of the design, the card sits a little off its center
+.free-trial-success-pass {
+	inline-size: rem(320);
+	block-size: rem(196);
+}
+
+.free-trial-success-card {
+	position: absolute;
+	inset-block-start: rem(9);
+	inset-inline-start: rem(28);
+	inline-size: rem(264);
+	block-size: rem(160);
+	color: white;
+	border-radius: rem(16);
+	background-size: cover;
+	box-shadow:
+		0 0 rem(40) rgb(109 74 255 / 0.2),
+		0 rem(12) rem(28) rem(-4) rgb(74 47 214 / 0.28);
+	transform: rotate(-4deg);
+}
+
+.free-trial-success-card-until {
+	font-size: rem(13);
+	line-height: rem(20);
+	color: rgb(255 255 255 / 0.8);
 }
 
 @media (prefers-reduced-motion: no-preference) {
