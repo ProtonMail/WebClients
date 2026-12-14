@@ -1,9 +1,12 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { mockUseNotifications } from '@proton/app-context/testing/mockUseNotifications';
+import useAppLink from '@proton/components/components/link/useAppLink';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import { ProtonDriveError } from '@proton/drive/sdk';
+import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
+import { APPS } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
@@ -18,6 +21,7 @@ import { useDownload } from './useDownload';
 import { useDriveRoomCheck } from './useDriveRoomCheck';
 import { useSaveAttachmentToDrive } from './useSaveAttachmentToDrive';
 
+vi.mock('@proton/components/components/link/useAppLink');
 vi.mock('../../drive/MailDriveProvider', () => ({ useMailDrive: vi.fn() }));
 vi.mock('./useDownload', () => ({ useDownload: vi.fn() }));
 vi.mock('./useDriveRoomCheck', () => ({ useDriveRoomCheck: vi.fn() }));
@@ -59,6 +63,7 @@ const createDeferred = <T,>() => {
 
 describe('useSaveAttachmentToDrive', () => {
     const createNotification = vi.fn();
+    const appLink = vi.fn();
     const checkDriveRoom = vi.fn();
     const showDriveFullError = vi.fn();
     const prepareForDrive = vi.fn();
@@ -85,6 +90,7 @@ describe('useSaveAttachmentToDrive', () => {
         vi.mocked(useDriveRoomCheck).mockReturnValue({ checkDriveRoom, showDriveFullError });
         vi.mocked(useDownload).mockReturnValue({ prepareForDrive } as unknown as ReturnType<typeof useDownload>);
         mockUseNotifications({ createNotification });
+        vi.mocked(useAppLink).mockReturnValue(appLink);
         checkDriveRoom.mockReturnValue(fits);
         prepareForDrive.mockResolvedValue(prepared);
         return mailTestRender(<Harness />, { preloadedState: { attachmentDriveSaves: saves } });
@@ -95,14 +101,18 @@ describe('useSaveAttachmentToDrive', () => {
         onSaveToDrive = undefined;
     });
 
+    const renderSavedMessage = () => {
+        render(<>{createNotification.mock.lastCall![0].text}</>);
+    };
+
     it("gives no handler while Drive isn't available", async () => {
         await setup({ isDriveAvailable: false });
 
         expect(onSaveToDrive).toBeUndefined();
     });
 
-    it('saves a ready attachment with the client and prepared file, and shows the name Drive gave it', async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice (1).pdf' });
+    it('saves a ready attachment with the client and prepared file, and shows a success message with the padlock icon that closes itself', async () => {
+        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice (1).pdf' });
         await setup();
 
         await onSaveToDrive!(attachment);
@@ -112,9 +122,31 @@ describe('useSaveAttachmentToDrive', () => {
         expect(saveToDrive).toHaveBeenCalledWith(drive, file, expect.any(Function));
         expect(createNotification).toHaveBeenCalledTimes(1);
         expect(createNotification).toHaveBeenCalledWith({
-            text: '"invoice (1).pdf" saved to Proton Drive',
             type: 'success',
+            text: expect.anything(),
+            icon: IcLockCheckFilled,
         });
+    });
+
+    it('the saved message names the file as it was saved in Drive', async () => {
+        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice (1).pdf' });
+        await setup();
+
+        await onSaveToDrive!(attachment);
+        renderSavedMessage();
+
+        screen.getByText('“invoice (1).pdf” saved securely to Proton Drive');
+    });
+
+    it("the saved message's Open in Drive opens the saved file in Drive in a new tab", async () => {
+        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
+        await setup();
+
+        await onSaveToDrive!(attachment);
+        renderSavedMessage();
+        fireEvent.click(screen.getByRole('button', { name: 'Open in Drive' }));
+
+        expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
     });
 
     it("doesn't prepare or upload when the attachment doesn't fit, and shows the storage error (not the generic one)", async () => {
@@ -139,7 +171,7 @@ describe('useSaveAttachmentToDrive', () => {
     });
 
     it('saves an attachment with an invalid signature only after Save', async () => {
-        vi.mocked(saveToDrive).mockResolvedValue({ nodeUid: 'volume~file', name: 'invoice.pdf' });
+        vi.mocked(saveToDrive).mockResolvedValue({ drivePath: '/volume/file', name: 'invoice.pdf' });
         await setup({ prepared: { status: 'signatureInvalid', file } });
 
         const saving = onSaveToDrive!(attachment);
@@ -147,10 +179,7 @@ describe('useSaveAttachmentToDrive', () => {
         await saving;
 
         expect(saveToDrive).toHaveBeenCalledWith(drive, file, expect.any(Function));
-        expect(createNotification).toHaveBeenCalledWith({
-            text: '"invoice.pdf" saved to Proton Drive',
-            type: 'success',
-        });
+        expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
     });
 
     it('after Cancel, uploads nothing, shows nothing, reports nothing and settles', async () => {
@@ -228,26 +257,25 @@ describe('useSaveAttachmentToDrive', () => {
         }
     );
 
-    it('still shows the saved message when the message is left mid-save', async () => {
-        const save = createDeferred<{ nodeUid: string; name: string }>();
+    it('still shows the saved message, naming the file, when the email is left mid-save', async () => {
+        const save = createDeferred<{ drivePath: string; name: string }>();
         vi.mocked(saveToDrive).mockReturnValue(save.promise);
         const { unmount } = await setup();
 
         const saving = onSaveToDrive!(attachment);
         await vi.waitFor(() => expect(saveToDrive).toHaveBeenCalled());
         unmount();
-        save.resolve({ nodeUid: 'volume~file', name: 'invoice.pdf' });
+        save.resolve({ drivePath: '/volume/file', name: 'invoice.pdf' });
         await saving;
 
-        expect(createNotification).toHaveBeenCalledWith({
-            text: '"invoice.pdf" saved to Proton Drive',
-            type: 'success',
-        });
+        expect(createNotification).toHaveBeenCalledWith(expect.objectContaining({ type: 'success' }));
+        renderSavedMessage();
+        screen.getByText('“invoice.pdf” saved securely to Proton Drive');
     });
 
     describe('save state', () => {
         const largeFile: DriveFile = { ...file, size: 1000 };
-        const savedFile = { nodeUid: 'volume~file', name: 'invoice.pdf' };
+        const savedFile = { drivePath: '/volume/file', name: 'invoice.pdf' };
 
         const saveState = (store: MailStore) => {
             return store.getState().attachmentDriveSaves[attachment.ID!];
@@ -255,7 +283,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         // The upload waits until resolved; `report` hands Drive's bytes sent to the save's progress callback
         const mockUpload = () => {
-            const upload = createDeferred<{ nodeUid: string; name: string }>();
+            const upload = createDeferred<{ drivePath: string; name: string }>();
             let onProgress: ((uploadedBytes: number) => void) | undefined;
             vi.mocked(saveToDrive).mockImplementation((_client, _file, progress) => {
                 onProgress = progress;
@@ -339,7 +367,7 @@ describe('useSaveAttachmentToDrive', () => {
             upload.resolve(savedFile);
             await saving;
 
-            expect(saveState(store)).toEqual({ status: 'saved' });
+            expect(saveState(store)).toEqual({ status: 'saved', drivePath: '/volume/file' });
         });
 
         it('a second click while saving starts nothing and leaves the running save as it is, also from the email opened again', async () => {
@@ -370,7 +398,7 @@ describe('useSaveAttachmentToDrive', () => {
 
         it.each<[string, AttachmentDriveSavesState]>([
             ['failed', { attachment: { status: 'failed' } }],
-            ['saved', { attachment: { status: 'saved' } }],
+            ['saved', { attachment: { status: 'saved', drivePath: '/volume/file' } }],
         ])("leaves no save state when the attachment doesn't fit, also after an earlier %s save", async (_, saves) => {
             const { store } = await setup({ fits: false, saves });
 
@@ -475,7 +503,7 @@ describe('useSaveAttachmentToDrive', () => {
 
             upload.resolve(savedFile);
             await saving;
-            expect(saveState(store)).toEqual({ status: 'saved' });
+            expect(saveState(store)).toEqual({ status: 'saved', drivePath: '/volume/file' });
         });
     });
 });

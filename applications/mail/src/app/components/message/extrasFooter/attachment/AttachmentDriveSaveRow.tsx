@@ -110,7 +110,7 @@ const AttachmentDriveSaveRow = ({ attachment, onRetry }: Props) => {
                     <EndText
                         text={c('Info').t`Saved to ${DRIVE_SHORT_APP_NAME}`}
                         linkText={c('Action').t`Open in ${DRIVE_SHORT_APP_NAME}`}
-                        onLinkClick={() => appLink('/', APPS.PROTONDRIVE, true)}
+                        onLinkClick={() => appLink(state.drivePath, APPS.PROTONDRIVE, true)}
                     />
                 </Row>
             );

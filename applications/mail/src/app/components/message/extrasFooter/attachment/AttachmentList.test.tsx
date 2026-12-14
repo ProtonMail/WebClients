@@ -257,7 +257,7 @@ describe('AttachmentsList', () => {
             });
 
             it("with nothing saving, there's no line", async () => {
-                const { queryByText } = await renderList({ ID3: { status: 'saved' } });
+                const { queryByText } = await renderList({ ID3: { status: 'saved', drivePath: '/volume/file' } });
 
                 expect(queryByText(/Encrypting and saving/)).toBe(null);
             });
@@ -312,7 +312,9 @@ describe('AttachmentsList', () => {
                 });
 
                 act(() => {
-                    store.dispatch(attachmentDriveSavesActions.saved('ID3'));
+                    store.dispatch(
+                        attachmentDriveSavesActions.saved({ attachmentID: 'ID3', drivePath: '/volume/file' })
+                    );
                 });
                 expect(getByTestId(statusTestId)).toBeEmptyDOMElement();
 
@@ -349,7 +351,7 @@ describe('AttachmentsList', () => {
             it('with the flag on, each attachment shows its own save row', async () => {
                 const { getAllByTestId } = await renderList({
                     ID3: { status: 'saving', percentage: 25 },
-                    ID4: { status: 'saved' },
+                    ID4: { status: 'saved', drivePath: '/volume/file' },
                 });
 
                 const [archiveItem, photoItem] = getAllByTestId('attachment-item');
