@@ -92,10 +92,15 @@ export declare namespace napi_native_messaging {
         skipped: boolean;
         error?: string;
     }
+    export interface BrowserRemovalReport {
+        browser: string;
+        error?: string;
+    }
     export function install(
         chromiumBinaryPath: string,
         firefoxBinaryPath: string
     ): Promise<Array<BrowserInstallReport>>;
+    export function remove(): Promise<Array<BrowserRemovalReport>>;
 }
 
 export declare namespace native_macos {

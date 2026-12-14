@@ -70,7 +70,7 @@ pub mod clipboard {
 
 #[napi]
 pub mod napi_native_messaging {
-    use shared::nm_install::{install_all, BrowserInstall, InstallOutcome};
+    use shared::nm_install::{install_all, remove_all, BrowserInstall, BrowserRemoval, InstallOutcome};
     use std::path::Path;
 
     /// `installed` is false for a skipped browser (not installed on this machine) and for a failed one.
@@ -106,6 +106,26 @@ pub mod napi_native_messaging {
             .into_iter()
             .map(BrowserInstallReport::from)
             .collect()
+    }
+
+    #[napi(object)]
+    pub struct BrowserRemovalReport {
+        pub browser: String,
+        pub error: Option<String>,
+    }
+
+    impl From<BrowserRemoval> for BrowserRemovalReport {
+        fn from(result: BrowserRemoval) -> Self {
+            Self {
+                browser: result.browser.to_string(),
+                error: result.error.map(|error| error.to_string()),
+            }
+        }
+    }
+
+    #[napi]
+    pub async fn remove() -> Vec<BrowserRemovalReport> {
+        remove_all().into_iter().map(BrowserRemovalReport::from).collect()
     }
 }
 
