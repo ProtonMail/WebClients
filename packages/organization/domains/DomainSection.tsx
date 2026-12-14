@@ -1,21 +1,44 @@
 import { c } from 'ttag';
 
+import type { SupportedProvider } from '@proton/activation/src/oles/providers';
 import { Href } from '@proton/atoms/Href/Href';
 import Alert from '@proton/components/components/alert/Alert';
+import Option from '@proton/components/components/option/Option';
+import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
+import { getZoneManagerOptions } from '@proton/shared/lib/domains/zoneManagerDetails';
 import { requiredValidator } from '@proton/shared/lib/helpers/formValidators';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
+
+import DomainEasySwitchFeature from './DomainEasySwitchFeature';
+import type { DomainProvider } from './domainProvider';
+import { UnlistedDomainProvider } from './domainProvider';
 
 interface Props {
     domain: Domain | undefined;
     domainName: string;
     onValue: (domainName: string) => void;
     validator: (validations: string[]) => string;
+    isLookupEnabled: boolean;
+    isLookupPending: boolean;
+    provider: DomainProvider;
+    onProviderChange: (provider: DomainProvider) => void;
+    olesProvider: SupportedProvider | undefined;
 }
 
-const DomainSection = ({ domain, domainName, onValue, validator }: Props) => {
+const DomainSection = ({
+    domain,
+    domainName,
+    onValue,
+    validator,
+    isLookupEnabled,
+    isLookupPending,
+    provider,
+    onProviderChange,
+    olesProvider,
+}: Props) => {
     return (
         <>
             <Alert className="mb-4">
@@ -45,6 +68,41 @@ const DomainSection = ({ domain, domainName, onValue, validator }: Props) => {
             {!domain?.ID && domainName.toLowerCase().startsWith('www.') ? (
                 <Alert className="mb-4" type="warning">{c('Domain modal')
                     .t`'www' subdomains are typically not used for email. Are you sure you want to use this domain value?`}</Alert>
+            ) : null}
+            {isLookupEnabled && domain?.ID ? (
+                <div className="max-w-custom" style={{ '--max-w-custom': '32em' }}>
+                    {olesProvider ? (
+                        <div className="mb-4">
+                            <DomainEasySwitchFeature provider={olesProvider} />
+                        </div>
+                    ) : null}
+                    <InputFieldTwo
+                        id="domainProvider"
+                        as={SelectTwo<DomainProvider>}
+                        label={c('Title').t`Domain provider`}
+                        assistiveText={c('Info').t`Not detected correctly? Choose your provider from the list.`}
+                        loading={isLookupPending}
+                        disabled={isLookupPending}
+                        value={provider}
+                        onValue={onProviderChange}
+                    >
+                        {[
+                            ...getZoneManagerOptions().map(({ zoneManager, name }) => {
+                                return <Option key={zoneManager} value={zoneManager} title={name} />;
+                            }),
+                            <Option
+                                key={UnlistedDomainProvider.OTHER}
+                                value={UnlistedDomainProvider.OTHER}
+                                title={c('Provider option').t`Other`}
+                            />,
+                            <Option
+                                key={UnlistedDomainProvider.UNKNOWN}
+                                value={UnlistedDomainProvider.UNKNOWN}
+                                title={c('Provider option').t`Unknown`}
+                            />,
+                        ]}
+                    </InputFieldTwo>
+                </div>
             ) : null}
         </>
     );

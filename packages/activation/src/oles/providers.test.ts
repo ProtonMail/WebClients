@@ -1,5 +1,37 @@
 import { ImportProvider } from '../interface';
-import { type SupportedProvider, getProviderFromRouteSlug, getProviderRouteSlug } from './providers';
+import {
+    type SupportedProvider,
+    getOlesProviderFromMxHosts,
+    getProviderFromRouteSlug,
+    getProviderRouteSlug,
+} from './providers';
+
+describe('getOlesProviderFromMxHosts', () => {
+    it.each([
+        ['a Google Workspace primary host', ['aspmx.l.google.com'], ImportProvider.GOOGLE],
+        ['the newer Google host', ['smtp.google.com'], ImportProvider.GOOGLE],
+        ['a legacy googlemail.com host', ['aspmx2.googlemail.com'], ImportProvider.GOOGLE],
+        ['a Microsoft 365 tenant host', ['contoso-com.mail.protection.outlook.com'], ImportProvider.OUTLOOK],
+        ['a host with a trailing dot and uppercase', ['ASPMX.L.Google.COM.'], ImportProvider.GOOGLE],
+        ['Proton hosts mixed with a Google host', ['mail.protonmail.ch', 'aspmx.l.google.com'], ImportProvider.GOOGLE],
+        [
+            'both providers, keeping the first in record order',
+            ['contoso-com.mail.protection.outlook.com', 'aspmx.l.google.com'],
+            ImportProvider.OUTLOOK,
+        ],
+    ])('detects %s', (_, mxHosts, provider) => {
+        expect(getOlesProviderFromMxHosts(mxHosts)).toBe(provider);
+    });
+
+    it.each([
+        ['a look-alike Google domain', ['mx.evilgoogle.com']],
+        ['a look-alike Microsoft domain', ['mail.protection.outlook.com.evil.net']],
+        ['no MX hosts', []],
+        ['Proton hosts only', ['mail.protonmail.ch', 'mailsec.protonmail.ch']],
+    ])('detects no provider for %s', (_, mxHosts) => {
+        expect(getOlesProviderFromMxHosts(mxHosts)).toBeUndefined();
+    });
+});
 
 describe('getProviderFromRouteSlug', () => {
     it('resolves "microsoft" to ImportProvider.OUTLOOK', () => {

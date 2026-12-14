@@ -5,6 +5,8 @@ import { c } from 'ttag';
 
 import { createDomain, syncDomain } from '@proton/account/domains/actions';
 import { useCustomDomains } from '@proton/account/domains/hooks';
+import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
+import { getOlesProviderFromMxHosts } from '@proton/activation/src/oles/providers';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
 import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
@@ -42,10 +44,14 @@ import clsx from '@proton/utils/clsx';
 import AddressesSection from './AddressesSection';
 import DKIMSection from './DKIMSection';
 import DMARCSection from './DMARCSection';
+import DnsSettingsLink from './DnsSettingsLink';
+import DomainHelp from './DomainHelp';
 import DomainSection from './DomainSection';
 import MXSection from './MXSection';
 import SPFSection from './SPFSection';
 import VerifySection from './VerifySection';
+import type { DomainProvider } from './domainProvider';
+import { UnlistedDomainProvider, getProviderZoneManager } from './domainProvider';
 import { useDomainLookup } from './useDomainLookup';
 
 import './DomainModal.scss';
@@ -59,6 +65,8 @@ const STEPS = {
     DKIM: 5,
     DMARC: 6,
 };
+
+const DNS_RECORD_STEPS = [STEPS.VERIFY, STEPS.MX, STEPS.SPF, STEPS.DKIM, STEPS.DMARC];
 
 export const verifyDomain = (domain?: Domain) => {
     if (domain?.VerifyState === VERIFY_STATE.VERIFY_STATE_DEFAULT) {
@@ -227,12 +235,20 @@ interface Props extends ModalProps {
 const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
     const [customDomains, loadingCustomDomains] = useCustomDomains();
     const [domainModel, setDomain] = useState<Domain | undefined>(domain);
-    const { lookup, refreshLookup } = useDomainLookup(domainModel?.ID);
+    const { lookup, refreshLookup, isLookupEnabled, isLookupPending } = useDomainLookup(domainModel?.ID);
     const domainStepModel = useMemo(() => getDomainStepModel(domainModel, lookup), [domainModel, lookup]);
+    const [chosenProvider, setChosenProvider] = useState<DomainProvider>();
+    const detectedZoneManager = lookup?.ZoneManager ? getZoneManagerFromProviderKey(lookup.ZoneManager.Key) : undefined;
+    const zoneManager = chosenProvider ? getProviderZoneManager(chosenProvider) : detectedZoneManager;
     const dnsRecords = useMemo(() => {
-        const zoneManager = lookup?.ZoneManager ? getZoneManagerFromProviderKey(lookup.ZoneManager.Key) : undefined;
         return getDomainDnsRecords(domainModel ?? {}, { zoneManager });
-    }, [domainModel, lookup]);
+    }, [domainModel, zoneManager]);
+    const dnsSettingsLink =
+        zoneManager && domainModel ? (
+            <DnsSettingsLink zoneManager={zoneManager} domainName={domainModel.DomainName} />
+        ) : null;
+    const [entitlements] = useEntitlementChecksForOrgAndUser();
+    const olesProvider = entitlements.hasB2BOnboarding ? getOlesProviderFromMxHosts(lookup?.Mx ?? []) : undefined;
     const dispatch = useDispatch();
 
     const { createNotification } = useNotifications();
@@ -252,8 +268,9 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                 if (!domainModel?.ID) {
                     const domain = await dispatch(createDomain({ name: domainName }));
                     setDomain(domain);
-                    next();
-                    return;
+                    if (isLookupEnabled) {
+                        return;
+                    }
                 }
                 return next();
             };
@@ -265,6 +282,11 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                         domain={domainModel}
                         domainName={domainName}
                         onValue={updateDomainName}
+                        isLookupEnabled={isLookupEnabled}
+                        isLookupPending={isLookupPending}
+                        provider={chosenProvider ?? detectedZoneManager ?? UnlistedDomainProvider.UNKNOWN}
+                        onProviderChange={setChosenProvider}
+                        olesProvider={olesProvider}
                     />
                 ),
                 submit: undefined,
@@ -300,7 +322,9 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
             };
 
             return {
-                section: <VerifySection domain={domainModel} record={dnsRecords.verify} />,
+                section: (
+                    <VerifySection domain={domainModel} record={dnsRecords.verify} dnsSettingsLink={dnsSettingsLink} />
+                ),
                 submit: undefined,
                 onSubmit: () => withLoading(handleSubmit().catch(handleError)),
             };
@@ -316,7 +340,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
 
         if (step === STEPS.MX) {
             return {
-                section: <MXSection records={dnsRecords.mx} />,
+                section: <MXSection records={dnsRecords.mx} dnsSettingsLink={dnsSettingsLink} />,
                 submit: undefined,
                 onSubmit: next,
             };
@@ -324,7 +348,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
 
         if (step === STEPS.SPF) {
             return {
-                section: <SPFSection record={dnsRecords.spf} />,
+                section: <SPFSection record={dnsRecords.spf} dnsSettingsLink={dnsSettingsLink} />,
                 submit: undefined,
                 onSubmit: next,
             };
@@ -332,7 +356,9 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
 
         if (step === STEPS.DKIM && domainModel) {
             return {
-                section: <DKIMSection domain={domainModel} records={dnsRecords.dkim} />,
+                section: (
+                    <DKIMSection domain={domainModel} records={dnsRecords.dkim} dnsSettingsLink={dnsSettingsLink} />
+                ),
                 submit: undefined,
                 onSubmit: next,
             };
@@ -340,7 +366,7 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
 
         if (step === STEPS.DMARC) {
             return {
-                section: <DMARCSection record={dnsRecords.dmarc} />,
+                section: <DMARCSection record={dnsRecords.dmarc} dnsSettingsLink={dnsSettingsLink} />,
                 submit: c('Action').t`Done`,
                 onSubmit: rest.onClose,
             };
@@ -382,11 +408,25 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
                     </ButtonGroup>
                 </div>
 
-                {section}
+                {isLookupEnabled && DNS_RECORD_STEPS.includes(step) ? (
+                    <div className="flex flex-column md:flex-row md:flex-nowrap gap-6 items-start">
+                        <div className="w-full md:flex-1 min-w-0">{section}</div>
+                        <div className="w-full md:w-custom shrink-0" style={{ '--md-w-custom': '18rem' }}>
+                            <DomainHelp zoneManager={zoneManager} />
+                        </div>
+                    </div>
+                ) : (
+                    section
+                )}
             </ModalTwoContent>
             <ModalTwoFooter>
                 <Button onClick={rest.onClose}>{c('Action').t`Close`}</Button>
-                <Button color="norm" type="submit" loading={loading}>
+                <Button
+                    color="norm"
+                    type="submit"
+                    loading={loading}
+                    disabled={step === STEPS.DOMAIN && isLookupPending}
+                >
                     {submit || c('Action').t`Next`}
                 </Button>
             </ModalTwoFooter>

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -15,9 +17,10 @@ import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 
 interface Props {
     records: DnsRecord[];
+    dnsSettingsLink?: ReactNode;
 }
 
-const MXSection = ({ records }: Props) => {
+const MXSection = ({ records, dnsSettingsLink }: Props) => {
     const { createNotification } = useNotifications();
     const boldAddresses = <strong key="addresses">{c('Tab in domain modal').t`Addresses`}</strong>;
     const tableTitles = [
@@ -47,6 +50,7 @@ const MXSection = ({ records }: Props) => {
             </Alert>
             <Label>{c('Label')
                 .t`Please add the following two MX records. Note: DNS records can take several hours to update.`}</Label>
+            {dnsSettingsLink}
             <Table responsive="cards" className="mt-4">
                 <TableHeader cells={tableTitles} />
                 <TableBody>

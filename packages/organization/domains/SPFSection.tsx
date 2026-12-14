@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -14,9 +16,10 @@ import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
 interface Props {
     record: DnsRecord;
+    dnsSettingsLink?: ReactNode;
 }
 
-const SPFSection = ({ record }: Props) => {
+const SPFSection = ({ record, dnsSettingsLink }: Props) => {
     const { createNotification } = useNotifications();
     const handleCopy = () => createNotification({ text: c('Success').t`SPF value copied to clipboard` });
 
@@ -41,6 +44,7 @@ const SPFSection = ({ record }: Props) => {
             </Alert>
             <Label>{c('Label')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
+            {dnsSettingsLink}
             <Table responsive="cards" className="mt-4">
                 <TableHeader
                     cells={[

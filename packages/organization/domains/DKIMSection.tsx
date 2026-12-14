@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -18,9 +20,10 @@ import { DKIM_STATE } from '@proton/shared/lib/interfaces/Domain';
 interface Props {
     domain: Partial<Domain>;
     records: DnsRecord[];
+    dnsSettingsLink?: ReactNode;
 }
 
-const DKIMSection = ({ domain, records }: Props) => {
+const DKIMSection = ({ domain, records, dnsSettingsLink }: Props) => {
     const { createNotification } = useNotifications();
     const handleCopy = () => createNotification({ text: c('Success').t`Value copied to clipboard` });
     const State = domain?.DKIM?.State ?? DKIM_STATE.DKIM_STATE_DEFAULT;
@@ -52,6 +55,7 @@ const DKIMSection = ({ domain, records }: Props) => {
                 {c('Label')
                     .t`Please add all 3 of the following CNAME records. Note: DNS records can take several hours to update.`}
             </p>
+            {dnsSettingsLink}
             <Table responsive="cards" className="mt-4">
                 <TableHeader>
                     <TableRow>

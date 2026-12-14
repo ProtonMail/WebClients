@@ -79,3 +79,18 @@ const zoneManagerDetails: Record<ZoneManager, ZoneManagerDetails> = {
 };
 
 export const getZoneManagerDetails = (zoneManager: ZoneManager): ZoneManagerDetails => zoneManagerDetails[zoneManager];
+
+export interface ZoneManagerOption {
+    zoneManager: ZoneManager;
+    name: string;
+}
+
+export const getZoneManagerOptions = (): ZoneManagerOption[] => {
+    return Object.values(ZoneManager)
+        .map((zoneManager) => {
+            return { zoneManager, name: zoneManagerDetails[zoneManager].name };
+        })
+        .sort((a, b) => {
+            return a.name.localeCompare(b.name);
+        });
+};
