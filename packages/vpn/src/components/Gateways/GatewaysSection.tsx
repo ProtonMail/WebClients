@@ -654,6 +654,8 @@ export const GatewaysSection = ({ organization, showCancelButton = true }: Props
         groups: groups ?? [],
         locations,
         provisioningDuration,
+        ownedCount: ipAddresses,
+        usedCount: ipCount,
         gatewayNames,
     };
 

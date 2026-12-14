@@ -12,6 +12,7 @@ import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle';
 import { useTrialInfo } from '@proton/payments-hooks/ui/hooks/useTrialInfo';
 import type { CountryOptions } from '@proton/payments/core/countries';
 import { SECOND } from '@proton/shared/lib/constants';
+import clsx from '@proton/utils/clsx';
 
 import { getLocationDisplayName, getLocationFromId, getLocationId } from '../../functions/gatewayHelpers';
 import type { DeletedDedicatedIp, GatewayDto, GatewayLocation } from '../../types/Gateway';
@@ -25,6 +26,7 @@ interface Props {
     deletedDedicatedIPs?: DeletedDedicatedIp[];
     countryOptions: CountryOptions;
     citiesAlreadyInUse?: string[];
+    isDrawer?: boolean;
     loading?: boolean;
     model: GatewayDto;
     onUpdateCheckedLocations: (checkedLocations: GatewayLocation[]) => void;
@@ -41,6 +43,7 @@ export const GatewayCountrySelection = ({
     loading = false,
     model,
     citiesAlreadyInUse = [],
+    isDrawer = false,
     onUpdateCheckedLocations,
     changeModel,
 }: Props) => {
@@ -51,6 +54,15 @@ export const GatewayCountrySelection = ({
     const unassignedAvailableCount = deletedDedicatedIPs?.length || 0;
     const totalCountExceeded = addedCount >= remainingCount - (deletedDedicatedIPs?.length || 0);
     const now = useNow(10 * SECOND);
+
+    const recommendation = !hasAtLeastOneB2BTrial && (
+        <div className="flex flex-nowrap gap-2 rounded p-3 bg-weak">
+            <IcInfoCircle className="shrink-0" />
+            <div>
+                {c('Info').t`We recommend adding servers in different locations (one per city) to maximize redundancy.`}
+            </div>
+        </div>
+    );
 
     const handleUnassigningLocationChecked = (event: ChangeEvent<HTMLInputElement>, location: GatewayLocation) => {
         const unassignedIpQuantities = {
@@ -186,61 +198,56 @@ export const GatewayCountrySelection = ({
                     })}
                 </div>
             )}
-            <div>
-                <h4 className="text-bold mb-1">Add new servers</h4>
-                <p
-                    className="mb-5 color-weak"
-                    style={{ marginTop: 0, color: totalCountExceeded ? 'var(--signal-danger)' : '' }}
-                >
-                    {c('Info').ngettext(
-                        msgid`You have ${availableCount} new server available.`,
-                        `You have ${availableCount} new servers available.`,
-                        availableCount
+            <div className="flex flex-column flex-nowrap gap-4">
+                <div>
+                    {(!isDrawer || unassignedAvailableCount !== 0) && (
+                        <h4 className="text-bold mb-1">{c('Title').t`Add new servers`}</h4>
                     )}
-                </p>
-                {!hasAtLeastOneB2BTrial && (
-                    <div className="flex flex-nowrap mb-4 rounded p-2 bg-weak">
+                    <p className="m-0 color-weak" style={{ color: totalCountExceeded ? 'var(--signal-danger)' : '' }}>
+                        {c('Info').ngettext(
+                            msgid`You have ${availableCount} new server available.`,
+                            `You have ${availableCount} new servers available.`,
+                            availableCount
+                        )}
+                    </p>
+                </div>
+                {!isDrawer && recommendation}
+                <div className="flex flex-column flex-nowrap gap-1">
+                    {locations.map((location) => {
+                        const locationId = getLocationId(location);
+                        const isCityAlreadySelected = citiesAlreadyInUse.some((logical) => logical === location.City);
+                        const isDisabled =
+                            isCityAlreadySelected ||
+                            loading ||
+                            (totalCountExceeded && model.quantities !== undefined && !(locationId in model.quantities));
+                        return (
+                            <div key={locationId} className="flex *:min-size-auto md:flex-nowrap items-center">
+                                <ButtonNumberInput
+                                    id={locationId}
+                                    value={isCityAlreadySelected ? 1 : model.quantities?.[locationId]}
+                                    min={0}
+                                    // TODO: Change the max number to 99 when selecting more than one city is available.
+                                    max={1}
+                                    disabled={isDisabled}
+                                    onChange={(newQuantity: number) => handleQuantityChange(newQuantity, locationId)}
+                                    step={1}
+                                    location={location}
+                                    countryOptions={countryOptions}
+                                    ownedCount={ownedCount}
+                                    usedCount={usedCount}
+                                />
+                            </div>
+                        );
+                    })}
+                </div>
+                {isDrawer && recommendation}
+                {hasAtLeastOneB2BTrial && (
+                    <div className={clsx('flex flex-nowrap gap-2 rounded p-3 bg-weak', !isDrawer && 'mb-4')}>
                         <IcInfoCircle className="shrink-0" />
-                        <div className="ml-2">
-                            {c('Info')
-                                .t`We recommend adding servers in different locations (one per city) to maximize redundancy.`}
-                        </div>
+                        <div>{c('Info').t`Your free trial includes 1 dedicated server.`}</div>
                     </div>
                 )}
-                <p></p>
-                {locations.map((location) => {
-                    const locationId = getLocationId(location);
-                    const isCityAlreadySelected = citiesAlreadyInUse.some((logical) => logical === location.City);
-                    const isDisabled =
-                        isCityAlreadySelected ||
-                        loading ||
-                        (totalCountExceeded && model.quantities !== undefined && !(locationId in model.quantities));
-                    return (
-                        <div key={locationId} className="flex *:min-size-auto md:flex-nowrap items-center mb-1">
-                            <ButtonNumberInput
-                                id={locationId}
-                                value={isCityAlreadySelected ? 1 : model.quantities?.[locationId]}
-                                min={0}
-                                // TODO: Change the max number to 99 when selecting more than one city is available.
-                                max={1}
-                                disabled={isDisabled}
-                                onChange={(newQuantity: number) => handleQuantityChange(newQuantity, locationId)}
-                                step={1}
-                                location={location}
-                                countryOptions={countryOptions}
-                                ownedCount={ownedCount}
-                                usedCount={usedCount}
-                            />
-                        </div>
-                    );
-                })}
             </div>
-            {hasAtLeastOneB2BTrial && (
-                <div className="flex flex-nowrap mb-4 rounded p-2 bg-weak">
-                    <IcInfoCircle className="shrink-0" />
-                    <div className="ml-2">{c('Info').t`Your free trial includes 1 dedicated server.`}</div>
-                </div>
-            )}
         </>
     );
 };

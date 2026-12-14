@@ -9,7 +9,7 @@ export interface GatewayNameRule {
 const GATEWAY_NAME_MIN = 3;
 const GATEWAY_NAME_MAX = 20;
 
-export const getGatewayNameRules = (name: string, takenNames: readonly string[] = []): GatewayNameRule[] => {
+export const getGatewayNameRules = (name: string, otherGatewayNames: readonly string[] = []): GatewayNameRule[] => {
     const trimmed = name.trim();
 
     return [
@@ -36,7 +36,9 @@ export const getGatewayNameRules = (name: string, takenNames: readonly string[] 
         {
             id: 'unique',
             label: c('Info').t`Unique name`,
-            met: trimmed.length > 0 && !takenNames.some((taken) => taken.toUpperCase() === trimmed.toUpperCase()),
+            met:
+                trimmed.length > 0 &&
+                !otherGatewayNames.some((otherName) => otherName.toUpperCase() === trimmed.toUpperCase()),
         },
     ];
 };
