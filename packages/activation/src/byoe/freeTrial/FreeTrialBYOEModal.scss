@@ -371,3 +371,38 @@ $duration: 8s;
 		translate: 0 0;
 	}
 }
+
+// Timeline of the cardless step: each step draws the line down to the dot of the next one, so it ends on the last dot
+$timeline-gap: rem(16);
+$timeline-dot: rem(10);
+$timeline-dot-offset: rem(5);
+
+.free-trial-timeline-step {
+	position: relative;
+
+	&:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(#{$timeline-dot} / 2 - #{rem(1)});
+		inset-block-start: calc(#{$timeline-dot-offset} + #{$timeline-dot} / 2);
+		inline-size: rem(2);
+		block-size: calc(100% + #{$timeline-gap});
+		background-color: var(--border-weak);
+	}
+}
+
+.free-trial-timeline-dot {
+	position: relative;
+	z-index: 1; // above the line
+	margin-block-start: $timeline-dot-offset;
+	inline-size: $timeline-dot;
+	block-size: $timeline-dot;
+	background-color: var(--background-norm);
+	border: 2px solid var(--border-norm);
+	box-sizing: border-box;
+
+	&--active {
+		background-color: var(--primary);
+		border-color: var(--primary);
+	}
+}
