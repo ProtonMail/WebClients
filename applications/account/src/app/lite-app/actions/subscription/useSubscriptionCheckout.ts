@@ -94,6 +94,7 @@ const useSubscriptionCheckout = ({ onStepChange, onSubscribed, onUnsubscribed }:
             getCalendars,
             newPlan: operationsSubscriptionData.Plans,
             plans,
+            multiSubscriptionContext,
         });
 
         if (await shouldCalendarPreventSubscriptionChangePromise) {

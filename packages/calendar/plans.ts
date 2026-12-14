@@ -1,3 +1,6 @@
+import { getPlanIDs } from '@proton/payments/core/subscription/helpers/plan-ids';
+import type { MultiSubscriptionContext } from '@proton/payments/core/subscription/multi-subscription-context';
+import { getPurchaseOutcome } from '@proton/payments/core/subscription/purchase-eligibility';
 import { MAX_CALENDARS_FREE } from '@proton/shared/lib/calendar/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import type { Api } from '@proton/shared/lib/interfaces/Api';
@@ -19,28 +22,44 @@ export const planHasPaidMail = (planIDs: PlanIDs, plans: Plan[]) => {
     return hasBit(newPlan?.Services, PLAN_SERVICES.MAIL);
 };
 
+const purchaseKeepsTheSubscriptionsWithPaidMail = (
+    newPlan: PlanIDs,
+    plans: Plan[],
+    multiSubscriptionContext: MultiSubscriptionContext
+) => {
+    const userBuysPassLifetime = (newPlan[PLANS.PASS_LIFETIME] ?? 0) > 0;
+    if (userBuysPassLifetime) {
+        return true;
+    }
+
+    const outcome = getPurchaseOutcome(multiSubscriptionContext, newPlan);
+    if (outcome.type === 'new-subscription') {
+        return true;
+    }
+
+    return outcome.type === 'replaces' && !planHasPaidMail(getPlanIDs(outcome.subscription), plans);
+};
+
 export const getShouldCalendarPreventSubscripitionChange = async ({
     user,
     api,
     getCalendars,
     newPlan,
     plans,
+    multiSubscriptionContext,
 }: {
     user: UserModel;
     api: Api;
     getCalendars: () => Promise<CalendarWithOwnMembers[] | undefined>;
     newPlan: PlanIDs;
     plans: Plan[];
+    multiSubscriptionContext: MultiSubscriptionContext;
 }) => {
-    const userBuysPassLifetime = (newPlan[PLANS.PASS_LIFETIME] ?? 0) > 0;
-    const newPlanHasPaidMail = planHasPaidMail(newPlan, plans);
-
-    // if user buys pass lifetime, then they will still keep their current plan. So if they already have
-    // paid mail, then they will keep it.
-    const userDoesntCancelMail = user.hasPaidMail && userBuysPassLifetime;
-
-    if (!user.hasPaidMail || newPlanHasPaidMail || userDoesntCancelMail) {
-        // We only prevent subscription change when downgrading the paid-mail condition
+    if (
+        !user.hasPaidMail ||
+        planHasPaidMail(newPlan, plans) ||
+        purchaseKeepsTheSubscriptionsWithPaidMail(newPlan, plans, multiSubscriptionContext)
+    ) {
         return false;
     }
     const calendars = (await getCalendars().catch(noop)) || [];
