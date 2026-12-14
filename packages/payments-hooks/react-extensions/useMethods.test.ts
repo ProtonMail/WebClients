@@ -111,6 +111,7 @@ it('should initialize payment methods', async () => {
         newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
         newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN),
         newMethod(PAYMENT_METHOD_TYPES.CASH),
+        newMethod(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
     ]);
     expect(result.current.allMethods).toEqual([...result.current.usedMethods, ...result.current.newMethods]);
     expect(result.current.lastUsedMethod).toEqual(usedSavedCard);
@@ -154,6 +155,7 @@ describe('fetching', () => {
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN),
             newMethod(PAYMENT_METHOD_TYPES.CASH),
+            newMethod(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
         ]);
     });
 
@@ -199,6 +201,7 @@ describe('deriving the methods from the props', () => {
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_CARD),
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
             newMethod(PAYMENT_METHOD_TYPES.CASH),
+            newMethod(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
         ]);
     });
 
@@ -313,8 +316,9 @@ describe('deriving the methods from the props', () => {
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_PAYPAL),
             newMethod(PAYMENT_METHOD_TYPES.CHARGEBEE_BITCOIN),
             newMethod(PAYMENT_METHOD_TYPES.CASH),
+            newMethod(PAYMENT_METHOD_TYPES.GOOGLE_PAY),
         ]);
-        expect(result.current.newMethods[0]).toEqual(newMethod(PAYMENT_METHOD_TYPES.CASH));
+        expect(result.current.newMethods[0]).toEqual(newMethod(PAYMENT_METHOD_TYPES.GOOGLE_PAY));
         expect(result.current.usedMethods).toEqual([usedSavedCard]);
         expect(result.current.allMethods).toEqual([usedSavedCard, ...result.current.newMethods]);
     });

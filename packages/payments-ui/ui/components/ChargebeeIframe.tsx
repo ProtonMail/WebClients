@@ -977,9 +977,9 @@ function getInitialStyles(type: ChargebeeIframeProps['type']): {
         paypal: { initialHeight: 52, initialWidth: getPaypalIframeWidth() },
         'saved-card': { initialHeight: 0, initialWidth: '100%' },
         card: { initialHeight: 300, initialWidth: '100%' },
-        'apple-pay': { initialHeight: 58, initialWidth: '100%' },
+        'apple-pay': { initialHeight: 52, initialWidth: '100%' },
         'direct-debit': { initialHeight: 0, initialWidth: '100%' },
-        'google-pay': { initialHeight: 56, initialWidth: '100%' },
+        'google-pay': { initialHeight: 52, initialWidth: '100%' },
         ideal: { initialHeight: 56, initialWidth: '100%' },
     };
 

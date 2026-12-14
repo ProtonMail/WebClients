@@ -48,6 +48,7 @@ export const walletPaymentEnabledFlows: PaymentMethodFlow[] = [
     'signup-vpn',
     'subscription',
     'invoice',
+    'credit',
 ];
 
 export const isB2BPlan = ({ selectedPlanName }: PaymentMethodsContext) =>

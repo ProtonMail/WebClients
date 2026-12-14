@@ -46,8 +46,11 @@ import {
     IdealAuthorizationText,
     isIdealAuthorizationNoteShown,
 } from '../../payment-methods/ideal/IdealAuthorizationText';
+import { ApplePayButton } from '../components/ApplePayButton';
 import { ChargebeeIdealButton } from '../components/ChargebeeIdealButton';
+import { WALLET_BUTTON_WIDTH } from '../components/ChargebeeIframe';
 import { ChargebeePaypalButton } from '../components/ChargebeePaypalButton';
+import { GooglePayButton } from '../components/GooglePayButton';
 import { formatTax } from '../headless-checkout/tax-helpers';
 
 export type TopUpModalProps = {
@@ -234,15 +237,10 @@ export const TopUpModal = ({
             );
         }
 
+        const topUpDisabled = paymentFacade.methods.loading || amountToChargeUnknown || lowAmount || !!guardRefusal;
         const topUpText = c('Action').t`Top up`;
         const defaultButton = (
-            <Button
-                color="norm"
-                loading={loading}
-                disabled={paymentFacade.methods.loading || amountToChargeUnknown || lowAmount || !!guardRefusal}
-                type="submit"
-                data-testid="top-up-button"
-            >
+            <Button color="norm" loading={loading} disabled={topUpDisabled} type="submit" data-testid="top-up-button">
                 {topUpText}
             </Button>
         );
@@ -309,10 +307,26 @@ export const TopUpModal = ({
                     </Button>
                 );
             }
+            case PAYMENT_METHOD_TYPES.APPLE_PAY:
+                return (
+                    <ApplePayButton
+                        paymentFacade={paymentFacade}
+                        width={WALLET_BUTTON_WIDTH}
+                        loading={loading}
+                        disabled={topUpDisabled}
+                    />
+                );
+            case PAYMENT_METHOD_TYPES.GOOGLE_PAY:
+                return (
+                    <GooglePayButton
+                        paymentFacade={paymentFacade}
+                        width={WALLET_BUTTON_WIDTH}
+                        loading={loading}
+                        disabled={topUpDisabled}
+                    />
+                );
             case PAYMENT_METHOD_TYPES.CHARGEBEE_CARD:
             case PAYMENT_METHOD_TYPES.CHARGEBEE_SEPA_DIRECT_DEBIT:
-            case PAYMENT_METHOD_TYPES.APPLE_PAY:
-            case PAYMENT_METHOD_TYPES.GOOGLE_PAY:
             case PAYMENT_METHOD_TYPES.CASH:
             case PAYMENT_METHOD_TYPES.TOKEN:
                 return defaultButton;
