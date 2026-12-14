@@ -1,13 +1,20 @@
 import initText2HtmlWasm from '@protontech/mail-html-to-text-fast-wasm';
+import type { IDBPDatabase } from 'idb';
 
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import type { Engine, Expression, ResultSet } from '@proton/proton-foundation-search';
+import { Document } from '@proton/proton-foundation-search';
 
 import { openContentSearchDB } from '../db/open';
+import type { Database } from '../db/schema';
 import { createMailSearchEngine } from '../engine/create';
+import { MessageCache, type MessageCacheEntry } from '../indexation/MessageCache';
+import { MailDelegate } from '../indexation/worker/MailDelegate';
+import { type IndexedTexts, toResultHighlights } from '../indexation/worker/mailHighlights';
 import { initWasm } from '../init';
 import { IndexReader } from './IndexReader';
 import { SearchSession } from './SearchSession';
+import type { HighlightOutcome, HighlightRequest } from './highlights';
 import { buildQuery } from './query';
 
 /** A safety net against searches that are never released: past this many kept, the oldest is freed. */
@@ -15,7 +22,7 @@ const MAX_KEPT_SEARCHES = 4;
 
 export interface SearchOptions {
     /**
-     * Keep the search's result set from when it starts, to highlight its results with, until `releaseSearch`. Off for
+     * Keep the search's result set from when it starts, for `highlightResults`, until `releaseSearch`. Off for
      * searches that never show highlights.
      */
     keepForHighlighting?: boolean;
@@ -28,7 +35,11 @@ export interface SearchResultBatch {
 
 export default class SearchWorker {
     private reader?: IndexReader;
-    /** the kept searches, by `searchId`, oldest kept first */
+    /** the reader's connection, for the message cache */
+    private db?: IDBPDatabase<Database>;
+    private messageCache?: MessageCache;
+    private readonly delegate = new MailDelegate();
+    /** the kept searches, by `searchId`, least recently used first */
     private readonly sessions = new Map<string, SearchSession>();
     /** the reader's, for as long as the worker lives */
     private engine?: Engine;
@@ -52,6 +63,8 @@ export default class SearchWorker {
             this.engine?.free();
             this.engine = createMailSearchEngine();
             this.reader = new IndexReader(db, indexKey, this.engine);
+            this.db = db;
+            this.messageCache = new MessageCache(indexKey);
         })();
         await this.initPromise;
         this.initPromise = undefined;
@@ -142,6 +155,45 @@ export default class SearchWorker {
     }
 
     /**
+     * Highlights the results `requests` name with the kept result set of `searchId`, against their copy in the
+     * message cache. Reads the message cache only: no need for `dbLock`. Outcomes are in the order of `requests`.
+     *
+     * Throws if `searchId` has no kept result set (never kept, or released).
+     */
+    async highlightResults(searchId: string, requests: HighlightRequest[]): Promise<HighlightOutcome[]> {
+        this.getSession(searchId);
+        await this.getReader();
+        if (!this.db || !this.messageCache) {
+            throw new Error('init not called');
+        }
+        const cached = await this.messageCache.readMessages(
+            requests.map(({ id }) => {
+                return id;
+            }),
+            this.db
+        );
+        // again, as it may have been released meanwhile
+        const session = this.getSession(searchId);
+        return requests.map(({ id }): HighlightOutcome => {
+            const message = cached.get(id);
+            if (!message) {
+                return { id, kind: 'not-in-cache' };
+            }
+            const found = session.find(id);
+            if (!found) {
+                return { id, kind: 'no-entry' };
+            }
+            const { texts, document } = this.stage(message);
+            try {
+                const highlights = toResultHighlights(texts, found.set.highlight(found.entry, document));
+                return { id, kind: 'highlighted', highlights };
+            } finally {
+                document.free();
+            }
+        });
+    }
+
+    /**
      * Frees the kept result set of `searchId`. Does nothing for an unknown id, so a search can release whether or
      * not it kept anything.
      */
@@ -167,6 +219,25 @@ export default class SearchWorker {
         } else {
             results.free();
         }
+    }
+
+    /** The document `message` was indexed as, rebuilt to highlight it, and the texts the highlights point into. */
+    private stage(message: MessageCacheEntry): { texts: IndexedTexts; document: Document } {
+        const document = new Document(message.ID);
+        this.delegate.stageMetadata(message, document);
+        const body = message.decryptedBody ? this.delegate.stageBody(message.decryptedBody, document) : '';
+        return { texts: { metadata: message, body }, document };
+    }
+
+    /** The kept search `searchId`, marked as the most recently used. */
+    private getSession(searchId: string): SearchSession {
+        const session = this.sessions.get(searchId);
+        if (!session) {
+            throw new Error('no result set kept for this search');
+        }
+        this.sessions.delete(searchId);
+        this.sessions.set(searchId, session);
+        return session;
     }
 
     private keep(searchId: string, session: SearchSession) {
