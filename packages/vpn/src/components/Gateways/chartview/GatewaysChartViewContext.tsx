@@ -14,6 +14,7 @@ interface GatewaysChartViewContextValue {
     locations: readonly GatewayLocation[];
     /** How long provisioning a server usually takes, already translated */
     provisioningDuration: string;
+    gatewayNames: readonly string[];
 }
 
 const GatewaysChartViewContext = createContext<GatewaysChartViewContextValue | undefined>(undefined);
