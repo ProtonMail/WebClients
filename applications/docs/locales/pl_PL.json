@@ -624,6 +624,12 @@
       ],
       "Yes, it was me": [
         "Tak, to ja"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "Addon": {
@@ -2603,6 +2609,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Hint": {
@@ -3482,6 +3491,15 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Nadal będziesz mógł przeglądać dane konta, ale wszystkie konta użytkowników zostaną usunięte z organizacji."
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ]
     },
     "Label": {
@@ -6708,6 +6726,9 @@
       ],
       "Your exposed information": [
         "Twoje ujawnione informacje:"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -6992,6 +7013,11 @@
       ],
       "Your trial will end on ${ textDate }. You won’t be charged if you cancel before ${ textDate }. ${ action }": [
         "Twoja wersja próbna zakończy się ${ textDate }. Nie zostaną naliczone opłaty, jeśli anulujesz subskrypcję przed ${ textDate }. ${ action }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     }
   }
