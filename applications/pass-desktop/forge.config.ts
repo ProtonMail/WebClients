@@ -14,6 +14,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'path';
 
+import { lockLinuxAppModes } from '@proton/desktop/forge/linuxModes';
 import type { Maybe } from '@proton/pass/types/utils';
 
 import pkg from './package.json';
@@ -142,7 +143,7 @@ const config: ForgeConfig = {
         asar: true,
         icon: 'assets/logo',
         extraResource: ['assets', ...getExtraResource()],
-        afterCopyExtraResources: [bundleMacHost, ...(withAutofill ? [bundleAutofill] : [])],
+        afterCopyExtraResources: [bundleMacHost, lockLinuxAppModes, ...(withAutofill ? [bundleAutofill] : [])],
         appBundleId: 'me.proton.pass.electron',
         executableName: process.platform === 'win32' ? 'ProtonPass' : 'Proton Pass',
         // required for debian, else MakerDeb will incorrectly use name from package.json

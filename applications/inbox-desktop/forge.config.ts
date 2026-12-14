@@ -5,6 +5,7 @@ import { AutoUnpackNativesPlugin } from "@electron-forge/plugin-auto-unpack-nati
 import { FusesPlugin } from "@electron-forge/plugin-fuses";
 import { WebpackPlugin } from "@electron-forge/plugin-webpack";
 import type { ForgeConfig } from "@electron-forge/shared-types";
+import { lockLinuxAppModes } from "@proton/desktop/forge/linuxModes";
 import { getAppTransportSecuity, getExtraResource, getIco, getIcon, getName, isBetaRelease } from "./src/utils/config";
 
 import { FuseV1Options, FuseVersion } from "@electron/fuses";
@@ -30,6 +31,7 @@ const config: ForgeConfig = {
         name: getName(),
         executableName: getName(),
         extraResource: getExtraResource(),
+        afterCopyExtraResources: [lockLinuxAppModes],
         appVersion: pkg.version,
         appCopyright: pkg.config.copyright,
         // Required for macOS mailto protocol
