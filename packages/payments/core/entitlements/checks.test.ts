@@ -312,6 +312,47 @@ describe('hasOrgMailboxMigration', () => {
     });
 });
 
+describe('hasAdminConsole', () => {
+    it.each([
+        PLANS.MAIL_PRO,
+        PLANS.BUNDLE_PRO_2024,
+        PLANS.PASS_PRO,
+        PLANS.VPN_PRO,
+        PLANS.DUO,
+        PLANS.FAMILY,
+        PLANS.VISIONARY,
+    ] as const)('returns true for %s', (plan) => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasAdminConsole).toBe(true);
+    });
+
+    it.each([PLANS.MAIL, PLANS.BUNDLE, PLANS.PASS, PLANS.VPN2024, PLANS.LUMO] as const)(
+        'returns false for %s',
+        (plan) => {
+            expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasAdminConsole).toBe(false);
+        }
+    );
+
+    it('returns false without a subscription', () => {
+        expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [] }).hasAdminConsole).toBe(false);
+    });
+
+    it('returns true for a member who cannot read the organization subscriptions', () => {
+        expect(
+            buildOrgAndUserEntitlementChecks({ subscriptionPlans: [PLANS.BUNDLE_PRO_2024], ...organizationMember })
+                .hasAdminConsole
+        ).toBe(true);
+    });
+
+    it('returns false for a consumer plan with multi-user but without full members', () => {
+        const catalog = buildEntitlementCatalog({
+            [PLANS.MEET]: [EntitlementName.FlagsMeet, EntitlementName.MultiUser],
+        });
+        expect(createEntitlementResolverForSelection(catalog, buildSubscription(PLANS.MEET)).hasAdminConsole).toBe(
+            false
+        );
+    });
+});
+
 describe('hasB2BOnboarding', () => {
     it.each([PLANS.MAIL_PRO, PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025] as const)('returns true for %s', (plan) => {
         expect(buildOrgAndUserEntitlementChecks({ subscriptionPlans: [plan] }).hasB2BOnboarding).toBe(true);

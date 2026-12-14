@@ -32,6 +32,7 @@ export const prodCatalogGrantsForTesting = {
         EntitlementName.FlagsVpn,
         EntitlementName.FlagsPass,
         EntitlementName.MultiUser,
+        EntitlementName.FullMembers,
         EntitlementName.CustomDomainAddresses,
     ],
     [PLANS.FAMILY]: [
@@ -40,6 +41,7 @@ export const prodCatalogGrantsForTesting = {
         EntitlementName.FlagsVpn,
         EntitlementName.FlagsPass,
         EntitlementName.MultiUser,
+        EntitlementName.FullMembers,
         EntitlementName.CustomDomainAddresses,
         maxRevisionDays(3650),
     ],
@@ -91,6 +93,7 @@ export const prodCatalogGrantsForTesting = {
         EntitlementName.FlagsMeet,
         EntitlementName.Groups,
         EntitlementName.MultiUser,
+        EntitlementName.FullMembers,
         EntitlementName.CustomDomainAddresses,
         EntitlementName.CustomOrganizationLogo,
         maxRevisionDays(3650),
