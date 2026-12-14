@@ -51,23 +51,24 @@ export const DashboardGridSectionTitle = ({
     center,
     cta,
     className,
-    hasSubtitle,
+    headingLevel = 2,
 }: {
     children: ReactNode;
     center?: ReactNode;
     cta?: ReactNode;
     className?: string;
-    hasSubtitle?: boolean;
+    /** h3 for a section inside a page section that already has its own h2 */
+    headingLevel?: 2 | 3;
 }) => {
+    const Heading = headingLevel === 3 ? 'h3' : 'h2';
     return (
         <div
             className={clsx(
                 'DashboardGrid-SectionTitle flex gap-2 lg:flex-nowrap justify-space-between items-baseline',
-                hasSubtitle && 'mb-1',
                 className
             )}
         >
-            <h2 className="text-lg text-semibold m-0">{children}</h2>
+            <Heading className="text-lg text-semibold m-0">{children}</Heading>
             {center && <div>{center}</div>}
             {cta && <DashboardGridSectionCta>{cta}</DashboardGridSectionCta>}
         </div>
@@ -85,6 +86,7 @@ export const DashboardGridSectionHeader = ({
     titleClassName,
     center,
     cta,
+    headingLevel,
 }: {
     title: ReactNode;
     subtitle?: ReactNode;
@@ -92,18 +94,24 @@ export const DashboardGridSectionHeader = ({
     titleClassName?: string;
     center?: ReactNode;
     cta?: ReactNode;
+    /** h3 for a section inside a page section that already has its own h2 */
+    headingLevel?: 2 | 3;
 }) => {
     return (
-        <div className={clsx('DashboardGrid-SectionHeader', className)}>
-            <DashboardGridSectionTitle
-                cta={cta}
-                center={center}
-                className={titleClassName}
-                hasSubtitle={Boolean(subtitle)}
-            >
-                {title}
-            </DashboardGridSectionTitle>
-            {subtitle && <DashboardGridSectionSubtitle>{subtitle}</DashboardGridSectionSubtitle>}
+        <div
+            className={clsx(
+                'DashboardGrid-SectionHeader flex gap-2 lg:flex-nowrap justify-space-between items-center',
+                className
+            )}
+        >
+            <div className="flex flex-column gap-1">
+                <DashboardGridSectionTitle className={titleClassName} headingLevel={headingLevel}>
+                    {title}
+                </DashboardGridSectionTitle>
+                {subtitle && <DashboardGridSectionSubtitle>{subtitle}</DashboardGridSectionSubtitle>}
+            </div>
+            {center && <div>{center}</div>}
+            {cta && <DashboardGridSectionCta>{cta}</DashboardGridSectionCta>}
         </div>
     );
 };

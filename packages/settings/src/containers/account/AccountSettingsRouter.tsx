@@ -4,8 +4,6 @@ import { Route, Switch } from 'react-router-dom';
 import VerifyPasswordButton from '@proton/account-recovery/passwordReminder/VerifyPasswordButton';
 import NonPrivateRecoverySection from '@proton/account-recovery/recovery/NonPrivateRecoveySection';
 import SignInWithAnotherDeviceSettings from '@proton/account-recovery/recovery/SignInWithAnotherDeviceSettings';
-import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
-import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
 import EasySwitchSettingsArea from '@proton/activation/src/components/SettingsArea/SettingsArea';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
 import SettingsMaintenanceLayoutWrapper from '@proton/components/components/maintenanceLayout/SettingsMaintenanceLayoutWrapper';
@@ -14,10 +12,9 @@ import DeleteSection from '@proton/components/containers/account/DeleteSection';
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
 import TwoFactorSection from '@proton/components/containers/account/TwoFactorSection';
 import GroupMembershipSection from '@proton/components/containers/account/groups/GroupMembershipSection';
-import CredentialLeakSection from '@proton/components/containers/credentialLeak/CredentialLeakSection';
 import LanguageAndTimeSection from '@proton/components/containers/general/LanguageAndTimeSection';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
-import { getIsSectionAvailable, getSectionPath } from '@proton/components/containers/layout/helper';
+import { getIsSectionAvailable, getSectionPath, getSubroutePath } from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import PassB2BDashboardOnboarding from '@proton/components/containers/pass/dashboard/PassB2BDashboardOnboarding';
 import GiftCodeSection from '@proton/components/containers/payments/GiftCodeSection';
@@ -37,12 +34,9 @@ import { BusinessReferralSection } from '@proton/components/containers/referral/
 import ReferralPageTelemetry from '@proton/components/containers/referral/components/ReferralPageTelemetry';
 import { InviteSection } from '@proton/components/containers/referral/invite/InviteSection';
 import { RewardSection } from '@proton/components/containers/referral/rewards/RewardSection';
-import SessionsSection from '@proton/components/containers/sessions/SessionsSection';
 import ThemesSection from '@proton/components/containers/themes/ThemesSection';
 import { EmergencyContactSection } from '@proton/delegated-access/emergencyContact/EmergencyContactSection';
 import { RecoveryContactSection } from '@proton/delegated-access/recoveryContact/RecoveryContactSection';
-import LogsSection from '@proton/organization/logs/LogsSection';
-import { SentinelSection } from '@proton/organization/sentinel/SentinelSection';
 import InvoicesSection from '@proton/payments-ui/containers/invoices/InvoicesSection';
 import CreditsSection from '@proton/payments-ui/containers/payments/CreditsSection';
 import PaymentMethodsSection from '@proton/payments-ui/containers/payments/methods/PaymentMethodsSection';
@@ -58,9 +52,12 @@ import { SettingsLinkRedirect, type SettingsLinkRedirectRule } from './SettingsL
 import UpgradePage from './UpgradePage';
 import UsernameSection from './UsernameSection';
 import AccountDashboard from './dashboard/dashboard';
+import DigitalLegacyBanner from './dataPrivacy/DigitalLegacyBanner';
 import EmailSubscriptionSettings from './notifications/EmailSubscriptionSettings';
 import RecoverySettingsRouter from './recovery/RecoverySettingsRouter';
 import type { getAccountAppRoutes } from './routes';
+import LegacySecurityRedirect from './security/LegacySecurityRedirect';
+import SecuritySettingsRouter from './security/SecuritySettingsRouter';
 import YourPlanSection from './yourPlan/YourPlanSection';
 
 const AccountSettingsRouter = ({
@@ -89,6 +86,7 @@ const AccountSettingsRouter = ({
             language,
             appearance,
             notifications,
+            dataPrivacy,
             groupMembership,
         },
     } = accountAppRoutes;
@@ -283,23 +281,39 @@ const AccountSettingsRouter = ({
                     <EmailSubscriptionSettings config={notifications} />
                 </Route>
             )}
-            <Route path={getSectionPath(path, security)}>
+            <Route path={getSectionPath(path, dataPrivacy)}>
                 <AutomaticSubscriptionModal />
                 <PrivateMainSettingsArea
-                    config={security}
+                    config={dataPrivacy}
                     variant={SettingsLayoutVariant.Card}
-                    maxWidth={SettingsCardMaxWidth.Medium}
+                    maxWidth={SettingsCardMaxWidth.Narrow}
                 >
-                    <SentinelSection app={app} />
-                    <CredentialLeakSection />
-                    <SignInRestrictionSection />
-                    <AuthDevicesSettings />
-                    <SessionsSection />
-                    <LogsSection />
                     <ThirdPartySection />
+                    <DigitalLegacyBanner
+                        to={getSubroutePath(
+                            getSectionPath(path, recovery),
+                            recovery.subrouteGroups.advancedRecovery.subroutes.emergencyContacts
+                        )}
+                    />
                     <PrivacySection />
+                    <DeleteSection />
                 </PrivateMainSettingsArea>
             </Route>
+            {getIsSectionAvailable(security) ? (
+                <Route path={getSectionPath(path, security)}>
+                    <AutomaticSubscriptionModal />
+                    <SecuritySettingsRouter app={app} security={security} dataPrivacy={dataPrivacy} path={path} />
+                </Route>
+            ) : (
+                <Route exact path={getSectionPath(path, security)}>
+                    <LegacySecurityRedirect
+                        path={path}
+                        security={security}
+                        dataPrivacy={dataPrivacy}
+                        fallback={redirect}
+                    />
+                </Route>
+            )}
             {getIsSectionAvailable(referral) && (
                 <Route exact path={getSectionPath(path, referral)}>
                     <ReferralPageTelemetry />

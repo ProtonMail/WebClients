@@ -64,10 +64,12 @@ const WalletSettings = ({
                 <MobileSection title={c('Title').t`Session management`}>
                     <SessionsSection />
                 </MobileSection>
-                <MobileSection title={c('Title').t`Security logs`}>
-                    <LogsSection />
+                <MobileSection title={c('Title').t`Account monitor`}>
+                    {/* Under this section's own h2 */}
+                    <LogsSection app={app} headingLevel={3} />
                 </MobileSection>
-                <MobileSection title={c('Title').t`Data collection`}>
+                {/* No title here: the section has its own heading */}
+                <MobileSection>
                     <PrivacySection />
                 </MobileSection>
             </SubscriptionModalProvider>

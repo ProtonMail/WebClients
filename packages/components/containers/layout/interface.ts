@@ -30,6 +30,8 @@ export interface SubSectionConfig {
     available?: boolean;
     beta?: boolean;
     variant?: SettingsLayoutVariant;
+    /** Card variant: the subsection content draws its own cards, so it isn't wrapped in one */
+    hasOwnCard?: boolean;
     /** Translated terms a user might search for to land on this subsection. */
     keywords?: string[];
 }

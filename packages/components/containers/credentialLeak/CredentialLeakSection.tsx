@@ -3,13 +3,18 @@ import { useEffect, useState } from 'react';
 import { c } from 'ttag';
 
 import { useUser } from '@proton/account/user/hooks';
+import { userSettingsActions } from '@proton/account/userSettings';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
+import { Banner, BannerVariants } from '@proton/atoms/Banner/Banner';
+import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { Href } from '@proton/atoms/Href/Href';
 import { Loader } from '@proton/atoms/Loader/Loader';
 import useLoading from '@proton/hooks/useLoading';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
+import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
+import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
 import { getBreaches, updateBreachEmailNotificationsState, updateBreachState } from '@proton/shared/lib/api/breaches';
 import { getApiError } from '@proton/shared/lib/api/helpers/apiErrorHelper';
 import { disableBreachAlert, enableBreachAlert } from '@proton/shared/lib/api/settings';
@@ -20,13 +25,11 @@ import {
     UPSELL_COMPONENT,
 } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
+import { getIsDarkWebMonitoringEligible } from '@proton/shared/lib/helpers/userSettings';
 import {
-    DARK_WEB_MONITORING_ELIGIBILITY_STATE,
     DARK_WEB_MONITORING_EMAILS_STATE,
     DARK_WEB_MONITORING_STATE,
 } from '@proton/shared/lib/interfaces/UserSettings';
-import freeUserBreachImg from '@proton/styles/assets/img/breach-alert/img-breaches-found.svg';
-import freeUserNoBreachImg from '@proton/styles/assets/img/breach-alert/img-no-breaches-found-inactive.svg';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
@@ -36,11 +39,8 @@ import Toggle from '../../components/toggle/Toggle';
 import DWMUpsellModal from '../../components/upsell/modals/DWMUpsellModal';
 import useActiveBreakpoint from '../../hooks/useActiveBreakpoint';
 import useErrorHandler from '../../hooks/useErrorHandler';
-import SettingsLayout from '../account/SettingsLayout';
-import SettingsLayoutLeft from '../account/SettingsLayoutLeft';
-import SettingsLayoutRight from '../account/SettingsLayoutRight';
-import SettingsParagraph from '../account/SettingsParagraph';
-import SettingsSectionWide from '../account/SettingsSectionWide';
+import { SettingsIconRow } from '../account/SettingsIconRow';
+import { SettingsToggleRow } from '../account/SettingsToggleRow';
 import GenericError from '../error/GenericError';
 import BreachEmailToggle from './BreachEmailToggle';
 import BreachInformationCard from './BreachInformationCard';
@@ -48,8 +48,9 @@ import BreachModal from './BreachModal';
 import BreachMonitoringToggle from './BreachMonitoringToggle';
 import BreachesList from './BreachesList';
 import DWMUpgrade from './DWMUpgrade';
+import DarkWebLearnMore from './DarkWebLearnMore';
+import DarkWebMonitoringStatusCard from './DarkWebMonitoringStatusCard';
 import EmptyBreachListCard from './EmptyBreachListCard';
-import NoBreachesView from './NoBreachesView';
 import {
     BREACH_API_ERROR,
     getDisabledString,
@@ -67,17 +68,23 @@ const LIST_STATES_MAP: Record<ListType, BREACH_STATE[]> = {
     resolved: [BREACH_STATE.RESOLVED],
 };
 
+/**
+ * Dark Web Monitoring: the toggles in a card, then a card for the monitoring status or the breaches, then the guides.
+ * Plans without monitoring see it as off, and its toggle opens the upsell. The same on Security › Dark Web Monitoring,
+ * VPN settings and the account lite app.
+ */
 const CredentialLeakSection = () => {
     const canDisplayDWMEmailToggle = useFlag('DarkWebEmailNotifications');
     const handleError = useErrorHandler();
     const [loading, withLoading] = useLoading();
-    const [breachesLoading] = useLoading();
     const [toggleLoading, withToggleLoading] = useLoading();
     const [actionLoading, withActionLoading] = useLoading();
     const [emailToggleLoading, withEmailToggleLoading] = useLoading();
     const api = useApi();
+    const dispatch = useDispatch();
     const [user] = useUser();
-    const [{ BreachAlerts }] = useUserSettings();
+    const [userSettings] = useUserSettings();
+    const { BreachAlerts } = userSettings;
     const { createNotification } = useNotifications();
     const breachModal = useModalStateObject();
     const { viewportWidth } = useActiveBreakpoint();
@@ -92,15 +99,15 @@ const CredentialLeakSection = () => {
     const [hasBeenInteractedWith, setHasBeenInteractedWith] = useState<boolean>(false);
     const dwmUpsellModal = useModalStateObject();
 
-    const isEligible = BreachAlerts.Eligible === DARK_WEB_MONITORING_ELIGIBILITY_STATE.PAID;
     // TODO: change nums to constants
     const [hasAlertsEnabled, setHasAlertsEnabled] = useState<boolean>(
-        isEligible && BreachAlerts.Value === DARK_WEB_MONITORING_STATE.ENABLED
+        getIsDarkWebMonitoringEligible(userSettings) && BreachAlerts.Value === DARK_WEB_MONITORING_STATE.ENABLED
     );
     const [hasEmailsEnabled, setHasEmailsEnabled] = useState<boolean>(
         BreachAlerts.EmailNotifications === DARK_WEB_MONITORING_EMAILS_STATE.ENABLED
     );
-    const isPaidUser = user.isPaid || user.hasPassLifetime;
+    // The same rule as the Security overview row: the backend's entitlement
+    const isEligible = getIsDarkWebMonitoringEligible(userSettings);
 
     useEffect(() => {
         const fetchLeakData = async () => {
@@ -129,6 +136,9 @@ const CredentialLeakSection = () => {
             }
         };
 
+        if (isEligible && !hasAlertsEnabled) {
+            return;
+        }
         withLoading(fetchLeakData()).catch(noop);
     }, [hasAlertsEnabled]);
 
@@ -199,6 +209,13 @@ const CredentialLeakSection = () => {
             await withToggleLoading(api(action()));
             createNotification({ text: notification });
             setHasAlertsEnabled(newToggleState);
+            // Keep the store current, so the Security overview row shows the new state when going back to it
+            // (the enum only names the "on" value: 0 is off)
+            dispatch(
+                userSettingsActions.update({
+                    UserSettings: { BreachAlerts: { Value: newToggleState ? DARK_WEB_MONITORING_STATE.ENABLED : 0 } },
+                })
+            );
         } catch (e) {
             handleError(e);
         }
@@ -212,6 +229,13 @@ const CredentialLeakSection = () => {
             await withEmailToggleLoading(api(updateBreachEmailNotificationsState({ Enabled: newState })));
             createNotification({ text: notification });
             setHasEmailsEnabled(newState);
+            dispatch(
+                userSettingsActions.update({
+                    UserSettings: {
+                        BreachAlerts: { EmailNotifications: newState ? DARK_WEB_MONITORING_EMAILS_STATE.ENABLED : 0 },
+                    },
+                })
+            );
         } catch (e) {
             handleError(e);
         }
@@ -228,33 +252,6 @@ const CredentialLeakSection = () => {
     }, [viewingBreach, hasBeenInteractedWith]);
 
     const href = getKnowledgeBaseUrl('/dark-web-monitoring');
-    // translator: full sentence is: We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised. <How does monitoring work?>
-    const dataBreachLink = (
-        <Href key={'breach'} className="inline-block" href={href}>{c('Link').t`How does monitoring work?`}</Href>
-    );
-
-    const breachAlertIntroText = (
-        <SettingsParagraph>
-            {
-                // translator: full sentence is: We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised. <How does monitoring work?>
-                c('Info')
-                    .jt`We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.`
-            }{' '}
-            {dataBreachLink}
-        </SettingsParagraph>
-    );
-
-    const breachAlertInfoSharing = (
-        <SettingsParagraph>
-            {c('Info')
-                .t`${BRAND_NAME} never shares your information with third parties. Data comes from ${BRAND_NAME}'s own analyses and Constella Intelligence.`}{' '}
-            {
-                // translator: full sentence is: Proton never shares your information with third parties. Data comes from Proton's own analyses and Constella Intelligence. Support for monitoring of custom domains and non-Proton email addresses is coming soon.
-                c('Info')
-                    .t`Support for monitoring of custom domains and non-${BRAND_NAME} email addresses is coming soon.`
-            }
-        </SettingsParagraph>
-    );
 
     // translator: full sentence is: Get notified if your password or other personal data was leaked. <Learn more>
     const learnMoreLinkNoBreach = (
@@ -266,160 +263,61 @@ const CredentialLeakSection = () => {
         <Href key="learn-more-breach" href={href} className="inline-block color-danger">{c('Link').t`Learn more`}</Href>
     );
 
-    return (
+    // Plans without monitoring whose information was found in breaches: how many, and how to see them
+    const breachesFoundNote = (
+        <Banner variant={BannerVariants.DANGER} icon={<IcExclamationCircleFilled />} iconCentered>
+            {getUpsellText(sample, total, learnMoreLinkBreach, true)}
+        </Banner>
+    );
+
+    // Breach list, and the selected breach next to it on large screens (in a modal on smaller ones). A fixed height on
+    // large screens so the card doesn't jump between breaches: the list and the details scroll inside it
+    const breachesView = (
+        <div
+            className={clsx('flex flex-nowrap lg:flex-row w-full max-h-custom', 'lg:max-h-custom lg:h-custom')}
+            style={{ '--max-h-custom': '40vh', '--lg-max-h-custom': '90vh', '--lg-h-custom': '40rem' }}
+        >
+            <BreachesList
+                className={clsx('w-full lg:w-1/3 p-4', !viewportWidth['<=medium'] && 'border-right border-weak')}
+                data={breachList}
+                selectedID={selectedBreachID}
+                onSelect={(id) => {
+                    setSelectedBreachID(id);
+                    setOpenModal(true);
+                    if (!hasBeenInteractedWith) {
+                        setHasBeenInteractedWith(true);
+                    }
+                }}
+                type={listType}
+                onViewTypeChange={setListType}
+            />
+            {viewingBreachList.length === 0 && (
+                <div className={clsx('flex relative w-full md:w-2/3', viewportWidth['<=medium'] && 'hidden')}>
+                    <EmptyBreachListCard listType={listType} />
+                </div>
+            )}
+            {viewingBreach && (
+                <div
+                    className={clsx('relative w-full md:w-2/3', viewportWidth['<=medium'] && 'hidden')}
+                    onMouseEnter={() => {
+                        if (!hasBeenInteractedWith) {
+                            setHasBeenInteractedWith(true);
+                        }
+                    }}
+                >
+                    <BreachInformationCard
+                        breachData={viewingBreach}
+                        onResolve={markAsResolvedBreach}
+                        onOpen={() => withActionLoading(markAsOpenBreach())}
+                        loading={actionLoading}
+                    />
+                </div>
+            )}
+        </div>
+    );
+
+    const modals = (
         <>
-            <SettingsSectionWide>
-                {(() => {
-                    if (error) {
-                        return <GenericError className="text-center">{error.message}</GenericError>;
-                    }
-                    if (loading) {
-                        return <Loader size="medium" />;
-                    }
-
-                    if (!isPaidUser) {
-                        return (
-                            <div className="flex flex-nowrap">
-                                <div className="flex-1">
-                                    {breachAlertIntroText}
-                                    {total === 0 ? (
-                                        <SettingsParagraph>
-                                            {c('Info')
-                                                .jt`Get notified if your password or other personal data was leaked. ${learnMoreLinkNoBreach}`}
-                                        </SettingsParagraph>
-                                    ) : (
-                                        <SettingsParagraph>
-                                            <div
-                                                className="flex flex-nowrap color-danger p-4 rounded"
-                                                style={{ backgroundColor: 'var(--signal-danger-minor-2)' }}
-                                            >
-                                                <IcExclamationCircleFilled className="shrink-0 mt-0.5 mr-2" />
-                                                <span className="flex-1">
-                                                    {getUpsellText(sample, total, learnMoreLinkBreach, true)}
-                                                </span>
-                                            </div>
-                                        </SettingsParagraph>
-                                    )}
-
-                                    {user.canPay && (
-                                        <SettingsLayout>
-                                            <SettingsLayoutLeft>
-                                                <label className="text-semibold" htmlFor="data-breach-toggle">
-                                                    <span className="mr-2">
-                                                        {getEnableString(DARK_WEB_MONITORING_NAME)}
-                                                    </span>
-                                                </label>
-                                            </SettingsLayoutLeft>
-                                            <SettingsLayoutRight isToggleContainer>
-                                                <Toggle
-                                                    id="data-breach-toggle"
-                                                    disabled={false}
-                                                    checked={false}
-                                                    onClick={() => dwmUpsellModal.openModal(true)}
-                                                />
-                                            </SettingsLayoutRight>
-                                        </SettingsLayout>
-                                    )}
-                                </div>
-
-                                <div className="hidden lg:flex">
-                                    <img
-                                        src={total === 0 ? freeUserNoBreachImg : freeUserBreachImg}
-                                        alt=""
-                                        width={300}
-                                        className="m-auto"
-                                    />
-                                </div>
-                            </div>
-                        );
-                    }
-
-                    // Some paid plans don't include it (e.g. Pass Basic): offer an upgrade instead of toggles that can't work
-                    if (!isEligible) {
-                        return (
-                            <>
-                                {breachAlertIntroText}
-                                <DWMUpgrade />
-                            </>
-                        );
-                    }
-
-                    return (
-                        <>
-                            {breachAlertIntroText}
-                            {breachAlertInfoSharing}
-                            <BreachMonitoringToggle
-                                enabled={hasAlertsEnabled}
-                                loading={toggleLoading}
-                                onToggle={handleEnableBreachAlertToggle}
-                            />
-                            {canDisplayDWMEmailToggle && (
-                                <BreachEmailToggle
-                                    enabled={hasEmailsEnabled}
-                                    loading={emailToggleLoading}
-                                    onToggle={handleEmailNotificationsToggle}
-                                />
-                            )}
-                            {hasAlertsEnabled &&
-                                (total === 0 ? (
-                                    <NoBreachesView />
-                                ) : (
-                                    <div
-                                        className="flex flex-nowrap lg:flex-row w-full max-h-custom lg:max-h-custom"
-                                        style={{ '--max-h-custom': '40vh', '--lg-max-h-custom': '90vh' }}
-                                    >
-                                        <BreachesList
-                                            data={breachList}
-                                            selectedID={selectedBreachID}
-                                            onSelect={(id) => {
-                                                setSelectedBreachID(id);
-                                                setOpenModal(true);
-                                                if (!hasBeenInteractedWith) {
-                                                    setHasBeenInteractedWith(true);
-                                                }
-                                            }}
-                                            isPaidUser={isPaidUser}
-                                            total={total}
-                                            type={listType}
-                                            onViewTypeChange={setListType}
-                                        />
-                                        {viewingBreachList.length === 0 && (
-                                            <div
-                                                className={clsx(
-                                                    'flex relative w-full md:w-2/3',
-                                                    viewportWidth['<=medium'] && 'hidden'
-                                                )}
-                                            >
-                                                <EmptyBreachListCard listType={listType} />
-                                            </div>
-                                        )}
-                                        {viewingBreach && (
-                                            <div
-                                                className={clsx(
-                                                    'relative w-full md:w-2/3',
-                                                    viewportWidth['<=medium'] && 'hidden'
-                                                )}
-                                                onMouseEnter={() => {
-                                                    if (!hasBeenInteractedWith) {
-                                                        setHasBeenInteractedWith(true);
-                                                    }
-                                                }}
-                                            >
-                                                <BreachInformationCard
-                                                    breachData={viewingBreach}
-                                                    onResolve={markAsResolvedBreach}
-                                                    onOpen={() => withActionLoading(markAsOpenBreach())}
-                                                    isMutating={breachesLoading}
-                                                    loading={actionLoading}
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
-                                ))}
-                        </>
-                    );
-                })()}
-            </SettingsSectionWide>
             {breachModal.render && (
                 <BreachModal
                     modalProps={breachModal.modalProps}
@@ -439,6 +337,120 @@ const CredentialLeakSection = () => {
                     onSubscribed={() => handleEnableBreachAlertToggle(true)}
                 />
             )}
+        </>
+    );
+
+    const monitoringToggle = (() => {
+        if (isEligible) {
+            return (
+                <BreachMonitoringToggle
+                    enabled={hasAlertsEnabled}
+                    loading={toggleLoading}
+                    onToggle={handleEnableBreachAlertToggle}
+                />
+            );
+        }
+        // Some paid plans don't include it (e.g. Pass Basic): offer an upgrade instead of toggles that can't work
+        if (user.isPaid) {
+            return <DWMUpgrade />;
+        }
+        return (
+            // Free plans: the toggle opens the upsell
+            <SettingsIconRow icon={<IcShield2Bolt size={6} className="color-weak" />}>
+                <SettingsToggleRow
+                    id="data-breach-toggle"
+                    label={
+                        <>
+                            <SettingsToggleRow.Label>
+                                {getEnableString(DARK_WEB_MONITORING_NAME)}
+                            </SettingsToggleRow.Label>
+                            {/* Members who can't change the plan get a disabled toggle: say why */}
+                            {!user.canPay && (
+                                <SettingsToggleRow.Description>{c('Info')
+                                    .t`Your plan doesn't include ${DARK_WEB_MONITORING_NAME}. Ask your administrator to upgrade.`}</SettingsToggleRow.Description>
+                            )}
+                        </>
+                    }
+                    toggle={
+                        // Never turns on here: changing it opens the upsell
+                        <Toggle
+                            id="data-breach-toggle"
+                            checked={false}
+                            disabled={!user.canPay}
+                            onChange={() => dwmUpsellModal.openModal(true)}
+                        />
+                    }
+                />
+            </SettingsIconRow>
+        );
+    })();
+    // Not only while monitoring is on: breach emails can reach eligible users who have it off too (Slim-API's
+    // DarkWebEmailNotificationsAll rollout), and this toggle is what handles their `?dwm-unsubscribe` links
+    const showEmailToggle = isEligible && canDisplayDWMEmailToggle;
+
+    return (
+        <>
+            <div className="flex flex-column gap-8">
+                <div className="flex flex-column gap-2 color-weak">
+                    <p className="m-0">
+                        {c('Info')
+                            .t`We monitor the dark web for instances where your personal information (such as an email address or password used on a third-party site) is leaked or compromised.`}
+                    </p>
+                    <p className="m-0">
+                        {c('Info')
+                            .jt`Get notified if your password or other personal data was leaked. ${learnMoreLinkNoBreach}`}
+                    </p>
+                    <p className="m-0">
+                        {c('Info')
+                            .t`${BRAND_NAME} never shares your information with third parties. Data comes from ${BRAND_NAME}'s own analyses and Constella Intelligence.`}{' '}
+                        {
+                            // translator: full sentence is: Proton never shares your information with third parties. Data comes from Proton's own analyses and Constella Intelligence. Support for monitoring of custom domains and non-Proton email addresses is coming soon.
+                            c('Info')
+                                .t`Support for monitoring of custom domains and non-${BRAND_NAME} email addresses is coming soon.`
+                        }
+                    </p>
+                </div>
+                {!isEligible && sample && Boolean(total) && breachesFoundNote}
+                <DashboardCard>
+                    <DashboardCardContent>
+                        {monitoringToggle}
+                        {showEmailToggle && (
+                            <>
+                                <DashboardCardDivider />
+                                <BreachEmailToggle
+                                    enabled={hasEmailsEnabled}
+                                    loading={emailToggleLoading}
+                                    onToggle={handleEmailNotificationsToggle}
+                                />
+                            </>
+                        )}
+                    </DashboardCardContent>
+                </DashboardCard>
+                {(() => {
+                    if (error) {
+                        return <GenericError className="text-center">{error.message}</GenericError>;
+                    }
+                    if (!isEligible || !hasAlertsEnabled) {
+                        return <DarkWebMonitoringStatusCard status="off" />;
+                    }
+                    if (loading) {
+                        return (
+                            <DashboardCard
+                                className="flex items-center justify-center h-custom lg:h-custom"
+                                style={{ '--h-custom': '40vh', '--lg-h-custom': '40rem' }}
+                            >
+                                <Loader size="medium" />
+                            </DashboardCard>
+                        );
+                    }
+                    if (total === 0) {
+                        return <DarkWebMonitoringStatusCard status="clear" />;
+                    }
+                    return <DashboardCard>{breachesView}</DashboardCard>;
+                })()}
+                <DarkWebLearnMore />
+            </div>
+            {modals}
         </>
     );
 };

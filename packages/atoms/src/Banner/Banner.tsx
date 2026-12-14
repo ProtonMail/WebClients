@@ -51,6 +51,8 @@ export interface BannerProps extends ComponentPropsWithoutRef<'div'> {
     variant?: BannerVariants | `${BannerVariants}`;
     icon?: ReactElement;
     noIcon?: boolean;
+    /** Centres the icon against the whole text instead of the first line */
+    iconCentered?: boolean;
     action?: ReactElement<RestrictedButtonLikeProps>;
     link?: ReactElement<HrefProps>;
     onDismiss?: () => void;
@@ -78,8 +80,8 @@ const getDefaultIcon = (variant: BannerVariants) => {
     return <IcExclamationTriangleFilled />;
 };
 
-const BannerIcon = ({ icon }: { icon: ReactElement }) => {
-    return <div className="banner-icon flex shrink-0 mt-0.5 mb-auto">{icon}</div>;
+const BannerIcon = ({ icon, centered }: { icon: ReactElement; centered: boolean }) => {
+    return <div className={clsx('banner-icon flex shrink-0', centered ? 'my-auto' : 'mt-0.5 mb-auto')}>{icon}</div>;
 };
 
 const getButtonProps = (variant: BannerVariants): BaseButtonLikeProps => {
@@ -109,6 +111,7 @@ export const Banner = ({
     variant = BannerVariants.NORM,
     icon = getDefaultIcon(variant as BannerVariants),
     noIcon = false,
+    iconCentered = false,
     onDismiss,
     children,
     action,
@@ -157,7 +160,7 @@ export const Banner = ({
         >
             <div className="banner-inner p-1">
                 <div data-testid="banner-main" className="banner-main flex flex-nowrap gap-2 pl-1 py-1">
-                    {!noIcon && icon && <BannerIcon icon={icon} />}
+                    {!noIcon && icon && <BannerIcon icon={icon} centered={iconCentered} />}
                     <span className={contentWrapperClassName}>
                         {children}
                         {link && <> {link}</>}

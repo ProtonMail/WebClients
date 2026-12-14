@@ -6,7 +6,6 @@ import { getKnowledgeBaseUrl, getStaticURL } from '@proton/shared/lib/helpers/ur
 import alias from '@proton/styles/assets/img/breach-alert/img-alias.svg';
 import darkweb from '@proton/styles/assets/img/breach-alert/img-dark-web.svg';
 import netShield from '@proton/styles/assets/img/breach-alert/img-net-shield.svg';
-import allGood from '@proton/styles/assets/img/breach-alert/img-no-breaches-found.svg';
 import pwdManager from '@proton/styles/assets/img/breach-alert/img-password-manager.svg';
 
 interface RecommendedTech {
@@ -57,50 +56,41 @@ const protonTech = (): RecommendedTech[] => [
     },
 ];
 
-const NoBreachesView = () => {
+/** "Want to learn more?" guides, under the monitoring status or the breaches */
+const DarkWebLearnMore = () => {
     return (
-        <>
-            <div className="flex flex-column flex-nowrap mb-8">
-                <img src={allGood} alt="" className="m-auto" />
-                <h3 className="color-success text-center m-auto text-rg text-semibold">{c('Title')
-                    .t`No account information was found in any data breaches`}</h3>
-            </div>
-            <div>
-                <h4 className="text-xl text-bold">{c('Info').t`Want to learn more?`}</h4>
-                <p className="mt-4">{c('Info')
+        <div className="flex flex-column gap-4">
+            <div className="flex flex-column gap-1">
+                <h2 className="m-0 text-lg text-semibold">{c('Info').t`Want to learn more?`}</h2>
+                <p className="m-0 color-weak">{c('Info')
                     .t`Keep your info more secure and private with these guides and tips.`}</p>
-                <div className="flex flex-column items-stretch md:flex-row lg:flex-nowrap gap-4">
-                    {protonTech().map((tech) => {
-                        return (
-                            <div
-                                className="flex flex-column flex-nowrap flex-auto md:w-1/3 lg:w-auto p-4 border border-weak rounded"
-                                key={`${tech.tech}`}
-                            >
-                                <img src={tech.img} className="m-auto block" alt="" />
-                                <h5
-                                    className="mt-4 text-rg text-semibold md:min-h-custom"
-                                    style={{ '--md-min-h-custom': '2em' }}
-                                >
-                                    {tech.title}
-                                </h5>
-                                <p className="text-sm color-weak mt-4 mb-2 flex-auto">{tech.desc}</p>
-                                <ButtonLike
-                                    className="mt-auto mr-auto text-left"
-                                    as="a"
-                                    shape="underline"
-                                    color="norm"
-                                    href={tech.href}
-                                    target="_blank"
-                                >
-                                    {tech.link}
-                                </ButtonLike>
-                            </div>
-                        );
-                    })}
-                </div>
             </div>
-        </>
+            <div className="flex flex-column items-stretch md:flex-row lg:flex-nowrap gap-4">
+                {protonTech().map((tech) => {
+                    return (
+                        <div
+                            className="flex flex-column flex-nowrap flex-auto md:w-1/3 lg:w-auto p-4 gap-2 rounded-xl bg-elevated shadow-norm"
+                            key={`${tech.tech}`}
+                        >
+                            <img src={tech.img} className="m-auto block" alt="" />
+                            <h3 className="m-0 text-rg text-semibold">{tech.title}</h3>
+                            <p className="m-0 text-sm color-weak flex-auto">{tech.desc}</p>
+                            <ButtonLike
+                                className="mt-auto mr-auto text-left"
+                                as="a"
+                                shape="underline"
+                                color="norm"
+                                href={tech.href}
+                                target="_blank"
+                            >
+                                {tech.link}
+                            </ButtonLike>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
     );
 };
 
-export default NoBreachesView;
+export default DarkWebLearnMore;

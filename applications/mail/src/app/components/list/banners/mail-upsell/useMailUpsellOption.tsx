@@ -215,7 +215,7 @@ const useMailUpsellOption = ({ setMailShortcutsModalOpen, setThemesModalOpen }: 
                     .t`Join ${PROTON_SENTINEL_NAME} program for our highest level of account security and support.`,
                 cta: (
                     <MailUpsellOptionCTA
-                        url={MAIL_UPSELL_BANNERS_OPTIONS_URLS.securityAndPrivacy}
+                        url={MAIL_UPSELL_BANNERS_OPTIONS_URLS.sentinel}
                         optionID={MAIL_UPSELL_BANNER_LINK_ID_REF_PATH.PROTON_SENTINEL}
                     />
                 ),

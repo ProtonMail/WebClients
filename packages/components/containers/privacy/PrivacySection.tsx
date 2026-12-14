@@ -1,41 +1,59 @@
 import { c } from 'ttag';
 
-import SettingsLayout from '../account/SettingsLayout';
-import SettingsLayoutLeft from '../account/SettingsLayoutLeft';
-import SettingsLayoutRight from '../account/SettingsLayoutRight';
-import SettingsParagraph from '../account/SettingsParagraph';
-import SettingsSectionWide from '../account/SettingsSectionWide';
+import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DashboardGrid, DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { IcBug } from '@proton/icons/icons/IcBug';
+import { IcChartLine } from '@proton/icons/icons/IcChartLine';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
+
+import { SettingsIconRow } from '../account/SettingsIconRow';
+import { SettingsToggleRow } from '../account/SettingsToggleRow';
 import CrashReportsToggle from './CrashReportsToggle';
 import DataCollectionDescription from './DataCollectionDescription';
 import TelemetryToggle from './TelemetryToggle';
 
+/** Data collection, on Data and privacy (account and VPN settings) and in the account lite app: a card with both toggles */
 const PrivacySection = () => {
     return (
-        <SettingsSectionWide>
-            <SettingsParagraph>
-                <DataCollectionDescription />
-            </SettingsParagraph>
-            <SettingsLayout>
-                <SettingsLayoutLeft>
-                    <label htmlFor="telemetry" className="text-semibold">
-                        <span className="mr-2">{c('Label').t`Collect anonymous usage diagnostics`}</span>
-                    </label>
-                </SettingsLayoutLeft>
-                <SettingsLayoutRight isToggleContainer>
-                    <TelemetryToggle id="telemetry" />
-                </SettingsLayoutRight>
-            </SettingsLayout>
-            <SettingsLayout>
-                <SettingsLayoutLeft>
-                    <label htmlFor="crashReports" className="text-semibold">
-                        <span className="mr-2">{c('Label').t`Send crash reports`}</span>
-                    </label>
-                </SettingsLayoutLeft>
-                <SettingsLayoutRight isToggleContainer>
-                    <CrashReportsToggle id="crashReports" />
-                </SettingsLayoutRight>
-            </SettingsLayout>
-        </SettingsSectionWide>
+        <DashboardGrid>
+            <DashboardGridSectionHeader
+                title={c('Title').t`Data collection`}
+                subtitle={<DataCollectionDescription />}
+            />
+            <DashboardCard>
+                <DashboardCardContent>
+                    <SettingsIconRow icon={<IcChartLine size={6} className="color-weak" />}>
+                        <SettingsToggleRow
+                            id="telemetry"
+                            label={
+                                <>
+                                    <SettingsToggleRow.Label>{c('Label')
+                                        .t`Collect anonymous usage diagnostics`}</SettingsToggleRow.Label>
+                                    <SettingsToggleRow.Description>{c('Description')
+                                        .t`Share performance data and usage statistics with ${BRAND_NAME}`}</SettingsToggleRow.Description>
+                                </>
+                            }
+                            toggle={<TelemetryToggle id="telemetry" />}
+                        />
+                    </SettingsIconRow>
+                    <DashboardCardDivider />
+                    <SettingsIconRow icon={<IcBug size={6} className="color-weak" />}>
+                        <SettingsToggleRow
+                            id="crashReports"
+                            label={
+                                <>
+                                    <SettingsToggleRow.Label>{c('Label')
+                                        .t`Send crash reports`}</SettingsToggleRow.Label>
+                                    <SettingsToggleRow.Description>{c('Description')
+                                        .t`Share error logs with ${BRAND_NAME}`}</SettingsToggleRow.Description>
+                                </>
+                            }
+                            toggle={<CrashReportsToggle id="crashReports" />}
+                        />
+                    </SettingsIconRow>
+                </DashboardCardContent>
+            </DashboardCard>
+        </DashboardGrid>
     );
 };
 

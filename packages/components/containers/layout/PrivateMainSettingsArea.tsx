@@ -146,6 +146,7 @@ const PrivateMainSettingsArea = ({
                 invisibleTitle={subsectionConfig.invisibleTitle}
                 beta={subsectionConfig.beta}
                 variant={subsectionConfig.variant}
+                hasOwnCard={subsectionConfig.hasOwnCard}
                 className="container-section-sticky-section"
             >
                 {child}

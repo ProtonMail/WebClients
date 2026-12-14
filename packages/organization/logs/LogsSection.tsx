@@ -1,40 +1,49 @@
-import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, useEffect, useId, useRef, useState } from 'react';
 
 import { fromUnixTime } from 'date-fns';
 import { c } from 'ttag';
 
 import { useOrganization } from '@proton/account/organization/hooks';
+import { selectUserSentinel } from '@proton/account/recovery/sentinelSelectors';
+import { selectEffectiveLogAuth } from '@proton/account/securitySettings/selectors';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { Button } from '@proton/atoms/Button/Button';
-import Info from '@proton/components/components/link/Info';
+import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
+import { DashboardGridSectionHeader } from '@proton/atoms/DashboardGrid/DashboardGrid';
+import { Href } from '@proton/atoms/Href/Href';
+import { ButtonGroup } from '@proton/components/components/button/ButtonGroup';
 import { useModalTwoPromise } from '@proton/components/components/modalTwo/useModalTwo';
 import Pagination from '@proton/components/components/pagination/Pagination';
 import usePaginationAsync from '@proton/components/components/pagination/usePaginationAsync';
 import Prompt from '@proton/components/components/prompt/Prompt';
-import Toggle from '@proton/components/components/toggle/Toggle';
-import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
-import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
-import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
-import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
-import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
+import { SettingsIconRow } from '@proton/components/containers/account/SettingsIconRow';
+import { SettingsIllustrationCard } from '@proton/components/containers/account/SettingsIllustrationCard';
+import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { escapeCsvValue } from '@proton/components/helpers/escapeCsvValue';
 import useIsMounted from '@proton/hooks/useIsMounted';
 import useLoading from '@proton/hooks/useLoading';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowRotateRight } from '@proton/icons/icons/IcArrowRotateRight';
+import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
+import { IcMapPin } from '@proton/icons/icons/IcMapPin';
+import { IcMonitor } from '@proton/icons/icons/IcMonitor';
+import { useSelector } from '@proton/redux-shared-store/sharedProvider';
 import { clearLogs, queryLogs } from '@proton/shared/lib/api/logs';
-import { updateLogAuth } from '@proton/shared/lib/api/settings';
 import type { AuthLog } from '@proton/shared/lib/authlog/AuthLog';
-import { BRAND_NAME } from '@proton/shared/lib/constants';
+import { APPS, type APP_NAMES, BRAND_NAME } from '@proton/shared/lib/constants';
 import downloadFile from '@proton/shared/lib/helpers/downloadFile';
 import { wait } from '@proton/shared/lib/helpers/promise';
+import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import { SETTINGS_LOG_AUTH_STATE } from '@proton/shared/lib/interfaces/UserSettings';
+import inactiveImg from '@proton/styles/assets/img/breach-alert/img-no-breaches-found-inactive.svg';
 import noop from '@proton/utils/noop';
 
+import LogsSentinelBanner from './LogsSentinelBanner';
 import LogsTable from './LogsTable';
 import WipeLogsButton from './WipeLogsButton';
 import { getAllAuthenticationLogs } from './helper';
+import { useLogAuthSetting } from './useLogAuthSetting';
 
 const INITIAL_STATE = {
     logs: [],
@@ -42,23 +51,45 @@ const INITIAL_STATE = {
 };
 const PAGE_SIZE = 10;
 
-const LogsSection = () => {
+interface Props {
+    /** The app the Sentinel upgrade opens from */
+    app?: APP_NAMES;
+    /**
+     * The Sentinel page, linked from the banner when the plan includes Sentinel but it's off. Without it, where
+     * Sentinel's settings are on the same page (the account lite app), the banner only offers the upgrade
+     */
+    sentinelPath?: string;
+    /** The "Security logs" heading: h3 inside a section titled with an h2, e.g. in the account lite app */
+    headingLevel?: 2 | 3;
+}
+
+/**
+ * Account monitor: the description, the toggles in a card, then the security logs in a card, or an empty state while
+ * the monitor is off. The same on Security › Account monitor and in the account lite app.
+ */
+const LogsSection = ({ app = APPS.PROTONACCOUNT, sentinelPath, headingLevel = 2 }: Props) => {
     const isMounted = useIsMounted();
     const [settings] = useUserSettings();
-    const [organization] = useOrganization();
-    const protonSentinel = settings.HighSecurity.Value;
+    // Counts Sentinel turned on by the organization, as the Sentinel banner above the logs does
+    const protonSentinel = useSelector(selectUserSentinel).value;
     const api = useApi();
-    const [basicLogAuth, setBasicLogAuth] = useState(settings.LogAuth);
+    // From the store, which the toggles below and the Sentinel page update, so every page shows the same value
+    const basicLogAuth = settings.LogAuth;
     const [state, setState] = useState<{ logs: AuthLog[]; total: number }>(INITIAL_STATE);
     const { page, onNext, onPrevious, onSelect } = usePaginationAsync(1);
-    const [loading, withLoading] = useLoading();
+    const [loading, withLoading] = useLoading(true);
     const [loadingRefresh, withLoadingRefresh] = useLoading();
     const [loadingDownload, withLoadingDownload] = useLoading();
     const [error, setError] = useState(false);
     const [loadingWipe, withLoadingWipe] = useLoading();
     const [confirmModal, showConfirmModal] = useModalTwoPromise();
+    const { save: saveLogAuth, loading: savingLogAuth } = useLogAuthSetting();
+    const logsHeadingId = useId();
 
-    const hasB2BLogs = Boolean(settings?.OrganizationPolicy?.Enforced);
+    useOrganization();
+    // The organization's setting when its log policy is enforced, the user's own otherwise
+    const effectiveLogAuth = useSelector(selectEffectiveLogAuth);
+    const hasB2BLogs = effectiveLogAuth.isEnforced;
     const { ADVANCED, BASIC, DISABLE } = SETTINGS_LOG_AUTH_STATE;
 
     const handleDownload = async () => {
@@ -110,7 +141,8 @@ const LogsSection = () => {
         downloadFile(blob, filename);
     };
 
-    const latestRef = useRef<any>(undefined);
+    // The latest request: a slower earlier one (another page, a reload) mustn't overwrite what it shows
+    const latestRef = useRef<object>(undefined);
 
     const fetchAndSetState = async () => {
         const latest = {};
@@ -120,17 +152,20 @@ const LogsSection = () => {
             const { Logs, Total } = await api<{ Logs: AuthLog[]; Total: number }>(
                 queryLogs({
                     Page: page - 1,
-                    PageSize: 10,
+                    PageSize: PAGE_SIZE,
                 })
             );
-            setState({ logs: Logs, total: Total });
-        } catch (e: any) {
-            if (latestRef.current !== latest) {
+            if (latestRef.current !== latest || !isMounted()) {
                 return;
             }
-            if (isMounted()) {
-                setError(true);
+            setState({ logs: Logs, total: Total });
+            // A reload or another page that works clears an earlier failure
+            setError(false);
+        } catch (e: any) {
+            if (latestRef.current !== latest || !isMounted()) {
+                return;
             }
+            setError(true);
         }
     };
 
@@ -140,7 +175,7 @@ const LogsSection = () => {
     };
 
     const handleWipeWithReload = async () => {
-        await withLoadingWipe(handleWipe());
+        await handleWipe();
         await withLoadingRefresh(fetchAndSetState);
     };
 
@@ -148,8 +183,7 @@ const LogsSection = () => {
         if (state.total > 0 && newLogAuthState === DISABLE) {
             await showConfirmModal();
         }
-        await api(updateLogAuth(newLogAuthState));
-        setBasicLogAuth(newLogAuthState);
+        await saveLogAuth(newLogAuthState);
         if (newLogAuthState === DISABLE) {
             setState(INITIAL_STATE);
         }
@@ -167,125 +201,163 @@ const LogsSection = () => {
         void withLoading(fetchAndSetState());
     }, [page, protonSentinel]);
 
+    const disableMonitorPrompt = confirmModal(({ onResolve, onReject, ...rest }) => {
+        return (
+            <Prompt
+                {...rest}
+                onClose={() => onReject()}
+                title={c('Action').t`Disable account monitor`}
+                buttons={[
+                    <Button color="norm" onClick={() => onResolve()}>
+                        {c('Action').t`Disable account monitor`}
+                    </Button>,
+                    <Button onClick={() => rest.onClose()}>{c('Action').t`Cancel`}</Button>,
+                ]}
+            >
+                {c('Info')
+                    .t`By disabling account monitor, you will also clear your entire history. Are you sure you want to disable this?`}
+            </Prompt>
+        );
+    });
+
+    const isMonitorOn = basicLogAuth !== DISABLE;
+    const handleReload = () => withLoadingRefresh(wait(1000).then(fetchAndSetState));
+    const handleExport = () => withLoadingDownload(handleDownload());
+    const canWipeOrExport = !hasB2BLogs && state.logs.length > 0;
+    const pagination = (
+        <Pagination
+            onNext={onNext}
+            onPrevious={onPrevious}
+            onSelect={onSelect}
+            total={state.total}
+            page={page}
+            limit={PAGE_SIZE}
+        />
+    );
+    const logsProps = {
+        logs: state.logs,
+        logAuth: effectiveLogAuth.value,
+        protonSentinel,
+        // Also while the organization's policy loads: until then an enforced policy reads as off
+        loading: loading || loadingRefresh || effectiveLogAuth.loading,
+        error,
+        isB2B: hasB2BLogs,
+    };
+
     return (
         <>
-            {confirmModal(({ onResolve, onReject, ...rest }) => {
-                return (
-                    <Prompt
-                        {...rest}
-                        onClose={() => onReject()}
-                        title={c('Action').t`Disable account monitor`}
-                        buttons={[
-                            <Button color="norm" onClick={() => onResolve()}>
-                                {c('Action').t`Disable account monitor`}
-                            </Button>,
-                            <Button onClick={() => rest.onClose()}>{c('Action').t`Cancel`}</Button>,
-                        ]}
-                    >
-                        {c('Info')
-                            .t`By disabling account monitor, you will also clear your entire history. Are you sure you want to disable this?`}
-                    </Prompt>
-                );
-            })}
-            <SettingsSectionWide>
-                <SettingsParagraph>
+            {disableMonitorPrompt}
+            <div className="flex flex-column gap-8">
+                <p className="m-0 color-weak">
                     {c('Info')
-                        .t`Monitor and audit authentication attempts for all ${BRAND_NAME} services that use your ${BRAND_NAME} credentials.`}
-                </SettingsParagraph>
+                        .t`Monitor and audit authentication attempts for all ${BRAND_NAME} services that use your ${BRAND_NAME} credentials.`}{' '}
+                    <Href href={getKnowledgeBaseUrl('/account-monitor')}>{c('Link').t`Learn more`}</Href>
+                </p>
 
+                {/* An organization's log policy replaces the user's own settings */}
                 {!hasB2BLogs && (
-                    <SettingsLayout>
-                        <SettingsLayoutLeft>
-                            <label className="text-semibold" htmlFor="logs-toggle">
-                                {c('Log preference').t`Account monitor`}
-                            </label>
-                        </SettingsLayoutLeft>
-                        <SettingsLayoutRight isToggleContainer>
-                            <Toggle
-                                id="logs-toggle"
-                                checked={basicLogAuth === BASIC || basicLogAuth === ADVANCED}
-                                onChange={handleLogsChange}
-                            />
-                        </SettingsLayoutRight>
-                    </SettingsLayout>
-                )}
-
-                {!hasB2BLogs && basicLogAuth !== DISABLE && (
-                    <SettingsLayout>
-                        <SettingsLayoutLeft>
-                            <label className="text-semibold" htmlFor="advanced-logs-toggle">
-                                <span className="mr-2">{c('Log preference').t`Enable detailed events`}</span>
-                                <Info
-                                    title={c('Tooltip')
-                                        .t`Enabling detailed events records the IP address for each event.`}
+                    <DashboardCard>
+                        <DashboardCardContent>
+                            <SettingsIconRow icon={<IcMonitor size={6} className="color-weak" />}>
+                                <SettingsToggleRow
+                                    id="logs-toggle"
+                                    label={
+                                        <>
+                                            <SettingsToggleRow.Label>{c('Log preference')
+                                                .t`Account monitor`}</SettingsToggleRow.Label>
+                                            <SettingsToggleRow.Description>{c('Log preference')
+                                                .t`Tracks all authentication attempts`}</SettingsToggleRow.Description>
+                                        </>
+                                    }
+                                    toggle={
+                                        <SettingsToggleRow.Toggle
+                                            checked={basicLogAuth === BASIC || basicLogAuth === ADVANCED}
+                                            loading={savingLogAuth}
+                                            onChange={handleLogsChange}
+                                        />
+                                    }
                                 />
-                            </label>
-                        </SettingsLayoutLeft>
-                        <SettingsLayoutRight isToggleContainer>
-                            <Toggle
-                                id="advanced-logs-toggle"
-                                checked={basicLogAuth === ADVANCED}
-                                onChange={handleAdvancedLogsChange}
-                            />
-                        </SettingsLayoutRight>
-                    </SettingsLayout>
-                )}
-
-                <div className="flex justify-space-between items-start mt-8 mb-4">
-                    {basicLogAuth !== SETTINGS_LOG_AUTH_STATE.DISABLE && (
-                        <div className="mb-2">
-                            <Button
-                                shape="outline"
-                                className="mr-4 inline-flex items-center"
-                                loading={loadingRefresh}
-                                onClick={() => withLoadingRefresh(wait(1000).then(fetchAndSetState))}
-                                title={c('Action').t`Reload`}
-                            >
-                                <IcArrowRotateRight className="mr-2" />
-                                <span>{c('Action').t`Reload`}</span>
-                            </Button>
-                            {!hasB2BLogs && state.logs.length > 0 && (
+                            </SettingsIconRow>
+                            {isMonitorOn && (
                                 <>
-                                    <WipeLogsButton
-                                        className="mr-4"
-                                        onWipe={handleWipeWithReload}
-                                        loading={loadingWipe}
-                                    />
-                                    <Button
-                                        shape="outline"
-                                        className="self-end"
-                                        onClick={() => withLoadingDownload(handleDownload())}
-                                        loading={loadingDownload}
-                                        title={c('Action').t`Export`}
-                                    >
-                                        <IcArrowDownLine className="mr-2" />
-                                        {c('Action').t`Export`}
-                                    </Button>
+                                    <DashboardCardDivider />
+                                    <SettingsIconRow icon={<IcMapPin size={6} className="color-weak" />}>
+                                        <SettingsToggleRow
+                                            id="advanced-logs-toggle"
+                                            label={
+                                                <>
+                                                    <SettingsToggleRow.Label>{c('Log preference')
+                                                        .t`Enable detailed events`}</SettingsToggleRow.Label>
+                                                    <SettingsToggleRow.Description>
+                                                        {protonSentinel
+                                                            ? c('Log preference')
+                                                                  .t`Track IP addresses, locations, internet provider, and suspicious activity`
+                                                            : c('Log preference')
+                                                                  .t`Records the IP addresses for each event`}
+                                                    </SettingsToggleRow.Description>
+                                                </>
+                                            }
+                                            toggle={
+                                                <SettingsToggleRow.Toggle
+                                                    checked={basicLogAuth === ADVANCED}
+                                                    loading={savingLogAuth}
+                                                    onChange={handleAdvancedLogsChange}
+                                                />
+                                            }
+                                        />
+                                    </SettingsIconRow>
                                 </>
                             )}
-                        </div>
-                    )}
+                        </DashboardCardContent>
+                    </DashboardCard>
+                )}
 
-                    <div className="mb-2">
-                        <Pagination
-                            onNext={onNext}
-                            onPrevious={onPrevious}
-                            onSelect={onSelect}
-                            total={state.total}
-                            page={page}
-                            limit={PAGE_SIZE}
+                {isMonitorOn || hasB2BLogs ? (
+                    // The title, buttons and pagination above the card, as on Session management. A flex column, not a
+                    // DashboardGrid: the grid sizes its rows while the table's container query sees no width, so it
+                    // measures the taller stacked table and stretches the header row to make up the difference
+                    <div className="flex flex-column gap-4">
+                        <DashboardGridSectionHeader
+                            headingLevel={headingLevel}
+                            // The span's id names the table for screen readers (LogsTable's aria-labelledby)
+                            title={<span id={logsHeadingId}>{c('Title').t`Security logs`}</span>}
+                            cta={
+                                <div className="flex flex-wrap items-center gap-4">
+                                    <ButtonGroup>
+                                        <Button loading={loadingRefresh} onClick={handleReload}>
+                                            <IcArrowRotateRight className="mr-2" />
+                                            {c('Action').t`Reload`}
+                                        </Button>
+                                        {canWipeOrExport && (
+                                            <WipeLogsButton
+                                                onWipe={handleWipeWithReload}
+                                                loading={loadingWipe}
+                                                icon={<IcCrossCircle className="mr-2" />}
+                                            />
+                                        )}
+                                        {canWipeOrExport && (
+                                            <Button loading={loadingDownload} onClick={handleExport}>
+                                                <IcArrowDownLine className="mr-2" />
+                                                {c('Action').t`Export`}
+                                            </Button>
+                                        )}
+                                    </ButtonGroup>
+                                    {pagination}
+                                </div>
+                            }
                         />
+                        <DashboardCard>
+                            {/* An organization's log policy covers Sentinel too */}
+                            {!hasB2BLogs && <LogsSentinelBanner app={app} sentinelPath={sentinelPath} />}
+                            <LogsTable {...logsProps} headingId={logsHeadingId} />
+                        </DashboardCard>
                     </div>
-                </div>
-                <LogsTable
-                    logs={state.logs}
-                    logAuth={hasB2BLogs ? organization?.Settings.LogAuth || 0 : basicLogAuth}
-                    protonSentinel={hasB2BLogs && false ? organization?.Settings.HighSecurity || 0 : protonSentinel}
-                    loading={loading || loadingRefresh}
-                    error={error}
-                    isB2B={hasB2BLogs}
-                />
-            </SettingsSectionWide>
+                ) : (
+                    <SettingsIllustrationCard image={inactiveImg}>
+                        {c('Info').t`No events yet. Enable account monitor to start loading events.`}
+                    </SettingsIllustrationCard>
+                )}
+            </div>
         </>
     );
 };

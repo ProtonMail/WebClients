@@ -1,3 +1,4 @@
+import { IcShield2Bolt } from '@proton/icons/icons/IcShield2Bolt';
 import { DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
 
 import CredentialLeakToggle from './CredentialLeakToggle';
@@ -18,6 +19,7 @@ const BreachMonitoringToggle = ({ enabled, ...rest }: Props) => {
             toggleCondition={!enabled}
             nextToggleState={true}
             enabled={enabled}
+            icon={<IcShield2Bolt size={6} className="color-weak" />}
             {...rest}
         />
     );

@@ -153,4 +153,58 @@ describe('getIsSectionAvailable', () => {
             expect(result).toBe(false);
         });
     });
+
+    describe('subroutes', () => {
+        const subroute = (id: string, available?: boolean) => ({ id, text: id, to: `/${id}`, available });
+        const baseConfig: SectionConfig = { id: 'test-id', to: '', icon: IcAlias, text: '' };
+
+        it('returns true when a subroute in a group is available', () => {
+            const config: SectionConfig = {
+                ...baseConfig,
+                subrouteGroups: {
+                    first: { id: 'first', title: '', subroutes: { a: subroute('a', false) } },
+                    second: { id: 'second', title: '', subroutes: { b: subroute('b', false), c: subroute('c') } },
+                },
+            };
+
+            expect(getIsSectionAvailable(config)).toBe(true);
+        });
+
+        it('returns false when no subroute in any group is available', () => {
+            const config: SectionConfig = {
+                ...baseConfig,
+                subrouteGroups: {
+                    first: { id: 'first', title: '', subroutes: { a: subroute('a', false) } },
+                    second: { id: 'second', title: '', subroutes: { b: subroute('b', false) } },
+                },
+            };
+
+            expect(getIsSectionAvailable(config)).toBe(false);
+        });
+
+        it('checks ungrouped `subroutes` too', () => {
+            expect(getIsSectionAvailable({ ...baseConfig, subroutes: { a: subroute('a', false) } })).toBe(false);
+            expect(getIsSectionAvailable({ ...baseConfig, subroutes: { a: subroute('a') } })).toBe(true);
+        });
+
+        it('returns true when only the subsections are available', () => {
+            const config: SectionConfig = {
+                ...baseConfig,
+                subsections: [{ id: '1' }],
+                subrouteGroups: { first: { id: 'first', title: '', subroutes: { a: subroute('a', false) } } },
+            };
+
+            expect(getIsSectionAvailable(config)).toBe(true);
+        });
+
+        it('still returns false when the section itself is turned off', () => {
+            const config: SectionConfig = {
+                ...baseConfig,
+                available: false,
+                subrouteGroups: { first: { id: 'first', title: '', subroutes: { a: subroute('a') } } },
+            };
+
+            expect(getIsSectionAvailable(config)).toBe(false);
+        });
+    });
 });

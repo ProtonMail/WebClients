@@ -8,8 +8,6 @@ import { c } from 'ttag';
 import PasswordReminderTopBanner from '@proton/account-recovery/passwordReminder/PasswordReminderTopBanner';
 import VerifyPasswordButton from '@proton/account-recovery/passwordReminder/VerifyPasswordButton';
 import { SessionVerificationTopBanner } from '@proton/account-security/sessionVerification/SessionVerificationTopBanner';
-import SignInRestrictionSection from '@proton/account-security/signInRestriction/SignInRestrictionSection';
-import AuthDevicesSettings from '@proton/account-security/sso/AuthDevicesSettings';
 import MembersAuthDevicesTopBanner from '@proton/account-security/sso/MembersAuthDevicesTopBanner';
 import { useAddresses } from '@proton/account/addresses/hooks';
 import { useAllSubscriptions } from '@proton/account/allSubscriptions/hooks';
@@ -32,13 +30,17 @@ import EmailSubscriptionSection from '@proton/components/containers/account/Emai
 import PasswordsSection from '@proton/components/containers/account/PasswordsSection';
 import TwoFactorSection from '@proton/components/containers/account/TwoFactorSection';
 import PrivateAppContainer from '@proton/components/containers/app/PrivateAppContainer';
-import CredentialLeakSection from '@proton/components/containers/credentialLeak/CredentialLeakSection';
 import LanguageSection, { LanguageTranslationHelp } from '@proton/components/containers/general/LanguageSection';
 import PrivateHeader from '@proton/components/containers/heading/PrivateHeader';
 import UserDropdown from '@proton/components/containers/heading/UserDropdown';
 import PrivateMainAreaLoading from '@proton/components/containers/layout/PrivateMainAreaLoading';
 import PrivateMainSettingsArea from '@proton/components/containers/layout/PrivateMainSettingsArea';
-import { getIsSectionAvailable, getRoutePaths } from '@proton/components/containers/layout/helper';
+import {
+    getIsSectionAvailable,
+    getRoutePaths,
+    getSectionPath,
+    getSubroutePath,
+} from '@proton/components/containers/layout/helper';
 import { SettingsCardMaxWidth, SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import GiftCodeSection from '@proton/components/containers/payments/GiftCodeSection';
 import SubscriptionsSection from '@proton/components/containers/payments/SubscriptionsSection';
@@ -57,7 +59,6 @@ import ReferralPageTelemetry from '@proton/components/containers/referral/compon
 import { useReferralUserEligible } from '@proton/components/containers/referral/hooks/useReferralUserEligible';
 import { InviteSection } from '@proton/components/containers/referral/invite/InviteSection';
 import { RewardSection } from '@proton/components/containers/referral/rewards/RewardSection';
-import SessionsSection from '@proton/components/containers/sessions/SessionsSection';
 import ThemesSection from '@proton/components/containers/themes/ThemesSection';
 import TopBanners from '@proton/components/containers/topBanners/TopBanners';
 import LiveChatZendesk from '@proton/components/containers/zendesk/LiveChatZendesk';
@@ -72,8 +73,6 @@ import { OfferStartupModal } from '@proton/offers-delivery/components/OfferStart
 import { OfferTopBanner } from '@proton/offers-delivery/components/OfferTopBanner';
 import { useOfferNavbarEntry } from '@proton/offers-delivery/components/useOfferNavbarEntry';
 import TopNavbarUpsell from '@proton/offers/topnavbar/TopNavbarUpsell';
-import LogsSection from '@proton/organization/logs/LogsSection';
-import { SentinelSection } from '@proton/organization/sentinel/SentinelSection';
 import SSODomainUnverifiedBanner from '@proton/organization/sso/SSODomainUnverifiedBanner';
 import InvoicesSection from '@proton/payments-ui/containers/invoices/InvoicesSection';
 import CreditsSection from '@proton/payments-ui/containers/payments/CreditsSection';
@@ -89,7 +88,10 @@ import {
 import { SafetyReviewRoute } from '@proton/safety-review/components/SafetyReviewRoute';
 import { AutocompleteSettingsSearch } from '@proton/settings/SettingsSearch';
 import UsernameSection from '@proton/settings/containers/account/UsernameSection';
+import DigitalLegacyBanner from '@proton/settings/containers/account/dataPrivacy/DigitalLegacyBanner';
 import RecoverySettingsRouter from '@proton/settings/containers/account/recovery/RecoverySettingsRouter';
+import LegacySecurityRedirect from '@proton/settings/containers/account/security/LegacySecurityRedirect';
+import SecuritySettingsRouter from '@proton/settings/containers/account/security/SecuritySettingsRouter';
 import UpgradeVpnSection from '@proton/settings/containers/account/yourPlan/UpgradeVpnSection';
 import YourPlanSection from '@proton/settings/containers/account/yourPlan/YourPlanSection';
 import OrganizationSettingsRouter from '@proton/settings/containers/organization/OrganizationSettingsRouter';
@@ -442,20 +444,44 @@ const MainContainerContent: FunctionComponent = () => {
                                     <ThemesSection />
                                 </PrivateMainSettingsArea>
                             </Route>
-                            <Route path={vpnRoutes.vpnSecurity.to}>
+                            {getIsSectionAvailable(vpnRoutes.security) ? (
+                                <Route path={vpnRoutes.security.to}>
+                                    <AutomaticSubscriptionModal />
+                                    <SecuritySettingsRouter
+                                        app={app}
+                                        security={vpnRoutes.security}
+                                        dataPrivacy={vpnRoutes.dataPrivacy}
+                                        path=""
+                                    />
+                                </Route>
+                            ) : (
+                                // VPN-only SSO accounts have no Security subpage: `/security#third-party` and
+                                // `#data-collection` links (emails, bookmarks) still reach Data and privacy
+                                <Route exact path={vpnRoutes.security.to}>
+                                    <LegacySecurityRedirect
+                                        path=""
+                                        security={vpnRoutes.security}
+                                        dataPrivacy={vpnRoutes.dataPrivacy}
+                                        fallback={redirect}
+                                    />
+                                </Route>
+                            )}
+                            <Route path={vpnRoutes.dataPrivacy.to}>
+                                {/* Opens the subscription modal for links like ?type=offer */}
                                 <AutomaticSubscriptionModal />
                                 <PrivateMainSettingsArea
-                                    config={vpnRoutes.vpnSecurity}
+                                    config={vpnRoutes.dataPrivacy}
                                     variant={SettingsLayoutVariant.Card}
-                                    maxWidth={SettingsCardMaxWidth.Medium}
+                                    maxWidth={SettingsCardMaxWidth.Narrow}
                                 >
-                                    <SentinelSection app={app} />
-                                    <CredentialLeakSection />
-                                    <SignInRestrictionSection />
-                                    <AuthDevicesSettings />
-                                    <SessionsSection />
-                                    <LogsSection />
                                     <ThirdPartySection />
+                                    <DigitalLegacyBanner
+                                        to={getSubroutePath(
+                                            getSectionPath('', vpnRoutes.recovery),
+                                            vpnRoutes.recovery.subrouteGroups.advancedRecovery.subroutes
+                                                .emergencyContacts
+                                        )}
+                                    />
                                     <PrivacySection />
                                 </PrivateMainSettingsArea>
                             </Route>

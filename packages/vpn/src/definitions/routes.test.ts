@@ -124,6 +124,28 @@ describe('resolveNavigation', () => {
     const member = buildUser({ isAdmin: false, isMember: true, isFree: false, isPaid: true });
     const admin = buildUser({ isAdmin: true, isMember: false, isFree: false, isPaid: true });
 
+    it('splits Security and privacy into Security, with its subpages kept for search, and Data and privacy', () => {
+        const nav = resolveNavigation(buildArgs(admin, getOrgPermissions([], false)));
+        const myAccount = nav.items.find((item) => item.id === 'my-account');
+        const security = myAccount?.children?.find((item) => item.id === 'my-account.security');
+        const dataPrivacy = myAccount?.children?.find((item) => item.id === 'my-account.data-privacy');
+
+        expect(myAccount?.children?.map((item) => item.id)).not.toContain('my-account.security-and-privacy');
+        expect(security?.to).toBe('/security');
+        expect(security?.sections?.map((section) => section.to)).toEqual(['sign-in', 'threat-protection', 'activity']);
+        // Subpages are reachable from search, not listed in the sidebar
+        expect(security?.children?.map((child) => [child.to, child.hideFromSidebar])).toEqual([
+            ['/security/sign-in-restriction', true],
+            ['/security/two-fa', true],
+            ['/security/sentinel', true],
+            ['/security/breaches', true],
+            ['/security/sessions', true],
+            ['/security/logs', true],
+        ]);
+        expect(dataPrivacy?.to).toBe('/data-privacy');
+        expect(dataPrivacy?.sections?.map((section) => section.to)).toEqual(['data-collection']);
+    });
+
     it('hides the organization group from a member who holds no permission', () => {
         const nav = resolveNavigation(buildArgs(member, getOrgPermissions([], false)));
 

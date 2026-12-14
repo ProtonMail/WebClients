@@ -5,37 +5,13 @@ import { Button } from '@proton/atoms/Button/Button';
 import type { ButtonLikeSize } from '@proton/atoms/Button/ButtonLike';
 import { ButtonLikeSizeEnum } from '@proton/atoms/Button/ButtonLike';
 import { Badge } from '@proton/components/components/badge/Badge';
+import PromotionButton from '@proton/components/components/button/PromotionButton/PromotionButton';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ZoomUpsellModal from '@proton/components/components/upsell/modals/ZoomUpsellModal';
 import { IcUpgrade } from '@proton/icons/icons/IcUpgrade';
-import ZoomLogo from '@proton/styles/assets/img/brand/zoom.svg';
 
 import { useZoomOAuth } from '../zoomIntegration/useZoomOAuth';
 import { SupportedProviders } from './interface';
-
-export const ProviderIcon = ({ provider }: { provider: SupportedProviders }) => {
-    if (provider === SupportedProviders.zoom) {
-        return (
-            <div className="flex items-center gap-2">
-                <img src={ZoomLogo} alt="" className="h-6 w-6" />
-                <p className="p-0 m-0">{c('Service provider').t`Zoom`}</p>
-            </div>
-        );
-    }
-
-    return <span />;
-};
-
-export const ProviderReason = ({ provider }: { provider: SupportedProviders }) => {
-    if (provider === SupportedProviders.zoom) {
-        return (
-            <p className="p-0 m-0">{c('Service provider')
-                .t`Allows you to add a Zoom video conference to any of your calendar events`}</p>
-        );
-    }
-
-    return <span />;
-};
 
 export const ProviderAction = ({
     provider,
@@ -59,10 +35,14 @@ export const ProviderAction = ({
         if (!user.hasPaidMail && !connected) {
             return (
                 <>
-                    <Button size={buttonSize} onClick={() => zoomUpsellModal.openModal(true)} className="sm:ml-auto">
-                        <IcUpgrade className="mr-1" />
+                    <PromotionButton
+                        iconComponent={IcUpgrade}
+                        size={buttonSize}
+                        onClick={() => zoomUpsellModal.openModal(true)}
+                        className="sm:ml-auto"
+                    >
                         {c('Action').t`Connect`}
-                    </Button>
+                    </PromotionButton>
                     {zoomUpsellModal.render && <ZoomUpsellModal modalProps={zoomUpsellModal.modalProps} />}
                 </>
             );

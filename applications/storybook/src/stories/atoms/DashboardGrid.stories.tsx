@@ -45,3 +45,17 @@ export const Default: Story = {
         </DashboardGrid>
     ),
 };
+
+/** A grid inside a page section that has its own h2 titles its header with an h3 */
+export const NestedSectionHeader: Story = {
+    render: (props) => (
+        <DashboardGrid {...props} columns={1} className="bg-weak p-8">
+            <DashboardGridSectionHeader
+                title="Header as h3"
+                subtitle="Inside a section titled with an h2"
+                headingLevel={3}
+            />
+            <DashboardCard>Content</DashboardCard>
+        </DashboardGrid>
+    ),
+};

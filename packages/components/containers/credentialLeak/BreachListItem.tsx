@@ -10,7 +10,6 @@ import './BreachListItem.scss';
 interface Props {
     data: FetchedBreaches;
     handleClick?: () => void;
-    disabled?: boolean;
     selected?: boolean;
     style: {
         iconAltText: string;
@@ -23,7 +22,6 @@ interface Props {
 const BreachListItem = ({
     data,
     handleClick,
-    disabled,
     selected,
     style,
     resolved = false,
@@ -38,11 +36,7 @@ const BreachListItem = ({
     return (
         <li className="mb-1">
             <Button
-                className={clsx(
-                    'w-full px-4 py-3 border-none',
-                    selected ? 'breach-list-item-selected' : '',
-                    disabled ? 'pointer-events-none' : ''
-                )}
+                className={clsx('w-full px-4 py-3 border-none', selected ? 'breach-list-item-selected' : '')}
                 onClick={handleClick}
             >
                 <span className="flex flex-nowrap items-start">

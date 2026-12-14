@@ -1,9 +1,13 @@
 import { c } from 'ttag';
 
-import { getCanShowSignInRestriction } from '@proton/account/signInRestriction/helpers';
+import {
+    getIsVideoConferencingSettingAvailable,
+    getSecuritySubpagesAvailability,
+} from '@proton/account/securitySettings/availability';
 import { getAlwaysOnVpnPageAvailability } from '@proton/console/organization/getAlwaysOnVpnPageAvailability';
 import { getGatewaysPageAvailability } from '@proton/console/organization/getGatewaysPageAvailability';
 import { getSharedServersPageAvailability } from '@proton/console/organization/getSharedServersPageAvailability';
+import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
 import { IcArrowDownToSquare } from '@proton/icons/icons/IcArrowDownToSquare';
 import { IcBrandProtonVpnFilled } from '@proton/icons/icons/IcBrandProtonVpnFilled';
@@ -47,12 +51,7 @@ import {
 import { hasOrganizationSetup, hasOrganizationSetupWithKeys } from '@proton/shared/lib/helpers/organization';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { OrgPermissions } from '@proton/shared/lib/interfaces/UserPermission';
-import {
-    getIsBYOEAccount,
-    getIsExternalAccount,
-    getIsGlobalSSOAccount,
-    getIsSSOVPNOnlyAccount,
-} from '@proton/shared/lib/keys/accountType';
+import { getIsBYOEAccount, getIsExternalAccount, getIsSSOVPNOnlyAccount } from '@proton/shared/lib/keys/accountType';
 import { getOrganizationDenomination } from '@proton/shared/lib/organization/helper';
 import { getHasSsoUpsell, getIsB2BAudienceFromPlan, getIsSsoAvailable } from '@proton/shared/lib/payments/plan/helpers';
 import { isSubscriptionRenewEnabled } from '@proton/shared/lib/payments/subscription/helpers/renew';
@@ -80,6 +79,14 @@ type VpnNavContext = {
     permissions: OrgPermissions;
 } & NavContext &
     PropContext;
+
+// Which Security subpages show: the same rules as the account and VPN settings
+const getSecurityAvailability = (context: VpnNavContext) =>
+    getSecuritySubpagesAvailability({
+        app: APPS.PROTONVPN_SETTINGS,
+        user: context.user,
+        addresses: context.addresses,
+    });
 
 const routesDefinition = {
     items: [
@@ -431,68 +438,115 @@ const routesDefinition = {
                         },
                     ],
                 },
+                // The same Security overview and subpages as the VPN settings (SecuritySettingsRouter): the
+                // overview's groups are its sections, and each subpage is a child kept out of the sidebar, for search
                 {
-                    id: 'my-account.security-and-privacy',
-                    label: () => c('Title').t`Security and privacy`,
+                    id: 'my-account.security',
+                    label: () => c('Title').t`Security`,
                     to: '/security',
                     icon: IcShield2,
+                    isVisible: ({ context }) => Object.values(getSecurityAvailability(context)).some(Boolean),
                     sections: [
                         {
-                            id: 'my-account.security-and-privacy.sentinel',
-                            text: PROTON_SENTINEL_NAME,
-                            to: 'sentinel',
-                            isVisible: ({ context }) => !getIsSSOVPNOnlyAccount(context.user),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.breaches',
-                            text: DARK_WEB_MONITORING_NAME,
-                            to: 'breaches',
-                            isVisible: ({ context }) => !getIsSSOVPNOnlyAccount(context.user),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.sign-in-protection',
+                            id: 'my-account.security.sign-in',
                             text: () => c('Title').t`Sign-in protection`,
-                            to: 'sign-in-protection',
-                            isVisible: ({ context }) =>
-                                getCanShowSignInRestriction({
-                                    user: context.user,
-                                    addresses: context.addresses,
-                                }),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.devices',
-                            text: () => c('sso').t`Devices management`,
-                            to: 'devices',
-                            isVisible: ({ context }) => getIsGlobalSSOAccount(context.user),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.sessions',
-                            text: () => c('Title').t`Session management`,
-                            to: 'sessions',
-                            isVisible: ({ context }) => !getIsSSOVPNOnlyAccount(context.user),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.logs',
-                            text: () => c('Title').t`Account monitor`,
-                            to: 'logs',
-                            isVisible: ({ context }) => !getIsSSOVPNOnlyAccount(context.user),
-                        },
-                        {
-                            id: 'my-account.security-and-privacy.third-party',
-                            text: () => c('Title').t`Third-party apps and services`,
-                            to: 'third-party',
+                            to: 'sign-in',
                             isVisible: ({ context }) => {
-                                const showVideoConferenceSection =
-                                    (!context.flags.ZoomIntegrationDisabled || context.flags.NewScheduleOption) &&
-                                    !getIsExternalAccount(context.user) &&
-                                    (context.organization?.Settings.VideoConferencingEnabled ||
-                                        !context.user.hasPaidMail);
-
-                                return !!showVideoConferenceSection;
+                                const { signInRestriction, twoFactor } = getSecurityAvailability(context);
+                                return signInRestriction || twoFactor;
                             },
                         },
                         {
-                            id: 'my-account.security-and-privacy.data-collection',
+                            id: 'my-account.security.threat-protection',
+                            text: () => c('Title').t`Threat protection`,
+                            to: 'threat-protection',
+                            isVisible: ({ context }) => {
+                                const { sentinel, breaches } = getSecurityAvailability(context);
+                                return sentinel || breaches;
+                            },
+                        },
+                        {
+                            id: 'my-account.security.activity',
+                            text: () => c('Title').t`Activity`,
+                            to: 'activity',
+                            isVisible: ({ context }) => {
+                                const { devices, sessions, logs } = getSecurityAvailability(context);
+                                return devices || sessions || logs;
+                            },
+                        },
+                    ],
+                    children: [
+                        {
+                            id: 'my-account.security.sign-in-restriction',
+                            label: () => c('Title').t`Restrict sign-in`,
+                            to: '/security/sign-in-restriction',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).signInRestriction,
+                        },
+                        {
+                            id: 'my-account.security.two-fa',
+                            label: () => c('Title').t`Two-factor authentication`,
+                            to: '/security/two-fa',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).twoFactor,
+                        },
+                        {
+                            id: 'my-account.security.sentinel',
+                            label: PROTON_SENTINEL_NAME,
+                            to: '/security/sentinel',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).sentinel,
+                        },
+                        {
+                            id: 'my-account.security.breaches',
+                            label: DARK_WEB_MONITORING_NAME,
+                            to: '/security/breaches',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).breaches,
+                        },
+                        {
+                            id: 'my-account.security.devices',
+                            label: () => c('sso').t`Devices management`,
+                            to: '/security/devices',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).devices,
+                        },
+                        {
+                            id: 'my-account.security.sessions',
+                            label: () => c('Title').t`Session management`,
+                            to: '/security/sessions',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).sessions,
+                        },
+                        {
+                            id: 'my-account.security.logs',
+                            label: () => c('Title').t`Account monitor and security logs`,
+                            to: '/security/logs',
+                            hideFromSidebar: true,
+                            isVisible: ({ context }) => getSecurityAvailability(context).logs,
+                        },
+                    ],
+                },
+                {
+                    id: 'my-account.data-privacy',
+                    label: () => c('Title').t`Data and privacy`,
+                    to: '/data-privacy',
+                    icon: IcAlias,
+                    sections: [
+                        {
+                            id: 'my-account.data-privacy.third-party',
+                            text: () => c('Title').t`Third-party apps and services`,
+                            to: 'third-party',
+                            isVisible: ({ context }) =>
+                                getIsVideoConferencingSettingAvailable({
+                                    isFeatureEnabled:
+                                        !context.flags.ZoomIntegrationDisabled || !!context.flags.NewScheduleOption,
+                                    user: context.user,
+                                    organization: context.organization,
+                                }),
+                        },
+                        {
+                            id: 'my-account.data-privacy.data-collection',
                             text: () => c('Title').t`Data collection`,
                             to: 'data-collection',
                         },

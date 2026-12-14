@@ -25,6 +25,8 @@ interface SubSettingsSectionProps extends ComponentPropsWithoutRef<'div'> {
     beta?: boolean;
     children: ReactNode;
     variant?: SettingsLayoutVariant;
+    /** Card variant: the children draw their own cards, so they aren't wrapped in one */
+    hasOwnCard?: boolean;
 }
 
 const SubSettingsSection = ({
@@ -35,6 +37,7 @@ const SubSettingsSection = ({
     children,
     className,
     variant = SettingsLayoutVariant.Default,
+    hasOwnCard = false,
     ...rest
 }: SubSettingsSectionProps) => {
     const ref = useRef<HTMLDivElement>(null);
@@ -86,9 +89,13 @@ const SubSettingsSection = ({
                     {linkElement}
                     <DashboardGrid as="div">
                         {title && !invisibleTitle && <DashboardGridSectionHeader title={title} />}
-                        <DashboardCard>
-                            <DashboardCardContent>{children}</DashboardCardContent>
-                        </DashboardCard>
+                        {hasOwnCard ? (
+                            children
+                        ) : (
+                            <DashboardCard>
+                                <DashboardCardContent>{children}</DashboardCardContent>
+                            </DashboardCard>
+                        )}
                     </DashboardGrid>
                 </div>
             </section>

@@ -62,10 +62,13 @@ export const AllVariantsWithLink: Story = {
     render: () => AllVariantsWithProps({ link: <Href href="#">Link</Href> }),
 };
 
+const LONG_TEXT =
+    'Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.';
+
 export const AllVariantsWithLongText: Story = {
-    render: () => {
-        const LONG_TEXT =
-            'Lorem ipsum dolor sit amet consectetur adipiscing elit quisque faucibus ex sapien vitae pellentesque sem placerat in id cursus mi.';
-        return AllVariantsWithProps({ children: LONG_TEXT });
-    },
+    render: () => AllVariantsWithProps({ children: LONG_TEXT }),
+};
+
+export const AllVariantsWithLongTextAndCenteredIcon: Story = {
+    render: () => AllVariantsWithProps({ children: LONG_TEXT, iconCentered: true }),
 };

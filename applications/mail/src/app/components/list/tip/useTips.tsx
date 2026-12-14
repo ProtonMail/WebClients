@@ -255,7 +255,7 @@ const useTips = () => {
                     <ProtonTipCTA
                         actionType={TipActionType.EnableDarkWebMonitoring}
                         ctaText={c('Tip Action').t`Enable ${DARK_WEB_MONITORING_NAME}`}
-                        settingsUrl="/security#breaches"
+                        settingsUrl="/security/breaches"
                     />
                 ),
                 action: TipActionType.EnableDarkWebMonitoring,

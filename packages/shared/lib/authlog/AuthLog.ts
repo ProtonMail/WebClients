@@ -61,7 +61,8 @@ export enum AuthLogStatus {
 }
 
 export enum ProtectionType {
-    // BLOCKED = 1,
+    /** AuthLog action was blocked by anti-abuse systems */
+    BLOCKED = 1,
     // CAPTCHA = 2,
     // OWNERSHIP_VERIFICATION = 3,
     // DEVICE_VERIFICATION = 4,

@@ -1,9 +1,10 @@
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useLoading from '@proton/hooks/useLoading';
+import { IcTrash } from '@proton/icons/icons/IcTrash';
 
-import { Badge } from '../../components/badge/Badge';
 import type { Session } from './interface';
 
 interface Props {
@@ -12,21 +13,23 @@ interface Props {
     currentUID: string;
 }
 
+/** A trash icon button revoking one session. None for the current session, which has its badge instead */
 const SessionAction = ({ session, onRevoke, currentUID }: Props) => {
     const [loading, withLoading] = useLoading();
 
-    if (currentUID === session.UID) {
-        return <Badge type="origin" className="mr-0">{c('Badge for user sessions table').t`Current session`}</Badge>;
-    }
-
-    if (!onRevoke) {
+    if (currentUID === session.UID || !onRevoke) {
         return null;
     }
 
+    const appName = session.LocalizedClientName;
+    // translator: label of the button revoking one session in the list, e.g. "Revoke session of Proton Mail for Android"
+    const label = c('Action for user session').t`Revoke session of ${appName}`;
     return (
-        <Button size="small" shape="outline" loading={loading} onClick={() => withLoading(onRevoke())}>
-            {c('Action for user session').t`Revoke`}
-        </Button>
+        <Tooltip title={c('Action for user session').t`Revoke`}>
+            <Button icon shape="ghost" loading={loading} onClick={() => withLoading(onRevoke())}>
+                <IcTrash alt={label} />
+            </Button>
+        </Tooltip>
     );
 };
 

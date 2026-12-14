@@ -62,6 +62,17 @@ const DeleteSection = (props: Props) => {
         );
     }
 
+    const deleteAccountSubtitle = (
+        <>
+            {c('Info').t`This will permanently delete your account and all of its data.`}
+            <br />
+            {
+                // translator: second line of the Delete account description, after "This will permanently delete your account and all of its data."
+                c('Info').t`You will not be able to reactivate this account.`
+            }
+        </>
+    );
+
     return (
         <>
             {renderDiscountModal && (
@@ -89,11 +100,7 @@ const DeleteSection = (props: Props) => {
             )}
             {renderDeleteAccountModal && <DeleteAccountModal {...deleteAccountModalProps} />}
             <DashboardGrid>
-                <DashboardGridSectionHeader
-                    title={c('Title').t`Delete account`}
-                    subtitle={c('Info')
-                        .t`This will permanently delete your account and all of its data. You will not be able to reactivate this account.`}
-                />
+                <DashboardGridSectionHeader title={c('Title').t`Delete account`} subtitle={deleteAccountSubtitle} />
                 <div>
                     <Button
                         color="danger"

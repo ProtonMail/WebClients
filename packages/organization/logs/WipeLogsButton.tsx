@@ -1,16 +1,20 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
+import { Button, type ButtonProps } from '@proton/atoms/Button/Button';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Prompt from '@proton/components/components/prompt/Prompt';
 
-interface Props {
+// `group`, `shape`, `size` and `color` let a ButtonGroup style it like its other buttons
+interface Props extends Pick<ButtonProps, 'group' | 'shape' | 'size' | 'color'> {
     onWipe: () => Promise<void>;
     className?: string;
     loading?: boolean;
+    icon?: ReactNode;
 }
 
-const WipeLogsButton = ({ onWipe, className, loading }: Props) => {
+const WipeLogsButton = ({ onWipe, className, loading, icon, shape = 'outline', ...buttonProps }: Props) => {
     const [modalProps, setModal, renderModal] = useModalState();
 
     return (
@@ -31,13 +35,15 @@ const WipeLogsButton = ({ onWipe, className, loading }: Props) => {
                 </Prompt>
             )}
             <Button
-                shape="outline"
+                {...buttonProps}
+                shape={shape}
                 className={className}
                 loading={loading}
                 onClick={() => {
                     setModal(true);
                 }}
             >
+                {icon}
                 {c('Action').t`Wipe`}
             </Button>
         </>

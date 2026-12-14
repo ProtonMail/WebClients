@@ -1,5 +1,7 @@
 import { c } from 'ttag';
 
+import { IcBell } from '@proton/icons/icons/IcBell';
+
 import CredentialLeakToggle from './CredentialLeakToggle';
 
 interface Props {
@@ -17,6 +19,7 @@ const BreachEmailToggle = ({ enabled, ...rest }: Props) => {
             toggleCondition={enabled}
             nextToggleState={false}
             enabled={enabled}
+            icon={<IcBell size={6} className="color-weak" />}
             {...rest}
         />
     );
