@@ -125,11 +125,18 @@ export const NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS: AutofillPageTelemetryDimensio
     modelVersion: 'n/a',
 };
 type AutofillDimensions = { location: 'source' | 'app' } & AutofillPageTelemetryDimensions;
+/** `firstDisplay` is `0` when the same prompt already appeared on a previous page */
+export type AutosavePromptTelemetryDimensions = {
+    mode: 'new' | 'update';
+    trigger: 'submit' | 'password_generation';
+    firstDisplay: '0' | '1';
+};
+export type AutosaveTelemetryDimensions = AutosavePromptTelemetryDimensions & AutofillPageTelemetryDimensions;
 type AutosaveDismissedDimensions = {
     dismissReason: 'not_now' | 'close' | 'disable';
-} & AutofillPageTelemetryDimensions;
+} & AutosaveTelemetryDimensions;
 export type AutosaveRelatedMatch = RelatedLoginMatch | 'both';
-type AutosaveRelatedDimensions = { relatedMatch: AutosaveRelatedMatch } & AutofillPageTelemetryDimensions;
+type AutosaveRelatedDimensions = { relatedMatch: AutosaveRelatedMatch } & AutosaveTelemetryDimensions;
 type AutosaveRelatedDismissedDimensions = {
     dismissReason: 'close' | 'disable' | 'create_new';
 } & AutosaveRelatedDimensions;
@@ -144,8 +151,8 @@ type TelemetryEvents =
     | BaseTelemetryEvent<TelemetryEventName.AutofillDisplay, {}, AutofillDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutofillTriggered, {}, AutofillDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveDismissed, {}, AutosaveDismissedDimensions>
-    | BaseTelemetryEvent<TelemetryEventName.AutosaveDisplay, {}, AutofillPageTelemetryDimensions>
-    | BaseTelemetryEvent<TelemetryEventName.AutosaveDone>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveDisplay, {}, AutosaveTelemetryDimensions>
+    | BaseTelemetryEvent<TelemetryEventName.AutosaveDone, {}, AutosaveTelemetryDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDismissed, {}, AutosaveRelatedDismissedDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDisplay, {}, AutosaveRelatedDimensions>
     | BaseTelemetryEvent<TelemetryEventName.AutosaveRelatedDone, {}, AutosaveRelatedDimensions>

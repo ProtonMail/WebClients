@@ -141,6 +141,7 @@ export enum WorkerMessageType {
     FORM_ENTRY_REQUEST = 'FORM_ENTRY_REQUEST',
     FORM_ENTRY_STAGE = 'FORM_ENTRY_STAGE',
     FORM_ENTRY_STASH = 'FORM_ENTRY_STASH',
+    FORM_ENTRY_DISPLAYED = 'FORM_ENTRY_DISPLAYED',
     FORM_STATUS = 'FORM_STATUS',
     FS_WRITE = 'FS_WRITE',
     FS_ERROR = 'FS_ERROR',
@@ -263,6 +264,7 @@ type FormEntryCommitMessage = WithPayload<WorkerMessageType.FORM_ENTRY_COMMIT, {
 type FormEntryRequestMessage = { type: WorkerMessageType.FORM_ENTRY_REQUEST };
 type FormEntryStageMessage = WithPayload<WorkerMessageType.FORM_ENTRY_STAGE, FormSubmitPayload>;
 type FormEntryStashMessage = WithPayload<WorkerMessageType.FORM_ENTRY_STASH, { reason: string }>;
+type FormEntryDisplayedMessage = { type: WorkerMessageType.FORM_ENTRY_DISPLAYED };
 type FormStatusMessage = WithPayload<WorkerMessageType.FORM_STATUS, FormStatusPayload>;
 
 export type FileTransferWriteMessage = WithPayload<WorkerMessageType.FS_WRITE, FileTransferWriteDTO>;
@@ -371,6 +373,7 @@ export type WorkerMessage =
     | FormEntryRequestMessage
     | FormEntryStageMessage
     | FormEntryStashMessage
+    | FormEntryDisplayedMessage
     | FormStatusMessage
     | FrameDeferredInitMessage
     | FrameFieldLockMessage

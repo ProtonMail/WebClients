@@ -4,7 +4,8 @@ import { forwardRef, useEffect } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { FormikContextType } from 'formik';
 
-import { NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS } from '@proton/pass/types/data/telemetry';
+import type { AutosaveTelemetryDimensions } from '@proton/pass/types/data/telemetry';
+import { NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS, TelemetryEventName } from '@proton/pass/types/data/telemetry';
 import type { AutosaveFormValues, AutosavePayload } from '@proton/pass/types/worker/autosave';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
 
@@ -16,8 +17,10 @@ vi.mock('@proton/app-context/useNotifications', () => ({
     useNotifications: () => ({ createNotification: vi.fn() }),
 }));
 
+const onTelemetry = vi.hoisted(() => vi.fn());
+
 vi.mock('@proton/pass/components/Core/PassCoreProvider', () => ({
-    usePassCore: () => ({ onTelemetry: vi.fn() }),
+    usePassCore: () => ({ onTelemetry }),
 }));
 
 vi.mock('@proton/pass/hooks/useTelemetryEvent', () => ({
@@ -69,24 +72,33 @@ vi.mock('../components/AutosaveForm', () => ({
 }));
 
 vi.mock('../components/ToastHeader', () => {
-    const ToastHeader = forwardRef<HTMLDivElement, { title?: ReactNode; children?: ReactNode }>(
-        ({ title, children }, ref) => (
-            <div ref={ref}>
-                {title}
-                {children}
-            </div>
-        )
-    );
+    const ToastHeader = forwardRef<
+        HTMLDivElement,
+        { title?: ReactNode; children?: ReactNode; extra?: ReactNode; onClose?: () => void }
+    >(({ title, children, extra, onClose }, ref) => (
+        <div ref={ref}>
+            {title}
+            {children}
+            {extra}
+            <button onClick={onClose}>Close</button>
+        </div>
+    ));
     ToastHeader.displayName = 'ToastHeader';
 
     return { ToastHeader };
 });
 
-vi.mock('../../../../../../../lib/components/Inline/PauseListDropdown', () => ({
-    PauseListDropdown: () => null,
-}));
-
 type AutosaveNewPayload = Extract<AutosavePayload, { type: AutosaveMode.NEW }>;
+
+const promptTelemetry: AutosaveTelemetryDimensions = {
+    ...NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+    mode: 'new',
+    trigger: 'submit',
+    firstDisplay: '1',
+};
+
+const dismissedEvents = () =>
+    onTelemetry.mock.calls.filter(([event]) => event === TelemetryEventName.AutosaveDismissed);
 
 const createPayload = (overrides: Partial<AutosaveNewPayload> = {}): AutosaveNewPayload => ({
     submittedAt: Date.now(),
@@ -94,7 +106,7 @@ const createPayload = (overrides: Partial<AutosaveNewPayload> = {}): AutosaveNew
     userIdentifier: 'user@test.com',
     password: 'secret',
     isCurrentProtonAccount: false,
-    telemetry: NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+    telemetry: promptTelemetry,
     ...overrides,
 });
 
@@ -107,6 +119,28 @@ const AutosaveView: FC<{ data: AutosavePayload; domain?: string }> = ({ data, do
 describe('Autosave', () => {
     beforeEach(() => {
         autosaveForm = null;
+        onTelemetry.mockClear();
+    });
+
+    test('closing the prompt sends one dismissed event with the prompt values', async () => {
+        render(<AutosaveView data={createPayload()} />);
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Close' }));
+
+        expect(dismissedEvents()).toEqual([
+            [TelemetryEventName.AutosaveDismissed, {}, { dismissReason: 'close', ...promptTelemetry }],
+        ]);
+    });
+
+    test('disabling autosave on the website sends one dismissed event with the prompt values', async () => {
+        render(<AutosaveView data={createPayload()} />);
+
+        fireEvent.click(await screen.findByTitle('More options'));
+        fireEvent.click(await screen.findByText('Disable autosave on this website'));
+
+        expect(dismissedEvents()).toEqual([
+            [TelemetryEventName.AutosaveDismissed, {}, { dismissReason: 'disable', ...promptTelemetry }],
+        ]);
     });
 
     test('prefills the title from the iframe domain when defaultItemName is missing', async () => {

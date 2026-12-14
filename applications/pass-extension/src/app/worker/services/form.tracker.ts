@@ -172,6 +172,23 @@ export const createFormTrackerService = () => {
     );
 
     WorkerMessageBroker.registerMessage(
+        WorkerMessageType.FORM_ENTRY_DISPLAYED,
+        withContext(async (ctx, _, sender) => {
+            if (ctx.getState().authorized) {
+                const { tabId, url } = await parseSender(sender);
+                const submission = get(tabId, url);
+
+                if (submission && isFormEntryCommitted(submission)) {
+                    submission.displayed = true;
+                    return true;
+                }
+            }
+
+            return false;
+        })
+    );
+
+    WorkerMessageBroker.registerMessage(
         WorkerMessageType.FORM_ENTRY_STASH,
         withContext(async (ctx, { payload: { reason } }, sender) => {
             if (ctx.getState().authorized) {

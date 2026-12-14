@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { SettingsPanel } from '@proton/pass/components/Settings/SettingsPanel';
 import { PROMPT_DEFINITIONS } from '@proton/pass/store/notifications/prompts/definitions';
 import { selectAllLoginItems } from '@proton/pass/store/selectors/items';
+import type { AutosaveTelemetryDimensions } from '@proton/pass/types/data/telemetry';
 import { NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS } from '@proton/pass/types/data/telemetry';
 import { AutosaveMode } from '@proton/pass/types/worker/autosave';
 
@@ -11,6 +12,13 @@ import { InlineToastAction } from '../../../../app/content/constants.runtime';
 import { TOAST_WIDTH } from '../../../../app/content/constants.static';
 import { Toast } from '../../../../app/content/services/inline/toast/app/Toast';
 import { MockIFrameApp } from './MockIFrameApp';
+
+const getDebugTelemetry = (mode: AutosaveMode): AutosaveTelemetryDimensions => ({
+    ...NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+    mode: mode === AutosaveMode.NEW ? 'new' : 'update',
+    trigger: 'submit',
+    firstDisplay: '1',
+});
 
 export const ToastDebug: FC = () => {
     const loginItems = useSelector(selectAllLoginItems);
@@ -38,7 +46,7 @@ export const ToastDebug: FC = () => {
                                 type: AutosaveMode.NEW,
                                 userIdentifier: 'nobody@proton.me',
                                 password: 'proton123',
-                                telemetry: NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+                                telemetry: getDebugTelemetry(AutosaveMode.NEW),
                             },
                         }}
                     />
@@ -62,7 +70,7 @@ export const ToastDebug: FC = () => {
                                         userIdentifier: 'john@proton.me',
                                     },
                                 ],
-                                telemetry: NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+                                telemetry: getDebugTelemetry(AutosaveMode.UPDATE),
                             },
                         }}
                     />
@@ -94,7 +102,7 @@ export const ToastDebug: FC = () => {
                                 ],
                                 userIdentifier: 'nobody@proton.me',
                                 password: 'password',
-                                telemetry: NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS,
+                                telemetry: getDebugTelemetry(AutosaveMode.UPDATE),
                             },
                         }}
                     />
