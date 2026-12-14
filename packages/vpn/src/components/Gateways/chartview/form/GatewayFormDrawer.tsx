@@ -1,28 +1,48 @@
+import { useState } from 'react';
+
 import { c } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
+import { Loader } from '@proton/atoms/Loader/Loader';
 import InputFieldStacked from '@proton/components/components/inputFieldStacked/InputFieldStacked';
 import type { ModalStateProps } from '@proton/components/components/modalTwo/useModalState';
 import { SideDrawer } from '@proton/components/components/sideDrawer/SideDrawer';
 import { InputField as InputFieldTwo } from '@proton/components/components/v2/field/InputField';
 
+import { GatewayCountrySelection } from '../../GatewayCountrySelection';
+import { useGatewaysChartViewContext } from '../GatewaysChartViewContext';
+import { GatewayFormSection } from './GatewayFormSection';
+import { summariseServers } from './gatewayFormSummary';
 import { GatewayNameChecklist } from './name/GatewayNameChecklist';
 import { useGatewayForm } from './useGatewayForm';
 
+import './GatewayFormDrawer.scss';
+
+type GatewayFormSectionName = 'servers';
+
 interface Props extends ModalStateProps {
-    takenNames: readonly string[];
+    otherGatewayNames: readonly string[];
 }
 
-export const GatewayFormDrawer = ({ takenNames, ...modalProps }: Props) => {
-    const { model, changeModel, nameRules } = useGatewayForm(takenNames);
+export const GatewayFormDrawer = ({ otherGatewayNames, ...modalProps }: Props) => {
+    const { locations, ownedCount, usedCount, countryOptions } = useGatewaysChartViewContext();
+    const { model, changeModel, nameRules, addedCount, deletedDedicatedIPs, deletedIpsLoading } =
+        useGatewayForm(otherGatewayNames);
+
+    const [openSection, setOpenSection] = useState<GatewayFormSectionName | undefined>('servers');
+    const toggleSection = (section: GatewayFormSectionName) =>
+        setOpenSection((current) => (current === section ? undefined : section));
 
     return (
         <SideDrawer {...modalProps} fullHeight size="large">
-            <SideDrawer.Header className="px-6 py-5 border-bottom border-weak" title={c('Title').t`Create gateway`} />
+            <SideDrawer.Header
+                className="gateway-form-drawer-header px-6 py-5 border-bottom border-weak"
+                title={c('Title').t`Create gateway`}
+            />
             <SideDrawer.Content className="p-4">
                 <div className="flex flex-column flex-nowrap gap-4">
                     <div className="flex flex-column flex-nowrap gap-2">
-                        <InputFieldStacked>
+                        <InputFieldStacked classname="bg-norm">
                             <InputFieldTwo
                                 unstyled
                                 data-focus-trap-fallback={true}
@@ -35,6 +55,33 @@ export const GatewayFormDrawer = ({ takenNames, ...modalProps }: Props) => {
                             />
                         </InputFieldStacked>
                         {(model.name ?? '').length > 0 && <GatewayNameChecklist rules={nameRules} />}
+                    </div>
+
+                    <div className="flex flex-column flex-nowrap gap-3">
+                        <GatewayFormSection
+                            title={c('Label').t`Dedicated servers`}
+                            summary={summariseServers(model)}
+                            summaryWhileOpen
+                            open={openSection === 'servers'}
+                            onToggle={() => toggleSection('servers')}
+                        >
+                            {deletedIpsLoading ? (
+                                <Loader />
+                            ) : (
+                                <GatewayCountrySelection
+                                    locations={locations}
+                                    ownedCount={ownedCount}
+                                    usedCount={usedCount}
+                                    addedCount={addedCount}
+                                    isDrawer
+                                    deletedDedicatedIPs={deletedDedicatedIPs}
+                                    countryOptions={countryOptions}
+                                    model={model}
+                                    onUpdateCheckedLocations={(checkedLocations) => changeModel({ checkedLocations })}
+                                    changeModel={changeModel}
+                                />
+                            )}
+                        </GatewayFormSection>
                     </div>
                 </div>
             </SideDrawer.Content>

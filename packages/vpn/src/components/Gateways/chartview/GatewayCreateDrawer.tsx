@@ -6,5 +6,5 @@ import { GatewayFormDrawer } from './form/GatewayFormDrawer';
 export const GatewayCreateDrawer = (modalProps: ModalStateProps) => {
     const { gatewayNames } = useGatewaysChartViewContext();
 
-    return <GatewayFormDrawer takenNames={gatewayNames} {...modalProps} />;
+    return <GatewayFormDrawer otherGatewayNames={gatewayNames} {...modalProps} />;
 };

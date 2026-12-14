@@ -14,6 +14,8 @@ interface GatewaysChartViewContextValue {
     locations: readonly GatewayLocation[];
     /** How long provisioning a server usually takes, already translated */
     provisioningDuration: string;
+    ownedCount: number;
+    usedCount: number;
     gatewayNames: readonly string[];
 }
 

@@ -54,6 +54,8 @@ const renderCard = (
                 groups: [],
                 locations,
                 provisioningDuration: '',
+                ownedCount: 0,
+                usedCount: 0,
                 gatewayNames: [],
             }}
         >
