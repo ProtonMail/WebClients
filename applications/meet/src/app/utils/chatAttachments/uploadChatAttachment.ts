@@ -1,6 +1,12 @@
 import { generateThumbnail } from '@proton/drive/public/thumbnails';
 import type { Thumbnail } from '@proton/drive/sdk';
-import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, getDrive } from '@proton/drive/sdk';
+import {
+    MemberRole,
+    NodeType,
+    NodeWithSameNameExistsValidationError,
+    ThumbnailType,
+    getDrive,
+} from '@proton/drive/sdk';
 import type { ReportMeetError } from '@proton/meet/hooks/useMeetErrorReporting';
 import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { DAY } from '@proton/shared/lib/constants';
@@ -134,6 +140,7 @@ export const trashExpiredChatAttachments = async ({
 export interface UploadedChatAttachment {
     attachment: MeetChatAttachment;
     nodeUid: string;
+    thumbnail?: Uint8Array<ArrayBuffer>;
 }
 
 /**
@@ -143,13 +150,11 @@ export interface UploadedChatAttachment {
 export const uploadChatAttachment = async ({
     file,
     userId,
-    onProgress,
     signal,
     report,
 }: {
     file: File;
     userId: string;
-    onProgress: (uploadedBytes: number) => void;
     signal: AbortSignal;
     report: ReportMeetError;
 }): Promise<UploadedChatAttachment> => {
@@ -165,7 +170,7 @@ export const uploadChatAttachment = async ({
 
     const upload = async (name: string) => {
         const uploader = await drive.getFileUploader(folderUid, name, metadata, signal);
-        const controller = await uploader.uploadFromStream(file.stream(), thumbnails, onProgress);
+        const controller = await uploader.uploadFromStream(file.stream(), thumbnails);
         const { nodeUid } = await controller.completion();
 
         return nodeUid;
@@ -198,7 +203,11 @@ export const uploadChatAttachment = async ({
 
         signal.throwIfAborted();
 
-        return { attachment: { url, expires: Math.floor(expiration.getTime() / 1000) }, nodeUid };
+        return {
+            attachment: { url, expires: Math.floor(expiration.getTime() / 1000) },
+            nodeUid,
+            thumbnail: thumbnails.find(({ type }) => type === ThumbnailType.Type1)?.thumbnail,
+        };
     } catch (error) {
         await trashChatAttachment(nodeUid, report);
         throw error;

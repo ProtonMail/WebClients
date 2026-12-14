@@ -1,4 +1,11 @@
-type InlineMediaType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp' | 'video/mp4' | 'video/webm';
+type InlineMediaType =
+    | 'image/png'
+    | 'image/jpeg'
+    | 'image/gif'
+    | 'image/webp'
+    | 'video/mp4'
+    | 'video/quicktime'
+    | 'video/webm';
 
 export type InlineKind = 'image' | 'video';
 
@@ -51,6 +58,11 @@ const SIGNATURES: {
         kind: 'video',
         matches: (bytes) =>
             matchesAt(bytes, 4, ascii('ftyp')) && MP4_BRANDS.some((brand) => matchesAt(bytes, 8, ascii(brand))),
+    },
+    {
+        mediaType: 'video/quicktime',
+        kind: 'video',
+        matches: (bytes) => matchesAt(bytes, 4, ascii('ftyp')) && matchesAt(bytes, 8, ascii('qt  ')),
     },
     {
         mediaType: 'video/webm',

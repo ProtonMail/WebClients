@@ -9,6 +9,7 @@ import { Button } from '@proton/atoms/Button/Button';
 import { CircleLoader } from '@proton/atoms/CircleLoader/CircleLoader';
 import { Popper } from '@proton/atoms/Popper/Popper';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
+import { Tooltip } from '@proton/atoms/Tooltip/Tooltip';
 import useFocusTrap from '@proton/components/components/focus/useFocusTrap';
 import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
 import { getCharacterCountText } from '@proton/components/helpers/getCharacterCountText';
@@ -47,7 +48,7 @@ import { trimMessage } from '../../utils/trim-message';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
 import type { MentionInputHandle } from '../MentionInput/MentionInput';
 import { MentionInput } from '../MentionInput/MentionInput';
-import { ComposerAttachment } from './ComposerAttachment';
+import { ComposerAttachment, ComposerAttachmentError } from './ComposerAttachment';
 import { useMobileEmojiPickerStyle } from './useMobileEmojiPickerPosition';
 
 import './ChatMessage.scss';
@@ -148,15 +149,24 @@ export const ChatMessage = ({
     const isGuest = useMeetSelector(selectIsGuest);
     const isNewChatHandling = useFlag('MeetNewChatHandling');
     const isChatFileSharingEnabled = useFlag('MeetChatFileSharing');
-    const canAttach = isNewChatHandling && isChatFileSharingEnabled && !isGuest && !!getDrive();
+    const isFileSharingOffered = isNewChatHandling && isChatFileSharingEnabled;
+    const canAttach = isFileSharingOffered && !isGuest && !!getDrive();
     const attachmentUpload = useChatAttachmentUpload(isThread ? `thread:${rootMessageId}` : 'main');
     const attachmentState = attachmentUpload.state;
     const announce = useAnnounce();
-    const attachmentToSend =
-        canAttach && attachmentState.status === 'uploaded' ? attachmentState.attachment : undefined;
-    const isAttachmentPending =
-        canAttach && (attachmentState.status === 'uploading' || attachmentState.status === 'failed');
+    const attachedFile =
+        canAttach &&
+        (attachmentState.status === 'uploading' ||
+            attachmentState.status === 'uploaded' ||
+            attachmentState.status === 'failed')
+            ? attachmentState
+            : undefined;
+    const attachmentToSend = attachedFile?.status === 'uploaded' ? attachedFile.attachment : undefined;
+    const isAttachmentPending = attachedFile?.status === 'uploading' || attachedFile?.status === 'failed';
+    const uploadError = attachedFile?.status === 'failed' ? attachedFile.error : undefined;
+    const isAttachmentTooBig = canAttach && attachmentState.status === 'rejected';
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const guestAttachHintId = useId();
 
     const isMobileDevice = isMobile();
 
@@ -202,6 +212,10 @@ export const ChatMessage = ({
     const trimmedMessageLength = trimMessage(message).length;
 
     const handleComposerChange = useStableCallback((value: string) => {
+        if (value !== currentMessage.current) {
+            attachmentUpload.dismissTooBig();
+        }
+
         setMessage(value);
         currentMessage.current = value;
 
@@ -284,6 +298,7 @@ export const ChatMessage = ({
     const attachFile = (file: File) => {
         if (attachmentUpload.attach(file)) {
             announce(c('Accessibility announcement').t`${file.name} attached`);
+            composerRef.current?.focus();
         }
     };
 
@@ -363,6 +378,16 @@ export const ChatMessage = ({
         };
     }, [emojiPickerOpen]);
 
+    const isStacked = !isThread && !!attachedFile;
+
+    const getDefaultPlaceholder = () => {
+        if (attachedFile) {
+            return c('Placeholder').t`Add a caption...`;
+        }
+
+        return isThread ? c('Placeholder').t`Reply...` : c('Placeholder').t`Type an encrypted message...`;
+    };
+
     const composer = (
         <MentionInput
             handleRef={composerRef}
@@ -371,12 +396,9 @@ export const ChatMessage = ({
             onSubmit={handleSubmit}
             maxLength={CHAT_MESSAGE_MAX_LENGTH}
             onMentionTooLong={handleMentionTooLong}
-            placeholder={
-                placeholder ??
-                (isThread ? c('Placeholder').t`Reply...` : c('Placeholder').t`Type an encrypted message...`)
-            }
+            placeholder={placeholder ?? getDefaultPlaceholder()}
             ariaLabel={isThread ? c('Label').t`Reply` : c('Label').t`Message`}
-            className="chat-message-composer my-auto flex-1 min-w-0"
+            className={clsx('chat-message-composer min-w-0', isStacked ? 'w-full' : 'my-auto flex-1')}
             minHeight={minHeight}
             maxHeight={maxHeight}
             autoFocus={resolvedAutoFocus}
@@ -404,32 +426,79 @@ export const ChatMessage = ({
         </Button>
     );
 
-    const attachButton = canAttach && (
-        <>
-            <Button
-                className="emoji-picker-button rounded-full w-custom h-custom p-0 flex items-center justify-center color-weak shrink-0 border"
-                onClick={() => fileInputRef.current?.click()}
-                style={{
-                    '--w-custom': buttonSize,
-                    '--h-custom': buttonSize,
-                }}
-                aria-label={c('Action').t`Attach a file`}
-                disabled={attachmentState.status !== 'idle' && attachmentState.status !== 'failed'}
-            >
-                <IcPaperClip size={isThread ? 4 : 5} className="block" />
-            </Button>
-            <input
-                ref={fileInputRef}
-                type="file"
-                hidden
-                data-testid="chat-attachment-input"
-                onChange={handleFileInputChange}
-            />
-        </>
+    const attachButtonClassName =
+        'emoji-picker-button rounded-full w-custom h-custom p-0 flex items-center justify-center color-weak shrink-0 border';
+    const attachButtonStyle = { '--w-custom': buttonSize, '--h-custom': buttonSize };
+    const attachIcon = <IcPaperClip size={isThread ? 4 : 5} className="block" />;
+
+    const guestAttachHint = c('Info').t`Sign in and rejoin the call to share files`;
+
+    const getAttachButton = () => {
+        if (canAttach) {
+            return (
+                <>
+                    <Button
+                        className={attachButtonClassName}
+                        style={attachButtonStyle}
+                        onClick={() => fileInputRef.current?.click()}
+                        aria-label={c('Action').t`Attach a file`}
+                        disabled={
+                            attachmentState.status === 'uploading' ||
+                            attachmentState.status === 'uploaded' ||
+                            attachmentState.status === 'sending'
+                        }
+                    >
+                        {attachIcon}
+                    </Button>
+                    <input
+                        ref={fileInputRef}
+                        type="file"
+                        hidden
+                        data-testid="chat-attachment-input"
+                        onChange={handleFileInputChange}
+                    />
+                </>
+            );
+        }
+
+        if (isFileSharingOffered && isGuest) {
+            // aria-disabled instead of disabled keeps the button focusable, so the tooltip shows on focus too.
+            return (
+                <>
+                    <Tooltip
+                        title={guestAttachHint}
+                        tooltipClassName="meet-tooltip"
+                        originalPlacement="top"
+                        describeChild={false}
+                    >
+                        <Button
+                            className={clsx(attachButtonClassName, 'opacity-50')}
+                            style={attachButtonStyle}
+                            aria-label={c('Action').t`Attach a file`}
+                            aria-disabled="true"
+                            aria-describedby={guestAttachHintId}
+                        >
+                            {attachIcon}
+                        </Button>
+                    </Tooltip>
+                    <span id={guestAttachHintId} hidden>
+                        {guestAttachHint}
+                    </span>
+                </>
+            );
+        }
+
+        return null;
+    };
+
+    const attachButton = getAttachButton();
+
+    const attachmentPreview = attachedFile && (
+        <ComposerAttachment state={attachedFile} onRemove={handleAttachmentRemove} />
     );
 
-    const attachmentChip = canAttach && attachmentState.status !== 'idle' && attachmentState.status !== 'sending' && (
-        <ComposerAttachment state={attachmentState} onRemove={handleAttachmentRemove} onRetry={handleAttachmentRetry} />
+    const uploadErrorLine = uploadError && (
+        <ComposerAttachmentError error={uploadError} onRetry={handleAttachmentRetry} />
     );
 
     const sendButton = (
@@ -498,7 +567,9 @@ export const ChatMessage = ({
                     </Button>
                 )}
                 <div className="flex flex-column gap-1 flex-1 min-w-0">
-                    {attachmentChip}
+                    {isAttachmentTooBig && <ComposerAttachmentError error="tooBig" />}
+                    {attachmentPreview}
+                    {uploadErrorLine}
                     <div
                         ref={setComposerRowEl}
                         className="chat-message-thread-pill flex flex-nowrap items-center gap-2 min-w-0 rounded-full pl-2 pr-1"
@@ -527,14 +598,18 @@ export const ChatMessage = ({
                 style={{ '--left-custom': '0', '--w-custom': 'calc(100% + 2rem)' }}
             />
             <div className="flex flex-column gap-1 w-full px-1 pt-4">
-                {attachmentChip}
+                {isAttachmentTooBig && <ComposerAttachmentError error="tooBig" className="mb-1" />}
                 <div
                     ref={setComposerRowEl}
-                    className="flex flex-nowrap items-start gap-4 w-full"
+                    className={clsx('flex flex-nowrap w-full', isStacked ? 'flex-column gap-2' : 'items-start gap-4')}
                     {...composerRowAttachmentProps}
                 >
                     {composer}
-                    <div className="flex flex-nowrap items-start gap-1 shrink-0 ml-1">
+                    {attachmentPreview}
+                    {uploadErrorLine}
+                    <div
+                        className={clsx('flex flex-nowrap items-start gap-1 shrink-0', isStacked ? 'self-end' : 'ml-1')}
+                    >
                         {attachButton}
                         {emojiButton}
                         {sendButton}

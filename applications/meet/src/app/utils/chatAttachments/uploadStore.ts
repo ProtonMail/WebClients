@@ -1,13 +1,19 @@
 import type { MeetChatAttachment } from '@proton/meet/types/types';
 
+export type ChatAttachmentUploadError = 'uploadFailed' | 'notEnoughStorage' | 'rateLimited';
+
 export type ChatAttachmentUploadState =
     | { status: 'idle' }
-    | { status: 'uploading'; file: File; progress: number; controller: AbortController }
-    /** `discard` trashes the uploaded file, for when it is dropped without being sent. */
-    | { status: 'uploaded'; file: File; attachment: MeetChatAttachment; discard: () => void }
+    | { status: 'uploading'; file: File; controller: AbortController }
+    /**
+     * `discard` trashes the uploaded file, for when it is dropped without being sent. `showLocalCopy` shows the
+     * sender's own message card from the file's details, without waiting for the link.
+     */
+    | { status: 'uploaded'; file: File; attachment: MeetChatAttachment; discard: () => void; showLocalCopy: () => void }
     /** A message points to the file, so it is never trashed in this state. */
-    | { status: 'sending'; file: File; attachment: MeetChatAttachment; discard: () => void }
-    | { status: 'failed'; file: File; error: string };
+    | { status: 'sending'; file: File; attachment: MeetChatAttachment; discard: () => void; showLocalCopy: () => void }
+    | { status: 'failed'; file: File; error: ChatAttachmentUploadError }
+    | { status: 'rejected' };
 
 const IDLE_STATE: ChatAttachmentUploadState = { status: 'idle' };
 

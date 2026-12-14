@@ -14,7 +14,11 @@ import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext
 import noop from '@proton/utils/noop';
 
 import { CHAT_ATTACHMENT_INLINE_MAX_SIZE, CHAT_ATTACHMENT_MAX_SIZE } from '../../constants';
-import { clearAttachmentStore, releaseAttachmentDownload } from '../../utils/chatAttachments/attachmentStore';
+import {
+    clearAttachmentStore,
+    prepareLocalAttachment,
+    releaseAttachmentDownload,
+} from '../../utils/chatAttachments/attachmentStore';
 import { ChatMessageContent } from '../ChatMessageContent';
 
 const driveMocks = vi.hoisted(() => ({
@@ -48,6 +52,7 @@ const FOLDER_LINK = 'https://drive.proton.me/urls/FOLDER1234#abcdefghijkl';
 
 const PNG_BYTES = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const MP4_BYTES = Uint8Array.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0]);
+const MOV_BYTES = Uint8Array.from([0, 0, 0, 0x14, 0x66, 0x74, 0x79, 0x70, 0x71, 0x74, 0x20, 0x20, 0, 0, 0, 0]);
 
 interface FileOptions {
     name: string;
@@ -132,30 +137,60 @@ describe('chat attachment', () => {
         driveMocks.downloadFile.mockReset();
     });
 
-    it('shows the caption and offers a document as a card with a named download button', async () => {
-        mockFile({ name: 'report.pdf', mediaType: 'application/pdf' });
+    it('shows the caption and offers a document as a card with its size, type and a named download button', async () => {
+        mockFile({ name: 'report.pdf', mediaType: 'application/pdf', claimedSize: 1536 });
         renderAttachment(FILE_LINK, 'here');
 
         expect(await screen.findByRole('button', { name: 'Download report.pdf' })).toBeEnabled();
         expect(screen.getByText('report.pdf')).toBeInTheDocument();
+        expect(screen.getByText('1.5 KB · PDF')).toBeInTheDocument();
         expect(screen.getByText('here')).toBeInTheDocument();
     });
 
-    it('opens an image in the shared file preview, in a dialog named after the file that Close dismisses', async () => {
+    it('shows only the size of a document whose name has no extension', async () => {
+        mockFile({ name: 'README', mediaType: 'text/plain', claimedSize: 1536 });
+        renderAttachment(FILE_LINK);
+
+        expect(await screen.findByText('1.5 KB')).toBeInTheDocument();
+    });
+
+    it('shows a small image inline, its name, and a download button that saves it', async () => {
         mockFile({ name: 'photo.png', mediaType: 'image/png', content: PNG_BYTES });
         renderAttachment(FILE_LINK);
 
-        await userEvent.click(await screen.findByRole('button', { name: 'Open photo.png' }));
+        expect(await screen.findByRole('img', { name: 'photo.png' })).toBeInTheDocument();
 
-        const dialog = await screen.findByRole('dialog', { name: 'photo.png' });
+        await userEvent.click(screen.getByRole('button', { name: 'Download photo.png' }));
 
-        expect(await within(dialog).findByTestId('file-preview')).toBeInTheDocument();
-        expect(await within(dialog).findByRole('img', { name: 'photo.png: full-size image' })).toBeInTheDocument();
-
-        await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
-
-        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+        await waitFor(() => expect(driveMocks.downloadFile).toHaveBeenCalledWith(expect.any(Blob), 'photo.png'));
     });
+
+    it.each([
+        {
+            closeWith: 'Close',
+            close: (dialog: HTMLElement) => userEvent.click(within(dialog).getByRole('button', { name: 'Close' })),
+        },
+        { closeWith: 'Escape', close: () => userEvent.keyboard('{Escape}') },
+    ])(
+        'opens an image in the shared file preview named after the file, and $closeWith returns focus to the image',
+        async ({ close }) => {
+            mockFile({ name: 'photo.png', mediaType: 'image/png', content: PNG_BYTES });
+            renderAttachment(FILE_LINK);
+
+            const image = await screen.findByRole('button', { name: 'Open photo.png' });
+            await userEvent.click(image);
+
+            const dialog = await screen.findByRole('dialog', { name: 'photo.png' });
+
+            expect(await within(dialog).findByTestId('file-preview')).toBeInTheDocument();
+            expect(await within(dialog).findByRole('img', { name: 'photo.png: full-size image' })).toBeInTheDocument();
+
+            await close(dialog);
+
+            expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+            expect(image).toHaveFocus();
+        }
+    );
 
     it('saves a downloaded file through downloadFile and frees it, since the card does not show it', async () => {
         const getFileDownloader = mockFile({ name: 'report.pdf', mediaType: 'application/pdf' });
@@ -200,6 +235,27 @@ describe('chat attachment', () => {
         await userEvent.click(await screen.findByRole('button', { name: 'Play clip.mp4' }));
 
         await waitFor(() => expect(document.querySelector('video')).toHaveFocus());
+    });
+
+    it('offers a QuickTime video as a video, and plays it once its bytes are a video', async () => {
+        mockFile({ name: 'clip.mov', mediaType: 'video/quicktime', content: MOV_BYTES });
+        renderAttachment(FILE_LINK);
+
+        await userEvent.click(await screen.findByRole('button', { name: 'Play clip.mov' }));
+
+        await waitFor(() => expect(document.querySelector('video')).toBeInTheDocument());
+        expect(screen.getByRole('button', { name: 'Download clip.mov' })).toBeInTheDocument();
+        expect(screen.getByText('clip.mov')).toBeInTheDocument();
+    });
+
+    it('offers a video the player cannot play as a file card from the start', async () => {
+        mockFile({ name: 'clip.mkv', mediaType: 'video/x-matroska', content: PNG_BYTES });
+        renderAttachment(FILE_LINK);
+
+        expect(await screen.findByRole('button', { name: 'Download clip.mkv' })).toBeInTheDocument();
+        expect(screen.getByText('1 KB · MKV')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Play clip.mkv' })).not.toBeInTheDocument();
+        expect(document.querySelector('video')).not.toBeInTheDocument();
     });
 
     it('keeps Play focusable while the video loads', async () => {
@@ -298,7 +354,7 @@ describe('chat attachment', () => {
         expect(elsewhere).toHaveFocus();
     });
 
-    it('offers Open in Proton Drive instead of Download when the claimed size is above the cap', async () => {
+    it('says a file above the size limit cannot be downloaded in the call, with the limit from the constant', async () => {
         const getFileDownloader = mockFile({
             name: 'huge.zip',
             mediaType: 'application/zip',
@@ -306,10 +362,11 @@ describe('chat attachment', () => {
         });
         renderAttachment(FILE_LINK);
 
-        await userEvent.click(await screen.findByRole('button', { name: 'Open huge.zip in Proton Drive' }));
-
-        expect(screen.queryByRole('button', { name: 'Download huge.zip' })).not.toBeInTheDocument();
-        expect(await screen.findByText('Open external link', undefined, { timeout: 2000 })).toBeInTheDocument();
+        expect(
+            await screen.findByText('This file is over 4 KB and can’t be downloaded in the call.')
+        ).toBeInTheDocument();
+        expect(screen.getByText('4 KB · ZIP')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /huge\.zip/ })).not.toBeInTheDocument();
         expect(getFileDownloader).not.toHaveBeenCalled();
     });
 
@@ -334,14 +391,12 @@ describe('chat attachment', () => {
         expect(await screen.findByRole('button', { name: 'Download big.png' })).toBeEnabled();
         await new Promise((resolve) => setTimeout(resolve, 50));
 
-        expect(document.querySelector('.chat-attachment.border-weak')).toBeInTheDocument();
-        expect(document.querySelector('.bg-weak')).not.toBeInTheDocument();
-
         expect(getFileDownloader).not.toHaveBeenCalled();
+        expect(screen.queryByRole('img', { name: 'big.png' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Open big.png' })).not.toBeInTheDocument();
     });
 
-    it('names the file on the Open in Drive button and explains why it cannot be downloaded here', async () => {
+    it('says and announces the size limit when the bytes received exceed it, and drops the download button', async () => {
         mockFile({
             name: 'report.pdf',
             mediaType: 'application/pdf',
@@ -351,11 +406,11 @@ describe('chat attachment', () => {
 
         await userEvent.click(await screen.findByRole('button', { name: 'Download report.pdf' }));
 
-        expect(await screen.findByRole('button', { name: 'Open report.pdf in Proton Drive' })).toBeInTheDocument();
-        expect(screen.getByText(/This file is too large to download here\. Open it in/)).toBeInTheDocument();
-        expect(driveMocks.announce).toHaveBeenCalledWith(
-            expect.stringContaining('This file is too large to download here')
-        );
+        const message = 'This file is over 4 KB and can’t be downloaded in the call.';
+
+        expect(await screen.findByText(message)).toBeInTheDocument();
+        expect(driveMocks.announce).toHaveBeenCalledWith(message);
+        expect(screen.queryByRole('button', { name: 'Download report.pdf' })).not.toBeInTheDocument();
     });
 
     it('downloads a released image again once its card is back on screen', async () => {
@@ -395,5 +450,37 @@ describe('chat attachment', () => {
         } finally {
             vi.unstubAllGlobals();
         }
+    });
+
+    it("saves the sender's document from the link, opened signed in, once it opens, not from the file on disk", async () => {
+        const sentBytes = new Uint8Array(new TextEncoder().encode('the bytes that were sent'));
+        const getFileDownloader = mockFile({ name: 'report.pdf', mediaType: 'application/pdf', content: sentBytes });
+        const openLinkNow = driveMocks.authURLAccess.getMockImplementation();
+        let openLink: () => void = noop;
+        const linkOpens = new Promise<void>((resolve) => {
+            openLink = resolve;
+        });
+        driveMocks.authURLAccess.mockImplementation(async (...args: unknown[]) => {
+            await linkOpens;
+
+            return openLinkNow?.(...args);
+        });
+        const file = new File(['edited since'], 'report.pdf', { type: 'application/pdf' });
+        const show = await prepareLocalAttachment(FILE_LINK, file, undefined, driveMocks.reportMeetError);
+        show();
+        renderAttachment(FILE_LINK);
+
+        const button = screen.getByRole('button', { name: 'Download report.pdf' });
+        await userEvent.click(button);
+
+        await waitFor(() => expect(button).toHaveAttribute('aria-busy', 'true'));
+
+        openLink();
+
+        await waitFor(() => expect(driveMocks.downloadFile).toHaveBeenCalledWith(expect.any(Blob), 'report.pdf'));
+        const [saved] = driveMocks.downloadFile.mock.calls[0];
+        expect(new Uint8Array(await saved.arrayBuffer())).toEqual(sentBytes);
+        expect(driveMocks.authURLAccess).toHaveBeenCalledWith(FILE_LINK, undefined, false);
+        expect(getFileDownloader).toHaveBeenCalledTimes(1);
     });
 });
