@@ -1,20 +1,19 @@
-import { type ReactNode, useId, useState } from 'react';
+import { useId, useState } from 'react';
 
 import { c, msgid } from 'ttag';
 
 import { Button } from '@proton/atoms/Button/Button';
 import Radio from '@proton/components/components/input/Radio';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
 import googleLogo from '@proton/styles/assets/img/import/providers/google-white.svg';
 import clsx from '@proton/utils/clsx';
 
 import FreeTrialBYOEAside from './FreeTrialBYOEAside';
+import { FreeTrialModalLayout } from './FreeTrialModalLayout';
+import { FreeTrialPill } from './FreeTrialPill';
 import { BYOE_FREE_TRIAL_MONTHS } from './constants';
-
-import './FreeTrialBYOEModal.scss';
 
 interface Props extends Omit<ModalProps, 'onSubmit'> {
     onSubmit: (importEmails: boolean) => void;
@@ -32,10 +31,6 @@ interface OptionProps {
     'data-testid': string;
 }
 
-const Pill = ({ children }: { children: ReactNode }) => (
-    <span className="free-trial-byoe-pill color-primary text-sm text-bold rounded-full px-2 py-1">{children}</span>
-);
-
 const Option = ({ id, checked, onSelect, title, description, badge, 'data-testid': dataTestId }: OptionProps) => (
     <Radio
         id={id}
@@ -51,7 +46,7 @@ const Option = ({ id, checked, onSelect, title, description, badge, 'data-testid
         <span className="flex flex-column gap-1">
             <span className="flex flex-nowrap items-center gap-2">
                 <span className="text-lg text-semibold">{title}</span>
-                {badge && <Pill>{badge}</Pill>}
+                {badge && <FreeTrialPill>{badge}</FreeTrialPill>}
             </span>
             <span className="color-weak text-sm">{description}</span>
         </span>
@@ -65,17 +60,12 @@ const FreeTrialBYOEModal = ({ onSubmit, submitDisabled, isLoading, ...rest }: Pr
     const mailPlusName = PLAN_NAMES[PLANS.MAIL];
 
     return (
-        <ModalTwo
-            size="large"
-            fullscreenOnMobile
+        <FreeTrialModalLayout
             {...rest}
-            className="free-trial-byoe-modal"
             data-testid="EasySwitch:FreeTrialBYOEModal"
-        >
-            <ModalTwoHeader />
-            <div className="m-8 mt-0 flex flex-column *:min-size-auto md:flex-row items-center flex-nowrap gap-7">
-                <div className="flex flex-column flex-nowrap w-full lg:w-auto flex-1 gap-4 items-center">
-                    <Pill>{c('Label').t`Limited-time offer`}</Pill>
+            left={
+                <>
+                    <FreeTrialPill>{c('Label').t`Limited-time offer`}</FreeTrialPill>
                     <h1 id={titleId} className="text-break text-4xl text-wrap-balance text-center">
                         <strong>{c('Title').t`Bring your Gmail into ${MAIL_APP_NAME}`}</strong>
                     </h1>
@@ -124,10 +114,10 @@ const FreeTrialBYOEModal = ({ onSubmit, submitDisabled, isLoading, ...rest }: Pr
                             </div>
                         </div>
                     </div>
-                </div>
-                <FreeTrialBYOEAside />
-            </div>
-        </ModalTwo>
+                </>
+            }
+            right={<FreeTrialBYOEAside />}
+        />
     );
 };
 

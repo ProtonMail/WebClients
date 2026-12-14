@@ -6018,6 +6018,9 @@ importers:
       '@proton/payments-hooks':
         specifier: workspace:^
         version: link:../payments-hooks
+      '@proton/payments-ui':
+        specifier: workspace:^
+        version: link:../payments-ui
       '@proton/redux-shared-store':
         specifier: workspace:^
         version: link:../redux-shared-store
