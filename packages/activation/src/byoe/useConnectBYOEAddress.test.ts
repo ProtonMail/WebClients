@@ -153,6 +153,23 @@ describe('useConnectBYOEAddress', () => {
             expect(outcome).toEqual({ status: 'success', address: createdAddress, importEmails: true });
         });
 
+        it('should start the import task with the Outlook provider when connecting an Outlook address', async () => {
+            const { result } = renderHook(() =>
+                useConnectBYOEAddress({
+                    source: EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS,
+                    provider: OAUTH_PROVIDER.OUTLOOK,
+                })
+            );
+
+            await act(async () => {
+                await result.current.connectBYOEAddress({ importEmails: true, token: mockToken });
+            });
+
+            expect(mockStartImportTask).toHaveBeenCalledWith(
+                expect.objectContaining({ Provider: OAUTH_PROVIDER.OUTLOOK, Byoe: true })
+            );
+        });
+
         it('should send no StartTime when importing all messages', async () => {
             await connect({ importPeriod: TIME_PERIOD.BIG_BANG });
 
@@ -450,6 +467,27 @@ describe('useConnectBYOEAddress', () => {
             });
             return outcome!;
         };
+
+        it('should exchange the code with the Outlook provider when connecting an Outlook address', async () => {
+            const { result } = renderHook(() =>
+                useConnectBYOEAddress({
+                    source: EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS,
+                    provider: OAUTH_PROVIDER.OUTLOOK,
+                })
+            );
+
+            await act(async () => {
+                await result.current.connectBYOEAddressWithCode({
+                    code: 'the-code',
+                    redirectUri: 'https://account.proton.me/lite?action=byoe-mobile',
+                    importEmails: true,
+                });
+            });
+
+            expect(mockCreateTokenItem).toHaveBeenCalledWith(
+                expect.objectContaining({ Provider: OAUTH_PROVIDER.OUTLOOK })
+            );
+        });
 
         it('should exchange the code for a BYOE token', async () => {
             await connectWithCode({ expectedEmailAddress: 'test@gmail.com' });

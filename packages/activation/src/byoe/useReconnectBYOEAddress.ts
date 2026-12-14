@@ -5,7 +5,13 @@ import { getApiErrorMessage } from '@proton/shared/lib/api/helpers/apiErrorHelpe
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
 import { getTokensByFeature } from '../api/api';
-import { EASY_SWITCH_FEATURES, type EASY_SWITCH_SOURCES, type ImportToken, OAUTH_PROVIDER } from '../interface';
+import {
+    type BYOE_PROVIDER,
+    EASY_SWITCH_FEATURES,
+    type EASY_SWITCH_SOURCES,
+    type ImportToken,
+    OAUTH_PROVIDER,
+} from '../interface';
 import { useEasySwitchDispatch } from '../logic/store';
 import type { CreateSyncProps } from '../logic/sync/sync.actions';
 import {
@@ -15,7 +21,7 @@ import {
     deleteSyncItem,
     loadSyncList,
 } from '../logic/sync/sync.actions';
-import { trackAccountImportBYOEAddressAction } from '../telemetry/accountImportFlow';
+import { getBYOETelemetryProvider, trackAccountImportBYOEAddressAction } from '../telemetry/accountImportFlow';
 import { updateBYOEAddressConnection } from '../thunks/updateBYOEAddressConnection';
 import type { ReconnectBYOEAddressFailure, ReconnectBYOEAddressResult } from './reconnectBYOEAddress.interface';
 
@@ -27,24 +33,30 @@ type SharedSyncProps = Pick<CreateSyncProps, 'Source' | 'expectedEmailAddress' |
 
 /**
  * Reconnects a BYOE address the user disconnected. Business logic only: it never shows anything to the user,
- * the caller decides what to do with the result and with the way the Gmail permission is asked.
+ * the caller decides what to do with the result and with the way the provider permission is asked.
  *
  * The steps are the ones of `handleReconnect` in `useReconnectSync`: create the sync, and only once it exists turn the
  * address flags back on. Nothing is imported, the address already has its messages.
  */
-export const useReconnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES }) => {
+export const useReconnectBYOEAddress = ({
+    source,
+    provider = OAUTH_PROVIDER.GOOGLE,
+}: {
+    source: EASY_SWITCH_SOURCES;
+    provider?: BYOE_PROVIDER;
+}) => {
     const api = useApi();
     const dispatch = useDispatch();
     const easySwitchDispatch = useEasySwitchDispatch();
     const [hasAccessToBYOE] = useBYOEFeatureStatus();
 
-    /** The Gmail token the user already granted for this address, if any. Reconnecting then needs no OAuth. */
+    /** The provider token the user already granted for this address, if any. Reconnecting then needs no OAuth. */
     const getExistingToken = async (address: Address): Promise<ImportToken | undefined> => {
         const { Tokens } = await api<{ Tokens: ImportToken[] }>(
             getTokensByFeature({
                 Account: address.Email,
                 Features: [EASY_SWITCH_FEATURES.BYOE],
-                Provider: OAUTH_PROVIDER.GOOGLE,
+                Provider: provider,
             })
         );
         return Tokens[0];
@@ -73,7 +85,7 @@ export const useReconnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCE
             return fail({ type: 'unknown', message: getApiErrorMessage(error) });
         }
 
-        trackAccountImportBYOEAddressAction('reconnect');
+        trackAccountImportBYOEAddressAction('reconnect', getBYOETelemetryProvider(provider));
         void easySwitchDispatch(loadSyncList());
 
         return { status: 'success', address };
@@ -81,7 +93,7 @@ export const useReconnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCE
 
     const sharedSyncProps = (address: Address): SharedSyncProps => ({
         Source: source,
-        // The Gmail account must be the one of the address, not any other one the user is signed in with
+        // The provider account must be the one of the address, not any other one the user is signed in with
         expectedEmailAddress: address.Email,
         Features: [EASY_SWITCH_FEATURES.BYOE],
     });
@@ -94,7 +106,7 @@ export const useReconnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCE
         return reconnect(address, {
             type: SyncTokenStrategy.create,
             Code: code,
-            Provider: OAUTH_PROVIDER.GOOGLE,
+            Provider: provider,
             RedirectUri: redirectUri,
             ...sharedSyncProps(address),
         });

@@ -15,6 +15,9 @@ export enum OAUTH_PROVIDER {
     MICROSOFT_BUSINESS = 5,
 }
 
+/** OAuth providers a BYOE address can be connected with. */
+export type BYOE_PROVIDER = OAUTH_PROVIDER.GOOGLE | OAUTH_PROVIDER.OUTLOOK;
+
 export interface OAuthProps {
     Code: string;
     Provider: OAUTH_PROVIDER;

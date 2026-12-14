@@ -14,6 +14,7 @@ import { BYOE_QUOTA_THRESHOLD_RATIO } from '../constants';
 import { getStartTimeFromTimePeriod } from '../helpers/getStartTimeFromTimePeriod';
 import {
     BYOE_ADDRESS_ERROR,
+    type BYOE_PROVIDER,
     EASY_SWITCH_FEATURES,
     type EASY_SWITCH_SOURCES,
     type ImportToken,
@@ -24,6 +25,7 @@ import { loadImporters } from '../logic/importers/importers.actions';
 import { useEasySwitchDispatch } from '../logic/store';
 import { WRONG_ACCOUNT_ERROR, createTokenItem, loadSyncList } from '../logic/sync/sync.actions';
 import {
+    getBYOETelemetryProvider,
     trackAccountImportBYOEAuthenticated,
     trackAccountImportBYOEError,
     trackAccountImportBYOEFinished,
@@ -56,9 +58,15 @@ const getErrorMessage = (error: unknown): string | undefined => {
     return error instanceof Error ? error.message : undefined;
 };
 
-/** BYOE is Gmail only for now, so the provider is hardcoded to Google. Outlook will need it as a parameter. */
-export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES }) => {
+export const useConnectBYOEAddress = ({
+    source,
+    provider = OAUTH_PROVIDER.GOOGLE,
+}: {
+    source: EASY_SWITCH_SOURCES;
+    provider?: BYOE_PROVIDER;
+}) => {
     const api = useApi();
+    const telemetryProvider = getBYOETelemetryProvider(provider);
     const [addresses] = useAddresses();
     const [hasAccessToBYOE] = useBYOEFeatureStatus();
 
@@ -97,7 +105,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         try {
             await api({
                 ...startEasySwitchSignupImportTask({
-                    Provider: OAUTH_PROVIDER.GOOGLE,
+                    Provider: provider,
                     Source: source,
                     Account: account,
                     AutomaticImport: importEmails,
@@ -153,9 +161,12 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
     /** A claimable address is not an error: the user goes on to claim it. */
     const trackImportTaskFailure = (reason: ConnectBYOEAddressFailure) => {
         if (reason.type === 'linked-to-another-account') {
-            trackAccountImportBYOEError({ errorStep: 'address_linked_to_another_account' });
+            trackAccountImportBYOEError({
+                errorStep: 'address_linked_to_another_account',
+                provider: telemetryProvider,
+            });
         } else if (reason.type !== 'claimable-address') {
-            trackAccountImportBYOEError({ errorStep: 'address_creation' });
+            trackAccountImportBYOEError({ errorStep: 'address_creation', provider: telemetryProvider });
         }
     };
 
@@ -177,12 +188,12 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
     }): Promise<ConnectBYOEAddressResult> => {
         const finalized = await finalizeAddress(existingAddress, account);
         if (finalized.status === 'failure') {
-            trackAccountImportBYOEError({ errorStep: 'address_creation' });
+            trackAccountImportBYOEError({ errorStep: 'address_creation', provider: telemetryProvider });
             return { ...finalized, stage: 'finalize' };
         }
         // Convert or create returned no address
         if (!finalized.address) {
-            trackAccountImportBYOEError({ errorStep: 'address_creation' });
+            trackAccountImportBYOEError({ errorStep: 'address_creation', provider: telemetryProvider });
             return { ...fail({ type: 'unknown' }), stage: 'finalize' };
         }
 
@@ -190,6 +201,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         void easySwitchDispatch(loadImporters());
 
         trackAccountImportBYOEFinished({
+            provider: telemetryProvider,
             hasImportEmails: importEmails,
             importPeriod,
             isUpsellShown,
@@ -218,7 +230,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         // Stop if the address is already a BYOE address
         const existingAddress = findUserAddress(token.Account, addresses);
         if (existingAddress && getIsBYOEAddress(existingAddress)) {
-            trackAccountImportBYOEError({ errorStep: 'address_already_connected' });
+            trackAccountImportBYOEError({ errorStep: 'address_already_connected', provider: telemetryProvider });
             return fail({ type: 'already-added' });
         }
 
@@ -305,7 +317,7 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
         const response = await easySwitchDispatch(
             createTokenItem({
                 Code: code,
-                Provider: OAUTH_PROVIDER.GOOGLE,
+                Provider: provider,
                 RedirectUri: redirectUri,
                 Source: source,
                 Features: [EASY_SWITCH_FEATURES.BYOE],
@@ -317,11 +329,14 @@ export const useConnectBYOEAddress = ({ source }: { source: EASY_SWITCH_SOURCES 
 
         if (response.meta.requestStatus === 'rejected') {
             const isWrongAccount = response.payload?.Error === WRONG_ACCOUNT_ERROR;
-            trackAccountImportBYOEError({ errorStep: isWrongAccount ? 'wrong_account' : 'authentication' });
+            trackAccountImportBYOEError({
+                errorStep: isWrongAccount ? 'wrong_account' : 'authentication',
+                provider: telemetryProvider,
+            });
             return fail({ type: isWrongAccount ? 'wrong-account' : 'token-failed' });
         }
 
-        trackAccountImportBYOEAuthenticated();
+        trackAccountImportBYOEAuthenticated({ provider: telemetryProvider });
 
         onAccountResolved?.(response.payload.Account);
 
