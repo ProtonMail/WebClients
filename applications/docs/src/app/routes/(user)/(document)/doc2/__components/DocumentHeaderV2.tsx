@@ -64,7 +64,7 @@ export function DocumentHeaderV2(props: DocumentHeaderV2Props & ActiveUsersProps
           </a>
           <DocumentTitleMenu role={role} {...titleMenuProps} />
           <div
-            className="flex-grow-1 flex-basis-0 ml-0.5 flex min-w-fit flex-shrink-0 items-center justify-between gap-2 head-max-1199:!max-w-[4.5rem]"
+            className="flex-grow-1 flex-basis-0 ml-0.5 flex min-w-fit flex-shrink-0 flex-nowrap items-center justify-between gap-2 head-max-1199:!max-w-[4.5rem]"
             data-testid="status-container"
           >
             {status}
