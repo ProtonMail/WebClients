@@ -25,7 +25,8 @@ const IllustrationPlaceholder = ({
 }: Props) => {
     return (
         <div className={clsx('flex *:min-size-auto flex-column flex-nowrap items-center w-full', className)}>
-            <img src={url} alt={title} className={clsx('p-1 mb-4', illustrationClassName)} height={height} />
+            {/* Without a title the illustration is decorative: an empty alt keeps screen readers from reading the file name */}
+            <img src={url} alt={title ?? ''} className={clsx('p-1 mb-4', illustrationClassName)} height={height} />
             {!!title && (
                 <h1
                     className={clsx(

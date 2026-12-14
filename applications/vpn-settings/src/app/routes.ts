@@ -1,6 +1,6 @@
 import { c } from 'ttag';
 
-import { getCanShowSignInRestriction } from '@proton/account/signInRestriction/helpers';
+import { getIsVideoConferencingSettingAvailable } from '@proton/account/securitySettings/availability';
 import type { SectionConfig, SettingsNotification } from '@proton/components/containers/layout/interface';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import { IcArrowDownLine } from '@proton/icons/icons/IcArrowDownLine';
@@ -8,7 +8,6 @@ import { IcCreditCard } from '@proton/icons/icons/IcCreditCard';
 import { IcHouse } from '@proton/icons/icons/IcHouse';
 import { IcMoneyBills } from '@proton/icons/icons/IcMoneyBills';
 import { IcPaintRoller } from '@proton/icons/icons/IcPaintRoller';
-import { IcShield } from '@proton/icons/icons/IcShield';
 import { IcSquaresInSquare } from '@proton/icons/icons/IcSquaresInSquare';
 import { IcUserCircle } from '@proton/icons/icons/IcUserCircle';
 import { isCancelSubscriptionSectionAvailable } from '@proton/payments/core/subscription/cancellable-subscriptions';
@@ -19,20 +18,20 @@ import {
     isManagedExternally,
 } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { getRecoverySettings } from '@proton/settings/containers/account/routes';
+import {
+    getDataPrivacySettings,
+    getRecoverySettings,
+    getSecuritySettings,
+} from '@proton/settings/containers/account/routes';
 import type {
     AccountRecoveryRouterFlags,
     Flags,
     OrganizationSettingsRouterParams,
 } from '@proton/settings/router-params';
-import { BRAND_NAME, DARK_WEB_MONITORING_NAME, PROTON_SENTINEL_NAME, VPN_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, BRAND_NAME, VPN_APP_NAME } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import type { UserModel } from '@proton/shared/lib/interfaces/User';
-import {
-    getIsExternalAccount,
-    getIsGlobalSSOAccount,
-    getIsSSOVPNOnlyAccount,
-} from '@proton/shared/lib/keys/accountType';
+import { getIsSSOVPNOnlyAccount } from '@proton/shared/lib/keys/accountType';
 import type { VPNDashboardVariant } from '@proton/unleash/UnleashFeatureFlagsVariants';
 
 interface Arguments {
@@ -73,11 +72,11 @@ export const getRoutes = ({
     const planIsManagedExternally = isManagedExternally(subscription);
     const credits = referralInfo.maxRewardAmount;
 
-    const isExternalUser = getIsExternalAccount(user);
-    const showVideoConferenceSection =
-        (flags.isZoomIntegrationEnabled || flags.isProtonMeetIntegrationEnabled) &&
-        !isExternalUser &&
-        (organizationSettingsRouterParams.organization?.Settings.VideoConferencingEnabled || !user.hasPaidMail);
+    const showVideoConferenceSection = getIsVideoConferencingSettingAvailable({
+        isFeatureEnabled: flags.isZoomIntegrationEnabled || flags.isProtonMeetIntegrationEnabled,
+        user,
+        organization: organizationSettingsRouterParams.organization,
+    });
 
     const recoverySettings = getRecoverySettings({
         recoveryNotification,
@@ -257,9 +256,10 @@ export const getRoutes = ({
                 },
                 {
                     text: c('Title').t`Two-factor authentication`,
-                    invisibleTitle: true,
                     id: 'two-fa',
                     available: !isSSOUser,
+                    variant: SettingsLayoutVariant.Card,
+                    hasOwnCard: true,
                 },
                 {
                     text: c('Title').t`OpenVPN username`,
@@ -293,61 +293,14 @@ export const getRoutes = ({
                 },
             ],
         },
-        vpnSecurity: {
-            id: 'security',
-            text: c('Title').t`Security and privacy`,
-            to: '/security',
-            icon: IcShield,
-            subsections: [
-                {
-                    text: PROTON_SENTINEL_NAME,
-                    id: 'sentinel',
-                    available: !isSSOUser,
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: DARK_WEB_MONITORING_NAME,
-                    id: 'breaches',
-                    available: !isSSOUser,
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('Title').t`Sign-in protection`,
-                    id: 'sign-in-protection',
-                    available: getCanShowSignInRestriction({ user, addresses }),
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('sso').t`Devices management`,
-                    id: 'devices',
-                    available: getIsGlobalSSOAccount(user),
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('Title').t`Session management`,
-                    id: 'sessions',
-                    available: !isSSOUser,
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('Title').t`Account monitor`,
-                    id: 'logs',
-                    available: !isSSOUser,
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('Title').t`Third-party apps and services`,
-                    id: 'third-party',
-                    available: showVideoConferenceSection,
-                    variant: SettingsLayoutVariant.Card,
-                },
-                {
-                    text: c('Title').t`Data collection`,
-                    id: 'data-collection',
-                    variant: SettingsLayoutVariant.Card,
-                },
-            ],
-        },
+        // The same Security overview and subpages as the account settings (SecuritySettingsRouter)
+        security: getSecuritySettings({
+            app: APPS.PROTONVPN_SETTINGS,
+            user,
+            addresses,
+        }),
+        // Same as the account settings, without Delete account, which VPN has on its Account page
+        dataPrivacy: getDataPrivacySettings({ showVideoConferenceSection, recoverySettings }),
         downloads: {
             id: 'downloads',
             text: c('Title').t`Downloads`,

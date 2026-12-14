@@ -5,31 +5,26 @@ import { Scroll } from '@proton/atoms/Scroll/Scroll';
 
 import { Tabs } from '../../components/tabs/Tabs';
 import BreachListItem from './BreachListItem';
-import BreachListUpgradeLink from './BreachListUpgradeLink';
 import EmptyBreachListCard from './EmptyBreachListCard';
 import { getStyle } from './helpers';
-import type { FetchedBreaches } from './models';
-import type { ListType } from './models';
-import { BREACH_STATE } from './models';
+import { BREACH_STATE, type FetchedBreaches, type ListType } from './models';
 
 interface BreachesListProps {
     data: FetchedBreaches[];
     selectedID: string | null;
     onSelect: (id: string) => void;
-    isPaidUser: boolean;
-    total: number | null;
     type: ListType;
     onViewTypeChange: (type: ListType) => void;
+    className?: string;
 }
 
 const BreachesList = ({
     data,
     selectedID,
-    isPaidUser,
     onSelect,
-    total,
     type: listType,
     onViewTypeChange,
+    className = 'w-full lg:w-1/3 lg:mr-4',
 }: BreachesListProps) => {
     const [addresses] = useAddresses();
     const openBreaches = data?.filter((b) => b.resolvedState !== BREACH_STATE.RESOLVED);
@@ -52,7 +47,6 @@ const BreachesList = ({
                                     <BreachListItem
                                         data={breach}
                                         key={breach.id}
-                                        disabled={!isPaidUser}
                                         selected={breach.id === selectedID}
                                         handleClick={() => onSelect(breach.id)}
                                         style={getStyle(breach.severity)}
@@ -63,8 +57,6 @@ const BreachesList = ({
                             })}
                         </ul>
                     )}
-
-                    {!isPaidUser && total && <BreachListUpgradeLink total={total} />}
                 </Scroll>
             ),
         },
@@ -83,7 +75,6 @@ const BreachesList = ({
                                     <BreachListItem
                                         data={breach}
                                         key={breach.id}
-                                        disabled={!isPaidUser}
                                         selected={breach.id === selectedID}
                                         handleClick={() => onSelect(breach.id)}
                                         style={getStyle(breach.severity)}
@@ -94,14 +85,13 @@ const BreachesList = ({
                             })}
                         </ul>
                     )}
-                    {!isPaidUser && total && <BreachListUpgradeLink total={total} />}
                 </Scroll>
             ),
         },
     ];
 
     return (
-        <div className="w-full lg:w-1/3 lg:mr-4">
+        <div className={className}>
             <Tabs
                 tabs={tabs}
                 value={types.findIndex((type) => type === listType)}

@@ -32,7 +32,7 @@ const BreachInformationCard = ({ breachData, onResolve, isMutating, onOpen, load
     const isResolved = resolvedState === BREACH_STATE.RESOLVED;
 
     return (
-        <div className="p-10 flex flex-column *:min-size-auto flex-nowrap w-full h-full overflow-y-auto gap-4 rounded-lg border border-weak shadow-norm">
+        <div className="p-10 flex flex-column *:min-size-auto flex-nowrap w-full h-full overflow-y-auto gap-4">
             <BreachTitle
                 name={name}
                 createdAt={createdAt}

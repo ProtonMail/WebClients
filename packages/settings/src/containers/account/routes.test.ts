@@ -1,24 +1,22 @@
 import { getOrgPermissions } from '@proton/account/userPermissions';
+import { getIsSectionAvailable } from '@proton/components/containers/layout/helper';
 import type { SubrouteConfig } from '@proton/components/containers/layout/interface';
 import { PLANS } from '@proton/payments/core/constants';
-import { createEntitlementResolverForOrgAndUser } from '@proton/payments/core/entitlements/resolver';
 import { isCancellableOnlyViaSupport } from '@proton/payments/core/subscription/helpers';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
-import { buildEntitlementCatalog } from '@proton/payments/testing/buildEntitlementCatalog';
 import { buildSubscription } from '@proton/payments/testing/buildSubscription';
 import {
     type CataloguedPlan,
     buildOrgAndUserEntitlementChecks,
 } from '@proton/payments/testing/prodCatalogGrantsForTesting';
-import { regularAdmin } from '@proton/payments/testing/regularAdmin';
 import { APPS, USER_ROLES } from '@proton/shared/lib/constants';
 import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organization';
 import { UserType } from '@proton/shared/lib/interfaces/User';
 import { Renew } from '@proton/shared/lib/payments/subscription/constants';
 import { buildUser } from '@proton/shared/testing/buildUser';
 
-import type { AccountRecoveryRouterFlags, AccountRouterParams, Flags } from '../../router-params';
-import { defaultFlags } from '../../testing/buildOrganizationRouterParams';
+import type { AccountRecoveryRouterFlags } from '../../router-params';
+import { type AccountRouterParamsOverrides, buildAccountRouterParams } from '../../testing/buildAccountRouterParams';
 import { getAccountAppRoutes, getRecoverySettings } from './routes';
 
 vi.mock('@proton/payments/core/subscription/helpers', async () => ({
@@ -29,73 +27,43 @@ vi.mock('@proton/payments/core/subscription/helpers', async () => ({
 
 const mockedIsCancellableOnlyViaSupport = vi.mocked(isCancellableOnlyViaSupport);
 
-const accountRecoveryRouterFlags: AccountRecoveryRouterFlags = {
-    isAccountRecoveryAvailable: false,
-    isMnemonicAvailable: false,
-    isRecoveryFileAvailable: false,
-    isDataRecoveryAvailable: false,
-    isSessionRecoveryAvailable: false,
-    isDelegatedAccessAvailable: false,
-    isNonPrivateDelegatedAccessAvailable: false,
-    isRecoveryScoreBannerAvailable: false,
-    isNonPrivateMemberRecoveryAvailable: false,
-};
-
-type Overrides = Omit<Partial<AccountRouterParams>, 'flags'> & { flags?: Partial<Flags> };
-
-function buildDefaultParams({ flags: flagOverrides, ...rest }: Overrides = {}): AccountRouterParams {
-    return {
-        app: APPS.PROTONMAIL,
-        user: buildUser(),
-        subscription: { Renew: Renew.Enabled } as Subscription,
-        allSubscriptions: [],
-        entitlements: createEntitlementResolverForOrgAndUser({
-            entitlementCatalog: buildEntitlementCatalog(),
-            entitlements: undefined,
-            subscriptions: [],
-            ...regularAdmin,
-        }),
-        recoveryNotification: undefined,
-        accountRecoveryRouterFlags,
-        organization: undefined,
-        showVPNDashboard: false,
-        showVPNDashboardVariant: 'disabled',
-        showThemeSelection: false,
-        assistantKillSwitch: false,
-        memberships: undefined,
-        isGroupOwner: null,
-        isOrganizationOwner: false,
-        referralInfo: { refereeRewardAmount: '0', referrerRewardAmount: '0', maxRewardAmount: '0' },
-        showDashboard: true,
-        showDriveDashboard: false,
-        showDriveDashboardVariant: 'disabled',
-        showGenericDashboard: false,
-        hasPendingInvitations: false,
-        isPasswordReminderAvailable: true,
-        permissions: getOrgPermissions([], true),
-        flags: { ...defaultFlags, ...flagOverrides },
-        groups: undefined,
-        ...rest,
-    };
-}
-
 function getCancelSubscriptionSubsection(result: ReturnType<typeof getAccountAppRoutes>) {
     return result.routes.subscription.subsections.find((s) => s.id === 'cancel-subscription');
 }
 
-function getDashboardAvailability(overrides: Overrides) {
-    return getAccountAppRoutes(buildDefaultParams(overrides)).routes.dashboard.available;
+function getDashboardAvailability(overrides: AccountRouterParamsOverrides) {
+    return getAccountAppRoutes(buildAccountRouterParams(overrides)).routes.dashboard.available;
 }
 
 function getTwoFaSubsection(result: ReturnType<typeof getAccountAppRoutes>) {
     return result.routes.password.subsections.find((subsection) => subsection.id === 'two-fa');
 }
 
+function getTwoFaSecuritySubroute(result: ReturnType<typeof getAccountAppRoutes>) {
+    return result.routes.security.subrouteGroups.signInProtection.subroutes.twoFactor;
+}
+
+function getDeleteSubsections(result: ReturnType<typeof getAccountAppRoutes>) {
+    return [result.routes.password, result.routes.dataPrivacy].map((section) =>
+        section.subsections.find((subsection) => subsection.id === 'delete')
+    );
+}
+
+// SSO accounts with keys use all apps; VPN-only SSO accounts have no keys
+const globalSsoUser = buildUser({
+    Flags: { ...buildUser().Flags, sso: true },
+    Keys: buildUser().Keys,
+});
+const vpnOnlySsoUser = buildUser({
+    Flags: { ...buildUser().Flags, sso: true },
+    Keys: [],
+});
+
 describe('getAccountAppRoutes', () => {
     describe('cancel-subscription subsection available property', () => {
         const renewing = { ID: 'sub-mail', Renew: Renew.Enabled } as Subscription;
-        const buildParams = (overrides: Overrides = {}) =>
-            buildDefaultParams({ allSubscriptions: [renewing], ...overrides });
+        const buildParams = (overrides: AccountRouterParamsOverrides = {}) =>
+            buildAccountRouterParams({ allSubscriptions: [renewing], ...overrides });
 
         beforeEach(() => {
             mockedIsCancellableOnlyViaSupport.mockReturnValue(false);
@@ -226,18 +194,9 @@ describe('getAccountAppRoutes', () => {
     });
 
     describe('two-factor authentication subsection for SSO users', () => {
-        const globalSsoUser = buildUser({
-            Flags: { ...buildUser().Flags, sso: true },
-            Keys: buildUser().Keys,
-        });
-        const vpnOnlySsoUser = buildUser({
-            Flags: { ...buildUser().Flags, sso: true },
-            Keys: [],
-        });
-
         it('is hidden for global SSO users in Lumo account settings', () => {
             const result = getAccountAppRoutes(
-                buildDefaultParams({
+                buildAccountRouterParams({
                     app: APPS.PROTONLUMO,
                     user: globalSsoUser,
                 })
@@ -245,11 +204,12 @@ describe('getAccountAppRoutes', () => {
 
             expect(result.routes.password.available).toBe(true);
             expect(getTwoFaSubsection(result)?.available).toBe(false);
+            expect(getTwoFaSecuritySubroute(result)?.available).toBe(false);
         });
 
         it('is hidden for VPN-only SSO users', () => {
             const result = getAccountAppRoutes(
-                buildDefaultParams({
+                buildAccountRouterParams({
                     app: APPS.PROTONLUMO,
                     user: vpnOnlySsoUser,
                 })
@@ -257,13 +217,106 @@ describe('getAccountAppRoutes', () => {
 
             expect(result.routes.password.available).toBe(false);
             expect(getTwoFaSubsection(result)?.available).toBe(false);
+            expect(getTwoFaSecuritySubroute(result)?.available).toBe(false);
+        });
+
+        it('is available on both Account and password and Security for non-SSO users', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams());
+
+            expect(getTwoFaSubsection(result)?.available).toBe(true);
+            expect(getTwoFaSecuritySubroute(result)?.available).toBe(true);
+        });
+    });
+
+    // The sidebar, search and router all decide through getIsSectionAvailable
+    describe('security section', () => {
+        it('is available for regular users', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams());
+
+            expect(getIsSectionAvailable(result.routes.security)).toBe(true);
+        });
+
+        it('is available for global SSO users, who keep devices and sessions', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams({ user: globalSsoUser }));
+
+            expect(getIsSectionAvailable(result.routes.security)).toBe(true);
+        });
+
+        it('is hidden for VPN-only SSO users, who have none of its subpages', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams({ user: vpnOnlySsoUser }));
+
+            expect(getIsSectionAvailable(result.routes.security)).toBe(false);
+        });
+    });
+
+    // AccountSettingsRouter renders the Data and privacy sections in this order, and PrivateMainSettingsArea pairs
+    // them with the config by position: a change to one must be made to the other
+    it('lists the Data and privacy sections in the order the page renders them', () => {
+        const { dataPrivacy } = getAccountAppRoutes(buildAccountRouterParams()).routes;
+
+        expect(dataPrivacy.subsections.map(({ id }) => id)).toEqual([
+            'third-party',
+            'digital-legacy',
+            'data-collection',
+            'delete',
+        ]);
+    });
+
+    describe('digital legacy banner on Data and privacy', () => {
+        const getDigitalLegacySubsection = (overrides: AccountRouterParamsOverrides = {}) =>
+            getAccountAppRoutes(buildAccountRouterParams(overrides)).routes.dataPrivacy.subsections.find(
+                ({ id }) => id === 'digital-legacy'
+            );
+        const withRecoveryFlags = (flags: {
+            isAccountRecoveryAvailable: boolean;
+            isDelegatedAccessAvailable: boolean;
+        }) =>
+            ({
+                accountRecoveryRouterFlags: {
+                    ...buildAccountRouterParams().accountRecoveryRouterFlags,
+                    ...flags,
+                },
+            }) satisfies AccountRouterParamsOverrides;
+
+        it('is shown when Recovery and its Emergency access page are available', () => {
+            const subsection = getDigitalLegacySubsection(
+                withRecoveryFlags({ isAccountRecoveryAvailable: true, isDelegatedAccessAvailable: true })
+            );
+            expect(subsection?.available).toBe(true);
+        });
+
+        it.each([
+            [
+                'Emergency access is not available',
+                { isAccountRecoveryAvailable: true, isDelegatedAccessAvailable: false },
+            ],
+            [
+                'the Recovery page is not available',
+                { isAccountRecoveryAvailable: false, isDelegatedAccessAvailable: true },
+            ],
+        ])('is hidden when %s, since its link would lead nowhere', (_case, flags) => {
+            expect(getDigitalLegacySubsection(withRecoveryFlags(flags))?.available).toBe(false);
+        });
+    });
+
+    describe('delete account subsection', () => {
+        it('is available on both Account and password and Data and privacy for the account owner', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams({ user: buildUser({ isSelf: true }) }));
+
+            expect(getDeleteSubsections(result).map((subsection) => subsection?.available)).toEqual([true, true]);
+        });
+
+        it('is hidden on both pages when an admin accesses a member account', () => {
+            const result = getAccountAppRoutes(buildAccountRouterParams({ user: buildUser({ isSelf: false }) }));
+
+            expect(getDeleteSubsections(result).map((subsection) => subsection?.available)).toEqual([false, false]);
         });
     });
 
     describe('YourPlanV2 subsection in the VPN dashboard', () => {
-        function getYourPlanAvailability(overrides: Overrides) {
+        function getYourPlanAvailability(overrides: AccountRouterParamsOverrides) {
             return getAccountAppRoutes(
-                buildDefaultParams({
+                buildAccountRouterParams({
                     app: APPS.PROTONVPN_SETTINGS,
                     showVPNDashboard: true,
                     showVPNDashboardVariant: 'B',
@@ -301,8 +354,8 @@ describe('getAccountAppRoutes', () => {
         // The settings used to live on the dashboard and subscription pages, in a subsection hidden from members,
         // so the page keeps exactly that audience
         const orgAdmin = buildUser({ isAdmin: true, isMember: false, canPay: true, isFree: false, isPaid: true });
-        const getAvailability = (overrides: Overrides) => {
-            const { routes } = getAccountAppRoutes(buildDefaultParams(overrides));
+        const getAvailability = (overrides: AccountRouterParamsOverrides) => {
+            const { routes } = getAccountAppRoutes(buildAccountRouterParams(overrides));
             return { dashboard: routes.dashboard.available, notifications: routes.notifications.available };
         };
 
@@ -345,7 +398,7 @@ describe('getAccountAppRoutes', () => {
         });
 
         it('has one card subsection per category, in the order the router renders them', () => {
-            const result = getAccountAppRoutes(buildDefaultParams());
+            const result = getAccountAppRoutes(buildAccountRouterParams());
 
             expect(result.routes.notifications.subsections.map(({ id }) => id)).toEqual([
                 'email-subscriptions',
@@ -356,7 +409,7 @@ describe('getAccountAppRoutes', () => {
         });
 
         it('makes every visible toggle searchable', () => {
-            const result = getAccountAppRoutes(buildDefaultParams());
+            const result = getAccountAppRoutes(buildAccountRouterParams());
             const keywords = result.routes.notifications.subsections.flatMap((subsection) => subsection.keywords);
 
             expect(keywords).toEqual(
@@ -367,7 +420,7 @@ describe('getAccountAppRoutes', () => {
 
         it('only makes password check-ins searchable when they are available', () => {
             const getPasswordReminderKeywords = (isPasswordReminderAvailable: boolean) => {
-                const { routes } = getAccountAppRoutes(buildDefaultParams({ isPasswordReminderAvailable }));
+                const { routes } = getAccountAppRoutes(buildAccountRouterParams({ isPasswordReminderAvailable }));
                 return [...routes.notifications.subsections, ...routes.password.subsections]
                     .flatMap((subsection) => subsection.keywords ?? [])
                     .filter((keyword) => keyword === 'Password check-ins');
@@ -379,9 +432,9 @@ describe('getAccountAppRoutes', () => {
     });
 
     describe('easy switch section', () => {
-        const defaultEntitlements = buildDefaultParams().entitlements;
-        const getAvailability = (overrides: Overrides) =>
-            getAccountAppRoutes(buildDefaultParams(overrides)).routes.easySwitch.available;
+        const defaultEntitlements = buildAccountRouterParams().entitlements;
+        const getAvailability = (overrides: AccountRouterParamsOverrides) =>
+            getAccountAppRoutes(buildAccountRouterParams(overrides)).routes.easySwitch.available;
 
         it('is hidden in Drive for a B2B user', () => {
             expect(
@@ -438,9 +491,12 @@ describe('getAccountAppRoutes', () => {
     });
 
     describe('pass-b2b-onboarding dashboard section', () => {
-        function getPassB2BOnboardingAvailability(subscriptionPlans: CataloguedPlan[], overrides: Overrides = {}) {
+        function getPassB2BOnboardingAvailability(
+            subscriptionPlans: CataloguedPlan[],
+            overrides: AccountRouterParamsOverrides = {}
+        ) {
             return getAccountAppRoutes(
-                buildDefaultParams({
+                buildAccountRouterParams({
                     app: APPS.PROTONPASS,
                     showDashboard: false,
                     entitlements: buildOrgAndUserEntitlementChecks({ subscriptionPlans }),
@@ -477,10 +533,10 @@ describe('getAccountAppRoutes', () => {
         function getYourStorageAvailability({
             subscriptionPlans,
             ...overrides
-        }: Overrides & { subscriptionPlans: PLANS[] }) {
+        }: AccountRouterParamsOverrides & { subscriptionPlans: PLANS[] }) {
             const allSubscriptions = subscriptionPlans.map((plan) => buildSubscription(plan));
             return getAccountAppRoutes(
-                buildDefaultParams({
+                buildAccountRouterParams({
                     showDashboard: false,
                     subscription: allSubscriptions[0],
                     allSubscriptions,
@@ -555,6 +611,7 @@ describe('getAccountAppRoutes', () => {
 });
 
 describe('getRecoverySettings', () => {
+    const { accountRecoveryRouterFlags } = buildAccountRouterParams();
     const privateFlags: AccountRecoveryRouterFlags = {
         ...accountRecoveryRouterFlags,
         isAccountRecoveryAvailable: true,

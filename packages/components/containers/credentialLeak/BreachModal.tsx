@@ -88,7 +88,7 @@ const BreachModal = ({ modalProps, breachData, securityCenter, onResolve }: Brea
                 <Button onClick={markAsResolved} loading={buttonLoading}>{c('Action').t`Mark as resolved`}</Button>
 
                 {securityCenter && (
-                    <ButtonLike as={SettingsLink} path="/security#breaches">{c('Action')
+                    <ButtonLike as={SettingsLink} path="/security/breaches">{c('Action')
                         .t`View all reports`}</ButtonLike>
                 )}
             </ModalTwoFooter>

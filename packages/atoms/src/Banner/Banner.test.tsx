@@ -8,6 +8,15 @@ import { Href } from '../Href/Href';
 import { Banner } from './Banner';
 
 describe('<Banner />', () => {
+    it('should keep the icon on the first line, or centre it with iconCentered', () => {
+        const { container, rerender } = render(<Banner>Message</Banner>);
+        expect(container.querySelector('.banner-icon')).toHaveClass('mt-0.5', 'mb-auto');
+
+        rerender(<Banner iconCentered>Message</Banner>);
+        expect(container.querySelector('.banner-icon')).toHaveClass('my-auto');
+        expect(container.querySelector('.banner-icon')).not.toHaveClass('mb-auto');
+    });
+
     it('should render with className banner and additional className', () => {
         const { container } = render(<Banner className="should-be-passed" />);
 

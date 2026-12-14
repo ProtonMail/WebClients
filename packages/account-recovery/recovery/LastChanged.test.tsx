@@ -49,11 +49,13 @@ describe('LastChanged', () => {
     it("follows the user's date and time format settings", () => {
         // `dateLocale` is built from the user settings, en-GB puts the day first and uses 24h time
         setDateLocales({ dateLocale: enGBLocale });
-        render(<LastChanged date={new Date(2026, 7, 10, 22, 5)} data-testid="last-changed" />);
+        // In the current year, so the short date has no year whenever the test runs
+        const year = new Date().getFullYear();
+        render(<LastChanged date={new Date(year, 7, 10, 22, 5)} data-testid="last-changed" />);
 
         const element = screen.getByTestId('last-changed');
         expect(element).toHaveTextContent('Last changed 10 Aug');
-        expect(element).toHaveAttribute('title', 'Last changed 10 Aug 2026, 22:05');
+        expect(element).toHaveAttribute('title', `Last changed 10 Aug ${year}, 22:05`);
     });
 
     it('merges the given class name with the default styling', () => {

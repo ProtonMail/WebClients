@@ -75,8 +75,6 @@ const ProtonSentinel = () => {
             }
             await dispatch(userSettingsThunk({ cache: CacheType.None }));
         } catch (e) {
-            // eslint-disable-next-line no-console
-            console.error(e);
             traceInitiativeError('drawer-security-center', e);
         } finally {
             setLoadingSentinel(false);
@@ -123,7 +121,7 @@ const ProtonSentinel = () => {
                             color="weak"
                             fullWidth
                             onClick={() => {
-                                goToSettings(`/security#logs`, undefined, false);
+                                goToSettings(`/security/logs`, undefined, false);
                             }}
                             className="mb-2"
                         >

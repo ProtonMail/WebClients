@@ -3,9 +3,7 @@ import { useRef } from 'react';
 import { c } from 'ttag';
 
 import Toggle from '@proton/components/components/toggle/Toggle';
-import SettingsLayout from '@proton/components/containers/account/SettingsLayout';
-import SettingsLayoutLeft from '@proton/components/containers/account/SettingsLayoutLeft';
-import SettingsLayoutRight from '@proton/components/containers/account/SettingsLayoutRight';
+import { SettingsToggleRow } from '@proton/components/containers/account/SettingsToggleRow';
 import { EnforcedByOrganization } from '@proton/components/containers/organization/EnforcedByOrganization';
 import useSearchParamsEffect from '@proton/components/hooks/useSearchParamsEffect';
 
@@ -34,26 +32,25 @@ const SentinelEmailNotificationsToggle = ({ checked, isInherited, loading, onCha
         return params;
     }, []);
 
+    const toggle = (
+        <EnforcedByOrganization enforced={isInherited}>
+            <Toggle
+                ref={sentinelNotificationsToggleRef}
+                id="high-security-notifications-toggle"
+                disabled={isInherited}
+                loading={loading}
+                checked={checked}
+                onChange={({ target }) => onChange(target.checked)}
+            />
+        </EnforcedByOrganization>
+    );
+
     return (
-        <SettingsLayout>
-            <SettingsLayoutLeft>
-                <label className="text-semibold" htmlFor="high-security-notifications-toggle">
-                    <span className="mr-2">{c('Info').t`Enable email notifications`}</span>
-                </label>
-            </SettingsLayoutLeft>
-            <SettingsLayoutRight isToggleContainer>
-                <EnforcedByOrganization enforced={isInherited}>
-                    <Toggle
-                        ref={sentinelNotificationsToggleRef}
-                        id="high-security-notifications-toggle"
-                        disabled={isInherited}
-                        loading={loading}
-                        checked={checked}
-                        onChange={({ target }) => onChange(target.checked)}
-                    />
-                </EnforcedByOrganization>
-            </SettingsLayoutRight>
-        </SettingsLayout>
+        <SettingsToggleRow
+            id="high-security-notifications-toggle"
+            label={<SettingsToggleRow.Label>{c('Info').t`Enable email notifications`}</SettingsToggleRow.Label>}
+            toggle={toggle}
+        />
     );
 };
 

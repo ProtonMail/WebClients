@@ -1,6 +1,8 @@
+import type { Locale } from 'date-fns';
 import { getUnixTime } from 'date-fns';
+import { enGB } from 'date-fns/locale';
 
-import { readableTime, readableTimeIntl } from '../../lib/helpers/time';
+import { getDateFormatWithoutYear, readableTime, readableTimeIntl } from '../../lib/helpers/time';
 import { enUSLocale } from '../../lib/i18n/dateFnLocales';
 
 describe('readableTime()', () => {
@@ -154,5 +156,16 @@ describe('readableTimeIntl()', () => {
                 hour12: false,
             })
         ).not.toMatch(/AM|PM/);
+    });
+});
+
+describe('getDateFormatWithoutYear()', () => {
+    it('orders the day and month like the locale', () => {
+        expect(getDateFormatWithoutYear(enUSLocale)).toEqual('MMM d');
+        expect(getDateFormatWithoutYear(enGB)).toEqual('d MMM');
+    });
+
+    it('puts the month first for a locale without a long format', () => {
+        expect(getDateFormatWithoutYear({ code: 'xx' } as Locale)).toEqual('MMM d');
     });
 });

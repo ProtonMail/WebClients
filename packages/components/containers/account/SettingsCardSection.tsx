@@ -20,6 +20,8 @@ interface Props {
     children?: ReactNode;
     /** Removes the card padding, for a table that fills the card. See `getSettingsCardTableProps`. */
     flush?: boolean;
+    /** The title's heading: h3 inside a page section that already has its own h2 */
+    headingLevel?: 2 | 3;
 }
 
 /**
@@ -38,11 +40,19 @@ export const SettingsCardBody = ({ flush = false, children }: { flush?: boolean;
     </DashboardCard>
 );
 
-export const SettingsCardSection = ({ title, description, notice, actions, children, flush = false }: Props) => {
+export const SettingsCardSection = ({
+    title,
+    description,
+    notice,
+    actions,
+    children,
+    flush = false,
+    headingLevel,
+}: Props) => {
     return (
         <DashboardGrid as="div">
             {title ? (
-                <DashboardGridSectionHeader title={title} subtitle={description} />
+                <DashboardGridSectionHeader title={title} subtitle={description} headingLevel={headingLevel} />
             ) : (
                 description && <DashboardGridSectionSubtitle>{description}</DashboardGridSectionSubtitle>
             )}

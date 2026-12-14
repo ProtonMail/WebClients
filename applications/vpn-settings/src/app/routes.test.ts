@@ -118,3 +118,44 @@ describe('cancel-subscription subsection', () => {
         });
     });
 });
+
+describe('Security and Data and privacy', () => {
+    it('has the same Security overview groups and subpages as the account settings', () => {
+        const { security } = buildRoutes({});
+
+        expect(security.to).toBe('/security');
+        expect(
+            Object.fromEntries(
+                Object.entries(security.subrouteGroups).map(([key, group]) => [key, Object.keys(group.subroutes)])
+            )
+        ).toEqual({
+            signInProtection: ['signInRestriction', 'twoFactor'],
+            threatProtection: ['sentinel', 'breaches'],
+            activity: ['devices', 'sessions', 'logs'],
+        });
+    });
+
+    it('moves Third-party apps and Data collection to their own Data and privacy page', () => {
+        const { dataPrivacy } = buildRoutes({});
+
+        expect(dataPrivacy.to).toBe('/data-privacy');
+        expect(dataPrivacy.subsections.map(({ id }) => id)).toEqual([
+            'third-party',
+            'digital-legacy',
+            'data-collection',
+        ]);
+    });
+
+    // Global SSO accounts have Proton keys: the VPN settings offer them 2FA, on both pages
+    it('offers 2FA to global SSO accounts on Account and password and on Security, like before the split', () => {
+        const globalSSOUser = buildUser({
+            ...paidUser,
+            Flags: { ...paidUser.Flags, sso: true },
+            Keys: [{ ID: 'key' }] as UserModel['Keys'],
+        });
+        const { account, security } = buildRoutes({ user: globalSSOUser });
+
+        expect(account.subsections.find(({ id }) => id === 'two-fa')?.available).toBe(true);
+        expect(security.subrouteGroups.signInProtection.subroutes.twoFactor.available).toBe(true);
+    });
+});

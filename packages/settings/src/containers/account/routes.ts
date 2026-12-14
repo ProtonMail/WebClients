@@ -1,15 +1,21 @@
 import { c } from 'ttag';
 
-import { getCanShowSignInRestriction } from '@proton/account/signInRestriction/helpers';
+import {
+    getIsVideoConferencingSettingAvailable,
+    getSecuritySubpagesAvailability,
+} from '@proton/account/securitySettings/availability';
 import { filterNews, getEmailSubscriptions } from '@proton/components/containers/account/constants/email-subscriptions';
+import { getIsSectionAvailable, getIsSubrouteAvailable } from '@proton/components/containers/layout/helper';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
 import type {
     SectionConfig,
     SettingsNotification,
     SubrouteGroup,
+    SubSectionConfig,
 } from '@proton/components/containers/layout/interface';
 import { getShowPassOrgSetupChecklist } from '@proton/components/containers/pass/dashboard/interface';
 import { getBillingPageAvailability } from '@proton/console/billing/getBillingPageAvailability';
+import { IcAlias } from '@proton/icons/icons/IcAlias';
 import { IcArrowDownToSquare } from '@proton/icons/icons/IcArrowDownToSquare';
 import { IcArrowUpBigLine } from '@proton/icons/icons/IcArrowUpBigLine';
 import { IcBell } from '@proton/icons/icons/IcBell';
@@ -44,12 +50,7 @@ import {
 } from '@proton/shared/lib/constants';
 import { hasBit } from '@proton/shared/lib/helpers/bitset';
 import { UserType } from '@proton/shared/lib/interfaces/User';
-import {
-    getIsBYOEAccount,
-    getIsExternalAccount,
-    getIsGlobalSSOAccount,
-    getIsSSOVPNOnlyAccount,
-} from '@proton/shared/lib/keys/accountType';
+import { getIsBYOEAccount, getIsExternalAccount, getIsSSOVPNOnlyAccount } from '@proton/shared/lib/keys/accountType';
 import { getOrganizationDenomination, isOrganizationVisionary } from '@proton/shared/lib/organization/helper';
 import { getIsConsumerPassPlan } from '@proton/shared/lib/payments/plan/helpers';
 import { getHasStorageSplit } from '@proton/shared/lib/user/storage';
@@ -437,6 +438,193 @@ export const getRecoverySettings = ({
     } satisfies SectionConfig;
 };
 
+/** Two-factor authentication: a Security subpage, and a section of Account and password */
+const getTwoFactorEntry = (available: boolean) => ({
+    id: 'two-fa',
+    text: c('Title').t`Two-factor authentication`,
+    available,
+    keywords: [
+        c('Label').t`Authenticator app`,
+        c('fido2: Info').t`Security key`,
+        c('fido2: Info').t`Require PIN for security key`,
+    ],
+});
+
+type SecuritySettingsParams = Parameters<typeof getSecuritySubpagesAvailability>[0];
+
+/** The groups of the Security overview, each row opening a subpage. The same in the account and VPN settings */
+const getSecuritySubrouteGroups = (params: SecuritySettingsParams) => {
+    const available = getSecuritySubpagesAvailability(params);
+    const twoFactorEntry = getTwoFactorEntry(available.twoFactor);
+
+    return {
+        signInProtection: {
+            // Not `sign-in-protection`: links with that anchor open Restrict sign-in (getLegacySecurityRedirect)
+            id: 'sign-in',
+            title: c('Title').t`Sign-in protection`,
+            description: c('Description').t`Control which credentials can be used to reach your account.`,
+            subroutes: {
+                signInRestriction: {
+                    id: 'sign-in-restriction',
+                    text: c('Title').t`Restrict sign-in`,
+                    to: '/sign-in-restriction',
+                    available: available.signInRestriction,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [
+                        c('Label').t`Restrict sign-in to username and matching ${BRAND_NAME} addresses`,
+                        c('Label').t`Restrict sign-in to username`,
+                        c('Label').t`Restrict sign-in to email address`,
+                    ],
+                },
+                twoFactor: {
+                    ...twoFactorEntry,
+                    to: '/two-fa',
+                    variant: SettingsLayoutVariant.Card,
+                },
+            },
+        },
+        threatProtection: {
+            id: 'threat-protection',
+            title: c('Title').t`Threat protection`,
+            description: c('Description').t`Monitoring and advanced defense against attacks.`,
+            subroutes: {
+                sentinel: {
+                    id: 'sentinel',
+                    text: PROTON_SENTINEL_NAME,
+                    to: '/sentinel',
+                    available: available.sentinel,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [
+                        c('account_search_index').t`Advanced account protection`,
+                        c('account_search_index').t`High-security mode`,
+                    ],
+                },
+                breaches: {
+                    id: 'breaches',
+                    text: DARK_WEB_MONITORING_NAME,
+                    to: '/breaches',
+                    available: available.breaches,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [
+                        c('Link').t`How does monitoring work?`,
+                        c('account_search_index').t`Data breach alerts`,
+                        c('account_search_index').t`Leaked password`,
+                    ],
+                },
+            },
+        },
+        activity: {
+            id: 'activity',
+            title: c('Title').t`Activity`,
+            description: c('Description').t`Review where and how your account has been used.`,
+            subroutes: {
+                // Global SSO accounts manage their devices here; they also see sessions
+                devices: {
+                    id: 'devices',
+                    text: c('sso').t`Devices management`,
+                    to: '/devices',
+                    available: available.devices,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [c('Action').t`Remove all other devices`, c('sso').t`Current device`],
+                },
+                sessions: {
+                    id: 'sessions',
+                    text: c('Title').t`Session management`,
+                    to: '/sessions',
+                    available: available.sessions,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [
+                        c('Action').t`Revoke all other sessions`,
+                        c('account_search_index').t`Active sessions`,
+                        c('account_search_index').t`Sign out other devices`,
+                    ],
+                },
+                logs: {
+                    id: 'logs',
+                    text: c('Title').t`Account monitor and security logs`,
+                    to: '/logs',
+                    available: available.logs,
+                    variant: SettingsLayoutVariant.Card,
+                    keywords: [
+                        c('Log preference').t`Enable detailed events`,
+                        c('account_search_index').t`Authentication logs`,
+                        c('account_search_index').t`Sign-in history`,
+                    ],
+                },
+            },
+        },
+    } satisfies Record<string, SubrouteGroup>;
+};
+
+/** Security: an overview of the groups above, rendered by SecuritySettingsRouter. Like getRecoverySettings */
+export const getSecuritySettings = (params: SecuritySettingsParams) =>
+    ({
+        id: 'security',
+        text: c('Title').t`Security`,
+        description: c('Description').t`Protect access to your account and get alerted to suspicious activity.`,
+        to: '/security',
+        icon: IcShield,
+        subrouteGroups: getSecuritySubrouteGroups(params),
+    }) satisfies SectionConfig;
+
+export type SecuritySettings = ReturnType<typeof getSecuritySettings>;
+
+/**
+ * Data and privacy: third-party apps, digital legacy and data collection. The same in the account and VPN settings,
+ * which add their own sections after these (`extraSubsections`). Like getRecoverySettings
+ */
+export const getDataPrivacySettings = ({
+    showVideoConferenceSection,
+    recoverySettings,
+    extraSubsections = [],
+}: {
+    showVideoConferenceSection: boolean;
+    recoverySettings: ReturnType<typeof getRecoverySettings>;
+    extraSubsections?: SubSectionConfig[];
+}) =>
+    ({
+        id: 'data-privacy',
+        text: c('Title').t`Data and privacy`,
+        to: '/data-privacy',
+        icon: IcAlias,
+        subsections: [
+            {
+                text: c('Title').t`Third-party apps and services`,
+                id: 'third-party',
+                invisibleTitle: true,
+                available: showVideoConferenceSection,
+                keywords: [
+                    c('Service provider').t`Zoom`,
+                    c('account_search_index').t`Connected apps`,
+                    c('account_search_index').t`Video conferencing`,
+                ],
+            },
+            {
+                text: c('Title').t`Make a plan for your digital legacy`,
+                invisibleTitle: true,
+                id: 'digital-legacy',
+                // Links to Recovery › Emergency access, so only shown when that page can be opened
+                available:
+                    getIsSectionAvailable(recoverySettings) &&
+                    getIsSubrouteAvailable(
+                        recoverySettings.subrouteGroups.advancedRecovery.subroutes.emergencyContacts
+                    ),
+                keywords: [c('account_search_index').t`Digital legacy`, c('account_search_index').t`Trusted contacts`],
+            },
+            {
+                text: c('Title').t`Data collection`,
+                id: 'data-collection',
+                invisibleTitle: true,
+                keywords: [
+                    c('Label').t`Collect anonymous usage diagnostics`,
+                    c('Label').t`Send crash reports`,
+                    c('account_search_index').t`Telemetry`,
+                ],
+            },
+            ...extraSubsections,
+        ],
+    }) satisfies SectionConfig;
+
 export const getAccountAppRoutes = ({
     app,
     user,
@@ -461,7 +649,7 @@ export const getAccountAppRoutes = ({
     flags,
     accountRecoveryRouterFlags,
 }: AccountRouterParams) => {
-    const { isFree, canPay, isPaid, isMember, isAdmin, Type, hasPaidMail } = user;
+    const { isFree, canPay, isPaid, isMember, isAdmin, Type } = user;
     const credits = referralInfo.maxRewardAmount;
 
     // Used to determine if a user is on a family plan or a duo plan
@@ -513,10 +701,31 @@ export const getAccountAppRoutes = ({
         !isSSOUser &&
         !(app === APPS.PROTONDRIVE && entitlements.isB2B);
 
-    const showVideoConferenceSection =
-        (flags.isZoomIntegrationEnabled || flags.isProtonMeetIntegrationEnabled) &&
-        !isExternalUser &&
-        (organization?.Settings.VideoConferencingEnabled || !hasPaidMail);
+    const showVideoConferenceSection = getIsVideoConferencingSettingAvailable({
+        isFeatureEnabled: flags.isZoomIntegrationEnabled || flags.isProtonMeetIntegrationEnabled,
+        user,
+        organization,
+    });
+
+    // Two-factor authentication and Delete account are listed on two pages each. Both entries share
+    // these, so who can see them and what search finds them by can't drift apart
+    const securityAvailability = getSecuritySubpagesAvailability({
+        app,
+        user,
+        addresses,
+    });
+    const twoFactorEntry = getTwoFactorEntry(securityAvailability.twoFactor);
+    const deleteAccountEntry: SubSectionConfig = {
+        id: 'delete',
+        text: c('Title').t`Delete account`,
+        invisibleTitle: true,
+        available: user.isSelf && (user.Type === UserType.PROTON || user.Type === UserType.EXTERNAL),
+        keywords: [
+            c('Action').t`Delete your account`,
+            c('account_search_index').t`Close account`,
+            c('account_search_index').t`Permanently delete data`,
+        ],
+    };
 
     const recoverySettings = getRecoverySettings({
         recoveryNotification,
@@ -764,16 +973,10 @@ export const getAccountAppRoutes = ({
                         ],
                     },
                     {
-                        text: c('Title').t`Two-factor authentication`,
-                        invisibleTitle: true,
-                        id: 'two-fa',
-                        // 2FA for SSO users (both global and VPN-only) is handled by their identity provider
-                        available: !user.Flags.sso,
-                        keywords: [
-                            c('Label').t`Authenticator app`,
-                            c('fido2: Info').t`Security key`,
-                            c('fido2: Info').t`Require PIN for security key`,
-                        ],
+                        ...twoFactorEntry,
+                        // TwoFactorSection has no title of its own, and draws its own cards
+                        variant: SettingsLayoutVariant.Card,
+                        hasOwnCard: true,
                     },
                     {
                         text: c('Title').t`Notifications`,
@@ -869,19 +1072,14 @@ export const getAccountAppRoutes = ({
                         ],
                         variant: SettingsLayoutVariant.Card,
                     },
-                    {
-                        text: c('Title').t`Delete account`,
-                        invisibleTitle: true,
-                        id: 'delete',
-                        available: user.isSelf && (user.Type === UserType.PROTON || user.Type === UserType.EXTERNAL),
-                        keywords: [
-                            c('Action').t`Delete your account`,
-                            c('account_search_index').t`Close account`,
-                            c('account_search_index').t`Permanently delete data`,
-                        ],
-                    },
+                    deleteAccountEntry,
                 ],
             },
+            security: getSecuritySettings({
+                app,
+                user,
+                addresses,
+            }),
             language: {
                 id: 'language',
                 text: c('Title').t`Language and time`,
@@ -924,96 +1122,12 @@ export const getAccountAppRoutes = ({
                     },
                 ],
             },
-            security: {
-                id: 'security',
-                text: c('Title').t`Security and privacy`,
-                to: '/security',
-                icon: IcShield,
-                subsections: [
-                    {
-                        text: PROTON_SENTINEL_NAME,
-                        id: 'sentinel',
-                        available: !isSSOUser,
-                        keywords: [
-                            c('account_search_index').t`Advanced account protection`,
-                            c('account_search_index').t`High-security mode`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: DARK_WEB_MONITORING_NAME,
-                        id: 'breaches',
-                        available: !isSSOUser,
-                        keywords: [
-                            c('Link').t`How does monitoring work?`,
-                            c('account_search_index').t`Data breach alerts`,
-                            c('account_search_index').t`Leaked password`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('Title').t`Sign-in protection`,
-                        id: 'sign-in-protection',
-                        available: getCanShowSignInRestriction({ user, addresses }),
-                        keywords: [
-                            c('Label').t`Restrict sign-in to username and matching ${BRAND_NAME} addresses`,
-                            c('Label').t`Restrict sign-in to username`,
-                            c('Label').t`Restrict sign-in to email address`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('sso').t`Devices management`,
-                        id: 'devices',
-                        available: getIsGlobalSSOAccount(user),
-                        keywords: [c('Action').t`Remove all other devices`, c('sso').t`Current device`],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('Title').t`Session management`,
-                        id: 'sessions',
-                        available: !isSSOUser,
-                        keywords: [
-                            c('Action').t`Revoke all other sessions`,
-                            c('account_search_index').t`Active sessions`,
-                            c('account_search_index').t`Sign out other devices`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('Title').t`Account monitor`,
-                        id: 'logs',
-                        available: !isSSOUser,
-                        keywords: [
-                            c('Log preference').t`Enable detailed events`,
-                            c('account_search_index').t`Authentication logs`,
-                            c('account_search_index').t`Sign-in history`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('Title').t`Third-party apps and services`,
-                        id: 'third-party',
-                        available: showVideoConferenceSection,
-                        keywords: [
-                            c('Service provider').t`Zoom`,
-                            c('Title').t`Connection status`,
-                            c('account_search_index').t`Video conferencing`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                    {
-                        text: c('Title').t`Data collection`,
-                        id: 'data-collection',
-                        keywords: [
-                            c('Label').t`Collect anonymous usage diagnostics`,
-                            c('Label').t`Send crash reports`,
-                            c('account_search_index').t`Telemetry`,
-                        ],
-                        variant: SettingsLayoutVariant.Card,
-                    },
-                ],
-            },
+            dataPrivacy: getDataPrivacySettings({
+                showVideoConferenceSection,
+                recoverySettings,
+                // Delete account is also on Account and password, but only the account settings have it here
+                extraSubsections: [deleteAccountEntry],
+            }),
             notifications: {
                 // Not `notifications`, which the account and password page already uses for a subsection
                 id: 'email-notifications',

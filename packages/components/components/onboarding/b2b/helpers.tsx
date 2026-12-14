@@ -221,7 +221,7 @@ export const getFeatures = (
                     shape="ghost"
                     icon
                     as={SettingsLink}
-                    path="/security"
+                    path="/security/sentinel"
                     app={APPS.PROTONMAIL}
                     onClick={() => onClickCTA?.('security')}
                     target="_self"
@@ -247,7 +247,7 @@ export const getFeatures = (
                     shape="ghost"
                     icon
                     as={SettingsLink}
-                    path="/security#breaches"
+                    path="/security/breaches"
                     app={APPS.PROTONMAIL}
                     onClick={() => onClickCTA?.('security-breaches')}
                     target="_self"

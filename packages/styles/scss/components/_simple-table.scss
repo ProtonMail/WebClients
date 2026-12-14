@@ -260,6 +260,12 @@
 						.justify-start-when-stacked {
 							justify-content: flex-start;
 						}
+
+						// A row whose visible cells sit side by side once stacked, e.g. a name and its action button
+						tr.flex-when-stacked {
+							display: flex;
+							align-items: center;
+						}
 					}
 
 					&.simple-table--last-row-no-border {

@@ -86,6 +86,11 @@ describe('<DashboardGridSectionTitle />', () => {
         expect(getByText('Title').nodeName).toBe('H2');
     });
 
+    it('renders the title inside an h3 tag when asked to', () => {
+        const { getByText } = render(<DashboardGridSectionTitle headingLevel={3}>Title</DashboardGridSectionTitle>);
+        expect(getByText('Title').nodeName).toBe('H3');
+    });
+
     it('renders CTA when provided', () => {
         const { getByText } = render(
             <DashboardGridSectionTitle cta={<button>CTA Button</button>}>Title</DashboardGridSectionTitle>

@@ -1,4 +1,5 @@
 import { serverTime } from '@protontech/crypto';
+import type { Locale } from 'date-fns';
 import { format as formatDate, fromUnixTime, getUnixTime, isSameDay, isValid, parseISO } from 'date-fns';
 
 type DateFnsOptions = Parameters<typeof formatDate>[2];
@@ -40,6 +41,19 @@ export const readableTime = (unixTime: number, options: Options = {}) => {
     }
 
     return formatDate(date, format, dateFnsOptions);
+};
+
+/**
+ * date-fns has no localised date format without a year, so the day and month are ordered after the locale's own
+ * format: "MMM d" ("Aug 10") for en-US, "d MMM" ("10 Aug") for en-GB. Month first if the locale has no format to
+ * read the order from.
+ */
+export const getDateFormatWithoutYear = (locale: Locale) => {
+    const localisedFormat = locale.formatLong?.date({ width: 'medium' }) ?? '';
+    const dayIndex = localisedFormat.indexOf('d');
+    const monthIndex = localisedFormat.indexOf('M');
+    const isDayFirst = dayIndex !== -1 && (monthIndex === -1 || dayIndex < monthIndex);
+    return isDayFirst ? 'd MMM' : 'MMM d';
 };
 
 export type OptionsWithIntl = {
