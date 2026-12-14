@@ -5,6 +5,7 @@ import UserApp from './routes/(user)/page'
 import PublicApp from './routes/(public)/page'
 import PublicAppV2 from './routes/(user)/(document)/doc2/publicApp'
 import { isSheetPath } from './routes/(user)/(document)/doc2/__utils/documentPaths'
+import { preventIosFocusZoom } from './utils/iosFocusZoom'
 
 // Import this before ./style so that style takes precedence
 import './tailwind.scss'
@@ -14,6 +15,8 @@ import '~/homepage/tailwind.scss'
 // match only inside the package's HomepageStyleScope, so they leave the local homepage alone.
 import '@proton-docs/homepage/style.css'
 import './app.scss'
+
+preventIosFocusZoom()
 
 const { searchParams, pathname } = new URL(window.location.href)
 const mode = searchParams.get('mode') || ''
