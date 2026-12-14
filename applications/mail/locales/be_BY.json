@@ -1201,7 +1201,7 @@
         "Нядаўна атрыманыя"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -4503,6 +4503,24 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Вы ўжо стварылі 10 псеўданімаў. Атрымайце неабмежаваную колькасць псеўданімаў і 500 ГБ сховішча з ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяц карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцы карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна."
+      ],
+      "Google can't profile you here": [
+        "Google не можа стварыць ваш профіль тут."
+      ],
+      "No ads, no trackers": [
+        "Без рэкламы і праграм сачэння"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Атрымлівайце новыя паведамленні Gmail у ${ MAIL_APP_NAME }. Вашы старыя лісты застануцца ў Gmail."
+      ],
+      "Your emails come with you": [
+        "Вашы лісты заўсёды з вамі"
       ]
     },
     "description": {
@@ -5763,6 +5781,12 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Ваш пошук вярнуў занадта шмат вынікаў. Абмяжуйце вобласць пошуку і паўтарыце спробу."
+      ],
+      "Couldn't save the attachment to ${ DRIVE_APP_NAME }. Try again.": [
+        "Не ўдалося захаваць далучэнне ў ${ DRIVE_APP_NAME }. Паспрабуйце зноў."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
       ]
     },
     "error": {
@@ -10261,6 +10285,57 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Вам засталося некалькі націскаў, каб навесці парадак у сваёй паштовай скрыні"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
+      ],
+      "Checked ${ BRAND_NAME } support": [
+        "Правераная падтрымка ${ BRAND_NAME }"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Паглядзі, што часцей за ўсё прыходзіць у маю паштовую скрыню, якія папкі і фільтры ў мяне ўжо ёсць, а потым парай спосаб падтрымання парадку: што змяніць або дадаць у тых рэчах, якія ў мяне ўжо ёсць. Спачатку давай абмяркуем план без ніякіх дзеянняў. Не варта нічога перамяшчаць пакуль я не дам згоду на гэта."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Я пакідаю офіс і хачу наладзіць адказ «Няма на месцы». Спытай мяне пра даты і што там павінна быць напісана, а потым пакажы мне само паведамленне перад яго ўключэннем."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "Паслухай, ${ LUMO_SHORT_APP_NAME }! Раскажы мне, як ты можаш дапамагчы мне з маёй паштовай скрыняй. Што я магу цябе папрасіць зрабіць, а з чым ты не зможаш мне дапамагчы?"
+      ],
+      "Saved to ${ DRIVE_SHORT_APP_NAME }": [
+        "Захавана ў ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Гэта прыкладна менш на ${ emailCount } ліст у месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лісты ў месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лістоў у месяц, а папярэднія лісты застануцца тут.",
+        "Гэта прыкладна менш на ${ emailCount } лістоў у месяц, а папярэднія лісты застануцца тут."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Вы не будзеце атрымліваць лісты на ${ count } ваш дамен, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашы дамены, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашых даменаў, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў.",
+        "Вы не будзеце атрымліваць лісты на ${ count } вашых даменаў, пакуль не актывуеце ${ MAIL_APP_NAME }. Вы можаце зрабіць гэта ў любы час у раздзеле Налады > Імёны даменаў."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спіса рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут.",
+        "Вы скасавалі падпіску з ${ unsubscribedCount } спісаў рассылкі і папярэднія лісты застануцца тут."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спіс рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісы рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісаў рассылкі.",
+        "Вы скасавалі падпіску на ${ unsubscribedCount } спісаў рассылкі."
       ]
     },
     "info": {
@@ -11655,6 +11730,21 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "Connect and import": [
+        "Падключыць і імпартаваць"
+      ],
+      "Connect only": [
+        "Толькі падключэнне"
+      ],
+      "Free trial": [
+        "Бясплатная пробная версія"
+      ],
+      "Limited-time offer": [
+        "Часовая прапанова"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13949,6 +14039,30 @@
       ],
       "Your domain and subscription are ready to use.": [
         "Ваш дамен і падпіска гатовыя да выкарыстання."
+      ],
+      "A friend, family member or colleague": [
+        "Сябры, удзельнікі сямейнай групы або калегі"
+      ],
+      "Choose all that apply": [
+        "Выбраць усё, што прымяніма"
+      ],
+      "For work or my business": [
+        "Для працы або майго бізнесу"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Я карыстаюся іншымі праграмамі ${ BRAND_NAME } або хачу, каб яны былі ўсе ў адным месцы"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Пакінуць мой бягучы адрас электроннай пошты і выкарыстоўваць ${ BRAND_NAME } для ўліковых запісаў у інтэрнэце і рассылак"
+      ],
+      "This is my first email": [
+        "Гэта мой першы адрас электроннай пошты."
+      ],
+      "Which email did you use before?": [
+        "Якой электроннай поштай вы карысталіся да гэтага?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, падкаст або стваральнік"
       ]
     },
     "Onboarding Proton": {
@@ -15921,6 +16035,9 @@
       ],
       "Your pm.me email is active": [
         "Ваш адрас pm.me актыўны"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Новае, захоўвайце далучэнні ў ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
@@ -18402,6 +18519,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ]
     },
     "tooltip": {

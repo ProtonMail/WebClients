@@ -9739,6 +9739,9 @@
       ],
       "Question ${ questionNumber } of ${ questionCount }": [
         "질문 ${ questionCount }개 중 ${ questionNumber }개"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "한 달간 ${ emailCount }개 이하의 이메일이 존치되어 있으며 과거 이메일은 여기에 보존됩니다."
       ]
     },
     "info": {
@@ -11100,6 +11103,12 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "Free trial": [
+        "무료 체험"
+      ],
+      "To": [
+        "수신"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -17157,6 +17166,9 @@
       ],
       "Your shorter address is now ready": [
         "짧은 주소가 준비되었습니다"
+      ],
+      "Not opened in a while": [
+        "현재까지 열려있지 않음"
       ]
     },
     "Title header for keys table": {

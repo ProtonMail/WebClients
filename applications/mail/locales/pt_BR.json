@@ -7179,8 +7179,8 @@
         "${ receivedMessagesCount } e-mails no mês passado"
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
-        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+        "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
+        "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } de ${ providerCalendars.length } calendário",
@@ -8008,7 +8008,7 @@
         "Tudo que está incluso no ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Tido no ${ planOrAppName }, plus:"
+        "Tudo que está incluso no ${ planOrAppName }, mais:"
       ],
       "Expand logs": [
         "Expandir registros"
@@ -11951,7 +11951,7 @@
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
