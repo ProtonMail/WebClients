@@ -3,16 +3,19 @@ import { useEffect, useRef } from 'react';
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
+import useAppLink from '@proton/components/components/link/useAppLink';
 import { useModalTwo } from '@proton/components/components/modalTwo/useModalTwo';
 import type { ProtonDriveClient } from '@proton/drive/sdk';
 import useIsMounted from '@proton/hooks/useIsMounted';
+import { IcLockCheckFilled } from '@proton/icons/icons/IcLockCheckFilled';
 import type { MessageStateWithData } from '@proton/mail-message/store/messages/messagesTypes';
 import { getApiError, getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper';
-import { DRIVE_APP_NAME } from '@proton/shared/lib/constants';
+import { APPS, DRIVE_APP_NAME } from '@proton/shared/lib/constants';
 import { SentryMailInitiatives, traceInitiativeError } from '@proton/shared/lib/helpers/sentry';
 import type { Attachment } from '@proton/shared/lib/interfaces/mail/Message';
 
 import ConfirmSaveToDrive from '../../components/message/extrasFooter/attachment/ConfirmSaveToDrive';
+import SavedToDriveNotification from '../../components/notifications/SavedToDriveNotification';
 import { useMailDrive } from '../../drive/MailDriveProvider';
 import type { DriveFile } from '../../helpers/attachment/saveToDrive';
 import { attachmentDriveSaveByID } from '../../store/attachmentDriveSaves/attachmentDriveSavesSelectors';
@@ -51,6 +54,8 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
     const { checkDriveRoom, showDriveFullError } = useDriveRoomCheck();
     const { prepareForDrive } = useDownload();
     const { createNotification } = useNotifications();
+    // Here rather than in the message: notifications render outside Mail's router, which useAppLink needs
+    const appLink = useAppLink();
     const [confirmSaveModal, showConfirmSave] = useModalTwo(ConfirmSaveToDrive);
     const store = useMailStore();
     const dispatch = useMailDispatch();
@@ -114,9 +119,18 @@ export const useSaveAttachmentToDrive = (message: MessageStateWithData) => {
         };
 
         try {
-            const { name } = await saveToDrive(client, file, onProgress);
-            dispatch(attachmentDriveSavesActions.saved(attachmentID));
-            createNotification({ text: c('Success').t`"${name}" saved to ${DRIVE_APP_NAME}`, type: 'success' });
+            const { drivePath, name } = await saveToDrive(client, file, onProgress);
+            dispatch(attachmentDriveSavesActions.saved({ attachmentID, drivePath }));
+            createNotification({
+                type: 'success',
+                text: (
+                    <SavedToDriveNotification
+                        fileName={name}
+                        onOpenInDrive={() => appLink(drivePath, APPS.PROTONDRIVE, true)}
+                    />
+                ),
+                icon: IcLockCheckFilled,
+            });
         } catch (error) {
             if (!(error instanceof SaveToDriveError)) {
                 throw error;

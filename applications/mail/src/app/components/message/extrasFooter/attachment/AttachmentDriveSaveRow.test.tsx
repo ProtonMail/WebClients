@@ -66,13 +66,13 @@ describe('AttachmentDriveSaveRow', () => {
         expect(getByText('25%')).toHaveAttribute('aria-hidden', 'true');
     });
 
-    it('the saved row shows Saved to Drive, and Open in Drive opens Drive in a new tab', async () => {
-        const { getByRole, getByText, appLink } = await renderRow({ status: 'saved' });
+    it('the saved row shows Saved to Drive, and Open in Drive opens the saved file in Drive in a new tab', async () => {
+        const { getByRole, getByText, appLink } = await renderRow({ status: 'saved', drivePath: '/volume/file' });
 
         getByText('Saved to Drive');
         fireEvent.click(getByRole('button', { name: 'Open in Drive' }));
 
-        expect(appLink).toHaveBeenCalledWith('/', APPS.PROTONDRIVE, true);
+        expect(appLink).toHaveBeenCalledWith('/volume/file', APPS.PROTONDRIVE, true);
     });
 
     it("the couldn't-save row shows Couldn't save, and Try again calls onRetry", async () => {
