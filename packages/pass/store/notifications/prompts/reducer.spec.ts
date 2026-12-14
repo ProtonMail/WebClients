@@ -1,27 +1,31 @@
-import { promptDismissed } from './actions';
-import reducer from './reducer';
+import { promptDismissed, promptShown, promptsReset } from './actions';
+import reducer, { INITIAL_PROMPTS_STATE } from './reducer';
 
 describe('prompts reducer', () => {
-    test('records a first dismissal for an unknown prompt', () => {
-        const next = reducer({}, promptDismissed('offline-onpage', 1000));
-        expect(next).toEqual({ 'offline-onpage': { count: 1, lastDismissedAt: 1000 } });
+    test('records a first dismissal on the prompt group', () => {
+        const next = reducer(INITIAL_PROMPTS_STATE, promptDismissed('offline-onpage', 1000));
+        expect(next).toEqual({ dismissals: { 'offline-setup': { count: 1, lastDismissedAt: 1000 } }, shownAt: {} });
     });
 
-    test('increments the count and updates the timestamp on subsequent dismissals', () => {
-        const next = reducer({ 'offline-onpage': { count: 1, lastDismissedAt: 1000 } }, promptDismissed('offline-onpage', 2000));
-        expect(next).toEqual({ 'offline-onpage': { count: 2, lastDismissedAt: 2000 } });
+    test('shares the group entry between the prompts of a group', () => {
+        const state = { dismissals: { 'offline-setup': { count: 1, lastDismissedAt: 1000 } }, shownAt: {} };
+        const next = reducer(state, promptDismissed('offline-banner', 2000));
+        expect(next).toEqual({ dismissals: { 'offline-setup': { count: 2, lastDismissedAt: 2000 } }, shownAt: {} });
     });
 
-    test('keeps ledger entries isolated per prompt id', () => {
-        const next = reducer({ 'offline-banner': { count: 1, lastDismissedAt: 500 } }, promptDismissed('offline-onpage', 1000));
-        expect(next).toEqual({
-            'offline-banner': { count: 1, lastDismissedAt: 500 },
-            'offline-onpage': { count: 1, lastDismissedAt: 1000 },
-        });
+    test('records the last display per prompt', () => {
+        const state = { dismissals: {}, shownAt: { 'offline-banner': 500, 'offline-onpage': 1000 } };
+        const next = reducer(state, promptShown('offline-onpage', 2000));
+        expect(next).toEqual({ dismissals: {}, shownAt: { 'offline-banner': 500, 'offline-onpage': 2000 } });
+    });
+
+    test('wipes the ledger on reset', () => {
+        const state = { dismissals: { 'offline-setup': { count: 1, lastDismissedAt: 1000 } }, shownAt: {} };
+        expect(reducer(state, promptsReset())).toEqual({ dismissals: {}, shownAt: {} });
     });
 
     test('ignores unrelated actions', () => {
-        const state = { 'offline-onpage': { count: 1, lastDismissedAt: 1000 } };
+        const state = { dismissals: { 'offline-setup': { count: 1, lastDismissedAt: 1000 } }, shownAt: {} };
         expect(reducer(state, { type: 'unrelated' })).toBe(state);
     });
 });

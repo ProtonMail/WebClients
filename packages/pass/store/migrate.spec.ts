@@ -56,6 +56,17 @@ describe('`migrate`', () => {
         expect(migration.user.userSettings!.HighSecurity).toStrictEqual(INITIAL_HIGHSECURITY_SETTINGS);
     });
 
+    test('should migrate the legacy per-prompt dismissal ledger', () => {
+        const state = rootReducer(undefined, { type: '__TEST__' });
+        state.prompts = { 'offline-onpage': { count: 1, lastDismissedAt: 1000 } } as any;
+        const migration = migrate(state, snapshot, { from: '1.45.0', to: '1.46.0' });
+
+        expect(migration.prompts).toStrictEqual({
+            dismissals: { 'offline-setup': { count: 1, lastDismissedAt: 1000 } },
+            shownAt: {},
+        });
+    });
+
     test('should auto-hydrate `addressID` from crypto snapshot when missing', () => {
         const state = rootReducer(undefined, { type: '__TEST__' });
         const shareId = uniqueId();

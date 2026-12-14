@@ -12,6 +12,12 @@ export const promptDismissed = createAction('prompts::dismissed', (id: PromptId,
     withCache({ payload: { id, dismissedAt: dismissedAt ?? getEpoch() } })
 );
 
+/** Records a display of a client-side prompt, for definitions capping
+ * how often an ignored prompt is shown again (`displayInterval`) */
+export const promptShown = createAction('prompts::shown', (id: PromptId, shownAt?: number) =>
+    withCache({ payload: { id, shownAt: shownAt ?? getEpoch() } })
+);
+
 /** Development/QA escape hatch: wipes the whole dismissal ledger.
  * Dispatched by the extension's debug buttons; persisted via cache. */
 export const promptsReset = createAction('prompts::reset', () => withCache({ payload: undefined }));

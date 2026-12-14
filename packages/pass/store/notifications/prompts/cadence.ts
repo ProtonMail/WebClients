@@ -1,5 +1,5 @@
 import type { Maybe } from '../../../types/utils';
-import type { PromptDismissal } from './types';
+import type { PromptDismissal, PromptGroup } from './types';
 
 /** Graduated snooze policy for a prompt definition: `cadence[i]` (in
  * seconds) is the snooze applied after the (i+1)-th dismissal. Once
@@ -7,10 +7,9 @@ import type { PromptDismissal } from './types';
  * makes the prompt one-shot: dismissed once, never re-prompted. */
 export type PromptCadence = number[];
 
-/** 6419's banner policy: 2 dismissals, snoozed 2 weeks each */
-export const BANNER_CADENCE = [2 * 7 * 24 * 3_600];
-/** 6448's on-page policy: snooze 1 day, then 2 days, then stop */
-export const ONPAGE_CADENCE = [24 * 3_600, 2 * 24 * 3_600];
+/** Product decision (IDTEAM-7001): one dismissal stops the offline
+ * setup prompts on the device */
+export const PROMPT_GROUP_CADENCE: Record<PromptGroup, PromptCadence> = { 'offline-setup': [] };
 
 /** Resolves whether a prompt with the given dismissal ledger entry
  * should be re-prompted, according to its cadence policy. A prompt
