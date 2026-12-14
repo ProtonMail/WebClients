@@ -96,16 +96,14 @@ const RecipientItemLayout = ({
             canHighlightLabel && messageID
                 ? highlightNode(label, highlightMetadata, { id: messageID, field: 'address' })
                 : label,
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-8E883D
-        [label, highlightData]
+        [label, canHighlightLabel, messageID, highlightMetadata]
     );
     const highlightedAddress = useMemo(
         () =>
             !!address && !!messageID && highlightData
                 ? highlightNode(address, highlightMetadata, { id: messageID, field: 'address' })
                 : address,
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- autofix-eslint-374618
-        [address, highlightData]
+        [address, messageID, highlightData, highlightMetadata]
     );
 
     const combinedRef = useCombinedRefs<HTMLAnchorElement>(dropdrownAnchorRef as Ref<HTMLAnchorElement>, rootRef);

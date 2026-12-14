@@ -82,19 +82,30 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
     public esCallbacks: ESCallbacks<ESBaseMessage, NormalizedSearchParams, ESMessageContent>;
     private lastSearch?: Search;
     private coalescedResults?: FrameCoalescer<Parameters<ESSetResultsList<ESBaseMessage, ESMessageContent>>>;
+    private readonly onHighlightsChange: () => void;
+    private unsubscribeFromHighlights?: () => void;
 
     constructor({
         searchService,
         metricService,
         esCallbacks,
+        onHighlightsChange,
     }: {
         searchService: SearchService;
         metricService: MetricService;
         esCallbacks: ESCallbacks<ESBaseMessage, NormalizedSearchParams, ESMessageContent>;
+        /** called when the highlights of the current search change, and when the current search changes or goes away */
+        onHighlightsChange: () => void;
     }) {
         this.searchService = searchService;
         this.metricService = metricService;
         this.esCallbacks = esCallbacks;
+        this.onHighlightsChange = onHighlightsChange;
+    }
+
+    /** The search whose results the list shows, if any. */
+    get currentSearch(): Search | undefined {
+        return this.lastSearch;
     }
 
     async encryptedSearch(setResultsList: ESSetResultsList<ESBaseMessage, ESMessageContent>) {
@@ -118,11 +129,12 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
         } else {
             this.lastSearch?.dispose();
             this.coalescedResults?.cancel();
-            this.lastSearch = this.searchService.search(esSearchParams);
+            const search = this.searchService.search(esSearchParams);
+            this.setCurrentSearch(search);
             // Content search streams a full snapshot per bucket; coalesce those to one dispatch per
             // frame so a large query doesn't flood the store with hundreds of synchronous updates.
             this.coalescedResults = new FrameCoalescer(setResultsList);
-            this.lastSearch.onResults.subscribe((results) => this.coalescedResults?.schedule(results));
+            search.onResults.subscribe((results) => this.coalescedResults?.schedule(results));
             // waits for an error before the first results.
             // needed because of the awkward error handling model in
             // useApplyEncryptedSearch that mixes a streaming model
@@ -131,9 +143,9 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
             // and the onDisposed event on Search.
             let outcome;
             try {
-                outcome = await errorBeforeFirstResults(this.lastSearch);
+                outcome = await errorBeforeFirstResults(search);
             } catch (err) {
-                this.lastSearch = undefined;
+                this.setCurrentSearch(undefined);
                 this.coalescedResults?.cancel();
                 throw err;
             }
@@ -141,12 +153,12 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
                 // There was no index to query, so nothing was searched and nothing was reported.
                 // Hand the query to the server, and keep no search around — otherwise the next
                 // identical query would take the `canServe` path above and return its empty state.
-                this.lastSearch = undefined;
+                this.setCurrentSearch(undefined);
                 this.coalescedResults?.cancel();
                 return false;
             }
             if (outcome === 'completed') {
-                const resultCount = this.lastSearch.results?.length ?? 0;
+                const resultCount = search.results?.length ?? 0;
                 this.metricService.searchCompleted({
                     hasResults: resultCount > 0,
                     status: 'success',
@@ -167,7 +179,20 @@ export class SearchAdapter implements Pick<FunctionsV2, 'encryptedSearch' | 'isS
 
     leaveSearch() {
         this.lastSearch?.dispose();
-        this.lastSearch = undefined;
+        this.setCurrentSearch(undefined);
         this.coalescedResults?.cancel();
+    }
+
+    /** Moves the highlights subscription to `search`, whose highlights are now the ones that show. */
+    private setCurrentSearch(search: Search | undefined) {
+        if (search === this.lastSearch) {
+            return;
+        }
+        this.unsubscribeFromHighlights?.();
+        this.unsubscribeFromHighlights = search?.onHighlightsChange.subscribe(() => {
+            this.onHighlightsChange();
+        });
+        this.lastSearch = search;
+        this.onHighlightsChange();
     }
 }
