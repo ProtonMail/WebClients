@@ -81,3 +81,14 @@
     --optional-background-elevated: white;
     --optional-background-lowered: #f3f4f6;
 }
+
+:root[data-ngc],
+:root[data-ngc] .ui-standard {
+    --optional-navigation-current-item-background-color: var(--interaction-default-active);
+    --optional-canvas-background: #f1f3fd;
+    --optional-canvas-padding: calc(var(--space-1) * 2.5);
+    --optional-canvas-radius: var(--border-radius-xl);
+    --optional-canvas-border: 1px solid var(--border-weak);
+    --optional-border-radius: 8;
+    --optional-drawerappsection-background-color: rgb(197 201 248 / 0.1);
+}

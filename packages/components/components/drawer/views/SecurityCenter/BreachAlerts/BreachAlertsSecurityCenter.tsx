@@ -211,7 +211,7 @@ const BreachAlertsSecurityCenter = () => {
                     if (!hasAlertsEnabled) {
                         return (
                             <DrawerAppSection>
-                                <div className="flex flex-nowrap items-center gap-2 mt-2">
+                                <div className={clsx('flex flex-nowrap items-center gap-2 mt-2', isNgc && 'px-4')}>
                                     <div className="shrink-0 flex">
                                         <img src={ProtonSentinelPlusLogo} alt="" width={22} />
                                     </div>
@@ -226,7 +226,7 @@ const BreachAlertsSecurityCenter = () => {
                                         className="shrink-0"
                                     />
                                 </div>
-                                <p className="mt-1 mb-2 text-sm color-weak">
+                                <p className={clsx('mt-1 mb-2 text-sm color-weak', isNgc && 'px-4')}>
                                     {
                                         // translator: full sentence is: Get notified if your password or other data was leaked from a third-party service. <Learn more>
                                         c('Security Center - Info')

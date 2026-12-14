@@ -456,6 +456,10 @@ html,
 			border-start-end-radius: var(--border-radius-lg);
 			overflow: hidden;
 		}
+
+		:where(:root[data-ngc]) & {
+			border-start-end-radius: var(--border-radius-xl);
+		}
 	}
 }
 

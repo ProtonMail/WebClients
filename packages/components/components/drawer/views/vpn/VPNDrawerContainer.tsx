@@ -17,6 +17,7 @@ import { VPN_HUB_URL } from '@proton/shared/lib/vpn/constants';
 
 import DrawerAppScrollContainer from '../shared/DrawerAppScrollContainer';
 import DrawerAppSection from '../shared/DrawerAppSection';
+import DrawerNgcInset from '../shared/DrawerNgcInset';
 import GetVPNApp from './GetVPNApp';
 import VPNFAQ from './VPNFAQ';
 import VPNStatusDrawerApp from './VPNStatusDrawerApp';
@@ -73,11 +74,13 @@ const VPNDrawerContainer = () => {
         return (
             <DrawerAppScrollContainer>
                 <DrawerAppSection>
-                    <p className="my-2">{c('Error')
-                        .t`Unable to load VPN dashboard. Please check your connection and try again.`}</p>
-                    <Button fullWidth className="mb-2" onClick={() => withLoading(fetchConnectionInformation())}>
-                        {c('Action').t`Try again`}
-                    </Button>
+                    <DrawerNgcInset>
+                        <p className="my-2">{c('Error')
+                            .t`Unable to load VPN dashboard. Please check your connection and try again.`}</p>
+                        <Button fullWidth className="mb-2" onClick={() => withLoading(fetchConnectionInformation())}>
+                            {c('Action').t`Try again`}
+                        </Button>
+                    </DrawerNgcInset>
                 </DrawerAppSection>
             </DrawerAppScrollContainer>
         );

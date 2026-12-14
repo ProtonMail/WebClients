@@ -16,7 +16,11 @@
 		&:focus,
 		&:focus-within {
 			background-color: var(--drawerappsection-background-color);
-			border: 1px solid var(--border-weak);
+			border: 1px solid transparent;
+		}
+
+		& > :last-child {
+			border-block-end: 0;
 		}
 	}
 }

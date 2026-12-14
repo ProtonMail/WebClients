@@ -36,47 +36,62 @@ const PrivateAppContainer = ({ header, sidebar, children, top, bottom, container
         target.focus();
     };
 
-    return (
-        <>
-            <div className={clsx('flex flex-row flex-nowrap h-full', isNgc && 'canvas-app')}>
+    // First in the page, before the top banners, which can hold links and buttons
+    const skipLink = (
+        <a href={`#${MAIN_CONTENT_ID}`} className="sr-only sr-only-focusable" onClick={focusMainContent}>
+            {c('Action').t`Skip to main content`}
+        </a>
+    );
+
+    const app = (
+        <div className={clsx('flex flex-row flex-nowrap', isNgc ? 'canvas-app flex-1 min-h-0' : 'h-full')}>
+            <div
+                className="content-container flex flex-column flex-nowrap overflow-hidden flex-1 relative"
+                ref={containerRef}
+            >
+                {!isNgc && skipLink}
+                {!isNgc && top}
                 <div
-                    className="content-container flex flex-column flex-nowrap overflow-hidden flex-1 relative"
-                    ref={containerRef}
+                    className={clsx(
+                        'flex-auto flex flex-column flex-nowrap reset4print',
+                        !isNgc && 'content ui-prominent'
+                    )}
                 >
-                    {/* First in the page, before the top banners, which can hold links and buttons */}
-                    <a href={`#${MAIN_CONTENT_ID}`} className="sr-only sr-only-focusable" onClick={focusMainContent}>
-                        {c('Action').t`Skip to main content`}
-                    </a>
-                    {top}
-                    <div
-                        className={clsx(
-                            'flex-auto flex flex-column flex-nowrap reset4print',
-                            !isNgc && 'content ui-prominent'
-                        )}
-                    >
-                        <div className={clsx('flex flex-1 flex-nowrap', isNgc && 'canvas-gap')}>
-                            {sidebar}
-                            <div className="flex flex-column flex-1 flex-nowrap reset4print">
-                                <div className="flex flex-1 flex-nowrap">
-                                    <div
-                                        ref={mainColumnRef}
-                                        className={clsx(
-                                            'main ui-standard flex flex-column flex-nowrap flex-1 reset4print outline-none--at-all',
-                                            isNgc && 'canvas-radius canvas-border'
-                                        )}
-                                    >
-                                        {header}
-                                        {children}
-                                    </div>
+                    <div className={clsx('flex flex-1 flex-nowrap', isNgc && 'canvas-gap')}>
+                        {sidebar}
+                        <div className="flex flex-column flex-1 flex-nowrap reset4print">
+                            <div className="flex flex-1 flex-nowrap">
+                                <div
+                                    ref={mainColumnRef}
+                                    className={clsx(
+                                        'main ui-standard flex flex-column flex-nowrap flex-1 reset4print outline-none--at-all',
+                                        isNgc && 'canvas-radius canvas-border'
+                                    )}
+                                >
+                                    {header}
+                                    {children}
                                 </div>
                             </div>
                         </div>
                     </div>
-                    {bottom}
                 </div>
-                {drawerApp}
+                {bottom}
             </div>
-        </>
+            {drawerApp}
+        </div>
+    );
+
+    if (!isNgc) {
+        return app;
+    }
+
+    // NGC: the top banners sit above the canvas, not inside the content container
+    return (
+        <div className="flex flex-column flex-nowrap h-full">
+            {skipLink}
+            {top}
+            {app}
+        </div>
     );
 };
 

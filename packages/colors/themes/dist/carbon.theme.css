@@ -105,4 +105,17 @@
   --optional-canvas-radius: var(--border-radius-xl);
   --optional-canvas-border: 1px solid var(--border-weak);
   --optional-drawerappsection-background-color: rgb(255 255 255 / 0.05);
+  --background-norm: #1f1f1f;
+  --background-weak: #303030;
+  --background-strong: #3d3d3d;
+  --background-invert: white;
+  --interaction-weak-minor-2: #151515;
+  --interaction-weak-minor-1: #1f1f1f;
+  --interaction-weak: #303030;
+  --interaction-weak-major-1: #3d3d3d;
+  --interaction-weak-major-2: #5c5c5c;
+  --interaction-weak-major-3: #707070;
+  --field-norm: #5c5c5c;
+  --field-hover: #707070;
+  --field-disabled: #3d3d3d;
 }

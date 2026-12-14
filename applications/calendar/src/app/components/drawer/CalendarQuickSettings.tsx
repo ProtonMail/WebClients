@@ -20,6 +20,7 @@ import QuickSettingsSectionRow from '@proton/components/components/drawer/views/
 import DrawerAppHeadline from '@proton/components/components/drawer/views/shared/DrawerAppHeadline';
 import DrawerAppScrollContainer from '@proton/components/components/drawer/views/shared/DrawerAppScrollContainer';
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
+import DrawerNgcInset from '@proton/components/components/drawer/views/shared/DrawerNgcInset';
 import Info from '@proton/components/components/link/Info';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
 import Toggle from '@proton/components/components/toggle/Toggle';
@@ -29,6 +30,7 @@ import useEventManager from '@proton/components/hooks/useEventManager';
 import useLoading from '@proton/hooks/useLoading';
 import { updateCalendarUserSettings } from '@proton/shared/lib/api/calendars';
 import type { CalendarUserSettings } from '@proton/shared/lib/interfaces/calendar/Calendar';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 
 import NukeSearchIndexButton from '../../containers/calendar/confirmationModals/NukeSearchIndexButton';
 
@@ -49,6 +51,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
     const [loadingView, withLoadingView] = useLoading();
 
     const [confirmModal, showConfirmModal] = useConfirmActionModal();
+    const isNgc = useIsNgc();
 
     const handleChange = async (data: Partial<CalendarUserSettings>) => {
         await api(updateCalendarUserSettings(data));
@@ -74,6 +77,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
             <DrawerAppSection>
                 <QuickSettingsSectionRow
                     label={c('Label').t`Default view`}
+                    isNgc={isNgc}
                     labelInfo={<Info title={c('Info').t`Week and month views only apply to desktop.`} />}
                     action={
                         <ViewPreferenceSelector
@@ -89,6 +93,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
 
                 <QuickSettingsSectionRow
                     label={c('Label').t`Week start`}
+                    isNgc={isNgc}
                     action={
                         <WeekStartSelector className="quickSettingsSectionRow-select w-auto" unstyledSelect shortText />
                     }
@@ -96,6 +101,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
 
                 <QuickSettingsSectionRow
                     label={c('Label').t`Show week numbers`}
+                    isNgc={isNgc}
                     action={
                         <Toggle
                             id="week-numbers-display"
@@ -111,11 +117,15 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
             </DrawerAppSection>
 
             <DrawerAppSection>
-                <DrawerAppHeadline>{c('Label').t`Time zone`}</DrawerAppHeadline>
+                <DrawerNgcInset>
+                    <DrawerAppHeadline>{c('Label').t`Time zone`}</DrawerAppHeadline>
+                </DrawerNgcInset>
 
                 <QuickSettingsSectionRow
                     // translator: As in Primary time zone
                     label={c('Label').t`Primary`}
+                    isNgc={isNgc}
+                    hasBottomBorder={false}
                     action={
                         <PrimaryTimezoneSelector
                             id="primary-timezone"
@@ -133,6 +143,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
                 <QuickSettingsSectionRow
                     // translator: As in "Show secondary time zone"
                     label={c('Label').t`Secondary time zone`}
+                    isNgc={isNgc}
                     action={<ShowSecondaryTimezoneToggle calendarUserSettings={calendarUserSettings} />}
                 />
 
@@ -140,6 +151,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
                     <QuickSettingsSectionRow
                         // translator: As in secondary time zone
                         label={c('Label').t`Secondary`}
+                        isNgc={isNgc}
                         action={
                             <SecondaryTimezoneSelector
                                 id="secondary-timezone"
@@ -159,6 +171,7 @@ const CalendarQuickSettings = ({ onBackFromSearch }: Props) => {
             <DrawerAppSection>
                 <QuickSettingsSectionRow
                     label={c('Label').t`Keyboard shortcuts`}
+                    isNgc={isNgc}
                     labelInfo={
                         <Info
                             title={c('Info').t`Open shortcut cheat sheet`}

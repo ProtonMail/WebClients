@@ -1,5 +1,3 @@
-import React from 'react';
-
 import ListPagination from './MailboxListPagination';
 import { useMailboxListContext } from './MailboxListProvider';
 
@@ -7,7 +5,7 @@ const ListPaginationWrapper = () => {
     const { page, total, handlePrevious, handleNext, mailboxListLoading, handlePage } = useMailboxListContext();
 
     if (total <= 1) {
-        return null;
+        return <div className="flex-1 bg-norm" />;
     }
 
     return (

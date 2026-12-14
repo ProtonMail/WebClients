@@ -26,6 +26,10 @@
 
 	&--heavy {
 		block-size: rem(45);
+
+		:where(:root[data-ngc]) & {
+			block-size: rem(50);
+		}
 	}
 
 	&--in-container {
@@ -47,6 +51,10 @@
 		border-radius: var(--border-radius-md);
 		border: 1px solid transparent;
 		block-size: var(--height-toolbar-button);
+
+		:where(:root[data-ngc]) & {
+			border-radius: var(--border-radius-lg);
+		}
 
 		&--small {
 			--height-toolbar-button: #{rem(28)};

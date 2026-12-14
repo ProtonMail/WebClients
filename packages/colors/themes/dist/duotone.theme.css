@@ -82,12 +82,8 @@
   --optional-background-lowered: #f8f8f6;
   --optional-background-elevated: white;
   --optional-email-item-read-text-color: #3d3c3c;
-  --optional-email-item-selected-background-color: var(
-    --interaction-norm-major-1
-  );
-  --optional-email-item-selected-icon-background-color: var(
-    --interaction-norm-major-3
-  );
+  --optional-email-item-selected-background-color: var(--interaction-norm-major-1);
+  --optional-email-item-selected-icon-background-color: var(--interaction-norm-major-3);
   --optional-shadow-primary-color: 109 74 255;
   --optional-link-norm: initial;
   --optional-link-hover: initial;
@@ -104,7 +100,6 @@
   --optional-bg-promotion-bw-button: var(--background-invert);
   --optional-text-promotion-bw-button: var(--text-invert);
 }
-
 :root[data-ngc],
 :root[data-ngc] .ui-standard {
   --interaction-norm-major-1: #6441e6;
@@ -113,34 +108,30 @@
   --optional-interaction-ngc-secondary: #f6f7fe;
   --optional-interaction-ngc-secondary-hover: #f1f3fd;
   --optional-interaction-ngc-secondary-active: #e8eafc;
-  --interaction-weak-minor-2: #f2f2f2;
+  --interaction-weak-minor-2: #f1f3fd;
   --interaction-weak-minor-1: #f3f2f6;
   --interaction-weak: #f6f7fe;
-  --interaction-weak-major-1: #f0e9fc;
-  --interaction-weak-major-2: #ebe0fa;
+  --interaction-weak-major-1: #f1f3fd;
+  --interaction-weak-major-2: #e8eafc;
   --interaction-weak-major-3: #dcc8f6;
   --interaction-weak-contrast: #ffffff;
   --border-norm: #dee1fb;
   --border-weak: #e8eafc;
   --text-weak: #707070;
   --background-weak: #f6f7fe;
-  --interaction-default-hover: #f6f7fe;
-  --interaction-default-active: #e8eafc;
   --optional-navigation-current-item-background-color: var(--interaction-default-active);
   --optional-canvas-background: #f1f3fd;
   --optional-canvas-padding: calc(var(--space-1) * 2.5);
   --optional-canvas-radius: var(--border-radius-xl);
   --optional-canvas-border: 1px solid var(--border-weak);
   --optional-email-item-read-background-color: #f9fafe;
-  --optional-email-list-background-color: var(--background-norm);
+  --optional-email-list-background-color: #f9fafe;
   --optional-email-item-read-icon-background-color: #e8eafc;
   --optional-drawerappsection-background-color: rgb(197 201 248 / 0.1);
 }
-
 :root[data-ngc] .navigation-link-header-group-control {
   --interaction-default: var(--interaction-weak);
 }
-
 
 .ui-prominent {
   --primary-minor-2: #1c1633;
@@ -223,16 +214,14 @@
   --optional-logo-text-product-color: white;
   --optional-shadow-primary-color: 109 74 255;
 }
-
-
 :root[data-ngc] .ui-prominent {
   --text-weak: rgb(255 255 255 / 0.7);
   --interaction-default-hover: rgb(255 255 255 / 0.14);
   --interaction-weak: rgb(255 255 255 / 0.04);
   --optional-navigation-current-item-background-color: rgb(255 255 255 / 0.14);
   --optional-canvas-border: 1px solid var(--background-norm);
+  --optional-sidebar-background-color: #221e3e;
 }
-
 :root[data-ngc] .ui-prominent .navigation-link-header-group-control {
   --text-weak: rgb(255 255 255 / 0.7);
 }
