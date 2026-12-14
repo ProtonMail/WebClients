@@ -1,6 +1,4 @@
 import type { Feature } from '@proton/features/interface';
-import type { APP_NAMES } from '@proton/shared/lib/constants';
-import { APPS } from '@proton/shared/lib/constants';
 import { doesNotSupportEarlyAccessVersion } from '@proton/shared/lib/helpers/browser';
 import { getItem, removeItem, setItem } from '@proton/shared/lib/helpers/sessionStorage';
 import type { Environment } from '@proton/shared/lib/interfaces/Environment';
@@ -38,11 +36,9 @@ const removeCurrentRetries = () => {
 export const handleEarlyAccessDesynchronization = ({
     userSettings,
     earlyAccessScope,
-    appName,
 }: {
     userSettings: UserSettings;
     earlyAccessScope: Feature<Environment> | undefined;
-    appName: APP_NAMES;
 }) => {
     if (doesNotSupportEarlyAccessVersion()) {
         return;
@@ -63,10 +59,7 @@ export const handleEarlyAccessDesynchronization = ({
         : undefined;
     const targetEnvironment = getTargetEnvironment(earlyAccessScope, Boolean(userSettings.EarlyAccess));
     const environmentIsDesynchronized = normalizedVersionCookieAtLoad !== targetEnvironment;
-    const isVpnSettings = appName === APPS.PROTONVPN_SETTINGS;
-
-    const shouldUpdateToEarlyAccessVersion = !isVpnSettings && environmentIsDesynchronized;
-    if (shouldUpdateToEarlyAccessVersion) {
+    if (environmentIsDesynchronized) {
         return () => {
             // Stop any pending requests. This is to avoid race conditions with the server
             // setting the old cookie value instead of the new one that is being set

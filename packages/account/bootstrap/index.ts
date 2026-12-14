@@ -543,16 +543,13 @@ export const enableTelemetryBasedOnUserSettings = ({ userSettings }: { userSetti
 const initEarlyAccess = ({
     userSettings,
     earlyAccessScope,
-    appName,
 }: {
-    appName: APP_NAMES;
     userSettings: UserSettings;
     earlyAccessScope: Feature<Environment> | undefined;
 }) => {
     const refresh = handleEarlyAccessDesynchronization({
         userSettings,
         earlyAccessScope,
-        appName,
     });
     if (refresh) {
         refresh();
@@ -562,6 +559,7 @@ const initEarlyAccess = ({
 
 export const postLoad = async (
     args: Parameters<typeof initEarlyAccess>[0] & {
+        appName: APP_NAMES;
         history: History;
         authentication: AuthenticationStore;
     }

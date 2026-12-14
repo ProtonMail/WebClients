@@ -17,8 +17,6 @@ import { calendarEventLoopV6 } from '@proton/calendar/calendarEventLoop';
 import { createCalendarModelEventManager } from '@proton/calendar/calendarModelEventManager';
 import { initMainHost } from '@proton/cross-storage/host';
 import { listenFreeTrialSessionExpiration } from '@proton/desktop/endOfTrialHelpers';
-import { FeatureCode } from '@proton/features/interface';
-import { fetchFeatures } from '@proton/features/reducer';
 import { contactEventLoopV6 } from '@proton/mail/store/contactEventLoop';
 import { mailEventLoopV6 } from '@proton/mail/store/mailEventLoop';
 import createApi from '@proton/shared/lib/api/createApi';
@@ -105,18 +103,14 @@ export const bootstrapApp = async ({ config }: { config: ProtonConfig }) => {
         }
 
         const loadUser = async () => {
-            const [user, userSettings, features] = await Promise.all([
-                dispatch(userThunk()),
-                dispatch(userSettingsThunk()),
-                dispatch(fetchFeatures([FeatureCode.EarlyAccessScope])),
-            ]);
+            const [user, userSettings] = await Promise.all([dispatch(userThunk()), dispatch(userSettingsThunk())]);
 
             dispatch(welcomeFlagsActions.initial(userSettings));
 
             bootstrap.enableTelemetryBasedOnUserSettings({ userSettings });
             await bootstrap.loadLocales({ userSettings, locales });
 
-            return { user, userSettings, earlyAccessScope: features[FeatureCode.EarlyAccessScope] };
+            return { user, userSettings };
         };
 
         const userPromise = loadUser();
@@ -151,9 +145,6 @@ export const bootstrapApp = async ({ config }: { config: ProtonConfig }) => {
                 overriddenPageTitle: 'Account',
             });
         }
-
-        // postLoad needs everything to be loaded.
-        await bootstrap.postLoad({ appName, authentication, ...userData, history });
 
         maybeSetAppSubdomainFromRedirectUrl(url);
 
