@@ -7,6 +7,7 @@ import Summary from '@proton/components/components/container/Summary'
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'
 import { IcCross } from '@proton/icons/icons/IcCross'
 import { IcInfoCircle } from '@proton/icons/icons/IcInfoCircle'
+import { IcMinus } from '@proton/icons/icons/IcMinus'
 import type { ReactNode } from 'react'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { c } from 'ttag'
@@ -173,40 +174,42 @@ export function DebugMenu({ docController, editorController, documentState, docu
   const [showUpdateReplayTool, setShowUpdateReplayTool] = useState(false)
   const [shouldPersistAppliedSpreadsheetState, setShouldPersistAppliedSpreadsheetState] = useState(false)
 
+  const containerClassName = clsx(
+    'fixed bottom-2 z-20 flex items-end gap-2',
+    isDocument && 'flex-row-reverse',
+    isSpreadsheet ? 'right-2' : 'left-2',
+  )
+
+  const updateReplayTool = showUpdateReplayTool && (
+    <Suspense fallback={<div>Loading...</div>}>
+      <UpdateReplayTool
+        onClose={() => setShowUpdateReplayTool(false)}
+        editorController={editorController}
+        isSpreadsheet={isSpreadsheet}
+      />
+    </Suspense>
+  )
+
   if (!isOpen) {
     return (
-      <button
-        id="debug-menu-button"
-        className={clsx(
-          'fixed bottom-2 z-20 flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-2 hover:bg-[--background-strong]',
-          isSpreadsheet ? 'right-2' : 'left-2',
-        )}
-        onClick={() => setIsOpen(true)}
-        data-testid="debug-menu-button"
-      >
-        <div className="sr-only">Debug menu</div>
-        <IcCogWheel className="h-4 w-4" />
-      </button>
+      <div className={containerClassName}>
+        {updateReplayTool}
+        <button
+          id="debug-menu-button"
+          className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-2 hover:bg-[--background-strong]"
+          onClick={() => setIsOpen(true)}
+          data-testid="debug-menu-button"
+        >
+          <div className="sr-only">Debug menu</div>
+          <IcCogWheel className="h-4 w-4" />
+        </button>
+      </div>
     )
   }
 
   return (
-    <div
-      className={clsx(
-        'fixed bottom-2 z-20 flex items-end gap-2',
-        isDocument && 'flex-row-reverse',
-        isSpreadsheet ? 'right-2' : 'left-2',
-      )}
-    >
-      {showUpdateReplayTool && (
-        <Suspense fallback={<div>Loading...</div>}>
-          <UpdateReplayTool
-            onClose={() => setShowUpdateReplayTool(false)}
-            editorController={editorController}
-            isSpreadsheet={isSpreadsheet}
-          />
-        </Suspense>
-      )}
+    <div className={containerClassName}>
+      {updateReplayTool}
       <div
         id="debug-menu"
         className={clsx(
@@ -216,13 +219,28 @@ export function DebugMenu({ docController, editorController, documentState, docu
       >
         <div className="mt-1 flex items-center justify-between gap-2 px-2 font-semibold">
           <div>Debug menu</div>
-          <button
-            className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
-            onClick={() => setIsOpen(false)}
-          >
-            <div className="sr-only">Close menu</div>
-            <IcCross className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex gap-1">
+            {showUpdateReplayTool && (
+              <button
+                className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
+                onClick={() => setIsOpen(false)}
+                title="Minimize, keeping the Update Replay Tool open"
+              >
+                <div className="sr-only">Minimize menu</div>
+                <IcMinus className="h-3.5 w-3.5" />
+              </button>
+            )}
+            <button
+              className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
+              onClick={() => {
+                setIsOpen(false)
+                setShowUpdateReplayTool(false)
+              }}
+            >
+              <div className="sr-only">Close menu</div>
+              <IcCross className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
         <div className="mb-1 flex max-h-[min(42rem,calc(100vh-2rem))] flex-col flex-nowrap gap-2 overflow-y-auto px-1 *:flex-shrink-0">
           {!isSpreadsheet && <EngineSetting />}

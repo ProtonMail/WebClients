@@ -17,6 +17,14 @@ vi.mock('@proton/app-context/useNotifications', () => ({
   useNotifications: () => ({ createNotification: vi.fn() }),
 }))
 
+vi.mock('./UpdateReplayTool', () => ({
+  default: ({ onClose }: { onClose: () => void }) => (
+    <div data-testid="update-replay-tool">
+      <button onClick={onClose}>Close Update Replay Tool</button>
+    </div>
+  ),
+}))
+
 const SPREADSHEET_STATE = { sheets: [{ sheetId: 1 }] }
 
 function renderMenu(documentType: 'doc' | 'sheet') {
@@ -57,6 +65,28 @@ async function applySpreadsheetStateFromFile() {
 }
 
 describe('DebugMenu', () => {
+  it.each(['doc', 'sheet'] as const)(
+    'minimizes to its button while keeping the Update Replay Tool open, in a %s',
+    async (documentType) => {
+      renderMenu(documentType)
+      await userEvent.click(screen.getByTestId('debug-menu-button'))
+      expect(screen.queryByRole('button', { name: 'Minimize menu' })).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Open Update Replay Tool' }))
+      await screen.findByTestId('update-replay-tool')
+
+      await userEvent.click(screen.getByRole('button', { name: 'Minimize menu' }))
+
+      expect(screen.queryByTestId('debug-menu')).not.toBeInTheDocument()
+      expect(screen.getByTestId('update-replay-tool')).toBeInTheDocument()
+
+      await userEvent.click(screen.getByTestId('debug-menu-button'))
+      expect(screen.getByTestId('debug-menu')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Close menu' }))
+      expect(screen.queryByTestId('debug-menu')).not.toBeInTheDocument()
+      expect(screen.queryByTestId('update-replay-tool')).not.toBeInTheDocument()
+    },
+  )
+
   it('applies a spreadsheet state from a file without persisting it by default', async () => {
     const { editorController } = renderSpreadsheetMenu()
     await userEvent.click(screen.getByTestId('debug-menu-button'))

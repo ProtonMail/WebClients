@@ -7,6 +7,7 @@ import Details from '@proton/components/components/container/Details'
 import Summary from '@proton/components/components/container/Summary'
 import { IcCogWheel } from '@proton/icons/icons/IcCogWheel'
 import { IcCross } from '@proton/icons/icons/IcCross'
+import { IcMinus } from '@proton/icons/icons/IcMinus'
 import downloadFile from '@proton/shared/lib/helpers/downloadFile'
 import humanSize from '@proton/shared/lib/helpers/humanSize'
 import { DocsApiError, SeedError, SquashError, version } from '@proton-docs/realtime-sdk'
@@ -181,43 +182,65 @@ export function DocumentDebugMenu({ session, snapshot, editorInvoker, client }: 
     setCloseState(closed ? { closed: code } : 'notConnected')
   }
 
+  const containerClassName = 'fixed bottom-2 left-2 z-20 flex flex-row-reverse items-end gap-2'
+
+  const updateReplayTool = showUpdateReplayTool && (
+    <Suspense fallback={<div>Loading...</div>}>
+      <UpdateReplayTool
+        onClose={() => setShowUpdateReplayTool(false)}
+        editorInvoker={editorInvoker}
+        persistUpdate={(update) => session.sendUpdate(update)}
+      />
+    </Suspense>
+  )
+
   if (!isOpen) {
     return (
-      <button
-        className="fixed bottom-2 left-2 z-20 flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-2 hover:bg-[--background-strong]"
-        onClick={() => setIsOpen(true)}
-        data-testid="debug-menu-button"
-      >
-        <div className="sr-only">Debug menu</div>
-        <IcCogWheel className="h-4 w-4" />
-      </button>
+      <div className={containerClassName}>
+        {updateReplayTool}
+        <button
+          className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-2 hover:bg-[--background-strong]"
+          onClick={() => setIsOpen(true)}
+          data-testid="debug-menu-button"
+        >
+          <div className="sr-only">Debug menu</div>
+          <IcCogWheel className="h-4 w-4" />
+        </button>
+      </div>
     )
   }
 
   return (
-    <div className="fixed bottom-2 left-2 z-20 flex flex-row-reverse items-end gap-2">
-      {showUpdateReplayTool && (
-        <Suspense fallback={<div>Loading...</div>}>
-          <UpdateReplayTool
-            onClose={() => setShowUpdateReplayTool(false)}
-            editorInvoker={editorInvoker}
-            persistUpdate={(update) => session.sendUpdate(update)}
-          />
-        </Suspense>
-      )}
+    <div className={containerClassName}>
+      {updateReplayTool}
       <div
         className="flex w-[22rem] max-w-[calc(100vw-1rem)] flex-col flex-nowrap gap-2 rounded border border-[--border-weak] bg-[--background-weak] px-1 py-1 [&_button]:flex [&_button]:items-center [&_button]:justify-between [&_button]:gap-3 [&_button]:text-left"
         data-testid="debug-menu"
       >
         <div className="mt-1 flex items-center justify-between gap-2 px-2 font-semibold">
           <div>Debug menu</div>
-          <button
-            className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
-            onClick={() => setIsOpen(false)}
-          >
-            <div className="sr-only">Close menu</div>
-            <IcCross className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex gap-1">
+            {showUpdateReplayTool && (
+              <button
+                className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
+                onClick={() => setIsOpen(false)}
+                title="Minimize, keeping the Update Replay Tool open"
+              >
+                <div className="sr-only">Minimize menu</div>
+                <IcMinus className="h-3.5 w-3.5" />
+              </button>
+            )}
+            <button
+              className="flex items-center justify-center rounded-full border border-[--border-weak] bg-[--background-weak] p-1 hover:bg-[--background-strong]"
+              onClick={() => {
+                setIsOpen(false)
+                setShowUpdateReplayTool(false)
+              }}
+            >
+              <div className="sr-only">Close menu</div>
+              <IcCross className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
         <div className="mb-1 flex max-h-[min(42rem,calc(100vh-2rem))] flex-col flex-nowrap gap-2 overflow-y-auto px-1 *:flex-shrink-0">
           <EngineSetting />
