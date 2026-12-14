@@ -1,4 +1,4 @@
-use native_messaging::{install, manifest_path, Scope};
+use native_messaging::{install, manifest_path, remove, Scope};
 use std::io;
 use std::path::Path;
 
@@ -41,6 +41,24 @@ pub fn install_all(chromium_binary_path: &Path, firefox_binary_path: &Path) -> V
     let chromium = CHROMIUM_BROWSERS.map(|browser| install_browser(browser, chromium_binary_path));
     let firefox = FIREFOX_BROWSERS.map(|browser| install_browser(browser, firefox_binary_path));
     chromium.into_iter().chain(firefox).collect()
+}
+
+#[derive(Debug)]
+pub struct BrowserRemoval {
+    pub browser: &'static str,
+    pub error: Option<io::Error>,
+}
+
+/// Removes the manifests from every browser. A missing manifest is not an error.
+pub fn remove_all() -> Vec<BrowserRemoval> {
+    CHROMIUM_BROWSERS
+        .into_iter()
+        .chain(FIREFOX_BROWSERS)
+        .map(|browser| BrowserRemoval {
+            browser,
+            error: remove(HOST_NAME, &[browser], Scope::User).err(),
+        })
+        .collect()
 }
 
 fn install_browser(browser: &'static str, binary_path: &Path) -> BrowserInstall {
@@ -178,5 +196,22 @@ mod tests {
         assert!(matches!(outcome_of(&results, "firefox"), InstallOutcome::Installed));
         assert!(home.manifest("BraveSoftware/Brave-Browser").exists());
         assert!(home.manifest("Mozilla").exists());
+    }
+
+    #[test]
+    fn removes_installed_manifests_and_ignores_missing_ones() {
+        let _guard = HOME_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+        let home = FakeHome::new("remove");
+        home.app_data("BraveSoftware/Brave-Browser");
+        let binary = home.root.join("pass-desktop-host");
+        install_all(&binary, &binary);
+
+        let results = remove_all();
+
+        assert_eq!(results.len(), CHROMIUM_BROWSERS.len() + FIREFOX_BROWSERS.len());
+        assert!(results.iter().all(|result| result.error.is_none()));
+        assert!(!home.manifest("BraveSoftware/Brave-Browser").exists());
+        assert!(!home.manifest("Mozilla").exists());
+        assert!(home.root.join("Library/Application Support/BraveSoftware/Brave-Browser").exists());
     }
 }

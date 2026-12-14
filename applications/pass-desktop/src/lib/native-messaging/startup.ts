@@ -25,6 +25,19 @@ const logInstallReport = ({ browser, installed, skipped, error }: napi_native_me
     else if (installed) log(`Installed manifest for ${browser}`);
 };
 
+/** Platforms without native messaging remove the manifests that older versions wrote:
+ * they point browsers at a host path that may not exist. */
+export const removeNativeMessagingManifests = async () => {
+    try {
+        const reports = await napi_native_messaging.remove();
+        reports.forEach(({ browser, error }) => {
+            if (error) logger.warn(`[NativeMessaging] Manifest removal failed for ${browser}`, error);
+        });
+    } catch (error) {
+        logger.warn('[NativeMessaging] Manifest removal failed', error);
+    }
+};
+
 export const nativeMessaging = async (
     app: Electron.App,
     getWindow: () => MaybeNull<BrowserWindow>,

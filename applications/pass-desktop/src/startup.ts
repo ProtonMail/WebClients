@@ -8,7 +8,7 @@ import contextMenu from './lib/context-menu';
 import { setupIpcHandlers as info } from './lib/install-info';
 import { setupIpcHandlers as nativeMacOS } from './lib/native-macos';
 import { setupInstallReportHandler } from './lib/native-messaging/install-report';
-import { nativeMessaging } from './lib/native-messaging/startup';
+import { nativeMessaging, removeNativeMessagingManifests } from './lib/native-messaging/startup';
 import { setupIpcHandlers as navigation } from './lib/navigation';
 import { setupIpcHandlers as sshAgent } from './lib/ssh-agent';
 import { setupIpcHandlers as sessionStorage } from './lib/storage/storage.ipc';
@@ -17,7 +17,7 @@ import { setupIpcHandlers as theming } from './lib/theming';
 import { setupIpcHandlers as update } from './lib/updater/ipc';
 import { setupIpcHandlers as window } from './lib/window';
 import type { PassElectronContext } from './types';
-import { isE2E } from './utils/platform';
+import { isE2E, isLinux } from './utils/platform';
 import { handleSquirrelEvents } from './utils/squirrel';
 
 export const startup = async (app: Electron.App, ctx: PassElectronContext) => {
@@ -45,10 +45,17 @@ export const startup = async (app: Electron.App, ctx: PassElectronContext) => {
         () => ctx.session
     );
 
-    const resolveInstallReport = setupInstallReportHandler();
-    if (isE2E()) resolveInstallReport([]);
+    /** Native messaging only serves desktop unlock, which Linux doesn't support:
+     * the Linux package ships no host. Supporting it means shipping the host first. */
+    const skipNativeMessaging = isE2E() || isLinux();
 
-    const shutdownNativeMessaging = isE2E() ? noop : await nativeMessaging(app, () => ctx.window, resolveInstallReport);
+    const resolveInstallReport = setupInstallReportHandler();
+    if (skipNativeMessaging) resolveInstallReport([]);
+    if (isLinux()) void removeNativeMessagingManifests();
+
+    const shutdownNativeMessaging = skipNativeMessaging
+        ? noop
+        : await nativeMessaging(app, () => ctx.window, resolveInstallReport);
 
     // Return cleanup function
     return async () => {
