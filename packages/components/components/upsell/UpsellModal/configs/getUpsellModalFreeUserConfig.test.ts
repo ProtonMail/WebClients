@@ -3,8 +3,9 @@ import { COUPON_CODES, CYCLE, PLANS, PLAN_NAMES, PLAN_TYPES } from '@proton/paym
 import type { Currency, PaymentsApi } from '@proton/payments/core/interface';
 import type { Plan } from '@proton/shared/lib/payments/plan/interface';
 
+import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../helpers/getUpsellModalOneDollarOfferConfig';
 import type { UpsellModalConfigParams } from '../interface';
-import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE, getUpsellModalFreeUserConfig } from './getUpsellModalFreeUserConfig';
+import { getUpsellModalFreeUserConfig } from './getUpsellModalFreeUserConfig';
 
 vi.mock('@proton/payments/core/checkout');
 vi.mock('@proton/payments/core/subscription/selected-plan', () => ({
