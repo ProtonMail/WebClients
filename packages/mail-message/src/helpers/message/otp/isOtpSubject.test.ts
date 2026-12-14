@@ -1,4 +1,4 @@
-import { isOtpSubject } from './isOtpSubject';
+import { hasLooseOtpKeyword, isOtpSubject } from './isOtpSubject';
 
 describe('isOtpSubject', () => {
     // Ported regression suite — see otp PORTING notes §7.
@@ -69,6 +69,44 @@ describe('isOtpSubject', () => {
 
         it('is inert without a sender', () => {
             expect(isOtpSubject('Your Spotify code')).toBe(false);
+        });
+    });
+});
+
+describe('hasLooseOtpKeyword', () => {
+    describe('matches a subject with a single code-related word', () => {
+        it.each([
+            'Verify your email',
+            'Confirm your email address',
+            'Sign in to Notion',
+            'Your PIN',
+            'Security verification required',
+            'Vérifiez votre adresse e-mail',
+            'Connexion à votre compte',
+            'Código Netflix',
+            'Inicio de sesión en tu cuenta',
+            'Ativação da sua conta',
+            'Login na sua conta',
+            'Anmeldung bei Zoom',
+            'Sicherheitsüberprüfung',
+        ])('%s', (subject) => {
+            expect(hasLooseOtpKeyword(subject)).toBe(true);
+        });
+    });
+
+    describe('does not match', () => {
+        it.each([
+            "We've got your email! (187753) | Swyft", // a bare number is not a keyword
+            'Alex, thanks for joining Trustpilot',
+            'Welcome to Notion',
+            'Merci pour votre inscription',
+            'Gracias por registrarte',
+            'Sua conta foi criada',
+            'Willkommen bei Zalando',
+            'Use code SAVE20 for 20% off', // promo veto
+            'Download your recovery codes', // codes / download veto
+        ])('%s', (subject) => {
+            expect(hasLooseOtpKeyword(subject)).toBe(false);
         });
     });
 });

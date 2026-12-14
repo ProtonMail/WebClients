@@ -124,8 +124,8 @@ describe('getListOneTimeCode', () => {
         expect(resolve({ element, savedCode: saved('654321', STALE_MS) })?.code).toBeNull();
     });
 
-    it('shows the saved code of a third-party registration message whose subject does not match', () => {
-        const element = buildMessage({ subject: 'Welcome to Example', flags: THIRD_PARTY_REGISTRATION });
+    it('shows the saved code of a third-party registration message whose subject has only a loose code keyword', () => {
+        const element = buildMessage({ subject: 'Verify your email', flags: THIRD_PARTY_REGISTRATION });
 
         expect(resolve({ element, savedCode: saved('654321') })).toEqual({
             code: '654321',
@@ -146,8 +146,8 @@ describe('getListOneTimeCode', () => {
         });
     });
 
-    it('shows the saved code of a third-party registration conversation whose subject does not match', () => {
-        const element = { ...buildConversation({ subject: 'Welcome to Example' }), IsThirdPartyRegistration: true };
+    it('shows the saved code of a third-party registration conversation whose subject has only a loose code keyword', () => {
+        const element = { ...buildConversation({ subject: 'Verify your email' }), IsThirdPartyRegistration: true };
 
         expect(resolve({ element, savedCode: saved('654321') })).toEqual({
             code: '654321',
