@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { type DocumentSession, commentsOf } from './loadDocument'
+import { type DocumentSession, commentsOf } from './documentSession'
 
 /**
  * Has the browser ask before the page is left while `session` holds edits the server has not acknowledged, which a

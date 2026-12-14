@@ -16,7 +16,8 @@ import {
   reportFallback,
   writeFallbackPin,
 } from '~/utils/engineFallback'
-import { type DocumentSession, type LoaderFailure, type LoaderStatus, commentsOf } from './loadDocument'
+import { type DocumentSession, commentsOf } from './documentSession'
+import type { LoaderFailure, LoaderStatus } from './loadDocument'
 import type { AlertProps } from './useStopFollowUps'
 
 /** The Loader failures that are v1's own: its editor, its reading of the document, or its code */

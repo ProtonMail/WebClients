@@ -12,9 +12,7 @@ import type {
   PrivateNodeMeta,
   PublicNodeMeta,
   PublicRealtimeClient,
-  PublicSession,
   RecoveryCondition,
-  Session,
 } from '@proton-docs/realtime-sdk'
 
 import type { FallbackFrameWait } from '~/utils/engineFallback'
@@ -24,6 +22,7 @@ import type { EditorInvoker } from './EditorInvoker'
 import { type BootstrapFailure, classifyBootstrapError } from './classifyBootstrapError'
 import { pushCommentsToEditor } from './comments/pushCommentsToEditor'
 import { type ClientHandlerDependencies, createClientHandler } from './createClientHandler'
+import { type DocumentSession, commentsOf } from './documentSession'
 import { type DocumentRole, getDocumentRole } from './getDocumentRole'
 import { DocsLoadMark, type DocsLoadMarkName, markDocsLoad } from './loadMarks'
 import { type LockCall, isLocked, isRevealPoint } from './loadingScreen'
@@ -70,13 +69,7 @@ export type LoaderStep =
  */
 export type LoaderFailure = 'unsupported' | 'spreadsheet' | 'unreadableUpdate' | 'editorFailed' | BootstrapFailure
 
-/** A member's session, or a visitor's at a share link, which has no squash */
-export type DocumentSession = Session | PublicSession
-
-/** The session's comments, when on: a member's as an admin or editor, a visitor's as a public editor */
-export function commentsOf(session: DocumentSession | undefined): Session['comments'] | undefined {
-  return session && 'comments' in session ? session.comments : undefined
-}
+export { type DocumentSession, commentsOf } from './documentSession'
 
 /** What the page has of the document so far, for the header and the hooks that follow the session and the editor */
 type Opened = {
