@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "konuşuyor"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sizin görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
       ]
     },
     "Accessibility announcement": {
@@ -986,6 +989,24 @@
       ],
       "Zoom out": [
         "Uzaklaştır"
+      ],
+      "Clear whiteboard": [
+        "Yazı tahtasını temizle"
+      ],
+      "Export image": [
+        "Görseli dışa aktar"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "${ presenterName } katılımcısının sunumunu görüntüle"
+      ],
+      "View the presentation": [
+        "Sunumu görüntüle"
+      ],
+      "View whiteboard": [
+        "Yazı tahtasını görüntüle"
+      ],
+      "View your presentation": [
+        "Sunumunuzu görüntüleyin"
       ]
     },
     "Action for camera": {
@@ -1254,6 +1275,9 @@
       ],
       "Website access problem": [
         "Site erişim sorunu"
+      ],
+      "Admin Console problem": [
+        "Yönetici Konsolu sorunu"
       ]
     },
     "Collapsible tooltip": {
@@ -4088,6 +4112,42 @@
       ],
       "Unsupported file": [
         "Dosya desteklenmiyor"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } ve ${ secondSpeakerName } etkin konuşmacılar"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } yazı tahtasını başlattı"
+      ],
+      "A participant is presenting": [
+        "Bir katılımcı sunum yapıyor"
+      ],
+      "A participant started the whiteboard": [
+        "Bir katılımcı yazı tahtasını kullanmaya başladı"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Toplantıya katılan herkes için yazı tahtasındaki her şey silinecek."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "En iyi deneyim için lütfen kameranıza erişimi etkinleştirin."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "En iyi deneyim için lütfen mikrofonunuza ve kameranıza erişimi etkinleştirin."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "En iyi deneyim için lütfen mikrofonunuza erişimi etkinleştirin."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Toplantı tüm katılımcılar için sona erecek ve yazı tahtası silinecek."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Hareket etmek için el aracını kullanarak sürükleyin ya da sürüklerken Boşluk tuşuna basılı tutun"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Toplantıda kalan son kişisiniz. Ayrıldığında yazı tahtası silinecek."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Beyaz tahtayı kullanan son kişisiniz. Ayrıldığınızda silinecek."
       ]
     },
     "Label": {
@@ -4433,6 +4493,15 @@
       ],
       "Uploading ${ file.name }": [
         "${ file.name } yükleniyor"
+      ],
+      "Fill": [
+        "Doldur"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
+      ],
+      "Whiteboard menu": [
+        "Yazı tahtası menüsü"
       ]
     },
     "Link": {
@@ -5314,6 +5383,18 @@
       ],
       "Your changes are not synced yet": [
         "Değişiklikleriniz henüz eşitlenmedi"
+      ],
+      "Clear whiteboard?": [
+        "Yazı tahtası temizlensin mi?"
+      ],
+      "End meeting for everyone?": [
+        "Toplantı herkes için sona erdirilsin mi?"
+      ],
+      "Keyboard shortcuts": [
+        "Klavye kısayolları"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Yazı tahtasını silip ayrılmak ister misiniz?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5403,6 +5484,103 @@
       ],
       "Open in ${ appName } (Beta)": [
         "${ appName } (Beta) ile aç"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } kullanıcı",
+        "${ users } kullanıcı"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Sil"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ya da ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Ok"
+      ],
+      "Delete": [
+        "Sil"
+      ],
+      "Diamond": [
+        "Elmas"
+      ],
+      "Draw": [
+        "Çiz"
+      ],
+      "Ellipse": [
+        "Elips"
+      ],
+      "Eraser": [
+        "Silgi"
+      ],
+      "Frame tool": [
+        "Çerçeve aracı"
+      ],
+      "Hand": [
+        "El"
+      ],
+      "Laser pointer": [
+        "Lazer işaretçisi"
+      ],
+      "Line": [
+        "Satır"
+      ],
+      "Rectangle": [
+        "Dikdörtgen"
+      ],
+      "Redo": [
+        "Yinele"
+      ],
+      "Select all": [
+        "Tümünü seç"
+      ],
+      "Selection": [
+        "Seçim"
+      ],
+      "Text": [
+        "Metin"
+      ],
+      "Undo": [
+        "Geri al"
+      ],
+      "Zoom in": [
+        "Yakınlaştır"
+      ],
+      "Zoom out": [
+        "Uzaklaştır"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Eylemler"
+      ],
+      "Tools": [
+        "Araçlar"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/ay"
+      ],
+      "/user per month": [
+        "/kullanıcı aylık"
       ]
     }
   }

@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "spricht"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Deine Selbstansicht. Verwende die Pfeiltasten oder tippe darauf, um sie in eine andere Ecke zu verschieben."
       ]
     },
     "Accessibility announcement": {
@@ -1216,6 +1219,9 @@
       ],
       "Website access problem": [
         "Zugriffsproblem auf eine Website"
+      ],
+      "Admin Console problem": [
+        "Problem mit der Admin-Konsole"
       ]
     },
     "Collapsible tooltip": {
@@ -3905,6 +3911,12 @@
       ],
       "Unsupported file": [
         "Nicht unterstützte Datei"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } und ${ secondSpeakerName } sprechen gerade"
+      ],
+      "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
+        "Emoji-Reaktionen von ${ LUMO_SHORT_APP_NAME } sind für dich noch nicht verfügbar"
       ]
     },
     "Label": {
@@ -4244,6 +4256,9 @@
       ],
       "Uploading ${ file.name }": [
         "${ file.name } wird hochgeladen"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ]
     },
     "Link": {
@@ -5092,6 +5107,9 @@
       ],
       "Your changes are not synced yet": [
         "Deine Änderungen wurden noch nicht synchronisiert"
+      ],
+      "Keyboard shortcuts": [
+        "Tastaturkürzel"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5181,6 +5199,20 @@
       ],
       "Open in ${ appName } (Beta)": [
         "In ${ appName } (Beta) öffnen"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } Benutzer",
+        "${ users } Benutzer"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/Monat"
+      ],
+      "/user per month": [
+        "/Benutzer pro Monat"
       ]
     }
   }

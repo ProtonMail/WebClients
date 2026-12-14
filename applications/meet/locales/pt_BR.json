@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "falando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sua própria imagem. Use as teclas de seta ou toque nela para movê-la para outro canto."
       ]
     },
     "Accessibility announcement": {
@@ -976,7 +979,7 @@
         "Mostrar pré-visualização"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
-        "Alternar o ${ LUMO_SHORT_APP_NAME }"
+        "Alternar ${ LUMO_SHORT_APP_NAME }"
       ],
       "Try to save again. Saving failed due to: ${ saveError }": [
         "Tente salvar novamente. Erro ao salvar devido a: ${ saveError }"
@@ -986,6 +989,24 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Clear whiteboard": [
+        "Limpar quadro branco"
+      ],
+      "Export image": [
+        "Exportar imagem"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Ver a apresentação de ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Visualizar a apresentação"
+      ],
+      "View whiteboard": [
+        "Visualizar quadro branco"
+      ],
+      "View your presentation": [
+        "Visualizar sua apresentação"
       ]
     },
     "Action for camera": {
@@ -1169,7 +1190,7 @@
     },
     "Bug category": {
       "${ LUMO_SHORT_APP_NAME } problem": [
-        "Problema no ${ LUMO_SHORT_APP_NAME }"
+        "Problema com ${ LUMO_SHORT_APP_NAME }"
       ],
       "Application problem": [
         "Problema no aplicativo"
@@ -1254,6 +1275,9 @@
       ],
       "Website access problem": [
         "Problema de acesso ao site"
+      ],
+      "Admin Console problem": [
+        "Problema no console de administrador"
       ]
     },
     "Collapsible tooltip": {
@@ -3994,7 +4018,7 @@
         "${ fileName }: pré-visualização em baixa resolução"
       ],
       "${ LUMO_SHORT_APP_NAME } emoji reactions are not available to you yet": [
-        "As reações com emoji do ${ LUMO_SHORT_APP_NAME } ainda não estão disponíveis para você"
+        "As reações com emoji de ${ LUMO_SHORT_APP_NAME } ainda não estão disponíveis para você"
       ],
       "All your changes will be lost.": [
         "Todas as suas alterações serão perdidas."
@@ -4088,6 +4112,42 @@
       ],
       "Unsupported file": [
         "Arquivo não suportado"
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } e ${ secondSpeakerName } estão com altos-falantes ativo"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } começou o quadro branco"
+      ],
+      "A participant is presenting": [
+        "Um participante está apresentando"
+      ],
+      "A participant started the whiteboard": [
+        "Um participante iniciou o quadro branco"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Tudo no quadro branco será excluído para todas as pessoas na reunião."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Ative o acesso ao seu microfone para ter a melhor experiência."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Ative o acesso ao seu microfone e câmera para ter a melhor experiência."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Ative o acesso ao seu microfone para ter a melhor experiência."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "A reunião será encerrada para todos os participantes, e o quadro branco será excluído."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Para se mover, arraste usando a ferramenta de mão ou mantenha a barra de espaço pressionada enquanto arrasta"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Você é o último a sair da reunião. Quando você sair, o quadro branco será excluído."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Você é a última pessoa com o quadro branco. Quando você sair, este será excluído."
       ]
     },
     "Label": {
@@ -4433,6 +4493,15 @@
       ],
       "Uploading ${ file.name }": [
         "Enviando ${ file.name }"
+      ],
+      "Fill": [
+        "Preencher"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
+      ],
+      "Whiteboard menu": [
+        "Menu do quadro branco"
       ]
     },
     "Link": {
@@ -4939,7 +5008,7 @@
         "Endereço de e-mail copiado para a área de transferência"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
@@ -5314,6 +5383,18 @@
       ],
       "Your changes are not synced yet": [
         "Sua alteração não foram sintonizadas ainda"
+      ],
+      "Clear whiteboard?": [
+        "Limpar quadro?"
+      ],
+      "End meeting for everyone?": [
+        "Finalizar reunião para todos?"
+      ],
+      "Keyboard shortcuts": [
+        "Atalhos do teclado"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Sair e exclui o quadro branco?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5375,7 +5456,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {
@@ -5403,6 +5484,103 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Abrir no ${ appName } (Beta)"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuário",
+        "${ users } usuários"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Excluir"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } ou ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Seta"
+      ],
+      "Delete": [
+        "Excluir"
+      ],
+      "Diamond": [
+        "Diamante"
+      ],
+      "Draw": [
+        "Desenhar"
+      ],
+      "Ellipse": [
+        "Elipse"
+      ],
+      "Eraser": [
+        "Apagar"
+      ],
+      "Frame tool": [
+        "Ferramenta de quadro"
+      ],
+      "Hand": [
+        "Mão"
+      ],
+      "Laser pointer": [
+        "Ponteiro de laser"
+      ],
+      "Line": [
+        "Linha"
+      ],
+      "Rectangle": [
+        "Retângulo"
+      ],
+      "Redo": [
+        "Repetir"
+      ],
+      "Select all": [
+        "Selecionar tudo"
+      ],
+      "Selection": [
+        "Seleção"
+      ],
+      "Text": [
+        "Texto"
+      ],
+      "Undo": [
+        "Desfazer"
+      ],
+      "Zoom in": [
+        "Aumentar zoom"
+      ],
+      "Zoom out": [
+        "Diminuir zoom"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Ações"
+      ],
+      "Tools": [
+        "Ferramentas"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mês"
+      ],
+      "/user per month": [
+        "/usuário por mês"
       ]
     }
   }

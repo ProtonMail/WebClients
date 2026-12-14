@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "talar"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Din egen vy. Använd piltangenterna, eller tryck på den, för att flytta den till ett annat hörn."
       ]
     },
     "Accessibility announcement": {
@@ -973,7 +976,7 @@
         "Visa förhandsgranskning"
       ],
       "Speaker": [
-        "Högtalare"
+        "Talare"
       ],
       "Toggle ${ LUMO_SHORT_APP_NAME }": [
         "Slå på/av ${ LUMO_SHORT_APP_NAME }"
@@ -986,6 +989,24 @@
       ],
       "Zoom out": [
         "Zooma ut"
+      ],
+      "Clear whiteboard": [
+        "Rensa whiteboard"
+      ],
+      "Export image": [
+        "Exportera bild"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Visa ${ presenterName }s presentationer"
+      ],
+      "View the presentation": [
+        "Visa presentationen"
+      ],
+      "View whiteboard": [
+        "Visa whiteboard"
+      ],
+      "View your presentation": [
+        "Visa din presentation"
       ]
     },
     "Action for camera": {
@@ -1254,6 +1275,9 @@
       ],
       "Website access problem": [
         "Problem med åtkomst till webbplats"
+      ],
+      "Admin Console problem": [
+        "Problem med administratörskonsolen"
       ]
     },
     "Collapsible tooltip": {
@@ -3393,10 +3417,10 @@
         "Laddar inspelningar …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Loading…": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -3744,7 +3768,7 @@
         "Whiteboarden är full. Ta bort några former för att lägga till nya."
       ],
       "This browser doesn’t support the end-to-end encryption ${ MEET_APP_NAME } uses to protect every meeting.": [
-        "Den här webbläsaren stöder inte ändpunkt-till-ändpunkt-krypteringen som ${ MEET_APP_NAME } använder för att skydda varje möte."
+        "Den här webbläsaren stöder inte end-to-end-krypteringen som ${ MEET_APP_NAME } använder för att skydda varje möte."
       ],
       "This conversation started before you joined.": [
         "Den här konversationen började innan du gick med."
@@ -4018,7 +4042,7 @@
         "Öppna dokumentet för att visa det."
       ],
       "Please use another browser or download the file.": [
-        "Använd en annan webbläsare eller ladda ner filen."
+        "Använd en annan webbläsare eller ladda ned filen."
       ],
       "Please wait till your changes are synced with the server.": [
         "Vänta tills dina ändringar har synkroniserats med servern."
@@ -4085,6 +4109,42 @@
       ],
       "Waiting for the host to start. You'll join when the host starts the meeting and admits you.": [
         "Väntar på att värden ska starta. Du ansluter när värden startar mötet och släpper in dig."
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva talarna"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } startade whiteboarden"
+      ],
+      "A participant is presenting": [
+        "En deltagare presenterar"
+      ],
+      "A participant started the whiteboard": [
+        "En deltagare startade whiteboarden"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Allt på whiteboarden kommer att tas bort för alla i mötet."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Aktivera åtkomst till din kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Aktivera åtkomst till din mikrofon och kamera för den bästa upplevelsen."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Aktivera åtkomst till din mikrofon för den bästa upplevelsen."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "Mötet kommer att avslutas för alla deltagare och whiteboarden kommer att tas bort."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "För att förflytta dig, dra med handverktyget eller håll nere mellanslagstangenten medan du drar."
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Du är den sista i mötet. När du lämnar kommer whiteboarden att tas bort."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Du är den sista med whiteboarden. När du lämnar kommer den att tas bort."
       ]
     },
     "Label": {
@@ -4430,6 +4490,15 @@
       ],
       "Uploading ${ file.name }": [
         "Laddar upp ${ file.name }"
+      ],
+      "Fill": [
+        "Fyll"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
+      ],
+      "Whiteboard menu": [
+        "Whiteboard-meny"
       ]
     },
     "Link": {
@@ -4761,7 +4830,7 @@
         "Hitta …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Meeting name, e.g. team sync, project update, etc": [
         "Mötesnamn, t.ex. teamsynkronisering, projektuppdatering etc."
@@ -5311,6 +5380,18 @@
       ],
       "Your changes are not synced yet": [
         "Dina ändringar är inte synkroniserade än"
+      ],
+      "Clear whiteboard?": [
+        "Rensa whiteboard?"
+      ],
+      "End meeting for everyone?": [
+        "Avsluta möte för alla?"
+      ],
+      "Keyboard shortcuts": [
+        "Tangentbordsgenvägar"
+      ],
+      "Leave and delete the whiteboard?": [
+        "Lämna och ta bort whiteboarden?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5400,6 +5481,103 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Öppna i ${ appName } (beta)"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } användare",
+        "${ users } användare"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Shift": [
+        "Shift"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } eller ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Pil"
+      ],
+      "Delete": [
+        "Ta bort"
+      ],
+      "Diamond": [
+        "Diamant"
+      ],
+      "Draw": [
+        "Rita"
+      ],
+      "Ellipse": [
+        "Ellips"
+      ],
+      "Eraser": [
+        "Suddgummi"
+      ],
+      "Frame tool": [
+        "Rutverktyg"
+      ],
+      "Hand": [
+        "Hand"
+      ],
+      "Laser pointer": [
+        "Laserpekare"
+      ],
+      "Line": [
+        "Rad"
+      ],
+      "Rectangle": [
+        "Rektangel"
+      ],
+      "Redo": [
+        "Gör om"
+      ],
+      "Select all": [
+        "Välj alla"
+      ],
+      "Selection": [
+        "Val"
+      ],
+      "Text": [
+        "Text"
+      ],
+      "Undo": [
+        "Ångra"
+      ],
+      "Zoom in": [
+        "Zooma in"
+      ],
+      "Zoom out": [
+        "Zooma ut"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Åtgärder"
+      ],
+      "Tools": [
+        "Verktyg"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/månad"
+      ],
+      "/user per month": [
+        "/användare per månad"
       ]
     }
   }

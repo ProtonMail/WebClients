@@ -1064,6 +1064,9 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ],
+      "Admin Console problem": [
+        "管理员控制台问题"
       ]
     },
     "Collapsible tooltip": {
@@ -4197,6 +4200,9 @@
       ],
       "Your changes are not synced yet": [
         "您的改动尚未同步"
+      ],
+      "Keyboard shortcuts": [
+        "键盘快捷键"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -4278,6 +4284,19 @@
       ],
       "Open in ${ appName } (Beta)": [
         "在 ${ appName } (Beta) 中打开"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } 位用户"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/月"
+      ],
+      "/user per month": [
+        "/用户每月"
       ]
     }
   }

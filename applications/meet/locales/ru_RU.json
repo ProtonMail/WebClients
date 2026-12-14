@@ -3536,6 +3536,9 @@
       ],
       "Your changes are not synced yet": [
         "Изменения ещё не сохранены"
+      ],
+      "Keyboard shortcuts": [
+        "Сочетания клавиш"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -3614,6 +3617,22 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Открыть в ${ appName } (бета)"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } пользователь",
+        "${ users } пользователя",
+        "${ users } пользователей",
+        "${ users } пользователей"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/месяц"
+      ],
+      "/user per month": [
+        "/за пользователя в месяц"
       ]
     }
   }

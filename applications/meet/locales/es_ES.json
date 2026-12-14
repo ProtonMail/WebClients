@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "hablando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Vista de usted mismo. Utilice las teclas de flechas o presiónela para moverla a otra esquina."
       ]
     },
     "Accessibility announcement": {
@@ -986,6 +989,24 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "Clear whiteboard": [
+        "Borrar pizarra"
+      ],
+      "Export image": [
+        "Exportar imagen"
+      ],
+      "View ${ presenterName }’s presentation": [
+        "Ver la presentación de ${ presenterName }"
+      ],
+      "View the presentation": [
+        "Ver la presentación"
+      ],
+      "View whiteboard": [
+        "Ver pizarra"
+      ],
+      "View your presentation": [
+        "Ver tu presentación"
       ]
     },
     "Alt": {
@@ -1244,6 +1265,9 @@
       ],
       "Website access problem": [
         "Problema de acceso al sitio web"
+      ],
+      "Admin Console problem": [
+        "Problema con la consola de administración"
       ]
     },
     "Collapsible tooltip": {
@@ -4078,6 +4102,42 @@
       ],
       "You can end the meeting for everyone once you’re reconnected.": [
         "Puedes finalizar la reunión para todos una vez que te hayas vuelto a conectar."
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } y ${ secondSpeakerName } son los oradores activos"
+      ],
+      "${ participantName } started the whiteboard": [
+        "${ participantName } ha iniciado la pizarra"
+      ],
+      "A participant is presenting": [
+        "Un participante está presentando"
+      ],
+      "A participant started the whiteboard": [
+        "Un participante ha iniciado la pizarra"
+      ],
+      "Everything on the whiteboard will be deleted for everyone in the meeting.": [
+        "Todo lo que haya en la pizarra se eliminará para todos los participantes de la reunión."
+      ],
+      "Please enable access to your camera for the best experience.": [
+        "Activa el acceso a la cámara para tener la mejor experiencia."
+      ],
+      "Please enable access to your microphone and camera for the best experience.": [
+        "Activa el acceso al micrófono y a la cámara para tener la mejor experiencia."
+      ],
+      "Please enable access to your microphone for the best experience.": [
+        "Activa el acceso al micrófono para tener la mejor experiencia."
+      ],
+      "The meeting will end for all participants, and the whiteboard will be deleted.": [
+        "La reunión finalizará para todos los participantes y la pizarra se eliminará."
+      ],
+      "To move around, drag with the hand tool, or hold Space while dragging": [
+        "Para desplazarte, arrastra con la herramienta de mano o mantén pulsada la barra espaciadora mientras arrastras"
+      ],
+      "You’re the last one in the meeting. When you leave, the whiteboard will be deleted.": [
+        "Eres el último en la reunión. Al salir, se eliminará la pizarra."
+      ],
+      "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
+        "Eres el último que tiene abierta la pizarra. Al salir, se eliminará."
       ]
     },
     "Label": {
@@ -4423,6 +4483,15 @@
       ],
       "Whiteboard": [
         "Pizarra"
+      ],
+      "Fill": [
+        "Relleno"
+      ],
+      "Scrollable content": [
+        "Contenido desplegable"
+      ],
+      "Whiteboard menu": [
+        "Menú de la pizarra"
       ]
     },
     "Link": {
@@ -5304,6 +5373,18 @@
       ],
       "You’re offline": [
         "No tienes conexión"
+      ],
+      "Clear whiteboard?": [
+        "¿Borrar pizarra?"
+      ],
+      "End meeting for everyone?": [
+        "¿Finalizar la reunión para todos?"
+      ],
+      "Keyboard shortcuts": [
+        "Atajos del teclado"
+      ],
+      "Leave and delete the whiteboard?": [
+        "¿Salir y eliminar la pizarra?"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5403,6 +5484,103 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Abrir en ${ appName } (Beta)"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuario",
+        "${ users } usuarios"
+      ]
+    },
+    "Keyboard key": {
+      "Cmd": [
+        "Cmd"
+      ],
+      "Ctrl": [
+        "Ctrl"
+      ],
+      "Delete": [
+        "Supr"
+      ],
+      "Shift": [
+        "Mayús"
+      ]
+    },
+    "Keyboard shortcut": {
+      "${ firstKeys } or ${ secondKeys }": [
+        "${ firstKeys } o ${ secondKeys }"
+      ]
+    },
+    "Keyboard shortcut name": {
+      "Arrow": [
+        "Flecha"
+      ],
+      "Delete": [
+        "Eliminar"
+      ],
+      "Diamond": [
+        "Rombo"
+      ],
+      "Draw": [
+        "Dibujar"
+      ],
+      "Ellipse": [
+        "Elipse"
+      ],
+      "Eraser": [
+        "Goma de borrar"
+      ],
+      "Frame tool": [
+        "Herramienta de marco"
+      ],
+      "Hand": [
+        "Mano"
+      ],
+      "Laser pointer": [
+        "Puntero láser"
+      ],
+      "Line": [
+        "Línea"
+      ],
+      "Rectangle": [
+        "Rectángulo"
+      ],
+      "Redo": [
+        "Rehacer"
+      ],
+      "Select all": [
+        "Seleccionar todo"
+      ],
+      "Selection": [
+        "Selección"
+      ],
+      "Text": [
+        "Texto"
+      ],
+      "Undo": [
+        "Deshacer"
+      ],
+      "Zoom in": [
+        "Acercar"
+      ],
+      "Zoom out": [
+        "Alejar"
+      ]
+    },
+    "Keyboard shortcut section name": {
+      "Actions": [
+        "Acciones"
+      ],
+      "Tools": [
+        "Herramientas"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mes"
+      ],
+      "/user per month": [
+        "/usuario por mes"
       ]
     }
   }

@@ -928,6 +928,9 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
       ]
     },
     "Alt": {
@@ -1026,6 +1029,9 @@
       ],
       "Debug": [
         "Fejlfind"
+      ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
       ]
     },
     "Apps dropdown": {
@@ -3885,6 +3891,9 @@
       ],
       "Unsupported file": [
         "Ikke-understøttet fil"
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Lyden stoppede med at fungere. Du kan ikke høre andre og andre kan ikke høre dig."
       ]
     },
     "Label": {
@@ -4218,6 +4227,12 @@
       ],
       "Video: ${ cameraLabel }": [
         "Video: ${ cameraLabel }"
+      ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ]
     },
     "Link": {
@@ -4552,7 +4567,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Reply...": [
         "Svar..."
@@ -5063,6 +5078,9 @@
       ],
       "Your changes are not synced yet": [
         "Dine ændringer er endnu ikke synkroniseret"
+      ],
+      "Keyboard shortcuts": [
+        "Tastaturgenveje"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5152,6 +5170,20 @@
       ],
       "Open in ${ appName } (Beta)": [
         "Åbn i ${ appName } (Beta)"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } bruger",
+        "${ users } brugere"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/måned"
+      ],
+      "/user per month": [
+        "/bruger pr. måned"
       ]
     }
   }
