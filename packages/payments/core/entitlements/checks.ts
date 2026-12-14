@@ -45,6 +45,12 @@ export const entitlementChecksForSelection = {
 
     isMultiUserOrB2B: (r) => r.hasEntitlement(EntitlementName.MultiUser) || r.hasEntitlement(EntitlementName.Business),
 
+    /**
+     * The admin Console is for business plans and the consumer plans with full members (Duo, Family, Pass Family,
+     * Visionary). `multi-user` would also let in single-user consumer plans such as `meet2026`.
+     */
+    hasAdminConsole: (r) => r.hasEntitlement(EntitlementName.Business) || r.hasEntitlement(EntitlementName.FullMembers),
+
     hasVpn: (r) => r.hasEntitlement(EntitlementName.FlagsVpn),
 
     hasSentinel: (r) => r.hasEntitlement(EntitlementName.Sentinel),
