@@ -379,8 +379,7 @@ patchedDependencies:
     html2canvas@1.4.1: patches/html2canvas@1.4.1.patch
     # Docs: each list item keeps the direction of its own text, as before 0.35.0 (without it, it
     # takes the direction of the first text in its list; from 0.45.0 Lexical itself does this for the
-    # blocks in a table cell), and a direction stored in pasted or saved content, or the `dir` of
-    # pasted HTML (stored from 0.45.0), is ignored. When an input method finishes
+    # blocks in a table cell). When an input method finishes
     # composing, only the placeholder character Lexical added as composing began is removed (without
     # it, Lexical from 0.41.0 removes every non-breaking space in the text in Firefox and in Safari
     # on iOS, which can join words). An inline node directly in the document or in a table cell stays where
