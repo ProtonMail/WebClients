@@ -120,6 +120,22 @@ describe('useReconnectBYOEAddress', () => {
             );
         });
 
+        it('should look for an Outlook token when reconnecting an Outlook address', async () => {
+            mockApi.mockResolvedValue({ Tokens: [mockToken] });
+            const { result } = renderHook(() =>
+                useReconnectBYOEAddress({
+                    source: EASY_SWITCH_SOURCES.ACCOUNT_LITE_BYOE,
+                    provider: OAUTH_PROVIDER.OUTLOOK,
+                })
+            );
+
+            await result.current.getExistingToken(address);
+
+            expect(mockApi).toHaveBeenCalledWith(
+                expect.objectContaining({ params: expect.objectContaining({ Provider: OAUTH_PROVIDER.OUTLOOK }) })
+            );
+        });
+
         it('should return undefined when there is none', async () => {
             mockApi.mockResolvedValue({ Tokens: [] });
             const result = setup();

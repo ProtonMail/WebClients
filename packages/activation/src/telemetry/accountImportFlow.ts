@@ -4,7 +4,14 @@ import { allowed, bool, duration, number, topValues } from '@proton/telemetry-tr
 import { defineTimer } from '@proton/telemetry-tracker/lib/timers';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
 
-import { type EASY_SWITCH_SOURCES, ImportProvider, ImportType, type TIME_PERIOD } from '../interface';
+import {
+    type BYOE_PROVIDER,
+    type EASY_SWITCH_SOURCES,
+    ImportProvider,
+    ImportType,
+    OAUTH_PROVIDER,
+    type TIME_PERIOD,
+} from '../interface';
 
 /**
  * Telemetry of the BYOE and Easy Switch flows, modelled like the Mail onboarding (`onboardingEvents.ts`): a few
@@ -346,7 +353,10 @@ const startFlow = (timer: typeof byoeTimer | typeof easySwitchTimer) => tracker.
  */
 let currentVariant: AccountImportFlowVariant = 'n/a';
 
-// BYOE only supports Google for now, the dimension is ready for Outlook.
+/** Telemetry name of the provider a BYOE address is connected with. */
+export const getBYOETelemetryProvider = (provider: BYOE_PROVIDER): Provider =>
+    provider === OAUTH_PROVIDER.OUTLOOK ? 'outlook' : 'google';
+
 const DEFAULT_BYOE_PROVIDER: Provider = 'google';
 
 /**
