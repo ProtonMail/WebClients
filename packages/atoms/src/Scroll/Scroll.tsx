@@ -98,6 +98,10 @@ export const Scroll = ({
     // Keyboard users scroll an overflowing area with its own tab stop, unless its content already has one: that would
     // be an extra stop. Overflow and content don't change when scrolling, so this only runs when the sizes change.
     const setTabStop = (container: HTMLDivElement) => {
+        if (!container) {
+            return;
+        }
+
         const overflows = horizontal
             ? container.scrollWidth > container.clientWidth
             : container.scrollHeight > container.clientHeight;
