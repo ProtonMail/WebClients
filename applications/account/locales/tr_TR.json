@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Önce en yeni e-postalarınız içe aktarılır. Daha önce içe aktardığınız e-postalar yeniden kopyalanmaz."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Önceki içe aktarmalardan gelen yinelenen öğeler atlanacak. Easy Switch ayarlarından işlemi geri alabilir veya daha eski e-postaları içe aktarabilirsiniz."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor",
         "Tarifenizde toplam ${ MAX_SYNC_PAID_USER } Gmail adresi destekleniyor"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } uçtan uca şifreleme özelliği sayesinde parolanızı kaybettiğinizde verilerinizin kilidini yalnızca yöneticiniz açabilir."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın.",
+        "Eski e-postalarınızı aktarın ve yenilerini alın. ${ mailPlusName } hizmetini ${ BYOE_FREE_TRIAL_MONTHS } ay boyunca ücretsiz olarak kullanın."
+      ],
+      "Google can't profile you here": [
+        "Google burada sizinle ilgili profil oluşturamaz"
+      ],
+      "No ads, no trackers": [
+        "Reklam yok, izleyici yok"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Yeni Gmail iletilerini ${ MAIL_APP_NAME } uygulamasında alın. Eski e-postalarınız Gmail’de kalır."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Bu sayede parolanızı kaybettiğinizde ${ BRAND_NAME } hesabınıza yeniden erişebilirsiniz."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Bu sayede ${ BRAND_NAME } hesabınıza yeniden erişim sağlayabilirsiniz."
+      ],
+      "Your emails come with you": [
+        "E-postalarınız sizinle birlikte gelir"
       ]
     },
     "description": {
@@ -8538,6 +8569,9 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Dosya çok büyük. Logonuz 10 MB veya daha küçük olmalı."
       ]
     },
     "error": {
@@ -15058,6 +15092,12 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } yalnızca yeni hesaplar için geçerlidir."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Kurtarma e-postanız kuruluşunuz tarafından yönetiliyor. Değiştirmek için yöneticinizle iletişime geçin."
       ]
     },
     "info": {
@@ -17504,6 +17544,33 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Average": [
+        "Ortalama"
+      ],
+      "Billed": [
+        "Faturalandırıldı"
+      ],
+      "Companies": [
+        "Şirketler"
+      ],
+      "Connect and import": [
+        "Bağlan ve içe aktar"
+      ],
+      "Connect only": [
+        "Yalnızca bağlan"
+      ],
+      "Free trial": [
+        "Ücretsiz deneme"
+      ],
+      "Limited-time offer": [
+        "Sınırlı süreli teklif"
+      ],
+      "Managed service provider (MSP)": [
+        "Yönetilen hizmet sağlayıcı (MSP)"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ]
     },
     "label": {
@@ -18548,6 +18615,9 @@
       ],
       "Requested at": [
         "İstekte bulunulan saat"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Bu talebi kullanıcıyla teyit ettiyseniz onaylayın. Bu işlem kullanıcının tüm aygıtlarından oturumunu kapatacak ve ardından yeni bir parola belirlemesini sağlayacak."
       ]
     },
     "Members table usage": {
@@ -21032,6 +21102,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Kullanıcılar internet uygulamalarımızda oturum açtıklarında ${ BRAND_NAME } simgesi yerine logonuzu görecekler."
+      ],
+      "Square image": [
+        "Kare resim"
       ]
     },
     "orgidentity": {
@@ -29202,6 +29275,18 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Compromised passwords": [
+        "Açığa çıkmış parolalar"
+      ],
+      "Create gateway": [
+        "Ağ geçidi oluştur"
+      ],
+      "Edit gateway": [
+        "Ağ geçidini düzenle"
+      ],
+      "Recovery options": [
+        "Kurtarma seçenekleri"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29695,6 +29780,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
+      ],
+      "People who trust you to request access to their account": [
+        "Hesaplarına erişim izni talep etmen için sana güvenen kişiler"
       ]
     },
     "tooltip": {

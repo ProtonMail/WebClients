@@ -2512,6 +2512,9 @@
       ],
       "Zoom out": [
         "Diminuir zoom"
+      ],
+      "Show load history for ${ ip }": [
+        "Mostrar histórico de carga para ${ ip }"
       ]
     },
     "action": {
@@ -3673,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Seus e-mails mais recentes serão importados primeiro. Os e-mails que você já importou não serão copiados novamente."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatas de importações anteriores serão puladas. Desfaça ou importe e-mails mais antigos nas configurações do Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5393,6 +5399,9 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ],
+      "for the first month": [
+        "pelo primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5896,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço do Gmail",
         "Seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços do Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "A criptografia de ponta a ponta da ${ BRAND_NAME } significa que apenas o seu administrador pode desbloquear os seus dados caso você perca a sua senha."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } mês de ${ mailPlusName } gratuitamente.",
+        "Traga seus e-mails antigos e receba novos. Desbloqueia ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName } gratuitamente."
+      ],
+      "Google can't profile you here": [
+        "O Google não pode criar um perfil sobre você aqui"
+      ],
+      "No ads, no trackers": [
+        "Sem anúncios, sem rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Receba novas mensagens do Gmail no ${ MAIL_APP_NAME }. Seus e-mails antigos permanecem no Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Isso permite que você recupere o acesso à sua conta da ${ BRAND_NAME } caso perca a senha."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Isso permite que você recupere o acesso à sua conta da ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Seus e-mails vêm com você"
       ]
     },
     "description": {
@@ -8520,6 +8554,24 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Arquivo muito grande. Seu logotipo deve ter 10 MB ou menos."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Não é possível usar arquivos de recuperação, pois sua conta não possui um arquivo de recuperação ativo. Tente outro método de recuperação."
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "O arquivo enviado não é um arquivo de recuperação nem uma chave privada. Verifique o arquivo e tente novamente."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Estes arquivos de recuperação não correspondem aos dados de recuperação atuais da sua conta. Eles podem estar desatualizados ou pertencer a uma conta diferente. Tente outro método de recuperação."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Este arquivo de recuperação não corresponde aos dados de recuperação atuais da sua conta. Ele pode estar desatualizado ou pertencer a uma conta diferente. Tente outro método de recuperação."
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Frase de recuperação incorreta. Tente novamente ou crie outra."
       ]
     },
     "error": {
@@ -10778,8 +10830,8 @@
         "${ remainingAddresses.length } endereços adicionais"
       ],
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
-        "${ requestCount } novo login na sua conta ${ BRAND_NAME } precisa da sua aprovação.",
-        "${ requestCount } novos logins na sua conta ${ BRAND_NAME } precisam da sua aprovação."
+        "${ requestCount } nova tentativa de acesso à sua conta ${ BRAND_NAME } requer sua aprovação.",
+        "${ requestCount } novos acessos à sua conta ${ BRAND_NAME } precisam da sua aprovação."
       ],
       "${ resultsCount } result found": [
         "${ resultsCount } resultado encontrado",
@@ -12067,7 +12119,7 @@
         "Tudo que está incluso no ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Tido no ${ planOrAppName }, plus:"
+        "Tudo que está incluso no ${ planOrAppName }, mais:"
       ],
       "Example: ${ spfExample }": [
         "Exemplo: ${ spfExample }"
@@ -12874,7 +12926,7 @@
         "Não detectado corretamente? Escolha seu provedor na lista."
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
-        "Nada muda na sua outra ${ BRAND_NAME } conta."
+        "Nada muda na sua outra conta da ${ BRAND_NAME }."
       ],
       "Nothing happens automatically.": [
         "Nada acontece automaticamente."
@@ -15037,6 +15089,18 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } está disponível apenas para novas contas."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**A sua frase de recuperação e o seu arquivo de recuperação serão invalidados:** você poderá gerar novos mais tarde."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Recomendamos fortemente ter vários servidores em locais diferentes para garantir redundância."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Sua organização gerencia seu e-mail de recuperação. Entre em contato com seu administrador para redefini-lo."
       ]
     },
     "info": {
@@ -15449,7 +15513,7 @@
         "Próximo período"
       ],
       "Open ${ LUMO_SHORT_APP_NAME } / focus input": [
-        "Abrir ${ LUMO_SHORT_APP_NAME } / focar no campo de entrada"
+        "Abrir ${ LUMO_SHORT_APP_NAME } / entrada de foco"
       ],
       "Open command panel": [
         "Abrir painel de comandos"
@@ -17474,6 +17538,39 @@
       ],
       "ZIP code": [
         "CEP"
+      ],
+      "12 words, separated by spaces": [
+        "12 palavras, separadas por espaços"
+      ],
+      "Average": [
+        "Media"
+      ],
+      "Average load": [
+        "Carga média"
+      ],
+      "Billed": [
+        "Faturado"
+      ],
+      "Companies": [
+        "Empresas"
+      ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Conectar apenas"
+      ],
+      "Free trial": [
+        "Avaliação gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tempo limitado"
+      ],
+      "Peak load": [
+        "Carga máxima"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "label": {
@@ -18081,7 +18178,7 @@
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
@@ -18090,13 +18187,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -18105,13 +18202,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -18122,13 +18219,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ]
     },
     "lumo_signup_2025: Info": {
@@ -18518,6 +18615,9 @@
       ],
       "Requested at": [
         "Solicitado em"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aprove somente se você confirmou a solicitação com o usuário. Isso fará com que ele seja desconectado de todos os seus dispositivos e, em seguida, ele definirá uma nova senha."
       ]
     },
     "Members table usage": {
@@ -21005,6 +21105,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Os usuários verão o seu logotipo em vez do ícone da ${ BRAND_NAME } quando conectados nos nossos aplicativos web."
+      ],
+      "Square image": [
+        "Imagem quadrada"
       ]
     },
     "orgidentity": {
@@ -22391,6 +22494,18 @@
       ],
       "Post-quantum protection is on": [
         "Proteção pós-quântica está ligada"
+      ],
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } e selecione 'Gerar chaves ausentes'."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Insira sua frase de recuperação para continuar usando-a com as suas novas chaves. Se você pular isso, você precisará criar outra."
+      ],
+      "I don't have it, create a new one": [
+        "Eu não tenho uma, criar uma nova"
+      ],
+      "Keep your current recovery phrase?": [
+        "Manter sua frase de recuperação?"
       ]
     },
     "pqc-optin: Action": {
@@ -26461,7 +26576,7 @@
         "Endereço premium criado"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Resuming import": [
         "Retomando a importação"
@@ -29165,6 +29280,18 @@
       ],
       "Your subscriptions": [
         "Suas assinaturas"
+      ],
+      "Compromised passwords": [
+        "Senhas comprometidas"
+      ],
+      "Create gateway": [
+        "Criar gateway"
+      ],
+      "Edit gateway": [
+        "Editar gateway"
+      ],
+      "Recovery options": [
+        "Opção de recuperação"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29658,6 +29785,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Sua frase de recuperação está desatualizada. Obtenha uma nova para que você ainda possa recuperar seus dados."
+      ],
+      "People who trust you to request access to their account": [
+        "Pessoas que confiam em você para solicitar acesso à conta delas"
       ]
     },
     "tooltip": {
@@ -30585,7 +30715,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "wallet_signup_2024:Navigation": {
@@ -30992,6 +31122,19 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Não foi possível gerar as chaves. Para ativar a proteção pós-quântica, você precisará concluir a geração de suas novas chaves de criptografia pós-quântica."
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Sua conta agora está protegida por chaves de criptografia resistentes à computação quântica."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "A sua frase de recuperação não pôde ser atualizada. Crie uma em ${ recoverySettingsLink }."
       ]
     }
   }

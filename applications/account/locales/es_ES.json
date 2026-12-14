@@ -2503,6 +2503,18 @@
       ],
       "Zoom out": [
         "Alejar"
+      ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 d"
+      ],
+      "7d": [
+        "7 d"
+      ],
+      "Show load history for ${ ip }": [
+        "Mostrar historial de carga de ${ ip }"
       ]
     },
     "action": {
@@ -3597,6 +3609,9 @@
       ],
       "Website access problem": [
         "Problema de acceso al sitio web"
+      ],
+      "Admin Console problem": [
+        "Problema con la consola de administración"
       ]
     },
     "Business signup action": {
@@ -3657,6 +3672,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Primero se importarán tus correos más recientes. Los correos que ya hayas importado no se volverán a copiar."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Se omiten los duplicados de las importaciones anteriores. Deshaz o importa mensajes más antiguos en los ajustes."
       ]
     },
     "BYOE reminder": {
@@ -5377,6 +5395,9 @@
       ],
       "/user per month": [
         "/usuario por mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5880,6 +5901,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Tu plan admite un total de ${ MAX_SYNC_PAID_USER } dirección de Gmail.",
         "Tu plan admite un total de ${ MAX_SYNC_PAID_USER } direcciones de Gmail."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } encriptación de punto a punto significa que solo su administrador puede desbloquear sus datos si usted pierda su contraseña."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traiga sus viejos correos y reciba los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Traiga sus viejos correos y reciba los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google no puede crear tu perfil aquí"
+      ],
+      "No ads, no trackers": [
+        "Sin anuncios. Sin rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Reciba nuevos correos de Gmail en ${ MAIL_APP_NAME }. Sus correos viejos permanecen en Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Esto permite volver a tener acceso a tu cuenta ${ BRAND_NAME } si pierde su contraseña."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Esto permite volver a tener acceso a tu cuenta ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Sus correos vienen con usted"
       ]
     },
     "description": {
@@ -8501,6 +8547,27 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "Enter a whole number": [
+        "Introduce un número entero"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "El archivo es demasiado grande. El logo debe ser 10 KB o menos."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No se pueden usar los archivos de recuperación porque tu cuenta no tiene ningún archivo de recuperación activo. Prueba otro método de recuperación."
+      ],
+      "Sign in again to create your address": [
+        "Vuelve a iniciar sesión para crear tu dirección"
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El archivo cargado no es un archivo de recuperación ni una clave privada. Comprueba el archivo e inténtalo de nuevo."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de tu cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Prueba otro método de recuperación."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Este archivo de recuperación no coincide con los datos de recuperación actuales de tu cuenta. Puede que esté desactualizado o que pertenezca a otra cuenta. Prueba otro método de recuperación."
       ]
     },
     "error": {
@@ -15017,6 +15084,15 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } solo está disponible para cuentas nuevas."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Recomendamos encarecidamente tener varios servidores en diferentes ubicaciones para garantizar la redundancia."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Su organización gestiona su correo de recuperación. Para restablecerla contacte a su administrador."
       ]
     },
     "info": {
@@ -17454,6 +17530,42 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Average": [
+        "Media"
+      ],
+      "Average load": [
+        "Carga media"
+      ],
+      "Billed": [
+        "Facturado"
+      ],
+      "Companies": [
+        "Empresas"
+      ],
+      "Connect and import": [
+        "Conectar e importar."
+      ],
+      "Connect only": [
+        "Solo conectar"
+      ],
+      "Free trial": [
+        "Prueba gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tiempo limitado"
+      ],
+      "Managed service provider (MSP)": [
+        "Proveedor de servicios gestionados (MSP)"
+      ],
+      "Now": [
+        "Ahora"
+      ],
+      "Peak load": [
+        "Carga máxima"
+      ],
+      "Scrollable content": [
+        "Contenido desplegable"
       ]
     },
     "label": {
@@ -18498,6 +18610,9 @@
       ],
       "Requested at": [
         "Solicitado el"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Apruebe solo si ha confirmado esta solicitud con el usuario. Esto finalizara sus sesiones en todos sus dispositivos, y ellos asignaran una nueva contraseña."
       ]
     },
     "Members table usage": {
@@ -20982,6 +21097,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Los usuarios verán tu logo en lugar del ícono de ${ BRAND_NAME } cuando inicien sesión en las aplicaciones web."
+      ],
+      "Square image": [
+        "Imagen cuadrada"
       ]
     },
     "orgidentity": {
@@ -29152,6 +29270,21 @@
       ],
       "Your subscriptions": [
         "Tus suscripciones"
+      ],
+      "Compromised passwords": [
+        "Contraseñas comprometidas"
+      ],
+      "Create gateway": [
+        "Crear una puerta de enlace"
+      ],
+      "Edit gateway": [
+        "Editar la puerta de enlace"
+      ],
+      "Managers": [
+        "Gestores"
+      ],
+      "Recovery options": [
+        "Opciones de recuperación"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29645,6 +29778,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Tu frase de recuperación está obsoleta. Genera una nueva para poder seguir recuperando tus datos."
+      ],
+      "People who trust you to request access to their account": [
+        "Personas que confían en usted para solicitar acceso a sus cuentas"
       ]
     },
     "tooltip": {

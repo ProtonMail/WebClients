@@ -371,7 +371,7 @@
         "Skrivassistent"
       ],
       "Zoom meeting links": [
-        "Zoom möteslänkar"
+        "Zoom-möteslänkar"
       ]
     },
     "Accounts": {
@@ -384,13 +384,13 @@
         "${ BRAND_NAME }-butik"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Om ${ name }"
@@ -2118,7 +2118,7 @@
         "Visa mindre"
       ],
       "Show load history for ${ ip }": [
-        "Visa laddningshistorik för ${ ip }"
+        "Visa belastningshistorik för ${ ip }"
       ],
       "Show more": [
         "Visa mer"
@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dina senaste mejl kommer att importeras först. Mejl du redan har importerat kommer inte att kopieras igen."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikat från tidigare importer kommer att hoppas över. Ångra eller importera äldre e-postmeddelanden i inställningarna för Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ],
+      "for the first month": [
+        "för den första månaden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Ditt paket stöder totalt ${ MAX_SYNC_PAID_USER } Gmail-adress",
         "Ditt paket stöder ett totalt antal av ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME }s end-to-end-kryptering innebär att endast din administratör kan låsa upp din data om du förlorar ditt lösenord."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månad av ${ mailPlusName }, gratis.",
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google kan inte profilera dig här"
+      ],
+      "No ads, no trackers": [
+        "Inga annonser, inga spårare"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ta emot nya Gmail-meddelanden i ${ MAIL_APP_NAME }. Dina gamla e-postmeddelanden stannar kvar i Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto om du förlorar ditt lösenord."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto."
+      ],
+      "Your emails come with you": [
+        "Dina e-postmeddelanden följer med dig"
       ]
     },
     "description": {
@@ -8538,6 +8569,9 @@
       ],
       "Zero keys reactivated": [
         "Noll nycklar återaktiverade"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Fil för stor. Din logga måste vara 10 MB eller mindre."
       ]
     },
     "error": {
@@ -8870,7 +8904,7 @@
         "Lär dig hur man återställer krypterade händelser med gammalt lösenord"
       ],
       "Loading events": [
-        "Laddar in händelser"
+        "Laddar händelser"
       ],
       "None of the events could be exported.": [
         "Ingen av händelserna kunde exporteras."
@@ -12679,7 +12713,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -15061,6 +15095,12 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } är endast tillgängligt för nya konton."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Din organisation hanterar din e-postadress för återställning. Kontakta din administratör för att ändra den."
       ]
     },
     "info": {
@@ -16695,7 +16735,7 @@
         "Hanterade företag"
       ],
       "Managed service provider (MSP)": [
-        "Managed Service Providers(MSP)"
+        "Leverantör av hanterade tjänster (MSP)"
       ],
       "Managers": [
         "Managers"
@@ -17510,6 +17550,30 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Average": [
+        "Genomsnitt"
+      ],
+      "Billed": [
+        "Fakturerad"
+      ],
+      "Companies": [
+        "Företag"
+      ],
+      "Connect and import": [
+        "Anslut och importera"
+      ],
+      "Connect only": [
+        "Anslut bara"
+      ],
+      "Free trial": [
+        "Gratis provperiod"
+      ],
+      "Limited-time offer": [
+        "Tidsbegränsat erbjudande"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ]
     },
     "label": {
@@ -18554,6 +18618,9 @@
       ],
       "Requested at": [
         "Begärd på"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Godkänn endast om du har bekräftat denna begäran med användaren. Detta kommer att logga ut användaren från alla dennes enheter, och användaren kommer sedan att ställa in ett nytt lösenord."
       ]
     },
     "Members table usage": {
@@ -21041,6 +21108,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Användare kommer att se din logga istället för ${ BRAND_NAME }-ikonen när de är inloggade på våra webbappar."
+      ],
+      "Square image": [
+        "Fyrkantig bild"
       ]
     },
     "orgidentity": {
@@ -22390,12 +22460,12 @@
     },
     "PQC account key generation": {
       "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
-        "Det gick inte att generera nycklar. För att aktivera postkvantskydd måste du slutföra genereringen av dina nya postkvantkrypteringsnycklar."
+        "Kunde inte generera nycklar. För att aktivera post-kvantumskydd kommer du att behöva slutföra genereringen av dina nya post-kvantumkrypteringsnycklar."
       ]
     },
     "PQC adress key generation": {
       "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
-        "Kunde inte generera adressnycklar. För att aktivera postkvant skydd måste du slutföra genereringen av dina nya postkvanta krypteringsnycklar för varje adress."
+        "Kunde inte generera adressnycklar. För att aktivera post-kvantumskydd kommer du att behöva slutföra genereringen av dina nya post-kvantumkrypteringsnycklar för varje adress."
       ]
     },
     "PQC compatibility warning": {
@@ -22425,7 +22495,7 @@
         "Aktiverar post-kvantumskydd …"
       ],
       "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
-        "Ange din återställningsfras för att fortsätta använda den med dina nya nycklar. Om du hoppar över detta måste du skapa en ny."
+        "Ange din återställningsfras för att fortsätta använda den med dina nya nycklar. Om du hoppar över detta kommer du att behöva skapa en ny."
       ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Gå till ${ encryptionAndKeysSettingsTitle }"
@@ -22443,7 +22513,7 @@
         "Försök igen. Om det inte fungerar, kontakta vårt kundsupportteam."
       ],
       "Post-quantum protection is on": [
-        "Post-kvantskydd är på"
+        "Post-kvantumskydd är på"
       ]
     },
     "pqc-optin: Action": {
@@ -29226,6 +29296,18 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Compromised passwords": [
+        "Komprometterade lösenord"
+      ],
+      "Create gateway": [
+        "Skapa gateway"
+      ],
+      "Edit gateway": [
+        "Redigera gateway"
+      ],
+      "Recovery options": [
+        "Återställningsalternativ"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29719,6 +29801,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
+      ],
+      "People who trust you to request access to their account": [
+        "Personer som ger dig förtroendet att begära åtkomst till deras konto"
       ]
     },
     "tooltip": {

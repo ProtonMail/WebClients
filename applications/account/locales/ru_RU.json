@@ -66,6 +66,30 @@
       ],
       "Leave group": [
         "Покинуть группу"
+      ],
+      "Audit log": [
+        "Журнал аудита"
+      ],
+      "Automatically delete data": [
+        "Автоматическое удаление данных"
+      ],
+      "Block sender": [
+        "Заблокировать отправителя"
+      ],
+      "Desktop and mobile apps": [
+        "Приложения для компьютеров и мобильных устройств"
+      ],
+      "Linux desktop app": [
+        "Приложение для компьютеров с Linux"
+      ],
+      "One-time code": [
+        "Одноразовый код"
+      ],
+      "Redeem discount code": [
+        "Воспользуйтесь промокодом"
+      ],
+      "Writing assistant": [
+        "Помощник по написанию"
       ]
     },
     "Accounts": {
@@ -1885,6 +1909,21 @@
       ],
       "Zoom out": [
         "Уменьшить масштаб"
+      ],
+      "Remove pending server ${ serverLocation }": [
+        "Удалить ожидающий сервер ${ serverLocation }"
+      ],
+      "Sign out of all other devices": [
+        "Выйти на всех других устройствах"
+      ],
+      "Sign out on all devices": [
+        "Выйти на всех устройствах"
+      ],
+      "Take the survey": [
+        "Пройти опрос"
+      ],
+      "View keyboard shortcuts": [
+        "Посмотреть сочетания клавиш"
       ]
     },
     "action": {
@@ -5281,7 +5320,7 @@
         "Chrome"
       ],
       "Desktop": [
-        "Для настольных компьютеров"
+        "Для компьютеров"
       ],
       "Download for Brave": [
         "Скачать для Brave"
@@ -6505,6 +6544,9 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "Контактами для восстановления должны быть люди, которых вы знаете и с которыми можете легко связаться."
+      ],
+      "Unlock ${ PASS_APP_NAME }": [
+        "Разблокировать ${ PASS_APP_NAME }"
       ]
     },
     "Empty group name": {
@@ -8325,19 +8367,19 @@
     },
     "Free trial desktop": {
       "${ MAIL_APP_NAME } desktop app": [
-        "Приложение для настольных компьютеров ${ MAIL_APP_NAME }"
+        "Приложение ${ MAIL_APP_NAME } для компьютера"
       ],
       "Continue to enjoy a fast, focused, and secure desktop experience. Upgrade to unlock unlimited access and other premium features.": [
-        "Продолжайте пользоваться быстрым, целенаправленным и безопасным настольным компьютером. Обновите версию, чтобы получить неограниченный доступ и другие платные функции."
+        "Продолжайте наслаждаться быстрой, удобной и безопасной работой на компьютере. Улучшите подписку, чтобы разблокировать неограниченный доступ и другие платные функции."
       ],
       "Keep using the desktop app": [
-        "Продолжить использование приложения для настольных компьютеров"
+        "Продолжите использовать приложение для компьютера"
       ],
       "Open ${ MAIL_APP_NAME } in the ${ webAppMessage }": [
         "Открыть ${ MAIL_APP_NAME } в ${ webAppMessage }"
       ],
       "Your desktop app free trial has ended": [
-        "Бесплатный пробный период вашего приложения для настольных компьютеров закончился"
+        "Бесплатный пробный период приложения для компьютеров закончился"
       ]
     },
     "Get help": {
@@ -9059,6 +9101,9 @@
       ],
       "Paused": [
         "Приостановлено"
+      ],
+      "Pending": [
+        "Ожидание"
       ]
     },
     "Import type": {
@@ -12790,6 +12835,42 @@
       ],
       "Zoom meeting": [
         "Конференция в Zoom "
+      ],
+      "Added to ${ BRAND_NAME }": [
+        "Добавлено в ${ BRAND_NAME }"
+      ],
+      "Are you sure you want to continue without ${ withoutString }?": [
+        "Вы уверены, что хотите продолжить без ${ withoutString }?"
+      ],
+      "Fast and focused. Email and calendar, right on your desktop.": [
+        "Быстро и эффективно. Электронная почта и календарь прямо на вашем компьютере."
+      ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "Вернитесь в **${ applicationName }** и войдите снова."
+      ],
+      "IP address: ${ IP }": [
+        "IP-адрес: ${ IP }"
+      ],
+      "macOS": [
+        "macOS"
+      ],
+      "On Ubuntu?": [
+        "На Ubuntu?"
+      ],
+      "Please ensure you're running ${ VPN_APP_NAME } desktop version ${ version } or later. ${ downloadLatest }": [
+        "Убедитесь, что вы используете версию для компьютера ${ VPN_APP_NAME } ${ version } или более позднюю. ${ downloadLatest }"
+      ],
+      "Recommended on trusted devices. ${ learnMoreLink }": [
+        "Рекомендуется на доверенных устройствах. ${ learnMoreLink }"
+      ],
+      "Signing in": [
+        "Выполняется вход"
+      ],
+      "Welcome offer": [
+        "Приветственное предложение"
+      ],
+      "Your account was created, but we couldn't finish setting up your plan.": [
+        "Ваш аккаунт создан, но не удалось завершить настройку вашего тарифа."
       ]
     },
     "info": {
@@ -15032,6 +15113,15 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "Beta": [
+        "Бета"
+      ],
+      "Invited via": [
+        "Приглашение через"
+      ],
+      "Select Linux package format": [
+        "Выберите формат пакета Linux"
       ]
     },
     "label": {
@@ -15448,6 +15538,9 @@
       ],
       "What’s this?": [
         "Что это такое?"
+      ],
+      "Snap store": [
+        "Snap Store"
       ]
     },
     "Link (Scribe)": {
@@ -16666,7 +16759,7 @@
         "Выделенные серверы, оптимизированные для скорости"
       ],
       "Desktop app": [
-        "Приложение для настольного компьютера"
+        "Приложение для компьютера"
       ],
       "DNS leak prevention": [
         "Предотвращение утечки DNS"
@@ -17176,7 +17269,7 @@
         "${ VPN_APP_NAME }: Сохраняйте конфиденциальность в Интернете и получайте доступ к заблокированному контенту. Мы предлагаем свыше ${ serversAndCountries }, высокую скорость VPN-подключения, доступ к стриминговым платформам со всего мира, защиту от вирусов, блокировщик рекламы, быстрое скачивание через BitTorrent и многое другое."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Получите доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } с удобного рабочего места."
+        "Доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } прямо со своего компьютера"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
         "Доступ к содержимому стриминговых сервисов, включая Netflix, Disney+ и Prime Video, из любой точки мира"
@@ -17470,7 +17563,7 @@
         "1-2 письма в месяц"
       ],
       "2-4 emails per year": [
-        "2-4 электронных писем в год"
+        "2-4 электронных письма в год"
       ],
       "4-6 emails per year": [
         "4-6 электронных писем в год"
@@ -17504,6 +17597,9 @@
       ],
       "Recovery checklist": [
         "Контрольный список восстановления"
+      ],
+      "1-4 emails per year": [
+        "1-4 электронных письма в год"
       ]
     },
     "Notification": {
@@ -19348,6 +19444,9 @@
       ],
       "ZIP code": [
         "Почтовый индекс"
+      ],
+      "billing@company.com": [
+        "billing@company.com"
       ]
     },
     "placeholder": {
@@ -21619,6 +21718,15 @@
       ],
       "You’re invited to join 100M+ people who chose to stay in control of their data with ${ BRAND_NAME }'s encrypted ecosystem.": [
         "Вас приглашают присоединиться к более чем 100 миллионам людей, которые решили контролировать свои данные с помощью зашифрованной экосистемы ${ BRAND_NAME }."
+      ],
+      "Coupon": [
+        "Купон"
+      ],
+      "Creating your account": [
+        "Создание аккаунта"
+      ],
+      "Taxes may apply.": [
+        "Может облагаться налогом."
       ]
     },
     "Signup label": {
@@ -24325,7 +24433,7 @@
         "Описание"
       ],
       "Desktop": [
-        "Для настольных компьютеров"
+        "Для компьютера"
       ],
       "Details": [
         "Информация"
@@ -24397,7 +24505,7 @@
         "Скачать приложения"
       ],
       "Download the desktop app": [
-        "Скачать приложение для настольных компьютеров"
+        "Скачать приложение для компьютеров"
       ],
       "Download the mobile apps": [
         "Скачать мобильные приложения"
@@ -24622,7 +24730,7 @@
         "Получите **${ referralInfo.uiData.refereeRewardAmount }** в качестве остатка на счете с ${ planTitle }"
       ],
       "Get access to the desktop app with ${ mailPlusPlanName }. ${ upgradeButton }": [
-        "Получите доступ к приложению для настольных компьютеров с тарифом ${ mailPlusPlanName }. ${ upgradeButton }"
+        "Получите доступ к приложению для компьютеров с тарифом ${ mailPlusPlanName }. ${ upgradeButton }"
       ],
       "Get complete privacy coverage": [
         "Получите полную защиту конфиденциальности"
@@ -25613,6 +25721,33 @@
       ],
       "Your subscriptions": [
         "Ваши подписки"
+      ],
+      "Compromised passwords": [
+        "Пароли под угрозой"
+      ],
+      "Confirm sign in": [
+        "Подтвердите вход"
+      ],
+      "Delete from list?": [
+        "Удалить из списка?"
+      ],
+      "Over 95% of users love our extension": [
+        "Более 95% пользователей любят наше расширение"
+      ],
+      "Privacy": [
+        "Конфиденциальность"
+      ],
+      "Remove via MDM": [
+        "Удаление через MDM"
+      ],
+      "Sign out on all devices?": [
+        "Выйти на всех устройствах?"
+      ],
+      "This sign-in request is no longer valid": [
+        "Данный запрос на вход больше недействителен"
+      ],
+      "User profile": [
+        "Профиль пользователя"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -25807,7 +25942,7 @@
         "Электронные письма во входящих распределяются по категориям"
       ],
       "Enable/disable desktop and mobile notifications": [
-        "Включить/отключить уведомления на рабочем столе, а также мобильные"
+        "Включить/отключить уведомления на компьютере и мобильных устройствах"
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Включить/отключить уведомления на компьютере и мобильных устройствах для «${ labelName }»"
@@ -26562,6 +26697,9 @@
       ],
       "Writing assistant": [
         "Помощник по написанию"
+      ],
+      "Invited": [
+        "Приглашен(а)"
       ]
     },
     "Validation": {
@@ -27273,6 +27411,17 @@
       ],
       "Yearly, ${ untilString }": [
         "Ежегодно ${ untilString }"
+      ]
+    },
+    "Download link": {
+      ".deb for Debian / Ubuntu": [
+        ".deb для Debian / Ubuntu"
+      ],
+      ".rpm for Fedora / Red Hat": [
+        ".rpm для Fedora / Red Hat"
+      ],
+      "You can also download the app through the ${ linkSnapStore }.": [
+        "Вы также можете скачать приложение через ${ linkSnapStore }."
       ]
     }
   }

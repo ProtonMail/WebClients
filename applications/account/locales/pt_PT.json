@@ -2311,6 +2311,18 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 d"
+      ],
+      "7d": [
+        "7 d"
+      ],
+      "Show load history for ${ ip }": [
+        "Mostrar histórico de carga para ${ ip }"
       ]
     },
     "action": {
@@ -3431,6 +3443,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "As suas mensagens mais recentes serão importadas primeiro. As mensagens que já importou não serão copiadas novamente."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Os duplicados das importações anteriores serão ignorados. Anule ou importe as mensagens antigas nas definições de Easy Switch."
       ]
     },
     "Calendar access select label": {
@@ -5104,6 +5119,9 @@
       ],
       "/user per month": [
         "/utilizador por mês"
+      ],
+      "for the first month": [
+        "para o primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5577,6 +5595,28 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereço Gmail",
         "O seu plano suporta um total de ${ MAX_SYNC_PAID_USER } endereços Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "A encriptação de ponta a ponta de ${ BRAND_NAME } significa que, se perder a sua palavra-passe, apenas o seu administrador pode desbloquear os seus dados."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traga as suas mensagens antigas e receba novas. Desbloqueie ${ BYOE_FREE_TRIAL_MONTHS } mês de ${ mailPlusName }, grátis.",
+        "Traga as suas mensagens antigas e receba novas. Desbloqueie ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, grátis."
+      ],
+      "Google can't profile you here": [
+        "A Google não pode traçar o seu perfil aqui"
+      ],
+      "No ads, no trackers": [
+        "Sem anúncios, sem rastreadores"
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Isto permite-lhe obter novamente o acesso à sua conta ${ BRAND_NAME } se perder a sua palavra-passe."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Isto permite-lhe obter novamente o acesso à sua conta ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "As suas mensagens vêm consigo"
       ]
     },
     "description": {
@@ -7993,6 +8033,12 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "O ficheiro é muito grande. O seu logótipo tem de ter 10 MB ou menos."
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Frase de recuperação errada. Tente novamente ou crie uma nova."
       ]
     },
     "error": {
@@ -9102,7 +9148,7 @@
     },
     "Footer": {
       "${ BRAND_NAME }. Privacy by default.": [
-        "${ BRAND_NAME }. Privacidade por padrão."
+        "${ BRAND_NAME }. Privacidade por predefinição."
       ]
     },
     "Force upgrade safety review": {
@@ -13871,6 +13917,18 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } só está disponível para as novas contas."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**A sua frase de recuperação e o seu ficheiro de recuperação serão invalidados:** poderá gerar novos mais tarde."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Nós recomendamos que tenha vários servidores em diferentes localizações para disponibilizar redundância."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "A sua organização gere o seu ''e-mail'' de recuperação. Contacte o seu administrador para o alterar."
       ]
     },
     "info": {
@@ -16243,6 +16301,45 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "12 words, separated by spaces": [
+        "12 palavras, separadas com espaços"
+      ],
+      "Average": [
+        "Média"
+      ],
+      "Average load": [
+        "Carga média"
+      ],
+      "Billed": [
+        "Faturado"
+      ],
+      "Companies": [
+        "Empresas"
+      ],
+      "Connect and import": [
+        "Conetar e importar"
+      ],
+      "Connect only": [
+        "Conetar apenas"
+      ],
+      "Free trial": [
+        "Teste gratuito"
+      ],
+      "Limited-time offer": [
+        "Oferta por tempo limitado"
+      ],
+      "Managed service provider (MSP)": [
+        "Provedor do serviço gerido (MSP)"
+      ],
+      "Now": [
+        "Agora"
+      ],
+      "Peak load": [
+        "Carga máxima"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "label": {
@@ -16672,6 +16769,9 @@
       ],
       "What’s this?": [
         "O que é isto?"
+      ],
+      "Recovery settings": [
+        "Definições de recuperação"
       ]
     },
     "Link (Scribe)": {
@@ -17254,6 +17354,9 @@
       ],
       "Requested at": [
         "Solicitado em"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aprove apenas se confirmou este pedido com o utilizador. Isto irá terminar a sessão deles em todos os dispositivos, e depois eles irão definir uma palavra-passe."
       ]
     },
     "Members table usage": {
@@ -19630,6 +19733,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Os utilizadores verão o seu logo em vez do ícone da ${ BRAND_NAME } quando estiverem conectados nas nossas aplicações web."
+      ],
+      "Square image": [
+        "Imagem quadrada"
       ]
     },
     "orgidentity": {
@@ -20954,6 +21060,24 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Por favor, tente novamente. Se isso não funcionar, contacte a nossa equipa de apoio ao cliente."
+      ],
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } e selecione 'Gerar chaves em falta'."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Insira a sua frase de recuperação para continuar a utilizá-la com as suas novas chaves. Se ignorar este passo, terá de criar uma nova."
+      ],
+      "I don't have it, create a new one": [
+        "Eu não a tenho, criar uma nova"
+      ],
+      "Keep recovery phrase": [
+        "Manter frase de recuperação"
+      ],
+      "Keep your current recovery phrase?": [
+        "Manter a sua frase de recuperação atual?"
+      ],
+      "Post-quantum protection is on": [
+        "Proteção pós-quântica está ativada"
       ]
     },
     "pqc-optin: Action": {
@@ -20973,6 +21097,9 @@
       ],
       "Opting into post-quantum protection": [
         "A ativar proteção pós-quântica"
+      ],
+      "Updating recovery phrase": [
+        "Atualizar a frase de recuperação"
       ]
     },
     "Primary timezone": {
@@ -27420,6 +27547,18 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "Compromised passwords": [
+        "Palavras-passe comprometidas"
+      ],
+      "Create gateway": [
+        "Criar porta de entrada"
+      ],
+      "Edit gateway": [
+        "Editar porta de entrada"
+      ],
+      "Recovery options": [
+        "Opções de recuperação"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27882,6 +28021,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "A sua frase de recuperação está desatualizada. Obtenha uma nova para poder continuar a recuperar os seus dados."
+      ],
+      "People who trust you to request access to their account": [
+        "Pessoas que confiam em si para pedir acesso à respetiva conta"
       ]
     },
     "tooltip": {
@@ -29124,6 +29266,24 @@
       ],
       "Yearly, ${ untilString }": [
         "Anualmente, ${ untilString }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Não foi possível gerar as chaves. Para ativar a proteção pós-quântica, terá de concluir a geração das suas novas chaves de encriptação pós-quânticas."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Não foi possível gerar as chaves de endereço. Para ativar a proteção pós-quântica, terá de concluir a geração das suas novas chaves de encriptação pós-quânticas para cada endereço."
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "A sua conta não está protegida por chaves de encriptação resistentes à computação quântica."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Não foi possível atualizar a sua frase de recuperação. Configure uma nova em ${ recoverySettingsLink }."
       ]
     }
   }

@@ -2500,6 +2500,21 @@
       ],
       "Zoom out": [
         "Zoom ut"
+      ],
+      "24h": [
+        "24 t"
+      ],
+      "30d": [
+        "30 d"
+      ],
+      "7d": [
+        "7 d"
+      ],
+      "Show load history for ${ ip }": [
+        "Vis belastningshistorikk for ${ ip }"
+      ],
+      "Use for SSO only": [
+        "Bruk kun for SSO"
       ]
     },
     "action": {
@@ -3598,6 +3613,9 @@
       ],
       "Website access problem": [
         "Problem med tilgang til nettsted"
+      ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
       ]
     },
     "Business signup action": {
@@ -3658,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dine nyeste e-poster blir importert først. E-poster du allerede har importert vil ikke bli kopiert igjen."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikater fra tidligere importer vil bli hoppet over. Angre eller importer eldre e-poster i Easy Switch-innstillingene."
       ]
     },
     "BYOE reminder": {
@@ -5378,6 +5399,9 @@
       ],
       "/user per month": [
         "/bruker per måned"
+      ],
+      "for the first month": [
+        "for den første måneden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5881,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Planen din støtter totalt ${ MAX_SYNC_PAID_USER } Gmail-adresse",
         "Planen din støtter totalt ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } sin ende-til-ende-kryptering betyr at bare administratoren kan låse opp dataene hvis du mister passordet ditt."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
+        "Ta med de gamle e-postene dine og motta nye. Gir deg ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
+      ],
+      "Google can't profile you here": [
+        "Google kan ikke profilere deg her"
+      ],
+      "No ads, no trackers": [
+        "Ingen annonser, ingen sporere"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Motta nye Gmail-meldinger i ${ MAIL_APP_NAME }. De gamle e-postene dine forblir i Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Dette lar deg få tilgang til ${ BRAND_NAME }-kontoen din igjen hvis du mister passordet ditt."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Dette gjør at du kan få tilgang til ${ BRAND_NAME }-kontoen din igjen."
+      ],
+      "Your emails come with you": [
+        "E-postene dine blir med deg"
       ]
     },
     "description": {
@@ -8479,6 +8528,30 @@
       ],
       "Zero keys reactivated": [
         "Null nøkler aktivert på nytt"
+      ],
+      "Enter a whole number": [
+        "Angi et heltall"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Filen er for stor. Logoen må være 10 MB eller mindre."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Gjenopprettingsfiler kan ikke brukes fordi kontoen din ikke har noen aktiv gjenopprettingsfil. Prøv en annen gjenopprettingsmetode i stedet."
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Den opplastede filen er ikke en gjenopprettingsfil eller en privat nøkkel. Sjekk filen og prøv igjen."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Disse gjenopprettingsfilene samsvarer ikke med kontoens gjeldende gjenopprettingsdata. De kan være utdaterte eller tilhøre en annen konto. Prøv en annen gjenopprettingsmetode i stedet."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Denne gjenopprettingsfilen samsvarer ikke med kontoens gjeldende gjenopprettingsdata. Den kan være utdatert eller tilhøre en annen konto. Prøv en annen gjenopprettingsmetode i stedet."
+      ],
+      "Use an email on a domain configured for SSO": [
+        "Bruk en e-post på et domene som er konfigurert for SSO"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Feil gjenopprettingsfrase. Prøv på nytt eller lag en ny."
       ]
     },
     "error": {
@@ -13906,7 +13979,7 @@
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
         "For å holde kontoen din trygg, vil vi forsikre oss om at det virkelig er du som prøver å logge på."
@@ -14972,6 +15045,39 @@
       ],
       "Zoom meeting": [
         "Zoom-møte"
+      ],
+      "${ count } group": [
+        "${ count } gruppe",
+        "${ count } grupper"
+      ],
+      "${ count } user": [
+        "${ count } bruker",
+        "${ count } brukere"
+      ],
+      "${ count } user connected": [
+        "${ count } bruker koblet til",
+        "${ count } brukere koblet til"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } er kun tilgjengelig for nye kontoer."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Gjenopprettingsfrasen og gjenopprettingsfilen vil ugyldiggjøres:** Du kan generere nye senere."
+      ],
+      "Load history is still being collected.": [
+        "Belastningshistorikken samles fortsatt inn."
+      ],
+      "Reading connections…": [
+        "Leser forbindelser…"
+      ],
+      "Update the email ${ userName } uses to sign in with SSO, for example after it changed in your identity provider. The new email is also added to their addresses.": [
+        "Oppdater e-postadressen ${ userName } bruker til å logge inn med SSO, for eksempel etter at den er endret hos identitetsleverandøren din. Den nye e-postadressen legges også til i brukerens adresser."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Vi anbefaler sterkt å ha flere servere på ulike steder for å sikre redundans."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Organisasjonen administrerer gjenopprettingsadressen din. Kontakt administratoren din for å endre det."
       ]
     },
     "info": {
@@ -17400,6 +17506,51 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "12 words, separated by spaces": [
+        "12 ord, atskilt med mellomrom"
+      ],
+      "Access:": [
+        "Tilgang:"
+      ],
+      "Average": [
+        "Gjennomsnitt"
+      ],
+      "Average load": [
+        "Gjennomsnittlig belastning"
+      ],
+      "Billed": [
+        "Fakturert"
+      ],
+      "Companies": [
+        "Bedrifter"
+      ],
+      "Connect and import": [
+        "Koble til og importer"
+      ],
+      "Connect only": [
+        "Kun koble til"
+      ],
+      "Current load": [
+        "Nåværende belastning"
+      ],
+      "Free trial": [
+        "Gratis prøveperiode"
+      ],
+      "Limited-time offer": [
+        "Tidsbegrenset tilbud"
+      ],
+      "Managed service provider (MSP)": [
+        "Leverandør av administrerte tjenester (MSP)"
+      ],
+      "Now": [
+        "Nå"
+      ],
+      "Peak load": [
+        "Toppbelastning"
+      ],
+      "Scrollable content": [
+        "Rullbart innhold"
       ]
     },
     "label": {
@@ -17835,6 +17986,9 @@
       ],
       "What’s this?": [
         "Hva er det der?"
+      ],
+      "Recovery settings": [
+        "Gjenopprettingsinnstillinger"
       ]
     },
     "Link (Scribe)": {
@@ -18033,6 +18187,14 @@
       ],
       "More usage": [
         "Mer bruk"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
       ]
     },
     "lumo_2026: Info": {
@@ -18379,6 +18541,9 @@
       ],
       "Sign in": [
         "Logg på"
+      ],
+      "Change SSO email": [
+        "Endre SSO-e-post"
       ]
     },
     "member_password_reset": {
@@ -18430,6 +18595,9 @@
       ],
       "Requested at": [
         "Forespurt kl."
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Godkjenn bare hvis du har bekreftet denne forespørselen med brukeren. Dette vil logge dem ut av alle enhetene deres, og de vil deretter angi et nytt passord."
       ]
     },
     "Members table usage": {
@@ -20914,6 +21082,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Brukere vil se logoen din i stedet for ${ BRAND_NAME }-ikonet når de er logget på nettappene våre."
+      ],
+      "Square image": [
+        "Firkantet bilde"
       ]
     },
     "orgidentity": {
@@ -22283,6 +22454,24 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Vennligst prøv igjen. Hvis det ikke fungerer, kontakt vårt kundestøtteteam."
+      ],
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } og velg 'Generer manglende nøkler'."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Skriv inn gjenopprettingsfrasen for å fortsette å bruke den med de nye nøklene dine. Hvis du hopper over dette, må du opprette en ny."
+      ],
+      "I don't have it, create a new one": [
+        "Jeg har det ikke, lag en ny"
+      ],
+      "Keep recovery phrase": [
+        "Behold gjenopprettingsfrasen"
+      ],
+      "Keep your current recovery phrase?": [
+        "Vil du beholde den nåværende gjenopprettingsfrasen?"
+      ],
+      "Post-quantum protection is on": [
+        "Postkvantebeskyttelse er på"
       ]
     },
     "pqc-optin: Action": {
@@ -22302,6 +22491,9 @@
       ],
       "Opting into post-quantum protection": [
         "Aktivering av postkvantebeskyttelse"
+      ],
+      "Updating recovery phrase": [
+        "Oppdaterer gjenopprettingsfrase"
       ]
     },
     "Primary timezone": {
@@ -25692,6 +25884,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {
@@ -26434,6 +26638,12 @@
       ],
       "User enabled": [
         "Bruker aktivert"
+      ],
+      "Domain is now used for SSO only": [
+        "Domenet blir nå kun brukt for SSO"
+      ],
+      "SSO email updated": [
+        "SSO-e-post oppdatert"
       ]
     },
     "Success message after sorting folders": {
@@ -29024,6 +29234,21 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Change SSO email": [
+        "Endre SSO-e-post"
+      ],
+      "Compromised passwords": [
+        "Kompromitterte passord"
+      ],
+      "Create gateway": [
+        "Opprett gateway"
+      ],
+      "Edit gateway": [
+        "Rediger gateway"
+      ],
+      "Recovery options": [
+        "Gjenopprettingsalternativer"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29517,6 +29742,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Gjenopprettingsfrasen din er utdatert. Skaff deg en ny slik at du fortsatt kan gjenopprette dataene dine."
+      ],
+      "People who trust you to request access to their account": [
+        "Folk som stoler på at du ber om tilgang til kontoen deres"
       ]
     },
     "tooltip": {
@@ -30851,6 +31079,44 @@
       ],
       "Yearly, ${ untilString }": [
         "Årlig, ${ untilString }"
+      ]
+    },
+    "Disable domain mail": {
+      "Addresses of private users can't be converted. Disable them before you continue.": [
+        "Adresser til private brukere kan ikke konverteres. Deaktiver dem før du fortsetter."
+      ],
+      "All addresses on ${ domainName } will become external addresses. They will no longer send or receive email, and end-to-end encryption will be turned off for them. Users can still sign in with SSO.": [
+        "Alle adresser på ${ domainName } blir eksterne adresser. De vil ikke lenger sende eller motta e-post, og ende-til-ende-kryptering vil bli slått av for dem. Brukere kan fortsatt logge på med SSO."
+      ],
+      "Converting addresses": [
+        "Konverterer adresser"
+      ],
+      "Converting the addresses on ${ domainName } to external addresses.": [
+        "Konverterer adressene på ${ domainName } til eksterne adresser."
+      ],
+      "Use domain for SSO only?": [
+        "Vil du bruke domenet kun for SSO?"
+      ],
+      "Use for SSO only": [
+        "Bruk kun for SSO"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Kunne ikke generere adressenøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Kunne ikke generere adressenøkler. For å aktivere post-kvantebeskyttelse må du fullføre genereringen av de nye post-kvantekrypteringsnøklene for hver adresse."
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Kontoen din er nå beskyttet av kvanteresistente krypteringsnøkler."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Gjenopprettingsfrasen din kunne ikke oppdateres. Sett opp en ny i ${ recoverySettingsLink }."
       ]
     }
   }

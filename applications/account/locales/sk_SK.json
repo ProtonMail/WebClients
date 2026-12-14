@@ -1299,7 +1299,7 @@
         "Získať aplikáciu"
       ],
       "Get the apps": [
-        "Stiahnť aplikácie"
+        "Stiahnuť aplikácie"
       ],
       "Get the browser extension": [
         "Získať rozšírenie prehliadača"
@@ -2058,7 +2058,7 @@
         "Nastaviť nové heslo"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set recovery phrase": [
         "Nastaviť obnovovaciu frázu"
@@ -2500,6 +2500,21 @@
       ],
       "Zoom out": [
         "Oddialiť"
+      ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 dní"
+      ],
+      "7d": [
+        "7 dní"
+      ],
+      "Show load history for ${ ip }": [
+        "Zobraziť históriu zaťaženia pre IP adresu ${ ip }"
+      ],
+      "Start over": [
+        "Začať odznova"
       ]
     },
     "action": {
@@ -3640,6 +3655,9 @@
       ],
       "Website access problem": [
         "Problém s prístupom k stránke"
+      ],
+      "Admin Console problem": [
+        "Problém s konzolou správcu"
       ]
     },
     "Business signup action": {
@@ -3700,6 +3718,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Najskôr sa načítajú vaše najnovšie emaily. Emaily, ktoré ste už načítali, sa nebudú kopírovať znovu."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikáty z predchádzajúcich importov sa preskočia. Import môžete vrátiť späť alebo importovať staršie emaily v nastaveniach Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -4768,7 +4789,7 @@
         "Estónsko"
       ],
       "Eswatini": [
-        "Svazijsko"
+        "Eswatini"
       ],
       "Ethiopia": [
         "Etiópia"
@@ -5326,7 +5347,7 @@
         "Vietnam"
       ],
       "Virgin Islands, British": [
-        "Panenské ostrovy, Británia"
+        "Britské Panenské ostrovy"
       ],
       "Virgin Islands, U.S.": [
         "Americké Panenské ostrovy"
@@ -5438,6 +5459,9 @@
       ],
       "/user per month": [
         "/používateľ mesačne"
+      ],
+      "for the first month": [
+        "za prvý mesiac"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5646,7 +5670,7 @@
         "Automatické vymazanie emailov presunutých do koša a spamu pred viac ako 30 dňami."
       ],
       "Automatically forward incoming email to another email address.": [
-        "Automaticky pre posielajte prichádzajúce emaily na inú emailovú adresu."
+        "Automaticky preposielajte prichádzajúce emaily na inú emailovú adresu."
       ],
       "Automatically sort your incoming messages before they reach your inbox.": [
         "Automatické triedenie prichádzajúcich správ pred ich doručením do schránky."
@@ -5718,10 +5742,10 @@
         "Dostatok miesta na roky emailov, príloh a ďalších súborov."
       ],
       "Ensure secure access to organization data, even if your team is remote or using public WiFi.": [
-        "Poskytnite bezpečný prístup k údajom organizácie, aj keď je váš tím vzdialený alebo používa verejné Wi-Fi."
+        "Poskytnite bezpečný prístup k údajom organizácie, aj keď váš tím pracuje na diaľku alebo používa verejnú WiFi sieť."
       ],
       "Ensure top-notch security for your account with the ${ PROTON_SENTINEL_NAME } program.": [
-        "Zabezpečte špičkové zabezpečenie pre svoj účet pomocou programu ${ PROTON_SENTINEL_NAME }."
+        "Zaistite svojmu účtu špičkové zabezpečenie pomocou programu ${ PROTON_SENTINEL_NAME }."
       ],
       "Ensure you can still access your account and data even if you lose your ${ BRAND_NAME } password.": [
         "Uistite sa, že máte stále prístup k svojmu účtu a údajom, aj keď stratíte heslo pre službu ${ BRAND_NAME }."
@@ -5959,6 +5983,33 @@
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailové adresy",
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailových adries",
         "Váš plán podporuje celkom ${ MAX_SYNC_PAID_USER } Gmailových adries"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Vďaka end-to-end šifrovaniu v ${ BRAND_NAME } môže vaše údaje pri strate hesla odomknúť iba správca."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiac plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiace plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo.",
+        "Preneste si staré emaily a prijímajte nové. Získate ${ BYOE_FREE_TRIAL_MONTHS } mesiacov plánu ${ mailPlusName } zadarmo."
+      ],
+      "Google can't profile you here": [
+        "Google vás tu nemôže profilovať"
+      ],
+      "No ads, no trackers": [
+        "Žiadne reklamy ani sledovače"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Nové správy z Gmailu dostávajte v ${ MAIL_APP_NAME }. Staré emaily zostanú v Gmaile."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Umožní vám to znova získať prístup k účtu ${ BRAND_NAME }, ak zabudnete heslo."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Umožní vám to znova získať prístup k účtu ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Vaše emaily idú s vami"
       ]
     },
     "description": {
@@ -6385,7 +6436,7 @@
     },
     "Duo offer: Link": {
       "Get 4x more storage": [
-        "Získajte 4x viac úložného priestoru"
+        "Získajte 4-krát viac úložného priestoru"
       ],
       "Share your plan": [
         "Zdieľajte váš plán"
@@ -6393,10 +6444,10 @@
     },
     "Duo offer: Title": {
       "Get 4x more storage with ${ BRAND_NAME } Duo": [
-        "Získajte 4x väčšie úložisko s ${ BRAND_NAME } Duo"
+        "Získajte 4-krát väčšie úložisko s plánom ${ BRAND_NAME } Duo"
       ],
       "Share your plan benefits with ${ BRAND_NAME } Duo": [
-        "Zdieľajte výhody vášho plánu s ${ BRAND_NAME } Duo"
+        "Zdieľajte výhody svojho plánu vďaka ${ BRAND_NAME } Duo"
       ]
     },
     "Duration": {
@@ -6413,7 +6464,7 @@
         "30 minút"
       ],
       "30m": [
-        "30m"
+        "30 min"
       ],
       "60 minutes": [
         "60 minút"
@@ -6546,7 +6597,7 @@
         "Popis zmien:"
       ],
       "LOCATION:": [
-        "UMIESTNENIE:"
+        "MIESTO:"
       ],
       "NOTE:": [
         "POZNÁMKA:"
@@ -8602,6 +8653,39 @@
       ],
       "Zero keys reactivated": [
         "Žiadne kľúče neboli znovu aktivované"
+      ],
+      "An administrator denied the password reset": [
+        "Správca zamietol resetovanie hesla"
+      ],
+      "Enter a whole number": [
+        "Zadajte celé číslo"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Súbor je príliš veľký. Vaše logo musí mať 10 MB alebo menej."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "Súbory na obnovenie nie je možné použiť, pretože váš účet nemá aktívny súbor na obnovenie. Skúste namiesto toho iný spôsob obnovenia."
+      ],
+      "Sign in again to create your address": [
+        "Ak chcete vytvoriť adresu, znova sa prihláste."
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "Nahraný súbor nie je súbor na obnovenie ani súkromný kľúč. Skontrolujte ho a skúste to znova, prosím."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Tieto súbory na obnovenie sa nezhodujú s aktuálnymi údajmi na obnovenie vášho účtu. Môžu byť zastarané alebo patriť inému účtu. Skúste namiesto toho iný spôsob obnovenia."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Tento súbor na obnovenie sa nezhoduje s aktuálnymi údajmi na obnovenie vášho účtu. Môže byť zastaraný alebo patriť inému účtu. Skúste namiesto toho iný spôsob obnovenia."
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Nesprávna obnovovacia fráza. Skúste to znova alebo vytvorte novú."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Na importovanie pošty, kalendárov a kontaktov potrebujete adresu ${ BRAND_NAME }."
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "Vaše heslo spravuje vaša organizácia. Ak ho chcete resetovať, kontaktujte správcu."
       ]
     },
     "error": {
@@ -9439,7 +9523,7 @@
         "Pri každom použití bezpečnostného kľúča so zariadením ${ BRAND_NAME } zadajte svoj PIN, ak to kľúč podporuje. Toto platí len pre kľúče, pre ktoré je nastavený PIN."
       ],
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Vložte bezpečnostný kľúč prepojený s vaším ${ BRAND_NAME } účtom."
+        "Vložte bezpečnostný kľúč prepojený s vaším účtom ${ BRAND_NAME }."
       ],
       "Insert your security key into your device.": [
         "Vložte bezpečnostný kľúč do vášho zariadenia."
@@ -12103,7 +12187,7 @@
         "Vzhľadom na end-to-end šifrovanie si môžete resetovať heslo, ale ${ DataLockedText }, kým nepoužijete ${ DataRecoveryOptionsLink }:"
       ],
       "Each code can only be used once": [
-        "Každý kód môže byť použitý len jeden krát"
+        "Každý kód je možné použiť len raz"
       ],
       "Each domain can only have one SPF (TXT) record. If you want to keep the existing SPF (TXT) record, you can add ${ spf } to your current record (put it after ${ spfValue }).": [
         "Každá doména môže mať iba jeden SPF (TXT) záznam. Ak chcete zachovať existujúci SPF (TXT) záznam, môžete k existujúcemu záznamu pridať ${ spf } (vložte ho za ${ spfValue })."
@@ -12565,7 +12649,7 @@
         "Ak je táto možnosť povolená, členovia organizácie budú môcť okrem trezorov zdieľať aj jednotlivé položky."
       ],
       "If keyboard shortcuts are enabled, you can use the following keys for quick actions or to jump to different views. ${ metaKey } + K is always enabled.": [
-        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. ${ metaKey } + K je vždy povolená."
+        "Ak sú povolené klávesové skratky, môžete na rýchle akcie alebo na prechod do rôznych zobrazení použiť nasledujúce klávesy. Skratka ${ metaKey } + K je vždy povolená."
       ],
       "If possible, when signing in, use a device or a browser where you’ve signed in before.": [
         "Ak je to možné, pri prihlásení použite zariadenie alebo prehliadač, v ktorom ste sa už predtým prihlásili."
@@ -15317,6 +15401,27 @@
       ],
       "Zoom meeting": [
         "Zoom míting"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "Plán ${ planTitle } je dostupný len pre nové účty."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Vaša obnovovacia fráza a súbor pre obnovenie prestanú platiť:** nové si môžete vygenerovať neskôr."
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "Správca zamietol resetovanie vášho hesla. Ak problém pretrváva, kontaktujte správcu."
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "Nechajte túto stránku otvorenú. Po schválení správcom si budete môcť nastaviť nové heslo."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Dôrazne odporúčame mať viacero serverov na rôznych miestach, aby bola zabezpečená redundancia."
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "Váš účet spravuje vaša organizácia. Pošlite tento potvrdzovací kód správcovi svojej organizácie na schválenie resetovania hesla."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Váš email na obnovenie spravuje vaša organizácia. Ak ho chcete zmeniť, kontaktujte správcu."
       ]
     },
     "info": {
@@ -17771,6 +17876,45 @@
       ],
       "ZIP code": [
         "PSČ"
+      ],
+      "12 words, separated by spaces": [
+        "12 slov oddelených medzerami"
+      ],
+      "Average": [
+        "Priemer"
+      ],
+      "Average load": [
+        "Priemerné zaťaženie"
+      ],
+      "Billed": [
+        "Fakturované"
+      ],
+      "Companies": [
+        "Firmy"
+      ],
+      "Connect and import": [
+        "Pripojiť a importovať"
+      ],
+      "Connect only": [
+        "Iba pripojiť"
+      ],
+      "Free trial": [
+        "Bezplatná skúšobná verzia"
+      ],
+      "Limited-time offer": [
+        "Časovo obmedzená ponuka"
+      ],
+      "Managed service provider (MSP)": [
+        "Poskytovateľ riadených služieb (MSP)"
+      ],
+      "Now": [
+        "Teraz"
+      ],
+      "Peak load": [
+        "Maximálne zaťaženie"
+      ],
+      "Scrollable content": [
+        "Posúvateľný obsah"
       ]
     },
     "label": {
@@ -18063,7 +18207,7 @@
         "Ako pridať používateľov"
       ],
       "How to add Zoom links": [
-        "Ako pridať Zoom odkazy"
+        "Ako pridať odkazy na Zoom"
       ],
       "How to collaborate in ${ DOCS_SHORT_APP_NAME }": [
         "Ako spolupracovať v ${ DOCS_SHORT_APP_NAME }"
@@ -18180,7 +18324,7 @@
         "Problémy s prihlásením?"
       ],
       "Types of recovery methods": [
-        "Typy spôsobov obnovenia"
+        "Typy metód obnovenia"
       ],
       "Upgrade your plan": [
         "Prejsť na vyšší plán"
@@ -18208,6 +18352,9 @@
       ],
       "What’s this?": [
         "Čo je to?"
+      ],
+      "Recovery settings": [
+        "Nastavenia obnovenia"
       ]
     },
     "Link (Scribe)": {
@@ -18856,6 +19003,9 @@
       ],
       "Requested at": [
         "Čas žiadosti"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Schváľte iba vtedy, ak ste túto žiadosť overili priamo s používateľom. Používateľ sa odhlási zo všetkých zariadení a potom si nastaví nové heslo"
       ]
     },
     "Members table usage": {
@@ -21432,6 +21582,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Používatelia uvidia vaše logo namiesto ikony ${ BRAND_NAME }, keď sa prihlásia do našich webových aplikácií."
+      ],
+      "Square image": [
+        "Štvorcový obrázok"
       ]
     },
     "orgidentity": {
@@ -22793,7 +22946,7 @@
     },
     "plus_block": {
       "As a **${ currentPlanTitle }** subscriber, you can unlock **${ unlockPlanTitle }** and more ${ BRAND_NAME } services by upgrading to **${ upsellPlanTitle }**.": [
-        "Ako predplatiteľ **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
+        "S predplatným **${ currentPlanTitle }** si môžete odomknúť **${ unlockPlanTitle }** a ďalšie služby ${ BRAND_NAME } zvýšením úrovne na **${ upsellPlanTitle }**."
       ],
       "More ${ BRAND_NAME } services.${ br }One easy subscription.": [
         "Viac služieb ${ BRAND_NAME }.${ br }Jedno jednoduché predplatné."
@@ -22833,6 +22986,24 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Skúste to znova, prosím. Ak to nepomôže, kontaktujte náš tím zákazníckej podpory."
+      ],
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "${ goToSettingsLink } a vyberte „Vygenerovať chýbajúce kľúče“."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Zadajte obnovovaciu frázu, ak ju chcete naďalej používať s novými kľúčmi. Ak tento krok preskočíte, budete musieť vytvoriť novú."
+      ],
+      "I don't have it, create a new one": [
+        "Nemám ju, vytvoriť novú"
+      ],
+      "Keep recovery phrase": [
+        "Ponechať obnovovaciu frázu"
+      ],
+      "Keep your current recovery phrase?": [
+        "Ponechať aktuálnu obnovovaciu frázu?"
+      ],
+      "Post-quantum protection is on": [
+        "Postkvantová ochrana je zapnutá"
       ]
     },
     "pqc-optin: Action": {
@@ -22852,6 +23023,9 @@
       ],
       "Opting into post-quantum protection": [
         "Rozhodnutie pre postkvantovú ochranu"
+      ],
+      "Updating recovery phrase": [
+        "Aktualizuje sa obnovovacia fráza"
       ]
     },
     "Primary timezone": {
@@ -29183,7 +29357,7 @@
         "Ušetrite čas:"
       ],
       "Schedule meetings in one click": [
-        "Naplánujte si schôdzky jedným kliknutím"
+        "Naplánujte schôdze jedným kliknutím"
       ],
       "Schedule send:": [
         "Naplánovať odoslanie:"
@@ -29264,7 +29438,7 @@
         "Nastaviť názov organizácie"
       ],
       "Set recovery methods": [
-        "Nastaviť spôsoby obnovenia"
+        "Nastaviť metódy obnovenia"
       ],
       "Set up ${ protonDuoPlanName }": [
         "Nastaviť ${ protonDuoPlanName }"
@@ -29678,7 +29852,7 @@
         "Slabé heslá"
       ],
       "Welcome to ${ BRAND_NAME } for Business": [
-        "Vitajte v službe ${ BRAND_NAME } pre Business"
+        "Vitajte v službách ${ BRAND_NAME } pre firmy"
       ],
       "What are you migrating?": [
         "Čo presúvate?"
@@ -29790,6 +29964,27 @@
       ],
       "Your subscriptions": [
         "Vaše predplatné"
+      ],
+      "Ask your administrator to approve": [
+        "Požiadajte správcu o schválenie"
+      ],
+      "Compromised passwords": [
+        "Prelomené heslá"
+      ],
+      "Create gateway": [
+        "Vytvoriť bránu"
+      ],
+      "Edit gateway": [
+        "Upraviť bránu"
+      ],
+      "Managers": [
+        "Správcovia"
+      ],
+      "Recovery options": [
+        "Možnosti obnovenia"
+      ],
+      "Request denied": [
+        "Žiadosť bola zamietnutá"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30285,6 +30480,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Vaša obnovovacia fráza je zastaraná. Vytvorte si novú, aby ste mohli naďalej obnoviť svoje údaje."
+      ],
+      "People who trust you to request access to their account": [
+        "Ľudia, ktorí vám dôverujú, že môžete požiadať o prístup k ich účtu"
       ]
     },
     "tooltip": {
@@ -31517,10 +31715,10 @@
     },
     "Weekly recurring event, frequency (times)": {
       "Every ${ interval } week on ${ multipleDaysString }, ${ timesString }": [
-        "Každý ${ interval } týždeň v ${ multipleDaysString }, ${ timesString }",
-        "Každé ${ interval } týždne v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }",
-        "Každých ${ interval } týždňov v ${ multipleDaysString }, ${ timesString }"
+        "Každý ${ interval } týždeň, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždne, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňa, vždy: ${ multipleDaysString }, ${ timesString }",
+        "Raz za ${ interval } týždňov, vždy: ${ multipleDaysString }, ${ timesString }"
       ],
       "Every ${ interval } week on all days, ${ timesString }": [
         "Každý ${ interval } týždeň vo všetky dni, ${ timesString }",
@@ -31717,6 +31915,24 @@
       ],
       "Yearly, ${ untilString }": [
         "Ročne, ${ untilString }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "Nepodarilo sa vygenerovať kľúče. Ak chcete aktivovať postkvantovú ochranu, dokončite generovanie nových postkvantových šifrovacích kľúčov."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "Nepodarilo sa vygenerovať kľúče adries. Ak chcete aktivovať postkvantovú ochranu, dokončite generovanie nových postkvantových šifrovacích kľúčov pre každú adresu."
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Váš účet je teraz chránený šifrovacími kľúčmi odolnými voči kvantovým počítačom."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Obnovovaciu frázu sa nepodarilo aktualizovať. Nastavte si novú v sekcii ${ recoverySettingsLink }."
       ]
     }
   }

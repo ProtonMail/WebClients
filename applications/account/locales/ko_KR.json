@@ -2383,6 +2383,12 @@
       ],
       "Zoom out": [
         "축소"
+      ],
+      "Go to folder": [
+        "폴더로 이동"
+      ],
+      "Manage subscriptions": [
+        "구독 관리"
       ]
     },
     "action": {
@@ -3483,6 +3489,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "신규 이메일을 우선적으로 불러옵니다. 이미 불러온 이메일은 다시 복사되지 않습니다."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "기존에 불러온 항목 중 중복되는 항목은 생략됩니다. Easy Switch 설정에서 실행 취소하거나 더 오래된 이메일을 불러올 수 있습니다."
       ]
     },
     "BYOE reminder": {
@@ -5671,6 +5680,15 @@
       ],
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "회원님의 플랜은 총 ${ MAX_SYNC_PAID_USER }개의 Gmail 주소를 지원합니다"
+      ],
+      "Google can't profile you here": [
+        "Google은 여기서 회원님을 프로파일링할 수 없습니다"
+      ],
+      "No ads, no trackers": [
+        "광고 없음. 트래커도 없음"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "새로운 Gmail 메시지를 ${ MAIL_APP_NAME }에서 수신하세요. 과거 이메일은 Gmail에 여전히 유지됩니다."
       ]
     },
     "description": {
@@ -6045,6 +6063,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "특정 보안 요구가 있는 대규모 조직을 위한 맞춤형 솔루션"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "이미 ${ BRAND_NAME }의 보안 혜택을 누리고 있는 100,000개 이상의 조직과 함께하세요"
       ]
     },
     "driveplus2024: Deal details": {
@@ -8180,6 +8201,12 @@
       ],
       "Zero keys reactivated": [
         "제로 키 재활성화됨"
+      ],
+      "Couldn't load your account": [
+        "계정을 불러올 수 없습니다"
+      ],
+      "Missing organization private key": [
+        "조직 비공개 키 유실"
       ]
     },
     "error": {
@@ -14265,6 +14292,57 @@
       ],
       "Zoom meeting": [
         "Zoom 미팅"
+      ],
+      "${ current } of ${ total }": [
+        "${ total }단계 중 ${ current }단계"
+      ],
+      "${ emailAddress } is used to sign in to another ${ BRAND_NAME } account. We are making the connection seamless, but for now you will need to take a few steps.": [
+        "${ emailAddress }이(가) 다른 ${ BRAND_NAME } 계정에서 로그인하는 데 사용되었습니다. 연결을 매끄럽게 진행하도록 시도하고 있으나 몇 단계를 더 거쳐야 합니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "무제한 별칭, 팀 금고, SSO(싱글 사인 온) 및 관리자 정책을 약정 없이 마음껏 누려보세요."
+      ],
+      "Invite your team to join": [
+        "참여하려면 팀을 초대하세요"
+      ],
+      "Next time you sign in to your other account": [
+        "다음에 다른 계정으로 로그인"
+      ],
+      "To continuously improve our services, we sometimes collect data to monitor the proper functioning of our applications. **This information is not shared with any 3rd-party services.**": [
+        "서비스의 지속적인 개선과 애플리케이션의 적절한 기능을 모니터링하기 위해 당사에서 동의하에 데이터를 수집할 수 있습니다. **해당 정보는 제3자 서비스와 공유되지 않습니다.**"
+      ],
+      "To ensure the highest possible security of your account, disable **Recovery by phone**.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **이메일로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "Your address was connected. We're importing your emails.": [
+        "주소가 연결되었습니다. 이메일을 불러오는 중입니다."
+      ],
+      "Your other email addresses won’t work for sign-in until you turn this off.": [
+        "다른 이메일 주소는 이 기능을 끄기 전까지는 로그인에 사용할 수 없습니다."
       ]
     },
     "info": {
@@ -16632,6 +16710,15 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "Collect anonymous usage diagnostics": [
+        "익명 사용 진단 수집"
+      ],
+      "Free trial": [
+        "무료 체험"
+      ],
+      "Total": [
+        "합계"
       ]
     },
     "label": {
@@ -19084,6 +19171,9 @@
       ],
       "Recovery checklist": [
         "복구 방법 체크리스트"
+      ],
+      "1-4 emails per year": [
+        "연간 1-4개 이메일"
       ]
     },
     "ngc_access_banner: action": {
@@ -21257,6 +21347,9 @@
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "다시 시도해 주세요. 그래도 문제가 해결되지 않으면 당사 고객 지원팀에 문의해 주세요."
+      ],
+      "I don't have it, create a new one": [
+        "가지고 있지 않습니다. 새로 하나 만들게요."
       ]
     },
     "pqc-optin: Action": {
@@ -21276,6 +21369,9 @@
       ],
       "Opting into post-quantum protection": [
         "양자 내성 암호화 설정 중"
+      ],
+      "Updating recovery phrase": [
+        "복구 키 업데이트 중"
       ]
     },
     "Primary timezone": {
@@ -27718,6 +27814,15 @@
       ],
       "Your subscriptions": [
         "구독"
+      ],
+      "Compromised passwords": [
+        "유출된 비밀번호"
+      ],
+      "More storage needed to finish your import": [
+        "불러오기를 완료하려면 추가적인 저장공간이 필요합니다"
+      ],
+      "Restrict sign-in?": [
+        "로그인을 제한하시겠습니까?"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {

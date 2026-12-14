@@ -384,13 +384,13 @@
         "Tienda ${ BRAND_NAME }"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Acerca de ${ name }"
@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Sus correos electrónicos más recientes se importarán primero. Los correos electrónicos que ya haya importado no se copiarán de nuevo."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Se omiten los duplicados de las importaciones anteriores. Deshaga o importe correos más antiguos en los ajustes de Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "/usuario al mes"
+      ],
+      "for the first month": [
+        "por el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Su plan admite un total de ${ MAX_SYNC_PAID_USER } dirección de Gmail",
         "Su plan soporta un total de ${ MAX_SYNC_PAID_USER } direcciones de Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "El cifrado de extremo a extremo de ${ BRAND_NAME } significa que solo su administrador puede desbloquear sus datos si pierde la contraseña."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Transfiera sus correos electrónicos antiguos y reciba nuevos. Desbloquee ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google no puede perfilarle aquí"
+      ],
+      "No ads, no trackers": [
+        "Sin anuncios, sin rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Reciba mensajes nuevos de Gmail en ${ MAIL_APP_NAME }. Sus correos antiguos se mantienen en Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME } si pierde la contraseña."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Sus correos vienen con usted"
       ]
     },
     "description": {
@@ -8520,6 +8551,27 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Archivo demasiado grande. El logo debe ser 10 MB o menos."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No se pueden usar los archivos de recuperación porque su cuenta no tiene ningún archivo de recuperación activo. Pruebe otro método de recuperación."
+      ],
+      "Sign in again to create your address": [
+        "Inicie sesión de nuevo para crear su dirección"
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El archivo cargado no es un archivo de recuperación ni una clave privada. Compruebe el archivo e intente de nuevo."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de su cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Pruebe otro método de recuperación."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Este archivo de recuperación no coincide con los datos de recuperación actuales de su cuenta. Puede que esté desactualizado o que pertenezca a otra cuenta. Pruebe otro método de recuperación."
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Frase de recuperación incorrecta. Intente de nuevo o cree una."
       ]
     },
     "error": {
@@ -15040,6 +15092,15 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } solo está disponible para cuentas nuevas."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Su frase y archivo de recuperación ya no serán válidos:** podrá generar otros nuevos después."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Su organización gestiona su correo de recuperación. Contacte con el administrador para cambiarlo."
       ]
     },
     "info": {
@@ -17486,6 +17547,33 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Average": [
+        "Promedio"
+      ],
+      "Billed": [
+        "Facturada"
+      ],
+      "Companies": [
+        "Empresas"
+      ],
+      "Connect and import": [
+        "Conectar e importar"
+      ],
+      "Connect only": [
+        "Solo conectar"
+      ],
+      "Free trial": [
+        "Prueba gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tiempo limitado"
+      ],
+      "Managed service provider (MSP)": [
+        "Proveedor de Servicios Gestionados (MSP)"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ]
     },
     "label": {
@@ -17860,7 +17948,7 @@
         "Reactivar la suscripción"
       ],
       "Recovery settings": [
-        "Configuración de recuperación"
+        "Ajustes de recuperación"
       ],
       "Request an invite": [
         "Solicitar una invitación"
@@ -18530,6 +18618,9 @@
       ],
       "Requested at": [
         "Solicitado el"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Apruebe la solicitud únicamente si la ha confirmado con el usuario. Esto cerrará la sesión en todos sus dispositivos y luego deberá establecer una contraseña nueva."
       ]
     },
     "Members table usage": {
@@ -21014,6 +21105,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Los usuarios verán su logo en lugar del ícono de ${ BRAND_NAME } cuando inicien sesión en la app web."
+      ],
+      "Square image": [
+        "Imagen cuadrada"
       ]
     },
     "orgidentity": {
@@ -22367,7 +22461,7 @@
     },
     "PQC optin": {
       "${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "${ goToSettingsLink } y seleccione \"Generar llaves faltantes\"."
+        "${ goToSettingsLink } y seleccione «Generar claves faltantes»."
       ],
       "Couldn't enable post-quantum protection": [
         "No se ha podido activar la protección poscuántica"
@@ -22382,16 +22476,25 @@
         "Activando la protección poscuántica..."
       ],
       "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
-        "Ingrese su frase de recuperación para seguir usándola con sus nuevas claves. Si salta este paso, tendrá que crear una nueva."
+        "Ingrese su frase de recuperación para seguir usándola con sus claves nuevas. Si omite este paso, tendrá que crear una."
       ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Ir a ${ encryptionAndKeysSettingsTitle }"
       ],
       "I don't have it, create a new one": [
-        "No la tengo, crear una nueva"
+        "No la tengo, crear una"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Inténtelo de nuevo. Si el problema persiste, póngase en contacto con nuestro equipo de soporte."
+      ],
+      "Keep recovery phrase": [
+        "Mantener frase de recuperación"
+      ],
+      "Keep your current recovery phrase?": [
+        "¿Mantener la frase de recuperación actual?"
+      ],
+      "Post-quantum protection is on": [
+        "La protección postcuántica está activada"
       ]
     },
     "pqc-optin: Action": {
@@ -22405,6 +22508,9 @@
     "pqc-optin: Info": {
       "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
         "Su frase de recuperación no se pudo actualizar. Genere una nueva en ${ recoverySettingsLink }."
+      ],
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Su cuenta está ahora protegida con claves de cifrado de resistencia cuántica."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22418,7 +22524,7 @@
         "Activando la protección postcuántica"
       ],
       "Updating recovery phrase": [
-        "Actualizando frase de recuperación"
+        "Actualizando la frase de recuperación"
       ]
     },
     "Primary timezone": {
@@ -29159,6 +29265,21 @@
       ],
       "Your subscriptions": [
         "Sus suscripciones"
+      ],
+      "Compromised passwords": [
+        "Contraseñas comprometidas"
+      ],
+      "Create gateway": [
+        "Crear puerta de enlace"
+      ],
+      "Edit gateway": [
+        "Editar puerta de enlace"
+      ],
+      "Managers": [
+        "Gestores"
+      ],
+      "Recovery options": [
+        "Opciones de recuperación"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29652,6 +29773,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Su frase de recuperación está desactualizada. Obtenga una nueva para que aún pueda recuperar sus datos."
+      ],
+      "People who trust you to request access to their account": [
+        "Las personas que confían en usted para solicitar acceso a sus cuentas"
       ]
     },
     "tooltip": {
@@ -30986,6 +31110,16 @@
       ],
       "Yearly, ${ untilString }": [
         "Cada año hasta ${ untilString }"
+      ]
+    },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "No se pudieron generar las claves. Para activar la protección postcuántica, deberá finalizar la generación de sus claves de cifrado postcuántico nuevas."
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "No se pudieron generar las claves de dirección. Para activar la protección postcuántica, deberá finalizar la generación de sus claves de cifrado postcuántico nuevas para cada dirección."
       ]
     }
   }

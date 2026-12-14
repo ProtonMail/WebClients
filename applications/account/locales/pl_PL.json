@@ -1868,6 +1868,12 @@
       ],
       "Zoom out": [
         "Pomniejsz"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "action": {
@@ -5061,6 +5067,9 @@
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresy Gmail",
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresów Gmail",
         "Twój plan obsługuje łącznie ${ MAX_SYNC_PAID_USER } adresów Gmail"
+      ],
+      "Google can't profile you here": [
+        "Tutaj Google nie może Cię profilować"
       ]
     },
     "description": {
@@ -7229,6 +7238,9 @@
       ],
       "Zero keys reactivated": [
         "Brak reaktywowanych kluczy"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -8584,6 +8596,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Header for addresses table": {
@@ -12835,6 +12850,21 @@
       ],
       "Zoom meeting": [
         "spotkanie na Zoom"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "Here's what happens when you continue:": [
+        "Oto co się stanie, jeśli będziesz kontynuować:"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Twoje konto Gmail łączy się z adresem ${ MAIL_APP_NAME }"
       ]
     },
     "info": {
@@ -15077,6 +15107,12 @@
       ],
       "ZIP code": [
         "Kod pocztowy"
+      ],
+      "Free trial": [
+        "Darmowa wersja próbna"
+      ],
+      "Limited-time offer": [
+        "Oferta ograniczona czasowo"
       ]
     },
     "label": {
@@ -25707,6 +25743,12 @@
       ],
       "Your subscriptions": [
         "Twoja subskrypcja"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
+      ],
+      "Compromised passwords": [
+        "Ujawnione hasła"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27370,6 +27412,11 @@
       ],
       "Yearly, ${ untilString }": [
         "Co rok, ${ untilString }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     }
   }

@@ -3697,6 +3697,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Cele mai recente e-mailuri vor fi importate primele. Cele importate deja nu vor mai fi copiate."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplicatele din importările anterioare vor fi omise. Anulați sau importați e-mailurile mai vechi în setările din Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5426,6 +5429,9 @@
       ],
       "/user per month": [
         "/utilizator pe lună"
+      ],
+      "for the first month": [
+        "pentru prima lună"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5938,6 +5944,32 @@
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adresă Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } adrese Gmail",
         "Planul actual permite maxim ${ MAX_SYNC_PAID_USER } de adrese Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Criptarea bilaterală oferită de ${ BRAND_NAME } înseamnă că doar administratorul vă poate debloca datele dacă vă pierdeți parola."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } lună de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } luni de ${ mailPlusName }, gratuit.",
+        "Aduceți-vă vechile e-mailuri și primiți altele noi. Deblocați ${ BYOE_FREE_TRIAL_MONTHS } de luni de ${ mailPlusName }, gratuit."
+      ],
+      "Google can't profile you here": [
+        "Google nu vă poate face profilul aici"
+      ],
+      "No ads, no trackers": [
+        "Fără reclame. Fără monitorizare."
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Primiți mesaje noi din Gmail în ${ MAIL_APP_NAME }. Vechile e-mailuri vă rămân în Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Acest lucru vă permite să vă redobândiți accesul la contul ${ BRAND_NAME } dacă vă pierdeți parola."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Acest lucru vă permite să vă redobândiți accesul la contul ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "E-mailurile vă urmează"
       ]
     },
     "description": {
@@ -8594,6 +8626,9 @@
       ],
       "Zero keys reactivated": [
         "Zero taste reactivate."
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Fișier prea mare. Fișierul trebuie să aibă maxim 10 MiB."
       ]
     },
     "error": {
@@ -15214,6 +15249,12 @@
       ],
       "Zoom meeting": [
         "o conferință pe Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } este disponibil doar pentru conturile noi."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Organizația vă gestionează adresa de e-mail pentru recuperare. Contactați administratorul pentru a o modifica."
       ]
     },
     "info": {
@@ -17673,6 +17714,30 @@
       ],
       "ZIP code": [
         "Cod poștal"
+      ],
+      "Average": [
+        "Medie"
+      ],
+      "Billed": [
+        "Facturată"
+      ],
+      "Companies": [
+        "Companii"
+      ],
+      "Connect and import": [
+        "Conectare și importare"
+      ],
+      "Connect only": [
+        "Doar conectare"
+      ],
+      "Free trial": [
+        "Probare gratuită"
+      ],
+      "Limited-time offer": [
+        "Ofertă limitată"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
       ]
     },
     "label": {
@@ -18739,6 +18804,9 @@
       ],
       "Requested at": [
         "Solicitat la"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aprobați doar dacă ați confirmat această solicitare cu utilizatorul. Această acțiune îl va deconecta de pe toate dispozitivele sale, urmând ca acesta să își seteze o parolă nouă."
       ]
     },
     "Members table usage": {
@@ -21269,6 +21337,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Utilizatorii vor vedea logoul dvs. în loc de pictograma ${ BRAND_NAME } atunci când sunt conectați în aplicațiile noastre web."
+      ],
+      "Square image": [
+        "Imagine pătrată"
       ]
     },
     "orgidentity": {
@@ -29557,6 +29628,18 @@
       ],
       "Your subscriptions": [
         "Abonamente personale"
+      ],
+      "Compromised passwords": [
+        "Parole compromise"
+      ],
+      "Create gateway": [
+        "Creare poartă de acces"
+      ],
+      "Edit gateway": [
+        "Editare poartă de acces"
+      ],
+      "Recovery options": [
+        "Opțiuni de recuperare"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30051,6 +30134,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Fraza de recuperare este învechită. Obțineți una nouă pentru a vă putea recupera în continuare datele."
+      ],
+      "People who trust you to request access to their account": [
+        "Persoane care au încredere în să le solicitați acces la contul lor."
       ]
     },
     "tooltip": {

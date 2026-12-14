@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Τα πιο πρόσφατα ηλεκτρονικά μηνύματά σας θα εισαχθούν πρώτα. Τα ηλεκτρονικά μηνύματα που έχετε ήδη εισαγάγει δε θα αντιγραφούν ξανά."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Τα διπλότυπα από προηγούμενες εισαγωγές θα παραλειφθούν. Μπορείτε να αναιρέσετε την ενέργεια ή να εισαγάγετε παλαιότερα μηνύματα ηλεκτρονικού ταχυδρομείου μέσω των ρυθμίσεων του Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "/χρήστη ανά μήνα"
+      ],
+      "for the first month": [
+        "για τον πρώτο μήνα"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διεύθυνση Gmail",
         "Το πλάνο σας υποστηρίζει συνολικά ${ MAX_SYNC_PAID_USER } διευθύνσεις Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Η διατερματική κρυπτογράφηση του ${ BRAND_NAME } σημαίνει ότι μόνο ο διαχειριστής σας μπορεί να ξεκλειδώσει τα δεδομένα σας, εάν χάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνα ${ mailPlusName }, δωρεάν.",
+        "Μεταφέρετε τα παλιά σας μηνύματα ηλεκτρονικού ταχυδρομείου και λάβετε νέα. Ξεκλειδώνει ${ BYOE_FREE_TRIAL_MONTHS } μήνες ${ mailPlusName }, δωρεάν."
+      ],
+      "Google can't profile you here": [
+        "Η Google δεν μπορεί να δημιουργήσει προφίλ για εσάς εδώ"
+      ],
+      "No ads, no trackers": [
+        "Χωρίς διαφημίσεις, χωρίς ιχνηλάτες"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Λάβετε νέα μηνύματα Gmail στο ${ MAIL_APP_NAME }. Τα παλιά σας ηλεκτρονικά μηνύματα παραμένουν στο Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Αυτό σας επιτρέπει να ανακτήσετε την πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }, εάν χάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Αυτό σάς επιτρέπει να αποκτήσετε ξανά πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Τα μηνύματα ηλεκτρονικού ταχυδρομείου σας έρχονται μαζί σας"
       ]
     },
     "description": {
@@ -8538,6 +8569,9 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Το αρχείο είναι πολύ μεγάλο. Το λογότυπό σας πρέπει να είναι 10 MB ή μικρότερο."
       ]
     },
     "error": {
@@ -15058,6 +15092,12 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "Το ${ planTitle } διατίθεται μόνο για νέους λογαριασμούς."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Ο οργανισμός σας διαχειρίζεται τη διεύθυνση ηλεκτρονικού ταχυδρομείου ανάκτησής σας. Επικοινωνήστε με τον διαχειριστή σας για να την αλλάξετε."
       ]
     },
     "info": {
@@ -17507,6 +17547,30 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Average": [
+        "Μέσος όρος"
+      ],
+      "Billed": [
+        "Χρεωμένο"
+      ],
+      "Companies": [
+        "Εταιρείες"
+      ],
+      "Connect and import": [
+        "Σύνδεση και εισαγωγή"
+      ],
+      "Connect only": [
+        "Σύνδεση μόνο"
+      ],
+      "Free trial": [
+        "Δωρεάν δοκιμή"
+      ],
+      "Limited-time offer": [
+        "Προσφορά περιορισμένου χρόνου"
+      ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
       ]
     },
     "label": {
@@ -18551,6 +18615,9 @@
       ],
       "Requested at": [
         "Ζητήθηκε στις"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Εγκρίνετε μόνο εάν έχετε επιβεβαιώσει αυτό το αίτημα με τον χρήστη. Με αυτόν τον τρόπο, ο χρήστης θα αποσυνδεθεί από όλες τις συσκευές του και, στη συνέχεια, θα ορίσει νέο κωδικό πρόσβασης."
       ]
     },
     "Members table usage": {
@@ -21035,6 +21102,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Οι χρήστες θα βλέπουν το λογότυπό σας αντί για το εικονίδιο του ${ BRAND_NAME } όταν είναι συνδεδεμένοι στις εφαρμογές ιστού μας."
+      ],
+      "Square image": [
+        "Τετράγωνη εικόνα"
       ]
     },
     "orgidentity": {
@@ -29205,6 +29275,18 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Compromised passwords": [
+        "Παραβιασμένοι κωδικοί πρόσβασης"
+      ],
+      "Create gateway": [
+        "Δημιουργία πύλης"
+      ],
+      "Edit gateway": [
+        "Επεξεργασία πύλης"
+      ],
+      "Recovery options": [
+        "Επιλογές ανάκτησης"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29698,6 +29780,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
+      ],
+      "People who trust you to request access to their account": [
+        "Άτομα που σας εμπιστεύονται για να ζητήσετε πρόσβαση στον λογαριασμό τους"
       ]
     },
     "tooltip": {

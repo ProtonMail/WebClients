@@ -366,6 +366,12 @@
       ],
       "Zoom meeting links": [
         "Zoom invitationslinks"
+      ],
+      "Onboarding checklist": [
+        "Tjekliste til onboarding"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional prøveversion"
       ]
     },
     "Accounts": {
@@ -2428,6 +2434,36 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Continue with trial - no payment required": [
+        "Fortsæt med prøveversion – uden nogen betaling"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Invite teammates": [
+        "Inviter folk til teamet"
+      ],
+      "Manage account": [
+        "Administrer konto"
+      ],
+      "Manage vaults": [
+        "Administrer bokse"
+      ],
+      "No thanks, opt out of the trial": [
+        "Nej tak, fravælg prøveversionen"
+      ],
+      "Review policies": [
+        "Gennemgå politikker"
+      ],
+      "Set up SSO": [
+        "Konfigurer SSO"
+      ],
+      "Switch": [
+        "Skift"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ]
     },
     "action": {
@@ -3295,7 +3331,7 @@
         "Lær, hvordan du sikkerhedskopierer dine filer til skyen eller til et eksternt drev, mens du samtidig holder dine data sikre."
       ],
       "Learn how to beat annoying and potentially harmful junk mail. Spam emails, also known as junk mail, can be more than just irritating clutter in your inbox. Cybercriminals can use these unsolicited and unwanted messages to launch phishing attacks and spread malware.": [
-        "Lær, hvordan du overvinder irriterende og potentielt skadelige junkmails. Spam-e-mails, også kendt som junkmail, kan være mere end bare irriterende rod i din indbakke. Cyberkriminelle kan bruge disse uopfordrede og uønskede meddelelser til at starte phishing-angreb og sprede malware."
+        "Lær, hvordan du overvinder irriterende og potentielt skadelige junkmails. Spam-e-mails, også kendt som junkmail, kan være mere end bare irriterende rod i din indbakke. Cyberkriminelle kan bruge disse uopfordrede og uønskede beskeder til at starte phishing-angreb og sprede malware."
       ],
       "Learn how to enable ${ VPN_APP_NAME } on your router.": [
         "Se hvordan du aktiverer ${ VPN_APP_NAME } i din router."
@@ -5257,6 +5293,9 @@
       ],
       "We detected errors in multiple rows during import, please review your CSV file.": [
         "Vi fandt fejl i flere rækker under import, gennemse venligst din CSV-fil."
+      ],
+      "Users on your plan can only be invited by email. Remove the 'Password' column and try again.": [
+        "Brugere på dit abonnement kan kun inviteres via e-mail. Fjern kolonnen \"Password\" og prøv igen."
       ]
     },
     "cta": {
@@ -5803,6 +5842,10 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Dit abonnement understøtter i alt ${ MAX_SYNC_PAID_USER } Gmail-adresse",
         "Dit abonnement understøtter i alt ${ MAX_SYNC_PAID_USER } Gmail-adresser"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
+        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
       ]
     },
     "description": {
@@ -6177,6 +6220,9 @@
       ],
       "Tailored made solutions for larger organizations with custom needs": [
         "Skræddersyede løsninger til større organisationer med tilpassede behov"
+      ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "Tilslut jer de 100.000+ organisationer der allerede drager fordel af ${ BRAND_NAME }'s sikkerhed"
       ]
     },
     "driveplus2024: Deal details": {
@@ -9816,6 +9862,12 @@
       ],
       "Username": [
         "Brugernavn"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tidspunkt"
       ]
     },
     "Header for addresses table": {
@@ -14459,7 +14511,7 @@
         "Du vil ikke kunne kopiere disse brugeres data senere."
       ],
       "You will NOT be able to decrypt any messages, files, and other data encrypted with this key. All data signed with this key will no longer be verified by ${ BRAND_NAME } applications.": [
-        "Du vil IKKE kunne dekryptere meddelelser, filer og andre data, der er krypteret med denne nøgle. Alle data, der er signeret med denne nøgle, vil ikke længere være bekræftet af ${ BRAND_NAME }-applikationer."
+        "Du vil IKKE kunne dekryptere beskeder, filer og andre data, der er krypteret med denne nøgle. Alle data, der er signeret med denne nøgle, vil ikke længere være bekræftet af ${ BRAND_NAME }-applikationer."
       ],
       "You will not be asked for a one-time code or a security key.": [
         "Du vil ikke blive bedt om en engangskode eller en sikkerhedsnøgle."
@@ -14712,6 +14764,83 @@
       ],
       "Zoom meeting": [
         "Zoom-møde"
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
+      ],
+      "A few quick steps to get your organization protected.": [
+        "Nogle hurtige trin til at beskytte din organisation."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
+      ],
+      "Changed your mind?": [
+        "Har du skiftet mening?"
+      ],
+      "Create account": [
+        "Opret konto"
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "Nyd et ubegrænset antal aliasser, team-bokse, SSO, og administrator-politikker – uden nogen form for binding."
+      ],
+      "Invite your team to join": [
+        "Inviter dit team til at tilslutte sig"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "Giv dit team mulighed for at logge ind med din eksisterende identitetsudbyder i stedet for en separat adgangskode til ${ PASS_APP_NAME }."
+      ],
+      "Manage passwords & vaults": [
+        "Administrer adgangskoder og bokse"
+      ],
+      "Nothing happens automatically.": [
+        "Intet sker automatisk."
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "Afmeld når som helst – du kommer tilbage til det gratis ${ freePlanName }-abonnement. Elementer oprettet udenfor begrænsninger for det gratis abonnement forbliver synlige, men er skrivebeskyttet."
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "Organisér logins i delte bokse og kontrollér hvem på dit team der kan tilgå dem."
+      ],
+      "Review your policies": [
+        "Gennemgå dine politikker"
+      ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "Sæt krav til adgangskoder, håndhæv 2FA, og konfigurer regler for deling for at sikre dit teams bokse."
+      ],
+      "Sign-in approved": [
+        "Login godkendt"
+      ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "Stop med at dele adgangskoder over e-mail eller beskeder. Inviter dine kollegaer til en krypteret team-boks og administrer adgangen fra ét sted."
+      ],
+      "Try everything free until ${ formattedDate }.": [
+        "Prøv alting gratis indtil ${ formattedDate }."
+      ],
+      "Turn on SSO": [
+        "Slå SSO til"
+      ],
+      "View request": [
+        "Se anmodning"
+      ],
+      "Welcome offer": [
+        "Velkomsttilbud"
+      ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "Du har oprettet din ${ PASS_APP_NAME } for Business-konto. Det er her det hele begynder – bokse, medlemmer, og hvert login samlet ét sted."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "Din prøveversion bliver ikke konverteret til et betalt abonnement uden dit udtrykkelige samtykke. Vi giver dig besked før den udløber."
       ]
     },
     "info": {
@@ -17134,6 +17263,21 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Connect and import": [
+        "Opret forbindelse og importer"
+      ],
+      "Free trial": [
+        "Gratis prøveperiode"
+      ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
+      "Limited-time offer": [
+        "Tidsbegrænset tilbud"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ]
     },
     "label": {
@@ -19150,6 +19294,13 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi scanner det mørke web for at tjekke, om dine ${ BRAND_NAME }-adresser eller aliasser er blevet lækket, og giver dig straks besked, hvis vi finder noget."
+      ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
+      ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
       ]
     },
     "new_plans: feature highlight": {
@@ -19271,6 +19422,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "Du drager fordel af en kampagnepris for dit nuværende abonnement. Hvis du nedgraderer din konto, mister du din kampagnepris, og den vil ikke være tilgængelig, hvis du forsøger at abonnere igen."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ]
     },
     "new_plans: Info": {
@@ -20984,6 +21138,24 @@
       ],
       "Your organization has access to ${ free }. If you want to access premium ${ appName } features, please ask your organization's administrator to upgrade.": [
         "Din organisation har adgang til ${ free }. Hvis du vil have adgang til premium ${ appName }-funktioner, skal du bede din organisations administrator om at opgradere."
+      ],
+      "End-to-end encrypted": [
+        "End-to-end-krypteret"
+      ],
+      "Open source and independently audited": [
+        "Open source og uafhængigt revideret"
+      ],
+      "Password security your whole team will actually use": [
+        "Sikkerhed til dine adgangskoder som hele dit team vil bruge"
+      ],
+      "Protected by Swiss privacy law": [
+        "Beskyttet af schweizisk lovgivning om privatlivsbeskyttelse"
+      ],
+      "Secure account sharing for teams": [
+        "Sikker kontodeling til teams"
+      ],
+      "Strong unique passwords in one click": [
+        "Stærke, unikke adgangskoder med ét klik"
       ]
     },
     "pass_signup_2023: Title": {
@@ -21039,6 +21211,65 @@
       ],
       "Team policies": [
         "Team-policer"
+      ],
+      "${ PASS_BASIC_DEVICES } device": [
+        "${ PASS_BASIC_DEVICES } enhed",
+        "${ PASS_BASIC_DEVICES } enheder"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault": [
+        "${ PASS_BASIC_VAULTS } boks",
+        "${ PASS_BASIC_VAULTS } bokse"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
+      ],
+      "Detailed activity logs": [
+        "Detaljeret aktivitetslogs"
+      ],
+      "Enterprise policies": [
+        "Enterprise-politikker"
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Or stay on ${ PLAN_NAMES[PLANS.PASS_BASIC] }, free forever: ${ devices }, ${ vaults }. ${ switchLink }": [
+        "Eller bliv på ${ PLAN_NAMES[PLANS.PASS_BASIC] }, gratis for evigt: ${ devices }, ${ vaults }. ${ switchLink }"
+      ],
+      "SSO and SCIM": [
+        "SSO og SCIM"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "Upgrade to ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }": [
+        "Opgrader til ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -21673,7 +21904,7 @@
         "Telefonnummer"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please insert link first": [
         "Indsæt link først"
@@ -28560,6 +28791,36 @@
       ],
       "Your subscriptions": [
         "Dine abonnementer"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
+      "Compromised passwords": [
+        "Kompromitteret adgangskoder"
+      ],
+      "Create account": [
+        "Opret konto"
+      ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "Færdiggør opsætning af ${ PASS_APP_NAME }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "Få ${ trialPlanName } gratis indtil ${ formattedDate }."
+      ],
+      "Invite your team": [
+        "Inviter dit team"
+      ],
+      "Manage passwords & vaults": [
+        "Administrer adgangskoder og bokse"
+      ],
+      "Review your organization's policies": [
+        "Gennemgå dine organisationspolitikker"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
+      ],
+      "Turn on single sign-on": [
+        "Slå single sign-on til"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -30070,7 +30331,7 @@
         "Denne organisation indeholder flere brugere end vi kan migrere på nuværende tidspunkt. Kontakt kundesupport for hjælp."
       ],
       "This will remove all messages, folders, and labels created during the import.": [
-        "Dette vil fjerne alle meddelelser, mapper og etiketter, der er oprettet under importen."
+        "Dette vil fjerne alle beskeder, mapper og etiketter, der er oprettet under importen."
       ],
       "To complete the migration, make sure you keep only ${ BRAND_NAME } MX codes.": [
         "For at fuldføre migreringen skal du sørge for, at du kun beholder ${ BRAND_NAME } MX-koder."
@@ -30378,6 +30639,24 @@
       ],
       "Yearly, ${ untilString }": [
         "Årligt, ${ untilString }"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } ud af ${ total }"
       ]
     }
   }

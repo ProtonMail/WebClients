@@ -3087,6 +3087,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "سيتم استيراد أحدث رسائل البريد الإلكتروني أولاً، ولن يتم نسخ الرسائل التي سبق استيرادها مرة أخرى."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "سيتم تخطي العناصر المكررة من عمليات الاستيراد السابقة. يمكنك التراجع عن ذلك أو استيراد رسائل البريد الإلكتروني الأقدم من خلال إعدادات \"Easy Switch\"."
       ]
     },
     "BYOE reminder": {
@@ -4767,6 +4770,9 @@
       ],
       "/user per month": [
         "/مستخدم شهريًا"
+      ],
+      "for the first month": [
+        "للشهر الأول"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5230,6 +5236,27 @@
       ],
       "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
         "تم إنهاء جلساتك الأخرى. يمكنك الآن متابعة تسجيل الدخول إلى ${ appName }."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "يعني التشفير الشامل في ${ BRAND_NAME } أن المسؤول عن النظام هو الوحيد الذي يمكنه إلغاء قفل بياناتك في حال فقدان كلمة المرور الخاصة بك."
+      ],
+      "Google can't profile you here": [
+        "لا يمكن لـ Google إنشاء ملف تعريف عنك هنا"
+      ],
+      "No ads, no trackers": [
+        "بدون إعلانات، وبدون أدوات تتبع"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "تلقَّ رسائل Gmail الجديدة في ${ MAIL_APP_NAME }. وستظل رسائل بريدك الإلكتروني القديمة في Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "يُتيح لك هذا استعادة الوصول إلى حسابك على ${ BRAND_NAME } في حال فقدان كلمة المرور."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "يسمح لك هذا باستعادة الوصول إلى حسابك على ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "رسائل بريدك الإلكتروني ترافقك"
       ]
     },
     "description": {
@@ -7483,6 +7510,9 @@
       ],
       "Zero keys reactivated": [
         "صفر من المفاتيح تم اعادة تفعليه"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "الملف كبير جداً. يجب أن يكون حجم شعارك 10 ميجابايت أو أقل."
       ]
     },
     "error": {
@@ -13480,6 +13510,12 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } متاح فقط للحسابات الجديدة."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "تتولى مؤسستك إدارة بريدك الإلكتروني المخصص للاسترداد. تواصل مع المسؤول لديك لتغييره."
       ]
     },
     "info": {
@@ -15782,6 +15818,30 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Average": [
+        "متوسط"
+      ],
+      "Billed": [
+        "تمت الفوترة"
+      ],
+      "Companies": [
+        "شركات"
+      ],
+      "Connect and import": [
+        "الربط والاستيراد"
+      ],
+      "Connect only": [
+        "الربط فقط"
+      ],
+      "Free trial": [
+        "تجربة مجانية"
+      ],
+      "Limited-time offer": [
+        "عرض لفترة محدودة"
+      ],
+      "Scrollable content": [
+        "محتوى قابل للتمرير"
       ]
     },
     "label": {
@@ -19192,6 +19252,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "سيرى المستخدمون شعارك بدلاً من أيقونة ${ BRAND_NAME } عند تسجيل الدخول إلى تطبيقات الويب الخاصة بنا."
+      ],
+      "Square image": [
+        "صورة مربعة"
       ]
     },
     "orgidentity": {
@@ -26925,6 +26988,15 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Create gateway": [
+        "إنشاء بوابة"
+      ],
+      "Edit gateway": [
+        "تعديل البوابة"
+      ],
+      "Recovery options": [
+        "خيارات الاسترداد"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -27372,6 +27444,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "عبارة الاسترداد الخاصة بك قديمة. احصل على عبارة جديدة لتتمكن من استعادة بياناتك."
+      ],
+      "People who trust you to request access to their account": [
+        "الأشخاص الذين يثقون بك لطلب الوصول إلى حسابهم"
       ]
     },
     "tooltip": {
@@ -28730,6 +28805,11 @@
       ],
       "Yearly, ${ untilString }": [
         "سنويًا، ${ untilString }"
+      ]
+    },
+    "member_password_reset": {
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "لا تمنح الموافقة إلا بعد التأكد من المستخدم بشأن هذا الطلب. سيؤدي ذلك إلى تسجيل خروجه من جميع أجهزته، وسيتعين عليه بعد ذلك تعيين كلمة مرور جديدة."
       ]
     }
   }

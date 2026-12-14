@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Le email più recenti verranno importate per prime. Le email già importate non verranno copiate nuovamente."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "I duplicati delle importazioni precedenti verranno ignorati. Annulla o importa le tue email più vecchie nelle impostazioni di Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "/utente al mese"
+      ],
+      "for the first month": [
+        "per il primo mese"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail",
         "Il tuo piano supporta un totale di ${ MAX_SYNC_PAID_USER } indirizzi Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "La crittografia end-to-end di ${ BRAND_NAME } garantisce che solo il tuo amministratore può sbloccare i tuoi dati se perdi la password."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_MONTHS } mese di ${ mailPlusName } gratis.",
+        "Trasferisci le tue vecchie email e ricevine di nuove. Sblocca ${ BYOE_FREE_TRIAL_MONTHS } mesi di ${ mailPlusName } gratis."
+      ],
+      "Google can't profile you here": [
+        "Qui Google non può creare un profilo su di te"
+      ],
+      "No ads, no trackers": [
+        "Nessuna pubblicità, nessun tracker"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ricevi i nuovi messaggi di Gmail in ${ MAIL_APP_NAME }. Le tue vecchie email rimarranno su Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Questo ti permette di riottenere l'accesso al tuo account ${ BRAND_NAME } se perdi la password."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Questo ti permette di riottenere l'accesso al tuo account ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Le tue email ti accompagnano"
       ]
     },
     "description": {
@@ -8538,6 +8569,9 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "File troppo grande. Il tuo logo deve essere di 10 MB o più piccolo."
       ]
     },
     "error": {
@@ -15058,6 +15092,12 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } è disponibile solo per i nuovi account."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "La tua organizzazione gestisce il tuo indirizzo email di recupero. Contatta il tuo amministratore per modificarlo."
       ]
     },
     "info": {
@@ -17507,6 +17547,30 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Average": [
+        "Media"
+      ],
+      "Billed": [
+        "Fatturato"
+      ],
+      "Companies": [
+        "Aziende"
+      ],
+      "Connect and import": [
+        "Connetti e importa"
+      ],
+      "Connect only": [
+        "Connetti solo"
+      ],
+      "Free trial": [
+        "Prova gratuita"
+      ],
+      "Limited-time offer": [
+        "Offerta a tempo limitato"
+      ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
       ]
     },
     "label": {
@@ -18551,6 +18615,9 @@
       ],
       "Requested at": [
         "Richiesto alle"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Approva solo dopo aver confermato la richiesta con l'utente. In questo modo l'utente verrà disconnesso da tutti i suoi dispositivi e potrà impostare una nuova password."
       ]
     },
     "Members table usage": {
@@ -21035,6 +21102,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Gli utenti vedranno il tuo logo invece dell'icona di ${ BRAND_NAME } quando accedono alle nostre app web."
+      ],
+      "Square image": [
+        "Immagine quadrata"
       ]
     },
     "orgidentity": {
@@ -29205,6 +29275,18 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Compromised passwords": [
+        "Password compromesse"
+      ],
+      "Create gateway": [
+        "Crea gateway"
+      ],
+      "Edit gateway": [
+        "Modifica gateway"
+      ],
+      "Recovery options": [
+        "Opzioni di recupero"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29698,6 +29780,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
+      ],
+      "People who trust you to request access to their account": [
+        "Persone che si fidano di te e ti chiedono l'accesso al loro account"
       ]
     },
     "tooltip": {

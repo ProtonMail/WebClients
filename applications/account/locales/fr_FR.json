@@ -3676,6 +3676,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Vos messages les plus récents seront importés en premier. Les messages que vous avez déjà importés ne seront pas copiés à nouveau."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Les doublons issus d'import précédents seront ignorés. Annulez l'import ou importez des messages plus anciens dans les paramètres d'Easy Switch."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5399,9 @@
       ],
       "/user per month": [
         "par utilisateur et par mois"
+      ],
+      "for the first month": [
+        "pour le premier mois"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5899,6 +5905,31 @@
       "Your plan supports a total of ${ MAX_SYNC_PAID_USER } Gmail address": [
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresse Gmail",
         "Votre abonnement prend en charge un total de ${ MAX_SYNC_PAID_USER } adresses Gmail"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Avec le chiffrement de bout en bout de ${ BRAND_NAME }, seul votre administrateur peut déverrouiller vos données si vous perdez votre mot de passe."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_MONTHS } mois de ${ mailPlusName } gratuitement.",
+        "Importez vos anciens messages et recevez les nouveaux. Vous débloquez ${ BYOE_FREE_TRIAL_MONTHS } mois de ${ mailPlusName } gratuitement."
+      ],
+      "Google can't profile you here": [
+        "Google ne peut pas vous profiler ici"
+      ],
+      "No ads, no trackers": [
+        "Pas de publicité, pas de traqueurs"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Recevez vos nouveaux messages Gmail dans ${ MAIL_APP_NAME }. Vos anciens messages restent dans Gmail."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Vous pourrez ainsi accéder de nouveau à votre compte ${ BRAND_NAME } en cas de perte de votre mot de passe."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Vous pourrez ainsi accéder de nouveau à votre compte ${ BRAND_NAME }."
+      ],
+      "Your emails come with you": [
+        "Vos e-mails vous accompagnent"
       ]
     },
     "description": {
@@ -8535,6 +8566,12 @@
       ],
       "Zero keys reactivated": [
         "Aucune clé n'est réactivée."
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Le fichier est trop grand. Votre logo doit être inférieur ou égal à 10 Mo."
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "Phrase de récupération incorrecte. Veuillez réessayer ou en créer une nouvelle."
       ]
     },
     "error": {
@@ -15055,6 +15092,15 @@
       ],
       "Zoom meeting": [
         "réunion Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } n'est disponible que pour les nouveaux comptes."
+      ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**Votre phrase de récupération et votre fichier de récupération seront invalidés :** vous pourrez en générer de nouveaux ultérieurement."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Votre organisation gère votre e-mail de récupération. Contactez votre administrateur pour le modifier."
       ]
     },
     "info": {
@@ -17501,6 +17547,33 @@
       ],
       "ZIP code": [
         "Code postal"
+      ],
+      "Average": [
+        "Moyenne"
+      ],
+      "Billed": [
+        "Facturée"
+      ],
+      "Companies": [
+        "Entreprises"
+      ],
+      "Connect and import": [
+        "Connecter et importer"
+      ],
+      "Connect only": [
+        "Connecter uniquement"
+      ],
+      "Free trial": [
+        "Essai gratuit"
+      ],
+      "Limited-time offer": [
+        "Offre à durée limitée"
+      ],
+      "Managed service provider (MSP)": [
+        "Fournisseur de services gérés (MSP)"
+      ],
+      "Scrollable content": [
+        "Contenu défilable"
       ]
     },
     "label": {
@@ -18545,6 +18618,9 @@
       ],
       "Requested at": [
         "Demandé à"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Approuvez uniquement si vous avez confirmé la demande auprès de l'utilisateur. Il sera déconnecté de tous ses appareils, puis il définira un nouveau mot de passe."
       ]
     },
     "Members table usage": {
@@ -21029,6 +21105,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Les utilisateurs verront votre logo au lieu de l'icône ${ BRAND_NAME } lorsqu'ils se connecteront à nos applications web."
+      ],
+      "Square image": [
+        "Image carrée"
       ]
     },
     "orgidentity": {
@@ -22414,6 +22493,18 @@
       ],
       "Post-quantum protection is on": [
         "La protection post-quantique est activée."
+      ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "Saisissez votre phrase de récupération pour continuer à l'utiliser avec vos nouvelles clés. Si vous ignorez cette étape, vous devrez en créer une nouvelle."
+      ],
+      "I don't have it, create a new one": [
+        "Je n'en ai pas, en créer un nouveau"
+      ],
+      "Keep recovery phrase": [
+        "Conserver la phrase de récupération"
+      ],
+      "Keep your current recovery phrase?": [
+        "Conserver votre phrase de récupération actuelle ?"
       ]
     },
     "pqc-optin: Action": {
@@ -29182,6 +29273,18 @@
       ],
       "Your subscriptions": [
         "Vos abonnements"
+      ],
+      "Compromised passwords": [
+        "Mots de passe compromis"
+      ],
+      "Create gateway": [
+        "Créer une passerelle"
+      ],
+      "Edit gateway": [
+        "Modifier la passerelle"
+      ],
+      "Recovery options": [
+        "Options de récupération"
       ]
     },
     "Title (number of minutes/hours/days/weeks)": {
@@ -29675,6 +29778,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Votre phrase de récupération n'est plus valide. Générez-en une nouvelle afin de pouvoir continuer à récupérer vos données."
+      ],
+      "People who trust you to request access to their account": [
+        "Personnes qui vous font confiance pour demander l'accès à leur compte"
       ]
     },
     "tooltip": {
@@ -31009,6 +31115,14 @@
       ],
       "Yearly, ${ untilString }": [
         "Chaque année, ${ untilString }"
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "Votre compte est désormais protégé par des clés de chiffrement post-quantiques."
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "Votre phrase de récupération n'a pas pu être mise à jour. Configurez-en une nouvelle dans ${ recoverySettingsLink }."
       ]
     }
   }
