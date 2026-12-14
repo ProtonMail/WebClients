@@ -1376,6 +1376,12 @@
       ],
       "Yes, it was me": [
         "Tak, to ja"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "Actions": {
@@ -1597,6 +1603,9 @@
     "bf2023: Offers": {
       "30-day money-back guarantee": [
         "30-dniowa gwarancja zwrotu pieniędzy"
+      ],
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "bf2023: Tooltip": {
@@ -4234,6 +4243,9 @@
       ],
       "Could not grant access to the organization key": [
         "Nie udało się przyznać dostępu do klucza organizacji"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ]
     },
     "Error importing calendar": {
@@ -4795,6 +4807,9 @@
       ],
       "App": [
         "Aplikacja"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Heading": {
@@ -7710,6 +7725,15 @@
       ],
       "Sign-in approved": [
         "Logowanie zatwierdzone"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ]
     },
     "info": {
@@ -14634,6 +14658,9 @@
       ],
       "Sign-in blocked": [
         "Zablokowano logowanie"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ]
     },
     "Today icon tooltip in mini calendar": {

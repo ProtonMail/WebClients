@@ -103,10 +103,10 @@
         "Potrdi"
       ],
       "At most ${ maxContacts } contact is allowed per contact group": [
-        "Največ ${ maxContacts } stik je dovoljen na skupino stikov.",
-        "Največ ${ maxContacts } stika sta dovoljena na skupino stikov.",
-        "Največ ${ maxContacts } stiki so dovoljeni na skupino stikov.",
-        "Največ ${ maxContacts } stikov je dovoljenih na skupino stikov."
+        "At most ${ maxContacts } contact is allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group",
+        "At most ${ maxContacts } contacts are allowed per contact group"
       ],
       "Attach screenshot(s)": [
         "Priloži posnetke zaslona"
@@ -1171,10 +1171,10 @@
         "Windows 11/10 (x64)"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stikoma ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče.",
-        "Pošiljanje datotek vCard z več kot ${ maxAttachments } stiki ni mogoče."
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts",
+        "You can't send vCard files of more than ${ maxAttachments } contacts"
       ],
       "Your 3 GB bonus": [
         "Vaš 3 GB bonus"
@@ -1324,10 +1324,10 @@
     },
     "Addon": {
       "${ domains } additional custom domain": [
-        "${ domains } dodatna domena po meri",
-        "${ domains } dodatni domeni po meri",
-        "${ domains } dodatne domene po meri",
-        "${ domains } dodatnih domen po meri"
+        "${ domains } additional custom domain",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains"
       ],
       "${ ips } dedicated VPN server": [
         "${ ips } namenski VPN strežnik",
@@ -1366,10 +1366,10 @@
         "${ seats } sedežev ${ LUMO_APP_NAME }"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } licenca za pomočnika pri pisanju",
-        "${ seats } licenci za pomočnika pri pisanju",
-        "${ seats } licence za pomočnika pri pisanju",
-        "${ seats } licenc za pomočnika pri pisanju"
+        "${ seats } writing assistant seat",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats"
       ],
       "${ users } user": [
         "${ users } uporabnik",
@@ -3074,7 +3074,7 @@
         "Za uvoz stikov iz Googla ali Outlooka ${ easySwitchLink }."
       ],
       "To start, give your organization a name.": [
-        "Za začetek imenujte svojo organizacijo."
+        "Za začetek poimenujte svojo organizacijo."
       ],
       "Upgrade to ${ planName } to keep sharing files with edit access": [
         "Nadgradite na ${ planName } $, da boste lahko še naprej delili datoteke z dostopom za urejanje"
@@ -3340,7 +3340,7 @@
     },
     "Email body for response to invitation": {
       "${ emailAddress } accepted your invitation to ${ eventTitle }": [
-        "${ emailAddress } sprejel vaše vabilo na ${ eventTitle }"
+        "${ emailAddress } je sprejel/a vaše vabilo na ${ eventTitle }"
       ],
       "${ emailAddress } declined your invitation to ${ eventTitle }": [
         "${ emailAddress } zavrnil vaše vabilo na ${ eventTitle }"
@@ -3733,7 +3733,7 @@
         "Dopolnite podatke o plačilu"
       ],
       "Please enter a valid postal code": [
-        "Prosimo vnesite veljavno poštno številko"
+        "Vnesite veljavno poštno številko"
       ],
       "Please fix the highlighted conflict to proceed.": [
         "Pred nadaljevanjem razrešite označeni spor.",
@@ -3742,7 +3742,7 @@
         "Pred nadaljevanjem razrešite označene spore."
       ],
       "Please provide either a first name, a last name or a display name": [
-        "Prosimo, vpišite ime, priimek ali prikazno ime."
+        "Vpišite ime, priimek ali prikazno ime."
       ],
       "Please select a country": [
         "Izberite državo."
@@ -3985,10 +3985,10 @@
         "Napačen naslov za izstavitev računa"
       ],
       "You can't send a mail to more than ${ maxContacts } recipient": [
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemniku.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikoma.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikom.",
-        "Sporočilo lahko pošljete največ ${ maxContacts } prejemnikom."
+        "You can't send a mail to more than ${ maxContacts } recipient",
+        "You can't send a mail to more than ${ maxContacts } recipients",
+        "You can't send a mail to more than ${ maxContacts } recipients",
+        "You can't send a mail to more than ${ maxContacts } recipients"
       ],
       "You have reached the maximum number of calendars.": [
         "Dosegli ste največje število koledarjev."
@@ -4724,10 +4724,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabajt",
-        "Terabajta",
-        "Terabajti",
-        "Terabajtov"
+        "Terabyte",
+        "Terabytes",
+        "Terabytes",
+        "Terabytes"
       ]
     },
     "Filter notification": {
@@ -5260,10 +5260,10 @@
         "${ contactsCount } najdenih stikov"
       ],
       "${ contactsLength } contact": [
-        "${ contactsLength } stik",
-        "${ contactsLength } stika",
-        "${ contactsLength } stiki",
-        "${ contactsLength } stikov"
+        "${ contactsLength } contact",
+        "${ contactsLength } contacts",
+        "${ contactsLength } contacts",
+        "${ contactsLength } contacts"
       ],
       "${ DOCS_APP_NAME } and ${ SHEETS_APP_NAME } files cannot be downloaded directly and will not be included in this download. You can download the other files by clicking 'Continue downloading'.": [
         "Datoteke ${ DOCS_APP_NAME } in ${ SHEETS_APP_NAME } ni mogoče prenesti neposredno in ne bodo vključene v ta prenos. Druge datoteke lahko prenesete s klikom na 'Nadaljuj prenos'."
@@ -5365,10 +5365,10 @@
         "${ selectedCalendarsTotal } od ${ providerCalendars.length } koledarjev"
       ],
       "${ selectedContactsLength }/${ contactsLength } contact selected": [
-        "${ selectedContactsLength }/${ contactsLength } izbran stik",
-        "${ selectedContactsLength }/${ contactsLength } izbrana stika",
-        "${ selectedContactsLength }/${ contactsLength } izbrani stiki",
-        "${ selectedContactsLength }/${ contactsLength } izbranih stikov"
+        "${ selectedContactsLength }/${ contactsLength } contact selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected",
+        "${ selectedContactsLength }/${ contactsLength } contacts selected"
       ],
       "${ selectedCount } selected": [
         "${ selectedCount } izbrano",
@@ -7246,7 +7246,7 @@
         "Vaše preizkusno obdobje se bo končalo čez ${ timeRemaining }."
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Prav tako izgubite dostop do ${ boldPlanTitle } možnosti:"
+        "Prav tako boste izgubite dostop do funkcij ${ boldPlanTitle }:"
       ],
       "${ state.result.entries.length } entries": [
         "${ state.result.entries.length } vnosov"
@@ -7650,16 +7650,16 @@
     },
     "Info: partial": {
       "${ selectedFoldersCount } folder selected": [
-        "${ selectedFoldersCount } izbrana mapa",
-        "${ selectedFoldersCount } izbrani mapi",
-        "${ selectedFoldersCount } izbrane mape",
-        "${ selectedFoldersCount } izbranih map"
+        "${ selectedFoldersCount } folder selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected"
       ],
       "${ selectedFoldersCount } label selected": [
-        "${ selectedFoldersCount } izbrana oznaka",
-        "${ selectedFoldersCount } izbrani oznaki",
-        "${ selectedFoldersCount } izbrane oznake",
-        "${ selectedFoldersCount } izbranih oznak"
+        "${ selectedFoldersCount } label selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected"
       ]
     },
     "Info; access rights for shared calendar": {
@@ -8279,7 +8279,7 @@
         "Možnosti naročnine"
       ],
       "Sync with system": [
-        "Usklajeno s sistemom"
+        "Uskladi s sistemom"
       ],
       "System information": [
         "Podatki o sistemu"
@@ -11626,16 +11626,16 @@
     },
     "session_recovery:available:info": {
       "${ timeRemaining.inDays } day": [
-        "${ timeRemaining.inDays } dan",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni"
+        "${ timeRemaining.inDays } day",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days"
       ],
       "${ timeRemaining.inHours } hour": [
-        "${ timeRemaining.inHours } ura",
-        "${ timeRemaining.inHours } uri",
-        "${ timeRemaining.inHours } ure",
-        "${ timeRemaining.inHours } ur"
+        "${ timeRemaining.inHours } hour",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours"
       ],
       "Password reset request approved (${ user.Email }).": [
         "Zahteva za ponastavitev gesla je odobrena (${ user.Email })."
@@ -11644,16 +11644,16 @@
         "Za spremembo gesla, vas prosimo, da uporabite prijavljeno napravo (v sejo, kjer je bila zahteva za spremembo gesla začeta)."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dnevu.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh."
+        "This permission expires in ${ timeRemaining.inDays } day",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days"
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "To dovoljenje poteče v ${ timeRemaining.inHours } uri.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah."
+        "This permission expires in ${ timeRemaining.inHours } hour",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours"
       ],
       "This permission expires soon": [
         "To dovoljenje kmalu poteče."
@@ -11665,10 +11665,10 @@
         "Zdaj lahko spremenite svoje geslo za račun ${ boldEmail }."
       ],
       "You have ${ timeRemaining.inDays } day to reset your password.": [
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dan.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+        "You have ${ timeRemaining.inDays } day to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password."
       ],
       "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
@@ -11747,19 +11747,19 @@
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "še ${ gracePeriodHoursRemaining } ura",
-        "še ${ gracePeriodHoursRemaining } uri",
-        "še ${ gracePeriodHoursRemaining } ure",
-        "še ${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } more hour",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours"
       ],
       "If you didn’t ask to reset your password, cancel this request now.": [
         "Če niste zahtevali ponastavitve gesla, takoj prekličite to zahtevo."
       ],
       "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uro.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uri.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur."
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
         "Želimo zagotoviti, da resnično vi želite ponastaviti vaše geslo, zato počakamo 72 ur preden odobrimo zahteve. Geslo lahko spremenite v ${ boldTimeLeft }. ${ viewRequest }"
@@ -11788,10 +11788,10 @@
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining } ura",
-        "${ gracePeriodHoursRemaining } uri",
-        "${ gracePeriodHoursRemaining } ure",
-        "${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } hour",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } je sedaj na voljo."
@@ -11858,28 +11858,28 @@
     },
     "specialoffer: Countdown unit": {
       "${ days } day": [
-        "${ days } dan",
-        "${ days } dneva",
-        "${ days } dnevi",
-        "${ days } dni"
+        "${ days } day",
+        "${ days } days",
+        "${ days } days",
+        "${ days } days"
       ],
       "${ hours } hour": [
-        "${ hours } ura",
-        "${ hours } uri",
-        "${ hours } ure",
-        "${ hours } ur"
+        "${ hours } hour",
+        "${ hours } hours",
+        "${ hours } hours",
+        "${ hours } hours"
       ],
       "${ minutes } minute": [
-        "${ minutes } minuta",
-        "${ minutes } minuti",
         "${ minutes } minute",
-        "${ minutes } minut"
+        "${ minutes } minutes",
+        "${ minutes } minutes",
+        "${ minutes } minutes"
       ],
       "${ seconds } second": [
-        "${ seconds } sekunda",
-        "${ seconds } sekundi",
-        "${ seconds } sekunde",
-        "${ seconds } sekund"
+        "${ seconds } second",
+        "${ seconds } seconds",
+        "${ seconds } seconds",
+        "${ seconds } seconds"
       ]
     },
     "specialoffer: Deal details": {
@@ -11950,13 +11950,13 @@
     },
     "specialoffer: Offers": {
       "${ n } month": [
-        "${ n } mesec",
-        "${ n } meseca",
-        "${ n } meseci",
-        "${ n } mesecev"
+        "${ n } month",
+        "${ n } months",
+        "${ n } months",
+        "${ n } months"
       ],
       "/ month": [
-        "/mesec"
+        "/ mesec"
       ],
       "/month": [
         "/mesec"
@@ -12931,10 +12931,10 @@
         "Število prenosov"
       ],
       "${ emailsCount } email address": [
-        "${ emailsCount } e-poštni naslov",
-        "${ emailsCount } e-poštna naslova",
-        "${ emailsCount } e-poštni naslovi",
-        "${ emailsCount } e-poštnih naslovov"
+        "${ emailsCount } email address",
+        "${ emailsCount } email addresses",
+        "${ emailsCount } email addresses",
+        "${ emailsCount } email addresses"
       ],
       "${ feature } is now active": [
         "${ feature } je zdaj aktivna"
