@@ -51,7 +51,7 @@ export const bootstrapApp = async ({ store, locales }: { store: AccountStore; lo
             bootstrap.enableTelemetryBasedOnUserSettings({ userSettings });
             await bootstrap.loadLocales({ userSettings, locales });
 
-            return { user, userSettings, earlyAccessScope: undefined };
+            return { user, userSettings };
         };
 
         const userPromise = loadUser();
@@ -80,9 +80,6 @@ export const bootstrapApp = async ({ store, locales }: { store: AccountStore; lo
                 overriddenPageTitle: 'VPN Settings',
             });
         }
-
-        // Needs everything to be loaded.
-        await bootstrap.postLoad({ appName, authentication, ...userData, history });
 
         // VPN doesn't use addresses or keys directly but some functionality requires addresses to be loaded (e.g. session recovery).
         // So we prefetch it here but don't care about the result to make sure they are loaded.

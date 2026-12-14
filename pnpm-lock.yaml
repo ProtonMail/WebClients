@@ -1131,9 +1131,6 @@ importers:
       '@proton/desktop':
         specifier: workspace:^
         version: link:../../packages/desktop
-      '@proton/features':
-        specifier: workspace:^
-        version: link:../../packages/features
       '@proton/hooks':
         specifier: workspace:^
         version: link:../../packages/hooks
