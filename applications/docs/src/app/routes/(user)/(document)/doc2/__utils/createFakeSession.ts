@@ -6,6 +6,7 @@ import type {
   HistoryEntry,
   PublicSession,
   Session,
+  SessionDiagnostics,
   SessionEvents,
   SessionSnapshot,
 } from '@proton-docs/realtime-sdk'
@@ -51,6 +52,7 @@ export function createFakeSession(
     getSnapshot: () => current,
     getBaseState: vi.fn((): BaseState => ({ commitId: 'commit-1', updates: [] })),
     getHistory: vi.fn((): HistoryEntry[] => []),
+    getDiagnostics: vi.fn((): SessionDiagnostics => ({ sdkVersion: '0.0.0', entries: [], error: undefined })),
     // A public session's getNodeMeta is the private shape: the SDK reads the volume from the document's meta, and the
     // share link's token is only in config.nodeMeta
     getNodeMeta: vi.fn(() => ({

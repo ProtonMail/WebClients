@@ -60,6 +60,27 @@ describe('useSessionTelemetry', () => {
     vi.mocked(wasRetriedByDoc2).mockImplementation(() => false)
   })
 
+  test('a stop goes to Sentry with the close code or Docs API code it stopped on', () => {
+    const { fake } = renderTelemetry()
+    fake.mocks.getDiagnostics.mockReturnValue({
+      sdkVersion: '1.0.0',
+      entries: [],
+      error: undefined,
+      stoppedOn: { closeCode: 3009 },
+    })
+
+    act(() => fake.setSnapshot({ status: { name: 'stopped', condition: 'infrastructureDegraded', retryable: true } }))
+
+    expect(capture).toHaveBeenCalledWith(
+      'realtime-sdk-switch',
+      'Document session stopped',
+      expect.objectContaining({
+        tags: expect.objectContaining({ condition: 'infrastructureDegraded', closeCode: '3009' }),
+      }),
+    )
+    expect(capture.mock.calls[0][2]?.tags).not.toHaveProperty('apiCode')
+  })
+
   test('a stop goes to Sentry with its condition, and enums only', () => {
     const { fake } = renderTelemetry('public')
 

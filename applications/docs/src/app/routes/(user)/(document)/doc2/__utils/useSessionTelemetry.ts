@@ -52,12 +52,13 @@ const lastCounted = new WeakMap<DocumentSession, SessionSnapshot>()
  *   unreadable update, in the `docs_realtime_sdk_*` metrics;
  * - reports the session's unexpected stops to Sentry, as warnings, except those the SDK reports itself
  *   (`SDK_REPORTED_STOPS`): once per condition for the session's life, with a fingerprint per condition so each is one
- *   Sentry issue, tagged with whether doc2 retries such a stop by itself (`useAutoRetry`). When the session gets back
- *   to `connected` after a reported stop, a "Document session recovered" event says so for each condition, once too,
- *   at info level with its own fingerprint, tagged with whether doc2's own retry or another (the user's Try again, a
- *   follow-up) brought it back: so that a condition's stops and recoveries can be counted apart.
+ *   Sentry issue, tagged with whether doc2 retries such a stop by itself (`useAutoRetry`), and with the RTS close code or
+ *   Docs API error code the session stopped on, when it has one. When the session gets back to `connected` after a
+ *   reported stop, a "Document session recovered" event says so for each condition, once too, at info level with its
+ *   own fingerprint, tagged with whether doc2's own retry or another (the user's Try again, a follow-up) brought it
+ *   back: so that a condition's stops and recoveries can be counted apart.
  *
- * Only enums go with either, no id and no content: no personal data reaches Sentry or the metrics. Sentry tells v1's
+ * Only enums and codes go with either, no id and no content: no personal data reaches Sentry or the metrics. Sentry tells v1's
  * events from v0's by the load's `engine` tag (`~/utils/engine`). Metrics are sent in batches, so the page sends what
  * it holds when it is hidden, as before a fallback's reload or a closed tab.
  */
@@ -101,12 +102,15 @@ export function useSessionTelemetry(session: DocumentSession | undefined, visibi
       }
       reported.add(stop.condition)
       unrecovered.add(stop.condition)
+      const { closeCode, apiCode } = session.getDiagnostics().stoppedOn ?? {}
       captureInitiativeMessage(SentryRealtimeInitiatives.SDK_SWITCH, 'Document session stopped', {
         level: 'warning',
         tags: {
           ...tags(stop.condition),
           retryable: String(stop.retryable),
           autoRetry: String(isAutoRetried(stop)),
+          ...(closeCode === undefined ? {} : { closeCode: String(closeCode) }),
+          ...(apiCode === undefined ? {} : { apiCode: String(apiCode) }),
         },
         fingerprint: ['doc2-session-stopped', stop.condition],
       })
