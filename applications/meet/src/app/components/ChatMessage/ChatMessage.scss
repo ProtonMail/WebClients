@@ -1,6 +1,8 @@
+@use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/meet/meet-breakpoints' as *;
 @use '~@proton/styles/scss/lib/include-media' as im;
 im.$breakpoints: $breakpoints;
+im.$media-expressions: $media-expressions;
 
 .display-none {
 	display: none !important;
@@ -22,6 +24,97 @@ im.$breakpoints: $breakpoints;
 	&:hover,
 	&:focus-visible {
 		background-color: var(--interaction-weak) !important;
+	}
+}
+
+.emoji-picker-button[aria-disabled='true'] {
+	cursor: default;
+
+	&:hover {
+		background-color: var(--interaction-weak-minor-1) !important;
+	}
+}
+
+.composer-attachment-frame {
+	border: 1px solid var(--border-weak);
+}
+
+img.composer-attachment-frame,
+video.composer-attachment-frame {
+	border-width: 2px;
+	border-radius: 1.25rem;
+}
+
+.composer-attachment-action {
+	position: absolute;
+	inset-block-start: -0.25rem;
+	inset-inline-end: -0.25rem;
+	display: grid;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-full);
+	background: none;
+
+	&:focus-visible {
+		outline-offset: 2px;
+	}
+}
+
+.composer-attachment-badge {
+	grid-area: 1 / 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px solid var(--interaction-weak-minor-3);
+	border-radius: var(--border-radius-full);
+
+	&--loading {
+		border: 0;
+		background-color: var(--backdrop-norm);
+		color: var(--interaction-norm);
+		font-size: 1.125rem;
+	}
+
+	&--error {
+		background-color: var(--signal-danger);
+		color: var(--signal-danger-contrast);
+	}
+
+	&--remove {
+		background-color: var(--interaction-norm-major-1);
+		color: var(--interaction-weak-minor-3);
+	}
+}
+
+// A touch screen cannot hover, so the remove X shows at rest, except over the upload loader, which a tap cancels.
+.composer-attachment-badge--loading + .composer-attachment-badge--remove {
+	opacity: 0;
+}
+
+.composer-attachment:hover,
+.composer-attachment:focus-within {
+	.composer-attachment-frame {
+		border-color: var(--interaction-norm-major-1);
+	}
+}
+
+// The remove X replaces the loader and error badges where it shows: on focus, and on hover with a mouse only,
+// since a tap leaves a sticky :hover on touch screens, where the X stays hidden over the loader.
+.composer-attachment:focus-within {
+	.composer-attachment-badge--loading,
+	.composer-attachment-badge--error {
+		opacity: 0;
+	}
+}
+
+@include im.media('mouse') {
+	.composer-attachment:hover {
+		.composer-attachment-badge--loading,
+		.composer-attachment-badge--error {
+			opacity: 0;
+		}
 	}
 }
 

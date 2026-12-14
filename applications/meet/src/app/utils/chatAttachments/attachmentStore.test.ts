@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NodeType } from '@proton/drive/sdk';
+import noop from '@proton/utils/noop';
 
 import {
     clearAttachmentStore,
@@ -8,6 +9,7 @@ import {
     getAttachmentSnapshot,
     openAttachment,
     pinAttachmentDownload,
+    prepareLocalAttachment,
     releaseAttachmentDownload,
     subscribeToAttachments,
 } from './attachmentStore';
@@ -303,6 +305,216 @@ describe('attachmentStore', () => {
             expect(report).toHaveBeenCalledTimes(1);
             expect(report).toHaveBeenCalledWith('Failed to open a chat attachment', expect.anything());
             expect(JSON.stringify(report.mock.calls)).not.toContain(URL_FRAGMENT);
+        });
+    });
+
+    describe("the sender's own attachment", () => {
+        const PNG_BYTES = new Uint8Array([...PNG_SIGNATURE, 0, 0, 0, 0]);
+        const SENT_BYTES = new Uint8Array(new TextEncoder().encode('the bytes that were sent'));
+
+        const textFile = () => new File(['edited since'], 'notes.txt', { type: 'text/plain' });
+
+        const send = async (file: File, thumbnail?: Uint8Array<ArrayBuffer>) => {
+            const report = vi.fn();
+            const show = await prepareLocalAttachment(FILE_LINK, file, thumbnail, report);
+            show();
+
+            return report;
+        };
+
+        /** Returns the function that lets the link open. */
+        const holdLinkOpening = () => {
+            const openLink = driveMocks.authURLAccess.getMockImplementation();
+            let release: () => void = noop;
+            const released = new Promise<void>((resolve) => {
+                release = resolve;
+            });
+            driveMocks.authURLAccess.mockImplementation(async (...args: unknown[]) => {
+                await released;
+
+                return openLink?.(...args);
+            });
+
+            return release;
+        };
+
+        /** A picked file is read from disk, so once it changes there, reading it or any slice of it fails. */
+        const fileOnDisk = (bytes: Uint8Array<ArrayBuffer>, name: string, type: string) => {
+            let isChanged = false;
+            const readFromDisk = (blob: Blob): Blob => {
+                const read = blob.arrayBuffer.bind(blob);
+                const slice = blob.slice.bind(blob);
+                vi.spyOn(blob, 'arrayBuffer').mockImplementation(() =>
+                    isChanged ? Promise.reject(new DOMException('changed on disk', 'NotReadableError')) : read()
+                );
+                vi.spyOn(blob, 'slice').mockImplementation((...args) => readFromDisk(slice(...args)));
+
+                return blob;
+            };
+            const file = new File([bytes], name, { type });
+            readFromDisk(file);
+            const change = () => {
+                isChanged = true;
+            };
+
+            return { file, change };
+        };
+
+        const readShownBytes = async () => {
+            const download = getDownload();
+
+            if (download?.status !== 'done') {
+                throw new Error('No bytes shown');
+            }
+
+            return new Uint8Array(await download.blob.arrayBuffer());
+        };
+
+        it('shows an inline image at Send from its bytes in memory, before the link opens, even once the file changes', async () => {
+            mockFile();
+            holdLinkOpening();
+            const { file, change } = fileOnDisk(PNG_BYTES, 'photo.png', 'image/png');
+            const show = await prepareLocalAttachment(FILE_LINK, file, new Uint8Array(PNG_SIGNATURE), vi.fn());
+
+            change();
+            show();
+
+            expect(getAttachmentSnapshot(FILE_LINK)).toEqual({
+                status: 'ready',
+                name: 'photo.png',
+                size: PNG_BYTES.byteLength,
+                mediaType: 'image/png',
+                thumbnailUrl: 'blob:test',
+                download: { status: 'done', blob: expect.any(Blob), objectUrl: 'blob:test', inlineKind: 'image' },
+            });
+            expect(await readShownBytes()).toEqual(PNG_BYTES);
+        });
+
+        it('gives an image whose bytes are not an image an opaque type, and drops a thumbnail that is not an image', async () => {
+            mockFile();
+            const svg = new Uint8Array(new TextEncoder().encode('<svg onload="alert(1)"></svg>'));
+            await send(new File([svg], 'logo.png', { type: 'image/png' }), svg);
+
+            const snapshot = getAttachmentSnapshot(FILE_LINK);
+            const download = getDownload();
+            expect(snapshot.status === 'ready' && snapshot.thumbnailUrl).toBeUndefined();
+            expect(download?.status === 'done' && download.inlineKind).toBeUndefined();
+            expect(download?.status === 'done' && download.blob.type).toBe('application/octet-stream');
+        });
+
+        it('counts a sent inline image against the kept cap, and downloads a released one again from the link', async () => {
+            const imageBytes = new Uint8Array(600);
+            imageBytes.set(PNG_SIGNATURE);
+            const { getFileDownloader } = mockFile({ mediaType: 'image/png', chunks: [imageBytes] });
+            const report = await send(new File([imageBytes], 'first.png', { type: 'image/png' }));
+            const showSecond = await prepareLocalAttachment(
+                OTHER_FILE_LINK,
+                new File([imageBytes], 'second.png', { type: 'image/png' }),
+                undefined,
+                report
+            );
+            showSecond();
+
+            expect(getDownload(FILE_LINK)).toEqual({ status: 'idle' });
+            expect(getDownload(OTHER_FILE_LINK)?.status).toBe('done');
+
+            pinAttachmentDownload(FILE_LINK, report);
+
+            await vi.waitFor(() => expect(getDownload(FILE_LINK)?.status).toBe('done'));
+            expect(getFileDownloader).toHaveBeenCalledTimes(1);
+        });
+
+        it('downloads a document once from the link opened signed in, waiting for the opening started at Send', async () => {
+            const { getFileDownloader } = mockFile({ chunks: [SENT_BYTES] });
+            const openLink = holdLinkOpening();
+            const report = await send(textFile());
+
+            expect(getDownload()).toEqual({ status: 'idle' });
+
+            const save = downloadAttachment(FILE_LINK, report);
+            const play = downloadAttachment(FILE_LINK, report);
+
+            expect(getDownload()).toEqual({ status: 'downloading', progress: 0 });
+
+            openLink();
+            await Promise.all([save, play]);
+
+            expect(await readShownBytes()).toEqual(SENT_BYTES);
+            expect(getFileDownloader).toHaveBeenCalledTimes(1);
+            expect(driveMocks.authURLAccess).toHaveBeenCalledTimes(1);
+            expect(driveMocks.authURLAccess).toHaveBeenCalledWith(FILE_LINK, undefined, false);
+        });
+
+        it('opens the link again on download when it could not open in the background', async () => {
+            mockFile({ chunks: [SENT_BYTES] });
+            driveMocks.authURLAccess.mockRejectedValueOnce(new Error('offline'));
+            const report = await send(textFile());
+            await vi.waitFor(() =>
+                expect(report).toHaveBeenCalledWith('Failed to open a chat attachment', expect.anything())
+            );
+
+            await downloadAttachment(FILE_LINK, report);
+
+            expect(await readShownBytes()).toEqual(SENT_BYTES);
+            expect(driveMocks.authURLAccess).toHaveBeenCalledTimes(2);
+        });
+
+        it('fails a download whose link still cannot open, and opens it again on the next one', async () => {
+            driveMocks.authURLAccess.mockRejectedValue(new Error('offline'));
+            const report = await send(textFile());
+
+            await downloadAttachment(FILE_LINK, report);
+
+            expect(getDownload()).toEqual({ status: 'failed' });
+
+            mockFile({ chunks: [SENT_BYTES] });
+            await downloadAttachment(FILE_LINK, report);
+
+            expect(await readShownBytes()).toEqual(SENT_BYTES);
+        });
+
+        it('downloads a released image again from the link once its card is on screen', async () => {
+            const { getFileDownloader } = mockFile({ mediaType: 'image/png', chunks: [PNG_BYTES] });
+            const report = await send(new File([PNG_BYTES], 'photo.png', { type: 'image/png' }));
+
+            releaseAttachmentDownload(FILE_LINK);
+
+            expect(getDownload()).toEqual({ status: 'idle' });
+            expect(revokeObjectURL).toHaveBeenCalledTimes(1);
+
+            pinAttachmentDownload(FILE_LINK, report);
+
+            await vi.waitFor(() => expect(getDownload()?.status).toBe('done'));
+            expect(getFileDownloader).toHaveBeenCalledTimes(1);
+        });
+
+        it('leaves nothing behind when the store is cleared while a download waits for the link', async () => {
+            const { getFileDownloader } = mockFile();
+            const openLink = holdLinkOpening();
+            const report = await send(textFile());
+            const download = downloadAttachment(FILE_LINK, report);
+
+            clearAttachmentStore();
+            openLink();
+            await download;
+
+            expect(getFileDownloader).not.toHaveBeenCalled();
+            expect(report).not.toHaveBeenCalled();
+
+            await open();
+
+            expect(getAttachmentSnapshot(FILE_LINK)).toMatchObject({ status: 'ready', name: 'report.pdf' });
+        });
+
+        it('frees the image and its thumbnail when the store is cleared', async () => {
+            mockFile();
+            createObjectURL.mockReturnValueOnce('blob:first').mockReturnValueOnce('blob:second');
+            await send(new File([PNG_BYTES], 'photo.png', { type: 'image/png' }), new Uint8Array(PNG_SIGNATURE));
+
+            clearAttachmentStore();
+
+            expect(revokeObjectURL.mock.calls.flat()).toEqual(expect.arrayContaining(['blob:first', 'blob:second']));
+            expect(getAttachmentSnapshot(FILE_LINK)).toEqual({ status: 'loading' });
         });
     });
 

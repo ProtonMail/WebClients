@@ -2,17 +2,20 @@ import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
 import { act, cleanup, fireEvent, render, within } from '@testing-library/react';
+import type { LexicalEditor } from 'lexical';
+import { $getRoot, $getSelection, $isRangeSelection } from 'lexical';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { NotificationsManager } from '@proton/app-context/notifications/manager';
 import { NotificationsContext } from '@proton/app-context/notifications/notificationsContext';
-import { ConnectionError, ValidationError } from '@proton/drive/sdk';
+import { ConnectionError, RateLimitedError, ValidationError } from '@proton/drive/sdk';
 import { chatAndReactionsReducer } from '@proton/meet/store/slices/chatAndReactionsSlice';
 import { participantsReducer } from '@proton/meet/store/slices/participants/participantsSlice';
 import { sortedParticipantsReducer } from '@proton/meet/store/slices/participants/sortedParticipantsSlice';
 import { meetUserReducer } from '@proton/meet/store/slices/userSlice';
 import type { MeetChatAttachment } from '@proton/meet/types/types';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
 import { ChatMessage } from '../components/ChatMessage/ChatMessage';
 import { CHAT_ATTACHMENT_MAX_SIZE } from '../constants';
@@ -23,7 +26,8 @@ vi.mock('@proton/unleash/useFlag', () => ({ useFlag: () => true }));
 vi.mock('emoji-mart', () => ({ Picker: class {} }));
 vi.mock('@proton/drive/sdk', async (importOriginal) => ({
     ...(await importOriginal<object>()),
-    getDrive: () => ({}),
+    // The sender's link opens in the background once the upload finishes; these transitions never need it.
+    getDrive: () => ({ experimental: { authURLAccess: () => new Promise(() => {}) } }),
 }));
 
 const uploadMocks = vi.hoisted(() => ({ uploadChatAttachment: vi.fn(), trashChatAttachment: vi.fn(async () => {}) }));
@@ -45,7 +49,7 @@ type OnMessageSend = (message: string, attachment?: MeetChatAttachment) => Promi
 
 const notificationsManager = { createNotification: vi.fn() } as unknown as NotificationsManager;
 
-type StateName = 'idle' | 'uploading' | 'uploaded' | 'failed';
+type StateName = 'idle' | 'uploading' | 'uploaded' | 'failed' | 'rejected' | 'rateLimited' | 'sending';
 
 type EventName =
     | 'attachPick'
@@ -60,6 +64,9 @@ type EventName =
     | 'resolve'
     | 'rejectTransient'
     | 'rejectNonTransient'
+    | 'rejectRateLimited'
+    | 'rejectStorageFull'
+    | 'type'
     | 'unmountThenResolve'
     | 'unmountThenRejectNonTransient'
     | 'unmountRemount'
@@ -100,7 +107,7 @@ const row = (from: StateName, event: EventName, next: string, effects: Effects =
 const TRANSITIONS: Row[] = [
     row('idle', 'attachPick', 'uploading:new.txt', { started: 1 }),
     row('idle', 'attachEmpty', 'idle'),
-    row('idle', 'attachTooLarge', 'idle'),
+    row('idle', 'attachTooLarge', 'rejected'),
     row('idle', 'threadUnmountRemountThenResolve', 'idle', {
         started: 1,
         threadNext: 'uploaded:thread.txt',
@@ -112,10 +119,12 @@ const TRANSITIONS: Row[] = [
     row('uploading', 'cancelThenLateResolve', 'idle', { aborted: true, trashed: 1 }),
     row('uploading', 'cancelAttachThenLateResolve', 'uploading:new.txt', { started: 1, aborted: true, trashed: 1 }),
     row('uploading', 'resolve', 'uploaded:notes.txt'),
-    row('uploading', 'rejectTransient', 'failed:notes.txt'),
-    row('uploading', 'rejectNonTransient', 'failed:notes.txt', { reported: 1 }),
+    row('uploading', 'rejectTransient', 'failed:uploadFailed:notes.txt'),
+    row('uploading', 'rejectNonTransient', 'failed:uploadFailed:notes.txt', { reported: 1 }),
+    row('uploading', 'rejectRateLimited', 'failed:rateLimited:notes.txt'),
+    row('uploading', 'rejectStorageFull', 'failed:notEnoughStorage:notes.txt'),
     row('uploading', 'unmountThenResolve', 'uploaded:notes.txt'),
-    row('uploading', 'unmountThenRejectNonTransient', 'failed:notes.txt', { reported: 1 }),
+    row('uploading', 'unmountThenRejectNonTransient', 'failed:uploadFailed:notes.txt', { reported: 1 }),
     row('uploading', 'unmountRemount', 'uploading:notes.txt'),
     row('uploading', 'unmountRemountThenResolve', 'uploaded:notes.txt'),
     row('uploading', 'unmountRemountCancel', 'idle', { aborted: true }),
@@ -135,14 +144,35 @@ const TRANSITIONS: Row[] = [
     row('uploaded', 'leave', 'idle', { trashed: 1 }),
 
     row('failed', 'attachPick', 'uploading:new.txt', { started: 1 }),
-    row('failed', 'send', 'failed:notes.txt'),
+    row('failed', 'attachTooLarge', 'rejected'),
+    row('failed', 'send', 'failed:uploadFailed:notes.txt'),
     row('failed', 'retry', 'uploading:notes.txt', { started: 1 }),
     row('failed', 'retryThenResolve', 'uploaded:notes.txt', { started: 1 }),
     row('failed', 'remove', 'idle'),
-    row('failed', 'unmountRemount', 'failed:notes.txt'),
+    row('failed', 'unmountRemount', 'failed:uploadFailed:notes.txt'),
     row('failed', 'unmountRemountRetry', 'uploading:notes.txt', { started: 1 }),
     row('failed', 'unmountThenLeave', 'idle'),
     row('failed', 'leave', 'idle'),
+
+    row('rateLimited', 'send', 'failed:rateLimited:notes.txt'),
+    row('rateLimited', 'retry', 'uploading:notes.txt', { started: 1 }),
+    row('rateLimited', 'retryThenResolve', 'uploaded:notes.txt', { started: 1 }),
+    row('rateLimited', 'remove', 'idle'),
+    row('rateLimited', 'unmountRemount', 'failed:rateLimited:notes.txt'),
+
+    row('rejected', 'attachPick', 'uploading:new.txt', { started: 1 }),
+    row('rejected', 'attachTooLarge', 'rejected'),
+    row('rejected', 'send', 'rejected'),
+    row('rejected', 'unmountRemount', 'rejected'),
+    row('rejected', 'leave', 'idle'),
+
+    row('idle', 'type', 'idle'),
+    row('uploading', 'type', 'uploading:notes.txt'),
+    row('uploaded', 'type', 'uploaded:notes.txt'),
+    row('failed', 'type', 'failed:uploadFailed:notes.txt'),
+    row('rejected', 'type', 'idle'),
+    row('rateLimited', 'type', 'failed:rateLimited:notes.txt'),
+    row('sending', 'type', 'sending:notes.txt'),
 ];
 
 interface PendingUpload {
@@ -215,7 +245,16 @@ const file = (name: string, size = 5) => {
 
 const describeState = (composerKey: string) => {
     const state = getChatUploadState(composerKey);
-    return state.status === 'idle' ? 'idle' : `${state.status}:${state.file.name}`;
+
+    if (state.status === 'idle' || state.status === 'rejected') {
+        return state.status;
+    }
+
+    if (state.status === 'failed') {
+        return `failed:${state.error}:${state.file.name}`;
+    }
+
+    return `${state.status}:${state.file.name}`;
 };
 
 const resolveUpload = async (upload = pendingUploads[pendingUploads.length - 1]) => {
@@ -233,8 +272,35 @@ const rejectNonTransient = async () => {
     await flush();
 };
 
+const rejectLatest = async (error: unknown) => {
+    pendingUploads[pendingUploads.length - 1].reject(error);
+    await flush();
+};
+
+// Lexical has no `beforeinput` in happy-dom, so text goes in through the editor API.
+const type = async (composer: Mounted, text: string) => {
+    const field = within(composer.container).getByRole('combobox', { name: 'Message' });
+    const editor = (field as unknown as { __lexicalEditor: LexicalEditor }).__lexicalEditor;
+
+    await act(async () => {
+        editor.update(() => {
+            $getRoot().selectEnd();
+            const selection = $getSelection();
+
+            if ($isRangeSelection(selection)) {
+                selection.insertText(text);
+            }
+        });
+    });
+};
+
 const reach = async (from: StateName) => {
     if (from === 'idle') {
+        return;
+    }
+
+    if (from === 'rejected') {
+        await attach(main, file('huge.txt', CHAT_ATTACHMENT_MAX_SIZE + 1));
         return;
     }
 
@@ -244,6 +310,12 @@ const reach = async (from: StateName) => {
         await resolveUpload();
     } else if (from === 'failed') {
         await rejectTransient();
+    } else if (from === 'rateLimited') {
+        await rejectLatest(new RateLimitedError('Too many requests'));
+    } else if (from === 'sending') {
+        await resolveUpload();
+        sendMain.mockReturnValueOnce(new Promise(() => {}));
+        await clickSend(main);
     }
 };
 
@@ -276,6 +348,10 @@ const EVENTS: Record<EventName, () => Promise<void>> = {
     resolve: () => resolveUpload(),
     rejectTransient,
     rejectNonTransient,
+    rejectRateLimited: () => rejectLatest(new RateLimitedError('Too many requests')),
+    rejectStorageFull: () =>
+        rejectLatest(new ValidationError('Not enough space', API_CUSTOM_ERROR_CODES.INSUFFICIENT_STORAGE)),
+    type: () => type(main, 'Hi'),
     unmountThenResolve: async () => {
         main.unmount();
         await resolveUpload();
@@ -421,7 +497,7 @@ describe('chat attachment upload transitions', () => {
         pendingUploads[0].reject(new ValidationError('Name too long'));
         await flush();
 
-        expect(describeState('main')).toBe('failed:notes.txt');
+        expect(describeState('main')).toBe('failed:uploadFailed:notes.txt');
         expect(reportMeetError).not.toHaveBeenCalled();
     });
 

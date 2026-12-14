@@ -42,6 +42,8 @@ interface OpenedLink {
 interface AttachmentEntry {
     state: ChatAttachmentState;
     link?: OpenedLink;
+    /** The sender's own link while it opens in the background, resolving undefined when it could not open. */
+    opening?: Promise<OpenedLink | undefined>;
     download?: Promise<void>;
 }
 
@@ -138,17 +140,68 @@ const getNodeName = (node: NodeEntity) => {
 const toPercent = (bytes: number, total: number | undefined) =>
     total ? Math.min(100, Math.round((bytes / total) * 100)) : 0;
 
+const createThumbnailUrl = (thumbnail: Uint8Array<ArrayBuffer>) => {
+    const mediaType = sniffMediaType(thumbnail);
+
+    return getInlineKind(mediaType) === 'image'
+        ? createObjectUrl(new Blob([thumbnail], { type: mediaType }))
+        : undefined;
+};
+
 const loadThumbnail = async (url: string, { client, nodeUid }: OpenedLink, signal: AbortSignal) => {
     for await (const result of client.iterateThumbnails([nodeUid], ThumbnailType.Type1, signal)) {
-        const mediaType = result.ok ? sniffMediaType(result.thumbnail) : undefined;
+        const thumbnailUrl = result.ok && !signal.aborted ? createThumbnailUrl(result.thumbnail) : undefined;
 
-        if (!result.ok || signal.aborted || getInlineKind(mediaType) !== 'image') {
-            continue;
+        if (thumbnailUrl) {
+            updateReadyState(url, (state) => ({ ...state, thumbnailUrl }));
         }
-
-        const thumbnailUrl = createObjectUrl(new Blob([result.thumbnail], { type: mediaType }));
-        updateReadyState(url, (state) => ({ ...state, thumbnailUrl }));
     }
+};
+
+/** The sender controls the bytes, so an object URL on the Meet origin must never be renderable as HTML or SVG. */
+const typeBySignature = async (content: Blob) => {
+    const sniffedType = sniffMediaType(new Uint8Array(await content.slice(0, MEDIA_SIGNATURE_BYTES).arrayBuffer()));
+
+    return {
+        blob: content.slice(0, content.size, sniffedType ?? 'application/octet-stream'),
+        inlineKind: getInlineKind(sniffedType),
+    };
+};
+
+const openLink = async (url: string, isAnonymousContext: boolean) => {
+    const client = await getDrive().experimental.authURLAccess(url, undefined, isAnonymousContext);
+    const node = await client.getRootNode();
+    const link: OpenedLink = { client, nodeUid: node.uid, size: node.activeRevision?.claimedSize };
+
+    return { node, link };
+};
+
+const openSenderLink = (url: string, report: ReportMeetError): Promise<OpenedLink | undefined> => {
+    const { signal } = session;
+
+    // Only a signed-in user attaches a file.
+    return openLink(url, false).then(
+        ({ link }) => link,
+        (error) => {
+            if (!signal.aborted) {
+                reportUnexpectedDriveError(report, 'Failed to open a chat attachment', error);
+            }
+
+            return undefined;
+        }
+    );
+};
+
+/** Sets the sender's link on their entry once it opens, or clears a failed opening so the next download retries. */
+const waitForLink = async (url: string, opening: Promise<OpenedLink | undefined>) => {
+    const link = await opening;
+    const entry = entries.get(url);
+
+    if (entry?.opening === opening) {
+        entries.set(url, { ...entry, link, opening: undefined });
+    }
+
+    return link;
 };
 
 const runDownload = async (
@@ -213,17 +266,12 @@ const runDownload = async (
         // Content whose signature does not verify throws here, and is never shown or offered.
         await controller.completion();
 
-        const content = new Blob(chunks);
-        const header = new Uint8Array(await content.slice(0, MEDIA_SIGNATURE_BYTES).arrayBuffer());
-        const sniffedType = sniffMediaType(header);
-        const inlineKind = getInlineKind(sniffedType);
+        const { blob, inlineKind } = await typeBySignature(new Blob(chunks));
 
         if (signal.aborted) {
             return;
         }
 
-        // The sender controls the bytes, so an object URL on the Meet origin must never be renderable as HTML or SVG.
-        const blob = content.slice(0, content.size, sniffedType ?? 'application/octet-stream');
         const objectUrl = createObjectUrl(blob);
         setDownload({ status: 'done', blob, objectUrl, inlineKind });
         keepDownload(url, blob.size);
@@ -241,10 +289,34 @@ const runDownload = async (
     }
 };
 
+const downloadWhenLinkOpens = async (
+    url: string,
+    entry: AttachmentEntry,
+    signal: AbortSignal,
+    report: ReportMeetError,
+    maxBytes: number
+) => {
+    const opening = entry.opening ?? openSenderLink(url, report);
+    entries.set(url, { ...entry, opening });
+    updateReadyState(url, (state) => ({ ...state, download: { status: 'downloading', progress: 0 } }));
+    const link = await waitForLink(url, opening);
+
+    if (signal.aborted) {
+        return;
+    }
+
+    if (!link) {
+        updateReadyState(url, (state) => ({ ...state, download: { status: 'failed' } }));
+        return;
+    }
+
+    await runDownload(url, link, signal, report, maxBytes);
+};
+
 const startDownload = (url: string, report: ReportMeetError, maxBytes: number): Promise<void> => {
     const entry = entries.get(url);
 
-    if (!entry?.link || entry.state.status !== 'ready') {
+    if (entry?.state.status !== 'ready') {
         return Promise.resolve();
     }
 
@@ -256,7 +328,9 @@ const startDownload = (url: string, report: ReportMeetError, maxBytes: number): 
         return Promise.resolve();
     }
 
-    const download = runDownload(url, entry.link, session.signal, report, maxBytes);
+    const download = entry.link
+        ? runDownload(url, entry.link, session.signal, report, maxBytes)
+        : downloadWhenLinkOpens(url, entry, session.signal, report, maxBytes);
     const current = entries.get(url);
 
     if (current) {
@@ -317,8 +391,8 @@ const loadAttachment = async (
     let mediaType: string | undefined;
 
     try {
-        const client = await getDrive().experimental.authURLAccess(url, undefined, isAnonymousContext);
-        const node = await client.getRootNode();
+        const opened = await openLink(url, isAnonymousContext);
+        const { node } = opened;
 
         if (signal.aborted) {
             return;
@@ -330,7 +404,7 @@ const loadAttachment = async (
         }
 
         mediaType = node.mediaType;
-        link = { client, nodeUid: node.uid, size: node.activeRevision?.claimedSize };
+        link = opened.link;
         setEntry(url, {
             link,
             state: {
@@ -367,6 +441,53 @@ export const openAttachment = (url: string, isAnonymousContext: boolean, report:
 
     setEntry(url, { state: LOADING });
     void loadAttachment(url, isAnonymousContext, session.signal, report);
+};
+
+/**
+ * Opens the sender's link in the background and returns the function that shows their message card at Send from
+ * the file's details, so the card never waits on the link. An inline image is read into memory now, so nothing
+ * reads the file after Send; anything else downloads from the link, as for receivers, once it opens.
+ */
+export const prepareLocalAttachment = async (
+    url: string,
+    file: File,
+    thumbnail: Uint8Array<ArrayBuffer> | undefined,
+    report: ReportMeetError
+) => {
+    const opening = openSenderLink(url, report);
+    const image = isInlineImage(file.type, file.size)
+        ? await file.arrayBuffer().then(
+              (bytes) => typeBySignature(new Blob([bytes])),
+              () => undefined
+          )
+        : undefined;
+
+    return () => {
+        if (entries.has(url)) {
+            return;
+        }
+
+        setEntry(url, {
+            opening,
+            download: image && Promise.resolve(),
+            state: {
+                status: 'ready',
+                name: file.name,
+                size: file.size,
+                mediaType: file.type,
+                thumbnailUrl: thumbnail && createThumbnailUrl(thumbnail),
+                download: image
+                    ? { status: 'done', ...image, objectUrl: createObjectUrl(image.blob) }
+                    : { status: 'idle' },
+            },
+        });
+
+        if (image) {
+            keepDownload(url, image.blob.size);
+        }
+
+        void waitForLink(url, opening);
+    };
 };
 
 export const retryAttachment = (url: string, isAnonymousContext: boolean, report: ReportMeetError) => {

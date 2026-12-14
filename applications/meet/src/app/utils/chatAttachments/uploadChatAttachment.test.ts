@@ -1,6 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MemberRole, NodeType, NodeWithSameNameExistsValidationError, ValidationError } from '@proton/drive/sdk';
+import {
+    MemberRole,
+    NodeType,
+    NodeWithSameNameExistsValidationError,
+    ThumbnailType,
+    ValidationError,
+} from '@proton/drive/sdk';
 import { DAY } from '@proton/shared/lib/constants';
 
 import { getChatFilesFolderUidStorageKey } from './chatFilesFolderStorageKey';
@@ -51,7 +57,7 @@ const mockUploader = (nodeUid = 'node-1') => ({
 const report = vi.fn();
 
 const upload = (file: File, signal = new AbortController().signal) =>
-    uploadChatAttachment({ file, userId: 'user-1', onProgress: vi.fn(), signal, report });
+    uploadChatAttachment({ file, userId: 'user-1', signal, report });
 
 const trashResults = (...results: object[]) =>
     mocks.trashNodes.mockImplementation(async function* () {
@@ -173,6 +179,24 @@ describe('uploadChatAttachment', () => {
         expect(mocks.trashNodes).toHaveBeenCalledWith(['node-1']);
     });
 
+    it("returns the small thumbnail it uploaded with a video, for the sender's own message", async () => {
+        const small = new Uint8Array([1]);
+        const thumbnails = [
+            { type: ThumbnailType.Type2, thumbnail: new Uint8Array([2]) },
+            { type: ThumbnailType.Type1, thumbnail: small },
+        ];
+        mocks.generateThumbnail.mockReturnValue({
+            thumbnailsPromise: Promise.resolve({ ok: true, result: { thumbnails } }),
+        });
+        const uploader = mockUploader();
+        mocks.getFileUploader.mockResolvedValue(uploader);
+
+        const uploaded = await upload(new File(['mov'], 'clip.mov', { type: 'video/quicktime' }));
+
+        expect(uploader.uploadFromStream).toHaveBeenCalledWith(expect.anything(), thumbnails);
+        expect(uploaded.thumbnail).toBe(small);
+    });
+
     it.each([
         ['returns an error', () => Promise.resolve({ ok: false, error: new Error('decode') })],
         ['rejects', () => Promise.reject(new Error('no processor'))],
@@ -184,7 +208,7 @@ describe('uploadChatAttachment', () => {
         await upload(new File(['png'], 'photo.png', { type: 'image/png' }));
 
         expect(mocks.generateThumbnail).toHaveBeenCalled();
-        expect(uploader.uploadFromStream).toHaveBeenCalledWith(expect.anything(), [], expect.any(Function));
+        expect(uploader.uploadFromStream).toHaveBeenCalledWith(expect.anything(), []);
     });
 });
 

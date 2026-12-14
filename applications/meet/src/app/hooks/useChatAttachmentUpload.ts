@@ -1,17 +1,20 @@
-import { useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { useAnnounce } from '@proton/components/components/liveAnnouncer/useAnnounce';
-import { ProtonDriveError, ValidationError } from '@proton/drive/sdk';
+import { RateLimitedError, ValidationError } from '@proton/drive/sdk';
 import { useMeetErrorReporting } from '@proton/meet/hooks/useMeetErrorReporting';
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectUserId } from '@proton/meet/store/slices/userSlice';
-import humanSize from '@proton/shared/lib/helpers/humanSize';
+import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 
+import { getComposerAttachmentErrorText } from '../components/ChatMessage/ComposerAttachment';
 import { CHAT_ATTACHMENT_MAX_SIZE } from '../constants';
+import { prepareLocalAttachment } from '../utils/chatAttachments/attachmentStore';
 import { trashChatAttachment, uploadChatAttachment } from '../utils/chatAttachments/uploadChatAttachment';
+import type { ChatAttachmentUploadError } from '../utils/chatAttachments/uploadStore';
 import {
     getChatUploadState,
     removeChatUpload,
@@ -21,10 +24,16 @@ import {
 import { reportUnexpectedDriveError } from '../utils/drive/driveErrors';
 import { useStableCallback } from './useStableCallback';
 
-const getUploadErrorMessage = (error: unknown) =>
-    error instanceof ValidationError || error instanceof ProtonDriveError
-        ? error.message
-        : c('Error').t`Could not upload the file`;
+const getUploadFailure = (error: unknown): ChatAttachmentUploadError => {
+    if (error instanceof RateLimitedError) {
+        return 'rateLimited';
+    }
+
+    const isStorageFull =
+        error instanceof ValidationError && error.code === API_CUSTOM_ERROR_CODES.INSUFFICIENT_STORAGE;
+
+    return isStorageFull ? 'notEnoughStorage' : 'uploadFailed';
+};
 
 /** The upload lives in a module-level store, so it survives the composer unmounting when the chat closes. */
 export const useChatAttachmentUpload = (composerKey: string) => {
@@ -33,29 +42,25 @@ export const useChatAttachmentUpload = (composerKey: string) => {
     const { createNotification } = useNotifications();
     const { reportMeetError } = useMeetErrorReporting();
     const announce = useAnnounce();
+    const errorAnnouncementCountRef = useRef(0);
+
+    const announceError = (error: ChatAttachmentUploadError | 'tooBig') =>
+        announce(getComposerAttachmentErrorText(error), {
+            dedupeKey: `chat-attachment-error-${composerKey}-${++errorAnnouncementCountRef.current}`,
+        });
 
     const startUpload = async (file: File) => {
         const controller = new AbortController();
-        setChatUploadState(composerKey, () => ({ status: 'uploading', file, progress: 0, controller }));
+        setChatUploadState(composerKey, () => ({ status: 'uploading', file, controller }));
 
         try {
-            const { attachment, nodeUid } = await uploadChatAttachment({
+            const { attachment, nodeUid, thumbnail } = await uploadChatAttachment({
                 file,
                 userId,
                 signal: controller.signal,
                 report: reportMeetError,
-                onProgress: (uploadedBytes) => {
-                    if (controller.signal.aborted) {
-                        return;
-                    }
-
-                    // The SDK counts encrypted bytes and thumbnails too, so it can pass the file size.
-                    const progress = Math.min(100, Math.round((uploadedBytes / file.size) * 100));
-                    setChatUploadState(composerKey, (latest) =>
-                        latest.status === 'uploading' && latest.progress !== progress ? { ...latest, progress } : latest
-                    );
-                },
             });
+            const showLocalCopy = await prepareLocalAttachment(attachment.url, file, thumbnail, reportMeetError);
 
             const discard = () => trashChatAttachment(nodeUid, reportMeetError);
 
@@ -64,16 +69,14 @@ export const useChatAttachmentUpload = (composerKey: string) => {
                 return;
             }
 
-            setChatUploadState(composerKey, () => ({ status: 'uploaded', file, attachment, discard }));
+            setChatUploadState(composerKey, () => ({ status: 'uploaded', file, attachment, discard, showLocalCopy }));
             announce(c('Accessibility announcement').t`${file.name} ready to send`);
         } catch (error) {
             if (!controller.signal.aborted) {
                 reportUnexpectedDriveError(reportMeetError, 'Failed to upload a chat attachment', error);
-                setChatUploadState(composerKey, () => ({
-                    status: 'failed',
-                    file,
-                    error: getUploadErrorMessage(error),
-                }));
+                const failure = getUploadFailure(error);
+                setChatUploadState(composerKey, () => ({ status: 'failed', file, error: failure }));
+                announceError(failure);
             }
         }
     };
@@ -97,8 +100,8 @@ export const useChatAttachmentUpload = (composerKey: string) => {
         }
 
         if (file.size > CHAT_ATTACHMENT_MAX_SIZE) {
-            const maxSize = humanSize({ bytes: CHAT_ATTACHMENT_MAX_SIZE, fraction: 0 });
-            createNotification({ type: 'error', text: c('Error').t`Files larger than ${maxSize} cannot be attached` });
+            setChatUploadState(composerKey, () => ({ status: 'rejected' }));
+            announceError('tooBig');
             return false;
         }
 
@@ -116,6 +119,10 @@ export const useChatAttachmentUpload = (composerKey: string) => {
 
     const remove = useStableCallback(() => removeChatUpload(composerKey));
 
+    const dismissTooBig = useStableCallback(() =>
+        setChatUploadState(composerKey, (current) => (current.status === 'rejected' ? { status: 'idle' } : current))
+    );
+
     const startSending = useStableCallback(() => {
         const current = getChatUploadState(composerKey);
 
@@ -124,6 +131,7 @@ export const useChatAttachmentUpload = (composerKey: string) => {
         }
 
         setChatUploadState(composerKey, () => ({ ...current, status: 'sending' }));
+        current.showLocalCopy();
         return current.attachment;
     });
 
@@ -138,5 +146,5 @@ export const useChatAttachmentUpload = (composerKey: string) => {
         });
     });
 
-    return { state, attach, retry, remove, startSending, finishSending };
+    return { state, attach, retry, remove, dismissTooBig, startSending, finishSending };
 };
