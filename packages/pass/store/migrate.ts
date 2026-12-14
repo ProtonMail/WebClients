@@ -10,6 +10,7 @@ import { logId, logger } from '../utils/logger';
 import { type XorObfuscation, obfuscate } from '../utils/obfuscate/xor';
 import { objectFilter } from '../utils/object/filter';
 import { objectMap } from '../utils/object/map';
+import { migratePromptsLedger } from './notifications/prompts/migrate';
 import { unwrapOptimisticState } from './optimistic/utils/transformers';
 import type { FiltersState } from './reducers';
 import { INITIAL_ORGANIZATION_BRANDING, INITIAL_ORGANIZATION_SETTINGS } from './reducers/organization';
@@ -126,6 +127,9 @@ export const migrate = (state: State, snapshot: SerializedCryptoContext<PassCryp
         const legacy = Object.values(state.alias.aliasDetails).some(Array.isArray);
         if (legacy) state.alias.aliasDetails = {};
     }
+
+    /** v1.46.0 migration */
+    if (state.prompts) state.prompts = migratePromptsLedger(state.prompts);
 
     /** Clear request cache on update */
     if (!versions.from || semver(versions.from) < semver(versions.to)) state.request = {};

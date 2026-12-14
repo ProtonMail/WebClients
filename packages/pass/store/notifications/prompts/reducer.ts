@@ -1,20 +1,29 @@
 import type { Reducer } from 'redux';
 
 import { partialMerge } from '../../../utils/object/merge';
-import { promptDismissed, promptsReset } from './actions';
-import type { PromptId, PromptsState } from './types';
+import { promptDismissed, promptShown, promptsReset } from './actions';
+import { PROMPT_DEFINITIONS } from './definitions';
+import type { PromptsState } from './types';
 
-const reducer: Reducer<PromptsState> = (state = {}, action) => {
+export const INITIAL_PROMPTS_STATE: PromptsState = { dismissals: {}, shownAt: {} };
+
+const reducer: Reducer<PromptsState> = (state = INITIAL_PROMPTS_STATE, action) => {
     if (promptDismissed.match(action)) {
         const { id, dismissedAt } = action.payload;
-        const prev = state[id];
+        const { group } = PROMPT_DEFINITIONS[id];
+        const prev = state.dismissals[group];
 
         return partialMerge<PromptsState>(state, {
-            [id as PromptId]: { count: (prev?.count ?? 0) + 1, lastDismissedAt: dismissedAt },
+            dismissals: { [group]: { count: (prev?.count ?? 0) + 1, lastDismissedAt: dismissedAt } },
         });
     }
 
-    if (promptsReset.match(action)) return {};
+    if (promptShown.match(action)) {
+        const { id, shownAt } = action.payload;
+        return partialMerge<PromptsState>(state, { shownAt: { [id]: shownAt } });
+    }
+
+    if (promptsReset.match(action)) return INITIAL_PROMPTS_STATE;
 
     return state;
 };

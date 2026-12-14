@@ -2,10 +2,10 @@ import type { RequestForkData } from '@proton/pass/lib/auth/fork';
 import { getStateKey, requestFork } from '@proton/pass/lib/auth/fork';
 import { ReauthAction } from '@proton/pass/lib/auth/reauth';
 import browser from '@proton/pass/lib/globals/browser';
-import { promptDismissed } from '@proton/pass/store/notifications/prompts/actions';
+import { promptDismissed, promptShown } from '@proton/pass/store/notifications/prompts/actions';
 import type { PromptDescriptor } from '@proton/pass/store/notifications/prompts/definitions';
 import { projectPrompt } from '@proton/pass/store/notifications/prompts/definitions';
-import { selectPromptDismissal } from '@proton/pass/store/notifications/prompts/selectors';
+import { selectPrompts } from '@proton/pass/store/notifications/prompts/selectors';
 import { selectHasTwoPasswordMode, selectIsSSO, selectUser } from '@proton/pass/store/selectors/user';
 import type { Maybe, MaybeNull } from '@proton/pass/types/utils';
 import type { FrameId, TabId } from '@proton/pass/types/worker/runtime';
@@ -33,23 +33,19 @@ type CurrentFrame = { frame: FrameData; frameAttributes: FrameAttributes; coords
 
 const FRAMES_FALLBACK = new Map([[0, { parent: null, frameId: 0, secure: null, origin: null }]]);
 
-/** On-page offline-setup prompt trigger policy: one tab per browsing
- * session-cycle, the one with the first eligible top-frame navigation,
- * after a short delay so the prompt doesn't stampede page load.
- * `ownerTabId` is the multi-tab arbitration — ephemeral, in-memory,
- * SW-side: it dies with the SW (or on re-login), mirroring the
- * ledger's logout-wipe. */
+/** On-page offline-setup prompt trigger policy: the first eligible
+ * top-frame navigation of a visible tab shows the prompt, after a short
+ * delay so the prompt doesn't stampede page load. Each display is
+ * recorded in the prompt ledger: the projection then holds the prompt
+ * back for the definition's `displayInterval`, across tabs and service
+ * worker restarts. */
 const PROMPT_TRIGGER_DELAY = 3_000; /** ms */
 const PROMPT_TRIGGER_URL = /^https?:\/\//;
 
-/** Closes over the SW context root: registered once per SW lifetime,
- * so the closure IS the session cycle. */
+/** Closes over the SW context root: registered once per SW lifetime */
 const createPromptTrigger = () => {
-    /** Tab that owns the prompt for this cycle: no other tab shows it */
-    let ownerTabId: MaybeNull<TabId> = null;
     let settled = false;
 
-    /** projection + arbitration: all SW-side, synchronous reads */
     const resolvePrompt = withContext<() => MaybeNull<PromptDescriptor>>((ctx) => {
         if (!ctx.getState().authorized) return null;
 
@@ -58,18 +54,15 @@ const createPromptTrigger = () => {
             online: ctx.service.connectivity.online,
         };
 
-        return projectPrompt(
-            'offline-onpage',
-            selectPromptDismissal('offline-onpage')(ctx.service.store.getState()),
-            client,
-            getEpoch()
-        );
+        return projectPrompt('offline-onpage', selectPrompts(ctx.service.store.getState()), client, getEpoch());
     });
 
-    /** Wait out page-load contention (or the content script restart after
-     * a tab switch) before opening the toast in the top frame. A newer
-     * offer replaces a pending one, and the prompt is resolved again
-     * when the delay ends: it may have been dismissed in the meantime. */
+    const recordShown = withContext<() => void>((ctx) => ctx.service.store.dispatch(promptShown('offline-onpage')));
+
+    /** Wait out page-load contention before opening the toast in the top
+     * frame. A newer navigation replaces a pending one, and the prompt is
+     * resolved again when the delay ends: it may have been dismissed or
+     * shown in the meantime. */
     let pendingShow: Maybe<ReturnType<typeof setTimeout>>;
 
     const show = (tabId: TabId) => {
@@ -85,45 +78,26 @@ const createPromptTrigger = () => {
                 }),
                 { frameId: 0 }
             )
-            .then(() => logger.debug(`[PromptTrigger] prompt shown in tab ${tabId}`))
+            .then(() => {
+                recordShown();
+                logger.debug(`[PromptTrigger] prompt shown in tab ${tabId}`);
+            })
             .catch((err) => logger.warn(`[PromptTrigger] toast open failed in tab ${tabId}`, err));
     };
 
-    const offer = (tabId: TabId) => {
-        if (!resolvePrompt()) return;
-
-        ownerTabId = tabId;
-        clearTimeout(pendingShow);
-        pendingShow = setTimeout(() => show(tabId), PROMPT_TRIGGER_DELAY);
-        logger.debug(`[PromptTrigger] showing prompt in tab ${tabId} in ${PROMPT_TRIGGER_DELAY}ms`);
-    };
-
-    /** Completed top-level navigations of a visible tab: a hidden tab cannot
-     * display the toast. The owner tab shows the prompt again after each
-     * navigation, as the page load destroys its toast. */
+    /** Completed top-level navigations of a visible tab: a hidden tab
+     * cannot display the toast */
     const onUpdated = (
         tabId: TabId,
         changeInfo: { status?: string },
         tab: { id?: number; url?: string; active?: boolean }
     ) => {
         if (settled || changeInfo.status !== 'complete' || !tabId || !tab?.active || !tab.url) return;
-        if (!PROMPT_TRIGGER_URL.test(tab.url)) return;
-        if (ownerTabId !== null && ownerTabId !== tabId) return;
+        if (!PROMPT_TRIGGER_URL.test(tab.url) || !resolvePrompt()) return;
 
-        offer(tabId);
-    };
-
-    /** A hidden tab destroys its toast without recording a dismissal:
-     * show it again when the owner tab comes back, until the prompt is
-     * dismissed (the projection returns `null`) or its CTA was used. */
-    const onActivated = ({ tabId }: { tabId: TabId }) => {
-        if (settled || tabId !== ownerTabId) return;
-        offer(tabId);
-    };
-
-    /** A closed owner tab frees the prompt for the next navigation */
-    const onRemoved = (tabId: TabId) => {
-        if (tabId === ownerTabId) ownerTabId = null;
+        clearTimeout(pendingShow);
+        pendingShow = setTimeout(() => show(tabId), PROMPT_TRIGGER_DELAY);
+        logger.debug(`[PromptTrigger] showing prompt in tab ${tabId} in ${PROMPT_TRIGGER_DELAY}ms`);
     };
 
     const settle = () => {
@@ -131,7 +105,7 @@ const createPromptTrigger = () => {
         clearTimeout(pendingShow);
     };
 
-    return { onUpdated, onActivated, onRemoved, settle };
+    return { onUpdated, settle };
 };
 
 const getTabFrames: typeof getAllTabFrames = withContext(async (ctx, tabId, options) => {
@@ -510,11 +484,9 @@ export const createInlineService = () => {
         })
     );
 
-    /** On-page offline-setup prompt: once-per-session-cycle trigger on
-     * eligible top-frame navigations (see `createPromptTrigger`) */
+    /** On-page offline-setup prompt: trigger on eligible top-frame
+     * navigations (see `createPromptTrigger`) */
     browser.tabs.onUpdated.addListener(promptTrigger.onUpdated);
-    browser.tabs.onActivated.addListener(promptTrigger.onActivated);
-    browser.tabs.onRemoved.addListener(promptTrigger.onRemoved);
 
     return { getTabFrames, queryFrame, getFrameCoords };
 };

@@ -1,10 +1,10 @@
 import { c } from 'ttag';
 
-import { BRAND_NAME, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
+import { BRAND_NAME, DAY_IN_SECONDS, PASS_APP_NAME, PASS_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import type { Maybe, MaybeNull } from '../../../types/utils';
-import { BANNER_CADENCE, ONPAGE_CADENCE, shouldPrompt } from './cadence';
-import type { PromptDismissal, PromptId } from './types';
+import { PROMPT_GROUP_CADENCE, shouldPrompt } from './cadence';
+import type { PromptGroup, PromptId, PromptsState } from './types';
 
 /** Runtime conditions a surface must resolve and feed into the
  * projection. Deliberately a plain bag of booleans: definitions stay
@@ -36,57 +36,64 @@ export type PromptDescriptor = {
     dismissToast?: string;
 };
 
-/** A client-side prompt definition: hardcoded, never stored. Copy and
- * cadence policy live here; the dismissal ledger resolves against it.
+/** A client-side prompt definition: hardcoded, never stored. Copy
+ * lives here, the cadence on its group; the group's dismissal ledger
+ * entry resolves against it.
  * Copy is resolved lazily via `copy()` — translations load at runtime,
  * so `ttag` strings must always evaluate inside a function. */
 export type PromptDefinition = {
     id: PromptId;
     copy: () => Omit<PromptDescriptor, 'id'>;
-    cadence: number[];
+    group: PromptGroup;
+    /** Minimum delay (in seconds) before an ignored prompt is shown again */
+    displayInterval?: number;
     eligibility: (client: PromptClientConditions) => boolean;
 };
 
-/** Client-side prompt definitions (product decision: the on-page and
- * popup banners are independent notifications over one mechanism). */
+const getOfflineSetupCopy = () => ({
+    title: c('Title').t`Set up offline access`,
+    body: c('Info').t`Keep access to your ${PASS_SHORT_APP_NAME} data when you're offline or when ${BRAND_NAME} servers can't be reached.`,
+    primary: { action: 'enable-offline', label: c('Action').t`Set up offline access` } as const,
+});
+
+/** Client-side prompt definitions: the on-page and popup prompts keep
+ * their own copy and telemetry key, and share one dismissal group. */
 export const PROMPT_DEFINITIONS: Record<PromptId, PromptDefinition> = {
     'offline-banner': {
         id: 'offline-banner',
-        copy: () => ({
-            title: c('Title').t`Enable offline mode`,
-            body: c('Info')
-                .t`Access your ${PASS_SHORT_APP_NAME} data if you lose internet connectivity or if ${BRAND_NAME} servers are unreachable.`,
-            primary: { action: 'enable-offline', label: c('Action').t`Enable offline mode` },
-        }),
-        cadence: BANNER_CADENCE,
+        copy: getOfflineSetupCopy,
+        group: 'offline-setup',
         eligibility: ({ offlineComponents, online }) => !offlineComponents && online,
     },
     'offline-onpage': {
         id: 'offline-onpage',
         copy: () => ({
-            title: c('Title').t`Enable offline mode`,
-            body: c('Info')
-                .t`Access your ${PASS_SHORT_APP_NAME} data if you lose internet connectivity or if ${BRAND_NAME} servers are unreachable.`,
-            primary: { action: 'enable-offline', label: c('Action').t`Enable offline mode` },
-            dismissToast: c('Info').t`You can turn on offline mode any time in ${BRAND_NAME} Pass settings`,
+            ...getOfflineSetupCopy(),
+            dismissToast: c('Info').t`You can set up offline access any time in ${PASS_APP_NAME} settings`,
         }),
-        cadence: ONPAGE_CADENCE,
+        group: 'offline-setup',
+        displayInterval: DAY_IN_SECONDS,
         eligibility: ({ offlineComponents, online }) => !offlineComponents && online,
     },
 };
 
-/** The projection: resolves a prompt definition against the dismissal
- * ledger and the client conditions into a plain descriptor, or null
- * when the prompt is not eligible. Pure — cadence resolution composes
- * `shouldPrompt` against `now`. */
+const recentlyShown = (definition: PromptDefinition, shownAt: Maybe<number>, now: number) =>
+    definition.displayInterval !== undefined && shownAt !== undefined && now - shownAt < definition.displayInterval;
+
+/** The projection: resolves a prompt definition against the ledger
+ * (its group's dismissal, its last display) and the client conditions
+ * into a plain descriptor, or null when the prompt is not eligible.
+ * Pure — cadence resolution composes `shouldPrompt` against `now`. */
 export const projectPrompt = (
     id: PromptId,
-    dismissal: Maybe<PromptDismissal>,
+    prompts: PromptsState,
     client: PromptClientConditions,
     now: number
 ): MaybeNull<PromptDescriptor> => {
     const definition = PROMPT_DEFINITIONS[id];
-    if (!definition || !shouldPrompt(dismissal, definition.cadence, now) || !definition.eligibility(client)) return null;
+    if (!definition || !definition.eligibility(client)) return null;
+    if (!shouldPrompt(prompts.dismissals[definition.group], PROMPT_GROUP_CADENCE[definition.group], now)) return null;
+    if (recentlyShown(definition, prompts.shownAt[id], now)) return null;
 
     return { id, ...definition.copy() };
 };
