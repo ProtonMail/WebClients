@@ -94,3 +94,10 @@
 .no-dark-mode {
 	color-scheme: only light;
 }
+
+// Inverts dark artwork, like black logos, so it stays visible in dark themes
+.dark\:invert {
+	[data-theme-mode='dark'] & {
+		filter: invert(1);
+	}
+}

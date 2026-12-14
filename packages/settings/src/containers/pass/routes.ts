@@ -28,6 +28,8 @@ export const getPassAppRoutes = ({ app, organization, permissions, entitlements 
                 text: c('Link').t`Apps and extensions`,
                 to: '/download',
                 icon: IcArrowDownLine,
+                description: c('Info')
+                    .t`Access your passwords and protect your online identities seamlessly across your devices. Download and install the relevant ${PASS_APP_NAME} apps and extensions.`,
                 subsections: [
                     {
                         id: 'download',

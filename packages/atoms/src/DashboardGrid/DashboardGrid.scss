@@ -33,6 +33,11 @@ $row-templates: (
 		content: 'content-left content-center content-center content-right',
 		footer: 'footer-left footer-center footer-center footer-right',
 	),
+	5: (
+		header: 'header-left header-center header-center header-center header-right',
+		content: 'content-left content-center content-center content-center content-right',
+		footer: 'footer-left footer-center footer-center footer-center footer-right',
+	),
 );
 
 // Both class families that can claim the header row: the areas emitted by `DashboardGridSection`
@@ -87,8 +92,10 @@ $header-children: "> [class*='-Section-header'], > [class*='-SectionHeader']";
 		}
 	}
 
-	// Four columns fold to 2×2 before they stack: 4×1 above large, 2×2 down to small, 1×4 below.
-	&-columns-4 {
+	// Four and five columns fold to two before they stack: one row above large, two columns down
+	// to small, one column below.
+	&-columns-4,
+	&-columns-5 {
 		@include im.media('>small', '<=large') {
 			display: grid;
 			gap: var(--space-4) var(--space-6);
