@@ -9,6 +9,7 @@ export const UsernameField = ({
     error,
     disabled,
     readOnly,
+    suffix,
     inputRef,
     onChange,
 }: {
@@ -18,13 +19,14 @@ export const UsernameField = ({
     error: ReactNode | boolean;
     disabled: boolean;
     readOnly?: boolean;
+    suffix?: ReactNode;
     inputRef: Ref<HTMLInputElement>;
     onChange: () => void;
 }) => (
     <InputFieldTwo
         id="username"
         bigger
-        autoFocus
+        autoFocus={!readOnly}
         label={label}
         error={error}
         disableChange={disabled}
@@ -34,5 +36,6 @@ export const UsernameField = ({
         ref={inputRef}
         onChange={onChange}
         readOnly={readOnly}
+        suffix={suffix}
     />
 );

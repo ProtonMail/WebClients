@@ -22,6 +22,8 @@ export interface SignInLayoutHeaderProps {
     subTitle?: string | ReactElement;
     /** Required, even when the page offers no back (`undefined`): every screen passes the page's. */
     onBack: (() => void) | undefined;
+    /** Set when the title is the sign-in form's default "Sign in", so a layout can replace it without matching text. */
+    isSignInTitle?: boolean;
 }
 
 /**
@@ -33,4 +35,8 @@ export type SignInLayout = {
     Shell: ComponentType<SignInLayoutProps>;
     Header: ComponentType<SignInLayoutHeaderProps>;
     Body: ComponentType<{ children: ReactNode }>;
+    /** Shown under the sign-in form, after the sign-up prompt. */
+    AfterForm?: ComponentType<{ onBack: (() => void) | undefined }>;
+    /** Hides the "Trouble signing in?" link, for layouts that offer help elsewhere. */
+    hideTroubleSigningIn?: boolean;
 };
