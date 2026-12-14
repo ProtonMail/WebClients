@@ -3,13 +3,13 @@
 import type { Share } from '../../types/data/shares';
 import { ShareFlags, ShareRole, ShareType } from '../../types/data/shares';
 import { createTestShare } from '../../utils/tests/fixtures/shares';
-import { createPassCoreProxy } from '../core/core.proxy';
+import { createRustWorkerProxy } from '../rust/worker/proxy';
 import { dedupeShares } from './share.dedupe';
 
 const TARGET_TYPES = [ShareType.Vault, ShareType.Item];
 
 describe('dedupeShares [WASM & Fallback Paths]', () => {
-    const core = createPassCoreProxy({} as any);
+    const core = createRustWorkerProxy({} as any);
     const brokenCore = { get_visible_shares: () => Promise.reject(new Error('WASM failure')) } as any;
 
     /** Asserts both WASM and Fallback paths give the exact same results.

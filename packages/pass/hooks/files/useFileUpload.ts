@@ -5,9 +5,9 @@ import { c } from 'ttag';
 
 import { useCurrentTabID, usePassCore } from '../../components/Core/PassCoreProvider';
 import { FILE_CHUNK_SIZE, FILE_ENCRYPTION_VERSION, FILE_MIME_TYPE_DETECTION_CHUNK_SIZE } from '../../constants';
-import PassUI from '../../lib/core/ui.proxy';
 import { sanitizeFileName } from '../../lib/file-attachments/helpers';
 import { blobToBase64, getSafeStorage } from '../../lib/file-storage/utils';
+import RustUI from '../../lib/rust/ui/proxy';
 import { fileUploadChunk, fileUploadInitiate } from '../../store/actions/creators/files';
 import { requestCancel } from '../../store/request/actions';
 import type { ShareId } from '../../types/crypto/pass-types';
@@ -25,7 +25,7 @@ export type OnFileUploadProgress = (uploaded: number, total: number) => void;
 export const resolveMimeTypeForFile = async (file: Blob) => {
     try {
         const mimeTypeBuffer = await file.slice(0, FILE_MIME_TYPE_DETECTION_CHUNK_SIZE).arrayBuffer();
-        return await PassUI.mime_type_from_content(new Uint8Array(mimeTypeBuffer));
+        return await RustUI.mime_type_from_content(new Uint8Array(mimeTypeBuffer));
     } catch {
         /** If the Rust-based MIME detection fails,
          * use the browser's MIME type detection. */

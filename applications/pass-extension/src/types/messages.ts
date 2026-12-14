@@ -2,7 +2,6 @@ import type { UnlockDTO } from '@proton/pass/lib/auth/lock/types';
 import type { AuthOptions } from '@proton/pass/lib/auth/service';
 import type { AuthSession } from '@proton/pass/lib/auth/session';
 import type { ClipboardAutoClearDTO, ClipboardWriteDTO } from '@proton/pass/lib/clipboard/types';
-import type { PassCoreMethod, PassCoreRPC, PassCoreResult } from '@proton/pass/lib/core/core.types';
 import type { ModelArtifact } from '@proton/pass/lib/extension/model-artifact/model-artifact';
 import type { DetectionRulesMatch } from '@proton/pass/lib/extension/rules/types';
 import type { ConnectivityStatus } from '@proton/pass/lib/network/connectivity.utils';
@@ -15,6 +14,7 @@ import type {
     SelectedPasskey,
 } from '@proton/pass/lib/passkeys/types';
 import type { PasswordAutosuggestOptions } from '@proton/pass/lib/password/types';
+import type { RustWorkerMethod, RustWorkerRPC, RustWorkerResult } from '@proton/pass/lib/rust/worker/types';
 import type { PauseListEntry } from '@proton/pass/lib/settings/pause-list';
 import type { Notification } from '@proton/pass/store/actions/enhancers/notification';
 import type { PromptDescriptor } from '@proton/pass/store/notifications/prompts/definitions';
@@ -298,7 +298,7 @@ type MonitorWeakPasswordsMessage = { type: WorkerMessageType.MONITOR_WEAK_PASSWO
 type MonitorWeakPasswordForItemMessage = WithPayload<WorkerMessageType.MONITOR_WEAK_PASSWORD_FOR_ITEM, UniqueItem>;
 type NotificationMessage = WithPayload<WorkerMessageType.NOTIFICATION, { notification: Notification }>;
 type OTPCodeGenerateMessage = WithPayload<WorkerMessageType.OTP_CODE_GENERATE, OtpRequest>;
-type PassCoreRPCMessage = WithPayload<WorkerMessageType.PASS_CORE_RPC, PassCoreRPC<PassCoreMethod>>;
+type PassCoreRPCMessage = WithPayload<WorkerMessageType.PASS_CORE_RPC, RustWorkerRPC<RustWorkerMethod>>;
 type PasskeyCreateMessage = WithPayload<WorkerMessageType.PASSKEY_CREATE, PasskeyCreatePayload>;
 type PasskeyGetMessage = WithPayload<WorkerMessageType.PASSKEY_GET, PasskeyGetPayload>;
 type PasskeyInterceptMessage = WithPayload<WorkerMessageType.PASSKEY_INTERCEPT, { reason: string }>;
@@ -481,7 +481,7 @@ type WorkerMessageResponseMap = {
     [WorkerMessageType.MONITOR_WEAK_PASSWORDS]: { result: UniqueItem[] };
     [WorkerMessageType.MONITOR_WEAK_PASSWORD_FOR_ITEM]: { result: boolean };
     [WorkerMessageType.OTP_CODE_GENERATE]: OtpCode;
-    [WorkerMessageType.PASS_CORE_RPC]: { result: PassCoreResult<PassCoreMethod> };
+    [WorkerMessageType.PASS_CORE_RPC]: { result: RustWorkerResult<RustWorkerMethod> };
     [WorkerMessageType.PASSKEY_CREATE]: PasskeyCreateResponse;
     [WorkerMessageType.PASSKEY_GET]: PasskeyGetResponse;
     [WorkerMessageType.PASSKEY_INTERCEPT]: { intercept: boolean };

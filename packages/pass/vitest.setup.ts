@@ -44,11 +44,11 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
 vi.mock('loglevel', () => import('./testing/loglevel.mock'));
 vi.mock('webextension-polyfill', () => ({ default: {} }));
 // The WASM twins are loaded lazily: only by the files that import the proxies
-vi.mock('./lib/core/ui.proxy', async () => ({
-    default: (await import('./testing/ui.proxy.mock')).default,
-    preloadPassUI: async () => undefined,
+vi.mock('./lib/rust/ui/proxy', async () => ({
+    default: (await import('./testing/rust.ui.proxy.mock')).default,
+    preloadRustUI: async () => undefined,
 }));
-vi.mock('./lib/core/core.proxy', () => import('./testing/core.proxy.mock'));
+vi.mock('./lib/rust/worker/proxy', () => import('./testing/rust.worker.proxy.mock'));
 vi.mock('./lib/crypto/utils/worker');
 
 expect.extend({

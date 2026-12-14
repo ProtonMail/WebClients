@@ -9,7 +9,8 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
     loadCryptoWorker: vi.fn(),
 }));
 
-vi.mock('@proton/pass/lib/core/ui.proxy');
+vi.mock('@proton/pass/lib/rust/ui/proxy');
+vi.mock('@proton/pass/lib/rust/worker/proxy');
 vi.mock('loglevel', async () => ({ default: (await import('@proton/pass/testing/loglevel.mock')).default }));
 vi.mock('webextension-polyfill', async () => ({
     default: (await import('./src/__mocks__/webextension-polyfill')).default,

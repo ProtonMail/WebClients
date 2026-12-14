@@ -36,6 +36,7 @@ import { createNativeMessagingService } from '@proton/pass/lib/native-messaging/
 import { createConnectivityService } from '@proton/pass/lib/network/connectivity.service';
 import { generateTOTPCode } from '@proton/pass/lib/otp/otp';
 import { QA_SERVICE } from '@proton/pass/lib/qa/service';
+import { reportWasmCapability } from '@proton/pass/lib/rust/monitoring/report';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
 import { getFirstUrl } from '@proton/pass/lib/urls/utils/autofill';
 import { intoDomainImageHostname } from '@proton/pass/lib/urls/utils/utils';
@@ -93,6 +94,7 @@ exposeApi(api);
 exposePassCrypto(createPassCrypto(core, store));
 
 sentry({ config: PASS_CONFIG, sentryConfig: SENTRY_CONFIG });
+reportWasmCapability();
 
 connectivity.init();
 

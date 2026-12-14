@@ -1,16 +1,16 @@
-import { createPassCoreMainThreadService } from '@proton/pass/lib/core/core.main.service';
-import { createPassCoreProxy } from '@proton/pass/lib/core/core.proxy';
-import type { PassCoreMethod, PassCoreResult } from '@proton/pass/lib/core/core.types';
+import { createRustWorkerMainThreadService } from '@proton/pass/lib/rust/worker/main.service';
+import { createRustWorkerProxy } from '@proton/pass/lib/rust/worker/proxy';
+import type { RustWorkerMethod, RustWorkerResult } from '@proton/pass/lib/rust/worker/types';
 
 import { WorkerMessageType } from '../../../types/messages';
 import WorkerMessageBroker from '../channel';
 
-export const createPassCoreProxyService = () => {
-    const core = createPassCoreMainThreadService();
-    const service = createPassCoreProxy(core);
+export const createRustWorkerProxyService = () => {
+    const core = createRustWorkerMainThreadService();
+    const service = createRustWorkerProxy(core);
 
     WorkerMessageBroker.registerMessage(WorkerMessageType.PASS_CORE_RPC, async ({ payload }) => ({
-        result: (await core.exec(payload.method, ...payload.args)) as PassCoreResult<PassCoreMethod>,
+        result: (await core.exec(payload.method, ...payload.args)) as RustWorkerResult<RustWorkerMethod>,
     }));
 
     return service;

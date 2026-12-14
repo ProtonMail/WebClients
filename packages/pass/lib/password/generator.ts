@@ -1,6 +1,6 @@
 import type { WordSeparator } from '@protontech/pass-rust-core/worker';
 
-import type { PassCoreProxy } from '../core/core.types';
+import type { RustWorkerProxy } from '../rust/worker/types';
 import { type GeneratePasswordConfig, SeperatorOptions } from './types';
 
 const SEPERATOR_MAP: Record<SeperatorOptions, WordSeparator> = {
@@ -14,7 +14,7 @@ const SEPERATOR_MAP: Record<SeperatorOptions, WordSeparator> = {
 };
 
 export const generatePassword =
-    (core: PassCoreProxy) =>
+    (core: RustWorkerProxy) =>
     (config: GeneratePasswordConfig): Promise<string> => {
         switch (config.type) {
             case 'random':

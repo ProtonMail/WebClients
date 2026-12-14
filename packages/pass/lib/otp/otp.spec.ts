@@ -1,4 +1,4 @@
-import { createPassCoreProxy } from '../core/core.proxy';
+import { createRustWorkerProxy } from '../rust/worker/proxy';
 import { generateTOTPCode, getOTPSecret, getSecretOrUri, hasDefaultOTPOptions, parseOTPValue } from './otp';
 import { B32_ALPHABET } from './patch';
 
@@ -190,7 +190,7 @@ describe('getSecretOrUri', () => {
 });
 
 describe('generateTOTPCode', () => {
-    const core = createPassCoreProxy({} as any);
+    const core = createRustWorkerProxy({} as any);
     const secret = 'JBSWY3DPEHPK3PXP';
 
     beforeAll(() => {

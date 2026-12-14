@@ -9,9 +9,9 @@ import noop from '@proton/utils/noop';
 import type { MonitorContextValue } from '../../components/Monitor/MonitorContext';
 import { useMonitor } from '../../components/Monitor/MonitorContext';
 import { MAX_CUSTOM_ADDRESSES } from '../../constants';
-import PassUI from '../../lib/core/ui.proxy';
 import { filterItemsByUserIdentifier } from '../../lib/items/item.utils';
 import { AddressType, type MonitorAddress } from '../../lib/monitor/types';
+import RustUI from '../../lib/rust/ui/proxy';
 import { selectNonAliasedLoginItems } from '../../store/selectors/alias';
 import { selectVisibleLoginItems } from '../../store/selectors/items';
 import type { ItemRevision, LoginItem } from '../../types/data/items';
@@ -43,7 +43,7 @@ const getCustomSuggestions = async (
         if (!item.data.content.itemEmail.v.length) continue;
         const email = toLowerCase(deobfuscate(item.data.content.itemEmail));
         if (monitored.has(email)) continue;
-        if (await PassUI.is_email_valid(email)) suggestions.set(email, (suggestions.get(email) ?? 0) + 1);
+        if (await RustUI.is_email_valid(email)) suggestions.set(email, (suggestions.get(email) ?? 0) + 1);
     }
 
     return Array.from(suggestions.entries())

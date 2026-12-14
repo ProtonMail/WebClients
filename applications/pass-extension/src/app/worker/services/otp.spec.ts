@@ -1,4 +1,4 @@
-import { createPassCoreProxy } from '@proton/pass/lib/core/core.proxy';
+import { createRustWorkerProxy } from '@proton/pass/lib/rust/worker/proxy';
 import { selectOrgTOTPDisabled } from '@proton/pass/store/selectors/organization';
 
 import { WorkerMessageType } from '../../../types/messages';
@@ -7,7 +7,7 @@ import { WorkerContext } from '../context/inject';
 import { createOTPService } from './otp';
 
 vi.mock('../channel');
-vi.mock('@proton/pass/lib/core/core.proxy');
+vi.mock('@proton/pass/lib/rust/worker/proxy');
 vi.mock('@proton/pass/store/selectors/organization', async () => ({
     ...(await vi.importActual('@proton/pass/store/selectors/organization')),
     selectOrgTOTPDisabled: vi.fn(),
@@ -27,7 +27,7 @@ describe('OTP service - `OTP_CODE_GENERATE`', () => {
 
     beforeEach(() => {
         WorkerContext.set({
-            service: { core: createPassCoreProxy({} as any), store: { getState: vi.fn(() => ({})) } },
+            service: { core: createRustWorkerProxy({} as any), store: { getState: vi.fn(() => ({})) } },
         } as any);
         createOTPService();
     });

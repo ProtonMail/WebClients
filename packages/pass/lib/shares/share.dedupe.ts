@@ -7,7 +7,7 @@ import type { ShareId } from '../../types/crypto/pass-types';
 import type { Share } from '../../types/data/shares';
 import { ShareType } from '../../types/data/shares';
 import { logger } from '../../utils/logger';
-import type { PassCoreProxy } from '../core/core.types';
+import type { RustWorkerProxy } from '../rust/worker/types';
 import { isGroupShare, isShareVisible } from './share.predicates';
 
 const intoTargetType = (type: ShareType): TargetType => {
@@ -95,7 +95,7 @@ export const getVisibleShareIds = (shares: ShareCore[]): ShareDedupeState => {
     return { dedupe, dedupeAndVisible };
 };
 
-export const dedupeShares = async (allShares: Share[], core: PassCoreProxy): Promise<ShareDedupeState> => {
+export const dedupeShares = async (allShares: Share[], core: RustWorkerProxy): Promise<ShareDedupeState> => {
     const shares = allShares.map(intoShareCore);
 
     try {

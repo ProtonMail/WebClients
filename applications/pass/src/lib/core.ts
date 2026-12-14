@@ -1,4 +1,4 @@
-import { createPassCoreProxy } from '@proton/pass/lib/core/core.proxy';
-import { PassCoreWorkerService } from '@proton/pass/lib/core/core.worker.service';
+import { createRustWorkerProxy } from '@proton/pass/lib/rust/worker/proxy';
+import { RustWorkerThreadService } from '@proton/pass/lib/rust/worker/worker.service';
 
-export const core = createPassCoreProxy(PassCoreWorkerService);
+export const core = createRustWorkerProxy(RustWorkerThreadService);

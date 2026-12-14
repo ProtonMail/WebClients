@@ -15,7 +15,7 @@ import { IcUser } from '@proton/icons/icons/IcUser';
 import type { AliasForLoginProps } from '../../../hooks/useAliasForLogin';
 import { useEmailSuggestions } from '../../../hooks/useEmailSuggestions';
 import { deriveAliasPrefix } from '../../../lib/alias/alias.utils';
-import PassUI from '../../../lib/core/ui.proxy';
+import RustUI from '../../../lib/rust/ui/proxy';
 import { intoCleanHostname } from '../../../lib/urls/utils/utils';
 import type { LoginItemFormValues } from '../../../types/forms/item';
 import { merge, withMerge } from '../../../utils/object/merge';
@@ -61,7 +61,7 @@ export const LoginEditCredentials: FC<Props> = ({ form, alias }) => {
         form.setValues(
             withMerge<LoginItemFormValues>({
                 withUsername: true,
-                ...(!(await PassUI.is_email_valid(itemEmail))
+                ...(!(await RustUI.is_email_valid(itemEmail))
                     ? {
                           itemEmail: '',
                           itemUsername: itemEmail,

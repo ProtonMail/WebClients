@@ -1,12 +1,12 @@
 import type { WasmGeneratePasskeyResponse } from '@protontech/pass-rust-core/worker';
 import type { Mock, MockInstance } from 'vitest';
 
-import { createPassCoreProxy } from '@proton/pass/lib/core/core.proxy';
-import type { PassCoreProxy } from '@proton/pass/lib/core/core.types';
 import browser from '@proton/pass/lib/globals/browser';
 import type { ItemBuilder } from '@proton/pass/lib/items/item.builder';
 import { itemBuilder } from '@proton/pass/lib/items/item.builder';
 import { sanitizePasskey } from '@proton/pass/lib/passkeys/utils';
+import { createRustWorkerProxy } from '@proton/pass/lib/rust/worker/proxy';
+import type { RustWorkerProxy } from '@proton/pass/lib/rust/worker/types';
 import { selectOrgPasskeyDisabled } from '@proton/pass/store/selectors/organization';
 import { sanitizeBuffers } from '@proton/pass/utils/buffer/sanitization';
 
@@ -16,7 +16,7 @@ import { WorkerContext } from '../context/inject';
 import { assertValidPasskeyRequest, createPasskeyService } from './passkey';
 
 vi.mock('../channel');
-vi.mock('@proton/pass/lib/core/core.proxy');
+vi.mock('@proton/pass/lib/rust/worker/proxy');
 vi.mock('@proton/pass/store/selectors/organization', async () => ({
     ...(await vi.importActual('@proton/pass/store/selectors/organization')),
     selectOrgPasskeyDisabled: vi.fn(),
@@ -66,7 +66,7 @@ type RegisteredPasskey = {
 };
 
 const registerTestPasskey = async (
-    core: PassCoreProxy,
+    core: RustWorkerProxy,
     { rpId, origin = `https://${rpId}`, username = 'alice' }: RegisterOptions
 ): Promise<RegisteredPasskey> => {
     const options = createPublicKeyCredentialOptions(rpId, username);
@@ -81,7 +81,7 @@ const registerTestPasskey = async (
 };
 
 const authenticate = (
-    core: PassCoreProxy,
+    core: RustWorkerProxy,
     origin: string,
     blob: Uint8Array<ArrayBuffer>,
     options: ReturnType<typeof createPublicKeyRequestOptions>
@@ -175,7 +175,7 @@ describe('assertValidPasskeyRequest', () => {
 });
 
 describe('PasskeyService [WASM]', () => {
-    let core: PassCoreProxy;
+    let core: RustWorkerProxy;
     let registerWebAuthnFetcher: Mock;
     let initCalls: unknown[][];
     let fetchSpy: MockInstance;
@@ -183,13 +183,13 @@ describe('PasskeyService [WASM]', () => {
     beforeAll(async () => {
         /** The wasm namespace export is frozen: `vi.spyOn` cannot redefine its
          * properties. Wrap it in a Proxy in order to register the spy. */
-        const coreProxy = createPassCoreProxy({} as any);
+        const coreProxy = createRustWorkerProxy({} as any);
         registerWebAuthnFetcher = vi.fn((fn) => coreProxy.register_webauthn_fetcher(fn));
 
         core = new Proxy(coreProxy, {
             get: (target, prop) => {
                 if (prop === 'register_webauthn_fetcher') return registerWebAuthnFetcher;
-                return target[prop as keyof PassCoreProxy];
+                return target[prop as keyof RustWorkerProxy];
             },
         });
 

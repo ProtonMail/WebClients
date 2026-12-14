@@ -7,16 +7,16 @@ import {
     releaseCryptoProxy,
     setupCryptoProxyForTesting,
 } from '../../../../utils/tests/fixtures/crypto';
-import { createPassCoreProxy } from '../../../core/core.proxy';
-import type { PassCoreProxy } from '../../../core/core.types';
+import { createRustWorkerProxy } from '../../../rust/worker/proxy';
+import type { RustWorkerProxy } from '../../../rust/worker/types';
 import { createNewUserSignatureFactory } from './create-new-user-signature';
 
 describe('create new user invite signature', () => {
-    let core: PassCoreProxy;
+    let core: RustWorkerProxy;
 
     beforeAll(async () => {
         await setupCryptoProxyForTesting();
-        core = createPassCoreProxy({} as any);
+        core = createRustWorkerProxy({} as any);
     });
 
     afterAll(async () => releaseCryptoProxy());

@@ -5,7 +5,7 @@ import ConfigProvider from '@proton/components/containers/config/Provider';
 import useInstance from '@proton/hooks/useInstance';
 import noop from '@proton/utils/noop';
 
-import { preloadPassUI } from '../../lib/core/ui.proxy';
+import { preloadRustUI } from '../../lib/rust/ui/proxy';
 import { PassThemeProvider } from '../Layout/Theme/ThemeProvider';
 import { AppStateProvider } from './AppStateProvider';
 import { PassCoreContext, type PassCoreContextValue, type PassCoreProviderProps } from './PassCoreContext';
@@ -31,7 +31,7 @@ export const PassCoreProvider: FC<PropsWithChildren<PassCoreProviderProps>> = ({
         void core.nativeAutofill?.init();
 
         if (wasm) {
-            preloadPassUI()
+            preloadRustUI()
                 ?.catch(noop)
                 .finally(() => setInitialized(true));
         }

@@ -1,8 +1,8 @@
 {
     "extends": "../../tsconfig.base.json",
     "exclude": [
-        "lib/core/__mocks__/core.proxy.ts",
-        "lib/core/__mocks__/ui.proxy.ts",
+        "lib/rust/ui/__mocks__/proxy.ts",
+        "lib/rust/worker/__mocks__/proxy.ts",
         "**/node_modules",
         "**/dist",
         "**/public",

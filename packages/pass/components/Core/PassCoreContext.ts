@@ -4,11 +4,11 @@ import { createUseContext } from '../../hooks/useContextFactory';
 import type { UsePeriodOtpCodeOptions } from '../../hooks/useOTPCode';
 import type { PassConfig } from '../../hooks/usePassConfig';
 import type { AuthStore } from '../../lib/auth/store';
-import type { PassCoreProxy } from '../../lib/core/core.types';
 import type { I18nService } from '../../lib/i18n/service';
 import type { MonitorService } from '../../lib/monitor/service';
 import type { NativeAutofillService } from '../../lib/native-autofill/service';
 import type { ConnectivityService } from '../../lib/network/connectivity.service';
+import type { RustWorkerProxy } from '../../lib/rust/worker/types';
 import type { SettingsService } from '../../lib/settings/service';
 import type { SpotlightProxy } from '../../lib/spotlight/service';
 import type { SshAgentService } from '../../lib/ssh-agent/service';
@@ -47,7 +47,7 @@ export type PassCoreContextValue = {
     /** connectivity service/proxy */
     connectivity: ConnectivityService;
     /** Core proxy instance */
-    core: PassCoreProxy;
+    core: RustWorkerProxy;
     /** i18n service instance */
     i18n: I18nService;
     /** PassMonitor service */
