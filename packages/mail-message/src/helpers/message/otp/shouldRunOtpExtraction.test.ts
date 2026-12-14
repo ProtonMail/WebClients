@@ -55,13 +55,22 @@ describe('shouldRunOtpExtraction', () => {
         ).toBe(false);
     });
 
-    it('runs for a recent flagged email whose subject is not an OTP subject', () => {
+    it('runs for a recent flagged email whose subject has only a loose code keyword', () => {
+        expect(
+            shouldRunOtpExtraction(
+                { subject: 'Verify your email', isThirdPartyRegistration: true, timestampMs: recent },
+                NOW
+            )
+        ).toBe(true);
+    });
+
+    it('does not run for a recent flagged email whose subject has no code keyword', () => {
         expect(
             shouldRunOtpExtraction(
                 { subject: 'Lunch tomorrow?', isThirdPartyRegistration: true, timestampMs: recent },
                 NOW
             )
-        ).toBe(true);
+        ).toBe(false);
     });
 
     it('does not run for a recent unflagged email whose subject is not an OTP subject', () => {
@@ -76,7 +85,7 @@ describe('shouldRunOtpExtraction', () => {
     it('does not run for a stale flagged email', () => {
         expect(
             shouldRunOtpExtraction(
-                { subject: 'Lunch tomorrow?', isThirdPartyRegistration: true, timestampMs: stale },
+                { subject: 'Verify your email', isThirdPartyRegistration: true, timestampMs: stale },
                 NOW
             )
         ).toBe(false);
@@ -90,10 +99,18 @@ describe('getOtpGateSource', () => {
         );
     });
 
-    it('is third_party_registration for a flagged email whose subject is not an OTP subject', () => {
-        expect(getOtpGateSource({ subject: 'Lunch tomorrow?', isThirdPartyRegistration: true })).toBe(
+    it('is third_party_registration for a flagged email whose subject has only a loose code keyword', () => {
+        expect(getOtpGateSource({ subject: 'Verify your email', isThirdPartyRegistration: true })).toBe(
             OtpGateSource.THIRD_PARTY_REGISTRATION
         );
+    });
+
+    it.each([
+        "We've got your email! (187753) | Swyft",
+        'Alex, thanks for joining Trustpilot',
+        'Use code SAVE20 for 20% off',
+    ])('is null for a flagged email whose subject has no code keyword or is vetoed: %s', (subject) => {
+        expect(getOtpGateSource({ subject, isThirdPartyRegistration: true })).toBeNull();
     });
 
     it('is both for a flagged email with an OTP subject', () => {

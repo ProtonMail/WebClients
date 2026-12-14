@@ -101,6 +101,8 @@ const EXCLUDE = /\bcodes\b|download|generat/i;
 const PROMO =
     /\bpromo|\bdiscount|\bcoupon|\bvoucher|%|\boff\b|\bsale\b|\bdeal\b|r[ée]duction|remise|privil[èe]ge|exclusi[fv]|descuento|promoci[óo]n|cup[óo]n|\boferta|desconto|promo[çc][ãa]o|cup[ãa]o|rabatt|gutschein|\d\s*[€$£]/i;
 
+const isVetoed = (s: string): boolean => EXCLUDE.test(s) || PROMO.test(s);
+
 // --- 4. brand-in-sender ---
 // Each pattern captures a brand token (named group `b`) from a "your <brand> code"
 // shape, one per language. brandInSender then confirms that token also appears in
@@ -128,6 +130,37 @@ const brandInSender = (s: string, sender?: string): boolean => {
     return false;
 };
 
+// --- 5. loose keyword ---
+// A single code-related word, with no "code"-adjacent phrase required. Too weak to classify a
+// subject alone; it only confirms an email the backend already flagged as a third-party
+// registration. Stems carry no trailing \b, since ASCII \b fails after an accented letter.
+const LOOSE_KEYWORD = new RegExp(
+    [
+        // EN (verif, confirm and activat also cover FR, ES and PT)
+        '\\b(?:pass)?code\\b|\\bpin\\b|\\botp\\b|\\b2fa\\b|\\b(?:two|2)[\\s-]?factor',
+        '\\bv[ée]rif|\\bconfirm|\\bsign[\\s-]?in\\b|\\blog[\\s-]?in\\b|\\bsecurity\\b',
+        '\\bone[\\s-]?time\\b|\\bauthenticat|\\bactivat',
+        // FR
+        '\\bconnexion\\b|\\bs[ée]curit[ée]|\\bauthentifi|usage\\s+unique',
+        // ES
+        '\\bc[óo]digo|inicio\\s+de\\s+sesi[óo]n|\\bseguridad\\b|\\bautenticaci|\\bactivaci|un\\s+solo\\s+uso',
+        // PT
+        '\\bseguran[çc]a|\\bautentica[çc]|\\bativa[çc]|uso\\s+[úu]nico',
+        // DE (stems, as German compounds put the keyword first: "Anmeldecode")
+        '\\bbest[äa]tig|\\bverifizier|\\banmeld|\\bsicherheit|\\bauthentifizier|\\baktivier',
+    ].join('|'),
+    'i'
+);
+
+/**
+ * Whether the subject holds a single code-related word, under the same vetoes as
+ * {@link isOtpSubject}. A bare number is not enough.
+ */
+export const hasLooseOtpKeyword = (subject: string): boolean => {
+    const s = normaliseSubject(subject);
+    return !isVetoed(s) && LOOSE_KEYWORD.test(s);
+};
+
 /**
  * Classify an email subject as an OTP / one-time-code email.
  *
@@ -137,7 +170,7 @@ const brandInSender = (s: string, sender?: string): boolean => {
  */
 export const isOtpSubject = (subject: string, sender?: string): boolean => {
     const s = normaliseSubject(subject);
-    if (EXCLUDE.test(s) || PROMO.test(s)) {
+    if (isVetoed(s)) {
         return false; // 3. vetoes always win
     }
     if (COMBINED.test(s)) {

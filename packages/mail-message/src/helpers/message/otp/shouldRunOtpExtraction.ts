@@ -1,4 +1,4 @@
-import { isOtpSubject } from './isOtpSubject';
+import { hasLooseOtpKeyword, isOtpSubject } from './isOtpSubject';
 
 // One-time-code extraction only runs on very recent mail: a genuine OTP is
 // acted on within minutes of arrival, so anything older is almost never one.
@@ -27,7 +27,8 @@ type OtpGateMetadata = Omit<OtpEmailMetadata, 'timestampMs'>;
 
 /**
  * Which half of the gate an email passes: its subject, the backend flag, or both. Null when it
- * passes neither. Recency is not checked here; {@link getOtpGate} adds it.
+ * passes neither. The flag alone is not enough: a flagged email also needs a loose code keyword in
+ * its subject. Recency is not checked here; {@link getOtpGate} adds it.
  */
 export const getOtpGateSource = ({
     subject,
@@ -39,7 +40,7 @@ export const getOtpGateSource = ({
     if (isThirdPartyRegistration && isSubjectMatch) {
         return OtpGateSource.BOTH;
     }
-    if (isThirdPartyRegistration) {
+    if (isThirdPartyRegistration && hasLooseOtpKeyword(subject)) {
         return OtpGateSource.THIRD_PARTY_REGISTRATION;
     }
     if (isSubjectMatch) {
@@ -62,8 +63,8 @@ export const getOtpGate = (metadata: OtpGateMetadata, timestampMs: number, now =
 /**
  * Decide from metadata alone (subject, sender, time, backend flag), never the body,
  * whether one-time-code extraction should run for an email. True only when the email
- * is recent AND either the backend flagged it as a third-party registration or its
- * subject classifies as an OTP email.
+ * is recent AND either its subject classifies as an OTP email, or the backend flagged it
+ * as a third-party registration and its subject holds a loose code keyword.
  */
 export const shouldRunOtpExtraction = ({ timestampMs, ...metadata }: OtpEmailMetadata, now = Date.now()): boolean =>
     getOtpGate(metadata, timestampMs, now) !== null;
