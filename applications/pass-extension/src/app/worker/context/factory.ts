@@ -42,7 +42,7 @@ import { createAutoSaveService } from '../services/autosave';
 import { createB2BEventsService } from '../services/b2b';
 import { createClipboardService } from '../services/clipboard';
 import { createConnectivityService } from '../services/connectivity';
-import { createPassCoreProxyService } from '../services/core';
+import { createRustWorkerProxyService } from '../services/core';
 import { createFeatureFlagService } from '../services/feature-flags';
 import { createFormTrackerService } from '../services/form.tracker';
 import { createI18nService } from '../services/i18n';
@@ -72,7 +72,7 @@ export const createWorkerContext = (config: ProtonConfig) => {
     const api = exposeApi(createApi({ config, threshold: API_CONCURRENCY_TRESHOLD }));
     const authStore = exposeAuthStore(createAuthStore(createMemoryStore()));
     const storage = createStorageService();
-    const core = createPassCoreProxyService();
+    const core = createRustWorkerProxyService();
     const auth = createAuthService(api, authStore);
     const store = createStoreService();
     const nativeMessaging =
@@ -128,7 +128,7 @@ export const createWorkerContext = (config: ProtonConfig) => {
             nativeMessaging,
             otp: createOTPService(),
             passkey: createPasskeyService(),
-            sentry: BUILD_TARGET !== 'firefox' ? createSentryService() : null,
+            sentry: BUILD_TARGET !== 'firefox' ? createSentryService(storage.session) : null,
             settings: createSettingsService(),
             spotlight: createSpotlightService(storage.local, store),
             storage,

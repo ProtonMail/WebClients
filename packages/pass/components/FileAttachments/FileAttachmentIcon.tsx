@@ -11,13 +11,13 @@ import type { IconSize } from '@proton/icons/types';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
-import PassUI from '../../lib/core/ui.proxy';
+import RustUI from '../../lib/rust/ui/proxy';
 
 type Props = { mimeType: string; className?: string; size?: IconSize };
 
 const getIconFromMimeType = async (mimeType: string): Promise<IconComponent> => {
     try {
-        switch (await PassUI.file_group_from_mime_type(mimeType)) {
+        switch (await RustUI.file_group_from_mime_type(mimeType)) {
             case 'Image':
             case 'Photo':
             case 'VectorImage':

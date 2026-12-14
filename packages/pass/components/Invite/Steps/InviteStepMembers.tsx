@@ -6,8 +6,8 @@ import { c } from 'ttag';
 
 import type { InviteAddressValidator } from '../../../hooks/invite/useAddressValidator';
 import { type AccessKeys, AccessTarget } from '../../../lib/access/types';
-import PassUI from '../../../lib/core/ui.proxy';
 import { getLimitReachedText } from '../../../lib/invites/invite.utils';
+import RustUI from '../../../lib/rust/ui/proxy';
 import { InviteEmailsError } from '../../../lib/validation/invite';
 import { selectShareOrThrow } from '../../../store/selectors/shares';
 import { ShareRole } from '../../../types/data/shares';
@@ -69,7 +69,7 @@ export const InviteStepMembers = forwardRef<HTMLInputElement, Props>(
 
         const onEmailFieldBlur = async (maybeEmail: string) => {
             const value = maybeEmail.trim();
-            if ((await PassUI.is_email_valid(value)) && emailField) {
+            if ((await RustUI.is_email_valid(value)) && emailField) {
                 emailField.value = '';
                 void onUpdate(members.concat([createMember(value, false, hideSensitiveContentDefault)]));
             }

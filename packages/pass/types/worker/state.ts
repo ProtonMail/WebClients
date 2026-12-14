@@ -53,7 +53,11 @@ export type AppState = {
     unlockDeclined?: boolean;
 };
 
-export type SessionStoreData = AuthSession & { resumeCount: number; resumeAttemptedAt: MaybeNull<number> };
+export type SessionStoreData = AuthSession & {
+    resumeCount: number;
+    resumeAttemptedAt: MaybeNull<number>;
+    wasmReported: string[];
+};
 
 export type LocalStoreData = {
     b2bEvents: string;

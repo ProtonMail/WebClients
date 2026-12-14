@@ -9,10 +9,10 @@ import type { ItemRevision, LoginItem, UniqueItem } from '../../types/data/items
 import { and, not, or } from '../../utils/fp/predicates';
 import { seq } from '../../utils/fp/promises';
 import { deobfuscate } from '../../utils/obfuscate/xor';
-import { WASM_PROCEDURE_BATCH_SIZE } from '../core/constants';
-import type { PassCoreProxy } from '../core/core.types';
 import { hasDomain, hasOTP, hasPasskeys } from '../items/item.predicates';
 import { getItemKey, intoSelectedItem } from '../items/item.utils';
+import { WASM_PROCEDURE_BATCH_SIZE } from '../rust/constants';
+import type { RustWorkerProxy } from '../rust/worker/types';
 import { getAutofillUrls } from '../urls/utils/autofill';
 import { MonitorCheckType } from './types';
 
@@ -28,7 +28,7 @@ export interface MonitorService {
 
 /** MonitorService provides `PassMonitor` methods that rely
  * on the `PassRustCore` module */
-export const createMonitorService = (core: PassCoreProxy, store: Store<State>): MonitorService => {
+export const createMonitorService = (core: RustWorkerProxy, store: Store<State>): MonitorService => {
     const getLoginItems = (checkType: MonitorCheckType, shareIds?: ShareId[]) =>
         selectLoginsEligibleForMonitorCheck(checkType, shareIds)(store.getState());
 

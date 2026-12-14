@@ -1,7 +1,7 @@
 import type { Store } from 'redux';
 
-import type { PassCoreProxy } from '@proton/pass/lib/core/core.types';
 import { createMonitorService as createCoreMonitorService } from '@proton/pass/lib/monitor/service';
+import type { RustWorkerProxy } from '@proton/pass/lib/rust/worker/types';
 import { selectItem } from '@proton/pass/store/selectors/items';
 import type { ItemRevision, UniqueItem } from '@proton/pass/types/data/items';
 
@@ -17,7 +17,7 @@ const resolveMonitorCheckForItem =
         return check(revision);
     };
 
-export const createMonitorService = (core: PassCoreProxy, store: Store) => {
+export const createMonitorService = (core: RustWorkerProxy, store: Store) => {
     const service = createCoreMonitorService(core, store);
 
     WorkerMessageBroker.registerMessage(WorkerMessageType.MONITOR_2FAS, async () => ({

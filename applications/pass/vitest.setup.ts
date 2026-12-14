@@ -16,10 +16,11 @@ vi.mock('@proton/shared/lib/helpers/setupCryptoWorker', () => ({
 }));
 
 vi.mock('loglevel', () => import('@proton/pass/testing/loglevel.mock'));
-vi.mock('@proton/pass/lib/core/ui.proxy', async () => ({
-    default: (await import('@proton/pass/testing/ui.proxy.mock')).default,
-    preloadPassUI: async () => undefined,
+vi.mock('@proton/pass/lib/rust/ui/proxy', async () => ({
+    default: (await import('@proton/pass/testing/rust.ui.proxy.mock')).default,
+    preloadRustUI: async () => undefined,
 }));
+vi.mock('@proton/pass/lib/rust/worker/proxy', () => import('@proton/pass/testing/rust.worker.proxy.mock'));
 vi.mock('webextension-polyfill', () => ({ default: {} }));
 
 // No extension to answer in tests: resolve right away instead of arming a 15s timeout

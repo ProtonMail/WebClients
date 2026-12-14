@@ -7,8 +7,8 @@ import { Button } from '@proton/atoms/Button/Button';
 import { IcCross } from '@proton/icons/icons/IcCross';
 
 import { useRequest } from '../../../hooks/useRequest';
-import PassUI from '../../../lib/core/ui.proxy';
 import { intoCustomMonitorAddress } from '../../../lib/monitor/monitor.utils';
+import RustUI from '../../../lib/rust/ui/proxy';
 import { addCustomAddress } from '../../../store/actions/creators/monitor';
 import { prop } from '../../../utils/fp/lens';
 import { pipe } from '../../../utils/fp/pipe';
@@ -40,7 +40,7 @@ export const CustomAddressAddModal: FC<Props> = ({ onClose }) => {
         validate: async ({ email }) => {
             const errors: FormikErrors<FormValues> = {};
             if (!email) errors.email = c('Warning').t`Email is required`;
-            else if (!(await PassUI.is_email_valid(email))) errors.email = c('Warning').t`Invalid email`;
+            else if (!(await RustUI.is_email_valid(email))) errors.email = c('Warning').t`Invalid email`;
             return errors;
         },
         onSubmit: pipe(prop('email'), toLowerCase, dispatch),

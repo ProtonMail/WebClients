@@ -4,8 +4,8 @@ import type { PassConfig } from '../hooks/usePassConfig';
 import type { ReauthActionPayload } from '../lib/auth/reauth';
 import type { AuthService } from '../lib/auth/service';
 import type { AuthStore } from '../lib/auth/store';
-import type { PassCoreProxy } from '../lib/core/core.types';
 import type { FilePortWriter } from '../lib/file-storage/types';
+import type { RustWorkerProxy } from '../lib/rust/worker/types';
 import type { ForceSyncStore } from '../lib/sync/force-sync';
 import type { TelemetryEvent } from '../types/data/telemetry';
 import type { ContextBridgeApi } from '../types/desktop';
@@ -33,7 +33,7 @@ export interface RootSagaOptions {
     extensionId?: Maybe<string>;
 
     getConfig: () => PassConfig;
-    getCore: () => PassCoreProxy;
+    getCore: () => RustWorkerProxy;
     getAppState: () => AppState;
     getAuthService: () => AuthService;
     getAuthStore: () => AuthStore;

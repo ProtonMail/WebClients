@@ -7,7 +7,7 @@ import type { OtpCode } from '../../types/worker/otp';
 import { merge } from '../../utils/object/merge';
 import { isEmptyString } from '../../utils/string/is-empty-string';
 import { getEpoch } from '../../utils/time/epoch';
-import type { PassCoreProxy } from '../core/core.types';
+import type { RustWorkerProxy } from '../rust/worker/types';
 import { isTotpUri } from '../urls/utils/utils';
 import { PatchedSecret } from './patch';
 
@@ -99,7 +99,7 @@ export const getOTPSecret = (totpUri: string): string => {
 export const getSecretOrUri = (totpUri: string): string =>
     hasDefaultOTPOptions(totpUri) ? getOTPSecret(totpUri) : totpUri;
 
-export const generateTOTPCode = async (core: PassCoreProxy, totpUri?: string): Promise<MaybeNull<OtpCode>> => {
+export const generateTOTPCode = async (core: RustWorkerProxy, totpUri?: string): Promise<MaybeNull<OtpCode>> => {
     try {
         if (!totpUri) return null;
         const { token, timestamp, totp } = await core.generate_totp(totpUri, BigInt(getEpoch()));

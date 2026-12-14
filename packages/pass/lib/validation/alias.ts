@@ -9,12 +9,12 @@ import type {
     NewAliasFormValues,
 } from '../../types/forms/item';
 import type { Maybe, MaybeNull } from '../../types/utils';
-import PassUI from '../core/ui.proxy';
+import RustUI from '../rust/ui/proxy';
 import { validateItemErrors } from './item';
 
 const validateAliasPrefix = async (prefix: string = ''): Promise<Maybe<string>> => {
     try {
-        await PassUI.validate_alias_prefix(prefix);
+        await RustUI.validate_alias_prefix(prefix);
     } catch (err) {
         switch (err instanceof Error && err.message) {
             case 'PrefixEmpty':

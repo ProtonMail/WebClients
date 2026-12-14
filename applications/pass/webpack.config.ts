@@ -23,8 +23,9 @@ const CRITICAL_OFFLINE_ASSETS = [
     'crypto-worker.js',
 
     /* rust modules */
-    'pass-core.worker.js',
-    'pass-ui.js',
+    'rust.worker.js',
+    'rust.worker.module.js',
+    'rust.ui.js',
 
     /* wasm */
     'wasm',

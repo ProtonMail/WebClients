@@ -21,9 +21,9 @@ import { arrayInterpolate } from '../../utils/array/interpolate';
 import { deobfuscate, deobfuscateCCField } from '../../utils/obfuscate/xor';
 import { UNIX_DAY, UNIX_MONTH, UNIX_WEEK } from '../../utils/time/constants';
 import { getEpoch } from '../../utils/time/epoch';
-import PassUI from '../core/ui.proxy';
 import type { FolderScope } from '../folders/folder.utils';
 import { parseOTPValue } from '../otp/otp';
+import RustUI from '../rust/ui/proxy';
 import { getFirstUrl } from '../urls/utils/autofill';
 import { hasUserIdentifier, isEditItemDraft, isExtraOTPField } from './item.predicates';
 
@@ -236,8 +236,8 @@ export const getSanitizedUserIdentifiers = async ({
     email: string;
     username: string;
 }> => {
-    const validEmail = await PassUI.is_email_valid(itemEmail);
-    const emailUsername = await PassUI.is_email_valid(itemUsername);
+    const validEmail = await RustUI.is_email_valid(itemEmail);
+    const emailUsername = await RustUI.is_email_valid(itemUsername);
 
     if (itemUsername) {
         /* `itemEmail` is empty and `itemUsername` is a valid email: Move username to email field */

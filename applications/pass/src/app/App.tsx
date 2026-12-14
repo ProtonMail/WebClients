@@ -54,6 +54,7 @@ import {
 import { createConnectivityService } from '@proton/pass/lib/network/connectivity.service';
 import { generateTOTPCode } from '@proton/pass/lib/otp/otp';
 import { QA_SERVICE } from '@proton/pass/lib/qa/service';
+import { reportWasmCapability } from '@proton/pass/lib/rust/monitoring/report';
 import { createTelemetryEvent } from '@proton/pass/lib/telemetry/utils';
 import type { Maybe } from '@proton/pass/types/utils';
 import { UnlockDeclinedError } from '@proton/pass/utils/errors/errors';
@@ -81,6 +82,7 @@ exposePassCrypto(createPassCrypto(core, store));
 exposeApi(api);
 
 sentry({ config: PASS_CONFIG });
+reportWasmCapability();
 connectivity.init();
 
 /** WebAuthn reports a dismissed or timed out prompt as `NotAllowedError` */

@@ -1,7 +1,7 @@
 import { CryptoProxy, type PrivateKeyReference } from '@protontech/crypto';
 
 import { PassSignatureContext, type VaultShareKey } from '../../../../types/crypto/pass-types';
-import type { PassCoreProxy } from '../../../core/core.types';
+import type { RustWorkerProxy } from '../../../rust/worker/types';
 
 type CreateNewUserSignatureProcessParams = {
     invitedEmail: string;
@@ -10,7 +10,7 @@ type CreateNewUserSignatureProcessParams = {
 };
 
 export const createNewUserSignatureFactory =
-    (core: PassCoreProxy) =>
+    (core: RustWorkerProxy) =>
     async (params: CreateNewUserSignatureProcessParams): Promise<string> => {
         const signatureBody = (await core.create_new_user_invite_signature_body(
             params.invitedEmail,

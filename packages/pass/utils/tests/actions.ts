@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { escapeRegex } from '@proton/shared/lib/helpers/regex';
@@ -41,16 +41,17 @@ export const runItemAction = async (action: string) => {
     await userEvent.click(await screen.findByRole('button', { name: action }));
 };
 
-/** Fills form inputs by label, replacing any current value */
-const fillForm = async (values: Record<string, string>) => {
+/** Fills form inputs by label, replacing any current value. Labels match
+ * by prefix: some carry a computed suffix (`Password · Strong`) */
+export const fillForm = async (values: Record<string, string>) => {
     for (const [label, value] of Object.entries(values)) {
-        const input = await screen.findByLabelText(label);
+        const input = await screen.findByLabelText(new RegExp(`^${escapeRegex(label)}`));
         await userEvent.clear(input);
         await userEvent.type(input, value);
     }
 };
 
-const submitForm = async (action: string) => userEvent.click(screen.getByRole('button', { name: action }));
+export const submitForm = async (action: string) => userEvent.click(screen.getByRole('button', { name: action }));
 
 export type LoginFormValues = { name: string; email?: string; password?: string };
 
@@ -61,9 +62,13 @@ const intoLoginForm = ({ name, email, password }: Partial<LoginFormValues>) =>
         )
     ) as Record<string, string>;
 
-export const createLogin = async (values: LoginFormValues) => {
+export const openNewItemForm = async (type: string) => {
     await userEvent.click(screen.getByRole('button', { name: /Create item/ }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Login' }));
+    await userEvent.click(await screen.findByRole('button', { name: type }));
+};
+
+export const createLogin = async (values: LoginFormValues) => {
+    await openNewItemForm('Login');
     await fillForm(intoLoginForm(values));
     await submitForm('Create login');
     await itemView().findByRole('heading', { name: values.name });
@@ -112,3 +117,29 @@ export const editLogin = async (values: Partial<LoginFormValues>) => {
     await submitForm('Save');
     await itemView().findByRole('button', { name: 'Edit' });
 };
+
+const getPasswordGenerator = () => {
+    const dialog = screen.queryByRole('button', { name: 'Fill password' })?.closest('dialog');
+    if (!dialog) throw new Error('Password generator is not open');
+    return dialog;
+};
+
+export const passwordGenerator = () => within(getPasswordGenerator());
+
+export const getGeneratedPassword = () => getPasswordGenerator().querySelector('.text-monospace')?.textContent ?? '';
+
+/** Resolves once the first password is generated */
+export const openPasswordGenerator = async () => {
+    await userEvent.click(screen.getByRole('button', { name: 'Generate password' }));
+    await waitFor(() => expect(getGeneratedPassword()).not.toBe(''));
+};
+
+/** Resolves once the password is regenerated with the new option */
+export const togglePasswordOption = async (label: string) => {
+    const previous = getGeneratedPassword();
+    await userEvent.click(passwordGenerator().getByLabelText(label));
+    await waitFor(() => expect(getGeneratedPassword()).not.toBe(previous));
+};
+
+export const fillGeneratedPassword = () =>
+    userEvent.click(passwordGenerator().getByRole('button', { name: 'Fill password' }));

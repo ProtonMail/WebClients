@@ -15,12 +15,12 @@ import { imageResponsetoDataURL } from '@proton/pass/lib/api/images';
 import type { UnlockDTO } from '@proton/pass/lib/auth/lock/types';
 import { createAuthStore, exposeAuthStore } from '@proton/pass/lib/auth/store';
 import { textareaCopy } from '@proton/pass/lib/clipboard/utils';
-import { createPassCoreProxy } from '@proton/pass/lib/core/core.proxy';
 import { getExtensionLocalStorage } from '@proton/pass/lib/extension/storage';
 import { getWebStoreUrl } from '@proton/pass/lib/extension/utils/browser';
 import browser from '@proton/pass/lib/globals/browser';
 import { createI18nService } from '@proton/pass/lib/i18n/service';
 import { NativeMessageError } from '@proton/pass/lib/native-messaging/errors';
+import { createRustWorkerProxy } from '@proton/pass/lib/rust/worker/proxy';
 import { createSettingsService } from '@proton/pass/lib/settings/service';
 import { NO_PAGE_CONTEXT_TELEMETRY_DIMENSIONS, TelemetryEventName } from '@proton/pass/types/data/telemetry';
 import { NativeMessageErrorType } from '@proton/pass/types/desktop/extension-unlock-with-desktop';
@@ -81,7 +81,7 @@ const getPassCoreProviderProps = (
     return {
         config,
         connectivity: createConnectivityProxy(endpoint),
-        core: createPassCoreProxy(createCoreServiceBridge(messageFactory)),
+        core: createRustWorkerProxy(createCoreServiceBridge(messageFactory)),
         endpoint,
         i18n: createI18nService({
             locales,

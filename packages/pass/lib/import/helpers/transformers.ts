@@ -11,9 +11,9 @@ import { obfuscate } from '../../../utils/obfuscate/xor';
 import { uniqueId } from '../../../utils/string/unique-id';
 import { getEpoch } from '../../../utils/time/epoch';
 import { epochToDate } from '../../../utils/time/format';
-import PassUI from '../../core/ui.proxy';
 import { obfuscateExtraFields, obfuscateItem } from '../../items/item.obfuscation';
 import { parseOTPValue } from '../../otp/otp';
+import RustUI from '../../rust/ui/proxy';
 import { isAutofillModeDataOfTypeUrl, uniqueAutofillUrls } from '../../urls/utils/autofill';
 import { parseUrl } from '../../urls/utils/parser';
 import { sanitizeURL } from '../../urls/utils/sanitize';
@@ -34,7 +34,7 @@ export const getEmailOrUsername = async (
     if (!userIdentifier) return { email: '', username: '' };
 
     try {
-        return (await PassUI.is_email_valid(userIdentifier))
+        return (await RustUI.is_email_valid(userIdentifier))
             ? { email: userIdentifier, username: '' }
             : { email: '', username: userIdentifier };
     } catch {

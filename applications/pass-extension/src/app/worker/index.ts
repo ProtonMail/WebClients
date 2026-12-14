@@ -31,7 +31,7 @@ if (typeof browser !== 'undefined') {
             .filter((locale) => locale !== 'en_US')
             .map((locale) => `chunk.locales/${locale}-json.js`);
 
-        const passChunks = ['chunk.pass-core.main.js'];
+        const passChunks = ['chunk.rust.main.js'];
         const cryptoChunks = ['chunk.crypto-worker-api.js', ...CRYPTO_CHUNK_FILES];
         const extraChunks = ['chunk.zip.js', 'chunk.csv.reader.js', 'chunk.zip.reader.js'];
 

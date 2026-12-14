@@ -32,6 +32,7 @@ export type TestLoginInit = {
     email?: string;
     username?: string;
     password?: string;
+    totpUri?: string;
     urls?: string[];
 } & Partial<Omit<ItemRevision<'login'>, 'data'>>;
 
@@ -40,6 +41,7 @@ export const createTestLogin = ({
     email = '',
     username = '',
     password = '',
+    totpUri = '',
     urls = [],
     ...init
 }: TestLoginInit): ItemRevision<'login'> =>
@@ -52,6 +54,7 @@ export const createTestLogin = ({
                     .set('itemEmail', email)
                     .set('itemUsername', username)
                     .set('password', password)
+                    .set('totpUri', totpUri)
                     .set(
                         'autofillUrls',
                         urls.map((url) => ({ url, mode: AutofillMode.Default }))

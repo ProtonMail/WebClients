@@ -9,7 +9,7 @@ import type { State } from '../../store/types';
 import type { InviteFormValues } from '../../types/forms/invite';
 import type { Maybe } from '../../types/utils';
 import { AccessTarget } from '../access/types';
-import PassUI from '../core/ui.proxy';
+import RustUI from '../rust/ui/proxy';
 
 export enum InviteEmailsError {
     DUPLICATE = 'DUPLICATE' /* duplicate members */,
@@ -52,7 +52,7 @@ export const validateInvite =
                     emails.errors.push(InviteEmailsError.DUPLICATE);
                     emails.pass = false;
                     continue;
-                } else if (!(await PassUI.is_email_valid(value.email))) {
+                } else if (!(await RustUI.is_email_valid(value.email))) {
                     emails.pass = false;
                     emails.errors.push(InviteEmailsError.INVALID_EMAIL);
                     continue;
@@ -79,7 +79,7 @@ export const validateInvite =
             const trailingFocused = emailField.current === document.activeElement;
             const trailingValue = emailField.current?.value?.trim() ?? '';
             const trailingEmpty = trailingValue.length === 0;
-            const trailingValid = !trailingEmpty && (await PassUI.is_email_valid(trailingValue));
+            const trailingValid = !trailingEmpty && (await RustUI.is_email_valid(trailingValue));
 
             /* If the trailing input is focused, trigger errors if the trailing
              * value is not a valid email address. If it's not focused, flag errors
