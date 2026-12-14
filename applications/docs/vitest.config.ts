@@ -18,6 +18,7 @@ const domFiles = [
   'src/app/utils/docs-url-bar.test.ts',
   'src/app/utils/engine.test.ts',
   'src/app/utils/flags.test.ts',
+  'src/app/utils/iosFocusZoom.test.ts',
   'src/app/utils/printShortcut.test.ts',
   'src/app/routes/**/doc2/__utils/{ClientEditorBridge,convertInFrame,createClientHandler,debugDownloads,signRealtimeDocumentUpdate,documentFileActions,downloadExport,fetchExternalImageAsBase64,loadDocument,publicRedirects,resolveOpenAction,verifySignature}.test.ts',
   'src/app/routes/**/doc2/__utils/comments/verifyCommentSignature.test.ts',
