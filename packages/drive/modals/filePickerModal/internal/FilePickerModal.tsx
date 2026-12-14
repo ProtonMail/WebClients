@@ -20,7 +20,7 @@ const FilePickerModal = withHoc<UseFilePickerModalStateProps, FilePickerViewProp
 );
 
 /**
- * The shared Drive file picker: browse My files, Shared with me and Devices, and pick files.
+ * The shared Drive file picker: browse My files, Shared with me and Computers, and pick files.
  *
  * Render `filePickerModal` once, then call `showFilePickerModal` with the options.
  * TODO: move and copy modes, which reuse this modal to pick a destination folder.

@@ -400,17 +400,27 @@ export const useFilePickerModalState = ({
     // While the host's `onPick` runs: Add shows a loader, and a second click doesn't call it again.
     const [isPicking, setPicking] = useState(false);
     const isPickingRef = useRef(false);
+    // Aborted when the picker is closed while `onPick` runs, so the host stops its work and the late result is ignored.
+    const pickControllerRef = useRef<AbortController>(undefined);
+    useEffect(() => () => pickControllerRef.current?.abort(), []);
 
     const submit = () => {
         if (!selection.size || isPickingRef.current) {
             return;
         }
         afterStoppingUploads(async () => {
+            const controller = new AbortController();
+            pickControllerRef.current = controller;
             isPickingRef.current = true;
             setPicking(true);
             try {
-                await onPick([...selectionRef.current.values()]);
+                await onPick([...selectionRef.current.values()], { signal: controller.signal });
             } catch {
+                // Closed meanwhile: the user left, so there is nothing to tell. `onClose` is shared with a picker the
+                // user may have opened again since, so it must not run either.
+                if (controller.signal.aborted) {
+                    return;
+                }
                 // The host's own error is not reported: its message may hold file names (S4), and the host owns it.
                 // The picker stays open with the picks, so that the user can try again.
                 getNotificationsManager().createNotification({
@@ -420,12 +430,30 @@ export const useFilePickerModalState = ({
                 isPickingRef.current = false;
                 setPicking(false);
                 return;
+            } finally {
+                // Done: closing or unmounting from here on must not abort what the host started after it resolved.
+                if (pickControllerRef.current === controller) {
+                    pickControllerRef.current = undefined;
+                }
             }
-            onClose();
+            if (!controller.signal.aborted) {
+                // The modal can stay mounted if it is opened again during its exit animation: start clean.
+                isPickingRef.current = false;
+                setPicking(false);
+                onClose();
+            }
         });
     };
 
-    const close = () => afterStoppingUploads(onClose);
+    const close = () =>
+        afterStoppingUploads(() => {
+            pickControllerRef.current?.abort();
+            // The modal can stay mounted if it is opened again during its exit animation: start clean. The aborted
+            // pick does not reset this itself, as a newer pick may be running by then.
+            isPickingRef.current = false;
+            setPicking(false);
+            onClose();
+        });
 
     return {
         title: title ?? c('Title').t`Add files from ${DRIVE_APP_NAME}`,

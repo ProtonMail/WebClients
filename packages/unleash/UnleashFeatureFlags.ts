@@ -121,6 +121,7 @@ export enum CommonFeatureFlag {
     DisableElectronMail = 'DisableElectronMail',
     DisablePostSubscriptionB2BOnboarding = 'DisablePostSubscriptionB2BOnboarding',
     DomainDnsLookup = 'DomainDnsLookup',
+    DriveFilePicker = 'DriveFilePicker',
     EasySwitchB2CForDriveWebSidebarRollout = 'EasySwitchB2CForDriveWebSidebarRollout',
     EventLoopInterval = 'EventLoopInterval',
     ForceReload = 'ForceReload',

@@ -23,6 +23,7 @@ import { ComposerMode, SpaceType } from '../../types';
 import { canShowWebComposer } from '../../util/userAgent';
 import { ComposerComponent } from '../Composer/ComposerComponent';
 import { ComposerPreInputPortal } from '../Composer/ComposerPreInputPortal';
+import { DriveFilePicker, type DriveFilePickerHandle } from '../Composer/DriveFilePicker';
 import { FilesManagementView } from '../Files';
 import { FilePreviewPanel } from '../Files/Common/FilePreviewPanel';
 import { FloatingRetryPanel } from '../FloatingRetryPanel';
@@ -149,7 +150,13 @@ const ConversationLayout = ({
         [closePanel, isPanelOpen, openFilesPanel]
     );
 
+    const driveFilePickerRef = useRef<DriveFilePickerHandle>(null);
+
     const handleShowDriveBrowser = useCallback(() => {
+        if (driveFilePickerRef.current) {
+            driveFilePickerRef.current.open();
+            return;
+        }
         if (isPanelOpen) {
             closePanel();
         }
@@ -382,6 +389,11 @@ const ConversationLayout = ({
                                     prefillQuery={prefillQuery}
                                     spaceId={conversation?.spaceId}
                                     canShowGuestNotificationCard
+                                />
+                                <DriveFilePicker
+                                    ref={driveFilePickerRef}
+                                    messageChain={messageChain}
+                                    spaceId={conversation?.spaceId}
                                 />
                             </div>
                         </div>

@@ -84,6 +84,9 @@ export type FilePickerModalOptions = {
      * Called with the picked files when the user confirms. While a returned promise runs, Add shows a loader; the
      * picker closes once it resolves. If it throws or rejects, the picker stays open with the picks and shows a
      * generic error. The picker doesn't report the error: it may hold file names, so the host reports its own.
+     *
+     * `signal` is aborted when the user closes the picker (Cancel, close, Escape) while the promise runs. Stop the
+     * work then: once aborted, the picker ignores the result and the error.
      */
-    onPick: (files: PickedFile[]) => void | Promise<void>;
+    onPick: (files: PickedFile[], options: { signal: AbortSignal }) => void | Promise<void>;
 };
