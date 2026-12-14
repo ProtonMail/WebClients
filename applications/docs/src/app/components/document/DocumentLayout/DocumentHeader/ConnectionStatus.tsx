@@ -132,7 +132,7 @@ export function ConnectionStatus({ documentState }: ConnectionStatusProps) {
   }
 
   return (
-    <div className="flex select-none items-center gap-3">
+    <div className="flex select-none flex-nowrap items-center gap-3 head-max-1199:!gap-2">
       {connectionPill}
       {status.saving && (
         <PopoverPill
