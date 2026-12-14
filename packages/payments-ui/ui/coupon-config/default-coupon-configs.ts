@@ -1,6 +1,7 @@
 import type { CouponConfig } from '@proton/payments-hooks/ui/coupon-config/interface';
 
 import { cancellationFlow } from './cancellation-flow';
+import { degoogleConfig } from './degoogle';
 import { monthlyNudgeConfig } from './monthlyNudge';
 import { porkbunConfig } from './porkbun';
 import { tryDuo2026Config } from './tryDuo2026';
@@ -18,4 +19,5 @@ export const defaultCouponConfigs: CouponConfig[] = [
     tryMailPlusMobile2026Config,
     porkbunConfig,
     tryDuo2026Config,
+    degoogleConfig,
 ];

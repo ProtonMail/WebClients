@@ -477,6 +477,9 @@ export enum COUPON_CODES {
     // Unlimited to Duo discounted offer
     TRYDUO2026 = 'TRYDUO2026',
 
+    // DeGoogle campaign, also the aliases upsell's Unlimited offer
+    DEGOOGLE = 'DEGOOGLE',
+
     /** Default coupon of the business referral signup (B2C2B), when the URL carries no `coupon` */
     BUSINESS_REFERRAL_2026 = 'BUSINESSREFERRAL2026',
 }

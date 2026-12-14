@@ -1,4 +1,5 @@
 import { cancellationFlowMetadata } from './configs/cancellation-flow';
+import { degoogleMetadata } from './configs/degoogle';
 import { monthlyNudgeMetadata } from './configs/monthly-nudge';
 import { porkbunMetadata } from './configs/porkbun';
 import { tryDuo2026Metadata } from './configs/try-duo-2026';
@@ -17,4 +18,5 @@ export const defaultCouponConfigMetadata: CouponConfigMetadata[] = [
     tryMailPlusMobile2026Metadata,
     porkbunMetadata,
     tryDuo2026Metadata,
+    degoogleMetadata,
 ];

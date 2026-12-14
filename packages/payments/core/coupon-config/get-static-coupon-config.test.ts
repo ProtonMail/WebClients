@@ -1,4 +1,5 @@
 import { COUPON_CODES } from '../constants';
+import { degoogleMetadata } from './configs/degoogle';
 import { monthlyNudgeMetadata } from './configs/monthly-nudge';
 import { porkbunMetadata } from './configs/porkbun';
 import { tryDuo2026Metadata } from './configs/try-duo-2026';
@@ -32,6 +33,11 @@ describe('getStaticCouponConfig', () => {
     it('matches tryDuo2026 config by coupon code', () => {
         expect(getStaticCouponConfig(COUPON_CODES.TRYDUO2026)).toBe(tryDuo2026Metadata);
         expect(getStaticCouponConfig('tryduo2026')).toBe(tryDuo2026Metadata);
+    });
+
+    it('matches the DeGoogle config by coupon code, whatever the case', () => {
+        expect(getStaticCouponConfig(COUPON_CODES.DEGOOGLE)).toBe(degoogleMetadata);
+        expect(getStaticCouponConfig('degoogle')).toBe(degoogleMetadata);
     });
 
     it('does not match configs that rely on special cases instead of coupon codes', () => {
