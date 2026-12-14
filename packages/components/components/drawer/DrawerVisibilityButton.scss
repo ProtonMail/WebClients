@@ -13,6 +13,12 @@ im.$media-expressions: $media-expressions;
 	inset-inline-end: 0;
 	inline-size: rem(46); // same as the drawer sidebar size
 	block-size: rem(46);
+
+	:where(:root[data-ngc]) & {
+		inline-size: rem(52);
+		block-size: rem(52);
+	}
+
 	background-color: transparent;
 	transition: translate 0.15s easing(ease-out-quint);
 

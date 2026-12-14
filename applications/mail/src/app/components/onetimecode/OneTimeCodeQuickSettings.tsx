@@ -6,6 +6,7 @@ import DrawerAppSection from '@proton/components/components/drawer/views/shared/
 import Info from '@proton/components/components/link/Info';
 import Toggle from '@proton/components/components/toggle/Toggle';
 import { tracker } from '@proton/telemetry-tracker/lib/tracker';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { MailFeatureFlag } from '@proton/unleash/Flags';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -21,7 +22,7 @@ const OneTimeCodeQuickSettings = () => {
     const { detectionEnabled, setDetectionEnabled, moveToTrashEnabled, setMoveToTrashEnabled } =
         useOneTimeCodeSettings();
     const { createNotification } = useNotifications();
-
+    const isNgc = useIsNgc();
     if (!isOneTimePasscodeEnabled) {
         return null;
     }
@@ -30,6 +31,7 @@ const OneTimeCodeQuickSettings = () => {
         <DrawerAppSection>
             <QuickSettingsSectionRow
                 label={c('Label').t`One-time codes`}
+                isNgc={isNgc}
                 labelInfo={<Info title={c('Info').t`Copy one-time codes from recent emails in one click`} />}
                 labelProps={{ htmlFor: 'toggle-one-time-codes' }}
                 action={
@@ -53,6 +55,7 @@ const OneTimeCodeQuickSettings = () => {
             {detectionEnabled && (
                 <QuickSettingsSectionRow
                     label={c('Label').t`Move to Trash`}
+                    isNgc={isNgc}
                     labelInfo={<Info title={c('Info').t`Move one-time code emails to Trash on copy`} />}
                     labelProps={{ htmlFor: 'toggle-one-time-code-move-to-trash' }}
                     action={

@@ -6,6 +6,7 @@ import isTruthy from '@proton/utils/isTruthy';
 import { useRecoveryIndicator } from '../../../../hooks/useRecoveryIndicators';
 import useSettingsLink from '../../../link/useSettingsLink';
 import DrawerAppSection from '../shared/DrawerAppSection';
+import DrawerNgcInset from '../shared/DrawerNgcInset';
 import QuickSettingsReminder from './QuickSettingsReminder';
 import type { QuickSettingsReminders } from './interface';
 
@@ -37,15 +38,17 @@ const QuickSettingsRemindersSection = ({ inAppReminders = [] }: Props) => {
 
     return (
         <DrawerAppSection>
-            {reminders.map((reminder) => {
-                return (
-                    <QuickSettingsReminder
-                        reminder={reminder}
-                        key={reminder.text}
-                        data-testid={`drawer-quick-settings:${reminder.testID}-button`}
-                    />
-                );
-            })}
+            <DrawerNgcInset>
+                {reminders.map((reminder) => {
+                    return (
+                        <QuickSettingsReminder
+                            reminder={reminder}
+                            key={reminder.text}
+                            data-testid={`drawer-quick-settings:${reminder.testID}-button`}
+                        />
+                    );
+                })}
+            </DrawerNgcInset>
         </DrawerAppSection>
     );
 };

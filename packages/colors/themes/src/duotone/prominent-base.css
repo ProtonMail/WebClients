@@ -65,6 +65,7 @@
     --interaction-weak: rgb(255 255 255 / 0.04);
     --optional-navigation-current-item-background-color: rgb(255 255 255 / 0.14);
     --optional-canvas-border: 1px solid var(--background-norm);
+    --optional-sidebar-background-color: #221e3e;
 }
 
 :root[data-ngc] .ui-prominent .navigation-link-header-group-control {

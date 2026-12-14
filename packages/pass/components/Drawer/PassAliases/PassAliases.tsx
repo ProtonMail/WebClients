@@ -9,6 +9,7 @@ import { Loader } from '@proton/atoms/Loader/Loader';
 import { DRAWER_PASS_ALIASES_CREATE_ALIAS_MODAL_CTA_ID } from '@proton/components/components/drawer/views/SecurityCenter/constants';
 import { sendSecurityCenterReport } from '@proton/components/components/drawer/views/SecurityCenter/securityCenterTelemetry';
 import DrawerAppSection from '@proton/components/components/drawer/views/shared/DrawerAppSection';
+import DrawerNgcInset from '@proton/components/components/drawer/views/shared/DrawerNgcInset';
 import { useModalStateObject } from '@proton/components/components/modalTwo/useModalState';
 import ErrorBoundary from '@proton/components/containers/app/ErrorBoundary';
 import { GenericErrorDisplay } from '@proton/components/containers/error/GenericError';
@@ -73,43 +74,45 @@ const PassAliases = () => {
     return (
         <>
             <DrawerAppSection>
-                {hasAliases ? <AliasesList items={passAliasesItems} /> : <HasNoAliases />}
+                <DrawerNgcInset>
+                    {hasAliases ? <AliasesList items={passAliasesItems} /> : <HasNoAliases />}
 
-                <div className={clsx('text-center mb-2', !hasAliases && 'mt-2')}>
-                    {hasAliases && (
-                        <ButtonLike
-                            as="a"
-                            className="mb-4 w-full inline-flex items-center justify-center"
-                            shape="underline"
-                            color="weak"
-                            size="small"
-                            href={passAliasesURL}
-                            disabled={!passAliasesURL}
-                            target="_blank"
+                    <div className={clsx('text-center mb-2', !hasAliases && 'mt-2')}>
+                        {hasAliases && (
+                            <ButtonLike
+                                as="a"
+                                className="mb-4 w-full inline-flex items-center justify-center"
+                                shape="underline"
+                                color="weak"
+                                size="small"
+                                href={passAliasesURL}
+                                disabled={!passAliasesURL}
+                                target="_blank"
+                            >
+                                {c('Security Center').t`All aliases`}
+                                <IcArrowWithinSquare
+                                    className="ml-1"
+                                    alt={c('Security Center (link to Pass App)').t`(will open ${PASS_APP_NAME})`}
+                                />
+                            </ButtonLike>
+                        )}
+                        <Button
+                            onClick={() => {
+                                if (hasReachedAliasesLimit) {
+                                    passAliasesUpsellModal.openModal(true);
+                                } else {
+                                    createAliasModal.openModal(true);
+                                }
+                            }}
+                            color="norm"
+                            fullWidth
+                            loading={loading}
+                            id={DRAWER_PASS_ALIASES_CREATE_ALIAS_MODAL_CTA_ID}
                         >
-                            {c('Security Center').t`All aliases`}
-                            <IcArrowWithinSquare
-                                className="ml-1"
-                                alt={c('Security Center (link to Pass App)').t`(will open ${PASS_APP_NAME})`}
-                            />
-                        </ButtonLike>
-                    )}
-                    <Button
-                        onClick={() => {
-                            if (hasReachedAliasesLimit) {
-                                passAliasesUpsellModal.openModal(true);
-                            } else {
-                                createAliasModal.openModal(true);
-                            }
-                        }}
-                        color="norm"
-                        fullWidth
-                        loading={loading}
-                        id={DRAWER_PASS_ALIASES_CREATE_ALIAS_MODAL_CTA_ID}
-                    >
-                        {!hasAliases ? c('Security Center').t`Create an alias` : c('Security Center').t`New alias`}
-                    </Button>
-                </div>
+                            {!hasAliases ? c('Security Center').t`Create an alias` : c('Security Center').t`New alias`}
+                        </Button>
+                    </div>
+                </DrawerNgcInset>
             </DrawerAppSection>
             {createAliasModal.render && (
                 <CreatePassAliasesForm
@@ -159,12 +162,14 @@ export default function PassAliasesWrapper({ onAliasCreated }: PassAliasesWrappe
                     <>
                         {status === 'missing-scope-error' && (
                             <DrawerAppSection>
-                                <GenericErrorDisplay title={''} customImage={aliasSampleSvg}>
-                                    <div className="text-weak text-sm color-weak text-center">
-                                        {c('Error message')
-                                            .t`When extra password is enabled, alias management can only be done in ${PASS_APP_NAME}.`}
-                                    </div>
-                                </GenericErrorDisplay>
+                                <DrawerNgcInset>
+                                    <GenericErrorDisplay title={''} customImage={aliasSampleSvg}>
+                                        <div className="text-weak text-sm color-weak text-center">
+                                            {c('Error message')
+                                                .t`When extra password is enabled, alias management can only be done in ${PASS_APP_NAME}.`}
+                                        </div>
+                                    </GenericErrorDisplay>
+                                </DrawerNgcInset>
                             </DrawerAppSection>
                         )}
 

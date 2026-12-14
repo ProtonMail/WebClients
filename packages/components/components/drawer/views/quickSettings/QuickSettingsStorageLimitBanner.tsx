@@ -25,6 +25,7 @@ import {
 
 import SettingsLink from '../../../link/SettingsLink';
 import DrawerAppSection from '../shared/DrawerAppSection';
+import DrawerNgcInset from '../shared/DrawerNgcInset';
 
 const getTitle = (details: ReturnType<typeof getCompleteSpaceDetails>) => {
     if (details.base.type === SpaceState.Danger && details.drive.type === SpaceState.Danger) {
@@ -72,20 +73,22 @@ const QuickSettingsStorageLimitBanner = () => {
 
     return (
         <DrawerAppSection>
-            <ButtonLike
-                as={SettingsLink}
-                shape="ghost"
-                fullWidth
-                className="py-2 px-3"
-                path={getUpgradePath({ user, plan }, upsellRef)}
-            >
-                <div className="flex gap-2">
-                    <div className="shrink-0">
-                        <IcExclamationCircleFilled className="color-danger" />
+            <DrawerNgcInset>
+                <ButtonLike
+                    as={SettingsLink}
+                    shape="ghost"
+                    fullWidth
+                    className="py-2 px-3"
+                    path={getUpgradePath({ user, plan }, upsellRef)}
+                >
+                    <div className="flex gap-2">
+                        <div className="shrink-0">
+                            <IcExclamationCircleFilled className="color-danger" />
+                        </div>
+                        <div className="flex-1 text-left">{title}</div>
                     </div>
-                    <div className="flex-1 text-left">{title}</div>
-                </div>
-            </ButtonLike>
+                </ButtonLike>
+            </DrawerNgcInset>
         </DrawerAppSection>
     );
 };

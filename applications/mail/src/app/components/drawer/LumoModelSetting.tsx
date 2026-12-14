@@ -9,10 +9,9 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 
 import useLumoModelChoice, { LumoModelChoice } from '../../lumo/useLumoModelChoice';
 
-const LumoModelSetting = () => {
+const LumoModelSetting = ({ isNgc = false }: { isNgc?: boolean }) => {
     const [enabled] = useLumoInMailPreference();
     const [choice, setChoice] = useLumoModelChoice();
-
     if (!enabled) {
         return null;
     }
@@ -33,6 +32,7 @@ const LumoModelSetting = () => {
     return (
         <QuickSettingsSectionRow
             label={c('Label').t`Model`}
+            isNgc={isNgc}
             action={
                 <SelectTwo
                     unstyled

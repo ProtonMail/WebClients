@@ -19,6 +19,7 @@ interface Props {
     onEnableServer?: () => void;
     /** Extra classes for each option, e.g. `mb-0` to drop the default bottom margin. */
     optionClassName?: string;
+    className?: string;
 }
 
 const { SERVER_ONLY, CLIENT_ONLY } = AI_ASSISTANT_ACCESS;
@@ -48,7 +49,7 @@ const EnvironmentOption = ({ runtime }: { runtime: AI_ASSISTANT_ACCESS }) => {
     );
 };
 
-const ToggleAssistantEnvironment = ({ aiFlag, onEnableLocal, onEnableServer, optionClassName }: Props) => {
+const ToggleAssistantEnvironment = ({ aiFlag, onEnableLocal, onEnableServer, optionClassName, className }: Props) => {
     const api = useApi();
     const [loading, withLoading] = useLoading();
     const { createNotification } = useNotifications();
@@ -69,7 +70,7 @@ const ToggleAssistantEnvironment = ({ aiFlag, onEnableLocal, onEnableServer, opt
 
     return (
         <>
-            <div className="flex flex-column gap-2">
+            <div className={clsx('flex flex-column gap-2', className)}>
                 <RadioGroup<AI_ASSISTANT_ACCESS>
                     name="assistant-runtime"
                     className={clsx('md:mr-0 w-full flex-nowrap', optionClassName)}

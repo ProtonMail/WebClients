@@ -150,7 +150,10 @@ const MailboxListItems = ({
     };
 
     return (
-        <div className="overflow-auto h-full" ref={scrollContainerRef}>
+        <div
+            className="overflow-auto h-full flex flex-column flex-nowrap scrollbar-always-visible"
+            ref={scrollContainerRef}
+        >
             <div className="w-full shrink-0" ref={listRef}>
                 {elements.map((element, index) => {
                     const isPlaceholder = element.ID.startsWith(PLACEHOLDER_ID_PREFIX);

@@ -85,6 +85,15 @@ type ThemeDefinition = {
         standard: string;
         primary: string;
         weak: string;
+        /** Colors of the thumbnail in the NGC uplift, the classic thumbnail is used when missing */
+        ngc?: {
+            canvas: string;
+            prominent: string;
+            standard: string;
+            primary: string;
+            weak: string;
+            border: string;
+        };
     };
     /**
      * The theme's stylesheet
@@ -102,6 +111,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#ffffff',
             primary: '#936DFF',
             weak: '#9186BE',
+            ngc: {
+                canvas: '#F1F3FD',
+                prominent: '#3F3183',
+                standard: '#FFFFFF',
+                primary: '#6441E6',
+                weak: '#FFFFFF',
+                border: '#E8EAFC',
+            },
         },
         theme: duotoneTheme.toString(),
     },
@@ -114,6 +131,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#453C56',
             primary: '#936DFF',
             weak: '#7A6E80',
+            ngc: {
+                canvas: '#151515',
+                prominent: '#372E45',
+                standard: '#453C56',
+                primary: '#936DFF',
+                weak: '#FFFFFF',
+                border: '#343140',
+            },
         },
         theme: carbonTheme.toString(),
     },
@@ -126,6 +151,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#2B293D',
             primary: '#D3597B',
             weak: '#706878',
+            ngc: {
+                canvas: '#151515',
+                prominent: '#16141C',
+                standard: '#2B293D',
+                primary: '#D3597B',
+                weak: '#FFFFFF',
+                border: '#25283A',
+            },
         },
         theme: monokaiTheme.toString(),
     },
@@ -138,6 +171,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#FAF8F6',
             primary: '#6D4AFF',
             weak: '#C7C4C1',
+            ngc: {
+                canvas: '#F1F3FD',
+                prominent: '#FFFFFF',
+                standard: '#FAF8F6',
+                primary: '#6D4AFF',
+                weak: '#0C0C14',
+                border: '#EAE7E4',
+            },
         },
         theme: snowTheme.toString(),
     },
@@ -150,6 +191,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#FAF8F6',
             primary: '#4E33BF',
             weak: '#333333',
+            ngc: {
+                canvas: '#F1F3FD',
+                prominent: '#FFFFFF',
+                standard: '#FAF8F6',
+                primary: '#4E33BF',
+                weak: '#0C0C14',
+                border: '#D1CFCD',
+            },
         },
         theme: contrastLightTheme.toString(),
     },
@@ -162,6 +211,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#000000',
             primary: '#8C94FD',
             weak: '#555555',
+            ngc: {
+                canvas: '#151515',
+                prominent: '#131313',
+                standard: '#000000',
+                primary: '#8C94FD',
+                weak: '#FFFFFF',
+                border: '#343140',
+            },
         },
         theme: contrastDarkTheme.toString(),
     },
@@ -174,6 +231,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#F5F5F5',
             primary: '#9498CB',
             weak: '#BABAC1',
+            ngc: {
+                canvas: '#F1F3FD',
+                prominent: '#535364',
+                standard: '#F5F5F5',
+                primary: '#9498CB',
+                weak: '#FFFFFF',
+                border: '#D9DFE8',
+            },
         },
         theme: legacyTheme.toString(),
     },
@@ -186,6 +251,14 @@ export const PROTON_THEMES_MAP: Record<ThemeTypes, ThemeDefinition> = {
             standard: '#F5F4F2',
             primary: '#6A7FE0',
             weak: '#585E78',
+            ngc: {
+                canvas: '#F1F3FD',
+                prominent: '#282F54',
+                standard: '#F5F4F2',
+                primary: '#6A7FE0',
+                weak: '#FFFFFF',
+                border: '#E7E9EC',
+            },
         },
         theme: classicTheme.toString(),
     },
