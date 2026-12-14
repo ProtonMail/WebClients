@@ -51,10 +51,11 @@ export const migrate = (state: State, snapshot: SerializedCryptoContext<PassCryp
         ),
     };
 
-    /** Migration for share visibility flag */
+    /** Migration for share visibility flag and expiration */
     for (const shareId in state.shares) {
         const share = state.shares[shareId];
         share.flags = 'flags' in share ? share.flags : 0;
+        share.expireTime = 'expireTime' in share ? share.expireTime : null;
     }
 
     /** v1.13.0 migration */

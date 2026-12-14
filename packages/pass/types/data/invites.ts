@@ -74,4 +74,5 @@ export type ShareMember = {
     targetId: string;
     targetType: ShareType;
     isGroupShare: boolean;
+    hideSensitiveContent: boolean;
 };

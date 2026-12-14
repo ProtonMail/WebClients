@@ -22,6 +22,7 @@ import { PanelFallback } from '../../Layout/Panel/PanelFallback';
 import { PanelHeader } from '../../Layout/Panel/PanelHeader';
 import { AccessLimitPrompt } from '../Access/AccessLimitPrompt';
 import { AccessList } from '../Access/AccessList';
+import { AccessSettingsSection } from '../Access/AccessSettingsSection';
 import { AccessUpgrade } from '../Access/AccessUpgrade';
 import { useInviteActions } from '../InviteContext';
 import { VaultHeading } from './VaultHeading';
@@ -81,6 +82,13 @@ export const VaultAccessManager: FC<Props> = ({ shareId }) => {
                 <PanelFallback when={!shared} fallback={fallback} className="flex flex-column gap-y-3 flex-nowrap">
                     <VaultHeading shareId={shareId} />
 
+                    <AccessSettingsSection
+                        canManage={canManage}
+                        members={members}
+                        shareId={shareId}
+                        target={AccessTarget.Vault}
+                    />
+
                     {invites.length > 0 && (
                         <AccessList
                             canManage={canManage}
@@ -96,6 +104,7 @@ export const VaultAccessManager: FC<Props> = ({ shareId }) => {
 
                     {members.length > 0 && (
                         <AccessList
+                            canHideSensitiveContent
                             canManage={canManage}
                             canTransfer={canTransfer}
                             isManagerThroughGroup={isManagerThroughGroup}

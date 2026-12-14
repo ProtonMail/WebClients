@@ -1,18 +1,23 @@
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, useRef } from 'react';
 import type { List } from 'react-virtualized';
 
 import { c } from 'ttag';
 
+import { Collapsible } from '@proton/atoms/Collapsible/Collapsible';
+import { CollapsibleContent } from '@proton/atoms/Collapsible/CollapsibleContent';
+import { CollapsibleHeader } from '@proton/atoms/Collapsible/CollapsibleHeader';
+import { CollapsibleHeaderIconButton } from '@proton/atoms/Collapsible/CollapsibleHeaderIconButton';
 import Checkbox from '@proton/components/components/input/Checkbox';
-import { PASS_APP_NAME } from '@proton/shared/lib/constants';
+import { IcChevronDown } from '@proton/icons/icons/IcChevronDown';
 
 import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
 import type { AccessTarget } from '../../../lib/access/types';
+import { getInviteExpiration } from '../../../lib/invites/invite.utils';
 import { PassFeature } from '../../../types/api/features';
-import type { ShareRole } from '../../../types/data/shares';
+import { ShareRole } from '../../../types/data/shares';
 import type { InviteFormMemberItem, InviteFormStep } from '../../../types/forms/invite';
-import { ConfirmationPrompt } from '../../Confirmation/ConfirmationPrompt';
 import { VirtualList } from '../../Layout/List/VirtualList';
+import { AccessExpirationSelect } from '../Access/AccessExpirationSelect';
 import { AccessRoleToggle } from '../Access/AccessRoleToggle';
 import { InviteMember } from './InviteMember';
 
@@ -37,118 +42,155 @@ export const InviteStepPermissions = ({
 }: Props) => {
     const listRef = useRef<List>(null);
     const hiddenPasswordEnabled = useFeatureFlag(PassFeature.Pass__V1_44__ShareWithHiddenPassword);
+    const expirationEnabled = useFeatureFlag(PassFeature.Pass__V1_44__ShareWithExpiration);
     const allowViewersToSeePasswords = members.every(({ value }) => !value.hideSensitiveContent);
-    const [confirmHidePasswords, setConfirmHidePasswords] = useState(false);
-    const importantBold = <strong key="important">{c('Info').t`Important:`}</strong>;
+    const hasAdminMember = members.some(({ value }) => value.role === ShareRole.MANAGER);
+    const expiration = getInviteExpiration(members);
+    const showExpiration = expirationEnabled && expiration.applicable;
+    const showSensitiveContent = hiddenPasswordEnabled && showSensitiveContentToggle;
 
     const setHideSensitiveContent = (hideSensitiveContent: boolean) =>
         onUpdate(members.map(({ id, value }) => ({ id, value: { ...value, hideSensitiveContent } })));
 
-    const onAllowViewersToSeePasswordsChange = (allow: boolean) => {
-        if (!allow) return setConfirmHidePasswords(true);
-        void setHideSensitiveContent(false);
-    };
+    const setExpirationTime = (expirationTime: InviteFormMemberItem['value']['expirationTime']) =>
+        onUpdate(members.map(({ id, value }) => ({ id, value: { ...value, expirationTime } })));
 
     return (
         <div className="anime-fade-in h-full flex flex-column gap-y-3 flex-nowrap *:shrink-0">
             {heading}
-            <h2 className="text-xl text-bold">{c('Title').t`Set access level`}</h2>
 
-            <div className="w-full flex flex-nowrap items-center justify-center justify-between gap-3 text-lg">
-                <div className="flex-auto shrink-0">
-                    <button
-                        className="text-break-all text-left color-weak text-semibold"
-                        onClick={() => onStep('members')}
-                    >
-                        {c('Title').t`Members`} ({members.length})
-                    </button>
-                </div>
+            {(showExpiration || showSensitiveContent) && (
+                <Collapsible>
+                    <CollapsibleHeader className="flex flex-nowrap items-center gap-2 mb-2">
+                        <div className="flex flex-nowrap items-center gap-1">
+                            <CollapsibleHeaderIconButton className="color-norm shrink-0" pill size="small">
+                                <IcChevronDown />
+                            </CollapsibleHeaderIconButton>
+                            <span className="flex-1 text-ellipsis text-semibold color-norm">
+                                {c('Label').t`Access settings`}
+                            </span>
+                        </div>
+                    </CollapsibleHeader>
 
-                <AccessRoleToggle
-                    onRoleChange={(role) =>
-                        onUpdate(members.map(({ id, value }) => ({ id, value: { ...value, role } })))
+                    <CollapsibleContent>
+                        <div className="border border-weak rounded-lg">
+                            {showExpiration && (
+                                <div className="p-3">
+                                    <AccessExpirationSelect
+                                        value={expiration.value}
+                                        mixed={expiration.mixed}
+                                        onChange={setExpirationTime}
+                                    />
+                                    {hasAdminMember && (
+                                        <span className="block color-weak text-sm mt-2">
+                                            {c('Info')
+                                                .t`Only applies to non-admin members. Admins keep their access indefinitely.`}
+                                        </span>
+                                    )}
+                                </div>
+                            )}
+
+                            {showExpiration && showSensitiveContent && <hr className="m-0 border-weak" />}
+
+                            {showSensitiveContent && (
+                                <Checkbox
+                                    className="p-3 flex-row-reverse w-full"
+                                    checked={allowViewersToSeePasswords}
+                                    onChange={(e) => setHideSensitiveContent(!e.target.checked)}
+                                >
+                                    <div className="flex-1">
+                                        <span>{c('Label').t`Allow viewers to see passwords`}</span>
+                                        {!allowViewersToSeePasswords && (
+                                            <span className="block color-weak text-sm">
+                                                <span className="block">
+                                                    {c('Info')
+                                                        .t`Viewers can still autofill. They can't however see or copy passwords.`}
+                                                </span>
+                                                <span className="block">
+                                                    {c('Info')
+                                                        .t`A technical user could still extract them from their device, so change passwords when you remove access.`}
+                                                </span>
+                                                <span className="block">
+                                                    {c('Info')
+                                                        .t`This only applies to viewers, editors and admins can always see passwords.`}
+                                                </span>
+                                            </span>
+                                        )}
+                                    </div>
+                                </Checkbox>
+                            )}
+                        </div>
+                    </CollapsibleContent>
+                </Collapsible>
+            )}
+
+            <Collapsible expandByDefault className="flex flex-column flex-1">
+                <CollapsibleHeader
+                    className="flex flex-nowrap justify-space-between items-center gap-2 mb-2"
+                    disableContainerToggle
+                    suffix={
+                        <AccessRoleToggle
+                            onRoleChange={(role) =>
+                                onUpdate(members.map(({ id, value }) => ({ id, value: { ...value, role } })))
+                            }
+                        />
                     }
-                />
-            </div>
-
-            {hiddenPasswordEnabled && showSensitiveContentToggle && (
-                <Checkbox
-                    className="border border-weak rounded-lg p-3"
-                    checked={allowViewersToSeePasswords}
-                    onChange={(e) => onAllowViewersToSeePasswordsChange(e.target.checked)}
                 >
-                    <div className="flex-1">
-                        <span>{c('Label').t`Allow viewers to see passwords`}</span>
-                        <span className="block color-weak text-sm">
-                            {c('Info').t`Viewers can still autofill. Editors and admins always see passwords.`}
-                        </span>
+                    <div className="flex flex-nowrap items-center gap-1">
+                        <CollapsibleHeaderIconButton className="color-norm shrink-0" pill size="small">
+                            <IcChevronDown />
+                        </CollapsibleHeaderIconButton>
+                        <button
+                            className="flex-1 text-left text-ellipsis text-semibold color-norm"
+                            onClick={() => onStep('members')}
+                        >
+                            {c('Title').t`Members`} ({members.length})
+                        </button>
                     </div>
-                </Checkbox>
-            )}
+                </CollapsibleHeader>
 
-            {confirmHidePasswords && (
-                <ConfirmationPrompt
-                    title={c('Title').t`Hide passwords from viewers?`}
-                    message={
-                        <>
-                            <p className="m-0">
-                                {c('Info')
-                                    .t`Viewers can still autofill passwords, but won't see them in ${PASS_APP_NAME}. This discourages casual viewing and reduces the risk of accidental disclosure.`}
-                            </p>
-                            <p className="m-0 mt-2">
-                                {c('Info')
-                                    .jt`${importantBold} This doesn't prevent viewers from retrieving passwords through other means.`}
-                            </p>
-                        </>
-                    }
-                    confirmText={c('Action').t`Hide passwords`}
-                    onCancel={() => setConfirmHidePasswords(false)}
-                    onConfirm={() => {
-                        setConfirmHidePasswords(false);
-                        void setHideSensitiveContent(true);
-                    }}
-                />
-            )}
+                <CollapsibleContent className="flex-1">
+                    <div
+                        className="h-full min-h-custom overflow-hidden rounded-lg"
+                        style={{ '--min-h-custom': `${ROW_HEIGHT * 2}px` }}
+                    >
+                        <VirtualList
+                            ref={listRef}
+                            rowHeight={() => ROW_HEIGHT}
+                            rowRenderer={({ style, index, key }) => {
+                                const member = members[index];
 
-            <div
-                className="flex-1 min-h-custom overflow-hidden rounded-lg"
-                style={{ '--min-h-custom': `${ROW_HEIGHT * 2}px` }}
-            >
-                <VirtualList
-                    ref={listRef}
-                    rowHeight={() => ROW_HEIGHT}
-                    rowRenderer={({ style, index, key }) => {
-                        const member = members[index];
+                                const onRemove = async () => {
+                                    const update = members.filter(({ id }) => id !== member.id);
+                                    await onUpdate(update);
+                                    await onStep(update.length === 0 ? 'members' : 'permissions');
+                                };
 
-                        const onRemove = async () => {
-                            const update = members.filter(({ id }) => id !== member.id);
-                            await onUpdate(update);
-                            await onStep(update.length === 0 ? 'members' : 'permissions');
-                        };
+                                const onRoleChange = (role: ShareRole) =>
+                                    onUpdate(
+                                        members.map(({ id, value }) => ({
+                                            id,
+                                            value: { ...value, role: id === member.id ? role : value.role },
+                                        }))
+                                    );
 
-                        const onRoleChange = (role: ShareRole) =>
-                            onUpdate(
-                                members.map(({ id, value }) => ({
-                                    id,
-                                    value: { ...value, role: id === member.id ? role : value.role },
-                                }))
-                            );
-
-                        return (
-                            <div style={style} key={key}>
-                                <InviteMember
-                                    {...member}
-                                    target={target}
-                                    key={`member-${member.id}`}
-                                    onRemove={onRemove}
-                                    onRoleChange={onRoleChange}
-                                />
-                            </div>
-                        );
-                    }}
-                    rowCount={members.length}
-                />
-            </div>
+                                return (
+                                    <div style={style} key={key}>
+                                        <InviteMember
+                                            {...member}
+                                            target={target}
+                                            key={`member-${member.id}`}
+                                            onRemove={onRemove}
+                                            onRoleChange={onRoleChange}
+                                        />
+                                    </div>
+                                );
+                            }}
+                            rowCount={members.length}
+                        />
+                    </div>
+                </CollapsibleContent>
+            </Collapsible>
         </div>
     );
 };

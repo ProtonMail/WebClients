@@ -37,6 +37,7 @@ export const parseShareResponse = async <T extends ShareType = ShareType>(
                 createTime: share.createTime,
                 eventId,
                 canAutofill: share.canAutofill,
+                expireTime: share.expireTime ?? null,
                 newUserInvitesReady: share.newUserInvitesReady,
                 owner: share.owner,
                 shared: share.shared,

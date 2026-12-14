@@ -108,6 +108,19 @@ describe('`migrate`', () => {
         expect(newContent.urls).not.toBeDefined();
         expect(newContent.autofillUrls).toEqual([]);
     });
+
+    test('should backfill `expireTime` on shares cached before the field existed', () => {
+        const state = rootReducer(undefined, { type: '__TEST__' });
+        const shareId = uniqueId();
+
+        state.shares[shareId] = { id: shareId } as any;
+        delete (state.shares[shareId] as any).expireTime;
+        const snapshotWithShare = { shareManagers: [[shareId, { share: { permission: 0 } }]] } as any;
+
+        const migration = migrate(state, snapshotWithShare, { from: '1.0.0', to: '2.0.0' });
+
+        expect(migration.shares[shareId].expireTime).toBeNull();
+    });
 });
 
 describe('`cacheGuard`', () => {

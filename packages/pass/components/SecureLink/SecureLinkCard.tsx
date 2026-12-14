@@ -40,7 +40,7 @@ export const SecureLinkCard: FC<Props> = ({
     const remaining = useMemo(
         () =>
             epochToRemainingDuration(expirationDate, {
-                format: (remainingTime) => c('Info').t`Expires in ${remainingTime}`,
+                format: (remaining) => c('Info').t`Expires in ${remaining}`,
             }),
         [expirationDate]
     );

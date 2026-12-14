@@ -12,6 +12,7 @@ import type { Share, ShareRole, ShareType } from '../../types/data/shares';
 import { truthy } from '../../utils/fp/predicates';
 import { api } from '../api/api';
 import { parseShareResponse } from './share.parser';
+import { isShareHidingSensitiveContent } from './share.predicates';
 
 export { getShareLatestEventId } from './share.keys';
 
@@ -41,7 +42,7 @@ export const requestShare = async (shareId: string, EventToken?: string) =>
 
 export const deleteShare = async (shareId: string) => api({ url: `pass/v1/share/${shareId}`, method: 'delete' });
 
-const mapShareMembers = (response: ActiveShareGetResponse[]) =>
+const mapShareMembers = (response: ActiveShareGetResponse[]): ShareMember[] =>
     response.map((member) => ({
         shareId: member.ShareID,
         name: member.UserName,
@@ -53,6 +54,7 @@ const mapShareMembers = (response: ActiveShareGetResponse[]) =>
         expireTime: member.ExpireTime,
         createTime: member.CreateTime,
         isGroupShare: member.IsGroupShare,
+        hideSensitiveContent: isShareHidingSensitiveContent({ flags: member.Flags }),
     }));
 
 export const loadItemMembers = async (shareId: string, itemId: string): Promise<ShareMember[]> =>
@@ -67,11 +69,22 @@ export const removeUserAccess = async ({ shareId, userShareId }: ShareRemoveMemb
         method: 'delete',
     });
 
-export const editMemberAccess = async ({ shareId, userShareId, shareRoleId }: ShareEditMemberAccessIntent) =>
+export const editMemberAccess = async ({
+    shareId,
+    userShareId,
+    shareRoleId,
+    expireTime,
+    hideSensitiveContent,
+}: ShareEditMemberAccessIntent) =>
     api({
         url: `pass/v1/share/${shareId}/user/${userShareId}`,
         method: 'put',
-        data: { ShareRoleID: shareRoleId, ExpireTime: null },
+        data: {
+            ...(shareRoleId !== undefined ? { ShareRoleID: shareRoleId } : {}),
+            /** The API reads `null` as "leave unchanged": `0` removes the expiration */
+            ...(expireTime !== undefined ? { ExpireTime: expireTime ?? 0 } : {}),
+            ...(hideSensitiveContent !== undefined ? { HideSensitiveContent: hideSensitiveContent } : {}),
+        },
     });
 
 /** Pass full `SharesState` to reuse existing event IDs and avoid

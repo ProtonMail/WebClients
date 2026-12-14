@@ -41,12 +41,12 @@ function* createInviteWorker(
          * proton user, `publicKey` will be `undefined` and we should
          * treat it as as a new user invite */
         const membersDTO: InviteMemberDTO[] = yield Promise.all(
-            members.map<Promise<InviteMemberDTO>>(async ({ value: { email, role, hideSensitiveContent } }) => ({
+            members.map<Promise<InviteMemberDTO>>(async ({ value: { email, role, hideSensitiveContent, expirationTime } }) => ({
                 email: email,
                 publicKey: await getPrimaryPublicKeyForEmail(email),
                 role,
-                /** `HideSensitiveContent` is only allowed by the API for Viewer invites */
                 hideSensitiveContent: role === ShareRole.READ ? hideSensitiveContent : false,
+                expirationTime: role === ShareRole.MANAGER ? null : expirationTime,
             }))
         );
 

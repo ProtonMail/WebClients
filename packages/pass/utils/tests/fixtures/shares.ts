@@ -17,6 +17,7 @@ export const createTestShare = (overrides: Partial<Share> = {}): Share => ({
     content: { name: 'Test', description: '', display: {} },
     createTime: 0,
     canAutofill: undefined,
+    expireTime: null,
     newUserInvitesReady: 0,
     owner: false,
     shared: false,

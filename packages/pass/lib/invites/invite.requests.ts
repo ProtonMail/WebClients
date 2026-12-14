@@ -143,7 +143,7 @@ export const createUserInvites = async (
                 method: 'post',
                 data: {
                     Invites: await Promise.all(
-                        batch.map(({ email, role, publicKey, hideSensitiveContent }) =>
+                        batch.map(({ email, role, publicKey, hideSensitiveContent, expirationTime }) =>
                             PassCrypto.createInvite({
                                 shareId,
                                 email,
@@ -152,6 +152,7 @@ export const createUserInvites = async (
                                 itemId,
                                 targetKeys,
                                 hideSensitiveContent,
+                                expirationTime,
                             })
                         )
                     ),
@@ -180,13 +181,14 @@ export const createNewUserInvites = async (
                 method: 'post',
                 data: {
                     NewUserInvites: await Promise.all(
-                        batch.map(({ email, role, hideSensitiveContent }) =>
+                        batch.map(({ email, role, hideSensitiveContent, expirationTime }) =>
                             PassCrypto.createNewUserInvite({
                                 email,
                                 role,
                                 shareId,
                                 itemId,
                                 hideSensitiveContent,
+                                expirationTime,
                             })
                         )
                     ),
