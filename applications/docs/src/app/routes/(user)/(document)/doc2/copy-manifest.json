@@ -277,7 +277,7 @@
     "source": "applications/docs/src/app/components/document/DocumentLayout/DocumentHeader/ConnectionStatus.tsx",
     "sourceCommit": "b40af496a3403a74e064bbb73ad6b8af7116ae32",
     "copiedIn": "710e9cb2cecc1707b39748e4270ddb38ee32d364",
-    "notes": "The pills and their strings, extended in 6df02b0f3f5 with the source unchanged. Driven by the SDK's session snapshot; no retry on hover."
+    "notes": "The pills and their strings, extended in 6df02b0f3f5 with the source unchanged. Driven by the SDK's session snapshot; no retry on hover. A stop while the browser is online shows Can't connect, with words for its condition, where the source says Offline for every disconnection (R-1108)."
   },
   {
     "doc2": "__components/SessionStatus.tsx",

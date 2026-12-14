@@ -1,16 +1,19 @@
 import { type ReactNode, useEffect, useState } from 'react'
 
 import { Button } from '@proton/atoms/Button/Button'
+import useOnline from '@proton/components/hooks/useOnline'
 import { IcArrowRotateRight } from '@proton/icons/icons/IcArrowRotateRight'
 import { IcExclamationCircle } from '@proton/icons/icons/IcExclamationCircle'
 import { IcLock } from '@proton/icons/icons/IcLock'
 import { IcLockCheck } from '@proton/icons/icons/IcLockCheck'
-import type { SessionSnapshot } from '@proton-docs/realtime-sdk'
+import type { SessionSnapshot, SessionStatus as SDKSessionStatus } from '@proton-docs/realtime-sdk'
 import { c } from 'ttag'
 
 import { Pill } from '~/components/document/DocumentLayout/DocumentHeader/Pill'
 import { PopoverPill } from '~/components/document/DocumentLayout/DocumentHeader/PopoverPill'
 import { ArrowsRotate, CloudSlashIcon } from '~/components/document/DocumentLayout/DocumentHeader/icons'
+
+import { isAutoRetried } from '../__utils/useAutoRetry'
 
 /**
  * No spinner for a session that opens fast. Mirrors
@@ -38,18 +41,20 @@ export type SessionStatusProps = {
  * Adapted from `applications/docs/src/app/components/document/DocumentLayout/DocumentHeader/ConnectionStatus.tsx`,
  * which imports docs-core: /doc's header pills, mapped from the session's snapshot: its connection, whether it can be
  * edited, and how far its edits are delivered. The element carries the snapshot's `data-status` and `data-delivery` as
- * they are, for verification. A stopped session shows /doc's Offline pill, as /doc does whatever closed its connection,
- * with the condition as its disconnection code, and a retry when the SDK calls the stop retryable; what doc2 does past
+ * they are, for verification. A stopped session shows, with the condition as its disconnection code and a retry when
+ * the SDK calls the stop retryable: /doc's Offline pill while the browser is offline, and otherwise a Can't connect pill
+ * that says why by the stop's condition, where /doc says Offline whatever closed its connection. What doc2 does past
  * that for some conditions, such as an alert or a retry, happens in `useStopFollowUps`, and its own retry of a stop
  * once the user is back in `useAutoRetry`.
  */
 export function SessionStatus({ snapshot, onRetry }: SessionStatusProps) {
   const { status, delivery } = snapshot
+  const online = useOnline()
   const opening = useIsFirstOpening(snapshot)
   const openingShown = useShownAfter(opening, OPENING_SHOWN_AFTER_MS)
   const saving = useShownForAtLeast(delivery === 'pending', SAVING_SHOWN_FOR_AT_LEAST_MS)
 
-  const connectionPill = opening ? openingShown && <OpeningPill /> : getConnectionPill(snapshot)
+  const connectionPill = opening ? openingShown && <OpeningPill /> : getConnectionPill(snapshot, online)
   const readOnlyReason = getReadOnlyReason(snapshot)
   const readOnlyPill = readOnlyReason && <ReadOnlyPill>{readOnlyReason}</ReadOnlyPill>
   let deliveryPill = null
@@ -81,7 +86,7 @@ export function SessionStatus({ snapshot, onRetry }: SessionStatusProps) {
 }
 
 /** The pill for the connection once the session has opened; none while connected, or for a status not known yet */
-function getConnectionPill({ status }: SessionSnapshot) {
+function getConnectionPill({ status }: SessionSnapshot, online: boolean) {
   switch (status.name) {
     case 'idle':
     case 'ready':
@@ -104,18 +109,45 @@ function getConnectionPill({ status }: SessionSnapshot) {
       if (status.condition === 'linkRevoked') {
         return <LinkRevokedPill />
       }
+      if (online) {
+        return (
+          <OfflinePill cantConnect>
+            <div>{getStopExplanation(status)}</div>
+            <DisconnectionCode condition={status.condition} />
+          </OfflinePill>
+        )
+      }
       return (
         <OfflinePill>
           <div>{c('Info')
             .t`Looks like you're offline. The document can not be edited while you are offline. Please check your device's connectivity.`}</div>
-          <div className="color-weak pt-4" data-testid="network-status-offline-info">
-            Disconnection error code: {status.condition}
-          </div>
+          <DisconnectionCode condition={status.condition} />
         </OfflinePill>
       )
     default:
       return null
   }
+}
+
+/** Why a session stopped while the browser is online, in place of /doc's offline words */
+function getStopExplanation(status: Extract<SDKSessionStatus, { name: 'stopped' }>): string {
+  if (isAutoRetried(status)) {
+    return c('Info')
+      .t`We can't reach the server right now, so the document can't be edited. We'll try to reconnect when you're back on this page.`
+  }
+  if (status.retryable) {
+    return c('Info')
+      .t`The document is temporarily unavailable, so it can't be edited. Please try again in a few minutes.`
+  }
+  return c('Info').t`The document can't be edited right now. Please refresh the page.`
+}
+
+function DisconnectionCode({ condition }: { condition: string }) {
+  return (
+    <div className="color-weak pt-4" data-testid="network-status-offline-info">
+      Disconnection error code: {condition}
+    </div>
+  )
 }
 
 /**
@@ -150,27 +182,34 @@ function OpeningPill() {
   )
 }
 
-/** /doc's Offline pill, which /doc shows whatever closed its connection */
-function OfflinePill({ children }: { children: ReactNode }) {
+/**
+ * /doc's Offline pill, which /doc shows whatever closed its connection. `cantConnect`: titled Can't connect instead, as
+ * doc2's Loading Screen titles a session that stops before it opens, for a stop while the browser is online.
+ */
+function OfflinePill({ cantConnect = false, children }: { cantConnect?: boolean; children: ReactNode }) {
+  const title = cantConnect ? c('Title').t`Can't connect` : c('Title').t`Offline`
   return (
     <PopoverPill
       title={
-        <div className="flex gap-2" data-testid="network-status-offline">
+        <div
+          className="flex gap-2"
+          data-testid={cantConnect ? 'network-status-cant-connect' : 'network-status-offline'}
+        >
           <CloudSlashIcon className="h-6 w-6 fill-current" />
-          <span>{c('Title').t`Offline`}</span>
+          <span>{title}</span>
         </div>
       }
       content={children}
     >
       <CloudSlashIcon className="h-4 w-4 fill-current" />
-      <span className={LABEL_CLASS}>{c('Info').t`Offline`}</span>
+      <span className={LABEL_CLASS}>{cantConnect ? c('Info').t`Can't connect` : c('Info').t`Offline`}</span>
     </PopoverPill>
   )
 }
 
 /**
  * Why the session can't be edited, for the Read-only pill; none while it can, before it holds a base state, or once
- * stopped, which the Offline pill shows as /doc does
+ * stopped, which the connection pill shows
  */
 function getReadOnlyReason({ status, editing }: SessionSnapshot): string | undefined {
   if (status.name === 'stopped') {
