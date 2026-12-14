@@ -1043,7 +1043,7 @@
         "Gestiona la subscripció"
       ],
       "Manage subscriptions": [
-        "Gestiona la subscripció"
+        "Gestiona les subscripcions"
       ],
       "Manage users/addresses": [
         "Gestiona usuaris/adreces"
@@ -1292,7 +1292,7 @@
         "Revisa els canvis"
       ],
       "Review options": [
-        "Reviseu les opcions"
+        "Revisa les opcions"
       ],
       "Review recovery options": [
         "Revisa les opcions de recuperació"
@@ -1418,7 +1418,7 @@
         "Configura el reenviament de correu"
       ],
       "Set up recovery": [
-        "Configureu la recuperació"
+        "Configura la recuperació"
       ],
       "Settings": [
         "Preferències"
@@ -1493,7 +1493,7 @@
         "Inicia el xat en directe"
       ],
       "Start over": [
-        "Comença de nou"
+        "Torna a començar"
       ],
       "Start subscription": [
         "Inicia la subscripció"
@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "El compte gratuït de ${ MAIL_APP_NAME } ve amb emmagatzematge limitat, de manera que només importarem els vostres correus electrònics més recents de Gmail."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "El xifratge d'extrem a extrem de ${ BRAND_NAME } fa que només l'administrador us pugui desbloquejar les dades si perdeu la contrasenya."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Això us permet recuperar l'accés al compte de ${ BRAND_NAME } si perdeu la contrasenya."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Això us permet recuperar l'accés al compte de ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5671,13 +5683,16 @@
         "La vostra importació no es processarà."
       ],
       "Your organization manages your password. Contact your administrator to reset it.": [
-        "La vostra organització gestiona la vostra contrasenya. Poseu-vos en contacte amb l'administrador per restablir-la."
+        "La vostra organització us gestiona la contrasenya. Poseu-vos en contacte amb l'administrador per a restablir-la."
       ],
       "Your password couldn't be reset. Please try again.": [
         "No s'ha pogut restablir la contrasenya. Torneu-ho a provar."
       ],
       "Zero keys reactivated": [
         "Cap clau s'ha reactivat"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "El fitxer és massa gran. El logo ha de tenir com a màxim 10 MB."
       ]
     },
     "error": {
@@ -7245,7 +7260,7 @@
         "S'esborrarà ${ nameElement } de la vostra llista d'autoritzats."
       ],
       "${ nameElement } will be removed from your block list.": [
-        "S'eliminarà ${ nameElement } de la vostra llista de bloquejats."
+        "S'esborrarà ${ nameElement } de la vostra llista de bloquejats."
       ],
       "${ nameElement } will be removed from your spam list.": [
         "S'esborrarà ${ nameElement } de la vostra llista de correu brossa."
@@ -9501,7 +9516,7 @@
         "Per a garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per telèfon**."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
-        "Per garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per correu electrònic** desactivada."
+        "Per a garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per correu electrònic** desactivada."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
         "Per a garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per telèfon** desactivada."
@@ -10190,7 +10205,7 @@
         "La vostra organització ha desactivat la creació de testimonis d'accés personal. Activeu-la abans d'afegir comptes de servei."
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
-        "La vostra organització gestiona el vostre compte. Compartiu aquest codi de confirmació amb un administrador de la vostra organització perquè pugui aprovar el restabliment de la contrasenya."
+        "La vostra organització us gestiona el compte. Compartiu aquest codi de confirmació amb un administrador de l'organització perquè pugui aprovar el restabliment de la contrasenya."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "La vostra organització utilitza un inici de sessió únic (SSO). Premeu Inicia la sessió per a continuar amb el vostre proveïdor SSO."
@@ -10252,6 +10267,12 @@
       ],
       "Zoom meeting": [
         "reunió de Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } només està disponible per a comptes nous."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "La vostra organització us gestiona el correu electrònic de recuperació. Poseu-vos en contacte amb l'administrador per a canviar-lo."
       ]
     },
     "info": {
@@ -11505,6 +11526,9 @@
       ],
       "ZIP code": [
         "Codi postal"
+      ],
+      "Scrollable content": [
+        "Contingut desplaçable"
       ]
     },
     "label": {
@@ -12286,7 +12310,7 @@
         "Aproveu-ho només si heu confirmat aquesta sol·licitud amb l'usuari. Tot seguit, establirà una contrasenya nova."
       ],
       "Approve password reset?": [
-        "Voleu aprovar el restabliment de contrasenya?"
+        "Voleu aprovar el restabliment de la contrasenya?"
       ],
       "Approve password resets?": [
         "Voleu aprovar els restabliments de contrasenya?"
@@ -12308,6 +12332,9 @@
       ],
       "Requested at": [
         "S'ha sol·licitat el"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aproveu-ho només si heu confirmat aquesta sol·licitud amb l'usuari. Això li tancarà la sessió a tots els dispositius i, tot seguit, haurà d'establir una contrasenya nova."
       ]
     },
     "Members table usage": {
@@ -13383,7 +13410,7 @@
         "Personalitzeu la vostra signatura de correu electrònic amb logos, imatges, icones de xarxes socials, enllaços als detalls de contacte, etc."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu, per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
+        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Evita que ${ BRAND_NAME } o tercers accedeixin als missatges. Les úniques persones que poden llegir els missatges són el remitent i el destinatari previst."
@@ -14221,6 +14248,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Els usuaris veuran el vostre logo en lloc de la icona de ${ BRAND_NAME } quan iniciïn la sessió a les nostres aplicacions web."
+      ],
+      "Square image": [
+        "Imatge quadrada"
       ]
     },
     "orgidentity": {
@@ -14812,10 +14842,10 @@
     },
     "Payments.Saved payment method details": {
       "Apple Pay - card ending in ${ Last4 }": [
-        "Apple Pay - targeta acabada en ${ Last4 }"
+        "Apple Pay: targeta acabada en ${ Last4 }"
       ],
       "Bank transfer - ${ iban }": [
-        "Transferència bancària - ${ iban }"
+        "Transferència bancària: ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - targeta acabada en ${ Last4 }"
@@ -15237,7 +15267,7 @@
         "No us quedeu sense accés al compte de ${ BRAND_NAME }"
       ],
       "Excellent recovery setup": [
-        "Configuració de recuperació excel·lent"
+        "La configuració de recuperació és excel·lent"
       ],
       "How you increased your account protection": [
         "Com heu augmentat la protecció del compte"
@@ -15452,7 +15482,7 @@
         "Fa temps que faig servir ${ BRAND_NAME } i he pensat que us podria agradar. És un correu electrònic segur, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la privacitat. Creeu un compte amb aquest enllaç per a rebre ${ refereeRewardAmount } de descompte en la vostra propera subscripció: ${ referralLink }"
       ],
       "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
-        "Fa temps que faig servir ${ BRAND_NAME } i he pensat que al vostre equip li podria agradar. És un servei segur de correu electrònic, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la vostra privacitat. Registreu-vos amb aquest enllaç per obtenir ${ refereeRewardAmount } de descompte en el vostre primer any de ${ BRAND_NAME } per a empreses: ${ referralLink }"
+        "Fa temps que faig servir ${ BRAND_NAME } i he pensat que al vostre equip li podria agradar. És un servei segur de correu electrònic, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la vostra privacitat. Registreu-vos amb aquest enllaç per a obtenir ${ refereeRewardAmount } de descompte en el vostre primer any de ${ BRAND_NAME } per a empreses: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
         "Si cancel·leu abans, baixareu de categoria a ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } quan acabi la prova. Si no cancel·leu, el vostre pla complet començarà i rebreu **${ referrerRewardAmount }** en crèdits."
@@ -19684,7 +19714,7 @@
         "Aplicacions i serveis de tercers"
       ],
       "To preview this spreadsheet, download it.": [
-        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+        "Per a previsualitzar aquest full de càlcul, descarregueu-lo."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
@@ -19889,6 +19919,15 @@
       ],
       "Your subscriptions": [
         "Les vostres subscripcions"
+      ],
+      "Create gateway": [
+        "Crea una passarel·la"
+      ],
+      "Edit gateway": [
+        "Editar la passarel·la"
+      ],
+      "Recovery options": [
+        "Opcions de recuperació"
       ]
     },
     "Title for payment methods table": {
@@ -20191,6 +20230,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La frase de recuperació ha caducat. Aconseguiu-ne una de nova per a poder recuperar les dades."
+      ],
+      "People who trust you to request access to their account": [
+        "Persones que confien en vosaltres per sol·licitar l'accés al seu compte"
       ]
     },
     "tooltip": {

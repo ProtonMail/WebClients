@@ -296,13 +296,13 @@
         "${ BRAND_NAME }-butik"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Om ${ name }"
@@ -1442,7 +1442,7 @@
         "Visa alla"
       ],
       "Show load history for ${ ip }": [
-        "Visa laddningshistorik för ${ ip }"
+        "Visa belastningshistorik för ${ ip }"
       ],
       "Show more": [
         "Visa mer"
@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ],
+      "for the first month": [
+        "för den första månaden"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ditt kostnadsfria ${ MAIL_APP_NAME }-konto har begränsat lagringsutrymme, så vi kommer bara att importera dina senaste Gmail-e-postmeddelanden."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME }s end-to-end-kryptering innebär att endast din administratör kan låsa upp din data om du förlorar ditt lösenord."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto om du förlorar ditt lösenord."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Detta låter dig återfå åtkomst till ditt ${ BRAND_NAME }-konto."
       ]
     },
     "description": {
@@ -5678,6 +5690,9 @@
       ],
       "Zero keys reactivated": [
         "Noll nycklar återaktiverade"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Fil för stor. Din logga måste vara 10 MB eller mindre."
       ]
     },
     "error": {
@@ -8615,7 +8630,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -10255,6 +10270,12 @@
       ],
       "Zoom meeting": [
         "Zoom-möte"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } är endast tillgängligt för nya konton."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Din organisation hanterar din e-postadress för återställning. Kontakta din administratör för att ändra den."
       ]
     },
     "info": {
@@ -11508,6 +11529,9 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ]
     },
     "label": {
@@ -12311,6 +12335,9 @@
       ],
       "Requested at": [
         "Begärd på"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Godkänn endast om du har bekräftat denna begäran med användaren. Detta kommer att logga ut användaren från alla dennes enheter, och användaren kommer sedan att ställa in ett nytt lösenord."
       ]
     },
     "Members table usage": {
@@ -14224,6 +14251,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Användare kommer att se din logga istället för ${ BRAND_NAME }-ikonen när de är inloggade på våra webbappar."
+      ],
+      "Square image": [
+        "Fyrkantig bild"
       ]
     },
     "orgidentity": {
@@ -19898,6 +19928,15 @@
       ],
       "Your subscriptions": [
         "Din prenumeration"
+      ],
+      "Create gateway": [
+        "Skapa gateway"
+      ],
+      "Edit gateway": [
+        "Redigera gateway"
+      ],
+      "Recovery options": [
+        "Återställningsalternativ"
       ]
     },
     "Title for payment methods table": {
@@ -20200,6 +20239,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Din återställningsfras är föråldrad. Skaffa en ny så att du fortfarande kan återställa din data."
+      ],
+      "People who trust you to request access to their account": [
+        "Personer som ger dig förtroendet att begära åtkomst till deras konto"
       ]
     },
     "tooltip": {

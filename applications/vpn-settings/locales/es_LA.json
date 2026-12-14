@@ -296,13 +296,13 @@
         "Tienda ${ BRAND_NAME }"
       ],
       "24h": [
-        "24h"
+        "24 h"
       ],
       "30d": [
-        "30d"
+        "30 d"
       ],
       "7d": [
-        "7d"
+        "7 d"
       ],
       "About ${ name }": [
         "Acerca de ${ name }"
@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/usuario al mes"
+      ],
+      "for the first month": [
+        "por el primer mes"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Su cuenta gratuita de ${ MAIL_APP_NAME } incluye almacenamiento limitado, así que solo importaremos sus correos electrónicos de Gmail más recientes."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "El cifrado de extremo a extremo de ${ BRAND_NAME } significa que solo su administrador puede desbloquear sus datos si pierde la contraseña."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME } si pierde la contraseña."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Esto le permite recuperar el acceso a su cuenta de ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5666,6 +5678,21 @@
       ],
       "Zero keys reactivated": [
         "Ninguna clave reactivada"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Archivo demasiado grande. El logo debe ser 10 MB o menos."
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "No se pueden usar los archivos de recuperación porque su cuenta no tiene ningún archivo de recuperación activo. Pruebe otro método de recuperación."
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "El archivo cargado no es un archivo de recuperación ni una clave privada. Compruebe el archivo e intente de nuevo."
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Estos archivos de recuperación no coinciden con los datos de recuperación actuales de su cuenta. Puede que estén desactualizados o que pertenezcan a otra cuenta. Pruebe otro método de recuperación."
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "Este archivo de recuperación no coincide con los datos de recuperación actuales de su cuenta. Puede que esté desactualizado o que pertenezca a otra cuenta. Pruebe otro método de recuperación."
       ]
     },
     "error": {
@@ -10243,6 +10270,12 @@
       ],
       "Zoom meeting": [
         "reunión de Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } solo está disponible para cuentas nuevas."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Su organización gestiona su correo de recuperación. Contacte con el administrador para cambiarlo."
       ]
     },
     "info": {
@@ -11496,6 +11529,9 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ]
     },
     "label": {
@@ -12299,6 +12335,9 @@
       ],
       "Requested at": [
         "Solicitado el"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Apruebe la solicitud únicamente si la ha confirmado con el usuario. Esto cerrará la sesión en todos sus dispositivos y luego deberá establecer una contraseña nueva."
       ]
     },
     "Members table usage": {
@@ -14212,6 +14251,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Los usuarios verán su logo en lugar del ícono de ${ BRAND_NAME } cuando inicien sesión en la app web."
+      ],
+      "Square image": [
+        "Imagen cuadrada"
       ]
     },
     "orgidentity": {
@@ -19877,6 +19919,15 @@
       ],
       "Your subscriptions": [
         "Sus suscripciones"
+      ],
+      "Create gateway": [
+        "Crear puerta de enlace"
+      ],
+      "Edit gateway": [
+        "Editar puerta de enlace"
+      ],
+      "Recovery options": [
+        "Opciones de recuperación"
       ]
     },
     "Title for payment methods table": {
@@ -20179,6 +20230,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Su frase de recuperación está desactualizada. Obtenga una nueva para que aún pueda recuperar sus datos."
+      ],
+      "People who trust you to request access to their account": [
+        "Las personas que confían en usted para solicitar acceso a sus cuentas"
       ]
     },
     "tooltip": {

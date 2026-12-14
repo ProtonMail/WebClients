@@ -1650,6 +1650,9 @@
       ],
       "Zoom out": [
         "축소"
+      ],
+      "Manage subscriptions": [
+        "구독 관리"
       ]
     },
     "action": {
@@ -9750,6 +9753,39 @@
       ],
       "Zoom meeting": [
         "Zoom 미팅"
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "By turning this on, you’ll only be able to sign in with your username, **${ username }**, or with **${ firstEmail }**.": [
+        "활성화하면, 사용자 이름 **${ username }** 또는 **${ firstEmail }**(으)로만 로그인할 수 있습니다."
+      ],
+      "To continuously improve our services, we sometimes collect data to monitor the proper functioning of our applications. **This information is not shared with any 3rd-party services.**": [
+        "서비스의 지속적인 개선과 애플리케이션의 적절한 기능을 모니터링하기 위해 당사에서 동의하에 데이터를 수집할 수 있습니다. **해당 정보는 제3자 서비스와 공유되지 않습니다.**"
+      ],
+      "To ensure the highest possible security of your account, disable **Recovery by phone**.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **이메일로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
+        "최상의 계정 보안 상태를 유지하기 위해, **휴대폰으로 복구** 비활성화 상태를 유지하세요."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }** 또는 **${ secondEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**, **${ secondEmail }** 또는 **${ thirdEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
+        "로그인이 제한되는 경우 회원님의 사용자 이름인 **${ username }**(이)나 **${ firstEmail }**(으)로만 로그인할 수 있도록 제한됩니다. 다른 이메일 주소로는 로그인에 사용할 수 없습니다."
+      ],
+      "Your other email addresses won’t work for sign-in until you turn this off.": [
+        "다른 이메일 주소는 이 기능을 끄기 전까지는 로그인에 사용할 수 없습니다."
       ]
     },
     "info": {
@@ -10952,6 +10988,12 @@
       ],
       "ZIP code": [
         "우편번호"
+      ],
+      "Collect anonymous usage diagnostics": [
+        "익명 사용 진단 수집"
+      ],
+      "Total": [
+        "합계"
       ]
     },
     "label": {
@@ -12908,6 +12950,9 @@
       ],
       "Recovery checklist": [
         "복구 방법 체크리스트"
+      ],
+      "1-4 emails per year": [
+        "연간 1-4개 이메일"
       ]
     },
     "ngc_access_banner: action": {
@@ -18934,6 +18979,9 @@
       ],
       "Your subscriptions": [
         "구독"
+      ],
+      "Restrict sign-in?": [
+        "로그인을 제한하시겠습니까?"
       ]
     },
     "Title for payment methods table": {

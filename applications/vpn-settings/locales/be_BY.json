@@ -1151,7 +1151,7 @@
         "Прачытаць гісторыю"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -1722,6 +1722,15 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "24h": [
+        "24 гадзiны"
+      ],
+      "30d": [
+        "30 дзён"
+      ],
+      "7d": [
+        "7 дзён"
       ]
     },
     "action": {
@@ -1897,7 +1906,7 @@
         "Забар. непадпіс. пошту"
       ],
       "Disconnect": [
-        "Адключыцца"
+        "Адключыць"
       ],
       "Disconnect address “${ emailAddress }”": [
         "Адключыць адрас “${ emailAddress }”"
@@ -1933,7 +1942,7 @@
         "Даць дазвол для “${ emailAddress }”"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect address “${ emailAddress }”": [
         "Перападключыць адрас \"${ emailAddress }\""
@@ -5639,6 +5648,9 @@
       ],
       "Zero keys reactivated": [
         "Нуль ключоў паўторна актывавана"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
       ]
     },
     "error": {
@@ -10171,6 +10183,18 @@
       ],
       "Zoom meeting": [
         "сустрэчу па Zoom"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ]
     },
     "info": {
@@ -11430,6 +11454,18 @@
       ],
       "ZIP code": [
         "Паштовы індэкс"
+      ],
+      "Average load": [
+        "Сярэдняя нагрузка"
+      ],
+      "Now": [
+        "Цяпер"
+      ],
+      "Peak load": [
+        "Пікавая нагрузка"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ]
     },
     "label": {
@@ -14206,6 +14242,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Карыстальнікі будуць бачыць ваш лагатып замест значка ${ BRAND_NAME } пры ўваходзе ў нашу вэб-праграму."
+      ],
+      "Square image": [
+        "Квадратны відарыс"
       ]
     },
     "orgidentity": {
@@ -15303,6 +15342,9 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "Ваша сістэма аднаўлення з'яўляецца надзейнай, але ёсць некаторыя недахопы, якія варта выправіць. Кожны дададзены вамі параметр дапамагае ўзмацніць вашу сеткавую бяспеку."
+      ],
+      "Complete recovery setup": [
+        "Поўная наладка аднаўлення"
       ]
     },
     "Recovery score item": {
@@ -19996,6 +20038,15 @@
       ],
       "Your subscriptions": [
         "Вашы падпіскі"
+      ],
+      "Create gateway": [
+        "Стварэнне шлюза"
+      ],
+      "Edit gateway": [
+        "Рэдагаванне шлюза"
+      ],
+      "Recovery options": [
+        "Параметры аднаўлення"
       ]
     },
     "Title for payment methods table": {
@@ -20279,6 +20330,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ваш фраза аднаўлення больш не актуальная. Згенерыруйце новую фразу, каб вы ўсё яшчэ маглі аднавіць свае даныя."
+      ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ]
     },
     "tooltip": {

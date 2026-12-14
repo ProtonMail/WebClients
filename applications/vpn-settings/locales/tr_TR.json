@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/kullanıcı aylık"
+      ],
+      "for the first month": [
+        "ilk ay için"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ücretsiz ${ MAIL_APP_NAME } hesabınız sınırlı depolama alanıyla sunulduğu için yalnızca son Gmail e-postalarınız içe aktarılacak."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } uçtan uca şifreleme özelliği sayesinde parolanızı kaybettiğinizde verilerinizin kilidini yalnızca yöneticiniz açabilir."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Bu sayede parolanızı kaybettiğinizde ${ BRAND_NAME } hesabınıza yeniden erişebilirsiniz."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Bu sayede ${ BRAND_NAME } hesabınıza yeniden erişim sağlayabilirsiniz."
       ]
     },
     "description": {
@@ -5678,6 +5690,9 @@
       ],
       "Zero keys reactivated": [
         "Hiç bir anahtar yeniden kullanıma alınmadı"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Dosya çok büyük. Logonuz 10 MB veya daha küçük olmalı."
       ]
     },
     "error": {
@@ -10252,6 +10267,12 @@
       ],
       "Zoom meeting": [
         "Zoom görüşmesi"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } yalnızca yeni hesaplar için geçerlidir."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Kurtarma e-postanız kuruluşunuz tarafından yönetiliyor. Değiştirmek için yöneticinizle iletişime geçin."
       ]
     },
     "info": {
@@ -11505,6 +11526,9 @@
       ],
       "ZIP code": [
         "Posta kodu"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ]
     },
     "label": {
@@ -12308,6 +12332,9 @@
       ],
       "Requested at": [
         "İstekte bulunulan saat"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Bu talebi kullanıcıyla teyit ettiyseniz onaylayın. Bu işlem kullanıcının tüm aygıtlarından oturumunu kapatacak ve ardından yeni bir parola belirlemesini sağlayacak."
       ]
     },
     "Members table usage": {
@@ -14221,6 +14248,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Kullanıcılar internet uygulamalarımızda oturum açtıklarında ${ BRAND_NAME } simgesi yerine logonuzu görecekler."
+      ],
+      "Square image": [
+        "Kare resim"
       ]
     },
     "orgidentity": {
@@ -19886,6 +19916,15 @@
       ],
       "Your subscriptions": [
         "Abonelikleriniz"
+      ],
+      "Create gateway": [
+        "Ağ geçidi oluştur"
+      ],
+      "Edit gateway": [
+        "Ağ geçidini düzenle"
+      ],
+      "Recovery options": [
+        "Kurtarma seçenekleri"
       ]
     },
     "Title for payment methods table": {
@@ -20188,6 +20227,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Kurtarma ifadenizin geçerlilik süresi doldu. Verilerinizi kurtarabilmek için yeni bir tane alın."
+      ],
+      "People who trust you to request access to their account": [
+        "Hesaplarına erişim izni talep etmen için sana güvenen kişiler"
       ]
     },
     "tooltip": {

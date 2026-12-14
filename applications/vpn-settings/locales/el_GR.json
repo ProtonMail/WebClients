@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/χρήστη ανά μήνα"
+      ],
+      "for the first month": [
+        "για τον πρώτο μήνα"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Ο δωρεάν λογαριασμός σας ${ MAIL_APP_NAME } διαθέτει περιορισμένο αποθηκευτικό χώρο, επομένως θα εισάγουμε μόνο τα πιο πρόσφατα email σας στο Gmail."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Η διατερματική κρυπτογράφηση του ${ BRAND_NAME } σημαίνει ότι μόνο ο διαχειριστής σας μπορεί να ξεκλειδώσει τα δεδομένα σας, εάν χάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Αυτό σας επιτρέπει να ανακτήσετε την πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }, εάν χάσετε τον κωδικό πρόσβασής σας."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Αυτό σάς επιτρέπει να αποκτήσετε ξανά πρόσβαση στον λογαριασμό σας στο ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5678,6 +5690,9 @@
       ],
       "Zero keys reactivated": [
         "Τα Μηδενικά κλειδιά ενεργοποιήθηκαν ξανά"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Το αρχείο είναι πολύ μεγάλο. Το λογότυπό σας πρέπει να είναι 10 MB ή μικρότερο."
       ]
     },
     "error": {
@@ -10252,6 +10267,12 @@
       ],
       "Zoom meeting": [
         "Σύσκεψη Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "Το ${ planTitle } διατίθεται μόνο για νέους λογαριασμούς."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Ο οργανισμός σας διαχειρίζεται τη διεύθυνση ηλεκτρονικού ταχυδρομείου ανάκτησής σας. Επικοινωνήστε με τον διαχειριστή σας για να την αλλάξετε."
       ]
     },
     "info": {
@@ -11505,6 +11526,9 @@
       ],
       "ZIP code": [
         "Τ.Κ."
+      ],
+      "Scrollable content": [
+        "Περιεχόμενο με δυνατότητα κύλισης"
       ]
     },
     "label": {
@@ -12308,6 +12332,9 @@
       ],
       "Requested at": [
         "Ζητήθηκε στις"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Εγκρίνετε μόνο εάν έχετε επιβεβαιώσει αυτό το αίτημα με τον χρήστη. Με αυτόν τον τρόπο, ο χρήστης θα αποσυνδεθεί από όλες τις συσκευές του και, στη συνέχεια, θα ορίσει νέο κωδικό πρόσβασης."
       ]
     },
     "Members table usage": {
@@ -14221,6 +14248,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Οι χρήστες θα βλέπουν το λογότυπό σας αντί για το εικονίδιο του ${ BRAND_NAME } όταν είναι συνδεδεμένοι στις εφαρμογές ιστού μας."
+      ],
+      "Square image": [
+        "Τετράγωνη εικόνα"
       ]
     },
     "orgidentity": {
@@ -19886,6 +19916,15 @@
       ],
       "Your subscriptions": [
         "Οι συνδρομές σας"
+      ],
+      "Create gateway": [
+        "Δημιουργία πύλης"
+      ],
+      "Edit gateway": [
+        "Επεξεργασία πύλης"
+      ],
+      "Recovery options": [
+        "Επιλογές ανάκτησης"
       ]
     },
     "Title for payment methods table": {
@@ -20188,6 +20227,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Η φράση ανάκτησής σας δεν είναι πλέον έγκυρη. Αποκτήστε μια νέα, ώστε να μπορείτε να ανακτήσετε τα δεδομένα σας."
+      ],
+      "People who trust you to request access to their account": [
+        "Άτομα που σας εμπιστεύονται για να ζητήσετε πρόσβαση στον λογαριασμό τους"
       ]
     },
     "tooltip": {

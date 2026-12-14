@@ -1599,6 +1599,18 @@
       ],
       "Zoom out": [
         "Reduzir"
+      ],
+      "24h": [
+        "24 h"
+      ],
+      "30d": [
+        "30 d"
+      ],
+      "7d": [
+        "7 d"
+      ],
+      "Show load history for ${ ip }": [
+        "Mostrar histórico de carga para ${ ip }"
       ]
     },
     "action": {
@@ -3607,6 +3619,9 @@
       ],
       "/user per month": [
         "/utilizador por mês"
+      ],
+      "for the first month": [
+        "para o primeiro mês"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3899,6 +3914,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "A sua conta gratuita do ${ MAIL_APP_NAME } tem armazenamento limitado, pelo que apenas iremos importar os seus e-mails mais recentes do Gmail."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "A encriptação de ponta a ponta de ${ BRAND_NAME } significa que, se perder a sua palavra-passe, apenas o seu administrador pode desbloquear os seus dados."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Isto permite-lhe obter novamente o acesso à sua conta ${ BRAND_NAME } se perder a sua palavra-passe."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Isto permite-lhe obter novamente o acesso à sua conta ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5392,6 +5416,9 @@
       ],
       "Zero keys reactivated": [
         "Zero chaves reativadas"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "O ficheiro é muito grande. O seu logótipo tem de ter 10 MB ou menos."
       ]
     },
     "error": {
@@ -6234,7 +6261,7 @@
     },
     "Footer": {
       "${ BRAND_NAME }. Privacy by default.": [
-        "${ BRAND_NAME }. Privacidade por padrão."
+        "${ BRAND_NAME }. Privacidade por predefinição."
       ]
     },
     "Gateway monitor upsell": {
@@ -9669,6 +9696,15 @@
       ],
       "Zoom meeting": [
         "Reunião no Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } só está disponível para as novas contas."
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Nós recomendamos que tenha vários servidores em diferentes localizações para disponibilizar redundância."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "A sua organização gere o seu ''e-mail'' de recuperação. Contacte o seu administrador para o alterar."
       ]
     },
     "info": {
@@ -10874,6 +10910,18 @@
       ],
       "ZIP code": [
         "Código postal"
+      ],
+      "Average load": [
+        "Carga média"
+      ],
+      "Now": [
+        "Agora"
+      ],
+      "Peak load": [
+        "Carga máxima"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "label": {
@@ -11653,6 +11701,9 @@
       ],
       "Requested at": [
         "Solicitado em"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aprove apenas se confirmou este pedido com o utilizador. Isto irá terminar a sessão deles em todos os dispositivos, e depois eles irão definir uma palavra-passe."
       ]
     },
     "Members table usage": {
@@ -13458,6 +13509,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Os utilizadores verão o seu logo em vez do ícone da ${ BRAND_NAME } quando estiverem conectados nas nossas aplicações web."
+      ],
+      "Square image": [
+        "Imagem quadrada"
       ]
     },
     "orgidentity": {
@@ -18959,6 +19013,15 @@
       ],
       "Your subscriptions": [
         "As suas subscrições"
+      ],
+      "Create gateway": [
+        "Criar porta de entrada"
+      ],
+      "Edit gateway": [
+        "Editar porta de entrada"
+      ],
+      "Recovery options": [
+        "Opções de recuperação"
       ]
     },
     "Title for payment methods table": {
@@ -19251,6 +19314,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "A sua frase de recuperação está desatualizada. Obtenha uma nova para poder continuar a recuperar os seus dados."
+      ],
+      "People who trust you to request access to their account": [
+        "Pessoas que confiam em si para pedir acesso à respetiva conta"
       ]
     },
     "tooltip": {

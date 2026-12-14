@@ -3799,6 +3799,9 @@
       ],
       "/user per month": [
         "/utente al mese"
+      ],
+      "for the first month": [
+        "per il primo mese"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4094,6 +4097,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Il tuo account gratuito ${ MAIL_APP_NAME } ha un'archiviazione limitata, quindi importeremo solo le tue email di Gmail più recenti."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "La crittografia end-to-end di ${ BRAND_NAME } garantisce che solo il tuo amministratore può sbloccare i tuoi dati se perdi la password."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Questo ti permette di riottenere l'accesso al tuo account ${ BRAND_NAME } se perdi la password."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Questo ti permette di riottenere l'accesso al tuo account ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5678,6 +5690,9 @@
       ],
       "Zero keys reactivated": [
         "Chiavi zero riattivate"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "File troppo grande. Il tuo logo deve essere di 10 MB o più piccolo."
       ]
     },
     "error": {
@@ -10252,6 +10267,12 @@
       ],
       "Zoom meeting": [
         "Meeting Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } è disponibile solo per i nuovi account."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "La tua organizzazione gestisce il tuo indirizzo email di recupero. Contatta il tuo amministratore per modificarlo."
       ]
     },
     "info": {
@@ -11505,6 +11526,9 @@
       ],
       "ZIP code": [
         "Codice postale"
+      ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
       ]
     },
     "label": {
@@ -12308,6 +12332,9 @@
       ],
       "Requested at": [
         "Richiesto alle"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Approva solo dopo aver confermato la richiesta con l'utente. In questo modo l'utente verrà disconnesso da tutti i suoi dispositivi e potrà impostare una nuova password."
       ]
     },
     "Members table usage": {
@@ -14221,6 +14248,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Gli utenti vedranno il tuo logo invece dell'icona di ${ BRAND_NAME } quando accedono alle nostre app web."
+      ],
+      "Square image": [
+        "Immagine quadrata"
       ]
     },
     "orgidentity": {
@@ -19886,6 +19916,15 @@
       ],
       "Your subscriptions": [
         "I tuoi abbonamenti"
+      ],
+      "Create gateway": [
+        "Crea gateway"
+      ],
+      "Edit gateway": [
+        "Modifica gateway"
+      ],
+      "Recovery options": [
+        "Opzioni di recupero"
       ]
     },
     "Title for payment methods table": {
@@ -20188,6 +20227,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "La tua frase di recupero è scaduta. Richiedine una nuova per poter recuperare i tuoi dati."
+      ],
+      "People who trust you to request access to their account": [
+        "Persone che si fidano di te e ti chiedono l'accesso al loro account"
       ]
     },
     "tooltip": {

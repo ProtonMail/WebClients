@@ -3361,6 +3361,9 @@
       ],
       "/user per month": [
         "/مستخدم شهريًا"
+      ],
+      "for the first month": [
+        "للشهر الأول"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -3657,6 +3660,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "نظرًا لأن حسابك المجاني في ${ MAIL_APP_NAME } يتضمن مساحة تخزين محدودة، فسنستورد فقط أحدث رسائل Gmail لديك."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "يعني التشفير الشامل في ${ BRAND_NAME } أن المسؤول عن النظام هو الوحيد الذي يمكنه إلغاء قفل بياناتك في حال فقدان كلمة المرور الخاصة بك."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "يُتيح لك هذا استعادة الوصول إلى حسابك على ${ BRAND_NAME } في حال فقدان كلمة المرور."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "يسمح لك هذا باستعادة الوصول إلى حسابك على ${ BRAND_NAME }."
       ]
     },
     "description": {
@@ -5169,6 +5181,9 @@
       ],
       "Zero keys reactivated": [
         "صفر من المفاتيح تم اعادة تفعليه"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "الملف كبير جداً. يجب أن يكون حجم شعارك 10 ميجابايت أو أقل."
       ]
     },
     "error": {
@@ -9674,6 +9689,12 @@
       ],
       "Zoom meeting": [
         "اجتماع Zoom"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } متاح فقط للحسابات الجديدة."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "تتولى مؤسستك إدارة بريدك الإلكتروني المخصص للاسترداد. تواصل مع المسؤول لديك لتغييره."
       ]
     },
     "info": {
@@ -10879,6 +10900,9 @@
       ],
       "ZIP code": [
         "الرمز البريدي"
+      ],
+      "Scrollable content": [
+        "محتوى قابل للتمرير"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13435,6 +13459,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "سيرى المستخدمون شعارك بدلاً من أيقونة ${ BRAND_NAME } عند تسجيل الدخول إلى تطبيقات الويب الخاصة بنا."
+      ],
+      "Square image": [
+        "صورة مربعة"
       ]
     },
     "orgidentity": {
@@ -19084,6 +19111,15 @@
       ],
       "Your subscriptions": [
         "اشتراكاتك"
+      ],
+      "Create gateway": [
+        "إنشاء بوابة"
+      ],
+      "Edit gateway": [
+        "تعديل البوابة"
+      ],
+      "Recovery options": [
+        "خيارات الاسترداد"
       ]
     },
     "Title for payment methods table": {
@@ -19355,6 +19391,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "عبارة الاسترداد الخاصة بك قديمة. احصل على عبارة جديدة لتتمكن من استعادة بياناتك."
+      ],
+      "People who trust you to request access to their account": [
+        "الأشخاص الذين يثقون بك لطلب الوصول إلى حسابهم"
       ]
     },
     "tooltip": {
@@ -20160,6 +20199,11 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "بعد التحقق بنجاح، لا تقم بإزالة سجل TXT هذا لأنه ضروري لتأكيد استمرار امتلاكك للنطاق."
+      ]
+    },
+    "member_password_reset": {
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "لا تمنح الموافقة إلا بعد التأكد من المستخدم بشأن هذا الطلب. سيؤدي ذلك إلى تسجيل خروجه من جميع أجهزته، وسيتعين عليه بعد ذلك تعيين كلمة مرور جديدة."
       ]
     }
   }

@@ -1716,6 +1716,18 @@
       ],
       "Zoom out": [
         "Verkleinern"
+      ],
+      "24h": [
+        "24 Std."
+      ],
+      "30d": [
+        "30 T"
+      ],
+      "7d": [
+        "7 T"
+      ],
+      "Show load history for ${ ip }": [
+        "Lastverlauf für ${ ip } anzeigen"
       ]
     },
     "action": {
@@ -3778,6 +3790,9 @@
       ],
       "/user per month": [
         "/Benutzer pro Monat"
+      ],
+      "for the first month": [
+        "im ersten Monat"
       ]
     },
     "dark_web_monitoring: Action": {
@@ -4073,6 +4088,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Dein kostenloses ${ MAIL_APP_NAME }-Konto enthält begrenzten Speicherplatz, darum können wir nur deine aktuellsten Gmail-Nachrichten importieren."
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "Dank der Ende-zu-Ende-Verschlüsselung von ${ BRAND_NAME } kann nur dein Administrator deine Daten entsperren, falls du dein Passwort vergessen hast."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Auf diese Weise kannst du wieder Zugriff auf dein ${ BRAND_NAME }-Konto erhalten, falls du dein Passwort vergessen hast."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Auf diese Weise kannst du wieder Zugriff auf dein ${ BRAND_NAME }-Konto erhalten."
       ]
     },
     "description": {
@@ -5615,6 +5639,9 @@
       ],
       "Zero keys reactivated": [
         "Kein Schüssel wiederhergestellt"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Die Datei ist zu groß. Dein Logo darf maximal 10 MB groß sein."
       ]
     },
     "error": {
@@ -10126,6 +10153,12 @@
       ],
       "Zoom meeting": [
         "Zoom-Meeting"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "Wir empfehlen dringend, mehrere Server an verschiedenen Standorten vorzuhalten, um Redundanz zu gewährleisten."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "Deine Organisation verwaltet deine Wiederherstellungs-E-Mail-Adresse. Wende dich an deinen Administrator, um diese Adresse ändern zu lassen."
       ]
     },
     "info": {
@@ -11361,6 +11394,18 @@
       ],
       "ZIP code": [
         "Postleitzahl"
+      ],
+      "Average load": [
+        "Durchschnittliche Auslastung"
+      ],
+      "Now": [
+        "Jetzt"
+      ],
+      "Peak load": [
+        "Spitzenauslastung"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ]
     },
     "label": {
@@ -12164,6 +12209,9 @@
       ],
       "Requested at": [
         "Angefordert am"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Genehmige die Anfrage nur, wenn du sie mit dem Nutzer abgeklärt hast. Dadurch wird der Nutzer auf allen seinen Geräten abgemeldet und muss anschließend ein neues Passwort festlegen."
       ]
     },
     "Members table usage": {
@@ -14074,6 +14122,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Die Benutzer sehen dein Logo anstelle des ${ BRAND_NAME }-Symbols, wenn sie sich bei unseren Webanwendungen anmelden."
+      ],
+      "Square image": [
+        "Quadratisches Bild"
       ]
     },
     "orgidentity": {
@@ -19682,6 +19733,9 @@
       ],
       "Your subscriptions": [
         "Deine Abonnements"
+      ],
+      "Recovery options": [
+        "Wiederherstellungsoptionen"
       ]
     },
     "Title for payment methods table": {
@@ -19984,6 +20038,9 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "Ihre Wiederherstellungsphrase ist veraltet. Es wird eine neue benötigt, damit deine Daten weiterhin wiederhergestellt werden können."
+      ],
+      "People who trust you to request access to their account": [
+        "Personen, die dir zutrauen, für sie den Zugriff auf ihr Konto anzufordern"
       ]
     },
     "tooltip": {

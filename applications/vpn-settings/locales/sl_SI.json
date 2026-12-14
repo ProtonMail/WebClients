@@ -1372,10 +1372,10 @@
     },
     "Addon": {
       "${ domains } additional custom domain": [
-        "${ domains } dodatna domena po meri",
-        "${ domains } dodatni domeni po meri",
-        "${ domains } dodatne domene po meri",
-        "${ domains } dodatnih domen po meri"
+        "${ domains } additional custom domain",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains",
+        "${ domains } additional custom domains"
       ],
       "${ ips } dedicated VPN server": [
         "${ ips } namenski VPN strežnik",
@@ -1426,10 +1426,10 @@
         "${ seats } ${ MEET_APP_NAME } licenc"
       ],
       "${ seats } writing assistant seat": [
-        "${ seats } licenca za pomočnika pri pisanju",
-        "${ seats } licenci za pomočnika pri pisanju",
-        "${ seats } licence za pomočnika pri pisanju",
-        "${ seats } licenc za pomočnika pri pisanju"
+        "${ seats } writing assistant seat",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats",
+        "${ seats } writing assistant seats"
       ],
       "${ users } user": [
         "${ users } uporabnik",
@@ -3061,6 +3061,9 @@
       ],
       "/user per month": [
         "/uporabnik na mesec"
+      ],
+      "for the first month": [
+        "za prvi mesec"
       ]
     },
     "Default display name vcard": {
@@ -3218,7 +3221,7 @@
         "Za uvoz stikov iz Googla ali Outlooka ${ easySwitchLink }."
       ],
       "To start, give your organization a name.": [
-        "Za začetek imenujte svojo organizacijo."
+        "Za začetek poimenujte svojo organizacijo."
       ],
       "Track the status and activity of your referrals": [
         "Preverite stanje in dejavnost vaših priporočil"
@@ -3252,6 +3255,12 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "Vaš brezplačni račun ${ MAIL_APP_NAME } ima omejeno shrambo, zato bomo uvozili le vaša najnovejša e-poštna sporočila iz Gmaila."
+      ],
+      "You've connected ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of your connected accounts.": [
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslova Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslove Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov.",
+        "Povezali ste ${ MAX_SYNC_PAID_USER } naslovov Gmail. Če želite dodati še enega, najprej onemogočite enega od povezanih računov."
       ]
     },
     "description": {
@@ -3587,7 +3596,7 @@
     },
     "Email body for response to invitation": {
       "${ emailAddress } accepted your invitation to ${ eventTitle }": [
-        "${ emailAddress } sprejel vaše vabilo na ${ eventTitle }"
+        "${ emailAddress } je sprejel/a vaše vabilo na ${ eventTitle }"
       ],
       "${ emailAddress } declined your invitation to ${ eventTitle }": [
         "${ emailAddress } zavrnil vaše vabilo na ${ eventTitle }"
@@ -4184,7 +4193,7 @@
         "Pred dodajanjem uporabnika v organizacijo najprej omogočite podporo za več uporabnikov."
       ],
       "Please enter a valid postal code": [
-        "Prosimo vnesite veljavno poštno številko"
+        "Vnesite veljavno poštno številko"
       ],
       "Please fix the highlighted conflict to proceed.": [
         "Pred nadaljevanjem razrešite označeni spor.",
@@ -4416,6 +4425,9 @@
       ],
       "Zero keys reactivated": [
         "Nič ključev ponovno aktiviranih"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "Datoteka je prevelika. Vaš logotip mora biti velikosti do 10 MB.."
       ]
     },
     "error": {
@@ -5089,10 +5101,10 @@
         "Megabajtov"
       ],
       "Terabyte": [
-        "Terabajt",
-        "Terabajta",
-        "Terabajti",
-        "Terabajtov"
+        "Terabyte",
+        "Terabytes",
+        "Terabytes",
+        "Terabytes"
       ]
     },
     "Filter notification": {
@@ -7847,10 +7859,16 @@
         "YouTube"
       ],
       "You’ll also lose access to ${ boldPlanTitle } features:": [
-        "Prav tako izgubite dostop do ${ boldPlanTitle } možnosti:"
+        "Prav tako boste izgubite dostop do funkcij ${ boldPlanTitle }:"
       ],
       "Zoom meeting": [
         "sestanek prek Zooma"
+      ],
+      "You'll then be billed every ${ renewCycle } month at ${ renewAmountStr }. You can cancel at any time.": [
+        "Nato boste vsak ${ renewCycle } mesec prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsaka ${ renewCycle } meseca prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsake ${ renewCycle } mesece prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli.",
+        "Nato boste vsakih ${ renewCycle } mesecev prejeli račun v znesku ${ renewAmountStr }. Prekličete lahko kadarkoli."
       ]
     },
     "info": {
@@ -7908,16 +7926,16 @@
     },
     "Info: partial": {
       "${ selectedFoldersCount } folder selected": [
-        "${ selectedFoldersCount } izbrana mapa",
-        "${ selectedFoldersCount } izbrani mapi",
-        "${ selectedFoldersCount } izbrane mape",
-        "${ selectedFoldersCount } izbranih map"
+        "${ selectedFoldersCount } folder selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected",
+        "${ selectedFoldersCount } folders selected"
       ],
       "${ selectedFoldersCount } label selected": [
-        "${ selectedFoldersCount } izbrana oznaka",
-        "${ selectedFoldersCount } izbrani oznaki",
-        "${ selectedFoldersCount } izbrane oznake",
-        "${ selectedFoldersCount } izbranih oznak"
+        "${ selectedFoldersCount } label selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected",
+        "${ selectedFoldersCount } labels selected"
       ]
     },
     "Info; access rights for shared calendar": {
@@ -8707,7 +8725,7 @@
         "Možnosti naročnine"
       ],
       "Sync with system": [
-        "Usklajeno s sistemom"
+        "Uskladi s sistemom"
       ],
       "System information": [
         "Podatki o sistemu"
@@ -8795,6 +8813,9 @@
       ],
       "ZIP code": [
         "Poštna številka"
+      ],
+      "Scrollable content": [
+        "Vsebina, po kateri se lahko pomikate"
       ]
     },
     "label": {
@@ -10052,6 +10073,12 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Pregledujemo temni splet in preverjamo, ali so bili razkriti naslovi ali vzdevki ${ BRAND_NAME }. V primeru uhajanja podatkov vas bomo o tem obvestili."
+      ],
+      "Appointment scheduling with ${ n } booking page": [
+        "Sestanek načrtovan z ${ n } stranjo za rezervacijo",
+        "Sestanek načrtovan z ${ n } stranema za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo",
+        "Sestanek načrtovan s ${ n } stranmi za rezervacijo"
       ]
     },
     "new_plans: feature highlight": {
@@ -10960,6 +10987,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Uporabniki bodo videli vaš logotip namesto ikone ${ BRAND_NAME }, ko bodo prijavljeni v naše spletne aplikacije."
+      ],
+      "Square image": [
+        "Kvadratna slika"
       ]
     },
     "orgidentity": {
@@ -11326,6 +11356,12 @@
       ],
       "Your subscription currently has an existing discount. Moving to this new promotion means that the existing discount will no longer be applied.": [
         "Vaša naročnina trenutno vsebuje obstoječi popust. Premik na to novo promocijo pomeni, da obstoječi popust ne bo več veljal."
+      ],
+      "The specially discounted price of ${ priceWithDiscount } is valid for ${ couponRedemptions } month. Then it will automatically be renewed at ${ renewPriceStr } for 1 month. You can cancel at any time.": [
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesec. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } meseca. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesece. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete.",
+        "Izredno znižana cena ${ priceWithDiscount } velja za ${ couponRedemptions } mesecev. Potem se bo samodejno podaljšala mesečno za ${ renewPriceStr }. Naročnino lahko kadarkoli prekinete."
       ]
     },
     "Payments.Error": {
@@ -12100,16 +12136,16 @@
     },
     "session_recovery:available:info": {
       "${ timeRemaining.inDays } day": [
-        "${ timeRemaining.inDays } dan",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni",
-        "${ timeRemaining.inDays } dni"
+        "${ timeRemaining.inDays } day",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days",
+        "${ timeRemaining.inDays } days"
       ],
       "${ timeRemaining.inHours } hour": [
-        "${ timeRemaining.inHours } ura",
-        "${ timeRemaining.inHours } uri",
-        "${ timeRemaining.inHours } ure",
-        "${ timeRemaining.inHours } ur"
+        "${ timeRemaining.inHours } hour",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours",
+        "${ timeRemaining.inHours } hours"
       ],
       "Didn’t make this request?": [
         "Tega niste zahtevali?"
@@ -12124,16 +12160,16 @@
         "Za spremembo gesla, vas prosimo, da uporabite prijavljeno napravo (v sejo, kjer je bila zahteva za spremembo gesla začeta)."
       ],
       "This permission expires in ${ timeRemaining.inDays } day": [
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dnevu.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh.",
-        "To dovoljenje poteče v ${ timeRemaining.inDays } dneh."
+        "This permission expires in ${ timeRemaining.inDays } day",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days",
+        "This permission expires in ${ timeRemaining.inDays } days"
       ],
       "This permission expires in ${ timeRemaining.inHours } hour": [
-        "To dovoljenje poteče v ${ timeRemaining.inHours } uri.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah.",
-        "To dovoljenje poteče v ${ timeRemaining.inHours } urah."
+        "This permission expires in ${ timeRemaining.inHours } hour",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours",
+        "This permission expires in ${ timeRemaining.inHours } hours"
       ],
       "This permission expires soon": [
         "To dovoljenje kmalu poteče."
@@ -12151,10 +12187,10 @@
         "Geslo lahko ponastavite do ${ boldDate }."
       ],
       "You have ${ timeRemaining.inDays } day to reset your password.": [
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dan.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dneva.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni.",
-        "Za ponastavitev gesla imate ${ timeRemaining.inDays } dni."
+        "You have ${ timeRemaining.inDays } day to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password.",
+        "You have ${ timeRemaining.inDays } days to reset your password."
       ],
       "You have ${ timeRemaining.inHours } hour to reset your password.": [
         "Za ponastavitev gesla imate ${ timeRemaining.inHours } uro.",
@@ -12254,10 +12290,10 @@
     },
     "session_recovery:in_progress:info": {
       "${ gracePeriodHoursRemaining } more hour": [
-        "še ${ gracePeriodHoursRemaining } ura",
-        "še ${ gracePeriodHoursRemaining } uri",
-        "še ${ gracePeriodHoursRemaining } ure",
-        "še ${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } more hour",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours",
+        "${ gracePeriodHoursRemaining } more hours"
       ],
       "Didn’t make this request?": [
         "Tega niste zahtevali?"
@@ -12272,10 +12308,10 @@
         "Ponastavitev gesla je možna od ${ boldDate }. Tako imate čas, da prekličete morebitne zlonamerne zahteve."
       ],
       "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.": [
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uro.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } uri.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur.",
-        "Zahtevana je ponastavitev gesla (${ user.Email }). Geslo lahko spremenite čez ${ hoursRemaining } ur."
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hour.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours.",
+        "Password reset requested (${ user.Email }). You can change your password in ${ hoursRemaining } hours."
       ],
       "To make sure it’s really you trying to reset your password, we wait 72 hours before approving requests. You can change your password in ${ boldTimeLeft }. ${ viewRequest }": [
         "Želimo zagotoviti, da resnično vi želite ponastaviti vaše geslo, zato počakamo 72 ur preden odobrimo zahteve. Geslo lahko spremenite v ${ boldTimeLeft }. ${ viewRequest }"
@@ -12361,10 +12397,10 @@
     },
     "session_recovery:sign_out:info": {
       "${ gracePeriodHoursRemaining } hour": [
-        "${ gracePeriodHoursRemaining } ura",
-        "${ gracePeriodHoursRemaining } uri",
-        "${ gracePeriodHoursRemaining } ure",
-        "${ gracePeriodHoursRemaining } ur"
+        "${ gracePeriodHoursRemaining } hour",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours",
+        "${ gracePeriodHoursRemaining } hours"
       ],
       "${ passwordReset } is now available.": [
         "${ passwordReset } je sedaj na voljo."
@@ -12472,28 +12508,28 @@
     },
     "specialoffer: Countdown unit": {
       "${ days } day": [
-        "${ days } dan",
-        "${ days } dneva",
-        "${ days } dnevi",
-        "${ days } dni"
+        "${ days } day",
+        "${ days } days",
+        "${ days } days",
+        "${ days } days"
       ],
       "${ hours } hour": [
-        "${ hours } ura",
-        "${ hours } uri",
-        "${ hours } ure",
-        "${ hours } ur"
+        "${ hours } hour",
+        "${ hours } hours",
+        "${ hours } hours",
+        "${ hours } hours"
       ],
       "${ minutes } minute": [
-        "${ minutes } minuta",
-        "${ minutes } minuti",
         "${ minutes } minute",
-        "${ minutes } minut"
+        "${ minutes } minutes",
+        "${ minutes } minutes",
+        "${ minutes } minutes"
       ],
       "${ seconds } second": [
-        "${ seconds } sekunda",
-        "${ seconds } sekundi",
-        "${ seconds } sekunde",
-        "${ seconds } sekund"
+        "${ seconds } second",
+        "${ seconds } seconds",
+        "${ seconds } seconds",
+        "${ seconds } seconds"
       ]
     },
     "specialoffer: Deal details": {
@@ -12552,13 +12588,13 @@
     },
     "specialoffer: Offers": {
       "${ n } month": [
-        "${ n } mesec",
-        "${ n } meseca",
-        "${ n } meseci",
-        "${ n } mesecev"
+        "${ n } month",
+        "${ n } months",
+        "${ n } months",
+        "${ n } months"
       ],
       "/ month": [
-        "/mesec"
+        "/ mesec"
       ],
       "/month": [
         "/mesec"

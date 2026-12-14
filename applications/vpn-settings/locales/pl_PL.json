@@ -1309,6 +1309,12 @@
       ],
       "Zoom out": [
         "Pomniejsz"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "action": {
@@ -4983,6 +4989,9 @@
       ],
       "Zero keys reactivated": [
         "Brak reaktywowanych kluczy"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -5971,6 +5980,9 @@
       ],
       "Username": [
         "Nazwa użytkownika"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Header for addresses table": {
@@ -9195,6 +9207,15 @@
       ],
       "Zoom meeting": [
         "spotkanie na Zoom"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "View request": [
+        "Wyświetl żądanie"
       ]
     },
     "info": {
@@ -18207,6 +18228,9 @@
       ],
       "Your subscriptions": [
         "Twoja subskrypcja"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
       ]
     },
     "Title for payment methods table": {
@@ -19227,6 +19251,11 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "Nie usuwaj rekordu TXT nawet po pomyślnej weryfikacji, ponieważ jest on potrzebny do potwierdzenia, że nadal jesteś właścicielem domeny."
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     }
   }

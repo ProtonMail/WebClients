@@ -269,6 +269,21 @@
       ],
       "Writing assistant": [
         "写作助手"
+      ],
+      "Business referral link": [
+        "企业推荐链接"
+      ],
+      "Onboarding checklist": [
+        "入门清单"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional 试用"
+      ],
+      "Reminder": [
+        "提醒"
+      ],
+      "Reset member password": [
+        "重置成员密码"
       ]
     },
     "Accounts": {
@@ -1668,6 +1683,54 @@
       ],
       "Zoom out": [
         "缩小"
+      ],
+      "24h": [
+        "24 小时"
+      ],
+      "30d": [
+        "30 天"
+      ],
+      "7d": [
+        "7 天"
+      ],
+      "Add options": [
+        "添加选项"
+      ],
+      "Add service account": [
+        "添加服务账户"
+      ],
+      "Change plan": [
+        "更改套餐"
+      ],
+      "Continue with Bitcoin": [
+        "使用 Bitcoin 继续"
+      ],
+      "Hide plan details": [
+        "隐藏套餐详情"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "恢复评分 ${ score }/${ maxScore }，${ scoreLabel }，查看详情"
+      ],
+      "Review options": [
+        "查看选项"
+      ],
+      "Set up recovery": [
+        "设置恢复"
+      ],
+      "Show load history for ${ ip }": [
+        "显示 ${ ip } 的负载历史记录"
+      ],
+      "Show plan details": [
+        "显示套餐详情"
+      ],
+      "Start over": [
+        "重新开始"
+      ],
+      "Upgrade to ${ planTitle }": [
+        "升级至 ${ planTitle }"
+      ],
+      "View request": [
+        "查看请求"
       ]
     },
     "action": {
@@ -2382,6 +2445,9 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ],
+      "Admin Console problem": [
+        "管理员控制台问题"
       ]
     },
     "Button": {
@@ -3700,6 +3766,9 @@
       ],
       "/user per month": [
         "/用户每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Default display name vcard": {
@@ -3989,6 +4058,15 @@
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "您的免费 ${ MAIL_APP_NAME } 账户存储空间有限，因此我们仅导入您最近的 Gmail 邮件"
+      ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } 的端到端加密意味着，如果您忘记密码，只有您的管理员才能解锁您的数据。"
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "这样即使您忘记密码，也能重新获得 ${ BRAND_NAME } 账户的访问权限。"
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "这样您就能重新获得 ${ BRAND_NAME } 账户的访问权限。"
       ]
     },
     "description": {
@@ -4891,6 +4969,9 @@
       ],
       "Your recovery contacts should be people you know and can contact easily.": [
         "您的恢复联系人应是您认识并能轻松联系到的人！"
+      ],
+      "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
+        "要访问其账户，请在浏览器中登录 ${ ACCOUNT_APP_NAME }。"
       ]
     },
     "Empty group name": {
@@ -5471,6 +5552,93 @@
       ],
       "Zero keys reactivated": [
         "未重新激活任何密钥"
+      ],
+      "Add and verify a custom domain to create service accounts.": [
+        "添加并验证自定义域名以创建服务账户。"
+      ],
+      "An administrator denied the password reset": [
+        "管理员拒绝了密码重置"
+      ],
+      "Changes could not be saved. Please try again.": [
+        "无法保存更改，请重试。"
+      ],
+      "Enter a whole number": [
+        "请输入整数"
+      ],
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "文件过大。您的徽标必须是 10 MB 以内。"
+      ],
+      "Name already used within your organization": [
+        "该名称已在您的组织中使用"
+      ],
+      "No free address was found for this name. Try another name.": [
+        "未找到可用于此名称的免费地址。请尝试其他名称。"
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "无法加载组织用户，请重试。"
+      ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "无法使用恢复文件，因为您的账户没有有效的恢复文件。请改用其他恢复方式。"
+      ],
+      "Select a user from your organization.": [
+        "请从您的组织中选择一位用户。"
+      ],
+      "Service accounts could not be loaded.": [
+        "无法加载服务账户。"
+      ],
+      "Some service account keys could not be decrypted.": [
+        "部分服务账户密钥无法解密。"
+      ],
+      "The service account address is unavailable. Please try again.": [
+        "该服务账户地址不可用，请重试。"
+      ],
+      "The service account could not be updated. Please try again.": [
+        "无法更新服务账户，请重试。"
+      ],
+      "The service account keys are unavailable. Please try again.": [
+        "服务账户密钥不可用，请重试。"
+      ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "上传的文件不是恢复文件或私钥。请检查文件后重试。"
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "这些恢复文件与您账户当前的恢复数据不匹配。它们可能已过期，或属于其他账户。请改用其他恢复方式。"
+      ],
+      "This manager has no encryption keys. Ask them to finish setting up their account.": [
+        "此管理员没有加密密钥。请让其完成账户设置。"
+      ],
+      "This name does not make a valid address. Try another name.": [
+        "此名称无法构成有效地址。请尝试其他名称。"
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "此恢复文件与您账户当前的恢复数据不匹配。它可能已过期，或属于其他账户。请改用其他恢复方式。"
+      ],
+      "This service account no longer exists.": [
+        "此服务账户已不存在。"
+      ],
+      "Unlock your organization key to assign managers.": [
+        "解锁您的组织密钥以分配管理员。"
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "解锁您的组织密钥以设置此服务账户。"
+      ],
+      "You do not have permission to create service accounts.": [
+        "您无权创建服务账户。"
+      ],
+      "You do not have permission to delete service accounts.": [
+        "您无权删除服务账户。"
+      ],
+      "You do not have permission to make these changes.": [
+        "您无权进行这些更改。"
+      ],
+      "You do not have permission to update service accounts.": [
+        "您无权更新服务账户。"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "您的密码由组织管理，请联系管理员进行重置。"
       ]
     },
     "error": {
@@ -6102,6 +6270,9 @@
       ],
       "This security key is already registered to your account.": [
         "此安全密钥已注册到您的账户。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "您的设备无法完成安全密钥请求。请重试，或从另一台设备注册该密钥。"
       ]
     },
     "fido2: Info": {
@@ -9835,6 +10006,108 @@
       ],
       "Zoom meeting": [
         "Zoom 会议"
+      ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } 将从您的允许列表中移除。"
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } 将从您的阻止列表中移除。"
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } 将从您的垃圾邮件列表中移除。"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } 仅适用于新账户。"
+      ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** 将无法通过此请求重置密码。确定要继续吗？"
+      ],
+      "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
+        "服务账户是一种机器身份，隶属于您的组织而非单个用户。您可以通过 CLI 或 API 使用它来自动化 ${ BRAND_NAME } 服务。任何人都无法登录服务账户，它仅通过访问令牌进行操作。"
+      ],
+      "Active service accounts have a valid access token. Service accounts without a token or manager are marked accordingly.": [
+        "活跃的服务账户拥有有效的访问令牌。没有令牌或管理员的服务账户会被相应标记。"
+      ],
+      "Add additional users from your organization to manage this service account.": [
+        "从您的组织中添加其他用户来管理服务账户。"
+      ],
+      "Adding service account": [
+        "正在添加服务账户"
+      ],
+      "Already approved this sign-in?": [
+        "已经批准了此登录？"
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "管理员拒绝了您的密码重置。如果问题仍然存在，请联系您的管理员。"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "点击 ${ viewRequest }，然后按提示操作。"
+      ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "删除 ${ name } 将撤销其所有访问令牌，并移除其管理员。"
+      ],
+      "Disabling ${ name } will stop it from accessing ${ BRAND_NAME } services.": [
+        "禁用 ${ name } 将使其无法访问 ${ BRAND_NAME } 服务。"
+      ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "启用 ${ name }，以允许其再次访问 ${ BRAND_NAME } 服务。"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "遇到问题？${ contactSupport }"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "如果未显示提示，请前往上述任一应用或浏览器中的账户设置。"
+      ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "请保持此页面打开。管理员批准后，您即可设置新密码。"
+      ],
+      "No service accounts match your search.": [
+        "没有与您的搜索匹配的服务账户。"
+      ],
+      "No service accounts yet. Add one to automate ${ BRAND_NAME } services.": [
+        "还没有服务账户。添加一个即可自动化 ${ BRAND_NAME } 服务。"
+      ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "尚未批准。请在您的另一台设备上批准此登录，然后重试。"
+      ],
+      "Open one of your active sessions on your other device:": [
+        "在您的另一台设备上打开一个活跃会话："
+      ],
+      "Set up a custom domain to use service accounts": [
+        "设置自定义域名以使用服务账户"
+      ],
+      "The service account was created. Retry saving to finish setting up its keys and managers.": [
+        "服务账户已创建。请重试保存，以完成其密钥和管理员的设置。"
+      ],
+      "This page will continue to the next step.": [
+        "此页面将继续进入下一步。"
+      ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "此登录未获批准。该请求已在另一会话中被拒绝，或已过期。"
+      ],
+      "To protect your account, we need to make sure it's you.": [
+        "为了保护您的账户，我们需要确认是您本人。"
+      ],
+      "Unlock your organization key to create service accounts and assign managers.": [
+        "解锁您的组织密钥，以创建服务账户并分配管理员。"
+      ],
+      "Waiting for your approval…": [
+        "正在等待您的批准…"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "我们强烈建议在不同地区部署多台服务器，以提供冗余。"
+      ],
+      "You can safely close this tab.": [
+        "您可以安全地关闭此标签页。"
+      ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "您的组织已禁用个人访问令牌的创建。请先启用该功能，再添加服务账户。"
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "您的账户由组织管理。请将此确认码分享给组织的管理员，以便他们批准您的密码重置。"
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "您的恢复邮箱由组织管理。请联系管理员进行更改。"
       ]
     },
     "info": {
@@ -11052,6 +11325,33 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "${ count } manager": [
+        "${ count } 位管理员"
+      ],
+      "Average load": [
+        "平均负载"
+      ],
+      "Managers": [
+        "管理员"
+      ],
+      "No manager": [
+        "暂无管理员"
+      ],
+      "Now": [
+        "现在"
+      ],
+      "Organization user": [
+        "组织用户"
+      ],
+      "Peak load": [
+        "峰值负载"
+      ],
+      "Service name": [
+        "服务名称"
+      ],
+      "Share your invite link": [
+        "分享您的邀请链接"
       ]
     },
     "label": {
@@ -12636,6 +12936,9 @@
       ],
       "You’re enjoying a promotional price on your current plan. If you downgrade your account, you will lose your promotional price and it won’t be available if you try to subscribe again.": [
         "您当前套餐享受优惠价格。如果降级账户，您将失去该优惠价格，且再次订阅时无法重新获得。"
+      ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "您的至少一项订阅正在享受优惠价格。如果您删除账户，将失去所有优惠价格，且重新创建账户后这些价格也不再可用。"
       ]
     },
     "new_plans: Info": {
@@ -13042,6 +13345,18 @@
       ],
       "Recovery checklist": [
         "恢复清单"
+      ],
+      "1-4 emails per year": [
+        "每年 1 至 4 封邮件"
+      ],
+      "Email subscriptions": [
+        "邮件订阅"
+      ],
+      "Get the latest privacy news and what is going on in the ${ BRAND_NAME } universe.": [
+        "获取最新的隐私资讯，了解 ${ BRAND_NAME } 世界的最新动态。"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "提醒您及时更新恢复方式。"
       ]
     },
     "ngc_access_banner: action": {
@@ -13649,6 +13964,9 @@
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "用户在我们的网页应用上登录时会看到您的徽标而不是 ${ BRAND_NAME } 图标。"
+      ],
+      "Square image": [
+        "方形图像"
       ]
     },
     "orgidentity": {
@@ -14441,6 +14759,15 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "e.g. ci-bot": [
+        "例如 ci-bot"
+      ],
+      "Enter email address, name, or contact group": [
+        "输入邮箱地址、姓名或联系人组"
+      ],
+      "Search for a service account": [
+        "搜索服务账户"
       ]
     },
     "placeholder": {
@@ -14703,6 +15030,24 @@
       ],
       "Your recovery setup is solid, with a few gaps left to close. Each option you add makes your safety net stronger.": [
         "您的恢复设置较为完善，但仍有少量缺口待补充。每添加一个选项，您的安全网就会更牢固。"
+      ],
+      "Complete recovery setup": [
+        "完成恢复设置"
+      ],
+      "Excellent recovery setup": [
+        "恢复设置非常完善"
+      ],
+      "Incomplete recovery setup": [
+        "恢复设置未完成"
+      ],
+      "No recovery options": [
+        "暂无恢复选项"
+      ],
+      "Solid recovery setup": [
+        "恢复设置较为完善"
+      ],
+      "Unsafe recovery setup": [
+        "恢复设置不安全"
       ]
     },
     "Recovery score item": {
@@ -14873,6 +15218,9 @@
       ],
       "your subscription": [
         "您的订阅"
+      ],
+      "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
+        "我一直在使用 ${ BRAND_NAME }，觉得您的团队可能也会喜欢。它集安全邮箱、云存储、密码管理器和 VPN 于一身，保护您的隐私。通过此链接注册，即可在订阅 ${ BRAND_NAME } for Business 的首年享受 ${ refereeRewardAmount } 优惠：${ referralLink }"
       ]
     },
     "Remove organization logo": {
@@ -16531,6 +16879,15 @@
       ],
       "Your SSO configuration will be deleted.": [
         "您的 SSO 配置将被删除。"
+      ],
+      "If you closed it, start again from the app.": [
+        "如果您已关闭该窗口，请从应用中重新开始。"
+      ],
+      "Verification didn't finish": [
+        "验证未完成"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "无法将您组织的登录结果返回给发起请求的 ${ BRAND_NAME } 窗口。请返回该窗口重试。"
       ]
     },
     "sso: auth device state": {
@@ -17447,6 +17804,18 @@
       ],
       "You will receive your username via SMS within a minute if you entered a valid recovery phone number.": [
         "若您的密保手机号码无误，您将在一分钟内收到有关您用户名的短信。"
+      ],
+      "Service account deleted": [
+        "服务账户已删除"
+      ],
+      "Service account disabled": [
+        "服务账户已禁用"
+      ],
+      "Service account enabled": [
+        "服务账户已启用"
+      ],
+      "Service account saved": [
+        "服务账户已保存"
       ]
     },
     "Success message": {
@@ -17576,6 +17945,12 @@
       ],
       "Status": [
         "状态"
+      ],
+      "Managers": [
+        "管理员"
+      ],
+      "Service name": [
+        "服务名称"
       ]
     },
     "TableHeader": {
@@ -19109,6 +19484,54 @@
       ],
       "Your subscriptions": [
         "您的账户等级"
+      ],
+      "Add service account": [
+        "添加服务账户"
+      ],
+      "Ask your administrator to approve": [
+        "请管理员批准"
+      ],
+      "Create gateway": [
+        "创建网关"
+      ],
+      "Delete from list?": [
+        "从列表中删除？"
+      ],
+      "Delete service account?": [
+        "删除服务账户？"
+      ],
+      "Deny password reset?": [
+        "拒绝密码重置？"
+      ],
+      "Disable service account?": [
+        "禁用服务账户？"
+      ],
+      "Edit gateway": [
+        "编辑网关"
+      ],
+      "Edit service account": [
+        "编辑服务账户"
+      ],
+      "Enable service account?": [
+        "启用服务账户？"
+      ],
+      "How to approve this session": [
+        "如何批准此会话"
+      ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "知道哪家企业适合使用 ${ BRAND_NAME }？推荐即可获得额度。"
+      ],
+      "Recovery options": [
+        "恢复选项"
+      ],
+      "Refer businesses": [
+        "推荐企业"
+      ],
+      "Request denied": [
+        "请求被拒绝"
+      ],
+      "Service accounts": [
+        "服务账户"
       ]
     },
     "Title for payment methods table": {
@@ -19407,6 +19830,12 @@
       ],
       "Your recovery phrase is out of date. Get a new one so you can still recover your data.": [
         "您的恢复短语已过期。请获取新的恢复短语，以便仍能恢复您的数据。"
+      ],
+      "People who trust you to request access to their account": [
+        "信任您、允许您申请访问其账户的人"
+      ],
+      "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
+        "您的组织已达到 ${ maxServiceAccounts } 个服务账户的上限。"
       ]
     },
     "tooltip": {
@@ -19956,6 +20385,48 @@
       ],
       "VPN devices at once": [
         "同时连接的 VPN 设备数"
+      ],
+      "${ meet }, ${ lumo } and Scribe included": [
+        "包含 ${ meet }、${ lumo } 和 Scribe"
+      ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } 存储空间"
+      ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "每 12 个月收取 ${ yearlyTotal }。"
+      ],
+      "Early access to new features": [
+        "抢先体验新功能"
+      ],
+      "Everything in ${ unlimitedName }, plus:": [
+        "包含 ${ unlimitedName } 的所有功能，以及："
+      ],
+      "Exclusive to subscribers": [
+        "订阅者专享"
+      ],
+      "Feature": [
+        "功能"
+      ],
+      "Group plans": [
+        "团队套餐"
+      ],
+      "Included": [
+        "已包含"
+      ],
+      "Includes Ultra servers, reserved for you": [
+        "包含专为您保留的 Ultra 服务器"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "免费获得新服务，并抢先体验我们接下来的新功能。"
+      ],
+      "Not included": [
+        "不包含"
+      ],
+      "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
+        "隐私套装：安全邮箱、${ VPN_SHORT_APP_NAME }、云存储和密码管理器，一应俱全。"
+      ],
+      "Your plan": [
+        "您的套餐"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -20217,6 +20688,88 @@
     "Warning for domain modal": {
       "After successful verification, do not remove this TXT record as it is needed to confirm that you continue to own the domain.": [
         "验证成功后请勿删除该 TXT 记录，我们需要根据它确认您是否仍持有该域名。"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "升级账户即可启用 ${ DARK_WEB_MONITORING_NAME }"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "当安全密钥超过 ${ maxReliableSecurityKeyLength } 个时，在旧版 macOS 和 iOS（例如 Safari 和 Firefox）上登录可能会失败。如果出现这种情况，请移除不再使用的密钥。"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } 请求重置其 ${ BRAND_NAME } 账户的密码。"
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } 位成员需要您的批准。"
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } 位成员请求重置密码。"
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } 位用户正在等待您的批准。"
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } 位用户请求重置其 ${ BRAND_NAME } 账户的密码。"
+      ],
+      "Approve": [
+        "批准"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "请仅在已与该用户确认此请求后才批准。批准后，该用户将在所有设备上退出登录，然后再设置新密码。"
+      ],
+      "Approve password reset?": [
+        "批准密码重置？"
+      ],
+      "Approve password resets?": [
+        "批准密码重置？"
+      ],
+      "Approve requests?": [
+        "批准请求？"
+      ],
+      "Deny": [
+        "拒绝"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "请输入用户屏幕上显示的确认码。"
+      ],
+      "Password reset request approved": [
+        "密码重置请求已批准"
+      ],
+      "Password reset request denied": [
+        "密码重置请求被拒绝"
+      ],
+      "Requested at": [
+        "请求时间"
+      ]
+    },
+    "Service account status": {
+      "Active": [
+        "活跃"
+      ],
+      "Disabled": [
+        "已禁用"
+      ],
+      "No manager": [
+        "暂无管理员"
+      ],
+      "No tokens": [
+        "暂无令牌"
+      ],
+      "Unknown": [
+        "未知"
+      ]
+    },
+    "vpn_signup_three_plans: Info": {
+      "for ${ cycle } month": [
+        "${ cycle } 个月"
+      ],
+      "Premium calendar features": [
+        "高级日历功能"
       ]
     }
   }
