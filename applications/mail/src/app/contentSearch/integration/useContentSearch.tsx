@@ -111,6 +111,9 @@ export const useContentSearch = ({ esCallbacks, isActive, metricService }: Props
     const [esStatus, setESStatus] = useState<ESStatusConcrete>(defaultESStatus);
     const [esIndexingProgressState, setESIndexingProgressState] = useState<ESIndexingState>(defaultESIndexingState);
     const progressRecorderRef = useRef<ESTimepoint>([0, 0]);
+    // Bumped when the adapter's highlight functions may return something else: a new functions object re-renders the
+    // views that highlight, as they key their memos on those functions.
+    const [highlightsVersion, setHighlightsVersion] = useState(0);
 
     // A ref, not useMemo: the adapter owns imperative state that must survive every render — the
     // lazily cold-started search worker and the current search state (see ESAdapter.searchService/lastSearch).
@@ -150,6 +153,11 @@ export const useContentSearch = ({ esCallbacks, isActive, metricService }: Props
                 });
             },
             logger,
+            onHighlightsChange: () => {
+                setHighlightsVersion((version) => {
+                    return version + 1;
+                });
+            },
         });
     }
     const adapter = adapterRef.current;
@@ -190,6 +198,7 @@ export const useContentSearch = ({ esCallbacks, isActive, metricService }: Props
             esIndexingProgressState,
             progressRecorderRef,
         }),
-        [adapter, esStatus, esIndexingProgressState, isSearching]
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- highlightsVersion renews the bound functions
+        [adapter, esStatus, esIndexingProgressState, isSearching, highlightsVersion]
     );
 };

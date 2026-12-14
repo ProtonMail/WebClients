@@ -3,6 +3,7 @@ import isDeepEqual from 'lodash/isEqual';
 
 import type { NormalizedSearchParams } from '@proton/encrypted-search/models/mail';
 import createListeners from '@proton/shared/lib/helpers/listeners';
+import { MAIL_PAGE_SIZE } from '@proton/shared/lib/mail/mailSettings';
 import generateUID from '@proton/utils/generateUID';
 
 import { sort as sortElements } from '../../helpers/elements';
@@ -11,9 +12,14 @@ import { openContentSearchDB } from '../db/open.ts';
 import { MessageCache, type MessageCacheEntry } from '../indexation/MessageCache.ts';
 import type { ExpressionUpdates, ExpressionUpdatesListener } from '../indexation/OpenSearchSubscriptions.ts';
 import type { Logger } from '../utils/logger.ts';
+import { HighlightStore } from './HighlightStore';
 import type SearchWorker from './SearchWorker';
+import type { ResultHighlights } from './highlights';
 
 type SearchResult = MessageCacheEntry;
+
+/** How many of the sorted results are highlighted before they are published: the largest page the list shows. */
+const HIGHLIGHTED_BEFORE_PUBLISHING = MAIL_PAGE_SIZE.TWO_HUNDRED;
 
 /** see `IndexService.subscribeToExpressionUpdates` */
 export type SubscribeToExpressionUpdates = (
@@ -56,6 +62,8 @@ export class Search {
     public readonly onResults = createListeners<[SearchResult[]]>();
     public readonly onError = createListeners<[Error]>();
     public readonly onDisposed = createListeners<[]>();
+    /** The ids whose highlights were loaded or dropped after their results were published. */
+    public readonly onHighlightsChange = createListeners<[ids: string[]]>();
     public readonly done: Promise<SearchOutcome>;
 
     /** Every result found so far, in the order they came in */
@@ -76,6 +84,7 @@ export class Search {
     private updatesMessageCache?: MessageCache;
     /** what the worker keeps this search's result set under, to highlight its results */
     private readonly searchId = generateUID('content-search');
+    private readonly highlights: HighlightStore;
 
     constructor(
         private readonly params: NormalizedSearchParams,
@@ -98,6 +107,19 @@ export class Search {
         this.updates = new Promise((resolve) => {
             this.resolveInitialSearchDone = resolve;
         });
+        this.highlights = new HighlightStore(
+            async (requests) => {
+                const result = await this.workerPromise;
+                if (!result) {
+                    return [];
+                }
+                return result.worker.highlightResults(this.searchId, requests);
+            },
+            logger,
+            (ids) => {
+                this.onHighlightsChange.notify(ids);
+            }
+        );
     }
 
     containsMessage(id: string): boolean {
@@ -120,6 +142,11 @@ export class Search {
 
     get results(): SearchResult[] | undefined {
         return this.sortedResults;
+    }
+
+    /** What the search matched in the result `id`, if loaded: `onHighlightsChange` tells when that changes. */
+    highlightsOf(id: string): ResultHighlights | undefined {
+        return this.highlights.get(id);
     }
 
     /** @internal called by SearchService */
@@ -157,41 +184,62 @@ export class Search {
         await this.subscribeToUpdates(worker, messageCache);
 
         performance.mark('search-worker-start');
-        await this.runQuery(worker, messageCache, (foundMessages) => {
+        await this.runQuery(worker, messageCache, async (foundMessages) => {
             this.foundResults = this.foundResults ? this.foundResults.concat(foundMessages) : foundMessages;
-            this.publishResults();
+            // batches are handled one after the other, and updates wait for the initial search: still the results
+            const sorted = this.sort(this.foundResults);
+            await this.highlights.load(sorted.slice(0, HIGHLIGHTED_BEFORE_PUBLISHING));
+            if (this.disposed) {
+                return;
+            }
+            this.publishResults(sorted);
         });
         this.logger.info(`ran search with ${this.foundResults?.length} results`);
+        this.preloadHighlights();
         return 'completed';
     }
 
-    /** runs the query in the worker, and hands over the messages it finds as they come in */
+    /**
+     * Runs the query in the worker, and hands over the messages it finds as they come in: one batch after the other,
+     * in the order the worker found them, while the messages of the next batches are read.
+     */
     private async runQuery(
         worker: Comlink.Remote<SearchWorker>,
         messageCache: MessageCache,
-        onFound: (messages: SearchResult[]) => void
+        onFound: (messages: SearchResult[]) => Promise<void>
     ) {
-        const promises: Promise<void>[] = [];
+        let handled = Promise.resolve();
         const db = await openContentSearchDB(this.userId);
         try {
-            const fetchMessagesForIDs = async (ids: string[]) => {
-                const storeMessages = await messageCache.readMessages(ids, db);
-                onFound(ids.map((id) => storeMessages.get(id)).filter((m) => m !== undefined));
+            const handleBatch = (ids: string[]) => {
+                const reading = messageCache.readMessages(ids, db);
+                handled = handled.then(async () => {
+                    const storeMessages = await reading;
+                    await onFound(
+                        ids
+                            .map((id) => {
+                                return storeMessages.get(id);
+                            })
+                            .filter((m) => {
+                                return m !== undefined;
+                            })
+                    );
+                });
             };
             await this.dbLock.runSearch(() =>
                 worker.search(
                     this.searchId,
                     this.params,
                     Comlink.proxy(async ({ ids }) => {
-                        promises.push(fetchMessagesForIDs(ids));
+                        handleBatch(ids);
                     }),
                     { keepForHighlighting: true }
                 )
             );
-            await Promise.all(promises);
+            await handled;
         } finally {
             db.close();
-            // disposed while running: the worker kept the set after `dispose` released it
+            // disposed while running: the release of `dispose` may have reached the worker before the search kept its set
             if (this.disposed) {
                 this.releaseSearch(worker);
             }
@@ -207,16 +255,27 @@ export class Search {
         if (this.disposed) {
             return;
         }
+        // the worker replaces the result set as this starts: stop preloading from it
+        this.highlights.stopPreload();
         const found: SearchResult[] = [];
-        await this.runQuery(worker, messageCache, (messages) => {
+        await this.runQuery(worker, messageCache, async (messages) => {
             found.push(...messages);
         });
         // a newer search aborts this one in the worker, and replaces it: what it found so far is incomplete
         if (this.disposed) {
             return;
         }
+        // dropped once the new results are in rather than when it starts, so the results show theirs meanwhile
+        const dropped = this.highlights.clear();
+        const sorted = this.sort(found);
+        await this.highlights.load(sorted.slice(0, HIGHLIGHTED_BEFORE_PUBLISHING));
+        if (this.disposed) {
+            return;
+        }
         this.foundResults = found;
-        this.publishResults();
+        this.publishResults(sorted);
+        this.notifyHighlightsChange(dropped);
+        this.preloadHighlights();
         this.logger.info(`ran search again with ${found.length} results, as it may have missed index updates`);
     }
 
@@ -310,8 +369,21 @@ export class Search {
             const message = messages.get(id);
             return message ? [message] : [];
         });
+        const changed = this.highlights.invalidate([...updated, ...removed]);
+        const updatedIds = new Set(updated);
+        await this.highlights.load(
+            kept
+                .filter(({ ID }) => {
+                    return updatedIds.has(ID);
+                })
+                .concat(newResults)
+        );
+        if (this.disposed) {
+            return;
+        }
         this.foundResults = kept.concat(newResults);
         this.publishResults();
+        this.notifyHighlightsChange([...new Set([...changed, ...updated])]);
     }
 
     private async readMessages(ids: string[], messageCache: MessageCache) {
@@ -332,22 +404,39 @@ export class Search {
         });
     }
 
-    private publishResults() {
+    /** Highlights the rest of the results in the background, in the order they are listed. */
+    private preloadHighlights() {
+        if (this.disposed) {
+            return;
+        }
+        this.highlights.startPreload(() => {
+            return this.sortedResults ?? [];
+        });
+    }
+
+    private notifyHighlightsChange(ids: string[]) {
+        if (ids.length > 0) {
+            this.onHighlightsChange.notify(ids);
+        }
+    }
+
+    private sort(results: SearchResult[]): SearchResult[] {
+        // Hits arrive bucket by bucket, in no particular order within a bucket. The element list takes
+        // the results as their final order (see `providesOrderedResults`), so sort them here.
+        return sortElements(results, this.params.sort, this.params.labelIDs[0] ?? '') as SearchResult[];
+    }
+
+    /** @param sorted `foundResults` sorted already */
+    private publishResults(sorted?: SearchResult[]) {
         if (this.foundResults === undefined) {
             return;
         }
-        // Hits arrive bucket by bucket, in no particular order within a bucket. The element list takes
-        // the results as their final order (see `providesOrderedResults`), so sort them here.
-        this.sortedResults = sortElements(
-            this.foundResults,
-            this.params.sort,
-            this.params.labelIDs[0] ?? ''
-        ) as SearchResult[];
+        this.sortedResults = sorted ?? this.sort(this.foundResults);
         this.onResults.notify(this.sortedResults);
     }
 
     /** disposes of all search related resources.
-     * after this, none of the event (onResults, onError, onDisposed) callbacks will be called anymore */
+     * after this, none of the event (onResults, onError, onDisposed, onHighlightsChange) callbacks will be called anymore */
     dispose() {
         if (this.disposed) {
             return;
@@ -363,11 +452,13 @@ export class Search {
             .catch(() => {
                 // no worker, nothing kept
             });
+        this.highlights.clear();
         this.unsubscribeFromUpdates?.();
         this.unsubscribeFromUpdates = undefined;
         this.onDisposed.notify();
         this.onDisposed.clear();
         this.onResults.clear();
         this.onError.clear();
+        this.onHighlightsChange.clear();
     }
 }
