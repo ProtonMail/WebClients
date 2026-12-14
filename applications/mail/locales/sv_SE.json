@@ -622,7 +622,7 @@
         "Färre sökalternativ"
       ],
       "Filter on...": [
-        "Filtrera på …"
+        "Filtrera på..."
       ],
       "Fit to window": [
         "Passa till fönster"
@@ -1990,7 +1990,7 @@
         "Hanterad tjänsteleverantör"
       ],
       "Organizations with the Managed Service Provider addon can create and manage subsidiary organizations.": [
-        "Visar sätt att få hjälp med verifiering"
+        "Organisationer med tillägget Managed Service Provider kan skapa och hantera dotterorganisationer."
       ],
       "Servers": [
         "Servrar"
@@ -2503,6 +2503,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Dina senaste mejl kommer att importeras först. Mejl du redan har importerat kommer inte att kopieras igen."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Duplikat från tidigare importer kommer att hoppas över. Ångra eller importera äldre e-postmeddelanden i inställningarna för Easy Switch."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4158,6 +4161,9 @@
       ],
       "/user per month": [
         "/användare per månad"
+      ],
+      "for the first month": [
+        "för den första månaden"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4543,6 +4549,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du har redan skapat 10 alias. Skaffa obegränsat antal alias och 500 GB lagringsutrymme med ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månad av ${ mailPlusName }, gratis.",
+        "Ta med dina gamla e-postmeddelanden och ta emot nya. Låser upp ${ BYOE_FREE_TRIAL_MONTHS } månader av ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google kan inte profilera dig här"
+      ],
+      "No ads, no trackers": [
+        "Inga annonser, inga spårare"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Ta emot nya Gmail-meddelanden i ${ MAIL_APP_NAME }. Dina gamla e-postmeddelanden stannar kvar i Gmail."
+      ],
+      "Your emails come with you": [
+        "Dina e-postmeddelanden följer med dig"
       ]
     },
     "description": {
@@ -8414,7 +8436,7 @@
         "Laddar förhandsgranskning"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -11597,6 +11619,21 @@
       ],
       "ZIP code": [
         "Postnummer"
+      ],
+      "Connect and import": [
+        "Anslut och importera"
+      ],
+      "Connect only": [
+        "Anslut bara"
+      ],
+      "Free trial": [
+        "Gratis provperiod"
+      ],
+      "Limited-time offer": [
+        "Tidsbegränsat erbjudande"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15762,7 +15799,7 @@
         "Din pm.me-adress är aktiv"
       ],
       "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
-        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME }, krypterat."
+        "Klicka på ${ driveLogo } för att spara e-postbilagor i ${ DRIVE_SHORT_APP_NAME } krypterat."
       ],
       "New: save attachments to ${ DRIVE_APP_NAME }": [
         "Nytt: spara bilagor till ${ DRIVE_APP_NAME }"
@@ -17258,7 +17295,7 @@
         "Filter på"
       ],
       "Filter on...": [
-        "Filtrera på …"
+        "Filtrera på..."
       ],
       "Folder options": [
         "Mappalternativ"

@@ -2430,6 +2430,9 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ],
+      "Admin Console problem": [
+        "管理员控制台问题"
       ]
     },
     "Button": {
@@ -2473,6 +2476,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "您的最新邮件将优先导入，已导入的邮件不会再次复制。"
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "来自之前导入的重复邮件将被跳过，您可以在 Easy Switch 设置中撤销或导入更早的邮件。"
       ]
     },
     "Calendar attachment tooltip": {
@@ -4124,6 +4130,9 @@
       ],
       "/user per month": [
         "/用户每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4498,6 +4507,21 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "您已创建了 10 个别名。使用 ${ BRAND_NAME }  Unlimited，获得无限别名和 500 GB 的存储空间。"
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
+      ],
+      "Google can't profile you here": [
+        "Google 无法在此对您进行画像分析"
+      ],
+      "No ads, no trackers": [
+        "无广告、无追踪"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "在 ${ MAIL_APP_NAME } 中接收新的 Gmail 邮件，您的旧邮件仍保留在 Gmail 中。"
+      ],
+      "Your emails come with you": [
+        "您的邮件会随您一同迁移"
       ]
     },
     "description": {
@@ -5713,6 +5737,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "搜索结果过多，请缩小搜索范围后再试。"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
       ]
     },
     "error": {
@@ -11368,6 +11395,18 @@
       ],
       "ZIP code": [
         "邮政编码"
+      ],
+      "Connect and import": [
+        "关联并导入"
+      ],
+      "Connect only": [
+        "仅关联"
+      ],
+      "Free trial": [
+        "免费试用"
+      ],
+      "Limited-time offer": [
+        "限时优惠"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -15435,6 +15474,12 @@
       ],
       "Your pm.me email is active": [
         "您的 pm.me 邮箱地址已激活"
+      ],
+      "Click on ${ driveLogo } to save email attachments to ${ DRIVE_SHORT_APP_NAME }, encrypted.": [
+        "点击 ${ driveLogo }，即可将邮件附件加密保存到 ${ DRIVE_SHORT_APP_NAME }。"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "新增：将附件保存到 ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {

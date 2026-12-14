@@ -1684,6 +1684,10 @@
       ],
       "Zoom out": [
         "Távolítás"
+      ],
+      "Unsubscribe from ${ selectedCount }": [
+        "Leiratkozás ${ selectedCount } hírlevélről",
+        "Leiratkozás ${ selectedCount } hírlevélről"
       ]
     },
     "action": {
@@ -4047,8 +4051,8 @@
         "Névjegyek egyesítése. Ez eltarthat néhány percig. A folyamat befejezésekor bezárhatja ezt az ablakot."
       ],
       "New emails from ${ senderEmailAddress } and ${ otherSendersCount } other won't be delivered and will be permanently deleted.": [
-        "A ${ senderEmailAddress } és ${ otherSendersCount } másik címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek.",
-        "A ${ senderEmailAddress } és ${ otherSendersCount } más címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
+        "A(z) ${ senderEmailAddress } és ${ otherSendersCount } másik címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek.",
+        "A(z) ${ senderEmailAddress } és ${ otherSendersCount } más címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
       ],
       "New emails from ${ senderEmailAddress } won't be delivered and will be permanently deleted.": [
         "A ${ senderEmailAddress } címről érkező új üzenetek nem kerülnek kézbesítésre, és véglegesen törlésre kerülnek."
@@ -4966,8 +4970,8 @@
         "A befizetendő összeg megváltozott. Kérjük próbálja meg újra."
       ],
       "The attachment could not be decrypted.\nIf you have the corresponding private key, you will still be able to decrypt\nthe file with a program such as GnuPG.": [
-        "A csatolt fájlt visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG.",
-        "Néhány csatolt fájlt visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG."
+        "A melléklet visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG.",
+        "Néhány melléklet visszafejtése nem sikerült.\nHa rendelkezik a szükséges titkos kulccsal, még visszafejtheti egy\nprogrammal, mint például GnuPG."
       ],
       "The email addresses do not match": [
         "Az e-mail címek nem egyeznek"
@@ -8792,6 +8796,34 @@
       ],
       "You’re just a few clicks away from a clutter-free inbox": [
         "Már csak néhány kattintás választja el a rendetlenség-mentes postaládától"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
+      ],
+      "Activate ${ MAIL_APP_NAME } to start receiving emails at ${ count } of your domains.": [
+        "Aktiválja a ${ MAIL_APP_NAME }-t, hogy az ${ count } domain nevére e-maileket fogadhasson.",
+        "Aktiválja a ${ MAIL_APP_NAME }-t, hogy a(z) ${ count } domain nevére e-maileket fogadhasson."
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Ez nagyjából ${ emailCount } e-maillel kevesebb havonta, a korábbi e-mailek megmaradnak.",
+        "Ez nagyjából ${ emailCount } e-maillel kevesebb havonta, a korábbi e-mailek megmaradnak."
+      ],
+      "We brought over ${ count } newsletter and grouped them by sender. See how often each one emails you, then keep, move or unsubscribe with a click.": [
+        "${ count } hírlevél áthozva és csoportosítva feladók szerint. Tekintse meg, ki hány hírlevelet küld, hogy megtartsa, áthelyezze vagy leiratkozzon egy kattintással.",
+        "${ count } hírlevél áthozva és csoportosítva feladók szerint. Tekintse meg, ki hány hírlevelet küld, hogy megtartsa, áthelyezze vagy leiratkozzon egy kattintással."
+      ],
+      "You won't receive emails at ${ count } of your domains until you activate ${ MAIL_APP_NAME }. You can do this anytime in Settings > Domain names.": [
+        "Nem fog tudni e-maileket fogadni az ${ count } domain nevére, amíg nem aktiválja a ${ MAIL_APP_NAME }-t. Ezt megteheti a Beállítások -> Domain nevek menüben.",
+        "Nem fog tudni e-maileket fogadni a(z) ${ count } domain nevére, amíg nem aktiválja a ${ MAIL_APP_NAME }-t. Ezt megteheti a Beállítások -> Domain nevek menüben."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "${ unsubscribedCount } levelezési listáról iratkozott le, a korábbi levelek megmaradnak.",
+        "${ unsubscribedCount } levelezési listáról iratkozott le, a korábbi levelek megmaradnak."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "${ unsubscribedCount } levelezési listáról iratkozott le.",
+        "${ unsubscribedCount } levelezési listáról iratkozott le."
       ]
     },
     "info": {
@@ -15996,6 +16028,26 @@
       ],
       "Passcode:": [
         "Belépési kód:"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Kulcs megjelölése megbízhatóként",
+        "Kulcsok megjelölése megbízhatóként"
+      ]
+    },
+    "Newsletter sender stats": {
+      "${ count } email in the last 30 days. Not opened.": [
+        "${ count } e-mail az elmúlt 30 napban. Nem nyitotta meg.",
+        "${ count } e-mail az elmúlt 30 napban. Nem nyitotta meg."
+      ],
+      "${ count } email in the last 30 days. Opened often.": [
+        "${ count } e-mail az elmúlt 30 napban. Gyakran megnyitotta.",
+        "${ count } e-mail az elmúlt 30 napban. Gyakran megnyitotta."
+      ],
+      "${ count } email in the last 30 days. Opened sometimes.": [
+        "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta.",
+        "${ count } e-mail az elmúlt 30 napban. Időnként megnyitotta."
       ]
     }
   }

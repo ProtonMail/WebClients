@@ -1775,6 +1775,15 @@
       ],
       "Yes, it was me": [
         "Tak, to ja"
+      ],
+      "Cancel trial": [
+        "Anulować wersję próbną"
+      ],
+      "Create an alias": [
+        "Utwórz alias"
+      ],
+      "review your active sessions": [
+        "sprawdź swoje aktywne sesje"
       ]
     },
     "action": {
@@ -4498,6 +4507,12 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Utworzono 10 aliasów. Uzyskaj nieograniczoną liczbę aliasów i 500 GB przestrzeni dyskowej w planie ${ BRAND_NAME } Unlimited."
+      ],
+      "Google can't profile you here": [
+        "Tutaj Google nie może Cię profilować"
+      ],
+      "Lightweight model for everyday tasks": [
+        "Lekki model do codziennych zadań"
       ]
     },
     "description": {
@@ -5521,6 +5536,9 @@
       ],
       "Your search matched too many results. Please limit your search and try again.": [
         "Wyszukiwanie pasuje do zbyt wielu wyników. Sprecyzuj wyszukiwanie i spróbuj ponownie."
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Aby zaimportować pocztę, kalendarze i kontakty, potrzebujesz adresu e-mail w domenie ${ BRAND_NAME }."
       ]
     },
     "error": {
@@ -6377,6 +6395,9 @@
       ],
       "App": [
         "Aplikacja"
+      ],
+      "Time": [
+        "Czas"
       ]
     },
     "Hint": {
@@ -9818,6 +9839,48 @@
       ],
       "Turn on your away message": [
         "Włącz wiadomość o nieobecności"
+      ],
+      "${ timeRemaining } left in your trial. ${ addPaymentMethodLink } to keep your subscription. ${ learnMoreLink }": [
+        "Zostało jeszcze ${ timeRemaining } w ramach okresu próbnego. Kliknij ${ addPaymentMethodLink }, aby przedłużyć subskrypcję. ${ learnMoreLink }"
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Odnotowano próbę zalogowania się do Twojego ${ BRAND_NAME } konta przy użyciu Twojego hasła. Potwierdź, że to Ty, aby kontynuować."
+      ],
+      "Based only on which emails you've opened.": [
+        "Wyłącznie na podstawie tego, które wiadomości e-mail zostały przez Ciebie otwarte"
+      ],
+      "Change a display setting": [
+        "Zmień ustawienia wyświetlania"
+      ],
+      "Here's what happens when you continue:": [
+        "Oto co się stanie, jeśli będziesz kontynuować:"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej, ${ LUMO_SHORT_APP_NAME }, przeszukaj moje e-maile z ostatnich 7 dni i powiedz mi, na które z nich naprawdę muszę odpowiedzieć. Podaj mi w skrócie, o co chodzi w każdym z nich, a pomijaj wszystko, co mogę zignorować."
+      ],
+      "Label ${ emails } as ${ names }": [
+        "Oznacz ${ emails } do ${ names }"
+      ],
+      "Make ${ MAIL_APP_NAME } your default email application.": [
+        "Ustaw ${ MAIL_APP_NAME } jako domyślną aplikację pocztową."
+      ],
+      "Mark the whole of ${ place } as unread": [
+        "Oznacz całość ${ place } jako nieprzeczytane"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "Pytanie ${ questionNumber } z ${ questionCount }"
+      ],
+      "Survey answers are not end-to-end encrypted, please do not share any sensitive information.": [
+        "Odpowiedzi w ankiecie nie są szyfrowane end-to-end, dlatego prosimy nie podawać żadnych poufnych informacji."
+      ],
+      "Uploading ${ announced.name } to ${ DRIVE_SHORT_APP_NAME }": [
+        "Przesyłanie ${ announced.name } do ${ DRIVE_SHORT_APP_NAME }"
+      ],
+      "View request": [
+        "Wyświetl żądanie"
+      ],
+      "Your Gmail connects to this ${ MAIL_APP_NAME } address": [
+        "Twoje konto Gmail łączy się z adresem ${ MAIL_APP_NAME }"
       ]
     },
     "info": {
@@ -11125,6 +11188,18 @@
       ],
       "Let our AI help with this request": [
         "Niech nasze AI pomoże w tej sprawie"
+      ],
+      "Add a booking page to your email and let people pick a time that works.": [
+        "Dodaj formularz rezerwacji do swojej wiadomości e-mail i pozwól odbiorcom wybrać dogodny termin."
+      ],
+      "Encrypt": [
+        "Szyfruj"
+      ],
+      "Free trial": [
+        "Darmowa wersja próbna"
+      ],
+      "Limited-time offer": [
+        "Oferta ograniczona czasowo"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11489,6 +11564,9 @@
       ],
       "You need to reactivate your keys to see the updated invitation": [
         "Musisz reaktywować klucze, aby zobaczyć zaktualizowane zaproszenie"
+      ],
+      "Advanced auto-reply options": [
+        "Zaawansowane opcje automatycznej odpowiedzi"
       ]
     },
     "Link to calendar event": {
@@ -13247,6 +13325,33 @@
       ],
       "Use it mostly for sign-ups and accounts": [
         "Używaj go głównie do zakładania kont i rejestracji"
+      ],
+      "A friend, family member or colleague": [
+        "Przyjaciel, członek rodziny lub współpracownik"
+      ],
+      "AI tools": [
+        "Narzędzia AI"
+      ],
+      "Another private email service (e.g. Tuta)": [
+        "Kolejna prywatna usługa pocztowa (np. Tuta)"
+      ],
+      "For work or my business": [
+        "Do pracy lub w ramach mojej działalności"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Skąd dowiedziałeś/aś się o ${ BRAND_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Korzystam z innych aplikacji marki ${ BRAND_NAME } lub chcę mieć je wszystkie w jednym miejscu"
+      ],
+      "Keep my current email, use ${ BRAND_NAME } for online accounts and newsletters": [
+        "Zachowaj mój obecny adres e-mail, używaj ${ BRAND_NAME } w przypadku kont internetowych i newsletterów"
+      ],
+      "Which email did you use before?": [
+        "Z jakiego adresu e-mail korzystałeś/aś wcześniej?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, podcast lub twórca treści"
       ]
     },
     "Onboarding Proton": {
@@ -15117,6 +15222,9 @@
       ],
       "Your pm.me email is active": [
         "Adres pm.me jest aktywny"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nowość: zapisywanie załączników w aplikacji ${ DRIVE_APP_NAME }"
       ]
     },
     "sso": {
@@ -16067,6 +16175,9 @@
       ],
       "You have successfully canceled your subscription.": [
         "Subskrypcja została anulowana."
+      ],
+      "\"${ name }\" saved to ${ DRIVE_APP_NAME }": [
+        "„${ name }” zapisano w ${ DRIVE_APP_NAME }"
       ]
     },
     "Success notification": {
@@ -17439,6 +17550,12 @@
       ],
       "Sign-in blocked": [
         "Zablokowano logowanie"
+      ],
+      "Are you trying to sign in?": [
+        "Próbujesz się zalogować?"
+      ],
+      "Make Categories work better for you": [
+        "Wykorzystaj w pełni możliwości kategorii"
       ]
     },
     "Title header for keys table": {
@@ -18222,6 +18339,11 @@
     "ngc_access_banner: info": {
       "You now have access to the new ${ CALENDAR_APP_NAME }. ${ link }": [
         "Masz teraz dostęp do nowej aplikacji ${ CALENDAR_APP_NAME }. ${ link }"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     }
   }

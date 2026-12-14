@@ -1808,6 +1808,21 @@
       "Unsubscribe from ${ selectedCount }": [
         "Afmeld ${ selectedCount }",
         "Afmeld ${ selectedCount }"
+      ],
+      "Create an alias": [
+        "Opret et alias"
+      ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
+      "Let's go": [
+        "Lad os komme i gang"
+      ],
+      "Trust key": [
+        "Stol på nøgle"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ]
     },
     "action": {
@@ -4513,6 +4528,10 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Du har allerede oprettet 10 aliasser. Få ubegrænsede aliasser og 500 GB lagerplads med ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måned med ${ mailPlusName } gratis.",
+        "Flyt dine gamle mails med over, og modtag nye. Giver ${ BYOE_FREE_TRIAL_MONTHS } måneder med ${ mailPlusName } gratis."
       ]
     },
     "description": {
@@ -5205,7 +5224,7 @@
         "Beskeden skal sendes først"
       ],
       "Message processing error.": [
-        "Fejl i meddelelsesbehandling."
+        "Fejl i behandling af besked."
       ],
       "Missing inviter email": [
         "Mangler invitations-e-mail"
@@ -6609,6 +6628,12 @@
       ],
       "What's the main reason you joined ${ MAIL_APP_NAME }?": [
         "Hvad den primære årsag til, at du tilsluttede dig ${ MAIL_APP_NAME }?"
+      ],
+      "App": [
+        "App"
+      ],
+      "Time": [
+        "Tidspunkt"
       ]
     },
     "Hint": {
@@ -7410,13 +7435,13 @@
         "Alle (${ totalFoldersCount } etiketter)"
       ],
       "All messages from this mailing list will be marked as read.": [
-        "Alle meddelelser for denne kontaktliste vil blive markeret som læst."
+        "Alle beskeder fra denne mailingliste vil blive markeret som læst."
       ],
       "All messages from this mailing list will be moved to Archive.": [
-        "Alle meddelelser for denne kontaktliste vil blive flyttet til arkiv."
+        "Alle beskeder fra denne mailingliste vil blive flyttet til arkiv."
       ],
       "All messages from this mailing list will be moved to Trash.": [
-        "Alle meddelelser for denne kontaktliste vil blive flyttet til papirkurven."
+        "Alle beskeder fra denne mailingliste vil blive flyttet til papirkurven."
       ],
       "All messages stored in this folder will be permanently deleted.": [
         "Alle beskeder gemt i denne mappe vil blive permanent slettet."
@@ -7465,7 +7490,7 @@
         "Anvend etiketter"
       ],
       "Apply to future messages": [
-        "Anvendes for fremtidige meddelelser"
+        "Anvend på fremtidige beskeder"
       ],
       "Applying actions to conversations": [
         "Anvender handlinger på samtaler"
@@ -7474,7 +7499,7 @@
         "Anvender handlinger på beskeder"
       ],
       "Archive existing messages": [
-        "Arkiver eksisterende meddelelser"
+        "Arkiver eksisterende beskeder"
       ],
       "Are you sure you want to delete all messages in this folder?": [
         "Er du sikker på, at du vil slette alle beskeder i denne mappe?"
@@ -7900,10 +7925,10 @@
         "Slip for at importere"
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date to ${ firstRecipients }.": [
-        "På grund af din modtagers konfiguration, kan denne meddelelse ikke sendes til ${ firstRecipients } med en udløbsdato."
+        "På grund af din modtagers konfiguration, kan denne besked ikke sendes til ${ firstRecipients } med en udløbsdato."
       ],
       "Due to your recipient's configuration, this message can't be sent with an expiration date.": [
-        "På grund af din modtagers konfiguration, kan denne meddelelse ikke sendes med en udløbsdato."
+        "På grund af din modtagers konfiguration, kan denne besked ikke sendes med en udløbsdato."
       ],
       "Duplicate key updated": [
         "Duplikeret nøgle opdateret"
@@ -9179,7 +9204,7 @@
         "Denne besked er udløbet"
       ],
       "The original message you are trying to forward / reply to is in the process of being sent. If you continue, you will not be able to undo sending of the original message any longer.": [
-        "Den oprindelige meddelelse du forsøger at videresende / besvare til er i færd med at blive sendt. Hvis du fortsætter, vil du ikke være i stand til at fortryde afsendelse af den oprindelige besked længere."
+        "Den oprindelige besked, du forsøger at videresende eller svare på, er i færd med at blive sendt. Hvis du fortsætter, vil du ikke længere kunne fortryde afsendelsen af den oprindelige besked."
       ],
       "The original sender of this message is no longer valid. Your message will be sent from your default address ${ defaultEmail }.": [
         "Den oprindelige afsender af denne besked er ikke længere gyldig. Din besked vil blive sendt fra din standardadresse ${ defaultEmail }."
@@ -9419,7 +9444,7 @@
         "I morgen, ${ formattedTime }"
       ],
       "Too many messages waiting to be sent. Please wait until another message has been sent to schedule this one.": [
-        "Der er for mange meddelelser, der venter på at blive afsendt. Vent med at planlægge denne meddelelse, indtil en anden er blevet sendt."
+        "Der er for mange beskeder, der venter på at blive sendt. Vent, indtil en anden besked er blevet sendt, før du kan planlægge afsendelsen af denne."
       ],
       "Total email addresses": [
         "Samlet antal e-mailadresser"
@@ -10066,6 +10091,60 @@
       ],
       "Your Gmail newsletters are now grouped by sender, away from your personal mail. Read, keep or stop them in one place.": [
         "Dine nyhedsbreve fra Gmail er nu grupperet efter afsender, væk fra din personlige mail. Læs, behold eller afmeld dem fra ét sted."
+      ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
+      ],
+      "Changed your mind? Find it under ${ unsubscribedLink }.": [
+        "Har du skiftet mening? Find den under ${ unsubscribedLink }."
+      ],
+      "Couldn't save": [
+        "Kunne ikke gemme"
+      ],
+      "Encrypting and saving ${ count } file to ${ DRIVE_SHORT_APP_NAME }. They'll continue even if you leave this email.": [
+        "Krypterer og gemmer ${ count } fil i ${ DRIVE_SHORT_APP_NAME }. Det fortsætter, selvom du forlader denne e-mail.",
+        "Krypterer og gemmer ${ count } filer i ${ DRIVE_SHORT_APP_NAME }. Det fortsætter, selvom du forlader denne e-mail."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, search for my emails from the last 7 days and tell me which ones actually need a reply from me. Give me a line on what each one is asking for, and leave out anything I can ignore.": [
+        "Hej ${ LUMO_SHORT_APP_NAME }, søg efter mine e-mails fra de sidste 7 dage og fortæl mig, hvilke der rent faktisk kræver et svar fra mig. Giv mig en kort beskrivelse af, hvad der bliver bedt om i hver enkelt, og udelad alt, hvad jeg kan ignorere."
+      ],
+      "Sign-in approved": [
+        "Login godkendt"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "Det svarer til ca. ${ emailCount } mindre om måneden, og de gamle e-mails forbliver lige her.",
+        "Det svarer til ca. ${ emailCount } færre mails om måneden, og de gamle e-mails forbliver lige her."
+      ],
+      "View request": [
+        "Se anmodning"
+      ],
+      "You've unsubscribed from ${ name }, and past emails stay right here.": [
+        "Du har afmeldt dig ${ name }, og de gamle e-mails forbliver lige her."
+      ],
+      "You've unsubscribed from ${ name }.": [
+        "Du har afmeldt ${ name }."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list, and past emails stay right here.": [
+        "Du har afmeldt dig ${ unsubscribedCount } mailingliste, og tidligere e-mails forbliver lige her.",
+        "Du har afmeldt dig ${ unsubscribedCount } mailinglister, og tidligere e-mails forbliver lige her."
+      ],
+      "You've unsubscribed from ${ unsubscribedCount } mailing list.": [
+        "Du har afmeldt dig ${ unsubscribedCount } mailingliste.",
+        "Du har afmeldt dig ${ unsubscribedCount } mailinglister."
+      ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ]
     },
     "info": {
@@ -10375,10 +10454,10 @@
         " og ${ l }"
       ],
       "${ boldActive } Mark all messages as read": [
-        "${ boldActive } Marker alle meddelelser som læst"
+        "${ boldActive } Marker alle beskeder som læst"
       ],
       "${ boldActive } Move all messages to ${ boldFolderName }": [
-        "${ boldActive } Flyt alle meddelelser til ${ boldFolderName }"
+        "${ boldActive } Flyt alle beskeder til ${ boldFolderName }"
       ],
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } brugernavn"
@@ -10492,7 +10571,7 @@
         "Anvend filter på eksisterende e-mails"
       ],
       "Apply to future messages": [
-        "Anvendes for fremtidige meddelelser"
+        "Anvend på fremtidige beskeder"
       ],
       "At": [
         "Til"
@@ -11444,6 +11523,21 @@
       ],
       "${ BRAND_NAME } Account password": [
         "Adgangskode til ${ BRAND_NAME }-kontoen"
+      ],
+      "Connect and import": [
+        "Opret forbindelse og importer"
+      ],
+      "Free trial": [
+        "Gratis prøveperiode"
+      ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
+      "Limited-time offer": [
+        "Tidsbegrænset tilbud"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -11814,6 +11908,9 @@
       ],
       "Activate": [
         "Aktivér"
+      ],
+      "Unsubscribed": [
+        "Afmeldte"
       ]
     },
     "Link to calendar event": {
@@ -12165,6 +12262,10 @@
       ],
       "How to import emails from Yahoo": [
         "Sådan importerer du e-mails fra Yahoo"
+      ],
+      "Re-sign contact": [
+        "Signér kontakt igen",
+        "Signér kontakter igen"
       ]
     },
     "Monthly recurring event, frequency": {
@@ -12805,6 +12906,13 @@
       ],
       "We scan the dark web to check if your ${ BRAND_NAME } addresses or aliases have been leaked and alert you immediately if we find anything.": [
         "Vi scanner det mørke web for at tjekke, om dine ${ BRAND_NAME }-adresser eller aliasser er blevet lækket, og giver dig straks besked, hvis vi finder noget."
+      ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
+      ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
       ]
     },
     "new_plans: feature highlight": {
@@ -12902,6 +13010,9 @@
       ],
       "Unlimited privacy and more storage for up to 2 people.": [
         "Ubegrænset privatliv og mere lagerplads til op til 2 personer."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ]
     },
     "new_plans: label": {
@@ -13575,6 +13686,30 @@
       ],
       "You can change this anytime in settings.": [
         "Du kan til enhver tid ændre dette i indstillinger."
+      ],
+      "A friend, family member or colleague": [
+        "En ven, et familiemedlem eller en kollega"
+      ],
+      "An online ad": [
+        "En online annonce"
+      ],
+      "For work or my business": [
+        "Til arbejde eller min virksomhed"
+      ],
+      "How did you hear about ${ BRAND_NAME }?": [
+        "Hvordan har du hørt om ${ BRAND_NAME }?"
+      ],
+      "I use other ${ BRAND_NAME } apps, or want them all in one place": [
+        "Jeg bruger andre ${ BRAND_NAME }-apps, eller jeg vil gerne have dem alle samlet ét sted"
+      ],
+      "Switch from my current email to here over time": [
+        "Jeg vil gradvist skifte fra min nuværende e-mail til denne her"
+      ],
+      "This is my first email": [
+        "Dette er min første e-mail"
+      ],
+      "Use it mostly for sign-ups and accounts": [
+        "Brug det primært til tilmeldinger og konti"
       ]
     },
     "Onboarding Proton": {
@@ -13858,6 +13993,42 @@
       ],
       "Team policies": [
         "Team-policer"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
+      ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
       ]
     },
     "PassFamilyPlan2024": {
@@ -14358,7 +14529,7 @@
         "Telefonnummer"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please insert link first": [
         "Indsæt link først"
@@ -15423,6 +15594,15 @@
       ],
       "Your pm.me email is active": [
         "Din pm.me e-mail er aktiv"
+      ],
+      "Keep your inbox this tidy": [
+        "Hold din indbakke så ryddelig som her"
+      ],
+      "New: save attachments to ${ DRIVE_APP_NAME }": [
+        "Nyt: Gem vedhæftede filer i ${ DRIVE_APP_NAME }"
+      ],
+      "Subscribe to newsletters with an alias instead of your real address. If the emails pile up, turn the alias off.": [
+        "Tilmeld dig nyhedsbreve med et alias i stedet for din rigtige e-mailadresse. Hvis e-mailene hober sig op, kan du deaktivere aliasset."
       ]
     },
     "sso": {
@@ -17037,7 +17217,7 @@
         "Gør indbakken til din egen"
       ],
       "Mark all messages as read": [
-        "Marker alle meddelelser som læste"
+        "Marker alle beskeder som læste"
       ],
       "Mark as read": [
         "Markér som læst"
@@ -17637,6 +17817,19 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "Dine nyhedsbreve fra Gmail – nu lettere at håndtere"
+      ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
+      "Insert image": [
+        "Indsæt billede",
+        "Indsæt billeder"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
+      ],
+      "Your inbox just got lighter": [
+        "Din indbakke blev mere ryddelig"
       ]
     },
     "Title header for keys table": {
@@ -18416,6 +18609,25 @@
       ],
       "VPN devices at once": [
         "VPN-enheder samtidig"
+      ]
+    },
+    "Action Modal": {
+      "Trust key": [
+        "Stol på nøgle",
+        "Stol på nøgler"
+      ]
+    },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     }
   }
