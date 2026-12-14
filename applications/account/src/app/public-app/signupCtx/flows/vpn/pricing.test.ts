@@ -32,13 +32,13 @@ describe('getVpnCoupon', () => {
 describe('getVpnPlanToCheck', () => {
     it('adds the automatic coupon when there is none', () => {
         expect(getVpnPlanToCheck({ planIDs: vpn, cycle: CYCLE.YEARLY, currency: 'CHF', coupon: undefined })).toEqual(
-            expect.objectContaining({ coupon: COUPON_CODES.VPN_INTRO_2025 })
+            expect.objectContaining({ coupon: COUPON_CODES.VPNINTRO449349 })
         );
     });
 
     it('checks a selection the promotion does not cover with its automatic coupon', () => {
         expect(getVpnPlanToCheck({ planIDs: vpn, cycle: CYCLE.YEARLY, currency: 'CHF', coupon: promotion })).toEqual(
-            expect.objectContaining({ coupon: COUPON_CODES.VPN_INTRO_2025 })
+            expect.objectContaining({ coupon: COUPON_CODES.VPNINTRO449349 })
         );
     });
 });

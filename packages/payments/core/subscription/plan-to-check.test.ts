@@ -35,7 +35,7 @@ describe('getPlanToCheck with an offer', () => {
             offer: 'SPRING',
         });
 
-        expect(result.coupon).toBe('VPNINTROPRICE2025');
+        expect(result.coupon).toBe('VPNINTRO449349');
         expect(result.offer).toBe('SPRING');
     });
 });

@@ -472,15 +472,15 @@ describe('getAutoCoupon', () => {
     const currency = 'EUR';
 
     describe('auto-assigns coupon when none provided', () => {
-        it('assigns VPN_INTRO_2025 for VPN2024 on yearly cycle', () => {
+        it('assigns VPNINTRO449349 for VPN2024 on yearly cycle', () => {
             expect(getAutoCoupon({ planIDs: { [PLANS.VPN2024]: 1 }, cycle: CYCLE.YEARLY, currency })).toBe(
-                COUPON_CODES.VPN_INTRO_2025
+                COUPON_CODES.VPNINTRO449349
             );
         });
 
-        it('assigns VPN_INTRO_2025 for VPN2024 on two-years cycle', () => {
+        it('assigns VPNINTRO449349 for VPN2024 on two-years cycle', () => {
             expect(getAutoCoupon({ planIDs: { [PLANS.VPN2024]: 1 }, cycle: CYCLE.TWO_YEARS, currency })).toBe(
-                COUPON_CODES.VPN_INTRO_2025
+                COUPON_CODES.VPNINTRO449349
             );
         });
 
@@ -542,7 +542,7 @@ describe('getAutoCoupon', () => {
     });
 
     describe('overrides stale coupon when plan has changed', () => {
-        it('replaces VPNPASSINTRO2026 with VPN_INTRO_2025 when switching to VPN2024', () => {
+        it('replaces VPNPASSINTRO2026 with VPNINTRO449349 when switching to VPN2024', () => {
             expect(
                 getAutoCoupon({
                     planIDs: { [PLANS.VPN2024]: 1 },
@@ -550,7 +550,7 @@ describe('getAutoCoupon', () => {
                     currency,
                     coupon: COUPON_CODES.VPNPASSINTRO2026,
                 })
-            ).toBe(COUPON_CODES.VPN_INTRO_2025);
+            ).toBe(COUPON_CODES.VPNINTRO449349);
         });
 
         it('replaces VPN_INTRO_2025 with VPNPASSINTRO2026 when switching to VPN_PASS_BUNDLE', () => {
@@ -560,6 +560,17 @@ describe('getAutoCoupon', () => {
                     cycle: CYCLE.YEARLY,
                     currency,
                     coupon: COUPON_CODES.VPN_INTRO_2025,
+                })
+            ).toBe(COUPON_CODES.VPNPASSINTRO2026);
+        });
+
+        it('replaces VPNINTRO449349 with VPNPASSINTRO2026 when switching to VPN_PASS_BUNDLE', () => {
+            expect(
+                getAutoCoupon({
+                    planIDs: { [PLANS.VPN_PASS_BUNDLE]: 1 },
+                    cycle: CYCLE.YEARLY,
+                    currency,
+                    coupon: COUPON_CODES.VPNINTRO449349,
                 })
             ).toBe(COUPON_CODES.VPNPASSINTRO2026);
         });

@@ -618,6 +618,7 @@ export function getSoonestEndingSubscription(
 const vpnInvalidPlansForCouponMap: Map<COUPON_CODES, PLANS[]> = new Map([
     [COUPON_CODES.VPNPASSINTRO2026, [PLANS.VPN2024]],
     [COUPON_CODES.VPN_INTRO_2025, [PLANS.VPN_PASS_BUNDLE]],
+    [COUPON_CODES.VPNINTRO449349, [PLANS.VPN_PASS_BUNDLE]],
 ]);
 
 const getVpnAutoCoupon = ({ coupon, planIDs, cycle }: Parameters<typeof getAutoCoupon>[0]) => {
@@ -632,7 +633,7 @@ const getVpnAutoCoupon = ({ coupon, planIDs, cycle }: Parameters<typeof getAutoC
     const planAndCycleMatchVPN2024 =
         [PLANS.VPN2024].some((plan) => planIDs?.[plan]) && [CYCLE.YEARLY, CYCLE.TWO_YEARS].includes(cycle as any);
     if (planAndCycleMatchVPN2024) {
-        return COUPON_CODES.VPN_INTRO_2025;
+        return COUPON_CODES.VPNINTRO449349;
     }
 
     const planAndCycleMatchVPNPassBundle =

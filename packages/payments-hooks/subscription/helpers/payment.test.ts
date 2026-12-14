@@ -213,13 +213,13 @@ describe('getAutoCoupon', () => {
             expect(result).toBeUndefined();
         });
 
-        it('should return VPN_INTRO_2025', () => {
+        it('should return VPNINTRO449349', () => {
             const result = getAutoCoupon({
                 planIDs: { [PLANS.VPN2024]: 1 },
                 cycle: CYCLE.YEARLY,
                 currency: 'USD',
             });
-            expect(result).toBe(COUPON_CODES.VPN_INTRO_2025);
+            expect(result).toBe(COUPON_CODES.VPNINTRO449349);
         });
 
         describe('cycle requirements', () => {
@@ -229,7 +229,7 @@ describe('getAutoCoupon', () => {
                     currency: 'USD',
                     cycle,
                 });
-                expect(result).toBe(COUPON_CODES.VPN_INTRO_2025);
+                expect(result).toBe(COUPON_CODES.VPNINTRO449349);
             });
 
             it.each([CYCLE.MONTHLY, CYCLE.SIX, CYCLE.FIFTEEN, CYCLE.EIGHTEEN, CYCLE.THIRTY])(
@@ -254,7 +254,7 @@ describe('getAutoCoupon', () => {
                 currency: 'USD',
                 coupon: null,
             });
-            expect(result).toBe(COUPON_CODES.VPN_INTRO_2025);
+            expect(result).toBe(COUPON_CODES.VPNINTRO449349);
         });
 
         it('should handle empty string coupon', () => {
@@ -264,7 +264,7 @@ describe('getAutoCoupon', () => {
                 currency: 'USD',
                 coupon: '',
             });
-            expect(result).toBe(COUPON_CODES.VPN_INTRO_2025);
+            expect(result).toBe(COUPON_CODES.VPNINTRO449349);
         });
     });
 });
