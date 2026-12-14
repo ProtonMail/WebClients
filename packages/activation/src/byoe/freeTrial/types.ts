@@ -6,5 +6,10 @@ export interface FreeTrialPayment {
     currency: Currency;
 }
 
+/** Result of the activation, shown on the success modal. */
+export interface FreeTrialActivation {
+    trialEndDate?: Date;
+}
+
 /** Activates the trial with the card. Rejects when the activation fails, the card modal then shows the error. */
-export type ActivateFreeTrial = (payment: FreeTrialPayment) => Promise<void>;
+export type ActivateFreeTrial = (payment: FreeTrialPayment) => Promise<FreeTrialActivation>;

@@ -1,16 +1,18 @@
 import type { ProductParam } from '@proton/shared/lib/apps/product';
 
-import { FreeTrialCardModal } from './FreeTrialCardModal';
+import { FreeTrialCardFlow } from './FreeTrialCardFlow';
 import { activateFreeTrial } from './activateFreeTrial';
 import { useBYOEFreeTrial } from './useBYOEFreeTrial';
 import { useFreeTrialCardModalFromUrl } from './useFreeTrialCardModalFromUrl';
 
 interface Props {
     app: ProductParam;
+    onCreateAddress: () => void;
+    onGoToInbox: () => void;
 }
 
 /** Opens the free trial card modal when the URL carries the `byoe-free-trial` parameter and the trial is available. */
-export const FreeTrialCardModalFromUrl = ({ app }: Props) => {
+export const FreeTrialCardModalFromUrl = ({ app, onCreateAddress, onGoToInbox }: Props) => {
     const { isFreeTrialAvailable } = useBYOEFreeTrial();
     const { isRequested, clearRequest } = useFreeTrialCardModalFromUrl();
 
@@ -19,14 +21,18 @@ export const FreeTrialCardModalFromUrl = ({ app }: Props) => {
     }
 
     return (
-        <FreeTrialCardModal
+        <FreeTrialCardFlow
             app={app}
             open
+            onActivate={activateFreeTrial}
             onClose={clearRequest}
-            onNotNow={clearRequest}
-            onActivate={async (payment) => {
-                await activateFreeTrial(payment);
+            onCreateAddress={() => {
                 clearRequest();
+                onCreateAddress();
+            }}
+            onGoToInbox={() => {
+                clearRequest();
+                onGoToInbox();
             }}
         />
     );

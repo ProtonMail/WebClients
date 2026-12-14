@@ -11,9 +11,9 @@ import { useBYOEFreeTrial } from './useBYOEFreeTrial';
 vi.mock('./useBYOEFreeTrial');
 const mockUseBYOEFreeTrial = useBYOEFreeTrial as MockedFunction<any>;
 
-vi.mock('./FreeTrialCardModal', () => ({
-    FreeTrialCardModal: ({ onClose }: any) => (
-        <div data-testid="FreeTrialCardModal">
+vi.mock('./FreeTrialCardFlow', () => ({
+    FreeTrialCardFlow: ({ onClose }: any) => (
+        <div data-testid="FreeTrialCardFlow">
             <button onClick={onClose}>close</button>
         </div>
     ),
@@ -23,7 +23,7 @@ const renderFromUrl = (url: string) => {
     let search = '';
     render(
         <MemoryRouter initialEntries={[url]}>
-            <FreeTrialCardModalFromUrl app={APPS.PROTONACCOUNT} />
+            <FreeTrialCardModalFromUrl app={APPS.PROTONACCOUNT} onCreateAddress={vi.fn()} onGoToInbox={vi.fn()} />
             <Route
                 path="*"
                 render={({ location }) => {
@@ -44,20 +44,20 @@ describe('FreeTrialCardModalFromUrl', () => {
     it('should open the flow when the byoe-free-trial parameter is in the URL', () => {
         renderFromUrl('/mail?byoe-free-trial=1');
 
-        screen.getByTestId('FreeTrialCardModal');
+        screen.getByTestId('FreeTrialCardFlow');
     });
 
     it('should not open without the parameter', () => {
         renderFromUrl('/mail');
 
-        expect(screen.queryByTestId('FreeTrialCardModal')).toBeNull();
+        expect(screen.queryByTestId('FreeTrialCardFlow')).toBeNull();
     });
 
     it('should not open when the free trial is not available', () => {
         mockUseBYOEFreeTrial.mockReturnValue({ isFreeTrialAvailable: false });
         renderFromUrl('/mail?byoe-free-trial=1');
 
-        expect(screen.queryByTestId('FreeTrialCardModal')).toBeNull();
+        expect(screen.queryByTestId('FreeTrialCardFlow')).toBeNull();
     });
 
     it('should remove only its parameter from the URL when closed', async () => {
