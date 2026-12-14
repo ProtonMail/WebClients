@@ -90,6 +90,8 @@ While being on the `main` branch for a clean release.
 
 From the root folder, run `pnpm --filter @proton/version run version --applications proton-X --version x.x.x.x`
 
+`proton-account` and `proton-console` use semantic versions, `x.x.x`: from `main`, `major` starts the next major (`6.0.0`) and `minor` or `build` the next minor (`5.1.0`), and a custom version must end in 0 (`5.2.0`); from a release branch, `patch` or `revision` tags the next patch (`5.1.1`). `pre` and `hash` aren't supported.
+
 ## Help us to translate the project
 
 You can learn more about it on [our blog post](https://proton.me/blog/translation-community).
