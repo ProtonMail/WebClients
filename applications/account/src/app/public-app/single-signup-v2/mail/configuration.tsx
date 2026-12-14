@@ -44,6 +44,8 @@ import { APPS, BRAND_NAME, FAMILY_MAX_USERS, MAIL_APP_NAME, MAIL_SHORT_APP_NAME 
 import { everythingInPlanOrAppNamePlusText } from '@proton/shared/lib/i18n/ttag';
 import { Audience } from '@proton/shared/lib/interfaces/Subscription';
 import type { FreePlanDefault, Plan, PlansMap } from '@proton/shared/lib/payments/plan/interface';
+import { MailFeatureFlag } from '@proton/unleash/Flags';
+import { getStandaloneUnleashClient } from '@proton/unleash/standaloneClient';
 import isTruthy from '@proton/utils/isTruthy';
 
 import { ACCOUNT_PATHS } from '../../../accountPaths';
@@ -240,6 +242,8 @@ const getPorkbunFeatures = (plan: Plan | undefined) => {
     // TODO: this check can be safely removed after Mail Business is fully grandfathered out, use isWorkspacePlan instead
     const isMailEssentials = plan.Name === PLANS.MAIL_PRO;
     const isWorkspacePlan = [PLANS.BUNDLE_PRO_2024, PLANS.BUNDLE_BIZ_2025].includes(plan.Name as PLANS);
+    const scribeToLumo = getStandaloneUnleashClient()?.isEnabled(MailFeatureFlag.ScribeToLumo);
+    const showsWritingAssistant = !scribeToLumo || plan.Name === PLANS.BUNDLE_BIZ_2025;
 
     return [
         getShortStorageFeatureB2B(plan.MaxSpace),
@@ -250,7 +254,7 @@ const getPorkbunFeatures = (plan: Plan | undefined) => {
         !isMailEssentials && getManageUserPermissionsAndAccessFeature(),
         isWorkspacePlan && getB2BVPNConnectionsPerUserFeature(),
         isWorkspacePlan && getPasswordManagerToSecureCredentialsFeature(),
-        getScribeFeature(),
+        showsWritingAssistant && getScribeFeature(),
     ].filter(isTruthy);
 };
 
