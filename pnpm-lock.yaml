@@ -10209,6 +10209,9 @@ importers:
       '@proton/account-recovery':
         specifier: workspace:^
         version: link:../account-recovery
+      '@proton/activation':
+        specifier: workspace:^
+        version: link:../activation
       '@proton/app-context':
         specifier: workspace:^
         version: link:../app-context

@@ -7,11 +7,17 @@ import type { DomainLookup } from '@proton/shared/lib/domains/domainStepModel';
 import { useFlag } from '@proton/unleash/useFlag';
 import noop from '@proton/utils/noop';
 
+interface LookupRequest {
+    domainID: string;
+    refreshCount: number;
+}
+
 export const useDomainLookup = (domainID?: string) => {
     const api = useApi();
-    const isEnabled = useFlag('DomainDnsLookup');
+    const isLookupEnabled = useFlag('DomainDnsLookup');
     const [lookup, setLookup] = useState<DomainLookup>();
     const [refreshCount, setRefreshCount] = useState(0);
+    const [settledRequest, setSettledRequest] = useState<LookupRequest>();
 
     const refreshLookup = useCallback(() => {
         setRefreshCount((count) => {
@@ -20,7 +26,7 @@ export const useDomainLookup = (domainID?: string) => {
     }, []);
 
     useEffect(() => {
-        if (!isEnabled || !domainID) {
+        if (!isLookupEnabled || !domainID) {
             return;
         }
 
@@ -33,12 +39,21 @@ export const useDomainLookup = (domainID?: string) => {
                 }
                 setLookup(result);
             })
-            .catch(noop);
+            .catch(noop)
+            .finally(() => {
+                if (abortController.signal.aborted) {
+                    return;
+                }
+                setSettledRequest({ domainID, refreshCount });
+            });
 
         return () => {
             abortController.abort();
         };
-    }, [api, isEnabled, domainID, refreshCount]);
+    }, [api, isLookupEnabled, domainID, refreshCount]);
 
-    return { lookup, refreshLookup };
+    const isLookupSettled = settledRequest?.domainID === domainID && settledRequest?.refreshCount === refreshCount;
+    const isLookupPending = isLookupEnabled && Boolean(domainID) && !isLookupSettled;
+
+    return { lookup, refreshLookup, isLookupEnabled, isLookupPending };
 };

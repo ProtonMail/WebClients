@@ -44,11 +44,29 @@ import AppLink from '../../link/AppLink';
 import SettingsLink from '../../link/SettingsLink';
 import type { B2BFeaturesID, B2BFeaturesSection, B2BOnboardingFeature } from './interface';
 
+export const getEasySwitchFeatureContent = (): Pick<
+    B2BOnboardingFeature,
+    'id' | 'title' | 'description' | 'illustration'
+> & { kbTitle: string; ctaAlt: string } => ({
+    id: 'easy-switch',
+    title: c('Title').t`Migrate your organization to ${BRAND_NAME}`,
+    description: c('Description')
+        .t`For a seamless onboarding of your team to ${BRAND_NAME}, import your data from Google, Outlook, and others.`,
+    kbTitle: c('Link').t`How to migrate to ${BRAND_NAME}`,
+    ctaAlt: c('Action').t`Import emails, calendars, contacts`,
+    illustration: easySwitchImg,
+});
+
 export const getFeatures = (
     entitlements: EntitlementChecksForOrgAndUser,
     onClickCTA?: (item: B2BFeaturesID) => Promise<void>
 ): B2BOnboardingFeature[] => {
     const canSeeGroupsSection = entitlements.hasGroups;
+    const {
+        kbTitle: easySwitchKbTitle,
+        ctaAlt: easySwitchCtaAlt,
+        ...easySwitchContent
+    } = getEasySwitchFeatureContent();
 
     return [
         {
@@ -103,12 +121,9 @@ export const getFeatures = (
             canShowFeature: true,
         },
         {
-            id: 'easy-switch',
-            title: c('Title').t`Migrate your organization to ${BRAND_NAME}`,
-            description: c('Description')
-                .t`For a seamless onboarding of your team to ${BRAND_NAME}, import your data from Google, Outlook, and others.`,
+            ...easySwitchContent,
             kb: {
-                title: c('Link').t`How to migrate to ${BRAND_NAME}`,
+                title: easySwitchKbTitle,
                 link: getKnowledgeBaseUrl('/easy-switch-for-business'),
             },
             cta: (
@@ -119,13 +134,12 @@ export const getFeatures = (
                     as={SettingsLink}
                     path="/easy-switch"
                     app={APPS.PROTONMAIL}
-                    onClick={() => onClickCTA?.('easy-switch')}
+                    onClick={() => onClickCTA?.(easySwitchContent.id)}
                     target="_self"
                 >
-                    <IcChevronRight alt={c('Action').t`Import emails, calendars, contacts`} />
+                    <IcChevronRight alt={easySwitchCtaAlt} />
                 </ButtonLike>
             ),
-            illustration: easySwitchImg,
             canShowFeature: true,
             highlighted: true,
         },

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { c } from 'ttag';
@@ -17,9 +18,10 @@ import { getBlogURL } from '@proton/shared/lib/helpers/url';
 
 interface Props {
     record: DnsRecord;
+    dnsSettingsLink?: ReactNode;
 }
 
-const DMARCSection = ({ record }: Props) => {
+const DMARCSection = ({ record, dnsSettingsLink }: Props) => {
     const none = <strong key="none">p=none</strong>;
     const reject = <strong key="reject">p=reject</strong>;
     const quarantine = <strong key="quarantine">p=quarantine</strong>;
@@ -39,6 +41,7 @@ const DMARCSection = ({ record }: Props) => {
             </Alert>
             <Label>{c('Label')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
+            {dnsSettingsLink}
             <Table responsive="cards" className="mt-4">
                 <TableHeader
                     cells={[

@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import { c } from 'ttag';
 
 import { useNotifications } from '@proton/app-context/useNotifications';
@@ -16,9 +18,10 @@ import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 interface Props {
     domain: Partial<Domain>;
     record: DnsRecord;
+    dnsSettingsLink?: ReactNode;
 }
 
-const VerifySection = ({ domain, record }: Props) => {
+const VerifySection = ({ domain, record, dnsSettingsLink }: Props) => {
     const { createNotification } = useNotifications();
     const handleCopy = () => createNotification({ text: c('Success').t`Verification code copied to clipboard` });
     const domainName = domain?.DomainName || '';
@@ -42,6 +45,7 @@ const VerifySection = ({ domain, record }: Props) => {
             </Alert>
             <Label>{c('Label for domain modal')
                 .t`Please add the following TXT record. Note: DNS records can take several hours to update.`}</Label>
+            {dnsSettingsLink}
             <Table responsive="cards" className="mt-4">
                 <TableHeader
                     cells={[

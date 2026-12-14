@@ -25,6 +25,7 @@ type OlesProviderBase = {
     iconSrc: string;
     /** SPF include token the provider requires for dual delivery during the migration */
     spfInclude: string;
+    mxHostSuffixes: string[];
     installApp: InstallApp;
 };
 
@@ -74,6 +75,7 @@ export const OLES_PROVIDERS: { [Id in SupportedProvider]: OlesProviderFor<Id> } 
         adminConsoleName: 'Google Workspace Admin Console',
         iconSrc: googleLogo,
         spfInclude: '_spf.google.com',
+        mxHostSuffixes: ['google.com', 'googlemail.com'],
         installApp: {
             type: 'link',
             defaultUrl: GSUITE_MARKETPLACE_URL,
@@ -92,12 +94,15 @@ export const OLES_PROVIDERS: { [Id in SupportedProvider]: OlesProviderFor<Id> } 
         adminConsoleName: 'Microsoft 365 Admin Center',
         iconSrc: microsoftLogo,
         spfInclude: 'spf.protection.outlook.com',
+        mxHostSuffixes: ['mail.protection.outlook.com', 'mx.microsoft'],
         installApp: {
             type: 'consent',
             baseUrl: MICROSOFT_BUSINESS_CONSENT_PATH,
         },
     },
 };
+
+const SUPPORTED_PROVIDERS = Object.keys(OLES_PROVIDERS) as SupportedProvider[];
 
 export const isProviderSupported = (provider: string | ImportProvider): provider is SupportedProvider =>
     Object.hasOwn(OLES_PROVIDERS, provider);
@@ -107,6 +112,20 @@ export const getProviderRouteSlug = (provider: SupportedProvider): string => OLE
 
 /** Resolve a ?provider= URL slug back to its OLES provider, or undefined if unknown. */
 export const getProviderFromRouteSlug = (slug: string): SupportedProvider | undefined =>
-    (Object.keys(OLES_PROVIDERS) as SupportedProvider[]).find(
-        (provider) => OLES_PROVIDERS[provider].routeSlug === slug
-    );
+    SUPPORTED_PROVIDERS.find((provider) => OLES_PROVIDERS[provider].routeSlug === slug);
+
+const isHostUnderSuffix = (host: string, suffix: string) => host === suffix || host.endsWith(`.${suffix}`);
+
+/** The provider of the first MX host that points to one, in record order. */
+export const getOlesProviderFromMxHosts = (mxHosts: string[]): SupportedProvider | undefined => {
+    for (const mxHost of mxHosts) {
+        const host = mxHost.toLowerCase().replace(/\.$/, '');
+        const provider = SUPPORTED_PROVIDERS.find((candidate) =>
+            OLES_PROVIDERS[candidate].mxHostSuffixes.some((suffix) => isHostUnderSuffix(host, suffix))
+        );
+        if (provider) {
+            return provider;
+        }
+    }
+    return undefined;
+};
