@@ -7,6 +7,10 @@
 
 	&:not(:only-child) {
 		padding-block: var(--space-1);
+
+		:where(:root[data-ngc]) &:not(:last-child) {
+			padding-block-end: var(--space-3);
+		}
 	}
 
 	&-action {

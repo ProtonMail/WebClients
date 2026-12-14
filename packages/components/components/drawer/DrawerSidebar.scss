@@ -8,6 +8,11 @@ im.$media-expressions: $media-expressions;
 
 .drawer-sidebar {
 	min-inline-size: rem(46);
+
+	:where(:root[data-ngc]) & {
+		min-inline-size: rem(52);
+	}
+
 	overflow: hidden auto;
 
 	&-button {

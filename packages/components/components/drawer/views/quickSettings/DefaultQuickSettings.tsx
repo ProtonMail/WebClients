@@ -7,9 +7,11 @@ import { hasInboxDesktopFeature } from '@proton/desktop/ipcHelpers';
 import useLoading from '@proton/hooks/useLoading';
 import { BRAND_NAME } from '@proton/shared/lib/constants';
 import { wait } from '@proton/shared/lib/helpers/promise';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import { useTheme } from '@proton/theme/ThemeProvider';
 import { ThemeModeSetting } from '@proton/theme/constants';
 import { PROTON_THEMES_MAP, getThemes } from '@proton/theme/themes';
+import clsx from '@proton/utils/clsx';
 
 import ThemeCards from '../../../../containers/themes/ThemeCards';
 import ThemeSyncModeDropdown from '../../../../containers/themes/ThemeSyncModeDropdown';
@@ -53,11 +55,13 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
         : settings.Mode === ThemeModeSetting.Auto;
     const showManualThemeSelection = settings.Mode !== ThemeModeSetting.Auto;
 
+    const isNgc = useIsNgc();
+
     return (
         <>
             {showThemeSelection && (
                 <DrawerAppSection className="pb-4">
-                    <div>
+                    <div className={clsx(isNgc && 'px-4')}>
                         {settings.Mode === ThemeModeSetting.Auto ? (
                             <>
                                 <DrawerAppHeadline>{c('Label').t`Theme`}</DrawerAppHeadline>
@@ -78,6 +82,8 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
                     </div>
                     {
                         <QuickSettingsSectionRow
+                            isNgc={isNgc}
+                            hasBottomBorder={false}
                             label={c('Label').t`Sync with system`}
                             labelInfo={
                                 <Info
@@ -99,7 +105,7 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
                         />
                     }
                     {showSyncThemeSelection && (
-                        <div className="flex *:min-size-auto flex-column gap-4 mt-1">
+                        <div className={clsx('flex *:min-size-auto flex-column gap-4 mt-1', isNgc && 'px-4')}>
                             <ThemeSyncModeDropdown
                                 mode="light"
                                 list={themes}
@@ -124,6 +130,7 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
                     )}
                     {showManualThemeSelection && (
                         <ThemeCards
+                            className={clsx(isNgc && 'px-4')}
                             list={themes}
                             themeIdentifier={information.theme}
                             size="medium"
@@ -139,6 +146,7 @@ const DefaultQuickSettings = ({ inAppReminders }: Props) => {
             <DrawerAppSection>
                 <QuickSettingsSectionRow
                     labelProps={{ htmlFor: betaToggleId }}
+                    isNgc={isNgc}
                     label={c('Label').t`Beta Access`}
                     labelInfo={
                         <Info

@@ -4,6 +4,8 @@ import { Href } from '@proton/atoms/Href/Href';
 import { DARK_WEB_MONITORING_NAME } from '@proton/shared/lib/constants';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import ProtonSentinelPlusLogo from '@proton/styles/assets/img/illustrations/sentinel-shield-bolt-breach-alert.svg';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
+import clsx from '@proton/utils/clsx';
 
 import { getUpsellText } from '../../../../../containers/credentialLeak/helpers';
 import type { SampleBreach } from '../../../../../containers/credentialLeak/models';
@@ -35,9 +37,13 @@ const learnMoreLinkBreach = (
 );
 
 const FreeUserBreachToggle = ({ onToggleBreaches, hasBreach, sample, count }: Props) => {
+    const isNgc = useIsNgc();
     return (
         <DrawerAppSection>
-            <div className="flex flex-nowrap items-center gap-2 mt-2" data-testid="breach-alert:free:upsell">
+            <div
+                className={clsx('flex flex-nowrap items-center gap-2 mt-2', isNgc && 'px-4')}
+                data-testid="breach-alert:free:upsell"
+            >
                 <div className="shrink-0 flex">
                     <img src={ProtonSentinelPlusLogo} alt="" width={22} />
                 </div>
@@ -47,9 +53,11 @@ const FreeUserBreachToggle = ({ onToggleBreaches, hasBreach, sample, count }: Pr
                 <Toggle id="breaches-toggle" onChange={onToggleBreaches} className="shrink-0" />
             </div>
             {hasBreach ? (
-                <p className="mt-1 mb-2 text-sm color-danger">{getUpsellText(sample, count, learnMoreLinkBreach)}</p>
+                <p className={clsx('mt-1 mb-2 text-sm color-danger', isNgc && 'px-4')}>
+                    {getUpsellText(sample, count, learnMoreLinkBreach)}
+                </p>
             ) : (
-                <p className="mt-1 mb-2 text-sm color-weak">
+                <p className={clsx('mt-1 mb-2 text-sm color-weak', isNgc && 'px-4')}>
                     {
                         // translator: full sentence is: Get notified if your password or other data was leaked from a third-party service. <Learn more>
                         c('Security Center - Info')

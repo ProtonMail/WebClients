@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import DragMoveContainer from '@proton/components/components/dragMoveContainer/DragMoveContainer';
 import useDragMove from '@proton/components/hooks/useDragMove';
 import { CUSTOM_DATA_FORMAT } from '@proton/shared/lib/drive/constants';
+import { useIsNgc } from '@proton/theme/NgcThemeProvider';
 import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
@@ -114,6 +115,8 @@ export const DriveExplorerGridBox = ({
     const isDraggable = !!dragMoveControls && !isMultiSelectionDisabled && conditions.isDraggable(itemId);
     const { dragging, DragMoveContent } = dragMove;
 
+    const isNgc = useIsNgc();
+
     return (
         <>
             {isDraggable && dragMoveControls && (
@@ -124,10 +127,11 @@ export const DriveExplorerGridBox = ({
             <div
                 ref={rowRef}
                 className={clsx(
-                    'item-a11y-container relative bg-norm overflow-hidden flex flex-column text-left rounded border group-hover-opacity-container',
+                    'item-a11y-container relative bg-norm overflow-hidden flex flex-column text-left border group-hover-opacity-container',
                     ((!hideSelectionHighlight && isSelected) || dragMoveControls?.isActiveDropTarget) &&
                         'border-primary',
-                    dragging && 'opacity-50'
+                    dragging && 'opacity-50',
+                    isNgc ? 'rounded-xl' : 'rounded'
                 )}
                 onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
@@ -154,7 +158,7 @@ export const DriveExplorerGridBox = ({
                 />
                 {showCheckboxColumn && conditions.isSelectable(itemId) && (
                     <CheckboxCell
-                        className="absolute top-0 left-0 pl-0.5 pt-0.5 z-up"
+                        className={clsx('absolute top-0 left-0 z-up', isNgc ? 'pl-1.5 pt-1.5' : 'pl-0.5 pt-0.5')}
                         uid={itemId}
                         selectionMethods={selection.selectionMethods}
                     />
