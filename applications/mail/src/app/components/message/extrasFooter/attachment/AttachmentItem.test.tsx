@@ -267,7 +267,7 @@ describe('AttachmentItem', () => {
         });
 
         it.each([
-            { saves: { ID1: { status: 'saved' as const } }, end: 'saved' },
+            { saves: { ID1: { status: 'saved' as const, drivePath: '/volume/file' } }, end: 'saved' },
             { saves: { ID1: { status: 'failed' as const } }, end: 'failed' },
         ])('shows the Drive logo again once the save has $end', async ({ saves }) => {
             const { saveToDrive } = await renderWithSave({ saves });

@@ -93,10 +93,10 @@ const getSaveFailure = async (drive: ProtonDriveClient) => {
 };
 
 describe('saveToDrive', () => {
-    it("uploads to the My files root with the file's name, type and exact byte size, and returns the new node and its name", async () => {
+    it("uploads to the My files root with the file's name, type and exact byte size, and returns its name and Drive path", async () => {
         const { drive, uploaded, uploadFromStream, getFileUploader } = setup();
 
-        await expect(saveToDrive(drive, file)).resolves.toEqual({ nodeUid: 'volume~file', name: 'invoice.pdf' });
+        await expect(saveToDrive(drive, file)).resolves.toEqual({ name: 'invoice.pdf', drivePath: '/n/volume~file' });
 
         expect(getFileUploader).toHaveBeenCalledWith(root, 'invoice.pdf', {
             mediaType: 'application/pdf',
@@ -116,11 +116,16 @@ describe('saveToDrive', () => {
         expect(onProgress.mock.calls).toEqual([[4], [4]]);
     });
 
-    it('saves under the free name Drive suggests when the name is taken', async () => {
+    it("saves under the free name Drive suggests when the name is taken, returning the new copy's Drive path", async () => {
         const { drive, uploaded, completion, getFileUploader, getAvailableName } = setup();
-        completion.mockRejectedValueOnce(sameNameError());
+        completion
+            .mockRejectedValueOnce(sameNameError())
+            .mockResolvedValueOnce({ nodeUid: 'volume~copy', nodeRevisionUid: 'volume~copy~revision' });
 
-        await expect(saveToDrive(drive, file)).resolves.toEqual({ nodeUid: 'volume~file', name: 'invoice (1).pdf' });
+        await expect(saveToDrive(drive, file)).resolves.toEqual({
+            name: 'invoice (1).pdf',
+            drivePath: '/n/volume~copy',
+        });
 
         expect(getAvailableName).toHaveBeenCalledWith(root, 'invoice.pdf', 'file');
         expect(getFileUploader).toHaveBeenLastCalledWith(root, 'invoice (1).pdf', {
@@ -212,7 +217,7 @@ describe('saveToDrive', () => {
         const { drive, uploadFromStream, getFileUploader } = setup();
         mockImageThumbnails();
 
-        await expect(saveToDrive(drive, image)).resolves.toEqual({ nodeUid: 'volume~file', name: 'photo.png' });
+        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/n/volume~file' });
 
         expect(generateThumbnail).toHaveBeenCalledWith(expect.objectContaining({ type: 'image/png' }), 'photo.png', 4);
         expect(getFileUploader).toHaveBeenCalledWith(root, 'photo.png', {
@@ -242,7 +247,7 @@ describe('saveToDrive', () => {
             return Promise.reject(new Error('Worker crashed'));
         }, 'image/png');
 
-        await expect(saveToDrive(drive, image)).resolves.toEqual({ nodeUid: 'volume~file', name: 'photo.png' });
+        await expect(saveToDrive(drive, image)).resolves.toEqual({ name: 'photo.png', drivePath: '/n/volume~file' });
 
         expect(getFileUploader).toHaveBeenCalledWith(root, 'photo.png', { mediaType: 'image/png', expectedSize: 4 });
         expect(uploadFromStream).toHaveBeenCalledWith(expect.any(ReadableStream), [], undefined);
@@ -254,7 +259,10 @@ describe('saveToDrive', () => {
         completion.mockRejectedValueOnce(sameNameError());
         getAvailableName.mockResolvedValueOnce('photo (1).png');
 
-        await expect(saveToDrive(drive, image)).resolves.toEqual({ nodeUid: 'volume~file', name: 'photo (1).png' });
+        await expect(saveToDrive(drive, image)).resolves.toEqual({
+            name: 'photo (1).png',
+            drivePath: '/n/volume~file',
+        });
 
         expect(getFileUploader).toHaveBeenNthCalledWith(2, root, 'photo (1).png', {
             mediaType: 'image/png',
