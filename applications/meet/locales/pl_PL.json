@@ -3640,6 +3640,22 @@
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Jesteśmy teraz niedostępni. Wypełnij formularz, na który odpowiemy, kiedy będziemy ponownie dostępni."
       ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } użytkownik",
+        "${ users } użytkowników",
+        "${ users } użytkowników",
+        "${ users } użytkowników"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/ miesiąc"
+      ],
+      "/user per month": [
+        "/ użytkownika miesięcznie"
+      ]
     }
   }
 }

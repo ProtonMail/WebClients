@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "konuşuyor"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sizin görüntünüz. Başka bir köşeye taşımak için ok tuşlarını kullanın ya da dokunun."
       ]
     },
     "Accessibility announcement": {
@@ -4129,6 +4132,9 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Beyaz tahtayı kullanan son kişisiniz. Ayrıldığınızda silinecek."
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } ve ${ secondSpeakerName } etkin konuşmacılar"
       ]
     },
     "Keyboard key": {
@@ -4563,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "Parolanız (güvenilen kişi)"
+      ],
+      "Scrollable content": [
+        "Kaydırılabilir içerik"
       ]
     },
     "Link": {
@@ -5537,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Ne yazık ki, şu anca çevrim içi değiliz. Lütfen sorununuzu aktarmak için aşağıdaki formu doldurun. Yeniden çevrim içi olduğumuzda inceleyip size geri döneceğiz."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } kullanıcı",
+        "${ users } kullanıcı"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/ay"
+      ],
+      "/user per month": [
+        "/kullanıcı aylık"
       ]
     }
   }

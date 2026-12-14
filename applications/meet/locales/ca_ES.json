@@ -4569,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "La vostra contrasenya (contacte de confiança)"
+      ],
+      "Scrollable content": [
+        "Contingut desplaçable"
       ]
     },
     "Link": {
@@ -5424,7 +5427,7 @@
         "Títol"
       ],
       "To preview this spreadsheet, download it.": [
-        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+        "Per a previsualitzar aquest full de càlcul, descarregueu-lo."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
@@ -5543,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Lamentablement no estem en línia en aquest moment. Completeu el formulari de sota per descriure el vostre problema, i ho mirarem i ens posarem en contacte quan tornem a estar en línia."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuari",
+        "${ users } usuaris"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mes"
+      ],
+      "/user per month": [
+        "/usuari per mes"
       ]
     }
   }

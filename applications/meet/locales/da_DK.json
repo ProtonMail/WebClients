@@ -928,6 +928,9 @@
       ],
       "Zoom out": [
         "Zoom ud"
+      ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
       ]
     },
     "Action: Sheets": {
@@ -1031,6 +1034,9 @@
       ],
       "Waiting room": [
         "Venteværelse"
+      ],
+      "Mirror self view": [
+        "Spejlvend selvvisning"
       ]
     },
     "Apps dropdown": {
@@ -3881,6 +3887,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Dit telefonnummer vil kun blive anvendt til denne engangsbekræftelse."
+      ],
+      "Audio stopped working. You can’t hear others and they can’t hear you.": [
+        "Lyden stoppede med at fungere. Du kan ikke høre andre og andre kan ikke høre dig."
       ]
     },
     "Label": {
@@ -4214,6 +4223,12 @@
       ],
       "Your password (trusted contact)": [
         "Din adgangskode (betroet kontakt)"
+      ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ]
     },
     "Link": {
@@ -4548,7 +4563,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Reply...": [
         "Svar..."
@@ -5146,6 +5161,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Vi er desværre ikke online i øjeblikket. Udfyld venligst formularen nedenfor for at beskrive dit problem. Så vil vi se på det og vende tilbage, når vi er tilbage online."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } bruger",
+        "${ users } brugere"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/måned"
+      ],
+      "/user per month": [
+        "/bruger pr. måned"
       ]
     }
   }

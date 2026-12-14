@@ -4589,6 +4589,9 @@
       ],
       "Your password (trusted contact)": [
         "Parola dvs. (contact aprobat)"
+      ],
+      "Scrollable content": [
+        "Conținut derulabil"
       ]
     },
     "Link": {
@@ -5572,6 +5575,21 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Din păcate, nu suntem online în acest moment. Completați formularul de mai jos pentru a descrie problema, iar noi o vom analiza și vă vom contacta când vom reveni online."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "un utilizator",
+        "${ users } utilizatori",
+        "${ users } de utilizatori"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/lună"
+      ],
+      "/user per month": [
+        "/utilizator pe lună"
       ]
     }
   }

@@ -841,7 +841,7 @@
         "Hoppa över till huvudinnehåll"
       ],
       "Speaker": [
-        "Högtalare"
+        "Talare"
       ],
       "Special Offer": [
         "Specialerbjudande"
@@ -3004,7 +3004,7 @@
         "${ fileName }: lågupplöst förhandsgranskning"
       ],
       "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
-        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva högtalarna"
+        "${ firstSpeakerName } och ${ secondSpeakerName } är de aktiva talarna"
       ],
       "${ hiddenParticipantTitle }. Meeting almost full": [
         "${ hiddenParticipantTitle }. Möte nästan fullt"
@@ -3471,10 +3471,10 @@
         "Laddar inspelningar …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Loading…": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Logs help us understand what happened before the problem occurred. They include app actions and error messages, but no message content.": [
         "Loggar hjälper oss att förstå vad som hände innan problemet uppstod. De inkluderar app-åtgärder och felmeddelanden, men inget meddelandeinnehåll."
@@ -4569,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "Ditt lösenord (betrodd kontakt)"
+      ],
+      "Scrollable content": [
+        "Skrollbart innehåll"
       ]
     },
     "Link": {
@@ -4900,7 +4903,7 @@
         "Hitta …"
       ],
       "Loading...": [
-        "Laddar in …"
+        "Laddar …"
       ],
       "Meeting name, e.g. team sync, project update, etc": [
         "Mötesnamn, t.ex. teamsynkronisering, projektuppdatering etc."
@@ -5543,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Tyvärr är vi inte online just nu. Fyll i formuläret nedan för att beskriva ditt problem så undersöker vi det och hör av oss när vi är online igen."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } användare",
+        "${ users } användare"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/månad"
+      ],
+      "/user per month": [
+        "/användare per månad"
       ]
     }
   }

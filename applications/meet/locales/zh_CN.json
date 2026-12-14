@@ -1069,6 +1069,9 @@
       ],
       "Website access problem": [
         "网站连接问题"
+      ],
+      "Admin Console problem": [
+        "管理员控制台问题"
       ]
     },
     "Collapsible tooltip": {
@@ -4272,6 +4275,19 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "非常抱歉，我们目前不在线。请填写下面的表格来描述您的问题，我们会进行调查并在上线后联系您。"
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } 位用户"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/月"
+      ],
+      "/user per month": [
+        "/用户每月"
       ]
     }
   }

@@ -40,6 +40,9 @@
       ],
       "speaking": [
         "spricht"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Deine Selbstansicht. Verwende die Pfeiltasten oder tippe darauf, um sie in eine andere Ecke zu verschieben."
       ]
     },
     "Accessibility announcement": {
@@ -3904,6 +3907,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Deine Telefonnummer wird nur für diese einmalige Überprüfung verwendet."
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } und ${ secondSpeakerName } sprechen gerade"
       ]
     },
     "Label": {
@@ -4243,6 +4249,9 @@
       ],
       "Your password (trusted contact)": [
         "Dein Passwort (vertrauenswürdiger Kontakt)"
+      ],
+      "Scrollable content": [
+        "Scrollbarer Inhalt"
       ]
     },
     "Link": {
@@ -5175,6 +5184,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Leider sind wir derzeit nicht verfügbar. Bitte fülle das nachstehende Formular aus, um dein Problem zu beschreiben. Wir werden es prüfen und uns melden, sobald wir wieder verfügbar sind."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } Benutzer",
+        "${ users } Benutzer"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/Monat"
+      ],
+      "/user per month": [
+        "/Benutzer pro Monat"
       ]
     }
   }

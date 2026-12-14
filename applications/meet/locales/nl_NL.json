@@ -5544,6 +5544,20 @@
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Helaas zijn wij op dit moment niet online. Beschrijf uw probleem in onderstaand formulier en we kijken ernaar en nemen contact met u op zodra we weer online zijn."
       ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } gebruiker",
+        "${ users } gebruikers"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/maand"
+      ],
+      "/user per month": [
+        "/gebruiker per maand"
+      ]
     }
   }
 }

@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "parle"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Votre propre vue. Utilisez les touches fléchées ou appuyez dessus pour la déplacer dans un autre coin."
       ]
     },
     "Accessibility announcement": {
@@ -4129,6 +4132,9 @@
       ],
       "You’re the last one with the whiteboard. When you leave, it will be deleted.": [
         "Vous êtes la dernière personne sur le tableau blanc. Lorsque vous le quitterez, il sera supprimé."
+      ],
+      "${ firstSpeakerName } and ${ secondSpeakerName } are the active speakers": [
+        "${ firstSpeakerName } et ${ secondSpeakerName } sont les intervenants actuels"
       ]
     },
     "Keyboard key": {
@@ -4563,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "Votre mot de passe (contacts de confiance)"
+      ],
+      "Scrollable content": [
+        "Contenu défilable"
       ]
     },
     "Link": {
@@ -5537,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Nous ne sommes malheureusement pas en ligne pour le moment. Nous vous invitons à remplir le formulaire ci-dessous pour décrire votre problème. Nous l'examinerons et vous contacterons dès que nous serons de nouveau en ligne."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } utilisateur",
+        "${ users } utilisateurs"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mois"
+      ],
+      "/user per month": [
+        "par utilisateur et par mois"
       ]
     }
   }

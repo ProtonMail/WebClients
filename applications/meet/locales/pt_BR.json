@@ -43,6 +43,9 @@
       ],
       "speaking": [
         "falando"
+      ],
+      "Your self view. Use the arrow keys, or tap it, to move it to another corner.": [
+        "Sua própria imagem. Use as teclas de seta ou toque nela para movê-la para outro canto."
       ]
     },
     "Accessibility announcement": {
@@ -4566,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "Sua senha (contato de confiança)"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "Link": {
@@ -5080,7 +5086,7 @@
         "Endereço de e-mail copiado para a área de transferência"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
@@ -5525,7 +5531,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {
@@ -5540,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Infelizmente, não estamos on-line no momento. Preencha o formulário abaixo para descrever seu problema. Nós investigaremos e entraremos em contato quando estivermos de volta."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } usuário",
+        "${ users } usuários"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mês"
+      ],
+      "/user per month": [
+        "/usuário por mês"
       ]
     }
   }

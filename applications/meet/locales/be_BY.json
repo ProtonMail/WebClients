@@ -995,6 +995,9 @@
       ],
       "Zoom out": [
         "Паменшыць"
+      ],
+      "View your presentation": [
+        "Паглядзець вашу прэзентацыю"
       ]
     },
     "Action: Sheets": {
@@ -3896,6 +3899,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "Ваш нумар тэлефона будзе выкарыстаны толькі для бягучай аднаразовай праверкі."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ]
     },
     "Keyboard key": {
@@ -4324,6 +4330,9 @@
       ],
       "Your password (trusted contact)": [
         "Ваш пароль (давераны кантакт)"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ]
     },
     "Link": {
@@ -5215,6 +5224,12 @@
       ],
       "You’re offline": [
         "Вы па-за сеткай"
+      ],
+      "Clear whiteboard?": [
+        "Ачысціць дошку?"
+      ],
+      "No microphone detected": [
+        "Мікрафон не выяўлены"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -5292,6 +5307,22 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "На жаль, у дадзены момант наша каманда падтрымкі знаходзіцца па-за сеткай. Запоўніце форму ніжэй з апісаннем вашай праблемы і мы абавязкова разгледзім яе пасля таго, як станем зноў даступнымі."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } карыстальнік",
+        "${ users } карыстальнікі",
+        "${ users } карыстальнікаў",
+        "${ users } карыстальнікаў"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/месяц"
+      ],
+      "/user per month": [
+        "/карыстальніка ў месяц"
       ]
     }
   }

@@ -2270,7 +2270,7 @@
         "Impossibile ammettere partecipanti. Riprova."
       ],
       "Couldn’t deny participant. Try again.": [
-        "Impossibile ammettere il partecipante. Riprova."
+        "Impossibile rifiutare il partecipante. Riprova."
       ],
       "Couldn’t play the recording on this speaker.": [
         "Impossibile riprodurre la registrazione su questi altoparlanti."
@@ -4569,6 +4569,9 @@
       ],
       "Your password (trusted contact)": [
         "La tua password (contatto attendibile)"
+      ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
       ]
     },
     "Link": {
@@ -5543,6 +5546,20 @@
       ],
       "Unfortunately, we’re not online at the moment. Please complete the form below to describe your issue, and we will look into it and be in touch when we’re back online.": [
         "Sfortunatamente, al momento non sei online. Per favore completa il modulo sotto per descrivere il problema, lo esamineremo e ti contatteremo quando quando saremo di nuovo online."
+      ]
+    },
+    "Checkout row": {
+      "${ users } user": [
+        "${ users } utente",
+        "${ users } utenti"
+      ]
+    },
+    "Suffix": {
+      "/month": [
+        "/mese"
+      ],
+      "/user per month": [
+        "/utente al mese"
       ]
     }
   }
