@@ -6,6 +6,7 @@ import {
     saveMemberResetRequest,
 } from '@proton/account-recovery/memberRecovery/memberRecovery';
 import {
+    MemberApprovalExpiredError,
     MemberDeviceRejectedError,
     MemberResetNotAvailableError,
 } from '@proton/account-recovery/memberRecovery/memberRecoveryErrors';
@@ -1995,6 +1996,25 @@ describe('UnauthedForgotPasswordStateMachine', () => {
             const snapshot = await waitForState(actor, 'entry');
             expect(snapshot.context.memberSession).toBeUndefined();
             expect(snapshot.context.memberDevice).toBeUndefined();
+        });
+
+        it('says the approval expired when the new password can no longer be set, and back starts a new attempt', async () => {
+            const actor = startActor({
+                resetPassword: fromPromise(() => Promise.reject(new MemberApprovalExpiredError(apiError(9101)))),
+            });
+            await sendRecoveryStarted(actor, ['email']);
+            await submitCode(actor, makeMemberProof());
+            await waitForState(actor, 'setNewPassword');
+
+            actor.send({ type: 'password.submitted', payload: { password: 'new password' } });
+            await waitForState(actor, { memberRecovery: 'expired' });
+            expect(errors(actor)).toEqual([]);
+
+            actor.send({ type: 'decision.back' });
+
+            const snapshot = await waitForState(actor, 'entry');
+            expect(snapshot.context.memberSession).toBeUndefined();
+            expect(snapshot.context.memberApproval).toBeUndefined();
         });
 
         it('creates the device again on the same session when the user retries', async () => {

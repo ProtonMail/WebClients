@@ -14,6 +14,7 @@ import { VerifyEmailRecoveryCode } from './steps/email-recovery/VerifyEmailRecov
 import { EntryStep } from './steps/entry/EntryStep';
 import { RecoveryMethodVerificationError } from './steps/error/RecoveryMethodVerificationError';
 import { MemberAdminApproval } from './steps/member-recovery/MemberAdminApproval';
+import { MemberApprovalExpired } from './steps/member-recovery/MemberApprovalExpired';
 import { MemberRequestRejected } from './steps/member-recovery/MemberRequestRejected';
 import { MemberResumingReset } from './steps/member-recovery/MemberResumingReset';
 import { ConfirmMnemonicPhraseRecovery } from './steps/mnemonic-recovery/ConfirmMnemonicPhraseRecovery';
@@ -52,6 +53,7 @@ const forgotPasswordSteps: [ForgotPasswordState, ComponentType<ForgotPasswordSte
     [{ authenticatedRecovery: 'emergencyAccessOffer' }, EmergencyAccessStep],
     [{ memberRecovery: 'adminApproval' }, MemberAdminApproval],
     [{ memberRecovery: 'rejected' }, MemberRequestRejected],
+    [{ memberRecovery: 'expired' }, MemberApprovalExpired],
     ['offerDataLossReset', ResetPasswordWithDataLoss],
     ['recoveryFailed', AccountLost],
     ['setNewPassword', ResetPassword],
