@@ -2456,6 +2456,9 @@
       ],
       "Website access problem": [
         "Problema de acceso al sitio web"
+      ],
+      "Admin Console problem": [
+        "Problema con la consola de administración"
       ]
     },
     "Button": {
@@ -2499,6 +2502,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "Primero se importarán tus correos más recientes. Los correos que ya hayas importado no se volverán a copiar."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "Se omiten los duplicados de las importaciones anteriores. Deshaz o importa mensajes más antiguos en los ajustes."
       ]
     },
     "Calendar attachment tooltip": {
@@ -4154,6 +4160,9 @@
       ],
       "/user per month": [
         "/usuario por mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4539,6 +4548,22 @@
       ],
       "You’ve already created 10 aliases. Get unlimited aliases and 500 GB of storage with ${ BRAND_NAME } Unlimited.": [
         "Ya has creado 10 alias. Obtén alias ilimitados y 500 GB de almacenamiento con ${ BRAND_NAME } Unlimited."
+      ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Traiga sus viejos correos y reciba los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Traiga sus viejos correos y reciba los nuevos. Desbloquea ${ BYOE_FREE_TRIAL_MONTHS } meses de ${ mailPlusName }, gratis."
+      ],
+      "Google can't profile you here": [
+        "Google no puede crear tu perfil aquí"
+      ],
+      "No ads, no trackers": [
+        "Sin anuncios. Sin rastreadores"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Reciba nuevos correos de Gmail en ${ MAIL_APP_NAME }. Sus correos viejos permanecen en Gmail."
+      ],
+      "Your emails come with you": [
+        "Sus correos vienen con usted"
       ]
     },
     "description": {
@@ -11667,6 +11692,21 @@
       ],
       "Let our AI help with this request": [
         "Deja que nuestra AI ayude con esta solicitud"
+      ],
+      "Connect and import": [
+        "Conectar e importar."
+      ],
+      "Connect only": [
+        "Solo conectar"
+      ],
+      "Free trial": [
+        "Prueba gratuita"
+      ],
+      "Limited-time offer": [
+        "Oferta por tiempo limitado"
+      ],
+      "Scrollable content": [
+        "Contenido desplegable"
       ]
     },
     "Label (begin date/advanced search)": {

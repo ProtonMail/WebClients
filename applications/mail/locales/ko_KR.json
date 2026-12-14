@@ -1799,6 +1799,12 @@
       ],
       "Switch to ${ planName }": [
         "${ planName }(으)로 전환하기"
+      ],
+      "Create an alias": [
+        "별칭 생성"
+      ],
+      "Move ${ LUMO_SHORT_APP_NAME } to the right": [
+        "${ LUMO_SHORT_APP_NAME }를 오른쪽으로 이동"
       ]
     },
     "action": {
@@ -4450,6 +4456,18 @@
       ],
       "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, add it to your subscription.": [
         "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 구독에 추가하세요."
+      ],
+      "Google can't profile you here": [
+        "Google은 여기서 회원님을 프로파일링할 수 없습니다"
+      ],
+      "No ads, no trackers": [
+        "광고 없음. 트래커도 없음"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "새로운 Gmail 메시지를 ${ MAIL_APP_NAME }에서 수신하세요. 과거 이메일은 Gmail에 여전히 유지됩니다."
+      ],
+      "To use ${ LUMO_SHORT_APP_NAME } in ${ MAIL_APP_NAME }, request access from your admin.": [
+        "${ MAIL_APP_NAME }에서 ${ LUMO_SHORT_APP_NAME }를 사용하려면 관리자에게 접근 권한을 요청하십시오."
       ]
     },
     "description": {
@@ -9769,7 +9787,7 @@
         "저장하지 못했습니다"
       ],
       "Encrypting and saving to ${ DRIVE_SHORT_APP_NAME }. It'll continue even if you leave this email.": [
-        "${ DRIVE_SHORT_APP_NAME }에 암호화하여 저장하는 중입니다. 이 이메일을 나가도 계속됩니다."
+        "${ DRIVE_SHORT_APP_NAME }에 암호화하여 저장하는 중입니다. 이 이메일을 나가도 계속됩니다"
       ],
       "Saved to ${ DRIVE_SHORT_APP_NAME }": [
         "${ DRIVE_SHORT_APP_NAME }에 저장했습니다"
@@ -9869,6 +9887,24 @@
       ],
       "Your free trial has ended. Subscribe now to keep your team's access uninterrupted and accounts secure.": [
         "무료 체험이 종료되었습니다. 팀의 중단 없는 접근과 안전한 계정 보호를 위해 지금 구독하세요."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, have a look at what I get most of in my inbox, and at the folders and filters I already have, then suggest how to keep it organised: what to change about the ones I've got, and anything new worth adding. Talk me through the plan first, and don't move anything until I say yes.": [
+        "${ LUMO_SHORT_APP_NAME }야! 내 메일함에 가장 많이 들어오는 메일과 지금 있는 폴더, 필터를 살펴보고 어떻게 정리하면 좋을지 제안해 줘. 기존에 있는 것 중 뭘 바꿔야 하고, 새로 추가하면 좋은 것도 알려줘. 계획을 먼저 말해 주고, 내가 승인하기 전에는 아무것도 이동하지 마!"
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, I'm going away and want an out-of-office reply set up. Ask me for the dates and what it should say, then show me the message before you turn it on.": [
+        "${ LUMO_SHORT_APP_NAME }야! 나중에 자리를 비우게 될 것 같아서 자리 비움 자동 응답을 설정하고 싶어. 기간이 언제부터 언제까지인지, 뭐라고 보낼지 물어봐 줄래? 그리고 기능을 켜기 전에 메시지 내용부터 보여줘."
+      ],
+      "Hey ${ LUMO_SHORT_APP_NAME }, walk me through how you can help me with my mailbox. What kinds of things can I ask you to do, and what can't you help with?": [
+        "${ LUMO_SHORT_APP_NAME }야! 메일함 관리에서 내가 어떻게 도와줄 수 있는지 알려줘. 어떤 일을 요청할 수 있고, 어떤 것은 도와줄 수 없어?"
+      ],
+      "Next time you sign in to your other account": [
+        "다음에 다른 계정으로 로그인"
+      ],
+      "Question ${ questionNumber } of ${ questionCount }": [
+        "질문 ${ questionCount }개 중 ${ questionNumber }개"
+      ],
+      "That's about ${ emailCount } fewer email a month, and past emails stay right here.": [
+        "한 달간 ${ emailCount }개 이하의 이메일이 존치되어 있으며 과거 이메일은 여기에 보존됩니다."
       ]
     },
     "info": {
@@ -11230,6 +11266,12 @@
       ],
       "Move to Trash": [
         "휴지통으로 이동"
+      ],
+      "Free trial": [
+        "무료 체험"
+      ],
+      "To": [
+        "수신"
       ]
     },
     "Label (begin date/advanced search)": {
@@ -13319,6 +13361,9 @@
       ],
       "Why did you join ${ MAIL_APP_NAME }?": [
         "${ MAIL_APP_NAME }을 어떻게 알고 찾아오셨나요?"
+      ],
+      "YouTube, a podcast or a creator": [
+        "YouTube, 팟 캐스트 및 크리에이터"
       ]
     },
     "Onboarding Proton": {
@@ -17296,6 +17341,9 @@
       ],
       "Your Gmail newsletters, now easier to manage": [
         "나의 Gmail 뉴스레터. 더욱 쉽게 관리하자!"
+      ],
+      "Not opened in a while": [
+        "현재까지 열려있지 않음"
       ]
     },
     "Title header for keys table": {
@@ -17960,6 +18008,9 @@
     "BYOE": {
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "신규 이메일을 우선적으로 불러옵니다. 이미 불러온 이메일은 다시 복사되지 않습니다."
+      ],
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "기존에 불러온 항목 중 중복되는 항목은 생략됩니다. Easy Switch 설정에서 실행 취소하거나 더 오래된 이메일을 불러올 수 있습니다."
       ]
     },
     "Visionary upsell": {
