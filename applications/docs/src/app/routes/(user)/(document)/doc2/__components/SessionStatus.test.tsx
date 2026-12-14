@@ -247,17 +247,35 @@ describe('SessionStatus', () => {
       .filter((button) => !button.closest('output'))
       .map((button) => button.textContent)
 
+  /** The browser's `navigator.onLine`, which a test sets, firing `online` or `offline` as the browser does */
+  const setOnline = (online: boolean) => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(online)
+    act(() => {
+      window.dispatchEvent(new Event(online ? 'online' : 'offline'))
+    })
+  }
+  afterEach(() => vi.restoreAllMocks())
+
+  const pills = () =>
+    screen
+      .getAllByRole('button')
+      .filter((button) => button.closest('output'))
+      .map((pill) => pill.textContent)
+
+  /** The stop pill's popover content, once hovered */
+  async function stopPopover(pill: RegExp): Promise<string> {
+    await userEvent.hover(screen.getByRole('button', { name: pill }))
+    const code = await screen.findByTestId('network-status-offline-info')
+    return code.parentElement?.textContent ?? ''
+  }
+
   test.each(ALL_CONDITIONS)(
-    "a retryable stop for %s shows /doc's Offline pill alone, and retries",
+    "offline, a retryable stop for %s shows /doc's Offline pill alone, and retries",
     async (condition) => {
+      setOnline(false)
       const { onRetry } = renderStatus(stopped(condition, true))
 
-      expect(
-        screen
-          .getAllByRole('button')
-          .filter((button) => button.closest('output'))
-          .map((pill) => pill.textContent),
-      ).toEqual(['Offline'])
+      expect(pills()).toEqual(['Offline'])
       expect(actions()).toEqual(['Try again'])
 
       await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
@@ -266,14 +284,80 @@ describe('SessionStatus', () => {
   )
 
   test.each(ALL_CONDITIONS)(
-    "a stop for %s that is not retryable shows /doc's Offline pill and no action",
+    "offline, a stop for %s that is not retryable shows /doc's Offline pill and no action",
     (condition) => {
+      setOnline(false)
       renderStatus(stopped(condition, false))
 
       expect(status()).toHaveTextContent(/^Offline$/)
       expect(actions()).toEqual([])
     },
   )
+
+  test("offline, a stop's Offline pill has /doc's explanation and the condition as its disconnection code", async () => {
+    setOnline(false)
+    renderStatus(stopped('transient', true))
+
+    await userEvent.hover(screen.getByRole('button', { name: /Offline/ }))
+
+    expect(await screen.findByText(/The document can not be edited while you are offline/)).toBeInTheDocument()
+    expect(screen.getByTestId('network-status-offline-info')).toHaveTextContent('Disconnection error code: transient')
+  })
+
+  const UNREACHABLE = /can't reach the server.*try to reconnect when you're back/
+  const UNAVAILABLE = /temporarily unavailable.*try again in a few minutes/
+  const REFRESH = /can't be edited right now.*refresh the page/
+  test.each<[string, RecoveryCondition, boolean, RegExp, string[]]>([
+    // The stops doc2 retries by itself (useAutoRetry's isAutoRetried)
+    ['the retry budget ran out', 'transient', true, UNREACHABLE, ['Try again']],
+    ['RTS cut this client for its traffic', 'overloaded', true, UNREACHABLE, ['Try again']],
+    ['RTS evicted an idle session', 'idleEvicted', true, UNREACHABLE, ['Try again']],
+    ['RTS closed normally', 'closedNormally', true, UNREACHABLE, ['Try again']],
+    ['the base commit went stale', 'staleBaseCommit', true, UNREACHABLE, ['Try again']],
+    ['RTS refused an update as too large', 'divergedFromServer', true, UNREACHABLE, ['Try again']],
+    [
+      'a condition this app does not know yet',
+      'someFutureCondition' as RecoveryCondition,
+      true,
+      UNREACHABLE,
+      ['Try again'],
+    ],
+    // The server shedding load, read-only or behind its kill switch: no retry of doc2's own, only Try again
+    ['the server is shedding load or read-only', 'infrastructureDegraded', true, UNAVAILABLE, ['Try again']],
+    // Stops no retry heals
+    ['the client was rejected', 'clientRejected', false, REFRESH, []],
+    ['access to the document changed', 'permissionsChanged', false, REFRESH, []],
+    ['the credentials were refused', 'authExpired', false, REFRESH, []],
+    ['the app is outdated', 'clientOutdated', false, REFRESH, []],
+    ["the session's own edits could not be encrypted", 'encryptionFailed', false, REFRESH, []],
+    ['the SDK failed', 'internalError', false, REFRESH, []],
+  ])(
+    "online, a stop because %s (%s, retryable %s) shows Can't connect, says why, and offers its actions",
+    async (_, condition, retryable, words, offered) => {
+      setOnline(true)
+      renderStatus(stopped(condition, retryable))
+
+      expect(pills()).toEqual(["Can't connect"])
+      expect(actions()).toEqual(offered)
+      expect(await stopPopover(/Can't connect/)).toMatch(words)
+      expect(screen.getByTestId('network-status-offline-info')).toHaveTextContent(
+        `Disconnection error code: ${condition}`,
+      )
+      expect(document.body.textContent).not.toMatch(/offline/i)
+    },
+  )
+
+  test("a stop's pill follows the browser going offline and back online", () => {
+    setOnline(true)
+    renderStatus(stopped('transient', true))
+    expect(pills()).toEqual(["Can't connect"])
+
+    setOnline(false)
+    expect(pills()).toEqual(['Offline'])
+
+    setOnline(true)
+    expect(pills()).toEqual(["Can't connect"])
+  })
 
   test("a share link turned off shows /doc's words for a public link that doesn't open, and no action", async () => {
     renderStatus(stopped('linkRevoked', false))
@@ -284,22 +368,6 @@ describe('SessionStatus', () => {
     await userEvent.hover(screen.getByRole('button', { name: /Something went wrong/ }))
 
     expect(await screen.findByText(/you may not have permission to view it/)).toBeInTheDocument()
-  })
-
-  test("a stop's Offline pill has /doc's explanation and the condition as its disconnection code", async () => {
-    renderStatus(stopped('authExpired', false))
-
-    await userEvent.hover(screen.getByRole('button', { name: /Offline/ }))
-
-    expect(await screen.findByText(/The document can not be edited while you are offline/)).toBeInTheDocument()
-    expect(screen.getByTestId('network-status-offline-info')).toHaveTextContent('Disconnection error code: authExpired')
-  })
-
-  test('a stop for a condition this app does not know yet still shows the Offline pill', () => {
-    renderStatus(stopped('someFutureCondition' as RecoveryCondition, true))
-
-    expect(status()).toHaveTextContent(/^Offline$/)
-    expect(actions()).toEqual(['Try again'])
   })
 
   test('a status or delivery state this app does not know yet shows no pill, and still carries its name', () => {

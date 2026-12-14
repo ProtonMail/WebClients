@@ -698,7 +698,7 @@ describe('DocumentViewerV2', () => {
 
   test.each<[SessionStatus, string]>([
     [{ name: 'reconnecting', condition: 'transient', nextAttemptAt: 0, budgetExpiresAt: 0 }, 'Reconnecting…'],
-    [{ name: 'stopped', condition: 'transient', retryable: true }, 'Offline'],
+    [{ name: 'stopped', condition: 'transient', retryable: true }, "Can't connect"],
   ])('keeps loading while %j before catching up, and shows "%s"', async (status, text) => {
     const fake = createSession()
     renderViewer(fake)
@@ -1355,7 +1355,7 @@ describe('DocumentViewerV2', () => {
   })
 
   test.each<RecoveryCondition>(['permissionsChanged', 'authExpired', 'clientRejected', 'clientOutdated'])(
-    "a session stopped for %s shows /doc's Offline pill, with no action of its own",
+    "a session stopped for %s while online shows Can't connect, with no action of its own",
     async (condition) => {
       const onRetry = vi.fn()
       const fake = createSession()
@@ -1363,7 +1363,7 @@ describe('DocumentViewerV2', () => {
 
       act(() => fake.setSnapshot({ status: { name: 'stopped', condition, retryable: false } }))
 
-      expect(screen.getByTestId('session-status')).toHaveTextContent('Offline')
+      expect(screen.getByTestId('session-status')).toHaveTextContent("Can't connect")
       expect(screen.queryByRole('button', { name: /Try again|Reopen|Reload|Sign in/ })).not.toBeInTheDocument()
       expect(onRetry).not.toHaveBeenCalled()
     },
