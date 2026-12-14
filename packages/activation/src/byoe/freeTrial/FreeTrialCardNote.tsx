@@ -3,6 +3,7 @@ import { c, msgid } from 'ttag';
 import { MAIL_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
+import { FreeTrialGmailConnected } from './FreeTrialGmailConnected';
 import type { FreeTrialPlan } from './useFreeTrialPlan';
 
 interface MeterProps {
@@ -39,16 +40,7 @@ export const FreeTrialCardNote = ({ plusStorageBytes, plusAddresses, freeStorage
         style={{ '--max-w-custom': '18.5rem' }}
         aria-hidden="true"
     >
-        <div className="flex flex-column gap-1">
-            <div className="flex flex-nowrap items-center gap-2">
-                <span
-                    className="bg-success w-custom h-custom rounded-full"
-                    style={{ '--w-custom': '0.625rem', '--h-custom': '0.625rem' }}
-                />
-                <span className="text-semibold">{c('Info').t`Gmail connected`}</span>
-            </div>
-            <span className="color-weak text-sm">{c('Info').t`Importing in the background.`}</span>
-        </div>
+        <FreeTrialGmailConnected />
         <hr className="m-0 border-weak" />
         <span className="text-semibold">{c('Title').t`Storage for your import`}</span>
         {plusStorageBytes !== undefined && (
