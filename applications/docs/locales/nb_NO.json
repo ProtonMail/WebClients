@@ -954,6 +954,9 @@
       ],
       "Website access problem": [
         "Problem med tilgang til nettsted"
+      ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
       ]
     },
     "Button": {
@@ -3805,7 +3808,7 @@
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "To help troubleshoot the issue, debug information will be uploaded to your Drive and shared securely with the ${ BRAND_NAME } support team. It may include file contents. You can stop sharing at any time, and the shared data is deleted after the review is complete.": [
         "For å hjelpe til med feilsøkingen lastes feilsøkingsinformasjon opp til Drive-kontoen og deles på en sikker måte med kundestøtteteamet til ${ BRAND_NAME }. Informasjonen kan inneholde filinnhold. Du kan når som helst stoppe delingen, og de delte dataene slettes når gjennomgangen er fullført."
@@ -4362,6 +4365,9 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Navn som ikke kan dekrypteres"
+      ],
+      "Scrollable content": [
+        "Rullbart innhold"
       ]
     },
     "Link": {
@@ -4537,6 +4543,14 @@
       ],
       "More usage": [
         "Mer bruk"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
       ]
     },
     "lumo_2026: Info": {
@@ -6900,6 +6914,18 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {

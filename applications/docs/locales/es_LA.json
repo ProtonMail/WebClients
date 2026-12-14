@@ -4056,6 +4056,13 @@
       ],
       "You’ll still be able to view your own account data, but all user accounts will be removed from your organization.": [
         "Podrá seguir viendo los datos de su propia cuenta, pero todas las cuentas de usuario serán eliminadas de su organización."
+      ],
+      "${ count } comment or suggestion couldn't be copied, and was left out of the copy.": [
+        "No se pudo copiar ${ count } comentario o sugerencia y quedó fuera de la copia.",
+        "No se pudieron copiar ${ count } comentarios o sugerencias y quedaron fuera de la copia."
+      ],
+      "Open comments and suggestions are copied in your name, each showing its original author, who can't be verified.": [
+        "Los comentarios y sugerencias abiertos se copian a su nombre, mostrando cada uno su autor original, quien no puede ser verificado."
       ]
     },
     "Label": {
@@ -4358,6 +4365,12 @@
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nombre indescifrable"
+      ],
+      "Copy comments and suggestions": [
+        "Copiar comentarios y sugerencias"
+      ],
+      "Scrollable content": [
+        "Contenido desplazable"
       ]
     },
     "Link": {
