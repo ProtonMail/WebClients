@@ -4,6 +4,7 @@ import { getUpsellModalBookingsConfig } from '../configs/getUpsellModalBookingsC
 import { getUpsellModalComposerAssistantConfig } from '../configs/getUpsellModalComposerAssistantConfig';
 import { getUpsellModalDefaultConfig } from '../configs/getUpsellModalDefaultConfig';
 import { getUpsellModalFreeUserConfig } from '../configs/getUpsellModalFreeUserConfig';
+import { getUpsellModalPassAliasesConfig } from '../configs/getUpsellModalPassAliasesConfig';
 import { getUpsellModalProtonSentinelConfig } from '../configs/getUpsellModalProtonSentinelConfig';
 import type { UpsellModalConfigParams, UpsellModalConfigResult } from '../interface';
 
@@ -24,6 +25,12 @@ export const getMailUpsellConfig = async (data: UpsellModalConfigParams): Promis
     // Paid users of mail get upsell to the BUNDLE_BIZ_2025 plan, other get the regular upsell
     if (isBookingsUpsell && data.user.hasPaidMail) {
         return getUpsellModalBookingsConfig(data);
+    }
+
+    const isPassAliasesUpsell = data.upsellRef?.includes(MAIL_UPSELL_PATHS.PASS_ALIASES);
+    // Free users get the Unlimited offer, paid users keep the default upsell
+    if (isPassAliasesUpsell && data.user.isFree) {
+        return getUpsellModalPassAliasesConfig(data);
     }
 
     if (data.user.isFree) {

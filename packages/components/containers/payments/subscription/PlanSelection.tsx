@@ -78,7 +78,7 @@ import Option from '../../../components/option/Option';
 import Price from '../../../components/price/Price';
 import SelectTwo from '../../../components/selectTwo/SelectTwo';
 import { Tabs } from '../../../components/tabs/Tabs';
-import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../../../components/upsell/UpsellModal/configs/getUpsellModalFreeUserConfig';
+import { ONE_DOLLAR_PROMO_DEFAULT_AMOUNT_DUE } from '../../../components/upsell/UpsellModal/helpers/getUpsellModalOneDollarOfferConfig';
 import CurrencySelector from '../CurrencySelector';
 import CycleSelector, { getRestrictedCycle } from '../CycleSelector';
 import { OfferPrice } from '../OfferPrice';
