@@ -5,10 +5,12 @@ import { useSelector } from 'react-redux';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import Marks from '@proton/components/components/text/Marks';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
+import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcPinAngledFilled } from '@proton/icons/icons/IcPinAngledFilled';
 import { IcUsersFilled } from '@proton/icons/icons/IcUsersFilled';
 import clsx from '@proton/utils/clsx';
 
+import { useAccessExpiryLabel } from '../../../hooks/useAccessExpiryLabel';
 import { useItemOptimisticState } from '../../../hooks/useItem';
 import type { DraggableItem } from '../../../hooks/useItemDrag';
 import { useItemLoading } from '../../../hooks/useItemLoading';
@@ -21,6 +23,7 @@ import type { ItemRevision } from '../../../types/data/items';
 import { IconBox } from '../../Layout/Icon/IconBox';
 import { ItemIcon, ItemIconIndicators, SafeItemIcon } from '../../Layout/Icon/ItemIcon';
 import { itemTypeToSubThemeClassName } from '../../Layout/Theme/types';
+import { MaybeTooltip } from '../../Layout/Tooltip/MaybeTooltip';
 import { VaultIcon } from '../../Vault/VaultIcon';
 import { presentListItem } from './utils';
 
@@ -59,6 +62,7 @@ export const ItemsListItem = memo(
 
         const share = useSelector(selectShare(shareId));
         const { failed, optimistic } = useItemOptimisticState(shareId, itemId);
+        const expiresIn = useAccessExpiryLabel(share);
 
         const loading = useItemLoading(item) || optimistic;
         const writable = (share && isWritableVault(share)) ?? false;
@@ -151,6 +155,11 @@ export const ItemsListItem = memo(
                                     <Marks chunks={matchChunks(heading, search)}>{heading}</Marks>
                                 </span>
                                 {shared && <IcUsersFilled size={3.5} className="shrink-0" />}
+                                {expiresIn && (
+                                    <MaybeTooltip active title={expiresIn}>
+                                        <IcClock size={3.5} className="shrink-0" />
+                                    </MaybeTooltip>
+                                )}
                             </span>
                             <div
                                 className={clsx([

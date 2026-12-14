@@ -3,6 +3,7 @@ import { all } from 'redux-saga/effects';
 import paymentNudgeSagas from '../payment-nudge/sagas';
 import type { PassSaga, RootSagaOptions } from '../types';
 import accessTokenSagas from './access-token/access-token.sagas';
+import accessEditExpiration from './access/access-edit-expiration.saga';
 import accessEditRole from './access/access-edit-role.saga';
 import accessLeave from './access/access-leave.saga';
 import accessSagas from './access/access-options.saga';
@@ -113,6 +114,7 @@ const COMMON_SAGAS = [
     ...secureLinkSagas,
     ...ssoSagas,
     ...vaultVisibility,
+    accessEditExpiration,
     accessEditRole,
     accessLeave,
     accessRemoveMember,

@@ -800,6 +800,8 @@ export type ShareUpdateRequest = {
     ShareRoleID?: string | null;
     /* Expiration time to set for this share */
     ExpireTime?: number | null;
+    /* Whether the share should hide sensitive content. Only allowed when the resulting role is Viewer (Read) */
+    HideSensitiveContent?: boolean | null;
 };
 export type UserAliasSettingsDefaultMailboxIDUpdateIinput = {
     /* Default mailbox to use */
@@ -1905,6 +1907,8 @@ export type ActiveShareGetResponse = {
     CreateTime: number;
     /* Whether the share is a group share */
     IsGroupShare: boolean;
+    /* Flags for this share. Possible values:<ul><li>1 << 1 (2): HideSensitiveContent</li></ul> */
+    Flags: number;
 };
 export type ActiveSharesInVaultGetResponse = {
     /* Shares */

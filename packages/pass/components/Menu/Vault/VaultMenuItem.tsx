@@ -5,6 +5,7 @@ import { c, msgid } from 'ttag';
 
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import type { IconComponent } from '@proton/icons/component';
+import { IcClock } from '@proton/icons/icons/IcClock';
 import { IcCrossCircle } from '@proton/icons/icons/IcCrossCircle';
 import { IcExclamationCircleFilled } from '@proton/icons/icons/IcExclamationCircleFilled';
 import { IcFolderArrowIn } from '@proton/icons/icons/IcFolderArrowIn';
@@ -17,6 +18,7 @@ import clsx from '@proton/utils/clsx';
 import noop from '@proton/utils/noop';
 
 import { UpsellRef } from '../../../constants';
+import { useAccessExpiryLabel } from '../../../hooks/useAccessExpiryLabel';
 import { useFeatureFlag } from '../../../hooks/useFeatureFlag';
 import { useItemDrop } from '../../../hooks/useItemDrag';
 import { useMemoSelector } from '../../../hooks/useMemoSelector';
@@ -115,6 +117,7 @@ export const VaultMenuItem = memo(
 
         const shareId = vault?.shareId;
         const notification = (vault?.newUserInvitesReady ?? 0) > 0;
+        const expiresIn = useAccessExpiryLabel(vault);
 
         const dropParams = useMemo(() => {
             const onDrop = (items: UniqueItem[]) => shareId && moveMany(intoBulkSelection(items), shareId);
@@ -192,6 +195,22 @@ export const VaultMenuItem = memo(
                                         style={{ color: 'var(--text-weak)' }}
                                     >
                                         <IcFolderPlus />
+                                    </ButtonLike>
+                                </MaybeTooltip>
+                            )}
+                            {expiresIn && (
+                                <MaybeTooltip active title={expiresIn}>
+                                    <ButtonLike
+                                        as="div"
+                                        pill
+                                        icon
+                                        size="small"
+                                        color="weak"
+                                        shape="solid"
+                                        className="relative mr-1"
+                                        style={{ color: 'var(--text-weak)' }}
+                                    >
+                                        <IcClock />
                                     </ButtonLike>
                                 </MaybeTooltip>
                             )}

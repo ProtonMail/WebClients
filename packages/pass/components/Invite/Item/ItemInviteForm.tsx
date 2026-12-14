@@ -51,6 +51,7 @@ export const ItemInviteForm = forwardRef<HTMLInputElement, Props>(({ form, autoF
                     access={access}
                     autoFocus={autoFocus}
                     excluded={excluded}
+                    heading={<ItemInviteHeader shareId={shareId} itemId={itemId} />}
                     members={members}
                     validator={validator}
                     onUpdate={handles.setMembers}
@@ -59,6 +60,7 @@ export const ItemInviteForm = forwardRef<HTMLInputElement, Props>(({ form, autoF
 
             {step === 'permissions' && (
                 <InviteStepPermissions
+                    heading={<ItemInviteHeader shareId={shareId} itemId={itemId} />}
                     members={members}
                     target={AccessTarget.Item}
                     showSensitiveContentToggle={isLoginItem}

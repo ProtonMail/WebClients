@@ -39,6 +39,7 @@ type ShareBase<T extends ShareType = ShareType> = {
     content: ShareContent<T>;
     createTime: number;
     canAutofill: Maybe<boolean>;
+    expireTime: MaybeNull<number>;
     newUserInvitesReady: number;
     owner: boolean;
     shared: boolean;

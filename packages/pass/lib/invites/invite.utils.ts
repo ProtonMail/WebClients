@@ -8,7 +8,8 @@ import {
     type InviteBase,
     InviteType,
 } from '../../types/data/invites';
-import { type Share, ShareType } from '../../types/data/shares';
+import { type Share, ShareRole, ShareType } from '../../types/data/shares';
+import type { InviteFormMemberItem } from '../../types/forms/invite';
 import type { MaybeNull, Result } from '../../types/utils';
 import { partition } from '../../utils/array/partition';
 import { and } from '../../utils/fp/predicates';
@@ -30,6 +31,21 @@ export const isGroupInvite = (invite?: MaybeNull<InviteBase>): invite is GroupIn
 
 export const partitionGroupInvites = (invites: GroupInvite[]) =>
     partition(invites, (invite): invite is GroupOwnerInvite => invite.type === InviteType.GroupOwner);
+
+/** Managers keep their access indefinitely, so they are left out:
+ * `applicable` is false when every member is a manager */
+export const getInviteExpiration = (members: InviteFormMemberItem[]) => {
+    const expirationTimes = new Set(
+        members.filter(({ value }) => value.role !== ShareRole.MANAGER).map(({ value }) => value.expirationTime ?? null)
+    );
+    const mixed = expirationTimes.size > 1;
+
+    return {
+        applicable: expirationTimes.size > 0,
+        mixed,
+        value: mixed ? null : ([...expirationTimes][0] ?? null),
+    };
+};
 
 export const concatInviteResults = (results: InviteBatchResult[]): InviteBatchResult =>
     results.reduce(

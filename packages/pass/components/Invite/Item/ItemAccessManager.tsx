@@ -27,6 +27,7 @@ import { PanelFallback } from '../../Layout/Panel/PanelFallback';
 import { PanelHeader } from '../../Layout/Panel/PanelHeader';
 import { AccessLimitPrompt } from '../Access/AccessLimitPrompt';
 import { AccessList } from '../Access/AccessList';
+import { AccessSettingsSection } from '../Access/AccessSettingsSection';
 import { AccessUpgrade } from '../Access/AccessUpgrade';
 import { useInviteActions } from '../InviteContext';
 import { VaultHeading } from '../Vault/VaultHeading';
@@ -106,42 +107,62 @@ export const ItemAccessManager: FC<SelectedItem> = ({ shareId, itemId }) => {
                     <h2 className="text-xl text-bold">{c('Title').t`Shared via`}</h2>
 
                     {itemAccessCount > 0 && (
-                        <AccessList
-                            canManage={canManage}
-                            canTransfer={false}
-                            isManagerThroughGroup={isManagerThroughGroup}
-                            invites={itemInvites}
-                            itemId={itemId}
-                            members={itemMembers}
-                            onInvite={canItemInvite ? onItemInvite : undefined}
-                            shareId={shareId}
-                            target={AccessTarget.Item}
-                            title={c('Info').ngettext(
-                                msgid`Item sharing: ${itemAccessCount} user`,
-                                `Item sharing: ${itemAccessCount} users`,
-                                itemAccessCount
-                            )}
-                        />
+                        <>
+                            <AccessSettingsSection
+                                canManage={canManage}
+                                itemId={itemId}
+                                members={itemMembers}
+                                shareId={shareId}
+                                target={AccessTarget.Item}
+                            />
+                            <AccessList
+                                canHideSensitiveContent={item.data.type === 'login'}
+                                canManage={canManage}
+                                canTransfer={false}
+                                isManagerThroughGroup={isManagerThroughGroup}
+                                invites={itemInvites}
+                                itemId={itemId}
+                                members={itemMembers}
+                                onInvite={canItemInvite ? onItemInvite : undefined}
+                                shareId={shareId}
+                                target={AccessTarget.Item}
+                                title={c('Info').ngettext(
+                                    msgid`Item sharing: ${itemAccessCount} user`,
+                                    `Item sharing: ${itemAccessCount} users`,
+                                    itemAccessCount
+                                )}
+                            />
+                        </>
                     )}
 
                     {vaultAccessCount > 0 && (
-                        <AccessList
-                            canManage={vaultShare && canManage}
-                            canTransfer={vaultShare && canTransfer}
-                            isManagerThroughGroup={isManagerThroughGroup}
-                            heading={vaultShare && <VaultHeading shareId={shareId} />}
-                            invites={vaultInvites}
-                            itemId={itemId}
-                            members={vaultMembers}
-                            onInvite={canVaultInvite ? onVaultInvite : undefined}
-                            shareId={shareId}
-                            target={AccessTarget.Vault}
-                            title={c('Info').ngettext(
-                                msgid`Vault sharing: ${vaultMembersCount} member`,
-                                `Vault sharing: ${vaultMembersCount} members`,
-                                vaultMembersCount
-                            )}
-                        />
+                        <>
+                            <AccessSettingsSection
+                                canManage={vaultShare && canManage}
+                                itemId={itemId}
+                                members={vaultMembers}
+                                shareId={shareId}
+                                target={AccessTarget.Vault}
+                            />
+                            <AccessList
+                                canHideSensitiveContent
+                                canManage={vaultShare && canManage}
+                                canTransfer={vaultShare && canTransfer}
+                                isManagerThroughGroup={isManagerThroughGroup}
+                                heading={vaultShare && <VaultHeading shareId={shareId} />}
+                                invites={vaultInvites}
+                                itemId={itemId}
+                                members={vaultMembers}
+                                onInvite={canVaultInvite ? onVaultInvite : undefined}
+                                shareId={shareId}
+                                target={AccessTarget.Vault}
+                                title={c('Info').ngettext(
+                                    msgid`Vault sharing: ${vaultMembersCount} member`,
+                                    `Vault sharing: ${vaultMembersCount} members`,
+                                    vaultMembersCount
+                                )}
+                            />
+                        </>
                     )}
 
                     {warning}

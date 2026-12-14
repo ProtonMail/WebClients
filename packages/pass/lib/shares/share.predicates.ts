@@ -29,6 +29,8 @@ export const isShareHidingSensitiveContent = <T extends { flags: number }>(share
     hasBit(share.flags, ShareFlags.HIDE_SENSITIVE_CONTENT);
 export const isGroupShare = <T extends Share>(share: T): share is T & { groupId: string } => share.groupId !== null;
 
+export const isOwnAccessExpiring = <T extends Share>(share: T) => typeof share.expireTime === 'number';
+
 /** If the `canAutofill` flag is not present on the share item, fallback to client
  * side downgrade detection : only allow autofilling from writable shares. */
 export const isAutofillableShare = <T extends Share>(share: T, writableOnly: boolean) => {
@@ -52,4 +54,5 @@ export const hasShareChanged = (current: Share, incoming: ShareGetResponse) =>
     current.flags !== incoming.Flags ||
     current.addressId !== incoming.AddressID ||
     current.groupId !== incoming.GroupID ||
-    current.permission !== incoming.Permission;
+    current.permission !== incoming.Permission ||
+    current.expireTime !== (incoming.ExpireTime ?? null);

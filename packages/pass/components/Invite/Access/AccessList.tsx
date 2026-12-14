@@ -21,6 +21,7 @@ export type InviteListItem =
     | { key: string; type: 'new'; invite: NewUserPendingInvite };
 
 type Props = AccessDTO & {
+    canHideSensitiveContent?: boolean;
     canManage: boolean;
     canTransfer: boolean;
     isManagerThroughGroup?: boolean;
@@ -33,6 +34,7 @@ type Props = AccessDTO & {
 };
 
 export const AccessList: FC<Props> = ({
+    canHideSensitiveContent = false,
     canManage,
     canTransfer,
     isManagerThroughGroup = false,
@@ -114,10 +116,13 @@ export const AccessList: FC<Props> = ({
                 {members?.map((member) => (
                     <ShareMember
                         key={member.shareId} // member.email can be 'Private group' and not be unique
+                        canHideSensitiveContent={canHideSensitiveContent}
                         canManage={canManage}
                         canTransfer={canTransfer}
                         className="rounded-none"
                         email={member.email}
+                        expireTime={member.expireTime ?? null}
+                        hideSensitiveContent={member.hideSensitiveContent}
                         isGroupShare={member.isGroupShare}
                         isManagerThroughGroup={isManagerThroughGroup}
                         itemId={itemId}

@@ -539,7 +539,16 @@ export const createPassCrypto = (core?: RustWorkerProxy, store?: Store<State>): 
             return processes.moveItem({ itemId, itemKeys, targetKey, targetFolderId });
         },
 
-        async createInvite({ shareId, itemId, invitedPublicKey, email, role, targetKeys, hideSensitiveContent }) {
+        async createInvite({
+            shareId,
+            itemId,
+            invitedPublicKey,
+            email,
+            role,
+            targetKeys,
+            hideSensitiveContent,
+            expirationTime,
+        }) {
             assertHydrated(context);
 
             const manager = getShareManager(shareId);
@@ -557,12 +566,13 @@ export const createPassCrypto = (core?: RustWorkerProxy, store?: Store<State>): 
                 TargetType: !itemId ? ShareType.Vault : ShareType.Item,
                 ItemID: itemId,
                 HideSensitiveContent: hideSensitiveContent ?? null,
+                ExpirationTime: expirationTime ?? null,
             };
         },
 
         /** New user invites does not support item sharing.
          * Passing an item share shareId will throw. */
-        async createNewUserInvite({ shareId, email, role, itemId, hideSensitiveContent }) {
+        async createNewUserInvite({ shareId, email, role, itemId, hideSensitiveContent, expirationTime }) {
             assertHydrated(context);
 
             if (!core) throw new PassCryptoError('`RustWorkerProxy` not initialized');
@@ -587,6 +597,7 @@ export const createPassCrypto = (core?: RustWorkerProxy, store?: Store<State>): 
                 TargetType: !itemId ? ShareType.Vault : ShareType.Item,
                 ItemID: itemId,
                 HideSensitiveContent: hideSensitiveContent ?? null,
+                ExpirationTime: expirationTime ?? null,
             };
         },
 

@@ -1,9 +1,13 @@
 import { createAction } from '@reduxjs/toolkit';
-import { c } from 'ttag';
+import { c, msgid } from 'ttag';
 
 import { toShareAccessKey } from '../../../lib/access/access.utils';
 import type { AccessKeys } from '../../../lib/access/types';
-import type { ShareEditMemberAccessIntent, ShareRemoveMemberAccessIntent } from '../../../types/data/access.dto';
+import type {
+    ShareBulkEditExpirationIntent,
+    ShareEditMemberAccessIntent,
+    ShareRemoveMemberAccessIntent,
+} from '../../../types/data/access.dto';
 import { ShareType } from '../../../types/data/shares';
 import { pipe } from '../../../utils/fp/pipe';
 import { UNIX_MINUTE } from '../../../utils/time/constants';
@@ -15,7 +19,7 @@ import { withCache } from '../enhancers/cache';
 import { withShareDedupe } from '../enhancers/dedupe';
 import { withItems } from '../enhancers/items';
 import { withNotification } from '../enhancers/notification';
-import { shareEditMemberRoleRequest, shareLeaveRequest, shareRemoveMemberRequest } from '../requests';
+import { shareBulkEditExpirationRequest, shareEditMemberRoleRequest, shareLeaveRequest, shareRemoveMemberRequest } from '../requests';
 
 export const shareRemoveMemberAccessIntent = createAction(
     'share::member::remove-access::intent',
@@ -70,6 +74,50 @@ export const shareEditMemberAccessFailure = createAction(
         withNotification({
             type: 'error',
             text: c('Error').t`Failed to edit user's access.`,
+            error,
+        })({ payload: {} })
+    )
+);
+
+export const shareBulkEditExpirationIntent = createAction(
+    'share::members::edit-expiration::intent',
+    (payload: ShareBulkEditExpirationIntent) =>
+        withRequest({
+            status: 'start',
+            id: shareBulkEditExpirationRequest(`${toShareAccessKey(payload)}::${payload.target}`),
+        })({ payload })
+);
+
+export const shareBulkEditExpirationSuccess = createAction(
+    'share::members::edit-expiration::success',
+    withRequestSuccess((payload: ShareBulkEditExpirationIntent & { userShareIds: string[]; targetCount: number }) => {
+        const updated = payload.userShareIds.length;
+        const partial = updated < payload.targetCount;
+
+        return pipe(
+            withCache,
+            withNotification(
+                partial
+                    ? {
+                          type: 'warning',
+                          text: c('Info').ngettext(
+                              msgid`Updated ${updated} of ${payload.targetCount} member`,
+                              `Updated ${updated} of ${payload.targetCount} members`,
+                              payload.targetCount
+                          ),
+                      }
+                    : { type: 'info', text: c('Info').t`Members' access expiration updated` }
+            )
+        )({ payload });
+    })
+);
+
+export const shareBulkEditExpirationFailure = createAction(
+    'share::members::edit-expiration::failure',
+    withRequestFailure((error: unknown) =>
+        withNotification({
+            type: 'error',
+            text: c('Error').t`Failed to update members' access expiration.`,
             error,
         })({ payload: {} })
     )

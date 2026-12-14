@@ -36,6 +36,7 @@ export const aliasDetailsRequest = withKey(`alias::details`);
 
 export const shareRemoveMemberRequest = withKey(`share::members::remove`);
 export const shareEditMemberRoleRequest = withKey(`share::members::edit-role`);
+export const shareBulkEditExpirationRequest = withKey(`share::members::edit-expiration`);
 export const shareLeaveRequest = withKey(`share::leave`);
 
 export const inviteCreateRequest = withKey(`invite::create`);

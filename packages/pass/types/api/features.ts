@@ -37,6 +37,7 @@ export enum PassFeature {
     PassOrganizationLogo = 'PassOrganizationLogo',
     PassProtonAnniversaryPromo2025 = 'PassProtonAnniversaryPromo2025',
     PassRenameAdminToManager = 'PassRenameAdminToManager',
+    Pass__V1_44__ShareWithExpiration = 'Pass__V1_44__ShareWithExpiration',
     Pass__V1_44__ShareWithHiddenPassword = 'Pass__V1_44__ShareWithHiddenPassword',
     PassUserEventsV1 = 'PassUserEventsV1',
     PassWebDesktopLifetimeBanner = 'PassWebDesktopLifetimeBanner',
