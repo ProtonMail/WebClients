@@ -1,7 +1,12 @@
 import { screen, waitFor } from '@testing-library/react';
 import 'fake-indexeddb/auto';
 
-import { findOfflinePasswordPrompt, itemList, unlockWithPassword } from '@proton/pass/utils/tests/actions';
+import {
+    UNLOCK_PROMPT,
+    findOfflinePasswordPrompt,
+    itemList,
+    unlockWithPassword,
+} from '@proton/pass/utils/tests/actions';
 import { createTestBackend, getSessionResumeHandlers, respond } from '@proton/pass/utils/tests/backend';
 import { createTestCache, hydrateTestPassCrypto } from '@proton/pass/utils/tests/fixtures/cache';
 import { releaseCryptoProxy, setupCryptoProxyForTesting } from '@proton/pass/utils/tests/fixtures/crypto';
@@ -12,25 +17,9 @@ import {
     createTestSession,
 } from '@proton/pass/utils/tests/fixtures/session';
 
-import { renderApp, unmountApp } from './render.app';
+import { FAKE_TIMERS, renderApp, unmountApp } from './render.app';
 
 vi.setConfig({ testTimeout: 90_000 });
-
-/** Everything but `nextTick`, `setImmediate` and `queueMicrotask`, which Node's streams and MSW rely on */
-const FAKE_TIMERS: NonNullable<NonNullable<Parameters<typeof vi.useFakeTimers>[0]>['toFake']> = [
-    'setTimeout',
-    'clearTimeout',
-    'setInterval',
-    'clearInterval',
-    'Date',
-    'performance',
-    'requestAnimationFrame',
-    'cancelAnimationFrame',
-    'requestIdleCallback',
-    'cancelIdleCallback',
-];
-
-const UNLOCK_PROMPT = /Unlock .* with your .* password/;
 
 describe('Backend outage at start', () => {
     const backend = createTestBackend();

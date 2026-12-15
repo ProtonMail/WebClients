@@ -74,10 +74,12 @@ export const createLogin = async (values: LoginFormValues) => {
     await itemView().findByRole('heading', { name: values.name });
 };
 
+export const UNLOCK_PROMPT = /Unlock .* with your .* password/;
+
 /** Lock screen asking for the account password. Offline, the submit button says so:
  * the screen is the user-visible outcome of an outage with offline mode enabled. */
 export const findOfflinePasswordPrompt = async () => {
-    await screen.findByText(/Unlock .* with your .* password/, undefined, { timeout: 30_000 });
+    await screen.findByText(UNLOCK_PROMPT, undefined, { timeout: 30_000 });
     return screen.findByRole('button', { name: 'Continue offline' });
 };
 

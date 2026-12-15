@@ -14,6 +14,20 @@ type RenderAppOptions = {
     desktop?: boolean;
 };
 
+/** Everything but `nextTick`, `setImmediate` and `queueMicrotask`, which Node's streams and MSW rely on */
+export const FAKE_TIMERS: NonNullable<NonNullable<Parameters<typeof vi.useFakeTimers>[0]>['toFake']> = [
+    'setTimeout',
+    'clearTimeout',
+    'setInterval',
+    'clearInterval',
+    'Date',
+    'performance',
+    'requestAnimationFrame',
+    'cancelAnimationFrame',
+    'requestIdleCallback',
+    'cancelIdleCallback',
+];
+
 /** `DESKTOP_BUILD` is a build-time constant: the test setup makes it a writable global */
 const setDesktopBuild = (value: boolean) => ((globalThis as { DESKTOP_BUILD?: boolean }).DESKTOP_BUILD = value);
 
@@ -31,12 +45,13 @@ export const unmountApp = () => {
 
 /** Desktop bridge exposed by the Electron preload script. Methods the tests do not drive
  * resolve to nothing, `on*` subscriptions return their unsubscribe function. */
-const createTestBridge = (onSystemWake: (callback: () => void) => void) =>
+const createTestBridge = (subscriptions: Record<string, (callback: any) => void>) =>
     new Proxy({} as NonNullable<Window['ctxBridge']>, {
         get: (_, name: string) => {
-            if (name === 'onSystemWake') {
-                return (callback: () => void) => {
-                    onSystemWake(callback);
+            const subscribe = subscriptions[name];
+            if (subscribe) {
+                return (callback: unknown) => {
+                    subscribe(callback);
                     return noop;
                 };
             }
@@ -53,8 +68,15 @@ const createTestBridge = (onSystemWake: (callback: () => void) => void) =>
  * loads a fresh copy of them, so tests do not share state. The crypto proxy is set up again for that copy. */
 export const renderApp = async ({ persisted, cache, desktop = false }: RenderAppOptions) => {
     let wake: () => void = noop;
+    let checkAutoLock: () => Promise<void> = async () => {};
     setDesktopBuild(desktop);
-    if (desktop) window.ctxBridge = createTestBridge((callback) => (wake = callback));
+
+    if (desktop) {
+        window.ctxBridge = createTestBridge({
+            onSystemWake: (callback) => (wake = callback),
+            onCheckAutoLock: (check) => (checkAutoLock = check),
+        });
+    }
 
     Object.assign(process.env, {
         API_URL: TEST_API_URL,
@@ -89,6 +111,10 @@ export const renderApp = async ({ persisted, cache, desktop = false }: RenderApp
     const { App } = await import('proton-pass-web/app/App');
     unmount = render(<App />).unmount;
 
-    /** What the Electron main process sends when the system resumes or the screen unlocks */
-    return { systemWake: () => wake() };
+    return {
+        /** What the Electron main process sends when the system resumes or the screen unlocks */
+        systemWake: () => wake(),
+        /** What the Electron main process asks before the SSH agent uses a key */
+        checkAutoLock: () => checkAutoLock(),
+    };
 };
