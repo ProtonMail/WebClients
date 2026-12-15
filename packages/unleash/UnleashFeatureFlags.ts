@@ -6,7 +6,6 @@
 enum AccountB2BFeatureFlag {
     AccountSettingsUserDisableFE = 'AccountSettingsUserDisableFE',
     AdminConsoleSurvey = 'AdminConsoleSurvey',
-    AdminRoleMVP = 'AdminRoleMVP',
     AdminRolesWithMSP = 'AdminRolesWithMSP',
     CustomAdminRoles = 'CustomAdminRoles',
     DataRetentionPolicy = 'DataRetentionPolicy',

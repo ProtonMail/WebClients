@@ -11,7 +11,6 @@ import { getServerEvent } from '../tests/getServerEvent';
 import { userReducer, userThunk } from '../user';
 import {
     getOrgPermissions,
-    hasLegacyAdminAccess,
     isOrganizationOwnerThunk,
     selectUserPermissions,
     userPermissionsReducer,
@@ -42,66 +41,10 @@ describe('getOrgPermissions', () => {
     });
 });
 
-describe('hasLegacyAdminAccess', () => {
-    it('grants access to an admin only while the legacy permission model is in use', () => {
-        expect(hasLegacyAdminAccess({ isLegacyPermissionModel: true, role: USER_ROLES.ADMIN_ROLE })).toBe(true);
-        // AdminRoleMVP on: the API's permissions are authoritative, no role fallback.
-        expect(hasLegacyAdminAccess({ isLegacyPermissionModel: false, role: USER_ROLES.ADMIN_ROLE })).toBe(false);
-    });
-
-    it('does not grant access to a non-admin', () => {
-        expect(hasLegacyAdminAccess({ isLegacyPermissionModel: true, role: USER_ROLES.MEMBER_ROLE })).toBe(false);
-        expect(hasLegacyAdminAccess({ isLegacyPermissionModel: true, role: USER_ROLES.FREE_ROLE })).toBe(false);
-    });
-});
-
-describe('userPermissionsThunk with AdminRoleMVP off', () => {
-    const setup = ({ user }: { user: UserModel }) => {
-        const api = vi.fn(async () => ({ Roles: [], Permissions: [] }));
-        const extraThunkArguments = {
-            api,
-            unleashClient: { isEnabled: () => false },
-        } as unknown as ProtonThunkArguments;
-        const { store } = getTestStore({
-            reducer: { ...userReducer, ...userPermissionsReducer },
-            preloadedState: { user: getModelState(user) },
-            extraThunkArguments,
-        });
-        return { store, api };
-    };
-
-    it('synthesises the map from the legacy admin role without calling the API', async () => {
-        const { store, api } = setup({
-            user: { Subscribed: 1, isAdmin: true, isSelf: true, Role: USER_ROLES.ADMIN_ROLE } as UserModel,
-        });
-
-        const result = await store.dispatch(userPermissionsThunk());
-
-        expect(api).not.toHaveBeenCalled();
-        expect(result.isLegacyPermissionModel).toBe(true);
-        PERMISSIONS.forEach((p) => expect(result.permissions?.[p]).toBe(true));
-    });
-
-    // An impersonating admin is excluded from the synthesised map (isSelf is false), which is why
-    // gates fall back to hasLegacyAdminAccess rather than reading `permissions` alone.
-    it('denies the synthesised map to an impersonating admin but flags the legacy model', async () => {
-        const { store } = setup({
-            user: { Subscribed: 1, isAdmin: true, isSelf: false, Role: USER_ROLES.ADMIN_ROLE } as UserModel,
-        });
-
-        const result = await store.dispatch(userPermissionsThunk());
-
-        expect(result.permissions?.['account.user.read']).toBe(false);
-        expect(result.isLegacyPermissionModel).toBe(true);
-        expect(hasLegacyAdminAccess(result)).toBe(true);
-    });
-});
-
 describe('userPermissionsThunk', () => {
     const setup = ({ user, permissions }: { user: UserModel; permissions: string[] }) => {
         const extraThunkArguments = {
             api: async () => ({ Roles: [], Permissions: permissions }),
-            unleashClient: { isEnabled: () => true },
         } as unknown as ProtonThunkArguments;
         return getTestStore({
             reducer: { ...userReducer, ...userPermissionsReducer },
@@ -115,7 +58,6 @@ describe('userPermissionsThunk', () => {
     const setupWithApi = ({ user, api }: { user: UserModel; api: (config: any) => Promise<any> }) => {
         const extraThunkArguments = {
             api,
-            unleashClient: { isEnabled: () => true },
         } as unknown as ProtonThunkArguments;
         return getTestStore({
             reducer: { ...userReducer, ...userPermissionsReducer },
@@ -136,7 +78,6 @@ describe('userPermissionsThunk', () => {
         const result = await store.dispatch(userPermissionsThunk());
 
         expect(api).not.toHaveBeenCalled();
-        expect(result.isLegacyPermissionModel).toBe(true);
         PERMISSIONS.forEach((p) => expect(result.permissions?.[p]).toBe(false));
     });
 
@@ -150,9 +91,6 @@ describe('userPermissionsThunk', () => {
         // Only the API-granted permission is present, not blanket admin access.
         expect(result.permissions?.['account.user.read']).toBe(true);
         expect(result.permissions?.['account.user.create']).toBe(false);
-        // And with the flag on there is no legacy role fallback to widen it.
-        expect(result.isLegacyPermissionModel).toBe(false);
-        expect(hasLegacyAdminAccess(result)).toBe(false);
     });
 
     it('invalidates the cached permissions without blanking them when the user role changes', async () => {
@@ -202,7 +140,6 @@ describe('userPermissionsThunk', () => {
             api: async () => {
                 throw new Error('network error');
             },
-            unleashClient: { isEnabled: () => true },
         } as unknown as ProtonThunkArguments;
         const { store } = getTestStore({
             reducer: { ...userReducer, ...userPermissionsReducer },
@@ -249,7 +186,6 @@ describe('refreshing the user after accepting a group invitation', () => {
                 }
                 return { Roles: [], Permissions: ['account.user.read'] };
             },
-            unleashClient: { isEnabled: () => true },
         } as unknown as ProtonThunkArguments;
 
         const { store } = getTestStore({
@@ -301,10 +237,9 @@ describe('isOrganizationOwnerThunk', () => {
     const userAdminRole = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.USER_ADMIN } as OrganizationRole;
     const admin = { Subscribed: 1, isAdmin: true, isSelf: true, Role: USER_ROLES.ADMIN_ROLE } as UserModel;
 
-    const setup = ({ isAdminRoleMVPEnabled, roles }: { isAdminRoleMVPEnabled: boolean; roles: OrganizationRole[] }) => {
+    const setup = ({ roles }: { roles: OrganizationRole[] }) => {
         const extraThunkArguments = {
             api: async () => ({ Roles: roles, Permissions: [] }),
-            unleashClient: { isEnabled: () => isAdminRoleMVPEnabled },
         } as unknown as ProtonThunkArguments;
         return getTestStore({
             reducer: { ...userReducer, ...userPermissionsReducer },
@@ -313,21 +248,15 @@ describe('isOrganizationOwnerThunk', () => {
         });
     };
 
-    it('is true for the Owner role when AdminRoleMVP is on', async () => {
-        const { store } = setup({ isAdminRoleMVPEnabled: true, roles: [ownerRole] });
+    it('is true for the Owner role', async () => {
+        const { store } = setup({ roles: [ownerRole] });
 
         expect(await store.dispatch(isOrganizationOwnerThunk())).toBe(true);
     });
 
-    it('is false for a User Admin when AdminRoleMVP is on', async () => {
-        const { store } = setup({ isAdminRoleMVPEnabled: true, roles: [userAdminRole] });
+    it('is false for a User Admin', async () => {
+        const { store } = setup({ roles: [userAdminRole] });
 
         expect(await store.dispatch(isOrganizationOwnerThunk())).toBe(false);
-    });
-
-    it('falls back to the legacy admin role when AdminRoleMVP is off', async () => {
-        const { store } = setup({ isAdminRoleMVPEnabled: false, roles: [] });
-
-        expect(await store.dispatch(isOrganizationOwnerThunk())).toBe(true);
     });
 });

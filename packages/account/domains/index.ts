@@ -24,7 +24,6 @@ import { serverEvent } from '../eventLoop';
 import {
     type ExtendedUserPermission,
     type UserPermissionsState,
-    hasLegacyAdminAccess,
     userPermissionsFulfilled,
     userPermissionsThunk,
 } from '../userPermissions';
@@ -47,15 +46,10 @@ export const selectDomains = (state: DomainsState) => state.domains;
 
 const domainReadPermissions: Permission[] = ['account.sso_config.read', 'account.domain.read'];
 
-// Reads the resolved org permission map rather than the raw `Permissions` array, because the map is
-// the only representation carrying the two grant-all shortcuts: the org owner role (AdminRoleMVP on)
-// and the legacy self-admin (AdminRoleMVP off, where the raw array is always empty)
-const canFetch = (userPermission: ExtendedUserPermission) => {
-    return (
-        domainReadPermissions.some((permission) => userPermission.permissions?.[permission] === true) ||
-        hasLegacyAdminAccess(userPermission)
-    );
-};
+// Reads the resolved org permission map rather than the raw `Permissions` array, because only the map
+// carries the grant-all shortcuts: the org owner role, and the self-admin fallback when the endpoint fails
+const canFetch = (userPermission: ExtendedUserPermission) =>
+    domainReadPermissions.some((permission) => userPermission.permissions?.[permission] === true);
 const freeDomains: Domain[] = [];
 
 const initialState: SliceState = {

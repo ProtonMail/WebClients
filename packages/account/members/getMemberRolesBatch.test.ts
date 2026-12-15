@@ -45,19 +45,8 @@ const roleAssignment = {
     Source: 1,
 } as unknown as RoleAssignment;
 
-const setup = ({
-    members,
-    api,
-    adminRoleEnabled = true,
-}: {
-    members: EnhancedMember[];
-    api: Mock;
-    adminRoleEnabled?: boolean;
-}) => {
-    const extraThunkArguments = {
-        api,
-        unleashClient: { isEnabled: () => adminRoleEnabled },
-    } as unknown as ProtonThunkArguments;
+const setup = ({ members, api }: { members: EnhancedMember[]; api: Mock }) => {
+    const extraThunkArguments = { api } as unknown as ProtonThunkArguments;
 
     const { store } = getTestStore({
         reducer: { ...membersReducer },
@@ -221,17 +210,6 @@ describe('getMemberRolesBatch', () => {
         expect(api).toHaveBeenCalledTimes(2);
         expect(api).toHaveBeenLastCalledWith(getMembersOrganizationRoles([members[0].ID]));
         expect(getMembersFromStore()[0].roleState).toBe('full');
-    });
-
-    it('does nothing when the admin roles flag is off', async () => {
-        const members = getMembers(3);
-        const api = resolveRoles();
-        const { dispatch, getCommits } = setup({ members, api, adminRoleEnabled: false });
-
-        await dispatch(getMemberRolesBatch({ members }));
-
-        expect(api).not.toHaveBeenCalled();
-        expect(getCommits()).toBe(0);
     });
 });
 

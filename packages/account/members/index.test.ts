@@ -18,31 +18,19 @@ const defaultUser = { Flags: {}, Subscribed: 1 } as UserModel;
 // Mirrors the private ValueType enum in ./index (dummy = free/unprivileged cache, complete = fetched list).
 const ValueType = { dummy: 0, complete: 1 } as const;
 
-const setup = ({
-    user,
-    permissions,
-    adminRoleMVP,
-}: {
-    user: UserModel;
-    permissions: Permission[];
-    adminRoleMVP: boolean;
-}) => {
+const setup = ({ user, permissions }: { user: UserModel; permissions: Permission[] }) => {
     const api = vi.fn(async (config: any) => {
         if (config?.url === 'core/v4/members') {
             return { Members: [{ ID: 'm1' }], Total: 1 };
         }
         return { Roles: [], Permissions: permissions, ShowAdminRolesUI: false };
     });
-    const extraThunkArguments = {
-        api,
-        unleashClient: { isEnabled: (flag: string) => flag === 'AdminRoleMVP' && adminRoleMVP },
-    } as unknown as ProtonThunkArguments;
+    const extraThunkArguments = { api } as unknown as ProtonThunkArguments;
 
     const { store } = getTestStore({
         reducer: { ...userReducer, ...userPermissionsReducer, ...addressesReducer, ...membersReducer },
         preloadedState: {
-            // The user slice only ever stores formatUser() output, and the gate depends on
-            // isAdmin/isSelf via the AdminRoleMVP-off branch of userPermissions.
+            // The user slice only ever stores formatUser() output.
             user: getModelState(formatUser(user)),
             addresses: getModelState([]),
         },
@@ -61,7 +49,6 @@ describe('members fetch gate', () => {
         const { store, memberRequests } = setup({
             user: { ...defaultUser, Role: USER_ROLES.ADMIN_ROLE },
             permissions: [],
-            adminRoleMVP: true,
         });
 
         await store.dispatch(membersThunk());
@@ -75,7 +62,6 @@ describe('members fetch gate', () => {
         const { store, memberRequests } = setup({
             user: { ...defaultUser, Role: USER_ROLES.MEMBER_ROLE },
             permissions: ['account.user.read'],
-            adminRoleMVP: true,
         });
 
         await store.dispatch(membersThunk());
@@ -84,39 +70,12 @@ describe('members fetch gate', () => {
         expect(selectMembers(store.getState()).value).toMatchObject([{ ID: 'm1' }]);
     });
 
-    it('fetches members for a legacy self-admin when AdminRoleMVP is off', async () => {
-        const { store, memberRequests } = setup({
-            user: { ...defaultUser, Role: USER_ROLES.ADMIN_ROLE },
-            permissions: [],
-            adminRoleMVP: false,
-        });
-
-        await store.dispatch(membersThunk());
-
-        expect(memberRequests()).toHaveLength(1);
-    });
-
-    // Impersonation: a login-as-member sub-session has isSelf === false, so the synthesised
-    // permission map denies it. Such a session could read members before the permission gates
-    // existed, and /mail/identity-addresses still depends on it (an empty list leaves
-    // AddressesWithMembers stuck on memberIndex === -1, i.e. a permanent spinner).
-    it('fetches members for an impersonated admin when AdminRoleMVP is off', async () => {
+    // Impersonation: a login-as-member sub-session has isSelf === false, so only the permissions
+    // the API returns count, never the admin role.
+    it('does not fetch members for an impersonated admin without account.user.read', async () => {
         const { store, memberRequests } = setup({
             user: { ...defaultUser, Role: USER_ROLES.ADMIN_ROLE, OrganizationPrivateKey: 'org-key' },
             permissions: [],
-            adminRoleMVP: false,
-        });
-
-        await store.dispatch(membersThunk());
-
-        expect(memberRequests()).toHaveLength(1);
-    });
-
-    it('does not fetch members for an impersonated admin when AdminRoleMVP is on', async () => {
-        const { store, memberRequests } = setup({
-            user: { ...defaultUser, Role: USER_ROLES.ADMIN_ROLE, OrganizationPrivateKey: 'org-key' },
-            permissions: [],
-            adminRoleMVP: true,
         });
 
         await store.dispatch(membersThunk());
@@ -124,11 +83,10 @@ describe('members fetch gate', () => {
         expect(memberRequests()).toHaveLength(0);
     });
 
-    it('does not fetch members for a plain member when AdminRoleMVP is off', async () => {
+    it('does not fetch members for a plain member without permissions', async () => {
         const { store, memberRequests } = setup({
             user: { ...defaultUser, Role: USER_ROLES.MEMBER_ROLE },
             permissions: [],
-            adminRoleMVP: false,
         });
 
         await store.dispatch(membersThunk());

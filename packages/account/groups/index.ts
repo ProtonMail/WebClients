@@ -266,10 +266,6 @@ export const getGroupRoles = ({
     const map = getTemporaryRolePromiseMap();
 
     return async (dispatch, getState, extra) => {
-        const isAdminRoleEnabled = extra.unleashClient?.isEnabled('AdminRoleMVP') ?? false;
-        if (!isAdminRoleEnabled) {
-            return [];
-        }
         const group = getGroupFromState(selectGroups(getState()), targetGroup);
         if (!group) {
             return [];
@@ -322,11 +318,7 @@ export const updateGroupRoles = ({
     desiredRoleIds: Set<string>;
     api: Api;
 }): ThunkAction<Promise<RoleAssignment[]>, GroupsState, ProtonThunkArguments, UnknownAction> => {
-    return async (dispatch, _getState, extra) => {
-        const isAdminRoleEnabled = extra.unleashClient?.isEnabled('AdminRoleMVP') ?? false;
-        if (!isAdminRoleEnabled) {
-            return [];
-        }
+    return async (dispatch) => {
         const add = [...desiredRoleIds].filter((id) => !currentRoleIds.has(id));
         const remove = [...currentRoleIds].filter((id) => !desiredRoleIds.has(id));
         const { RoleAssignments, RequiresOrgKeyPromotion } = await api<{
