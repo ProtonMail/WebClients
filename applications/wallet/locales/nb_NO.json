@@ -943,6 +943,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } problem"
       ],
+      "Admin Console problem": [
+        "Problem med administrasjonskonsollen"
+      ],
       "Application problem": [
         "Applikasjonsproblem"
       ],
@@ -2157,6 +2160,9 @@
       ],
       "/user per month": [
         "/bruker per måned"
+      ],
+      "for the first month": [
+        "for den første måneden"
       ]
     },
     "Date": {
@@ -3145,7 +3151,7 @@
         "For å bekjempe søppelpost og misbruk må du bekrefte at du er et menneske."
       ],
       "To help keep your account safe, confirm it’s really you before continuing.": [
-        "For å holde kontoen din trygg, bekrefte at det virkelig er deg før du fortsetter."
+        "For å holde kontoen din trygg, bekreft at det virkelig er deg før du fortsetter."
       ],
       "Total email addresses": [
         "Totalt antall e-postadresser"
@@ -3523,6 +3529,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
       ],
+      "Scrollable content": [
+        "Rullbart innhold"
+      ],
       "Show QRCode": [
         "Vis QR-kode"
       ],
@@ -3704,6 +3713,14 @@
       ],
       "5x Plus usage": [
         "5x Plus bruk"
+      ],
+      "API access, with ${ credits } credit a month": [
+        "API-tilgang, med ${ credits } kreditt per måned",
+        "API-tilgang, med ${ credits } kreditter per måned"
+      ],
+      "API access, with ${ credits } credit a month per user": [
+        "API-tilgang, med ${ credits } kreditt per måned per bruker",
+        "API-tilgang, med ${ credits } kreditter per måned per bruker"
       ],
       "Everything in Basic, and:": [
         "Alt i Basic, og:"
@@ -5534,6 +5551,12 @@
       ]
     },
     "Subscription change warning": {
+      "For Apple App Store: sign in to your Apple App Store account, then select ${ subscriptions }.": [
+        "For Apple App Store: logg på Apple App Store-kontoen din, og velg deretter ${ subscriptions }."
+      ],
+      "For Google Play: sign in to your Play Store account, then press ${ subscriptions }.": [
+        "For Google Play: logg på Play Butikk-kontoen din, og trykk deretter på ${ subscriptions }."
+      ],
       "Got it": [
         "Skjønner"
       ],
@@ -5546,6 +5569,9 @@
       "Manage your subscription on ${ subscriptionManager }": [
         "Administrer abonnementet ditt på ${ subscriptionManager }"
       ],
+      "Manage your subscriptions on Google Play and Apple App Store": [
+        "Administrer abonnementene dine på Google Play og Apple App Store"
+      ],
       "Subscriptions": [
         "Abonnementer"
       ],
@@ -5554,6 +5580,9 @@
       ],
       "Your plan was purchased using an iOS app. So to make changes to your plan or update your payment details, you’ll need to go to the Apple App Store.": [
         "Planen din ble kjøpt med en iOS-app. Så for å gjøre endringer i planen din eller oppdatere betalingsinformasjonen din, må du gå til Apple App Store."
+      ],
+      "Your plans were purchased using the Android and iOS apps. So to make changes to your plans or update your payment details, you’ll need to go to the store you used for each plan.": [
+        "Abonnementene dine ble kjøpt via Android- og iOS-appene. For å endre abonnementene eller oppdatere betalingsopplysningene må du derfor gå til butikken du brukte for hvert abonnement."
       ]
     },
     "subscription downgrading info": {
