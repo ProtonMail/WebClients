@@ -160,12 +160,18 @@ export function createClientHandler({
   }
 
   /** An accept or a reject, reported as /doc's `changeSuggestionThreadState` does: its summary, a reply, then the state */
-  const resolves = async (change: Promise<void>, summary: string | undefined): Promise<true> => {
+  const resolves = async (
+    change: Promise<void>,
+    summary: string | undefined,
+    resolution: 'accepted' | 'rejected',
+  ): Promise<true> => {
     await change
     if (summary) {
       telemetry.suggestions(TelemetryDocsEvents.suggestion_commented)
+      telemetry.commentAdded('reply')
     }
     telemetry.suggestions(TelemetryDocsEvents.suggestion_resolved)
+    telemetry.suggestionResolved(resolution)
     return true
   }
 
@@ -212,7 +218,11 @@ export function createClientHandler({
     createCommentThread: (content, markId, createMark) =>
       changeComments(
         'createCommentThread',
-        async (comments) => toEditorThread(await comments.createThread({ content, markId, createMark })),
+        async (comments) => {
+          const thread = toEditorThread(await comments.createThread({ content, markId, createMark }))
+          telemetry.commentAdded('comment')
+          return thread
+        },
         undefined,
         {
           text: content,
@@ -228,6 +238,7 @@ export function createClientHandler({
           if (onSuggestion) {
             telemetry.suggestions(TelemetryDocsEvents.suggestion_commented)
           }
+          telemetry.commentAdded('reply')
           return comment
         },
         undefined,
@@ -263,13 +274,15 @@ export function createClientHandler({
       answerCommentCall('beganTypingInThread', (comments) => comments.setTyping(threadId, true), undefined),
     stoppedTypingInThread: (threadId) =>
       answerCommentCall('stoppedTypingInThread', (comments) => comments.setTyping(threadId, false), undefined),
-    // `type` is only for /doc's docs_suggestions_created_total, which waits for its `engine` label (R-825)
-    createSuggestionThread: (suggestionId, summary) =>
+    createSuggestionThread: (suggestionId, summary, type) =>
       changeComments(
         'createSuggestionThread',
         async (comments) => {
           const thread = toEditorThread(await comments.createSuggestionThread({ markId: suggestionId, summary }))
           telemetry.suggestions(TelemetryDocsEvents.suggestion_created)
+          telemetry.suggestionCreated(type)
+          // /doc counts a suggestion's thread as a comment too
+          telemetry.commentAdded('comment')
           return thread
         },
         undefined,
@@ -278,14 +291,14 @@ export function createClientHandler({
     acceptSuggestion: (threadId, summary) =>
       changeComments(
         'acceptSuggestion',
-        (comments) => resolves(comments.acceptSuggestion(threadId, summary), summary),
+        (comments) => resolves(comments.acceptSuggestion(threadId, summary), summary, 'accepted'),
         false,
         { whileWaiting: () => true },
       ),
     rejectSuggestion: (threadId, summary) =>
       changeComments(
         'rejectSuggestion',
-        (comments) => resolves(comments.rejectSuggestion(threadId, summary), summary),
+        (comments) => resolves(comments.rejectSuggestion(threadId, summary), summary, 'rejected'),
         false,
         { whileWaiting: () => true },
       ),

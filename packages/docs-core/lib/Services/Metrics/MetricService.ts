@@ -9,7 +9,7 @@ import type {
   TelemetryDocsSheetsEditorEvents,
 } from '@proton/shared/lib/api/telemetry'
 import { TelemetryMeasurementGroups } from '@proton/shared/lib/api/telemetry'
-import type { SuggestionSummaryType } from '@proton/docs-shared/SuggestionType'
+import { type SuggestionSummaryType, getSuggestionTypeForMetrics } from '@proton/docs-shared/SuggestionType'
 import { ConnectionCloseMetrics } from '../../Realtime/ConnectionCloseMetrics'
 import type { ConnectionCloseReason } from '@proton/docs-proto/ConnectionCloseReason/ConnectionCloseReason'
 
@@ -17,38 +17,6 @@ const HEARTBEAT_INTERVAL = 60_000
 
 /** How long the first heartbeat waits for the load to pick its engine: pages that pick none (homepage, spreadsheet) */
 const FIRST_HEARTBEAT_ENGINE_WAIT = 10_000
-
-type MetricSuggestionType = 'insertion' | 'replacement' | 'deletion' | 'formatting' | 'style' | 'other'
-
-const SuggestionTypeToMetricSuggestionType: Record<SuggestionSummaryType, MetricSuggestionType> = {
-  insert: 'insertion',
-  delete: 'deletion',
-  'property-change': 'style',
-  split: 'insertion',
-  join: 'deletion',
-  'link-change': 'other',
-  'style-change': 'style',
-  replace: 'replacement',
-  'add-link': 'other',
-  'delete-link': 'other',
-  'image-change': 'other',
-  'insert-image': 'insertion',
-  'delete-image': 'deletion',
-  'indent-change': 'formatting',
-  'insert-table': 'insertion',
-  'delete-table': 'deletion',
-  'insert-table-row': 'insertion',
-  'duplicate-table-row': 'insertion',
-  'delete-table-row': 'deletion',
-  'insert-table-column': 'insertion',
-  'delete-table-column': 'deletion',
-  'duplicate-table-column': 'insertion',
-  'block-type-change': 'other',
-  'insert-divider': 'insertion',
-  'delete-divider': 'deletion',
-  'clear-formatting': 'style',
-  'align-change': 'formatting',
-}
 
 type SuggestionResolution = 'accepted' | 'rejected'
 
@@ -138,12 +106,11 @@ export class MetricService {
   }
 
   reportSuggestionCreated(type?: SuggestionSummaryType): void {
-    const metricType = type ? SuggestionTypeToMetricSuggestionType[type] : 'other'
-    metrics.docs_suggestions_created_total.increment({ type: metricType })
+    metrics.docs_suggestions_created_total.increment({ type: getSuggestionTypeForMetrics(type), engine: 'v0' })
   }
 
   reportSuggestionResolved(resolution: SuggestionResolution): void {
-    metrics.docs_suggestions_resolved_total.increment({ type: resolution })
+    metrics.docs_suggestions_resolved_total.increment({ type: resolution, engine: 'v0' })
   }
 
   reportRealtimeDisconnect(reason: ConnectionCloseReason): void {

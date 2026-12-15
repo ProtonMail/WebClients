@@ -1092,9 +1092,9 @@
     "doc2Symbol": "createEditorTelemetry",
     "kind": "mirror",
     "source": "packages/docs-core/lib/Services/Metrics/MetricService.ts",
-    "sourceSymbol": "reportEditorTelemetry, reportSuggestionsTelemetry",
-    "sourceCommit": "a3076f23c4eae315ecb262a237d67c523402b9a7",
-    "copiedIn": "a3076f23c4eae315ecb262a237d67c523402b9a7",
-    "notes": "Sends the editor's and a suggestion's telemetry events to the same groups as docs-core's MetricService, with the API from the DocsSession instead of the Application. createClientHandler sends the suggestion events when CommentController does: created, a reply on a suggestion, and an accept or reject (its summary as a reply, then resolved)."
+    "sourceSymbol": "reportEditorTelemetry, reportSuggestionsTelemetry, reportSuggestionCreated, reportSuggestionResolved",
+    "sourceCommit": "d7409758bfb47ddd5fe28d5a3069b5e31ade3a1a",
+    "copiedIn": "d7409758bfb47ddd5fe28d5a3069b5e31ade3a1a",
+    "notes": "Sends the editor's and a suggestion's telemetry events to the same groups as docs-core's MetricService, with the API from the DocsSession instead of the Application, and counts suggestions created and resolved, and comments (CommentController's docs_comments_total), with engine v1 where docs-core says v0. createClientHandler reports them when CommentController does: a new thread (a suggestion's too) as a comment, a reply (a suggestion's summary too) as a reply, a suggestion created, a reply on a suggestion, and an accept or reject (its summary as a reply, then resolved)."
   }
 ]
