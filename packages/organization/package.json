@@ -5,6 +5,7 @@
     "sideEffects": false,
     "exports": {
         "./accessControl/AccessControlSettingsSection": "./accessControl/AccessControlSettingsSection.tsx",
+        "./adminRoles/AdminRolesSection": "./adminRoles/AdminRolesSection.tsx",
         "./b2bDashboard/ActivityMonitor/ActivityMonitorDashboard": "./b2bDashboard/ActivityMonitor/ActivityMonitorDashboard.tsx",
         "./b2bDashboard/ActivityMonitor/ActivityMonitorEvents": "./b2bDashboard/ActivityMonitor/ActivityMonitorEvents.tsx",
         "./b2bDashboard/ActivityMonitor/getMonitoringAvailability": "./b2bDashboard/ActivityMonitor/getMonitoringAvailability.ts",

@@ -27,7 +27,12 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserInvitations } from '@proton/account/userInvitations/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
-import { useIsOrganizationOwner, useUserPermissions } from '@proton/account/userPermissions/hooks';
+import {
+    AdminRolesUIState,
+    useAdminRolesUI,
+    useIsOrganizationOwner,
+    useUserPermissions,
+} from '@proton/account/userPermissions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { FreeTrialCardModalFromUrl } from '@proton/activation/src/byoe/freeTrial/FreeTrialCardModalFromUrl';
 import FeatureTour from '@proton/components/components/featureTour/FeatureTour';
@@ -106,6 +111,7 @@ const MainContainerContent = () => {
     const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
     const [{ permissions }] = useUserPermissions();
     const [isOrganizationOwner] = useIsOrganizationOwner();
+    const [adminRolesUIState] = useAdminRolesUI();
     const availableApps = useAvailableApps();
     const location = useLocation();
     const history = useHistory();
@@ -127,6 +133,7 @@ const MainContainerContent = () => {
     const isReferralB2C2BEnabled = useFlag('ReferralProgramB2C2B');
     const isLumoApiEnabled = useFlag('LumoAPIKeyManagement');
     const isServiceAccountsEnabled = useFlag('ServiceAccounts');
+    const isCustomAdminRolesEnabled = useFlag('CustomAdminRoles');
 
     const { canUseCategoryView } = useCategoriesData();
 
@@ -203,6 +210,7 @@ const MainContainerContent = () => {
         isOrganizationOwner,
         permissions: permissions ?? EMPTY_ORG_PERMISSIONS,
         memberships,
+        isAdminRolesUIShown: adminRolesUIState !== AdminRolesUIState.Hidden,
     };
 
     const flags: Flags = {
@@ -220,6 +228,7 @@ const MainContainerContent = () => {
         isReferralProgramEnabled,
         isReferralBusinessEnabled: isReferralProgramEnabled && isReferralB2C2BEnabled,
         isMemberResetEnabled,
+        isCustomAdminRolesEnabled,
     };
 
     const routes = getRoutes({

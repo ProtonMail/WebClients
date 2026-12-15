@@ -8,6 +8,7 @@ enum AccountB2BFeatureFlag {
     AdminConsoleSurvey = 'AdminConsoleSurvey',
     AdminRoleMVP = 'AdminRoleMVP',
     AdminRolesWithMSP = 'AdminRolesWithMSP',
+    CustomAdminRoles = 'CustomAdminRoles',
     DataRetentionPolicy = 'DataRetentionPolicy',
     MembersRemote = 'MembersRemote',
     MspV2 = 'MspV2',

@@ -530,3 +530,32 @@ describe('service accounts route', () => {
         );
     });
 });
+
+describe('adminRoles route', () => {
+    const params = buildOrganizationRouterParams({
+        plan: PLANS.BUNDLE_PRO_2024,
+        isAdminRolesUIShown: true,
+        flags: { ...defaultFlags, isCustomAdminRolesEnabled: true },
+    });
+
+    it('is available when the flag is on and the admin roles UI is shown', () => {
+        expect(getOrganizationAppRoutes(params).routes.adminRoles.available).toBe(true);
+    });
+
+    it('is hidden when the CustomAdminRoles flag is off', () => {
+        expect(getOrganizationAppRoutes({ ...params, flags: defaultFlags }).routes.adminRoles.available).toBe(false);
+    });
+
+    it('is hidden when the admin roles UI is hidden', () => {
+        expect(getOrganizationAppRoutes({ ...params, isAdminRolesUIShown: false }).routes.adminRoles.available).toBe(
+            false
+        );
+    });
+
+    it('is hidden without account.role.read', () => {
+        expect(
+            getOrganizationAppRoutes({ ...params, permissions: permissionsWithout('account.role.read') }).routes
+                .adminRoles.available
+        ).toBe(false);
+    });
+});

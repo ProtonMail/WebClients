@@ -57,6 +57,7 @@ export function buildAccountRouterParams({
         hasPendingInvitations: false,
         isPasswordReminderAvailable: true,
         permissions: getOrgPermissions([], true),
+        isAdminRolesUIShown: false,
         flags: { ...defaultFlags, ...flagOverrides },
         groups: undefined,
         ...rest,

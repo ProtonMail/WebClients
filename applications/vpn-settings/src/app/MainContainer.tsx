@@ -21,7 +21,12 @@ import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
-import { useIsOrganizationOwner, useUserPermissions } from '@proton/account/userPermissions/hooks';
+import {
+    AdminRolesUIState,
+    useAdminRolesUI,
+    useIsOrganizationOwner,
+    useUserPermissions,
+} from '@proton/account/userPermissions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
@@ -141,6 +146,7 @@ const MainContainerContent: FunctionComponent = () => {
     const [organization, loadingOrganization] = useOrganization();
     const [{ permissions }] = useUserPermissions();
     const [isOrganizationOwner] = useIsOrganizationOwner();
+    const [adminRolesUIState] = useAdminRolesUI();
     const { state: expanded, toggle: onToggleExpand, set: setExpand } = useToggle();
     const { viewportWidth } = useActiveBreakpoint();
     const location = useLocation();
@@ -152,6 +158,7 @@ const MainContainerContent: FunctionComponent = () => {
     const isNonPrivateMemberRecoveryAvailable = getIsNonPrivateMemberRecoveryAvailable(user, isMemberResetEnabled);
     const isRetentionPoliciesEnabled = useFlag('DataRetentionPolicy');
     const isAlwaysOnVpnEnabled = useFlag('B2BAlwaysOnEnabled');
+    const isCustomAdminRolesEnabled = useFlag('CustomAdminRoles');
 
     const [groups, loadingGroups] = useGroups();
     const { showVPNDashboard, showVPNDashboardVariant } = useShowVPNDashboard(APPS.PROTONVPN_SETTINGS);
@@ -175,6 +182,7 @@ const MainContainerContent: FunctionComponent = () => {
         isOrganizationOwner,
         permissions: permissions ?? EMPTY_ORG_PERMISSIONS,
         memberships: [],
+        isAdminRolesUIShown: adminRolesUIState !== AdminRolesUIState.Hidden,
     };
 
     const accountRecoveryRouterFlags: AccountRecoveryRouterFlags = {
@@ -205,6 +213,7 @@ const MainContainerContent: FunctionComponent = () => {
         isReferralProgramEnabled,
         isReferralBusinessEnabled: false,
         isMemberResetEnabled,
+        isCustomAdminRolesEnabled,
     };
 
     const vpnRoutes = getRoutes({

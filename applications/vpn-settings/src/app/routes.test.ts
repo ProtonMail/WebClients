@@ -24,8 +24,16 @@ const buildRoutes = ({
     allSubscriptions?: Subscription[];
     showVPNDashboardVariant?: VPNDashboardVariant;
 }) => {
-    const { organization, isGroupOwner, isOrganizationOwner, memberships, groups, permissions, flags } =
-        buildOrganizationRouterParams();
+    const {
+        organization,
+        isGroupOwner,
+        isOrganizationOwner,
+        memberships,
+        groups,
+        permissions,
+        isAdminRolesUIShown,
+        flags,
+    } = buildOrganizationRouterParams();
 
     return getRoutes({
         user,
@@ -42,6 +50,7 @@ const buildRoutes = ({
             memberships,
             groups,
             permissions,
+            isAdminRolesUIShown,
         },
         flags,
         accountRecoveryRouterFlags: {

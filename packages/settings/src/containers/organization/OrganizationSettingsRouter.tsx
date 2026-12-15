@@ -16,6 +16,7 @@ import OrganizationTwoFAEnforcementSection from '@proton/organization/Organizati
 import OrganizationTwoFARemindersSection from '@proton/organization/OrganizationTwoFARemindersSection';
 import { SetupOrganizationSection } from '@proton/organization/SetupOrganizationSection';
 import AccessControlSettingsSection from '@proton/organization/accessControl/AccessControlSettingsSection';
+import AdminRolesSection from '@proton/organization/adminRoles/AdminRolesSection';
 import ActivityMonitorDashboard from '@proton/organization/b2bDashboard/ActivityMonitor/ActivityMonitorDashboard';
 import CatchAllSection from '@proton/organization/domains/CatchAllSection';
 import DomainsSection from '@proton/organization/domains/DomainsSection';
@@ -73,6 +74,7 @@ const OrganizationSettingsRouter = ({
             connectionEvents,
             activityMonitor,
             groups,
+            adminRoles,
             accessControl,
             serviceAccounts,
             sharedServers,
@@ -207,6 +209,13 @@ const OrganizationSettingsRouter = ({
                 <Route path={getSectionPath(path, groups)}>
                     <PrivateMainSettingsArea config={groups}>
                         <OrganizationGroupsManagementSection app={app} upgradeRequired={groups.upgradeRequired} />
+                    </PrivateMainSettingsArea>
+                </Route>
+            )}
+            {getIsSectionAvailable(adminRoles) && (
+                <Route path={getSectionPath(path, adminRoles)}>
+                    <PrivateMainSettingsArea config={adminRoles}>
+                        <AdminRolesSection />
                     </PrivateMainSettingsArea>
                 </Route>
             )}

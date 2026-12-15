@@ -4,6 +4,7 @@ import type { SectionConfig, SidebarConfig } from '@proton/components/containers
 import { isScribeSupported } from '@proton/components/helpers/assistant';
 import { getAccessControlPageAvailability } from '@proton/console/organization/getAccessControlPageAvailability';
 import { getActivityMonitorPageAvailability } from '@proton/console/organization/getActivityMonitorPageAvailability';
+import { getAdminRolesPageAvailability } from '@proton/console/organization/getAdminRolesPageAvailability';
 import { getAlwaysOnVpnPageAvailability } from '@proton/console/organization/getAlwaysOnVpnPageAvailability';
 import { getDataRetentionPageAvailability } from '@proton/console/organization/getDataRetentionPageAvailability';
 import { getGatewaysPageAvailability } from '@proton/console/organization/getGatewaysPageAvailability';
@@ -23,6 +24,7 @@ import { IcFilter } from '@proton/icons/icons/IcFilter';
 import { IcGlobe } from '@proton/icons/icons/IcGlobe';
 import { IcKey } from '@proton/icons/icons/IcKey';
 import { IcMonitor } from '@proton/icons/icons/IcMonitor';
+import { IcNotepadChecklist } from '@proton/icons/icons/IcNotepadChecklist';
 import { IcPassGroup } from '@proton/icons/icons/IcPassGroup';
 import { IcRobot } from '@proton/icons/icons/IcRobot';
 import { IcServers } from '@proton/icons/icons/IcServers';
@@ -62,6 +64,7 @@ export const getOrganizationAppRoutes = ({
     isGroupOwner,
     flags,
     permissions,
+    isAdminRolesUIShown,
 }: OrganizationRouterParams): SidebarConfig & { featureAccess: FeatureAccessVisibility } => {
     const {
         isScribeEnabled = false,
@@ -73,6 +76,7 @@ export const getOrganizationAppRoutes = ({
         isLumoApiEnabled = false,
         isServiceAccountsEnabled = false,
         isMemberResetEnabled = false,
+        isCustomAdminRolesEnabled = false,
     } = flags;
     const hasOrganizationKey = hasOrganizationSetupWithKeys(organization);
     const hasOrganization = hasOrganizationSetup(organization);
@@ -231,6 +235,23 @@ export const getOrganizationAppRoutes = ({
                         c('Placeholder').t`Group name`,
                         c('account_search_index').t`Group members`,
                     ],
+                },
+            ],
+        },
+        adminRoles: {
+            id: 'adminRoles',
+            text: c('Title').t`Admin roles`,
+            to: '/admin-roles',
+            icon: IcNotepadChecklist,
+            // The section renders its own title and description: a route description isn't large,
+            // and without one the default title has a large bottom margin
+            noTitle: true,
+            available: getAdminRolesPageAvailability({ permissions, isAdminRolesUIShown, isCustomAdminRolesEnabled })
+                .adminRoles,
+            subsections: [
+                {
+                    id: 'admin-roles',
+                    keywords: [c('account_search_index').t`Admin permissions`],
                 },
             ],
         },
