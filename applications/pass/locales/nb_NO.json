@@ -355,9 +355,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Aktiver ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Aktiver frakoblet modus"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Aktiver dette aliaset for å motta e-poster sendt til dette aliaset"
       ],
@@ -679,6 +676,9 @@
       "Saving": [
         "Lagrer"
       ],
+      "Scan QR code from the current page": [
+        "Skann QR-koden fra gjeldende side"
+      ],
       "Section name": [
         "Seksjonsnavn"
       ],
@@ -699,6 +699,9 @@
       ],
       "Set access level": [
         "Sett tilgangsnivå"
+      ],
+      "Set expiration time": [
+        "Angi utløpstid"
       ],
       "Set extra password": [
         "Angi ekstra passord"
@@ -1137,6 +1140,9 @@
       ],
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Kan ikke hente brukerinvitasjoner for \"${ vaultName }\"-hvelvet"
+      ],
+      "Could not scan this page.": [
+        "Kunne ikke skanne denne siden."
       ],
       "Could not validate addresses at the moment.": [
         "Kunne ikke validere adresser for øyeblikket."
@@ -1706,9 +1712,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } valgt"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Dette hindrer ikke brukere i å få tak i passord på andre måter."
-      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } ønsker å dele et element med en gruppe du administrerer."
       ],
@@ -1775,6 +1778,9 @@
       "(Empty)": [
         "(Tom)"
       ],
+      "2FA secret key added.": [
+        "2FA hemmelig nøkkel lagt til."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 dager for å prøve premiumfunksjoner gratis. Bare i løpet av den første uken med ${ BRAND_NAME }."
       ],
@@ -1810,9 +1816,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "Tilgangstokener, brukt sammen med ${ passCliLink }, lar deg automatisere CI/CD eller gi KI-agenten din tilgang til det den trenger for å kjøre jobben sin."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Få tilgang til ${ PASS_SHORT_APP_NAME }-dataene dine hvis du mister internettforbindelsen eller hvis ${ BRAND_NAME }-serverne ikke kan nås."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Legg til en betalingsmåte, slik at abonnementet ditt fortsetter når prøveperioden er over."
@@ -2126,9 +2129,6 @@
       "Expires in": [
         "Utløper om"
       ],
-      "Expires in ${ remainingTime }": [
-        "Utløper om ${ remainingTime }"
-      ],
       "Expires on ${ formattedDate }": [
         "Utløper ${ formattedDate }"
       ],
@@ -2208,9 +2208,6 @@
       ],
       "Import the CSV file below.": [
         "Importer CSV-filen nedenfor."
-      ],
-      "Important:": [
-        "Viktig:"
       ],
       "Imported on ${ date }": [
         "Importert den ${ date }."
@@ -2969,12 +2966,6 @@
       "Viewer": [
         "Leser"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Lesere kan fortsatt fylle ut passord automatisk, men ser dem ikke i ${ PASS_APP_NAME }. Dette motvirker tilfeldig innsyn og reduserer risikoen for at de avsløres ved et uhell."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Brukere kan fortsatt benytte seg av autofyll. Redigererer og administratorer ser alltid passordene."
-      ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Vi har problemer med å synkronisere data til din lokale lagring. Forsikre deg om at du har nok diskplass til at ${ PASS_SHORT_APP_NAME } kan fungere problemfritt."
       ],
@@ -3017,9 +3008,6 @@
       ],
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Du kan nå bruke ditt andre passord for å få tilgang til ${ PASS_SHORT_APP_NAME } uten nett"
-      ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "Du kan slå på frakoblet modus når som helst i innstillingene for ${ BRAND_NAME } Pass"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Du kan ikke endre postboksene for dette aliaset."
@@ -4070,6 +4058,9 @@
       "Routing Number": [
         "Rutenummer"
       ],
+      "Scrollable content": [
+        "Rullbart innhold"
+      ],
       "Second password": [
         "Andre passord"
       ],
@@ -4225,6 +4216,9 @@
       ],
       "Tier/Status": [
         "Nivå/status"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "Title": [
         "Tittel"
@@ -4966,6 +4960,34 @@
         "Lys"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } t",
+        "${ hours } t"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt },5 t",
+        "${ hoursInt },5 t"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } time",
+        "${ hours } timer"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt },5 time",
+        "${ hoursInt },5 timer"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minutt",
+        "${ minutes } minutter"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "${ BRAND_NAME }-adresser"
@@ -5151,9 +5173,6 @@
       "Domain ownership verification": [
         "Bekreftelse av domeneeierskap"
       ],
-      "Enable offline mode": [
-        "Aktiverer frakoblet modus"
-      ],
       "Encrypted import": [
         "Kryptert import"
       ],
@@ -5195,9 +5214,6 @@
       ],
       "Hidden vaults": [
         "Skjulte hvelv"
-      ],
-      "Hide passwords from viewers?": [
-        "Skjule passord fra lesere?"
       ],
       "Hide-my-email aliases": [
         "Hide-my-email-aliaser"
@@ -5430,9 +5446,6 @@
       ],
       "Select the default domain for aliases": [
         "Velg standard domene for aliaser"
-      ],
-      "Set access level": [
-        "Sett tilgangsnivå"
       ],
       "Set extra password": [
         "Angi ekstra passord"
@@ -5825,6 +5838,9 @@
       "No password manager selected": [
         "Ingen passordbehandler valgt"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Finner ingen QR-kode. Sørg for at den er synlig på siden og prøv igjen."
+      ],
       "No results": [
         "Ingen resultater"
       ],
@@ -5899,6 +5915,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Dette elementet er for øyeblikket delt. Hvis du flytter det til et annet hvelv, fjernes tilgangen for alle andre brukere."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Denne QR-koden er ikke en 2FA-kode. Åpne siden med QR-koden for 2FA-oppsett, og prøv igjen."
       ],
       "Title is required": [
         "Tittel kreves"

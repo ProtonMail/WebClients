@@ -355,9 +355,6 @@
       "Enable ${ DARK_WEB_MONITORING_NAME }": [
         "Abilita ${ DARK_WEB_MONITORING_NAME }"
       ],
-      "Enable offline mode": [
-        "Abilita la modalità offline"
-      ],
       "Enable this alias to receive emails sent to this alias": [
         "Abilita questo alias per ricevere le email che gli vengono inviate"
       ],
@@ -622,6 +619,9 @@
       "Remove all expired links (${ inactiveLinkCount })": [
         "Rimuovi tutti i link scaduti (${ inactiveLinkCount })"
       ],
+      "Remove expiration date": [
+        "Rimuovi la data di scadenza"
+      ],
       "Remove link": [
         "Rimuovi collegamento"
       ],
@@ -679,6 +679,9 @@
       "Saving": [
         "Salvataggio"
       ],
+      "Scan QR code from the current page": [
+        "Scansiona il codice QR dalla pagina corrente"
+      ],
       "Section name": [
         "Nome della sezione"
       ],
@@ -700,8 +703,17 @@
       "Set access level": [
         "Imposta il livello di accesso"
       ],
+      "Set expiration": [
+        "Imposta scadenza"
+      ],
+      "Set expiration time": [
+        "Imposta la scadenza"
+      ],
       "Set extra password": [
         "Imposta la password aggiuntiva"
+      ],
+      "Set up offline access": [
+        "Configura l'accesso offline"
       ],
       "Setup 2FA": [
         "Configura 2FA"
@@ -735,6 +747,9 @@
       ],
       "Show more": [
         "Mostra di più"
+      ],
+      "Show passwords": [
+        "Mostra password"
       ],
       "Sign in in the app instead": [
         "Usa l'applicazione per accedere"
@@ -1138,6 +1153,9 @@
       "Could not retrieve user invites for the \"${ vaultName }\" vault": [
         "Impossibile recuperare gli inviti degli utenti per la cassaforte \"${ vaultName }\"."
       ],
+      "Could not scan this page.": [
+        "Impossibile scansionare questa pagina."
+      ],
       "Could not validate addresses at the moment.": [
         "Impossibile verificare gli indirizzi al momento."
       ],
@@ -1334,6 +1352,9 @@
       ],
       "Failed to update folder": [
         "Impossibile aggiornare la cartella"
+      ],
+      "Failed to update members' access expiration.": [
+        "Impossibile aggiornare la scadenza dell'accesso dei membri."
       ],
       "Failed to update monitoring settings": [
         "Impossibile aggiornare le impostazioni di monitoraggio"
@@ -1706,9 +1727,6 @@
       "${ grantsByShareId.size } selected": [
         "${ grantsByShareId.size } selezionati"
       ],
-      "${ importantBold } This doesn't prevent viewers from retrieving passwords through other means.": [
-        "${ importantBold } Ciò non impedisce agli utenti di recuperare le password con altri mezzi."
-      ],
       "${ inviterEmail } wants to share an item with a group you administer.": [
         "${ inviterEmail } vuole condividere un elemento con un gruppo che amministri."
       ],
@@ -1775,6 +1793,9 @@
       "(Empty)": [
         "(Vuoto)"
       ],
+      "2FA secret key added.": [
+        "Chiave segreta 2FA aggiunta."
+      ],
       "7 days to try premium features for free. Only during your first week of ${ BRAND_NAME }.": [
         "7 giorni per provare gratuitamente le funzionalità premium. Solamente durante la tua prima settimana su ${ BRAND_NAME }."
       ],
@@ -1783,6 +1804,12 @@
       ],
       "A new version of ${ PASS_APP_NAME } is available. Update it to enjoy the latest features and bug fixes.": [
         "È disponibile una nuova versione di ${ PASS_APP_NAME }. Aggiornala per scoprire le nuove funzionalità e correzioni."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "Un utente esperto potrebbe comunque riuscire a estrarli dal proprio dispositivo. Pertanto, modifica le password quando revochi l'accesso."
+      ],
+      "Access expires in ${ remaining }": [
+        "L'accesso scade tra ${ remaining }"
       ],
       "Access successfully confirmed": [
         "Accesso confermato con successo"
@@ -1810,9 +1837,6 @@
       ],
       "Access tokens, used together with ${ passCliLink }, allow you to automate CI/CD or give your AI agent scoped access to what it needs to run its job.": [
         "I token di accesso, usati insieme a ${ passCliLink }, ti consentono di automatizzare CI/CD o di dare al tuo agente AI un accesso limitato a ciò di cui ha bisogno per eseguire il suo lavoro."
-      ],
-      "Access your ${ PASS_SHORT_APP_NAME } data if you lose internet connectivity or if ${ BRAND_NAME } servers are unreachable.": [
-        "Accedi ai tuoi dati ${ PASS_SHORT_APP_NAME } se perdi la connessione a Internet o se i server ${ BRAND_NAME } non sono raggiungibili."
       ],
       "Add a payment method so your subscription continues when your trial ends.": [
         "Aggiungi un metodo di pagamento in modo che l'abbonamento continui al termine del periodo di prova."
@@ -2126,8 +2150,8 @@
       "Expires in": [
         "Scade tra"
       ],
-      "Expires in ${ remainingTime }": [
-        "Scade tra ${ remainingTime }"
+      "Expires in ${ remaining }": [
+        "Scade tra ${ remaining }"
       ],
       "Expires on ${ formattedDate }": [
         "Scade in ${ formattedDate }"
@@ -2209,9 +2233,6 @@
       "Import the CSV file below.": [
         "Importa il file CSV qui sotto."
       ],
-      "Important:": [
-        "Importante:"
-      ],
       "Imported on ${ date }": [
         "Importato il ${ date }"
       ],
@@ -2288,6 +2309,9 @@
       "Item successfully unpinned": [
         "Elemento non più fissato"
       ],
+      "Keep access to your ${ PASS_SHORT_APP_NAME } data when you're offline or when ${ BRAND_NAME } servers can't be reached.": [
+        "Mantieni l'accesso ai tuoi dati ${ PASS_SHORT_APP_NAME } quando sei offline o quando i server ${ BRAND_NAME } non sono raggiungibili."
+      ],
       "Latest breach on ${ formattedDate }": [
         "Ultima violazione di dati il ${ formattedDate }"
       ],
@@ -2326,6 +2350,12 @@
       ],
       "Medium Priority": [
         "Priorità media"
+      ],
+      "Members will lose access on ${ expirationDate }": [
+        "I membri perderanno l'accesso il ${ expirationDate }."
+      ],
+      "Members' access expiration updated": [
+        "Scadenza dell'accesso dei membri aggiornata."
       ],
       "Monitoring settings successfully updated": [
         "Impostazioni di monitoraggio aggiornate con successo"
@@ -2414,6 +2444,9 @@
       "Only aliases are shown": [
         "Vengono visualizzati solo gli alias"
       ],
+      "Only applies to non-admin members. Admins keep their access indefinitely.": [
+        "Si applica solo ai membri che non sono amministratori. Gli amministratori mantengono l'accesso a tempo indeterminato."
+      ],
       "Only cards are shown": [
         "Vengono visualizzate solo le carte"
       ],
@@ -2455,6 +2488,9 @@
       ],
       "Password lock successfully registered. Use it to unlock ${ PASS_APP_NAME }": [
         "Blocco con password impostato correttamente. Utilizzalo per sbloccare ${ PASS_APP_NAME }"
+      ],
+      "Passwords hidden": [
+        "Password nascoste"
       ],
       "Passwords older than ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } week are automatically deleted from history.": [
         "Le password più vecchie di ${ MAX_PASSWORD_HISTORY_RETENTION_WEEKS } settimana vengono eliminate automaticamente dalla cronologia.",
@@ -2718,6 +2754,9 @@
       "Simply use ${ emailBold } next time you need an alias: it'll be ${ automaticallyBold } created the first time it receives an email. To have more fine-grained control, you can also define ${ rulesHyperLink }.": [
         "Utilizza ${ emailBold } la prossima volta che avrai bisogno di un alias: verrà creato ${ automaticallyBold } la prima volta che riceverà un'email. Per avere un controllo più capillare, puoi anche definire ${ rulesHyperLink }."
       ],
+      "Some members have an access expiration": [
+        "Alcuni membri hanno una scadenza dell'accesso."
+      ],
       "Starting ${ PASS_APP_NAME } offline will require your ${ BRAND_NAME } password.": [
         "Per avviare ${ PASS_APP_NAME } offline, sarà necessaria la tua password di ${ BRAND_NAME }."
       ],
@@ -2827,6 +2866,9 @@
       "This mailbox will use your previous email.": [
         "Questa casella email utilizzerà il tuo indirizzo email precedente."
       ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Questa limitazione si applica solo agli utenti con ruolo di visualizzazione. Gli editor e gli amministratori possono sempre visualizzare le password."
+      ],
       "This operation is irreversible.": [
         "Questa operazione è irreversibile."
       ],
@@ -2917,6 +2959,10 @@
       "Unverified": [
         "Non verificato"
       ],
+      "Updated ${ updated } of ${ payload.targetCount } member": [
+        "Aggiornato ${ updated } di ${ payload.targetCount } membro",
+        "Aggiornati ${ updated } di ${ payload.targetCount } membri"
+      ],
       "Updated item": [
         "Elemento aggiornato"
       ],
@@ -2969,11 +3015,8 @@
       "Viewer": [
         "Visualizzatore"
       ],
-      "Viewers can still autofill passwords, but won't see them in ${ PASS_APP_NAME }. This discourages casual viewing and reduces the risk of accidental disclosure.": [
-        "Gli utenti possono comunque compilare automaticamente le password, ma non le vedranno in ${ PASS_APP_NAME }. Ciò scoraggia la consultazione casuale e riduce il rischio di divulgazione accidentale."
-      ],
-      "Viewers can still autofill. Editors and admins always see passwords.": [
-        "Gli utenti possono comunque utilizzare la compilazione automatica. I redattori e gli amministratori vedono sempre le password."
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Gli utenti con ruolo di visualizzazione possono comunque utilizzare la compilazione automatica, ma non possono visualizzare né copiare le password."
       ],
       "We are having trouble syncing data to your local storage. Please make sure you have sufficient disk space for ${ PASS_SHORT_APP_NAME } to work smoothly.": [
         "Stiamo avendo problemi nel sincronizzare i dati con la tua archiviazione locale. Assicurati di avere abbastanza spazio sul disco per eseguire ${ PASS_SHORT_APP_NAME } correttamente."
@@ -3000,6 +3043,9 @@
       "When sending an email from this alias, the email will display ${ emailSender } as sender.": [
         "Quando invii un email da questo alias, l'email mostrerà ${ emailSender } come mittente"
       ],
+      "When should members lose access?": [
+        "Quando i membri devono perdere l'accesso?"
+      ],
       "You are about to create:": [
         "Stai per creare:"
       ],
@@ -3018,8 +3064,8 @@
       "You can now use your second password to access ${ PASS_SHORT_APP_NAME } offline": [
         "Ora puoi utilizzare la tua seconda password per accedere a ${ PASS_SHORT_APP_NAME } offline"
       ],
-      "You can turn on offline mode any time in ${ BRAND_NAME } Pass settings": [
-        "È possibile attivare la modalità offline in qualsiasi momento nelle impostazioni di ${ BRAND_NAME } Pass."
+      "You can set up offline access any time in ${ PASS_APP_NAME } settings": [
+        "Puoi configurare l'accesso offline in qualsiasi momento nelle impostazioni di ${ PASS_APP_NAME }"
       ],
       "You cannot change the mailboxes for this alias.": [
         "Non puoi cambiare le caselle di posta associate a questo alias."
@@ -3097,6 +3143,9 @@
       ],
       "You're invited to a vault.": [
         "Sei invitato in una cassaforte."
+      ],
+      "Your access will be removed on ${ expirationDate }": [
+        "Il tuo accesso verrà revocato il ${ expirationDate }."
       ],
       "Your account is restricted because your organization has enforced two-factor authentication. Please enable two-factor authentication in your Account Settings or contact your administrator.": [
         "Il tuo account è limitato perché la tua organizzazione ha applicato l'autenticazione a due fattori. Abilita l'autenticazione a due fattori nelle impostazioni dell'account o contatta l'amministratore."
@@ -3259,6 +3308,12 @@
       ],
       "A-Z": [
         "A-Z"
+      ],
+      "Access expires": [
+        "L'accesso scade"
+      ],
+      "Access settings": [
+        "Impostazioni di accesso"
       ],
       "Access tokens": [
         "Token di accesso"
@@ -3466,6 +3521,9 @@
       ],
       "Custom": [
         "Personalizzato"
+      ],
+      "Custom date…": [
+        "Data personalizzata…"
       ],
       "Custom expiration (minutes)": [
         "Scadenza personalizzata (minuti)"
@@ -3698,6 +3756,15 @@
       "Imported on : ": [
         "Importato su : "
       ],
+      "In 1 day": [
+        "Tra 1 giorno"
+      ],
+      "In 1 month": [
+        "Tra 1 mese"
+      ],
+      "In 1 week": [
+        "Tra 1 settimana"
+      ],
       "In the past week": [
         "Nella scorsa settimana"
       ],
@@ -3850,6 +3917,9 @@
       ],
       "Middle name": [
         "Secondo nome"
+      ],
+      "Mixed": [
+        "Misto"
       ],
       "Modified": [
         "Modificato"
@@ -4070,6 +4140,9 @@
       "Routing Number": [
         "Coordinate Bancarie"
       ],
+      "Scrollable content": [
+        "Contenuto scorrevole"
+      ],
       "Second password": [
         "Seconda password"
       ],
@@ -4093,6 +4166,9 @@
       ],
       "Seed Phrase": [
         "Frase di recupero"
+      ],
+      "Select a date": [
+        "Seleziona una data"
       ],
       "Select a domain": [
         "Seleziona il tuo dominio"
@@ -4225,6 +4301,9 @@
       ],
       "Tier/Status": [
         "Livello/Stato"
+      ],
+      "Time": [
+        "Ora"
       ],
       "Title": [
         "Titolo"
@@ -4966,12 +5045,43 @@
         "Chiaro"
       ]
     },
+    "Time unit for duration; displayed in the time picker": {
+      "${ hours } h": [
+        "${ hours } o",
+        "${ hours } o"
+      ],
+      "${ hoursInt }.5 h": [
+        "${ hoursInt }.5 o",
+        "${ hoursInt }.5 o"
+      ],
+      "${ minutes } min": [
+        "${ minutes } min",
+        "${ minutes } min"
+      ]
+    },
+    "Time unit for duration; vocalized in the time picker": {
+      "${ hours } hour": [
+        "${ hours } ora",
+        "${ hours } ore"
+      ],
+      "${ hoursInt }.5 hour": [
+        "${ hoursInt }.5 ora",
+        "${ hoursInt }.5 ore"
+      ],
+      "${ minutes } minute": [
+        "${ minutes } minuto",
+        "${ minutes } minuti"
+      ]
+    },
     "Title": {
       "${ BRAND_NAME } addresses": [
         "Indirizzi ${ BRAND_NAME }"
       ],
       "${ PASS_SHORT_APP_NAME } Monitor": [
         "${ PASS_SHORT_APP_NAME } Monitor"
+      ],
+      "Access expiration": [
+        "Scadenza dell'accesso"
       ],
       "Access tokens are not included in your plan": [
         "I token di accesso non sono inclusi nel tuo piano"
@@ -5151,9 +5261,6 @@
       "Domain ownership verification": [
         "Verifica della proprietà del dominio"
       ],
-      "Enable offline mode": [
-        "Attiva la modalità offline"
-      ],
       "Encrypted import": [
         "Importazione crittografata"
       ],
@@ -5195,9 +5302,6 @@
       ],
       "Hidden vaults": [
         "Cartella nascosta"
-      ],
-      "Hide passwords from viewers?": [
-        "Nascondere le password agli utenti?"
       ],
       "Hide-my-email aliases": [
         "Alias Hide-my-email"
@@ -5431,8 +5535,8 @@
       "Select the default domain for aliases": [
         "Seleziona il dominio predefinito per gli alias"
       ],
-      "Set access level": [
-        "Imposta livello di accesso"
+      "Set expiration time": [
+        "Imposta la data e l'ora di scadenza"
       ],
       "Set extra password": [
         "Imposta la password aggiuntiva"
@@ -5442,6 +5546,9 @@
       ],
       "Set up 2FA for more security": [
         "Configura 2FA per maggiore sicurezza"
+      ],
+      "Set up offline access": [
+        "Configura l'accesso offline"
       ],
       "Settings": [
         "Impostazioni"
@@ -5825,6 +5932,9 @@
       "No password manager selected": [
         "Nessun gestore di password selezionato"
       ],
+      "No QR code found. Make sure it is visible on the page and try again.": [
+        "Nessun codice QR trovato. Assicurati che sia visibile sulla pagina e riprova."
+      ],
       "No results": [
         "Nessun risultato"
       ],
@@ -5899,6 +6009,9 @@
       ],
       "This item is currently shared. Moving it to another vault will remove access for all other users.": [
         "Questo elemento è attualmente condiviso. Lo spostamento in un altro deposito rimuoverà l'accesso per tutti gli altri utenti."
+      ],
+      "This QR code is not a 2FA code. Open the page with your 2FA setup QR code and try again.": [
+        "Questo codice QR non è un codice 2FA. Apri la pagina con il codice QR di configurazione 2FA e riprova."
       ],
       "Title is required": [
         "Il titolo è obbligatorio"
