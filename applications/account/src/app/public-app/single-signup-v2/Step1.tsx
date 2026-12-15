@@ -1170,6 +1170,12 @@ const Step1 = ({
                                     );
                                 }
 
+                                // A provisioned deal is already sold, so it skips the benefits. The empty column keeps the
+                                // account fields as wide as the sections below, without the card's height pushing them down.
+                                if (provisioning) {
+                                    return <div className="hidden md:block md:w-4/10 lg:w-1/3" aria-hidden="true" />;
+                                }
+
                                 return (
                                     <RightSummary
                                         variant={isDarkBg ? 'gradientBorder' : 'gradient'}
@@ -1599,7 +1605,8 @@ const Step1 = ({
                     </Box>
                 )}
                 {showCheckoutStep && (
-                    <Box className="mt-12" style={boxWidth}>
+                    // A provisioned deal continues the account form with its plan details, as close as its own sections.
+                    <Box className={provisioning ? undefined : 'mt-12'} style={boxWidth}>
                         {
                             // A provisioned deal numbers its own steps: plan details, billing details, then checkout.
                             !provisioning && (
