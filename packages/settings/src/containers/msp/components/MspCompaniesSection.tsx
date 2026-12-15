@@ -8,7 +8,7 @@ import { useMspSubsidiaries } from '@proton/account/mspSubsidiaries/hooks';
 import { manageCompanyAndOpenTabThunk } from '@proton/account/mspSubsidiaries/manageCompanyAction';
 import { useMspDispatch } from '@proton/account/mspSubsidiaries/useMspDispatch';
 import { useUserOrganizations } from '@proton/account/userOrganizations/hooks';
-import { useIsOrganizationOwner } from '@proton/account/userPermissions/hooks';
+import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import type { ButtonProps } from '@proton/atoms/Button/Button';
 import { Button } from '@proton/atoms/Button/Button';
@@ -134,7 +134,7 @@ const MspCompaniesSection = () => {
     const [subsidiaries = [], subsidiariesLoading] = useMspSubsidiaries();
     const [userOrganizations = [], userOrganizationsLoading] = useUserOrganizations();
 
-    const [isOrganizationOwner, isOrganizationOwnerLoading] = useIsOrganizationOwner();
+    const [{ isOrganizationOwner }, isOrganizationOwnerLoading] = useUserPermissions();
     const companies = isOrganizationOwner
         ? subsidiaries.map(toCompany)
         : userOrganizations

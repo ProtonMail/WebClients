@@ -9,13 +9,7 @@ import { PERMISSIONS } from '@proton/shared/lib/interfaces/UserPermission';
 import { getModelState } from '../testing/getModelState';
 import { getServerEvent } from '../tests/getServerEvent';
 import { userReducer, userThunk } from '../user';
-import {
-    getOrgPermissions,
-    isOrganizationOwnerThunk,
-    selectUserPermissions,
-    userPermissionsReducer,
-    userPermissionsThunk,
-} from './index';
+import { getOrgPermissions, selectUserPermissions, userPermissionsReducer, userPermissionsThunk } from './index';
 
 describe('getOrgPermissions', () => {
     it('grants all permissions to a legacy admin (isLegacyAdmin)', () => {
@@ -92,6 +86,7 @@ describe('userPermissionsThunk', () => {
         expect(result.permissions?.['account.user.read']).toBe(true);
         expect(result.permissions?.['account.user.create']).toBe(false);
         expect(result.canReadDomains).toBe(false);
+        expect(result.canReadMembers).toBe(true);
     });
 
     it('can read the domains with a domain read permission', async () => {
@@ -172,6 +167,7 @@ describe('userPermissionsThunk', () => {
         // loading signal, so a failed fetch that leaves it null would spin an infinite loader.
         expect(result.permissions).not.toBeNull();
         PERMISSIONS.forEach((p) => expect(result.permissions?.[p]).toBe(true));
+        expect(result.canReadMembers).toBe(true);
     });
 
     it('keeps the cached permissions when the user role is unchanged', async () => {
@@ -244,7 +240,7 @@ describe('refreshing the user after accepting a group invitation', () => {
     });
 });
 
-describe('isOrganizationOwnerThunk', () => {
+describe('isOrganizationOwner', () => {
     const ownerRole = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.OWNER } as OrganizationRole;
     const userAdminRole = { Type: ROLE_TYPE.PREDEFINED, Name: PREDEFINED_ROLE_NAME.USER_ADMIN } as OrganizationRole;
     const admin = { Subscribed: 1, isAdmin: true, isSelf: true, Role: USER_ROLES.ADMIN_ROLE } as UserModel;
@@ -263,12 +259,12 @@ describe('isOrganizationOwnerThunk', () => {
     it('is true for the Owner role', async () => {
         const { store } = setup({ roles: [ownerRole] });
 
-        expect(await store.dispatch(isOrganizationOwnerThunk())).toBe(true);
+        expect((await store.dispatch(userPermissionsThunk())).isOrganizationOwner).toBe(true);
     });
 
     it('is false for a User Admin', async () => {
         const { store } = setup({ roles: [userAdminRole] });
 
-        expect(await store.dispatch(isOrganizationOwnerThunk())).toBe(false);
+        expect((await store.dispatch(userPermissionsThunk())).isOrganizationOwner).toBe(false);
     });
 });

@@ -41,6 +41,8 @@ describe('SharedServersSection', () => {
             permissions: getOrgPermissions(['account.shared_server.update'], false),
             role: 0,
             canReadDomains: false,
+            canReadMembers: false,
+            isOrganizationOwner: false,
         }),
     };
     beforeEach(() => {

@@ -2,7 +2,7 @@ import { c, msgid } from 'ttag';
 
 import { organizationActions } from '@proton/account/organization';
 import { useDispatch } from '@proton/account/store/hooks';
-import { useIsOrganizationOwner } from '@proton/account/userPermissions/hooks';
+import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useApi } from '@proton/app-context/useApi';
 import { useNotifications } from '@proton/app-context/useNotifications';
 import { Button } from '@proton/atoms/Button/Button';
@@ -38,7 +38,7 @@ const OrganizationAccountRecoverySection = ({ organization }: Props) => {
     const isSendReminderEnabled = useFlag('MemberResetSendReminder');
     const [membersWithoutRecovery] = useMembersWithoutRecovery();
 
-    const [isOrganizationOwner] = useIsOrganizationOwner();
+    const [{ isOrganizationOwner }] = useUserPermissions();
 
     if (!organization) {
         return <Loader />;

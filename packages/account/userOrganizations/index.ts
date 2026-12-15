@@ -8,7 +8,7 @@ import type { ModelState } from '@proton/redux-utilities/initialModelState/inter
 import { getAllUserOrganizations } from '@proton/shared/lib/api/members';
 import type { UserOrganization } from '@proton/shared/lib/interfaces/Organization';
 
-import { type UserPermissionsState, isOrganizationOwnerThunk } from '../userPermissions';
+import { type UserPermissionsState, userPermissionsThunk } from '../userPermissions';
 
 const name = 'userOrganizations' as const;
 
@@ -24,8 +24,8 @@ export const selectUserOrganizations = (state: UserOrganizationsState) => state[
 const modelThunk = createAsyncModelThunk<Model, UserOrganizationsState, ProtonThunkArguments>(`${name}/fetch`, {
     miss: async ({ extraArgument, dispatch }) => {
         // MSP owners are shown their subsidiaries instead (see mspSubsidiaries), skip the fetch.
-        const isOwner = await dispatch(isOrganizationOwnerThunk());
-        if (isOwner) {
+        const { isOrganizationOwner } = await dispatch(userPermissionsThunk());
+        if (isOrganizationOwner) {
             return [];
         }
         return getAllUserOrganizations(extraArgument.api);

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { TestStoreProvider } from '@proton/account/testing/TestStoreProvider';
-import { useIsOrganizationOwner } from '@proton/account/userPermissions/hooks';
+import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { mockUseApi } from '@proton/app-context/testing/mockUseApi';
 import { mockUseNotifications } from '@proton/app-context/testing/mockUseNotifications';
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
@@ -13,7 +13,7 @@ import type { OrganizationExtended } from '@proton/shared/lib/interfaces/Organiz
 import OrganizationAccountRecoverySection from './OrganizationAccountRecoverySection';
 
 vi.mock('@proton/account/userPermissions/hooks');
-const mockedUseIsOrganizationOwner = useIsOrganizationOwner as Mock;
+const mockedUseUserPermissions = useUserPermissions as Mock;
 
 vi.mock('./membersWithoutRecovery', () => ({
     useMembersWithoutRecovery: () => [undefined, false],
@@ -40,7 +40,7 @@ describe('OrganizationAccountRecoverySection', () => {
         mockedApi = vi.fn().mockResolvedValue({});
         mockUseApi(mockedApi);
         mockUseNotifications();
-        mockedUseIsOrganizationOwner.mockReturnValue([true, false]);
+        mockedUseUserPermissions.mockReturnValue([{ isOrganizationOwner: true }, false]);
     });
 
     it('shows admin approval as required when it is not optional', () => {
@@ -78,7 +78,7 @@ describe('OrganizationAccountRecoverySection', () => {
     });
 
     it('doesn’t let anyone but the owner change the requirement', () => {
-        mockedUseIsOrganizationOwner.mockReturnValue([false, false]);
+        mockedUseUserPermissions.mockReturnValue([{ isOrganizationOwner: false }, false]);
         renderSection(false);
 
         expect(screen.getByRole('checkbox')).toBeDisabled();

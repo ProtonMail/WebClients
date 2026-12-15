@@ -21,12 +21,7 @@ import { useReferralInfo } from '@proton/account/referralInfo/hooks';
 import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
-import {
-    AdminRolesUIState,
-    useAdminRolesUI,
-    useIsOrganizationOwner,
-    useUserPermissions,
-} from '@proton/account/userPermissions/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { ThirdPartySection } from '@proton/calendar-video-conferencing/thirdParty/ThirdPartySection';
 import TopNavbarListItem from '@proton/components/components/topnavbar/TopNavbarListItem';
@@ -144,8 +139,7 @@ const MainContainerContent: FunctionComponent = () => {
     const [subscription, loadingSubscription] = useSubscription();
     const [allSubscriptions = [], loadingAllSubscriptions] = useAllSubscriptions();
     const [organization, loadingOrganization] = useOrganization();
-    const [{ permissions }] = useUserPermissions();
-    const [isOrganizationOwner] = useIsOrganizationOwner();
+    const [{ permissions, isOrganizationOwner }] = useUserPermissions();
     const [adminRolesUIState] = useAdminRolesUI();
     const { state: expanded, toggle: onToggleExpand, set: setExpand } = useToggle();
     const { viewportWidth } = useActiveBreakpoint();

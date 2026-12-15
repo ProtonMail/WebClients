@@ -4,18 +4,12 @@ import { useFlag } from '@proton/unleash/useFlag';
 
 import { useEntitlementChecksForOrgAndUser } from '../entitlementCatalog/hooks';
 import { useOrganization } from '../organization/hooks';
-import { isOwnerRole } from '../organizationRoles/helpers';
 import { useUser } from '../user/hooks';
 import { selectUserPermissions, userPermissionsThunk } from './index';
 
 const hooks = createHooks(userPermissionsThunk, selectUserPermissions);
 
 export const useUserPermissions = hooks.useValueWithDefault;
-
-export const useIsOrganizationOwner = (): [boolean, boolean] => {
-    const [userPermissions, loadingUserPermissions] = useUserPermissions();
-    return [userPermissions.Roles.some(isOwnerRole), loadingUserPermissions];
-};
 
 export const useCanUpdateBilling = (): [boolean, boolean] => {
     const [user] = useUser();
