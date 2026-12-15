@@ -68,7 +68,7 @@ export const ScreenShareView = ({ isCompact = false }: { isCompact?: boolean }) 
                 <div
                     aria-live="polite"
                     aria-atomic="true"
-                    className="screen-share-label absolute bottom-custom left-custom flex rounded opacity-80"
+                    className="screen-share-label absolute bottom-custom left-custom flex items-center rounded-full py-1.5 px-3 text-rg color-norm"
                     style={{ '--bottom-custom': '1rem', '--left-custom': '1rem' }}
                 >
                     <SecurityShield
