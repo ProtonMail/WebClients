@@ -15,6 +15,7 @@ interface SideBarProps {
     onClose: () => void;
     'aria-label': string;
     header?: React.ReactNode;
+    headerActions?: React.ReactNode;
     absoluteHeader?: boolean;
     isScrolled?: boolean;
     paddingClassName?: string;
@@ -26,6 +27,7 @@ export const SideBar = ({
     onClose,
     'aria-label': ariaLabel,
     header,
+    headerActions,
     absoluteHeader = false,
     isScrolled = false,
     paddingClassName = 'px-6 pt-6 pb-4',
@@ -118,7 +120,14 @@ export const SideBar = ({
             >
                 {header}
 
-                <div className={clsx(header ? '' : 'ml-auto', 'shrink-0')}>
+                <div
+                    className={clsx(
+                        header ? '' : 'ml-auto',
+                        'shrink-0',
+                        !!headerActions && 'flex flex-nowrap items-center gap-1'
+                    )}
+                >
+                    {headerActions}
                     <CloseButton onClose={onClose} className="settings-button settings-button-icon" iconSize={5} />
                 </div>
             </div>

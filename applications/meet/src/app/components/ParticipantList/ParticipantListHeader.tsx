@@ -1,7 +1,5 @@
 import { c } from 'ttag';
 
-import { Button } from '@proton/atoms/Button/Button';
-import { IcMagnifier } from '@proton/icons/icons/IcMagnifier';
 import { useMeetSelector } from '@proton/meet/store/hooks';
 import { selectMaxParticipants } from '@proton/meet/store/slices/currentMeeting';
 import { selectIsWaitingRoomHost } from '@proton/meet/store/slices/waitingRoomSlice';
@@ -49,16 +47,6 @@ export const ParticipantListHeader = ({
                             </span>
                         )}
                     </div>
-
-                    <Button
-                        className="search-open-button p-0 ml-2 flex items-center justify-center shrink-0"
-                        shape="ghost"
-                        size="small"
-                        onClick={() => setIsSearchOn(!isSearchOn)}
-                        aria-label={c('Alt').t`Open participants search`}
-                    >
-                        <IcMagnifier size={6} />
-                    </Button>
                 </div>
             )}
         </div>

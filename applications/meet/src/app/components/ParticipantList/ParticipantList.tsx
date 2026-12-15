@@ -12,6 +12,7 @@ import { MeetingSideBars, selectSideBarState, toggleSideBarState } from '@proton
 import { selectIsWaitingRoomHost } from '@proton/meet/store/slices/waitingRoomSlice';
 import isTruthy from '@proton/utils/isTruthy';
 
+import { SearchOpenButton } from '../../atoms/SideBar/SearchOpenButton';
 import { SideBar } from '../../atoms/SideBar/SideBar';
 import { AllParticipantsTab } from './AllParticipantsTab/AllParticipantsTab';
 import { HiddenParticipantWarning } from './HiddenParticipantWarning/HiddenParticipantWarning';
@@ -96,6 +97,14 @@ export const ParticipantList = () => {
                     setIsSearchOn={setIsSearchOn}
                     participantsCount={participantsCount}
                 />
+            }
+            headerActions={
+                !isSearchOn && (
+                    <SearchOpenButton
+                        aria-label={c('Alt').t`Open participants search`}
+                        onClick={() => setIsSearchOn(true)}
+                    />
+                )
             }
         >
             <div className="participants-list-container h-full flex flex-column flex-nowrap">
