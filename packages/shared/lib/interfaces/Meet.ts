@@ -44,6 +44,17 @@ export interface AccessTokenResponse {
     Code: 1000;
 }
 
+export interface OpenBreakoutsPayload {
+    Rooms: { EncryptedLabel: string }[];
+    Assignments: { ParticipantUUID: string; RoomIndex: number }[];
+    DurationSeconds: number | null;
+    AllowReturnToMain: boolean;
+}
+
+export interface UpdateBreakoutAssignmentsPayload {
+    Assignments: { ParticipantUUID: string; RoomName: string | null }[];
+}
+
 enum MeetingState {
     DELETED = 0,
     ACTIVE = 1,

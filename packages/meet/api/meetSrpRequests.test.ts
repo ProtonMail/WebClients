@@ -31,6 +31,28 @@ describe('requestAccessToken', () => {
 
         expect(api.mock.calls[0][0]).not.toHaveProperty('silence');
     });
+
+    it.each([
+        ['the main room by default', undefined, { EncryptedDisplayName: 'encrypted-name' }],
+        [
+            'a breakout room',
+            { breakoutRoomName: 'ABCDEFGHJK-0A1B2C' },
+            { EncryptedDisplayName: 'encrypted-name', BreakoutRoomName: 'ABCDEFGHJK-0A1B2C' },
+        ],
+        [
+            'the way back to the main room',
+            { returnToMain: true as const },
+            { EncryptedDisplayName: 'encrypted-name', ReturnToMain: true },
+        ],
+    ])('asks for a token for %s', async (_, target, expectedData) => {
+        await requestAccessToken(api, {
+            meetingLinkName: 'ABCDEFGHJK',
+            encryptedDisplayName: 'encrypted-name',
+            target,
+        });
+
+        expect(api.mock.calls[0][0].data).toEqual(expectedData);
+    });
 });
 
 describe('requestSessionToken', () => {
