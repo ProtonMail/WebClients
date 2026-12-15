@@ -639,7 +639,7 @@
         "Seguinte"
       ],
       "Next contact": [
-        "Novo contacto"
+        "Contacto seguinte"
       ],
       "Next day": [
         "Dia seguinte"
@@ -3029,6 +3029,9 @@
       ],
       "/user per month": [
         "/utilizador por mês"
+      ],
+      "for the first month": [
+        "para o primeiro mês"
       ]
     },
     "Daily recurring event, frequency": {
@@ -4555,27 +4558,27 @@
     },
     "fido2: Error": {
       "Something went wrong authenticating with your security key. Please try again.": [
-        "Ocorreu um erro ao autenticar com o seu código de segurança. Por favor, tente novamente."
+        "Ocorreu um erro ao autenticar com a sua chave de segurança. Tente novamente."
       ],
       "The security key request was cancelled or timed out. Please try again.": [
-        "O pedido de código de segurança foi cancelado ou expirou. Por favor, tente novamente."
+        "O pedido da chave de segurança foi cancelado ou expirou. Por favor, tente novamente."
       ],
       "This browser doesn't support security keys. Please try a different browser.": [
-        "O navegador não suporta os códigos de segurança. Por favor, tente um navegador diferente."
+        "O navegador não suporta as chaves de segurança. Por favor, tente um navegador diferente."
       ],
       "Your device couldn't complete the security key request. Try again, or use another sign-in method.": [
-        "O seu dispositivo não conseguiu concluir o pedido de código de segurança. Tente novamente, ou utilize outro método de início de sessão."
+        "O seu dispositivo não conseguiu concluir o pedido da chave de segurança. Tente novamente, ou utilize outro método de início de sessão."
       ]
     },
     "fido2: Info": {
       "Insert a security key linked to your ${ BRAND_NAME } Account.": [
-        "Insira um código de segurança associado à sua 'Conta ${ BRAND_NAME }'."
+        "Insira uma chave de segurança ligada à sua conta ${ BRAND_NAME }."
       ],
       "Security key": [
         "Chave de segurança"
       ],
       "Touch your security key to continue.": [
-        "Toque no seu código de segurança para continuar."
+        "Toque na sua chave de segurança para continuar."
       ]
     },
     "fido2: Label": {
@@ -7412,6 +7415,9 @@
       ],
       "Zoom meeting": [
         "Reunião Zoom"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
       ]
     },
     "label": {
@@ -11786,7 +11792,7 @@
         "Tem a certeza?"
       ],
       "Are you trying to sign in?": [
-        "Está a tentar registar-se"
+        "Está a tentar iniciar sessão?"
       ],
       "Auto-deletion is active": [
         "A eliminação automática está ativa."
@@ -12539,7 +12545,7 @@
         "Alterar a data de início para desselecionar"
       ],
       "Create a recovery phrase so you can recover your data if you forget your password.": [
-        "Alguns dos seus dados estão bloqueados. Utilize um método de recuperação para os desbloquear."
+        "Crie uma frase de recuperação para poder recuperar os seus dados caso se esqueça da sua palavra-passe."
       ],
       "Customize import to reduce the number of folders": [
         "Personalize a importação para reduzir o número de pastas"
