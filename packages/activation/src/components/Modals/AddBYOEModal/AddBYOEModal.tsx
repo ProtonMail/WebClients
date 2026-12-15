@@ -3,8 +3,7 @@ import { useState } from 'react';
 import { c } from 'ttag';
 
 import Checkbox from '@proton/components/components/input/Checkbox';
-import ModalTwo, { type ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
+import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
 import Option from '@proton/components/components/option/Option';
 import SelectTwo from '@proton/components/components/selectTwo/SelectTwo';
 import { MAIL_APP_NAME } from '@proton/shared/lib/constants';
@@ -16,6 +15,7 @@ import stopHandSign from '@proton/styles/assets/img/illustrations/stop-hand-sign
 import { getTimeUnitLabels } from '../../../constants';
 import { useImportPeriodExperiment } from '../../../hooks/useImportPeriodExperiment';
 import { TIME_PERIOD } from '../../../interface';
+import BYOEModalLayout from '../BYOEModalLayout/BYOEModalLayout';
 import SignInWithGoogle from '../GmailSyncModal/SignInWithGoogle';
 
 import './AddBYOEModal.scss';
@@ -40,17 +40,12 @@ const AddBYOEModal = ({ onSubmit, submitDisabled, isLoading, expectedEmailAddres
     const { isImportPeriodEnabled, seeImportTimeline } = useImportPeriodExperiment();
 
     return (
-        <ModalTwo
-            size="large"
-            fullscreenOnMobile
+        <BYOEModalLayout
             {...rest}
             onClose={onClose}
-            className="modal-two-addbyoe"
             data-testid="EasySwitch:AddBYOEModal"
-        >
-            <ModalTwoHeader />
-            <div className="m-8 mt-0 flex flex-column *:min-size-auto md:flex-row items-center flex-nowrap gap-7">
-                <div className="flex flex-column flex-nowrap w-full lg:w-auto flex-1 gap-4">
+            left={
+                <>
                     <h1 className="text-break text-4xl text-wrap-balance">
                         <strong>{c('Title').t`Bring your Gmail into ${MAIL_APP_NAME}`}</strong>
                     </h1>
@@ -100,28 +95,30 @@ const AddBYOEModal = ({ onSubmit, submitDisabled, isLoading, expectedEmailAddres
                                 .t`Your newest emails will be imported first. Emails you've already imported won't be copied again.`}
                         </div>
                     </div>
-                </div>
-                <div className="lg:block modal-two-addbyoe-aside px-8 md:px-10 relative">
+                </>
+            }
+            right={
+                <>
                     <p className="text-center">
                         <img src={byoeConnectGmail} alt="" className="mx-auto relative z-up" />
                     </p>
-                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 modal-two-addbyoe-feature relative">
+                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 add-byoe-modal-feature relative">
                         <img src={byoeForwarding} alt="" className="shrink-0" />
                         <div>{c('Description')
                             .t`Read, reply, and stay on top of Gmail from within ${MAIL_APP_NAME}`}</div>
                     </div>
-                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 modal-two-addbyoe-feature relative">
+                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 add-byoe-modal-feature relative">
                         <img src={stopHandSign} alt="" className="shrink-0" />
                         <div>{c('Description').t`No ads. No trackers`}</div>
                     </div>
-                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 modal-two-addbyoe-feature relative">
+                    <div className="flex flex-row flex-nowrap items-center gap-4 border rounded-xl p-4 mb-2 add-byoe-modal-feature relative">
                         <img src={byoeProfiling} alt="" className="shrink-0" />
                         <div>{c('Description')
                             .t`Block Google's ability to profile you. Gmail can't see what you do in ${MAIL_APP_NAME}`}</div>
                     </div>
-                </div>
-            </div>
-        </ModalTwo>
+                </>
+            }
+        />
     );
 };
 

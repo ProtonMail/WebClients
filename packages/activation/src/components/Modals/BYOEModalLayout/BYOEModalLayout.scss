@@ -1,0 +1,43 @@
+@use '~@proton/styles/scss/lib/config' as *;
+@use '~@proton/styles/scss/lib/rem' as *;
+@use '~@proton/styles/scss/lib/include-media' as im;
+im.$breakpoints: $breakpoints-product;
+im.$media-expressions: $media-expressions;
+
+.byoe-modal-layout {
+	--size: #{rem(800)};
+	--byoe-modal-gradient: linear-gradient(var(--highlight-background-norm) 0%, var(--promotion-background-end) 100%);
+	--byoe-modal-gradient-opacity: 0.4;
+
+	overflow: auto;
+
+	.modal-two-header {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+// The aside bleeds to the edges of the modal, past the paddings of the content
+.byoe-modal-layout-aside {
+	inline-size: 55%; // 440px on large screens
+	margin-inline-end: calc(var(--margin) * -1);
+	margin-block: #{rem(-66)} #{rem(-32)};
+	padding-block: #{rem(66)} #{rem(32)};
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		opacity: var(--byoe-modal-gradient-opacity);
+		background: var(--byoe-modal-gradient);
+	}
+
+	@include im.media('<=small') {
+		margin-block: 0;
+		margin-inline: calc(var(--space-8) * -1);
+		inline-size: calc(100% + var(--space-8) * 2);
+		padding-block: 0 2em;
+	}
+}

@@ -8,9 +8,7 @@ import { useUser } from '@proton/account/user/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import { Button } from '@proton/atoms/Button/Button';
 import { Loader } from '@proton/atoms/Loader/Loader';
-import ModalTwo from '@proton/components/components/modalTwo/Modal';
 import type { ModalProps } from '@proton/components/components/modalTwo/Modal';
-import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 import UpsellModalUpgradeButton from '@proton/components/components/upsell/UpsellModal/components/UpsellModalUpgradeButton';
 import useUpsellModalConfig from '@proton/components/components/upsell/UpsellModal/hooks/useUpsellModalConfig';
 import { useHasInboxDesktopInAppPayments } from '@proton/components/containers/desktop/useHasInboxDesktopInAppPayments';
@@ -25,6 +23,7 @@ import { getAppSpace, getSpace } from '@proton/shared/lib/user/storage';
 import clsx from '@proton/utils/clsx';
 
 import { trackAccountImportBYOEUpsellViewed } from '../../../telemetry/accountImportFlow';
+import BYOEModalLayout from '../BYOEModalLayout/BYOEModalLayout';
 
 const BYTES_450MB = 450 * 1024 * 1024;
 const BYTES_500MB = 500 * 1024 * 1024;
@@ -117,17 +116,13 @@ export const BYOEMoreStorageModal = ({ onClose, onComplete, ...rest }: Props) =>
     const { description, infoText } = getFreeStorageTexts(user, appSpace);
 
     return (
-        <ModalTwo
-            size="large"
-            fullscreenOnMobile
+        <BYOEModalLayout
             {...rest}
             onClose={handleClose}
-            className="modal-two-addbyoe"
             data-testid="EasySwitch:BYOEMoreStorageModal"
-        >
-            <ModalTwoHeader />
-            <div className="m-8 mt-0 flex flex-column *:min-size-auto md:flex-row items-center flex-nowrap gap-7">
-                <div className="flex flex-column h-full flex-nowrap w-full lg:w-auto flex-1 gap-4">
+            leftClassName="h-full"
+            left={
+                <>
                     <h1 className="text-break text-4xl text-wrap-balance">
                         <strong>{c('Title').t`Continue with free storage`}</strong>
                     </h1>
@@ -139,8 +134,10 @@ export const BYOEMoreStorageModal = ({ onClose, onComplete, ...rest }: Props) =>
                         </div>
                         <div className="text-sm color-weak text-center mt-2">{infoText}</div>
                     </div>
-                </div>
-                <div className="lg:block modal-two-addbyoe-aside px-8 md:px-10 relative">
+                </>
+            }
+            right={
+                <>
                     <h1 className="text-break text-4xl text-wrap-balance pt-4 md:pt-0 mb-4">
                         <strong>{c('Title').t`Get more storage with ${MAIL_APP_NAME} Plus`}</strong>
                     </h1>
@@ -154,9 +151,18 @@ export const BYOEMoreStorageModal = ({ onClose, onComplete, ...rest }: Props) =>
                     <ul className="unstyled my-4 overflow-hidden">
                         {[
                             { label: c('Feature').t`Storage`, value: '15 GB' },
-                            { label: c('Feature').t`Email addresses`, value: '10' },
-                            { label: c('Feature').t`Custom email domain`, value: null },
-                            { label: c('Feature').t`10+ premium features`, value: null },
+                            {
+                                label: c('Feature').t`Email addresses`,
+                                value: '10',
+                            },
+                            {
+                                label: c('Feature').t`Custom email domain`,
+                                value: null,
+                            },
+                            {
+                                label: c('Feature').t`10+ premium features`,
+                                value: null,
+                            },
                         ].map(({ label, value }, i, arr) => (
                             <li
                                 key={label}
@@ -194,8 +200,8 @@ export const BYOEMoreStorageModal = ({ onClose, onComplete, ...rest }: Props) =>
                             <p className="text-sm color-weak text-center mt-2 mb-0">{config.footerText}</p>
                         )}
                     </div>
-                </div>
-            </div>
-        </ModalTwo>
+                </>
+            }
+        />
     );
 };

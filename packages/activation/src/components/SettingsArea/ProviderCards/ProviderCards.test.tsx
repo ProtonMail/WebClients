@@ -264,7 +264,8 @@ describe('Provider cards process testing', () => {
 
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
 
-        await waitFor(() => screen.getByText(`Bring your Gmail into ${MAIL_APP_NAME}`));
+        // The modal is lazy loaded, its first import can take longer than the default timeout on a cold CI
+        await waitFor(() => screen.getByText(`Bring your Gmail into ${MAIL_APP_NAME}`), { timeout: 10000 });
     });
 
     it('Should show forwarding modal when clicking Google with BYOE feature disabled', async () => {

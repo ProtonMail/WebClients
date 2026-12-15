@@ -4,7 +4,7 @@ import MailLogo from '@proton/components/components/logo/MailLogo';
 import { IcCheckmark } from '@proton/icons/icons/IcCheckmark';
 import gmailLogo from '@proton/styles/assets/img/illustrations/gmail-logo.svg';
 
-/** Right side of the free trial modal. The motion is CSS only, see FreeTrialBYOEModal.scss. */
+/** Content of the right side of the free trial modal. The motion is CSS only, see FreeTrialBYOEModal.scss. */
 const getSize = (size: string) => ({ '--w-custom': size, '--h-custom': size });
 
 const FreeTrialBYOEAside = () => {

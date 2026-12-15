@@ -1,8 +1,4 @@
-@use '~@proton/styles/scss/lib/config' as *;
 @use '~@proton/styles/scss/lib/rem' as *;
-@use '~@proton/styles/scss/lib/include-media' as im;
-im.$breakpoints: $breakpoints-product;
-im.$media-expressions: $media-expressions;
 
 // Timeline of the design: the percentages are the ones of the Figma motion (8s). It plays once and keeps its final
 // state, the fade out at the end of the Figma loop is dropped.
@@ -25,14 +21,22 @@ $duration: 8s;
 	}
 }
 
-.free-trial-byoe-modal {
-	--size: #{rem(800)};
+.free-trial-byoe-modal.byoe-modal-layout {
+	// Same element as the layout: the double class wins over its defaults whatever the stylesheet order
+	// Gradient from the design, with a dark version of it: no token exists for it
+	--byoe-modal-gradient-opacity: 1;
+	--byoe-modal-gradient:
+		radial-gradient(circle at 100% 100%, rgb(231 200 242 / 0.6), transparent 45%),
+		radial-gradient(circle at 0 0, rgb(200 194 255 / 0.6), transparent 45%),
+		radial-gradient(circle at 50% 36%, rgb(255 255 255 / 0.7), transparent 40%),
+		linear-gradient(180deg, #e5e9ff 0%, #eff0ff 40%, #f4eefc 100%);
 
-	overflow: auto;
-
-	.modal-two-header {
-		position: relative;
-		z-index: 1;
+	[data-theme-mode='dark'] & {
+		--byoe-modal-gradient:
+			radial-gradient(circle at 100% 100%, rgb(180 90 200 / 0.22), transparent 45%),
+			radial-gradient(circle at 0 0, rgb(109 74 255 / 0.3), transparent 45%),
+			radial-gradient(circle at 50% 36%, rgb(109 74 255 / 0.18), transparent 40%),
+			linear-gradient(180deg, #1d1a3a 0%, #17152b 40%, #1d1428 100%);
 	}
 }
 
@@ -61,31 +65,6 @@ $duration: 8s;
 
 .free-trial-byoe-option--selected {
 	background-color: color-mix(in srgb, var(--primary) 4%, transparent);
-}
-
-// The panel bleeds to the edges of the modal, past the paddings of the content
-.free-trial-byoe-aside {
-	inline-size: 55%; // 440px on large screens
-	margin-inline-end: calc(var(--margin) * -1);
-	margin-block: #{rem(-66)} #{rem(-32)};
-	padding-block: #{rem(66)} #{rem(32)};
-
-	&::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		pointer-events: none;
-
-		@include panel-gradient;
-	}
-
-	@include im.media('<=small') {
-		margin-block: 0;
-		margin-inline: calc(var(--space-8) * -1);
-		inline-size: calc(100% + var(--space-8) * 2);
-		padding-block: 0 2em;
-	}
 }
 
 .free-trial-byoe-illustration {
