@@ -9,6 +9,7 @@ import { LUMO_SHORT_APP_NAME } from '@proton/shared/lib/constants';
 import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
 import { getLumoEmojiName, parseLumoEmojiToken } from '../../utils/lumoEmojis/lumoEmojis';
 import { LumoEmoji } from '../LumoEmoji/LumoEmoji';
 
@@ -27,6 +28,7 @@ export const ChatMessageReactions = ({ messageId, messageAriaDescriptionId, onRe
     const participantDecryptedNameMap = useMeetSelector(selectParticipantDecryptedNameMap);
     const { localParticipant } = useLocalParticipant();
     const isLumoEmojiReactionsEnabled = useFlag('MeetLumoEmojiQuickReactions');
+    const pictureInPictureDocument = usePictureInPictureDocument();
 
     const entries = Object.entries(reactions);
 
@@ -87,6 +89,7 @@ export const ChatMessageReactions = ({ messageId, messageAriaDescriptionId, onRe
                             originalPlacement="top"
                             tooltipClassName="meet-tooltip bg-strong color-norm"
                             tooltipStyle={{ '--meet-tooltip-bg': 'var(--background-strong)' }}
+                            ownerDocument={pictureInPictureDocument}
                         >
                             <button
                                 type="button"

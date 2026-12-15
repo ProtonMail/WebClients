@@ -88,6 +88,10 @@ export interface ModalOwnProps {
      * stealing focus / auto-announcing the dialog (also disables focus containment).
      */
     enableFocusTrap?: boolean;
+    /**
+     * The document to render and trap focus in instead of the global one, such as a picture-in-picture window's.
+     */
+    ownerDocument?: Document;
 }
 
 enum ExitState {
@@ -119,6 +123,7 @@ const Modal = <E extends ElementType = typeof defaultElement>({
     blurBackdrop,
     hotkeys = [],
     enableFocusTrap = true,
+    ownerDocument,
     ...rest
 }: PolymorphicPropsWithoutRef<ModalOwnProps, E>) => {
     const [key, setKey] = useState(() => generateUID());
@@ -133,6 +138,7 @@ const Modal = <E extends ElementType = typeof defaultElement>({
     const focusTrapProps = useFocusTrap({
         active: active && enableFocusTrap,
         rootRef: dialogRef,
+        ownerDocument,
     });
 
     const handleExit = () => {
@@ -218,7 +224,7 @@ const Modal = <E extends ElementType = typeof defaultElement>({
     const Element: ElementType = as || defaultElement;
 
     return (
-        <Portal>
+        <Portal ownerDocument={ownerDocument}>
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
             <div
                 ref={backdropRef}

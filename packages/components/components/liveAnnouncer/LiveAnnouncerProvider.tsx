@@ -174,10 +174,12 @@ export const LiveAnnouncerContext = createContext<LiveAnnouncerContextValue | nu
 
 interface LiveAnnouncerProviderProps {
     children: ReactNode;
+    /** The document to render the live regions in instead of the global one, such as a picture-in-picture window's. */
+    ownerDocument?: Document;
 }
 
 /** Assertive and polite live regions with priority queue, dedupe, and stable focus. */
-export const LiveAnnouncerProvider = ({ children }: LiveAnnouncerProviderProps) => {
+export const LiveAnnouncerProvider = ({ children, ownerDocument }: LiveAnnouncerProviderProps) => {
     const {
         regions: assertiveRegions,
         submit: submitAssertive,
@@ -278,7 +280,7 @@ export const LiveAnnouncerProvider = ({ children }: LiveAnnouncerProviderProps) 
                             {politeRegions[1]}
                         </div>
                     </>,
-                    document.body
+                    (ownerDocument ?? document).body
                 )}
         </LiveAnnouncerContext.Provider>
     );

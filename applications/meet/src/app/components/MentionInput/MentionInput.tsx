@@ -230,8 +230,8 @@ export const MentionInput = ({
                                     : lastInteractionOrigin,
                         }));
                     }}
-                    onBlur={() => {
-                        const isWindowBlur = !document.hasFocus();
+                    onBlur={(event) => {
+                        const isWindowBlur = !event.currentTarget.ownerDocument.hasFocus();
                         const interactionCount = getInteractionCount();
                         setFocus((previous) =>
                             isWindowBlur && previous

@@ -283,6 +283,32 @@ describe('Tooltip', () => {
             expect(screen.queryByTestId('tooltip')).toBeNull();
         });
 
+        it('should open and close on Escape in the document it is given, such as a picture-in-picture window', () => {
+            const otherDocument = document.implementation.createHTMLDocument('Picture-in-picture');
+            const container = otherDocument.body.appendChild(otherDocument.createElement('div'));
+
+            render(
+                <Tooltip title={<span data-testid="tooltip">World</span>} ownerDocument={otherDocument}>
+                    <button type="button">Hello</button>
+                </Tooltip>,
+                { container }
+            );
+            const trigger = otherDocument.querySelector('button') as HTMLButtonElement;
+            const getTooltip = () => otherDocument.querySelector('[role="tooltip"]');
+
+            // The testing-library helpers need the node's window, which a created document lacks.
+            act(() => {
+                trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+            });
+            expect(getTooltip()?.textContent).toBe('World');
+            expect(getTooltip()?.classList.contains('tooltip-out')).toBe(false);
+
+            act(() => {
+                trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+            });
+            expect(getTooltip()?.classList.contains('tooltip-out')).toBe(true);
+        });
+
         it('should not close an externally opened tooltip', async () => {
             render(
                 <Tooltip title={<span data-testid="tooltip">World</span>} isOpen>

@@ -5,6 +5,8 @@ import { IcMeetShieldFull } from '@proton/icons/icons/IcMeetShieldFull';
 import type { IconSize } from '@proton/icons/types';
 import clsx from '@proton/utils/clsx';
 
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
+
 import './SecurityShield.scss';
 
 interface SecurityShieldProps {
@@ -25,6 +27,8 @@ export const SecurityShield = ({
     tooltipPlacement = 'top',
     smallIcon = false,
 }: SecurityShieldProps) => {
+    const pictureInPictureDocument = usePictureInPictureDocument();
+
     return (
         <div className={clsx('flex shrink-0 items-center justify-center', smallIcon ? 'mr-1' : 'mr-2')}>
             <Tooltip
@@ -33,6 +37,7 @@ export const SecurityShield = ({
                 openDelay={0}
                 closeDelay={0}
                 originalPlacement={tooltipPlacement}
+                ownerDocument={pictureInPictureDocument}
             >
                 <div
                     className={clsx('security-shield flex items-center justify-center')}

@@ -4,7 +4,12 @@ import { InlineLinkButton } from '@proton/atoms/InlineLinkButton/InlineLinkButto
 import { useMeetDispatch } from '@proton/meet/store/hooks';
 import { openWaitingRoomSideBar } from '@proton/meet/store/slices/uiStateSlice';
 
-export const WaitingRoomTopBanner = ({ waitingRoomParticipantsCount }: { waitingRoomParticipantsCount: number }) => {
+interface Props {
+    waitingRoomParticipantsCount: number;
+    onView?: () => void;
+}
+
+export const WaitingRoomTopBanner = ({ waitingRoomParticipantsCount, onView }: Props) => {
     const dispatch = useMeetDispatch();
 
     return (
@@ -19,6 +24,7 @@ export const WaitingRoomTopBanner = ({ waitingRoomParticipantsCount }: { waiting
             <InlineLinkButton
                 onClick={() => {
                     dispatch(openWaitingRoomSideBar());
+                    onView?.();
                 }}
             >
                 {

@@ -6,11 +6,14 @@ import { c } from 'ttag';
 
 import { Popper } from '@proton/atoms/Popper/Popper';
 import { usePopper } from '@proton/atoms/Popper/usePopper';
+import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { IcAt } from '@proton/icons/icons/IcAt';
 import { rootFontSize } from '@proton/shared/lib/helpers/dom';
 import clsx from '@proton/utils/clsx';
 
 import { ParticipantAvatar } from '../../atoms/ParticipantAvatar/ParticipantAvatar';
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
+import { useUpdateOnResizeInOtherWindow } from '../../hooks/useUpdateOnResizeInOtherWindow';
 import { EVERYONE_MENTION_COLORS } from '../../utils/mentions/mentionLabel';
 import type { MentionSuggestion } from '../../utils/mentions/mentionSuggestions';
 
@@ -125,13 +128,20 @@ export const MentionSuggestions = ({
 
     const [anchorWidth, setAnchorWidth] = useState<number>();
 
-    const { floating, position } = usePopper({
+    const [floatingElement, setFloatingElement] = useState<HTMLDivElement | null>(null);
+    const pictureInPictureDocument = usePictureInPictureDocument();
+
+    const { floating, position, update } = usePopper({
         reference: { mode: 'element', value: anchorEl },
         isOpen,
         originalPlacement: 'top-start',
         availablePlacements: ['top-start', 'bottom-start'],
         offset: 8,
     });
+
+    useUpdateOnResizeInOtherWindow({ floatingElement, referenceElement: anchorEl, update });
+
+    const setFloatingRef = useCombinedRefs<HTMLDivElement>(floating, setFloatingElement);
 
     useEffect(() => {
         if (isOpen && anchorEl) {
@@ -169,8 +179,9 @@ export const MentionSuggestions = ({
     return (
         <Popper
             className="mention-suggestions fixed z-up rounded-xl border border-norm w-custom"
-            divRef={floating}
+            divRef={setFloatingRef}
             isOpen={isOpen}
+            ownerDocument={pictureInPictureDocument}
             role="none"
             style={{ ...position, '--w-custom': anchorWidth !== undefined ? `${anchorWidth}px` : 'auto' }}
         >

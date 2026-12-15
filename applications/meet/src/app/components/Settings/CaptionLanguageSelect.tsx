@@ -14,7 +14,7 @@ import { OptionButton } from '../../atoms/OptionButton/OptionButton';
 import { useCaptionLanguage } from '../../hooks/captions/useCaptionLanguage';
 import { getCaptionLanguageOptions } from '../../utils/captionLanguages';
 
-import './CaptionLanguageSelect.scss';
+import './SettingSelect.scss';
 
 const LABEL_ID = 'caption-language-label';
 const BUTTON_ID = 'caption-language-button';
@@ -66,7 +66,7 @@ export const CaptionLanguageSelect = () => {
                 aria-labelledby={`${LABEL_ID} ${BUTTON_ID}`}
             >
                 {selectedOption.label}
-                <DropdownCaret className="caption-language-caret shrink-0 ml-1" isOpen={isOpen} />
+                <DropdownCaret className="setting-select-caret shrink-0 ml-1" isOpen={isOpen} />
             </button>
             <Dropdown
                 anchorRef={rowRef}
@@ -74,7 +74,7 @@ export const CaptionLanguageSelect = () => {
                 onClose={close}
                 // 272px wide, capped at 286px tall so the list scrolls.
                 size={{ width: '17rem', maxWidth: '17rem', maxHeight: '17.875rem' }}
-                className="caption-language-dropdown rounded-xxl"
+                className="setting-select-dropdown rounded-xxl"
                 originalPlacement="bottom-end"
             >
                 {/* eslint-disable-next-line jsx-a11y/prefer-tag-over-role */}
@@ -93,7 +93,7 @@ export const CaptionLanguageSelect = () => {
                                 onClick={() => {
                                     void handleSelect(option.value);
                                 }}
-                                className={clsx('caption-language-option', isSelected && 'is-selected')}
+                                className={clsx('setting-select-option', isSelected && 'is-selected')}
                                 // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- aria-selected is set by OptionButton from ariaSelected
                                 role="option"
                                 ariaSelected={isSelected}

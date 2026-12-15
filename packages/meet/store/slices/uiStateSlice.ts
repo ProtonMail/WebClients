@@ -78,6 +78,8 @@ interface UIState {
     participantCountMismatchBannerDismissed: boolean;
     transcriptionEnabled: boolean;
     joinError: JoinError | null;
+    /** The Document picture-in-picture window while it is open, null while it is closed. */
+    pictureInPictureWindow: { chatOpen: boolean } | null;
 }
 
 const initialState: UIState = {
@@ -109,6 +111,7 @@ const initialState: UIState = {
     participantCountMismatchBannerDismissed: false,
     transcriptionEnabled: false,
     joinError: null,
+    pictureInPictureWindow: null,
 };
 
 const takesWhiteboardOffStage = (action: UnknownAction) =>
@@ -212,6 +215,17 @@ const slice = createSlice({
         setJoinError: (state, action: PayloadAction<JoinError | null>) => {
             state.joinError = action.payload;
         },
+        pictureInPictureWindowOpened: (state) => {
+            state.pictureInPictureWindow = { chatOpen: false };
+        },
+        pictureInPictureWindowClosed: (state) => {
+            state.pictureInPictureWindow = null;
+        },
+        setPictureInPictureChatOpen: (state, action: PayloadAction<boolean>) => {
+            if (state.pictureInPictureWindow) {
+                state.pictureInPictureWindow.chatOpen = action.payload;
+            }
+        },
         resetUiState: (state) => {
             state.meetingReadyPopupOpen = initialState.meetingReadyPopupOpen;
             state.showDuration = initialState.showDuration;
@@ -263,6 +277,9 @@ export const {
     toggleTranscription,
     setJoinError,
     resetUiState,
+    pictureInPictureWindowOpened,
+    pictureInPictureWindowClosed,
+    setPictureInPictureChatOpen,
 } = slice.actions;
 
 // Selectors
@@ -281,5 +298,12 @@ export const selectTranscriptionEnabled = (state: MeetState) => state.uiState.tr
 export const selectJoinError = (state: MeetState) => state.uiState.joinError;
 export const selectIsSideBarOpen = (state: MeetState) =>
     Object.values(state.uiState.sideBarState).some((value) => value);
+export const selectPictureInPictureChatOpen = (state: MeetState) =>
+    state.uiState.pictureInPictureWindow?.chatOpen ?? false;
+/** The chat the user sees: the picture-in-picture window's while it is open, the call's side bar otherwise. */
+export const selectIsVisibleChatOpen = (state: MeetState) =>
+    state.uiState.pictureInPictureWindow
+        ? state.uiState.pictureInPictureWindow.chatOpen
+        : state.uiState.sideBarState[MeetingSideBars.Chat];
 
 export const uiStateReducer = { uiState: slice.reducer };

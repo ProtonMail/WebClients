@@ -1,7 +1,7 @@
 import { Provider } from 'react-redux';
 
 import { configureStore } from '@reduxjs/toolkit';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import NotificationsProvider from '@proton/components/containers/notifications/Provider';
@@ -99,7 +99,7 @@ const createMockStore = (
                 participantsWithDisabledVideos: [],
                 selfView: true,
                 meetingLocked: false,
-                pipEnabled: true,
+                automaticPictureInPicture: 'screenShare',
                 waitingRoomSetting: false,
                 joinLeaveSoundsEnabled: true,
                 mirrorSelfView: true,
@@ -263,22 +263,51 @@ describe('Settings', () => {
         expect(selfViewCheckbox).not.toBeChecked();
     });
 
-    describe('picture-in-picture', () => {
-        it('should allow for toggling it', async () => {
+    describe('automatic picture-in-picture', () => {
+        it('should list the four choices with the current one selected', async () => {
             render(
-                <Wrapper settingsState={{ pipEnabled: true }}>
+                <Wrapper settingsState={{ automaticPictureInPicture: 'screenShare' }}>
                     <Settings />
                 </Wrapper>
             );
 
             const user = userEvent.setup();
 
-            const pipCheckbox = screen.getByRole('checkbox', { name: 'Picture-in-picture while sharing' });
-            expect(pipCheckbox).toBeChecked();
+            const button = screen.getByRole('button', {
+                name: 'Automatic picture-in-picture When I share my screen',
+            });
+            expect(button).toHaveAttribute('aria-expanded', 'false');
 
-            await user.click(pipCheckbox);
+            await user.click(button);
 
-            expect(pipCheckbox).not.toBeChecked();
+            expect(button).toHaveAttribute('aria-expanded', 'true');
+            const listbox = screen.getByRole('listbox', { name: 'Automatic picture-in-picture' });
+            const options = within(listbox).getAllByRole('option');
+            const expectedNames = ['Never', 'When I switch tabs', 'When I share my screen', 'Always'];
+            expect(options).toHaveLength(expectedNames.length);
+            expectedNames.forEach((name, index) => expect(options[index]).toHaveAccessibleName(name));
+            expect(within(listbox).getByRole('option', { name: 'When I share my screen' })).toHaveAttribute(
+                'aria-selected',
+                'true'
+            );
+            expect(within(listbox).getByRole('option', { name: 'Always' })).toHaveAttribute('aria-selected', 'false');
+        });
+
+        it('should apply the chosen value', async () => {
+            render(
+                <Wrapper settingsState={{ automaticPictureInPicture: 'screenShare' }}>
+                    <Settings />
+                </Wrapper>
+            );
+
+            const user = userEvent.setup();
+
+            await user.click(screen.getByRole('button', { name: /^Automatic picture-in-picture / }));
+            await user.click(screen.getByRole('option', { name: 'Always' }));
+
+            const button = screen.getByRole('button', { name: 'Automatic picture-in-picture Always' });
+            await user.click(button);
+            expect(screen.getByRole('option', { name: 'Always' })).toHaveAttribute('aria-selected', 'true');
         });
 
         // Starting or stopping the local share re-creates the PiP session, so the setting is frozen while sharing.
@@ -292,7 +321,47 @@ describe('Settings', () => {
                 </Wrapper>
             );
 
-            expect(screen.getByRole('checkbox', { name: 'Picture-in-picture while sharing' })).toBeDisabled();
+            const button = screen.getByRole('button', { name: /^Automatic picture-in-picture / });
+            expect(button).toBeDisabled();
+            expect(button).toHaveAccessibleDescription('Stop sharing your screen to change this setting');
+        });
+
+        it('should show the full value on hover, since it can be truncated', async () => {
+            render(
+                <Wrapper settingsState={{ automaticPictureInPicture: 'screenShare' }}>
+                    <Settings />
+                </Wrapper>
+            );
+
+            const user = userEvent.setup();
+            const button = screen.getByRole('button', { name: 'Automatic picture-in-picture When I share my screen' });
+
+            await user.hover(button);
+
+            expect(await screen.findByRole('tooltip')).toHaveTextContent('When I share my screen');
+            expect(button).not.toHaveAccessibleDescription();
+        });
+
+        it('should show the full value and why it is locked on hover while sharing', async () => {
+            render(
+                <Wrapper
+                    participantsState={hostParticipantsState}
+                    screenShareState={{ participantScreenSharingIdentity: 'local-participant' }}
+                    settingsState={{ automaticPictureInPicture: 'screenShare' }}
+                >
+                    <Settings />
+                </Wrapper>
+            );
+
+            const user = userEvent.setup();
+
+            await user.hover(
+                screen.getByRole('button', { name: 'Automatic picture-in-picture When I share my screen' })
+            );
+
+            const tooltip = await screen.findByRole('tooltip');
+            expect(tooltip).toHaveTextContent('When I share my screen');
+            expect(tooltip).toHaveTextContent('Stop sharing your screen to change this setting');
         });
     });
 

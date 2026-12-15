@@ -371,4 +371,87 @@ describe('FocusTrap', () => {
 
         vi.useRealTimers();
     });
+
+    describe('with several traps open', () => {
+        const Trap = ({ label, ownerDocument }: { label: string; ownerDocument?: Document }) => {
+            const rootRef = useRef<HTMLDivElement>(null);
+            const props = useFocusTrap({ rootRef, ownerDocument });
+            return (
+                <div ref={rootRef} {...props} data-testid={label}>
+                    <button type="button">{`${label} first`}</button>
+                    <button type="button">{`${label} last`}</button>
+                </div>
+            );
+        };
+
+        const getButton = (ownerDocument: Document, text: string) =>
+            Array.from(ownerDocument.querySelectorAll('button')).find((button) => button.textContent === text)!;
+
+        const expectTabWraps = (ownerDocument: Document, label: string) => {
+            const last = getButton(ownerDocument, `${label} last`);
+            last.focus();
+            fireEvent.keyDown(last, { key: 'Tab' });
+            expect(ownerDocument.activeElement).toBe(getButton(ownerDocument, `${label} first`));
+        };
+
+        let frame: HTMLIFrameElement;
+        let otherDocument: Document;
+
+        const renderInOtherDocument = (label: string) =>
+            render(<Trap label={label} ownerDocument={otherDocument} />, {
+                container: otherDocument.body.appendChild(otherDocument.createElement('div')),
+            });
+
+        const renderInDocument = (label: string) =>
+            render(<Trap label={label} />, { container: document.body.appendChild(document.createElement('div')) });
+
+        beforeEach(() => {
+            frame = document.body.appendChild(document.createElement('iframe'));
+            otherDocument = frame.contentDocument as Document;
+        });
+
+        afterEach(() => {
+            frame.remove();
+        });
+
+        it('should only keep the last trap of the same document active', () => {
+            renderInDocument('Below');
+            const { getByTestId } = renderInDocument('Above');
+
+            getButton(document, 'Below last').focus();
+
+            expect(getByTestId('Above')).toHaveFocus();
+        });
+
+        it('should move focus in and back to the opener in the document it is given, such as a picture-in-picture window', () => {
+            otherDocument.body.innerHTML = '<button type="button">Opener</button>';
+            const opener = getButton(otherDocument, 'Opener');
+            opener.focus();
+
+            const { unmount } = renderInOtherDocument('Window');
+
+            expect(otherDocument.activeElement).toBe(otherDocument.querySelector('[data-testid="Window"]'));
+
+            unmount();
+
+            expect(otherDocument.activeElement).toBe(opener);
+        });
+
+        it('should leave focus on a control inside a trap in another document', () => {
+            renderInOtherDocument('Window');
+            const last = getButton(otherDocument, 'Window last');
+
+            last.focus();
+
+            expect(otherDocument.activeElement).toBe(last);
+        });
+
+        it('should keep the trap of another document active when a trap opens later in the global document', () => {
+            renderInOtherDocument('Window');
+            renderInDocument('Main');
+
+            expectTabWraps(otherDocument, 'Window');
+            expectTabWraps(document, 'Main');
+        });
+    });
 });

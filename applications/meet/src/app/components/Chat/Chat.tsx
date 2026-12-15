@@ -38,7 +38,12 @@ import { NewMessagePill } from './NewMessagePill';
 
 import './Chat.scss';
 
-export const Chat = () => {
+interface ChatProps {
+    isPictureInPicture?: boolean;
+    onClose?: () => void;
+}
+
+export const Chat = ({ isPictureInPicture = false, onClose }: ChatProps) => {
     const dispatch = useMeetDispatch();
     const [isSearchOn, setIsSearchOn] = useState(false);
     const [searchExpression, setSearchExpression] = useState('');
@@ -55,7 +60,7 @@ export const Chat = () => {
 
     const sideBarState = useMeetSelector(selectSideBarState);
 
-    const isChatOpen = sideBarState[MeetingSideBars.Chat];
+    const isChatOpen = isPictureInPicture || sideBarState[MeetingSideBars.Chat];
 
     const { viewportWidth } = useActiveBreakpoint();
     const isSmallScreen = viewportWidth['<=small'];
@@ -249,8 +254,9 @@ export const Chat = () => {
 
     return (
         <SideBar
-            onClose={() => dispatch(toggleSideBarState(MeetingSideBars.Chat))}
+            onClose={onClose ?? (() => dispatch(toggleSideBarState(MeetingSideBars.Chat)))}
             aria-label={c('Aria').t`Chat`}
+            trapFocus={!isPictureInPicture}
             absoluteHeader={true}
             isScrolled={isScrolled}
             paddingClassName="py-4"

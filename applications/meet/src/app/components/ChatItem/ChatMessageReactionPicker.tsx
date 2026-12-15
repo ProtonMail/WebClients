@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 
 import type { VirtualElement } from '@floating-ui/dom';
@@ -12,29 +12,21 @@ import useCombinedRefs from '@proton/hooks/useCombinedRefs';
 import { isMobile } from '@proton/shared/lib/helpers/browser';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
 import { useStableCallback } from '../../hooks/useStableCallback';
+import { useUpdateOnResizeInOtherWindow } from '../../hooks/useUpdateOnResizeInOtherWindow';
 import { isImeComposing } from '../../utils/isImeComposing';
 import { isSingleGrapheme } from '../../utils/isSingleGrapheme';
 import { isValidReactionEmoji } from '../../utils/isValidReactionEmoji';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
+import { EMOJI_PER_LINE, VIEWPORT_SIDE_MARGIN, getEmojiButtonSize } from '../EmojiPicker/getEmojiButtonSize';
 
 import './ChatMessageReactionPicker.scss';
 
 const PICKER_OFFSET = 4;
 
-const EMOJI_PER_LINE = 8;
 const MAX_EMOJI_BUTTON_SIZE = 40;
-// emoji-mart adds 28px of padding and scrollbar to the grid; 1.25rem of the viewport width stays free around the
-// picker, and half of it between the picker and the screen edge it opens towards.
-const EMOJI_MART_GRID_PADDING = 28;
-const VIEWPORT_SIDE_MARGIN = 20;
 const VIEWPORT_EDGE_MARGIN = VIEWPORT_SIDE_MARGIN / 2;
-
-const getEmojiButtonSize = () =>
-    Math.min(
-        MAX_EMOJI_BUTTON_SIZE,
-        Math.floor((window.innerWidth - VIEWPORT_SIDE_MARGIN - EMOJI_MART_GRID_PADDING) / EMOJI_PER_LINE)
-    );
 
 // The panel header covers the top of the message list.
 const getCoveredTopHeight = (anchor: HTMLElement) =>
@@ -83,8 +75,16 @@ export const ChatMessageReactionPicker = ({
     const { createNotification } = useNotifications();
     const isLumoEmojiReactionsEnabled = useFlag('MeetLumoEmojiQuickReactions');
     const popperRef = useRef<HTMLDivElement>(null);
+    const [popperElement, setPopperElement] = useState<HTMLDivElement | null>(null);
+    const pictureInPictureDocument = usePictureInPictureDocument();
 
-    const emojiButtonSize = useMemo(() => (isOpen ? getEmojiButtonSize() : MAX_EMOJI_BUTTON_SIZE), [isOpen]);
+    const emojiButtonSize = useMemo(
+        () =>
+            isOpen && anchorRef.current
+                ? getEmojiButtonSize(anchorRef.current, MAX_EMOJI_BUTTON_SIZE)
+                : MAX_EMOJI_BUTTON_SIZE,
+        [anchorRef, isOpen]
+    );
 
     // The on-screen keyboard would cover most of the picker if its search field took focus.
     const isMobileDevice = isMobile();
@@ -94,7 +94,7 @@ export const ChatMessageReactionPicker = ({
         [anchorRef, isOpen]
     );
 
-    const { floating, position } = usePopper({
+    const { floating, position, update } = usePopper({
         // usePopper hands the reference to floating-ui, which takes virtual elements; its prop type only names HTMLElement.
         reference: { mode: 'element', value: reference as HTMLElement | null },
         isOpen,
@@ -103,6 +103,8 @@ export const ChatMessageReactionPicker = ({
         availableSize: true,
         offset: PICKER_OFFSET,
     });
+
+    useUpdateOnResizeInOtherWindow({ floatingElement: popperElement, update });
 
     useEffect(() => {
         const anchor = anchorRef.current;
@@ -114,7 +116,7 @@ export const ChatMessageReactionPicker = ({
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (!entry.isIntersecting) {
-                    onClose({ restoreFocus: popperRef.current?.contains(document.activeElement) });
+                    onClose({ restoreFocus: popperRef.current?.contains(anchor.ownerDocument.activeElement) });
                 }
             },
             { root: anchor.closest('.message-list'), rootMargin: `${-coveredTopHeight}px 0px 0px 0px` }
@@ -124,7 +126,7 @@ export const ChatMessageReactionPicker = ({
         return () => observer.disconnect();
     }, [anchorRef, isOpen, onClose]);
 
-    const setPopperRef = useCombinedRefs<HTMLDivElement>(popperRef, floating);
+    const setPopperRef = useCombinedRefs<HTMLDivElement>(popperRef, floating, setPopperElement);
 
     const focusTrapProps = useFocusTrap({
         rootRef: popperRef,
@@ -132,6 +134,7 @@ export const ChatMessageReactionPicker = ({
         enableInitialFocus: false,
         restoreFocus: false,
         includeShadowRoots: true,
+        ownerDocument: pictureInPictureDocument,
     });
 
     const handleEmojiSelect = useStableCallback((emoji: string) => {
@@ -176,12 +179,13 @@ export const ChatMessageReactionPicker = ({
             }
         };
 
-        document.addEventListener('click', handleClickOutside, { capture: true });
-        document.addEventListener('keydown', handleKeyDown, { capture: true });
+        const ownerDocument = triggerRef.current?.ownerDocument ?? document;
+        ownerDocument.addEventListener('click', handleClickOutside, { capture: true });
+        ownerDocument.addEventListener('keydown', handleKeyDown, { capture: true });
 
         return () => {
-            document.removeEventListener('click', handleClickOutside, { capture: true });
-            document.removeEventListener('keydown', handleKeyDown, { capture: true });
+            ownerDocument.removeEventListener('click', handleClickOutside, { capture: true });
+            ownerDocument.removeEventListener('keydown', handleKeyDown, { capture: true });
         };
     }, [isOpen, onClose, triggerRef]);
 
@@ -192,6 +196,7 @@ export const ChatMessageReactionPicker = ({
             className="chat-message-reaction-picker fixed w-fit-content h-fit-content z-up"
             divRef={setPopperRef}
             isOpen={isOpen}
+            ownerDocument={pictureInPictureDocument}
             style={{
                 ...position,
                 '--emoji-picker-max-height': `max(${EMOJI_MART_MIN_HEIGHT}px, calc(var(--available-height, ${EMOJI_MART_HEIGHT}px) - ${VIEWPORT_EDGE_MARGIN}px))`,

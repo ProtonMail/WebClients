@@ -7,6 +7,7 @@ import ModalTwo, { ModalContext } from '@proton/components/components/modalTwo/M
 import { IcCross } from '@proton/icons/icons/IcCross';
 import clsx from '@proton/utils/clsx';
 
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
 import type { MeetButtonClass } from '../../types';
 
 import './ConfirmationModal.scss';
@@ -134,9 +135,12 @@ const ConfirmationModalContent = ({
 };
 
 export const ConfirmationModal = ({ onClose, enableFocusTrap, ...rest }: ConfirmationModalProps) => {
+    const pictureInPictureDocument = usePictureInPictureDocument();
+
     return (
         <ModalTwo
             open={true}
+            ownerDocument={pictureInPictureDocument}
             onClose={onClose}
             enableFocusTrap={enableFocusTrap}
             rootClassName="confirmation-modal"

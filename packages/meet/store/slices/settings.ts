@@ -11,12 +11,14 @@ import type { MeetExtraThunkArguments } from '../store';
 import type { ServerMeetingInfo } from './meetingInfoModel';
 import { selectUserId } from './userSlice';
 
+export type AutomaticPictureInPicture = 'never' | 'tabSwitch' | 'screenShare' | 'always';
+
 export interface MeetSettingsState {
     disableVideos: boolean;
     participantsWithDisabledVideos: string[];
     selfView: boolean;
     meetingLocked: boolean;
-    pipEnabled: boolean;
+    automaticPictureInPicture: AutomaticPictureInPicture;
     waitingRoomSetting: boolean;
     joinLeaveSoundsEnabled: boolean;
     mirrorSelfView: boolean;
@@ -27,7 +29,7 @@ export const initialState: MeetSettingsState = {
     participantsWithDisabledVideos: [],
     selfView: true,
     meetingLocked: false,
-    pipEnabled: true,
+    automaticPictureInPicture: 'screenShare',
     waitingRoomSetting: false,
     joinLeaveSoundsEnabled: true,
     mirrorSelfView: true,
@@ -115,8 +117,8 @@ const slice = createSlice({
         setSelfView: (state, action: PayloadAction<boolean>) => {
             state.selfView = action.payload;
         },
-        setPipEnabled: (state, action: PayloadAction<boolean>) => {
-            state.pipEnabled = action.payload;
+        setAutomaticPictureInPicture: (state, action: PayloadAction<AutomaticPictureInPicture>) => {
+            state.automaticPictureInPicture = action.payload;
         },
         setWaitingRoomSetting: (state, action: PayloadAction<boolean>) => {
             state.waitingRoomSetting = action.payload;
@@ -142,7 +144,7 @@ export const {
     disableParticipantVideo,
     enableParticipantVideo,
     setSelfView,
-    setPipEnabled,
+    setAutomaticPictureInPicture,
     setWaitingRoomSetting,
     hydrateMeetingPolicies,
     resetWaitingRoomSetting,

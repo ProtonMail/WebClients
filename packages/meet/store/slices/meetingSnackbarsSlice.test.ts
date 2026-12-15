@@ -28,7 +28,13 @@ import {
     setSortedParticipantIdentities,
     sortedParticipantsReducer,
 } from './participants/sortedParticipantsSlice';
-import { MeetingSideBars, toggleSideBarState, uiStateReducer } from './uiStateSlice';
+import {
+    MeetingSideBars,
+    pictureInPictureWindowOpened,
+    setPictureInPictureChatOpen,
+    toggleSideBarState,
+    uiStateReducer,
+} from './uiStateSlice';
 
 const LOCAL_IDENTITY = 'aaaaaaaa-1111-2222-3333-444444444444';
 
@@ -285,6 +291,30 @@ describe('meetingSnackbars', () => {
 
         receive(createMention('1'));
         openChat();
+
+        expect(getKeys()).toEqual([]);
+
+        receive(createMention('2'));
+
+        expect(getKeys()).toEqual([]);
+    });
+
+    it('shows what arrives while the picture-in-picture window is open with its chat closed, even with the call side bar chat open', () => {
+        const { store, receive, openChat, getKeys } = setupSnackbarStore();
+
+        openChat();
+        store.dispatch(pictureInPictureWindowOpened());
+        receive(createMention('1'));
+
+        expect(getKeys()).toEqual(['message-1']);
+    });
+
+    it('clears the stack when the picture-in-picture chat is opened, and skips what arrives while it is open', () => {
+        const { store, receive, getKeys } = setupSnackbarStore();
+
+        store.dispatch(pictureInPictureWindowOpened());
+        receive(createMention('1'));
+        store.dispatch(setPictureInPictureChatOpen(true));
 
         expect(getKeys()).toEqual([]);
 

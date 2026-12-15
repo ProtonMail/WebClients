@@ -151,9 +151,10 @@ export const ChatItem = ({
             }
         };
 
-        document.addEventListener('pointerdown', handlePointerDown);
+        const ownerDocument = rowRef.current?.ownerDocument ?? document;
+        ownerDocument.addEventListener('pointerdown', handlePointerDown);
 
-        return () => document.removeEventListener('pointerdown', handlePointerDown);
+        return () => ownerDocument.removeEventListener('pointerdown', handlePointerDown);
     }, [areActionsVisible]);
 
     const handleRowFocus = (event: FocusEvent<HTMLDivElement>) => {
