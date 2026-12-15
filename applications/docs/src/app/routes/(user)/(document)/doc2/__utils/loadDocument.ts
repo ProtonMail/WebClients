@@ -25,6 +25,7 @@ import { type ClientHandlerDependencies, createClientHandler } from './createCli
 import { type DocumentSession, commentsOf } from './documentSession'
 import { type DocumentRole, getDocumentRole } from './getDocumentRole'
 import { DocsLoadMark, type DocsLoadMarkName, markDocsLoad } from './loadMarks'
+import { type StepDurations, addLoadStepBreadcrumb, reportSlowLoad } from './loadStepTelemetry'
 import { type LockCall, isLocked, isRevealPoint } from './loadingScreen'
 import { LOADER_DOCUMENT_TYPE } from './loaderDocumentType'
 import { getPublicDocumentRole } from './publicLink'
@@ -201,6 +202,7 @@ export async function loadDocument(deps: LoaderDeps, io: LoaderIO): Promise<void
   const run = new LoaderRun(deps, io)
   // From the run's start, as the frame boots from the route's mount: its `load` may come before the frame step
   const hidden = watchHidden()
+  const hiddenUntilReveal = watchHidden()
   try {
     const opened = await run.open()
     if (!opened) {
@@ -213,12 +215,14 @@ export async function loadDocument(deps: LoaderDeps, io: LoaderIO): Promise<void
     await run.step('initialize', () => run.initializeEditor())
     await run.step('show', () => run.showEditor())
     await run.step('settle', () => run.settle())
-    run.reveal()
+    run.reveal(hiddenUntilReveal.seen())
+    hiddenUntilReveal.stop()
     await run.keepInSync()
   } catch (error) {
     run.fail(error)
   } finally {
     hidden.stop()
+    hiddenUntilReveal.stop()
   }
 }
 
@@ -262,6 +266,9 @@ class LoaderRun {
   /** Rejects when the signal aborts or the editor fails, ending whatever step awaits it */
   private readonly ended: Promise<never>
   private endRun: (reason: unknown) => void = () => {}
+  private readonly startedAt = now()
+  private readonly stepDurations: StepDurations = {}
+  private stoppedBeforeReveal = false
 
   constructor(
     private readonly deps: LoaderDeps,
@@ -294,18 +301,18 @@ class LoaderRun {
       if (mark) {
         markDocsLoad(mark)
       }
-      this.deps.logger.info('Document load step done', { step: name, durationMs: measureStep(name, start) })
+      const durationMs = measureStep(name, start)
+      this.recordStep(name, durationMs, false)
+      this.deps.logger.info('Document load step done', { step: name, durationMs })
       return result
     } catch (error) {
       if (error instanceof LoaderFailureError && error.reason === 'spreadsheet') {
         // No failure: the page goes to /sheet
         this.deps.logger.info('Document load step ended on a spreadsheet', { step: name })
       } else if (!this.io.signal.aborted) {
-        this.deps.logger.error(
-          'Document load step failed',
-          { step: name, durationMs: measureStep(name, start) },
-          error as Error,
-        )
+        const durationMs = measureStep(name, start)
+        this.recordStep(name, durationMs, true)
+        this.deps.logger.error('Document load step failed', { step: name, durationMs }, error as Error)
       }
       throw error
     }
@@ -662,11 +669,15 @@ class LoaderRun {
     )
   }
 
-  /** The Reveal Point: the Loading Screen lifts, and stays lifted whatever the session does next */
-  reveal() {
+  /**
+   * The Reveal Point: the Loading Screen lifts, and stays lifted whatever the session does next. `hidden` says whether
+   * the page was hidden at any time since the run started.
+   */
+  reveal(hidden: boolean) {
     this.revealed = true
     markDocsLoad(DocsLoadMark.Revealed)
     this.publish()
+    this.reportIfSlow(hidden)
   }
 
   /** Keeps the editor in sync with the session, through the listeners the steps added, until the run ends */
@@ -700,6 +711,34 @@ class LoaderRun {
 
   private failEditor(error: Error) {
     this.endRun(error)
+  }
+
+  /** Before the step's log line, so a Sentry event the line causes has the step's breadcrumb */
+  private recordStep(step: LoaderStep, durationMs: number | undefined, failed: boolean) {
+    if (durationMs !== undefined) {
+      this.stepDurations[step] = durationMs
+    }
+    addLoadStepBreadcrumb(step, durationMs, failed)
+  }
+
+  /** Skipped without a clock, as the load-time metric is */
+  private reportIfSlow(hidden: boolean) {
+    const end = now()
+    const { session, role } = this
+    if (this.startedAt === undefined || end === undefined || !session || !role) {
+      return
+    }
+    const { updates } = session.getBaseState()
+    reportSlowLoad({
+      totalMs: end - this.startedAt,
+      steps: this.stepDurations,
+      visibility: this.deps.publicLink ? 'public' : 'private',
+      role,
+      updates: updates.length,
+      baseStateBytes: updates.reduce((bytes, { content }) => bytes + content.byteLength, 0),
+      hidden,
+      stopped: this.stoppedBeforeReveal,
+    })
   }
 
   private onSessionChange() {
@@ -792,6 +831,7 @@ class LoaderRun {
       return
     }
     const status = this.status()
+    this.stoppedBeforeReveal ||= status.name === 'stopped'
     const last = this.lastDispatched
     if (last && shallowEqual(last, status)) {
       return
