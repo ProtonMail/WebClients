@@ -18,7 +18,6 @@ export const FLAGS_WITH_VARIANT = [
     'B2BAlwaysOnWindowsRelease',
     'MeetScreenShareAudioSupportedElectronVersion',
     'CheckoutCondensedAddons',
-    'InboxBringYourOwnEmailImportPeriodExperiment',
     'InboxBringYourOwnEmailCleanupExperiment',
     'PingOMaticEventLoopInterval',
     'OnboardingStepsExperiment',
@@ -50,7 +49,6 @@ export type EnableVpn2024AddonsExperimentVariant =
     | 'pass-addon-only'
     | 'no-addon';
 export type CheckoutCondensedAddonsVariant = 'control' | 'condensed';
-export type InboxBringYourOwnEmailImportPeriodExperimentVariant = 'Control' | 'Treatment';
 export type InboxBringYourOwnEmailCleanupExperimentVariant = 'Control' | 'Treatment';
 export type OnboardingStepsExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
 export type PostSignupSurveyExperimentVariant = 'Control' | 'Treatment1' | 'Treatment2' | 'Treatment3' | 'Treatment4';
@@ -86,7 +84,6 @@ type FeatureFlagVariantMap = {
     B2BAlwaysOnWindowsRelease: VariantReturnType<B2BAlwaysOnWindowsReleaseVariant>;
     MeetScreenShareAudioSupportedElectronVersion: VariantReturnType<MeetScreenShareAudioSupportedElectronVersionVariant>;
     CheckoutCondensedAddons: VariantReturnType<CheckoutCondensedAddonsVariant>;
-    InboxBringYourOwnEmailImportPeriodExperiment: VariantReturnType<InboxBringYourOwnEmailImportPeriodExperimentVariant>;
     InboxBringYourOwnEmailCleanupExperiment: VariantReturnType<InboxBringYourOwnEmailCleanupExperimentVariant>;
     PingOMaticEventLoopInterval: VariantReturnType<PingOMaticEventLoopIntervalVariant>;
     OnboardingStepsExperiment: VariantReturnType<OnboardingStepsExperimentVariant>;

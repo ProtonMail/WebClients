@@ -9,7 +9,6 @@ import ModalTwoHeader from '@proton/components/components/modalTwo/ModalHeader';
 
 import FreeTrialBYOEModal from '../../../byoe/freeTrial/FreeTrialBYOEModal';
 import { getBYOEFailNotification, getSyncSuccessNotification } from '../../../constants';
-import { useImportPeriodExperiment } from '../../../hooks/useImportPeriodExperiment';
 import useOAuthPopup from '../../../hooks/useOAuthPopup';
 import type { EASY_SWITCH_SOURCES, ImportToken, OAuthProps, TIME_PERIOD } from '../../../interface';
 import { EASY_SWITCH_FEATURES, OAUTH_PROVIDER } from '../../../interface';
@@ -103,15 +102,12 @@ const GmailSyncModal = ({
         });
     };
 
-    const { variant } = useImportPeriodExperiment();
-
     useEffect(() => {
         // Without access to BYOE this modal only sets up a Gmail forwarding, which is not a BYOE creation
         if (hasAccessToBYOE) {
             trackAccountImportBYOEStarted({
                 source,
                 isConversion: !!expectedEmailAddress,
-                variant,
             });
         }
     }, []);

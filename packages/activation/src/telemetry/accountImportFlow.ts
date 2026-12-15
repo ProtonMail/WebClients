@@ -77,13 +77,6 @@ const PRODUCTS = ['mail', 'calendar', 'contacts', 'drive'] as const;
 const IMPORT_PERIODS = ['big_bang', 'last_year', 'last_6_months', 'last_3_months', 'last_month', 'n/a'] as const;
 
 /**
- * Arm of the import period experiment (`InboxBringYourOwnEmailImportPeriodExperiment`) the user is in.
- * `n/a` when the experiment does not apply: flag off, or a flow without the experiment (mobile).
- */
-export const VARIANTS = ['n/a', 'control', 'treatment'] as const;
-export type AccountImportFlowVariant = (typeof VARIANTS)[number];
-
-/**
  * What stopped the flow. It is a free list on the telemetry side (`top_values`), so a new error only needs a
  * new value here and no change to the telemetry definition.
  */
@@ -94,7 +87,6 @@ const stepSpec = allowed(STEPS);
 const actionSpec = allowed(ACTIONS);
 const providerSpec = allowed(PROVIDERS);
 const importPeriodSpec = allowed(IMPORT_PERIODS);
-const variantSpec = allowed(VARIANTS);
 // Free list on the telemetry side (`top_values`): a new source needs no change to the telemetry definition
 const sourceSpec = topValues();
 const productsSpec = {
@@ -150,14 +142,13 @@ const byoeConnectModalShown = defineEvent({
         source: sourceSpec,
         provider: providerSpec,
         isConversion: bool(),
-        variant: variantSpec,
     },
 });
 
 const byoeStepLoad = defineEvent({
     ...baseEvent,
     event: TelemetryAccountImportFlowEvents.stepLoad,
-    dimensions: { flow: flowSpec, step: stepSpec, provider: providerSpec, variant: variantSpec },
+    dimensions: { flow: flowSpec, step: stepSpec, provider: providerSpec },
 });
 
 const easySwitchImportModalShown = defineEvent({
@@ -208,7 +199,6 @@ const byoeSignInClicked = defineEvent({
         provider: providerSpec,
         hasImportEmails: bool(),
         importPeriodSelected: importPeriodSpec,
-        variant: variantSpec,
     },
 });
 
@@ -266,7 +256,7 @@ const easySwitchCustomizeMailImportCompleted = defineEvent({
 const byoeStepCompleted = defineEvent({
     ...baseEvent,
     event: TelemetryAccountImportFlowEvents.stepCompleted,
-    dimensions: { flow: flowSpec, step: stepSpec, provider: providerSpec, variant: variantSpec },
+    dimensions: { flow: flowSpec, step: stepSpec, provider: providerSpec },
 });
 
 const easySwitchImportModalCompleted = defineEvent({
@@ -293,7 +283,6 @@ const byoeFlowFinished = defineEvent({
         importPeriodSelected: importPeriodSpec,
         isUpsellShown: bool(),
         isClaimedAddress: bool(),
-        variant: variantSpec,
     },
 });
 
@@ -308,7 +297,7 @@ const easySwitchFlowFinished = defineEvent({
 const byoeFlowError = defineEvent({
     ...baseEvent,
     event: TelemetryAccountImportFlowEvents.flowError,
-    dimensions: { flow: flowSpec, provider: providerSpec, errorStep: topValues(), variant: variantSpec },
+    dimensions: { flow: flowSpec, provider: providerSpec, errorStep: topValues() },
 });
 
 const easySwitchFlowError = defineEvent({
@@ -347,12 +336,6 @@ const toEasySwitchProvider = (provider: ImportProvider | undefined): Provider =>
 // Restart: a flow left unfinished earlier must not leak its time into this one
 const startFlow = (timer: typeof byoeTimer | typeof easySwitchTimer) => tracker.startTimer(timer, { restart: true });
 
-/**
- * Variant of the running BYOE flow, set by `trackAccountImportBYOEStarted`. Kept here so that the steps emitted from
- * hooks far from the modal carry it without having it passed down to each of them.
- */
-let currentVariant: AccountImportFlowVariant = 'n/a';
-
 /** Telemetry name of the provider a BYOE address is connected with. */
 export const getBYOETelemetryProvider = (provider: BYOE_PROVIDER): Provider =>
     provider === OAUTH_PROVIDER.OUTLOOK ? 'outlook' : 'google';
@@ -373,8 +356,6 @@ export const resumeAccountImportBYOE = (startedAt: number | undefined) => {
     if (startedAt === undefined || !Number.isFinite(startedAt)) {
         return;
     }
-    // The experiment does not run in the flows that resume after a redirect
-    currentVariant = 'n/a';
     tracker.startTimer(byoeTimer, { restart: true, elapsedMs: Date.now() - startedAt });
 };
 
@@ -382,19 +363,16 @@ export const trackAccountImportBYOEStarted = ({
     source,
     provider = DEFAULT_BYOE_PROVIDER,
     isConversion,
-    variant = 'n/a',
 }: {
     source: EASY_SWITCH_SOURCES;
     provider?: Provider;
     isConversion: boolean;
-    variant?: AccountImportFlowVariant;
 }) => {
-    currentVariant = variant;
     startFlow(byoeTimer);
     tracker.emit(
         byoeConnectModalShown,
         {
-            dimensions: { flow: BYOE, step: 'connect_modal', source, provider, isConversion, variant },
+            dimensions: { flow: BYOE, step: 'connect_modal', source, provider, isConversion },
             ...withTimestamp(),
         },
         byoeTiming
@@ -420,7 +398,6 @@ export const trackAccountImportBYOESignInClicked = ({
                 provider,
                 hasImportEmails,
                 importPeriodSelected: hasImportEmails ? toImportPeriod(importPeriod) : 'n/a',
-                variant: currentVariant,
             },
             ...withTimestamp(),
         },
@@ -433,7 +410,7 @@ export const trackAccountImportBYOEAuthenticated = ({
 }: { provider?: Provider } = {}) => {
     tracker.emit(
         byoeStepCompleted,
-        { dimensions: { flow: BYOE, step: 'sign_in', provider, variant: currentVariant }, ...withTimestamp() },
+        { dimensions: { flow: BYOE, step: 'sign_in', provider }, ...withTimestamp() },
         byoeTiming
     );
 };
@@ -444,7 +421,7 @@ export const trackAccountImportBYOEUpsellViewed = ({
     // After the address was created: the flow is over, there is no `activeMs`
     tracker.emit(
         byoeStepLoad,
-        { dimensions: { flow: BYOE, step: 'upsell', provider, variant: currentVariant }, ...withTimestamp() },
+        { dimensions: { flow: BYOE, step: 'upsell', provider }, ...withTimestamp() },
         { flushImmediately: true }
     );
 };
@@ -472,7 +449,6 @@ export const trackAccountImportBYOEFinished = ({
                 importPeriodSelected: hasImportEmails ? toImportPeriod(importPeriod) : 'n/a',
                 isUpsellShown,
                 isClaimedAddress,
-                variant: currentVariant,
             },
             ...withTimestamp(),
         },
@@ -488,11 +464,7 @@ export const trackAccountImportBYOEError = ({
     errorStep: AccountImportFlowErrorStep;
 }) => {
     // The timer keeps running: the user can retry, and the next start restarts it anyway
-    tracker.emit(
-        byoeFlowError,
-        { dimensions: { flow: BYOE, provider, errorStep, variant: currentVariant }, ...withTimestamp() },
-        byoeTiming
-    );
+    tracker.emit(byoeFlowError, { dimensions: { flow: BYOE, provider, errorStep }, ...withTimestamp() }, byoeTiming);
 };
 
 /** The claim modal, shown when the Gmail address belongs to another account that can be claimed */
