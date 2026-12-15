@@ -46,7 +46,6 @@ interface Props extends ModalProps {
     /** Shows the free trial step instead of the regular Add BYOE modal. Only used when the user has access to BYOE. */
     isFreeTrial?: boolean;
     expectedEmailAddress?: string;
-    onCloseCallback?: () => void;
     onComplete?: () => Promise<void>;
 }
 
@@ -60,7 +59,6 @@ const GmailSyncModal = ({
     hasAccessToBYOE,
     isFreeTrial,
     expectedEmailAddress,
-    onCloseCallback,
     onComplete,
     ...rest
 }: Props) => {
@@ -157,13 +155,11 @@ const GmailSyncModal = ({
     const handleSyncSkip = () => {
         onSyncSkipCallback?.();
         rest?.onClose?.();
-        onCloseCallback?.();
     };
 
     const handleClose = () => {
         onSyncSkipCallback?.();
         rest?.onClose?.();
-        onCloseCallback?.();
     };
 
     if (hasAccessToBYOE && isFreeTrial) {

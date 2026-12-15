@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { type MockedFunction, vi } from 'vitest';
 
 import { useAddresses } from '@proton/account/addresses/hooks';
@@ -9,11 +9,13 @@ import { PRODUCT_BIT } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 import { useFlag } from '@proton/unleash/useFlag';
 
+import { useBYOEConnectSession } from '../../byoe/useBYOEConnectSession';
 import { useConnectBYOEAddress } from '../../byoe/useConnectBYOEAddress';
 import useBYOEAddressesCounts from '../../hooks/useBYOEAddressesCounts';
 import useMarkBYOEInboxCleanupDue from '../../hooks/useMarkBYOEInboxCleanupDue';
-import { EASY_SWITCH_SOURCES } from '../../interface';
+import { type BYOE_PROVIDER, EASY_SWITCH_SOURCES, OAUTH_PROVIDER, TIME_PERIOD } from '../../interface';
 import type { Sync } from '../../logic/sync/sync.interface';
+import { trackAccountImportBYOEAuthenticated, trackAccountImportBYOEError } from '../../telemetry/accountImportFlow';
 import ConnectGmailButton from './ConnectGmailButton';
 
 vi.mock('@proton/app-context/useConfig', () => ({
@@ -30,6 +32,12 @@ const mockUseAddresses = useAddresses as MockedFunction<any>;
 
 vi.mock('../../byoe/useConnectBYOEAddress');
 const mockUseConnectBYOEAddress = useConnectBYOEAddress as MockedFunction<any>;
+
+vi.mock('../../telemetry/accountImportFlow', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    trackAccountImportBYOEAuthenticated: vi.fn(),
+    trackAccountImportBYOEError: vi.fn(),
+}));
 
 vi.mock('../../hooks/useMarkBYOEInboxCleanupDue');
 const mockUseMarkBYOEInboxCleanupDue = useMarkBYOEInboxCleanupDue as MockedFunction<any>;
@@ -111,6 +119,22 @@ describe('ConnectGmailButton', () => {
         );
     });
 
+    it('should not set up the connection until the button is clicked', async () => {
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+                <ConnectGmailButton source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+
+        expect(mockUseConnectBYOEAddress).not.toHaveBeenCalled();
+        expect(mockUseMarkBYOEInboxCleanupDue).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getAllByTestId('ProviderButton:googleCardForward')[0]);
+
+        await waitFor(() => expect(mockUseConnectBYOEAddress).toHaveBeenCalled());
+    });
+
     it('should render a disabled button if user is loading', () => {
         mockUseUser.mockReturnValue([{}, true]);
         render(<ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />);
@@ -124,7 +148,7 @@ describe('ConnectGmailButton', () => {
         expect(screen.getByTestId('ProviderButton:googleCardForward')).toBeDisabled();
     });
 
-    it('should open sync modal when clicked and user has quota left', () => {
+    it('should open sync modal when clicked and user has quota left', async () => {
         mockUseUser.mockReturnValue([{}, false]);
         render(
             <ModalsProvider>
@@ -132,10 +156,10 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
-        expect(screen.getByTestId('GmailSyncModal')).toBeInTheDocument();
+        expect(await screen.findByTestId('GmailSyncModal')).toBeInTheDocument();
     });
 
-    it('should open the sync modal as a free trial when the free trial flag is on', () => {
+    it('should open the sync modal as a free trial when the free trial flag is on', async () => {
         mockUseFlag.mockImplementation((flag: string) => flag === 'BYOEFreeTrial');
         render(
             <ModalsProvider>
@@ -143,20 +167,22 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        await screen.findByTestId('GmailSyncModal');
         expect(syncModalProps.isFreeTrial).toBe(true);
     });
 
-    it('should open the sync modal without the free trial when the free trial flag is off', () => {
+    it('should open the sync modal without the free trial when the free trial flag is off', async () => {
         render(
             <ModalsProvider>
                 <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        await screen.findByTestId('GmailSyncModal');
         expect(syncModalProps.isFreeTrial).toBe(false);
     });
 
-    it('should open upsell modal when user is free and has a byoe', () => {
+    it('should open upsell modal when user is free and has a byoe', async () => {
         mockUseUser.mockReturnValue([{}, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -173,10 +199,10 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
-        expect(screen.getByTestId('UpsellModal')).toBeInTheDocument();
+        expect(await screen.findByTestId('UpsellModal')).toBeInTheDocument();
     });
 
-    it('should open conversion modal when user is free and has a sync', () => {
+    it('should open conversion modal when user is free and has a sync', async () => {
         mockUseUser.mockReturnValue([{}, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -193,10 +219,10 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
-        expect(screen.getByTestId('converstionModal')).toBeInTheDocument();
+        expect(await screen.findByTestId('converstionModal')).toBeInTheDocument();
     });
 
-    it('should open limit modal when paid user has reached byoe limit', () => {
+    it('should open limit modal when paid user has reached byoe limit', async () => {
         mockUseUser.mockReturnValue([{ Subscribed: PRODUCT_BIT.MAIL, Flags: { 'has-a-byoe-address': true } }, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -217,10 +243,10 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
-        screen.getByText('Limit reached');
+        await screen.findByText('Limit reached');
     });
 
-    it('should open conversion modal when paid user has reached sync limit', () => {
+    it('should open conversion modal when paid user has reached sync limit', async () => {
         mockUseUser.mockReturnValue([{ Subscribed: PRODUCT_BIT.MAIL, Flags: { 'has-a-byoe-address': true } }, false]);
         mockUseBYOEAddressesCount.mockReturnValue({
             isLoadingAddressesCount: false,
@@ -237,7 +263,97 @@ describe('ConnectGmailButton', () => {
             </ModalsProvider>
         );
         fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
-        expect(screen.getByTestId('converstionModal')).toBeInTheDocument();
+        expect(await screen.findByTestId('converstionModal')).toBeInTheDocument();
+    });
+
+    it('should show the remove forwarding modal from the conversion modal when a paid user has too many addresses', async () => {
+        mockUseUser.mockReturnValue([{ Subscribed: PRODUCT_BIT.MAIL, Flags: { 'has-a-byoe-address': true } }, false]);
+        mockUseBYOEAddressesCount.mockReturnValue({
+            isLoadingAddressesCount: false,
+            byoeAddresses: [],
+            activeBYOEAddresses: [],
+            addressesOrSyncs: [{ id: 'syncID1' } as Sync, { id: 'syncID2' } as Sync, { id: 'syncID3' } as Sync],
+            forwardingList: [{ id: 'syncID1', account: 'me@gmail.com' } as Sync],
+            byoeAddressesAvailableCount: 0,
+            maxBYOEAddresses: MAX_SYNC_PAID_USER,
+        });
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton showIcon source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        fireEvent.click(await screen.findByText('Or use a different Gmail address'));
+
+        expect(await screen.findByText('Remove forwarding address')).toBeInTheDocument();
+    });
+
+    it('should open the sync modal again on a second click while a connection the user left is still running', async () => {
+        mockUseUser.mockReturnValue([{}, false]);
+        mockConnectBYOEAddress.mockReturnValue(new Promise(() => {}));
+        render(
+            <ModalsProvider>
+                <ConnectGmailButton source={EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS} />
+            </ModalsProvider>
+        );
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+        await screen.findByTestId('GmailSyncModal');
+
+        // The user closes the modal while the connection is still running
+        act(() => {
+            void syncModalProps.onBYOECallback({
+                hasError: false,
+                importEmails: true,
+                token: { Account: 'me@gmail.com' },
+            });
+        });
+        act(() => syncModalProps.onClose());
+        act(() => syncModalProps.onExit());
+        expect(screen.queryByTestId('GmailSyncModal')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByTestId('ProviderButton:googleCardForward'));
+
+        expect(await screen.findByTestId('GmailSyncModal')).toBeInTheDocument();
+    });
+
+    it.each<[string, BYOE_PROVIDER]>([
+        ['google', OAUTH_PROVIDER.GOOGLE],
+        ['outlook', OAUTH_PROVIDER.OUTLOOK],
+    ])('should report %s in the authentication telemetry', async (telemetryProvider, provider) => {
+        mockConnectBYOEAddress.mockResolvedValue({ status: 'failure', reason: { type: 'already-added' } });
+        // Each new request object opens a modal: it has to be the same one on every render
+        const request = { type: 'connect' } as const;
+        const { result } = renderHook(() =>
+            useBYOEConnectSession({
+                source: EASY_SWITCH_SOURCES.ACCOUNT_WEB_SETTINGS,
+                provider,
+                hasAccessToBYOE: true,
+                request,
+                onFinished: vi.fn(),
+            })
+        );
+
+        await act(() =>
+            result.current.handleBYOEWithImportCallback({
+                hasError: false,
+                importEmails: true,
+                importPeriod: TIME_PERIOD.BIG_BANG,
+                token: { Account: 'me@outlook.com' } as any,
+            })
+        );
+        await act(() =>
+            result.current.handleBYOEWithImportCallback({
+                hasError: true,
+                importEmails: true,
+                importPeriod: TIME_PERIOD.BIG_BANG,
+            })
+        );
+
+        expect(trackAccountImportBYOEAuthenticated).toHaveBeenCalledWith({ provider: telemetryProvider });
+        expect(trackAccountImportBYOEError).toHaveBeenCalledWith({
+            errorStep: 'authentication',
+            provider: telemetryProvider,
+        });
     });
 
     describe('BYOE connection', () => {
@@ -321,7 +437,36 @@ describe('ConnectGmailButton', () => {
 
             await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
 
+            expect(await screen.findByText('Good to know before you connect')).toBeInTheDocument();
             expect(mockCreateNotification).not.toHaveBeenCalled();
+        });
+
+        it('should keep the claim modal open when the claim fails and close it once it goes through', async () => {
+            mockConnectBYOEAddress.mockResolvedValue({
+                status: 'failure',
+                reason: { type: 'claimable-address', email: 'me@gmail.com', importEmails: true },
+            });
+            mockClaimBYOEAddress
+                .mockResolvedValueOnce({ status: 'failure', stage: 'claim', reason: { type: 'unknown' } })
+                .mockResolvedValueOnce({
+                    status: 'success',
+                    address: { Email: 'me@gmail.com' },
+                    importEmails: true,
+                });
+            await openSyncModal();
+            await act(() => syncModalProps.onBYOECallback({ hasError: false, importEmails: true, token }));
+            await screen.findByText('Good to know before you connect');
+            // The sync modal went away without taking the claim modal with it
+            expect(screen.queryByTestId('GmailSyncModal')).not.toBeInTheDocument();
+
+            const claimButton = screen.getByTestId('ClaimableAddressModal:connectButton');
+            fireEvent.click(claimButton);
+            await waitFor(() => expect(mockClaimBYOEAddress).toHaveBeenCalledTimes(1));
+            expect(document.querySelector('.modal-two--out')).not.toBeInTheDocument();
+
+            fireEvent.click(claimButton);
+            // The modal is closing: jsdom does not run the exit animation that would remove it
+            await waitFor(() => expect(document.querySelector('.modal-two--out')).toBeInTheDocument());
         });
     });
 });
