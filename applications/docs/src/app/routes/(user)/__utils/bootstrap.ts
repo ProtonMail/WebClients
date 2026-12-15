@@ -7,7 +7,6 @@ import createApi from '@proton/shared/lib/api/createApi'
 import { getIsConnectionIssue } from '@proton/shared/lib/api/helpers/apiErrorHelper'
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig'
 import { DRIVE_APP_NAME } from '@proton/shared/lib/constants'
-import { initSafariFontFixClassnames } from '@proton/shared/lib/helpers/initSafariFontFixClassnames'
 import { isProduction, traceError } from '@proton/shared/lib/helpers/sentry'
 import type { ProtonConfig } from '@proton/shared/lib/interfaces/config'
 import noop from '@proton/utils/noop'
@@ -103,7 +102,6 @@ export async function bootstrapApp({ config }: { config: ProtonConfig }) {
   bootstrap.init({ config, authentication, locales })
   setupGuestCrossStorage({ appMode, appName })
 
-  initSafariFontFixClassnames()
   startLogoutListener()
 
   void OpenTracer.trace('boot_bootstrap_start')
