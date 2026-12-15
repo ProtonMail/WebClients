@@ -211,7 +211,7 @@ export const MeetingDetails = ({ currentMeeting }: { currentMeeting?: Meeting })
             paddingHeaderClassName="px-4"
             header={
                 <div className="flex items-center">
-                    <SideBarTitle className="text-3xl text-semibold">{c('Title').t`Info`}</SideBarTitle>
+                    <SideBarTitle>{c('Title').t`Info`}</SideBarTitle>
                 </div>
             }
         >

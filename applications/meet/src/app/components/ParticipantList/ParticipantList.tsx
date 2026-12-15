@@ -95,7 +95,6 @@ export const ParticipantList = () => {
                     searchExpression={searchExpression}
                     setSearchExpression={setSearchExpression}
                     setIsSearchOn={setIsSearchOn}
-                    participantsCount={participantsCount}
                 />
             }
             headerActions={
