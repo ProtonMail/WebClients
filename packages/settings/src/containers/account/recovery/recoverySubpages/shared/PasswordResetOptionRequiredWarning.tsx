@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { c } from 'ttag';
 
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { selectAvailableRecoveryMethods } from '@proton/account/recovery/sessionRecoverySelectors';
 import { ButtonLike } from '@proton/atoms/Button/ButtonLike';
 import { DashboardCardContent } from '@proton/atoms/DashboardCard/DashboardCard';
@@ -13,9 +13,9 @@ import './PasswordResetOptionRequiredWarning.scss';
 
 export const PasswordResetOptionRequiredWarningInGroup = ({ emailSubpagePath }: { emailSubpagePath: string }) => {
     const { hasAccountRecoveryMethod } = useSelector(selectAvailableRecoveryMethods);
-    const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }, loadingHasSentinelRecoveryRules] = useHasSentinelRecoveryRules();
 
-    if (hasAccountRecoveryMethod || loadingIsSentinelUser || isSentinelUser) {
+    if (hasAccountRecoveryMethod || loadingHasSentinelRecoveryRules || hasSentinelRecoveryRules) {
         return null;
     }
 
@@ -36,10 +36,10 @@ export const PasswordResetOptionRequiredWarningInGroup = ({ emailSubpagePath }: 
 
 const PasswordResetOptionRequiredWarning = ({ emailSubpagePath }: { emailSubpagePath: string }) => {
     const { hasAccountRecoveryMethod } = useSelector(selectAvailableRecoveryMethods);
-    const [{ isSentinelUser }] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }] = useHasSentinelRecoveryRules();
 
     // Don't show banner for sentinel users even if they don't have an account recovery method
-    if (hasAccountRecoveryMethod || (!hasAccountRecoveryMethod && isSentinelUser)) {
+    if (hasAccountRecoveryMethod || (!hasAccountRecoveryMethod && hasSentinelRecoveryRules)) {
         return null;
     }
 
@@ -48,7 +48,7 @@ const PasswordResetOptionRequiredWarning = ({ emailSubpagePath }: { emailSubpage
             <p className="m-0">
                 {c('Info').t`This data recovery method requires a password reset option (email or SMS)`}
             </p>
-            {!isSentinelUser && (
+            {!hasSentinelRecoveryRules && (
                 <ButtonLike
                     as={Link}
                     to={emailSubpagePath}

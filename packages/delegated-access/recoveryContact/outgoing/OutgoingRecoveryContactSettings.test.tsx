@@ -7,7 +7,7 @@ import {
 } from '@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider';
 import type { OutgoingItemsResult } from '@proton/account/delegatedAccess/shared/outgoing/useOutgoingItems';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import useFeature from '@proton/features/useFeature';
 import type { KeyReactivationRequest } from '@proton/shared/lib/keys/reactivation/interface';
 
@@ -18,7 +18,7 @@ vi.mock('@proton/account/inactiveKeys/hooks', () => ({
 }));
 
 vi.mock('@proton/account/recovery/sentinelHooks', () => ({
-    useIsSentinelUser: vi.fn(),
+    useHasSentinelRecoveryRules: vi.fn(),
 }));
 
 vi.mock('@proton/account/delegatedAccess/shared/OutgoingDelegatedAccessProvider', () => ({
@@ -67,13 +67,13 @@ const mockInactiveKeys = (count: number) => {
     vi.mocked(useInactiveKeys).mockReturnValue(Array.from({ length: count }, () => ({}) as KeyReactivationRequest));
 };
 
-const mockIsSentinelUser = (isSentinelUser: boolean) => {
-    vi.mocked(useIsSentinelUser).mockReturnValue([{ isSentinelUser } as any, false]);
+const mockHasSentinelRecoveryRules = (hasSentinelRecoveryRules: boolean) => {
+    vi.mocked(useHasSentinelRecoveryRules).mockReturnValue([{ hasSentinelRecoveryRules } as any, false]);
 };
 
 describe('OutgoingRecoveryContactSettings', () => {
     beforeEach(() => {
-        mockIsSentinelUser(false);
+        mockHasSentinelRecoveryRules(false);
         mockHasDismissedRecoverDataCard(false);
     });
 
@@ -125,7 +125,7 @@ describe('OutgoingRecoveryContactSettings', () => {
     it('keeps add contact in the locked data warning enabled for sentinel users without a recovery method', () => {
         mockController();
         mockInactiveKeys(1);
-        mockIsSentinelUser(true);
+        mockHasSentinelRecoveryRules(true);
 
         render(<OutgoingRecoveryContactSettings userHasNoAccountRecoveryMethodSet={true} />);
 

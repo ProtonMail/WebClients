@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { Mock } from 'vitest';
 
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { useUser } from '@proton/account/user/hooks';
 import useMyCountry from '@proton/components/hooks/useMyCountry';
 import { useTheme } from '@proton/theme/ThemeProvider';
@@ -28,7 +28,7 @@ vi.mock('@proton/account-recovery/recovery/LastChanged', () => ({
     },
 }));
 
-const mockUseIsSentinelUser = vi.mocked(useIsSentinelUser);
+const mockUseHasSentinelRecoveryRules = vi.mocked(useHasSentinelRecoveryRules);
 const mockUseUpdateAccountRecovery = useUpdateAccountRecovery as Mock;
 const mockUseTheme = useTheme as Mock;
 const mockUseMyCountry = vi.mocked(useMyCountry);
@@ -43,19 +43,22 @@ const matchSentinelDisableWarning = (_content: string, element: Element | null) 
 };
 
 interface SetupOptions {
-    isSentinelUser: boolean;
+    hasSentinelRecoveryRules: boolean;
     hasReset: boolean;
     isNonPrivateMember?: boolean;
 }
 
-const setup = ({ isSentinelUser, hasReset, isNonPrivateMember = false }: SetupOptions) => {
+const setup = ({ hasSentinelRecoveryRules, hasReset, isNonPrivateMember = false }: SetupOptions) => {
     const onChange = vi.fn();
     vi.mocked(useUser).mockReturnValue([
         { Private: isNonPrivateMember ? 0 : 1, Flags: {} } as ReturnType<typeof useUser>[0],
         false,
     ] as ReturnType<typeof useUser>);
     vi.mocked(useFlag).mockReturnValue(true);
-    mockUseIsSentinelUser.mockReturnValue([{ isSentinelUser } as ReturnType<typeof useIsSentinelUser>[0], false]);
+    mockUseHasSentinelRecoveryRules.mockReturnValue([
+        { hasSentinelRecoveryRules } as ReturnType<typeof useHasSentinelRecoveryRules>[0],
+        false,
+    ]);
     mockUseTheme.mockReturnValue({ information: { dark: false } });
     mockUseMyCountry.mockReturnValue('CH');
     mockUseUpdateAccountRecovery.mockReturnValue({
@@ -88,7 +91,7 @@ describe('RecoveryPhoneSubpage', () => {
     });
 
     it('lets a Sentinel user enable recovery by phone', () => {
-        const { toggle } = setup({ isSentinelUser: true, hasReset: false });
+        const { toggle } = setup({ hasSentinelRecoveryRules: true, hasReset: false });
 
         expect(toggle).not.toBeDisabled();
         expect(toggle).not.toBeChecked();
@@ -98,7 +101,7 @@ describe('RecoveryPhoneSubpage', () => {
     });
 
     it('shows the Sentinel warning when a Sentinel user has recovery by phone enabled', () => {
-        const { toggle } = setup({ isSentinelUser: true, hasReset: true });
+        const { toggle } = setup({ hasSentinelRecoveryRules: true, hasReset: true });
 
         expect(toggle).toBeChecked();
         expect(toggle).not.toBeDisabled();
@@ -107,7 +110,7 @@ describe('RecoveryPhoneSubpage', () => {
     });
 
     it('shows the same description and no warning for a non-Sentinel user', () => {
-        const { toggle } = setup({ isSentinelUser: false, hasReset: false });
+        const { toggle } = setup({ hasSentinelRecoveryRules: false, hasReset: false });
 
         expect(toggle).not.toBeDisabled();
         expect(screen.getByText(DESCRIPTION)).toBeInTheDocument();
@@ -115,19 +118,19 @@ describe('RecoveryPhoneSubpage', () => {
     });
 
     it('tells a private user the phone alone doesn’t recover their encrypted data', () => {
-        setup({ isSentinelUser: false, hasReset: true });
+        setup({ hasSentinelRecoveryRules: false, hasReset: true });
 
         expect(screen.getByText(ENCRYPTED_DATA_INFO)).toBeInTheDocument();
     });
 
     it('doesn’t show the encrypted data note to a non-private member', () => {
-        setup({ isSentinelUser: false, hasReset: true, isNonPrivateMember: true });
+        setup({ hasSentinelRecoveryRules: false, hasReset: true, isNonPrivateMember: true });
 
         expect(screen.queryByText(ENCRYPTED_DATA_INFO)).not.toBeInTheDocument();
     });
 
     it('calls the toggle handler when a Sentinel user enables recovery by phone', () => {
-        const { toggle, onChange } = setup({ isSentinelUser: true, hasReset: false });
+        const { toggle, onChange } = setup({ hasSentinelRecoveryRules: true, hasReset: false });
 
         fireEvent.click(toggle);
 

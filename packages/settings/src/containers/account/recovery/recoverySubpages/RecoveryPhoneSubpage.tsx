@@ -7,7 +7,7 @@ import { RecoveryFieldForm } from '@proton/account-recovery/recovery/RecoveryFie
 import RecoveryPhone from '@proton/account-recovery/recovery/phone/RecoveryPhone';
 import { useUpdateAccountRecovery } from '@proton/account-recovery/recovery/useUpdateAccountRecovery';
 import { getIsNonPrivateMemberRecoveryAvailable } from '@proton/account/recovery/memberRecovery';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { useUser } from '@proton/account/user/hooks';
 import { DashboardCard, DashboardCardContent, DashboardCardDivider } from '@proton/atoms/DashboardCard/DashboardCard';
 import { DashboardGrid } from '@proton/atoms/DashboardGrid/DashboardGrid';
@@ -30,7 +30,7 @@ import SentinelBadge from './shared/SentinelBadge';
 const RecoveryPhoneSubpage = () => {
     const theme = useTheme();
     const isDarkTheme = theme.information.dark;
-    const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }, loadingHasSentinelRecoveryRules] = useHasSentinelRecoveryRules();
     const [maybeIsEditingRecoveryPhone, setIsEditingRecoveryPhone] = useState(false);
     const defaultCountry = useMyCountry();
     const accountRecovery = useUpdateAccountRecovery();
@@ -40,7 +40,7 @@ const RecoveryPhoneSubpage = () => {
 
     const { phoneRecovery, loading } = accountRecovery.data;
 
-    if (loading || loadingIsSentinelUser) {
+    if (loading || loadingHasSentinelRecoveryRules) {
         return <Loader />;
     }
 
@@ -144,7 +144,7 @@ const RecoveryPhoneSubpage = () => {
                                 />
                             </div>
                         )}
-                        {isSentinelUser && !phoneRecovery.value && (
+                        {hasSentinelRecoveryRules && !phoneRecovery.value && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Warning}
@@ -152,7 +152,7 @@ const RecoveryPhoneSubpage = () => {
                             />
                         )}
 
-                        {isSentinelUser && phoneRecovery.value && phoneRecovery.hasReset && (
+                        {hasSentinelRecoveryRules && phoneRecovery.value && phoneRecovery.hasReset && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Danger}
@@ -161,7 +161,7 @@ const RecoveryPhoneSubpage = () => {
                             />
                         )}
 
-                        {isSentinelUser && phoneRecovery.value && !phoneRecovery.hasReset && (
+                        {hasSentinelRecoveryRules && phoneRecovery.value && !phoneRecovery.hasReset && (
                             <SentinelBadge
                                 className="mt-6"
                                 status={StatusBadgeStatus.Success}

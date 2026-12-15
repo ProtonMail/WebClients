@@ -6,7 +6,7 @@ const pending = () => new Promise<never>(() => {});
 
 let mockInactiveKeys: unknown[] = [];
 let mockHasDismissedRecoverDataCard: boolean | undefined = false;
-let mockIsSentinelUser = false;
+let mockHasSentinelRecoveryRules = false;
 let mockUserKeys = vi.fn((): Promise<unknown> => Promise.resolve([]));
 let mockAddressesKeys = vi.fn((): Promise<unknown> => Promise.resolve([]));
 let mockUserSettings = vi.fn((): Promise<unknown> => Promise.resolve({}));
@@ -29,7 +29,7 @@ vi.mock('@proton/account/userSettings', async (importOriginal) => ({
 }));
 vi.mock('@proton/account/inactiveKeys/hooks', () => ({ useInactiveKeys: () => mockInactiveKeys }));
 vi.mock('@proton/account/recovery/sentinelHooks', () => ({
-    useIsSentinelUser: () => [{ isSentinelUser: mockIsSentinelUser }, false],
+    useHasSentinelRecoveryRules: () => [{ hasSentinelRecoveryRules: mockHasSentinelRecoveryRules }, false],
 }));
 vi.mock('@proton/features/useFeature', () => ({
     default: () => ({
@@ -51,7 +51,7 @@ describe('OverviewSection', () => {
     beforeEach(() => {
         mockInactiveKeys = [];
         mockHasDismissedRecoverDataCard = false;
-        mockIsSentinelUser = false;
+        mockHasSentinelRecoveryRules = false;
         mockUserKeys = vi.fn(() => Promise.resolve([]));
         mockAddressesKeys = vi.fn(() => Promise.resolve([]));
         mockUserSettings = vi.fn(() => Promise.resolve({}));
@@ -130,7 +130,7 @@ describe('OverviewSection', () => {
     });
 
     it('shows the Sentinel banner instead of the score for Sentinel users', async () => {
-        mockIsSentinelUser = true;
+        mockHasSentinelRecoveryRules = true;
         mockInactiveKeys = [{}];
         render(<OverviewSection />);
 

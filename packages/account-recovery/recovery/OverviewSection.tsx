@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { dispatchGetAllAddressesKeys } from '@proton/account/addressKeys';
 import { useInactiveKeys } from '@proton/account/inactiveKeys/hooks';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import { userKeysThunk } from '@proton/account/userKeys';
 import { userSettingsThunk } from '@proton/account/userSettings';
 import useModalState from '@proton/components/components/modalTwo/useModalState';
@@ -56,11 +56,11 @@ export const OverviewSection = ({ variant = SettingsLayoutVariant.Card }: Props)
         [keyReactivationRequests.length]
     );
 
-    const [{ isSentinelUser }] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }] = useHasSentinelRecoveryRules();
     const showRecoverDataBanner = !!keyReactivationRequests.length && hasDismissedRecoverDataCard?.Value === false;
 
     const getScoreSection = () => {
-        if (isSentinelUser) {
+        if (hasSentinelRecoveryRules) {
             return <SentinelBanner variant={variant} />;
         }
         if (showRecoverDataBanner) {

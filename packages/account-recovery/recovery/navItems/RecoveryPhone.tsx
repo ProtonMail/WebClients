@@ -1,7 +1,7 @@
 import { c } from 'ttag';
 
 import { selectAccountRecovery } from '@proton/account/recovery/accountRecovery';
-import { useIsSentinelUser } from '@proton/account/recovery/sentinelHooks';
+import { useHasSentinelRecoveryRules } from '@proton/account/recovery/sentinelHooks';
 import SettingsNavItem from '@proton/components/containers/layout/SettingsNavItem';
 import { StatusBadge, StatusBadgeStatus } from '@proton/components/containers/layout/StatusBadge';
 import { IcMobile } from '@proton/icons/icons/IcMobile';
@@ -36,15 +36,15 @@ const getPhoneState = (phoneRecovery: ReturnType<typeof selectAccountRecovery>['
 
 const RecoveryPhoneBadge = () => {
     const { phoneRecovery, loading } = useSelector(selectAccountRecovery);
-    const [{ isSentinelUser }, loadingIsSentinelUser] = useIsSentinelUser();
+    const [{ hasSentinelRecoveryRules }, loadingHasSentinelRecoveryRules] = useHasSentinelRecoveryRules();
 
-    if (loading || loadingIsSentinelUser) {
+    if (loading || loadingHasSentinelRecoveryRules) {
         return <StatusBadge status={StatusBadgeStatus.Off} loading={true} />;
     }
 
     const state = getPhoneState(phoneRecovery);
 
-    if (isSentinelUser) {
+    if (hasSentinelRecoveryRules) {
         if (state.type === 'active' || state.type === 'unverified') {
             return (
                 <StatusBadge

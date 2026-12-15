@@ -44,7 +44,7 @@ interface RecoveryConditionsInput {
     loading: boolean;
     overallStatus: RecoveryStatus;
     isDataRecoveryAvailable: boolean;
-    isSentinelUser: boolean;
+    hasSentinelRecoveryRules: boolean;
     hasKeysToReactivate: boolean | undefined;
     hasDismissedRecoverDataCard: boolean | undefined;
     mnemonic: Pick<
@@ -59,11 +59,11 @@ interface RecoveryConditionsInput {
 
 /** The one recovery setup step still missing, if any */
 const getSetupCondition = (
-    { isSentinelUser, overallStatus, mnemonic, recoveryFile }: RecoveryConditionsInput,
+    { hasSentinelRecoveryRules, overallStatus, mnemonic, recoveryFile }: RecoveryConditionsInput,
     hasOutdatedFile: boolean
 ): RecoveryCondition | undefined => {
     // keeps account recovery notification dot consistent with mail security center for new recovery settings for sentinel users
-    if (isSentinelUser) {
+    if (hasSentinelRecoveryRules) {
         return mnemonic.isMnemonicAvailable && !mnemonic.isMnemonicSet ? 'sentinel-phrase-missing' : undefined;
     }
     if (mnemonic.isMnemonicSet || overallStatus === 'complete') {
@@ -122,7 +122,7 @@ export const selectRecoveryConditions = createSelector(
             loading: recoveryNotification.loading,
             overallStatus: recoveryNotification.overallStatus,
             isDataRecoveryAvailable: recoveryNotification.dataRecovery.isDataRecoveryAvailable,
-            isSentinelUser: recoveryNotification.sentinelData.isSentinelUser,
+            hasSentinelRecoveryRules: recoveryNotification.sentinelData.hasSentinelRecoveryRules,
             hasKeysToReactivate: recoveryNotification.hasKeysToReactivate,
             hasDismissedRecoverDataCard,
             mnemonic: recoveryNotification.mnemonicData,

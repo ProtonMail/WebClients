@@ -45,7 +45,7 @@ export const selectAccountRecovery = createSelector(
         return {
             isAccountRecoveryAvailable,
             hasPerfectPasswordResetState,
-            isSentinelEnabled: sentinel.isSentinelUser,
+            hasSentinelRecoveryRules: sentinel.hasSentinelRecoveryRules,
             emailRecovery: {
                 canDisable: canDisableRecovery.canDisableEmail,
                 perfect: hasPerfectEmailState,

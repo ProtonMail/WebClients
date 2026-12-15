@@ -4,15 +4,21 @@ import { ORGANIZATION_POLICY_ENFORCED, SETTINGS_PROTON_SENTINEL_STATE } from '@p
 import { isProtonSentinelEligible } from '@proton/shared/lib/helpers/userSettings';
 
 import { selectOrganization } from '../organization';
+import { selectUser } from '../user';
 import { selectUserSettings } from '../userSettings';
 
-export const selectLegacySentinel = createSelector([selectUserSettings], ({ value: userSettings }) => {
-    const isSentinelUser = userSettings?.HighSecurity?.Value === SETTINGS_PROTON_SENTINEL_STATE.ENABLED;
-    return {
-        isSentinelUser,
-        loading: !userSettings,
-    };
-});
+/** Non-private members keep email and phone reset under Sentinel: their password reset needs them */
+export const selectLegacySentinel = createSelector(
+    [selectUser, selectUserSettings],
+    ({ value: user }, { value: userSettings }) => {
+        const isSentinelEnabled = userSettings?.HighSecurity?.Value === SETTINGS_PROTON_SENTINEL_STATE.ENABLED;
+        const isPrivateUser = !!user?.isPrivate;
+        return {
+            hasSentinelRecoveryRules: isSentinelEnabled && isPrivateUser,
+            loading: !user || !userSettings,
+        };
+    }
+);
 
 export const selectOrganizationSentinel = createSelector([selectOrganization], ({ value: organization }) => {
     const orgSentinelEnforced = organization?.Settings.OrganizationPolicy.Enforced === ORGANIZATION_POLICY_ENFORCED.YES;
