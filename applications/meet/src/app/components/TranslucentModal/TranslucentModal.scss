@@ -17,11 +17,20 @@
 	.header-container-background {
 		position: absolute;
 		inset: 0;
+		inset-block-end: calc(var(--space-20) * -1);
 		z-index: -1;
 		transform: translateZ(0);
 		pointer-events: none;
 		background: color-mix(in srgb, var(--backdrop-norm) 80%, transparent);
-		mask-image: linear-gradient(to bottom, black 60%, transparent);
+		mask-image: linear-gradient(
+			to bottom,
+			black 0%,
+			rgb(0 0 0 / 0.9) 35%,
+			rgb(0 0 0 / 0.625) 55%,
+			rgb(0 0 0 / 0.3) 75%,
+			rgb(0 0 0 / 0.1) 90%,
+			transparent 100%
+		);
 	}
 
 	.header-buttons-container {
