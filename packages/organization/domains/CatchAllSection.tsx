@@ -63,7 +63,9 @@ const CatchAllSection = ({ variant = SettingsLayoutVariant.Default }: Props) => 
 
     return (
         <SettingsSectionWide>
-            <SettingsParagraph learnMoreUrl={getKnowledgeBaseUrl('/catch-all')}>{text}</SettingsParagraph>
+            <SettingsParagraph large learnMoreUrl={getKnowledgeBaseUrl('/catch-all')}>
+                {text}
+            </SettingsParagraph>
             {banner}
         </SettingsSectionWide>
     );

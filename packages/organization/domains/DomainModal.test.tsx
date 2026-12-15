@@ -9,7 +9,7 @@ import { ZoneManager } from '@proton/shared/lib/domains/zoneManagers';
 import { sendTelemetryReport } from '@proton/shared/lib/helpers/metrics';
 import { getKnowledgeBaseUrl } from '@proton/shared/lib/helpers/url';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
-import { DKIM_STATE, VERIFY_STATE } from '@proton/shared/lib/interfaces/Domain';
+import { DKIM_STATE, DOMAIN_TYPE, VERIFY_STATE } from '@proton/shared/lib/interfaces/Domain';
 import { addApiMock, addApiResolver, apiMock, clearApiMocks } from '@proton/test-api/vitest/api';
 import { mockUseFlag } from '@proton/unleash/testing/mockUseFlag';
 
@@ -436,5 +436,81 @@ describe('DomainModal Easy Switch for Business', () => {
         await waitFor(() => {
             expect(queryMigrationLink()).toBeInTheDocument();
         });
+    });
+});
+
+describe('DomainModal steps', () => {
+    beforeEach(() => {
+        mockUseFlag(false);
+    });
+
+    const customDomain = { ...domain, Type: DOMAIN_TYPE.CUSTOM } as Domain;
+    const protonSubdomain = {
+        ...domain,
+        DomainName: 'acme.onproton.me',
+        Type: DOMAIN_TYPE.PROTON_SUB,
+    } as Domain;
+
+    it.each(['Domain', 'Verify', 'Addresses', 'MX', 'SPF', 'DKIM', 'DMARC'])(
+        'offers the %s step for a domain the organization owns',
+        (step) => {
+            renderWithProviders(<DomainModal open domain={customDomain} />);
+
+            expect(screen.getByTitle(step)).toBeInTheDocument();
+        }
+    );
+
+    it('offers only the domain and addresses steps for a Proton subdomain', () => {
+        renderWithProviders(<DomainModal open domain={protonSubdomain} />);
+
+        expect(screen.getByTitle('Domain')).toBeInTheDocument();
+        expect(screen.getByTitle('Addresses')).toBeInTheDocument();
+        ['Verify', 'MX', 'SPF', 'DKIM', 'DMARC'].forEach((step) => {
+            expect(screen.queryByTitle(step)).not.toBeInTheDocument();
+        });
+    });
+
+    it('explains that a Proton subdomain is provided and its DNS is managed for the organization', () => {
+        renderWithProviders(<DomainModal open domain={protonSubdomain} />);
+
+        expect(screen.getByText(/This subdomain is provided by Proton/)).toBeInTheDocument();
+        expect(screen.queryByText(/Add a domain that you own/)).not.toBeInTheDocument();
+    });
+
+    it('asks for no domain provider for a Proton subdomain, whose DNS is managed for the organization', async () => {
+        mockUseFlag(true);
+        addApiMock(`domains/${protonSubdomain.ID}/lookup`, () => ({
+            ...lookup,
+            ZoneManager: { Key: ZoneManager.OVH, Name: 'OVH' },
+        }));
+
+        renderWithProviders(<DomainModal open domain={protonSubdomain} />);
+
+        await waitFor(() => {
+            expect(getLookupCalls(protonSubdomain.ID)).toHaveLength(1);
+        });
+        expect(screen.queryByText('Domain provider')).not.toBeInTheDocument();
+    });
+
+    it('moves from the domain to the addresses step, and finishes there, for a Proton subdomain', async () => {
+        renderWithProviders(<DomainModal open domain={protonSubdomain} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+
+        // The addresses step is the last one, so the primary action closes instead of going on.
+        expect(await screen.findByRole('button', { name: 'Done' })).toBeInTheDocument();
+        expect(screen.getByTitle('Addresses').className).toContain('is-selected');
+        expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+    });
+
+    it('keeps the verification flow for a domain the organization owns', async () => {
+        renderWithProviders(<DomainModal open domain={customDomain} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+
+        // The next step after the domain is the ownership verification, not the addresses.
+        expect(await screen.findByText('mail')).toBeInTheDocument();
+        expect(screen.getByTitle('Verify').className).toContain('is-selected');
+        expect(screen.getByTitle('Addresses').className).not.toContain('is-selected');
     });
 });

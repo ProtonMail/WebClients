@@ -1,0 +1,7 @@
+@use '~@proton/styles/scss/lib/rem' as *;
+
+.delete-subdomain-prompt.prompt {
+	&#{&} {
+		--size: #{rem(330)};
+	}
+}

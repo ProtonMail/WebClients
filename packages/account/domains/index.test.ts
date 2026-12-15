@@ -35,6 +35,7 @@ describe('domains', () => {
             return { Domains: [{ ID: '1' }] };
         });
         const extraThunkArguments = { api } as unknown as ProtonThunkArguments;
+        const permissions = userPermissions ? getOrgPermissions(userPermissions.Permissions, isOwner) : null;
         const { store } = getTestStore({
             reducer: { ...userReducer, ...userPermissionsReducer, ...domainsReducer },
             preloadedState: {
@@ -43,8 +44,11 @@ describe('domains', () => {
                 userPermissions: getModelState(
                     userPermissions && {
                         ...userPermissions,
-                        permissions: getOrgPermissions(userPermissions.Permissions, isOwner),
+                        permissions,
                         role: user.Role,
+                        canReadDomains: !!(
+                            permissions?.['account.domain.read'] || permissions?.['account.sso_config.read']
+                        ),
                     }
                 ),
             },
@@ -174,6 +178,7 @@ describe('domains', () => {
                 ShowAdminRolesUI: false,
                 permissions: getOrgPermissions(['account.domain.read'], false),
                 role: USER_ROLES.MEMBER_ROLE,
+                canReadDomains: true,
             })
         );
         expect(selectDomains(store.getState()).meta.fetchedAt).toBe(0);

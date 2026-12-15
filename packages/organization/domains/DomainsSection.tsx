@@ -26,6 +26,8 @@ import SettingsSectionWide from '@proton/components/containers/account/SettingsS
 import UpgradeBanner from '@proton/components/containers/account/UpgradeBanner';
 import { getSettingsCardTableProps } from '@proton/components/containers/account/getSettingsCardTableProps';
 import { SettingsLayoutVariant } from '@proton/components/containers/layout/interface';
+import useCanClaimProtonSubdomain from '@proton/components/containers/organization/protonSubdomain/useCanClaimProtonSubdomain';
+import useProtonSubdomainApex from '@proton/components/containers/organization/protonSubdomain/useProtonSubdomainApex';
 import useLoading from '@proton/hooks/useLoading';
 import { PLANS, PLAN_NAMES } from '@proton/payments/core/constants';
 import { useDispatch } from '@proton/redux-shared-store/sharedProvider';
@@ -46,6 +48,7 @@ import isTruthy from '@proton/utils/isTruthy';
 
 import useOrganizationModals from '../useOrganizationModals';
 import CatchAllModal from './CatchAllModal';
+import CreateProtonSubdomainModal from './CreateProtonSubdomainModal';
 import DeleteDomainModal from './DeleteDomainModal';
 import DisableDomainMailModal from './DisableDomainMailModal';
 import DomainDarkWebMonitoringToggle from './DomainDarkWebMonitoringToggle';
@@ -62,7 +65,7 @@ const getDomainsText = () =>
 
 const DomainsSectionText = () => {
     return (
-        <SettingsParagraph className="text-cut" learnMoreUrl={getDomainsSupportURL()}>
+        <SettingsParagraph large className="text-cut" learnMoreUrl={getDomainsSupportURL()}>
             {getDomainsText()}
         </SettingsParagraph>
     );
@@ -73,6 +76,30 @@ const DomainsCardDescription = () => (
         {getDomainsText()} <Href href={getDomainsSupportURL()}>{c('Link').t`Learn more`}</Href>
     </>
 );
+
+/**
+ * The one line that tells an organization that it has a second option next to connecting a domain it owns, naming
+ * the apex it would claim on. Its own component so that only organizations offered the feature pay for the apex
+ * request. `inline` renders it inside the card layout's description, which is a paragraph.
+ */
+const ProtonSubdomainHelperText = ({ inline = false }: { inline?: boolean }) => {
+    const { apex } = useProtonSubdomainApex();
+
+    if (!apex) {
+        return null;
+    }
+
+    // translator: ${apex} is the Proton subdomain apex, e.g. "onproton.me"
+    const text = c('Message').t`Don't have a domain? Claim a subdomain on ${apex} (e.g., yourcompany.${apex}).`;
+
+    return inline ? (
+        <span className="block mt-2">{text}</span>
+    ) : (
+        <SettingsParagraph large className="text-cut">
+            {text}
+        </SettingsParagraph>
+    );
+};
 
 interface VariantProps {
     /** The organization settings render the section without cards. */
@@ -99,6 +126,8 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
     const [deleteDomainModalProps, setDeleteDomainModalOpen, renderDeleteDomain] = useModalState();
     const [catchAllDomainModalProps, setCatchAllDomainModalOpen, renderCatchAllDomain] = useModalState();
     const [disableMailModalProps, setDisableMailModalOpen, renderDisableMail] = useModalState();
+    const [protonSubdomainModalProps, setProtonSubdomainModalOpen, renderProtonSubdomain] = useModalState();
+    const protonSubdomain = useCanClaimProtonSubdomain();
 
     const allModelsArePresent = customDomains && domainsAddressesMap && organization;
 
@@ -136,6 +165,7 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
         <>
             {organizationModals.modals}
             {renderNewDomain && <DomainModal {...newDomainModalProps} />}
+            {renderProtonSubdomain && <CreateProtonSubdomainModal {...protonSubdomainModalProps} />}
             {renderEditDomain && tmpDomainProps && (
                 <DomainModal
                     domain={tmpDomainProps.domain}
@@ -257,7 +287,12 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                 {modals}
                 <SettingsCardSection
                     flush={!loading && !!domainsTable}
-                    description={<DomainsCardDescription />}
+                    description={
+                        <>
+                            <DomainsCardDescription />
+                            {protonSubdomain.isAvailable && <ProtonSubdomainHelperText inline />}
+                        </>
+                    }
                     notice={organizationModals.info}
                     actions={
                         <>
@@ -268,6 +303,14 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                             >
                                 {c('Action').t`Add domain`}
                             </GuardedAddDomainButton>
+                            {protonSubdomain.isAvailable && (
+                                <GuardedAddDomainButton
+                                    onClick={() => setProtonSubdomainModalOpen(true)}
+                                    disabled={!protonSubdomain.canClaim || !isOrgActive}
+                                >
+                                    {c('Action').t`Use a ${BRAND_NAME} subdomain`}
+                                </GuardedAddDomainButton>
+                            )}
                             <Button
                                 loading={loadingRefresh || loadingDomainsAddressesMap}
                                 onClick={() => withLoadingRefresh(handleRefresh())}
@@ -292,6 +335,7 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                 <>
                     {organizationModals.info}
                     <DomainsSectionText />
+                    {protonSubdomain.isAvailable && <ProtonSubdomainHelperText />}
 
                     <div className="mb-4">
                         <GuardedAddDomainButton
@@ -302,6 +346,15 @@ const DomainsSectionInternal = ({ onceRef, variant }: { onceRef: MutableRefObjec
                         >
                             {c('Action').t`Add domain`}
                         </GuardedAddDomainButton>
+                        {protonSubdomain.isAvailable && (
+                            <GuardedAddDomainButton
+                                className="mr-4 mb-2"
+                                onClick={() => setProtonSubdomainModalOpen(true)}
+                                disabled={!protonSubdomain.canClaim || !isOrgActive}
+                            >
+                                {c('Action').t`Use a ${BRAND_NAME} subdomain`}
+                            </GuardedAddDomainButton>
+                        )}
                         <Button
                             className="mb-2"
                             loading={loadingRefresh || loadingDomainsAddressesMap}

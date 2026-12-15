@@ -65,6 +65,7 @@ describe('TrialTopBanner', () => {
             ShowAdminRolesUI: false,
             permissions: getOrgPermissions(granted, false),
             role: USER_ROLES.ADMIN_ROLE,
+            canReadDomains: false,
         });
 
     const renderBanner = (

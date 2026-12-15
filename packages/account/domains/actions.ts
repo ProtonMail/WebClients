@@ -11,6 +11,7 @@ import {
 import { getSilentApi } from '@proton/shared/lib/api/helpers/customConfig';
 import { ADDRESS_TYPE } from '@proton/shared/lib/constants';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
+import noop from '@proton/utils/noop';
 
 import type { AddressKeysState } from '../addressKeys';
 import { type AddressesState, addressesThunk } from '../addresses';
@@ -48,8 +49,11 @@ export const createDomain = ({
             })
         );
         dispatch(upsertDomain(Domain));
-        // Creating a domain also modifies the organization, so it needs to be refetched.
-        await dispatch(organizationThunk({ cache: CacheType.None }));
+        // Creating a domain also modifies the organization, so it needs to be refetched. A failure to refetch is not
+        // a failure to create: the domain exists and its name is taken, so reporting the creation as failed would
+        // send the caller back to a form it can never succeed in. The stale counts are corrected by the next fetch
+        // or event.
+        await dispatch(organizationThunk({ cache: CacheType.None })).catch(noop);
         return Domain;
     };
 };

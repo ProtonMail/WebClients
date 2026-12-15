@@ -3,13 +3,11 @@ import type { MutableRefObject } from 'react';
 import { useEntitlementChecksForOrgAndUser } from '@proton/account/entitlementCatalog/hooks';
 import { useOrganization } from '@proton/account/organization/hooks';
 import { AdminRolesUIState, useAdminRolesUI } from '@proton/account/userPermissions/hooks';
-import useModalState from '@proton/components/components/modalTwo/useModalState';
 import SettingsParagraph from '@proton/components/containers/account/SettingsParagraph';
 import SettingsSectionWide from '@proton/components/containers/account/SettingsSectionWide';
 import { FeatureCode } from '@proton/features/interface';
 import useFeature from '@proton/features/useFeature';
 import ScimSetupBannerAndModal from '@proton/organization/ScimSetupBannerAndModal';
-import DomainModal from '@proton/organization/domains/DomainModal';
 import AdminRolesOnboardingModal from '@proton/organization/members/rolesAndPermissions/AdminRolesOnboardingModal';
 import useOrganizationModals from '@proton/organization/useOrganizationModals';
 import useOrganizationUnprivatizationModals from '@proton/organization/useOrganizationUnprivatizationModals';
@@ -53,7 +51,6 @@ const UsersAndAddressesSection = ({ app, onceRef }: { app: APP_NAMES; onceRef: M
             localeCode,
         });
     const [adminRolesUIState] = useAdminRolesUI();
-    const [newDomainModalProps, setNewDomainModalOpen, renderNewDomain] = useModalState();
     const {
         feature: adminRolesModalFeature,
         update: updateAdminRolesModal,
@@ -66,7 +63,7 @@ const UsersAndAddressesSection = ({ app, onceRef }: { app: APP_NAMES; onceRef: M
     return (
         <SettingsSectionWide customWidth={showUsage ? '100%' : undefined}>
             <SettingsParagraph large className="flex items-center mb-12 gap-2">
-                <UserAndAddressesSectionIntro onOpenNewDomainModal={setNewDomainModalOpen} />
+                <UserAndAddressesSectionIntro />
             </SettingsParagraph>
 
             {organizationModals.info}
@@ -82,7 +79,6 @@ const UsersAndAddressesSection = ({ app, onceRef }: { app: APP_NAMES; onceRef: M
             ) : (
                 <MembersLocal app={app} showUsage={showUsage} />
             )}
-            {renderNewDomain && <DomainModal {...newDomainModalProps} />}
             <AdminRolesOnboardingModal
                 variant="member"
                 open={canShowAdminRolesModal}

@@ -2,12 +2,14 @@ import { c, msgid } from 'ttag';
 
 import type { BadgeType } from '@proton/components/components/badge/Badge';
 import { Badge } from '@proton/components/components/badge/Badge';
+import { BRAND_NAME } from '@proton/shared/lib/constants';
 import type { DomainAddress } from '@proton/shared/lib/interfaces/Address';
 import type { Domain } from '@proton/shared/lib/interfaces/Domain';
 import {
     DKIM_STATE,
     DMARC_STATE,
     DOMAIN_STATE,
+    DOMAIN_TYPE,
     MX_STATE,
     SPF_STATE,
     VERIFY_STATE,
@@ -55,6 +57,21 @@ interface Props {
     domainAddresses: DomainAddress[];
 }
 
+/**
+ * A Proton subdomain is usable from the moment it is claimed, so having no address on it yet is a normal starting
+ * state rather than the misconfiguration the red badge warns about on a connected custom domain.
+ */
+const getAddressesBadgeType = (domain: Domain, addressCount: number): BadgeType => {
+    switch (true) {
+        case domain.State === DOMAIN_STATE.DOMAIN_STATE_VERIFIED && addressCount > 0:
+            return 'success';
+        case domain.Type === DOMAIN_TYPE.PROTON_SUB && addressCount === 0:
+            return 'origin';
+        default:
+            return 'error';
+    }
+};
+
 const DomainStatus = ({ domain, domainAddresses }: Props) => {
     const n = domainAddresses.length;
 
@@ -64,19 +81,27 @@ const DomainStatus = ({ domain, domainAddresses }: Props) => {
         { text: c('Domain label').t`Verified`, type: VERIFY_TYPES[domain.VerifyState] },
         {
             text: c('Info').ngettext(msgid`${n} address`, `${n} addresses`, n),
-            type: domain.State === DOMAIN_STATE.DOMAIN_STATE_VERIFIED && n ? 'success' : 'error',
+            type: getAddressesBadgeType(domain, n),
         },
-        { text: 'MX', type: MX_TYPES[domain.MxState] },
-        { text: 'SPF', type: SPF_TYPES[domain.SpfState] },
-        { text: 'DKIM', type: DKIM_TYPES[domain.DKIM.State] },
-        { text: 'DMARC', type: DMARC_TYPES[domain.DmarcState] },
+        /**
+         * The MX, SPF, DKIM and DMARC records of a Proton subdomain live on the apex and are never checked per
+         * subdomain, so their per-record states stay at their default and would render as four meaningless badges.
+         */
+        ...(domain.Type === DOMAIN_TYPE.PROTON_SUB
+            ? [{ text: c('Domain label').t`DNS managed by ${BRAND_NAME}`, type: 'origin' as const }]
+            : [
+                  { text: 'MX', type: MX_TYPES[domain.MxState] },
+                  { text: 'SPF', type: SPF_TYPES[domain.SpfState] },
+                  { text: 'DKIM', type: DKIM_TYPES[domain.DKIM.State] },
+                  { text: 'DMARC', type: DMARC_TYPES[domain.DmarcState] },
+              ]),
         { text: 'CATCH-ALL', type: catchAllEnabled ? 'success' : 'origin' },
     ];
 
     return (
         <>
-            {badges.map(({ text, type }, index) => (
-                <Badge key={index.toString()} type={type} className="mb-1 mr-1">
+            {badges.map(({ text, type }) => (
+                <Badge key={text} type={type} className="mb-1 mr-1">
                     {text}
                 </Badge>
             ))}

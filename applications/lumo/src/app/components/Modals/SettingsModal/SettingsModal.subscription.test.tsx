@@ -100,6 +100,7 @@ const mockBillingPermissions = (ready: boolean, canUpdate: boolean) => {
             Roles: [],
             ShowAdminRolesUI: false,
             role: USER_ROLES.ADMIN_ROLE,
+            canReadDomains: false,
         },
         false,
     ]);

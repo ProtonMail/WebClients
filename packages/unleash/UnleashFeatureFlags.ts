@@ -111,6 +111,7 @@ export enum CommonFeatureFlag {
     AvatarColorWebUserDropDown = 'AvatarColorWebUserDropDown',
     B2BAlwaysOnEnabled = 'B2BAlwaysOnEnabled',
     B2BOnboardingDisabled = 'B2BOnboardingDisabled',
+    B2BProtonSubdomains = 'B2BProtonSubdomains',
     BreachAlertsNotificationsCommon = 'BreachAlertsNotificationsCommon',
     CentralisedOffersDelivery = 'CentralisedOffersDelivery',
     CollectLogs = 'CollectLogs',

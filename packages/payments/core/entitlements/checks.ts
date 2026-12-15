@@ -124,6 +124,8 @@ export const entitlementChecksForSelection = {
     hasB2BOnboarding: (r) =>
         r.hasMatchingSubscription({ includes: [EntitlementName.Business, EntitlementName.FlagsInbox] }),
 
+    isMailB2B: (r) => r.hasMatchingSubscription({ includes: [EntitlementName.Business, EntitlementName.FlagsInbox] }),
+
     isMailB2C: (r) =>
         r.hasMatchingSubscription({ includes: [EntitlementName.FlagsInbox], excludes: [EntitlementName.Business] }),
 

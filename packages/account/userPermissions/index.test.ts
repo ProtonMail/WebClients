@@ -91,6 +91,18 @@ describe('userPermissionsThunk', () => {
         // Only the API-granted permission is present, not blanket admin access.
         expect(result.permissions?.['account.user.read']).toBe(true);
         expect(result.permissions?.['account.user.create']).toBe(false);
+        expect(result.canReadDomains).toBe(false);
+    });
+
+    it('can read the domains with a domain read permission', async () => {
+        const { store } = setup({
+            user: { Subscribed: 1, isAdmin: false, isSelf: true, Role: USER_ROLES.MEMBER_ROLE } as UserModel,
+            permissions: ['account.domain.read'],
+        });
+
+        const result = await store.dispatch(userPermissionsThunk());
+
+        expect(result.canReadDomains).toBe(true);
     });
 
     it('invalidates the cached permissions without blanking them when the user role changes', async () => {
