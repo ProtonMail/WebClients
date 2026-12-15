@@ -285,6 +285,7 @@
         "./staticExperiments/useStaticExperiment": "./staticExperiments/useStaticExperiment.ts",
         "./subscription": "./subscription/index.ts",
         "./subscription/hooks": "./subscription/hooks.ts",
+        "./subscription/listenerV5": "./subscription/listenerV5.ts",
         "./subscription/startListeningToPlanNameChange": "./subscription/startListeningToPlanNameChange.ts",
         "./testing/buildAddress": "./testing/buildAddress.ts",
         "./testing/buildContactEmail": "./testing/buildContactEmail.ts",

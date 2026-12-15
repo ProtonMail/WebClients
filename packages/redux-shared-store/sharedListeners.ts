@@ -21,6 +21,8 @@ import {
     type SessionRecoverySliceReducerState,
     sessionRecoveryListener,
 } from '@proton/account/recovery/sessionRecovery';
+import type { SubscriptionState } from '@proton/account/subscription';
+import { subscriptionListener } from '@proton/account/subscription/listenerV5';
 import type { UserState } from '@proton/account/user';
 import type { UserInvitationsState } from '@proton/account/userInvitations';
 import { userInvitationsListener } from '@proton/account/userInvitations';
@@ -43,7 +45,8 @@ interface RequiredState
         GroupMembershipsState,
         SessionRecoverySliceReducerState,
         KtState,
-        AvailableAppsState {}
+        AvailableAppsState,
+        SubscriptionState {}
 
 type AppStartListening = TypedStartListening<RequiredState, ProtonDispatch<any>, ProtonThunkArguments>;
 
@@ -56,6 +59,7 @@ export const startSharedListening = (startListening: AppStartListening) => {
     userInvitationsListener(startListening);
     authenticationListener(startListening);
     entitlementsListener(startListening);
+    subscriptionListener(startListening);
     groupMembershipsListener(startListening);
     ktListener(startListening);
     keyBackgroundManagerListener(startListening);

@@ -7,7 +7,7 @@ import {
     original,
 } from '@reduxjs/toolkit';
 
-import { formatSubscription, getSubscription } from '@proton/payments/core/api/api';
+import { getSubscription } from '@proton/payments/core/api/api';
 import { FREE_SUBSCRIPTION } from '@proton/payments/core/constants';
 import type { FreeSubscription } from '@proton/payments/core/interface';
 import type { Subscription } from '@proton/payments/core/subscription/interface';
@@ -17,7 +17,6 @@ import { getFetchedAt, getFetchedEphemeral } from '@proton/redux-utilities/fetch
 import type { ModelState } from '@proton/redux-utilities/initialModelState/interface';
 import type { CacheType } from '@proton/redux-utilities/interface';
 import { cacheHelper, createPromiseStore } from '@proton/redux-utilities/promiseStore';
-import updateObject from '@proton/shared/lib/helpers/updateObject';
 import type { User } from '@proton/shared/lib/interfaces/User';
 import { isAdmin, isPaid } from '@proton/shared/lib/user/helpers';
 
@@ -110,41 +109,7 @@ const slice = createSlice({
         });
 
         builder.addCase(serverEvent, (state, action) => {
-            if (!state.value) {
-                return;
-            }
-
-            if (action.payload.Subscription) {
-                // When a Subscription event is received, the value is always a real Subscription (not free)
-                const currentValue = state.value as unknown as Subscription;
-
-                const events = action.payload.Subscription;
-                const eventsSubscription = updateObject(currentValue, events);
-
-                /**
-                 * There are two possible cases in the events: UpcomingSubscription created and UpcomingSubscription deleted.
-                 * This branch handles the deletion case, whereas {@link updateObject()} above handles the creation case.
-                 */
-                if (events.UpcomingSubscription === undefined && eventsSubscription) {
-                    delete eventsSubscription.UpcomingSubscription;
-                }
-
-                /**
-                 * In contrast to {@link getSubscription()}, events have a different structure for the
-                 * UpcomingSubscription. For example, {@link getSubscription()} endpoint returns the both properties on the top
-                 * level: { Subscription: { ... }, UpcomingSubscription: { ... }} Events make the upcoming subscription nested:
-                 * { Subscription: { UpcomingSubscription: { ... }, ...} }
-                 */
-                state.value = formatSubscription(
-                    eventsSubscription,
-                    eventsSubscription.UpcomingSubscription || undefined,
-                    currentValue.SecondarySubscriptions
-                );
-                state.error = undefined;
-                state.meta.type = ValueType.complete;
-            } else {
-                handleUserUpdate(state, action.payload.User);
-            }
+            handleUserUpdate(state, action.payload.User);
         });
     },
 });
