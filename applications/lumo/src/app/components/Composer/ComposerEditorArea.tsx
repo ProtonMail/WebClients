@@ -21,6 +21,8 @@ import { type DriveSDKFunctions, useFileMentionAutocomplete } from './hooks/useF
 import { useMobilePromptHandler } from './hooks/useMobilePromptHandler';
 import { useSkillCommandAutocomplete } from './hooks/useSkillCommandAutocomplete';
 
+const ComposerTextarea = globalThis.CSS?.supports('field-sizing', 'content') ? 'textarea' : TextareaAutosize;
+
 export interface ComposerEditorAreaProps {
     composerInput: ReturnType<typeof useComposerInput>;
     canShowSendButton: boolean;
@@ -210,7 +212,8 @@ export const ComposerEditorArea = ({
         <div className="lumo-input relative z-30 flex flex-row flex-nowrap flex-grow items-end gap-3 w-full my-auto p-2 pl-3 border-none lumo-bg-panel-elevated">
             <div className={clsx('composer-text-wrapper', skillTokens.isActive && 'has-skill-tokens')}>
                 {skillTokens.isActive && <SkillTokenHighlight textareaRef={textareaRef} parts={skillTokens.parts} />}
-                <TextareaAutosize
+                <ComposerTextarea
+                    {...(ComposerTextarea === 'textarea' ? {} : { minRows: 1, maxRows: 8 })}
                     dir="auto"
                     ref={textareaRef}
                     value={value}
@@ -223,8 +226,6 @@ export const ComposerEditorArea = ({
                     onMouseUp={updateCursorPosition}
                     placeholder={placeholder ?? c('collider_2025:Placeholder').t`Ask anything…`}
                     className="tiptap ProseMirror composer flex-grow w-full resize-none p-1 border-0 lumo-body-large bg-transparent outline-none shadow-none"
-                    maxRows={8}
-                    minRows={1}
                     autoFocus={!isMobile()}
                     autoCorrect="on"
                     autoComplete="on"

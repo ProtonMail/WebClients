@@ -4,10 +4,7 @@ import type { MessageLoadFailureMap } from '../../redux/slices/messageLoadFailur
 import type { ConversationId, Message } from '../../types';
 import { isAwaitingDecryption } from './messageChain/message/DecryptingMessage/DecryptingMessage';
 
-/**
- * Longest time the central indicator hides a conversation. A message whose fetch failed is never retried,
- * so after this the conversation is shown anyway and any remaining message keeps its inline placeholder.
- */
+/* Reveal the transcript after this delay even if the newest message is still pending. */
 export const MAX_CENTRAL_DECRYPTION_WAIT_MS = 6000;
 
 type Params = {
@@ -19,7 +16,6 @@ type Params = {
     isPulling: boolean;
     /** Live messages the server listed in the last fetch, if it has completed. */
     listedMessageCount: number | undefined;
-    /** Messages whose body failed to load; they show their own error and no longer hold the conversation back. */
     messageLoadFailures: MessageLoadFailureMap;
     isGenerating: boolean;
 };
@@ -44,12 +40,12 @@ export function useConversationDecryptionGate({
     // Shells arrive just after the fetch settles, so an empty chain still counts as pending unless the
     // server listed no messages at all.
     const isKnownEmpty = !isPulling && listedMessageCount === 0;
-    const hasPendingMessages =
-        messageChain.length === 0
-            ? !isKnownEmpty
-            : messageChain.some((message) => isAwaitingDecryption(message) && !messageLoadFailures[message.id]);
+    const latestMessage = messageChain.at(-1);
+    const isLatestMessagePending = latestMessage
+        ? isAwaitingDecryption(latestMessage) && !messageLoadFailures[latestMessage.id]
+        : !isKnownEmpty;
     const isWaiting =
-        conversationId !== undefined && !isRevealed && !isGenerating && (!isSynced || isPulling || hasPendingMessages);
+        conversationId !== undefined && !isRevealed && !isGenerating && (!isSynced || isLatestMessagePending);
 
     useEffect(() => {
         if (conversationId !== undefined && !isRevealed && !isWaiting) {

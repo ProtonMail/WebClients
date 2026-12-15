@@ -109,6 +109,7 @@ const ConversationLayout = ({
     });
 
     const conversationId = conversation?.id;
+    const messageLoadFailures = useLumoSelector((state) => state.messageLoadFailures);
     const space = useLumoSelector((state) => (conversation ? state.spaces[conversation.spaceId] : undefined));
     const isScheduledRun = space?.spaceType === SpaceType.Schedule;
     const location = useLocation<{ expandedScheduleRuns?: string }>();
@@ -352,6 +353,8 @@ const ConversationLayout = ({
                             onRetryPanelToggle={handleRetryPanelToggle}
                             composerContainerRef={composerContainerRef}
                             conversationId={conversationId}
+                            messageLoadFailures={messageLoadFailures}
+                            virtualizeLongHistory
                         />
                         <div className="flex flex-column flex-nowrap shrink-0 w-full px-8">
                             <ConversationSurvey isGenerating={isGenerating} />

@@ -284,6 +284,7 @@ const UserMessage = ({
                 isEditing && 'w-full',
                 isAttachmentOnly && !isEditing && 'group-hover-opacity-container relative'
             )}
+            data-editing-message={isEditing ? message.id : undefined}
             ref={isAttachmentOnly && !isEditing ? newMessageRef : undefined}
         >
             {hasAttachments && (!isCollapsed || isEditing) && (

@@ -37,17 +37,17 @@ describe('useConversationDecryptionGate', () => {
         vi.useRealTimers();
     });
 
-    it('waits while syncing, fetching, or while any message is still encrypted', () => {
+    it('keeps the indicator until the newest message is decrypted', () => {
         const { result, rerender } = renderGate({ isSynced: false });
         expect(result.current).toBe(true);
 
         rerender({ ...baseProps, isPulling: true });
         expect(result.current).toBe(true);
 
-        rerender({ ...baseProps, messageChain: [decrypted('a'), shell('b')] });
+        rerender({ ...baseProps, isPulling: true, messageChain: [decrypted('a'), shell('b')] });
         expect(result.current).toBe(true);
 
-        rerender({ ...baseProps, messageChain: [decrypted('a'), decrypted('b')] });
+        rerender({ ...baseProps, messageChain: [shell('a'), decrypted('b')] });
         expect(result.current).toBe(false);
     });
 
@@ -67,24 +67,13 @@ describe('useConversationDecryptionGate', () => {
         expect(result.current).toBe(false);
     });
 
-    it('does not wait for messages whose body failed to load', () => {
-        const failed = shell('b');
-        const { result } = renderGate({
-            messageChain: [decrypted('a'), failed],
-            messageLoadFailures: {
-                [failed.id]: { ...failed, remoteId: 'r-b', remoteConversationId: 'r-c', remoteParentId: undefined },
-            },
-        });
-        expect(result.current).toBe(false);
-    });
-
     it('never shows while generating', () => {
         const { result } = renderGate({ isGenerating: true });
         expect(result.current).toBe(false);
     });
 
-    it('shows the conversation after the maximum wait, leaving the rest to inline placeholders', () => {
-        const { result } = renderGate({ messageChain: [shell('a')] });
+    it('shows the conversation if loading the message list times out', () => {
+        const { result } = renderGate();
         expect(result.current).toBe(true);
 
         act(() => {

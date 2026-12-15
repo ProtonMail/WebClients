@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import type { MessageMap } from '../redux/slices/core/messages';
 import type { Message, MessageId } from '../types';
@@ -11,9 +11,23 @@ export type SiblingInfo = {
     onNext: () => void;
 };
 
+/** Track one preferred branch per parent and provide chronological sibling navigation for each message. */
 const usePreferredSiblings = (messageMap: MessageMap) => {
     const [preferredSiblings, setPreferredSiblings] = useState<MessageId[]>([]);
 
+    // Scroll renders revisit the same branch. Group messages once per map revision.
+    const siblingsByParent = useMemo(() => {
+        const groups = new Map<Message['parentId'], Message[]>();
+        for (const message of Object.values(messageMap)) {
+            const siblings = groups.get(message.parentId);
+            if (siblings) siblings.push(message);
+            else groups.set(message.parentId, [message]);
+        }
+        for (const siblings of groups.values()) siblings.sort(sortByDate('asc'));
+        return groups;
+    }, [messageMap]);
+
+    /** Replace the preference for this parent while retaining other branch choices. */
     const preferSibling = useCallback(
         (message: Message | undefined) => {
             if (message === undefined) {
@@ -33,11 +47,10 @@ const usePreferredSiblings = (messageMap: MessageMap) => {
         [messageMap, setPreferredSiblings]
     );
 
+    /** Return the message's position, sibling count, and navigation actions in chronological order. */
     const getSiblingInfo = useCallback(
         (message: Message): SiblingInfo => {
-            const siblings = Object.values(messageMap)
-                .filter((m) => m.parentId === message.parentId)
-                .sort(sortByDate('asc'));
+            const siblings = siblingsByParent.get(message.parentId) ?? [];
             const count = siblings.length;
             const idx = siblings.findIndex((s) => s.id === message.id);
             console.assert(idx >= 0);
@@ -57,7 +70,7 @@ const usePreferredSiblings = (messageMap: MessageMap) => {
                 onNext,
             };
         },
-        [messageMap, preferSibling]
+        [siblingsByParent, preferSibling]
     );
 
     return { preferredSiblings, preferSibling, getSiblingInfo };
