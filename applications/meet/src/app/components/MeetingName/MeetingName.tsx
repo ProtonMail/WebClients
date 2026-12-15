@@ -28,7 +28,7 @@ import { UpgradeIcon } from '../UpgradeIcon/UpgradeIcon';
 import './MeetingName.scss';
 
 interface MeetingNameProps {
-    classNames?: { root?: string; name?: string; duration?: string };
+    classNames: { root: string; name?: string };
 }
 
 const ESCALATION_THRESHOLDS_MS = [10 * MINUTE, 2 * MINUTE, 30 * SECOND];
@@ -184,11 +184,11 @@ export const MeetingName = ({ classNames }: MeetingNameProps) => {
 
     return (
         <CTAContainer>
-            <div className={clsx('flex items-center gap-2 flex-nowrap items-baseline', classNames?.root)}>
-                <h1 className={clsx('meeting-name flex-1 text-ellipsis overflow-hidden m-0', classNames?.name)}>
+            <div className={clsx('flex items-center flex-nowrap items-baseline', classNames.root)}>
+                <h1 className={clsx('meeting-name flex-1 text-ellipsis overflow-hidden m-0', classNames.name)}>
                     {meetingName}
                 </h1>
-                {showDuration && <MeetingDuration className={classNames?.duration} />}
+                {showDuration && <MeetingDuration />}
             </div>
         </CTAContainer>
     );

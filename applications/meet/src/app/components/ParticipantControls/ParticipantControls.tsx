@@ -165,9 +165,7 @@ export const ParticipantControls = () => {
                 style={{ '--h-custom': '5rem' }}
             >
                 <div className={clsx('lg:flex flex-1 justify-start', isLargerThanMd || isNarrowHeight ? '' : 'hidden')}>
-                    {(isLargeDesktop || isNarrowHeight) && (
-                        <MeetingName classNames={{ root: 'pl-4 h3', duration: 'ml-2' }} />
-                    )}
+                    {(isLargeDesktop || isNarrowHeight) && <MeetingName classNames={{ root: 'pl-4 h3 gap-3' }} />}
                 </div>
 
                 <div
