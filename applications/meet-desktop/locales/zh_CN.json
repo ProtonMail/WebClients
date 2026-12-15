@@ -101,6 +101,17 @@
         "服务"
       ]
     },
+    "Clear application data prompt": {
+      "Cancel": [
+        "取消"
+      ],
+      "Clear application data": [
+        "清除应用数据"
+      ],
+      "This removes all data associated with this app. The app will close and you will need to sign in again to use the app.": [
+        "这将删除与此应用相关的所有数据。应用将关闭，您需要重新登录才能使用。"
+      ]
+    },
     "Download warning": {
       "A recording is still being saved": [
         "录制仍在保存中"
@@ -156,6 +167,67 @@
         "窗口"
       ]
     },
+    "Screen share permission": {
+      "Allow screen recording": [
+        "允许屏幕录制"
+      ],
+      "Cancel": [
+        "取消"
+      ],
+      "Open System Settings": [
+        "打开系统设置"
+      ],
+      "To share your screen, allow Proton Meet in System Settings > Privacy & Security > Screen & System Audio Recording.": [
+        "如需共享您的屏幕，请在系统设置 > 隐私与安全性 > 屏幕与系统音频录制中允许 Proton Meet。"
+      ]
+    },
+    "Screen share picker": {
+      "Built-in": [
+        "内置"
+      ],
+      "Cancel": [
+        "取消"
+      ],
+      "Close": [
+        "关闭"
+      ],
+      "Display ${ screenNumber }": [
+        "显示 ${ screenNumber }"
+      ],
+      "Entire screen": [
+        "整个屏幕"
+      ],
+      "External": [
+        "外接"
+      ],
+      "Hide advanced options": [
+        "隐藏高级选项"
+      ],
+      "Just one app": [
+        "仅一个应用"
+      ],
+      "No windows available to share": [
+        "没有可共享的窗口"
+      ],
+      "Share": [
+        "共享"
+      ],
+      "Share system audio": [
+        "共享系统音频"
+      ],
+      "Share your screen": [
+        "共享您的屏幕"
+      ],
+      "Show advanced options": [
+        "显示高级选项"
+      ],
+      "Viewers only see this app, even if you switch windows.": [
+        "对方只能看到此应用，即使您切换窗口也是如此。"
+      ],
+      "Viewers see your entire screen, including apps and notifications.": [
+        "对方将看到您的整个屏幕，包括应用和通知。"
+      ]
+    },
     "Unload warning": {
       "Changes you made may not be saved.": [
         "您所做的更改可能不会保存。"
@@ -168,6 +240,20 @@
       ],
       "Stay": [
         "留在此页"
+      ]
+    },
+    "Update prompt": {
+      "${ MEET_APP_NAME } update": [
+        "${ MEET_APP_NAME } 更新"
+      ],
+      "A new version of ${ MEET_APP_NAME } has been downloaded. Restart the application to apply the updates.": [
+        "${ MEET_APP_NAME } 的新版本已下载。请重启应用以更新。"
+      ],
+      "Later": [
+        "稍后"
+      ],
+      "Restart": [
+        "重启"
       ]
     }
   }
