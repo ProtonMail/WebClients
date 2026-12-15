@@ -7,7 +7,8 @@ import TableRow from '@proton/components/components/table/TableRow';
 import { APPS } from '@proton/shared/lib/constants';
 import type { Address } from '@proton/shared/lib/interfaces/Address';
 
-import { ApiImportProvider, ApiSyncState } from '../../../api/api.interface';
+import { ApiSyncState } from '../../../api/api.interface';
+import { getBYOEAddressProvider } from '../../../byoe/getBYOEAddressProvider';
 import { ImportType } from '../../../interface';
 import type { Sync } from '../../../logic/sync/sync.interface';
 import ReportsTableCell from '../ReportsTableCell';
@@ -25,7 +26,11 @@ export const BYOEAddressRow = ({ address, sync }: Props) => {
 
     return (
         <TableRow data-testid="reportsTable:byoeAddressRow">
-            <ReportsTableCell provider={ApiImportProvider.GOOGLE} product={ImportType.MAIL} title={address.Email} />
+            <ReportsTableCell
+                provider={getBYOEAddressProvider(address)}
+                product={ImportType.MAIL}
+                title={address.Email}
+            />
             <TableCell className="easy-switch-table-size">-</TableCell>
             <TableCell className="easy-switch-table-status">
                 {!isAddressDisconnected ? (
