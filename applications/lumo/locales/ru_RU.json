@@ -68,6 +68,9 @@
       "Clean up orphaned documents": [
         "Очистить потерянные документы"
       ],
+      "Clear": [
+        "Очистить"
+      ],
       "Clear canvas": [
         "Очистить холст"
       ],
@@ -233,6 +236,9 @@
       "More info: ${ safeTitle }": [
         "Больше информации: ${ safeTitle }"
       ],
+      "More options": [
+        "Дополнительные параметры"
+      ],
       "More options for accounts": [
         "Больше настроек для аккаунтов"
       ],
@@ -247,6 +253,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open": [
+        "Открыть"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Открыть настройки ${ CALENDAR_APP_NAME }"
@@ -403,6 +412,9 @@
       ],
       "Upgrade now": [
         "Улучшить сейчас"
+      ],
+      "Upload": [
+        "Загрузить"
       ],
       "Upload and share files": [
         "Загружайте и делитесь файлами"
@@ -5463,6 +5475,9 @@
       "Missing signature": [
         "Подпись отсутствует"
       ],
+      "No file to upload": [
+        "Нет файлов для загрузки"
+      ],
       "Not a valid number": [
         "Номер недействителен"
       ],
@@ -5556,11 +5571,20 @@
       "Try using only letters, numerals, and _.-": [
         "Попробуйте, используя только буквы, цифры и _.-"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Неизвестная стратегия разрешения конфликтов: ${ strategy }"
+      ],
       "Unknown error": [
         "Неизвестная ошибка"
       ],
+      "Unknown location": [
+        "Неизвестное местоположение"
+      ],
       "Unknown payment token status": [
         "Неизвестный статус платежного токена"
+      ],
+      "Upload failed": [
+        "Не удалось загрузить"
       ],
       "Username must begin with a letter or digit": [
         "Имя пользователя должно начинаться с буквы или цифры"
@@ -5574,11 +5598,17 @@
       "We couldn’t send a verification code using this method.": [
         "Нам не удалось отправить код подтверждения этим способом."
       ],
+      "We were not able to load some items": [
+        "Нам не удалось загрузить некоторые элементы"
+      ],
       "Wrong billing address": [
         "Неверный адрес для выставления счетов"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Неправильная фраза для восстановления пароля. Попробуйте снова или используйте другой метод восстановления."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Нерасшифровываемое устройство"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Нерасшифруемое имя"
@@ -5788,6 +5818,12 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } защищает вашу учётную запись посредством специального наблюдения за подозрительной активностью."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран",
+        "${ selectedCount } выбран"
       ],
       "${ storage } storage": [
         "${ storage } хранилище"
@@ -6140,11 +6176,20 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Спасибо за подписку. Защищенный просмотр веб-страниц начинается сейчас."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Количество загрузок включает как фактические загрузки, так и случаи предварительного просмотра файлов."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Размер зашифрованных данных увеличивается за счет дополнительной информации о шифровании и подписях, обеспечивающих безопасность ваших данных."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "Индекс сообщает о наличии ${ displayDriveDocs } документов в Хранилище. Повторите индексирование или не закрывайте сеанс после индексирования, чтобы просмотреть сведения здесь."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Процесс проверки откроется в новой вкладке. Пожалуйста, отключите блокировку всплывающих окон."
+      ],
+      "This folder is empty": [
+        "Эта папка пуста"
       ],
       "This information is zero-access encrypted.": [
         "Эта информация зашифрована с нулевым доступом."
@@ -6190,6 +6235,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Улучшить сейчас, чтобы получить платные функции, программное обеспечение и хранилище по специальной цене"
+      ],
+      "Uploaded": [
+        "Загружено"
       ],
       "Users": [
         "Пользователи"
@@ -6262,6 +6310,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Вы можете включить уведомления, чтобы получать оповещения при появлении новых сообщений электронной почты в этой папке."
+      ],
+      "You cannot undo this action.": [
+        "Это действие нельзя отменить."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Получайте уведомления об утечках ваших паролей или других данных из сторонних сервисов."
@@ -6499,6 +6550,9 @@
       "Integrated 2FA authenticator": [
         "Интегрированная двухфакторная аутентификация"
       ],
+      "Item #${ position }": [
+        "Элемент №${ position }"
+      ],
       "Key name": [
         "Название ключа"
       ],
@@ -6510,6 +6564,15 @@
       ],
       "Main reason for cancelling": [
         "Основная причина отмены"
+      ],
+      "Modified": [
+        "Изменено"
+      ],
+      "My files": [
+        "Мои файлы"
+      ],
+      "Name": [
+        "Имя"
       ],
       "Notification": [
         "Уведомление"
@@ -6552,6 +6615,12 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Shared with me": [
+        "В общем доступе со мной"
+      ],
+      "Size": [
+        "Размер"
       ],
       "Skip feedback": [
         "Пропустить обратную связь"
@@ -7299,7 +7368,7 @@
         "Выделенные серверы, оптимизированные для скорости"
       ],
       "Desktop app": [
-        "Приложение для настольного компьютера"
+        "Приложение для компьютера"
       ],
       "DNS leak prevention": [
         "Предотвращение утечки DNS"
@@ -7657,7 +7726,7 @@
         "${ VPN_APP_NAME }: Сохраняйте конфиденциальность в Интернете и получайте доступ к заблокированному контенту. Мы предлагаем свыше ${ serversAndCountries }, высокую скорость VPN-подключения, доступ к стриминговым платформам со всего мира, защиту от вирусов, блокировщик рекламы, быстрое скачивание через BitTorrent и многое другое."
       ],
       "Access ${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME } from the convenience of your desktop": [
-        "Получите доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } с удобного рабочего места."
+        "Доступ к ${ MAIL_APP_NAME } и ${ CALENDAR_APP_NAME } прямо со своего компьютера"
       ],
       "Access content on streaming services, including Netflix, Disney+, and Prime Video, from anywhere": [
         "Доступ к содержимому стриминговых сервисов, включая Netflix, Disney+ и Prime Video, из любой точки мира"
@@ -8572,6 +8641,14 @@
         "Доступ предоставил ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Открыть в ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Открыть в ${ appName } (бета)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Закрыть"
@@ -9125,6 +9202,9 @@
       "Collaborate on documents": [
         "Совместно работайте над документами"
       ],
+      "Computers": [
+        "Компьютеры"
+      ],
       "Connect apps and devices": [
         "Подключить приложения и устройства"
       ],
@@ -9145,6 +9225,9 @@
       ],
       "Currency": [
         "Валюта"
+      ],
+      "Devices": [
+        "Устройств"
       ],
       "Downgrade account": [
         "Перейти на более дешевую версию аккаунта"
@@ -9197,6 +9280,9 @@
       "Minicalendar": [
         "Миникалендарь"
       ],
+      "My files": [
+        "Мои файлы"
+      ],
       "My Files": [
         "Мои файлы"
       ],
@@ -9211,6 +9297,9 @@
       ],
       "Payment verification": [
         "Проверка платежа"
+      ],
+      "Photos": [
+        "Фото"
       ],
       "Processing...": [
         "Обработка…"
@@ -9245,6 +9334,9 @@
       "Share your calendar with your team": [
         "Делитесь своим календарём с командой"
       ],
+      "Shared with me": [
+        "Поделись со мной"
+      ],
       "Sign out": [
         "Выйти"
       ],
@@ -9253,6 +9345,9 @@
       ],
       "Simplify password management": [
         "Упростить управление паролями"
+      ],
+      "Sort files/folders": [
+        "Сортировка файлов/папок"
       ],
       "Summary": [
         "Сводка"

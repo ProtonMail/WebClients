@@ -62,6 +62,9 @@
       "Clean up orphaned documents": [
         "Oczyść osierocone dokumenty"
       ],
+      "Clear": [
+        "Wyczyść"
+      ],
       "Clear canvas": [
         "Wyczyść płótno"
       ],
@@ -227,6 +230,9 @@
       "More info: ${ safeTitle }": [
         "Więcej informacji: ${ safeTitle }"
       ],
+      "More options": [
+        "Więcej opcji"
+      ],
       "More options for accounts": [
         "Więcej opcji dla kont"
       ],
@@ -241,6 +247,9 @@
       ],
       "OK": [
         "OK"
+      ],
+      "Open": [
+        "Otwórz"
       ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Otwórz ustawienia ${ CALENDAR_APP_NAME }"
@@ -403,6 +412,9 @@
       ],
       "Upgrade now": [
         "Ulepsz teraz"
+      ],
+      "Upload": [
+        "Prześlij"
       ],
       "Upload and share files": [
         "Prześlij i udostępnij pliki"
@@ -600,6 +612,11 @@
     "bf2023: Deal details": {
       "Premium Password Manager": [
         "Menedżer haseł w wersji premium"
+      ]
+    },
+    "bf2023: Offers": {
+      "30-day money-back guarantee: cancel within 30 days of your purchase and contact our ${ customerSupportLink } to obtain a refund.": [
+        "30-dniowa gwarancja zwrotu pieniędzy: anuluj zamówienie w ciągu 30 dni od daty zakupu i skontaktuj się z naszym działem obsługi klienta ${ customerSupportLink }, aby otrzymać zwrot pieniędzy."
       ]
     },
     "bf2023: Title": {
@@ -2975,6 +2992,11 @@
         "Prześlij z komputera"
       ]
     },
+    "collider_2025:Email recipient label": {
+      "CC": [
+        "DW"
+      ]
+    },
     "collider_2025:Error": {
       "${ LUMO_SHORT_APP_NAME } needs local database storage (IndexedDB) to run, but it isn't available in this browser. This can happen when cookies or website data are blocked, in private browsing, or with Lockdown Mode enabled. Please allow website data for this site and reload.": [
         "${ LUMO_SHORT_APP_NAME } potrzebuje lokalnej przestrzeni dyskowej bazy danych (IndexedDB) do działania, ale nie jest ona dostępna w tej przeglądarce. Może się tak dziać, gdy pliki cookies lub dane stron internetowych są zablokowane, w trybie prywatnym lub przy włączonym trybie blokady (Lockdown Mode). Zezwól na dane stron dla tej witryny i odśwież ją."
@@ -5005,6 +5027,9 @@
       "Missing signature": [
         "Brak podpisu"
       ],
+      "No file to upload": [
+        "Brak plików do przesłania"
+      ],
       "Not a valid number": [
         "Numer telefonu nie jest prawidłowy"
       ],
@@ -5101,11 +5126,20 @@
       "Try using only letters, numerals, and _.-": [
         "Użyj tylko liter, cyfr i znaków _.-"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Nieznana strategia rozwiązywania konfliktów: ${ strategy }"
+      ],
       "Unknown error": [
         "Wystąpił nieznany błąd"
       ],
+      "Unknown location": [
+        "Nieznana lokalizacja"
+      ],
       "Unknown payment token status": [
         "Token statusu płatności jest nieznany"
+      ],
+      "Upload failed": [
+        "Przesyłanie nie powiodło się"
       ],
       "Username must begin with a letter or digit": [
         "Nazwa użytkownika musi zaczynać się literą lub cyfrą"
@@ -5119,11 +5153,17 @@
       "We couldn’t send a verification code using this method.": [
         "Nie udało się wysłać kodu weryfikacyjnego tą metodą."
       ],
+      "We were not able to load some items": [
+        "Nie udało się załadować niektórych elementów"
+      ],
       "Wrong billing address": [
         "Nieprawidłowy adres rozliczeniowy"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "Hasło odzyskiwania jest nieprawidłowe. Spróbuj ponownie lub użyj innej metody odzyskiwania."
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Nieodszyfrowywalne urządzenie"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Zaszyfrowana nazwa"
@@ -5339,6 +5379,12 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "${ PROTON_SENTINEL_NAME } chroni Twoje konto dzięki dedykowanemu monitorowaniu podejrzanej aktywności."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }",
+        "${ selectedCount }"
       ],
       "${ storage } storage": [
         "${ storage } przestrzeni dyskowej"
@@ -5697,11 +5743,20 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Dziękujemy za subskrypcję. Bezpieczne przeglądanie zaczyna się teraz."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "Liczba pobrań obejmuje rzeczywiste pobrania i podgląd plików."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Zaszyfrowane dane zajmują więcej miejsca ze względu na proces szyfrowania oraz podpisy zapewniające bezpieczeństwo danych."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "Indeks zgłasza ${ displayDriveDocs } dokumentów na Dysku. Ponów indeksowanie lub nie zamykaj sesji po zakończeniu indeksowania, aby wyświetlić tu szczegóły."
       ],
       "The verification process will open a new browser tab. Please disable any active pop-up blockers.": [
         "Otworzy się nowa karta w celu potwierdzenia płatności. Wyłącz blokadę wyskakujących okien."
+      ],
+      "This folder is empty": [
+        "Folder jest pusty"
       ],
       "This information is zero-access encrypted.": [
         "Te informacje są zaszyfrowane metodą zero-access."
@@ -5747,6 +5802,9 @@
       ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Ulepsz konto w specjalnej cenie, aby uzyskać dostęp do funkcji premium oraz większej przestrzeni dyskowej"
+      ],
+      "Uploaded": [
+        "Przesłano"
       ],
       "Users": [
         "Użytkownicy"
@@ -5822,6 +5880,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Możesz włączyć powiadomienia, aby otrzymywać informacje o nowych wiadomościach w tym folderze."
+      ],
+      "You cannot undo this action.": [
+        "Tej akcji nie można cofnąć."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Otrzymaj powiadomienie o wycieku swojego hasła i innych danych przez usługi stron trzecich."
@@ -6059,6 +6120,9 @@
       "Integrated 2FA authenticator": [
         "Zintegrowana aplikacja uwierzytelniająca 2FA"
       ],
+      "Item #${ position }": [
+        "Element nr ${ position }"
+      ],
       "Key name": [
         "Nazwa klucza"
       ],
@@ -6073,6 +6137,15 @@
       ],
       "Main reason for cancelling": [
         "Główny powód anulowania"
+      ],
+      "Modified": [
+        "Zmodyfikowano"
+      ],
+      "My files": [
+        "Moje pliki"
+      ],
+      "Name": [
+        "Nazwa"
       ],
       "Notification": [
         "Powiadomienie"
@@ -6115,6 +6188,12 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
+      "Size": [
+        "Rozmiar"
       ],
       "Skip feedback": [
         "Pomiń opinię"
@@ -8175,6 +8254,14 @@
         "Udostępniony przez ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Otwórz w ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Otwórz w ${ appName } (beta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Zamknij"
@@ -8710,6 +8797,9 @@
       "Collaborate on documents": [
         "Współpracuj nad dokumentami"
       ],
+      "Computers": [
+        "Urządzenia"
+      ],
       "Connect apps and devices": [
         "Połącz aplikacje i urządzenia"
       ],
@@ -8730,6 +8820,9 @@
       ],
       "Currency": [
         "Waluta"
+      ],
+      "Devices": [
+        "Urządzenia"
       ],
       "Downgrade account": [
         "Obniż plan"
@@ -8782,6 +8875,9 @@
       "Minicalendar": [
         "Minikalendarz"
       ],
+      "My files": [
+        "Moje pliki"
+      ],
       "My Files": [
         "Moje pliki"
       ],
@@ -8796,6 +8892,9 @@
       ],
       "Payment verification": [
         "Weryfikacja płatności"
+      ],
+      "Photos": [
+        "Zdjęcia"
       ],
       "Processing...": [
         "Przetwarzanie..."
@@ -8830,6 +8929,9 @@
       "Share your calendar with your team": [
         "Udostępnij kalendarz zespołowi"
       ],
+      "Shared with me": [
+        "Udostępnione dla mnie"
+      ],
       "Sign out": [
         "Wyloguj"
       ],
@@ -8838,6 +8940,9 @@
       ],
       "Simplify password management": [
         "Uprość zarządzanie hasłami"
+      ],
+      "Sort files/folders": [
+        "Sortuj pliki / foldery"
       ],
       "Special offer": [
         "Oferta specjalna"

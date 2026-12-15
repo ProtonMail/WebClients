@@ -20,6 +20,10 @@
       "Add ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }": [
         "Adicionar ${ BRAND_NAME } ${ PASS_SHORT_APP_NAME }"
       ],
+      "Add ${ count } file": [
+        "Adicionar ${ count } arquivo",
+        "Adicionar ${ count } arquivos"
+      ],
       "Add ${ name }": [
         "Adicionar ${ name }"
       ],
@@ -83,6 +87,12 @@
       ],
       "Clean up orphaned documents": [
         "Limpar documentos órfãos"
+      ],
+      "Clear": [
+        "Limpar"
+      ],
+      "Clear all": [
+        "Limpar tudo"
       ],
       "Clear canvas": [
         "Limpar tela"
@@ -193,6 +203,9 @@
       "Forgot password?": [
         "Esqueceu sua senha?"
       ],
+      "Forward": [
+        "Encaminhar"
+      ],
       "Get ${ planOrAppName }": [
         "Obtenha o ${ planOrAppName }"
       ],
@@ -232,6 +245,9 @@
       "Hide more benefits": [
         "Ocultar mais benefícios"
       ],
+      "Hide selected files": [
+        "Ocultar os arquivos selecionados"
+      ],
       "Import emails, calendars, contacts": [
         "Importar e-mails, calendários e contatos"
       ],
@@ -246,6 +262,9 @@
       ],
       "Keep paused": [
         "Manter pausado"
+      ],
+      "Keep uploading": [
+        "Continuar enviando"
       ],
       "Manage advanced account protections": [
         "Gerenciar proteções avançada de conta"
@@ -265,6 +284,9 @@
       "More info: ${ safeTitle }": [
         "Mais informações: ${ safeTitle }"
       ],
+      "More options": [
+        "Mais opções"
+      ],
       "More options for accounts": [
         "Mais opções para contas"
       ],
@@ -280,8 +302,14 @@
       "OK": [
         "OK"
       ],
+      "Open": [
+        "Abrir"
+      ],
       "Open ${ CALENDAR_APP_NAME } settings": [
         "Abrir configurações do ${ CALENDAR_APP_NAME }"
+      ],
+      "Open ${ row.name }": [
+        "Abrir ${ row.name }"
       ],
       "Open conversation": [
         "Abrir conversa"
@@ -330,6 +358,9 @@
       ],
       "Remove": [
         "Remover"
+      ],
+      "Remove ${ file.name }": [
+        "Remover ${ file.name }"
       ],
       "Remove gift code": [
         "Remover código de vale-presente"
@@ -415,8 +446,14 @@
       "Sign out of all accounts": [
         "Encerrar sessão de todas as contas"
       ],
+      "Sort by ${ sortLabel }": [
+        "Ordenar por ${ sortLabel }"
+      ],
       "Special Offer": [
         "Oferta especial"
+      ],
+      "Stop uploading": [
+        "Parar de enviar"
       ],
       "Submit": [
         "Enviar"
@@ -450,6 +487,9 @@
       ],
       "Upgrade now": [
         "Atualizar agora"
+      ],
+      "Upload": [
+        "Enviar"
       ],
       "Upload and share files": [
         "Enviar e compartilhar arquivo"
@@ -1061,6 +1101,9 @@
       "I like this response": [
         "Gostei da resposta"
       ],
+      "Install ${ LUMO_SHORT_APP_NAME } Code": [
+        "Instalar ${ LUMO_SHORT_APP_NAME } Code"
+      ],
       "Keep current memories": [
         "Manter memórias atuais"
       ],
@@ -1132,6 +1175,9 @@
       ],
       "Save settings": [
         "Salvar configurações"
+      ],
+      "See plans": [
+        "Ver planos"
       ],
       "Select all": [
         "Selecionar tudo"
@@ -1227,8 +1273,8 @@
       "View authentication": [
         "Ver autenticação"
       ],
-      "View my usage": [
-        "Ver meu uso"
+      "View usage": [
+        "Ver uso"
       ],
       "Web search": [
         "Pesquisa na web"
@@ -1512,6 +1558,9 @@
       "Ask questions, explore ideas, and get things done. Your conversations stay private, even from us.": [
         "Faça perguntas, explore ideias e realize tarefas. Suas conversas permanecem privadas, até mesmo para nós."
       ],
+      "Basic for everyday chats. Plus for getting more done. Ultra for coding and building, with API access included.": [
+        "Basic para conversas diárias. Plus para mais produtividade. Ultra para programação e criação, com acesso à API incluído."
+      ],
       "Choose the language you speak when using dictation.": [
         "Escolha o idioma que você fala ao usar o recurso de ditado."
       ],
@@ -1571,6 +1620,9 @@
       ],
       "Lightweight model for everyday tasks": [
         "Modelo leve para tarefas diárias"
+      ],
+      "Meet ${ lumoCode }, our open-source coding agent. Build features, fix bugs, and review changes, without your code being used to train AI.": [
+        "Conheça ${ lumoCode }, nosso agente de codificação de código aberto. Desenvolva recursos, corrija erros e revise alterações, sem que seu código seja usado para treinar IA."
       ],
       "Memories are stored encrypted, only you can access them.": [
         "As memórias são armazenadas criptografadas, apenas você pode acessá-las."
@@ -1640,6 +1692,9 @@
       ],
       "Turning off memory will permanently delete all ${ memories.length } saved memories. You can turn on memory later, but the deleted memories cannot be recovered.": [
         "Desativar a memória excluirá permanentemente todas as ${ memories.length } memórias salvas. Você poderá ativar a memória mais tarde, mas as memórias excluídas não poderão ser recuperadas."
+      ],
+      "Use the ${ LUMO_SHORT_APP_NAME } API with compatible tools, automate tasks, or build something of your own. Your requests are never used to train models.": [
+        "Use a API de ${ LUMO_SHORT_APP_NAME } com ferramentas compatíveis, automatize tarefas ou crie algo do seu próprio jeito. Suas solicitações nunca são usadas para treinar modelos."
       ],
       "What ${ LUMO_SHORT_APP_NAME } can look up when answering. Each project can change these for its own chats.": [
         "O que ${ LUMO_SHORT_APP_NAME } pode consultar ao responder. Cada projeto pode alterar essas opções para seus próprios bate-papos."
@@ -1738,6 +1793,9 @@
       ],
       "File \"${ file.name }\" (${ fileSizeFormatted }) exceeds the ${ maxSizeFormatted } limit. Link a Drive folder to your project to work with larger files.": [
         "O arquivo \"${ file.name }\" (${ fileSizeFormatted }) excede o limite de ${ maxSizeFormatted }. Conecte uma pasta do Drive ao seu projeto para trabalhar com arquivos maiores."
+      ],
+      "File \"${ file.name }\" is not supported.": [
+        "O arquivo \"${ file.name }\" não é suportado."
       ],
       "File \"${ file.name }\" is too large (${ fileSizeFormatted }). Maximum allowed size is ${ maxSizeFormatted }.": [
         "O arquivo \"${ file.name }\" é muito grande (${ fileSizeFormatted }). O tamanho máximo permitido é ${ maxSizeFormatted }."
@@ -1877,6 +1935,9 @@
       ],
       "Sign up for free to work with larger files.": [
         "Crie conta gratuitamente para trabalhar com arquivos maiores."
+      ],
+      "Try again later.": [
+        "Tente novamente mais tarde."
       ],
       "Upgrade to ${ LUMO_SHORT_APP_NAME } Plus to work with large files.": [
         "Faça upgrade para ${ LUMO_SHORT_APP_NAME } Plus para trabalhar com arquivos maiores."
@@ -2044,11 +2105,17 @@
       "Budget skill": [
         "Habilidade de orçamento"
       ],
+      "build a live dashboard": [
+        "crie um painel de controle em tempo real"
+      ],
       "Dinner": [
         "Jantar"
       ],
       "Email check": [
         "Verificação de e-mail"
+      ],
+      "Explain quantum entanglement.": [
+        "Explique o entrelaçamento quântico."
       ],
       "Flight AF 178 · Paris → Mexico City": [
         "Voo AF 178 · Paris → Cidade do México"
@@ -2251,8 +2318,14 @@
       "All files in this chat": [
         "Todos os arquivos deste bate-papo"
       ],
+      "API access": [
+        "Acesso à API"
+      ],
       "API calls": [
         "Chamadas de API"
+      ],
+      "API credits are managed by the person who pays for your organization's plan.": [
+        "Os créditos da API são gerenciados pela pessoa que paga o plano da sua organização."
       ],
       "API key creation is turned off for your organization.": [
         "A criação de API está desativada na sua organização."
@@ -2485,9 +2558,6 @@
       "In the generated code, use Authorization: Bearer, model \"auto\", stream: true, and null-safe parsing of choices[].delta (delta may be null; only append string content).": [
         "No código gerado, use Authorization: Bearer, model \"auto\", stream: true e análise segura de nulos (null-safe) de choices[].delta (delta pode ser nulo; apenas anexe o conteúdo da string)."
       ],
-      "Inactive. Can't use the ${ LUMO_APP_NAME } API.": [
-        "Inativa. Não pode usar a API de ${ LUMO_APP_NAME }."
-      ],
       "Ingest a customer message, classify urgency and topic with ${ LUMO_SHORT_APP_NAME }, branch on whether it needs escalation, then draft a reply or hand off to a human.": [
         "Receba uma mensagem do cliente, classifique a urgência e o tópico com ${ LUMO_SHORT_APP_NAME }, determine se é necessário escaloná-la e, em seguida, redija uma resposta ou a encaminhe para um atendente humano."
       ],
@@ -2566,6 +2636,15 @@
       "Monthly spending limit: ${ formattedSpent } of ${ formattedLimit } bought automatically (${ limitSpentPercent }%)": [
         "Limite de gastos mensais: ${ formattedSpent } de ${ formattedLimit } comprados automaticamente (${ limitSpentPercent }%)"
       ],
+      "More image generations": [
+        "Mais gerações de imagem"
+      ],
+      "More Max model usage": [
+        "Mais uso do modelo Max"
+      ],
+      "More room for skills and projects": [
+        "Mais espaço para habilidades e projetos"
+      ],
       "More than a year left at current usage": [
         "Mais de um ano de duração, com o consumo atual"
       ],
@@ -2587,7 +2666,7 @@
       "No files or creations yet": [
         "Nenhum arquivo ou criações ainda."
       ],
-      "No longer in the organization": [
+      "No longer active in the organization": [
         "Não faz mais parte da organização"
       ],
       "No members match your search.": [
@@ -2776,6 +2855,9 @@
       "slide ${ slideNumber }": [
         "slide ${ slideNumber }"
       ],
+      "Some chat usage isn't broken down by model, so it's left out of the figures below. Select All models to include it.": [
+        "Parte do uso do chat não é detalhada por modelo; por isso, não foi incluída nos números abaixo. Selecione \"Todos os modelos\" para incluí-la."
+      ],
       "Sorted by creation time": [
         "Ordenado por hora de criação"
       ],
@@ -2956,9 +3038,6 @@
       "You've reached your image limit for this period. Upgrade to keep creating images.": [
         "Você atingiu o limite de imagens deste período. Faça upgrade para continuar criando imagens."
       ],
-      "Your administrator manages the API credits for your organization.": [
-        "Seu administrador gerencia os créditos de API da sua organização."
-      ],
       "Your memories are already up to date.": [
         "Suas memórias já estão atualizadas."
       ],
@@ -3126,8 +3205,8 @@
       "Filter token usage by source": [
         "Filtrar uso de tokens por origem"
       ],
-      "Former members": [
-        "Ex-membros"
+      "Former and disabled members": [
+        "Membros antigos e desativados"
       ],
       "From chats": [
         "De bate-papos"
@@ -3264,6 +3343,9 @@
       "TypeScript": [
         "TypeScript"
       ],
+      "Uncached input": [
+        "Entrada sem cache"
+      ],
       "Unknown member": [
         "Membro desconhecido"
       ],
@@ -3290,6 +3372,14 @@
       ],
       "Zero-access encryption": [
         "Criptografia de acesso zero"
+      ]
+    },
+    "collider_2025: Label (input tokens)": {
+      "cached": [
+        "com cache"
+      ],
+      "uncached": [
+        "sem cache"
       ]
     },
     "collider_2025: Legal disclaimer": {
@@ -3405,7 +3495,7 @@
         "90 dias"
       ],
       "All chats": [
-        "Todos os bate-papos"
+        "Todos bate-papos"
       ],
       "All projects": [
         "Todos os projetos"
@@ -3735,6 +3825,9 @@
       "Build intelligent apps, privately.": [
         "Crie aplicativos inteligentes, de forma privada."
       ],
+      "Build with ${ lumoCode }": [
+        "Crie com ${ lumoCode }"
+      ],
       "Built on the API": [
         "Criado com a API"
       ],
@@ -3755,6 +3848,9 @@
       ],
       "Clear chat-based memories?": [
         "Limpar memórias relacionadas ao bate-papo?"
+      ],
+      "Connect to the ${ LUMO_SHORT_APP_NAME } API": [
+        "Conecte à API ${ LUMO_SHORT_APP_NAME }"
       ],
       "Connect your apps and files": [
         "Conecte seus aplicativos e arquivos"
@@ -3785,6 +3881,9 @@
       ],
       "Dictation language": [
         "Idioma do ditado"
+      ],
+      "Do more with new ${ LUMO_SHORT_APP_NAME } plans": [
+        "Faça mais com os novos planos ${ LUMO_SHORT_APP_NAME }"
       ],
       "Don't lose the thread": [
         "Não perca o fio"
@@ -4950,13 +5049,13 @@
         "Faça upgrade para adicionar ${ title }"
       ],
       "Upgrade to Basic": [
-        "Faça upgrade para Basic"
+        "Fazer upgrade para Basic"
       ],
       "Upgrade to Plus": [
         "Fazer upgrade para o Plus"
       ],
       "Upgrade to Ultra": [
-        "Fazer upgrade para o Ultra"
+        "Fazer upgrade para Ultra"
       ],
       "Upload a skill": [
         "Enviar uma habilidade"
@@ -5072,7 +5171,7 @@
         "Adicione instruções para personalizar as respostas do ${ LUMO_SHORT_APP_NAME }"
       ],
       "All chats": [
-        "Todos os bate-papos"
+        "Todos bate-papos"
       ],
       "API": [
         "API"
@@ -5713,7 +5812,7 @@
         "O ${ LUMO_SHORT_APP_NAME } é uma IA privada. Suas conversas são criptografadas e nunca são usadas para treinar modelos de IA."
       ],
       "${ LUMO_SHORT_APP_NAME } is end-to-end encrypted and never used for training, profiling, or advertising.": [
-        "${ LUMO_SHORT_APP_NAME } é criptografado de ponta a ponta e nunca é usado para treinamento, criação de perfis ou publicidade."
+        "A ${ LUMO_SHORT_APP_NAME } é criptografado de ponta a ponta e nunca é usado para treinamento, criação de perfis ou publicidade."
       ],
       "${ LUMO_SHORT_APP_NAME } is writing your skill…": [
         "${ LUMO_SHORT_APP_NAME } está escrevendo sua habilidade…"
@@ -8031,7 +8130,7 @@
         "Primeiro passo."
       ],
       "Fluffy McFluff Face": [
-        "Fluffy McFluff Face"
+        "Fofão da cara fofa"
       ],
       "Generate weekly status reports from recent work. Use when asked for updates or progress summaries.": [
         "Gere relatórios semanais de status com base no trabalho recente. Use quando forem solicitadas atualizações ou resumos de progresso."
@@ -8497,8 +8596,7 @@
         "${ urlCount } URLs"
       ],
       "Analysed a file": [
-        "Analisado um arquivo",
-        "Analisado arquivos"
+        "Analisou um arquivo"
       ],
       "Analysing a file": [
         "Analisando um arquivo",
@@ -8530,8 +8628,7 @@
         "Preços verificados"
       ],
       "Checked the weather": [
-        "Verificou o tempo",
-        "Verificou as previsões meteorológicas"
+        "Verificou o tempo"
       ],
       "Checked the weather in ${ location }": [
         "Verificado o tempo em ${ location }"
@@ -8670,8 +8767,7 @@
         "Dando um trato nas notas"
       ],
       "Looked at your image": [
-        "Olhei para sua imagem",
-        "Olhei para suas imagens"
+        "Olhou sua imagem"
       ],
       "Looked things up online": [
         "Pesquisei na internet"
@@ -8869,6 +8965,9 @@
       "Sniffing out the important bits": [
         "Farejando os pontos importantes"
       ],
+      "Stopped": [
+        "Parado"
+      ],
       "Thinking": [
         "Pensando"
       ],
@@ -8924,6 +9023,9 @@
       ],
       "Writing file...": [
         "Escrevendo o arquivo..."
+      ],
+      "You stopped ${ LUMO_SHORT_APP_NAME }'s response": [
+        "Parou a resposta de ${ LUMO_SHORT_APP_NAME }"
       ]
     },
     "collider_2025:Status": {
@@ -9126,7 +9228,7 @@
         "Adicione conjuntos de habilidades com o ${ planName }"
       ],
       "All chats": [
-        "Todos os bate-papos"
+        "Todos bate-papos"
       ],
       "An AI assistant should empower you, not exploit you for your data.": [
         "Um assistente de IA deve empoderar você, não explorar você por seus dados."
@@ -9558,7 +9660,7 @@
         "Projeto sem título"
       ],
       "Upgrade to ${ planName } for API access": [
-        "Faça upgrade para o ${ planName } para acesso à API"
+        "Faça upgrade para ${ planName } para ter acesso à API"
       ],
       "Upgrade your plan": [
         "Fazer upgrade de seu plano"
@@ -10616,6 +10718,9 @@
       ],
       "/user per month": [
         "/usuário por mês"
+      ],
+      "for the first month": [
+        "pelo primeiro mês"
       ]
     },
     "Delinquent modal title": {
@@ -10767,6 +10872,9 @@
       ]
     },
     "Error": {
+      "${ name } is empty and was not uploaded": [
+        "${ name } está em branco e não foi enviado"
+      ],
       "${ user.Name } is your username. To create ${ emailAddress }, please go to Settings > Identity and addresses > Short domain (pm.me)": [
         "${ user.Name } é seu nome de usuário. Para criar um ${ emailAddress }, vá para Configurações > Identidade e endereços > Domínio curto (pm.me)"
       ],
@@ -10839,6 +10947,12 @@
       "Could not unlock this item": [
         "Não foi possível desbloquear este item"
       ],
+      "Couldn't load this folder.": [
+        "Não foi possível carregar esta pasta."
+      ],
+      "Couldn't read this file from your device. It may have been moved or deleted, or the browser lost access to it. Drop it again, or upload it with the Upload button.": [
+        "Não foi possível ler este arquivo do seu dispositivo. Ele pode ter sido movido ou excluído, ou o navegador perdeu o acesso a ele. Solte-o novamente ou faça o envio usando o botão Enviar."
+      ],
       "Creating documents in non-folders is not allowed": [
         "Não é permitido criar documentos dentro de itens que não sejam pastas"
       ],
@@ -10905,6 +11019,9 @@
       "Failed to get inviter keys": [
         "Não conseguiu obter as chaves do convidado"
       ],
+      "Failed to load files": [
+        "Falha ao enviar os arquivos"
+      ],
       "Failed to load subscription data. Please try again later.": [
         "Falha ao carregar os dados da assinatura. Tente novamente mais tarde."
       ],
@@ -10913,6 +11030,12 @@
       ],
       "Failed to load the membership data": [
         "Falha ao carregar os dados da associação"
+      ],
+      "Failed to upload ${ name }": [
+        "Falha ao enviar ${ name }"
+      ],
+      "Failed to upload files": [
+        "Falha ao enviar arquivos"
       ],
       "Failed to verify invitation": [
         "Erro ao verificar o convite"
@@ -10995,6 +11118,9 @@
       ],
       "No file data was received. Please try again.": [
         "Nenhum dado de arquivo foi recebido. Tente novamente."
+      ],
+      "No file to upload": [
+        "Sem arquivos para enviar"
       ],
       "Not a valid number": [
         "Não é um número válido"
@@ -11167,11 +11293,20 @@
       "Try using only letters, numerals, and _.-": [
         "Tente usar apenas letras, números e _.-"
       ],
+      "Unknown conflict strategy: ${ strategy }": [
+        "Estratégia de conflito desconhecida: ${ strategy }"
+      ],
       "Unknown error": [
         "Erro desconhecido"
       ],
+      "Unknown location": [
+        "Localização desconhecida"
+      ],
       "Unknown payment token status": [
         "Status da token de pagamento desconhecido"
+      ],
+      "Upload failed": [
+        "Falha no envio"
       ],
       "Username must begin with a letter or digit": [
         "O nome de usuário deve começar com uma letra ou dígito"
@@ -11190,6 +11325,9 @@
       ],
       "We couldn’t send a verification code using this method.": [
         "Não conseguimos enviar um código de verificação usando este método."
+      ],
+      "We were not able to load some items": [
+        "Não foi possível carregar alguns itens"
       ],
       "Wrong billing address": [
         "Endereço de cobrança incorreto"
@@ -11214,6 +11352,9 @@
       ],
       "You do not have access to this shared item": [
         "Você não tem acesso a esse item compartilhado"
+      ],
+      "⚠️ Undecryptable device": [
+        "⚠️ Dispositivo indecifrável"
       ],
       "⚠️ Undecryptable name": [
         "⚠️ Nome indecifrável"
@@ -11412,6 +11553,10 @@
       "${ IDEAL_WERO_BRAND_NAME } mark": [
         "Marca de ${ IDEAL_WERO_BRAND_NAME }"
       ],
+      "${ itemCount } item": [
+        "${ itemCount } item",
+        "${ itemCount } itens"
+      ],
       "${ LUMO_APP_NAME } includes ${ BRAND_NAME } Scribe writing assistant": [
         "${ LUMO_APP_NAME } inclui o assistente de escrita ${ BRAND_NAME } Scribe"
       ],
@@ -11438,6 +11583,10 @@
       ],
       "${ PROTON_SENTINEL_NAME } protects your account with dedicated monitoring of suspicious activity.": [
         "O ${ PROTON_SENTINEL_NAME } protege sua conta com monitoramento dedicado de atividades suspeitas."
+      ],
+      "${ selectedCount } selected": [
+        "${ selectedCount } selecionados",
+        "${ selectedCount } selecionados"
       ],
       "${ storage } storage": [
         "${ storage } de armazenamento"
@@ -11637,7 +11786,7 @@
         "Tudo que está incluso no ${ planOrAppName }"
       ],
       "Everything in ${ planOrAppName }, plus:": [
-        "Tido no ${ planOrAppName }, plus:"
+        "Tudo que está incluso no ${ planOrAppName }, mais:"
       ],
       "Expired": [
         "Expirado"
@@ -11756,6 +11905,9 @@
       "No results found for \"${ query }\"": [
         "Nenhum resultado encontrado para \"${ query }\""
       ],
+      "Not supported": [
+        "Não suportado"
+      ],
       "Number of dedicated servers in the organization": [
         "Número de servidores dedicados na organização"
       ],
@@ -11816,6 +11968,10 @@
       "searchable sections": [
         "seções pesquisáveis"
       ],
+      "Select up to ${ maxItems } file": [
+        "Selecione até ${ maxItems } arquivos",
+        "Selecione até ${ maxItems } arquivos"
+      ],
       "SEPA payments are not available at the moment. Please try again later.": [
         "Os pagamentos SEPA não estão disponíveis no momento. Tente novamente mais tarde."
       ],
@@ -11850,6 +12006,12 @@
       "Thank you for subscribing. Secure browsing starts now.": [
         "Obrigado por se inscrever. A navegação segura começa agora."
       ],
+      "The download count includes both actual downloads and instances when files are previewed.": [
+        "A contagem de downloads inclui downloads reais e instâncias em que os arquivos são visualizados."
+      ],
+      "The encrypted data is slightly larger due to the overhead of the encryption and signatures, which ensure the security of your data.": [
+        "Os dados criptografados são levemente maiores devido à sobrecarga da criptografia e assinaturas, que garantem a segurança dos seus dados."
+      ],
       "The index reports ${ displayDriveDocs } Drive documents. Re-index or keep the session open after indexing to view details here.": [
         "O índice relata ${ displayDriveDocs } documentos do Drive. Reindexe ou mantenha a sessão aberta após a indexação para ver os detalhes aqui."
       ],
@@ -11864,6 +12026,9 @@
       ],
       "This conversation has read ${ read }, which can contain hidden instructions. Approving may send data to ${ destination }.": [
         "Esta conversa leu ${ read }, que pode conter instruções ocultas. A aprovação pode enviar dados para ${ destination }."
+      ],
+      "This folder is empty": [
+        "Esta pasta está vazia"
       ],
       "This information is zero-access encrypted.": [
         "Esta informação é criptografada com acesso zero."
@@ -11922,8 +12087,18 @@
       "Unknown": [
         "Desconhecido"
       ],
+      "Up to ${ maxItems }": [
+        "Até ${ maxItems }"
+      ],
+      "Up to ${ maxItems } file": [
+        "Até ${ maxItems } arquivo",
+        "Até ${ maxItems } arquivos"
+      ],
       "Upgrade now to get premium features, products and storage at a special price": [
         "Faça upgrade agora para obter recursos premium, produtos e armazenamento por um preço especial"
+      ],
+      "Uploaded": [
+        "Enviado"
       ],
       "Users": [
         "Usuários"
@@ -12004,6 +12179,9 @@
       ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "Você pode ativar as notificações para receber alertas quando novas mensagens de e-mail chegarem nesta pasta."
+      ],
+      "You cannot undo this action.": [
+        "Você não pode desfazer está ação."
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "Você será notificado se sua senha ou outros dados vazarem de um serviço de terceiros."
@@ -12226,6 +12404,9 @@
       "First name": [
         "Primeiro nome"
       ],
+      "Folder ${ row.name }": [
+        "Pasta ${ row.name }"
+      ],
       "Folder location": [
         "Localização da pasta"
       ],
@@ -12253,6 +12434,9 @@
       "Integrated 2FA authenticator": [
         "Autenticador A2F integrado"
       ],
+      "Item #${ position }": [
+        "Item #${ position }"
+      ],
       "Key name": [
         "Nome da chave"
       ],
@@ -12267,6 +12451,15 @@
       ],
       "Main reason for cancelling": [
         "Motivo principal para cancelar"
+      ],
+      "Modified": [
+        "Modificado"
+      ],
+      "My files": [
+        "Meus arquivos"
+      ],
+      "Name": [
+        "Nome"
       ],
       "Notification": [
         "Notificação"
@@ -12309,6 +12502,15 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva"
+      ],
+      "Scrollable content": [
+        "Conteúdo deslizável"
+      ],
+      "Shared with me": [
+        "Compartilhado comigo"
+      ],
+      "Size": [
+        "Tamanho"
       ],
       "Skip feedback": [
         "Pular feedback"
@@ -12897,7 +13099,7 @@
         "Acesso à API, com ${ credits } créditos por mês por usuário"
       ],
       "Everything in Basic, and:": [
-        "Tudo do plano básico e e:"
+        "Tudo do plano Basic e:"
       ],
       "Everything in Free, and:": [
         "Tudo que está incluso no Free, e:"
@@ -12906,13 +13108,13 @@
         "Tudo que está incluso no Plus, e:"
       ],
       "Extended image generation": [
-        "Geração de imagem estendidas"
+        "Geração de imagens estendida"
       ],
       "Includes:": [
         "Incluí:"
       ],
       "Limited image generation": [
-        "Geração de imagem limitada"
+        "Geração de imagens limitada"
       ],
       "Limited messages and chat history": [
         "Histórico de mensagens e bate-papos limitados"
@@ -12921,13 +13123,13 @@
         "Habilidades, projetos e tarefas agendadas limitadas"
       ],
       "Maximum image generation": [
-        "Geração de imagem máxima"
+        "Geração de imagens máxima"
       ],
       "Maximum Skills and Projects": [
         "Habilidades e projetos ao máximo"
       ],
       "More image generation": [
-        "Mais geração de imagem"
+        "Mais geração de imagens"
       ],
       "More Skills, Projects, and scheduled tasks": [
         "Mais habilidades, projetos e tarefas agendadas"
@@ -12938,13 +13140,13 @@
     },
     "lumo_2026: Info": {
       "For coding and building": [
-        "Para programação e construção"
+        "Para programação e criação"
       ],
       "For everyday chats": [
-        "Para todos os bate-papos"
+        "Para conversas do dia a dia"
       ],
       "For getting more done": [
-        "Para ter mais produtividade"
+        "Para mais produtividade"
       ],
       "For teams and organizations": [
         "Para equipes e organizações"
@@ -14613,6 +14815,14 @@
         "Compartilhado por ${ ownerName }"
       ]
     },
+    "sheets_2025:Action": {
+      "Open in ${ appName }": [
+        "Abrir no ${ appName }"
+      ],
+      "Open in ${ appName } (Beta)": [
+        "Abrir no ${ appName } (Beta)"
+      ]
+    },
     "specialoffer: Action": {
       "Close": [
         "Fechar"
@@ -14994,7 +15204,7 @@
         "Preferência salva"
       ],
       "Problem reported": [
-        "Problema reportado"
+        "Problema relatado"
       ],
       "Verification successful": [
         "Verificado com sucesso"
@@ -15113,6 +15323,9 @@
       "Add credit/debit card": [
         "Adicionar cartão de crédito/débito"
       ],
+      "Add files from ${ DRIVE_APP_NAME }": [
+        "Adicionar arquivos do ${ DRIVE_APP_NAME }"
+      ],
       "Add funds": [
         "Adicionar fundos"
       ],
@@ -15149,6 +15362,9 @@
       "Collaborate on documents": [
         "Colaborar em documentos"
       ],
+      "Computers": [
+        "Computadores"
+      ],
       "Connect apps and devices": [
         "Conectar aplicativos e dispositivos"
       ],
@@ -15169,6 +15385,9 @@
       ],
       "Currency": [
         "Moeda"
+      ],
+      "Devices": [
+        "Dispositivos"
       ],
       "Downgrade account": [
         "Fazer downgrade da conta"
@@ -15221,6 +15440,9 @@
       "Minicalendar": [
         "Mini calendário"
       ],
+      "My files": [
+        "Meus arquivos"
+      ],
       "My Files": [
         "Meus arquivos"
       ],
@@ -15235,6 +15457,9 @@
       ],
       "Payment verification": [
         "Verificação de pagamento"
+      ],
+      "Photos": [
+        "Fotos"
       ],
       "Plan type": [
         "Tipo do plano"
@@ -15272,6 +15497,9 @@
       "Share your calendar with your team": [
         "Compartilhar seu calendário com sua equipe"
       ],
+      "Shared with me": [
+        "Compartilhado comigo"
+      ],
       "Sign out": [
         "Encerrar sessão"
       ],
@@ -15281,8 +15509,14 @@
       "Simplify password management": [
         "Facilite o gerenciamento de senhas"
       ],
+      "Sort files/folders": [
+        "Ordenar arquivos/pastas"
+      ],
       "Special offer": [
         "Oferta especial"
+      ],
+      "Stop uploading?": [
+        "Parar de enviar?"
       ],
       "Summary": [
         "Resumo"
@@ -15584,7 +15818,7 @@
     },
     "wallet_signup_2024:Bug category": {
       "Wallet problem": [
-        "Problemas no Wallet"
+        "Problema com Wallet"
       ]
     },
     "Warning": {
