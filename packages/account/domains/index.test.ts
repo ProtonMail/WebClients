@@ -49,6 +49,8 @@ describe('domains', () => {
                         canReadDomains: !!(
                             permissions?.['account.domain.read'] || permissions?.['account.sso_config.read']
                         ),
+                        canReadMembers: !!permissions?.['account.user.read'],
+                        isOrganizationOwner: isOwner,
                     }
                 ),
             },
@@ -179,6 +181,8 @@ describe('domains', () => {
                 permissions: getOrgPermissions(['account.domain.read'], false),
                 role: USER_ROLES.MEMBER_ROLE,
                 canReadDomains: true,
+                canReadMembers: false,
+                isOrganizationOwner: false,
             })
         );
         expect(selectDomains(store.getState()).meta.fetchedAt).toBe(0);

@@ -27,12 +27,7 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserInvitations } from '@proton/account/userInvitations/hooks';
 import { EMPTY_ORG_PERMISSIONS } from '@proton/account/userPermissions';
-import {
-    AdminRolesUIState,
-    useAdminRolesUI,
-    useIsOrganizationOwner,
-    useUserPermissions,
-} from '@proton/account/userPermissions/hooks';
+import { AdminRolesUIState, useAdminRolesUI, useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useUserSettings } from '@proton/account/userSettings/hooks';
 import { FreeTrialCardModalFromUrl } from '@proton/activation/src/byoe/freeTrial/FreeTrialCardModalFromUrl';
 import FeatureTour from '@proton/components/components/featureTour/FeatureTour';
@@ -109,8 +104,7 @@ const MainContainerContent = () => {
     const [subscription, loadingSubscription] = useSubscription();
     const [allSubscriptions = [], loadingAllSubscriptions] = useAllSubscriptions();
     const [entitlements, loadingEntitlements] = useEntitlementChecksForOrgAndUser();
-    const [{ permissions }] = useUserPermissions();
-    const [isOrganizationOwner] = useIsOrganizationOwner();
+    const [{ permissions, isOrganizationOwner }] = useUserPermissions();
     const [adminRolesUIState] = useAdminRolesUI();
     const availableApps = useAvailableApps();
     const location = useLocation();

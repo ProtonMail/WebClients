@@ -13,7 +13,7 @@ import type { MspSubsidiary } from '@proton/shared/lib/interfaces/Msp';
 import { removeById } from '@proton/utils/removeById';
 import { upsertById } from '@proton/utils/upsertById';
 
-import { type UserPermissionsState, isOrganizationOwnerThunk } from '../userPermissions';
+import { type UserPermissionsState, userPermissionsThunk } from '../userPermissions';
 
 const name = 'mspSubsidiaries' as const;
 
@@ -30,8 +30,8 @@ const modelThunk = createAsyncModelThunk<Model, MspSubsidiariesState, ProtonThun
     miss: async ({ extraArgument, dispatch }) => {
         // The subsidiaries routes are MSP-owner only, IT Managers (non-owner members of the MSP
         // org) get an empty list here and are shown their managed organizations instead.
-        const isOwner = await dispatch(isOrganizationOwnerThunk());
-        if (!isOwner) {
+        const { isOrganizationOwner } = await dispatch(userPermissionsThunk());
+        if (!isOrganizationOwner) {
             return [];
         }
         const subsidiaries = await getAllMspSubsidiaries(extraArgument.api);

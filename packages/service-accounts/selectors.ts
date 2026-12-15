@@ -101,7 +101,7 @@ export const selectServiceAccountPermissions = createSelector(
             canUpdate,
             canDelete: !!permissions?.['account.service_account.delete'],
             canEdit: canManage || canUpdate,
-            canReadMembers: !!permissions?.['account.user.read'],
+            canReadMembers: !!userPermissions.value?.canReadMembers,
             tokenCreationDisabled,
             showUnlockOrgKeyWarning: !loadingOrgKey && (hasCreatePermission || canManage) && !hasOrgKey,
         };

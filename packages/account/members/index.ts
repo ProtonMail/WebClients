@@ -105,7 +105,7 @@ export const canFetchMembers = async (
     dispatch: ThunkDispatch<MembersState, ProtonThunkArguments, UnknownAction>
 ): Promise<boolean> => {
     const userPermission = await dispatch(userPermissionsThunk());
-    return !!userPermission.permissions?.['account.user.read'];
+    return userPermission.canReadMembers;
 };
 
 const getMemberFromState = (state: ModelState<EnhancedMember[]>, target: Member) => {
