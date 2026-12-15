@@ -9,7 +9,7 @@ import { formatSize } from './labels';
 import type { PickedFile } from './types';
 
 type Props = {
-    files: PickedFile[];
+    files: (PickedFile & { revisionUid?: string })[];
     onRemove: (uid: string) => void;
     /** Phone: bigger text and 44px round remove buttons. */
     isPhone?: boolean;
@@ -24,7 +24,12 @@ export const SelectedFilesList = ({ files, onRemove, isPhone = false }: Props) =
                 className={clsx('flex flex-nowrap items-center gap-3', isPhone ? 'min-h-custom' : 'py-1.5 pl-4 pr-2')}
                 style={isPhone ? { '--min-h-custom': '3.5rem' } : undefined}
             >
-                <FilePickerItemIcon mediaType={file.mediaType} size={isPhone ? 5 : 4} className="shrink-0" />
+                <FilePickerItemIcon
+                    mediaType={file.mediaType}
+                    revisionUid={file.revisionUid}
+                    size={isPhone ? 5 : 4}
+                    className="shrink-0"
+                />
                 <div className="flex-1 flex flex-column flex-nowrap">
                     <span className={clsx('text-ellipsis', isPhone && 'text-lg')} title={file.name}>
                         {file.name}
