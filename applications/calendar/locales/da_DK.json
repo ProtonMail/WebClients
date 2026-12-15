@@ -359,6 +359,9 @@
       "Done": [
         "Udført"
       ],
+      "downgrade to ${ PLAN_NAMES[PLANS.PASS_BASIC] }": [
+        "nedgrader til ${ PLAN_NAMES[PLANS.PASS_BASIC] }"
+      ],
       "Download": [
         "Download"
       ],
@@ -1045,6 +1048,9 @@
       ],
       "Yes, I'll attend": [
         "Ja, jeg deltager"
+      ],
+      "Yes, it was me": [
+        "Ja, det var mig"
       ],
       "You can't send vCard files of more than ${ maxAttachments } contacts": [
         "Du kan højst sende vCard-filer med ${ maxAttachments } kontaktpersoner",
@@ -4596,6 +4602,9 @@
       ]
     },
     "Header": {
+      "App": [
+        "App"
+      ],
       "Contacts": [
         "Kontakter"
       ],
@@ -4619,6 +4628,9 @@
       ],
       "Security Center": [
         "Sikkerhedscenter"
+      ],
+      "Time": [
+        "Tidspunkt"
       ],
       "Username": [
         "Brugernavn"
@@ -4998,6 +5010,10 @@
         "${ contactsLength } kontakt",
         "${ contactsLength } kontakter"
       ],
+      "${ daysRemaining } day": [
+        "${ daysRemaining } dag",
+        "${ daysRemaining } dage"
+      ],
       "${ firstItems } and ${ lastItem }": [
         "${ firstItems } og ${ lastItem }"
       ],
@@ -5052,6 +5068,10 @@
       "${ providerFoldersNumLocalized } label found in Gmail": [
         "${ providerFoldersNumLocalized } etiket fundet i Gmail",
         "${ providerFoldersNumLocalized } etiketter fundet i Gmail"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } nyt login på din ${ BRAND_NAME }-konto skal godkendes af dig.",
+        "${ requestCount } nye logins på din ${ BRAND_NAME }-konto skal godkendes af dig."
       ],
       "${ selectedCalendarsTotal } of ${ providerCalendars.length } calendar": [
         "${ selectedCalendarsTotal } af ${ providerCalendars.length } kalender",
@@ -5133,6 +5153,9 @@
       ],
       "A secure connection is essential when working remotely. A VPN protects company data from cyber threats and keeps your work private.": [
         "En sikker forbindelse er afgørende, når der arbejdes eksternt. En VPN beskytter virksomhedsdata mod cybertrusler og holder dit arbejde privat."
+      ],
+      "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
+        "Der er blevet foretaget et forsøg på at logge ind på din ${ BRAND_NAME }-konto med din adgangskode. Bekræft, at det var dig, for at fortsætte."
       ],
       "A user is an account associated with a single username, mailbox, and person": [
         "En bruger er en konto, der er knyttet til et enkelt brugernavn, en enkelt postkasse og en enkelt person"
@@ -5972,6 +5995,9 @@
       "Share this page to let others book time in your calendar. You can find and edit it in the sidebar under Booking pages.": [
         "Del denne side for at lade andre reservere tid i din kalender. Du kan finde og redigere den i sidebjælken under reservationssider."
       ],
+      "Sign-in approved": [
+        "Login godkendt"
+      ],
       "Some governments block or restrict access to certain websites. A VPN helps bypass censorship while keeping your activity and identity private.": [
         "Nogle regeringer blokerer eller begrænser adgangen til visse websteder. En VPN hjælper med at omgå censur, samtidig med at din aktivitet og identitet holdes privat."
       ],
@@ -6188,6 +6214,9 @@
       ],
       "Version number successfully copied to clipboard": [
         "Versionsnummer er kopieret til udklipsholder"
+      ],
+      "View request": [
+        "Se anmodning"
       ],
       "Visa Secure logo": [
         "Visa Secure-logo"
@@ -6423,6 +6452,9 @@
       "Your ${ plan } subscription will be replaced with ${ PASS_SHORT_APP_NAME } Lifetime. The remaining balance of your subscription will be added to your account. ${ PASS_SHORT_APP_NAME } lifetime deal has no renewal price, it's a one-time payment for lifetime access to ${ PASS_SHORT_APP_NAME }.": [
         "Dit ${ plan }-abonnement vil blive erstattet af ${ PASS_SHORT_APP_NAME } Lifetime. Den resterende del af dit abonnement vil blive tilføjet til din konto. ${ PASS_SHORT_APP_NAME } livstidsaftalen har ingen fornyelsespris, det er en engangsbetaling for livstidsadgang til ${ PASS_SHORT_APP_NAME }."
       ],
+      "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
+        "Din adgang bliver snart begrænset. ${ subscribeLink } for at beholde fordelene fra ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } eller ${ downgradeLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "Din konto har mindst én forfalden faktura. Din adgang vil snart blive begrænset. ${ payInvoiceLink }"
       ],
@@ -6461,6 +6493,9 @@
       ],
       "Your free trial was successfully converted to a monthly subscription. Your renewal date is ${ nextBillingDate }.": [
         "Din gratis prøveperiode blev konverteret til et månedligt abonnement. Din fornyelsesdato er ${ nextBillingDate }."
+      ],
+      "Your free trial will end in ${ daysRemainingText }. ${ subscribeLink } before ${ trialEndsOnFormatted } to keep your ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits.": [
+        "Din gratis prøveversion udløber om ${ daysRemainingText }. ${ subscribeLink } før ${ trialEndsOnFormatted } for at beholde fordelene ved ${ PLAN_NAMES[PLANS.PASS_BUSINESS] }."
       ],
       "Your information was found on ${ displayedDate }": [
         "Dine oplysninger blev fundet ${ displayedDate }"
@@ -7034,6 +7069,9 @@
       "Let others know if you have a conflict, will be late, or can’t wait for the event.": [
         "Giv andre besked, hvis du har en konflikt, bliver forsinket eller ikke kan vente på begivenheden."
       ],
+      "Let our AI help with this request": [
+        "Lad vores AI hjælpe med denne forespørgsel"
+      ],
       "Location": [
         "Placering"
       ],
@@ -7157,6 +7195,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Genève"
+      ],
+      "Scrollable content": [
+        "Indhold, der kan scrolles"
       ],
       "Secondary": [
         "Sekundær"
@@ -8014,6 +8055,10 @@
         "${ n } brugerdefineret e-maildomæne",
         "${ n } brugerdefinerede e-maildomæner"
       ],
+      "${ n } device": [
+        "${ n } enhed",
+        "${ n } enheder"
+      ],
       "${ n } email address": [
         "${ n } e-mailadresse",
         "${ n } e-mailadresser/aliaser"
@@ -8391,6 +8436,9 @@
       "Unlimited folders, labels, and filters": [
         "Ubegrænsede mapper, etiketter og filtre"
       ],
+      "Unlimited items": [
+        "Ubegrænset elementer"
+      ],
       "Unlimited labels": [
         "Ubegrænsede etiketter"
       ],
@@ -8519,6 +8567,9 @@
       ],
       "For next-level password management and identity protection.": [
         "For avanceret adgangskodehåndtering og identitetsbeskyttelse."
+      ],
+      "Free forever for small teams to securely share accounts and manage users.": [
+        "Gratis for evigt til mindre teams til sikkert at dele konti og administrere brugere."
       ],
       "Pay once, secure your passwords and identity forever.": [
         "Betal én gang, beskyt dine adgangskoder og identitet for evigt."
@@ -9372,10 +9423,33 @@
         "${ upsellPlanTitle } abonnement"
       ]
     },
+    "pass_signup_2024: Action": {
+      "Confirm downgrade": [
+        "Bekræft nedgradering"
+      ],
+      "Keep ${ passBusinessPlanTitle }": [
+        "Behold ${ passBusinessPlanTitle }"
+      ]
+    },
     "pass_signup_2024: Info": {
       "${ n } user account": [
         "${ n } brugerkonto",
         "${ n } brugerkonti"
+      ],
+      "${ PASS_BASIC_DEVICES } device per user": [
+        "${ PASS_BASIC_DEVICES } enhed per bruger",
+        "${ PASS_BASIC_DEVICES } enheder per bruger"
+      ],
+      "${ PASS_BASIC_MAX_USERS }-seat limit": [
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } plads",
+        "Maksimalt ${ PASS_BASIC_MAX_USERS } pladser"
+      ],
+      "${ PASS_BASIC_VAULTS } vault per user": [
+        "${ PASS_BASIC_VAULTS } boks per bruger",
+        "${ PASS_BASIC_VAULTS } bokse per bruger"
+      ],
+      "${ passBasicPlanTitle } is free. Your account stays active. Your passwords, passkeys, and notes are safe in your vault, ready to autofill.": [
+        "${ passBasicPlanTitle } er gratis. Din konto forbliver aktiv. Dine adgangskoder, adgangsnøgler og noter forbliver sikre i din boks – klare til at autofyldes."
       ],
       "Activity log": [
         "Aktivitetslog"
@@ -9389,8 +9463,34 @@
       "File attachments (up to 10GB)": [
         "Filvedhæftninger (op til 10 GB)"
       ],
+      "No ${ DARK_WEB_MONITORING_NAME }": [
+        "Ingen ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "No policy management": [
+        "Ingen politikadministration"
+      ],
+      "No reporting": [
+        "Ingen rapportering"
+      ],
       "Team policies": [
         "Team-policer"
+      ],
+      "Unlimited devices": [
+        "Ubegrænset antal enheder"
+      ],
+      "Unlimited seats": [
+        "Ubegrænsede pladser"
+      ],
+      "Unlimited vaults": [
+        "Ubegrænsede bokse"
+      ],
+      "You'll lose access to:": [
+        "Du mister adgang til:"
+      ]
+    },
+    "pass_signup_2024: Title": {
+      "Downgrade to ${ passBasicPlanTitle }": [
+        "Nedgrader til ${ passBasicPlanTitle }"
       ]
     },
     "PassFamilyPlan2024": {
@@ -9894,7 +9994,7 @@
         "Adgangskode"
       ],
       "Please describe the problem and include any error messages": [
-        "Beskriv problemet og medtag evt. fejlmeddelelser"
+        "Beskriv problemet og angiv eventuelle fejlmeddelelser"
       ],
       "Please select a country": [
         "Vælg venligst et land"
@@ -11609,6 +11709,9 @@
       "Are you sure?": [
         "Er du sikker?"
       ],
+      "Are you trying to sign in?": [
+        "Prøver du at logge ind?"
+      ],
       "Auto-deletion is active": [
         "Automatisk sletning er aktiv"
       ],
@@ -12136,6 +12239,9 @@
       ],
       "Sign out": [
         "Log ud"
+      ],
+      "Sign-in blocked": [
+        "Login blokeret"
       ],
       "Simplify email distribution": [
         "Forenkl e-maildistribution"
