@@ -629,3 +629,84 @@ describe('forbidden plan transitions with the Lumo purchase rules', () => {
         });
     });
 });
+
+describe('Meet Professional pick on a plan with a Meet add-on', () => {
+    const plansMap = PLANS_MAP;
+    const pickMeet = (subscription: Subscription, lumoMultiSubscriptions: boolean) =>
+        getIsPlanTransitionForbidden({
+            planIDs: { [PLANS.MEET]: 1 },
+            plansMap,
+            multiSubscriptionContext: buildMultiSubscriptionContext([subscription], lumoMultiSubscriptions),
+        });
+
+    const multiUserPersonalPlans = [
+        { plan: PLANS.DUO, meetAddon: ADDON_NAMES.MEET_DUO, users: 2 },
+        { plan: PLANS.FAMILY, meetAddon: ADDON_NAMES.MEET_FAMILY, users: 6 },
+        { plan: PLANS.PASS_FAMILY, meetAddon: ADDON_NAMES.MEET_PASS_FAMILY, users: 6 },
+    ] as const;
+
+    describe.each([false, true])('with the Lumo purchase rules flag %s', (lumoMultiSubscriptions) => {
+        it.each(multiUserPersonalPlans)(
+            'adds one Meet seat per user of $plan without Meet',
+            ({ plan, meetAddon, users }) => {
+                expect(pickMeet(buildSubscription(plan), lumoMultiSubscriptions)).toEqual({
+                    type: 'meet-plus',
+                    newPlanName: plan,
+                    newPlanIDs: { [plan]: 1, [meetAddon]: users },
+                });
+            }
+        );
+
+        it.each(multiUserPersonalPlans)(
+            'keeps one Meet seat per user of $plan that already has them',
+            ({ plan, meetAddon, users }) => {
+                const planIDs = { [plan]: 1, [meetAddon]: users };
+
+                expect(pickMeet(buildSubscription(planIDs), lumoMultiSubscriptions)).toEqual({
+                    type: 'meet-plus',
+                    newPlanName: plan,
+                    newPlanIDs: planIDs,
+                });
+            }
+        );
+
+        it.each(multiUserPersonalPlans)(
+            'adds one Meet seat per user of $plan whose Meet removal is scheduled',
+            ({ plan, meetAddon, users }) => {
+                const subscription = buildSubscription(
+                    { [plan]: 1, [meetAddon]: users },
+                    { UpcomingSubscription: buildSubscription(plan) }
+                );
+
+                expect(pickMeet(subscription, lumoMultiSubscriptions)).toEqual({
+                    type: 'meet-plus',
+                    newPlanName: plan,
+                    newPlanIDs: { [plan]: 1, [meetAddon]: users },
+                });
+            }
+        );
+
+        it.each([
+            { plan: PLANS.MAIL, meetAddon: ADDON_NAMES.MEET_MAIL },
+            { plan: PLANS.BUNDLE, meetAddon: ADDON_NAMES.MEET_BUNDLE },
+            { plan: PLANS.PASS, meetAddon: ADDON_NAMES.MEET_PASS },
+        ] as const)('adds one Meet seat to single-user $plan', ({ plan, meetAddon }) => {
+            expect(pickMeet(buildSubscription(plan), lumoMultiSubscriptions)).toEqual({
+                type: 'meet-plus',
+                newPlanName: plan,
+                newPlanIDs: { [plan]: 1, [meetAddon]: 1 },
+            });
+        });
+
+        it.each([
+            { plan: PLANS.MAIL_PRO, memberAddon: ADDON_NAMES.MEMBER_MAIL_PRO, meetAddon: ADDON_NAMES.MEET_MAIL_PRO },
+            { plan: PLANS.PASS_PRO, memberAddon: ADDON_NAMES.MEMBER_PASS_PRO, meetAddon: ADDON_NAMES.MEET_PASS_PRO },
+        ] as const)('adds one Meet seat to B2B $plan with 5 users', ({ plan, memberAddon, meetAddon }) => {
+            expect(pickMeet(buildSubscription({ [plan]: 1, [memberAddon]: 4 }), lumoMultiSubscriptions)).toEqual({
+                type: 'meet-plus',
+                newPlanName: plan,
+                newPlanIDs: { [plan]: 1, [memberAddon]: 4, [meetAddon]: 1 },
+            });
+        });
+    });
+});
