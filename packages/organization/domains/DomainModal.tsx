@@ -357,7 +357,12 @@ const DomainModal = ({ domain, domainAddresses = [], ...rest }: Props) => {
         if (step === STEPS.DKIM && domainModel) {
             return {
                 section: (
-                    <DKIMSection domain={domainModel} records={dnsRecords.dkim} dnsSettingsLink={dnsSettingsLink} />
+                    <DKIMSection
+                        domain={domainModel}
+                        records={dnsRecords.dkim}
+                        dnsSettingsLink={dnsSettingsLink}
+                        zoneManager={zoneManager}
+                    />
                 ),
                 submit: undefined,
                 onSubmit: next,
