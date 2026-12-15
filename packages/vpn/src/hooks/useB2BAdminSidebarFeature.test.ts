@@ -8,7 +8,6 @@ import { useSubscription } from '@proton/account/subscription/hooks';
 import { useUser } from '@proton/account/user/hooks';
 import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { defineSidebar } from '@proton/nav/api/defineSidebar';
-import { useFlag } from '@proton/unleash/useFlag';
 
 import { resolveNavigation } from '../definitions/routes';
 import { useB2BAdminSidebarFeature } from './useB2BAdminSidebarFeature';
@@ -40,7 +39,6 @@ const mockUseAllSubscriptions = useAllSubscriptions as MockedFunction<any>;
 const mockUseOrganization = useOrganization as MockedFunction<any>;
 const mockUseUserPermissions = useUserPermissions as MockedFunction<any>;
 const mockUseEntitlementChecks = useEntitlementChecksForOrgAndUser as MockedFunction<any>;
-const mockUseFlag = useFlag as MockedFunction<typeof useFlag>;
 const mockDefineSidebar = defineSidebar as MockedFunction<any>;
 
 const user = { ID: 'user' };
@@ -58,7 +56,6 @@ describe('useB2BAdminSidebarFeature', () => {
         mockUseOrganization.mockReturnValue([organization, false]);
         mockUseUserPermissions.mockReturnValue([{ permissions }, false]);
         mockUseEntitlementChecks.mockReturnValue([entitlements, false]);
-        mockUseFlag.mockReturnValue(true);
         mockDefineSidebar.mockReturnValue('sidebar-tree');
     });
 
@@ -90,14 +87,6 @@ describe('useB2BAdminSidebarFeature', () => {
 
             expect(result.current).toEqual({ enabled: false, loading: true, routes: undefined });
         });
-    });
-
-    it('is disabled and settled when the feature flag is off', () => {
-        mockUseFlag.mockReturnValue(false);
-
-        const { result } = renderHook(() => useB2BAdminSidebarFeature({ prefix: '/vpn' }));
-
-        expect(result.current).toEqual({ enabled: false, loading: false, routes: undefined });
     });
 
     it('is disabled and settled when the user holds no organization permission', () => {

@@ -10,16 +10,13 @@ import { useUserPermissions } from '@proton/account/userPermissions/hooks';
 import { useConfig } from '@proton/app-context/useConfig';
 import type { SidebarTree } from '@proton/components/components/sidebar/nav/interface';
 import { useRecoverySidebarNotification } from '@proton/components/hooks/useRecoveryIndicators';
-import useEffectOnce from '@proton/hooks/useEffectOnce';
 import { applyPrefix } from '@proton/nav/api/applyPrefix';
 import { defineSearchOptions } from '@proton/nav/api/defineSearchOptions';
 import { defineSidebar } from '@proton/nav/api/defineSidebar';
 import type { NavResolved } from '@proton/nav/types/nav';
 import { hasNoOrgPermissions } from '@proton/shared/lib/helpers/orgPermissions';
-import { removeItem } from '@proton/shared/lib/helpers/storage';
 import { useFlag } from '@proton/unleash/useFlag';
 
-import { constants } from '../../constants';
 import { resolveNavigation } from '../definitions/routes';
 
 type Args = {
@@ -53,7 +50,6 @@ export const useB2BAdminSidebarFeature = ({
         isOrganizationLoading ||
         isEntitlementsLoading ||
         permissions === null;
-    const isEnabled = useFlag('B2BSidebarRefreshEnabled');
     const { APP_NAME } = useConfig();
     const recoveryNotification = useRecoverySidebarNotification();
     const [{ isDataRecoveryAvailable }] = useIsDataRecoveryAvailable();
@@ -65,19 +61,13 @@ export const useB2BAdminSidebarFeature = ({
     const NewScheduleOption = useFlag('NewScheduleOption');
     const B2BAlwaysOnEnabled = useFlag('B2BAlwaysOnEnabled');
 
-    useEffectOnce(() => {
-        removeItem(constants.AdminSidebarStorageKey);
-        removeItem(constants.AdminSidebarFeedbackKey);
-        removeItem(constants.AdminSidebarSpotlightKey);
-    }, []);
-
     const disabled = (loading: boolean) => ({ enabled: false as const, routes: undefined, loading });
 
     if (skip || !subscription || !allSubscriptions || !organization || !permissions) {
         return disabled(true);
     }
     const hasVpnOrganization = entitlements.isVpnB2B;
-    if (!isEnabled || !hasVpnOrganization || hasNoOrgPermissions(permissions)) {
+    if (!hasVpnOrganization || hasNoOrgPermissions(permissions)) {
         return disabled(false);
     }
 
