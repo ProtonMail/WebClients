@@ -1619,6 +1619,9 @@
       ],
       "Your PIN code was removed by another ${ PASS_APP_NAME } client": [
         "Din PIN-kod togs bort av en annan ${ PASS_APP_NAME }-klient"
+      ],
+      "Failed to update members' access expiration.": [
+        "Det gick inte att uppdatera utgångsdatumet för medlemmars åtkomst."
       ]
     },
     "Error message": {
@@ -3152,6 +3155,21 @@
       ],
       "Your session could not be authorized.": [
         "Din session kunde inte auktoriseras."
+      ],
+      "A technical user could still extract them from their device, so change passwords when you remove access.": [
+        "En teknisk användare kunde fortfarande extrahera dem från deras enhet, så byt lösenord när du tar bort tillgången."
+      ],
+      "Members' access expiration updated": [
+        "Utgångsdatum för medlemmars åtkomst har uppdaterats"
+      ],
+      "Some members have an access expiration": [
+        "Vissa medlemmar har ett utgångsdatum för sin åtkomst"
+      ],
+      "This only applies to viewers, editors and admins can always see passwords.": [
+        "Detta gäller bara läsare, redaktörer och administratörer kan alltid se lösenord"
+      ],
+      "Viewers can still autofill. They can't however see or copy passwords.": [
+        "Läsare kan fortfarande fylla i automatiskt. De kan inte se eller kopiera lösenord."
       ]
     },
     "Keyboard key": {
@@ -5670,6 +5688,9 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Du håller på att ta bort ${ aliasCount } alias permanent.",
         "Du håller på att ta bort ${ aliasCount } alias permanent."
+      ],
+      "Access expiration": [
+        "Åtkomstens utgång"
       ]
     },
     "Title_cloned_item": {
