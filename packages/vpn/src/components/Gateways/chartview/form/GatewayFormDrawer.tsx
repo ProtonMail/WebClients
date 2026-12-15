@@ -12,20 +12,21 @@ import { InputField as InputFieldTwo } from '@proton/components/components/v2/fi
 import { GatewayCountrySelection } from '../../GatewayCountrySelection';
 import { useGatewaysChartViewContext } from '../GatewaysChartViewContext';
 import { GatewayFormSection } from './GatewayFormSection';
-import { summariseServers } from './gatewayFormSummary';
+import { GatewayAccessSelection } from './access/GatewayAccessSelection';
+import { summariseAccess, summariseServers } from './gatewayFormSummary';
 import { GatewayNameChecklist } from './name/GatewayNameChecklist';
 import { useGatewayForm } from './useGatewayForm';
 
 import './GatewayFormDrawer.scss';
 
-type GatewayFormSectionName = 'servers';
+type GatewayFormSectionName = 'servers' | 'users';
 
 interface Props extends ModalStateProps {
     otherGatewayNames: readonly string[];
 }
 
 export const GatewayFormDrawer = ({ otherGatewayNames, ...modalProps }: Props) => {
-    const { locations, ownedCount, usedCount, countryOptions } = useGatewaysChartViewContext();
+    const { locations, ownedCount, usedCount, users, groups, countryOptions } = useGatewaysChartViewContext();
     const { model, changeModel, nameRules, addedCount, deletedDedicatedIPs, deletedIpsLoading } =
         useGatewayForm(otherGatewayNames);
 
@@ -81,6 +82,21 @@ export const GatewayFormDrawer = ({ otherGatewayNames, ...modalProps }: Props) =
                                     changeModel={changeModel}
                                 />
                             )}
+                        </GatewayFormSection>
+
+                        <GatewayFormSection
+                            title={c('Label').t`Users`}
+                            summary={summariseAccess(model)}
+                            summaryWhileOpen
+                            open={openSection === 'users'}
+                            onToggle={() => toggleSection('users')}
+                        >
+                            <GatewayAccessSelection
+                                users={users}
+                                groups={groups}
+                                model={model}
+                                changeModel={changeModel}
+                            />
                         </GatewayFormSection>
                     </div>
                 </div>
