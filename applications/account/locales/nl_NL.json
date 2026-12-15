@@ -148,6 +148,9 @@
       "Desktop and mobile apps": [
         "Desktop- en mobiele apps"
       ],
+      "Digital legacy": [
+        "Digitaal achterhaald"
+      ],
       "Downgrade to Free": [
         "Downgraden naar Free"
       ],
@@ -400,6 +403,9 @@
       ],
       "Activate ${ user.Name }@pm.me": [
         "Activeer ${ user.Name }@pm.me."
+      ],
+      "Activate free trial": [
+        "Activeer proefperiode"
       ],
       "Activate organization key": [
         "Organisatiesleutel activeren"
@@ -2342,14 +2348,8 @@
       "Upgrade to connect": [
         "Upgrade om verbinding te maken"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Upgrade om ${ PROTON_SENTINEL_NAME } in te schakelen"
-      ],
       "Upgrade to Professional": [
         "Upgraden naar Professional"
-      ],
-      "Upgrade to view all": [
-        "Upgrade om volledig te bekijken"
       ],
       "Upgrade your plan": [
         "Upgrade uw abonnement"
@@ -5556,6 +5556,10 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "De end-to-end-versleuteling van ${ BRAND_NAME } betekent dat alleen u uw gegevens kunt ontgrendelen. Stel nu herstelopties in om ervoor te zorgen dat u nooit de toegang verliest."
       ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_MONTHS } maand ${ mailPlusName }, gratis. ${ plan.todayPrice } vandaag.",
+        "${ BYOE_FREE_TRIAL_MONTHS } maanden ${ mailPlusName }, gratis. ${ plan.todayPrice } vandaag."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "Met ${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } kunt u samenwerken met anderen in een veilige, versleutelde omgeving."
       ],
@@ -5637,15 +5641,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "E-mails die naar ${ connectedAddressText } worden verzonden, verschijnen nu in ${ MAIL_APP_NAME }."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Schakel ${ PROTON_SENTINEL_NAME } in om toegang te krijgen tot deze functies"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Schakel gedetailleerde gebeurtenissen en ${ PROTON_SENTINEL_NAME } in om toegang te krijgen tot deze functies"
-      ],
-      "Enable detailed events to access these features": [
-        "Schakel gedetailleerde gebeurtenissen in om toegang te krijgen tot deze functies"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Moedig het gebruik van tweestapsverificatie in uw organisatie aan voor extra beveiliging."
       ],
@@ -5712,6 +5707,9 @@
       "Methods that include both password reset and data recovery.": [
         "Methoden die zowel wachtwoordherstel als gegevensherstel omvatten."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitoren en geavanceerde verdediging tegen aanvallen."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "De meeste problemen kunnen binnen enkele minuten worden opgelost met onze stapsgewijze handleidingen."
       ],
@@ -5748,6 +5746,9 @@
       "Set up auto-forwarding to redirect incoming emails to another email address.": [
         "Stel automatisch doorsturen van inkomende e-mails in op een ander e-mailadres."
       ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Deel foutenlogs met ${ BRAND_NAME }"
+      ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Vereenvoudig het synchroniseren en plannen met gedeelde agenda's."
       ],
@@ -5756,6 +5757,9 @@
       ],
       "The link to sign out on all your devices has expired. Try signing in again to receive a new one.": [
         "De koppeling om op al uw apparaten uit te loggen is verlopen. Probeer opnieuw in te loggen om een nieuwe te ontvangen."
+      ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Daarna ${ monthlyPrice } per maand. U kunt op elk moment annuleren."
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Hiermee krijgt u weer toegang tot uw ${ BRAND_NAME } account, maar uw versleutelde gegevens worden niet hersteld."
@@ -7719,9 +7723,6 @@
       "File has no revision": [
         "Bestand heeft geen revisie"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Bestand is te groot. Uw logo moet 30 KB of kleiner zijn."
-      ],
       "Filter with this name already exists": [
         "Filter met deze naam bestaat reeds"
       ],
@@ -8227,12 +8228,6 @@
       "The email addresses do not match": [
         "De e-mailadressen komen niet overeen"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Het bestand is te groot, de maximale grootte is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Het bestand is te klein, de minimale grootte is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "De mapnaam is ongeldig. Kies een andere naam."
       ],
@@ -8430,6 +8425,12 @@
       ],
       "We couldn't sign you in": [
         "We konden u niet aanmelden"
+      ],
+      "We couldn't start your free trial. Please try again.": [
+        "We konden uw gratis proefperiode niet starten. Probeer opnieuw."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "We konden uw kaart niet verifiëren. Controleer de kaartgegevens of probeer met een andere kaart."
       ],
       "We couldn’t send a verification code using this method.": [
         "We konden via deze methode geen verificatiecode verzenden."
@@ -8685,9 +8686,6 @@
       ],
       "Check your internet connection and try again.": [
         "Controleer uw internetverbinding en probeer het opnieuw."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Schakel de accountmonitor in om afspraken te laden."
       ],
       "Error: ${ errorMessage }": [
         "Fout: ${ errorMessage }"
@@ -9374,9 +9372,6 @@
       ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Gebruik de vingerafdruk, het gezicht, de pincode of de schermvergrendeling van dit apparaat"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Verifieer uw identiteit met een fysieke U2F of FIDO2 beveiligingssleutel"
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "U heeft het maximum van ${ maxSecurityKeyLength } beveiligingssleutel bereikt.",
@@ -10548,6 +10543,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "${ BRAND_NAME }'s versleutelingstechnologie betekent dat niemand toegang heeft tot uw wachten - zelfs wij niet."
       ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
+        "${ BYOE_FREE_TRIAL_MONTHS } maand gratis",
+        "${ BYOE_FREE_TRIAL_MONTHS } maanden gratis"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } vereist een ${ BRAND_NAME } adres voor veilige afspraak synchronisatie en versleuteling. ${ claimAddressButton }."
       ],
@@ -10920,6 +10919,10 @@
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } Meer",
         "+ ${ invisibleCount } Meer"
+      ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "+ ${ plusAddresses } e-mailadres en uw eigen domeinnaam",
+        "+ ${ plusAddresses } e-mailadressen en uw eigen domeinnaam"
       ],
       "1 device per user": [
         "1 apparaat per gebruiker"
@@ -12237,6 +12240,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Geef uw openbare sleutel aan uw vrienden, of publiceer deze online, zodat iedereen u end-to-end versleutelde e-mail kan sturen!"
       ],
+      "Gmail connected": [
+        "Gmail geconnecteerd"
+      ],
       "Go back to **${ applicationName }** and sign in again.": [
         "Ga terug naar **${ applicationName }** en log opnieuw in."
       ],
@@ -12436,6 +12442,9 @@
       ],
       "Important: Please make sure you save the recovery codes. Otherwise you can permanently lose access to your account if you lose your two-factor authentication device.": [
         "Belangrijk: Zorg ervoor dat u de herstelcodes opslaat. Anders kunt u permanent toegang tot uw account verliezen als u uw tweestapsverificatieapparaat kwijtraakt."
+      ],
+      "Importing in the background.": [
+        "Importeren gebeurt in de achtergrond."
       ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "Het importeren van uw gegevens van ${ fromEmail } naar ${ toEmail }."
@@ -12861,6 +12870,9 @@
       "No users to display": [
         "Geen gebruikers om weer te geven"
       ],
+      "None selected": [
+        "Geen geselecteerd"
+      ],
       "Not a valid URL": [
         "Ongeldige link"
       ],
@@ -12872,6 +12884,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Niet correct gedetecteerd? Kies uw provider uit de lijst."
+      ],
+      "Not recorded": [
+        "Niet vastgelegd"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Er verandert niets in uw andere ${ BRAND_NAME }-account."
@@ -13122,9 +13137,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Wacht tot uw wijzigingen gesynchroniseerd zijn met de server."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "Plus ${ numOfBreaches } meer"
       ],
       "Plus or Visionary subscription required": [
         "Plus- of Visionary-abonnement vereist"
@@ -13871,9 +13883,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Dit verwijdert permanent alle gegevens en e-mailadressen die aan deze gebruiker zijn gekoppeld."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Dit zal uw account en alle bijbehorende gegevens permanent verwijderen. U zult dit account niet kunnen heractiveren."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Dit zal het apparaat **${ name }** afwijzen, die proberen in te loggen op uw ${ BRAND_NAME } account op **${ date }**."
       ],
@@ -14093,9 +14102,6 @@
       "Unknown app": [
         "Onbekende app"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Tenzij u uitlogt of uw wachtwoord wijzigt, blijft uw sessie actief. Sessies verlopen na 60 dagen van inactiviteit."
-      ],
       "Unlock streaming with VPN Plus.": [
         "Ontgrendel streaming met VPN Plus."
       ],
@@ -14152,12 +14158,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Upgrade om de ${ monitorLink } te ontgrendelen."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Upgrade uw abonnement naar ${ firstPlanNames } of ${ lastPlanName } om toegang te krijgen tot ${ PROTON_SENTINEL_NAME } voor organisaties."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Upgrade naar ${ firstPlanNames }- of ${ lastPlanName }-abonnement om toegang te krijgen tot ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload picture": [
         "Afbeelding uploaden"
@@ -14239,9 +14239,6 @@
       ],
       "Verify domain": [
         "Domein verifiëren"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Controleer uw identiteit met een tijdgebonden eenmalig wachtwoord van een authenticator app"
       ],
       "Verifying your payment": [
         "Verifiëren van uw betaling"
@@ -18489,9 +18486,6 @@
       "Approve": [
         "Goedkeuren"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Keur alleen goed als u dit verzoek met de gebruiker hebt bevestigd. Daarna stelt hij een nieuw wachtwoord in."
-      ],
       "Approve password reset?": [
         "Wachtwoordreset goedkeuren?"
       ],
@@ -20990,12 +20984,6 @@
       ],
       "File in PNG or JPEG format": [
         "Bestand in PNG- of JPEG-formaat"
-      ],
-      "File not larger than 30 KB": [
-        "Bestand niet groter dan 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Vierkante afbeelding van minstens 128 pixels"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Gebruikers zullen uw logo zien in plaats van het ${ BRAND_NAME }-pictogram wanneer ze inlogt zijn op onze webapps."
@@ -23778,9 +23766,6 @@
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "Toevoegen aan ${ CALENDAR_APP_NAME }"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Maakt het mogelijk om een videoconferentie aan een van uw agenda-afspraken toe te voegen"
       ]
     },
     "session_recovery:available:action": {
@@ -25365,6 +25350,14 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } actieve sessie",
+        "${ count } actieve sessies"
+      ],
+      "${ count } data breach": [
+        "${ count } gegevenslek",
+        "${ count } gegevenslekken"
+      ],
       "${ count } person": [
         "${ count } persoon",
         "${ count } personen"
@@ -26945,6 +26938,9 @@
       "Account monitor": [
         "Accountmonitor"
       ],
+      "Account monitor and security logs": [
+        "Account monitor en beveiligingslogs"
+      ],
       "Account recovery": [
         "Accountherstel"
       ],
@@ -26974,6 +26970,9 @@
       ],
       "Activate your email": [
         "Activeer uw e-mailadres"
+      ],
+      "Activity": [
+        "Activiteit"
       ],
       "Activity monitor": [
         "Activiteitenmonitor"
@@ -27299,6 +27298,9 @@
       "Composing": [
         "Opstellen"
       ],
+      "Compromised passwords": [
+        "Gecompromitteerde wachtwoorden"
+      ],
       "Configure Always-on VPN device profile": [
         "Configureer het Always-on VPN-apparaatprofiel"
       ],
@@ -27349,9 +27351,6 @@
       ],
       "Connecting...": [
         "Verbinding maken..."
-      ],
-      "Connection status": [
-        "Verbindingsstatus"
       ],
       "Contact us": [
         "Contacteer ons"
@@ -27576,9 +27575,6 @@
       ],
       "Deploy via PowerShell": [
         "Implementeren via PowerShell"
-      ],
-      "Description": [
-        "Beschrijving"
       ],
       "Desktop": [
         "Desktop"
@@ -28230,9 +28226,6 @@
       "No events": [
         "Geen afspraken"
       ],
-      "No events yet": [
-        "Nog geen afspraken"
-      ],
       "No need to empty the trash": [
         "Het is niet nodig om de prullenbak te legen"
       ],
@@ -28542,9 +28535,6 @@
       "Security and compliance": [
         "Beveiliging en compliance"
       ],
-      "Security and privacy": [
-        "Veiligheid en privacy"
-      ],
       "Security logs": [
         "Beveiligingslogboek"
       ],
@@ -28580,9 +28570,6 @@
       ],
       "Send new invite?": [
         "Nieuwe uitnodiging versturen?"
-      ],
-      "Service": [
-        "Dienst"
       ],
       "Service accounts": [
         "Serviceaccounts"
@@ -28749,6 +28736,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Begin met het beschermen van uw apparaten met de ${ VPN_APP_NAME } app."
       ],
+      "Start your free trial": [
+        "Start uw gratis proefperiode"
+      ],
       "State": [
         "Land/Staat"
       ],
@@ -28763,6 +28753,9 @@
       ],
       "Stay secure and connected anywhere": [
         "Blijf overal veilig en verbonden"
+      ],
+      "Storage for your import": [
+        "Opslag voor uw import"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Verbeter uw veiligheid op al uw apparaten met ${ passPlusPlanName }. ${ upgradeButton }"
@@ -29362,9 +29355,6 @@
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Desktop en mobiele notificaties inschakelen/uitschakelen voor \"${ labelName }\""
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Het inschakelen van gedetailleerde gebeurtenissen registreert IP-adressen voor elke gebeurtenis."
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Eindpunt URL van identiteitsprovider (bv. https://idp.example.com/sso/saml)"
       ],
@@ -29427,12 +29417,6 @@
       ],
       "Not all information listed here was exposed for all users.": [
         "Niet alle hier vermelde informatie werd voor alle gebruikers blootgesteld."
-      ],
-      "Origin Internet Service Provider (ISP)": [
-        "Oorspronkelijke Internet Service Provider (ISP)"
-      ],
-      "Origin IP address": [
-        "Oorspronkelijk IP-adres"
       ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Oorspronkelijk IP-adres en Internet Service Provider (ISP)"

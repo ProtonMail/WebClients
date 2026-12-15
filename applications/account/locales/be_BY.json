@@ -127,6 +127,9 @@
       "Connected addresses": [
         "Падключаныя адрасы"
       ],
+      "Connected apps": [
+        "Падключаныя праграмы"
+      ],
       "Connection events": [
         "Падзеі падключэння"
       ],
@@ -147,6 +150,9 @@
       ],
       "Desktop and mobile apps": [
         "Праграмы для камп'ютараў і мабільных прылад"
+      ],
+      "Digital legacy": [
+        "Лічбавая спадчына"
       ],
       "Downgrade to Free": [
         "Панізіць да Free"
@@ -349,6 +355,9 @@
       "Trusted contact": [
         "Давераны кантакт"
       ],
+      "Trusted contacts": [
+        "Давераныя кантакты"
+      ],
       "Upgrade plan": [
         "Палепшыць тарыфны план"
       ],
@@ -383,6 +392,15 @@
       "${ BRAND_NAME } shop": [
         "Крама ${ BRAND_NAME }"
       ],
+      "24h": [
+        "24 гадзiны"
+      ],
+      "30d": [
+        "30 дзён"
+      ],
+      "7d": [
+        "7 дзён"
+      ],
       "About ${ name }": [
         "Аб ${ name }"
       ],
@@ -400,6 +418,9 @@
       ],
       "Activate ${ user.Name }@pm.me": [
         "Актываваць ${ user.Name }@pm.me"
+      ],
+      "Activate free trial": [
+        "Актываваць бясплатны пробны перыяд"
       ],
       "Activate organization key": [
         "Актываваць ключ арганізацыі"
@@ -745,6 +766,9 @@
       ],
       "Continue import": [
         "Працягнуць імпартаванне"
+      ],
+      "Continue signing in": [
+        "Працягнуць уваход у сістэму"
       ],
       "Continue to ${ planOrAppName }": [
         "Працягнуць у ${ planOrAppName }"
@@ -1325,6 +1349,9 @@
       "Go to folder": [
         "Перайсці ў папку"
       ],
+      "Go to inbox": [
+        "Перайсці ва Уваходныя"
+      ],
       "Go to label": [
         "Перайсці ў меткі"
       ],
@@ -1734,7 +1761,7 @@
         "Прачытаць гісторыю"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect to Gmail": [
         "Перападключыцца да Gmail"
@@ -1869,7 +1896,7 @@
         "Аднавіць"
       ],
       "Restrict sign-in": [
-        "Абмежаваць доступ"
+        "Абмежаваць уваход"
       ],
       "Resume": [
         "Узнавіць"
@@ -1891,6 +1918,9 @@
       ],
       "Review": [
         "Паглядзець"
+      ],
+      "Review & create": [
+        "Прагледзець і стварыць"
       ],
       "Review changes": [
         "Разгледзець змены"
@@ -2336,14 +2366,8 @@
       "Upgrade to connect": [
         "Палепшыць, каб падключыцца"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Палепшыце свой тарыфны план, каб уключыць ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Палепшыць да Professional"
-      ],
-      "Upgrade to view all": [
-        "Палепшыць, каб паглядзець усё"
       ],
       "Upgrade your plan": [
         "Палепшыце свой тарыфны план"
@@ -2687,7 +2711,7 @@
         "Забар. непадпіс. пошту"
       ],
       "Disconnect": [
-        "Адключыцца"
+        "Адключыць"
       ],
       "Disconnect address “${ emailAddress }”": [
         "Адключыць адрас “${ emailAddress }”"
@@ -2723,7 +2747,7 @@
         "Даць дазвол для “${ emailAddress }”"
       ],
       "Reconnect": [
-        "Перападключыцца"
+        "Перападключыць"
       ],
       "Reconnect address “${ emailAddress }”": [
         "Перападключыць адрас \"${ emailAddress }\""
@@ -5382,6 +5406,9 @@
       ],
       "/user per month": [
         "/карыстальніка ў месяц"
+      ],
+      "for the first month": [
+        "за першы месяц"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5610,6 +5637,12 @@
       "Bring over your files and folders from another provider.": [
         "Перанясіце свае файлы і папкі ад іншага пастаўшчыка."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяц карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцы карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна.",
+        "Перанясіце свае старыя лісты і атрымлівайце новыя. Разблакіруе ${ BYOE_FREE_TRIAL_MONTHS } месяцаў карыстання тарыфным планам ${ mailPlusName } бясплатна."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Стварайце давер і пазнавальнасць гандлёвай маркі з дапамогай прафесійных адрасоў электроннай пошты са сваім уласным даменам."
       ],
@@ -5643,15 +5676,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Лісты, якія адпраўлены на ${ connectedAddressText }, цяпер будуць паказвацца ў ${ MAIL_APP_NAME }."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Уключыце ${ PROTON_SENTINEL_NAME }, каб атрымаць доступ да гэтых функцый"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Уключэнне падрабязных падзей і ${ PROTON_SENTINEL_NAME } для доступу да гэтых функцый"
-      ],
-      "Enable detailed events to access these features": [
-        "Уключэнне падрабязных падзей для доступу да гэтых функцый"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Заахвочвайце выкарыстанне двухфактарнай аўтэнтыфікацыі ў сваёй арганізацыі для дадатковай бяспекі."
       ],
@@ -5681,6 +5705,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "Атрымайце да ${ credits } у крэдытах запрасіўшы сябра ў ${ BRAND_NAME }."
+      ],
+      "Google can't profile you here": [
+        "Google не можа стварыць ваш профіль тут."
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Дапамажыце сваёй камандзе бяспечна захоўваць паролі да важных дзелавых і кліенцкіх звестак."
@@ -5721,6 +5748,9 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "Большасць праблем могуць быць вырашаны за некалькіх хвілін з дапамогай нашых пакрокавых дапаможнікаў."
       ],
+      "No ads, no trackers": [
+        "Без рэкламы і праграм сачэння"
+      ],
       "No ads. No trackers": [
         "Без рэкламы і праграм сачэння"
       ],
@@ -5738,6 +5768,9 @@
       ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Чытайце, адказвайце і будзьце ў курсе таго, што адбываецца ў Gmail з дапамогай ${ MAIL_APP_NAME }"
+      ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Атрымлівайце новыя паведамленні Gmail у ${ MAIL_APP_NAME }. Вашы старыя лісты застануцца ў Gmail."
       ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "Выберыце, якія катэгорыі вы хочаце дадаць і ці хочаце вы атрымліваць push-апавяшчэнні для кожнай катэгорыі."
@@ -5873,6 +5906,9 @@
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "Вы падключылі адзін адрас знешняга ўліковага запісу да ${ MAIL_APP_NAME }."
+      ],
+      "Your emails come with you": [
+        "Вашы лісты заўсёды з вамі"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "У вашага бясплатнага ўліковага запісу ${ MAIL_APP_NAME } абмежаваная ёмістасць сховішча і таму, удалося імпартаваць толькі ${ newUserStorageText } вашых апошніх паведамленняў з паштовай скрыні Gmail"
@@ -7707,9 +7743,6 @@
       "File has no revision": [
         "У файла адсутнічае рэдакцыя"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "Занадта вялікі файл. Ваш лагатып павінен быць 30 КБ або менш."
-      ],
       "Filter with this name already exists": [
         "Фільтр з такой назвай ужо існуе"
       ],
@@ -8211,12 +8244,6 @@
       "The email addresses do not match": [
         "Адрасы электроннай пошты не супадаюць"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "Занадта вялікі файл. Максімальны памер: ${ MAX_FILE_DIMENSIONS }х${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "Занадта маленькі файл. Мінімальны памер: ${ MIN_FILE_DIMENSIONS }х${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "Памылковая назва папкі. Выберыце іншую назву."
       ],
@@ -8457,6 +8484,9 @@
       "You must set a name": [
         "Вы павінны задаць назву"
       ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "Вам патрэбны адрас ${ BRAND_NAME } для імпартавання вашай пошты, календароў і кантактаў."
+      ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "Вам неабходна мець актыўны карыстальніцкі адрас дамена, каб згенерыраваць адпраўку токена SMTP."
       ],
@@ -8644,9 +8674,6 @@
       ],
       "Check your internet connection and try again.": [
         "Праверце падключэнне да інтэрнэту і паўтарыце спробу."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Уключыце маніторынг уліковага запісу для пачатку загрузкі падзеі."
       ],
       "Error: ${ errorMessage }": [
         "Памылка: ${ errorMessage }"
@@ -9340,9 +9367,6 @@
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Выкарыстоўваць адбітак пальца, распазнаванне твару, PIN-код або блакіроўку экрана гэтай прылады"
       ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Спраўдзіце сваю ідэнтычнасць пры дапамозе фізічнага ключа бяспекі U2F або FIDO2"
-      ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Вы дасягнулі максімальнай колькасці ў ${ maxSecurityKeyLength } ключ бяспекі.",
         "Вы дасягнулі максімальнай колькасці ў ${ maxSecurityKeyLength } ключы бяспекі.",
@@ -9845,6 +9869,9 @@
       "Device": [
         "Прылада"
       ],
+      "Device and app": [
+        "Прылада і праграмы"
+      ],
       "Domain": [
         "Дамен"
       ],
@@ -9862,6 +9889,9 @@
       ],
       "IP address": [
         "IP-адрас"
+      ],
+      "IP, location and ISP": [
+        "IP, месцазнаходжанне і пастаўшчык інтэрнэту"
       ],
       "Key type": [
         "Тып ключа"
@@ -10053,6 +10083,9 @@
       ]
     },
     "Human verification method": {
+      "${ BRAND_NAME } apps": [
+        "Праграмы ${ BRAND_NAME }"
+      ],
       "CAPTCHA": [
         "CAPTCHA"
       ],
@@ -10807,6 +10840,12 @@
         "яшчэ ${ remainingAddresses.length } адрасы",
         "яшчэ ${ remainingAddresses.length } адрасоў",
         "яшчэ ${ remainingAddresses.length } адрасоў"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } новы ўваход ў ваш уліковы запіс ${ BRAND_NAME } патрабуе вашага ўхвалення.",
+        "${ requestCount } новыя ўваходы ў ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення.",
+        "${ requestCount } новых уваходаў у ваш уліковы запіс ${ BRAND_NAME } патрабуюць вашага ўхвалення."
       ],
       "${ resultsCount } result found": [
         "${ resultsCount } вынік знойдзены",
@@ -12221,6 +12260,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Перадайце свой адкрыты ключ сябрам або апублікуйце яго ў інтэрнэце, каб кожны мог адпраўляць вам лісты са скразным шыфраваннем!"
       ],
+      "Gmail connected": [
+        "Gmail падключаны"
+      ],
       "Go back to **${ applicationName }** and sign in again.": [
         "Вярніцеся ў **${ applicationName }** і ўвайдзіце зноў."
       ],
@@ -12791,8 +12833,14 @@
       "No single sign-on": [
         "Няма адзінага ўваходу"
       ],
+      "No spaces": [
+        "Без прабелаў"
+      ],
       "No users to display": [
         "Няма карыстальнікаў для адлюстравання"
+      ],
+      "None selected": [
+        "Нічога не выбрана"
       ],
       "Not a valid URL": [
         "Несапраўдны URL-адрас"
@@ -12802,6 +12850,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "Сістэма не змагла вызначыць аўтаматычна? Выберыце пастаўшчыка са спіса ўручную."
+      ],
+      "Not recorded": [
+        "Не запісана"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "У вашым іншым уліковым запісе ${ BRAND_NAME } нічога не зменіцца."
@@ -13042,9 +13093,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "Пачакайце, пакуль вашы змены сінхранізуюцца з серверам."
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "Плюс яшчэ ${ numOfBreaches }"
       ],
       "Plus or Visionary subscription required": [
         "Патрабуецца падпіска Plus або Visionary"
@@ -13366,6 +13414,9 @@
       ],
       "Signup link no longer valid": [
         "Спасылка для рэгістрацыі больш не дзейнічае"
+      ],
+      "Since someone else may know your password, change it now and ${ reviewSessions } to make sure no one else has access.": [
+        "Паколькі нехта іншы можа ведаць ваш пароль, змяніце яго цяпер і ${ reviewSessions }, каб пераканацца, што ніхто іншы не мае да яго доступу."
       ],
       "Smart Routed through a different country.": [
         "Перанакіравана праз іншую краіну з дапамогай функцыі Smart Routing."
@@ -13748,9 +13799,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Гэта незваротна выдаліць даныя і ўсе адрасы электроннай пошты, якія звязаны з гэтым карыстальнікам."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Гэта незваротна выдаліць ваш уліковы запіс і ўсе звязаныя з ім даныя. У вас не будзе магчымасці аднавіць яго пазней."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Гэта прывядзе да адхілення прылады з назвай **${ name }**, якая **${ date }** спрабавала ўвайсці ў ваш уліковы запіс ${ BRAND_NAME }"
       ],
@@ -13822,6 +13870,9 @@
       ],
       "To fight spam and abuse, please verify you are human.": [
         "У мэтах барацьбы са спамам і іншымі злоўжываннямі, нам неабходна пераканацца, што вы чалавек."
+      ],
+      "To help keep your account safe, confirm it’s really you before continuing.": [
+        "Пацвердзіце сваю асобу перад тым, як працягнуць. Гэта дазволіць трымаць ваш уліковы запіс у бяспецы."
       ],
       "To help keep your account safe, we want to make sure it’s really you trying to sign in.": [
         "Пацвердзіце, што менавіта вы хочаце ўвайсці ва ўліковы запіс. Гэта дазволіць захаваць бяспеку вашага ўліковага запісу."
@@ -13928,11 +13979,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Унікальны ідэнтыфікатар згенерыраваны вашым пастаўшчыком пасведчанняў. Звычайна ён уяўляе сабой URL-адрас, які ўключае назву вашага пастаўшчыка пасведчанняў (напрыклад, https://idp.example.com/XXXXX)."
       ],
+      "Unique name": [
+        "Унікальная назва"
+      ],
       "Unknown app": [
         "Невядомая праграма"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Пакуль вы не выйдзеце са свайго ўліковага запісу або не зменіце свой пароль, ваш сеанс будзе актыўным. Сеансы спыняюцца праз 60 дзён бяздзейнасці."
       ],
       "Unlock streaming with VPN Plus.": [
         "Разблакіраваць трансляцыі з VPN Plus"
@@ -13981,12 +14032,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "Палепшыце свой тарыфны план, каб разблакіраваць ${ monitorLink }."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Палепшыць свой тарыфны план да ${ firstPlanNames } або ${ lastPlanName }, каб атрымаць доступ да ${ PROTON_SENTINEL_NAME } для арганізацый."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Абнавіць ваш тарыфны план да ${ firstPlanNames } або ${ lastPlanName }, каб атрымаць доступ да ${ PROTON_SENTINEL_NAME }."
       ],
       "Upload picture": [
         "Запампоўванне малюнка"
@@ -14065,9 +14110,6 @@
       ],
       "Verify domain": [
         "Спраўдзіць дамен"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Спраўдзіце сваю ідэнтычнасць пры дапамозе аднаразовага пароля з абмежаваным тэрмінам дзеяння, які атрыманы ад праграмы аўтэнтыфікацыі"
       ],
       "Verifying your payment": [
         "Спраўджанне вашага плацяжу"
@@ -14247,10 +14289,19 @@
         "Калі апавяшчэнні ўключаны, то будуць адпраўляцца абвесткі на ваш адрас аднаўлення, калі ў вашай паштовай скрыні ${ MAIL_APP_NAME } з'яўляюцца новыя паведамленні."
       ],
       "When sign-in is restricted, only your email **${ primaryEmail }** can be used to sign in. Your other addresses can’t be linked back to your account, even if someone knows them.": [
-        "Толькі ваш адрас электроннай пошты **${ primaryEmail }** можна будзе выкарыстоўваць для ўваходу, калі ўваход забаронены. Вашы іншыя адрасы нельга будзе звязаць з вашым уліковым запісам, нават калі нехта будзе ведаць пра іх."
+        "Толькі ваш адрас электроннай пошты **${ primaryEmail }** можна будзе выкарыстоўваць для ўваходу, калі ўваход абмежаваны. Вашы іншыя адрасы нельга будзе звязаць з вашым уліковым запісам, нават калі нехта будзе ведаць пра іх."
       ],
       "When sign-in is restricted, only your username **${ username }** can be used to sign in. Your other addresses can’t be linked back to your account, even if someone knows them.": [
-        "Толькі ваша імя карыстальніка **${ username }** можна будзе выкарыстоўваць для ўваходу, калі ўваход забаронены. Вашы іншыя адрасы нельга будзе звязаць з вашым уліковым запісам, нават калі нехта будзе ведаць пра іх."
+        "Толькі ваша імя карыстальніка **${ username }** можна будзе выкарыстоўваць для ўваходу, калі ўваход абмежаваны. Вашы іншыя адрасы нельга будзе звязаць з вашым уліковым запісам, нават калі нехта будзе ведаць пра іх."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }** or **${ secondEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Вы зможаце ўвайсці толькі з вашым імем карыстальніка, **${ username }**, **${ firstEmail }** або **${ secondEmail }**, калі ўваход абмежаваны. Праз вашы іншыя адрасы электроннай пошты ўвайсці будзе немагчыма."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**, **${ secondEmail }**, or **${ thirdEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Вы зможаце ўвайсці толькі з вашым імем карыстальніка, **${ username }**, **${ firstEmail }**, **${ secondEmail }** або **${ thirdEmail }**, калі ўваход абмежаваны. Праз вашы іншыя адрасы электроннай пошты ўвайсці будзе немагчыма."
+      ],
+      "When sign-in is restricted, you can only sign in with your username, **${ username }**, or with **${ firstEmail }**. Your other email addresses won’t work for sign-in.": [
+        "Вы зможаце ўвайсці толькі з вашым імем карыстальніка, **${ username }** або **${ firstEmail }**. Праз вашы іншыя адрасы электроннай пошты ўвайсці будзе немагчыма."
       ],
       "When you cancel, your subscription won't be renewed, but you can still enjoy plan benefits until the end of the subscription period. After that, you will be downgraded to the ${ BRAND_NAME } Free plan.": [
         "Ваша падпіска не будзе падоўжана пасля скасавання, але вы ўсё яшчэ зможаце атрымліваць асалоду ад пераваг тарыфнага плана пакуль не завершыцца перыяд падпіскі. Пасля гэтага, ваша падпіска будзе паніжана да тарыфнага плана ${ BRAND_NAME } Free"
@@ -14740,6 +14791,9 @@
       ],
       "Your organization's emails are protected with end-to-end encryption using the organization key. This fingerprint can be used to verify that all administrators in your account have the same key.": [
         "Лісты вашай арганізацыі абаронены скразным шыфраваннем з выкарыстаннем ключа арганізацыі. Гэты адбітак можна выкарыстоўваць для спраўджання таго, што ўсе адміністратары вашага ўліковага запісу маюць аднолькавы ключ."
+      ],
+      "Your other email addresses won’t work for sign-in until you turn this off.": [
+        "Праз вашы іншыя адрасы электроннай пошты ўвайсці немагчыма, пакуль вы не адключыце гэту функцыю."
       ],
       "Your payment details are encrypted and secure": [
         "Вашы плацежныя даныя зашыфраваны і абаронены"
@@ -15749,6 +15803,12 @@
       "Autosuggest": [
         "Аўтапрапанова"
       ],
+      "Average": [
+        "Сярэдняе"
+      ],
+      "Average load": [
+        "Сярэдняя нагрузка"
+      ],
       "Awarded": [
         "Узнагароджаны"
       ],
@@ -15760,6 +15820,9 @@
       ],
       "Billable licenses": [
         "Платныя ліцэнзіі"
+      ],
+      "Billed": [
+        "Рахунак выстаўлены"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "Аплачваецца ${ priceYearly } кожныя 12 месяцаў."
@@ -15878,6 +15941,9 @@
       "Common passwords": [
         "Агульныя паролі"
       ],
+      "Companies": [
+        "Кампаніі"
+      ],
       "Company": [
         "Кампанія"
       ],
@@ -15925,6 +15991,12 @@
       ],
       "Confirm second password": [
         "Пацвердзіць другі пароль"
+      ],
+      "Connect and import": [
+        "Падключыць і імпартаваць"
+      ],
+      "Connect only": [
+        "Толькі падключэнне"
       ],
       "Contacts": [
         "Кантакты"
@@ -16238,6 +16310,9 @@
       "Free": [
         "Бясплатна"
       ],
+      "Free trial": [
+        "Бясплатная пробная версія"
+      ],
       "Free VPN included": [
         "Бясплатны VPN уключае"
       ],
@@ -16414,6 +16489,9 @@
       ],
       "Licenses usage": [
         "Выкарыстанне ліцэнзій"
+      ],
+      "Limited-time offer": [
+        "Часовая прапанова"
       ],
       "Link label (optional)": [
         "Метка спасылкі (неабавязкова)"
@@ -16598,6 +16676,9 @@
       "Notifications": [
         "Апавяшчэнні"
       ],
+      "Now": [
+        "Цяпер"
+      ],
       "Numbers": [
         "Лічбы"
       ],
@@ -16687,6 +16768,9 @@
       ],
       "Payment terms": [
         "Умовы аплаты"
+      ],
+      "Peak load": [
+        "Пікавая нагрузка"
       ],
       "Pending": [
         "У чаканні"
@@ -16818,7 +16902,7 @@
         "Зарэзерваваны адрас электроннай пошты"
       ],
       "Restrict sign-in to email address": [
-        "Абмежаваць уваход з адрасам электроннай пошты"
+        "Абмежаваць уваход адрасам электроннай пошты"
       ],
       "Restrict sign-in to username": [
         "Абмежаваць уваход імем карыстальніка"
@@ -16834,6 +16918,9 @@
       ],
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Жэнева"
+      ],
+      "Scrollable content": [
+        "Змесціва з прагорткай"
       ],
       "Search": [
         "Пошук"
@@ -17452,6 +17539,9 @@
       ]
     },
     "Link": {
+      "Account monitor": [
+        "Назіранне за ўліковым запісам"
+      ],
       "Activity log": [
         "Журнал актыўнасці"
       ],
@@ -17637,6 +17727,9 @@
       ],
       "Reactivate subscription": [
         "Паўторная актывацыя падпіскі"
+      ],
+      "Recovery settings": [
+        "Налады аднаўлення"
       ],
       "Request an invite": [
         "Запытаць запрашэнне"
@@ -20862,11 +20955,8 @@
       "File in PNG or JPEG format": [
         "Файл у фармаце PNG або JPEG"
       ],
-      "File not larger than 30 KB": [
-        "Файл, які не больш за 30 КБ"
-      ],
-      "Square image of at least 128 pixels": [
-        "Квадратны відарыс памерам прынамсі 128 пікселяў"
+      "Square image": [
+        "Квадратны відарыс"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Карыстальнікі будуць бачыць ваш лагатып замест значка ${ BRAND_NAME } пры ўваходзе ў нашу вэб-праграму."
@@ -22273,6 +22363,9 @@
       ],
       "Opting into post-quantum protection": [
         "Уключэнне постквантавай абароны"
+      ],
+      "Updating recovery phrase": [
+        "Абнаўленне фразы аднаўлення"
       ]
     },
     "Primary timezone": {
@@ -22444,6 +22537,9 @@
       ],
       "Check your access to your recovery options": [
         "Праверце доступ да параметраў аднаўлення"
+      ],
+      "Complete recovery setup": [
+        "Поўная наладка аднаўлення"
       ],
       "Critical": [
         "Крытычны"
@@ -23666,9 +23762,6 @@
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "Дадаць у ${ CALENDAR_APP_NAME }"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Дазваляе дадаваць відэаканферэнцыю Zoom у любыя падзеі вашага календара"
       ]
     },
     "session_recovery:available:action": {
@@ -25323,6 +25416,9 @@
       "... waiting": [
         "... чакайце"
       ],
+      "Activate": [
+        "Актывавана"
+      ],
       "Activated": [
         "Актывавана"
       ],
@@ -25350,6 +25446,9 @@
       "Disabled": [
         "Адключана"
       ],
+      "Enable": [
+        "Уключана"
+      ],
       "Enabled": [
         "Уключаны"
       ],
@@ -25367,6 +25466,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Апошняя змена ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Апошняя падзея ${ date }"
+      ],
+      "No events yet": [
+        "Пакуль няма падзей"
       ],
       "Not activated": [
         "Не актываваны"
@@ -26983,6 +27088,9 @@
       "Activate your email": [
         "Актывацыя вашай электроннай пошты"
       ],
+      "Activity": [
+        "Актыўнасць"
+      ],
       "Activity monitor": [
         "Манітор актыўнасці"
       ],
@@ -27310,6 +27418,9 @@
       "Composing": [
         "Напісанне"
       ],
+      "Compromised passwords": [
+        "Скампраметаваныя паролі"
+      ],
       "Configure Always-on VPN device profile": [
         "Канфігурацыя профілю прылады пастаяннай VPN"
       ],
@@ -27361,9 +27472,6 @@
       "Connecting...": [
         "Падключэнне..."
       ],
-      "Connection status": [
-        "Статус падключэння"
-      ],
       "Contact us": [
         "Звязацца з намі"
       ],
@@ -27404,6 +27512,9 @@
         "Стварыць уліковы запіс"
       ],
       "Create Gateway": [
+        "Стварэнне шлюза"
+      ],
+      "Create gateway": [
         "Стварэнне шлюза"
       ],
       "Create group": [
@@ -27486,6 +27597,9 @@
       ],
       "Dashboard": [
         "Панэль кіравання"
+      ],
+      "Data and privacy": [
+        "Даныя і прыватнасць"
       ],
       "Data collection": [
         "Збор даных"
@@ -27591,9 +27705,6 @@
       ],
       "Deploy via PowerShell": [
         "Разгортванне праз PowerShell"
-      ],
-      "Description": [
-        "Апісанне"
       ],
       "Desktop": [
         "Для камп'ютара"
@@ -27714,6 +27825,9 @@
       ],
       "Edit filter": [
         "Рэдагаваць фільтр"
+      ],
+      "Edit gateway": [
+        "Рэдагаванне шлюза"
       ],
       "Edit Gateway ${ currentName }": [
         "Рэдагаваць шлюз з назвай ${ currentName }"
@@ -28159,6 +28273,9 @@
       "Manage passwords & vaults": [
         "Кіраванне паролямі і сховішчамі"
       ],
+      "Managers": [
+        "Менеджары"
+      ],
       "Messages": [
         "Паведамленні"
       ],
@@ -28242,9 +28359,6 @@
       ],
       "No events": [
         "Няма падзей"
-      ],
-      "No events yet": [
-        "Пакуль няма падзей"
       ],
       "No need to empty the trash": [
         "Няма неабходнасці ачышчаць сметніцу"
@@ -28432,6 +28546,9 @@
       "Recovery file": [
         "Файл аднаўлення"
       ],
+      "Recovery options": [
+        "Параметры аднаўлення"
+      ],
       "Recovery phrase": [
         "Фраза аднаўлення"
       ],
@@ -28513,8 +28630,11 @@
       "Restore administrator privileges": [
         "Аднавіць правы адміністратара"
       ],
+      "Restrict sign-in": [
+        "Абмежаваць уваход"
+      ],
       "Restrict sign-in?": [
-        "Абмежаваць доступ?"
+        "Абмежаваць уваход?"
       ],
       "Reused passwords": [
         "Паўторна выкарыстаныя паролі"
@@ -28555,9 +28675,6 @@
       "Security and compliance": [
         "Бяспека і адпаведнасць патрабаванням"
       ],
-      "Security and privacy": [
-        "Бяспека і прыватнасць"
-      ],
       "Security logs": [
         "Журналы бяспекі"
       ],
@@ -28593,9 +28710,6 @@
       ],
       "Send new invite?": [
         "Адправіць новае запрашэнне?"
-      ],
-      "Service": [
-        "Сэрвіс"
       ],
       "Service accounts": [
         "Сэрвісныя ўліковыя запісы"
@@ -28762,6 +28876,9 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Пачніце абараняць свае прылады з праграмай ${ VPN_APP_NAME }."
       ],
+      "Started at": [
+        "Пачата а"
+      ],
       "State": [
         "Стан"
       ],
@@ -28776,6 +28893,9 @@
       ],
       "Stay secure and connected anywhere": [
         "Заставайцеся ў бяспецы і на сувязі ў любым месцы"
+      ],
+      "Storage for your import": [
+        "Сховішча для вашага імпарту"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Умацуйце сваю бяспеку на ўсіх вашых прыладах з дапамогай ${ passPlusPlanName }. ${ upgradeButton }"
@@ -28854,6 +28974,9 @@
       ],
       "This sign-in request is no longer valid": [
         "Гэты запыт на ўваход больш не з'яўляецца сапраўдным"
+      ],
+      "Threat protection": [
+        "Абарона ад пагроз"
       ],
       "Time zone": [
         "Часавы пояс"
@@ -29128,6 +29251,9 @@
       "Your referrals": [
         "Вашы рэфералы"
       ],
+      "Your sessions": [
+        "Вашы сеансы"
+      ],
       "Your shorter address is now ready": [
         "Ваш больш кароткі адрас гатовы да выкарыстання"
       ],
@@ -29323,6 +29449,9 @@
       "Copy and paste this URL into the Entity ID field of your identity provider": [
         "Скапіюйце і ўстаўце гэты URL-адрас у поле Entity ID вашага пастаўшчыка пасведчанняў"
       ],
+      "Create a recovery phrase so you can recover your data if you forget your password.": [
+        "Стварыце фразу аднаўлення. Гэта дзеянне дазволіць аднавіць вашы даныя, калі вы забудзеце пароль."
+      ],
       "Customize import to reduce the number of folders": [
         "Наладзьце імпартаванне, каб паменшыць колькасць папак"
       ],
@@ -29358,9 +29487,6 @@
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Уключыць/адключыць апавяшчэнні на камп'ютары і мабільнай прыладзе для “${ labelName }”"
-      ],
-      "Enabling detailed events records the IP address for each event.": [
-        "Уключыце падрабязныя запісы падзей IP-адраса для кожнай падзеі."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL-адрас канцавога пункта ад пастаўшчыка пасведчанняў (напрыклад, https://idp.example.com/sso/saml)"
@@ -29425,12 +29551,6 @@
       "Not all information listed here was exposed for all users.": [
         "Не ўсе пералічаныя тут звесткі былі скампраметаваны для ўсіх карыстальнікаў."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Зыходны пастаўшчык паслуг інтэрнэту (ISP)"
-      ],
-      "Origin IP address": [
-        "Зыходны IP-адрас"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Зыходны IP-адрас і пастаўшчык паслуг інтэрнэту (ISP)"
       ],
@@ -29478,6 +29598,9 @@
       ],
       "Signatures produced by this key are treated as invalid and this key cannot be used for encryption": [
         "Подпісы, якія былі створаны дадзеным ключом лічацца памылковымі і гэты ключ не можа выкарыстоўвацца для шыфравання"
+      ],
+      "Some of your data is locked. Use a recovery method to unlock it.": [
+        "Некаторыя вашы даныя заблакіраваны. Скарыстайцеся спосабам аднаўлення, каб разблакіраваць іх."
       ],
       "Specify the domain which is allowed to authenticate with SAML SSO": [
         "Пазначыць дамен, які можна выкарыстоўваць для аўтэнтыфікацыі з SAML SSO"

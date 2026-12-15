@@ -109,6 +109,9 @@
       "Bulk user import": [
         "批量导入用户"
       ],
+      "Business referral link": [
+        "企业推荐链接"
+      ],
       "Cancel plan": [
         "取消套餐"
       ],
@@ -235,6 +238,9 @@
       "Mnemonic": [
         "助记词"
       ],
+      "Onboarding checklist": [
+        "入门清单"
+      ],
       "One-time code": [
         "一次性验证码"
       ],
@@ -243,6 +249,9 @@
       ],
       "Outlook, Apple Mail, and Thunderbird": [
         "Outlook、Apple Mail 和 Thunderbird"
+      ],
+      "Pass Professional trial": [
+        "Pass Professional 试用"
       ],
       "Password reminder": [
         "密码提醒"
@@ -294,6 +303,12 @@
       ],
       "Referral rewards": [
         "推荐奖励"
+      ],
+      "Reminder": [
+        "提醒"
+      ],
+      "Reset member password": [
+        "重置成员密码"
       ],
       "Restrict app access": [
         "限制应用访问"
@@ -367,6 +382,15 @@
     "Action": {
       "${ BRAND_NAME } shop": [
         "${ BRAND_NAME } 商店"
+      ],
+      "24h": [
+        "24 小时"
+      ],
+      "30d": [
+        "30 天"
+      ],
+      "7d": [
+        "7 天"
       ],
       "About ${ name }": [
         "关于 ${ name }"
@@ -464,6 +488,9 @@
       "Add notification": [
         "添加通知"
       ],
+      "Add options": [
+        "添加选项"
+      ],
       "Add payment method": [
         "添加付款方式"
       ],
@@ -478,6 +505,9 @@
       ],
       "Add referral link to ${ MAIL_APP_NAME } signature": [
         "将推荐链接添加到 ${ MAIL_APP_NAME } 签名中"
+      ],
+      "Add service account": [
+        "添加服务账户"
       ],
       "Add sieve filter": [
         "创建 Sieve 筛选规则"
@@ -595,6 +625,9 @@
       ],
       "Change password": [
         "更改密码"
+      ],
+      "Change plan": [
+        "更改套餐"
       ],
       "Change second password": [
         "修改二级密码"
@@ -722,6 +755,9 @@
       "Continue import": [
         "继续导入"
       ],
+      "Continue signing in": [
+        "继续登录"
+      ],
       "Continue to ${ planOrAppName }": [
         "继续使用 ${ planOrAppName }"
       ],
@@ -730,6 +766,9 @@
       ],
       "Continue with ${ nameToDisplay } ${ maybeEmailInBrackets }": [
         "继续使用 ${ nameToDisplay } ${ maybeEmailInBrackets }"
+      ],
+      "Continue with Bitcoin": [
+        "使用 Bitcoin 继续"
       ],
       "Continue with Free": [
         "注册免费账户"
@@ -745,6 +784,9 @@
       ],
       "Continue with this password": [
         "使用此密码继续"
+      ],
+      "Continue with trial - no payment required": [
+        "继续试用，无需付款"
       ],
       "Copy address": [
         "复制邮箱地址"
@@ -1331,6 +1373,9 @@
       "Hide more benefits": [
         "隐藏更多优势"
       ],
+      "Hide plan details": [
+        "隐藏套餐详情"
+      ],
       "Hide plan features": [
         "隐藏套餐功能"
       ],
@@ -1403,6 +1448,9 @@
       "Invite members": [
         "邀请成员"
       ],
+      "Invite teammates": [
+        "邀请团队成员"
+      ],
       "Invite user": [
         "邀请用户"
       ],
@@ -1426,6 +1474,9 @@
       ],
       "Keep editing": [
         "继续编辑"
+      ],
+      "Keep importing": [
+        "继续导入"
       ],
       "Keep logo": [
         "保留徽标"
@@ -1469,6 +1520,9 @@
       "Manage": [
         "管理"
       ],
+      "Manage account": [
+        "管理账户"
+      ],
       "Manage addresses": [
         "管理邮箱地址"
       ],
@@ -1498,6 +1552,9 @@
       ],
       "Manage users/addresses": [
         "管理用户/地址"
+      ],
+      "Manage vaults": [
+        "管理保险库"
       ],
       "Mark as default": [
         "标记为默认"
@@ -1573,6 +1630,9 @@
       ],
       "No thanks": [
         "不了，谢谢"
+      ],
+      "No thanks, opt out of the trial": [
+        "不用了，谢谢，退出试用"
       ],
       "No, it wasn't me": [
         "不是我本人"
@@ -1693,6 +1753,9 @@
       ],
       "Recover previous account": [
         "恢复之前的账户"
+      ],
+      "Recovery score ${ score } out of ${ maxScore }, ${ scoreLabel }, view details": [
+        "恢复评分 ${ score }/${ maxScore }，${ scoreLabel }，查看详情"
       ],
       "Refer a friend": [
         "邀请好友"
@@ -1820,6 +1883,9 @@
       "Resume": [
         "继续"
       ],
+      "Resume anyway": [
+        "仍然继续"
+      ],
       "Resume membership": [
         "恢复会员资格"
       ],
@@ -1837,6 +1903,12 @@
       ],
       "Review changes": [
         "审阅更改"
+      ],
+      "Review options": [
+        "查看选项"
+      ],
+      "Review policies": [
+        "查看策略"
       ],
       "Review recovery options": [
         "检查恢复选项"
@@ -2009,6 +2081,12 @@
       "Set up email forwarding": [
         "设置邮件转发"
       ],
+      "Set up recovery": [
+        "设置恢复"
+      ],
+      "Set up SSO": [
+        "设置 SSO"
+      ],
       "Settings": [
         "设置"
       ],
@@ -2033,11 +2111,17 @@
       "Show less": [
         "显示更少"
       ],
+      "Show load history for ${ ip }": [
+        "显示 ${ ip } 的负载历史记录"
+      ],
       "Show more": [
         "显示更多"
       ],
       "Show more benefits": [
         "显示更多优势"
+      ],
+      "Show plan details": [
+        "显示套餐详情"
       ],
       "Show preview": [
         "显示预览"
@@ -2071,6 +2155,9 @@
       ],
       "Sign out of all accounts": [
         "登出所有账户"
+      ],
+      "Sign out of all other devices": [
+        "退出所有其他设备"
       ],
       "Sign out on all devices": [
         "登出所有设备"
@@ -2110,6 +2197,9 @@
       ],
       "Start live chat": [
         "开始实时聊天"
+      ],
+      "Start over": [
+        "重新开始"
       ],
       "Start subscription": [
         "开始订阅"
@@ -2243,6 +2333,9 @@
       "Upgrade now": [
         "立即升级账户"
       ],
+      "Upgrade to ${ planTitle }": [
+        "升级至 ${ planTitle }"
+      ],
       "Upgrade to 2 devices or more": [
         "升级至 2 台或更多设备"
       ],
@@ -2252,14 +2345,8 @@
       "Upgrade to connect": [
         "升级以关联"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "升级账户即可启用 ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "升级至专业版"
-      ],
-      "Upgrade to view all": [
-        "升级账户查看全部"
       ],
       "Upgrade your plan": [
         "升级您的套餐"
@@ -2360,11 +2447,17 @@
       "View invoice": [
         "查看账单"
       ],
+      "View keyboard shortcuts": [
+        "查看键盘快捷键"
+      ],
       "View plans details": [
         "查看等级详情"
       ],
       "View recovery setup details": [
         "查看恢复设置详情"
+      ],
+      "View request": [
+        "查看请求"
       ],
       "Void": [
         "确定废除"
@@ -3401,6 +3494,9 @@
       "${ LUMO_SHORT_APP_NAME } problem": [
         "${ LUMO_SHORT_APP_NAME } 问题"
       ],
+      "Admin Console problem": [
+        "管理员控制台问题"
+      ],
       "Application problem": [
         "应用程序问题"
       ],
@@ -3542,8 +3638,25 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "来自之前导入的重复邮件将被跳过，您可以在 Easy Switch 设置中撤销或导入更早的邮件。"
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
         "您的最新邮件将优先导入，已导入的邮件不会再次复制。"
+      ]
+    },
+    "BYOE reminder": {
+      "Applies to all your connected Gmail addresses.": [
+        "适用于您所有已关联的 Gmail 地址。"
+      ],
+      "Don’t miss private emails while you still check Gmail. Emails from other ${ MAIL_APP_NAME } users stay in ${ MAIL_APP_NAME }, so we’ll remind you in Gmail with the subject and a link.": [
+        "在您仍使用 Gmail 时，别错过私密邮件。来自其他 ${ MAIL_APP_NAME } 用户的邮件会保留在 ${ MAIL_APP_NAME } 中，因此我们会在 Gmail 中以邮件主题和链接的形式提醒您。"
+      ],
+      "Get a reminder in Gmail when another ${ MAIL_APP_NAME } user emails you. Applies to all connected addresses.": [
+        "当其他 ${ MAIL_APP_NAME } 用户给您发邮件时，在 Gmail 中收到提醒。适用于所有已关联的地址。"
+      ],
+      "Private email reminders in Gmail": [
+        "Gmail 中的私密邮件提醒"
       ]
     },
     "Calendar access select label": {
@@ -5241,6 +5354,9 @@
       ],
       "/user per month": [
         "/用户每月"
+      ],
+      "for the first month": [
+        "首月"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5271,6 +5387,11 @@
       ],
       "Every ${ interval } day, ${ untilString }": [
         "每 ${ interval } 天，${ untilString }"
+      ]
+    },
+    "dark_web_monitoring: Action": {
+      "Upgrade to enable ${ DARK_WEB_MONITORING_NAME }": [
+        "升级账户即可启用 ${ DARK_WEB_MONITORING_NAME }"
       ]
     },
     "Dashboard": {
@@ -5404,6 +5525,9 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "${ BRAND_NAME } 的端到端加密意味着只有您能解锁自己的数据。立即设置恢复选项，确保永不丢失访问权限。"
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "${ BRAND_NAME } 的端到端加密意味着，如果您忘记密码，只有您的管理员才能解锁您的数据。"
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DRIVE_APP_NAME } 中的 ${ DOCS_SHORT_APP_NAME } 允许您在安全、加密的环境中与他人协同办公。"
       ],
@@ -5452,6 +5576,9 @@
       "Bring over your files and folders from another provider.": [
         "从其他服务商迁移您的文件和文件夹。"
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "迁移您的旧邮件并接收新邮件。免费解锁 ${ BYOE_FREE_TRIAL_MONTHS } 个月的 ${ mailPlusName }。"
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "使用您自有域名的专业邮箱地址，建立信任和品牌认知度。"
       ],
@@ -5485,15 +5612,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "发送到 ${ connectedAddressText } 的电子邮件现在将显示在 ${ MAIL_APP_NAME } 中。"
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "开启 ${ PROTON_SENTINEL_NAME } 即可使用这些功能"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "启用详细事件和 ${ PROTON_SENTINEL_NAME } 访问这些功能"
-      ],
-      "Enable detailed events to access these features": [
-        "启用详细事件以访问这些功能"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "建议在组织内使用双因素身份验证以提高安全性。"
       ],
@@ -5523,6 +5641,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "邀请好友注册 ${ BRAND_NAME }，最高可得 ${ credits } 余额奖励。"
+      ],
+      "Google can't profile you here": [
+        "Google 无法在此对您进行画像分析"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "帮助您的团队安全存储敏感业务和客户信息的密码。"
@@ -5563,6 +5684,9 @@
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "大多数问题可通过我们的分步指南在几分钟内解决！"
       ],
+      "No ads, no trackers": [
+        "无广告、无追踪"
+      ],
       "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
         "无广告，无跟踪。在 ${ BRAND_NAME } 中使用您的 Gmail，其中的任何内容都不会被编辑或删除。"
       ],
@@ -5584,6 +5708,12 @@
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "在 ${ MAIL_APP_NAME } 中阅读、回复并随时处理 Gmail 邮件"
       ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "在 ${ MAIL_APP_NAME } 中接收新的 Gmail 邮件，您的旧邮件仍保留在 Gmail 中。"
+      ],
+      "Refer ${ BRAND_NAME } for Business to your network. You earn credits, and they get ${ refereeRewardAmount } off a yearly subscription. Earn up to ${ maxRewardAmount } in total.": [
+        "向您的人脉推荐 ${ BRAND_NAME } for Business。您可获得额度，对方可享受年付订阅 ${ refereeRewardAmount } 的优惠。累计最多可获得 ${ maxRewardAmount }。"
+      ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "请选择要添加的分类，以及是否为每个分类接收推送通知。"
       ],
@@ -5604,6 +5734,12 @@
       ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "这可以让您重新访问 ${ BRAND_NAME } 账户，但不会恢复您的加密数据。"
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "这样即使您忘记密码，也能重新获得 ${ BRAND_NAME } 账户的访问权限。"
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "这样您就能重新获得 ${ BRAND_NAME } 账户的访问权限。"
       ],
       "This may happen if permissions were removed or your password changed.": [
         "如果权限被移除或密码被更改，可能会发生此情况。"
@@ -5710,11 +5846,17 @@
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "您已将 1 个外部账户地址连接到 ${ MAIL_APP_NAME }。"
       ],
+      "Your emails come with you": [
+        "您的邮件会随您一同迁移"
+      ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "您的免费 ${ MAIL_APP_NAME } 账户存储空间有限，因此我们仅导入 ${ newUserStorageText } 的最近 Gmail 邮件"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import your most recent Gmail emails.": [
         "您的免费 ${ MAIL_APP_NAME } 账户存储空间有限，因此我们仅导入您最近的 Gmail 邮件"
+      ],
+      "Your other sessions have been ended. You can now continue signing in to ${ appName }.": [
+        "您的其他会话已结束。您现在可以继续登录 ${ appName }。"
       ],
       "Your other sessions have been ended. You can now sign in on this device.": [
         "您在其他设备上的会话已结束，现在可以在此设备上登录。"
@@ -6110,6 +6252,9 @@
       "Advanced protection that goes beyond industry standards": [
         "超越行业标准的高级保护功能"
       ],
+      "Join the 100,000+ organizations already benefiting from ${ BRAND_NAME }'s security": [
+        "加入 100,000+ 家已受益于 ${ BRAND_NAME } 安全保护的组织的行列"
+      ],
       "Protect sensitive business information and collaborate securely": [
         "保护敏感的商业信息并进行安全合作。"
       ],
@@ -6478,6 +6623,9 @@
       ],
       "Delete this condition": [
         "删除此条件"
+      ],
+      "Edit": [
+        "编辑"
       ],
       "Got it": [
         "明白"
@@ -7101,6 +7249,9 @@
       "Time required before automatically granting them access": [
         "自动授予访问权限前所需的等待时间"
       ],
+      "To access their account, sign in to ${ ACCOUNT_APP_NAME } in a browser.": [
+        "要访问其账户，请在浏览器中登录 ${ ACCOUNT_APP_NAME }。"
+      ],
       "To disable this recovery method, remove all your recovery contacts.": [
         "要禁用此恢复方式，请移除您所有的恢复联系人！"
       ],
@@ -7231,6 +7382,9 @@
       "Activation failed. The details may be incorrect, or the email is already active. Please check your input or sign in.": [
         "激活失败。详细信息可能不正确，或该电子邮件已激活。请检查您的输入或登入。"
       ],
+      "Add and verify a custom domain to create service accounts.": [
+        "添加并验证自定义域名以创建服务账户。"
+      ],
       "Add at least one action": [
         "至少添加一项操作"
       ],
@@ -7266,6 +7420,9 @@
       ],
       "Amount below minimum (${ minimumAmount }).": [
         "金额 (${ minimumAmount }) 过小。"
+      ],
+      "An administrator denied the password reset": [
+        "管理员拒绝了密码重置"
       ],
       "An unknown error ocurred. Please refresh the page and try again": [
         "发生未知错误，请刷新页面后重试！"
@@ -7308,6 +7465,9 @@
       ],
       "Cannot verify who uploaded this file": [
         "无法验证谁上传了此文件"
+      ],
+      "Changes could not be saved. Please try again.": [
+        "无法保存更改，请重试。"
       ],
       "Checkout expired, please try again": [
         "支付超时，请重试"
@@ -7423,6 +7583,9 @@
       "Enter 6 digits": [
         "请输入 6 位验证码"
       ],
+      "Enter a whole number": [
+        "请输入整数"
+      ],
       "Enter your username without the domain (@example.com)": [
         "请输入您的用户名（不含 @example.com 域名）"
       ],
@@ -7513,8 +7676,8 @@
       "File has no revision": [
         "文件没有历史版本"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "文件过大。您的 Logo 必须是 30 KB 以内。"
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "文件过大。您的徽标必须是 10 MB 以内。"
       ],
       "Filter with this name already exists": [
         "此名称与现有筛选规则重复"
@@ -7657,6 +7820,9 @@
       "Name already exists": [
         "名称已存在"
       ],
+      "Name already used within your organization": [
+        "该名称已在您的组织中使用"
+      ],
       "Name does not match": [
         "名称不正确"
       ],
@@ -7689,6 +7855,9 @@
       ],
       "No file data was received. Please try again.": [
         "未收到任何文件数据，请重试！"
+      ],
+      "No free address was found for this name. Try another name.": [
+        "未找到可用于此名称的免费地址。请尝试其他名称。"
       ],
       "No image selected": [
         "没有选择图像"
@@ -7731,6 +7900,9 @@
       ],
       "Organization key must be activated to create non-private users": [
         "组织密钥必须激活才能创建非私人用户"
+      ],
+      "Organization users could not be loaded. Please try again.": [
+        "无法加载组织用户，请重试。"
       ],
       "Part of the file appears to be corrupted": [
         "文件部分内容似乎已损坏"
@@ -7870,6 +8042,9 @@
       "Process aborted": [
         "操作已中止"
       ],
+      "Recovery files can't be used because your account has no active recovery file. Try another recovery method instead.": [
+        "无法使用恢复文件，因为您的账户没有有效的恢复文件。请改用其他恢复方式。"
+      ],
       "Removed duplicate recipient: ${ joinedRecipients }": [
         "已删除重复收件人：${ joinedRecipients }"
       ],
@@ -7897,11 +8072,20 @@
       "Role changes were not saved because the user's roles could not be loaded.": [
         "角色更改未保存，因为无法加载用户的角色。"
       ],
+      "Select a user from your organization.": [
+        "请从您的组织中选择一位用户。"
+      ],
       "Server not found": [
         "未找到服务器"
       ],
+      "Service accounts could not be loaded.": [
+        "无法加载服务账户。"
+      ],
       "Session expired. Please refresh the page.": [
         "会话已过期，请刷新页面。"
+      ],
+      "Sign in again to create your address": [
+        "请重新登录以创建您的地址"
       ],
       "Signature is missing": [
         "缺少签名"
@@ -7945,6 +8129,9 @@
       "Some of your label names exceed ${ MAIL_APP_NAME }'s maximum character limit. Please customize the import to edit these names.": [
         "部分标签名称超过了 ${ MAIL_APP_NAME } 的字数限制，请在导入内容中予以更改。"
       ],
+      "Some service account keys could not be decrypted.": [
+        "部分服务账户密钥无法解密。"
+      ],
       "Something went wrong": [
         "出了些问题"
       ],
@@ -7987,12 +8174,6 @@
       "The email addresses do not match": [
         "邮箱地址不一致"
       ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "图片太大，最大尺寸为 ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "图片太小，最小尺寸为 ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
-      ],
       "The folder name is invalid. Please choose a different name.": [
         "文件夹名称无效，请更改。"
       ],
@@ -8014,6 +8195,15 @@
       "The sending key is not valid": [
         "发送密钥无效"
       ],
+      "The service account address is unavailable. Please try again.": [
+        "该服务账户地址不可用，请重试。"
+      ],
+      "The service account could not be updated. Please try again.": [
+        "无法更新服务账户，请重试。"
+      ],
+      "The service account keys are unavailable. Please try again.": [
+        "服务账户密钥不可用，请重试。"
+      ],
       "The session has expired. Please sign in again.": [
         "登录状态已过期，请重新登录。"
       ],
@@ -8026,11 +8216,17 @@
       "The uploaded file does not match the original. Please try again.": [
         "上传的文件与原始文件不匹配，请重试。"
       ],
+      "The uploaded file is not a recovery file or a private key. Please check the file and try again.": [
+        "上传的文件不是恢复文件或私钥。请检查文件后重试。"
+      ],
       "There are too many folders in your external account. Please customize the import to delete some folders.": [
         "待导入账户的文件夹过多，请自定义导入内容并删除部分文件夹。"
       ],
       "There was an error, please try again.": [
         "出现错误，请重试。"
+      ],
+      "These recovery files don't match your account's current recovery data. They may be outdated or belong to a different account. Try another recovery method instead.": [
+        "这些恢复文件与您账户当前的恢复数据不匹配。它们可能已过期，或属于其他账户。请改用其他恢复方式。"
       ],
       "This code or link is no longer valid. Please try again.": [
         "此代码或链接已失效，请重试。"
@@ -8071,11 +8267,23 @@
       "This label name is not available. Please choose a different name.": [
         "标签名称不可用，请重新填写。"
       ],
+      "This manager has no encryption keys. Ask them to finish setting up their account.": [
+        "此管理员没有加密密钥。请让其完成账户设置。"
+      ],
       "This message may contain some links URL that cannot be properly opened by your current browser.": [
         "此邮件含有浏览器不能打开的链接."
       ],
+      "This name does not make a valid address. Try another name.": [
+        "此名称无法构成有效地址。请尝试其他名称。"
+      ],
       "This phrase cannot recover your account. You can generate a new one to ensure your account can be recovered in the future.": [
         "此短语无法恢复您的账户！您可以生成一个新的恢复短语，以确保将来能够恢复账户。"
+      ],
+      "This recovery file doesn't match your account's current recovery data. It may be outdated or belong to a different account. Try another recovery method instead.": [
+        "此恢复文件与您账户当前的恢复数据不匹配。它可能已过期，或属于其他账户。请改用其他恢复方式。"
+      ],
+      "This service account no longer exists.": [
+        "此服务账户已不存在。"
       ],
       "To create non-private user accounts and access their accounts, you'll need to restore your administrator privileges.": [
         "如需创建非私密用户账户并访问其账户，您需要恢复管理员权限。"
@@ -8116,6 +8324,12 @@
       "Unknown payment token status": [
         "支付状态不明"
       ],
+      "Unlock your organization key to assign managers.": [
+        "解锁您的组织密钥以分配管理员。"
+      ],
+      "Unlock your organization key to set up this service account.": [
+        "解锁您的组织密钥以设置此服务账户。"
+      ],
       "Uploaded file is not a valid private key. Please verify and try again.": [
         "上传的文件不是有效的私钥。请验证并重试。"
       ],
@@ -8149,6 +8363,9 @@
       "We couldn't disconnect this address. Please try again.": [
         "我们无法取消关联该地址，请重试。"
       ],
+      "We couldn't load your migrated users. Please refresh the page and try again": [
+        "无法加载已迁移的用户，请刷新页面后重试"
+      ],
       "We couldn't reconnect this address.": [
         "我们无法重新关联此地址。"
       ],
@@ -8163,6 +8380,9 @@
       ],
       "Wrong billing address": [
         "错误的账单地址"
+      ],
+      "Wrong recovery phrase. Try again or create a new one.": [
+        "恢复短语错误。请重试或创建新的恢复短语。"
       ],
       "Wrong recovery phrase. Try again or use another recovery method.": [
         "恢复短语错误，请重试或使用其他恢复方法。"
@@ -8191,6 +8411,18 @@
       "You do not have access to this shared item": [
         "您无权访问此共享项目"
       ],
+      "You do not have permission to create service accounts.": [
+        "您无权创建服务账户。"
+      ],
+      "You do not have permission to delete service accounts.": [
+        "您无权删除服务账户。"
+      ],
+      "You do not have permission to make these changes.": [
+        "您无权进行这些更改。"
+      ],
+      "You do not have permission to update service accounts.": [
+        "您无权更新服务账户。"
+      ],
       "You have reached the maximum number of calendars.": [
         "您已达到日历创建数量的上限。"
       ],
@@ -8205,6 +8437,9 @@
       ],
       "You must set a name": [
         "请输入名称（必填）"
+      ],
+      "You need a ${ BRAND_NAME } address to import your mail, calendars and contacts.": [
+        "您需要一个 ${ BRAND_NAME } 地址才能导入邮件、日历和联系人。"
       ],
       "You need to have an active custom domain address in order to generate an SMTP submission token.": [
         "您需要拥有一个有效的自定义域名地址才能生成 SMTP 提交令牌"
@@ -8223,6 +8458,9 @@
       ],
       "Your import will not be processed.": [
         "此次导入将不会进行。"
+      ],
+      "Your organization manages your password. Contact your administrator to reset it.": [
+        "您的密码由组织管理，请联系管理员进行重置。"
       ],
       "Your password couldn't be reset. Please try again.": [
         "无法重置您的密码，请重试。"
@@ -8390,9 +8628,6 @@
       ],
       "Check your internet connection and try again.": [
         "请检查您的网络连接后重试。"
-      ],
-      "Enable account monitor to start loading event.": [
-        "启用账户监测以开始加载事件。"
       ],
       "Error: ${ errorMessage }": [
         "错误：${ errorMessage }"
@@ -9008,6 +9243,9 @@
       ],
       "This security key is already registered to your account.": [
         "此安全密钥已注册到您的账户。"
+      ],
+      "Your device couldn't complete the security key request. Try again, or register the key from another device.": [
+        "您的设备无法完成安全密钥请求。请重试，或从另一台设备注册该密钥。"
       ]
     },
     "fido2: Info": {
@@ -9062,9 +9300,6 @@
       "Use this device's fingerprint, face, PIN or screen lock": [
         "使用此设备的指纹、面容、PIN 或屏幕锁定"
       ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "使用 U2F 或 FIDO2 物理安全密钥验证身份"
-      ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "您已达到最多 ${ maxSecurityKeyLength } 个安全密钥的上限。"
       ],
@@ -9098,6 +9333,11 @@
       ],
       "Security keys": [
         "安全密钥"
+      ]
+    },
+    "fido2: Warning": {
+      "With more than ${ maxReliableSecurityKeyLength } security key, signing in can fail on older versions of macOS and iOS, for example in Safari and Firefox. If it does, remove the keys you no longer use.": [
+        "当安全密钥超过 ${ maxReliableSecurityKeyLength } 个时，在旧版 macOS 和 iOS（例如 Safari 和 Firefox）上登录可能会失败。如果出现这种情况，请移除不再使用的密钥。"
       ]
     },
     "file size format": {
@@ -9720,6 +9960,9 @@
       "Enjoying ${ planName }?": [
         "喜欢 ${ planName } 吗？"
       ],
+      "Invited businesses": [
+        "已邀请的企业"
+      ],
       "Invited friends": [
         "已邀请的好友"
       ],
@@ -10323,6 +10566,15 @@
       "${ name } is not available": [
         "${ name } 不可用"
       ],
+      "${ nameElement } will be removed from your allow list.": [
+        "${ nameElement } 将从您的允许列表中移除。"
+      ],
+      "${ nameElement } will be removed from your block list.": [
+        "${ nameElement } 将从您的阻止列表中移除。"
+      ],
+      "${ nameElement } will be removed from your spam list.": [
+        "${ nameElement } 将从您的垃圾邮件列表中移除。"
+      ],
       "${ none }: do not quarantine or reject unauthorized emails. Usually, people only use this policy to troubleshoot or test.": [
         "${ none }：不隔离也不拒收未经授权的电子邮件，通常只用于调试。"
       ],
@@ -10361,6 +10613,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } 今天到期。"
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } 仅适用于新账户。"
       ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME }（组织版）是一项高级账户保护计划，由先进的 AI 系统和全天候工作的专家团队提供支持，旨在保护您的组织免受恶意行为者和安全威胁。"
@@ -10491,6 +10746,9 @@
       "**${ appName }** is not supported.": [
         "不支持**${ appName }**。"
       ],
+      "**${ email }** won't be able to reset their password with this request. Are you sure?": [
+        "**${ email }** 将无法通过此请求重置密码。确定要继续吗？"
+      ],
       "**${ emailAddress }** is also used to sign in to a separate ${ BRAND_NAME } account, outside of ${ MAIL_APP_NAME }.": [
         "**${ emailAddress }** 也用于登录 ${ MAIL_APP_NAME } 之外的独立 ${ BRAND_NAME } 账户。"
       ],
@@ -10527,6 +10785,9 @@
       "**Your recovery phone alone doesn’t allow you to recover your encrypted data** after you reset your password.": [
         "**重置密码后，仅凭密保手机将无法恢复加密数据！**"
       ],
+      "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
+        "**您的恢复短语和恢复文件将失效：**之后您可以生成新的恢复短语和恢复文件。"
+      ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } 更多"
       ],
@@ -10548,6 +10809,9 @@
       "A ${ protonSubdomain } is hosted by ${ BRAND_NAME }, which allows you to quickly set up a subdomain. ${ learnMoreLink }": [
         "${ protonSubdomain } 由 ${ BRAND_NAME } 托管，可让您快速建立子域。${ learnMoreLink }"
       ],
+      "A few quick steps to get your organization protected.": [
+        "只需几个简单步骤，即可保护您的组织。"
+      ],
       "A name to help you identify where you use it so you can easily revoke it or extend it later.": [
         "名称中可注明证书用途，便于今后续期或吊销。"
       ],
@@ -10556,6 +10820,9 @@
       ],
       "A phone number can only be used to verify one ${ BRAND_NAME } account": [
         "每个手机号只能用于验证一个 ${ BRAND_NAME } 账户"
+      ],
+      "A service account is a machine identity that belongs to your organization rather than to a single user. Use it to automate ${ BRAND_NAME } services through the CLI or API. No one can sign in to a service account—it acts only through access tokens.": [
+        "服务账户是一种机器身份，隶属于您的组织而非单个用户。您可以通过 CLI 或 API 使用它来自动化 ${ BRAND_NAME } 服务。任何人都无法登录服务账户，它仅通过访问令牌进行操作。"
       ],
       "A sign-in attempt to your ${ BRAND_NAME } Account was made using your password. Confirm it was you to continue.": [
         "有人使用您的密码尝试登录您的 ${ BRAND_NAME } 账户。请确认是您本人以继续。"
@@ -10581,6 +10848,9 @@
       "active": [
         "启用"
       ],
+      "Active service accounts have a valid access token. Service accounts without a token or manager are marked accordingly.": [
+        "活跃的服务账户拥有有效的访问令牌。没有令牌或管理员的服务账户会被相应标记。"
+      ],
       "Activity Monitor": [
         "活动监测"
       ],
@@ -10604,6 +10874,9 @@
       ],
       "add a recovery method": [
         "添加恢复方法"
+      ],
+      "Add additional users from your organization to manage this service account.": [
+        "从您的组织中添加其他用户来管理服务账户。"
       ],
       "Add additional users to **${ company.name }** from your organization to manage this company.": [
         "从您的组织中将更多用户添加到 **${ company.name }** 以管理该公司。"
@@ -10652,6 +10925,9 @@
       ],
       "Adding gateway server: ${ serverNumber } / ${ total }": [
         "正在添加网关服务器：${ serverNumber } / ${ total }"
+      ],
+      "Adding service account": [
+        "正在添加服务账户"
       ],
       "Address copied to clipboard": [
         "地址已复制到剪贴板"
@@ -10746,6 +11022,9 @@
       "Already allocated": [
         "已分配"
       ],
+      "Already approved this sign-in?": [
+        "已经批准了此登录？"
+      ],
       "Already used": [
         "已使用"
       ],
@@ -10757,6 +11036,9 @@
       ],
       "Amount below minimum (${ amount }).": [
         "金额 (${ amount }) 过小。"
+      ],
+      "An administrator denied your password reset. Contact your administrator if the problem persists.": [
+        "管理员拒绝了您的密码重置。如果问题仍然存在，请联系您的管理员。"
       ],
       "An email alias works like an email address, but reduces spam and keeps your actual email address and identity hidden.": [
         "邮箱别名类似邮箱地址，但是可以用于减少垃圾邮件并隐藏您的真实邮箱地址和身份信息。"
@@ -11043,6 +11325,9 @@
       "Center": [
         "居中"
       ],
+      "Changed your mind?": [
+        "改变主意啦？"
+      ],
       "Changes to your default language and time are reflected on the web. To change the default for mobile apps, go to the settings on your device.": [
         "更改默认语言和时间后，网页端会立即生效。若要更改移动应用的默认语言，请前往您设备的设置。"
       ],
@@ -11069,6 +11354,9 @@
       ],
       "Click \"Request new code\" to have a new verification code sent to ${ strong }. If this phone number is incorrect, click \"Edit\" to correct it.": [
         "点击“请求新验证码”将发送到 ${ strong }。如果此电话号码不正确，请点击“编辑”。"
+      ],
+      "Click ${ viewRequest }, then follow the prompts.": [
+        "点击 ${ viewRequest }，然后按提示操作。"
       ],
       "Click **Request password reset** and follow the prompts.": [
         "请点击**请求重置密码**并按照提示操作！"
@@ -11187,6 +11475,9 @@
       "Create a secure cloud for ${ memberCount } member": [
         "为 ${ memberCount } 位成员创建安全云端"
       ],
+      "Create account": [
+        "创建账户"
+      ],
       "Create an account": [
         "创建账户"
       ],
@@ -11283,6 +11574,9 @@
       "Deleting ${ deletedServerCount } gateway server": [
         "正在删除 ${ deletedServerCount } 台网关服务器"
       ],
+      "Deleting ${ name } will revoke all its access tokens and remove its managers.": [
+        "删除 ${ name } 将撤销其所有访问令牌，并移除其管理员。"
+      ],
       "Depending on your settings, they may receive access immediately, or after a designated **waiting period.**": [
         "根据您的设置，他们可能立即获得访问权限，或需要经过指定的**等待期**！"
       ],
@@ -11306,6 +11600,9 @@
       ],
       "Disabled on ${ boldValue }": [
         "已于 ${ boldValue } 禁用"
+      ],
+      "Disabling ${ name } will stop it from accessing ${ BRAND_NAME } services.": [
+        "禁用 ${ name } 将使其无法访问 ${ BRAND_NAME } 服务。"
       ],
       "Disabling authenticator app 2FA will make your account less secure. Only proceed if absolutely necessary.": [
         "禁用验证器 2FA 会降低您账户的安全性，请仅在绝对必要时继续操作。"
@@ -11472,6 +11769,9 @@
       "Employees can't go online without a VPN connection": [
         "没有 VPN 连接，员工将无法上网"
       ],
+      "Enable ${ name } to allow it to access ${ BRAND_NAME } services again.": [
+        "启用 ${ name }，以允许其再次访问 ${ BRAND_NAME } 服务。"
+      ],
       "Enable auto-renew to keep access to Plus servers and features.": [
         "启用自动更新，以保持对 Plus 服务器和功能的访问权限。"
       ],
@@ -11631,6 +11931,9 @@
       "Existing end-to-end encrypted email forwardings will need to be manually re-enabled under **${ autoReplySettingsTitle }** in settings.": [
         "现有的端到端加密邮件转发需在设置中的 **${ autoReplySettingsTitle }** 下手动重新启用！"
       ],
+      "Expected ${ date }": [
+        "预计 ${ date }"
+      ],
       "Expired": [
         "已过期"
       ],
@@ -11639,6 +11942,9 @@
       ],
       "Expires on ${ ExpMonth }/${ ExpYear }": [
         "有效期至 ${ ExpMonth } 年 ${ ExpYear } 月"
+      ],
+      "Explore unlimited aliases, team vaults, SSO, and admin policies - no commitment.": [
+        "探索无限别名、团队保险库、SSO 和管理员策略，无需任何承诺。"
       ],
       "Facebook": [
         "Facebook"
@@ -11678,6 +11984,9 @@
       ],
       "Find out what can be migrated.": [
         "了解可以迁移哪些内容"
+      ],
+      "Folders are where your messages are stored. A message can only be in one folder.": [
+        "文件夹用于存储您的邮件。一封邮件只能位于一个文件夹中。"
       ],
       "for ${ price }": [
         "仅需 ${ price }"
@@ -11778,6 +12087,9 @@
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "将您的公钥分享给朋友，或在线发布，以便每个人都能向您发送端到端加密邮件！"
       ],
+      "Go back to **${ applicationName }** and sign in again.": [
+        "返回 **${ applicationName }** 并重新登录。"
+      ],
       "Go to your identity provider, get the SAML metadata for ${ appName } and import it here.": [
         "访问身份供应商，获取 ${ appName } 的 SAML 元数据并导入此处。"
       ],
@@ -11804,6 +12116,12 @@
       ],
       "Groups": [
         "群组"
+      ],
+      "Having problems? ${ contactSupport }": [
+        "遇到问题？${ contactSupport }"
+      ],
+      "Help an organization protect sensitive data from breaches and surveillance": [
+        "帮助组织保护敏感数据，免受泄露和监控"
       ],
       "here": [
         "此处"
@@ -11870,6 +12188,9 @@
       ],
       "If the email you entered was used to reserve a child's email address, we'll resend the activation voucher.": [
         "如果您输入的邮箱曾用于预留孩子的邮箱地址，我们将重新发送激活凭证。"
+      ],
+      "If the prompt doesn't show, go to your account settings in any of the apps or web browsers listed above.": [
+        "如果未显示提示，请前往上述任一应用或浏览器中的账户设置。"
       ],
       "If the system time zone does not match the current time zone preference, you will be asked to update it (at most once per day).": [
         "如果系统时区与当前时区偏好设置不匹配，系统将提示您更新（每天最多一次）。"
@@ -12045,6 +12366,9 @@
       "Invite your partner, a friend, or whoever you're sharing your ${ protonDuoPlanName } plan with.": [
         "邀请您的伴侣、朋友或任何与您分享 ${ protonDuoPlanName } 套餐的人。"
       ],
+      "Invite your team to join": [
+        "邀请您的团队加入"
+      ],
       "Invited": [
         "已邀请"
       ],
@@ -12075,6 +12399,9 @@
       "Just confirm your selection and we'll do the rest.": [
         "只需确认您的选择，剩下的交给我们即可。"
       ],
+      "Keep this page open. Once your administrator approves, you can set your new password.": [
+        "请保持此页面打开。管理员批准后，您即可设置新密码。"
+      ],
       "Keep your info more secure and private with these guides and tips.": [
         "使用这些指南和技巧，让您的信息更安全、更私密。"
       ],
@@ -12092,6 +12419,9 @@
       ],
       "Label all imported messages as": [
         "给导入的所有邮件加标签"
+      ],
+      "Labels are tags that make your messages easier to search and filter. A message can have several labels.": [
+        "标签是可让您更轻松地搜索和筛选邮件的标记。一封邮件可以带有多个标签。"
       ],
       "Labels:": [
         "标签："
@@ -12125,6 +12455,9 @@
       ],
       "Let your contacts know you care about their privacy.": [
         "向他人表明您对隐私的关切。"
+      ],
+      "Let your team sign in with your existing identity provider instead of a separate ${ PASS_APP_NAME } password.": [
+        "让您的团队使用现有的身份提供商登录，无需单独的 ${ PASS_APP_NAME } 密码。"
       ],
       "Let's get started by pressing the New group button above": [
         "点击上方的新建群组按钮开始吧"
@@ -12200,6 +12533,9 @@
       ],
       "Manage how users can access your ${ BRAND_NAME } organization with single sign-on.": [
         "通过单点登录管理用户访问 ${ BRAND_NAME } 组织的方式。"
+      ],
+      "Manage passwords & vaults": [
+        "管理密码和保险库"
       ],
       "Manage the companies you're responsible for.": [
         "管理您负责的公司！"
@@ -12360,11 +12696,20 @@
       "No results found": [
         "未找到结果"
       ],
+      "No service accounts match your search.": [
+        "没有与您的搜索匹配的服务账户。"
+      ],
+      "No service accounts yet. Add one to automate ${ BRAND_NAME } services.": [
+        "还没有服务账户。添加一个即可自动化 ${ BRAND_NAME } 服务。"
+      ],
       "No single sign-on": [
         "无单点登录"
       ],
       "No users to display": [
         "没有可显示的用户"
+      ],
+      "None selected": [
+        "未选择"
       ],
       "Not a valid URL": [
         "URL 无效"
@@ -12372,11 +12717,17 @@
       "Not added to ${ BRAND_NAME }": [
         "未添加到 ${ BRAND_NAME }"
       ],
+      "Not approved yet. Approve the sign-in on your other device, then try again.": [
+        "尚未批准。请在您的另一台设备上批准此登录，然后重试。"
+      ],
       "Not detected correctly? Choose your provider from the list.": [
         "未正确识别？请从列表中选择您的提供商。"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "您的其他 ${ BRAND_NAME } 账户不会发生任何变化。"
+      ],
+      "Nothing happens automatically.": [
+        "不会自动发生任何变化。"
       ],
       "Number of dedicated servers in the organization": [
         "组织中的专用服务器数量"
@@ -12429,6 +12780,9 @@
       "Only you can see the label": [
         "仅您自己可见此标签"
       ],
+      "Open one of your active sessions on your other device:": [
+        "在您的另一台设备上打开一个活跃会话："
+      ],
       "Open source": [
         "开放源代码"
       ],
@@ -12443,6 +12797,9 @@
       ],
       "Open your Safari settings for the extension and verify site permissions are enabled for ${ BRAND_NAME } domains": [
         "打开您的扩展程序的 Safari 设置，并验证是否为 ${ BRAND_NAME } 域名启用了网站权限"
+      ],
+      "Opt out at any time - you will return to the free ${ freePlanName } tier. Any items beyond the free tier limits will remain visible but read-only.": [
+        "您可以随时退出，届时将回到免费的 ${ freePlanName } 版本。超出免费版本限制的项目仍会可见，但处于只读状态。"
       ],
       "or ${ selectFileButton }": [
         "或 ${ selectFileButton }"
@@ -12470,6 +12827,9 @@
       ],
       "Organization size": [
         "组织的规模"
+      ],
+      "Organize logins into shared vaults and control who on your team can access each one.": [
+        "将登录信息整理到共享保险库中，并控制团队中谁可以访问每个保险库。"
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "以专用服务器组成网关，设置能访问它们的成员。"
@@ -12608,9 +12968,6 @@
       ],
       "Please wait till your changes are synced with the server.": [
         "请稍候，数据正在与服务器同步。"
-      ],
-      "Plus ${ numOfBreaches } more": [
-        "以及另外 ${ numOfBreaches } 项"
       ],
       "Plus or Visionary subscription required": [
         "需开通 Plus 账户或者 Visionary 账户"
@@ -12753,8 +13110,14 @@
       "Restore": [
         "还原"
       ],
+      "Resuming uses the space kept free for ${ MAIL_APP_NAME }. When your storage is full, new email can’t arrive.": [
+        "继续导入会占用为 ${ MAIL_APP_NAME } 预留的空间。存储空间已满时，新邮件将无法送达。"
+      ],
       "Review and export the data for reporting or client invoicing.": [
         "查看并导出数据，用于报告或客户开票。"
+      ],
+      "Review your policies": [
+        "查看您的策略"
       ],
       "Right to Left": [
         "从右到左"
@@ -12855,6 +13218,15 @@
       "Set password": [
         "设置密码"
       ],
+      "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
+        "设置密码要求、强制 2FA 和共享规则，保障团队保险库的安全。"
+      ],
+      "Set the name and allocated licenses": [
+        "设置名称和分配的许可证"
+      ],
+      "Set up a custom domain to use service accounts": [
+        "设置自定义域名以使用服务账户"
+      ],
       "Set up your organization": [
         "设置您的组织"
       ],
@@ -12921,6 +13293,12 @@
       "Signed up": [
         "已注册"
       ],
+      "Signing in": [
+        "正在登录"
+      ],
+      "Signing out of other devices": [
+        "正在退出其他设备"
+      ],
       "Signup link no longer valid": [
         "注册链接已失效"
       ],
@@ -12975,6 +13353,9 @@
       "Step ${ step }/${ totalSteps }": [
         "第 ${ step }/${ totalSteps } 步"
       ],
+      "Stop sharing passwords over email or chat. Invite colleagues to an encrypted team vault and manage access from one place.": [
+        "不要再通过邮件或聊天分享密码。邀请同事加入加密团队保险库，并在一处管理访问权限。"
+      ],
       "Storage allocated to other users in this organisation": [
         "此组织其他成员的存储空间分配量"
       ],
@@ -13013,6 +13394,9 @@
       ],
       "Summary": [
         "概览"
+      ],
+      "Support a mission to create a safer internet for everyone": [
+        "支持为所有人打造更安全互联网的使命"
       ],
       "Support for monitoring of custom domains and non-${ BRAND_NAME } email addresses is coming soon.": [
         "对自有域名和非 ${ BRAND_NAME } 邮箱的监测即将推出。"
@@ -13146,6 +13530,9 @@
       "The securest way to browse, stream, and be online.": [
         "最安全的浏览、串流和冲浪方式。"
       ],
+      "The service account was created. Retry saving to finish setting up its keys and managers.": [
+        "服务账户已创建。请重试保存，以完成其密钥和管理员的设置。"
+      ],
       "The unpublished changes you made will be lost.": [
         "你所做的未发布更改将会丢失。"
       ],
@@ -13160,6 +13547,9 @@
       ],
       "These credentials cannot be used to sign in to our official ${ VPN_APP_NAME } apps. ${ learnMore }": [
         "这些凭据不能用于登录我们的官方 ${ VPN_APP_NAME } 应用。${ learnMore }"
+      ],
+      "They get end-to-end encrypted email, storage, and collaboration tools": [
+        "他们将获得端到端加密的邮件、存储和协作工具"
       ],
       "This account has been suspended due to a potential policy violation.": [
         "此账户因可能违反用户协议而被封禁。"
@@ -13239,6 +13629,9 @@
       "This message won't reach the support team, if you have an issue with our service or need further action from our side ${ supportLink }.": [
         "如果您对我们的服务有任何问题，或需要我们采取进一步行动，该信息将不会发送到支持团队， ${ supportLink }。"
       ],
+      "This page will continue to the next step.": [
+        "此页面将继续进入下一步。"
+      ],
       "This password is used to login to your ${ BRAND_NAME } account": [
         "此密码用于登录您的 ${ BRAND_NAME } 账户"
       ],
@@ -13248,8 +13641,14 @@
       "This sign-in request is no longer pending": [
         "此登录请求已不再等待处理"
       ],
+      "This sign-in wasn't approved. It was denied from another session or the request expired.": [
+        "此登录未获批准。该请求已在另一会话中被拒绝，或已过期。"
+      ],
       "This signup link has expired, been revoked or already been used. Please contact your ${ BRAND_NAME } representative for a new one.": [
         "此注册链接已过期、被撤销或已被使用。请联系您的 ${ BRAND_NAME } 代表获取新的链接。"
+      ],
+      "This stops the import and deletes everything imported so far. You can start a new import at any time.": [
+        "这将停止导入，并删除目前已导入的所有内容。您可以随时开始新的导入。"
       ],
       "This token won’t be available after you close this window, and you should not share it with anyone.": [
         "此令牌将在您关闭此窗口后失效，请勿与任何人共享。"
@@ -13301,9 +13700,6 @@
       ],
       "This will permanently delete the data and all email addresses associated with this user.": [
         "此操作将永久删除该用户的相关数据和所有邮箱地址。"
-      ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "此操作将永久删除您的账户及其所有数据，无法恢复。"
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "这将拒绝尝试在 **${ date }** 登录您的 ${ BRAND_NAME } 账户的设备 **${ name }**。"
@@ -13440,6 +13836,9 @@
       "To proceed, we must verify the request.": [
         "继续操作之前，操作请求需要验证。"
       ],
+      "To protect your account, we need to make sure it's you.": [
+        "为了保护您的账户，我们需要确认是您本人。"
+      ],
       "To regain access to your account and data, enter the 12-word recovery phrase associated with your account.": [
         "若要重新获得对您账户和数据的访问权限，请输入与您账户关联的 12 字恢复短语。"
       ],
@@ -13485,8 +13884,14 @@
       "Try ${ productName } totally risk free - if for any reason you change your mind, you'll receive a full refund. No questions asked.": [
         "试用 ${ productName } 完全无风险 - 如果你因任何原因改变主意，你将获得全额退款。无任何问题。"
       ],
+      "Try everything free until ${ formattedDate }.": [
+        "免费试用所有功能，有效期至 ${ formattedDate }。"
+      ],
       "Try recovering your account from a **device or browser where you have signed in before**, as it may be possible from there:": [
         "尝试从**之前登录过的设备或浏览器**恢复您的账户，因为那里可能可以恢复："
+      ],
+      "Turn on SSO": [
+        "开启 SSO"
       ],
       "Two-factor authentication": [
         "双因素身份验证"
@@ -13515,11 +13920,11 @@
       "Unknown app": [
         "未知应用"
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "除非您手动登出账户或更改密码，账户将保持登录状态，直到 60 天无操作后自动登出。"
-      ],
       "Unlock streaming with VPN Plus.": [
         "开通 VPN Plus 解锁流媒体。"
+      ],
+      "Unlock your organization key to create service accounts and assign managers.": [
+        "解锁您的组织密钥，以创建服务账户并分配管理员。"
       ],
       "Unsaved changes": [
         "更改未保存"
@@ -13571,12 +13976,6 @@
       ],
       "Upgrade to unlock the ${ monitorLink }.": [
         "升级以解锁 ${ monitorLink }！"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "将您的套餐升级至 ${ firstPlanNames } 或 ${ lastPlanName }，即可获得面向组织的 ${ PROTON_SENTINEL_NAME } 访问权限。"
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "开通 ${ firstPlanNames } 或 ${ lastPlanName } 方可启用 ${ PROTON_SENTINEL_NAME }。"
       ],
       "Upload picture": [
         "上传图片"
@@ -13659,9 +14058,6 @@
       "Verify domain": [
         "认证域名"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "通过应用程序根据时间生成的一次性验证码确认身份"
-      ],
       "Verifying your payment": [
         "确认支付"
       ],
@@ -13694,6 +14090,9 @@
       ],
       "VPN with dedicated servers and IP addresses": [
         "具有专用服务器和 IP 地址的 VPN"
+      ],
+      "Waiting for your approval…": [
+        "正在等待您的批准…"
       ],
       "Want to learn more?": [
         "想详细了解？"
@@ -13739,6 +14138,9 @@
       ],
       "We generated a strong password for you": [
         "我们为您生成了一个强密码"
+      ],
+      "We highly recommend having multiple servers in different locations to provide redundancy.": [
+        "我们强烈建议在不同地区部署多台服务器，以提供冗余。"
       ],
       "We just sent you a new link.": [
         "我们刚向您发送新的链接"
@@ -13817,6 +14219,9 @@
       ],
       "Welcome": [
         "欢迎"
+      ],
+      "Welcome offer": [
+        "迎新优惠"
       ],
       "We’ll send a reset code to ${ boldValue }.": [
         "验证码会发到 ${ boldValue }。"
@@ -13904,6 +14309,9 @@
       ],
       "With groups, you can quickly and easily send emails to all the people in a specified group.": [
         "通过群组，您可快速且便捷地向指定群组中的所有人发送电子邮件。"
+      ],
+      "With managed companies, you can add, edit, and disable access for organizations you oversee.": [
+        "通过托管公司，您可以为所管理的组织添加、编辑和禁用访问权限。"
       ],
       "With VPN Professional, admins can enforce always-on VPN for all organization members, alongside private gateways, access policies, and monitoring.": [
         "使用 VPN Professional，管理员可以为所有组织成员强制启用始终开启 VPN，同时还可使用私有网关、访问策略和监测功能。"
@@ -14031,6 +14439,9 @@
       "You can only have one chat instance open at a time. Please close previous conversations before starting a new one.": [
         "您一次只能打开一个聊天实例。请先关闭之前的会话，再开始新的会话。"
       ],
+      "You can safely close this tab.": [
+        "您可以安全地关闭此标签页。"
+      ],
       "You can turn on notifications to get alerts when new email messages arrive in this folder.": [
         "您可以开启通知功能，以便在新邮件到达此文件夹时获得提醒。"
       ],
@@ -14069,6 +14480,9 @@
       ],
       "You don’t need to open or read the file—just download it and store it somewhere safe.": [
         "您无需打开或阅读该文件，只需下载并存放在安全位置即可。"
+      ],
+      "You earn credits when they sign up": [
+        "他们注册后，您即可获得额度"
       ],
       "You get notified if your password or other data was leaked from a third-party service.": [
         "如果你的密码或其他数据从第三方服务泄露，你会收到通知。"
@@ -14208,6 +14622,9 @@
       "You're now signed in on your TV.": [
         "您已在电视上登录。"
       ],
+      "You've created your ${ PASS_APP_NAME } for Business account. This is where it all begins - vaults, teammates, and every login in one place.": [
+        "您已创建 ${ PASS_APP_NAME } for Business 账户。一切从这里开始：保险库、团队成员和所有登录信息，尽在一处。"
+      ],
       "You've enabled forwarding on ${ MAX_SYNC_PAID_USER } Gmail address. To add another, first disable one of them.": [
         "您已经在 ${ MAX_SYNC_PAID_USER } 个 Gmail 地址上启用了转发功能。若要添加另一个，请先禁用其中一个。"
       ],
@@ -14331,6 +14748,15 @@
       "Your next billing date is ${ renewalTime }. You can cancel at any time. Please contact support if you require an immediate plan change.": [
         "下次账单日期为 ${ renewalTime }，您可以随时取消。如需立即更改套餐，请联系支持人员。"
       ],
+      "Your organization has disabled personal access token creation. Enable it before adding service accounts.": [
+        "您的组织已禁用个人访问令牌的创建。请先启用该功能，再添加服务账户。"
+      ],
+      "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
+        "您的账户由组织管理。请将此确认码分享给组织的管理员，以便他们批准您的密码重置。"
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "您的恢复邮箱由组织管理。请联系管理员进行更改。"
+      ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "您的组织使用单点登录 (SSO)。按下登录以使用 SSO 登录。"
       ],
@@ -14384,6 +14810,9 @@
       ],
       "Your trial will end in ${ timeRemaining }.": [
         "您的试用将于 ${ timeRemaining } 结束。"
+      ],
+      "Your trial won't roll into a paid plan without explicit consent. We'll remind you before it ends.": [
+        "未经明确同意，您的试用不会自动转为付费方案。试用结束前我们会提醒您。"
       ],
       "YouTube": [
         "YouTube"
@@ -15003,6 +15432,9 @@
       "${ BRAND_NAME } username": [
         "${ BRAND_NAME } 用户名"
       ],
+      "${ count } manager": [
+        "${ count } 位管理员"
+      ],
       "${ group.UserCount } user": [
         "${ group.UserCount } 位用户"
       ],
@@ -15062,6 +15494,9 @@
       ],
       "10 VPN devices": [
         "10 台 VPN 设备"
+      ],
+      "12 words, separated by spaces": [
+        "12 个单词，以空格分隔"
       ],
       "15 extra email addresses": [
         "额外 15 个邮箱地址"
@@ -15321,6 +15756,12 @@
       "Autosuggest": [
         "自动提示"
       ],
+      "Average": [
+        "均值"
+      ],
+      "Average load": [
+        "平均负载"
+      ],
       "Awarded": [
         "已奖励"
       ],
@@ -15332,6 +15773,9 @@
       ],
       "Billable licenses": [
         "计费许可数"
+      ],
+      "Billed": [
+        "账单"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "每 12 个月计费 ${ priceYearly }"
@@ -15450,6 +15894,9 @@
       "Common passwords": [
         "常见密码"
       ],
+      "Companies": [
+        "公司"
+      ],
       "Company": [
         "公司"
       ],
@@ -15497,6 +15944,12 @@
       ],
       "Confirm second password": [
         "确认二级密码"
+      ],
+      "Connect and import": [
+        "关联并导入"
+      ],
+      "Connect only": [
+        "仅关联"
       ],
       "Contacts": [
         "通讯录"
@@ -15807,6 +16260,9 @@
       "Free": [
         "Free"
       ],
+      "Free trial": [
+        "免费试用"
+      ],
       "Free VPN included": [
         "包含免费 VPN"
       ],
@@ -15918,6 +16374,9 @@
       "Invite via email": [
         "通过电子邮件邀请"
       ],
+      "Invited via": [
+        "邀请方式"
+      ],
       "Invoice email": [
         "发票邮箱"
       ],
@@ -15981,6 +16440,9 @@
       "Licenses usage": [
         "许可用量"
       ],
+      "Limited-time offer": [
+        "限时优惠"
+      ],
       "Link label (optional)": [
         "链接标签（可选）"
       ],
@@ -16019,6 +16481,12 @@
       ],
       "Managed Companies": [
         "托管公司"
+      ],
+      "Managed service provider (MSP)": [
+        "托管服务提供商 (MSP)"
+      ],
+      "Managers": [
+        "管理员"
       ],
       "Mark as": [
         "标为"
@@ -16140,6 +16608,9 @@
       "No label found": [
         "未找到标签"
       ],
+      "No manager": [
+        "暂无管理员"
+      ],
       "Non-promotional content and news": [
         "非促销内容和新闻"
       ],
@@ -16157,6 +16628,9 @@
       ],
       "Notifications": [
         "通知"
+      ],
+      "Now": [
+        "现在"
       ],
       "Numbers": [
         "数字"
@@ -16209,6 +16683,9 @@
       "Organization size": [
         "组织规模"
       ],
+      "Organization user": [
+        "组织用户"
+      ],
       "Other": [
         "其他"
       ],
@@ -16244,6 +16721,9 @@
       ],
       "Payment terms": [
         "付款条款"
+      ],
+      "Peak load": [
+        "峰值负载"
       ],
       "Pending": [
         "等待"
@@ -16437,11 +16917,17 @@
       "Server name": [
         "服务器名称"
       ],
+      "Service name": [
+        "服务名称"
+      ],
       "Set password": [
         "设置密码"
       ],
       "Settings": [
         "设置"
+      ],
+      "Share your invite link": [
+        "分享您的邀请链接"
       ],
       "Share your referral link": [
         "分享您的推荐链接"
@@ -16884,6 +17370,9 @@
       "Type": [
         "类型"
       ],
+      "Use default value (e.g. “@” or leave it empty)": [
+        "使用默认值（例如“@”或留空）"
+      ],
       "Valid ${ group.name } record found": [
         "找到有效的 ${ group.name } 记录"
       ]
@@ -17179,6 +17668,9 @@
       ],
       "Reactivate subscription": [
         "恢复订阅"
+      ],
+      "Recovery settings": [
+        "恢复设置"
       ],
       "Request an invite": [
         "申请注册"
@@ -17780,6 +18272,53 @@
       ],
       "Sign in": [
         "登录"
+      ]
+    },
+    "member_password_reset": {
+      "${ boldedMemberAddress } requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ boldedMemberAddress } 请求重置其 ${ BRAND_NAME } 账户的密码。"
+      ],
+      "${ n } member needs your approval.": [
+        "${ n } 位成员需要您的批准。"
+      ],
+      "${ n } member requested a password reset.": [
+        "${ n } 位成员请求重置密码。"
+      ],
+      "${ n } user is waiting for your approval.": [
+        "${ n } 位用户正在等待您的批准。"
+      ],
+      "${ n } user requested a password reset for their ${ BRAND_NAME } Account.": [
+        "${ n } 位用户请求重置其 ${ BRAND_NAME } 账户的密码。"
+      ],
+      "Approve": [
+        "批准"
+      ],
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "请仅在已与该用户确认此请求后才批准。批准后，该用户将在所有设备上退出登录，然后再设置新密码。"
+      ],
+      "Approve password reset?": [
+        "批准密码重置？"
+      ],
+      "Approve password resets?": [
+        "批准密码重置？"
+      ],
+      "Approve requests?": [
+        "批准请求？"
+      ],
+      "Deny": [
+        "拒绝"
+      ],
+      "Enter the confirmation code shown on the user's screen.": [
+        "请输入用户屏幕上显示的确认码。"
+      ],
+      "Password reset request approved": [
+        "密码重置请求已批准"
+      ],
+      "Password reset request denied": [
+        "密码重置请求被拒绝"
+      ],
+      "Requested at": [
+        "请求时间"
       ]
     },
     "Members table usage": {
@@ -18866,6 +19405,9 @@
       "Unlimited privacy and more storage for up to 2 people.": [
         "无限的私密性和更多的存储空间，最多可容纳 2 人。"
       ],
+      "You’re enjoying a promotional price on at least one of your subscriptions. If you delete your account, you will lose every promotional price and they won’t be available if you create a new account.": [
+        "您的至少一项订阅正在享受优惠价格。如果您删除账户，将失去所有优惠价格，且重新创建账户后这些价格也不再可用。"
+      ],
       "You’re enjoying a promotional price on your current plan. If you delete your account, you will lose your promotional price and it won’t be available if you create a new account.": [
         "您当前套餐享受优惠价格。如果删除账户，您将失去该优惠价格，且创建新账户时无法重新获得。"
       ],
@@ -19260,6 +19802,9 @@
       "1-2 emails per month": [
         "每月 1 至 2 封邮件"
       ],
+      "1-4 emails per year": [
+        "每年 1 至 4 封邮件"
+      ],
       "2-4 emails per year": [
         "每年 2 至 4 封邮件"
       ],
@@ -19284,6 +19829,12 @@
       "During your first month of using a ${ BRAND_NAME } product": [
         "在您使用 ${ BRAND_NAME } 产品的第一个月里"
       ],
+      "Email subscriptions": [
+        "邮件订阅"
+      ],
+      "Get the latest privacy news and what is going on in the ${ BRAND_NAME } universe.": [
+        "获取最新的隐私资讯，了解 ${ BRAND_NAME } 世界的最新动态。"
+      ],
       "In-app notifications": [
         "应用内通知"
       ],
@@ -19295,6 +19846,9 @@
       ],
       "Recovery checklist": [
         "恢复清单"
+      ],
+      "Reminders to keep your recovery methods up to date.": [
+        "提醒您及时更新恢复方式。"
       ]
     },
     "ngc_access_banner: action": {
@@ -20195,11 +20749,8 @@
       "File in PNG or JPEG format": [
         "PNG 或 JPEG 格式的文件"
       ],
-      "File not larger than 30 KB": [
-        "文件不超过 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "至少 128 像素的方形图像"
+      "Square image": [
+        "方形图像"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "用户在我们的网页应用上登录时会看到您的徽标而不是 ${ BRAND_NAME } 图标。"
@@ -20423,6 +20974,9 @@
       "Encrypted password manager that also protects your identity": [
         "加密密码管理器还能保护你的身份信息"
       ],
+      "End-to-end encrypted": [
+        "端到端加密"
+      ],
       "Enter a display name for **${ username }**. This is what your users will see when you change their permissions or share data with them.": [
         "输入 **${ username }** 的显示名称。这是您更改用户权限或与用户共享数据时用户将看到的名称。"
       ],
@@ -20474,11 +21028,17 @@
       "Open source and audited": [
         "开放源代码并经过审计"
       ],
+      "Open source and independently audited": [
+        "开源且经过独立审计"
+      ],
       "Open-source and audited": [
         "开放源代码并经过审计"
       ],
       "Passkeys supported on all devices": [
         "支持所有设备上的密码键盘"
+      ],
+      "Password security your whole team will actually use": [
+        "全团队都真正会用的密码安全方案"
       ],
       "per month": [
         "每月"
@@ -20495,11 +21055,17 @@
       "Preparing your recovery phrase": [
         "正在准备您的恢复短语"
       ],
+      "Protected by Swiss privacy law": [
+        "受瑞士隐私法保护"
+      ],
       "Protected by Swiss privacy laws": [
         "由瑞士隐私法律保护"
       ],
       "Save your recovery phrase to continue": [
         "保存您的恢复短语以继续"
+      ],
+      "Secure account sharing for teams": [
+        "面向团队的安全账户共享"
       ],
       "Secure vault sharing": [
         "安全保险库共享"
@@ -20521,6 +21087,9 @@
       ],
       "Start using ${ PASS_APP_NAME }": [
         "开始使用 ${ PASS_APP_NAME }"
+      ],
+      "Strong unique passwords in one click": [
+        "一键获取高强度唯一密码"
       ],
       "The offer you selected is not available for ${ currentPlanTitle } subscribers.": [
         "您选择的报价不适用于 ${ currentPlanTitle } 订阅者。"
@@ -21235,6 +21804,9 @@
       "domain.com": [
         "域名.com"
       ],
+      "e.g. ci-bot": [
+        "例如 ci-bot"
+      ],
       "e.g. https://example.com/app/protonvpn/XXXXX/sso/metadata": [
         "类似于 https://example.com/app/protonvpn/XXXXX/sso/metadata"
       ],
@@ -21261,6 +21833,9 @@
       ],
       "Enter company name": [
         "输入公司名称"
+      ],
+      "Enter email address, name, or contact group": [
+        "输入邮箱地址、姓名或联系人组"
       ],
       "Enter name or email address": [
         "请输入用户名或邮箱地址"
@@ -21324,6 +21899,9 @@
       ],
       "Search for a company": [
         "搜索公司"
+      ],
+      "Search for a service account": [
+        "搜索服务账户"
       ],
       "Search for a user or address": [
         "搜索用户或地址"
@@ -21501,6 +22079,16 @@
         "升级至 ${ upsellPlanTitle }"
       ]
     },
+    "PQC account key generation": {
+      "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
+        "无法生成密钥！若要激活后量子保护，您需要完成新的后量子加密密钥的生成。"
+      ]
+    },
+    "PQC adress key generation": {
+      "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
+        "无法生成地址密钥！若要激活后量子保护，您需要为每个地址完成新后量子加密密钥的生成。"
+      ]
+    },
     "PQC compatibility warning": {
       "**You must update all ${ BRAND_NAME } apps**: your new keys won't work on older app versions.": [
         "**您必须更新所有 ${ BRAND_NAME } 应用**：您的新密钥将无法在旧版本应用上使用。"
@@ -21512,6 +22100,9 @@
       ]
     },
     "PQC optin": {
+      "${ goToSettingsLink } and select 'Generate missing keys'.": [
+        "请先 ${ goToSettingsLink }，然后选择“生成缺失的密钥”。"
+      ],
       "Couldn't enable post-quantum protection": [
         "无法启用后量子保护"
       ],
@@ -21524,11 +22115,26 @@
       "Enabling post-quantum protection...": [
         "正在启用后量子保护..."
       ],
+      "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
+        "请输入恢复短语，以便在新密钥下继续使用。如果跳过此步骤，您将需要创建新的恢复短语。"
+      ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "前往 ${ encryptionAndKeysSettingsTitle }"
       ],
+      "I don't have it, create a new one": [
+        "我没有，请创建一个新的"
+      ],
+      "Keep recovery phrase": [
+        "保留恢复短语"
+      ],
+      "Keep your current recovery phrase?": [
+        "保留您当前的恢复短语？"
+      ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "请重试！如果问题仍然存在，请联系我们的客户支持团队。"
+      ],
+      "Post-quantum protection is on": [
+        "后量子保护已开启"
       ]
     },
     "pqc-optin: Action": {
@@ -21537,6 +22143,14 @@
       ],
       "Got it": [
         "明白"
+      ]
+    },
+    "pqc-optin: Info": {
+      "Your account is now protected by quantum-resistant encryption keys.": [
+        "您的账户现在受后量子加密密钥保护。"
+      ],
+      "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
+        "无法更新您的恢复短语。请在 ${ recoverySettingsLink } 中设置新的恢复短语。"
       ]
     },
     "pqc-optin: Progress status": {
@@ -21548,6 +22162,9 @@
       ],
       "Opting into post-quantum protection": [
         "选择加入后量子保护"
+      ],
+      "Updating recovery phrase": [
+        "正在更新恢复短语"
       ]
     },
     "Primary timezone": {
@@ -21556,6 +22173,11 @@
       ],
       "Secondary time zone": [
         "次要时区"
+      ]
+    },
+    "Progress": {
+      "${ completed } of ${ total }": [
+        "${ completed } / ${ total }"
       ]
     },
     "Property": {
@@ -21715,11 +22337,17 @@
       "Check your access to your recovery options": [
         "检查您对恢复选项的访问权限"
       ],
+      "Complete recovery setup": [
+        "完成恢复设置"
+      ],
       "Critical": [
         "严重"
       ],
       "Don’t get locked out of your ${ BRAND_NAME } Account": [
         "避免无法登录您的 ${ BRAND_NAME } 账户"
+      ],
+      "Excellent recovery setup": [
+        "恢复设置非常完善"
       ],
       "How you increased your account protection": [
         "您如何加强了账户保护"
@@ -21727,8 +22355,14 @@
       "Inactive recovery options": [
         "未启用的恢复选项"
       ],
+      "Incomplete recovery setup": [
+        "恢复设置未完成"
+      ],
       "Maximum": [
         "上限"
+      ],
+      "No recovery options": [
+        "暂无恢复选项"
       ],
       "Partial": [
         "部分"
@@ -21745,11 +22379,17 @@
       "Score: ${ score } / ${ maxScore }": [
         "得分：${ score } / ${ maxScore }"
       ],
+      "Solid recovery setup": [
+        "恢复设置较为完善"
+      ],
       "Strong": [
         "强"
       ],
       "Take precautions to avoid losing access": [
         "采取预防措施以避免无法访问"
+      ],
+      "Unsafe recovery setup": [
+        "恢复设置不安全"
       ],
       "Weak": [
         "弱"
@@ -21923,6 +22563,15 @@
       "**If you subscribe before this date,** you'll get **${ referrerRewardAmount }** in credits.": [
         "**如果您在此日期之前订阅，** 您将获得 **${ referrerRewardAmount }** 积分。"
       ],
+      "**Share your referral link** with the right person at the company": [
+        "将**您的推荐链接**分享给公司里合适的人"
+      ],
+      "**They sign up for a yearly Pro plan** and get an additional ${ refereeRewardAmount } off their first year": [
+        "**他们注册年付 Pro 套餐**，首年可额外享受 ${ refereeRewardAmount } 优惠"
+      ],
+      "**You earn ${ referrerRewardAmount } for every seat** they add during sign-up.": [
+        "**他们每在注册期间添加一个席位，您即可获得 ${ referrerRewardAmount }**。"
+      ],
       "After that date, your account will be downgraded to **${ BRAND_NAME } Free**. If you change your mind, you can **reactivate your subscription** to keep access to premium features.": [
         "此后，您的账户将降级为 **${ BRAND_NAME } Free**。如果您改变主意，可以 **重新激活您的订阅** 以继续使用高级功能。"
       ],
@@ -21937,6 +22586,9 @@
       ],
       "I've been using ${ BRAND_NAME } and thought you might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your next subscription: ${ referralLink }": [
         "我一直在使用 ${ BRAND_NAME }，并认为您可能也会喜欢。这是一款保护您隐私的安全邮箱、云存储、密码管理器和 VPN 服务。使用此链接注册，下次订阅可立减 ${ refereeRewardAmount }：${ referralLink }"
+      ],
+      "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
+        "我一直在使用 ${ BRAND_NAME }，觉得您的团队可能也会喜欢。它集安全邮箱、云存储、密码管理器和 VPN 于一身，保护您的隐私。通过此链接注册，即可在订阅 ${ BRAND_NAME } for Business 的首年享受 ${ refereeRewardAmount } 优惠：${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
         "如果您在此之前取消，试用期结束后您将被降级至 ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } 套餐。如果您不取消，您的完整套餐将生效，并且您将获得 **${ referrerRewardAmount }** 积分。"
@@ -22868,12 +23520,26 @@
         "待删除"
       ]
     },
+    "Service account status": {
+      "Active": [
+        "活跃"
+      ],
+      "Disabled": [
+        "已禁用"
+      ],
+      "No manager": [
+        "暂无管理员"
+      ],
+      "No tokens": [
+        "暂无令牌"
+      ],
+      "Unknown": [
+        "未知"
+      ]
+    },
     "Service provider": {
       "Add to ${ CALENDAR_APP_NAME }": [
         "添加到 ${ CALENDAR_APP_NAME }"
-      ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "允许您将 Zoom 视频会议添加到任何日历事件中"
       ]
     },
     "session_recovery:available:action": {
@@ -24228,6 +24894,9 @@
       "Grant access to users?": [
         "授予用户访问权限？"
       ],
+      "If you closed it, start again from the app.": [
+        "如果您已关闭该窗口，请从应用中重新开始。"
+      ],
       "If you didn't make this request, cancel it now.": [
         "如果您没有提出申请，请立即取消。"
       ],
@@ -24351,6 +25020,9 @@
       "User details:": [
         "用户详细信息："
       ],
+      "Verification didn't finish": [
+        "验证未完成"
+      ],
       "Welcome": [
         "欢迎"
       ],
@@ -24365,6 +25037,9 @@
       ],
       "Your old password will become your **backup password**. You will be able to use it to authorize single sign-on (SSO) on new devices in the future.": [
         "您的旧密码将成为您的**备用密码**，未来您将能够使用它来授权在新设备上进行单点登录 (SSO)。"
+      ],
+      "Your organization's sign-in couldn't be sent back to the ${ BRAND_NAME } window that asked for it. Go back to that window and try again.": [
+        "无法将您组织的登录结果返回给发起请求的 ${ BRAND_NAME } 窗口。请返回该窗口重试。"
       ],
       "Your SSO configuration will be deleted.": [
         "您的 SSO 配置将被删除。"
@@ -24672,6 +25347,11 @@
     "Subscribe to calendar modal description": {
       "Learn how to get a private calendar link.": [
         "了解如何获取私人日历链接。"
+      ]
+    },
+    "Subscribe to calendar page": {
+      "To subscribe to an external or public calendar and its updates, enter the URL. A read-only version of the calendar will be added to your Other calendars.": [
+        "要订阅外部或公开日历及其更新，请输入相应链接。该日历的只读版本将添加到您的其他日历中。"
       ]
     },
     "Subscribed calendar section description": {
@@ -25456,6 +26136,18 @@
       "Server copied to clipboard": [
         "服务器地址已复制到剪贴板"
       ],
+      "Service account deleted": [
+        "服务账户已删除"
+      ],
+      "Service account disabled": [
+        "服务账户已禁用"
+      ],
+      "Service account enabled": [
+        "服务账户已启用"
+      ],
+      "Service account saved": [
+        "服务账户已保存"
+      ],
       "Session revoked": [
         "该设备已下线"
       ],
@@ -25669,8 +26361,14 @@
       "Estimated size": [
         "预计大小"
       ],
+      "Managers": [
+        "管理员"
+      ],
       "Migration status": [
         "迁移状态"
+      ],
+      "Service name": [
+        "服务名称"
       ],
       "Size": [
         "大小"
@@ -25958,6 +26656,9 @@
       "Activate your email": [
         "激活您的邮箱"
       ],
+      "Activity": [
+        "启用"
+      ],
       "Activity monitor": [
         "活动监测"
       ],
@@ -26015,11 +26716,17 @@
       "Add filter": [
         "创建筛选规则"
       ],
+      "Add new company": [
+        "添加新公司"
+      ],
       "Add PayPal payment method": [
         "添加 PayPal 支付方式"
       ],
       "Add pm.me subdomain": [
         "添加 pm.me 子域名"
+      ],
+      "Add service account": [
+        "添加服务账户"
       ],
       "Add Sieve filter": [
         "创建 Sieve 筛选规则"
@@ -26132,6 +26839,9 @@
       "Are you trying to sign in?": [
         "您正在尝试登录吗？"
       ],
+      "Ask your administrator to approve": [
+        "请管理员批准"
+      ],
       "Ask your emergency contacts for help": [
         "向您的紧急联系人寻求帮助"
       ],
@@ -26168,6 +26878,12 @@
       "Browser extensions": [
         "浏览器扩展"
       ],
+      "Business invited": [
+        "已邀请的企业"
+      ],
+      "Business signed up": [
+        "已注册的企业"
+      ],
       "Can you access your session in the browser?": [
         "您能否访问浏览器中的会话？"
       ],
@@ -26182,6 +26898,9 @@
       ],
       "Cancel subscription?": [
         "取消订阅?"
+      ],
+      "Cancel this import?": [
+        "取消导入？"
       ],
       "Cannot add more users": [
         "无法添加更多用户"
@@ -26261,6 +26980,9 @@
       "Composing": [
         "邮件编辑"
       ],
+      "Compromised passwords": [
+        "泄漏的密码"
+      ],
       "Configure Always-on VPN device profile": [
         "配置始终开启 VPN 设备配置文件"
       ],
@@ -26312,9 +27034,6 @@
       "Connecting...": [
         "正在关联..."
       ],
-      "Connection status": [
-        "连接状况"
-      ],
       "Contact us": [
         "联系我们"
       ],
@@ -26348,7 +27067,13 @@
       "Create a new password": [
         "创建新密码"
       ],
+      "Create account": [
+        "创建账户"
+      ],
       "Create Gateway": [
+        "创建网关"
+      ],
+      "Create gateway": [
         "创建网关"
       ],
       "Create group": [
@@ -26492,6 +27217,9 @@
       "Delete folder?": [
         "删除文件夹？"
       ],
+      "Delete from list?": [
+        "从列表中删除？"
+      ],
       "Delete group?": [
         "删除群组？"
       ],
@@ -26503,6 +27231,9 @@
       ],
       "Delete organization logo?": [
         "是否删除组织徽标？"
+      ],
+      "Delete service account?": [
+        "删除服务账户？"
       ],
       "Delete the server (you will still be able to recover it for ${ days } day)": [
         "删除服务器（${ days } 天内仍可恢复）"
@@ -26516,6 +27247,9 @@
       "Deny access to user?": [
         "拒绝用户访问？"
       ],
+      "Deny password reset?": [
+        "拒绝密码重置？"
+      ],
       "Deploy device profile to your devices": [
         "将设备配置文件部署到您的设备"
       ],
@@ -26524,9 +27258,6 @@
       ],
       "Deploy via PowerShell": [
         "通过 PowerShell 部署"
-      ],
-      "Description": [
-        "描述"
       ],
       "Desktop": [
         "桌面版"
@@ -26554,6 +27285,9 @@
       ],
       "Disable device data backup?": [
         "禁用设备数据备份？"
+      ],
+      "Disable service account?": [
+        "禁用服务账户？"
       ],
       "Disable two-factor authentication": [
         "禁用双因素身份验证"
@@ -26645,6 +27379,9 @@
       "Edit filter": [
         "更改规则"
       ],
+      "Edit gateway": [
+        "编辑网关"
+      ],
       "Edit Gateway ${ currentName }": [
         "编辑网关 ${ currentName }"
       ],
@@ -26662,6 +27399,9 @@
       ],
       "Edit servers": [
         "编辑服务器"
+      ],
+      "Edit service account": [
+        "编辑服务账户"
       ],
       "Edit Sieve filter": [
         "更改 Sieve 筛选规则"
@@ -26713,6 +27453,9 @@
       ],
       "Enable advanced account protection": [
         "启用高级账户保护"
+      ],
+      "Enable service account?": [
+        "启用服务账户？"
       ],
       "Encryption and keys": [
         "加密与密钥"
@@ -26780,6 +27523,9 @@
       "Find email or username": [
         "查找邮箱或用户名"
       ],
+      "Finish setting up ${ PASS_APP_NAME }": [
+        "完成 ${ PASS_APP_NAME } 的设置"
+      ],
       "Folders": [
         "文件夹"
       ],
@@ -26827,6 +27573,9 @@
       ],
       "Get ${ planMaxSpace } storage for your files, photos and documents with ${ planName }. ${ upgradeButton }": [
         "使用 ${ planName } 为您的文件、照片和文档获取 ${ planMaxSpace } 存储空间。${ upgradeButton }"
+      ],
+      "Get ${ trialPlanName } for free until ${ formattedDate }.": [
+        "免费使用 ${ trialPlanName }，有效期至 ${ formattedDate }。"
       ],
       "Get ${ VPN_APP_NAME } on your TV": [
         "在电视上获取 ${ VPN_APP_NAME }"
@@ -26921,6 +27670,12 @@
       "How did you find out about us?": [
         "您是如何了解到我们的？"
       ],
+      "How it works": [
+        "工作原理"
+      ],
+      "How to approve this session": [
+        "如何批准此会话"
+      ],
       "How to choose a good logo": [
         "如何选择一个不错的徽标"
       ],
@@ -26999,6 +27754,9 @@
       "Invite friends. Get credits.": [
         "邀请朋友，获取余额奖励。"
       ],
+      "Invite your team": [
+        "邀请您的团队"
+      ],
       "Invoices": [
         "账单"
       ],
@@ -27010,6 +27768,9 @@
       ],
       "Keyboard shortcuts": [
         "键盘快捷键"
+      ],
+      "Know a business that would benefit with ${ BRAND_NAME }? Earn credits.": [
+        "知道哪家企业适合使用 ${ BRAND_NAME }？推荐即可获得额度。"
       ],
       "Labels": [
         "标签"
@@ -27058,6 +27819,12 @@
       ],
       "Manage managers": [
         "管理员管理"
+      ],
+      "Manage passwords & vaults": [
+        "管理密码和保险库"
+      ],
+      "Managers": [
+        "管理员"
       ],
       "Messages": [
         "邮件"
@@ -27141,9 +27908,6 @@
         "在任何数据泄露中没有发现您的账户信息"
       ],
       "No events": [
-        "暂无事件"
-      ],
-      "No events yet": [
         "暂无事件"
       ],
       "No need to empty the trash": [
@@ -27329,11 +28093,17 @@
       "Recovery file": [
         "恢复文件"
       ],
+      "Recovery options": [
+        "恢复选项"
+      ],
       "Recovery phrase": [
         "恢复短语"
       ],
       "Refer a friend": [
         "邀请好友"
+      ],
+      "Refer businesses": [
+        "推荐企业"
       ],
       "Reject device?": [
         "剔除设备？"
@@ -27383,6 +28153,9 @@
       "Reports": [
         "报告"
       ],
+      "Request denied": [
+        "请求被拒绝"
+      ],
       "Request new code": [
         "请求新验证码"
       ],
@@ -27413,6 +28186,9 @@
       "Reverse charge not supported": [
         "不支持反向收费"
       ],
+      "Review your organization's policies": [
+        "查看您组织的策略"
+      ],
       "Revoke certificate?": [
         "撤销证书?"
       ],
@@ -27442,9 +28218,6 @@
       ],
       "Security and compliance": [
         "安全与合规"
-      ],
-      "Security and privacy": [
-        "安全与隐私"
       ],
       "Security logs": [
         "安全日志"
@@ -27482,8 +28255,11 @@
       "Send new invite?": [
         "发送 新的邀请？"
       ],
-      "Service": [
-        "服务"
+      "Service accounts": [
+        "服务账户"
+      ],
+      "Session limit reached": [
+        "已达到会话上限"
       ],
       "Session management": [
         "登录设备管理"
@@ -27731,6 +28507,9 @@
       "This Gmail is linked to another ${ BRAND_NAME } account": [
         "此 Gmail 已关联至另一个 ${ BRAND_NAME } 账户"
       ],
+      "This sign-in request is no longer valid": [
+        "此登录请求已失效"
+      ],
       "Time zone": [
         "时区"
       ],
@@ -27754,6 +28533,9 @@
       ],
       "Turn on ${ DARK_WEB_MONITORING_NAME }": [
         "启用 ${ DARK_WEB_MONITORING_NAME }"
+      ],
+      "Turn on single sign-on": [
+        "开启单点登录"
       ],
       "Two-factor authentication": [
         "双因素身份验证"
@@ -27920,6 +28702,9 @@
       "What is the dark web?": [
         "什么是暗网？"
       ],
+      "Why recommend ${ BRAND_NAME } for Business?": [
+        "为什么推荐 ${ BRAND_NAME } for Business？"
+      ],
       "Windows": [
         "Windows"
       ],
@@ -27985,6 +28770,9 @@
       ],
       "Your import is finished!": [
         "您的导入已完成！"
+      ],
+      "Your mailbox may stop receiving email": [
+        "您的邮箱可能会停止接收邮件"
       ],
       "Your plan": [
         "您的账户等级"
@@ -28244,9 +29032,6 @@
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "启用/禁用“${ labelName }”的桌面和移动通知"
       ],
-      "Enabling detailed events records the IP address for each event.": [
-        "启用详细事件会记录每个事件的 IP 地址。"
-      ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "来自身份供应商的端点（如 https://idp.example.com/sso/saml）"
       ],
@@ -28310,20 +29095,23 @@
       "Not all information listed here was exposed for all users.": [
         "并非所有用户都能查看此处列出的全部信息。"
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "源互联网服务提供商 (ISP)"
-      ],
-      "Origin IP address": [
-        "源 IP 地址"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "来源 IP 地址和互联网服务提供商 (ISP)"
+      ],
+      "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
+        "已暂停，以便腾出空间接收新邮件。您的存储空间即将用尽。您仍然可以继续导入。"
+      ],
+      "People who trust you to request access to their account": [
+        "信任您、允许您申请访问其账户的人"
       ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "重新验证您的 ${ providerName } 账户以开始迁移"
       ],
       "Remove metadata from images to protect your privacy.": [
         "移除图像中的元数据，保护您的隐私。"
+      ],
+      "Resume or cancel your import": [
+        "继续或取消导入"
       ],
       "Save 12-word long phrase to unlock your account and your encrypted data instantly if you forgot your password": [
         "保存 12 个单词的短语，以便在忘记密码时立即解锁您的账户和加密数据"
@@ -28478,6 +29266,9 @@
       "When you move an email to spam, you’ll automatically be unsubscribed from the sender’s mailing lists.": [
         "标为垃圾邮件时自动退订来自对方的同类邮件。"
       ],
+      "Your ${ DRIVE_APP_NAME } storage is full. Upgrade to finish your import.": [
+        "您的 ${ DRIVE_APP_NAME } 存储空间已满。请升级以完成导入。"
+      ],
       "Your ${ MAIL_APP_NAME } inbox is almost full": [
         "您的 ${ MAIL_APP_NAME } 邮箱空间不足"
       ],
@@ -28486,6 +29277,9 @@
       ],
       "Your external account may have reached its 24-hour bandwidth limit. ${ BRAND_NAME } will try to resume the import as soon as possible.": [
         "您的第三方账户可能已超过 24 小时内的带宽上限，${ BRAND_NAME } 将尽快继续导入过程。"
+      ],
+      "Your organization has reached its limit of ${ maxServiceAccounts } service account.": [
+        "您的组织已达到 ${ maxServiceAccounts } 个服务账户的上限。"
       ],
       "Your recovery file is out of date. Download a new one so you can still recover your data.": [
         "您的恢复文件已过期。请下载新的恢复文件，以便仍能恢复您的数据。"
@@ -29075,8 +29869,17 @@
       "${ devicesPerUser } per user": [
         "每位用户 ${ devicesPerUser } 台设备"
       ],
+      "${ meet }, ${ lumo } and Scribe included": [
+        "包含 ${ meet }、${ lumo } 和 Scribe"
+      ],
       "${ storage } shared": [
         "共享 ${ storage }"
+      ],
+      "${ visionaryStorage } storage": [
+        "${ visionaryStorage } 存储空间"
+      ],
+      "${ yearlyTotal } billed every 12 months.": [
+        "每 12 个月收取 ${ yearlyTotal }。"
       ],
       "10 years": [
         "10 年"
@@ -29090,17 +29893,44 @@
       "Custom email domains": [
         "自定义邮箱域名"
       ],
+      "Early access to new features": [
+        "抢先体验新功能"
+      ],
       "Email addresses": [
         "邮箱地址"
       ],
+      "Everything in ${ unlimitedName }, plus:": [
+        "包含 ${ unlimitedName } 的所有功能，以及："
+      ],
+      "Exclusive to subscribers": [
+        "订阅者专享"
+      ],
+      "Feature": [
+        "功能"
+      ],
+      "Group plans": [
+        "团队套餐"
+      ],
       "Hide-my-email aliases": [
         "Hide-my-email 别名"
+      ],
+      "Included": [
+        "已包含"
+      ],
+      "Includes Ultra servers, reserved for you": [
+        "包含专为您保留的 Ultra 服务器"
       ],
       "Named after the crowdfunding supporters who made ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } possible in 2014. Every premium ${ BRAND_NAME } service, in one plan.": [
         "以 2014 年通过众筹让 ${ BRAND_NAME } ${ MAIL_SHORT_APP_NAME } 得以实现的众筹支持者命名。所有 ${ BRAND_NAME } 高级服务，尽在一个套餐中。"
       ],
       "New ${ BRAND_NAME } services at no extra cost": [
         "新增 ${ BRAND_NAME } 服务，无需额外付费"
+      ],
+      "New services at no extra cost, and early access to what we build next.": [
+        "免费获得新服务，并抢先体验我们接下来的新功能。"
+      ],
+      "Not included": [
+        "不包含"
       ],
       "Password vaults": [
         "密码保险库"
@@ -29110,6 +29940,9 @@
       ],
       "Previous versions": [
         "先前版本"
+      ],
+      "Privacy suite with secure email, ${ VPN_SHORT_APP_NAME }, cloud storage, and password manager in one bundle.": [
+        "隐私套装：安全邮箱、${ VPN_SHORT_APP_NAME }、云存储和密码管理器，一应俱全。"
       ],
       "Storage": [
         "存储空间"
@@ -29134,6 +29967,9 @@
       ],
       "VPN devices at once": [
         "同时连接的 VPN 设备数"
+      ],
+      "Your plan": [
+        "您的套餐"
       ]
     },
     "VPN B2B cancellation reason": {
@@ -29263,6 +30099,14 @@
     "vpn_2step: tooltip": {
       "Access to Secure Core servers, fast P2P/BitTorrent downloads, Tor over VPN, and more.": [
         "访问安全核心服务器、快速 P2P/BitTorrent 下载、VPN 上的 Tor 等。"
+      ]
+    },
+    "vpn_signup_three_plans: Info": {
+      "for ${ cycle } month": [
+        "${ cycle } 个月"
+      ],
+      "Premium calendar features": [
+        "高级日历功能"
       ]
     },
     "VPNClient": {

@@ -869,6 +869,9 @@
       "No": [
         "Nem"
       ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
+      ],
       "No, thanks": [
         "Köszönöm, nem"
       ],
@@ -1334,12 +1337,6 @@
       "Upgrade to Business": [
         "Verzió frissítés Business-re"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Váltson nagyobb csomagra a ${ PROTON_SENTINEL_NAME } engedélyezéséhez"
-      ],
-      "Upgrade to view all": [
-        "Váltson nagyobb csomagra az összes megjelenítéséhez"
-      ],
       "Upgrade your plan": [
         "Váltson nagyobb csomagra"
       ],
@@ -1442,6 +1439,9 @@
       "Yes": [
         "Igen"
       ],
+      "Yes, it was me": [
+        "Igen, én voltam"
+      ],
       "Yes, undo": [
         "Igen, visszavonás"
       ],
@@ -1519,6 +1519,9 @@
       ],
       "Domains": [
         "Domain nevek"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ],
       "Users": [
         "Felhasználók"
@@ -1954,6 +1957,9 @@
       "Application problem": [
         "Probléma az alkalmazással"
       ],
+      "Authenticator problem": [
+        "Azonosító hiba"
+      ],
       "Bridge problem": [
         "A Birdge-zsel kapcsolatos probléma"
       ],
@@ -2298,6 +2304,9 @@
       ],
       "Limited favorites": [
         "Korlátozott kedvencek"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ],
       "Unlimited daily chats": [
         "Korlátlan napi csevegés"
@@ -3682,15 +3691,6 @@
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "A(z) ${ connectedAddressText } címre küldött e-mailek mostantól megjelennek a ${ MAIL_APP_NAME } alkalmazásban."
       ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "A funkciók eléréshez engedélyezze a ${ PROTON_SENTINEL_NAME } funkciót"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Ezekhez a lehetőségekhez engedélyezze a részletes eseményeket és a ${ PROTON_SENTINEL_NAME }-t"
-      ],
-      "Enable detailed events to access these features": [
-        "Ezekhez a lehetőségekhez engedélyezze a részletes eseményeket"
-      ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Ösztönözze a kétlépcsős hitelesítés használatát az Ön szervezetében a nagyobb biztonság érdekében."
       ],
@@ -3732,6 +3732,9 @@
       ],
       "Let's you instantly add meeting links to your event invitations.": [
         "Azonnal hozzáadhat találkozó hivatkozásokat az esemény meghívásaihoz."
+      ],
+      "No ads, no trackers": [
+        "Nincsnek hirdetések, nincsenek nyomkövetők"
       ],
       "No one in your organization can connect to shared servers.": [
         "A szervezeten belül senki sem csatlakozhat a megosztott szerverhez."
@@ -4653,9 +4656,6 @@
       "Failed to update detailed monitoring.": [
         "Nem sikerült frissíteni a részletes figyelést."
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "A fájl túl nagy. A logó maximum 30 KB lehet."
-      ],
       "Filter with this name already exists": [
         "Ilyen nevű szűrő már létezik"
       ],
@@ -4727,6 +4727,9 @@
       ],
       "Invalid URL": [
         "Érvénytelen URL cím"
+      ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
       ],
       "Invalid verification code": [
         "Érvénytelen ellenőrző kód"
@@ -4959,12 +4962,6 @@
       ],
       "The email addresses do not match": [
         "Az e-mail címek nem egyeznek"
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "A kép túl nagy. Legfeljebb ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS } méret lehetséges"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "A kép túl kicsi. Legalább ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS } méret szükséges"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "Ez a mappanév érvénytelen. Adjon meg egy másik nevet."
@@ -5764,9 +5761,6 @@
       "This will delete all security keys linked to your account.": [
         "Ez minden hitelesítési kulcsot töröl a fiókjából."
       ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Azonosítsa magát egy fizikai U2F vagy FIDO2 hitelesítési kulccsal"
-      ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Elérte a biztonsági kulcsok hosszának maximumát (${ maxSecurityKeyLength }).",
         "Elérte a biztonsági kulcsok hosszának maximumát (${ maxSecurityKeyLength })."
@@ -6125,6 +6119,9 @@
       "Actions": [
         "Műveletek"
       ],
+      "App": [
+        "Alkalmazás"
+      ],
       "Best deal": [
         "Legjobb üzlet"
       ],
@@ -6196,6 +6193,9 @@
       ],
       "Status": [
         "Állapot"
+      ],
+      "Time": [
+        "Idő"
       ],
       "User": [
         "Felhasználó"
@@ -6701,6 +6701,9 @@
       "${ inviterEmailJSX } wants to share data with you in ${ PASS_APP_NAME }": [
         "${ inviterEmailJSX } adatokat kíván megosztani önnel a ${ PASS_APP_NAME } rendszeren"
       ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
       "${ MAIL_APP_NAME } and ${ CALENDAR_APP_NAME }": [
         "${ MAIL_APP_NAME } és ${ CALENDAR_APP_NAME }"
       ],
@@ -6789,6 +6792,10 @@
       "${ remainingAddresses.length } more address": [
         "${ remainingAddresses.length } további cím",
         "${ remainingAddresses.length } további cím"
+      ],
+      "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
+        "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
       ],
       "${ resultsCount } result found": [
         "${ resultsCount } találat van",
@@ -8078,9 +8085,6 @@
       "Please wait till your changes are synced with the server.": [
         "Várjon, amíg módosításai szinkronizálódnak a szerverrel."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "És ${ numOfBreaches } további"
-      ],
       "Plus or Visionary subscription required": [
         "Plus vagy Visionary előfizetés szükséges"
       ],
@@ -8282,6 +8286,9 @@
       ],
       "Sign in to ${ MAIL_APP_NAME } to activate your address": [
         "A címe aktiválásához, jelentkezzen be a ${ MAIL_APP_NAME } fiókjába"
+      ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
       ],
       "Signed up": [
         "Feliratkozott"
@@ -8552,9 +8559,6 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Ez véglegesen törli az ehhez a felhasználóhoz tartozó összes adatot és e-mail címet."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "Ezzel véglegesen törlődik fiókja és minden ahhoz kapcsolódó adat. A fiók többé nem állítható vissza."
-      ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Ez elutasítja azt a(z) **${ name }** eszközt, amelyik **${ date }** napján megpróbált bejelentkezni a ${ BRAND_NAME } fiókjába."
       ],
@@ -8678,8 +8682,8 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "A személyazonosság-szolgáltató által generált egyedi azonosító, amely általában egy URL formájában jelenik meg, és amely tartalmazza a személyazonosság-szolgáltató nevét (pl. https://idp.pelda.com/XXXXX)."
       ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Ha nem lép ki fiókjából vagy nem változtat jelszót, a munkafolyamat aktív marad. A munkafolyamatok 60 nap inaktivitás után járnak le."
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
       ],
       "Unsaved changes": [
         "Nem mentett módosítások"
@@ -8765,9 +8769,6 @@
       "Verify domain": [
         "Domain név ellenőrzése"
       ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Ellenőrizze személyazonosságát idő alapú, egyszer használatos jelszóval, egy azonosító alkalmazásból"
-      ],
       "Verifying your payment": [
         "Fizetés ellenőrzése"
       ],
@@ -8779,6 +8780,9 @@
       ],
       "View and manage your groups.": [
         "Csoportok megjelenítése és kezelése."
+      ],
+      "View request": [
+        "Kérelem megtekintése"
       ],
       "View, download, and manage your invoices.": [
         "Számlák megtekintése, letöltése és kezelése."
@@ -9899,6 +9903,9 @@
       "Confirm second password": [
         "A második jelszó megerősítése"
       ],
+      "Connect and import": [
+        "Csatlakozás és importálás"
+      ],
       "Contacts": [
         "Névjegyek"
       ],
@@ -10088,6 +10095,9 @@
       "Free": [
         "Ingyenes"
       ],
+      "Free trial": [
+        "Ingyenes próba"
+      ],
       "From: ${ fromEmail }": [
         "Feladó: ${ fromEmail }"
       ],
@@ -10219,6 +10229,9 @@
       ],
       "Level for NetShield blocker filtering": [
         "NetShield blokkoló szűrési szintje"
+      ],
+      "Limited-time offer": [
+        "Korlátozott időre szóló ajánlat"
       ],
       "Logo": [
         "Logó"
@@ -10977,6 +10990,9 @@
       "Pay invoice": [
         "Számla kifizetése"
       ],
+      "Pay it": [
+        "Fizetés"
+      ],
       "Privacy policy": [
         "Adatvédelmi irányelvek"
       ],
@@ -11273,6 +11289,18 @@
       "${ n } participant": [
         "${ n } résztvevő",
         "${ n } résztvevő"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ],
       "Up to ${ n } meeting per day": [
         "${ n } megbeszélés naponta",
@@ -12091,6 +12119,9 @@
       ],
       "Unlimited folders, labels, and filters": [
         "Korlátlan számú mappa, címke és szűrő"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ],
       "Unlimited labels": [
         "Korlátlan számú címke"
@@ -13224,12 +13255,6 @@
       "File in PNG or JPEG format": [
         "Fájl PNG vagy JPEG formátumban"
       ],
-      "File not larger than 30 KB": [
-        "A fájl nem nagyobb mint 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Legalább 128 pixeles négyzet alakú kép"
-      ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "A felhasználók az ön logóját fogják látni a ${ BRAND_NAME } ikon helyet, amikor a webes alkalmazást használják."
       ]
@@ -13738,6 +13763,9 @@
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
       ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
       "MM/YY": [
         "HH/ÉÉ"
       ],
@@ -13763,6 +13791,9 @@
         "Az előfizetés megújul ${ renewPriceStr }, de bármikor lemondhatja."
       ],
       "Tax ${ rate }%": [
+        "${ rate }% adó"
+      ],
+      "Taxes ${ rate }%": [
         "${ rate }% adó"
       ],
       "terms and conditions": [
@@ -14218,6 +14249,9 @@
       ]
     },
     "Provider option": {
+      "Microsoft 365": [
+        "Microsoft 365"
+      ],
       "Yahoo": [
         "Yahoo"
       ]
@@ -14643,11 +14677,6 @@
       ],
       "to be deleted": [
         "törlésre vár"
-      ]
-    },
-    "Service provider": {
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Lehetővé teszi, hogy Zoom videokonferenciát adjon hozzá bármelyik naptáreseményéhez"
       ]
     },
     "session_recovery:available:action": {
@@ -16978,6 +17007,9 @@
       "Activate user": [
         "Felhasználó aktiválása"
       ],
+      "Activity": [
+        "Tevékenység"
+      ],
       "Activity monitor": [
         "Tevékenységfigyelő"
       ],
@@ -17099,6 +17131,9 @@
       "Are you sure?": [
         "Biztos benne?"
       ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
       "Auto-deletion is active": [
         "Az automatikus törlés aktív"
       ],
@@ -17197,9 +17232,6 @@
       ],
       "Connect your custom domain": [
         "Saját domain név csatlakoztatása"
-      ],
-      "Connection status": [
-        "Kapcsolat állapota"
       ],
       "Contact us": [
         "Kapcsolatfelvétel"
@@ -17337,9 +17369,6 @@
       ],
       "Deny access to user?": [
         "Felhasználó hozzáférésének elutasítása?"
-      ],
-      "Description": [
-        "Leírás"
       ],
       "Desktop": [
         "Asztali számítógép"
@@ -17919,9 +17948,6 @@
       "Security and compliance": [
         "Biztonság és compliance"
       ],
-      "Security and privacy": [
-        "Biztonság és adatvédelem"
-      ],
       "Security logs": [
         "Biztonsági napló"
       ],
@@ -17954,9 +17980,6 @@
       ],
       "Send new invite?": [
         "Új meghívó küldése?"
-      ],
-      "Service": [
-        "Szolgáltatás"
       ],
       "Session management": [
         "Munkamenet-kezelés"
@@ -18018,6 +18041,9 @@
       "Sign out": [
         "Kijelentkezés"
       ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
       "Signed in successfully!": [
         "Sikeres bejelentkezés!"
       ],
@@ -18050,6 +18076,9 @@
       ],
       "Spam, block, and allow lists": [
         "Levélszemét, tiltó- és engedélyező listák"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
       ],
       "Special Offer": [
         "Különleges ajánlat"
@@ -18180,6 +18209,9 @@
       ],
       "Verification failed": [
         "Az ellenőrzés sikertelen"
+      ],
+      "Verify your password": [
+        "Jelszó megerősítése"
       ],
       "Verifying your card...": [
         "Kártya ellenőrzése..."
@@ -18397,9 +18429,6 @@
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Asztali és mobil értesítések engedélyezése/letiltása a(z) „${ labelName }” számára."
-      ],
-      "Enabling detailed events records the IP address for each event.": [
-        "A részletes események bekapcsolásakor az IP címek tárolva lesznek minden eseményhez."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "Végpont URL a személyazonosság-szolgáltatótól (pl. https://idp.example.com/sso/saml)"

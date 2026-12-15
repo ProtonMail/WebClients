@@ -127,6 +127,9 @@
       "Connected addresses": [
         "Adreces connectades"
       ],
+      "Connected apps": [
+        "Aplicacions connectades"
+      ],
       "Connection events": [
         "Esdeveniments de connexió"
       ],
@@ -147,6 +150,9 @@
       ],
       "Desktop and mobile apps": [
         "Aplicacions per a escriptori i mòbil"
+      ],
+      "Digital legacy": [
+        "Llegat digital"
       ],
       "Downgrade to Free": [
         "Canvia al pla Free"
@@ -349,6 +355,9 @@
       "Trusted contact": [
         "Contacte de confiança"
       ],
+      "Trusted contacts": [
+        "Contactes de confiança"
+      ],
       "Upgrade plan": [
         "Milloreu el pla"
       ],
@@ -407,8 +416,14 @@
       "Activate": [
         "Activa"
       ],
+      "Activate ${ PROTON_SENTINEL_NAME }": [
+        "Activa ${ PROTON_SENTINEL_NAME }"
+      ],
       "Activate ${ user.Name }@pm.me": [
         "Activa ${ user.Name }@pm.me"
+      ],
+      "Activate free trial": [
+        "Activeu la prova gratuïta"
       ],
       "Activate organization key": [
         "Activar la clau d'organització"
@@ -786,7 +801,7 @@
         "Continua amb aquesta contrasenya"
       ],
       "Continue with trial - no payment required": [
-        "Continueu amb la prova: no cal pagar"
+        "Continua amb la prova: no cal pagar"
       ],
       "Copy address": [
         "Copia l'adreça"
@@ -826,6 +841,9 @@
       ],
       "Create account": [
         "Crea un compte"
+      ],
+      "Create an email address": [
+        "Creeu una adreça de correu electrònic"
       ],
       "Create calendar": [
         "Crea un calendari"
@@ -1337,6 +1355,9 @@
       "Go to folder": [
         "Ves a la carpeta"
       ],
+      "Go to inbox": [
+        "Aneu a la safata d'entrada"
+      ],
       "Go to label": [
         "Ves a l'etiqueta"
       ],
@@ -1554,7 +1575,7 @@
         "Gestiona la subscripció"
       ],
       "Manage subscriptions": [
-        "Gestiona la subscripció"
+        "Gestiona les subscripcions"
       ],
       "Manage users/addresses": [
         "Gestiona usuaris/adreces"
@@ -1809,7 +1830,7 @@
         "Suprimeix el reenviament"
       ],
       "Remove from favorites": [
-        "Suprimeix dels favorits"
+        "Suprimeix dels preferits"
       ],
       "Remove from the list": [
         "Esborra de la llista"
@@ -1907,11 +1928,14 @@
       "Review": [
         "Revisa"
       ],
+      "Review & create": [
+        "Reviseu-ho i creeu-ho"
+      ],
       "Review changes": [
         "Revisa els canvis"
       ],
       "Review options": [
-        "Reviseu les opcions"
+        "Revisa les opcions"
       ],
       "Review policies": [
         "Reviseu les polítiques"
@@ -2087,8 +2111,11 @@
       "Set up email forwarding": [
         "Configura el reenviament de correu"
       ],
+      "Set up emergency access": [
+        "Configureu l'accés d'emergència"
+      ],
       "Set up recovery": [
-        "Configureu la recuperació"
+        "Configura la recuperació"
       ],
       "Set up SSO": [
         "Configura l'inici de sessió únic"
@@ -2181,7 +2208,7 @@
         "Omet"
       ],
       "Skip for now": [
-        "Ometeu-ho per ara"
+        "Omet per ara"
       ],
       "Skip to main content": [
         "Ves al contingut principal"
@@ -2208,7 +2235,7 @@
         "Inicia el xat en directe"
       ],
       "Start over": [
-        "Comença de nou"
+        "Torna a començar"
       ],
       "Start subscription": [
         "Inicia la subscripció"
@@ -2354,14 +2381,8 @@
       "Upgrade to connect": [
         "Milloreu el pla per a connectar"
       ],
-      "Upgrade to enable ${ PROTON_SENTINEL_NAME }": [
-        "Millora per activar ${ PROTON_SENTINEL_NAME }"
-      ],
       "Upgrade to Professional": [
         "Millora el pla a Professional"
-      ],
-      "Upgrade to view all": [
-        "Milloreu el pla per a veure-ho tot"
       ],
       "Upgrade your plan": [
         "Milloreu el vostre pla"
@@ -2530,6 +2551,9 @@
     "Action for user session": {
       "Revoke": [
         "Revoca"
+      ],
+      "Revoke session of ${ appName }": [
+        "Revoca la sessió de ${ appName }"
       ]
     },
     "Action in trial plan": {
@@ -3674,8 +3698,11 @@
       ]
     },
     "BYOE": {
+      "Duplicates from previous imports will be skipped. Undo or import older emails in Easy Switch settings.": [
+        "S'ometran els duplicats d'importacions anteriors. Desfeu o importeu correus electrònics més antics a les preferències d'Easy Switch."
+      ],
       "Your newest emails will be imported first. Emails you've already imported won't be copied again.": [
-        "Els vostres correus electrònics més recents s'importaran primer. Els que ja heu importat no es tornaran a copiar."
+        "Els correus electrònics més recents s'importaran primer. Els que ja heu importat no es tornaran a copiar."
       ]
     },
     "BYOE reminder": {
@@ -5396,6 +5423,9 @@
       ],
       "/user per month": [
         "/usuari per mes"
+      ],
+      "for the first month": [
+        "el primer mes"
       ]
     },
     "Daily recurring event, frequency": {
@@ -5568,6 +5598,13 @@
       "${ BRAND_NAME }'s end-to-end encryption means only you can unlock your data. Set up recovery options now to ensure you never lose access.": [
         "El xifratge d'extrem a extrem de ${ BRAND_NAME } significa que només vós podeu desbloquejar les dades. Configureu les opcions de recuperació ara per a assegurar-vos que no hi perdeu mai l'accés."
       ],
+      "${ BRAND_NAME }'s end-to-end encryption means only your administrator can unlock your data if you lose your password.": [
+        "El xifratge d'extrem a extrem de ${ BRAND_NAME } fa que només l'administrador us pugui desbloquejar les dades si perdeu la contrasenya."
+      ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free. ${ plan.todayPrice } today.": [
+        "${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, de franc. ${ plan.todayPrice } avui.",
+        "${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName }, de franc. ${ plan.todayPrice } avui."
+      ],
       "${ DOCS_SHORT_APP_NAME } in ${ DRIVE_APP_NAME } allows you to work together with others in a secure, encrypted environment.": [
         "${ DOCS_SHORT_APP_NAME } al ${ DRIVE_APP_NAME } us permet treballar amb altres persones en un entorn segur i xifrat."
       ],
@@ -5585,6 +5622,9 @@
       ],
       "Add folders and files to ${ DRIVE_APP_NAME } and invite team members to view or edit.": [
         "Afegiu carpetes i fitxers al ${ DRIVE_APP_NAME } i convideu els membres de l'equip a veure'ls o a editar-los."
+      ],
+      "Add video conferencing links to ${ CALENDAR_APP_NAME } events": [
+        "Afegeix enllaços de videoconferència als esdeveniments de ${ CALENDAR_APP_NAME }"
       ],
       "Also included": [
         "També inclòs"
@@ -5616,14 +5656,27 @@
       "Bring over your files and folders from another provider.": [
         "Porteu els vostres fitxers i carpetes des d'un altre proveïdor."
       ],
+      "Bring over your old emails and receive new ones. Unlocks ${ BYOE_FREE_TRIAL_MONTHS } month of ${ mailPlusName }, free.": [
+        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mes de ${ mailPlusName }, gratis.",
+        "Porteu els vostres correus electrònics antics i rebeu-ne de nous. Desbloqueja ${ BYOE_FREE_TRIAL_MONTHS } mesos de ${ mailPlusName }, gratis."
+      ],
+      "Bring your team's email, calendars and contacts to ${ BRAND_NAME } in a few steps with the migration assistant.": [
+        "Porteu el correu electrònic, els calendaris i els contactes del vostre equip a ${ BRAND_NAME } en pocs passos amb l'assistent de migració."
+      ],
       "Build trust and brand recognition with professional email addresses at your own domain.": [
         "Genereu confiança i reconeixement de marca amb adreces de correu electrònic professionals al vostre propi domini."
       ],
       "Configure this first to activate your organization and customize your email address.": [
         "Configureu això primer per activar la vostra organització i personalitzar la vostra adreça de correu."
       ],
+      "Connect your ${ BRAND_NAME } Account to another service.": [
+        "Connecteu el vostre compte de ${ BRAND_NAME } a un altre servei."
+      ],
       "Connect your CRM, website, printers, and more.": [
         "Connecteu el CRM, lloc web, impressores i molt més."
+      ],
+      "Control which credentials can be used to reach your account.": [
+        "Controla quines credencials es poden fer servir per accedir al vostre compte."
       ],
       "Create a Zoom meeting and add joining details to your event with one click.": [
         "Creeu una reunió a Zoom i afegiu els detalls de participació a l'esdeveniment en un clic."
@@ -5648,15 +5701,6 @@
       ],
       "Emails sent to ${ connectedAddressText } will now show up in ${ MAIL_APP_NAME }.": [
         "Els correus enviats a ${ connectedAddressText } apareixeran ara a ${ MAIL_APP_NAME }."
-      ],
-      "Enable ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Activeu ${ PROTON_SENTINEL_NAME } per accedir a aquestes funcions"
-      ],
-      "Enable detailed events and ${ PROTON_SENTINEL_NAME } to access these features": [
-        "Activeu els esdeveniments detallats i ${ PROTON_SENTINEL_NAME } per accedir a aquestes funcions."
-      ],
-      "Enable detailed events to access these features": [
-        "Activeu els esdeveniments detallats per accedir a aquestes funcions."
       ],
       "Encourage the use of two-factor authentication in your organization for extra security.": [
         "Fomenteu l'ús de l'autenticació de doble factor a la vostra organització per a obtenir més seguretat."
@@ -5687,6 +5731,9 @@
       ],
       "Get up to ${ credits } in credits by inviting friends to ${ BRAND_NAME }.": [
         "Rebeu fins a ${ credits } en crèdits convidant les vostres amistats a ${ BRAND_NAME }."
+      ],
+      "Google can't profile you here": [
+        "Google no pot crear un perfil vostre aquí"
       ],
       "Help your team securely store passwords to sensitive business and client information.": [
         "Ajudeu el vostre equip a emmagatzemar de manera segura les contrasenyes d'informació confidencial de l'empresa i dels clients."
@@ -5724,8 +5771,14 @@
       "Methods that include both password reset and data recovery.": [
         "Mètodes que inclouen tant el restabliment de la contrasenya com la recuperació de dades."
       ],
+      "Monitoring and advanced defense against attacks.": [
+        "Monitoratge i defensa avançada contra atacs."
+      ],
       "Most issues can be solved in a few minutes with our step-by-step guides.": [
         "La majoria de problemes es poden resoldre en pocs minuts amb les nostres guies pas a pas."
+      ],
+      "No ads, no trackers": [
+        "Sense anuncis ni rastrejadors"
       ],
       "No ads, no tracking. Use your Gmail in ${ BRAND_NAME }. Nothing there gets edited or deleted.": [
         "Sense anuncis, sense seguiment. Utilitzeu el vostre Gmail a ${ BRAND_NAME }. Res del que hi ha s'edita ni s'elimina."
@@ -5745,11 +5798,20 @@
       "Once disconnected, you will no longer be able to send or receive emails as ${ address.Email } in ${ BRAND_NAME }. Emails sent to this address will still arrive in Gmail, but not in ${ MAIL_APP_NAME }.": [
         "Un cop desconnectat, ja no podreu enviar ni rebre correus electrònics com a ${ address.Email } a ${ BRAND_NAME }. Els correus enviats a aquesta adreça continuaran arribant a Gmail, però no a ${ MAIL_APP_NAME }."
       ],
+      "Protect access to your account and get alerted to suspicious activity.": [
+        "Protegeix l'accés al vostre compte i rebeu alertes d'activitat sospitosa."
+      ],
       "Read, reply, and stay on top of Gmail from within ${ MAIL_APP_NAME }": [
         "Llegiu, responeu i estigueu al dia de Gmail des de ${ MAIL_APP_NAME }"
       ],
+      "Receive new Gmail messages in ${ MAIL_APP_NAME }. Your old emails stay in Gmail.": [
+        "Rebeu els missatges nous de Gmail a ${ MAIL_APP_NAME }. Els correus electrònics antics es queden a Gmail."
+      ],
       "Refer ${ BRAND_NAME } for Business to your network. You earn credits, and they get ${ refereeRewardAmount } off a yearly subscription. Earn up to ${ maxRewardAmount } in total.": [
         "Recomaneu ${ BRAND_NAME } per a empreses a la vostra xarxa. Guanyareu crèdits i obtindran ${ refereeRewardAmount } de descompte en una subscripció anual. Guanyeu fins a ${ maxRewardAmount } en total."
+      ],
+      "Review where and how your account has been used.": [
+        "Revisa on i com s'ha utilitzat el vostre compte."
       ],
       "Select which categories you want to add and if you want to receive push notifications for each category.": [
         "Seleccioneu quines categories voleu afegir i si voleu rebre notificacions automàtiques per a cada categoria."
@@ -5760,6 +5822,12 @@
       "Set up auto-forwarding to redirect incoming emails to another email address.": [
         "Configureu el reenviament automàtic per a redirigir els correus electrònics entrants a una altra adreça de correu electrònic."
       ],
+      "Share error logs with ${ BRAND_NAME }": [
+        "Comparteix els registres d'errors amb ${ BRAND_NAME }"
+      ],
+      "Share performance data and usage statistics with ${ BRAND_NAME }": [
+        "Comparteix dades de rendiment i estadístiques d'ús amb ${ BRAND_NAME }"
+      ],
       "Simplify syncing and scheduling with shared calendars.": [
         "Simplifiqueu la sincronització i la programació amb calendaris compartits."
       ],
@@ -5769,8 +5837,17 @@
       "The link to sign out on all your devices has expired. Try signing in again to receive a new one.": [
         "L'enllaç per tancar la sessió a tots els vostres dispositius ha caducat. Torneu a iniciar-la per rebre'n un de nou."
       ],
+      "Then ${ monthlyPrice }/month. Cancel anytime.": [
+        "Després ${ monthlyPrice }/mes. Cancel·leu en qualsevol moment."
+      ],
       "This allows you to regain access to your ${ BRAND_NAME } account but does not recover your encrypted data.": [
         "Això us permet recuperar l'accés al compte de ${ BRAND_NAME }, però no recupera les dades xifrades."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account if you lose your password.": [
+        "Això us permet recuperar l'accés al compte de ${ BRAND_NAME } si perdeu la contrasenya."
+      ],
+      "This allows you to regain access to your ${ BRAND_NAME } account.": [
+        "Això us permet recuperar l'accés al compte de ${ BRAND_NAME }."
       ],
       "This may happen if permissions were removed or your password changed.": [
         "Això podria passar si s'han suprimit els permisos o s'ha canviat la contrasenya."
@@ -5806,6 +5883,9 @@
       "Track the status and activity of your referrals": [
         "Feu un seguiment de l'estat i l'activitat de les vostres referències"
       ],
+      "Try your first Plus feature: create an extra email address for shopping, newsletters, or whatever you need.": [
+        "Proveu la vostra primera característica Plus: creeu una adreça de correu electrònic addicional per a compres, butlletins o allò que necessiteu."
+      ],
       "Unlock 15 GB of storage for just ${ config.offerPrice }.": [
         "Desbloquegeu 15 GB d'emmagatzematge per només ${ config.offerPrice }."
       ],
@@ -5838,6 +5918,12 @@
       ],
       "We’re sorry to see you go. If you have a moment, we’d really appreciate hearing why you’d like to cancel. Your feedback helps us make ${ BRAND_NAME } better for everyone.": [
         "Ens sap greu que marxeu. Si teniu un moment, us agrairíem molt que ens diguéssiu per què voleu cancel·lar la subscripció. Els vostres comentaris ens ajuden a fer que ${ BRAND_NAME } sigui millor per a tothom."
+      ],
+      "Where you're signed in": [
+        "On heu iniciat sessió"
+      ],
+      "With emergency access, decide what becomes of your data if something happens to you, and choose trusted contacts who can securely access your ${ BRAND_NAME } Account when you can't.": [
+        "Amb l'accés d'emergència, decidiu què passa amb les vostres dades si us passa alguna cosa i trieu contactes de confiança que puguin accedir de manera segura al vostre compte de ${ BRAND_NAME } quan no ho pugueu fer."
       ],
       "With new email categories, only important messages land in your primary inbox. Categories work just like spam filters. ${ MAIL_APP_NAME } never reads your emails or shares your data.": [
         "Amb les noves categories de correu electrònic, només els missatges importants arriben a la safata d'entrada principal. Les categories funcionen exactament com els filtres de correu brossa. ${ MAIL_APP_NAME } mai no llegeix els correus electrònics ni comparteix les dades."
@@ -5879,6 +5965,9 @@
       ],
       "You've connected one external account address to ${ MAIL_APP_NAME }.": [
         "Heu connectat una adreça d'un compte extern a ${ MAIL_APP_NAME }."
+      ],
+      "Your emails come with you": [
+        "Els vostres correus electrònics us acompanyen"
       ],
       "Your free ${ MAIL_APP_NAME } account comes with limited storage so we'll only import ${ newUserStorageText } of your most recent Gmail messages": [
         "El vostre compte gratuït de ${ MAIL_APP_NAME } ve amb emmagatzematge limitat, de manera que només importarem ${ newUserStorageText } dels vostres missatges més recents de Gmail"
@@ -7681,7 +7770,7 @@
         "No s'han pogut obtenir sessions actives. ${ refresh } o torneu-ho a provar més tard."
       ],
       "Failed to get invitee keys": [
-        "No s'han pogut obtenir les claus del convidat"
+        "No s'han pogut obtenir les claus de la persona convidada"
       ],
       "Failed to get inviter keys": [
         "No s'han pogut obtenir les claus de qui convida"
@@ -7731,8 +7820,8 @@
       "File has no revision": [
         "El fitxer no té cap revisió"
       ],
-      "File too large. Your logo must be 30 KB or smaller.": [
-        "El fitxer és massa gran. El logo ha de tenir 30 KB o menys."
+      "File too large. Your logo must be 10 MB or smaller.": [
+        "El fitxer és massa gran. El logo ha de tenir com a màxim 10 MB."
       ],
       "Filter with this name already exists": [
         "Ja existeix un filtre amb aquest nom"
@@ -8230,6 +8319,9 @@
       "The address might be misspelled": [
         "És possible que l'adreça estigui mal escrita."
       ],
+      "The administrator's approval expired before the new password was set": [
+        "L'aprovació de l'administrador ha caducat abans que es definís una nova contrasenya"
+      ],
       "The amount due has changed. Please try again.": [
         "L'import que cal pagar ha canviat. Torneu-ho a provar."
       ],
@@ -8238,12 +8330,6 @@
       ],
       "The email addresses do not match": [
         "Les adreces de correu electrònic no coincideixen."
-      ],
-      "The file is too big, the maximum size is ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }": [
-        "El fitxer és massa gran, la mida màxima és ${ MAX_FILE_DIMENSIONS }x${ MAX_FILE_DIMENSIONS }"
-      ],
-      "The file is too small, the minimum size is ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }": [
-        "El fitxer és massa petit, la mida mínima és ${ MIN_FILE_DIMENSIONS }x${ MIN_FILE_DIMENSIONS }"
       ],
       "The folder name is invalid. Please choose a different name.": [
         "El nom de la carpeta no és vàlid. Escolliu-ne un altre."
@@ -8443,6 +8529,12 @@
       "We couldn't sign you in": [
         "No hem pogut iniciar la sessió."
       ],
+      "We couldn't start your free trial. Please try again.": [
+        "No hem pogut iniciar la vostra prova gratuïta. Torneu-ho a provar."
+      ],
+      "We couldn't verify your card. Check the details or try another card.": [
+        "No hem pogut verificar la vostra targeta. Reviseu les dades o proveu amb una altra targeta."
+      ],
       "We couldn’t send a verification code using this method.": [
         "No hem pogut enviar cap codi de verificació mitjançant aquest mètode."
       ],
@@ -8531,7 +8623,7 @@
         "La vostra importació no es processarà."
       ],
       "Your organization manages your password. Contact your administrator to reset it.": [
-        "La vostra organització gestiona la vostra contrasenya. Poseu-vos en contacte amb l'administrador per restablir-la."
+        "La vostra organització us gestiona la contrasenya. Poseu-vos en contacte amb l'administrador per a restablir-la."
       ],
       "Your password couldn't be reset. Please try again.": [
         "No s'ha pogut restablir la contrasenya. Torneu-ho a provar."
@@ -8700,9 +8792,6 @@
       ],
       "Check your internet connection and try again.": [
         "Comproveu la connexió a internet i torneu-ho a provar."
-      ],
-      "Enable account monitor to start loading event.": [
-        "Habiliteu el monitor del compte per començar a carregar l'esdeveniment."
       ],
       "Error: ${ errorMessage }": [
         "Error: ${ errorMessage }"
@@ -9387,11 +9476,11 @@
       "Touch your security key to continue.": [
         "Toqueu la clau de seguretat per a continuar."
       ],
+      "Use a physical U2F or FIDO2 key": [
+        "Feu servir una clau física U2F o FIDO2"
+      ],
       "Use this device's fingerprint, face, PIN or screen lock": [
         "Utilitza l'empremta digital, el rostre, el PIN o el bloqueig de pantalla d'aquest dispositiu"
-      ],
-      "Verify your identity with a physical U2F or FIDO2 security key": [
-        "Confirmeu la vostra identitat amb una clau de seguretat física U2F o FIDO2."
       ],
       "You've reached the maximum of ${ maxSecurityKeyLength } security key.": [
         "Heu assolit el màxim d'${ maxSecurityKeyLength } clau de seguretat.",
@@ -9888,6 +9977,9 @@
       "Device": [
         "Dispositiu"
       ],
+      "Device and app": [
+        "Dispositiu i aplicació"
+      ],
       "Domain": [
         "Domini"
       ],
@@ -9905,6 +9997,9 @@
       ],
       "IP address": [
         "Adreça IP"
+      ],
+      "IP, location and ISP": [
+        "IP, ubicació i proveïdor d'accés a internet"
       ],
       "Key type": [
         "Tipus de clau"
@@ -10563,6 +10658,10 @@
       "${ BRAND_NAME }'s encryption technology means that nobody can access your password - not even us.": [
         "La tecnologia d'encriptació de ${ BRAND_NAME } significa que ningú pot accedir a la vostra contrasenya, ni tan sols nosaltres."
       ],
+      "${ BYOE_FREE_TRIAL_MONTHS } month free": [
+        "${ BYOE_FREE_TRIAL_MONTHS } mes gratuït",
+        "${ BYOE_FREE_TRIAL_MONTHS } mesos gratuïts"
+      ],
       "${ CALENDAR_APP_NAME } requires a ${ BRAND_NAME } address for secure event sync and encryption. ${ claimAddressButton }.": [
         "${ CALENDAR_APP_NAME } requereix una adreça de ${ BRAND_NAME } per a la sincronització segura d'esdeveniments i el xifratge. ${ claimAddressButton }."
       ],
@@ -10701,7 +10800,7 @@
         "S'esborrarà ${ nameElement } de la vostra llista d'autoritzats."
       ],
       "${ nameElement } will be removed from your block list.": [
-        "S'eliminarà ${ nameElement } de la vostra llista de bloquejats."
+        "S'esborrarà ${ nameElement } de la vostra llista de bloquejats."
       ],
       "${ nameElement } will be removed from your spam list.": [
         "S'esborrarà ${ nameElement } de la vostra llista de correu brossa."
@@ -10750,6 +10849,9 @@
       ],
       "${ planName } expires today.": [
         "${ planName } caduca avui."
+      ],
+      "${ planTitle } is only available for new accounts.": [
+        "${ planTitle } només està disponible per a comptes nous."
       ],
       "${ PROTON_SENTINEL_NAME } for organizations is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect your organization from bad actors and security threats.": [
         "${ PROTON_SENTINEL_NAME } per a organitzacions és un programa avançat de protecció de comptes potenciat per sistemes d'IA sofisticats i especialistes que treballen ininterrompudament per a protegir la vostra organització d'agents maliciosos i amenaces de seguretat."
@@ -10933,11 +11035,15 @@
         "**El telèfon de recuperació per si sol no us permet recuperar les dades xifrades** després de restablir la contrasenya."
       ],
       "**Your recovery phrase and recovery file will be invalidated:** you can generate new ones later on.": [
-        "**La vostra frase de recuperació i el vostre fitxer de recuperació quedaran invalidats**: en podreu generar de nous més endavant."
+        "**La frase de recuperació i el fitxer de recuperació quedaran invalidats**: en podreu generar de nous més endavant."
       ],
       "+ ${ invisibleCount } More": [
         "+ ${ invisibleCount } més",
         "+ ${ invisibleCount } més"
+      ],
+      "+ ${ plusAddresses } address and your own domain": [
+        "+ ${ plusAddresses } adreça i el vostre propi domini",
+        "+ ${ plusAddresses } adreces i el vostre propi domini"
       ],
       "1 device per user": [
         "1 dispositiu per usuari"
@@ -10989,6 +11095,9 @@
       ],
       "Account successfully updated": [
         "El compte s'ha actualitzat."
+      ],
+      "Activate ${ PROTON_SENTINEL_NAME } to start tracking locations, internet provider, and suspicious activity.": [
+        "Activa ${ PROTON_SENTINEL_NAME } per començar a rastrejar ubicacions, proveïdor d'internet i activitat sospitosa."
       ],
       "Active": [
         "Actiu"
@@ -11411,6 +11520,9 @@
       ],
       "Beta": [
         "Beta"
+      ],
+      "Between ${ GATEWAY_NAME_MIN } and ${ GATEWAY_NAME_MAX } characters": [
+        "Entre ${ GATEWAY_NAME_MIN } i ${ GATEWAY_NAME_MAX } caràcters"
       ],
       "Billed at ${ monthlyDiscountedPriceElement } for the first 6 months, renews at ${ monthlyRenewalPriceElement }.": [
         "Es facturarà a ${ monthlyDiscountedPriceElement } els primers sis mesos i es renovarà a ${ monthlyRenewalPriceElement }."
@@ -12012,6 +12124,9 @@
       "Enter a password to finalize your ${ BRAND_NAME } Account and start using ${ VPN_APP_NAME } across all your devices!": [
         "Introduïu una contrasenya per finalitzar el vostre compte ${ BRAND_NAME } i començar a utilitzar ${ VPN_APP_NAME } a tots els vostres dispositius!"
       ],
+      "Enter a time-based one-time password from an app": [
+        "Introduïu una contrasenya d'un sol ús basada en el temps des d'una aplicació"
+      ],
       "Enter code": [
         "Introduïu el codi"
       ],
@@ -12189,6 +12304,9 @@
       "Free trial": [
         "Prova gratuïta"
       ],
+      "Free until ${ trialEndLabel }": [
+        "Gratuït fins al ${ trialEndLabel }"
+      ],
       "Free up space or upgrade your storage to continue.": [
         "Allibereu espai o milloreu l'emmagatzematge per continuar."
       ],
@@ -12254,6 +12372,9 @@
       ],
       "Give your public key to your friends, or publish it online, so that everyone can send you end-to-end encrypted email!": [
         "Doneu la vostra clau pública a les amistats o publiqueu-la en línia perquè tothom us pugui enviar un missatge de correu electrònic xifrat d'extrem a extrem!"
+      ],
+      "Gmail connected": [
+        "S'ha connectat Gmail"
       ],
       "Go back to **${ applicationName }** and sign in again.": [
         "Torneu a **${ applicationName }** i inicieu la sessió de nou."
@@ -12455,6 +12576,9 @@
       "Important: Please make sure you save the recovery codes. Otherwise you can permanently lose access to your account if you lose your two-factor authentication device.": [
         "Important: assegureu-vos de desar els codis de recuperació. En cas contrari, podeu perdre l'accés al vostre compte permanentment si perdeu el dispositiu d'autenticació de doble factor."
       ],
+      "Importing in the background.": [
+        "S'està important en segon pla."
+      ],
       "Importing your data from ${ fromEmail } to ${ toEmail }.": [
         "S'estan important les vostres dades des de ${ fromEmail } a ${ toEmail }."
       ],
@@ -12592,7 +12716,7 @@
         "Etiqueta tots els missatges importats com a"
       ],
       "Labels are tags that make your messages easier to search and filter. A message can have several labels.": [
-        "Les etiquetes són marques que faciliten la cerca i el filtratge dels missatges. Un missatge pot tenir diverses etiquetes."
+        "Les etiquetes són marcadors que faciliten la cerca i el filtratge dels missatges. Un missatge pot tenir diverses etiquetes."
       ],
       "Labels:": [
         "Etiquetes:"
@@ -12632,6 +12756,9 @@
       ],
       "Let's get started by pressing the New group button above": [
         "Comencem prement el botó Nou grup de dalt."
+      ],
+      "Letters, digits, and dashes only": [
+        "Només lletres, dígits i guions"
       ],
       "Link copied to clipboard": [
         "S'ha copiat l'enllaç al porta-retalls."
@@ -12840,6 +12967,9 @@
       "No device or location details are available for this sign-in. Only confirm if you're signing in right now.": [
         "No hi ha cap detall disponible sobre el dispositiu ni la ubicació d'aquest inici de sessió. Confirmeu-lo només si esteu iniciant la sessió ara mateix."
       ],
+      "No events yet. Enable account monitor to start loading events.": [
+        "Encara no hi ha cap esdeveniment. Activeu el monitor de comptes per començar a carregar esdeveniments."
+      ],
       "No folder selected": [
         "No hi ha carpetes seleccionades"
       ],
@@ -12876,8 +13006,14 @@
       "No single sign-on": [
         "Sense inici de sessió únic"
       ],
+      "No spaces": [
+        "Sense espais"
+      ],
       "No users to display": [
         "No hi ha cap usuari per a mostrar"
+      ],
+      "None selected": [
+        "No se n'ha seleccionat cap"
       ],
       "Not a valid URL": [
         "No és un URL vàlid."
@@ -12890,6 +13026,9 @@
       ],
       "Not detected correctly? Choose your provider from the list.": [
         "No s'ha detectat correctament? Trieu el vostre proveïdor de la llista."
+      ],
+      "Not recorded": [
+        "No enregistrat"
       ],
       "Nothing changes in your other ${ BRAND_NAME } account.": [
         "Res no canvia al vostre altre compte de ${ BRAND_NAME }."
@@ -12960,6 +13099,9 @@
       "Open the guide for recommended actions and helpful links.": [
         "Obriu la guia per a obtenir accions recomanades i enllaços útils."
       ],
+      "Open your ${ dnsSettingsLink } to add the records": [
+        "Obriu ${ dnsSettingsLink } per afegir els registres"
+      ],
       "Open your active session in the browser, and go to **Settings → All settings → Recovery → Password reset settings.**": [
         "Obriu la sessió activa al navegador i aneu a **Preferències → Totes les preferències → Recuperació → Preferències de restabliment de la contrasenya.**"
       ],
@@ -12999,7 +13141,7 @@
         "Mida de l'organització"
       ],
       "Organize logins into shared vaults and control who on your team can access each one.": [
-        "Organitzeu els inicis de sessió en cambres compartides i controleu qui del vostre equip pot accedir a cadascuna."
+        "Organitzeu els inicis de sessió en caixes fortes compartides i controleu qui del vostre equip pot accedir a cadascuna."
       ],
       "Organize your dedicated servers into Gateways and decide which members can access them.": [
         "Organitzeu els vostres servidors dedicats en Passarel·les i decidiu quins membres hi poden accedir."
@@ -13141,9 +13283,6 @@
       "Please wait till your changes are synced with the server.": [
         "Espereu fins que els canvis s'hagin sincronitzat amb el servidor."
       ],
-      "Plus ${ numOfBreaches } more": [
-        "I altres ${ numOfBreaches }"
-      ],
       "Plus or Visionary subscription required": [
         "Es requereix una subscripció Plus o Visionary."
       ],
@@ -13209,6 +13348,12 @@
       ],
       "Reach out to us for help on anything ${ BRAND_NAME }.": [
         "Poseu-vos en contacte amb nosaltres per a qualsevol ajuda relacionada amb ${ BRAND_NAME }."
+      ],
+      "Read about where and how to update your ${ providerName } DNS ${ guideLink }.": [
+        "Llegiu on i com actualitzar el DNS de ${ providerName } ${ guideLink }."
+      ],
+      "Read about where and how to update your DNS ${ guideLink }.": [
+        "Llegiu on i com actualitzar el DNS ${ guideLink }."
       ],
       "Reading connections…": [
         "S'estan llegint les connexions…"
@@ -13393,14 +13538,17 @@
       "Session timed out": [
         "S'ha esgotat el temps de sessió"
       ],
+      "Sessions expire after 60 days of inactivity.": [
+        "Les sessions caduquen després de 60 dies d'inactivitat."
+      ],
       "Set password": [
         "Estableix la contrasenya"
       ],
       "Set password requirements, 2FA enforcement, and sharing rules to keep your team's vaults secure.": [
-        "Establiu requisits de contrasenya, l'aplicació obligatòria del 2FA i regles de compartició per mantenir segures les cambres del vostre equip."
+        "Establiu requisits de contrasenya, l'aplicació obligatòria del 2FA i regles de compartició per a mantenir segures les caixes fortes del vostre equip."
       ],
       "Set the name and allocated licenses": [
-        "Definiu el nom i les llicències assignades"
+        "Defineix el nom i les llicències assignades"
       ],
       "Set up a custom domain to use service accounts": [
         "Configureu un domini personalitzat per a utilitzar comptes de servei"
@@ -13430,10 +13578,10 @@
         "S'han actualitzat les preferències."
       ],
       "Share error logs with ${ BRAND_NAME }": [
-        "Compartir els registres d'errors amb ${ BRAND_NAME }"
+        "Comparteix els registres d'errors amb ${ BRAND_NAME }"
       ],
       "Share performance data and usage statistics with ${ BRAND_NAME }": [
-        "Compartir dades de rendiment i estadístiques d'ús amb ${ BRAND_NAME }"
+        "Comparteix dades de rendiment i estadístiques d'ús amb ${ BRAND_NAME }"
       ],
       "Shared server country (${ countriesCount })": [
         "País amb servidor compartit (${ countriesCount })",
@@ -13520,11 +13668,17 @@
       "SSO users can't sign in on devices with always-on enforced.": [
         "Els usuaris d'SSO no poden iniciar la sessió en dispositius amb la VPN sempre activa aplicada."
       ],
+      "Start monitoring the dark web": [
+        "Comenceu a monitorar el web fosc"
+      ],
       "Start sharing it with contacts and use it for online services.": [
         "Comenceu a compartir-la amb els contactes i utilitzeu-la per als serveis en línia."
       ],
       "Start using the shorter, catchier version of your email address.": [
         "Comenceu a usar la versió més curta i fàcil de recordar de la vostra adreça."
+      ],
+      "Starts with a letter": [
+        "Comença per una lletra"
       ],
       "Step ${ step }": [
         "Pas ${ step }",
@@ -13889,8 +14043,8 @@
       "This will permanently delete the data and all email addresses associated with this user.": [
         "Això suprimirà permanentment les dades i totes les adreces de correu electrònic associades a aquest usuari."
       ],
-      "This will permanently delete your account and all of its data. You will not be able to reactivate this account.": [
-        "S'eliminarà permanentment el vostre compte i totes les seves dades. No podreu reactivar aquest compte."
+      "This will permanently delete your account and all of its data.": [
+        "Això eliminarà permanentment el vostre compte i totes les dades."
       ],
       "This will reject the device **${ name }** that tried signing into your ${ BRAND_NAME } account on **${ date }**.": [
         "Això rebutjarà el dispositiu **${ name }** que va intentar iniciar la sessió al vostre compte ${ BRAND_NAME } el **${ date }**."
@@ -13974,7 +14128,7 @@
         "Per a garantir la màxima seguretat possible del vostre compte, desactiveu la **Recuperació per telèfon**."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by email** disabled.": [
-        "Per garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per correu electrònic** desactivada."
+        "Per a garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per correu electrònic** desactivada."
       ],
       "To ensure the highest possible security of your account, keep **Recovery by phone** disabled.": [
         "Per a garantir la màxima seguretat possible del vostre compte, mantingueu la **Recuperació per telèfon** desactivada."
@@ -14038,6 +14192,9 @@
       ],
       "To secure your internet connection, download and install the ${ VPN_APP_NAME } application for your device and connect to a server.": [
         "Per protegir la vostra connexió a internet, descarregueu i instal·leu l'aplicació de ${ VPN_APP_NAME } per al vostre dispositiu i connecteu a un servidor."
+      ],
+      "To start tracking detailed account activity, enable ${ PROTON_SENTINEL_NAME }.": [
+        "Per començar a fer el seguiment de l'activitat detallada del compte, activeu ${ PROTON_SENTINEL_NAME }."
       ],
       "To use ${ toAppName }, you need a ${ MAIL_APP_NAME } address.": [
         "Per a utilitzar ${ toAppName }, necessiteu una adreça de ${ MAIL_APP_NAME }."
@@ -14108,11 +14265,11 @@
       "Unique ID generated by your identity provider, usually in the form of a URL that contains the identity provider’s name within it (e.g. https://idp.example.com/XXXXX).": [
         "Identificador únic generat pel vostre proveïdor d'identitat, normalment en forma d'URL que conté el nom del proveïdor d'identitat dins d'ell (p. ex. https://idp.exemple.com/XXXXX)."
       ],
+      "Unique name": [
+        "Nom únic"
+      ],
       "Unknown app": [
         "Aplicació desconeguda"
-      ],
-      "Unless you sign out of your account or change your password, your session will remain active. Sessions expire after 60 days of inactivity.": [
-        "Tret que tanqueu la sessió del vostre compte o canvieu la vostra contrasenya, la vostra sessió es mantindrà activa. Les sessions expiraran després de 30 dies d'inactivitat."
       ],
       "Unlock streaming with VPN Plus.": [
         "Desbloquegeu l'estríming amb VPN Plus"
@@ -14171,11 +14328,8 @@
       "Upgrade to unlock the ${ monitorLink }.": [
         "Milloreu el pla per desbloquejar el ${ monitorLink }."
       ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME } for organizations.": [
-        "Milloreu el pla a ${ firstPlanNames } o ${ lastPlanName } per a tenir accés a ${ PROTON_SENTINEL_NAME } per a organitzacions."
-      ],
-      "Upgrade your plan to ${ firstPlanNames } or ${ lastPlanName } to get access to ${ PROTON_SENTINEL_NAME }.": [
-        "Milloreu el pla a ${ firstPlanNames } o ${ lastPlanName } per a tenir accés a ${ PROTON_SENTINEL_NAME }."
+      "Upgrade your plan to get ${ PROTON_SENTINEL_NAME }": [
+        "Milloreu el vostre pla per obtenir ${ PROTON_SENTINEL_NAME }"
       ],
       "Upload picture": [
         "Carrega la imatge"
@@ -14257,9 +14411,6 @@
       ],
       "Verify domain": [
         "Verifica el domini"
-      ],
-      "Verify your identity with a time-based one-time password from an authenticator app": [
-        "Verifiqueu la vostra identitat amb una contrasenya d'un sol ús i de durada limitada generada per una aplicació d'autenticació."
       ],
       "Verifying your payment": [
         "S'està verificant el pagament."
@@ -14792,6 +14943,9 @@
       "You will NOT be able to decrypt any messages, files, and other data encrypted with this key. All data signed with this key will no longer be verified by ${ BRAND_NAME } applications.": [
         "NO podreu desxifrar cap missatge, fitxer ni altres dades xifrades amb aquesta clau. Totes les dades signades amb aquesta clau ja no seran verificades per les aplicacions de ${ BRAND_NAME }."
       ],
+      "You will not be able to reactivate this account.": [
+        "No podreu reactivar aquest compte."
+      ],
       "You will not be asked for a one-time code or a security key.": [
         "No se us demanarà cap codi d'un sol ús ni una clau de seguretat."
       ],
@@ -14875,6 +15029,9 @@
       "Your access will soon get restricted. ${ subscribeLink } to keep ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } benefits or ${ downgradeLink }.": [
         "El vostre accés es restringirà aviat. ${ subscribeLink } per mantenir els avantatges de ${ PLAN_NAMES[PLANS.PASS_BUSINESS] } o ${ downgradeLink }."
       ],
+      "Your account activity is visible in the ${ accountMonitorLink }.": [
+        "La vostra activitat del compte és visible a ${ accountMonitorLink }."
+      ],
       "Your account has at least one overdue invoice. Your access will soon get restricted. ${ payInvoiceLink }": [
         "El vostre compte té almenys una factura en retard. El vostre accés aviat quedarà restringit. ${ payInvoiceLink }"
       ],
@@ -14895,6 +15052,9 @@
       ],
       "Your address was connected. We're importing your emails.": [
         "S'ha connectat la vostra adreça. Estem important els correus electrònics."
+      ],
+      "Your administrator's approval expired before you set a new password. Start over and ask your administrator to approve your password reset again.": [
+        "L'aprovació del vostre administrador ha caducat abans que configuréssiu una contrasenya nova. Comenceu de nou i demaneu a l'administrador que us torni a aprovar el restabliment de la contrasenya."
       ],
       "Your Always-on VPN device profile is ready to deploy.": [
         "El perfil de dispositiu de la vostra VPN sempre activa ja està a punt per a desplegar-se."
@@ -14975,7 +15135,10 @@
         "La vostra organització ha desactivat la creació de testimonis d'accés personal. Activeu-la abans d'afegir comptes de servei."
       ],
       "Your organization manages your account. Share this confirmation code with an administrator of your organization so they can approve your password reset.": [
-        "La vostra organització gestiona el vostre compte. Compartiu aquest codi de confirmació amb un administrador de la vostra organització perquè pugui aprovar el restabliment de la contrasenya."
+        "La vostra organització us gestiona el compte. Compartiu aquest codi de confirmació amb un administrador de l'organització perquè pugui aprovar el restabliment de la contrasenya."
+      ],
+      "Your organization manages your recovery email. Contact your administrator to change it.": [
+        "La vostra organització us gestiona el correu electrònic de recuperació. Poseu-vos en contacte amb l'administrador per a canviar-lo."
       ],
       "Your organization uses single sign-on (SSO). Press Sign in to continue with your SSO provider.": [
         "La vostra organització utilitza un inici de sessió únic (SSO). Premeu Inicia la sessió per a continuar amb el vostre proveïdor SSO."
@@ -14994,6 +15157,9 @@
       ],
       "Your phone number will only be used for this one-time verification.": [
         "El vostre número de telèfon només s’utilitzarà per a aquesta única verificació."
+      ],
+      "Your plan doesn't include ${ DARK_WEB_MONITORING_NAME }. Ask your administrator to upgrade.": [
+        "El vostre pla no inclou ${ DARK_WEB_MONITORING_NAME }. Demaneu a l'administrador que l'actualitzi."
       ],
       "Your plan is limited to 10 versions for up to 7 days": [
         "El vostre pla està limitat a 10 versions durant un màxim de 7 dies"
@@ -15016,6 +15182,9 @@
       ],
       "Your scheduled plan starts on ${ renewalTime } and will auto-renew every month.": [
         "El vostre pla programat comença el ${ renewalTime } i es renovarà automàticament cada mes."
+      ],
+      "Your session stays active until you sign out or change your password.": [
+        "La vostra sessió es manté activa fins que tanqueu la sessió o canvieu la contrasenya."
       ],
       "Your storage": [
         "El vostre emmagatzematge"
@@ -15985,6 +16154,9 @@
       "Autosuggest": [
         "Suggeriment automàtic"
       ],
+      "Average": [
+        "Mitjana"
+      ],
       "Average load": [
         "Càrrega mitjana"
       ],
@@ -15999,6 +16171,9 @@
       ],
       "Billable licenses": [
         "Llicències facturables"
+      ],
+      "Billed": [
+        "Facturat"
       ],
       "Billed at ${ priceYearly } every 12 months.": [
         "Es facturen ${ priceYearly } cada 12 mesos."
@@ -16117,6 +16292,9 @@
       "Common passwords": [
         "Contrasenyes comunes"
       ],
+      "Companies": [
+        "Empreses"
+      ],
       "Company": [
         "Empresa"
       ],
@@ -16164,6 +16342,12 @@
       ],
       "Confirm second password": [
         "Confirmeu la segona contrasenya"
+      ],
+      "Connect and import": [
+        "Connecta i importa"
+      ],
+      "Connect only": [
+        "Només connecta"
       ],
       "Contacts": [
         "Contactes"
@@ -16249,6 +16433,9 @@
       ],
       "Deals, offers, and marketing emails": [
         "Promocions, ofertes i correus electrònics de màrqueting"
+      ],
+      "Dedicated servers": [
+        "Servidors dedicats"
       ],
       "Dedicated VPN servers": [
         "Servidors VPN dedicats"
@@ -16475,6 +16662,9 @@
       "Free": [
         "Gratuït"
       ],
+      "Free trial": [
+        "Prova gratuïta"
+      ],
       "Free VPN included": [
         "S'inclou VPN gratuïta"
       ],
@@ -16483,6 +16673,9 @@
       ],
       "Gateway name": [
         "Nom de la passarel·la"
+      ],
+      "Gateway name requirements": [
+        "Requisits del nom de la passarel·la"
       ],
       "Get everything in Free, plus:": [
         "Obteniu tot el que hi ha a la versió gratuïta i, a més:"
@@ -16651,6 +16844,9 @@
       ],
       "Licenses usage": [
         "Ús de llicències"
+      ],
+      "Limited-time offer": [
+        "Oferta per temps limitat"
       ],
       "Link label (optional)": [
         "Etiqueta de l'enllaç (opcional)"
@@ -17081,6 +17277,9 @@
       "Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva": [
         "Route de la Galaise 32, 1228 Plan-les-Ouates, Ginebra"
       ],
+      "Scrollable content": [
+        "Contingut desplaçable"
+      ],
       "Search": [
         "Cerca"
       ],
@@ -17233,7 +17432,7 @@
         "Comenceu amb el més recent"
       ],
       "Starts with": [
-        "Comença amb"
+        "Comença per"
       ],
       "State": [
         "Estat"
@@ -17694,6 +17893,12 @@
       ]
     },
     "Link": {
+      "${ providerName } DNS settings": [
+        "Preferències del DNS de ${ providerName }"
+      ],
+      "Account monitor": [
+        "Monitor del compte"
+      ],
       "Activity log": [
         "Registre d'activitats"
       ],
@@ -18093,6 +18298,15 @@
       ],
       "Enable detailed events": [
         "Activa els esdeveniments detallats"
+      ],
+      "Records the IP addresses for each event": [
+        "Enregistra les adreces IP de cada esdeveniment"
+      ],
+      "Track IP addresses, locations, internet provider, and suspicious activity": [
+        "Feu el seguiment de les adreces IP, les ubicacions, el proveïdor d'internet i l'activitat sospitosa"
+      ],
+      "Tracks all authentication attempts": [
+        "Rastreja tots els intents d'autenticació"
       ]
     },
     "lumo_2026: feature": {
@@ -18525,11 +18739,11 @@
       "Approve": [
         "Aprova"
       ],
-      "Approve only if you've confirmed this request with the user. They'll then set a new password.": [
-        "Aproveu-ho només si heu confirmat aquesta sol·licitud amb l'usuari. Tot seguit, establirà una contrasenya nova."
+      "Approve only if you've confirmed this request with the user. This will sign them out of all their devices, and they'll then set a new password.": [
+        "Aproveu-ho només si heu confirmat aquesta sol·licitud amb l'usuari. Això li tancarà la sessió a tots els dispositius i, tot seguit, haurà d'establir una contrasenya nova."
       ],
       "Approve password reset?": [
-        "Voleu aprovar el restabliment de contrasenya?"
+        "Voleu aprovar el restabliment de la contrasenya?"
       ],
       "Approve password resets?": [
         "Voleu aprovar els restabliments de contrasenya?"
@@ -18581,7 +18795,7 @@
     },
     "Message": {
       "'Starts with' matching rule": [
-        "Regla de coincidència «Comença amb»"
+        "Regla de coincidència «Comença per»"
       ],
       "All filter actions will be applied to all messages in your ${ MAIL_APP_NAME } account. No auto-reply emails will be sent.": [
         "Totes les accions de filtre s'aplicaran a tots els missatges del vostre compte de ${ MAIL_APP_NAME }. No s'enviaran correus electrònics de resposta automàtica."
@@ -19888,7 +20102,7 @@
         "Personalitzeu la vostra signatura de correu electrònic amb logos, imatges, icones de xarxes socials, enllaços als detalls de contacte, etc."
       ],
       "Phone support is available from the ${ BRAND_NAME } Customer Support team during European business hours, for customers with ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } or more users": [
-        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu, per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
+        "El servei d'atenció al client de ${ BRAND_NAME } ofereix assistència telefònica durant l'horari laboral europeu per a clients amb ${ MIN_REQUIRED_MEMBERS_FOR_B2B_PHONE_SUPPORT } o més usuaris"
       ],
       "Prevents messages from being accessed by ${ BRAND_NAME } or third parties. The only people who can read the messages are the sender and the intended recipient.": [
         "Evita que ${ BRAND_NAME } o tercers accedeixin als missatges. Les úniques persones que poden llegir els missatges són el remitent i el destinatari previst."
@@ -21027,11 +21241,8 @@
       "File in PNG or JPEG format": [
         "Fitxer en format PNG o JPEG"
       ],
-      "File not larger than 30 KB": [
-        "Fitxer no més gran de 30 KB"
-      ],
-      "Square image of at least 128 pixels": [
-        "Imatge quadrada d'almenys 128 píxels"
+      "Square image": [
+        "Imatge quadrada"
       ],
       "Users will see your logo instead of the ${ BRAND_NAME } icon when signed in on our web apps.": [
         "Els usuaris veuran el vostre logo en lloc de la icona de ${ BRAND_NAME } quan iniciïn la sessió a les nostres aplicacions web."
@@ -21311,7 +21522,7 @@
         "De codi obert i auditat"
       ],
       "Open source and independently audited": [
-        "Codi obert i auditat de manera independent"
+        "De codi obert i auditat de manera independent"
       ],
       "Open-source and audited": [
         "De codi obert i auditat"
@@ -21983,10 +22194,10 @@
     },
     "Payments.Saved payment method details": {
       "Apple Pay - card ending in ${ Last4 }": [
-        "Apple Pay - targeta acabada en ${ Last4 }"
+        "Apple Pay: targeta acabada en ${ Last4 }"
       ],
       "Bank transfer - ${ iban }": [
-        "Transferència bancària - ${ iban }"
+        "Transferència bancària: ${ iban }"
       ],
       "Google Pay - card ending in ${ Last4 }": [
         "Google Pay - targeta acabada en ${ Last4 }"
@@ -22378,12 +22589,12 @@
     },
     "PQC account key generation": {
       "Couldn’t generate keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys.": [
-        "No s'han pogut generar les claus. Per activar la protecció postquàntica, haureu d'acabar de generar les vostres noves claus d'encriptació postquàntica."
+        "No s'han pogut generar les claus. Per a activar la protecció postquàntica, haureu d'acabar de generar les noves claus de xifratge postquàntic"
       ]
     },
     "PQC adress key generation": {
       "Couldn’t generate address keys. To activate post-quantum protection, you’ll need to finish generating your new post-quantum encryption keys for each address.": [
-        "No s'han pogut generar les claus d'adreça. Per activar la protecció postquàntica, haureu d'acabar de generar les vostres claus noves d'encriptació postquàntica per a cada adreça."
+        "No s'han pogut generar les claus d'adreça. Per a activar la protecció postquàntica, haureu d'acabar de generar les claus noves de xifratge postquàntic per a cada adreça."
       ]
     },
     "PQC compatibility warning": {
@@ -22398,7 +22609,7 @@
     },
     "PQC optin": {
       "${ goToSettingsLink } and select 'Generate missing keys'.": [
-        "${ goToSettingsLink } i seleccioneu \"Genera les claus que falten\"."
+        "${ goToSettingsLink } i seleccioneu «Genera les claus que falten»."
       ],
       "Couldn't enable post-quantum protection": [
         "No s'ha pogut habilitar la protecció postquàntica"
@@ -22413,7 +22624,7 @@
         "S'està habilitant la protecció postquàntica..."
       ],
       "Enter your recovery phrase to keep using it with your new keys. If you skip this, you'll need to create a new one.": [
-        "Introduïu la vostra frase de recuperació per continuar utilitzant-la amb les vostres claus noves. Si ometeu aquest pas, haureu de crear-ne una de nova."
+        "Introduïu la frase de recuperació per a continuar utilitzant-la amb les claus noves. Si ometeu aquest pas, haureu de crear-ne una de nova."
       ],
       "Go to ${ encryptionAndKeysSettingsTitle }": [
         "Ves a ${ encryptionAndKeysSettingsTitle }"
@@ -22425,7 +22636,7 @@
         "Conserva la frase de recuperació"
       ],
       "Keep your current recovery phrase?": [
-        "Voleu conservar la vostra frase de recuperació actual?"
+        "Voleu conservar la frase de recuperació actual?"
       ],
       "Please try again. If that doesn’t work, contact our customer support team.": [
         "Torneu-ho a provar. Si això no funciona, poseu-vos en contacte amb el nostre servei d'atenció al client."
@@ -22447,7 +22658,7 @@
         "El vostre compte ara està protegit per claus d'encriptació resistents als ordinadors quàntics."
       ],
       "Your recovery phrase couldn't be updated. Set up a new one in ${ recoverySettingsLink }.": [
-        "No s'ha pogut actualitzar la vostra frase de recuperació. Configureu-ne una de nova a ${ recoverySettingsLink }."
+        "No s'ha pogut actualitzar la frase de recuperació. Configureu-ne una de nova a ${ recoverySettingsLink }."
       ]
     },
     "pqc-optin: Progress status": {
@@ -22544,6 +22755,9 @@
       ],
       "Outlook": [
         "Outlook"
+      ],
+      "Unknown": [
+        "Desconegut"
       ],
       "Yahoo": [
         "Yahoo"
@@ -22644,7 +22858,7 @@
         "No us quedeu sense accés al compte de ${ BRAND_NAME }"
       ],
       "Excellent recovery setup": [
-        "Configuració de recuperació excel·lent"
+        "La configuració de recuperació és excel·lent"
       ],
       "How you increased your account protection": [
         "Com heu augmentat la protecció del compte"
@@ -22885,7 +23099,7 @@
         "Fa temps que faig servir ${ BRAND_NAME } i he pensat que us podria agradar. És un correu electrònic segur, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la privacitat. Creeu un compte amb aquest enllaç per a rebre ${ refereeRewardAmount } de descompte en la vostra propera subscripció: ${ referralLink }"
       ],
       "I've been using ${ BRAND_NAME } and thought your team might like it. It's a secure email, cloud storage, password manager, and VPN that protects your privacy. Sign up with this link to get ${ refereeRewardAmount } off your first year of ${ BRAND_NAME } for Business: ${ referralLink }": [
-        "Fa temps que faig servir ${ BRAND_NAME } i he pensat que al vostre equip li podria agradar. És un servei segur de correu electrònic, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la vostra privacitat. Registreu-vos amb aquest enllaç per obtenir ${ refereeRewardAmount } de descompte en el vostre primer any de ${ BRAND_NAME } per a empreses: ${ referralLink }"
+        "Fa temps que faig servir ${ BRAND_NAME } i he pensat que al vostre equip li podria agradar. És un servei segur de correu electrònic, emmagatzematge al núvol, gestor de contrasenyes i VPN que protegeix la vostra privacitat. Registreu-vos amb aquest enllaç per a obtenir ${ refereeRewardAmount } de descompte en el vostre primer any de ${ BRAND_NAME } per a empreses: ${ referralLink }"
       ],
       "If you cancel before then, you will be downgraded to ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } when the trial ends. If you don’t cancel, your full plan will start and you’ll get **${ referrerRewardAmount }** in credits.": [
         "Si cancel·leu abans, baixareu de categoria a ${ BRAND_NAME } ${ PLAN_NAMES[PLANS.FREE] } quan acabi la prova. Si no cancel·leu, el vostre pla complet començarà i rebreu **${ referrerRewardAmount }** en crèdits."
@@ -23854,9 +24068,6 @@
       "Add to ${ CALENDAR_APP_NAME }": [
         "Afegeix a ${ CALENDAR_APP_NAME }"
       ],
-      "Allows you to add a Zoom video conference to any of your calendar events": [
-        "Us permet afegir una videoconferència de Zoom a qualsevol esdeveniment del vostre calendari."
-      ],
       "Zoom": [
         "Zoom"
       ]
@@ -24474,7 +24685,7 @@
         "Gestor de contrasenyes xifrat"
       ],
       "Encrypted solutions to protect": [
-        "Solucions xifrades per protegir"
+        "Solucions xifrades per a protegir"
       ],
       "End-to-end encryption": [
         "Xifratge d'extrem a extrem"
@@ -24546,7 +24757,7 @@
         "Missatges protegits amb contrasenya"
       ],
       "Pick a plan to get started.": [
-        "Trieu un pla per començar."
+        "Trieu un pla per a començar."
       ],
       "Pick a service to get started.": [
         "Trieu un servei per començar."
@@ -25443,12 +25654,23 @@
       ]
     },
     "Status": {
+      "${ count } active session": [
+        "${ count } sessió activa",
+        "${ count } sessions actives"
+      ],
+      "${ count } data breach": [
+        "${ count } filtració de dades",
+        "${ count } infraccions de dades"
+      ],
       "${ count } person": [
         "${ count } persona",
         "${ count } persones"
       ],
       "... waiting": [
         "... s'està esperant"
+      ],
+      "Activate": [
+        "Activa"
       ],
       "Activated": [
         "Activat"
@@ -25477,6 +25699,9 @@
       "Disabled": [
         "Desactivat"
       ],
+      "Enable": [
+        "Habilita"
+      ],
       "Enabled": [
         "Habilitat"
       ],
@@ -25494,6 +25719,12 @@
       ],
       "Last changed ${ formattedDate }": [
         "Última modificació el ${ formattedDate }"
+      ],
+      "Last event ${ date }": [
+        "Darrer esdeveniment el ${ date }"
+      ],
+      "No events yet": [
+        "Encara no hi ha cap esdeveniment"
       ],
       "Not activated": [
         "No s'ha activat"
@@ -27023,6 +27254,9 @@
       "Account monitor": [
         "Monitoratge del compte"
       ],
+      "Account monitor and security logs": [
+        "Monitor de comptes i registres de seguretat"
+      ],
       "Account recovery": [
         "Recuperació de compte"
       ],
@@ -27052,6 +27286,9 @@
       ],
       "Activate your email": [
         "Activeu el vostre correu electrònic"
+      ],
+      "Activity": [
+        "Activitat"
       ],
       "Activity monitor": [
         "Monitor d'activitats"
@@ -27113,6 +27350,9 @@
       ],
       "Add new company": [
         "Afegeix una empresa nova"
+      ],
+      "Add new servers": [
+        "Afegeix nous servidors"
       ],
       "Add PayPal payment method": [
         "Afegeix PayPal com a mètode de pagament"
@@ -27209,6 +27449,9 @@
       ],
       "Apply gift code": [
         "Aplicar el codi regal"
+      ],
+      "Approval expired": [
+        "L'aprovació ha caducat"
       ],
       "Approve changes": [
         "Aprova els canvis"
@@ -27377,6 +27620,9 @@
       "Composing": [
         "Redacció"
       ],
+      "Compromised passwords": [
+        "Contrasenyes compromeses"
+      ],
       "Configure Always-on VPN device profile": [
         "Configuració del perfil de dispositiu de la VPN sempre activa"
       ],
@@ -27428,9 +27674,6 @@
       "Connecting...": [
         "S'està connectant..."
       ],
-      "Connection status": [
-        "Estat de la connexió"
-      ],
       "Contact us": [
         "Contacteu amb nosaltres"
       ],
@@ -27469,6 +27712,9 @@
         "Crea un compte"
       ],
       "Create Gateway": [
+        "Crea una passarel·la"
+      ],
+      "Create gateway": [
         "Crea una passarel·la"
       ],
       "Create group": [
@@ -27551,6 +27797,9 @@
       ],
       "Dashboard": [
         "Tauler de control"
+      ],
+      "Data and privacy": [
+        "Dades i privacitat"
       ],
       "Data collection": [
         "Recopilació de dades"
@@ -27654,9 +27903,6 @@
       ],
       "Deploy via PowerShell": [
         "Desplegarment mitjançant PowerShell"
-      ],
-      "Description": [
-        "Descripció"
       ],
       "Desktop": [
         "Escriptori"
@@ -27777,6 +28023,9 @@
       ],
       "Edit filter": [
         "Edita el filtre"
+      ],
+      "Edit gateway": [
+        "Editar la passarel·la"
       ],
       "Edit Gateway ${ currentName }": [
         "Edita la passarel·la ${ currentName }"
@@ -28209,6 +28458,9 @@
       "Main password": [
         "Contrasenya principal"
       ],
+      "Make a plan for your digital legacy": [
+        "Feu un pla per al vostre llegat digital"
+      ],
       "Make your business stand out": [
         "Feu destacar el vostre negoci"
       ],
@@ -28266,6 +28518,9 @@
       "More storage needed to finish your import": [
         "Us cal més emmagatzematge per a acabar la importació"
       ],
+      "Moving from ${ displayName }?": [
+        "Veniu des de ${ displayName }?"
+      ],
       "Multi-user support": [
         "Suport multi-usuari"
       ],
@@ -28307,9 +28562,6 @@
       ],
       "No events": [
         "No hi ha cap esdeveniment"
-      ],
-      "No events yet": [
-        "Encara no hi ha esdeveniments"
       ],
       "No need to empty the trash": [
         "No cal buidar la paperera"
@@ -28497,6 +28749,9 @@
       "Recovery file": [
         "Arxiu de recuperació"
       ],
+      "Recovery options": [
+        "Opcions de recuperació"
+      ],
       "Recovery phrase": [
         "Frase de recuperació"
       ],
@@ -28578,6 +28833,9 @@
       "Restore administrator privileges": [
         "Restaurar els privilegis d'administrador"
       ],
+      "Restrict sign-in": [
+        "Restringeix l'inici de sessió"
+      ],
       "Restrict sign-in?": [
         "Voleu restringir l'inici de sessió?"
       ],
@@ -28620,9 +28878,6 @@
       "Security and compliance": [
         "Seguretat i compliment"
       ],
-      "Security and privacy": [
-        "Seguretat i privacitat"
-      ],
       "Security logs": [
         "Registres de seguretat"
       ],
@@ -28658,9 +28913,6 @@
       ],
       "Send new invite?": [
         "Voleu enviar una invitació nova?"
-      ],
-      "Service": [
-        "Servei"
       ],
       "Service accounts": [
         "Comptes de servei"
@@ -28827,6 +29079,12 @@
       "Start protecting your devices with the ${ VPN_APP_NAME } app.": [
         "Comenceu a protegir els vostres dispositius amb l'aplicació ${ VPN_APP_NAME }."
       ],
+      "Start your free trial": [
+        "Comenceu la prova gratuïta"
+      ],
+      "Started at": [
+        "Va començar a"
+      ],
       "State": [
         "Estat"
       ],
@@ -28841,6 +29099,9 @@
       ],
       "Stay secure and connected anywhere": [
         "Manteniu-vos segur i connectat a tot arreu"
+      ],
+      "Storage for your import": [
+        "Emmagatzematge per a la vostra importació"
       ],
       "Strengthen your security on all your devices with ${ passPlusPlanName }. ${ upgradeButton }": [
         "Reforceu la seguretat a tots els vostres dispositius amb ${ passPlusPlanName }. ${ upgradeButton }"
@@ -28918,11 +29179,14 @@
       "This sign-in request is no longer valid": [
         "Aquesta sol·licitud d'inici de sessió ja no és vàlida"
       ],
+      "Threat protection": [
+        "Protecció contra amenaces"
+      ],
       "Time zone": [
         "Zona horària"
       ],
       "To preview this spreadsheet, download it.": [
-        "Per previsualitzar aquest full de càlcul, descarregueu-lo."
+        "Per a previsualitzar aquest full de càlcul, descarregueu-lo."
       ],
       "To preview this spreadsheet, open it in ${ SHEETS_APP_NAME } or download it.": [
         "Per previsualitzar aquest full de càlcul, obriu-lo a ${ SHEETS_APP_NAME } o descarregueu-lo."
@@ -29149,6 +29413,9 @@
       "You've successfully signed in!": [
         "Heu iniciat la sessió."
       ],
+      "Your ${ mailPlusName } trial is on!": [
+        "La prova de ${ mailPlusName } és activa!"
+      ],
       "Your ${ planName } free trial ends on ${ textDate }": [
         "La prova gratuïta de ${ planName } acaba el ${ textDate }"
       ],
@@ -29196,6 +29463,9 @@
       ],
       "Your referrals": [
         "Les vostres referències"
+      ],
+      "Your sessions": [
+        "Les vostres sessions"
       ],
       "Your shorter address is now ready": [
         "La vostra adreça més curta ja està a punt."
@@ -29434,14 +29704,17 @@
       "Emails in your inbox are shown organized into categories": [
         "Els correus de la safata d'entrada es mostren organitzats en categories"
       ],
+      "Enable ${ PROTON_SENTINEL_NAME } to see this information": [
+        "Activa ${ PROTON_SENTINEL_NAME } per veure aquesta informació"
+      ],
+      "Enable detailed events to see the IP address": [
+        "Activeu els esdeveniments detallats per veure l'adreça IP"
+      ],
       "Enable/disable desktop and mobile notifications": [
         "Activa/desactiva les notificacions a l'escriptori i al mòbil"
       ],
       "Enable/disable desktop and mobile notifications for “${ labelName }”": [
         "Activa/desactiva les notificacions a l'escriptori i al mòbil per a «${ labelName }»"
-      ],
-      "Enabling detailed events records the IP address for each event.": [
-        "En activar els esdeveniments detallats, se'n registrarà l'adreça IP per a cada un d'ells."
       ],
       "Endpoint URL from identity provider (e.g. https://idp.example.com/sso/saml)": [
         "URL del punt final del proveïdor d'identitat (p. ex. https://idp.exemple.cat/sso/saml)"
@@ -29506,17 +29779,17 @@
       "Not all information listed here was exposed for all users.": [
         "No tota la informació enumerada aquí es va exposar per a tots els usuaris."
       ],
-      "Origin Internet Service Provider (ISP)": [
-        "Proveïdor de serveis d'internet (ISP) d'origen"
-      ],
-      "Origin IP address": [
-        "Adreça IP d'origen"
-      ],
       "Origin IP address and Internet Service Provider (ISP)": [
         "Adreça IP d'origen i proveïdor de serveis d'internet (ISP)"
       ],
+      "Origin IP address, approximate location and internet service provider (ISP)": [
+        "Adreça IP d'origen, ubicació aproximada i proveïdor de serveis d'internet (ISP)"
+      ],
       "Paused to leave room for new emails. Your storage is almost full. You can resume it anyway.": [
         "S'ha posat en pausa per a deixar espai als correus electrònics nous. L'emmagatzematge és gairebé ple. La podeu reprendre igualment."
+      ],
+      "People who trust you to request access to their account": [
+        "Persones que confien en vosaltres per sol·licitar l'accés al seu compte"
       ],
       "Reauthenticate your ${ providerName } account to start a migration": [
         "Torneu a autenticar el vostre compte de ${ providerName } per iniciar una migració"
@@ -29726,7 +29999,7 @@
         "Adreça externa: sense xifratge d'extrem a extrem ni compartició de recursos i no es poden assignar rols ni permisos."
       ],
       "Group membership paused": [
-        "S'ha pausat la subscripció del grup."
+        "S'ha pausat l'afiliació al grup."
       ],
       "Pending user activation": [
         "L'activació de l'usuari està pendent"
