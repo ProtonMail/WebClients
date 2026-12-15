@@ -1,7 +1,12 @@
 import { getOrganizationRoleDetails } from '@proton/shared/lib/api/organizationRoles';
 import type { OrganizationRoleDetail } from '@proton/shared/lib/interfaces/OrganizationRole';
 
-import { ROLE_DETAILS_PAGE_SIZE, getAllOrganizationRoleDetails } from './index';
+import {
+    ROLE_DETAILS_PAGE_SIZE,
+    getAllOrganizationRoleDetails,
+    organizationRoleDetailsReducer,
+    roleDetailCreated,
+} from './index';
 
 const detail = (id: string) => ({ Role: { OrganizationRoleID: id } }) as OrganizationRoleDetail;
 
@@ -31,5 +36,20 @@ describe('getAllOrganizationRoleDetails', () => {
 
         expect(await getAllOrganizationRoleDetails(api)).toEqual([]);
         expect(api).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('roleDetailCreated', () => {
+    const state = (value: OrganizationRoleDetail[] | undefined) =>
+        ({ value, error: undefined, meta: { type: 0, fetchedAt: 0, fetchedEphemeral: undefined } }) as any;
+    const reducer = organizationRoleDetailsReducer.organizationRoleDetails;
+
+    it('adds the created role at the end of the list', () => {
+        expect(reducer(state([detail('a')]), roleDetailCreated(detail('b'))).value).toEqual([detail('a'), detail('b')]);
+    });
+
+    it('ignores a role already in the list or a list not loaded yet', () => {
+        expect(reducer(state([detail('a')]), roleDetailCreated(detail('a'))).value).toEqual([detail('a')]);
+        expect(reducer(state(undefined), roleDetailCreated(detail('a'))).value).toBeUndefined();
     });
 });

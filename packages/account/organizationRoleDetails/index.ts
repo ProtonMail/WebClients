@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
 
 import type { ProtonThunkArguments } from '@proton/redux-shared-store-types/interface';
 import { createAsyncModelThunk, handleAsyncModel, previousSelector } from '@proton/redux-utilities/creator';
@@ -45,7 +45,15 @@ const initialState = getInitialModelState<Model>();
 const slice = createSlice({
     name,
     initialState,
-    reducers: {},
+    reducers: {
+        roleDetailCreated: (state, action: PayloadAction<OrganizationRoleDetail>) => {
+            const id = action.payload.Role.OrganizationRoleID;
+            // The API lists roles by ascending ID, so a new role goes last
+            if (state.value && !state.value.some(({ Role }) => Role.OrganizationRoleID === id)) {
+                state.value.push(action.payload);
+            }
+        },
+    },
     extraReducers: (builder) => {
         handleAsyncModel(builder, modelThunk);
     },
@@ -53,3 +61,4 @@ const slice = createSlice({
 
 export const organizationRoleDetailsReducer = { [name]: slice.reducer };
 export const organizationRoleDetailsThunk = modelThunk.thunk;
+export const { roleDetailCreated } = slice.actions;
