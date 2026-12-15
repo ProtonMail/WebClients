@@ -14,6 +14,12 @@ import MailPostQuantumSpotlight from './MailPostQuantumSpotlight';
 
 // Leaves the app
 vi.mock('@proton/components/components/link/useSettingsLink', () => ({ __esModule: true, default: vi.fn() }));
+// Keeps the tests from sending telemetry
+vi.mock('../../telemetry/postQuantumSpotlightEvents', () => ({
+    trackPostQuantumSpotlightShown: vi.fn(),
+    trackPostQuantumSpotlightEnableClicked: vi.fn(),
+    trackPostQuantumSpotlightDismissed: vi.fn(),
+}));
 
 const markAsSeen = vi.fn();
 const querySessions = vi.fn();

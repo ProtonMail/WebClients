@@ -61,6 +61,7 @@ export enum TelemetryMeasurementGroups {
     mailComposerBookings = 'mail.web.composer_bookings',
     /** Inbox cleanup offered once the import into a newly connected BYOE address has finished */
     mailBYOEInboxCleanup = 'mail.web.byoe_inbox_cleanup',
+    mailPostQuantumSpotlight = 'mail.web.post_quantum_spotlight',
     unlimitedOffer2025 = 'any.web.unlimited_offer_2025',
     unlimitedToDuoOffer = 'any.web.unlimited_to_duo_offer',
     unlimitedToDuoDiscountedOffer = 'any.web.unlimited_to_duo_discounted_offer',
@@ -690,6 +691,12 @@ export enum TelemetryMailBYOEInboxCleanupEvents {
     aliasCreated = 'alias_created',
 }
 
+export enum TelemetryMailPostQuantumSpotlightEvents {
+    spotlightShown = 'spotlight_shown',
+    enableClicked = 'enable_clicked',
+    dismissed = 'dismissed',
+}
+
 export enum TelemetryPassExtensionEvents {
     pass_extension_installed = 'fe.pass_extension_installed',
 }
@@ -848,7 +855,8 @@ export type TelemetryEvents =
     | TelemetryMeetConnectionEvents
     | TelemetryMailOnboardingEvents
     | TelemetryComposerBookingsEvents
-    | TelemetryMailBYOEInboxCleanupEvents;
+    | TelemetryMailBYOEInboxCleanupEvents
+    | TelemetryMailPostQuantumSpotlightEvents;
 
 export interface TelemetryReport {
     measurementGroup: TelemetryMeasurementGroups;
