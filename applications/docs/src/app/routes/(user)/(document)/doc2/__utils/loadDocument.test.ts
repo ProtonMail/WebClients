@@ -4,6 +4,7 @@ import { AnonymousUserEmail } from '@proton/docs-shared/AnonymousUser'
 import { BroadcastSource } from '@proton/docs-shared/Bridge/BroadcastSource'
 import { MemberRole, ValidationError, generateNodeUid } from '@proton/drive/sdk'
 import { isDevOrBlack } from '@proton/shared/lib/env'
+import { addSentryBreadcrumb, captureInitiativeMessage } from '@proton/shared/lib/helpers/sentry'
 import { PROTON_DOCS_DOCUMENT_MIMETYPE } from '@proton/shared/lib/helpers/mimetype'
 import { DocsApiError, DocsApiErrorCode } from '@proton-docs/realtime-sdk'
 import type { Participant, SessionSnapshot } from '@proton-docs/realtime-sdk'
@@ -28,7 +29,15 @@ import { createFrameLoads } from './useDocumentLoader'
 import { countUnreadableUpdate } from './useSessionTelemetry'
 
 vi.mock('./useSessionTelemetry', () => ({ countUnreadableUpdate: vi.fn() }))
-vi.mock('./reportLoadTime', () => ({ reportLoadTime: vi.fn() }))
+vi.mock('./reportLoadTime', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  reportLoadTime: vi.fn(),
+}))
+vi.mock('@proton/shared/lib/helpers/sentry', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  addSentryBreadcrumb: vi.fn(),
+  captureInitiativeMessage: vi.fn(),
+}))
 
 vi.mock('@proton/shared/lib/env', async () => ({
   ...(await vi.importActual('@proton/shared/lib/env')),
@@ -737,6 +746,125 @@ describe('loadDocument', () => {
       load.render()
       await waitFor(() => expect(load.latest().name).toBe('revealed'))
       expect(reportLoadTime).toHaveBeenCalledTimes(1)
+    })
+
+    test('leaves a Sentry breadcrumb for each step, with its duration, before its log line', async () => {
+      const load = await startRevealed()
+
+      const breadcrumbs = vi.mocked(addSentryBreadcrumb).mock
+      expect(breadcrumbs.calls.map(([{ data }]) => data?.step)).toEqual(STEPS)
+      expect(breadcrumbs.calls.every(([{ category, level }]) => category === 'doc2.load' && level === 'info')).toBe(
+        true,
+      )
+      expect(breadcrumbs.calls.every(([{ data }]) => Number.isInteger(data?.durationMs))).toBe(true)
+      const logged = load.logger.info.mock.calls.flatMap(([message], call) =>
+        message === 'Document load step done' ? [load.logger.info.mock.invocationCallOrder[call]] : [],
+      )
+      expect(breadcrumbs.invocationCallOrder.every((order, step) => order < logged[step])).toBe(true)
+    })
+
+    test("leaves a failed step's breadcrumb before the step's error, which reaches Sentry, is logged", async () => {
+      const load = startLoad({ readHierarchy: async () => Promise.reject(new Error('Drive is down')) })
+      await load.done
+
+      expect(addSentryBreadcrumb).toHaveBeenLastCalledWith({
+        category: 'doc2.load',
+        level: 'error',
+        message: 'Document load step failed',
+        data: { step: 'node', durationMs: expect.any(Number) },
+      })
+      expect(vi.mocked(addSentryBreadcrumb).mock.invocationCallOrder.at(-1)).toBeLessThan(
+        load.logger.error.mock.invocationCallOrder[0],
+      )
+    })
+
+    test('reports a load that reveals within 5 s to no one', async () => {
+      await startRevealed()
+
+      expect(captureInitiativeMessage).not.toHaveBeenCalled()
+    })
+
+    describe('a load slower than 5 s', () => {
+      let offset = 0
+      /** Moves the clock `ms` ahead, so the step in progress takes that much longer */
+      const elapse = (ms: number) => (offset += ms)
+      beforeEach(() => {
+        offset = 0
+        const realNow = performance.now.bind(performance)
+        vi.spyOn(performance, 'now').mockImplementation(() => realNow() + offset)
+      })
+      afterEach(() => vi.restoreAllMocks())
+
+      /** Takes a load to the Reveal Point, the editor's first render 6 s late, after `beforeRender` */
+      async function revealLate(beforeRender: (load: ReturnType<typeof startLoad>) => void = () => {}) {
+        const load = startLoad()
+        await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+        load.catchUp()
+        await waitFor(() => expect(mockEditorCalls).toContain('unlock'))
+        beforeRender(load)
+        elapse(6_000)
+        load.render()
+        await waitFor(() => expect(load.latest().name).toBe('revealed'))
+        return load
+      }
+
+      test("is reported to Sentry once, at the Reveal Point, with each step's duration and no id", async () => {
+        await revealLate()
+
+        expect(captureInitiativeMessage).toHaveBeenCalledExactlyOnceWith(
+          'realtime-sdk-switch',
+          'Document load was slow',
+          {
+            level: 'info',
+            tags: {
+              feature: 'Doc2Load',
+              slowestStep: 'settle',
+              visibility: 'private',
+              role: 'Editor',
+              updates: '10s',
+              hidden: 'false',
+              stopped: 'false',
+            },
+            extra: {
+              totalMs: expect.any(Number),
+              stepsMs: Object.fromEntries(STEPS.map((step) => [step, expect.any(Number)])),
+              updates: BASE_UPDATES.length,
+              baseStateBytes: BASE_UPDATES.length,
+            },
+            fingerprint: ['doc2-load-slow', 'settle'],
+          },
+        )
+        const { extra } = vi.mocked(captureInitiativeMessage).mock.calls[0][2]!
+        expect(extra!.totalMs).toBeGreaterThanOrEqual(6_000)
+        expect(JSON.stringify(vi.mocked(captureInitiativeMessage).mock.calls)).not.toMatch(/VOLUME|LINK|commit-1/)
+      })
+
+      test('says the session stopped before the Reveal Point, and the page was hidden', async () => {
+        await revealLate((load) => {
+          load.fake.setSnapshot({ status: { name: 'stopped', condition: 'transient', retryable: true } })
+          load.fake.setSnapshot({ status: { name: 'connected' }, caughtUp: true })
+          vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+          document.dispatchEvent(new Event('visibilitychange'))
+        })
+
+        expect(vi.mocked(captureInitiativeMessage).mock.calls[0][2]?.tags).toMatchObject({
+          hidden: 'true',
+          stopped: 'true',
+        })
+      })
+
+      test('that is aborted before the Reveal Point is reported to no one', async () => {
+        const load = startLoad()
+        await waitFor(() => expect(load.fake.mocks.connect).toHaveBeenCalled())
+        load.catchUp()
+        await waitFor(() => expect(mockEditorCalls).toContain('unlock'))
+        elapse(6_000)
+        load.controller.abort()
+        load.render()
+        await flush()
+
+        expect(captureInitiativeMessage).not.toHaveBeenCalled()
+      })
     })
 
     test('reports no load time for a document in the trash, which opens no session', async () => {
