@@ -22,6 +22,7 @@ import { API_CUSTOM_ERROR_CODES } from '@proton/shared/lib/errors';
 import humanSize from '@proton/shared/lib/helpers/humanSize';
 
 import { CHAT_ATTACHMENT_MAX_SIZE, CHAT_MESSAGE_MAX_LENGTH } from '../../constants';
+import { PictureInPictureDocumentContext } from '../../contexts/PictureInPictureDocumentContext';
 import { clearAttachmentStore } from '../../utils/chatAttachments/attachmentStore';
 import type { UploadedChatAttachment } from '../../utils/chatAttachments/uploadChatAttachment';
 import { clearChatUploads } from '../../utils/chatAttachments/uploadStore';
@@ -339,7 +340,7 @@ describe('ChatMessage attachments', () => {
         const PNG_BYTES = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
         const MP4_BYTES = Uint8Array.from([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0, 0, 0, 0]);
 
-        const sendAndShow = async (file: File) => {
+        const sendAndShow = async (file: File, pictureInPictureDocument?: Document) => {
             uploadMocks.uploadChatAttachment.mockResolvedValue(UPLOADED);
             const { onMessageSend } = renderComposer();
 
@@ -354,7 +355,9 @@ describe('ChatMessage attachments', () => {
             });
             render(
                 <Provider context={ProtonStoreContext} store={store}>
-                    <ChatMessageContent message="" attachment={ATTACHMENT} />
+                    <PictureInPictureDocumentContext.Provider value={pictureInPictureDocument}>
+                        <ChatMessageContent message="" attachment={ATTACHMENT} />
+                    </PictureInPictureDocumentContext.Provider>
                 </Provider>
             );
         };
@@ -376,6 +379,16 @@ describe('ChatMessage attachments', () => {
 
             expect(screen.getByRole('button', { name: ready })).toBeInTheDocument();
             expect(screen.queryByText('Loading attachment')).not.toBeInTheDocument();
+        });
+
+        it('shows an image in the picture-in-picture window with its Download button but no full-size preview', async () => {
+            const windowDocument = document.implementation.createHTMLDocument('Picture-in-picture');
+
+            await sendAndShow(new File([PNG_BYTES], 'photo.png', { type: 'image/png' }), windowDocument);
+
+            expect(screen.getByRole('img', { name: 'photo.png' })).toBeInTheDocument();
+            expect(screen.getByRole('button', { name: 'Download photo.png' })).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'Open photo.png' })).not.toBeInTheDocument();
         });
 
         it('saves the sent document from its link every time it is asked', async () => {

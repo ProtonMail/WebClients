@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { PictureInPictureDocumentContext } from '../../contexts/PictureInPictureDocumentContext';
 import { ConfirmationModal } from './ConfirmationModal';
 
 // ModalTwo renders <dialog> without `open` and shows it through the app's CSS, which happy-dom does not load,
@@ -42,5 +43,23 @@ describe('ConfirmationModal', () => {
         await userEvent.keyboard('{Escape}');
 
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens in the picture-in-picture window when rendered there', () => {
+        const windowDocument = document.implementation.createHTMLDocument('Picture-in-picture');
+
+        render(
+            <PictureInPictureDocumentContext.Provider value={windowDocument}>
+                <ConfirmationModal
+                    title="Leave meeting?"
+                    primaryText="Leave"
+                    onPrimaryAction={vi.fn()}
+                    enableFocusTrap={false}
+                />
+            </PictureInPictureDocumentContext.Provider>
+        );
+
+        expect(screen.queryByText('Leave meeting?')).not.toBeInTheDocument();
+        expect(windowDocument.body.textContent).toContain('Leave meeting?');
     });
 });

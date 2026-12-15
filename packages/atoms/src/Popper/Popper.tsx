@@ -8,15 +8,17 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
     isOpen?: boolean;
     children: ReactNode;
     style?: CSSProperties;
+    /** The document to render into instead of the global one, such as a picture-in-picture window's. */
+    ownerDocument?: Document;
 }
 
-export const Popper = ({ children, isOpen = false, divRef, role = 'tooltip', ...rest }: Props) => {
+export const Popper = ({ children, isOpen = false, divRef, role = 'tooltip', ownerDocument, ...rest }: Props) => {
     if (!isOpen) {
         return null;
     }
 
     return (
-        <Portal>
+        <Portal ownerDocument={ownerDocument}>
             <div {...rest} ref={divRef} role={role} hidden={!isOpen} aria-hidden={!isOpen}>
                 {children}
             </div>

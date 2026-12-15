@@ -51,6 +51,7 @@ interface Props {
     closeDelay?: number;
     longTapDelay?: number;
     focusVisibleOnly?: boolean;
+    ownerDocument?: Document;
 }
 
 export const useTooltipHandlers = ({
@@ -62,6 +63,7 @@ export const useTooltipHandlers = ({
     closeDelay = CLOSE_DELAY_TIMEOUT,
     longTapDelay = LONG_TAP_TIMEOUT,
     focusVisibleOnly = false,
+    ownerDocument,
 }: Props) => {
     const idRef = useRef(-1);
     if (idRef.current === -1) {
@@ -79,6 +81,7 @@ export const useTooltipHandlers = ({
     const openRef = useRef(outsideOpen);
     const wasExternallyOpened = usePrevious(isExternalOpen);
     const triggerRef = useRef<HTMLElement | null>(null);
+    const currentDocument = ownerDocument ?? document;
 
     const isTriggerFocused = () => {
         const trigger = triggerRef.current;
@@ -170,11 +173,11 @@ export const useTooltipHandlers = ({
                 windowRefocusTargetRef.current = null;
             }
         };
-        document.addEventListener('focusin', resetWindowRefocus, true);
+        currentDocument.addEventListener('focusin', resetWindowRefocus, true);
         return () => {
-            document.removeEventListener('focusin', resetWindowRefocus, true);
+            currentDocument.removeEventListener('focusin', resetWindowRefocus, true);
         };
-    }, [focusVisibleOnly]);
+    }, [focusVisibleOnly, currentDocument]);
 
     useEffect(() => {
         if (!isOpen) {
@@ -182,11 +185,11 @@ export const useTooltipHandlers = ({
         }
         // Edge case for elements that don't gain focus, they'll never receive a blur event to close the tooltip
         // for example if long-tapping a span with text, this is to force close the tooltip on next touchstart
-        document.addEventListener('touchstart', close);
+        currentDocument.addEventListener('touchstart', close);
         return () => {
-            document.removeEventListener('touchstart', close);
+            currentDocument.removeEventListener('touchstart', close);
         };
-    }, [isOpen, close]);
+    }, [isOpen, close, currentDocument]);
 
     const handleTouchStart = () => {
         window.clearTimeout(ignoreNonTouchEventsTimeoutRef.current);
@@ -315,11 +318,11 @@ export const useTooltipHandlers = ({
             tooltips.delete(id);
             outsideClose();
         };
-        document.addEventListener('keydown', handleKeyDown, true);
+        currentDocument.addEventListener('keydown', handleKeyDown, true);
         return () => {
-            document.removeEventListener('keydown', handleKeyDown, true);
+            currentDocument.removeEventListener('keydown', handleKeyDown, true);
         };
-    }, [isOpen, isExternalOpen, id]);
+    }, [isOpen, isExternalOpen, id, currentDocument]);
 
     // The tooltip stays open while hovered, so its content can be read (WCAG 1.4.13).
     // The pointer entering it only cancels a pending close: it never opens or re-animates the tooltip.

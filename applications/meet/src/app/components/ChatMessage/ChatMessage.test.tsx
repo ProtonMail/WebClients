@@ -45,6 +45,7 @@ interface EmojiMartSelection {
 interface EmojiMartPickerProps {
     onEmojiSelect: (selection: EmojiMartSelection) => void;
     custom?: { id: string }[];
+    emojiButtonSize?: number;
 }
 
 const emojiMartMocks = vi.hoisted(() => ({ latestPickerProps: null as EmojiMartPickerProps | null }));
@@ -839,6 +840,27 @@ describe('ChatMessage', () => {
 
             await openEmojiPicker();
             expect(emojiMartMocks.latestPickerProps?.custom?.map(({ id }) => id)).toEqual(['lumo']);
+        });
+
+        it('sizes the emoji buttons so the picker fits a 306px window', async () => {
+            const defaultInnerWidth = window.innerWidth;
+            window.innerWidth = 306;
+
+            try {
+                renderComposer();
+                await openEmojiPicker();
+
+                expect(emojiMartMocks.latestPickerProps?.emojiButtonSize).toBe(32);
+            } finally {
+                window.innerWidth = defaultInnerWidth;
+            }
+        });
+
+        it('keeps the emoji buttons at their default size in a wide window', async () => {
+            renderComposer();
+            await openEmojiPicker();
+
+            expect(emojiMartMocks.latestPickerProps?.emojiButtonSize).toBe(36);
         });
 
         it('mounts a stored draft with its token shown as an image', async () => {

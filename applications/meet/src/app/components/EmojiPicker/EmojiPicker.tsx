@@ -4,10 +4,9 @@ import data from '@emoji-mart/data';
 import { Picker } from 'emoji-mart';
 
 import { getLumoEmojiPickerOptions } from '../../utils/lumoEmojis/lumoEmojiPicker';
+import { EMOJI_MART_DEFAULT_EMOJI_BUTTON_SIZE } from './getEmojiButtonSize';
 
 import emojiPickerStyles from './EmojiPicker.raw.scss';
-
-const EMOJI_MART_DEFAULT_EMOJI_BUTTON_SIZE = 36;
 
 interface EmojiPickerProps {
     autoFocus: boolean;

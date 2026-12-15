@@ -16,17 +16,20 @@ const findParentElement = <T extends Element>(el: Element | null | undefined, cb
     }
 };
 
-const getTargetRootElement = (start: Element | null | undefined): HTMLElement | undefined => {
+const getTargetRootElement = (
+    start: Element | null | undefined,
+    currentDocument: Document
+): HTMLElement | undefined => {
     return findParentElement(start, (el): el is HTMLElement => {
         try {
-            return el instanceof HTMLElement && el.dataset?.focusRoot === '1';
+            return el instanceof (currentDocument.defaultView ?? window).HTMLElement && el.dataset?.focusRoot === '1';
         } catch {
             return false;
         }
     });
 };
 
-const manager = (() => {
+const createManager = () => {
     const data: any[] = [];
     const remove = (item: any) => {
         const idx = data.indexOf(item);
@@ -45,7 +48,18 @@ const manager = (() => {
         isLast: (item: any) => (data.length ? data[data.length - 1] === item : false),
         remove,
     };
-})();
+};
+
+const managers = new WeakMap<Document, ReturnType<typeof createManager>>();
+
+const getManager = (currentDocument: Document) => {
+    let manager = managers.get(currentDocument);
+    if (!manager) {
+        manager = createManager();
+        managers.set(currentDocument, manager);
+    }
+    return manager;
+};
 
 interface Props {
     rootRef: MutableRefObject<HTMLElement | null>;
@@ -56,6 +70,8 @@ interface Props {
     enableInitialFocus?: boolean;
     includeShadowRoots?: boolean;
     allowFocusOutside?: boolean;
+    /** The document to trap focus in instead of the global one, such as a picture-in-picture window's. */
+    ownerDocument?: Document;
 }
 
 const useFocusTrap = ({
@@ -67,8 +83,10 @@ const useFocusTrap = ({
     includeShadowRoots = false,
     allowFocusOutside = false,
     rootRef,
+    ownerDocument,
 }: Props) => {
     const [id] = useState({});
+    const currentDocument = ownerDocument ?? document;
 
     const nodeToRestoreRef = useRef<Element | null>(null);
     const prevOpenRef = useRef(false);
@@ -82,7 +100,7 @@ const useFocusTrap = ({
 
     if (!prevOpenRef.current && active) {
         pendingRef.current = '1';
-        nodeToRestoreRef.current = document.activeElement;
+        nodeToRestoreRef.current = currentDocument.activeElement;
     }
 
     useEffect(() => {
@@ -90,6 +108,7 @@ const useFocusTrap = ({
             return;
         }
 
+        const manager = getManager(currentDocument);
         manager.add(id);
 
         const isLastFocusTrap = () => {
@@ -103,7 +122,7 @@ const useFocusTrap = ({
         let keyDownTime: number | undefined;
 
         const focusElement = (node?: FocusableElement | HTMLElement | null, fallback?: HTMLElement) => {
-            if (node === document.activeElement) {
+            if (node === currentDocument.activeElement) {
                 return;
             }
             if (!node?.focus) {
@@ -124,10 +143,10 @@ const useFocusTrap = ({
 
         const handleFocusIn = (event: FocusEvent) => {
             const { current: rootElement } = rootRef;
-            if (!rootElement || !isLastFocusTrap() || !document.hasFocus()) {
+            if (!rootElement || !isLastFocusTrap() || !currentDocument.hasFocus()) {
                 return;
             }
-            const targetRootElement = getTargetRootElement(document.activeElement);
+            const targetRootElement = getTargetRootElement(currentDocument.activeElement, currentDocument);
             // A new focus trap is going to become active, but has not yet triggered its useEffect, abort.
             if (targetRootElement?.dataset?.focusPending) {
                 return;
@@ -176,11 +195,11 @@ const useFocusTrap = ({
             // So it becomes impossible to use inputs for example
             // In that case, iframe side, we see that the active element is the iframe body
             // So if we see that the activeElement is the root body, it means we want to take the focus outside the iframe
-            const isFocusedElementOutsideFrame = root.ownerDocument.body === document.activeElement && isIframe;
+            const isFocusedElementOutsideFrame = root.ownerDocument.body === currentDocument.activeElement && isIframe;
 
             // If the current focused element is not in this root. E.g. no autoFocus
             // and the focused element is inside the frame, we can focus the element
-            if (!root.contains(document.activeElement) && !isFocusedElementOutsideFrame) {
+            if (!root.contains(currentDocument.activeElement) && !isFocusedElementOutsideFrame) {
                 // If the first tabbable element should not be focused, fall back to the container
                 if (!enableInitialFocus) {
                     focusElement(root);
@@ -196,7 +215,7 @@ const useFocusTrap = ({
         // Instead, we look for if the active element was restored to the body.
         // This idea was stolen from material ui.
         const containIntervalHandle = window.setInterval(() => {
-            if (document.activeElement?.tagName === 'BODY' && isLastFocusTrap() && rootRef.current) {
+            if (currentDocument.activeElement?.tagName === 'BODY' && isLastFocusTrap() && rootRef.current) {
                 contain(rootRef.current);
             }
         }, 100);
@@ -212,25 +231,25 @@ const useFocusTrap = ({
             mouseUpTime = Date.now();
         };
 
-        document.addEventListener('mousedown', handleMouseDown, true);
-        document.addEventListener('mouseup', handleMouseUp, true);
+        currentDocument.addEventListener('mousedown', handleMouseDown, true);
+        currentDocument.addEventListener('mouseup', handleMouseUp, true);
         if (!allowFocusOutside) {
-            document.addEventListener('focusin', handleFocusIn, true);
+            currentDocument.addEventListener('focusin', handleFocusIn, true);
         }
-        document.addEventListener('keydown', handleKeyDown, true);
+        currentDocument.addEventListener('keydown', handleKeyDown, true);
 
         return () => {
             window.clearInterval(containIntervalHandle);
 
-            document.removeEventListener('focusin', handleFocusIn, true);
-            document.removeEventListener('keydown', handleKeyDown, true);
-            document.removeEventListener('mousedown', handleMouseDown, true);
-            document.removeEventListener('mouseup', handleMouseUp, true);
+            currentDocument.removeEventListener('focusin', handleFocusIn, true);
+            currentDocument.removeEventListener('keydown', handleKeyDown, true);
+            currentDocument.removeEventListener('mousedown', handleMouseDown, true);
+            currentDocument.removeEventListener('mouseup', handleMouseUp, true);
 
             manager.remove(id);
 
-            const currentActiveElement = document.activeElement;
-            const targetRootElement = getTargetRootElement(currentActiveElement);
+            const currentActiveElement = currentDocument.activeElement;
+            const targetRootElement = getTargetRootElement(currentActiveElement, currentDocument);
 
             const isFocusInAnotherRoot = targetRootElement && targetRootElement !== rootRef.current;
             const isFocusInThisRoot = targetRootElement && targetRootElement === rootRef.current;

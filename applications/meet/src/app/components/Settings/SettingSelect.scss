@@ -1,8 +1,13 @@
-.caption-language-caret {
+// Lets the value, or the span ConditionalTooltip wraps it in while disabled, shrink and truncate
+.setting-select-row > * {
+	min-inline-size: 0;
+}
+
+.setting-select-caret {
 	margin-inline-end: -0.2775rem;
 }
 
-.dropdown.caption-language-dropdown {
+.dropdown.setting-select-dropdown {
 	background-color: transparent;
 	backdrop-filter: blur(20px);
 	translate: var(--space-4);
@@ -20,14 +25,13 @@
 		}
 	}
 
-	.caption-language-option {
+	.setting-select-option {
 		padding: var(--space-3);
 
 		&.is-selected {
 			background: var(--interaction-norm-minor-3);
 		}
 
-		// Listed after the selected state so that pointing at the current language still lights up.
 		&:hover,
 		&:focus-within {
 			background: var(--interaction-norm-minor-2);

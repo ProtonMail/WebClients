@@ -2,7 +2,6 @@ import { isAnyOf } from '@reduxjs/toolkit';
 
 import { isRelevantThreadMessage } from '../../utils/isRelevantThreadMessage';
 import { isParticipantMentioned } from '../../utils/mentions/mentionToken';
-import type { MeetState } from '../rootReducer';
 import type { MeetAppStartListening } from '../store';
 import { addChatMessages, addEvent, selectChatMessages } from './chatAndReactionsSlice';
 import {
@@ -16,12 +15,10 @@ import {
 } from './meetingSnackbarsSlice';
 import { selectLocalParticipantIdentity } from './participants/participantsSlice';
 import { selectTotalParticipantCount } from './participants/sortedParticipantsSlice';
-import { MeetingSideBars, selectSideBarState } from './uiStateSlice';
+import { selectIsVisibleChatOpen } from './uiStateSlice';
 
 /** Skip join/leave snackbars above this participant count. */
 const PARTICIPANT_COUNT_THRESHOLD = 5;
-
-const isChatOpen = (state: MeetState) => selectSideBarState(state)[MeetingSideBars.Chat];
 
 export const meetingSnackbarsListener = (startListening: MeetAppStartListening) => {
     startListening({
@@ -29,7 +26,7 @@ export const meetingSnackbarsListener = (startListening: MeetAppStartListening) 
         effect: (action, { dispatch, getState, extra }) => {
             const state = getState();
 
-            if (isChatOpen(state)) {
+            if (selectIsVisibleChatOpen(state)) {
                 return;
             }
 
@@ -105,7 +102,8 @@ export const meetingSnackbarsListener = (startListening: MeetAppStartListening) 
     });
 
     startListening({
-        predicate: (_action, currentState, previousState) => isChatOpen(currentState) && !isChatOpen(previousState),
+        predicate: (_action, currentState, previousState) =>
+            selectIsVisibleChatOpen(currentState) && !selectIsVisibleChatOpen(previousState),
         effect: (_action, { dispatch }) => {
             dispatch(clearMeetingSnackbars());
         },

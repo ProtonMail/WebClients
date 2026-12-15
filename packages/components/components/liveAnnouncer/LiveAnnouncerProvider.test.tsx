@@ -41,6 +41,25 @@ describe('LiveAnnouncerProvider', () => {
         expect(regionTexts()).toEqual(['', '']);
     });
 
+    it('renders its live regions into the body of the document it is given', () => {
+        const otherDocument = document.implementation.createHTMLDocument('Other window');
+        const { result } = renderHook(() => useAnnounce(), {
+            wrapper: ({ children }: { children: ReactNode }) => (
+                <LiveAnnouncerProvider ownerDocument={otherDocument}>{children}</LiveAnnouncerProvider>
+            ),
+        });
+
+        act(() => result.current('Alice joined'));
+        advance(100);
+
+        expect(
+            Array.from(otherDocument.body.querySelectorAll('[aria-live="assertive"]')).map(
+                (region) => region.textContent
+            )
+        ).toEqual(['Alice joined', '']);
+        expect(document.body.querySelectorAll('[aria-live]')).toHaveLength(0);
+    });
+
     it('drops the same message within the dedupe window', () => {
         const { result } = renderAnnouncer();
 

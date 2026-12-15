@@ -1,5 +1,5 @@
 import type { ChangeEvent, ClipboardEvent, DragEvent, SyntheticEvent } from 'react';
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { c } from 'ttag';
@@ -40,12 +40,19 @@ import { useFlag } from '@proton/unleash/useFlag';
 import clsx from '@proton/utils/clsx';
 
 import { CHAT_MESSAGE_MAX_LENGTH } from '../../constants';
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
 import { useChatAttachmentUpload } from '../../hooks/useChatAttachmentUpload';
 import { useParticipantDisplayColors } from '../../hooks/useParticipantDisplayColors';
 import { useStableCallback } from '../../hooks/useStableCallback';
+import { useUpdateOnResizeInOtherWindow } from '../../hooks/useUpdateOnResizeInOtherWindow';
 import { getParticipantInitials } from '../../utils/getParticipantInitials';
 import { trimMessage } from '../../utils/trim-message';
 import { EmojiPicker } from '../EmojiPicker/EmojiPicker';
+import {
+    EMOJI_MART_DEFAULT_EMOJI_BUTTON_SIZE,
+    EMOJI_PER_LINE,
+    getEmojiButtonSize,
+} from '../EmojiPicker/getEmojiButtonSize';
 import type { MentionInputHandle } from '../MentionInput/MentionInput';
 import { MentionInput } from '../MentionInput/MentionInput';
 import { ComposerAttachment, ComposerAttachmentError } from './ComposerAttachment';
@@ -140,6 +147,8 @@ export const ChatMessage = ({
     const composerRef = useRef<MentionInputHandle | null>(null);
     const emojiAnchorRef = useRef<HTMLButtonElement>(null);
     const emojiPopperRef = useRef<HTMLDivElement>(null);
+    const [emojiPopperElement, setEmojiPopperElement] = useState<HTMLDivElement | null>(null);
+    const pictureInPictureDocument = usePictureInPictureDocument();
 
     const [composerRowEl, setComposerRowEl] = useState<HTMLDivElement | null>(null);
 
@@ -170,7 +179,19 @@ export const ChatMessage = ({
 
     const isMobileDevice = isMobile();
 
-    const { floating: desktopEmojiPopperFloating, position: desktopEmojiPopperPosition } = usePopper({
+    const emojiButtonSize = useMemo(
+        () =>
+            emojiPickerOpen && emojiAnchorRef.current
+                ? getEmojiButtonSize(emojiAnchorRef.current, EMOJI_MART_DEFAULT_EMOJI_BUTTON_SIZE)
+                : EMOJI_MART_DEFAULT_EMOJI_BUTTON_SIZE,
+        [emojiPickerOpen]
+    );
+
+    const {
+        floating: desktopEmojiPopperFloating,
+        position: desktopEmojiPopperPosition,
+        update: updateDesktopEmojiPopper,
+    } = usePopper({
         reference: {
             mode: 'element',
             value: emojiAnchorRef.current,
@@ -180,6 +201,8 @@ export const ChatMessage = ({
         availablePlacements: ['top-end', 'top', 'bottom-end', 'bottom'],
         offset: EMOJI_PICKER_OFFSET,
     });
+
+    useUpdateOnResizeInOtherWindow({ floatingElement: emojiPopperElement, update: updateDesktopEmojiPopper });
 
     const mobileEmojiPopperStyle = useMobileEmojiPickerStyle(
         emojiAnchorRef,
@@ -194,9 +217,14 @@ export const ChatMessage = ({
         rootRef: emojiPopperRef,
         active: emojiPickerOpen,
         enableInitialFocus: false,
+        ownerDocument: pictureInPictureDocument,
     });
 
-    const setEmojiPopperRef = useCombinedRefs<HTMLDivElement>(emojiPopperRef, desktopEmojiPopperFloating);
+    const setEmojiPopperRef = useCombinedRefs<HTMLDivElement>(
+        emojiPopperRef,
+        desktopEmojiPopperFloating,
+        setEmojiPopperElement
+    );
 
     // Thread replies persist their draft on the root message; the main composer uses the shared draft.
     const persistThreadDraft = isThread && rootMessageId !== undefined;
@@ -364,17 +392,19 @@ export const ChatMessage = ({
             }
         };
 
+        const ownerDocument = emojiAnchorRef.current?.ownerDocument ?? document;
+
         // Defer so the opening click doesn't immediately close the picker.
         const timeoutId = window.setTimeout(() => {
-            document.addEventListener('click', handleClickOutside, { capture: true });
+            ownerDocument.addEventListener('click', handleClickOutside, { capture: true });
         }, 0);
 
-        document.addEventListener('keydown', handleKeyDown, { capture: true });
+        ownerDocument.addEventListener('keydown', handleKeyDown, { capture: true });
 
         return () => {
             window.clearTimeout(timeoutId);
-            document.removeEventListener('click', handleClickOutside, { capture: true });
-            document.removeEventListener('keydown', handleKeyDown, { capture: true });
+            ownerDocument.removeEventListener('click', handleClickOutside, { capture: true });
+            ownerDocument.removeEventListener('keydown', handleKeyDown, { capture: true });
         };
     }, [emojiPickerOpen]);
 
@@ -470,6 +500,7 @@ export const ChatMessage = ({
                         tooltipClassName="meet-tooltip"
                         originalPlacement="top"
                         describeChild={false}
+                        ownerDocument={pictureInPictureDocument}
                     >
                         <Button
                             className={clsx(attachButtonClassName, 'opacity-50')}
@@ -528,6 +559,7 @@ export const ChatMessage = ({
             className="fixed w-fit-content h-fit-content z-up"
             divRef={setEmojiPopperRef}
             isOpen={emojiPickerOpen}
+            ownerDocument={pictureInPictureDocument}
             style={isMobileDevice ? mobileEmojiPopperStyle : desktopEmojiPopperPosition}
             role="dialog"
             aria-label={c('Label').t`Emoji picker`}
@@ -539,7 +571,8 @@ export const ChatMessage = ({
                 set="native"
                 skinTonePosition="none"
                 previewPosition="none"
-                perLine={8}
+                perLine={EMOJI_PER_LINE}
+                emojiButtonSize={emojiButtonSize}
             />
         </Popper>
     );

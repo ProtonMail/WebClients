@@ -8,8 +8,7 @@ import { IcChevronRight } from '@proton/icons/icons/IcChevronRight';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import { selectBackgroundBlur } from '@proton/meet/store/slices/backgroundSlice';
 import { selectIsLocalParticipantAdminOrHost } from '@proton/meet/store/slices/participants/participantsSlice';
-import { selectIsLocalScreenShare } from '@proton/meet/store/slices/screenShareStatusSlice';
-import { selectMeetSettings, setDisableVideos, setPipEnabled, setSelfView } from '@proton/meet/store/slices/settings';
+import { selectMeetSettings, setDisableVideos, setSelfView } from '@proton/meet/store/slices/settings';
 import {
     MeetingSideBars,
     selectShowDuration,
@@ -33,6 +32,7 @@ import { useMediaManagementContext } from '../../contexts/MediaManagementProvide
 import { useMeetContext } from '../../contexts/MeetContext';
 import { useCaptionsPreference } from '../../hooks/captions/useCaptionsPreference';
 import { useLiveCaptionsFeatureEnabled } from '../../hooks/captions/useLiveCaptionsFeatureEnabled';
+import { AutomaticPictureInPictureSelect } from './AutomaticPictureInPictureSelect';
 import { BackgroundBlurToggle } from './BackgroundBlurToggle';
 import { CaptionLanguageSelect } from './CaptionLanguageSelect';
 import { JoinLeaveSoundsToggle } from './JoinLeaveSoundsToggle';
@@ -46,14 +46,13 @@ import './Settings.scss';
 
 export const Settings = () => {
     const dispatch = useMeetDispatch();
-    const { disableVideos, selfView, pipEnabled, meetingLocked: isMeetingLocked } = useMeetSelector(selectMeetSettings);
+    const { disableVideos, selfView, meetingLocked: isMeetingLocked } = useMeetSelector(selectMeetSettings);
 
     const { noiseFilter, toggleNoiseFilter } = useMediaManagementContext();
     const { toggleBackgroundBlur } = useBackgroundEffectsContext();
     const isBackgroundBlurSupported = useIsBackgroundEffectsSupported();
     const backgroundBlur = useMeetSelector(selectBackgroundBlur);
     const { handleMeetingLockToggle } = useMeetContext();
-    const isLocalScreenShare = useMeetSelector(selectIsLocalScreenShare);
 
     const sideBarState = useMeetSelector(selectSideBarState);
     const showDuration = useMeetSelector(selectShowDuration);
@@ -143,19 +142,7 @@ export const Settings = () => {
                             checked={selfView}
                         />
                         {isMirrorSelfViewToggleEnabled && <MirrorSelfViewToggle />}
-                        <SettingToggle
-                            id="pip-enabled"
-                            label={c('Action').t`Picture-in-picture while sharing`}
-                            ariaLabel={c('Alt').t`Picture-in-picture while sharing`}
-                            onChange={() => dispatch(setPipEnabled(!pipEnabled))}
-                            checked={pipEnabled}
-                            disabled={isLocalScreenShare}
-                            tooltip={
-                                isLocalScreenShare
-                                    ? c('Tooltip').t`Stop sharing your screen to change this setting`
-                                    : undefined
-                            }
-                        />
+                        <AutomaticPictureInPictureSelect />
                         <NoiseCancellingToggle
                             idBase="settings"
                             noiseFilter={noiseFilter}

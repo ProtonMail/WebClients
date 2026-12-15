@@ -12,8 +12,6 @@ import useLoading from '@proton/hooks/useLoading';
 import { IcMeetPhone } from '@proton/icons/icons/IcMeetPhone';
 import { useMeetDispatch, useMeetSelector } from '@proton/meet/store/hooks';
 import {
-    selectHasAnotherAdmin,
-    selectHostIsPresent,
     selectIsLocalParticipantAdmin,
     selectIsLocalParticipantHost,
 } from '@proton/meet/store/slices/participants/participantsSlice';
@@ -32,16 +30,23 @@ import { useFlag } from '@proton/unleash/useFlag';
 import { CloseButton } from '../../atoms/CloseButton/CloseButton';
 import { useMeetContext } from '../../contexts/MeetContext';
 import { useNotifyError } from '../../hooks/useNotifyError';
-import { getRemoteWhiteboardHolders } from '../../hooks/whiteboard/whiteboardHolders';
-import { getWhiteboardSession } from '../../hooks/whiteboard/whiteboardSession';
 import { EndMeetingWarningModal } from '../EndMeetingWarningModal/EndMeetingWarningModal';
-import {
-    LeaveMeetingWarningModal,
-    type WhiteboardDeletion,
-} from '../LeaveMeetingWarningModal/LeaveMeetingWarningModal';
+import { LeaveMeetingWarningModal } from '../LeaveMeetingWarningModal/LeaveMeetingWarningModal';
 import { ScreenShareLeaveWarningModal } from '../ScreenShareLeaveWarningModal/ScreenShareLeaveWarningModal';
+import {
+    type LeaveMeetingAction,
+    getWhiteboardDeletions,
+    useLeaveMeetingAction,
+    whiteboardReplacesScreenShareWarning,
+} from './leaveMeetingAction';
 
 import './LeaveMeetingPopup.scss';
+
+const POPUP_BY_LEAVE_MEETING_ACTION: Record<LeaveMeetingAction, PopUpControls> = {
+    confirmLeave: PopUpControls.LeaveMeetingParticipant,
+    chooseLeaveOrEnd: PopUpControls.LeaveMeeting,
+    confirmLeaveWhileSharing: PopUpControls.ScreenShareLeaveWarning,
+};
 
 export const LeaveMeetingPopup = () => {
     const dispatch = useMeetDispatch();
@@ -54,10 +59,9 @@ export const LeaveMeetingPopup = () => {
     const endMeetingBlockedReasonId = useId();
     const isLocalScreenShare = useMeetSelector(selectIsLocalScreenShare);
     const totalParticipantCount = useMeetSelector(selectTotalParticipantCount);
-    const hasAnotherAdmin = useMeetSelector(selectHasAnotherAdmin);
-    const hostIsPresent = useMeetSelector(selectHostIsPresent);
     const isLocalParticipantHost = useMeetSelector(selectIsLocalParticipantHost);
     const isLocalParticipantAdmin = useMeetSelector(selectIsLocalParticipantAdmin);
+    const leaveMeetingAction = useLeaveMeetingAction();
 
     const { viewportWidth } = useActiveBreakpoint();
     const isXSmallScreen = viewportWidth.xsmall;
@@ -70,23 +74,7 @@ export const LeaveMeetingPopup = () => {
     const endConfirmOpenRef = useRef(false);
 
     const handleButtonClick = () => {
-        switch (true) {
-            // If there is only one participant, regardless of the role, show the leave meeting participant modal
-            case totalParticipantCount === 1:
-                return dispatch(togglePopupState(PopUpControls.LeaveMeetingParticipant));
-
-            // If the local participant is host and there is no other admin,
-            // Or if the local participant is the only admin and the host is not present, show the selection dropdown
-            case isLocalParticipantHost && !hasAnotherAdmin:
-            case isLocalParticipantAdmin && !hasAnotherAdmin && !hostIsPresent:
-                return dispatch(togglePopupState(PopUpControls.LeaveMeeting));
-            // Screen share warning is handled within the dropdown for hosts/admins,
-            // so this case only applies to regular participants who are screen sharing.
-            case isLocalScreenShare:
-                return dispatch(togglePopupState(PopUpControls.ScreenShareLeaveWarning));
-            default:
-                dispatch(togglePopupState(PopUpControls.LeaveMeetingParticipant));
-        }
+        dispatch(togglePopupState(POPUP_BY_LEAVE_MEETING_ACTION[leaveMeetingAction]));
     };
 
     const handleClose = () => {
@@ -136,25 +124,15 @@ export const LeaveMeetingPopup = () => {
         }
     };
 
-    // The board lives outside the store, so it is read as a confirmation opens: opening one renders this popup again.
-    const session = getWhiteboardSession();
-    const hasWhiteboardContent = session?.sync.getElements().some(({ isDeleted }) => !isDeleted) ?? false;
-    const leavingDeletesWhiteboard = hasWhiteboardContent && getRemoteWhiteboardHolders(room).length === 0;
-    const whiteboardReplacesScreenShareWarning = endingMeeting ? hasWhiteboardContent : leavingDeletesWhiteboard;
-
-    const getLeaveWhiteboardDeletion = (): WhiteboardDeletion | null => {
-        if (!leavingDeletesWhiteboard) {
-            return null;
-        }
-        return totalParticipantCount === 1 ? 'lastInMeeting' : 'lastWithWhiteboard';
-    };
+    // Opening a confirmation renders this popup again, so the board is read as it opens.
+    const whiteboardDeletions = getWhiteboardDeletions(room, totalParticipantCount);
 
     const renderLeaveWarning = (controls: PopUpControls) => (
         <LeaveMeetingWarningModal
             onClose={() => dispatch(setPopupStateValue({ popup: controls, value: false }))}
             onConfirm={() => handleConfirm(controls)}
             isHostOrAdmin={isLocalParticipantHost || isLocalParticipantAdmin}
-            whiteboardDeletion={getLeaveWhiteboardDeletion()}
+            whiteboardDeletion={whiteboardDeletions.whenLeaving}
         />
     );
 
@@ -163,12 +141,12 @@ export const LeaveMeetingPopup = () => {
             onClose={() => closeEndMeetingConfirm(controls)}
             onConfirm={() => handleEndMeetingConfirm(controls)}
             loading={loadingEndMeeting}
-            deletesWhiteboard={hasWhiteboardContent}
+            deletesWhiteboard={whiteboardDeletions.whenEnding}
         />
     );
 
     const renderScreenShareWarning = () => {
-        if (whiteboardReplacesScreenShareWarning) {
+        if (whiteboardReplacesScreenShareWarning(endingMeeting, whiteboardDeletions)) {
             return endingMeeting
                 ? renderEndMeetingWarning(PopUpControls.ScreenShareLeaveWarning)
                 : renderLeaveWarning(PopUpControls.ScreenShareLeaveWarning);

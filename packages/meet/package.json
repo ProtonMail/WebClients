@@ -39,6 +39,7 @@
         "./store/slices/meetAppStateSlice": "./store/slices/meetAppStateSlice.ts",
         "./store/slices/meetingInfoModel": "./store/slices/meetingInfoModel.ts",
         "./store/slices/meetings": "./store/slices/meetings.ts",
+        "./store/slices/meetingSnackbarsListener": "./store/slices/meetingSnackbarsListener.ts",
         "./store/slices/meetingSnackbarsSlice": "./store/slices/meetingSnackbarsSlice.ts",
         "./store/slices/participantCountMismatchListener": "./store/slices/participantCountMismatchListener.ts",
         "./store/slices/participants/agentParticipantsSlice": "./store/slices/participants/agentParticipantsSlice.ts",

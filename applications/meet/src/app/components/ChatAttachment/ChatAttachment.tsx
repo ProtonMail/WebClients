@@ -21,6 +21,7 @@ import humanSize from '@proton/shared/lib/helpers/humanSize';
 import clsx from '@proton/utils/clsx';
 
 import { CHAT_ATTACHMENT_MAX_SIZE } from '../../constants';
+import { usePictureInPictureDocument } from '../../contexts/PictureInPictureDocumentContext';
 import type { ChatAttachmentState } from '../../utils/chatAttachments/attachmentStore';
 import {
     downloadAttachment,
@@ -284,6 +285,7 @@ const ImageAttachment = ({ url, attachment }: { url: string; attachment: ReadyAt
     const [preview, setPreview] = useState<{ mimeType: string; contents?: Uint8Array<ArrayBuffer>[] }>();
     const imageButtonRef = useRef<HTMLButtonElement>(null);
     const announce = useAnnounce();
+    const isInPictureInPictureWindow = !!usePictureInPictureDocument();
     const { reportMeetError: report } = useMeetErrorReporting();
     const { download, name, size, thumbnailUrl } = attachment;
 
@@ -298,27 +300,33 @@ const ImageAttachment = ({ url, attachment }: { url: string; attachment: ReadyAt
         imageButtonRef.current?.focus();
     };
 
+    const renderMedia = () => {
+        if (download.status !== 'done') {
+            return <MediaPlaceholder thumbnailUrl={thumbnailUrl} />;
+        }
+
+        const image = <img className={MEDIA_CLASS_NAME} style={MEDIA_STYLE} src={download.objectUrl} alt={name} />;
+
+        if (isInPictureInPictureWindow) {
+            return image;
+        }
+
+        return (
+            <button
+                ref={imageButtonRef}
+                type="button"
+                className="block max-w-full p-0"
+                style={MEDIA_RADIUS_STYLE}
+                onClick={() => openPreview(download.blob)}
+                aria-label={c('Action').t`Open ${name}`}
+            >
+                {image}
+            </button>
+        );
+    };
+
     return (
-        <MediaCard
-            url={url}
-            attachment={attachment}
-            media={
-                download.status === 'done' ? (
-                    <button
-                        ref={imageButtonRef}
-                        type="button"
-                        className="block max-w-full p-0"
-                        style={MEDIA_RADIUS_STYLE}
-                        onClick={() => openPreview(download.blob)}
-                        aria-label={c('Action').t`Open ${name}`}
-                    >
-                        <img className={MEDIA_CLASS_NAME} style={MEDIA_STYLE} src={download.objectUrl} alt={name} />
-                    </button>
-                ) : (
-                    <MediaPlaceholder thumbnailUrl={thumbnailUrl} />
-                )
-            }
-        >
+        <MediaCard url={url} attachment={attachment} media={renderMedia()}>
             {preview && (
                 <Portal>
                     <div role="dialog" aria-modal="true" aria-label={name}>
@@ -344,10 +352,14 @@ const ImageAttachment = ({ url, attachment }: { url: string; attachment: ReadyAt
 };
 
 const focusOnMount = (element: HTMLVideoElement | null) => {
-    const { activeElement } = document;
-    const card = element?.closest('.chat-attachment');
+    if (!element) {
+        return;
+    }
 
-    if (element && (!activeElement || activeElement === document.body || card?.contains(activeElement))) {
+    const { activeElement, body } = element.ownerDocument;
+    const card = element.closest('.chat-attachment');
+
+    if (!activeElement || activeElement === body || card?.contains(activeElement)) {
         element.focus();
     }
 };
@@ -481,7 +493,7 @@ export const ChatAttachment = ({ url }: { url: string }) => {
             announce(c('Info').t`Could not load the file`);
         }
 
-        if (wrapper && hasFocusRef.current && document.activeElement === document.body) {
+        if (wrapper && hasFocusRef.current && wrapper.ownerDocument.activeElement === wrapper.ownerDocument.body) {
             (wrapper.querySelector('button') ?? wrapper).focus();
         }
     }, [layoutKey, attachment.status, isRetrying, announce]);

@@ -10,9 +10,10 @@ import { MentionSnackbar } from './MentionSnackbar';
 interface Props {
     snackbar: MeetingSnackbar;
     onClose: () => void;
+    onOpenChat?: () => void;
 }
 
-export const MeetingSnackbarItem = ({ snackbar, onClose }: Props) => {
+export const MeetingSnackbarItem = ({ snackbar, onClose, onOpenChat }: Props) => {
     const dispatch = useMeetDispatch();
 
     const message = useMeetSelector((state) =>
@@ -35,7 +36,11 @@ export const MeetingSnackbarItem = ({ snackbar, onClose }: Props) => {
             dispatch(setChatThreadExpanded({ messageId: topicId, expanded: true }));
         }
 
-        dispatch(openChatAtMessage(id));
+        if (onOpenChat) {
+            onOpenChat();
+        } else {
+            dispatch(openChatAtMessage(id));
+        }
     };
 
     return snackbar.type === 'mention' ? (

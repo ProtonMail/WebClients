@@ -12,7 +12,11 @@ import {
     removeChatMessageReaction,
     selectChatMessages,
 } from '@proton/meet/store/slices/chatAndReactionsSlice';
-import { MeetingSideBars, selectSideBarState } from '@proton/meet/store/slices/uiStateSlice';
+import {
+    MeetingSideBars,
+    selectPictureInPictureChatOpen,
+    selectSideBarState,
+} from '@proton/meet/store/slices/uiStateSlice';
 import type { MeetChatMessage } from '@proton/meet/types/types';
 import { isChatThreadExpanded } from '@proton/meet/utils/isChatThreadExpanded';
 import { meetingLogger } from '@proton/meet/utils/meetingLogger';
@@ -36,10 +40,11 @@ export const useChat = () => {
     const room = useRoomContext();
 
     const sideBarState = useMeetSelector(selectSideBarState);
+    const pictureInPictureChatOpen = useMeetSelector(selectPictureInPictureChatOpen);
 
     const meetCoreClient = useMeetCoreClient();
 
-    const isChatOpen = sideBarState[MeetingSideBars.Chat];
+    const isChatOpen = sideBarState[MeetingSideBars.Chat] || pictureInPictureChatOpen;
 
     const isNewChatHandling = useFlag('MeetNewChatHandling');
 

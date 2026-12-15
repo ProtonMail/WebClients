@@ -27,6 +27,7 @@ import { useLatest } from '../useLatest';
 import { useMessagePlainText } from '../useMessagePlainText';
 import { useStableCallback } from '../useStableCallback';
 import { PiPSessionManager } from './PiPSessionManager';
+import { AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS } from './automaticPictureInPictureTriggers';
 import { isDrawablePiPTile } from './types';
 import { usePiPMediaSession } from './usePiPMediaSession';
 import { usePiPMessages } from './usePiPMessages';
@@ -69,7 +70,8 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
 
     const { toggleVideo, toggleAudio, isVideoEnabled, isAudioEnabled } = useMediaManagementContext();
 
-    const { pipEnabled } = useMeetSelector(selectMeetSettings);
+    const { automaticPictureInPicture } = useMeetSelector(selectMeetSettings);
+    const { onScreenShare, onTabSwitch } = AUTOMATIC_PICTURE_IN_PICTURE_TRIGGERS[automaticPictureInPicture];
 
     const [isPipActive, setIsPipActive] = useState(false);
 
@@ -145,7 +147,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
     const stopPiP = () => stopPiPWithTrigger('screen_share_end');
 
     const pipSetup = async () => {
-        if (isMobile() || !pipEnabled) {
+        if (isMobile()) {
             return;
         }
 
@@ -158,7 +160,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
 
     // Start PiP
     const startPiP = useStableCallback(async (trigger: PictureInPictureTrigger = 'screen_share_start') => {
-        if (!pipEnabled) {
+        if (trigger === 'screen_share_start' && !onScreenShare) {
             return;
         }
 
@@ -279,7 +281,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
     }, [sessionManager, isPipActive, tracksKey, messages, startRendering, stopRendering]);
 
     useEffect(() => {
-        if (!isChromiumBased() || isMobile() || !pipEnabled) {
+        if (!isChromiumBased() || isMobile() || !onScreenShare) {
             return;
         }
 
@@ -306,19 +308,20 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
         return () => {
             window.removeEventListener('blur', handleWindowBlur);
         };
-    }, [startPiP, isPipActive, room, pipEnabled]);
+    }, [startPiP, isPipActive, room, onScreenShare]);
 
     useEffect(() => {
         try {
-            if ('mediaSession' in navigator && isChromiumBased() && !isMobile() && pipEnabled) {
+            if ('mediaSession' in navigator && isChromiumBased() && !isMobile() && onTabSwitch !== 'never') {
                 // @ts-ignore - Only available in Chrome
                 navigator.mediaSession.setActionHandler('enterpictureinpicture', async () => {
                     const isScreenShareActive = [
                         room.localParticipant,
                         ...Array.from(room.remoteParticipants.values()),
                     ].some((participant) => participant.isScreenShareEnabled);
+                    const isAllowedNow = onTabSwitch === 'always' || isScreenShareActive;
 
-                    if (isScreenShareActive && !preventBlur.current) {
+                    if (isAllowedNow && !preventBlur.current) {
                         await startPiP('browser_media_control');
                     }
                 });
@@ -332,14 +335,20 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
             reportMeetError(`usePictureInPicture.setActionHandler: ${error.message}`, error);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [startPiP, pipEnabled]);
+    }, [startPiP, onTabSwitch]);
 
     const prevMediaStatus = useRef(isVideoEnabled || isAudioEnabled);
     // Setting up a silent audio stream to be able to use enterpictureinpicture in Chromium based browsers
     useEffect(() => {
         const currentMediaStatus = isVideoEnabled || isAudioEnabled;
 
-        if (!isChromiumBased() || isMobile() || currentMediaStatus || !pipEnabled || !hasMicrophonePermission) {
+        if (
+            !isChromiumBased() ||
+            isMobile() ||
+            currentMediaStatus ||
+            onTabSwitch === 'never' ||
+            !hasMicrophonePermission
+        ) {
             return;
         }
 
@@ -384,7 +393,7 @@ export function usePictureInPicture({ isDisconnected }: { isDisconnected: boolea
                 silentStream.getTracks().forEach((track) => track.stop());
             }
         };
-    }, [room, isVideoEnabled, isAudioEnabled, pipEnabled, reportMeetError, hasMicrophonePermission]);
+    }, [room, isVideoEnabled, isAudioEnabled, onTabSwitch, reportMeetError, hasMicrophonePermission]);
 
     return {
         startPiP,

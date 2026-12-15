@@ -14,7 +14,13 @@ import {
     chatAndReactionsReducer,
     selectChatMessages,
 } from '@proton/meet/store/slices/chatAndReactionsSlice';
-import { MeetingSideBars, toggleSideBarState, uiStateReducer } from '@proton/meet/store/slices/uiStateSlice';
+import {
+    MeetingSideBars,
+    pictureInPictureWindowOpened,
+    setPictureInPictureChatOpen,
+    toggleSideBarState,
+    uiStateReducer,
+} from '@proton/meet/store/slices/uiStateSlice';
 import { ProtonStoreContext } from '@proton/react-redux-store/ProtonStoreContext';
 import { useFlag } from '@proton/unleash/useFlag';
 
@@ -223,6 +229,34 @@ describe('useChat', () => {
 
             const store = createStore();
             store.dispatch(toggleSideBarState(MeetingSideBars.Chat));
+            const client = createMeetCoreClient({ decodeChat: vi.fn().mockResolvedValue(event) });
+
+            renderHook(() => useChat(), { wrapper: createWrapper(store, client) });
+
+            const handler = getDataReceivedHandler(room);
+
+            await act(async () => {
+                await handler(encode({ type: 'message' }), participant);
+            });
+
+            expect(getMessages(store)[0]).toEqual(expect.objectContaining({ seen: true }));
+        });
+
+        it('should mark the incoming message as seen when only the picture-in-picture chat is open', async () => {
+            const room = createMockRoom();
+            useRoomContextMock.mockReturnValue(room);
+
+            const event: ChatIncomingEventInfoData = {
+                kind: ChatEventKind.Message,
+                id: 'msg-1',
+                sender_participant_id: SENDER,
+                received_at_ms: 1_000n,
+                text: 'Hello world',
+            } as ChatIncomingEventInfoData;
+
+            const store = createStore();
+            store.dispatch(pictureInPictureWindowOpened());
+            store.dispatch(setPictureInPictureChatOpen(true));
             const client = createMeetCoreClient({ decodeChat: vi.fn().mockResolvedValue(event) });
 
             renderHook(() => useChat(), { wrapper: createWrapper(store, client) });

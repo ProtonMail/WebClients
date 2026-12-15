@@ -42,6 +42,8 @@ export interface Props extends Omit<HTMLProps<HTMLElement>, 'title' | 'children'
      * with an `aria-label` matching the tooltip, so screen readers don't announce it twice.
      */
     describeChild?: boolean;
+    /** The document to listen and render in instead of the global one, such as a picture-in-picture window's. */
+    ownerDocument?: Document;
 }
 
 const getTooltipTypeClass = (type: TooltipTypeEnum) => {
@@ -112,6 +114,7 @@ const TooltipBase = (
         tooltipClassName,
         tooltipStyle,
         describeChild = true,
+        ownerDocument,
         ...rest
     }: Props,
     ref: Ref<HTMLElement>
@@ -153,6 +156,7 @@ const TooltipBase = (
         closeDelay,
         longTapDelay,
         focusVisibleOnly,
+        ownerDocument,
     });
 
     const child = Children.only(children);
@@ -187,6 +191,7 @@ const TooltipBase = (
             <Popper
                 divRef={floating}
                 id={uid}
+                ownerDocument={ownerDocument}
                 {...tooltipHandlers}
                 isOpen={!!title && isOpen}
                 style={{ ...position, ...arrow, ...tooltipStyle }}

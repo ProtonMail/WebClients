@@ -38,7 +38,8 @@ export const useChatMessageListNavigation = <T extends HTMLElement = HTMLDivElem
             return;
         }
 
-        const currentRow = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(ROW_SELECTOR) ?? null;
+        const currentRow =
+            (container.ownerDocument.activeElement as HTMLElement | null)?.closest<HTMLElement>(ROW_SELECTOR) ?? null;
         const currentIndex = currentRow ? rows.indexOf(currentRow) : -1;
         if (currentIndex === -1) {
             return;

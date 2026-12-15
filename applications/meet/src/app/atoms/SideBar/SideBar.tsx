@@ -20,6 +20,7 @@ interface SideBarProps {
     isScrolled?: boolean;
     paddingClassName?: string;
     paddingHeaderClassName?: string;
+    trapFocus?: boolean;
 }
 
 export const SideBar = ({
@@ -32,6 +33,7 @@ export const SideBar = ({
     isScrolled = false,
     paddingClassName = 'px-6 pt-6 pb-4',
     paddingHeaderClassName = '',
+    trapFocus = true,
 }: SideBarProps) => {
     const asideRef = useRef<HTMLDivElement>(null);
     const headerRef = useRef<HTMLDivElement>(null);
@@ -39,6 +41,7 @@ export const SideBar = ({
     // Restore focus to the opener on close, even when closed via a pointer click.
     const focusTrapProps = useFocusTrap({
         rootRef: asideRef,
+        active: trapFocus,
         disableRestoreByPointer: false,
         allowFocusOutside: true,
     });
@@ -46,11 +49,15 @@ export const SideBar = ({
     // Declared after the trap so this cleanup runs after its restore: when the opener is gone,
     // focus would otherwise be left on the body.
     useEffect(() => {
+        const ownerDocument = asideRef.current?.ownerDocument ?? document;
         return () => {
-            if (document.activeElement && document.activeElement !== document.body) {
+            if (ownerDocument.activeElement && ownerDocument.activeElement !== ownerDocument.body) {
                 return;
             }
-            document.getElementById(MEETING_CONTROLS_TOOLBAR_ID)?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+            ownerDocument
+                .getElementById(MEETING_CONTROLS_TOOLBAR_ID)
+                ?.querySelector<HTMLElement>('[tabindex="0"]')
+                ?.focus();
         };
     }, []);
 
