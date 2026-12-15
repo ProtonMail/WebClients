@@ -473,7 +473,7 @@
         "Määritä muokkaajaksi"
       ],
       "Make manager": [
-        "Määritä vastuuhenkilöksi"
+        "Määritä hallinnoijaksi"
       ],
       "Make viewer": [
         "Määritä tarkastelijaksi"
@@ -1639,6 +1639,9 @@
       ],
       "Vault": [
         "Holvi"
+      ],
+      "CSV...": [
+        "CSV..."
       ]
     },
     "Info": {
@@ -2285,7 +2288,7 @@
         "Alhainen tärkeys"
       ],
       "Manager": [
-        "Hallitsija"
+        "Hallinnoija"
       ],
       "me": [
         "minä"
@@ -3729,7 +3732,7 @@
         "Määritä kaikki muokkaajiksi"
       ],
       "Make all managers": [
-        "Määritä kaikki vastuuhenkilöiksi"
+        "Määritä kaikki hallinoijiksi"
       ],
       "Make all viewers": [
         "Määritä kaikki tarkastelijoiksi"
@@ -5394,6 +5397,9 @@
       "You’re about to permanently delete ${ aliasCount } alias.": [
         "Olet poistamassa ${ aliasCount } aliaksen pysyvästi.",
         "Olet poistamassa ${ aliasCount } aliasta pysyvästi."
+      ],
+      "Upload": [
+        "Lähetä"
       ]
     },
     "Title_cloned_item": {
