@@ -136,6 +136,18 @@ describe('switchPlan', () => {
         });
     });
 
+    it('transfers Meet seats when the current add-on is missing from the plan catalog', () => {
+        expect(
+            switchPlan({
+                multiSubscriptionContext: buildMultiSubscriptionContextFromSubscription(undefined),
+                currentPlanIDs: { [PLANS.MAIL]: 1, [ADDON_NAMES.MEET_MAIL]: 1 },
+                newPlan: PLANS.FAMILY,
+                plans: getLongTestPlans().filter(({ Name }) => Name !== ADDON_NAMES.MEET_MAIL),
+                organization: MOCK_ORGANIZATION,
+            })
+        ).toEqual({ [PLANS.FAMILY]: 1, [ADDON_NAMES.MEET_FAMILY]: 6 });
+    });
+
     it('should transfer domain addons', () => {
         const currentPlanIDs = { [PLANS.BUNDLE_PRO]: 1, [ADDON_NAMES.DOMAIN_BUNDLE_PRO]: 5 };
         const newPlan = PLANS.BUNDLE_PRO_2024;
