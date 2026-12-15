@@ -13,11 +13,6 @@ vi.mock('@proton/unleash/useFlag', () => ({
     useFlag: vi.fn(() => true),
 }));
 
-vi.mock('@proton/unleash/useVariant', () => ({
-    __esModule: true,
-    useVariant: vi.fn(() => ({ name: 'Treatment', enabled: true })),
-}));
-
 vi.mock('../../../logic/StoreProvider', () => ({
     __esModule: true,
     default: ({ children }: any) => children,
@@ -131,7 +126,6 @@ describe('GmailSyncModal', () => {
             provider: 'google',
             hasImportEmails: 'true',
             importPeriodSelected: 'big_bang',
-            variant: 'treatment',
         });
         expect(click?.values).toHaveProperty('activeMs');
     });

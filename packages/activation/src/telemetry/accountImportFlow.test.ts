@@ -31,21 +31,6 @@ import { mockAccountImportFlowTracker } from './mockTrackerOfGroup';
 
 describe('account import flow telemetry', () => {
     describe('BYOE', () => {
-        it('gives the variant of the start to the following steps, and forgets it when the flow is resumed', () => {
-            const { reports } = mockAccountImportFlowTracker();
-
-            trackAccountImportBYOEStarted({
-                source: EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE,
-                isConversion: false,
-                variant: 'treatment',
-            });
-            trackAccountImportBYOEAuthenticated();
-            resumeAccountImportBYOE(Date.now());
-            trackAccountImportBYOEAuthenticated();
-
-            expect(reports.map(({ dimensions }) => dimensions?.variant)).toEqual(['treatment', 'treatment', 'n/a']);
-        });
-
         it('describes the creation with flow, step and action, and times it from the first step', () => {
             const { reports } = mockAccountImportFlowTracker();
 
@@ -53,7 +38,6 @@ describe('account import flow telemetry', () => {
                 source: EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE,
                 provider: 'google',
                 isConversion: false,
-                variant: 'treatment',
             });
             trackAccountImportBYOESignInClicked({
                 provider: 'google',
@@ -83,7 +67,6 @@ describe('account import flow telemetry', () => {
                 source: 'mail-web-checklist-byoe',
                 provider: 'google',
                 isConversion: 'false',
-                variant: 'treatment',
             });
             expect(reports[1].dimensions).toEqual({
                 flow: 'byoe',
@@ -92,13 +75,11 @@ describe('account import flow telemetry', () => {
                 provider: 'google',
                 hasImportEmails: 'true',
                 importPeriodSelected: 'last_year',
-                variant: 'treatment',
             });
             expect(reports[2].dimensions).toEqual({
                 flow: 'byoe',
                 step: 'sign_in',
                 provider: 'google',
-                variant: 'treatment',
             });
             expect(reports[3].dimensions).toEqual({
                 flow: 'byoe',
@@ -107,13 +88,11 @@ describe('account import flow telemetry', () => {
                 importPeriodSelected: 'last_year',
                 isUpsellShown: 'true',
                 isClaimedAddress: 'false',
-                variant: 'treatment',
             });
             expect(reports[4].dimensions).toEqual({
                 flow: 'byoe',
                 step: 'upsell',
                 provider: 'google',
-                variant: 'treatment',
             });
 
             // Every step carries when it happened, and the time spent since the start while the flow runs
@@ -142,7 +121,6 @@ describe('account import flow telemetry', () => {
                 source: EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE,
                 provider: 'google',
                 isConversion: false,
-                variant: 'n/a',
             });
             trackAccountImportBYOEError({ provider: 'google', errorStep: 'authentication' });
             trackAccountImportBYOEAuthenticated({ provider: 'google' });
@@ -152,7 +130,6 @@ describe('account import flow telemetry', () => {
                 flow: 'byoe',
                 provider: 'google',
                 errorStep: 'authentication',
-                variant: 'n/a',
             });
             expect(reports[1].values).toHaveProperty('activeMs');
             expect(reports[2].values).toHaveProperty('activeMs');
@@ -269,7 +246,6 @@ describe('account import flow telemetry', () => {
                 source: EASY_SWITCH_SOURCES.MAIL_WEB_CHECKLIST_BYOE,
                 provider: 'google',
                 isConversion: false,
-                variant: 'n/a',
             });
             // Drive-only imports never send the start of the Easy Switch flow
             trackAccountImportEasySwitchProductsSubmitted({

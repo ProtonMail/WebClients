@@ -130,8 +130,6 @@ export enum CommonFeatureFlag {
     InboxBringYourOwnEmail = 'InboxBringYourOwnEmail',
     InboxBringYourOwnEmailCleanup = 'InboxBringYourOwnEmailCleanup',
     InboxBringYourOwnEmailCleanupExperiment = 'InboxBringYourOwnEmailCleanupExperiment',
-    InboxBringYourOwnEmailImportPeriod = 'InboxBringYourOwnEmailImportPeriod',
-    InboxBringYourOwnEmailImportPeriodExperiment = 'InboxBringYourOwnEmailImportPeriodExperiment',
     InboxByoeNewMessageReminderClient = 'InboxByoeNewMessageReminderClient',
     InboxDesktopDefaultEmailSetupHelperDisabledV2 = 'InboxDesktopDefaultEmailSetupHelperDisabledV2',
     InboxDesktopInAppPayments = 'InboxDesktopInAppPayments',
