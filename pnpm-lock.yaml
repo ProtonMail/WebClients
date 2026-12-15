@@ -13272,6 +13272,9 @@ importers:
       undici:
         specifier: 8.14.0
         version: 8.14.0
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
     devDependencies:
       '@proton/oxlint-config':
         specifier: workspace:^
