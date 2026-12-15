@@ -28,7 +28,7 @@ export const ApiPayAsYouGoCard = () => {
                 </p>
             </div>
 
-            <table className="api-usage-plan-card__table lumo-body-medium">
+            <table className="api-usage-plan-card__table table-auto lumo-body-medium">
                 <thead>
                     <tr>
                         <th scope="col">
@@ -44,7 +44,9 @@ export const ApiPayAsYouGoCard = () => {
                 <tbody>
                     {rows.map((row) => (
                         <tr key={row.id}>
-                            <th scope="row">{row.label}</th>
+                            <th scope="row" className="text-hyphens">
+                                {row.label}
+                            </th>
                             {API_TOKEN_PRICING_MODEL_IDS.map((modelId) => {
                                 const amount = API_TOKEN_CREDITS_PER_MILLION[modelId][row.id];
                                 return (
