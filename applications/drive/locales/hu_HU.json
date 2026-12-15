@@ -1235,6 +1235,15 @@
       ],
       "Hide": [
         "Elrejtés"
+      ],
+      "New chat": [
+        "Új csevegés"
+      ],
+      "No, it wasn't me": [
+        "Nem, nem én voltam"
+      ],
+      "Yes, it was me": [
+        "Igen, én voltam"
       ]
     },
     "Actions": {
@@ -1309,6 +1318,9 @@
       ],
       "Users": [
         "Felhasználók"
+      ],
+      "Managed Service Provider": [
+        "Menedzselt szolgáltató"
       ]
     },
     "Alert": {
@@ -1587,6 +1599,9 @@
       ],
       "Website access problem": [
         "Probléma a weboldal elérésével"
+      ],
+      "Authenticator problem": [
+        "Azonosító hiba"
       ]
     },
     "Button": {
@@ -1748,6 +1763,9 @@
       ],
       "Zero-access encryption": [
         "Zéró hozzáférésű titkosítás"
+      ],
+      "Strict no-logs policy": [
+        "Szigorú naplózásmentes irányelv"
       ]
     },
     "collider_2025: Info": {
@@ -3822,6 +3840,9 @@
       ],
       "Unexpected error, we can't import the files": [
         "Váratlan hiba, nem tudjuk importálni a fájlokat"
+      ],
+      "Invalid VAT number": [
+        "Érvénytelen adószám"
       ]
     },
     "error": {
@@ -4359,6 +4380,12 @@
       ],
       "Username": [
         "Felhasználónév"
+      ],
+      "App": [
+        "Alkalmazás"
+      ],
+      "Time": [
+        "Idő"
       ]
     },
     "Heading": {
@@ -6671,6 +6698,18 @@
       "${ requestCount } new sign-in to your ${ BRAND_NAME } account needs your approval.": [
         "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár.",
         "${ requestCount } új bejelentkezés a ${ BRAND_NAME } fiókjába a jóváhagyására vár."
+      ],
+      "${ LUMO_SHORT_APP_NAME } writing assistant": [
+        "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
+      "Sign-in approved": [
+        "Bejelentkezés engedélyezve"
+      ],
+      "Unknown app": [
+        "Ismeretlen alkalmazás"
+      ],
+      "View request": [
+        "Kérelem megtekintése"
       ]
     },
     "info": {
@@ -7401,6 +7440,9 @@
       ],
       "Drive": [
         "Drive"
+      ],
+      "Extremely Satisfied": [
+        "Kiemelkedően Elégedett"
       ]
     },
     "Label for contact group color": {
@@ -7569,6 +7611,9 @@
       ],
       "Customer Support": [
         "Ügyfélszolgálat"
+      ],
+      "Pay it": [
+        "Fizetés"
       ]
     },
     "List title": {
@@ -8408,6 +8453,9 @@
       ],
       "VPN with ad-blocker and malware protection": [
         "VPN, hirdetésblokkolóval és rosszindulatú programok elleni védelemmel"
+      ],
+      "Unlimited items": [
+        "Korlátlan elem"
       ]
     },
     "new_plans: feature highlight": {
@@ -9735,6 +9783,12 @@
       ],
       "Including ${ rate }% tax: ${ taxAmountElement }": [
         "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
+      "Including ${ rate }% taxes: ${ taxAmountElement }": [
+        "${ rate }% adót tartalmaz: ${ taxAmountElement }"
+      ],
+      "Taxes ${ rate }%": [
+        "${ rate }% adó"
       ]
     },
     "Payments.Error": {
@@ -12457,6 +12511,18 @@
       ],
       "${ LUMO_SHORT_APP_NAME } writing assistant": [
         "${ LUMO_SHORT_APP_NAME } író segéd"
+      ],
+      "Are you trying to sign in?": [
+        "Ön próbál meg bejelentkezni?"
+      ],
+      "Sign-in blocked": [
+        "Bejelentkezés blokkolva"
+      ],
+      "Special offer": [
+        "Különleges ajánlat"
+      ],
+      "Verify your password": [
+        "Jelszó megerősítése"
       ]
     },
     "Today icon tooltip in mini calendar": {
@@ -12855,6 +12921,9 @@
     "Provider option": {
       "Yahoo": [
         "Yahoo"
+      ],
+      "Microsoft 365": [
+        "Microsoft 365"
       ]
     },
     "sheets_2025:Action": {
@@ -12893,6 +12962,18 @@
       "Video meetings, ${ n } participant": [
         "Videómegbeszélések, ${ n } résztvevővel",
         "Videómegbeszélések, ${ n } résztvevővel"
+      ],
+      "24 hours per meeting": [
+        "24 óra találkozóként"
+      ],
+      "Meeting recording": [
+        "Találkozó rögzítése"
+      ],
+      "Screen-sharing": [
+        "Képernyő megosztás"
+      ],
+      "Unlimited meetings per day": [
+        "Korlátlan megbeszélés naponta"
       ]
     },
     "tryduo2026: Action": {
@@ -13062,6 +13143,14 @@
     "bf2023: Title": {
       "Offer unavailable": [
         "Az ajánlat nem elérhető"
+      ]
+    },
+    "Title header for keys table": {
+      "Created": [
+        "Létrehozva"
+      ],
+      "Expires": [
+        "Lejár"
       ]
     }
   }
