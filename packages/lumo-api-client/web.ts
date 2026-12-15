@@ -6,11 +6,12 @@
 import { CryptoProxy } from '@protontech/crypto';
 
 import { LumoApiClient } from './core/client';
+import { getTerminalTypeFromApiError } from './core/generation-terminal';
 export { convertRefTokensToSpans } from './core/citations';
 import { parseSearchResults } from './core/search-results';
 import { Role, type Turn } from './core/types';
 import { createFetchApi } from './web/fetch-api';
-import type { LumoWebClient, LumoWebClientOptions, LumoWebEvent, LumoWebTurn } from './web/types';
+import type { LumoWebClient, LumoWebClientOptions, LumoWebFailure, LumoWebTurn } from './web/types';
 
 export type * from './web/types';
 
@@ -23,6 +24,19 @@ const initCrypto = () => {
         CryptoProxy.setEndpoint(new CryptoApi(), (endpoint) => endpoint.clearKeyStore());
     });
     return cryptoReady;
+};
+
+/**
+ * Failure of a request that ended before its stream: the terminal code of the error body, or
+ * `rejected` when the API is over capacity (429, 503), so sites can say that Lumo is busy.
+ */
+const getFailureReason = (error: unknown): LumoWebFailure => {
+    const terminal = getTerminalTypeFromApiError(error);
+    if (terminal) {
+        return terminal;
+    }
+    const status = (error as { status?: unknown } | null)?.status;
+    return status === 429 || status === 503 ? 'rejected' : 'error';
 };
 
 const ROLES: Record<LumoWebTurn['role'], Role> = {
@@ -58,7 +72,7 @@ export const createLumoWebClient = ({
 
         const toolNames = new Map<string, string>();
         let failed = false;
-        const fail = (reason: Extract<LumoWebEvent, { type: 'error' }>['reason']) => {
+        const fail = (reason: LumoWebFailure) => {
             failed = true;
             onEvent({ type: 'error', reason });
         };
@@ -117,7 +131,7 @@ export const createLumoWebClient = ({
                 return;
             }
             if (!failed) {
-                fail('error');
+                fail(getFailureReason(error));
             }
             console.warn('[Lumo] Generation failed', error);
             return;
